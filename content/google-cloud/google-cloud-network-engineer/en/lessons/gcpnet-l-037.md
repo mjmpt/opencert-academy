@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company sees credential stuffing against its public booking API. Requests arrive through a global external Application Load Balancer, and the backend is shared by the web and mobile clients. The security lead wants common web attack signatures blocked near the edge, while a short traffic spike is investigated without disrupting legitimate customers. You need to choose policy controls, stage them safely, and understand where those controls apply.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,72 @@ Before rollout, compare the policy and backend attachment against the intended t
 | Cookie or header rate key | Separating clients when the application supplies a trustworthy value | Missing or spoofable values can undermine the intended grouping |
 | Network firewall rule | Controlling permitted network flows to workloads | It does not replace HTTP-aware edge inspection |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-037-armor-tuning-branch",
+  "title": "Tune edge protection from request evidence",
+  "start": "waf",
+  "nodes": {
+    "waf": {
+      "prompt": "A preview WAF rule matches a valid quoted search phrase. The request succeeds and reaches the attached backend. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Disable the entire Cloud Armor policy so the search request cannot match again.",
+          "verdict": "avoid",
+          "outcome": "Unrelated edge protections are removed",
+          "explain": "One benign match does not justify removing all controls. Keep the rule observable and narrow the exception after application-owner validation."
+        },
+        {
+          "label": "Keep preview enabled, test representative searches, and scope any approved exception to the confirmed benign field or signature.",
+          "verdict": "best",
+          "next": "rate",
+          "outcome": "Protection remains observable while the false positive is isolated",
+          "explain": "The successful request and correct attachment make a broad policy outage unlikely. Narrow testing preserves other WAF coverage and gives the owner evidence for enforcement."
+        }
+      ]
+    },
+    "rate": {
+      "prompt": "The policy’s rate rule groups an entire office behind one NAT IP, and ordinary users receive throttling during peak hours. Which adjustment best fits the evidence?",
+      "choices": [
+        {
+          "label": "Lower the threshold and ban the shared address for longer so the noisy clients stop.",
+          "verdict": "avoid",
+          "outcome": "The change increases impact on legitimate users",
+          "explain": "The NAT address represents many users, and the observed problem is over-grouping. A stricter IP ban would amplify the false positive."
+        },
+        {
+          "label": "Review a trustworthy application cookie or header key and recalibrate per-backend thresholds against normal peak traffic.",
+          "verdict": "best",
+          "outcome": "Client grouping and backend scope are tested separately",
+          "explain": "A shared IP combines many users. A validated key can separate clients, while per-backend testing prevents a threshold assumption from causing another outage."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Creating a policy without attaching it.** Verify every production backend service and alternate path.
 - **Enforcing a new WAF rule immediately.** Preview, inspect matches, and test valid application requests first.
 - **Using a broad allow at a higher priority.** Check rule ordering so intended protections can execute.
 - **Treating a shared IP as one person.** Consider proxies, NAT, and user identity before setting a per-IP threshold.
 - **Assuming the threshold is global across backends.** Validate its per-backend effect for the policy’s associations.
 - **Disabling all WAF checks for one false positive.** Narrow the exception and document its owner and reason.
+:::
 
-## Exam focus
+:::predict A Cloud Armor WAF rule in preview matches a search request containing a legitimate quoted phrase. The request succeeds, and logs show the expected backend association. The same policy has a per-IP rate rule, while many employees share one office NAT address. What should the service owner change first?
+Keep the WAF rule in preview and investigate a narrow exception for the specific benign field or signature after testing representative search inputs. Do not disable the full policy. Separately evaluate the rate key because the shared NAT address groups many employees; use a trustworthy application key if supported and test missing values. The successful request and correct association rule out an absent policy attachment as the immediate explanation.
+:::
 
+:::exam-lens Exam focus
 - Identify the supported edge policy that filters requests before they reach a backend.
 - Distinguish WAF signatures, rate-based controls, threat intelligence, and network firewalling.
 - Select a rate key that matches the client identity and account for shared addresses.
 - Verify policy attachment and priority, not only the existence of rules.
 - Use preview and request logs to tune a defensive change safely.
+:::
 
 ## Summary
 

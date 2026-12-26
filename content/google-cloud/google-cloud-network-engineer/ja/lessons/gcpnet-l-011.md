@@ -1,14 +1,44 @@
 ---
-exam: google-cloud-network-engineer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 lang: ja
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 id: gcpnet-l-011
+objective_ids:
+- gcp-nw-2.2
 title: 宛先、送信元、ルーティングポリシーに基づくルートの選択
 summary: 静的ルート、動的ルート、ポリシーベースのルートを比較し、具体的なパケット経路にルートの順序と優先度を適用します。
+sources:
+- url: https://cloud.google.com/vpc/docs/routes
+  title: Routes
+  checked: '2026-12-13'
+  expect:
+  - single destination prefix
+  - policy-based routes are evaluated before any other type of route
+- url: https://cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes
+  checked: '2026-12-13'
+  expect:
+  - Policy-based routes don't support matching traffic based on port
+  - unique priorities
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview
+  checked: '2026-12-13'
+  expect:
+  - Border Gateway Protocol
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、Google Cloudから2つのオンプレミスデータセンターにアプリケーショントラフィックを送信しています。新しい検査アプライアンスに、特定の送信元サブネットのトラフィックを受信させる一方で、その他の宛先へのトラフィックは優先BGPリンク経由で引き続き送信する必要があります。迅速な対策として静的デフォルトルートが提案されましたが、チケットで許可された範囲を大幅に超えるトラフィックが転送されてしまいます。ネットワークエンジニアは、要件に適した最も限定的なルーティング方式を選び、結果の経路を証明する必要があります。
+:::
 
 ## 必要な知識
 
@@ -51,21 +81,25 @@ Cloud RouterはBGPを使用してピアルーターとルートを交換しま�
 | 動的ルート | BGP経由で学習またはアドバタイズされた宛先プレフィックス | Cloud Router | BGPの状態、アドバタイズ、モード、インストール済みルート |
 | ポリシーベースのルート | 送信元、宛先、プロトコル、適用範囲 | ネットワーク管理者 | 一意の優先度と有効な内部パススルーロードバランサー |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - BGPセッションが確立されていれば、必要なプレフィックスもアドバタイズされてインストールされていると考える。
 - 1つの宛先プレフィックスに限られる問題を解決するため、デフォルト静的ルートを追加する。
 - ポリシーベースのルートがTCPポートまたはUDPポートに基づいて照合できると期待する。
 - 同じ優先度を設定し、ポリシーベースのルート間の選択で最長プレフィックスマッチングに頼る。
 - ポリシーベースのルートがピアリングやNCCを通じて交換されると期待する。
 - 戻り経路の対称性と、アプライアンスのバックエンドVMでのIP転送を無視する。
+:::
 
-## 試験のポイント
+:::predict BGP セッションは確立されていますが、パートナーのプレフィックスがインストール済みルートにありません。チームはデフォルト静的ルートを追加すべきでしょうか。
+いいえ。対象のパートナープレフィックスについて、ピアからのアドバタイズと Cloud Router による受け入れを確認し、送信元 VM への適用範囲も確認します。セッションの確立が証明するのは隣接関係であり、この宛先がアドバタイズされたことではありません。デフォルトルートを追加すると、承認範囲外の宛先まで転送されます。
+:::
 
+:::exam-lens 試験のポイント
 - 候補を比較する前に、ルートタイプと適用範囲を特定する。
 - ルートの優先度と宛先プレフィックスの具体性を区別する。
 - ポリシーベースのルートはサブネットルートとカスタムルートより先に評価され、内部パススルーNetwork Load Balancerを対象とすることを理解する。
 - BGPの情報を使って動的ルーティングを診断し、ルートのアドバタイズを検証する。
+:::
 
 ## まとめ
 

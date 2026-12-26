@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a customer API behind a regional external Application Load Balancer. The first deployment shows one backend healthy and the second unhealthy, even though its virtual machines are running. The on-call engineer needs to determine whether the probe, firewall, application, or capacity configuration is wrong before shifting users.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,24 @@ If the probe uses HTTP on port 8080 but the application listens on 8081, correct
 
 Before increasing production traffic, verify that both regional groups are healthy and that their minimum capacity can handle the planned share. Send a limited test, observe errors and latency, then expand. Simulate one backend group becoming unavailable in a controlled environment. Confirm the remaining group has enough capacity and that alerts identify the event. Keep the rollback action clear, such as reverting the backend service or deployment revision.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming a running VM is a healthy backend. Validate probe reachability and application response.
 - Allowing all ingress while debugging. Permit only required health-check sources and serving ports.
 - Making a health endpoint depend on every downstream system. Choose a readiness contract that avoids cascading withdrawal.
 - Treating autoscaling as instant capacity. Maintain a suitable baseline and test warm-up behavior.
 - Using affinity as durable session storage. Store critical session state in a resilient shared system.
+:::
 
-## Exam focus
+:::predict All three backend VMs are unhealthy, the health-check firewall rule is absent, and local application requests succeed. What is the first correction?
+Restore the documented probe path through the required firewall rule, then observe backend health before changing application settings. Local requests do not prove probes can reach the serving port.
+:::
 
+:::exam-lens Exam focus
 - Distinguish backend membership, health eligibility, and capacity behavior.
 - Diagnose unhealthy backends by checking the probe, process, and firewall path.
 - Relate autoscaling delay and limits to load planning.
 - Recognize the limits of affinity and health checks.
+:::
 
 ## Summary
 

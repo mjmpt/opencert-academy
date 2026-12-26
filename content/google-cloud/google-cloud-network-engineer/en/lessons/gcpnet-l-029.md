@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider has a data center, a recovery site, and a Google Cloud application VPC. The network team wants both sites to reach cloud services and to exchange routes through a centrally managed hub. A change review finds that one proposed spoke combines an HA VPN tunnel with an Interconnect attachment. The design must be corrected before route exchange is enabled.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,70 @@ Treat the spoke inventory as a deployment contract. If a link is replaced or mov
 | Interconnect hybrid spoke | Represents a VLAN attachment to an external network | Use a separate spoke from VPN resources |
 | Router appliance hybrid spoke | Uses a VM appliance for routing connectivity | Validate appliance routes and its VPC placement |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-029-ncc-hybrid-spoke-design",
+  "type": "branch",
+  "title": "Separate NCC hybrid transports",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "An active NCC hybrid spoke contains an HA VPN tunnel and an Interconnect VLAN attachment. What should the network team do before enabling the intended route exchange?",
+      "choices": [
+        {
+          "label": "Keep the mixed spoke because active status proves both resource types are supported together.",
+          "verdict": "best",
+          "outcome": "Separate NCC hybrid transports: start decision 2 meets the evidence requirement",
+          "explain": "Active status is not proof that the mixed resource-type design meets the documented spoke constraint.",
+          "next": "validate"
+        },
+        {
+          "label": "Split the transports into separate hybrid spokes and verify each resource uses the approved project, region, and routing VPC.",
+          "verdict": "avoid",
+          "outcome": "Separate NCC hybrid transports: start decision 1 misses the evidence requirement",
+          "explain": "This is the right corrective step, but route exchange should wait for each spoke inventory and constraints to be verified."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "Choose the action that resolves the design issue and validates the resulting path.",
+      "choices": [
+        {
+          "label": "Separate VPN and Interconnect into distinct spokes, check project, region, and routing VPC, then verify routes in both directions.",
+          "verdict": "best",
+          "outcome": "Separate NCC hybrid transports: validate decision 1 meets the evidence requirement",
+          "explain": "Distinct spokes satisfy the resource-type separation and the remaining scope and route checks establish intended connectivity."
+        },
+        {
+          "label": "Delete the hub and recreate it because a global hub cannot contain different transport types.",
+          "verdict": "avoid",
+          "outcome": "Separate NCC hybrid transports: validate decision 2 misses the evidence requirement",
+          "explain": "The hub can organize different spokes; the issue is mixing types inside one hybrid spoke."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Combining different hybrid resource types in one spoke. Create separate spokes for VPN, Interconnect, and appliance resources.
 - Assuming a global hub removes regional constraints. The hub is global, but resources grouped in a hybrid spoke must meet the regional rule.
 - Enabling site-to-site transfer across different routing VPCs. Align the participating spokes on one routing VPC first.
 - Treating attachment status as end-to-end reachability. Verify BGP advertisements, return routes, firewall rules, and application health.
 - Advertising broad prefixes without approval. Use an explicit route inventory and review what the remote peer will learn.
+:::
 
-## Exam focus
+:::predict An NCC hybrid spoke is active, but its inventory combines an HA VPN tunnel and an Interconnect VLAN attachment in one spoke. Should the team use the active status as evidence that the design is valid?
+No. Active status does not remove the hybrid spoke resource-type constraint. Separate the VPN and Interconnect resources into distinct spokes, then confirm each spoke uses the intended project, region, and routing VPC. Check route exchange and remote BGP advertisements after restructuring. The hub can organize both transports, but each transport still needs a compatible spoke and independently verified route path.
+:::
 
+:::exam-lens Exam focus
 - Distinguish VPC spokes from hybrid spokes by the network being connected.
 - Select a spoke structure that does not mix connectivity resource types.
 - Apply the common routing VPC, region, and project constraints.
 - Recognize site-to-site data transfer as route propagation among hybrid spokes, not a replacement for route and firewall validation.
+:::
 
 ## Summary
 

@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail service is adding regional endpoints and wants DNS to steer new connections during a controlled rollout. The change owner must compare weighted and failover policies, confirm health-check eligibility, and account for recursive caches before promising a cutover time.
+:::
 
 ## What you need to know
 
@@ -99,18 +99,68 @@ Keep evidence that identifies the resolver, source network, query name, query ti
 | Geolocation | Answer selection by client geography | Resolver location can differ from end-user location |
 | Failover | Backup answer after supported health failure | TTL and existing connections delay user impact |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-022-interconnect-route-triage",
+  "type": "branch",
+  "title": "Trace a missing Interconnect prefix",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "The VLAN attachment is operational and BGP is established, but the peer lacks one approved prefix. Select the first evidence-based check.",
+      "choices": [
+        {
+          "label": "Replace the physical circuit immediately because a missing prefix proves link failure.",
+          "verdict": "avoid",
+          "outcome": "Trace a missing Interconnect prefix: start decision 2 misses the evidence requirement",
+          "explain": "The operational attachment and established session do not support replacing the circuit yet."
+        },
+        {
+          "label": "Inspect Cloud Router advertisements and route filters, then compare the peer import policy and learned routes.",
+          "verdict": "best",
+          "outcome": "Trace a missing Interconnect prefix: start decision 1 meets the evidence requirement",
+          "explain": "The session is established, so route advertisement and acceptance are the next evidence points.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The prefix is configured for advertisement but absent from the peer learned routes; the peer import policy rejects that prefix length. Choose the next action.",
+      "choices": [
+        {
+          "label": "Have the peer owner correct the approved import policy, then verify the prefix and return path before application testing.",
+          "verdict": "best",
+          "outcome": "Trace a missing Interconnect prefix: validate decision 2 meets the evidence requirement",
+          "explain": "The evidence identifies peer import policy as the cause; validate route installation and symmetry after correction."
+        },
+        {
+          "label": "Coordinate the approved peer policy correction, then verify the exact prefix in the learned route table and test return routing.",
+          "verdict": "avoid",
+          "outcome": "Trace a missing Interconnect prefix: validate decision 1 misses the evidence requirement",
+          "explain": "This wrongly treats the peer policy as correct and would leave the known rejection unresolved."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating weighted answers as exact per-request load balancing. Include recursive cache behavior in the design.
 - Combining unsupported policy types. Check the zone type and policy support before implementation.
 - Enabling DNSSEC without coordinating parent delegation. Validate the trust chain from a recursive resolver.
 - Confusing DNS failover with application failover. Test new connections and service health.
+:::
 
-## Exam focus
+:::predict A change record for a Cloud Interconnect path reports an operational VLAN attachment and established BGP, but the application prefix is absent from the peer route table. Is the physical connection the leading cause?
+No. The operational attachment and established BGP session make a physical outage less likely. Check the Cloud Router advertised route configuration, prefix filters, and the peer import policy, then compare the configured and learned routes on both sides. A healthy session can carry no intended prefix when advertisement or policy is wrong. Escalate to the provider only if service state or link evidence points to the underlying connection.
+:::
 
+:::exam-lens Exam focus
 - Select weighted, geolocation, or failover behavior from the traffic requirement.
 - Recognize TTL caching as a limit on steering precision.
 - Identify DNSSEC delegation checks and unsupported private-zone cases.
+:::
 
 ## Summary
 

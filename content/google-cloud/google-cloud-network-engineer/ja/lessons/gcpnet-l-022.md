@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-022
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-3.3
+lang: ja
 title: Cloud DNS のルーティング、転送、DNSSEC
 summary: DNS 応答ポリシーを選択し、委任、ヘルスシグナル、キャッシュの影響を検証します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/dns/docs/routing-policies-overview
+  title: DNS routing policies and health checks (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - You can configure DNS routing policies for resource record sets in private or public zones
+- url: https://cloud.google.com/dns/docs/dnssec-config
+  title: Manage DNSSEC configuration (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Enabling DNSSEC helps to protect your domains from DNS spoofing and cache poisoning attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売サービスがリージョン別エンドポイントを追加し、制御されたロールアウト中に DNS で新しい接続を誘導しようとしています。変更担当者は、重み付けポリシーとフェイルオーバーポリシーを比較し、ヘルスチェックの適用条件を確認し、切り替え時刻を約束する前に再帰キャッシュの影響を考慮する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,18 +99,68 @@ BGP が確立しているのに宛先へ到達できない場合は、両側で�
 | 地理位置情報 | クライアントの地理的位置に基づく応答選択 | リゾルバーの位置がエンドユーザーの位置と異なる場合がある |
 | フェイルオーバー | サポート対象のヘルス障害後にバックアップ応答を返す | TTL と既存の接続によりユーザーへの影響が遅れる |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-022-interconnect-route-triage",
+  "type": "branch",
+  "title": "Interconnect の不足プレフィックスを追跡する",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "VLAN アタッチメントは稼働中で BGP も確立していますが、ピアに承認済みプレフィックスの 1 つがありません。証拠に基づいて最初に確認する項目を選んでください。",
+      "choices": [
+        {
+          "label": "プレフィックスがないことは回線障害の証明なので、直ちに物理回線を交換する。",
+          "verdict": "avoid",
+          "outcome": "不足している Interconnect プレフィックスを追跡する: 開始判断 2 は証拠要件を満たしません",
+          "explain": "アタッチメントが稼働中でセッションも確立しているため、現時点で回線交換を裏付ける証拠はありません。"
+        },
+        {
+          "label": "Cloud Router のアドバタイズとルートフィルタを調べ、ピアのインポートポリシーおよび学習済みルートと比較する。",
+          "verdict": "best",
+          "outcome": "不足している Interconnect プレフィックスを追跡する: 開始判断 1 は証拠要件を満たします",
+          "explain": "セッションが確立しているため、次に確認すべき証拠はルートのアドバタイズと受け入れです。",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "プレフィックスはアドバタイズ対象に設定されていますが、ピアの学習済みルートにはなく、ピアのインポートポリシーがそのプレフィックス長を拒否しています。次の対応を選んでください。",
+      "choices": [
+        {
+          "label": "ピアポリシーを正しいものとして扱い、設定を変えずにアプリケーションテストへ進む。",
+          "verdict": "best",
+          "outcome": "不足している Interconnect プレフィックスを追跡する: 検証判断 2 は証拠要件を満たします",
+          "explain": "既知の拒否を解消しないため、ルートが欠けたままになります。"
+        },
+        {
+          "label": "ピア担当者に承認済みインポートポリシーの修正を依頼し、正確なプレフィックスと戻り経路を確認してからアプリケーションをテストする。",
+          "verdict": "avoid",
+          "outcome": "不足している Interconnect プレフィックスを追跡する: 検証判断 1 は証拠要件を満たしません",
+          "explain": "証拠からピアのインポートポリシーが原因と分かります。修正後にルートの導入と対称性を検証します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 重み付けされた応答を、リクエストごとの正確なロードバランシングとして扱う。設計には再帰キャッシュの動作を含めます。
 - サポートされていないポリシータイプを組み合わせる。実装前にゾーンのタイプとポリシーのサポート状況を確認します。
 - 親ゾーンの委任を調整せずに DNSSEC を有効にする。再帰リゾルバーから信頼チェーンを検証します。
 - DNS フェイルオーバーとアプリケーションのフェイルオーバーを混同する。新しい接続とサービスの健全性をテストします。
+:::
 
-## 試験の重点
+:::predict Cloud Interconnect の変更記録では、VLAN アタッチメントが稼働中で BGP が確立済みですが、ピアのルートテーブルにアプリケーションのプレフィックスがありません。物理接続が主な原因と考えるべきですか？
+いいえ。アタッチメントが稼働し BGP セッションが確立しているため、物理障害の可能性は低くなります。Cloud Router の広告ルート設定、プレフィックスフィルター、ピア側のインポートポリシーを確認し、両側の設定済みルートと学習済みルートを比較します。広告設定やポリシーに誤りがあれば、セッションが正常でも必要なプレフィックスは伝わりません。サービス状態やリンクの証拠が基盤接続の問題を示す場合に、プロバイダーへエスカレーションしてください。
+:::
 
+:::exam-lens 試験の重点
 - トラフィック要件に基づいて、重み付け、地理位置情報、フェイルオーバーの動作を選択する。
 - TTL キャッシュが誘導の精度を制限することを認識する。
 - DNSSEC の委任確認と、サポートされていないプライベートゾーンのケースを特定する。
+:::
 
 ## まとめ
 

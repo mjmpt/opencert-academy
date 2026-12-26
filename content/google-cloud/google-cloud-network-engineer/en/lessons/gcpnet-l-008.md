@@ -47,9 +47,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving services from an IPv4-only cluster to a GKE regional cluster used by both legacy clients and a new IPv6-capable partner. The team plans to grow from three Standard node pools to separate pools for batch and latency-sensitive work. The subnet has limited IPv4 space, but the partner requires IPv6 connectivity to selected services. The architect must choose the cluster address family, reserve Pod capacity, and align each service's load balancer with the clients it should reach.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,25 @@ The IPv6 partner API is exposed through an IPv6 `LoadBalancer` Service. The team
 
 Before launch, platform engineers drain and upgrade each pool in a test window while watching available addresses and Pod scheduling. They verify that autoscaling reaches the designed node count without Pod CIDR exhaustion. They inspect load balancer forwarding rules and backend health rather than treating a successful cluster deployment as proof of external reachability. The design record lists which subnets supply node, Pod, and frontend addresses, the family of each service, pool growth limits, and the owners responsible for IPv6 operations.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Equating dual-stack cluster networking with dual-stack Services.** Configure each Service address family deliberately.
 - **Assuming IPv6 replaces IPv4 for every dependency.** Validate DNS, egress, telemetry, APIs, and client support end to end.
 - **Sizing only for launch-day nodes.** Include maximum Pods per node, autoscaling, pool growth, and upgrade headroom.
 - **Treating a node pool as an isolation boundary.** Use explicit network policy and identity controls for isolation.
 - **Reusing any IPv6 subnet for a load balancer.** Match the subnet's IPv6 access type to an internal or external frontend.
 - **Changing an address choice after creation without checking immutability.** Verify which cluster and node-pool allocation settings are creation-time decisions.
+:::
 
-## Exam focus
+:::predict A dual-stack rollout gives Pods IPv6 addresses, but the legacy client still cannot reach the service. Does dual-stack Pod allocation establish that the service is reachable from that client?
+No. Check the Service address-family configuration, load balancer family and subnet access type, client routes, DNS answers, and backend health. Dual-stack on nodes and Pods does not automatically make every Service dual-stack or translate between client families.
+:::
 
+:::exam-lens Exam focus
 - Select IPv4, dual-stack, or IPv6-only networking according to supported GKE modes and client requirements.
 - Calculate node and Pod address demand from pool scale, Pod density, and autoscaling limits.
 - Choose shared or node-pool-specific Pod ranges and understand creation-time constraints.
 - Match Service IP families and load balancer subnet access types to intended clients.
+:::
 
 ## Summary
 

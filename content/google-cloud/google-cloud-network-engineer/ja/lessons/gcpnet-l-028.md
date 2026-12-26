@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-028
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.3
+lang: ja
 title: 調整 BGP 属性、BFD、最適パスの動作
 summary: BGP 属性、BFD、最適パスの動作を調整する。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/learned-routes
+  title: Learned routes
+  checked: '2026-12-13'
+  expect:
+  - Consistent AS path-based routing
+- url: https://cloud.google.com/network-connectivity/docs/router/how-to/configuring-bfd
+  title: Configure BFD for Cloud Router
+  checked: '2026-12-13'
+  expect:
+  - BFD is not supported in BGP sessions that are configured for HA VPN tunnels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある決済プラットフォームには、冗長化された Interconnect リンクがあります。メンテナンス中、チームが待機系として想定していたリンクが引き続きトラフィックを処理し、障害検出にも想定以上の時間がかかります。エンジニアは、サポートされている BGP 制御を選択し、最適パス選択の適用範囲を理解し、サポート対象外の接続タイプで機能を有効にしないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +88,26 @@ Validation: learned routes, VPC routes, peer routes, application probe
 
 影響を伴う属性または BFD のテストはメンテナンス期間中に実施します。ヘルスチェックの失敗や優先経路の復旧失敗など、開始前に停止条件を定めてください。ルーティング変更によって運用担当者が接続できなくならないよう、帯域外管理パスを確保します。属性または BFD の設定をロールバックし、元の経路状態を確認します。サービス所有者の承認と復旧計画なしに、本番サービスで障害注入を行わないでください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **VPC の最適パスモードを確認せずに AS パスプリペンドを使う。** すべての Cloud Router にわたる選択動作を確認してください。
 - **MED は常に異なる ASN 間で比較されると思い込む。** 設定された MED 比較の動作を確認してください。
 - **HA VPN で BFD を有効にする。** Cloud Router の BFD がサポートするのは VLAN アタッチメントであり、HA VPN トンネルではありません。
 - **Dataplane のバージョンを無視する。** BFD には Interconnect Dataplane v2 を使用するプロビジョニング済み VLAN アタッチメントが必要です。
 - **プライマリと待機系の優先度設定に BFD を使う。** 優先度には経路属性とポリシーを使い、BFD はパス障害の検出に使います。
 - **ピアとの調整なしにタイマーを変更する。** 互換性のある値に合意し、管理されたメンテナンス期間中に収束をテストしてください。
+:::
 
-## 試験のポイント
+:::predict 2つの Interconnect BGP 経路が同じプレフィックスを運んでいます。優先経路の AS パスは短い一方、バックアップ経路では転送損失が断続的に発生しており、BFD は有効になっていません。最初に AS パスを変更すべきですか？
+いいえ。まず、実際にインストールされたルートを確認し、優先度とは切り分けて転送損失を調査します。BFD は、Interconnect Dataplane v2 を使用するサポート対象の VLAN アタッチメントセッションで、対象となる転送障害を検出できます。一方、ルート属性は経路選択に影響します。BFD を検討する前に、プラットフォームの適用条件とピア側との調整を確認してください。障害検出の問題に対処した後、該当する最適パス選択の動作とルート情報に基づいて、意図した優先度を検証します。
+:::
 
+:::exam-lens 試験のポイント
 - AS パス、起点、MED が Cloud Router の最適パス処理にどのように関与するかを説明する。
 - レガシーと標準の最適パス動作の違いを見分け、VPC 全体に適用されることを理解する。
 - サポート対象の VLAN アタッチメントセッションと適格なデータプレーンバージョンに限って BFD を選択する。
 - 経路の優先度調整と障害検出を区別する。
 - 変更後に対象プレフィックスの属性、インストールされた経路、アプリケーションの結果を検証する。
+:::
 
 ## まとめ
 

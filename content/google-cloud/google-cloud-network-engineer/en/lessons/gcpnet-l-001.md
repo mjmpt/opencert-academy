@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A retail company is moving its order service into Google Cloud in two regions. The security team wants one centrally governed network, while the application team needs regional failure isolation and room to add a second environment. The design review must distinguish network scope from resource placement before anyone allocates ranges.
+:::
 
 ## What you need to know
 
@@ -86,20 +87,24 @@ Before implementation, reviewers test four questions. Are any blocks overlapping
 | Multiple independent VPCs | Boundaries require separate routing or administration | Connectivity and nonoverlapping ranges must be planned |
 | One regional subnet only | A workload is intentionally limited to one region | This alone does not provide regional resilience |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling a VPC regional.** Document the VPC as global and its subnets by region.
 - **Treating a subnet as a firewall boundary.** Apply and review explicit firewall controls.
 - **Assuming Shared VPC grants broad access.** Set IAM roles deliberately for host and service projects.
 - **Allocating from a local spreadsheet only.** Check all connected networks and reserved blocks.
 - **Equating two regions with a recovery design.** Verify data, dependencies, DNS, and traffic management too.
+:::
 
-## Exam focus
+:::predict The order platform is planned in two regions, but the proposal labels the VPC itself as regional and puts both subnet ranges in one region. What must the review correct before approval?
+Correct the scope statements and allocate a subnet in each intended region. The VPC is global, while subnets are regional. A second region in a diagram does not create regional capacity if its subnet and dependencies are absent. Then check address overlap, regional service support, and recovery dependencies.
+:::
 
+:::exam-lens Exam focus
 - Identify the global VPC and regional subnet scopes.
 - Choose Shared VPC when central network ownership and delegated workload projects fit the requirements.
 - Distinguish network segmentation from firewall enforcement.
 - Evaluate regional placement against workload and dependency requirements.
+:::
 
 ## Summary
 

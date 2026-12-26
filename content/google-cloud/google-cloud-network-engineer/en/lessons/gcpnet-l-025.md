@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer is replacing a single VPN tunnel used by its order service. The network change requires encrypted private connectivity and a tested failure path. The engineer must match Cloud VPN topology, peer gateway configuration, routing, and tunnel state before routing production traffic.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,26 @@ Use the console's VPN page and Cloud Router details, or the corresponding `gclou
 
 During a planned resilience test, define which single failure is being tested, who can restore it, and how the team will know traffic moved. Test one tunnel or peer component at a time. Monitor application health and route convergence, then restore the component before testing another. Keep a rollback step that withdraws only the newly advertised prefixes or removes the new path after the original route is confirmed. This prevents a partially removed VPN from leaving asymmetric routes behind.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using HA VPN with one tunnel and expecting the full SLA.** Configure both interfaces and the peer-side redundancy required by the chosen topology.
 - **Treating the external VPN gateway resource as peer configuration.** It represents peer identity and interfaces in Google Cloud; configure the remote device separately.
 - **Assuming tunnel up means application reachable.** Verify BGP prefixes, VPC routes, firewall policy, return path, and the application itself.
 - **Choosing Classic VPN for dynamic BGP.** Classic VPN supports static routing modes; use HA VPN when the design needs BGP.
 - **Ignoring overlapping address ranges.** Reconcile address plans before exchanging routes.
 - **Failing over both paths during one change.** Test a single failure domain at a time and maintain a rollback path.
+:::
 
-## Exam focus
+:::predict An HA VPN change shows both tunnels established, but the remote router learns only one of the two expected cloud prefixes. Should the team treat tunnel health as proof that route exchange is complete?
+No. Tunnel state confirms transport health, not that every intended route is advertised and accepted. Compare Cloud Router advertised routes, peer learned routes, BGP status, and route filters for the missing prefix. Also check whether the prefix is eligible for advertisement and whether the peer rejects it. Restore the expected route set and verify the return path before testing application traffic.
+:::
 
+:::exam-lens Exam focus
 - Select HA VPN when dynamic BGP and a redundant tunnel design are required.
 - Distinguish the Google gateway from the external peer gateway resource.
 - Recognize that a two-interface HA design needs two tunnel paths for the stated SLA topology.
 - Compare HA VPN and Classic VPN routing and address setup.
 - Troubleshoot the tunnel, BGP session, route, firewall, and application layers separately.
+:::
 
 ## Summary
 

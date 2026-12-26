@@ -1,13 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-013
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-2.3
+lang: ja
 title: NCC スポークで VPC ネットワークを接続する
 summary: ハブとスポークのルート交換を計画し、フィルタを確認して、Network Connectivity Center の到達可能性を検証します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview
+  checked: '2026-12-13'
+  expect:
+  - Network Connectivity Center (NCC) is an orchestration framework
+- url: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/how-to/working-with-hubs-spokes
+  title: Create an NCC hub and spokes
+  checked: '2026-12-13'
+  expect:
+  - Create a hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 ある地域医療ネットワークでは、請求アプリケーション、分析プラットフォーム、新たに買収したクリニックの VPC がそれぞれ分かれています。変更要求では、個別のピアリングを多数追加することなく、これらを接続するようネットワークチームに求めています。チームはルート交換を意図的に定義し、本番トラフィックを流す前に参加するプロジェクトと範囲を確認する必要があります。
+:::
 
 ## 知っておくべきこと
 ### ハブとスポークの役割
@@ -48,18 +72,24 @@ VPC スポークはサブネットルートをハブにエクスポートし、�
 
 
 
-## よくある落とし穴
+:::warning よくある落とし穴
 - スポークを接続すれば、すべてのルートが自動的に有用になると思い込む。影響を受ける VPC で、エクスポートおよびインポートされたプレフィックスを確認します。
 - ルートフィルタをセキュリティポリシーとして扱う。ファイアウォール制御を別途適用し、アプリケーションフローをテストします。
 - 範囲の重複を無視する。安定したルート選択を期待する前に、アドレスの競合を解決します。
 - VPN トンネルと VLAN アタッチメントを 1 つのハイブリッドスポークに混在させる。製品の要件に従い、互換性のある接続先リソースをまとめます。
 - 順方向の到達性だけを確認する。戻りルートとファイアウォールの判定も確認します。
+:::
 
-## 試験のポイント
+:::predict 2 つの VPC スポークはハブに接続されていますが、ワークロードからもう一方のスポークのサブネットに到達できません。最初に何を確認すべきでしょうか。
+該当するサブネットルートがハブを通じてエクスポートおよびインポートされていること、スポークの構成でルート交換が許可されていることを確認します。アタッチメントがあるだけでは、このルートが見えるとは限りません。
+:::
+
+:::exam-lens 試験のポイント
 - グローバルハブと、スポークおよびその接続先ネットワークリソースを区別する。
 - VPC スポークが交換するサブネットルートと、エクスポートフィルタによる制約を予測する。
 - ハイブリッドスポークとサイト間転送の配置要件を特定する。
 - ルート伝播をファイアウォールによる許可やアプリケーションテストと区別する。
+:::
 
 ## まとめ
 - NCC はハブと接続されたスポークを通じて接続のオーケストレーションを一元化します。

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company sees intermittent connection failures between regional services. Engineers have dashboards for some infrastructure metrics, but no count of the matching error events and no alert when a network component's health changes. The on-call lead needs to pair a log-derived event signal with native service metrics so the team can detect impact and investigate causes.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,24 @@ Set expectations for missing data as well as high values. A quiet metric can mea
 | Investigate one failure | Cloud Logging query | Principal, resource, timestamp, and full entry |
 | Notify on sustained degradation | Alert policy | Window, threshold, notification, and response steps |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Using a dashboard as a substitute for an alert policy. A chart displays a signal but does not notify the responder.
 - Counting logs with a filter that lacks a resource type. Add the type where appropriate and preview the matches.
 - Assuming a metric proves the underlying cause. Open the corresponding logs and correlate the time range.
 - Alerting on one isolated event without considering the response objective. Choose a deliberate alignment window and threshold.
 - Inventing metric names or units. Verify them in the current metric reference for the service.
+:::
 
-## Exam focus
+:::predict During the logistics outage, the network-agent counter rises from 2 to 48 matching errors in five minutes, while the documented native component-health metric remains within its normal range. The dashboard also shows one failed user request. Which signal should page the network on-call, and what evidence should the responder check next?
+Page on a sustained, baseline-tested rise in the counter if those records represent the user-impacting event, then inspect the matching log entries and correlate their timestamps with the native health metric. A single failed request is too little evidence for a new threshold. The healthy component metric weakens the hypothesis of broad component failure but does not disprove a localized or unmeasured fault. Verify the filter preview and actual log fields before treating the increase as a reliable event rate.
+:::
 
+:::exam-lens Exam focus
 - Distinguish built-in service metrics from log-based metrics.
 - Select a counter metric when the need is to count matching log entries.
 - Use metric references to verify networking metric types, labels, and units.
 - Connect dashboards and alert policies to a documented operational response.
+:::
 
 ## Summary
 

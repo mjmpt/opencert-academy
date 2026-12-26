@@ -1,14 +1,37 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-025
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.2
+lang: ja
 title: オンプレミス ネットワークへの HA VPN 経路を構築する
 summary: オンプレミス ネットワークへの HA VPN 経路を構築します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview
+  checked: '2026-12-13'
+  expect:
+  - securely extends your peer network
+- url: https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn
+  title: Create an HA VPN gateway to a peer VPN gateway
+  checked: '2026-12-13'
+  expect:
+  - configure VPN tunnels on both HA VPN gateway interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売業者は、注文サービスで使用している単一の VPN トンネルを置き換えようとしています。ネットワーク変更では、暗号化されたプライベート接続と、テスト済みの障害経路が必要です。本番トラフィックをルーティングする前に、エンジニアは Cloud VPN のトポロジ、ピア ゲートウェイの構成、ルーティング、トンネルの状態を適切に整合させる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,22 +84,26 @@ Remote prefixes expected: 10.80.0.0/16, 10.81.32.0/20
 
 計画済みの耐障害性テストでは、テストする単一の障害、復旧を担当できる人、トラフィックの経路が切り替わったことを確認する方法を定義します。一度にテストするのは、1 つのトンネルまたはピア コンポーネントだけにしてください。アプリケーションの健全性とルートの収束を監視してから、別のコンポーネントをテストする前に元の状態に戻します。新たにアドバタイズしたプレフィックスだけを取り下げるか、元のルートを確認してから新しい経路を削除するロールバック手順を用意します。これにより、VPN の一部を削除した結果、非対称ルートが残ることを防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **HA VPN でトンネルを 1 つだけ使い、完全な SLA が適用されると期待する。** 両方のインターフェースと、選択したトポロジで必要なピア側の冗長性を構成してください。
 - **外部 VPN ゲートウェイ リソースをピアの構成そのものだと考える。** このリソースは Google Cloud 内のピア ID とインターフェースを表します。リモート デバイスは別途構成してください。
 - **トンネルが稼働中ならアプリケーションにも到達できると思い込む。** BGP プレフィックス、VPC ルート、ファイアウォール ポリシー、戻り経路、アプリケーション自体を確認してください。
 - **動的 BGP に Classic VPN を選ぶ。** Classic VPN がサポートするのは静的ルーティング方式です。設計で BGP が必要な場合は HA VPN を使用してください。
 - **アドレス範囲の重複を無視する。** ルート交換の前にアドレス計画を調整してください。
 - **1 回の変更で両方の経路をフェイルオーバーする。** 一度にテストする障害ドメインは 1 つにし、ロールバック経路を維持してください。
+:::
 
-## 試験のポイント
+:::predict HA VPN の変更で両方のトンネルが確立済みですが、リモートルーターが、クラウド側で想定される2つのプレフィックスのうち1つしか学習していません。トンネルの正常性をルート交換完了の証拠として扱うべきですか？
+いいえ。トンネル状態が示すのはトランスポートの正常性であり、意図したすべてのルートが広告され受け入れられたことではありません。Cloud Router の広告ルート、ピアが学習したルート、BGP 状態、欠落プレフィックスに対するルートフィルターを比較してください。また、そのプレフィックスが広告対象になる条件を満たすか、ピアが拒否していないかを確認します。想定するルートセットを復旧し、アプリケーショントラフィックを試す前に戻り方向の経路も検証してください。
+:::
 
+:::exam-lens 試験のポイント
 - 動的 BGP と冗長トンネル設計が必要な場合は、HA VPN を選択する。
 - Google のゲートウェイと外部ピア ゲートウェイ リソースを区別する。
 - SLA に記載されたトポロジでは、2 つのインターフェースを持つ HA 設計に 2 つのトンネル経路が必要だと理解する。
 - HA VPN と Classic VPN のルーティングおよびアドレス設定を比較する。
 - トンネル、BGP セッション、ルート、ファイアウォール、アプリケーションの各レイヤーを分けてトラブルシューティングする。
+:::
 
 ## まとめ
 

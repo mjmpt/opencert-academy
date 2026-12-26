@@ -1,14 +1,46 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-005
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-1.3
+lang: ja
 title: ハイブリッド接続と制御されたルート交換を設計する
 summary: Google Cloud、オンプレミス、マルチクラウドのネットワーク間で、耐障害性の高いハイブリッド接続を選択し、ルート交換を制限します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - orchestration framework that simplifies network connectivity
+  - exchange subnet routes
+  - same routing VPC network
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - VPN connection encrypts traffic traveling between the networks
+  - only dynamic routing (BGP)
+  - Only static (policy-based, route-based) routing
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - BGP session management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療サービス企業が、Google Cloud の分析用 VPC を 2 つの診療所と 2 つ目のクラウドプロバイダーに接続しています。通常のトラフィックにはプライマリのプライベート回線を使用し、復旧用の接続には暗号化された VPN 経路を使用します。ネットワークチームは、Google Cloud を経由して選択したサイト同士も通信できるようにしたいと考えていますが、その経路を有効にする前に、ルートリークとアドレスの重複を防ぐ必要があります。
+:::
 
 ## 理解しておくべきこと
 
@@ -68,22 +100,26 @@ Network Connectivity Center（NCC）は、接続リソースをハブに接続�
 
 メンテナンス演習では、チームが計画した時間帯にプライマリ BGP セッションを停止します。ルートの取り下げを観察し、バックアップルートが使用可能になることを検証してから、セッションを復旧します。片方向の ping だけでは十分な証拠になりません。テストには、双方向のアプリケーションプローブと、各境界のログまたはルート状態を含めます。サービス復旧後、オペレーターは優先経路に戻ったことを確認し、観測された収束時間を記録します。ただし、その観測値を一律のサービス保証として扱ってはいけません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **BGP セッションをエンドツーエンドの到達性の証拠とみなす。** アドバタイズおよび学習したプレフィックス、ルート選択、ファイアウォールポリシー、戻りルートを確認します。
 - **Interconnect がトラフィックを暗号化すると想定する。** 暗号化が必要か判断し、適切な場合は Interconnect 上の HA VPN を設計します。
 - **1 つのハイブリッドスポークに異なる種類のリソースを混在させる。** 各スポークの基盤となる接続リソースは、文書化されたタイプ要件に合わせます。
 - **ルーティング VPC の確認前にサイト間転送を有効にする。** 参加するスポークが共通 VPC の制約を満たしていることを確認します。
 - **展開直前までアドレスの重複を確認しない。** サブネットの割り当てを選ぶ前に、接続するすべての範囲を一元管理された一覧で照合します。
 - **小さなパケットだけをテストする。** カプセル化された経路全体で、大きなペイロードの挙動と MTU を検証します。
+:::
 
-## 試験のポイント
+:::predict 支店には VPN トンネルが 2 本ありますが、どちらも同じオンプレミスルーターで終端します。ルーター障害に耐えるという物流会社の要件を満たしますか？
+いいえ。2 本のトンネルが 1 台のルーターに依存するため、そのルーターは単一障害点です。異なる障害ドメインに終端する冗長性を設計し、フェイルオーバーを検証します。
+:::
 
+:::exam-lens 試験のポイント
 - 暗号化、プライベート転送、ルーティング、冗長性の要件からハイブリッド接続パターンを選択する。
 - HA VPN の動的ルーティングと Classic VPN の静的ルーティングを区別する。
 - BGP ルート交換における Cloud Router の役割を説明する。
 - アドレス範囲とルートフィルタを計画し、重複と意図しない伝播を防ぐ。
 - NCC ハイブリッドスポークの制約とサイト間データ転送の要件を把握する。
+:::
 
 ## まとめ
 

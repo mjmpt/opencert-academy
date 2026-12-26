@@ -43,9 +43,9 @@ sources:
   - does not provide transitive routing
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company has separate application and analytics projects. Teams need private address space, controlled cross-project access, and an auditable network boundary. A console-created default network has inconsistent firewall rules, and a second peering link would not provide the desired transit path. The network team must replace it with an explicit design.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,71 @@ A planned growth request asks for a larger application range. The engineer check
 | Restrict data movement to supported managed services | VPC Service Controls | Configure perimeter and exceptions alongside IAM |
 | Add allocation capacity while retaining current addresses | Subnet expansion | New range must fit and avoid conflicts in connected networks |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "shared-vpc-delegation",
+  "type": "branch",
+  "title": "Delegate workload subnet use",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "A service-project operator can create instances but cannot edit a host-project firewall rule. They need to deploy into an approved subnet.",
+      "choices": [
+        {
+          "label": "Verify the deploying identity and grant only the required subnet use while keeping firewall control central.",
+          "verdict": "best",
+          "outcome": "The deployment can use the subnet within its approved scope.",
+          "explain": "The task is subnet consumption, not shared policy administration. Keep the host and service project responsibilities distinct.",
+          "next": "confirm"
+        },
+        {
+          "label": "Grant the operator network administration across the host project.",
+          "verdict": "avoid",
+          "outcome": "The operator can now change unrelated network settings.",
+          "explain": "Project-wide network administration exceeds the stated deployment need and weakens central ownership."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "Subnet deployment succeeds with the narrow role, while the operator still cannot edit the central firewall. What should the acceptance record confirm?",
+      "choices": [
+        {
+          "label": "Give the service-project operator host-project firewall administration for future convenience.",
+          "verdict": "avoid",
+          "outcome": "Firewall control extends beyond the designated team.",
+          "explain": "The operator needs subnet use, while the ticket explicitly keeps central firewall policy under host-project ownership."
+        },
+        {
+          "label": "Confirm instance deployment uses the approved subnet while host-project firewall ownership remains with the network team.",
+          "verdict": "best",
+          "outcome": "The test confirms both deployment and central ownership.",
+          "explain": "Successful subnet use and retained central firewall control satisfy the stated delegation boundary."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - Using auto mode without checking whether generated subnet ranges conflict with the enterprise plan.
 - Assuming peering provides transit between networks that share a peer.
 - Giving service project administrators broad network authority when they only need selected subnet use.
 - Enabling Private Google Access and assuming API enablement, DNS, firewall, and identity checks are unnecessary.
 - Expanding a subnet after checking only local ranges while ignoring on-premises or exchanged routes.
+:::
 
-## Exam focus
+:::predict The service project can create instances, but its operator cannot change a shared firewall rule. The team proposes granting project-wide network administration. Is that required for subnet use?
+No. Separate workload deployment permissions from host-project network administration. Confirm the Shared VPC attachment and grant the narrow subnet-use permissions required for the role. Broad network administration would change the ownership boundary without resolving a narrowly scoped delegation gap.
+:::
 
+:::exam-lens Exam focus
 - Distinguish global VPC scope from regional subnet scope.
 - Choose peering for direct network connectivity and Shared VPC for centrally managed subnets used by projects in one organization.
 - Identify Private Google Access conditions and separate them from API enablement and VPC Service Controls.
 - Validate connected address spaces before subnet expansion.
+:::
 
 ## Summary
 

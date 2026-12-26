@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS operator is moving a customer service to a new endpoint while keeping private and public users on distinct resolution paths. A deployment review found that the current name-resolution ownership and rollback steps are unclear. You must design a Cloud DNS change that is visible to the right clients and safe to validate.
+:::
 
 ## What you need to know
 
@@ -102,18 +102,22 @@ When routing policy is involved, separate the DNS health signal from application
 | Private zone | Bound VPC networks need internal names | Lookup from an authorized and an unauthorized network |
 | Forwarding zone | Another resolver remains authoritative | Target reachability and suffix scope |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Publishing an internal address in a public zone. Keep internal records in a private view and test public answers.
 - Assuming a private zone creates private connectivity. Verify routes and firewall policy separately.
 - Changing authoritative records without checking delegation. Query the parent and authoritative servers.
 - Ignoring a stale record in another type, such as AAAA. Review the complete name and application behavior.
+:::
 
-## Exam focus
+:::predict A migration ticket shows `api.example.net` returning the new address from one resolver, while a second resolver still returns the old address and its cached TTL has not expired. Should the team immediately roll back the authoritative record?
+Not from this evidence alone. Compare authoritative answers, the second resolver cache, and the record TTL first. If the authoritative zone consistently serves the approved new value and only the recursive cache is stale within its TTL, wait for expiry and retest. If authoritative answers differ or the record set is wrong, pause the migration and correct the zone. Capture the query name, resolver, answer, and time so propagation delay is not mistaken for an incorrect zone.
+:::
 
+:::exam-lens Exam focus
 - Distinguish public and private zone visibility.
 - Choose forwarding or peering based on resolver ownership.
 - Plan a DNS migration with delegation, TTL, and rollback checks.
+:::
 
 ## Summary
 

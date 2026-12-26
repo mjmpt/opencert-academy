@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor must inspect traffic between application subnets and a partner network. The security team needs inline blocking for a narrow set of flows, plus passive threat detection across selected workloads. Existing routes support production traffic, so the change must be tested without redirecting unrelated services.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ For passive monitoring, the team creates a Cloud IDS endpoint in the workload re
 
 A staged rollout starts with a test subnet. The operator checks packet counters, appliance health, routing, and application response paths. The change window then adds one production source range. A rollback removes the association or route policy and confirms normal routing resumes. Retain logs, policy identifiers, source ranges, and approval for audit.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a multi NIC VM as a transparent bridge by default.** Configure guest routing and validate symmetric return paths.
 - **Pointing a PBR next hop at a VM IP.** Use the required internal passthrough Network Load Balancer forwarding rule.
 - **Giving matching PBR rules equal priorities.** Assign unique priorities and test overlapping criteria before rollout.
 - **Expecting PBR to match a port.** It matches supported address and protocol fields, not destination port.
 - **Assuming Packet Mirroring captures every interface.** Verify policies for each VPC network interface used by the VM.
 - **Expecting Cloud IDS to block a packet.** Treat it as managed detection over mirrored traffic, and use an inline control for enforcement.
+:::
 
-## Exam focus
+:::predict The payment processor needs inline blocking for a narrow source and destination flow plus passive threat findings for a wider workload range. Cloud IDS reports a finding, but the original connection still succeeds. Is IDS malfunctioning, and which control should own the block?
+The evidence matches Cloud IDS out-of-band detection: it analyzes mirrored traffic and reports findings without becoming the inline drop point. Keep Cloud IDS for passive coverage and place the narrow enforcement requirement on a supported inline appliance path, such as the approved in-band inspection design. Validate the selected source interfaces, route symmetry and appliance health with a test flow. Do not turn a detection alert into an assumption that packets were blocked.
+:::
 
+:::exam-lens Exam focus
 - Decide whether the requirement calls for inline allow or block decisions, or passive analysis of a copy.
 - Identify the internal passthrough Network Load Balancer as the PBR next hop.
 - Recognize that multi NIC appliances need guest route policies and correct return paths.
 - Distinguish managed Cloud IDS detection from custom self-managed inspection appliances.
 - Check the scope and filters of mirroring policies, including separate VM interfaces.
+:::
 
 ## Summary
 

@@ -1,14 +1,50 @@
 ---
-exam: google-cloud-network-engineer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 lang: ja
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 id: gcpnet-l-009
+objective_ids:
+- gcp-nw-2.1
 title: VPCの基盤を構築し、プロジェクトを計画的に接続する
 summary: VPCとサブネットのリソースを作成し、所有権とルート交換の要件に応じてピアリングまたはShared VPCを選択します。
+sources:
+- url: https://cloud.google.com/vpc/docs/overview
+  title: Virtual Private Cloud overview
+  checked: '2026-12-13'
+  expect:
+  - VPC network is a global resource
+  - custom static routes
+- url: https://cloud.google.com/vpc/docs/shared-vpc
+  title: Shared VPC
+  checked: '2026-12-13'
+  expect:
+  - host project
+  - service project
+- url: https://cloud.google.com/vpc/docs/configure-private-google-access
+  title: Configure Private Google Access
+  checked: '2026-12-13'
+  expect:
+  - enable Private Google Access
+  - enable the API
+- url: https://cloud.google.com/vpc/docs/vpc-peering
+  title: VPC Network Peering
+  checked: '2026-12-13'
+  expect:
+  - does not provide transitive routing
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域物流会社には、アプリケーション用と分析用のプロジェクトが別々にあります。各チームには、プライベートアドレス空間、制御されたプロジェクト間アクセス、監査可能なネットワーク境界が必要です。コンソールで作成されたデフォルトネットワークには一貫性のないファイアウォールルールがあり、2つ目のピアリングリンクを作成しても、望ましいトランジット経路は実現できません。ネットワークチームは、明示的に設計した構成に置き換える必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -60,20 +96,71 @@ gcloud compute networks subnets create data-us-central1 \
 | サポート対象の管理サービスへのデータ移動を制限する | VPC Service Controls | IAMと併せて境界と例外を構成する |
 | 現在のアドレスを維持したまま割り当て容量を増やす | サブネット範囲の拡張 | 新しい範囲に現在の範囲が含まれ、接続されたネットワークとの競合がないことが必要 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "shared-vpc-delegation",
+  "type": "branch",
+  "title": "ワークロードによるサブネット利用を委任する",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "サービスプロジェクトの担当者はインスタンスを作成できますが、ホストプロジェクトのファイアウォールルールは編集できません。承認済みサブネットにデプロイする必要があります。",
+      "choices": [
+        {
+          "label": "展開に使う ID を確認し、ファイアウォールは中央で管理したまま必要なサブネット利用権限だけを付与する。",
+          "verdict": "best",
+          "outcome": "許可された範囲で展開時にサブネットを利用できます。",
+          "explain": "必要なのはサブネットの利用であり、共有ポリシーの管理ではありません。ホストプロジェクトとサービスプロジェクトの責任を分けてください。",
+          "next": "confirm"
+        },
+        {
+          "label": "担当者にホストプロジェクト全体のネットワーク管理権限を与える。",
+          "verdict": "avoid",
+          "outcome": "担当者が無関係なネットワーク設定まで変更できるようになります。",
+          "explain": "プロジェクト全体のネットワーク管理権限は、示されたデプロイ要件を超えており、中央管理の境界を弱めます。"
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "限定されたロールでサブネットへのデプロイに成功し、担当者は引き続き中央ファイアウォールを編集できません。受け入れ記録では何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "将来の利便性のため、サービスプロジェクトの担当者にホストプロジェクトのファイアウォール管理権限を付与する。",
+          "verdict": "avoid",
+          "outcome": "指定チーム以外にもファイアウォール管理権限が広がります。",
+          "explain": "担当者に必要なのはサブネット利用です。チケットでは中央ファイアウォールポリシーをホストプロジェクトが所有すると明記されています。"
+        },
+        {
+          "label": "インスタンスのデプロイに承認済みサブネットが使われ、ホストプロジェクトのファイアウォール所有権がネットワークチームに維持されていることを確認する。",
+          "verdict": "best",
+          "outcome": "展開の成功と中央管理の維持を両方確認できます。",
+          "explain": "サブネットを正常に利用でき、中央ファイアウォールの管理も維持されているため、定められた委任境界を満たします。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloudネットワーク管理の例題です。Google CloudはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携または推奨関係にありません。"
+}
+```
 
+:::warning よくある落とし穴
 - 企業のアドレス計画との競合を確認せずに、自動モードを使用する。
 - ピアを共有するネットワーク間で、ピアリングがトランジットを提供すると考える。
 - 選択したサブネットの使用だけが必要なサービスプロジェクト管理者に、広範なネットワーク権限を与える。
 - Private Google Accessを有効にすれば、APIの有効化、DNS、ファイアウォール、IDの確認は不要だと考える。
 - オンプレミスの範囲や交換されたルートを無視し、ローカルの範囲だけを確認してサブネットを拡張する。
+:::
 
-## 試験のポイント
+:::predict サービスプロジェクトではインスタンスを作成できますが、担当者は共有ファイアウォールルールを変更できません。チームはプロジェクト全体のネットワーク管理権限を付与する案を出しています。サブネット利用に必要ですか？
+いいえ。ワークロードのデプロイ権限とホストプロジェクトのネットワーク管理を分離します。Shared VPC の接続を確認し、ロールに必要な範囲でサブネット利用権限を付与します。広範なネットワーク管理権限は、限定された委任上の問題を解決せず、所有権境界を変えてしまいます。
+:::
 
+:::exam-lens 試験のポイント
 - グローバルなVPCのスコープとリージョン単位のサブネットのスコープを区別する。
 - 直接的なネットワーク接続にはピアリングを、1つの組織内のプロジェクトが一元管理されたサブネットを使う場合にはShared VPCを選択する。
 - Private Google Accessの条件を特定し、APIの有効化やVPC Service Controlsとは別のものとして考える。
 - サブネット拡張前に、接続されたアドレス空間を検証する。
+:::
 
 ## まとめ
 

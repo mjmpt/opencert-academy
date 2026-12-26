@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company connects a plant and a logistics site to Google Cloud through separate hybrid links. Each site reaches a cloud application, but traffic between the two external sites fails. The team assumed that attaching both links to a hub automatically enabled transit. The repair requires checking the intended NCC feature, route advertisements, VPC scope, and return path.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,70 @@ Document limitations discovered during testing. A successful ping can prove basi
 | Route exists, packets fail | Return route, firewall decision, workload listener | Data plane or application path |
 | Duplicate destinations appear | Prefix inventory at both sites | Address overlap and route selection |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-032-site-route-branch",
+  "title": "Resolve the missing site route",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Plant learns 10.90.4.0/22 but not logistics 10.80.0.0/16. Plant uses shared-transit; logistics uses site-transit. What should the operator verify first?",
+      "choices": [
+        {
+          "label": "Add a broad firewall allow from plant to logistics and assume the hub will propagate the missing route.",
+          "verdict": "avoid",
+          "outcome": "A firewall edit cannot create the absent advertisement",
+          "explain": "The missing prefix is a control-plane visibility issue. A firewall allow cannot make an ineligible dynamic route appear and may widen access without resolving the path."
+        },
+        {
+          "label": "Compare hybrid spoke routing VPC scope and site-to-site transfer eligibility, then capture both BGP route tables.",
+          "verdict": "best",
+          "next": "flow",
+          "outcome": "The route exchange scope is tested directly",
+          "explain": "The route evidence and different routing VPCs point to spoke eligibility. Confirm the supported shared routing VPC requirement and compare received and advertised prefixes before changing firewall policy."
+        }
+      ]
+    },
+    "flow": {
+      "prompt": "After scope is corrected, both BGP peers show the expected prefixes, but the service test still times out and the destination has no return route to the plant. What is the next action?",
+      "choices": [
+        {
+          "label": "Enable every available route advertisement from both sites to force convergence.",
+          "verdict": "avoid",
+          "outcome": "Unscoped advertisements add risk without evidence",
+          "explain": "The intended prefixes already appear. Broadening advertisements can expose unrelated networks and does not repair the missing return route."
+        },
+        {
+          "label": "Inspect the return route and effective firewall decision for the exact test tuple, then repeat a service-level test.",
+          "verdict": "best",
+          "outcome": "Troubleshooting moves from propagation to the data path",
+          "explain": "Both advertised prefixes are now present, so the remaining evidence points to return routing or policy. Test both directions before declaring the application restored."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - Assuming a hub automatically makes every attached route transitive. Enable and validate the intended route exchange feature.
 - Treating VPC Network Peering as a transit router. Use a supported NCC or hybrid design for transit requirements.
 - Checking only the cloud route table. Confirm what each external BGP peer sends and receives.
 - Ignoring asymmetric return paths. Trace both source-to-destination and destination-to-source routes.
 - Broadening advertisements to mask a missing prefix. Correct the scoped route policy and verify approved prefixes.
+:::
 
-## Exam focus
+:::predict Plant BGP is established and the plant receives cloud prefix 10.90.4.0/22, but not logistics prefix 10.80.0.0/16. The logistics spoke is attached to the same hub, yet its routing VPC is `site-transit`; plant uses `shared-transit`. Is the leading explanation an application firewall, a missing site-to-site route exchange, or ordinary VPC peering transitivity?
+The differing routing VPCs are the strongest evidence for an ineligible site-to-site transfer arrangement. Confirm spoke type and scope, then compare advertised and received BGP prefixes at both peers. Firewall policy becomes the leading explanation only after the route is present and the test flow is denied or fails beyond routing. A shared hub diagram does not make VPC peering transitive. Resolve the supported routing scope and recheck both directions before changing application rules.
+:::
 
+:::exam-lens Exam focus
 - Explain what site-to-site data transfer changes about dynamic route advertisements.
 - Recognize the shared routing VPC requirement for participating hybrid spokes.
 - Avoid inferring transitivity from VPC peering or a hub diagram alone.
 - Troubleshoot route visibility separately from firewall and application behavior.
+:::
 
 ## Summary
 

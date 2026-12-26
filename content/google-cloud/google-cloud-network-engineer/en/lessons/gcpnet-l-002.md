@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A hospital group is moving a patient scheduling application to Google Cloud while its identity service and a reporting database remain in a data center. Staff report intermittent name resolution failures during a planned network change. The network engineer must design a path that survives a link failure and keeps private service names consistent without exposing internal records publicly.
+:::
 
 ## What you need to know
 
@@ -95,20 +96,71 @@ After the test, retain evidence with timestamps, source location, query, returne
 | Private dedicated or partner connectivity | Cloud Interconnect design | Physical diversity, attachments, and route policy |
 | Stable application entry point | Suitable internal or external load balancer | Backend health and scope match the service |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "hybrid-dns-failover",
+  "type": "branch",
+  "title": "Triage the hospital name and path failure",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "The private scheduling name resolves correctly, but HTTPS stalls after the primary link is withdrawn. Identify what the evidence proves before changing DNS.",
+      "choices": [
+        {
+          "label": "Trace the failover route and verify firewall decisions for HTTPS to the resolved address.",
+          "verdict": "best",
+          "outcome": "The test isolates HTTPS delivery after failover.",
+          "explain": "The expected address narrows the failure to path or service checks; it does not validate the failover route.",
+          "next": "confirm"
+        },
+        {
+          "label": "Replace the private answer with a public record because a public address avoids hybrid route troubleshooting.",
+          "verdict": "avoid",
+          "outcome": "The private service now has an unnecessary public record.",
+          "explain": "Public publication changes exposure and does not establish a working backup route."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The failover route and firewall both pass review, but the scheduling backend health check is failing in the secondary region. What should be verified before declaring DNS failover complete?",
+      "choices": [
+        {
+          "label": "Compare secondary-region backend health with the resolved address and verify the service return path before marking recovery complete.",
+          "verdict": "best",
+          "outcome": "The failing regional backend becomes the focus of recovery.",
+          "explain": "Backend health is currently failing, so DNS and route readiness alone do not prove application recovery."
+        },
+        {
+          "label": "Publish the internal record publicly and call recovery complete after DNS answers.",
+          "verdict": "avoid",
+          "outcome": "A successful lookup still sends users to an unhealthy backend.",
+          "explain": "A public record changes exposure and does not establish backend health in the secondary region."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - **Treating DNS success as application success.** Test the full connection and return path.
 - **Creating competing authorities.** Define the owner and forwarding direction for every suffix.
 - **Assuming two tunnels mean full resilience.** Examine shared routers, sites, and carrier dependencies.
 - **Choosing a load balancer by name alone.** Match protocol, scope, backend, and required features.
 - **Assuming private connectivity grants service access.** Review IAM, firewall rules, and service settings.
+:::
 
-## Exam focus
+:::predict The hospital client resolves the private scheduling name to the expected address, but HTTPS times out only after the primary hybrid link is withdrawn. What evidence should the engineer compare first?
+Compare the backup route and return route, forwarding target reachability, firewall allowance for DNS over UDP and TCP port 53, and backend health from the affected region. Correct DNS output proves only name resolution. The timed failure after link withdrawal points toward path failover or a dependency that still uses the primary path.
+:::
 
+:::exam-lens Exam focus
 - Trace a hybrid request across DNS, routing, firewall policy, and service endpoints.
 - Select connectivity and load-balancing patterns from explicit availability and access needs.
 - Distinguish name resolution, network reachability, and application health.
 - Identify whether redundancy covers meaningful failure domains.
+:::
 
 ## Summary
 

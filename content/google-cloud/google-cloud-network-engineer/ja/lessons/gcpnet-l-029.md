@@ -1,14 +1,38 @@
 ---
-exam: google-cloud-network-engineer
-lang: ja
 id: gcpnet-l-029
+exam: google-cloud-network-engineer
+exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
+objective_ids:
+- gcp-nw-4.4
+lang: ja
 title: Network Connectivity Center でハイブリッド接続を構築する
 summary: ハイブリッドリンクを NCC スポークとしてモデル化し、サイトを接続する前に、そのルーティング VPC、リージョン、リソースタイプ、アドバタイズされるルートを検証します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview
+  checked: '2026-12-13'
+  expect:
+  - An NCC hub is a global resource
+  - All connectivity resources must use the same routing VPC network
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/route-exchange
+  title: Route exchange
+  checked: '2026-12-13'
+  expect:
+  - Network Connectivity Center (NCC) lets you manage network connectivity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療機関には、データセンター、復旧サイト、Google Cloud のアプリケーション VPC があります。ネットワークチームは、両方のサイトからクラウドサービスにアクセスし、中央で管理されるハブを介してルートを交換したいと考えています。変更レビューで、提案されたスポークの 1 つに HA VPN トンネルと Interconnect アタッチメントが混在していることが判明しました。ルート交換を有効にする前に、設計を修正する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,20 +95,70 @@ Google Cloud コンソールの Network Connectivity Center ページでハブ�
 | Interconnect ハイブリッド スポーク | 外部ネットワークへの VLAN アタッチメントを表す | VPN リソースとは別のスポークを使用する |
 | ルーター アプライアンス ハイブリッド スポーク | VM アプライアンスを使ったルーティング接続を使用する | アプライアンスのルートと VPC 内の配置を検証する |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcpnet-029-ncc-hybrid-spoke-design",
+  "type": "branch",
+  "title": "NCC ハイブリッド トランスポートを分離する",
+  "start": "start",
+  "nodes": {
+    "start": {
+      "prompt": "稼働中の NCC ハイブリッド スポークに HA VPN トンネルと Interconnect VLAN アタッチメントが含まれています。意図したルート交換を有効にする前に、ネットワーク チームは何を行いますか？",
+      "choices": [
+        {
+          "label": "混在したスポークを維持する。稼働中のステータスは、両方のリソースタイプが一緒にサポートされる証拠だから。",
+          "verdict": "best",
+          "outcome": "NCC ハイブリッド トランスポートを分離する: 最初の判断 2 は証拠要件を満たします",
+          "explain": "稼働中のステータスは、異なるリソースタイプを混在させた設計が文書化されたスポーク制約を満たす証拠にはなりません。",
+          "next": "validate"
+        },
+        {
+          "label": "トランスポートを別々のハイブリッド スポークに分け、各リソースが承認済みのプロジェクト、リージョン、ルーティング VPC を使用していることを確認する。",
+          "verdict": "avoid",
+          "outcome": "NCC ハイブリッド トランスポートを分離する: 最初の判断 1 は証拠要件を満たしません",
+          "explain": "これは適切な是正手順ですが、各スポークの構成と制約を確認してからルート交換を行う必要があります。"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "設計上の問題を解決し、結果の経路を検証する操作を選んでください。",
+      "choices": [
+        {
+          "label": "VPN と Interconnect を別々のスポークに分け、プロジェクト、リージョン、ルーティング VPC を確認してから、双方向の経路を検証する。",
+          "verdict": "best",
+          "outcome": "NCC ハイブリッド トランスポートを分離する: 検証時の判断 1 は証拠要件を満たします",
+          "explain": "スポークを分けることでリソースタイプの分離要件を満たします。残る範囲と経路の確認により、意図した接続を検証できます。"
+        },
+        {
+          "label": "グローバル ハブには異なるトランスポートタイプを含められないため、ハブを削除して再作成する。",
+          "verdict": "avoid",
+          "outcome": "NCC ハイブリッド トランスポートを分離する: 検証時の判断 2 は証拠要件を満たしません",
+          "explain": "ハブは異なるスポークをまとめられます。問題は 1 つのハイブリッド スポーク内でタイプを混在させていることです。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 1 つのスポークに異なるタイプのハイブリッド リソースを混在させる。VPN、Interconnect、アプライアンスのリソースには別々のスポークを作成します。
 - グローバル ハブによってリージョンの制約がなくなると思い込む。ハブはグローバルですが、ハイブリッド スポークにまとめるリソースはリージョンのルールを満たす必要があります。
 - 異なるルーティング VPC 間でサイト間転送を有効にする。まず、参加するスポークを 1 つのルーティング VPC に揃えます。
 - アタッチメントのステータスをエンドツーエンドの到達可能性とみなす。BGP アドバタイズ、戻りルート、ファイアウォール ルール、アプリケーションの健全性を確認します。
 - 承認なしで広範なプレフィックスをアドバタイズする。明示的なルート一覧を用意し、リモートピアが学習する内容をレビューします。
+:::
 
-## 試験のポイント
+:::predict NCC ハイブリッドスポークはアクティブですが、構成台帳では1つのスポークに HA VPN トンネルと Interconnect VLAN アタッチメントが混在しています。アクティブ状態を設計が有効である証拠として扱えますか？
+いいえ。アクティブ状態でも、ハイブリッドスポークのリソース種別に関する制約は解消されません。VPN と Interconnect のリソースを別々のスポークに分け、それぞれが意図したプロジェクト、リージョン、ルーティング VPC を使っていることを確認します。再構成後に、ルート交換とリモート BGP 広告を確認してください。ハブで両方のトランスポートをまとめられますが、各トランスポートには互換性のあるスポークが必要です。各ルート経路も個別に検証してください。
+:::
 
+:::exam-lens 試験のポイント
 - 接続するネットワークに基づいて、VPC スポークとハイブリッド スポークを区別する。
 - 接続リソースタイプを混在させないスポーク構成を選択する。
 - 共通のルーティング VPC、リージョン、プロジェクトの制約を適用する。
 - サイト間データ転送はハイブリッド スポーク間のルート伝播であり、ルートやファイアウォールの検証に代わるものではないと理解する。
+:::
 
 ## まとめ
 

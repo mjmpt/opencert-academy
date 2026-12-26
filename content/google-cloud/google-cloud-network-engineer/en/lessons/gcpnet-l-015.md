@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A media company is moving a batch processing platform to a Standard GKE cluster in a Shared VPC. Its central network team assigns subnet ranges, while the platform team controls node pools and Pod density. A capacity review found that the proposed Pod range cannot support the planned node count, so both teams need a clear allocation and ownership model before cluster creation.
+:::
 
 ## What you need to know
 ### VPC-native addressing
@@ -69,18 +70,24 @@ Use IPAM as the source of truth for reservations. A GKE cluster can be healthy w
 
 
 
-## Common pitfalls
+:::warning Common pitfalls
 - Sizing the Pod range from current running Pods. Capacity is reserved per node according to configured limits.
 - Reusing a secondary range for both Pods and Services. Keep their allocations distinct.
 - Forgetting connected networks. Pod ranges may be advertised or reachable through hybrid connectivity.
 - Treating raw subnet size as usable node capacity. Account for reserved addresses and planned growth.
 - Assuming Shared VPC defaults match standalone VPC behavior. Verify host subnet permissions and service settings.
+:::
 
-## Exam focus
+:::predict Forecast Pod demand exceeds remaining Pod range while node capacity remains available. Which address pool needs resizing?
+The Pod secondary range. Node capacity and the primary node range do not add Pod addresses. Recalculate allocation and growth against that secondary range before planning a supported expansion.
+:::
+
+:::exam-lens Exam focus
 - Identify the roles of the subnet primary and secondary ranges in a VPC-native cluster.
 - Calculate Pod address capacity from node and per-node allocation assumptions.
 - Plan non-overlapping ranges across Shared VPC and connected networks.
 - Verify cluster configuration and address allocation after provisioning.
+:::
 
 ## Summary
 - VPC-native clusters use VPC subnet ranges for nodes, Pods, and Services.

@@ -42,9 +42,9 @@ status: draft
 exam_version: Course based on Professional Cloud Network Engineer exam guide v2.6
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital reports that its scheduling application can reach a database in a Google Cloud VPC only intermittently. The site-to-site VPN dashboard shows one tunnel established, but the application team sees timeouts from a new on-premises subnet. The network engineer must determine whether the fault is tunnel state, route exchange, packet filtering, or the application path, and preserve enough evidence for the maintenance review.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,71 @@ If the failure remains unexplained, request a narrowly scoped Packet Mirroring c
 
 After a correction, repeat the same test from the original source and verify the reverse direction. Monitor the tunnel and route state through an observation period, then document the changed route or policy, the test tuple, the evidence used, and the application owner's confirmation. This gives the next operator a known-good reference rather than a vague note that the VPN was “fixed.”
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-034-hybrid-evidence-branch",
+  "title": "Triage the hospital connection",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "A hospital test from 10.61.7.24 to the database times out. VPN and BGP are up, and both route tables contain the hospital prefix. Which evidence should the operator correlate next?",
+      "choices": [
+        {
+          "label": "Raise the VPN route priority and change both tunnel settings before collecting flow evidence.",
+          "verdict": "avoid",
+          "outcome": "An unsupported route change may move unrelated traffic",
+          "explain": "No evidence shows the selected route is wrong. Save current state and identify the actual disposition before changing priorities or tunnel configuration."
+        },
+        {
+          "label": "Search flow and firewall logs for the exact tuple and UTC timestamp, then inspect effective policy.",
+          "verdict": "best",
+          "next": "policy",
+          "outcome": "The next check distinguishes policy from workload failure",
+          "explain": "The route evidence makes a missing advertisement less likely. Correlated records can show a deny or confirm that traffic reached the destination path."
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "The exact flow has a firewall deny record; route state remains valid. What should happen before any policy edit?",
+      "choices": [
+        {
+          "label": "Review inherited and VPC policy scope, target, direction, protocol and port with the database owner, then propose a narrow change.",
+          "verdict": "best",
+          "outcome": "The deny is handled within its actual policy scope",
+          "explain": "A deny record identifies policy as the current blocker. Effective policy and owner approval prevent an overly broad exception."
+        },
+        {
+          "label": "Mirror all hospital traffic indefinitely because packet capture is always required for a firewall deny.",
+          "verdict": "avoid",
+          "outcome": "Capture scope exceeds the evidence need",
+          "explain": "The firewall log already explains the disposition. If packet evidence later becomes necessary, arrange a limited approved capture window and retention plan."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Treating tunnel-up as end-to-end success.** Check route exchange, effective routes, policy, and the application listener.
 - **Checking only the BGP session state.** Confirm the exact prefixes learned, advertised, filtered, and selected.
 - **Assuming no flow-log record means no packet existed.** Review logging coverage, sampling, aggregation, and query scope.
 - **Changing route priority before tracing the selected path.** Save the current route state and identify the actual next hop first.
 - **Capturing broad packet data without controls.** Use a limited source and time window with approved retention and access.
 - **Closing the incident after one-way connectivity returns.** Test the response path and application transaction from the original client.
+:::
 
-## Exam focus
+:::predict The hospital’s VPN tunnel is established and BGP is up. A controlled attempt from 10.61.7.24 to the database produces a firewall deny record at the exact timestamp; the required on-premises prefix is present in both route tables. Which hypothesis is best supported, and what should be checked before editing routes?
+The deny record supports a policy issue more strongly than a tunnel or route exchange fault. Inspect the effective hierarchical and VPC firewall policy, including rule targets, direction, protocol and destination port, then confirm the intended database flow with the service owner. Preserve the route state because the required prefix is already present in both directions. Packet mirroring is unnecessary until logs and effective policy leave packet behavior unexplained.
+:::
 
+:::exam-lens Exam focus
 - Separate IPsec tunnel state from BGP route exchange and application reachability.
 - Correlate a known flow tuple and timestamp across flow and firewall logs.
 - Choose Packet Mirroring when packet-level evidence is required and configure its scope deliberately.
 - Verify forward and return routing before changing priorities or policy.
+:::
 
 ## Summary
 

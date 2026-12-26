@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A retail organization has a private GKE cluster used by its payment service. A security review finds that administrators can reach a public control plane endpoint from unmanaged networks. The team must restrict access while keeping its managed build runners and emergency operations staff able to administer the cluster during a regional incident.
+:::
 
 ## What you need to know
 ### Separate control plane and workload exposure
@@ -76,18 +77,24 @@ Test access after endpoint policy changes from both the ordinary operator route 
 
 
 During incident exercises, rehearse endpoint recovery from a separate managed operations location and record the tested procedure. This catches stale ranges before an outage.
-## Common pitfalls
+:::warning Common pitfalls
 - Assuming private nodes automatically make the control plane private. Review endpoint settings independently.
 - Allowlisting a broad source range for convenience. Use verified administration egress ranges.
 - Confusing network access with cluster authorization. Test identity and Kubernetes permissions separately.
 - Forgetting to update access ranges after subnet expansion. New nodes can fail to register.
 - Using Cloud NAT as an inbound management solution. NAT addresses outbound translation needs.
+:::
 
-## Exam focus
+:::predict Administrators reach the private control plane from the corporate range, but an external build runner cannot; workload services are healthy. What should be checked?
+Check endpoint mode and authorized network coverage for the runner’s actual egress address, then confirm its administrative path. Healthy workloads do not establish control plane reachability.
+:::
+
+:::exam-lens Exam focus
 - Distinguish control plane endpoint access from node and workload exposure.
 - Compare IP-based authorized networks with DNS-based endpoint access controls.
 - Identify when private nodes need Private Google Access or Cloud NAT.
 - Preserve administrative access while reducing exposure and validating authorization.
+:::
 
 ## Summary
 - GKE control plane access and workload exposure are separate design choices.

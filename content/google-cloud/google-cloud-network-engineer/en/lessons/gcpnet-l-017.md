@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform is opening a global customer portal. Its security team requires HTTPS termination at Google Cloud, while application teams run web backends in two regions. The change ticket asks for one global frontend and a controlled regional failover plan. You must select a load-balancing architecture that fits the client protocol and the intended failure boundary.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,72 @@ Fourth, configure host and path rules. Route `shop.example` to the storefront ba
 
 Finally, validate using a staged procedure. Resolve the public name, connect with the expected host name, inspect the certificate, request representative paths, and observe backend health and load-balancer metrics. Exercise a controlled backend failure in a test window to confirm the intended failover. Record rollback steps, which may include restoring the previous URL map or DNS target, depending on what changed.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-017-regional-client-path",
+  "type": "branch",
+  "title": "Match scope to the service dependency",
+  "prompt": "Use the supplied operational evidence to select and verify a safe administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Clients are global, but the service depends on a regional system and requires a regional frontend. What controls the candidate?",
+      "choices": [
+        {
+          "label": "Choose global scope from client geography alone.",
+          "verdict": "avoid",
+          "outcome": "The selected scope may exclude the required regional design.",
+          "explain": "That ignores a hard service dependency."
+        },
+        {
+          "label": "The regional dependency, followed by protocol and proxy compatibility checks.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "The shortlist respects the regional service requirement.",
+          "explain": "The ticket states a regional constraint that client geography does not remove."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The regional candidate supports the protocol and its health check passes. What precedes broad traffic movement?",
+      "choices": [
+        {
+          "label": "Validate a canary path and application behavior, then shift traffic under the change plan while monitoring health.",
+          "verdict": "best",
+          "outcome": "A small client sample exercises the application before expansion.",
+          "explain": "A canary tests the client path beyond the health probe."
+        },
+        {
+          "label": "Move all traffic because the health check is green.",
+          "verdict": "avoid",
+          "outcome": "All users encounter any failure the probe missed.",
+          "explain": "The probe does not establish full client behavior."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google LLC."
+}
+```
 
+:::warning Common pitfalls
 - Choosing a global frontend when regional isolation is a hard requirement. Map scope to policy before building resources.
 - Treating a healthy probe as proof that the full customer application workflow works. Test application dependencies separately.
 - Confusing DNS routing with URL-map routing. DNS reaches the frontend; the URL map handles HTTP request routing.
 - Assuming HTTPS at the frontend guarantees HTTPS to the backend. Document and validate both legs.
 - Opening firewall access broadly for probes. Allow the documented health-check sources and required serving ports.
+:::
 
-## Exam focus
+:::predict Clients are global, but the service requires its frontend and backends in one region. Which requirement should settle the initial choice?
+The regional dependency. Select a supported regional design that matches the required protocol and proxy behavior. Global client distribution alone does not override the explicit regional constraint.
+:::
 
+:::exam-lens Exam focus
 - Select a load-balancer family from client reachability, protocol, and scope requirements.
 - Distinguish external and internal service paths.
 - Explain how backend services and health checks influence eligible capacity.
 - Identify the role of URL maps in host and path routing.
+:::
 
 ## Summary
 

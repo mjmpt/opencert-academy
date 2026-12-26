@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company hosts a public documentation site in Google Cloud, but a partner serves a large catalog of downloadable assets from an external HTTPS origin. The network team wants Cloud CDN in front of both sources, without exposing the partner origin as an unrestricted public service. The change plan must account for supported backend types, origin reachability, stale objects, and a safe cutover.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,72 @@ For a content correction, publish a versioned object when possible. If the publi
 
 For restricted files, deliver signed URLs only after the user is authorized. Use a short validity period consistent with the download process, test expiration, and ensure the signing key is not embedded in client code. During key rotation, follow the documented overlap and revocation behavior so valid users are not surprised and exposed links stop working as intended.
 
-## ## Common pitfalls
+```oca-lab
+{
+  "id": "gcpnet-l-019-cdn-origin-refresh",
+  "type": "branch",
+  "title": "Refresh the changed external object",
+  "prompt": "Use the supplied operational evidence to select and verify a safe administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The partner origin serves the new object directly, but the unchanged CDN path returns the old version. What should happen?",
+      "choices": [
+        {
+          "label": "Replace the backend configuration.",
+          "verdict": "avoid",
+          "outcome": "A working origin connection is put at risk.",
+          "explain": "The backend already reaches the origin; this adds unrelated change risk."
+        },
+        {
+          "label": "Issue a narrow invalidation for that object path and monitor origin request volume.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Only the stale object needs a fresh origin fetch.",
+          "explain": "Origin publication is confirmed and the stale response points to cached content."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "After invalidation, what evidence confirms the fix?",
+      "choices": [
+        {
+          "label": "Request the path again, verify the expected object and cache behavior, and observe origin load.",
+          "verdict": "best",
+          "outcome": "The operator checks both the returned version and origin demand.",
+          "explain": "This validates content and checks the miss burst against partner capacity."
+        },
+        {
+          "label": "Invalidate the entire catalog without monitoring.",
+          "verdict": "avoid",
+          "outcome": "Unrelated cache misses can overload the partner origin.",
+          "explain": "A broad invalidation can create avoidable origin load."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud network administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google LLC."
+}
+```
 
+:::warning Common pitfalls
 - Editing DNS to fix a path-routing problem. DNS does not inspect HTTP paths.
 - Sending a canary to all hosts instead of the intended matcher. Scope the rule explicitly.
 - Assuming weighted routing guarantees an exact user percentage. Validate actual distribution and documented semantics.
 - Leaving fallback behavior implicit. Define and test unmatched host and path outcomes.
 - Trusting arbitrary forwarded headers. Establish which proxy sets trusted headers and validate identity in the application.
+:::
 
-## Exam focus
+:::predict The external origin returns the new file, but Cloud CDN serves the old object at the unchanged path. Which action fits this evidence?
+Issue a narrow invalidation for the changed object path and monitor origin request volume. The direct origin response establishes successful publication; the stale CDN response points to cached content.
+:::
 
+:::exam-lens Exam focus
 - Choose backend buckets, backend services, or supported external endpoint configurations for an origin.
 - Protect external origin reachability and monitor origin health as well as cache behavior.
 - Select invalidation or versioning for changed content.
 - Explain signed URL exposure and expiration controls.
+:::
 
 ## Summary
 
