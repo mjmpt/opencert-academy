@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An inference pilot passes accuracy tests in a notebook but misses its latency target when deployed. The model file is large, the first request after startup takes tens of seconds, and batching is disabled. Engineers suspect the GPU, but the evidence points to format conversion, startup loading, and batch configuration. Your report must separate model size, runtime overhead, and capacity sizing so the team fixes the serving path rather than buying hardware first.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Model conversion**: A trained checkpoint is converted into an optimised engine for the serving runtime, a step TensorRT performs by fusing operations and selecting kernels for the target GPU. The converted engine is tied to its build environment, so conversion belongs in the deployment pipeline with validation. Build serving engines in the pipeline and test accuracy after conversion.
 
@@ -50,16 +49,6 @@ An inference pilot passes accuracy tests in a notebook but misses its latency ta
 
 **Capacity from measured rates**: Capacity should be derived from measured request rate, per replica throughput at target precision, and a headroom margin for spikes and maintenance. Vendor peak figures are a starting point for a test, not a capacity plan. Measure on your model, then size with headroom.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 Benchmark the converted engine on the serving host and record memory and utilisation alongside latency percentiles from the serving stack. The commands above are placeholders for that measured run on a host that has the tool installed.
@@ -71,21 +60,76 @@ nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv
 
 The useful comparison is converted engine versus original checkpoint under the same request mix, including the first minute after startup. If conversion fixes startup and steady latency, the GPU was never the bottleneck. If conversion helps steady state but cold replicas still breach the budget, readiness gating and warm capacity are the missing pieces. Record precision, batch settings, and percentiles together, because any one number alone can hide the regression. This evidence also tells procurement whether the next purchase should be more serving replicas or simply a better serving configuration.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Serving the raw training checkpoint.** Conversion and validation are part of deployment, not optional optimisation.
 - **Choosing precision by habit.** The right format depends on measured accuracy loss for this model.
 - **Maximising batch size alone.** Throughput gains can breach the latency budget for waiting requests.
 - **Sending traffic to cold replicas.** Readiness must mean the model is loaded, not merely that the process started.
 - **Sizing from peak vendor figures.** Measured rates on the real model decide replica counts.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+A model that fits for inference may still run out of memory during training. Look for gradients, optimizer state and saved activations in the memory budget. If the failure begins at a repeatable batch size, compare peak memory during the same step. If a smaller batch also fails before any data reaches the device, investigate model loading and the runtime first. Record which allocation failed before recommending a larger accelerator.
+:::
 
-- For training and inference: sizing, precision, and serving paths, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+### Incident evidence: memory pressure has a different signature
+
+A nightly fine tuning job fails after the batch size increases. The scheduler records a successful GPU allocation, the framework log reports an out of memory condition during the forward pass, and the previous smaller batch completed on the same node. A competing explanation is a device health fault, especially if a monitor also reports high utilization. Check whether the error is repeatable at the same allocation boundary and whether other jobs can use the device. Utilization is not a memory measure, and a successful allocation is not proof that the full training state fits.
+
+Training memory includes model parameters, gradients, optimizer state, and activations. Batch size can raise activation memory even when model weights do not change. Compare the recorded batch, sequence or input dimensions, precision, checkpoint settings, and memory high water mark with the last successful run. Inspect scheduler allocation and device memory telemetry for the same interval. If the error follows the larger batch and memory approaches the device limit while unrelated small jobs remain healthy, capacity pressure is more plausible than hardware failure. If memory is available yet device resets appear in system logs, route the case to hardware and driver health review instead.
+
+A safe next experiment changes one workload parameter on a test allocation, such as restoring the prior batch size, and records peak memory and step completion. Gradient accumulation may preserve an effective batch while reducing per step memory, but it changes runtime and must be validated for that job. Checkpointing helps recover from interruptions. It does not by itself make an oversized live batch fit. Scale out only after verifying that distributed communication and optimizer behaviour support it. Keep the accepted configuration in version control and verify the submitted job actually uses it, since editing a config file after submission cannot alter an already running process.
+
+```oca-lab
+{
+  "id": "aiio-l-1.2b-branch-ops",
+  "type": "branch",
+  "title": "Find a batch size that fits",
+  "prompt": "Evaluate a training run against its memory budget.",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "A batch of 16 completes a training step. At 32 the same model reaches the device memory limit and fails during allocation. No reset is logged. Which trial isolates the effect of batch size?",
+      "choices": [
+        {
+          "label": "Keep the model and optimizer fixed and test a batch of 24 on the same GPU.",
+          "verdict": "best",
+          "outcome": "One independent variable changes between trials.",
+          "explain": "The recorded memory high water mark can be compared with the last successful fine tuning run after changing only batch size.",
+          "next": "verify"
+        },
+        {
+          "label": "Try a batch of 24 while also changing precision and optimizer.",
+          "verdict": "avoid",
+          "outcome": "Three settings now differ from the baseline.",
+          "explain": "Changing batch, precision, and optimizer settings together would not reveal which training state caused the allocation failure."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A batch of 24 starts successfully. How should the operator validate the trial?",
+      "choices": [
+        {
+          "label": "Accept the startup script exit code as proof of capacity.",
+          "verdict": "avoid",
+          "outcome": "The script can finish before the first expensive allocation.",
+          "explain": "A zero exit status does not show that the larger training state fits or that the job completed a step."
+        },
+        {
+          "label": "Record peak device memory and step completion across successive representative steps.",
+          "verdict": "best",
+          "outcome": "The record shows the observed memory margin under training load.",
+          "explain": "A repeated memory measurement and completed step test whether the approved batch configuration is viable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The larger fine tuning batch repeatedly fails with an out of memory error, device memory reaches its limit, a smaller batch succeeds on the same GPU, and no reset appears in system logs. What is the best first controlled change?
+Restore the previously successful batch size in a test allocation and record peak memory and completion. This directly tests workload memory pressure while keeping the device and software stack constant.
+:::
 
 ## Summary
 

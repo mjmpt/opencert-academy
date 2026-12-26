@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A product team asks infrastructure to reuse the training cluster for a customer facing inference service before the next release. The training nodes are powerful but oversubscribed, cold start times are long, and the service level target is a few hundred milliseconds per request. You must explain which parts of the training architecture transfer, which parts do not, and what separate capacity and serving design the inference workload needs.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Training compute pattern**: Training is throughput oriented batch work that runs large numbers of repeated operations over datasets for hours or days. It prefers many GPUs, high memory bandwidth, fast interconnects, and checkpoint storage, and it tolerates queueing because jobs are submitted in advance. Optimise training for throughput and utilisation over time.
 
@@ -51,16 +50,6 @@ A product team asks infrastructure to reuse the training cluster for a customer 
 
 **Availability expectations**: Training jobs can checkpoint and restart, so brief interruptions are costly but recoverable. Inference services are expected to stay available, so capacity planning includes headroom, rolling updates, and graceful draining rather than checkpoint logic. Design inference capacity for continuous availability.
 
-Good practice is to treat every change as a small experiment with a rollback thought through in advance. Note the current value before you touch it, prefer a dry run or a validation mode where the tool offers one, and keep a second terminal or session open when the change could affect running jobs. After the change, verify from a fresh shell rather than the shell that made the change, because cached environment, loaded libraries, and already open sessions can hide a mistake. Finish by confirming persistence across the expected restart path for drivers, services, and scheduled jobs.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
-### Reading evidence and choosing safely
-
-Document the verification in plain terms that another administrator can audit. State the command, the relevant line of output, and the expected condition. Avoid copying a full screen of output into a ticket when a utilisation field, a counter, or a single log line proves the point. If verification fails, the next step is to narrow the layer again rather than widening the change. Repeated broad changes destroy the evidence you need and are a favourite trap in scenario questions.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The calculation below is deliberately simple: divide peak requests by measured per replica throughput, add headroom, and round up. Measure per replica throughput on the serving stack rather than borrowing a training benchmark.
@@ -78,21 +67,29 @@ PY
 
 Training throughput numbers do not answer this question, because they measure large batch processing rather than request latency under the serving budget. The ticket should record the measured per replica rate, the peak request assumption, and the headroom choice, so capacity can be revisited when traffic changes. If the result exceeds the spare training capacity, that is evidence for separate inference capacity rather than evidence that the training team is misusing its cluster. The same method also exposes cold start cost: a replica that takes minutes to load a model cannot absorb a sudden traffic spike unless warm capacity already exists.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Reusing training benchmarks for serving.** Large batch throughput does not predict per request latency.
 - **Sizing memory from weights alone.** Training also stores gradients, optimiser state, and activations.
 - **Ignoring tail latency.** Average response time can look fine while the slowest requests breach the budget.
 - **Sharing nodes without isolation.** Neighbouring training jobs add queueing delay that serving cannot absorb.
 - **Forgetting model conversion.** An unconverted training checkpoint is usually not the serving artefact.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+For training, compare time to reach the required quality on a defined dataset. For inference, check how long individual requests wait while the service sustains the expected arrival rate. A larger batch can increase completions per second while delaying the oldest request. When a question sets a percentile limit, use the measured percentile under the stated concurrency. An average from a quiet replica cannot establish compliance at peak load.
+:::
 
-- For training versus inference architecture requirements, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+### Incident evidence: throughput and response time diverge
+
+A service migration ticket reports 120 requests per second at peak, a 250 millisecond response objective, p95 latency of 210 milliseconds when the training queue is empty, and p95 of 780 milliseconds when a large training job shares the node. GPU utilization remains high in both periods. One explanation is inadequate inference capacity. Another is contention from training. A third is model loading or batching behaviour that changes with traffic. High utilization alone cannot choose among them because it does not identify which process consumes time or whether requests wait for compute, memory, or queue slots.
+
+Correlate request timestamps with queue depth, per replica throughput, model load events, and the training job schedule. Repeat the same serving test on an isolated inference replica while preserving the model, request mix, and measurement window. If isolated p95 returns near the 210 millisecond baseline, shared resource contention is strongly supported. If it remains high, inspect serving batch policy, model conversion, and cold starts. Keep the comparison fair by recording model version, precision, input size, concurrency, and cache state. Average latency can conceal the user visible tail, so retain percentile results and the agreed service threshold.
+
+The operational decision follows the measured constraint. A latency bound endpoint needs reserved serving capacity and enough warm replicas to absorb expected peaks. Training can retain a throughput oriented pool with checkpoint and queue policies. Reusing an accelerator is reasonable only when isolation and measurements show the response objective still holds during realistic training load. Conversion to a serving format can improve efficiency, but it requires an accuracy evaluation against an agreed acceptance set. Do not lower precision solely because utilization is high. A utilization counter describes busy time, while the product requirement concerns timely, correct responses.
+
+:::predict The same model and request mix meet a 250 ms p95 target on an isolated replica, but breach it at 780 ms only while a training job shares the node; request errors stay flat and model load time is unchanged. What should the capacity owner do next?
+Separate or reserve inference capacity and repeat the production shaped load test with the training workload present only where isolation is intended. The isolated comparison implicates contention and queueing, so adding model conversion or changing precision is not yet supported by the evidence.
+:::
 
 ## Summary
 

@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two teams deploy models with the same name but different content, and the on call engineer cannot tell which build is live after a rollback. The registry shows one entry while the serving hosts run two different images. You must specify the registry, pipeline, and deployment records that make every live model identifiable, auditable, and reversible.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Model and image registries**: Registries store versioned model artefacts and container images with immutable identifiers, so a name plus version resolves to exactly one object. Mutable tags such as latest break audit, because the content behind the tag can change between deploys. Deploy by immutable version, never by moving tag.
 
@@ -51,17 +50,23 @@ Two teams deploy models with the same name but different content, and the on cal
 
 **Rollback and audit records**: A rollback record states which version was replaced, which version returned, and what evidence triggered the change. Audit history in the registry turns incident response from memory into a queryable record. Query the registry during incidents, not chat logs.
 
-Start from the management plane the exam expects you to name correctly. Hardware, firmware, driver, container runtime, orchestrator, and application are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check device state for a GPU symptom, check pod state for a scheduling symptom, and check fabric counters for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated configuration directly when a command is provided to manage it.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
 ### Reading evidence and choosing safely
 
-When you verify, look for three agreements: the submitted configuration says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many AI settings are read once at job start, so a correct file with a stale job looks broken until the job is resubmitted, while a running setting that was never saved looks fixed until the next allocation. Naming which of those three agreements failed tells you whether to edit, resubmit, or restart, instead of repeating the same command and hoping the output changes.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
+#### Case review: rollback restored the image but not the behavior
 
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
+During a release, a team deploys image tag `stable` to two GPU pools. One pool serves a newly converted engine with a changed batch limit; the other still has a previous engine because its pull was delayed. A latency alarm triggers rollback. The orchestrator reports that the old image tag is running, yet requests remain slow on one pool. The incident channel blames the model weights, while the platform operator suspects a fabric problem.
+
+Both explanations are possible, but neither follows from the tag name. A mutable tag can point to different content over time, and the same container image can behave differently with another engine or serving configuration. A fabric issue should be supported by communication or network measurements, not inferred from latency alone. Start by collecting the immutable image digest, model artifact identifier, engine build, configuration version, and target hardware for each pool. Compare these with the registry promotion record and the deployment history.
+
+If the slow pool has the previous image digest but still retains the changed batch configuration, the rollback was partial. If both pools have matching artifacts and settings but only one has longer network waits, fabric evidence deserves closer review. In this case, the registry records a configuration revision applied outside the image release. The service is not reproducible from the image tag, and the incident’s first resolution is to restore the complete known-good tuple: model, image, engine, configuration, and target profile. Verify behavior using the same request set and compare latency and output checks across both pools.
+
+The follow-up is procedural. CI should test a package assembled from immutable inputs, validate the engine against its declared target, and carry the configuration revision into deployment. The registry should preserve promotion and rollback events, including the version replaced and the reason. A container digest alone is insufficient if behavior also depends on separately managed settings. A name is useful to humans, but it is not evidence that two nodes execute identical content. This case makes the registry, pipeline, deployment record, and rollback plan parts of one operational control.
 
 ## How it works in practice
+
+:::predict Two serving pools display the same mutable image tag after rollback, but one remains slow. Registry history shows a configuration revision changed independently of the image. Which comparison can establish whether rollback restored the prior behavior?
+Compare the immutable model and image identities, engine build, configuration revision, and target profile on both pools with the known-good promotion record. Then replay the same representative requests and inspect the same latency and output measures. The shared tag alone cannot prove that the pools have the same executable package or settings.
+:::
 
 The rollout history command is the audit view the ticket lacked. It shows revision numbers for the deployment, which map back to registry versions in a disciplined pipeline.
 
@@ -76,21 +81,17 @@ EOF
 
 With immutable versions, the two machines running different content become visible immediately: their rollout revisions differ even though the service name is the same. The pipeline report then shows whether either revision passed evaluation, and the rollback entry states which revision staff intended to restore. Without those records, incident response degenerates into guessing from timestamps and file sizes. The fix is procedural as much as technical: promote by version, record target and configuration, and keep the previous version deployable until the new one has proven itself under live traffic.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Deploying a moving tag.** Latest can point at different content on different hosts at the same moment.
 - **Keeping no pipeline report.** A build without checks is not evidence of quality.
 - **Storing config in a wiki page.** Configuration must travel with the artefact that it controls.
 - **Deleting the old version at promotion.** Rollback needs a retained known good release.
 - **Targeting hardware by guess.** Converted engines are built for specific device capabilities.
+:::
 
-## Exam focus
-
-- For lifecycle components: registries, pipelines, and deployment, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+A tag can point to different image contents over time. Compare the resolved digests and the effective settings on both pools. Rolling back the image may leave a changed batching policy in place. If the ticket asks whether rollback succeeded, require evidence from each pool after the change. Send the same request mix to both and record the serving version, output checks and latency distribution for each group.
+:::
 
 ## Summary
 

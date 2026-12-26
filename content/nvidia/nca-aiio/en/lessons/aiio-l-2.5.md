@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A cluster design review approves servers and storage but leaves the fabric, management plane, and cabling plan as follow up items. Six months later the nodes communicate slowly and nobody can state which switch ports carry training traffic. Your component list must cover compute, fabric, storage, and management as one design with an owner and a failure mode for each part.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Compute nodes**: Accelerated compute nodes hold the GPUs, host CPUs, memory, and local devices that run training and serving jobs. Node count, device pairing, and local storage shape what jobs can run and how they fail. Inventory nodes by device and fabric tier.
 
@@ -51,16 +50,6 @@ A cluster design review approves servers and storage but leaves the fabric, mana
 
 **Scheduling and resource control**: The scheduler allocates devices, fabric locality, and memory shares to jobs and enforces queues and priorities. Cluster components without scheduling produce contention that looks like hardware failure. Count the scheduler as a cluster component.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The component sketch is the checklist the original review skipped. The topology command adds the host internal fabric view, which is one tier of the design the ticket must document end to end.
@@ -79,21 +68,31 @@ nvidia-smi topo -m 2>/dev/null || true
 
 A cluster is not a pile of servers plus a network diagram added later. Each component has a capacity and a failure mode, and jobs experience the weakest component in their path. The undocumented fabric in the ticket became the bottleneck precisely because it had no owner in the component list. Assigning each row an owner, a capacity figure, and a health signal turns the design review into an operable system. Procurement can then order the full system once, including the cables and switch ports that are easy to forget and expensive to retrofit under load.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Listing servers only.** Fabric, storage, and management decide delivered throughput.
 - **Leaving cabling undocumented.** Physical errors degrade jobs without software alarms.
 - **Sharing management with compute.** Maintenance on one role interrupts the other.
 - **Using office file sharing for training.** Dataset delivery needs parallel storage tiers.
 - **Treating the scheduler as paperwork.** Allocation policy shapes utilisation directly.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Trace a slow step across the cluster. A reader fetches data, a worker processes its batch, and participants exchange results. One late participant can make healthy peers appear idle. Identify the first worker to fall behind and compare its storage timing, compute interval and exchange time with a peer. If storage remains stable but exchanges lengthen across a shared link, investigate that link before increasing the number of readers. A cluster-wide average can conceal the first delay. A trace with worker identifiers and synchronized timestamps helps the storage and network teams test competing explanations.
+:::
 
-- For components of an accelerated computing cluster, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+## Case review: localise the slow job by cluster component
+
+A four node training run meets its target. At twelve nodes, step time increases and the user reports that the GPUs appear underused. One team blames the accelerator model; another points to storage because the dataset is large. The evidence is mixed: GPU utilisation falls during the slow interval, storage read throughput remains near its prior level, and fabric counters show congestion on a path used by the expanded node set. The scheduler records all twelve nodes as allocated. These facts weaken the storage and allocation explanations, but do not by themselves prove a switch defect. Device utilisation is an effect, while the path counters and job timeline can help identify the cause.
+
+The operator first confirms that the job received the intended nodes and that all processes joined the same run. Next, compare step timing with storage read activity, collective communication timing, and per-port counters over the same interval. If the GPUs wait while reads stop and storage latency rises, investigate the data tier. If reads continue but collective phases stretch and a small set of ports reports congestion or errors, examine the fabric path and topology. If neither pattern appears, compare CPU preparation and process placement. This evidence sequence narrows the owner without changing several components at once.
+
+The inventory must connect each symptom to a managed component. Compute records identify node, device, memory, and firmware. Fabric records identify adapter, switch, cable route, port role, and counters. Storage records distinguish dataset, scratch, and checkpoint paths. Management records show scheduler allocation and control service health. Without those relationships, “the cluster is slow” is not actionable, and a replacement part may hide rather than resolve the failure. Preserve timestamps and node names so another administrator can reconstruct the path from workload to component.
+
+For this case, pause expansion of the job size, capture a baseline at the known-good four node scale, and run a controlled twelve node comparison with the same input and configuration. The change owner should state the expected counter movement before touching a route or component. A credible resolution is not just a faster rerun: it is a repeatable comparison showing that the suspected component changed and the workload symptom improved, with no new errors elsewhere.
+
+:::predict At larger scale, GPU activity falls while storage reads remain steady and fabric congestion rises on the expanded path. What should be investigated first?
+Investigate the affected fabric path and collective timing first. Steady storage reads weaken the storage-starvation explanation, while congestion aligned with the slowdown supports a path bottleneck. Confirm allocation and compare equivalent node scales before changing hardware.
+:::
 
 ## Summary
 

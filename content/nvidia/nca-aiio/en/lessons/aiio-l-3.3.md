@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A dashboard shows GPU utilisation at 98 percent while training throughput falls, and the team debates replacing devices based on one crowded graph. Memory pressure, thermal throttling, and a neighbouring process are all visible in other views nobody opened. Your monitoring criteria must define each measure, pair it with its companions, and state the decision each combination supports.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Utilisation and its limits**: GPU utilisation reports the fraction of sampled time that kernels were active, not how much useful math completed. High utilisation with falling throughput points toward memory stalls, thermal clocks, or contention rather than toward healthy saturation. Pair utilisation with throughput and clocks.
 
@@ -51,16 +50,6 @@ A dashboard shows GPU utilisation at 98 percent while training throughput falls,
 
 **Process and tenant state**: Per process memory and compute accounting shows which workload owns device pressure on shared nodes. Without process attribution, one tenant fault is routinely misread as a device fault. Attribute memory and faults to processes.
 
-Good practice is to treat every change as a small experiment with a rollback thought through in advance. Note the current value before you touch it, prefer a dry run or a validation mode where the tool offers one, and keep a second terminal or session open when the change could affect running jobs. After the change, verify from a fresh shell rather than the shell that made the change, because cached environment, loaded libraries, and already open sessions can hide a mistake. Finish by confirming persistence across the expected restart path for drivers, services, and scheduled jobs.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
-### Reading evidence and choosing safely
-
-Document the verification in plain terms that another administrator can audit. State the command, the relevant line of output, and the expected condition. Avoid copying a full screen of output into a ticket when a utilisation field, a counter, or a single log line proves the point. If verification fails, the next step is to narrow the layer again rather than widening the change. Repeated broad changes destroy the evidence you need and are a favourite trap in scenario questions.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The three queries sample performance, ownership, and error state in one pass. Record them together during a slow run so combinations, not single fields, drive the decision.
@@ -73,21 +62,79 @@ nvidia-smi -q -d ECC 2>/dev/null | head -n 30
 
 The falling throughput at high utilisation stops being mysterious once clocks and process ownership join the picture. Thermal limits lower the clock while kernels stay busy, memory pressure stalls steps between kernels, and a neighbouring process can own the memory that the dashboard attributed to the job. Each combination points to a different owner: facilities for heat, job sizing for memory, scheduling for contention, and hardware for rising errors. Monitoring criteria should therefore be written as combinations with decisions attached, which is exactly what an exam scenario tests.
 
-## Common pitfalls
+### Worked metric review: make the slowdown decision from aligned samples
 
+Use this synthetic five minute sample from one training device: GPU utilisation stays between 96 and 99 percent, throughput falls from 42 to 31 training steps per minute, SM clock samples decline during the same interval, temperature approaches the device's recorded thermal limit, memory use remains stable at 68 percent of total, and the process query shows only the expected training process. No single field is a complete diagnosis. Together, the falling throughput, lower clocks, high temperature, stable memory, and absence of another process support a thermal investigation ahead of a memory sizing change or tenant contention claim.
+
+The operator should capture each metric over the same time window. A utilization sample from the current minute cannot be compared safely with a temperature average from an hour earlier. Record device identity, job ID, node, timestamp, and the measurement interval with the CSV output. Compare the affected device with another device running the same job only when the workloads and collection periods are comparable. If the peer's clocks and throughput remain stable at lower temperature, that contrast strengthens the thermal hypothesis, but it does not identify a cooling fault by itself. Facilities and platform owners should review their respective signals.
+
+A different pattern leads elsewhere. Suppose memory used grows after each batch increase and allocation failures occur at the same steps, while temperature and clocks remain stable. That evidence supports reviewing model and batch sizing. The appropriate next decision is to inspect the workload's allocation pattern and capacity requirement, not to drain hardware solely because the GPU is busy. If a second process appears in the process query and the device memory total rises at the same time, attribute the pressure before changing the first job. Process names and memory values connect device-level symptoms to a tenant owner.
+
+Hardware error evidence needs its own trend. A single counter snapshot is less useful than repeated samples tied to one device and a defined period. If ECC or XID evidence rises on one GPU while peer devices remain stable, follow the site's device health procedure and assess whether that device should be drained. Normal average utilization does not negate an error trend. Conversely, a high utilization number without an error trend is not proof of hardware failure.
+
+The operational note should state the symptom, paired signals, conclusion strength, and next verification. For the sample above, say that thermal throttling is the leading explanation because the clock decline and near-limit temperature coincide with the throughput drop, while memory and process evidence do not currently support the competing hypotheses. Then state what facilities and platform will check and when samples will be compared again. This wording preserves uncertainty and assigns the next action without converting correlation into certainty.
+
+:::predict Evidence: GPU utilisation remains near 98 percent, training throughput falls, SM clocks drop, temperature is near the device recorded thermal limit, and no second compute process is present. What does the combined evidence support?
+It supports investigating thermal throttling as the leading cause of the throughput decline. Capture temperature, power, clocks, and throughput over the same interval and route the thermal finding through the facility and platform runbooks; utilisation alone would not establish healthy performance.
+:::
+
+```oca-lab
+{
+  "id": "nca-aiio-3.3-gpu-health",
+  "type": "branch",
+  "start": "slowdown",
+  "nodes": {
+    "slowdown": {
+      "prompt": "Utilisation is high, throughput is down, SM clocks have fallen, temperature is near the recorded thermal limit, and no other compute process is present. Which evidence-based lead should be investigated?",
+      "choices": [
+        {
+          "label": "Thermal throttling, using time-aligned temperature, power, clocks, and throughput",
+          "next": "errors",
+          "outcome": "The review tests the mechanism that matches the observed clock drop and thermal reading.",
+          "verdict": "best",
+          "explain": "High utilisation does not prove useful throughput. Falling clocks with near-limit temperature support a thermal investigation."
+        },
+        {
+          "label": "A second tenant's memory contention",
+          "outcome": "The proposed cause conflicts with the process evidence collected for this interval.",
+          "verdict": "avoid",
+          "explain": "No second compute process is present, and the evidence points to clocks and temperature."
+        }
+      ]
+    },
+    "errors": {
+      "prompt": "ECC and XID counters rise across repeated samples on one device, while neighbouring devices remain stable. What is the appropriate next operational decision?",
+      "choices": [
+        {
+          "label": "Follow the device health procedure to assess draining and replacement",
+          "outcome": "The device is evaluated using its persistent error trend and the approved health process.",
+          "verdict": "best",
+          "explain": "Repeated hardware error evidence supports a health escalation, not a conclusion based on utilisation."
+        },
+        {
+          "label": "Ignore the counters because average GPU utilisation is normal",
+          "outcome": "A persistent health signal remains unaddressed.",
+          "verdict": "avoid",
+          "explain": "Utilisation does not invalidate ECC or XID evidence."
+        }
+      ]
+    }
+  },
+  "title": "Diagnose a training throughput drop"
+}
+```
+
+:::warning Common pitfalls
 - **Reading utilisation alone.** Busy kernels at low clocks still deliver little.
 - **Ignoring clock speed.** Throttling hides behind steady utilisation.
 - **Missing process ownership.** Neighbour work explains many device mysteries.
 - **Watching averages only.** Error counters and tails carry the health story.
 - **Replacing hardware from one graph.** Combinations decide drains and replacements.
+:::
 
-## Exam focus
-
-- For key measures and criteria for monitoring gpus, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+High utilization describes activity during the sample. It cannot tell you how many examples the GPU processed. Compare the workload rate with clock frequency, temperature, power and the recorded reason for any limit. A hot device doing less work per second can still appear continuously busy.
+:::
 
 ## Summary
 

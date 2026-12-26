@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A workload review proposes replacing every CPU server with GPUs because a benchmark showed a large speedup on one model. The same review ignores the preprocessing service that spends its time waiting on disk and the scheduler that runs single threaded control logic. You must explain the architectural trade off in terms the budget holder can act on, workload by workload.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **CPU design goal**: A CPU is optimised for low latency on general purpose sequential code, with complex control logic, deep caches, and strong single thread performance. Branchy logic, operating system work, and orchestration belong here even in an accelerator heavy cluster. Keep control plane and preprocessing on CPUs.
 
@@ -50,17 +49,45 @@ A workload review proposes replacing every CPU server with GPUs because a benchm
 
 **Workload fit test**: Amdahl style reasoning applies: accelerating one stage leaves the unaccelerated stages setting the total time. Profile the pipeline first, then accelerate the dominant parallel stage and keep the rest on suitable hardware. Profile stages before moving work to GPUs.
 
-Good practice is to treat every change as a small experiment with a rollback thought through in advance. Note the current value before you touch it, prefer a dry run or a validation mode where the tool offers one, and keep a second terminal or session open when the change could affect running jobs. After the change, verify from a fresh shell rather than the shell that made the change, because cached environment, loaded libraries, and already open sessions can hide a mistake. Finish by confirming persistence across the expected restart path for drivers, services, and scheduled jobs.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
 ### Reading evidence and choosing safely
 
-Document the verification in plain terms that another administrator can audit. State the command, the relevant line of output, and the expected condition. Avoid copying a full screen of output into a ticket when a utilisation field, a counter, or a single log line proves the point. If verification fails, the next step is to narrow the layer again rather than widening the change. Repeated broad changes destroy the evidence you need and are a favourite trap in scenario questions.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
+#### Case review: the GPU benchmark did not predict the service
 
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
+An analytics group benchmarks a matrix-heavy model on a GPU and records a large speedup. Management proposes moving a complete data pipeline to GPUs. In production, the pipeline includes file reads, parsing, irregular joins, a single-threaded scheduler, and a regular tensor operation. Only the last stage resembles the benchmark. The observed end-to-end gain is small, and the team suspects either a defective GPU or an inaccurate benchmark.
+
+The defective-device explanation is plausible only if device telemetry or repeatable kernel results show errors or unexpected performance. The benchmark may also be accurate while answering a narrower question: how quickly a regular parallel operation runs once data is resident and prepared. A third explanation is that storage or parsing dominates elapsed time, so accelerator speed does little to total duration. Profiling stage time, host CPU use, input wait, and device utilization distinguishes these possibilities. A single aggregate duration cannot.
+
+Suppose the GPU kernel completes quickly when supplied with prepared batches, but production traces show long input gaps and a busy CPU parser. The evidence resolves the disagreement: the GPU is doing its intended parallel work, while data preparation limits the pipeline. Moving the parser wholesale to the GPU is not automatically a remedy because branch-heavy parsing and irregular joins may map poorly to a throughput architecture. First improve the host-side input path or parallelize the suitable preparation work, then measure whether the regular tensor stage is still the dominant cost.
+
+The CPU remains responsible for operating system work, orchestration, branching logic, and feeding devices. The GPU is a strong fit for many similar operations over data that can be processed in parallel, provided the working set and memory movement are considered. Grace-class host designs are relevant when host-to-device feeding and memory behavior are part of the node requirement, but a product name does not replace profiling. Amdahl-style reasoning gives the practical test: if the accelerated portion is only a small fraction of total runtime, even a dramatic kernel improvement has a limited end-to-end effect. Record stage timings before and after each change and retain the representative input so the next comparison is meaningful.
 
 ## How it works in practice
+
+```oca-lab
+{
+  "id": "aiio-18-architecture-fit-branch",
+  "type": "branch",
+  "title": "Choose the stage to accelerate",
+  "prompt": "Use measured stage behavior to assign work to suitable processors.",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "A model kernel is fast on a GPU, but production spends most elapsed time parsing files on a busy CPU. What should the change proposal target first?",
+      "choices": [
+        {"label": "Improve or parallelize the host input preparation, then remeasure device feeding and end-to-end stage time.", "next": "confirm", "verdict": "best", "outcome": "The measured pipeline bottleneck is addressed", "explain": "The kernel benchmark demonstrates device capability, while production traces identify parsing and input gaps as the current limit. A targeted host change tests that evidence."},
+        {"label": "Move the entire pipeline to GPUs because the benchmark showed a large kernel speedup.", "verdict": "avoid", "outcome": "The proposal generalizes a narrow benchmark", "explain": "File parsing, branching, and irregular joins may not map to GPU throughput. The benchmark did not measure those stages, so a wholesale move lacks supporting evidence."}
+      ]
+    },
+    "confirm": {
+      "prompt": "After improving host preparation, device utilization rises, but the single-threaded scheduler remains a small share of total runtime. What should the team conclude?",
+      "choices": [
+        {"label": "Keep orchestration on the CPU, verify the end-to-end gain with the same representative input, and only investigate the scheduler if its measured share becomes material.", "verdict": "best", "outcome": "Processor roles follow the profile", "explain": "CPU control logic remains a good architectural fit, and the repeat measurement checks whether the actual pipeline improved without treating every host stage as a GPU candidate."},
+        {"label": "Replace the scheduler with GPU code to eliminate all CPU work from the node.", "verdict": "avoid", "outcome": "A low-impact stage is prioritized without a case", "explain": "The scheduler is a small fraction of runtime and has sequential control behavior. Rewriting it adds complexity without evidence that it limits the service."}
+      ]
+    }
+  }
+}
+```
 
 The host commands record both sides of the node that the proposal compared as if only one side existed. The rule at the end is the decision the review needs recorded.
 
@@ -75,23 +102,23 @@ EOF
 
 The benchmark result in the ticket was real but scoped to one stage of one pipeline. Once the preprocessing and control stages stay on CPUs, total elapsed time improves by far less than the kernel speedup suggests. That is not an argument against GPUs; it is an argument for placing each stage on the architecture built for it. The same reasoning explains why accelerator nodes still ship with substantial CPUs and why removing the host side to save money reduces delivered accelerator throughput.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Quoting a kernel speedup as a system speedup.** Unaccelerated stages cap the total gain.
 - **Starving the accelerator.** Weak host feeding wastes expensive device capacity.
 - **Forcing sequential logic onto GPUs.** Control code runs poorly on throughput oriented hardware.
 - **Ignoring memory fit.** Work that thrashes device memory loses the bandwidth advantage.
 - **Removing CPUs from the node design.** Orchestration, storage, and networking still need hosts.
+:::
 
-## Exam focus
-
-- For gpu and cpu architectures compared, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+Use the timeline to identify work that can run in parallel. A short GPU calculation followed by a long wait for the next prepared batch points to the host input path. Compare the time to decode and assemble a batch with the time to process it. Moving more arithmetic onto the GPU cannot recover time spent waiting for input. Verify the proposed change against full requests completed per second.
+:::
 
 ## Summary
+
+:::predict A GPU kernel is fast when given prepared batches, but production traces show long input gaps, saturated CPU parsing, and low device activity while waiting. Should the team move the whole pipeline to GPUs?
+No. Improve or parallelize the measured host input preparation first, then repeat the same end-to-end profile. The benchmark supports GPU use for the regular kernel, but it does not show that branch-heavy parsing or irregular joins fit the GPU architecture.
+:::
 
 - CPU design goal: Keep control plane and preprocessing on CPUs.
 - GPU design goal: Give regular parallel math to the accelerator.

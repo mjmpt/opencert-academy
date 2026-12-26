@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A training proposal lists eight accelerators per node and a headline memory figure, then stalls when the first large job cannot load its dataset fast enough and checkpoints fill the local disk. The purchase assumed the accelerator was the whole node. Your requirements sheet must cover memory per device, aggregate bandwidth, host feeding capacity, storage for datasets and checkpoints, and the fabric that joins nodes.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Accelerator memory per device**: Model parameters, gradients, optimiser state, and activations together decide per device memory demand, and sharding strategies spread that state across devices when one device cannot hold it. Headline memory marketing figures must be converted into this training state budget before purchase. Budget full training state per device.
 
@@ -51,15 +50,17 @@ A training proposal lists eight accelerators per node and a headline memory figu
 
 **Node level integration and support**: Validated nodes arrive with paired drivers, firmware, cooling, and cabling, while hand built nodes transfer that integration work to the buyer. The support boundary should be written into the requirement, because debugging integration faults consumes the same staff the hardware was meant to save. State who validates the whole node.
 
-Exam questions on this topic reward sequencing. First identify what is actually visible, then choose the tool that owns that layer, then state the verification step. Distractors usually swap those steps: they reinstall a driver to fix a scheduling quota, restart a pod to fix a power cap, or check a single node to prove fabric health. If you can name the owner of each layer and the command that reads it, the correct option is usually the one that keeps those layers separate.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
 ### Reading evidence and choosing safely
 
-Read output literally. Fields such as utilisation, memory used, temperature, power draw, and fault codes each answer a narrow question, and none of them answers the others. A healthy utilisation value can hide a memory shortage, a running pod can still return application errors, and a link up state proves only that one port negotiated. Match each field to the claim you are making in the ticket, and you will avoid overstating what a single command proved.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
+#### Case review: accelerators wait while the first job stalls
 
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
+A proposed training node has eight accelerators and a memory total that appears to exceed the model’s parameter size. The first run loads slowly, accelerator utilization stays low during input phases, and checkpoint writes extend the job window. One reviewer says the node needs more GPUs. Another says the fabric is undersized. The dashboard’s low utilization alone cannot choose between them.
+
+Separate the evidence by stage. Low device utilization while the host is busy and input queues are empty points toward data loading, CPU preparation, or storage. Long waits during collectives across nodes point toward fabric capacity, topology, or placement. A model that cannot fit its parameters, gradients, optimizer state, and activations on each participating device raises a memory question, even when aggregate memory across the node looks large. These are competing explanations with different remedies; a larger accelerator count may worsen cost without addressing any of them.
+
+The job trace in this case shows that accelerator work proceeds once batches arrive, while host threads remain occupied decoding data. Storage throughput falls during checkpoint writes, and the model state fits the configured per-device allocation. The strongest explanation is therefore host and storage feeding capacity, not a device-memory shortage or collective fabric ceiling. Confirm this by correlating input wait, host utilization, storage throughput, checkpoint duration, and device activity over the same timeline. Do not compare counters from different runs without noting batch size and checkpoint cadence.
+
+The requirements revision should specify host cores and RAM for the input pipeline, a storage tier with adequate read and write behavior for the observed workload, and reserved capacity for checkpoints. It should still document per-device memory assumptions, interconnect topology, power, cooling, and the vendor responsible for integration. A successful adjustment is measured by completed training steps and successful jobs, not a peak utilization screenshot. Retain the original trace and the changed settings so the team can determine whether the new node balance improved useful work. This approach treats the node as a coordinated system: accelerator capacity, host preparation, memory, storage, fabric, and operations all contribute to delivered training throughput.
 
 ## How it works in practice
 
@@ -76,21 +77,21 @@ EOF
 
 In the stalled proposal, the device count looked sufficient while the host and storage figures were missing from the sheet entirely. The sampled output would have shown accelerators waiting during data loading and checkpoint writes consuming the local tier. Adding those lines changes the purchase from a device list into a node design with a fabric and storage budget. It also gives acceptance testing a concrete checklist: a node is ready when a representative job model sustains utilisation with the planned dataset and checkpoint pattern.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Counting devices without memory maths.** Training state, not weights alone, decides fit.
 - **Ignoring the input pipeline.** Starved accelerators idle while hosts struggle to load data.
 - **Treating checkpoints as small files.** Checkpoint size and write rate belong in storage sizing.
 - **Buying devices for a weak fabric.** Collective waits erase the gain from more devices.
 - **Skipping node validation.** Integration faults appear under load, not in a parts list.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Size for the busiest training phase. Check whether model state and activations fit together, then trace how quickly storage and the CPU can supply the next batch. A job that alternates between productive computation and input stalls can leave expensive accelerators idle even with ample memory.
+:::
 
-- For hardware requirements for ai training use cases, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::predict A training node shows low accelerator utilization during batch loading, but device memory fits the full training state and collective waits are brief. Host decoding threads are saturated and storage throughput drops during checkpoint writes. Which requirement should the team investigate first?
+Investigate host feeding and storage capacity first. The timeline links idle accelerator periods to saturated decoding and slow checkpoint I/O, while the memory and collective evidence weakens the device-memory and fabric explanations. Size the host and storage path against the measured workload, then repeat the same trace after a controlled change.
+:::
 
 ## Summary
 

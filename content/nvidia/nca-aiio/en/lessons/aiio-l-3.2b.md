@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A training pod stays pending with a GPU request while the node dashboard shows idle devices, and the replacement pod that finally runs cannot see the GPU it requested. The team toggles settings until one change appears to work. Your runbook must walk the allocation chain from pod specification to node plugin to container visibility, with the check that proves each link.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Pod as the scheduling unit**: Kubernetes schedules pods, which group one or more containers sharing a network namespace and lifecycle on one node. GPU requests belong in the pod specification for the container that needs the device, and the scheduler binds the request to a node that advertises it. Request GPUs per container in the pod spec.
 
@@ -50,16 +49,6 @@ A training pod stays pending with a GPU request while the node dashboard shows i
 
 **Logs and events as evidence**: Pod events explain scheduling and lifecycle decisions, while container logs explain application behaviour after placement succeeds. Reading events before logs prevents debugging application code for a placement fault. Read events first, then container logs.
 
-Start from the management plane the exam expects you to name correctly. Hardware, firmware, driver, container runtime, orchestrator, and application are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check device state for a GPU symptom, check pod state for a scheduling symptom, and check fabric counters for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated configuration directly when a command is provided to manage it.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-When you verify, look for three agreements: the submitted configuration says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many AI settings are read once at job start, so a correct file with a stale job looks broken until the job is resubmitted, while a running setting that was never saved looks fixed until the next allocation. Naming which of those three agreements failed tells you whether to edit, resubmit, or restart, instead of repeating the same command and hoping the output changes.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 Replace the pod placeholder with the actual pod name. The three commands walk the chain in order: scheduling evidence, device visibility inside the workload, then application output.
@@ -72,21 +61,33 @@ kubectl logs -n training TRAINING_POD --tail=50
 
 The pending pod and the blind container are opposite ends of the same chain, and guessing at settings treats neither end properly. Events show whether the scheduler ever placed the pod and why, the in container device list shows whether allocation delivered a visible GPU, and logs only become relevant after both links pass. Probes join the chain at runtime, because a correctly placed but slow loading model can be restarted by thresholds tuned for fast web services. Recording which link failed assigns the fix to plugin, toolkit, specification, or application without churn.
 
-## Common pitfalls
+### Worked diagnosis: follow one GPU request through the pod lifecycle
 
+Suppose a synthetic training pod named `train-481-worker-0` remains Pending in namespace `training`. The node dashboard reports idle accelerators. Start with `kubectl describe pod` and inspect the Events section. A scheduling message about an unavailable extended resource or an unsatisfied placement requirement is evidence before the container starts. Application logs cannot explain a container that has not been placed. Check the pod specification for the GPU request on the container that performs the computation, then check whether the intended node advertises the resource through the device plugin.
+
+If the pod is bound to a node and its container starts, move to the next link. Run `nvidia-smi -L` inside that workload context. A successful host-side listing is not enough: the container must receive the allocated device. If the in-container command returns no device, record the pod's node and device allocation and investigate the toolkit or plugin path with the platform owner. Do not increase the pod request or edit application code until the evidence shows a request or code problem. A GPU request is an allocation declaration, and visibility is a separate verification step.
+
+Once the GPU is visible, inspect the container logs for model or training behavior. A model may take several minutes to load weights or initialize; a liveness threshold designed around a short web request could restart it during valid startup. Compare actual startup duration across representative runs with the startup and liveness probe configuration. A startup probe can allow initialization time before liveness checks begin. Readiness answers when the container should receive traffic, while liveness is about whether it should be restarted. Keep those decisions separate so a model that is not ready yet is not mistaken for a dead process.
+
+For a concrete review, gather three pieces of evidence for the same pod: its scheduling events, the device list from inside the container, and timestamped startup logs. If Events show no placement, the scheduler, quota, node labels, and advertised resource are the likely owners. If placement succeeds but the container cannot see the requested GPU, inspect device plugin and toolkit delivery. If the device is visible and logs show a slow but progressing load before liveness restarts, tune the probe policy against measured startup behavior. If the container stays Ready and device visible but the application reports an allocation error, the job owner should inspect model size and application configuration.
+
+After adjusting the responsible layer, resubmit or recreate the pod when the change affects its specification, and confirm the new pod's events and in-container visibility. Keep the old pod's evidence for comparison. Repeatedly deleting pods without recording their state removes the sequence needed to tell whether the failure moved from scheduling to runtime. A short incident note that names the first failed link, its proof, and the owner prevents the next operator from repeating every check.
+
+:::predict Evidence: the pod is scheduled and Ready, `nvidia-smi -L` inside the container lists the allocated GPU, but startup logs show model loading still in progress when liveness restarts the container. What should the operator check first?
+Review liveness and startup probe thresholds against measured model loading time. Scheduling and in-container GPU visibility have passed, so changing device requests or restarting the scheduler would not address the observed startup lifecycle mismatch.
+:::
+
+:::warning Common pitfalls
 - **Debugging app code for pending pods.** Scheduling evidence comes first.
 - **Testing devices only on the host.** The workload sees what the container receives.
 - **Borrowing web probe thresholds.** Model loading needs startup patience.
 - **Restarting blindly.** Events explain restarts better than superstition.
 - **Requesting GPUs at the wrong level.** The container that computes must carry the request.
+:::
 
-## Exam focus
-
-- For orchestration in practice: containers, pods, and gpu allocation, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+:::exam-lens Exam focus
+Placement, device access and model readiness are separate checks. If startup repeatedly ends before weights finish loading, compare probe timing with measured initialization time. Keep traffic away from the replica until it can serve the intended request.
+:::
 
 ## Summary
 

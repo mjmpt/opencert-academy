@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A cluster passes single node benchmarks with excellent numbers and then delivers a fraction of that performance on multi node jobs. Storage reads contend with checkpoint writes, and management traffic shares links with collectives. Your redesign note must separate traffic planes, place storage tiers deliberately, and state how the cluster behaves when a node or link fails mid job.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Topology choices**: Fat tree, rail optimised, and similar topologies trade cable count, cost, and path length between GPU groups. The right topology depends on which collectives dominate the workload and how many nodes each job spans. Match topology to collective patterns.
 
@@ -49,16 +48,6 @@ A cluster passes single node benchmarks with excellent numbers and then delivers
 
 **Operability signals**: Per plane counters, fabric error rates, storage latency, and scheduler queues are the signals that localise the next degradation. A cluster that reports only device utilisation cannot explain multi node slowdowns. Instrument every plane, not only devices.
 
-Work in a fixed order: confirm the symptom, capture the current state with a read only command, make one small change, then repeat the same read only check to prove the state moved. That order matters because AI infrastructure reports different layers at once. A GPU can be present yet unused, a pod can be ready yet the training job can still fail, and a switch port can be up while the fabric route is wrong. Separating those layers prevents the common error of fixing the loudest symptom while leaving the cause untouched. Record the before and after output in the ticket, including the exact command, so a reviewer can reproduce the result without logging in again.
-That discipline also applies to neighbouring systems. A change that looks local on one node can alter shared drivers, fabric settings, or scheduler policy for every job that follows, so the ticket record should name the blast radius before the change is approved. Prefer the narrowest reversible step, keep the previous values in the ticket, and re-run the identical read only check afterwards. When the result disagrees with expectation, the comparison itself becomes the evidence for the next step rather than a fresh guessing round.
-
-### Reading evidence and choosing safely
-
-Verification means more than seeing a zero exit code. Re-run the discovery command from the start of the ticket and compare fields, not just the headline. Check persistence where it matters: a driver setting that is not saved, a MIG profile that is not requested by the workload, or a route present only in one node will all pass a casual glance and fail later. Also check for side effects on the nearest neighbours, such as the other GPUs in the node, the other jobs in the queue, or the other tenants on the same fabric.
-Capacity decisions deserve the same treatment. Record the assumption behind every number, such as batch size, precision, device draw, or request rate, so a reviewer can recompute the result when conditions change. Infrastructure that was sized for one model generation is routinely asked to carry the next, and the recorded assumptions are the only honest way to predict the impact. Put the assumption and the measurement source in the ticket together, never the bare conclusion alone.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 The plane sketch is the redesign in one block. The check line matters because benchmarks taken before instrumentation cannot attribute the slowdown the ticket describes.
@@ -75,21 +64,59 @@ EOF
 
 Single node success followed by multi node disappointment is a classic plane and topology symptom rather than a device problem. Collectives crossing a shared or poorly laid out fabric, checkpoint writes competing with dataset reads, and management delays at job start each produce different evidence. Separating planes and instrumenting each one converts the argument from opinions into counters. The redesign also needs a failure rehearsal, because a cluster that only works when nothing fails will eventually teach its operators the hard way during a production run.
 
-## Common pitfalls
+### Inspect a recovery rehearsal
 
+A storage team proposes spreading checkpoint writes over ten minutes. Before accepting the new schedule, ask the training owner to restore a complete checkpoint from the trial. A fast write from one worker cannot establish that every required shard belongs to the same training step. Record the selected step, the time the final shard became available and the first successful step after restart. Compare lost work and restart time against the recovery target alongside the change in collective latency.
+
+:::warning Common pitfalls
 - **Benchmarking one node and buying a cluster.** Multi node behaviour is a fabric property.
 - **Converging all traffic by default.** Bursts in one plane can starve the others.
 - **One storage tier for everything.** Read bursts and checkpoint writes need separate sizing.
 - **No failure rehearsal.** Untested restart paths fail during real incidents.
 - **Counters on devices only.** Plane level signals localise slowdowns faster.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Draw the path from a worker to its checkpoint target and mark every segment also used by collective traffic. Separate logical networks can still share a physical uplink. If checkpoint writes slow training, compare the same worker group with and without a scheduled write. A test that changes worker placement and write timing together leaves two plausible explanations. A good acceptance record includes both training throughput and the age of the newest recoverable checkpoint. Deferring writes indefinitely can make the throughput chart look better while exposing the team to a larger recovery loss. For a recovery test, record how many steps must be repeated after the most recent usable checkpoint.
+:::
 
-- For accelerated cluster design: topology, storage, and management planes, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+## Case review: choose topology and plane boundaries from observed contention
+
+A cluster team plans to add a second training cohort. The current cohort slows during checkpoint windows, while job submission and monitoring also become sluggish. One proposal is to buy more compute nodes. Another is to place every traffic type on the existing high speed fabric and increase its port count. The first proposal does not address shared links; the second assumes bandwidth alone removes contention. Evidence from a normal training period shows stable collective timing. During checkpoint bursts, storage write latency and collective step duration rise together. Management service response time also rises, but its packets use a separate interface on only half the nodes. This pattern points to both data-plane contention and inconsistent management connectivity, not simply insufficient accelerator count.
+
+Separate measurements by phase. Record collective duration, storage throughput and latency, management request latency, and link counters during steady training and checkpoint periods. Map each flow to its path and verify which nodes have the intended interfaces. If collective time rises while storage writes saturate a shared link, separate the storage path or schedule checkpoints to limit interference. If management is slow only on nodes missing the designated path, correct the incomplete plane design. If neither condition is present and collectives remain slow, revisit topology against the communication pattern before purchasing ports.
+
+The resolution is a design change with explicit ownership: training fabric carries collective traffic, storage paths carry dataset and checkpoint I/O, and management connectivity remains reachable during data-plane maintenance. Physical separation is useful when isolation and predictable performance justify its cost. Sharing can be acceptable when capacity, QoS, failure behaviour, and monitoring are deliberately engineered and verified. Do not claim that logical labels alone isolate traffic. The acceptance record should show a representative collective and checkpoint running together, counters for every shared link, and management access tested during the same window. This makes the choice auditable and avoids treating a topology drawing as operational proof.
+
+```oca-lab
+{
+  "id": "nca-aiio-25b-plane-contention",
+  "type": "branch",
+  "title": "Resolve checkpoint contention",
+  "prompt": "Trace the observed slowdown to the affected path before selecting a topology change.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Collectives slow only during checkpoint writes. Storage latency rises, and counters show both flows using one saturated uplink. What should the design team evaluate?",
+      "choices": [
+        {"label": "Add accelerator nodes to increase compute capacity.", "verdict": "avoid", "outcome": "The measured shared path remains the bottleneck", "explain": "The slowdown aligns with storage and collective traffic saturating one uplink. More compute adds demand without resolving the observed contention."},
+        {"label": "Evaluate a separate storage path or controlled checkpoint scheduling, then test both flows together with link counters.", "next": "acceptance", "verdict": "best", "outcome": "The proposed change targets the measured interaction", "explain": "The evidence identifies a shared data path during checkpoint activity. Testing concurrent representative traffic verifies whether isolation or scheduling protects collective progress."}
+      ]
+    },
+    "acceptance": {
+      "prompt": "A revised drawing labels training, storage, and management networks, but the acceptance test has not run. What evidence is still required?",
+      "choices": [
+        {"label": "Accept the design because each plane has a name and a diagram.", "verdict": "avoid", "outcome": "Documentation is mistaken for operational isolation", "explain": "Labels do not show the actual paths, contention behaviour, or management reachability during maintenance. Exercise the planned traffic and inspect counters."},
+        {"label": "Run a representative collective with checkpoint traffic, inspect each shared link, and verify management access during the same window.", "verdict": "best", "outcome": "Plane behaviour is demonstrated under load", "explain": "Concurrent traffic tests the design condition that caused the incident. Management access during the window confirms that operational control remains available."}
+      ]
+    }
+  }
+}
+```
+
+:::predict Checkpoint writes coincide with higher storage latency and collective slowdown on a saturated shared uplink. What should the team test?
+Test a separate storage path or controlled checkpoint scheduling with representative concurrent traffic and link counters. The timing and saturation point to shared-path contention; adding compute would not address it.
+:::
 
 ## Summary
 

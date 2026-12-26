@@ -22,14 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A research team promotes a container image from a developer workstation to a shared cluster and the image starts, yet GPU calls inside it return no device found. The image worked locally because the workstation injected devices through a different runtime setting. The cluster team must explain driver compatibility, image contents, and the toolkit configuration that decides whether GPUs appear inside the container, then prove the fix with a short test job.
+:::
 
 ## What you need to know
 
 ### Core ideas for this decision
-
 
 **Driver compatibility model**: The host driver must be new enough for the CUDA release that the container expects, because the container brings user space libraries while the host supplies the kernel side. Compatibility is therefore a pairing decision, not a property of the image alone. Record host driver and image CUDA expectations together.
 
@@ -51,16 +50,6 @@ A research team promotes a container image from a developer workstation to a sha
 
 **Version pinning and upgrades**: Pinning a known good driver, toolkit, and image combination prevents surprise breakage, and upgrades should be tested on one node before fleet rollout. A driver upgrade is a host change that affects every container on the node at once. Upgrade one node, run a test job, then roll forward.
 
-Start from the management plane the exam expects you to name correctly. Hardware, firmware, driver, container runtime, orchestrator, and application are related but they are not interchangeable, and each layer fails in its own way. When output disagrees, trust the layer closest to the symptom: check device state for a GPU symptom, check pod state for a scheduling symptom, and check fabric counters for a network symptom. Change one layer at a time, use the native tool for that layer, and avoid editing generated configuration directly when a command is provided to manage it.
-A second habit protects the conclusion: separate what the tool measured from what the workload experienced. Device counters, pod states, and switch ports each describe one layer, and the user visible symptom lives at the join between layers. Writing the claim at the correct layer prevents the classic overstatement where a healthy link is reported as a healthy job, or a ready pod is reported as a serving model. Exam scenarios reward that precision because distractors routinely promote evidence from the wrong layer.
-
-### Reading evidence and choosing safely
-
-When you verify, look for three agreements: the submitted configuration says what you intended, the running system reports the same value, and the user visible behaviour matches the ticket. Many AI settings are read once at job start, so a correct file with a stale job looks broken until the job is resubmitted, while a running setting that was never saved looks fixed until the next allocation. Naming which of those three agreements failed tells you whether to edit, resubmit, or restart, instead of repeating the same command and hoping the output changes.
-Documentation is part of the fix, not paperwork after it. The next engineer inherits the command, the before and after values, and the layer that moved, which is enough to reproduce the reasoning without repeating the incident. Keep screenshots out of the record when a field or a counter proves the point, and state the expected condition in advance so success is judged against a criterion rather than recognised by vibes after the fact.
-
-A useful habit on a production estate is to print the current value before changing it and to keep that output with the ticket. Tools in this lesson are mostly read only while investigating, so a repeated check is cheap insurance. Where a command can modify state, state the target node, pod, device, or queue in full rather than relying on defaults, because schedulers, cron jobs, and rescue sessions often start somewhere unexpected. Prefer explicit names in scripts and job specifications, quote values that may contain spaces, and check the exit code of the previous command before chaining the next one. Those small habits prevent the classic accident where a relative assumption writes the fix to the wrong node or an untested setting reaches a healthy queue.
-
 ## How it works in practice
 
 Prove visibility at each layer in order: host device list, container device list, then scheduler view of the node. Stop at the first layer that disagrees.
@@ -74,21 +63,76 @@ kubectl get pods -n training | head -n 20
 
 If the host list works and the container list is empty, the fault sits in runtime injection rather than in the driver or the image code. If both lists work but the scheduler shows no GPU capacity, the device plugin or node labelling is the layer to repair. A local workstation success proves only the workstation pairing, because its runtime may inject devices by default while the cluster requires explicit configuration. The ticket should therefore record three separate results instead of one claim that GPUs are broken. That split lets the image owner, the platform owner, and the scheduler owner each fix the layer they own without rebuilding the others.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Declaring the image broken from one environment.** The same image can succeed locally and fail on a cluster with different injection settings.
 - **Testing only container startup.** A container can start with no GPU and fail later inside the application.
 - **Upgrading the fleet driver at once.** A host driver change affects every running container on each node.
 - **Ignoring the device plugin.** Scheduler pending states often mean the plugin never advertised the GPU.
 - **Copying libraries into a running container as a fix.** That hides the pairing fault and disappears on reschedule.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
+Read a pod ticket in three stages. The node advertises capacity, the scheduler places a workload with a resource request, and the process uses the assigned device. A successful scheduling event answers only the placement question. Check the workload specification and the application result separately.
+:::
 
-- For nvidia software stack: runtimes, containers, and compatibility, name the layer that owns the decision, such as hardware, driver, fabric, scheduler, or serving runtime, before choosing any tool or purchase.
-- Distinguish what each metric proves on its own from the combination that supports the conclusion, and reject options that promote evidence from the wrong layer.
-- Choose the mechanism that attacks the named bottleneck, whether that is device memory, fabric bandwidth, queueing, power, or model conversion, rather than the most powerful sounding option.
-- State the verification command and the expected field or counter after the change, including the persistence or resubmission step where settings only apply to new work.
-- Price decisions per useful outcome, such as per successful job, per served request, or per delivered training step, instead of per device or per port.
+### Incident evidence: startup is not device access
+
+In the cluster ticket, the pod reaches Running, its application reports no visible device, and the node advertises an allocatable GPU resource. A second pod on another node can run a short GPU check. Those observations distinguish scheduling from runtime injection. A Running pod only means the container process started. The advertised resource makes a total device plugin outage less likely, while the successful peer suggests the image can use a GPU somewhere. It does not prove the affected pod requested the resource or selected the expected runtime configuration.
+
+Inspect the rendered pod specification and events for the resource request, node placement, and any runtime class. Compare those fields with the working pod without changing either workload. On the selected node, review device plugin and container runtime health using the platform’s supported status views. Inside the affected container, capture the device visibility check and application log. If the pod has no GPU resource request, correct the workload specification through its owning deployment process. If it requests a GPU but the node plugin is unhealthy, repair that node service under the cluster change procedure. If both are healthy and a peer pod works, compare runtime class and image digest before blaming the host driver.
+
+A useful acceptance check is a short, approved test pod that requests one GPU, lands on the intended node pool, and reports a device from inside the container. Delete or allow the test pod to finish according to local policy, then verify the production workload through its normal rollout mechanism. Do not install a second driver inside the image. The host supplies the kernel driver, while the image supplies application libraries. Mixing those responsibilities can create a state that appears to work until the next node update.
+
+```oca-lab
+{
+  "id": "aiio-l-1.1b-branch-ops",
+  "type": "branch",
+  "title": "Restore GPU access for a pod",
+  "prompt": "Diagnose an inference worker after a deployment change.",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "A replacement pod starts on a GPU node but reports zero devices. Its rendered manifest lacks the GPU resource limit present in the last working revision. A separate GPU test pod succeeds. What should the deployment owner do?",
+      "choices": [
+        {
+          "label": "Restore the approved GPU limit in the workload template and roll out one test replica.",
+          "verdict": "best",
+          "outcome": "The test replica requests the same device capacity as the working revision.",
+          "explain": "The missing limit explains why placement on a GPU node alone did not secure access. The working test pod makes a node-wide fault less likely.",
+          "next": "verify"
+        },
+        {
+          "label": "Replace the node driver, application libraries and container runtime together.",
+          "verdict": "avoid",
+          "outcome": "The change affects other workloads and leaves the resource declaration unresolved.",
+          "explain": "Changing host driver, image libraries, and runtime settings together would make the next pod result impossible to attribute."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The replacement worker now reaches Running with the intended limit. What evidence should accompany the rollout record?",
+      "choices": [
+        {
+          "label": "Close the ticket when the replacement pod enters Running.",
+          "verdict": "avoid",
+          "outcome": "The original symptom could still occur in a running pod.",
+          "explain": "A successful pod start does not prove that the requested GPU became visible to the application."
+        },
+        {
+          "label": "Check the allocated device and run a small inference request through the worker on that GPU.",
+          "verdict": "best",
+          "outcome": "The test records both device visibility and a completed inference.",
+          "explain": "The same pod evidence and a short GPU workload check establish both allocation and application access."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A Kubernetes pod is Running but its application reports no GPU. The pod specification requests no GPU resource, the node advertises one allocatable GPU, and another pod with an explicit GPU request succeeds on that node. What is the next administrative correction?
+Update the workload specification through its deployment owner to request the required GPU resource, then verify allocation and device visibility from inside a controlled test pod. The evidence points to a missing workload request, not a failed driver or a cluster wide device plugin outage.
+:::
 
 ## Summary
 
