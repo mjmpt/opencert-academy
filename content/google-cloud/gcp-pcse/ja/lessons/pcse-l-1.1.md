@@ -1,14 +1,55 @@
 ---
 id: pcse-l-1.1
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-1.1
 lang: ja
-title: "Cloud Identityの管理"
-summary: "Cloud Identity、Google Cloud Directory Sync、サードパーティSSO、特権管理者保護、ユーザーライフサイクルの自動管理、Admin SDKスクリプト、Workforce Identity Federationを構成します。"
+title: Cloud Identityの管理
+summary: Cloud Identity、Google Cloud Directory Sync、サードパーティSSO、特権管理者保護、ユーザーライフサイクルの自動管理、Admin SDKスクリプト、Workforce Identity Federationを構成します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/identity/docs/overview
+  title: Overview of Cloud Identity (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud identity
+  - groups
+- url: https://support.google.com/a/answer/106368
+  title: About Google Cloud Directory Sync (Google Workspace Help)
+  checked: 2026-12-08
+  expect:
+  - google cloud directory sync
+- url: https://support.google.com/a/answer/172176
+  title: Make a user an admin (Google Workspace Help)
+  checked: 2026-12-08
+  expect:
+  - super admin
+- url: https://cloud.google.com/iam/docs/workforce-identity-federation
+  title: Workforce Identity Federation (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - workforce identity federation
+  - identity provider
+- url: https://cloud.google.com/architecture/identity/single-sign-on
+  title: Single sign-on architecture (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - single sign-on
+  - saml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある大手銀行が、オンプレミスのActive Directoryドメインで管理されている従業員2,400人の地方金融機関を買収しました。セキュリティチームは、社内準備レビューからの4つの指摘事項を含む高優先度チケットを起票したところです。1つ目は、エンジニアがGoogle Cloudプロジェクトにアクセスするために、管理されていない個人のコンシューマーアカウントを作成していることです。2つ目は、Active Directoryからのオフボーディングを行ってもクラウドアクセスが削除されないため、退職した業務委託者3名が依然としてGoogle Cloud IAMバインディングに残っていることです。3つ目は、6名のエンジニアが日常業務のためにCloud Identityの特権管理者ロールを保持していることです。4つ目は、外部の監査法人が30名の監査人向けにGoogle Cloud Identityユーザーアカウントをプロビジョニングせずに一時的なコンソールアクセスを必要としていることです。これら4つの指摘事項をすべて解決するCloud Identityおよびフェデレーションアーキテクチャを設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -124,20 +165,40 @@ gcloud iam workforce-pools providers create-oidc auditor-idp \
 
 次に、マッピングされたworkforce poolグループプリンシパルに読み取り専用のIAMロール（`roles/viewer`や`roles/logging.viewer`など）を付与します。監査業務が終了したら、プロバイダーを無効化するか`attribute-condition`を更新するだけで、30名の監査人すべてのアクセスを1回の変更で取り消せます。
 
-## よくある落とし穴
+:::predict ディレクトリチームは、新しいLDAP検索ベースを入力した後、GCDSのシミュレーションで312件の停止候補が報告されたと連絡しました。人事名簿では対象者は在職中で、Google Adminの監査ログにも対応する退職イベントはありません。予定された同期の前に管理者が行うべきことは何ですか？
+停止候補を適用しないでください。最後に正常だった同期設定を維持し、LDAP検索ベースとフィルタを正本である人事データと照合して、シミュレーションを再実行します。この件数はスコープまたはデータ元の不一致を示す証拠であり、312人が退職した証拠ではありません。両ディレクトリで代表的なユーザーとグループを確認し、候補変更が名簿と一致した後にのみ、上限を設定した同期を承認します。
+:::
 
+### アクセス変更前にIDの証拠を読む
+
+ディレクトリ連携は、制御されたデータパイプラインとして扱います。ユーザーがグループにいない場合は、まずその属性を管理するシステムを特定します。GCDSは通常一方向同期として構成されるため、Admin consoleで編集したグループは次回同期で元に戻ることがあります。SSO障害では別の証拠を確認します。ユーザーがCloud Identityに存在して有効でも、IdPが認証要求を拒否している可能性があります。ユーザー状態、グループメンバーシップ、同期レポート、IdPイベントを個別に確認してください。「コンソールを開けない」という症状だけでは、失敗した層を特定できません。
+
+銀行の312件の停止候補は、プレビューが運用上の証拠になる理由を示しています。合計数だけでなく、対象範囲そのものを照合します。ベースDNが変わると、有効なユーザーが同期クエリから見えなくなることがあります。フィルタの変更でOU全体が除外される場合もあります。本当に人事の一括退職があった可能性もありますが、その説明には元データと変更記録の照合が必要です。部門や雇用状態をまたぐ少数のサンプルを確認し、対象の従業員が範囲内に残り、既知の退職アカウントが選択されることを確かめます。安全上限は誤実行の影響を減らしますが、実行内容が正しい証明にはなりません。
+
+30人の監査人のアクセスは、別のID境界です。Workforce Identity Federationなら、Cloud Identityアカウントを作らずにworkforce pool経由で外部IDにGoogle Cloudリソースへのアクセスを許可できます。pool providerは外部issuerを検証し、安定したclaimをGoogle属性にマッピングする必要があります。IAM bindingは意図したworkforce pool principalまたはprincipal setと対象リソースに限定してください。監査法人テナントの広いgroup claimを、プロジェクト全体へのアクセスとみなしてはいけません。パートナーとclaim値を合意し、本番以外のリソースでテストして、監査に必要な読み取り権限だけを付与します。Google CloudへのフェデレーションはGoogle Workspaceアカウントを作成せず、Driveへのアクセスも付与しません。
+
+復旧経路は通常のフェデレーションから独立させます。保護された特権管理者アカウントを2つ用意すれば、外部IdPやネットワーク経路が利用できない場合もドメイン設定を修復できます。利用は例外扱いとして監視し、各利用後にレビューします。日常のクラウド管理には委任ロールと個人を特定できるIDを使います。これは可用性だけでなく説明責任のためでもあります。共有緊急アカウントを通常業務に使うと、ログにアカウントは残っても、どの担当者が変更したかを確実に特定できません。承認済みの保管手順で復旧資格情報を保護し、管理策を弱めずに文書化済みの復旧手順をテストします。
+
+ライフサイクル自動化も端から端まで検証します。人事での退職処理は、IdPアカウントの停止、ディレクトリグループからの削除、プロビジョニング処理の起動につながることがあります。これらは関連しますが別々のイベントです。通常のグループ手順外で付与された直接IAM bindingやメンバーシップも含め、該当処理がGoogle Cloudアクセスを削除することを確認します。IDを停止すれば新しいSSOセッションは開始できませんが、発行済みセッションや別途プロビジョニングされた認証情報には、それぞれ独自の有効期限や失効動作がある場合があります。オフボーディング手順に各アクセス経路を明記してください。
+
+スクリプトには、狭いスコープ、自動化専用のサービスID、実行者を特定するログを備えた監査可能なAPIワークフローを使います。Admin SDK Directory APIとCloud Identity Groups APIは異なるディレクトリリソースを扱うため、変更対象を管理するAPIを選びます。グループメンバーシップを変更するスクリプトは対象グループを検証し、変更案を報告し、影響の大きい削除には承認境界を設けます。設定はレビュー済みのソース管理に置きますが、ユーザー秘密情報や復旧資格情報をリポジトリに保存しないでください。
+
+このケースの競合する説明は、実際の退職一括処理、LDAPクエリエラー、GCDS設定変更です。人事では対象者が在職中で、監査記録に対応する退職イベントがないため、現時点の証拠は設定スコープの問題を示しています。正確なLDAPクエリとサンプル記録を確認するまでは暫定判断です。データ元の正本に関する証拠と宛先側の症状を分けることで、Google Adminでアカウントを手動削除するような、迅速でも損害を招く「修正」を避けられます。
+
+:::warning よくある落とし穴
 - **削除しきい値を設定せずにGCDSを実行すること。** 到達不能なLDAPコンテナがGCDSから空に見えると、Cloud Identity内のすべてのユーザーが一時停止されるおそれがあります。必ず安全制限を構成し、最初にシミュレーションモードでテストしてください。
 - **日常のIAM作業に特権管理者アカウントを使用すること。** 特権管理者はSAML SSOをバイパスし、ドメインと組織のリンクに対する完全な制御権を保持します。ハードウェアセキュリティキーを適用した厳格な緊急用アカウントとして維持してください。
 - **GCDSでパスワードを移行できると期待すること。** GCDSはユーザーオブジェクトとグループメンバーシップを同期しますが、Active Directoryのパスワードハッシュは同期しません。ユーザーをオンボーディングする前に、SAML SSOまたはPassword Syncを別途計画してください。
 - **Google WorkspaceやネイティブのGoogleグループが必要な場合にWorkforce Identity Federationを使用すること。** Workforce Identity FederationはGoogle Cloud API、`gcloud`、Cloudコンソール用の認証情報のみを発行します。WorkspaceのメールボックスやCloud Identity管理対象グループはプロビジョニングしません。
 - **企業ドメイン上で管理されていないコンシューマーアカウントを許可すること。** ドメイン検証とコンシューマーアカウントの移行を行わないと、エンジニアが会社のメールアドレスで個人アカウントを作成でき、オフボーディングやMFAポリシーを回避されてしまいます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Active DirectoryやLDAPからの一方向同期には**GCDS**を選択し、SAML SSOと組み合わせた自動化されたクラウドユーザーライフサイクル管理には**SCIM / IdPプロビジョニング**を選択する。
 - **特権管理者はSAML SSOをバイパスする**ため、数を最小限に抑え、ハードウェア2SVキーで保護し、日常の管理業務から分離しなければならないことを覚えておく。
 - ユーザーとグループをプログラムで管理するには、**Admin SDK Directory API**および**Cloud Identity Groups API**（セキュリティラベル付きグループを含む）を使用する。
 - **Cloud Identity + SSO**と**Workforce Identity Federation**（外部ユーザーやマルチクラウドユーザー向けにCloud Identityアカウントの管理を不要にする）を区別する。
+:::
 
 ## まとめ
 

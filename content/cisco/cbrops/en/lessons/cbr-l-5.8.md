@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university IT department runs about 200 Linux and Windows servers for teaching, research and administration. During a routine review, an administrator notices a process called `kworkerd` using 95% CPU on a research web server. It sounds like a kernel thread, but kernel workers are named `kworker` and do not use that much CPU in user space. Nobody can say whether it is normal because nobody ever recorded what the server normally runs. The SOC lead decides that every critical server needs a profile, starting with this one, so that the next strange process can be judged in minutes rather than hours.
+:::
 
 ## What you need to know
 
@@ -112,20 +112,24 @@ The process runs from `/tmp/.x/` as the web server user, and a cron entry restar
 
 The team isolates the server, collects evidence, removes the cron entry and the binary, updates the plugin, and rebuilds the server from the image. It then profiles all 40 critical servers with a script that collects the five elements weekly and reports differences. New rules alert on any cron entry for the web server user, any process running from `/tmp`, and any outbound connection to mining pool ports.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Judging processes by name alone.** Check the path, parent, user and hash.
 - **Looking only at ports.** Many backdoors connect outward and never listen.
 - **Forgetting per-user schedules.** Attackers add cron entries under service accounts.
 - **Profiling once.** Without regular comparison the profile goes stale.
 - **No clean reference.** A server built from the same image makes comparison fast.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the five server profile elements: listening ports, logged-in users and service accounts, running processes, running tasks, applications.
 - Recognize suspicious deviations for each element.
 - Know basic commands such as `netstat`, `ss`, `ps`, `tasklist`, `crontab` and `schtasks`.
 - Link scheduled tasks and new services to persistence.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+The absence of a new listener does not clear a server because a process can make outbound connections or operate through an existing service. The unchanged package list also does not rule out a modified application file or a script delivered through the normal release mechanism. Compare the process path, parent, owner, start time, executable hash, and resource pattern with a clean peer built from the same approved image. Inspect the task owner, creation time, command, working directory, and change ticket. A legitimate deployment can create a temporary job, but the ticket should identify an owner, purpose, scope, and cleanup condition. Check application and authentication logs for the event that preceded the process, plus network flow for destinations. Do not run an unknown script just to observe its behavior. Preserve relevant process, task, and log evidence under policy. If an active unauthorized process is plausible, coordinate scoped containment and protect service availability. Then validate the release record and rebuild from a trusted image if integrity cannot be established. Removing the task alone may allow it to return or destroy useful evidence. Profiling needs repeated collection because a single snapshot cannot distinguish normal maintenance from drift. Store the baseline with version, host role, and approval date, and compare changes against authorized deployments. The strongest conclusion comes from agreement across several elements: identity, process lineage, task history, application state, and change documentation. A clean peer is useful but can differ by role or deployment timing, so explain those limitations rather than treating it as absolute proof.
 
 ## Summary
 
@@ -134,3 +138,7 @@ The team isolates the server, collects evidence, removes the cron entry and the 
 - Check accounts, processes and tasks for newcomers and odd paths.
 - Application inventories support both detection and patching.
 - Compare servers against the profile automatically and often.
+
+:::predict A web server shows a new process running as the application account. No new port is listening, the package inventory is unchanged, and a five minute scheduled job now invokes a script under the application directory. Could this be a release task or persistence? Identify the checks that distinguish the cases and the safe next response.
+Correlate process lineage and hash with scheduled task creation and change records. Preserve evidence and contain narrowly if unauthorized activity remains plausible. Revisit the evidence before escalating the conclusion.
+:::

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company acquires a smaller competitor. On the day the deal closes, the security team gets a list of the competitor's assets: 40 public IP addresses, 12 domains, a dozen cloud accounts, a forgotten test website, a remote desktop gateway, 600 employees with email accounts, and an office building with a reception desk. The CISO wants two answers before the networks are connected: "How big is the attack surface we are inheriting?" and "Which vulnerabilities on it matter most?" The SOC analyst must keep the two ideas apart: the surface is where an attacker could try; the vulnerabilities are the weaknesses they could use.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,32 @@ Removing the test website and seven orphaned IP addresses eliminated three known
 
 The SOC adds the remaining entry points to its monitoring: VPN logons, email security events, cloud configuration changes. It also schedules monthly external discovery, so a new forgotten test site shows up in weeks rather than after a breach.
 
-## Common pitfalls
+### Worked surface review: remove the abandoned entry point first
 
+The unowned test site is reachable and has known flaws, while the supplier gateway is required, reachable, and patched. The test site is the stronger surface-reduction candidate because the business has no identified owner or need for its public entry point. Before shutting it down, confirm the DNS name, hosting account, dependencies, and whether any team still uses it. Record the owner search and service inventory evidence, then remove the public route or retire the service through change control. Verify that the name no longer resolves to the site and that monitoring no longer observes the exposed service. If a business owner is found, reassess its necessity and assign ownership rather than silently disrupting a dependency.
+
+The supplier gateway remains a required entry point, so patch status alone does not complete the review. Confirm its deployed version against the vendor advisory, restrict administrative access, review authentication and connection logs, and verify that the supplier's access is limited to the approved service. Track the gateway under vulnerability management and surface monitoring. If a flaw or unexpected exposure appears, use a patch, compensating restriction, or planned replacement; do not treat it as removable without assessing the operational dependency.
+
+Keep the two outcomes distinct in the register. One is a candidate for retirement because the entry point is unnecessary; the other is a necessary service whose exposure and vulnerabilities require ongoing control. Record the decision owner, evidence date, and next review. A discovery scan can find an address, but only inventory and service-owner confirmation can establish whether it should exist.
+
+:::warning Common pitfalls
 - **Using the terms interchangeably.** The attack surface is exposure; a vulnerability is a weakness.
 - **Counting only technical entry points.** People, buildings and suppliers are part of the surface.
 - **Inventory once.** The surface changes daily; discovery must be continuous.
 - **Patching what should be removed.** Unused systems should be decommissioned, not maintained.
 - **Ignoring shadow IT.** Assets nobody knows about are often the weakest.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the attack surface (reachable entry points) from a vulnerability (exploitable weakness).
 - Identify digital, software, physical, human and supply chain parts of the attack surface.
 - Describe attack surface analysis and ways to reduce the surface.
 - Explain how surface reduction and vulnerability management work together.
+:::
+
+:::predict An unowned test site is reachable and has known flaws; a supplier gateway is reachable, required, and patched. Which is a surface-reduction candidate and what remains for the gateway?
+Decommission or otherwise remove the unowned test site after confirming no dependency. The gateway remains exposed and needs ownership, monitoring, hardening, and ongoing vulnerability management.
+:::
 
 ## Summary
 

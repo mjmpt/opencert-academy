@@ -38,9 +38,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce company suffers two authorization incidents in the same week. First, a junior engineer with the `roles/editor` role on a shared production project accidentally deletes a Cloud Storage bucket containing invoice archives, and also changes firewall rules. Second, on-call engineers keep standing `roles/compute.admin` access 24/7 even though they only touch production VMs during incident tickets. Your lead asks you to replace standing broad roles with least privilege, enforce separation of duties, add hard deny guardrails, restrict access by device and IP context, and introduce just-in-time elevation.
+:::
+
+:::predict The export job runs as `billing-export@fin-prod.iam.gserviceaccount.com`; its log names `storage.objects.get` on `gs://fin-prod-invoices/2026/12/`, the service account has a conditional object viewer binding limited to `gs://fin-prod-reports/`, and no deny policy is reported. What is the direct least-privilege correction?
+Inspect the approved invoice export requirement and, if that identity is meant to read invoice objects, add a narrowly scoped object viewer grant for the invoice bucket to the billing export service account. Preserve the existing reports condition and verify the job's effective identity. The current condition explains the mismatch because the requested resource is outside its resource boundary; broadening the grant to project Editor would grant unrelated permissions.
+:::
 
 ## What you need to know
 
@@ -168,22 +172,59 @@ Third, create an **Access Context Manager** access level requiring corporate IP 
 
 Fourth, create a **Privileged Access Manager (PAM)** entitlement for `oncall-engineers@corp.example` so they request `roles/compute.instanceAdmin.v1` for up to 2 hours only when an incident occurs, approved by `oncall-leads@corp.example`.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Trying to attach IAM Conditions to basic roles.** Google Cloud rejects IAM Conditions on `roles/owner`, `roles/editor`, and `roles/viewer`. Always switch to predefined or custom roles first.
 - **Confusing IAM deny policies with organization policies.** Organization policies restrict **resource configurations** across the whole project (such as disabling external IPs), whereas IAM deny policies block specific **IAM permissions** for principals.
 - **Forgetting `exceptionPrincipals` on broad deny policies.** Locking out `principalSet://goog/public:all` without an explicit exception group can block automated Terraform service accounts or break-glass admins from valid maintenance.
 - **Ignoring custom role maintenance overhead.** Custom roles do not receive new permissions automatically when Google Cloud adds APIs. Use predefined roles whenever they satisfy least privilege, and use IAM Recommender to monitor usage.
 - **Leaving Policy Simulator untested before removing broad roles.** Directly revoking `roles/editor` in production without running IAM Recommender and Policy Simulator can break undocumented automation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that **IAM deny policies are evaluated before allow policies** and can override `roles/owner`, with `exceptionPrincipals` providing targeted exemptions.
 - Use **IAM Conditions** for attribute-based allow rules (time expiration, resource name prefixes, resource tags) and **Access Context Manager** for IP, geography, and device trust context.
 - Choose **Policy Intelligence** tools accurately: **IAM Recommender** (unused permissions), **Policy Analyzer** (who has access to what), **Policy Simulator** (impact testing before changes), and **Policy Troubleshooter** (why access succeeded or failed).
 - Use **Privileged Access Manager (PAM)** to eliminate standing administrative privileges with time-bound, approval-gated JIT grants.
+:::
 
 ## Summary
+
+### Diagnose the authorization evidence
+
+For the invoice export ticket, begin with the failed operation rather than changing a role immediately. Record the principal, exact permission reported as missing, resource name, request time, and whether the caller used a human identity or a service account. A broad role can make the error disappear while expanding access far beyond the task. The first competing explanation is that the user lacks a required permission. The second is that an existing binding is conditional and its condition evaluates false. A third is that an organization or folder deny policy blocks the permission even though an allow binding grants a role. Inspect effective policy and the relevant condition before deciding which explanation fits.
+
+Policy Troubleshooter and Policy Analyzer help answer different questions. Troubleshooter evaluates a specific principal, permission, resource, and context. Analyzer helps find who has access to a resource or which resources a principal can reach. If the troubleshooting result points to an unmet time or resource condition, do not add an unconditional project role. Correct the condition only after confirming the intended boundary with the data owner. If a deny policy is responsible, determine whether the denied permission is intentionally prohibited at a parent resource. An administrator should not create a narrow allow binding as a workaround for an intentional deny because the deny still takes precedence.
+
+Group membership is another plausible cause. A user may have a correct group binding but not yet be a member, or a stale nested group may preserve access after a team change. Verify membership through the identity administration process and prefer a managed group over individual user bindings. For a service account, verify the workload's actual identity. A VM can be attached to a different service account than the application team expects, and granting a role to the unused account will not fix the request. Record the identity observed in logs, not the name copied from a deployment ticket.
+
+Temporary elevation should have a defined owner, scope, justification, and expiry. Privileged Access Manager can support eligible just-in-time access workflows where configured. It does not replace routine least-privilege roles or remove the need to review the requested permission. Access Context Manager conditions can add contextual requirements, but a condition is useful only when its attributes reflect the actual access policy. Test the narrow change against the real resource and a representative denied case, then remove temporary grants and retain the audit evidence.
+
+
+
+```oca-lab
+{
+  "id": "pcse-14-invoice-auth-branch",
+  "type": "branch",
+  "title": "Resolve an invoice export access request",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "The export ticket names the billing service account, but the audit entry shows a different runtime principal. What should the administrator verify first?",
+      "choices": [
+        {"label": "Confirm the workload's attached service account and trace the audit principal", "verdict": "best", "outcome": "The identity evidence now matches the running export job.", "explain": "A role granted to the ticket's presumed identity cannot authorize a different principal. Verify the workload configuration and request identity before editing IAM.", "next": "scope"},
+        {"label": "Grant the presumed account project Editor so either identity can proceed", "verdict": "avoid", "outcome": "The request remains unexplained and project-wide access expands.", "explain": "A broad grant does not establish which identity made the request, and it introduces permissions unrelated to reading invoice objects."}
+      ]
+    },
+    "scope": {
+      "prompt": "The audit principal is confirmed. Its conditional object viewer binding names the reports bucket, while the approved job reads the invoices bucket. What change fits the evidence?",
+      "choices": [
+        {"label": "Remove all conditions and grant storage admin at the project", "verdict": "avoid", "outcome": "The policy now permits unrelated storage administration.", "explain": "The evidence identifies a resource boundary mismatch, not a need to administer buckets or objects across the project."},
+        {"label": "Add object viewer for this service account on the approved invoice bucket, then retest", "verdict": "best", "outcome": "The job receives read access only at its approved data boundary.", "explain": "A bucket-scoped grant maps the confirmed principal and required read operation to the named resource without weakening the reports condition."}
+      ]
+    }
+  }
+}
+```
 
 - Replace basic roles (`Owner`, `Editor`, `Viewer`) with predefined or custom roles bound to Cloud Identity groups at the narrowest resource scope.
 - Enforce separation of duties across key administration, deployment pipelines, and data access, and enable Uniform bucket-level access to eliminate legacy Cloud Storage ACLs.

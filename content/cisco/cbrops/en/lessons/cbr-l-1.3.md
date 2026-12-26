@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has just hired three new SOC analysts. On their first day, the SOC manager hands them the weekly report. It says: "The TIP ingested a new feed on a ransomware threat actor; the hunt team ran a hypothesis-driven hunt for its TTPs; malware analysis of a sample from the mailroom found a packed loader that needed reverse engineering; the RBA playbook for phishing closed 140 tickets; the sliding window detector flagged a spike in VPN logons; and the zero trust project removed standing admin rights in line with least privilege." Half the words are new to them. This lesson explains each term and where it shows up in real work.
+:::
 
 ## What you need to know
 
@@ -103,20 +103,32 @@ Zero trust Removed standing domain admin rights from 11 accounts; just-in-time e
 
 Intelligence about an actor's TTPs gave the hunters a hypothesis. Malware analysis of a local sample produced new indicators that went back into the TIP. Run book automation freed analyst time to do the hunt. The anomaly detector caught something no fixed rule covered. And least privilege, applied through the zero trust project, means that if an attacker steals one of those 11 accounts, it no longer has domain admin rights all day.
 
-## Common pitfalls
+### Worked review: distinguish a feed hit from corroborated intelligence
 
+A 90-day-old feed entry is a lead, not a current verdict. Record the feed publisher, publication and last-updated times, confidence, and the exact indicator type. Then compare the workstation's single contact with DNS resolution, proxy history, endpoint process events, and the organization's own baseline. Shared hosting means the same IP can serve unrelated customers; a match at that address alone does not identify malicious content or establish that the workstation was compromised. The analyst should not block an entire shared service solely because an old list contains its address.
+
+A block becomes more supportable when several independent observations align: the destination resolves to a domain named in a current report, the endpoint process is unexpected, the contact follows a suspicious execution event, or the same indicator is present in related host evidence. Record which observations are direct and which are enrichment. If the workstation made only one contact and the process is a known updater, ask the application owner to confirm the expected destination and update schedule before deciding. If evidence remains uncertain, monitor or use a narrow control with an owner and review date instead of describing the host as compromised.
+
+Threat hunting begins with a testable hypothesis and a defined search window. If the feed describes scheduled tasks, query task creation records for the stated period and compare names and owners with approved software. A legitimate task hit should be documented so it does not become an unexplained alert later. If a repeatable pattern is confirmed, the detection team can assess a SIEM rule; a single inconclusive search should not automatically become a broad block.
+
+:::warning Common pitfalls
 - **Calling a raw indicator list "intelligence".** Without context and analysis, it is data.
 - **Confusing threat hunting with alert triage.** Hunting is proactive and starts from a hypothesis.
 - **Treating reverse engineering as the same as sandboxing.** Sandboxing observes behavior; reverse engineering studies the code itself.
 - **Using a fixed baseline forever.** A sliding window adapts as normal activity changes.
 - **Thinking zero trust is a product.** It is a model applied through identity, device checks, segmentation and least privilege.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define threat intelligence, TIP, threat hunting, malware analysis, threat actor, run book automation and reverse engineering.
 - Describe sliding window anomaly detection.
 - Explain the principle of least privilege and the zero trust model.
 - Recognize how these terms appear together in SOC workflows.
+:::
+
+:::predict A 90-day-old feed flags an IP contacted once by a workstation; DNS identifies shared hosting. What supports a block or compromise conclusion?
+Validate indicator age, confidence, current ownership, and corroborating endpoint or flow evidence first. One contact to shared hosting is a lead, not proof; a broad block could affect unrelated tenants.
+:::
 
 ## Summary
 

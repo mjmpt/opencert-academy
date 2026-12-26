@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An incident response team investigates suspicious outbound connections from a production GKE cluster, but hits four blind spots: Data Access audit logs were never enabled on Cloud Storage and BigQuery so the team cannot tell which objects were read, VPC Flow Logs and Cloud NGFW firewall logging are turned off on the production subnets, an attacker with project Editor access tried to delete logs in the application project, and the SOC's external SIEM (Splunk / Google SecOps) receives zero real-time Google Cloud telemetry. You must design a tamper-resistant logging, network telemetry, and threat detection architecture.
+:::
 
 ## What you need to know
 
@@ -153,20 +153,72 @@ gcloud compute networks subnets update prod-gke-subnet \
 
 Fourth, deploy **Cloud IDS** in the VPC (`gcloud ids endpoints create`) with a Packet Mirroring policy for critical production subnets, and configure **Security Command Center** Pub/Sub notifications so Event Threat Detection (`ETD`) alerts trigger automated containment (isolating compromised VMs or revoking tokens) within seconds.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pcse-4-2-central-telemetry-review",
+  "type": "branch",
+  "title": "Restore incident evidence coverage",
+  "prompt": "Use the incident evidence to choose a central logging fix and a suitable network visibility layer.",
+  "start": "audit",
+  "nodes": {
+    "audit": {
+      "prompt": "Investigators cannot establish who read a Cloud Storage object. Admin Activity logs exist, but Data Access logging was not enabled. What should the logging owner do?",
+      "choices": [
+        {
+          "label": "Enable the required Cloud Storage Data Access audit log categories, route them through an aggregated sink to the security project, and verify the sink writer permission.",
+          "next": "network",
+          "verdict": "best",
+          "outcome": "Object access evidence can reach a protected central destination",
+          "explain": "Admin Activity records control-plane changes, not the missing object-read event. Data Access configuration and a functioning central route address both evidence generation and delivery."
+        },
+        {
+          "label": "Increase the retention on the existing Admin Activity bucket and search it again for the object read.",
+          "verdict": "avoid",
+          "outcome": "The absent event category remains absent",
+          "explain": "Longer retention preserves records that exist. It does not create Data Access events that were never enabled for the service."
+        }
+      ]
+    },
+    "network": {
+      "prompt": "The incident timeline needs sampled connection endpoints and byte counts first. No payload evidence is requested. Which visibility layer fits that stated need?",
+      "choices": [
+        {
+          "label": "Deploy Packet Mirroring immediately because every network investigation requires full packet capture.",
+          "verdict": "avoid",
+          "outcome": "The selected collection is broader than the evidence request",
+          "explain": "The stated question concerns flow metadata. Packet Mirroring duplicates packets to a collector and adds operational and capacity requirements without being necessary for this initial evidence need."
+        },
+        {
+          "label": "Enable and tune VPC Flow Logs on the affected subnet, then correlate records with application logs and the incident time window.",
+          "verdict": "best",
+          "outcome": "The team gets connection metadata suited to timeline analysis",
+          "explain": "Flow Logs provide sampled network metadata such as endpoints, ports, and volume. Correlation with application records adds context while keeping the collection aligned to the question."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud logging and network visibility exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with or endorsed by Google."
+}
+```
 
+:::warning Common pitfalls
 - **Forgetting to grant the log sink's `writerIdentity` permission on the destination.** Creating a sink returns a unique `writerIdentity` service account; until you grant it `roles/pubsub.publisher`, `roles/bigquery.dataEditor`, or `roles/logging.bucketWriter` on the destination, exported logs silently drop.
 - **Creating a project-level sink instead of an organization aggregated sink (`--include-children`).** Project-level sinks miss newly created projects and can be modified by project owners. Always use organization or folder aggregated sinks for security telemetry.
 - **Assuming Data Access audit logs are on by default for Cloud Storage or Secret Manager.** Except for BigQuery, Data Access audit logs (`DATA_READ`, `DATA_WRITE`) are off by default and must be explicitly enabled in `auditConfigs`.
 - **Enabling Packet Mirroring instead of VPC Flow Logs for basic traffic volume checks.** Packet Mirroring duplicates full packet payloads across the network, incurring bandwidth and collector VM costs. Use **VPC Flow Logs** for connection metadata and reserve Packet Mirroring / **Cloud IDS** for deep payload inspection and signature IDS.
 - **Locking a Cloud Logging bucket before verifying the retention days.** Once `--locked` is set on a Cloud Logging bucket, you cannot shorten retention or delete the bucket until every log ages out. Double-check compliance retention requirements first.
+:::
 
-## Exam focus
+:::predict The SOC sees an outbound connection from a production subnet in VPC Flow Logs, but the record contains no application payload. The incident lead requests proof of the exact HTTP request body. Does increasing flow sampling provide that evidence?
+No. Flow Logs describe sampled connection metadata and can improve confidence about endpoints, ports, bytes, and timing, but they do not capture request payloads. First preserve the flow record and correlate it with application and proxy logs. If a future investigation requires packet-level evidence, assess Packet Mirroring or Cloud IDS coverage for the relevant subnet and deploy it under an approved change with a suitable collector or managed detection path.
+:::
 
+:::exam-lens Exam focus
 - Know **Cloud Audit Logs** defaults: **Admin Activity** and **System Event** are always on (400 days in `_Required`, free), **Policy Denied** is on by default (`_Default`), and **Data Access** logs are **off by default** (except BigQuery) and incur storage costs.
 - Choose **aggregated sinks (`--include-children`)** routing to a separate **security project** with **Bucket Lock** for tamper-proof centralized retention, **Log Analytics** for SQL queries in Cloud Logging, and **Pub/Sub** for real-time streaming to external SIEMs.
 - Distinguish **VPC Flow Logs** (L3/L4 metadata), **Cloud NGFW Firewall Rules Logging** (rule hit audit), **Packet Mirroring** (full L3-L7 payload clone to collector), and **Cloud IDS** (managed signature-based threat detection).
 - Know **Security Command Center** capabilities: **Security Health Analytics** (misconfigurations), **Event Threat Detection** (log-based runtime threats), **Container/VM Threat Detection** (agentless runtime kernel/hypervisor detection), and automated remediation via Pub/Sub.
+:::
 
 ## Summary
 

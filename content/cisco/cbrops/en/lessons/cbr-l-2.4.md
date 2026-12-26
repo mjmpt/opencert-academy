@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company's SOC receives an IDS alert at 10:14: "possible SQL injection attempt against the supplier portal." The junior analyst wants to open the full packet capture immediately, but the capture system only keeps 72 hours, and the shift lead points out the alert may be part of something that started weeks ago. The lead asks the analyst to work through the data types in a sensible order: start from the alert, widen to sessions and statistics to see the scope, then drill into transactions and packets to confirm exactly what happened.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,28 @@ The alert alone said "attempt". Session and statistical data showed months of re
 
 Had the analyst started with full packet capture, only the last 72 hours would have been visible, and the 21 days of earlier probing would have been missed. Starting broad, with long-retention data, sets the time range before the expensive detail.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating an alert as proof.** Alerts are leads; confirm with transaction or packet data.
 - **Relying only on full packet capture.** Short retention hides the start of long attacks.
 - **Confusing session and transaction data.** Sessions summarize conversations; transactions record requests and responses inside them.
 - **Ignoring statistics.** Without baselines, you cannot say what is abnormal.
 - **Underusing metadata.** Hashes, certificates and server names help most when payload is encrypted.
+:::
 
-## Exam focus
+:::predict SUP-219 has a SQL injection alert, three weeks of routine sessions, and a 9.6 MB outbound spike today. Transaction logs show report requests by the scheduled service account, but packet capture has expired. Can the analyst claim the response body contained stolen records?
+No. The available evidence supports an unusual volume and a report operation, but not the exact response body. Preserve the flow and transaction records, compare them with the approved job schedule and expected report size, and state the packet retention gap in the case. Escalate the anomaly without overstating what was observed.
+:::
 
+:::exam-lens Exam focus
 - Define full packet capture, session, transaction, statistical, metadata and alert data.
 - Compare their detail, cost and retention.
 - Choose the right data type for an investigation question.
 - Describe how analysts move between data types during an investigation.
+:::
+
+### Evidence review and competing explanations
+
+In case SUP-219, an IDS alert at 10:14 is the starting point, not the conclusion. Session records show that the same source contacted the portal for three weeks, which argues against treating every prior connection as part of a new compromise. Statistical records then show an exceptional outbound byte count on the alert date. Transaction records reveal repeated requests to a report endpoint, but a reporting job is a plausible competing explanation. The analyst compares the request identity, response codes, job schedule, and account owner before deciding whether the pattern matches the authorized export. A packet capture has only 72 hours of retention and is already outside the window for the first sessions. That gap does not erase the longer-lived flow and transaction evidence. It does limit claims about exact payload content. Metadata such as certificate name, user agent, and file hash can enrich the timeline, but metadata may be missing or shared across clients. Keep the evidence types distinct in notes: the alert says a rule matched, the flow says how much moved, the transaction log says what operation was requested, and packet data might show exact bytes only if available and visible. A sound conclusion explains both the strongest indicator and the benign hypothesis tested against it.
 
 ## Summary
 

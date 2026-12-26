@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On a Friday afternoon, an online ticket seller is about to open sales for a popular concert. At 15:58, the website slows to a crawl. The network team sees the internet link saturated with UDP traffic from tens of thousands of addresses. While that is going on, a branch office reports that users get certificate warnings when they open the internal HR portal, and a help desk technician notices that the branch router's MAC address appears to have changed twice in an hour. The SOC must work out which of these are attacks, what kind, and what to do first.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,28 @@ The forged ARP replies made branch PCs send gateway traffic to the device on por
 
 Once the scrubbing service filters the reflected traffic, the site recovers. The SOC reviews whether any application-layer requests are still hitting the site at unusual rates, because attackers sometimes combine a loud volumetric attack with a quieter application attack or with an intrusion attempt elsewhere.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Blocking source IPs in a DDoS.** Sources are many and often spoofed; mitigate upstream and by traffic pattern.
 - **Missing application-layer DoS.** Low bandwidth can still exhaust an application.
 - **Clicking through certificate warnings.** They are often the only visible sign of interception.
 - **Ignoring layer 2.** ARP and DHCP attacks work inside the LAN, behind the perimeter firewall.
 - **Treating every traffic spike as an attack.** A sale opening can look like a flood; compare with expected demand.
+:::
 
-## Exam focus
+:::predict AL-311 joins a valid contractor VPN session to a file read outside the approved share list, but the collectors differ by four minutes. What should the analyst establish before asserting that the session caused the read?
+Normalize and compare the original event timestamps, verify collector delay and time zones, then inspect the file audit identity and process context. The valid VPN login alone does not prove causation. The out-of-scope share read remains a separate, supportable finding until the event chain is corroborated.
+:::
 
+:::exam-lens Exam focus
 - Describe protocol-based attacks such as ARP spoofing, DNS poisoning, IP spoofing and SYN floods.
 - Distinguish DoS from DDoS, and volumetric, protocol and application-layer attacks.
 - Explain reflection and amplification.
 - Describe man-in-the-middle attacks and their signs and defenses.
+:::
+
+### Evidence review and competing explanations
+
+A regional operations center reviews alert AL-311 after a contractor account signs in from a new location. The SIEM correlation links a VPN login, a file server read event, and a proxy connection, but the timestamps differ by several minutes. Before treating the sequence as a single chain, the analyst checks time zone settings, clock synchronization status, and the original event times at each source. A delayed collector can make unrelated events appear adjacent. The identity team confirms that the account was active for a scheduled maintenance window, yet the file read was outside the approved share list. This evidence defeats the simple explanation that all activity was authorized because the login itself was expected. A second possibility is that the file event came from a service process acting under the contractor's delegated token. Process and audit records resolve that question by showing the interactive session and accessed share. Correlation is useful when it preserves links to the underlying records and exposes the time window used. It is weak when it hides source quality, clock drift, or the logic that joined events. The analyst records the query, source names, event identifiers, and uncertainty. The resulting ticket can be reproduced by another shift and updated when the identity owner supplies more evidence.
 
 ## Summary
 

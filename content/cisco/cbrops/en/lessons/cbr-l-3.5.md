@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 03:20 the SIEM raises a medium alert: "Possible password spraying followed by successful logon." A SOAR playbook has already enriched it and paused for an analyst decision. The night-shift analyst has five kinds of logs in front of her: Windows Security events from a domain controller, Linux authentication logs from a jump server, the SIEM alert, the SOAR case record, the VPN application log and the bash history of an account on the jump server. She must read them together and state what happened.
+:::
 
 ## What you need to know
 
@@ -118,20 +118,29 @@ An attacker sprayed one password across 212 accounts from a hosting provider add
 
 Put events from all sources on one timeline in UTC. Pivot on shared fields: the source IP links the spray to the VPN, the assigned VPN IP links the VPN to SSH, and the username links them all.
 
-## Common pitfalls
+### Explain a late alert
+A database reports an event at 11:04:20 UTC. The collector receives it at 11:08:50 and the analyst console displays an alert at 11:09:10. The event spent four minutes and thirty seconds reaching the collector and another twenty seconds reaching the display. Those intervals point to different owners.
 
+Before assigning the delay, confirm that all clocks use a common reference and that the fields really represent occurrence, receipt and display. A dashboard configured for local time may shift the apparent sequence. Ask the collection owner whether a backlog affected neighbouring events from the same source. If only one record arrived late, compare its source sequence number with adjacent records. Retain the original timestamps alongside the normalized timeline so the next analyst can reproduce the calculation and distinguish an ingestion delay from time spent on human review.
+
+:::predict At 23:41, the database audit log records a DELETE by mgr118, Windows logs show the account signed in at 23:37, and the SIEM alert arrived at 23:42. Which record should anchor the event time, and why?
+Use the database audit log as the event-time source because it records the database action directly; use the Windows and SIEM records to corroborate identity context and alert timing.
+:::
+
+:::warning Common pitfalls
 - **Stopping at the SIEM alert.** Confirm with the raw events behind it.
 - **Ignoring status codes and logon types.** They distinguish wrong passwords from unknown users, and RDP from network logons.
 - **Trusting local history files.** Attackers delete or disable them; prefer central command logging.
 - **Mixed time zones.** Normalize to UTC before building a timeline.
 - **Repeating SOAR steps.** Read what the playbook already did.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret Windows Security events such as 4624, 4625, 4672, 4688, 4720 and 1102.
 - Read Linux auth and syslog lines for SSH and sudo activity.
 - Use SIEM alerts and SOAR case records to understand an event and its status.
 - Use command line logs to identify attacker actions.
+:::
 
 ## Summary
 

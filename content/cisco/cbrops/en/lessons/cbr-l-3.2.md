@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An analyst gets an EDR alert from a Windows file server and, an hour later, a related alert from a Linux web server. The Windows alert mentions "a new value under HKLM\Software\Microsoft\Windows\CurrentVersion\Run", "wmiprvse.exe spawned powershell.exe" and "a handle to lsass.exe opened with read access". The Linux alert mentions "a process forked from the web server user", "a new systemd service" and "a symbolic link in /tmp pointing to /etc/shadow". To decide whether these are attacks, the analyst needs to understand the operating system components each alert names.
+:::
 
 ## What you need to know
 
@@ -125,19 +125,27 @@ Linux web server WEB-07
 
 On Windows, WMI was used to start PowerShell remotely, which then read LSASS memory to steal credentials and set up persistence through a Run key and a new service. On Linux, the web server's worker process forked a shell that downloaded and ran a script, a symlink in /tmp targets the shadow password file, and a new systemd unit runs a binary from /tmp. Both hosts need isolation, credential resets and forensic collection.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Ignoring parent processes.** The parent often reveals the attack path.
 - **Assuming WMI activity is always admin work.** Check who initiated it and what it ran.
 - **Missing autostart locations.** Run keys, services, scheduled tasks, systemd units and cron all provide persistence.
 - **Overlooking handles to LSASS.** Read access from unusual programs suggests credential dumping.
 - **Forgetting that Linux configuration is in files.** Changes to /etc and new unit files are key evidence.
+:::
 
-## Exam focus
+:::predict FS-02 shows a new service installed during a documented endpoint agent update, signed by the approved publisher; WEB-07 shows a web worker launching an unapproved shell and a new unit from a writable temporary path. Which host has stronger evidence of unauthorized change?
+WEB-07 has stronger evidence: the shell ancestry, unapproved execution, and unit path jointly conflict with normal service administration. FS-02's service aligns with a documented, signed update. Preserve both records, validate the Linux unit owner and timeline, and avoid treating the Windows service name alone as proof of compromise.
+:::
 
+:::exam-lens Exam focus
 - Identify processes, threads, memory allocation, registry, WMI, handles and services in Windows.
 - Identify processes, fork, daemons, permissions, symbolic links and logs in Linux.
 - Recognize how attackers abuse these components in a scenario.
+:::
+
+### Evidence review and competing explanations
+
+For host pair FS-02 and WEB-07, the analyst must distinguish normal operating system activity from meaningful changes. Windows services, registry values, WMI processes, handles, and event logs describe different mechanisms; Linux process ancestry, systemd units, permissions, symbolic links, and journal entries do the same. A new service name alone is weak evidence because software updates create services routinely. The more useful combination is a service installed outside the change window, running from a user-writable directory, with a parent process that does not match the normal deployment tool. On Linux, a web worker creating a child process can be legitimate application behavior, so the analyst checks the executable, account, command line, and service logs before drawing a conclusion. A symbolic link to a sensitive file is concerning only in context: package managers and backup jobs also create links. Inspect the owner, target, creation time, and process that used it. For the Windows handle alert, an access request to a protected process is a reason to investigate, but a security product may legitimately inspect process memory. Verify the requesting process signer and role, its access rights, and the change record. This evidence-led approach avoids treating a component name as an attack verdict. Preserve logs before remediation, because a restart can remove transient process ancestry and memory context. Compare both hosts against their approved baselines and document which facts are directly observed versus inferred.
 
 ## Summary
 

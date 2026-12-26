@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A defense supplier discovers that design documents for a radar component were copied from its engineering file server. The CEO asks two questions in the first briefing: "Who did this?" and "Can we take them to court or report them to the authorities?" The incident lead explains that attribution is part of the investigation, but that it must be built carefully from evidence: which assets were touched, what indicators were found, which threat actor uses those indicators and behaviors, and whether the evidence was handled in a way that will hold up later.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,29 @@ The loader matches a public report, but such tools are sold or shared. The domai
 
 Knowing the likely actor, the team hunts for that group's other known techniques, such as a second persistence method that the report describes, and finds one more compromised host that the first sweep missed.
 
-## Common pitfalls
+### Assess the independence of two reports
+Two intelligence summaries name the same organization. Before counting them as two independent assessments, follow the references. Both cite a single incident bulletin, and that bulletin gives a moderate confidence rating. A third internal report confirms that the affected workstation contacted a listed address, but the workstation record contains no information about who controlled that address at the time.
 
+Separate the conclusions in the handoff. The workstation owner can act on the confirmed contact and preserve relevant endpoint records. The intelligence team can investigate the proposed attribution without delaying that work. Document the shared source of the two summaries and what a new observation would need to establish. For example, an independently verified record of infrastructure ownership during the incident would be more relevant than another copy of the same bulletin. If a later report changes the attribution, the evidence supporting the original containment decision should still be clear.
+
+:::predict The evidence register has a matching loader, similar domain naming, and familiar archive behavior, but the loader is shared and the infrastructure overlap is partial. What attribution confidence should the incident lead report?
+The lead should report moderate confidence in the named group because the indicators and behaviors align, but none is unique.
+:::
+
+:::warning Common pitfalls
 - **Rushing to name an actor.** Shared tools and false flags mislead; state confidence and evidence.
 - **Relying only on IoCs.** Attackers change hashes and domains; IoAs show behavior that persists.
 - **Skipping asset context.** What was targeted often reveals motive.
 - **Weak chain of custody.** Undocumented handling can make evidence unusable.
 - **Treating attribution as the goal.** Containment and recovery come first; attribution supports them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the role of attribution and why it is often uncertain.
 - Distinguish indicators of compromise from indicators of attack.
 - Explain how assets and threat actors fit into attribution.
 - Explain chain of custody and why it matters.
+:::
 
 ## Summary
 

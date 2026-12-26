@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SOC analyst at a company that runs employee benefits for other businesses investigates an alert: a cloud storage bucket was made public for six hours over the weekend. The bucket contains thousands of files. Before anyone can decide whether this is a minor mistake or a reportable breach, the team needs to know what kind of data was in it. A list of file names suggests a mix: spreadsheets with names and salaries, PDFs of medical claim forms, a folder of password reset answers, and the source code for the company's benefits calculator. Each type brings different duties and a different priority.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,24 @@ The access logs show 14 unknown IP addresses downloaded files during the six hou
 
 PHI exposure triggers the business associate agreement with the client health plans and HIPAA breach analysis, led by legal and the privacy officer. PSI exposure triggers forced reset of security questions and passwords for the affected users and a move to stronger authentication. PII exposure brings in data protection laws in the states and countries of the employees. IP exposure is reported to the CTO and the product owner, and the code is checked for embedded secrets, which are rotated. The SOC's part is fast recognition, preserved access logs and an accurate list of which files were downloaded.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating all data the same.** Type decides duties and deadlines.
 - **Ignoring PSI.** Exposed passwords and answers allow immediate takeover.
 - **Forgetting linkable data.** Fields that seem harmless can identify people when combined.
 - **Assuming IP is unregulated.** Contracts and trade secret law still apply.
 - **No data map.** Without knowing where sensitive data lives, scoping is slow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define and recognize PII, PSI, PHI and intellectual property.
 - Give examples of each data type.
 - Explain why the data type affects incident severity and notification.
 - Know that SP 800-122 covers PII and that HIPAA governs PHI in the US.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+Filenames are clues, not a reliable data inventory. Sample records with authorized privacy or data owners, inspect metadata and access logs, and establish which objects were reachable or downloaded during the exposure. PII can be identifying alone or linkable when combined with other fields. PHI depends on individually identifiable health information and the applicable context, including the covered entity or business associate relationship. Passwords, recovery answers, tokens, and private keys are authentication secrets even when they do not fit a familiar regulatory label. Source code and pricing logic may be intellectual property with contractual or trade-secret implications. Synthetic data lowers privacy impact only if it is genuinely non-identifying; copied production records with masked names can remain linkable. Provide decision makers with confirmed categories, uncertain categories, object counts, time window, access evidence, and the method used to sample. Clearly label what is not yet known. The SOC should not make a legal notification determination alone, but it must route facts quickly enough for legal and privacy teams to assess obligations. A common error is to call the event harmless because most files were synthetic. Another is to label every object regulated based on a folder name. Both conclusions skip evidence. Preserve access logs, restrict further exposure, and avoid copying sensitive samples into ordinary tickets. Record the data owner and retention location. After the incident, improve classification tags and retention so future scoping can rely on trustworthy metadata. The response priority should reflect sensitivity, affected population, access evidence, and business impact, not just the largest file count.
 
 ## Summary
 
@@ -112,3 +116,7 @@ PHI exposure triggers the business associate agreement with the client health pl
 - PHI is identifiable health information under HIPAA.
 - Intellectual property is valuable business information such as code and designs.
 - The data type shapes priority, stakeholders and reporting duties.
+
+:::predict A shared bucket was exposed for two hours. Its filenames mention payroll and claims, but a sample shows some records are synthetic training data, while another folder contains named employees and account recovery answers. What should the SOC report to privacy and business owners while classification is still being confirmed?
+Report confirmed and uncertain data categories, exposed object scope, access evidence, and the sampling method. Route legal notification decisions to authorized privacy and legal owners. Revisit the evidence before escalating the conclusion.
+:::

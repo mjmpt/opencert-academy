@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-sized insurance company had a breach that started on a file server nobody remembered owning. It was not in the inventory, so it was never scanned; it was not in the patch tool, so it was two years behind on updates; and it ran with the default local administrator password from its original build. The new CISO asks the SOC lead to explain how the five management programs on the audit plan (asset, configuration, mobile device, patch and vulnerability management) fit together, and which failure let the attacker in. The answer is that all five failed at once, and they failed because the first one did.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,24 @@ The plan starts with discovery: compare DHCP, DNS, AD computer objects, network 
 
 The SOC gets a new detection too: an alert for any host that sends traffic but is not in the inventory.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Inventory as a one-time project.** It decays within months unless it is fed continuously.
 - **Scanning from a stale list.** Unknown assets are never scanned.
 - **Patching without testing or without a deadline.** Both cause problems: outages or long exposure.
 - **Treating CVSS as the only priority input.** Exploitation and exposure matter as much as severity.
 - **Ignoring drift alerts.** They can be the first sign of an intrusion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define asset, configuration, mobile device, patch and vulnerability management.
 - Explain why asset management comes first.
 - Know the difference between finding vulnerabilities and fixing them with patches.
 - Recognize MDM features: enrollment, policy, remote lock and wipe, containerization.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+The contradictory records make inventory reconciliation the first decision. A retired label may be an administrative error, a reused device name, or a delayed record. The management check-in proves that some enrolled endpoint using that identity contacted the service, but it does not by itself prove the physical device or current owner. Compare the serial number, enrollment ID, assigned user, last check-in, and network authentication record. Verify whether the scanner result maps to the same hardware and whether the vulnerable component is installed. If the device is active and exposed, prioritize a supported patch or compensating control based on exploitability, business role, and deployment risk. If it is truly retired, confirm wipe or disposal evidence and correct the inventory so the stale record does not hide a different asset. Configuration management supplies the approved state; patch management changes software; vulnerability management ranks and tracks the weakness; asset management identifies ownership and criticality. These records must agree enough to support a decision. A patch pushed to the wrong device can disrupt a field workflow, while closing a real exposure because of a stale label leaves risk untreated. Keep the ticket linked to the confirmed identifier and record the verification source, owner, change window, validation result, and any exception expiry. Follow up by fixing the synchronization gap that created the contradiction.
 
 ## Summary
 
@@ -122,3 +126,7 @@ The SOC gets a new detection too: an alert for any host that sends traffic but i
 - MDM brings phones and tablets under policy and compliance checks.
 - Patch management installs updates on a planned, risk-based schedule.
 - Vulnerability management finds, prioritizes, fixes and verifies weaknesses.
+
+:::predict A monthly report flags an exposed library on a mobile device used by a field supervisor. The asset register lists the device as retired, while mobile management reports a check-in yesterday and the vulnerability scanner shows an old operating system. Should the team close the finding as stale, patch immediately, or first reconcile the records? Give the evidence that resolves the competing explanations.
+Reconcile the device identity using serial and enrollment identifiers before closing or patching. If active and affected, prioritize a supported fix; if retired, verify wipe or disposal and correct the stale record. Revisit the evidence before escalating the conclusion.
+:::

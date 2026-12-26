@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SOC analyst at a logistics company receives an alert: a warehouse PC may have downloaded malware from a website. The SOC has six data sources available: a tcpdump capture from a sensor on the warehouse VLAN, NetFlow from the core switches, logs from a next-generation firewall at the internet edge, logs from an older stateful firewall between the warehouse and the data center, web proxy filtering logs, and email security logs. The shift lead asks: "Which source answers which question? Do not pull everything; tell me where to look first."
+:::
 
 ## What you need to know
 
@@ -81,7 +81,11 @@ An **NGFW** adds application identification, user identity, intrusion prevention
 
 - Answers: how a phishing email or malicious attachment arrived, who else received it, whether it was blocked.
 
-### Summary table
+#### Evidence review and competing explanations
+
+For ticket WH-418, the endpoint alert says a workstation contacted a newly registered domain and transferred 18 MB, but the alert does not establish what crossed the link. The analyst starts with the web filter record to identify the account, URL category, and action, then correlates its timestamp and client address with the firewall session. The firewall confirms that the connection was permitted and records the translated address, while NetFlow shows the byte increase and a second connection to the same destination. These records narrow the question but cannot establish file contents. A short packet capture exists at the warehouse sensor, yet TLS prevents reading the payload. The competing explanation is an approved cloud backup client uploading a project archive. The application control log identifies the process as the backup agent, and the change ticket confirms a scheduled migration. Those facts lower concern, but the unusual domain and volume still warrant checking the proxy category and destination ownership through approved internal records. The lesson is to match each source to a question and state the limit of the evidence. A flow is not a file, and an alert is not a verdict.
+
+## Summary table
 
 | Source | Data type | Content visible | Best question |
 |---|---|---|---|
@@ -125,19 +129,23 @@ Alert: possible malware download, warehouse PC WH-PC-17 (10.50.2.17)
 
 The web filter gave the user and URL in seconds. The NGFW confirmed the file was malicious and showed the policy only alerted. The packet capture provided the file itself for sandboxing. NetFlow revealed the beaconing and the scanning that followed, without any payload. The stateful firewall proved the spread to the data center was blocked. The email filter showed the delivery path and two more users to check. No single source told the whole story.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting payload in NetFlow.** Flow records carry metadata and counters only.
 - **Treating a stateful firewall log as application data.** It knows ports and states, not applications.
 - **Capturing packets everywhere.** Full capture is expensive; place it where content matters.
 - **Forgetting email logs in a web incident.** Many malicious downloads start with a link in an email.
 - **Assuming filters see HTTPS URLs.** Without decryption, a web filter sees mainly the domain.
+:::
 
-## Exam focus
+:::predict WH-418 shows a permitted 18 MB TLS session from a workstation to a new domain, while proxy logs name the signed backup client and a migration ticket covers that host. Is there enough evidence to call this confirmed malware exfiltration?
+No. The session volume is a triage signal, not proof of content or intent. Correlate the domain and exact time with approved change records and endpoint process telemetry, then document that packet payload was unavailable under TLS. Escalate only if those records conflict or the destination lacks an authorized business purpose.
+:::
 
+:::exam-lens Exam focus
 - Identify the data provided by tcpdump, NetFlow, NGFW, stateful firewalls, AVC, web content filtering and email content filtering.
 - Match an investigation question to the source that answers it best.
 - Recognize which sources include payload and which only metadata.
+:::
 
 ## Summary
 

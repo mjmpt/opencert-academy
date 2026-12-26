@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer runs a customer portal where clients look up policies, upload documents and send messages to their agent. Over one weekend, the web application firewall (WAF) logs thousands of blocked requests, and on Monday a customer complains that a pop-up appeared on the message page asking her to re-enter her password. The SOC analyst is asked to go through the logs, identify which attacks were attempted, which might have succeeded, and what the developers should fix first.
+:::
 
 ## What you need to know
 
@@ -117,20 +117,75 @@ Web server log (allowed), Saturday
 
 The SOC removes the malicious message, blocks the external domain at the proxy, resets passwords for anyone who submitted the fake form (identified from proxy logs showing posts to that domain), and opens a high-priority defect: encode message output and add a Content Security Policy. The WAF missed the payload because it was written in a form its rules did not match, which is a reminder that a WAF is a layer, not the fix.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-2-6-validate-sensor",
+  "type": "branch",
+  "title": "Validate the branch sensor path",
+  "prompt": "A routing change coincides with fewer alerts. Interface counters show traffic on an alternate link that the sensor does not monitor.",
+  "start": "health",
+  "nodes": {
+    "health": {
+      "prompt": "What should the analyst establish first?",
+      "choices": [
+        {
+          "label": "Declare the change successful because the sensor process reports healthy.",
+          "verdict": "avoid",
+          "outcome": "A healthy process can still receive an empty feed.",
+          "explain": "Process health does not prove traffic coverage. The alternate-link counters indicate a plausible blind spot."
+        },
+        {
+          "label": "Compare the intended route and sensor feed, then validate the path with approved test traffic and matching firewall logs.",
+          "verdict": "best",
+          "outcome": "The test checks whether traffic reaches the monitoring point.",
+          "explain": "This directly tests whether the sensor receives the relevant traffic and checks the result against an independent control record.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The path test confirms the alternate link is missing from monitoring. What is the next action?",
+      "choices": [
+        {
+          "label": "Request a documented mirror or approved sensor placement change, then repeat the same validation and record coverage.",
+          "verdict": "best",
+          "outcome": "The proposed change restores visibility through an approved path.",
+          "explain": "A controlled network change restores the intended observation point and the repeated test provides evidence of the outcome."
+        },
+        {
+          "label": "Disable the upstream ACL so all traffic reaches the old sensor.",
+          "verdict": "avoid",
+          "outcome": "Removing the ACL weakens traffic controls.",
+          "explain": "Removing a control can expose systems and still may not correct the routing path. Fix monitoring through approved design changes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Relying on a WAF alone.** Fix the code with parameterized queries and output encoding.
 - **Confusing reflected and stored XSS.** Stored XSS is saved and affects every viewer; reflected needs the victim to open a crafted link.
 - **Assuming blocked means safe.** Check whether other variants were allowed.
 - **Running applications as administrator or root.** Least privilege limits command injection damage.
 - **Blacklisting characters.** Attackers encode around block lists; use allow lists and safe APIs.
+:::
 
-## Exam focus
+:::predict Following CHG-882, IDS alerts fell 70 percent, but interface counters show traffic on an unmonitored alternate link and the sensor health check is green. Does the alert drop demonstrate that risk fell?
+No. A healthy process can still lack traffic visibility. Validate the monitored path with approved test traffic and compare route, mirror, and firewall logs. The alternate-link evidence supports a collection blind spot, so report monitoring coverage as degraded until the sensor receives the intended traffic.
+:::
 
+:::exam-lens Exam focus
 - Describe SQL injection, command injection and XSS and how each works.
 - Recognize each attack from log entries or payload examples.
 - Distinguish reflected, stored and DOM-based XSS.
 - Match each attack to its main defenses.
+:::
+
+### Evidence review and competing explanations
+
+At branch B-17, a monitoring dashboard reports a sudden drop in IDS alerts after a routing change. One explanation is that the new policy blocked hostile traffic earlier. Another is that the sensor lost access to a traffic path. Change records show that an ACL was applied upstream, while interface counters show packets arriving on the alternate link that the sensor does not monitor. The firewall deny log contains a smaller number of blocked attempts, but that does not account for the full reduction. The analyst therefore avoids reporting improved security from a decrease in alerts alone. A sensor health check confirms it is running, which rules out a process failure but not a visibility gap. The network team validates the route and places a documented mirror on the permitted segment. Afterward, ordinary test traffic appears in the sensor and expected deny events match the firewall. This controlled validation distinguishes a functioning sensor from a sensor positioned where relevant traffic no longer passes. In an incident, absence of an alert can mean no event, a blocked event, a collection failure, or a blind spot. Record which of those explanations was tested and what evidence supports the chosen one. Do not disable controls to create visibility; use approved logging and monitoring points.
 
 ## Summary
 

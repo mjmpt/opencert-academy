@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A threat hunt at an energy company finds a server in the operations network that resolves thousands of strange subdomains each day, a PowerShell command line on an engineer's laptop that is one long block of random-looking characters, and HTTPS sessions from a jump host to a cloud provider address that last for days. None of these triggered an alert. The hunt lead asks the team to explain each finding: what evasion technique is being used, why the existing controls missed it, and what evidence still reveals it.
+:::
 
 ## What you need to know
 
@@ -119,20 +119,28 @@ DNS is allowed everywhere and rarely inspected for volume. The encoded PowerShel
 
 The team adds three rules: DNS queries with labels over 30 characters to a single domain more than 1,000 times per hour; PowerShell with `-enc` or `-EncodedCommand` from non-admin users; and TLS sessions longer than 12 hours to addresses with self-signed certificates.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating encoding as encryption.** Base64 and hex are trivially decoded.
 - **Trusting allowed protocols.** DNS and HTTPS are favorite tunnels precisely because they are allowed.
 - **Signature-only detection.** Obfuscation defeats static signatures; watch behavior.
 - **Not logging decoded scripts.** Enable PowerShell script block logging to see what actually ran.
 - **Ignoring built-in tools.** Living off the land looks like admin work; check parent processes and context.
+:::
 
-## Exam focus
+:::predict DNS-052 contains regular long-label queries from a non-inventory process, followed by TLS to one returned address; resolver logs identify the client workstation. Is command-and-control proven?
+No. The sequence is suspicious and attributable to the workstation and process, but encrypted-session content and purpose remain unknown. Preserve resolver and endpoint records, check the destination against approved intelligence, and follow incident response criteria before containment. State the observed indicators without claiming unseen commands.
+:::
 
+:::exam-lens Exam focus
 - Describe tunneling, encryption, proxies and obfuscation as evasion techniques.
 - Recognize signs of DNS tunneling, encoded commands and proxied C2.
 - Distinguish encoding from encryption.
 - Suggest detections based on behavior rather than signatures.
+:::
+
+### Evidence review and competing explanations
+
+In incident DNS-052, a workstation generated a burst of queries to a domain that has no business owner in the asset catalog. The first explanation is malicious command traffic. A competing explanation is a misconfigured inventory agent retrying a failed lookup. DNS logs show repeated long labels and consistent intervals, while endpoint records identify the process issuing the requests. The process is not the approved inventory agent, and the workstation owner confirms no planned software change. Those facts increase concern, but a query pattern by itself does not prove what the responses contained or whether a remote command was received. The resolver logs show mostly negative answers and one response with an address; flow records then show a short TLS connection to that address. Since the encrypted session hides content, the analyst records the observable chain and seeks endpoint process details and approved threat intelligence results. The analyst also checks for shared resolver infrastructure: a single busy recursive resolver can aggregate many client requests, so source attribution must use client-aware query logging. A safe response isolates only when the incident process authorizes it and preserves the current evidence. Blocking a domain without understanding its scope can disrupt unrelated services if the domain is shared. The conclusion should separate observed DNS activity, the process that generated it, and the still-unknown purpose of the TLS connection.
 
 ## Summary
 

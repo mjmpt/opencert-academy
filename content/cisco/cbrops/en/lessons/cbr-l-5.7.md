@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail chain's SOC has NetFlow from its data center core switches and firewall logs from every store. Alerts are noisy, and the SOC lead believes many real problems are missed because nobody knows what "normal" looks like. Last month a point-of-sale server sent data to an unknown host for nine days before a bank noticed fraud. The lead assigns an analyst to build a network profile for the payment environment: how much traffic it normally carries, which ports it uses, how long its sessions last, and which addresses belong to critical assets. Then the SOC will alert on deviations from that profile.
+:::
 
 ## What you need to know
 
@@ -89,19 +89,23 @@ The SOC adds rules: outbound traffic from 10.50.0.0/24 to any destination outsid
 
 Replaying last month's flow data against the new rules, the analyst finds that the compromised server sent HTTPS traffic to an address not on the processor list every night between 02:00 and 02:20 for nine days, at about 8 Mbps. Two rules would have fired on the first night. The SOC lead uses this replay to justify the profile work to management.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Profiling too short a period.** Weekends and month-end look different.
 - **Never updating the profile.** Network changes turn old baselines into noise.
 - **Trusting ports alone.** Attackers use 443 and 53 to blend in.
 - **Ignoring direction.** Outbound from critical servers is often more important than inbound.
 - **No asset list.** Without critical address space, priorities are guesses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the four network profile elements: total throughput, ports used, session duration, critical asset address space.
 - Link deviations to threats: high night throughput (exfiltration), new ports (backdoors), long sessions (tunnels), many short sessions (scans), regular sessions (beacons).
 - Know that NetFlow and IPFIX are common data sources for profiling.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+The Cyber Kill Chain can organize observable stages, such as delivery, execution, command and control, and actions on objectives. It is a planning aid, not proof that every event follows a fixed sequence. The Diamond Model relates an adversary, capability, infrastructure, and victim, while meta-features such as time and direction help describe the relationship. In this case, the analyst has observations about a script, a recurring connection, and a victim asset. The business integration is a competing explanation that should be tested against deployment records, script signature and path, destination ownership, and expected timing. Without evidence identifying an operator, the adversary feature remains unknown. Without recovering or characterizing the script, capability is only partially understood. A recurring connection may resemble command and control, but regularity alone also fits polling integrations and monitoring agents. ATT&CK can help label observed techniques when the evidence supports a mapping; it should not fill gaps with assumed intent. Document each fact with its source and confidence, then state hypotheses separately. If the destination and script match approved integration configuration and the service owner confirms the schedule, classify the activity as authorized while preserving the rationale. If they do not match, scope related endpoints and escalate under policy. The models are useful because they expose missing evidence and guide defensive questions. They become misleading when an analyst forces an event into every phase or treats infrastructure overlap as attribution. Keep the conclusion proportional to the evidence.
 
 ## Summary
 
@@ -110,3 +114,54 @@ Replaying last month's flow data against the new rules, the analyst finds that t
 - Ports used reveal new services and channels.
 - Session duration exposes tunnels, scans and beacons.
 - Critical asset address space focuses monitoring where it matters most.
+
+```oca-lab
+{
+  "id": "cbrops-5-7-branch-decision",
+  "type": "branch",
+  "title": "Use models without overclaiming",
+  "prompt": "Choose the response supported by the evidence, then reassess after the new case fact appears.",
+  "start": "models",
+  "nodes": {
+    "models": {
+      "prompt": "A script runs and makes regular encrypted connections. The service owner says it is an integration, but no current deployment record is available. What should the analyst conclude now?",
+      "choices": [
+        {
+          "label": "Record the process and connection as observations, keep intent and attribution unknown, and test the integration claim against configuration and owner records.",
+          "verdict": "best",
+          "outcome": "The record separates observed network activity from inferred intent.",
+          "explain": "This describes evidence precisely while evaluating a competing explanation. Map techniques only where observed behavior supports the mapping.",
+          "next": "followup"
+        },
+        {
+          "label": "Label the activity command and control and attribute it to a named adversary based on regular timing.",
+          "verdict": "avoid",
+          "outcome": "The report attributes a routine pattern without corroboration.",
+          "explain": "Regular timing does not establish malicious intent or attribution. The available facts support a hypothesis, not a named actor."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The approved configuration matches the process path, destination, and schedule. What is the proportionate disposition?",
+      "choices": [
+        {
+          "label": "Close as authorized with the confirming records and rationale attached, while retaining the evidence trail.",
+          "verdict": "best",
+          "outcome": "The closure records why the integration matches approved behavior.",
+          "explain": "The matching configuration and schedule support the business explanation. Document why the activity is considered authorized."
+        },
+        {
+          "label": "Keep treating the connection as confirmed malicious because encrypted traffic cannot be inspected.",
+          "verdict": "avoid",
+          "outcome": "A verified service continues to generate an unwarranted incident.",
+          "explain": "Encryption limits content visibility but does not itself indicate maliciousness. Available configuration evidence supports the authorized integration."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A sensor sees a document open, a script execute, and a recurring outbound connection from a workstation. No malware file is recovered, and the account owner says the connection is part of a business integration. How can the analyst use the Cyber Kill Chain and Diamond Model without turning sequence into a claim about attribution?
+Describe the script and recurring connection as observations, keep attribution unknown, and test the integration explanation against deployment, destination, and schedule records. Revisit the evidence before escalating the conclusion.
+:::

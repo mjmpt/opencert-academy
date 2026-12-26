@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering firm that does both commercial and defense work fails an internal audit. The auditor's findings are blunt: project folders are shared by whoever created them, with no review; a former contractor still has access to a defense design folder; and anyone in the building can open the HR share after 22:00 because the night-shift exception was never removed. The CISO asks the security team to propose an access control model for each kind of data, and the SOC wants the change to produce logs it can actually use in an investigation.
+:::
 
 ## What you need to know
 
@@ -126,20 +126,32 @@ This log line is accounting in action. If the former contractor tries again, the
 
 MAC for the whole firm would block normal commercial work; DAC everywhere is how the audit findings happened. Mixing models by data class gives strict control where the risk is high and simple control where it is not.
 
-## Common pitfalls
+### Worked access review: explain a time-based denial
 
+The contractor's project role and the shift policy answer different questions. The role says which project actions the identity may perform; the time rule says when the request is eligible. A successful request at 09:00 followed by a denial at 17:00 can be consistent with a defined shift boundary, but first compare the exact resource, action, identity, and policy evaluation result. Do not infer the cause from a user-facing denial message alone. The logs should show whether the identity was authenticated and then denied by authorization, or whether authentication itself failed.
+
+Check the policy version and its effective time zone, the contractor's assigned shift, and the request timestamp recorded by the service. Compare the denied request with an allowed request for the same project and action. If the denied event identifies a time condition, the evidence supports an authorization decision. If it reports an expired credential or failed second factor, investigate authentication and credential lifecycle instead. A project role does not override a time-based rule, and a valid credential does not guarantee authorization outside its policy window.
+
+Preserve the access decision, policy identifier, relevant identity attributes, and approval record in the ticket. Confirm whether the contractor has an approved exception before changing the time rule. If access needs to continue after hours, request a narrow, time-limited authorization through the normal owner rather than granting a broader permanent role. After an approved change, test one permitted action and one denied action and confirm both are logged with the expected reason. This verifies the actual policy boundary without exposing unrelated project data.
+
+:::warning Common pitfalls
 - **Confusing rule-based with role-based.** Rule-based applies admin rules to all requests; role-based ties permissions to job roles.
 - **Leaving DAC on sensitive data.** Owners grant access without review; use central models for sensitive data.
 - **Forgetting leavers.** Without automated deprovisioning, old accounts keep access.
 - **Permanent exceptions.** Time-limited needs should get time-limited access.
 - **No accounting.** Without access logs, the SOC cannot investigate misuse.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify DAC, MAC, nondiscretionary, RBAC, ABAC, rule-based and time-based access control from a description.
 - Explain who decides access in each model.
 - Describe authentication, authorization and accounting and why each matters.
 - Choose a model for a given data sensitivity and business need.
+:::
+
+:::predict A contractor with a project role is allowed at 09:00 and denied at 17:00 under a shift-time policy. What explains the change and how can logs distinguish it from expired credentials?
+The time condition explains the decision. Review the policy evaluation, timestamp and zone, effective role, and account state; an expired credential would show a different authentication or authorization reason.
+:::
 
 ## Summary
 

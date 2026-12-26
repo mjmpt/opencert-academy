@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SOC analyst at a regional logistics company receives an IDS alert titled "possible ARP spoofing" from the warehouse network, followed twenty minutes later by an alert for "suspicious DNS TXT responses" from the same subnet. The senior analyst asks for a short note before the shift change that answers three questions: is a device on the warehouse VLAN pretending to be the default gateway, is someone moving data out through DNS, and are the two alerts connected? The only evidence is a 15-minute packet capture from a SPAN port and the IDS alert text. Every answer has to come from header fields, because the payloads are mostly encrypted.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,25 @@ Host 10.20.0.57 is the scanner's own IP. Long random labels under one parent dom
 
 The note lists the evidence by frame number, the two MAC addresses, the tunnel domain, query counts and times in UTC. It recommends isolating the scanner at the switch port, blocking the domain at the DNS resolver, and checking the ARP caches of other warehouse devices. It also records what headers cannot show: what data left, since the payload is encoded.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Ignoring the EtherType.** It tells you whether you are looking at ARP, IPv4 or IPv6 before you read anything else.
 - **Trusting a single field.** TTL and user agent can be faked. Look for consistency across several fields.
 - **Reading flags without context.** A single RST is normal; thousands to many ports are not.
 - **Missing IPv6.** Many networks run IPv6 by default, and rogue router advertisements are easy to overlook.
 - **Treating DNS as harmless.** It is one of the most common channels for covert exfiltration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the key fields of Ethernet, ARP, IPv4, IPv6, TCP, UDP, ICMP, DNS, HTTP and SMTP headers.
 - Recognize scans from TCP flag combinations: SYN, NULL, FIN and Xmas.
 - Recognize ARP spoofing from duplicate or unsolicited replies.
 - Spot DNS tunneling from query length, record types and volume.
 - Use HTTP and email header fields to identify suspicious clients and spoofed senders.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+The repeated SYNs across ports support scan-like discovery, not proof of compromise. A reset indicates the observed connection did not complete; it does not identify who initiated the activity or why. Compare source ownership, timing, TCP flags, destination pattern, DNS context, and endpoint process telemetry. A misconfigured health check can also fan out, so the analyst should test that explanation against its configured targets and schedule. IP source addresses can be spoofed in some settings, and NAT can make a host appear shared. Correlate timestamps and flow direction before assigning an endpoint. DNS query and response fields can show whether a name resolved to the contacted address, but cached answers and split-horizon DNS complicate a single lookup. HTTP host and request fields may identify a virtual service, yet encrypted payloads limit what a passive sensor can see. Treat the capture as a bounded observation. Preserve the packet timestamp, sensor location, interface, filter, and clock basis. Ask whether the sensor saw both directions; missing return traffic can make a healthy exchange look incomplete. The defensible disposition is a scan-like pattern requiring endpoint and change context, not a declaration that the workstation was breached. Escalate if endpoint evidence, authentication logs, or successful application activity establishes follow-on behavior.
 
 ## Summary
 
@@ -129,3 +133,7 @@ The note lists the evidence by frame number, the two MAC addresses, the tunnel d
 - TCP flags and sequence numbers reveal scans, floods and hijacking.
 - DNS query length, type and rate expose tunneling.
 - HTTP and mail headers identify unusual clients and forged senders.
+
+:::predict In a support ticket, a sensor records repeated TCP connections to a service that normally receives few requests. The capture shows SYN packets from one workstation to many destination ports, followed by resets, while application logs show no successful sessions. Is this evidence of a completed compromise, a port scan, or a broken client? Explain which header fields support the strongest conclusion and what additional evidence would change it.
+The capture supports scan-like discovery, not proof of compromise. Verify the source endpoint and its expected health-check behavior, then correlate with endpoint and application logs. Revisit the evidence before escalating the conclusion.
+:::

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company preparing for a GDPR and PCI-DSS assessment discovers four data exposure risks across its analytics and compute environment. First, customer exports landed in Cloud Storage and BigQuery containing unmasked national IDs and credit card numbers, and downstream analytics teams need to join customer records without seeing plaintext PII. Second, two Cloud Storage buckets still have object-level ACLs granting `allUsers` read access. Third, database passwords and third-party API tokens are stored in Compute Engine VM custom metadata and plain environment variables. Fourth, marketing analysts running SQL queries on a BigQuery customer table can read sensitive `ssn` and `salary` columns even though they only need purchase totals. You must secure every layer.
+:::
 
 ## What you need to know
 
@@ -152,20 +152,24 @@ gcloud compute project-info add-metadata \
   --project=prod-analytics-01
 ```
 
-## Common pitfalls
+:::predict A support export contains customer email addresses in a column tagged `contact_email`; the analyst needs stable joins across monthly files but must not recover original addresses; which evidence-backed de-identification choice meets both conditions?
+Use a keyed cryptographic hash transformation such as CryptoHash with an HMAC key. A consistent keyed output supports joins across the files, while the transformation is one-way for this workflow. Confirm the same protected key and configuration are used for each batch, and restrict access to the transformed dataset as well as the source.
+:::
 
+:::warning Common pitfalls
 - **Storing secrets in Compute Engine metadata or Cloud Run plain environment variables.** Both are visible in describe calls (`compute.instances.get`, `run.services.get`) and console UIs. Always store credentials in **Secret Manager** and grant `secretAccessor` per secret.
 - **Granting `roles/secretmanager.secretAccessor` at the project level.** Any workload in the project can then read every secret in that project. Bind `secretAccessor` on the individual secret resource.
 - **Using irreversible masking when downstream teams must join records or reverse tokenization.** Use `CryptoHashConfig` for one-way joins, `CryptoDeterministicConfig` for reversible joins, and **FPE** (`CryptoReplaceFpeFfxConfig`) when fixed column formats (16-digit cards, 9-digit SSNs) must stay valid.
 - **Confusing Cloud Storage public access prevention with Uniform bucket-level access.** Uniform bucket-level access disables legacy ACLs so IAM governs the bucket, whereas **Public access prevention** explicitly blocks `allUsers` and `allAuthenticatedUsers` IAM bindings and public ACLs. Enable both.
 - **Leaving legacy Compute Engine metadata endpoints (`v0.1`/`v1beta1`) enabled.** Legacy metadata endpoints do not require the `Metadata-Flavor: Google` HTTP header, making SSRF attacks trivial. Enforce `disable-legacy-endpoints=true` and `enable-oslogin=TRUE`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose **Sensitive Data Protection (SDP)** transformations accurately: **redaction/masking** (irreversible), **HMAC / CryptoHash** (consistent joins, irreversible), **CryptoDeterministic** (reversible), **Format-Preserving Encryption (FPE)** (keeps length/format), and **k-anonymity / l-diversity** (re-identification risk analysis).
 - Restrict data service access using **Uniform bucket-level access + Public access prevention** (Cloud Storage), **Authorized views / Policy tags / Dynamic data masking / Row-level security** (BigQuery), and **Private IP + SSL + Cloud SQL Auth Proxy + IAM DB authentication** (Cloud SQL).
 - Use **Secret Manager** with per-secret IAM bindings and versioning for all credentials, never VM metadata or plain env vars.
 - Harden Compute Engine metadata with **OS Login** (`enable-oslogin=TRUE`) and **`disable-legacy-endpoints=true`** (`Metadata-Flavor: Google`).
+:::
 
 ## Summary
 

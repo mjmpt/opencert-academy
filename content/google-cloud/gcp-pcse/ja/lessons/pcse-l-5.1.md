@@ -1,14 +1,52 @@
 ---
 id: pcse-l-5.1
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-5.1
 lang: ja
-title: "クラウドにおける規制および業界標準要件への準拠"
-summary: "責任共有モデルを適用し、コンプライアンススコープを決定し、Assured Workloads、Access Transparency、Access Approval、組織ポリシー、リージョン化を構成して、規制制御をGoogle Cloudサービスにマッピングします。"
+title: クラウドにおける規制および業界標準要件への準拠
+summary: 責任共有モデルを適用し、コンプライアンススコープを決定し、Assured Workloads、Access Transparency、Access Approval、組織ポリシー、リージョン化を構成して、規制制御をGoogle Cloudサービスにマッピングします。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/architecture/framework/security/compliance
+  title: Meet regulatory, compliance, and privacy needs (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - compliance
+- url: https://cloud.google.com/docs/security/overview/whitepaper
+  title: Google security overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - shared responsibility
+- url: https://cloud.google.com/assured-workloads/docs/overview
+  title: Overview of Assured Workloads (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - assured workloads
+- url: https://cloud.google.com/cloud-provider-access-management/access-transparency/docs/overview
+  title: Overview of Access Transparency (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - access transparency
+- url: https://cloud.google.com/cloud-provider-access-management/access-approval/docs/overview
+  title: Overview of Access Approval (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - access approval
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある多国籍のヘルスケア・決済企業が、規制対象ワークロード（米国のHIPAA患者記録、GDPR下のEU主権データ、およびPCI-DSSカード会員データ環境）をGoogle Cloudへ移行しています。コンプライアンス責任者は本番稼働前に3つの必須要件を提示しました。規制対象ワークロードを非規制対象の社内アプリからスコープ上厳格に分離すること、データと管理サポート担当者のアクセスを承認された地理的リージョン内に留め、Googleサポートエンジニアが顧客コンテンツを閲覧する前に顧客による暗号学的承認を必須にすること、そして外部監査人がネットワークセグメンテーション、暗号化、および完全な監査ログの網羅性を証明する技術的証拠を要求することです。コンプライアンス環境を設計し、すべての必須要件をネイティブのGoogle Cloud制御にマッピングする必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -112,20 +150,24 @@ gcloud projects add-iam-policy-binding prod-eu-patient-01 \
 
 4番目に、PCI-DSSカード会員データ環境（`prod-pci-cde`）を専用のVPCと**VPC Service Controls**境界内に分離し、すべてのCDEデータサービスで**Data Access監査ログ**を有効にし、**CMEK**と**均一なバケットレベルのアクセス**を強制して、継続的な監査証拠を提供するために**Security Command Center**コンプライアンスレポート（PCI-DSS / HIPAA / CISベンチマーク）をエクスポートします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Google Cloudのコンプライアンス認証によってデプロイしたアプリが自動的に準拠すると考えること。** Googleは基盤となるインフラとサービスを認証しますが（クラウド*の*責任共有）、IAM、暗号化の選択、ネットワークセグメンテーション、ロギング、データレジデンシ（クラウド*内の*責任）は引き続き顧客の責任です。
 - **EUまたは主権監査ログをデフォルトの`global` Cloud Loggingバケットにルーティングすること。** コンプライアンスのレジデンシ要件はログも対象とします。リージョナルCloud Loggingバケット（`europe-west4`）を作成し、ログストレージを必要なリージョン内に保持するよう組織/フォルダのログ設定または集約シンクを構成してください。
 - **すでにリソースが入った既存のフォルダにAssured Workloadsを遡って適用しようとすること。** Assured Workloadsは新しいコンプライアンスフォルダをプロビジョニングして管理します。（既存リソースがそのポリシーに準拠していることを確認した上で）既存のプロジェクトをAssured Workloadsフォルダへ移行する必要があります。
 - **事前のアクセス承認が必須であるにもかかわらずAccess ApprovalなしでAccess Transparencyのみを有効にすること。** Access Transparencyはイベント後またはイベント中にGoogle担当者のアクセスを*記録*します（検出的）が、**Access Approval**は顧客の承認者がリクエストを承認するまでアクセスを*ブロック*します（予防的）。
 - **1つのShared VPCやプロジェクト内に規制対象ワークロードと非規制対象ワークロードを混在させること。** 一般の社内ワークロードをカード会員データやPHIワークロードと同じプロジェクトやフラットなVPCに置くと、監査スコープが劇的に拡大し、監査コストとコンプライアンスリスクが増大します。
+:::
 
-## 試験のポイント
+:::predict 監査人は、規制対象フォルダで承認済みのリソースロケーションが強制されていることを確認しました。監査証拠にはサポート担当者のアクセスイベントがありますが、アクセス前に顧客が承認または拒否できるリクエストはありませんでした。この要件を満たすために不足している制御は何ですか？
+対象サービスでAccess Approvalが有効になっていないか、登録されていません。ロケーションポリシーは対応リソースを作成できる場所を制御し、Access Transparencyは対象となるGoogle担当者のアクセスを記録します。どちらも顧客による事前判断を提供しません。サービスが対象か、登録済みかを確認し、権限を絞った承認者グループを割り当ててください。規制対象ワークロードで依存する前に、承認通知と有効期限の動作をテストします。
+:::
 
+:::exam-lens 試験のポイント
 - IaaS、PaaS、SaaS全体で**責任共有モデル**を適用する: Googleが管理する制御とセキュリティエンジニアが構成しなければならない制御を見極める。
 - 自動化されたコンプライアンスフォルダのプロビジョニング（データレジデンシ、許可サービス、リージョン/クリアランス保有サポート担当者の制御、継続的なSCC監視）には**Assured Workloads**を把握する。
 - **Access Transparency**（Google担当者のアクセスに関する監査ログ）、**Access Approval**（Googleサポートがデータにアクセスする前に顧客の明示的な承認を必須化）、および**Key Access Justifications**（Cloud EKM併用）を区別する。
 - 規制対象ワークロードを専用のフォルダ、プロジェクト、VPC、**VPC Service Controls**境界に分離することでコンプライアンス**スコープ**を最小化し、ワークロードリソースと**リージョナルCloud Loggingバケット**の両方で**リージョン化**を強制する。
+:::
 
 ## まとめ
 

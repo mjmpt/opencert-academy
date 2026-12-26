@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An analyst investigating a suspected phishing site and a strange internal service collects three certificates. The first is presented by `login.micr0soft-support.example`, which users reached from a phishing email. The second is presented by an internal web server that users say "suddenly shows a warning". The third is presented by an outbound HTTPS connection from a workstation to an IP address with no DNS name. The shift lead asks the analyst to read each certificate field by field and explain what it reveals.
+:::
 
 ## What you need to know
 
@@ -109,19 +109,27 @@ CA:TRUE
 
 Certificate 3: self-signed (issuer equals subject), default placeholder values, ten-year validity, created two days ago, and marked as a CA. On an outbound connection to a bare IP address from a workstation, this strongly suggests attacker infrastructure. The analyst escalates the workstation for investigation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a padlock as proof of legitimacy.** It proves encryption to a domain, not who runs it.
 - **Checking only the common name.** Browsers validate against the SAN.
 - **Ignoring issue dates.** Brand-new certificates on suspicious domains are a useful signal.
 - **Overlooking self-signed certificates on outbound traffic.** They often indicate test systems or C2.
 - **Letting internal certificates expire.** Warnings teach users to click through.
+:::
 
-## Exam focus
+:::predict CERT-91 chains to a trusted issuer, but its SAN contains portal-example.support while the user requested portal.example.com; the certificate was issued yesterday. Does the trusted chain validate the requested service identity?
+No. The chain supports issuer trust, but the SAN mismatch means this certificate does not identify the requested hostname. Treat the mismatch as a service identity failure, preserve the fingerprint and hostname, and verify through the approved service owner before allowing access.
+:::
 
+:::exam-lens Exam focus
 - Identify certificate fields: version, serial number, signature algorithm, issuer, validity, subject, public key, extensions and signature.
 - Explain SAN, key usage, extended key usage and basic constraints.
 - Recognize self-signed, expired, mismatched and lookalike certificates in a scenario.
+:::
+
+### Evidence review and competing explanations
+
+Certificate case CERT-91 contains three distinct questions: whether a certificate chains to a trusted issuer, whether the presented name matches the service, and whether the service itself is trustworthy. A successful chain answers only the first question. The analyst compares the certificate SAN entries with the exact requested hostname, checks validity dates and key usage, and records the issuer and serial number for later correlation. A lookalike hostname with a valid certificate can still be controlled by an unrelated party. An internal certificate warning can instead result from an expired intermediate or a client clock problem. To distinguish these, compare the full chain from more than one managed endpoint and inspect the server's deployment record. A self-signed certificate is not automatically malicious: a documented lab or tightly managed internal appliance can use one under an explicit trust arrangement. An unknown external endpoint presenting a self-signed certificate is a different risk and deserves investigation. Similarly, a recently issued certificate is a lead, not a verdict. Certificate transparency evidence can show issuance, but not the operator's intent. The analyst should retain the certificate fingerprint and observed hostname, avoid relying on a padlock icon, and map each conclusion to a field or corroborating record. That method prevents one reassuring field from overriding contradictory naming or deployment evidence.
 
 ## Summary
 
@@ -130,3 +138,50 @@ Certificate 3: self-signed (issuer equals subject), default placeholder values, 
 - The SAN lists the names the certificate is valid for; browsers check it.
 - Self-signed and newly issued certificates on unknown servers are investigation leads.
 - A valid certificate only proves encryption to a name; check the name itself.
+
+```oca-lab
+{
+  "id": "cbrops-2-11-certificate-review",
+  "type": "branch",
+  "title": "Review certificate evidence",
+  "prompt": "Use certificate fields to separate identity, trust, and deployment evidence in the analyst's cases.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Users requested intranet.corp.example, but the internal server certificate expired on 2026-11-24 and its SAN lists only intranet.corp.example. What should the analyst report first?",
+      "choices": [
+        {
+          "label": "Tell users to proceed because the certificate name matches the service.",
+          "verdict": "avoid",
+          "outcome": "An expired certificate warning is left unresolved",
+          "explain": "A matching SAN does not make an expired certificate valid. Advising users to bypass the warning weakens the warning's value and does not restore service trust."
+        },
+        {
+          "label": "Record the expired validity period as the cause of the warning, preserve issuer and fingerprint details, and route renewal through the service owner.",
+          "verdict": "best",
+          "outcome": "The warning is tied to a specific certificate condition",
+          "explain": "The requested hostname matches the SAN, while the Not After date is past. Those fields support an expiration finding and a scoped operational follow-up.",
+          "next": "outbound"
+        }
+      ]
+    },
+    "outbound": {
+      "prompt": "A workstation connects to a bare IP address, and the presented certificate is self-signed, has placeholder subject values, and is marked CA:TRUE. What is the next defensible step?",
+      "choices": [
+        {
+          "label": "Declare confirmed attacker infrastructure based only on the self-signed certificate.",
+          "verdict": "avoid",
+          "outcome": "A lead is overstated as a confirmed finding",
+          "explain": "Self-signed certificates can exist in documented labs or managed appliances. Correlate endpoint, destination, and deployment records before assigning intent."
+        },
+        {
+          "label": "Preserve the certificate and connection details, then escalate for authorized workstation and service-owner investigation before drawing a conclusion.",
+          "verdict": "best",
+          "outcome": "The unusual certificate is investigated with its context intact",
+          "explain": "The issuer and subject match, and the placeholder identity and CA constraint are unusual in this outbound context. They justify investigation, but do not alone prove malicious intent."
+        }
+      ]
+    }
+  }
+}
+```

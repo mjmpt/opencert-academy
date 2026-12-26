@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An endpoint detection tool raises a medium-severity alert on a laptop in the accounts payable team: "Office application spawned PowerShell". The alert detail includes a process tree, a command line, a file hash, a destination IP and a URL. The SOC analyst has 30 minutes to decide whether this is a real compromise, a false positive from an approved macro, or something in between, and then to find out whether any other machine saw the same thing. The tool shows a lot of data. The analyst's first job is to pull out the artifacts that matter and use them in the right order.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,24 @@ Proxy/firewall: 198.51.100.24 contacted by AP-LT-0193 only
 
 Two users opened the file, one connection succeeded. The analyst isolates both laptops, removes the email from all seven mailboxes, blocks the IP and domain, and writes a behaviour detection for Office applications launching encoded PowerShell, which will catch the next variant even with a new hash.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Stopping at reputation.** "Not known bad" is not "known good".
 - **Only searching outward.** Inward searches give the scope of the incident.
 - **Relying on hashes alone.** They change with every build of the malware.
 - **Forgetting time.** An IP that was malicious last year may now belong to someone else.
 - **Live links in reports.** Defang URLs and domains before sharing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify artifacts in an event: hashes, IPs, ports, domains, URLs, process and user names.
 - Explain how artifacts are used to confirm an alert and scope an incident.
 - Know the order of the pyramid of pain and why TTP-based detections last longer.
 - Prefer SHA-256 over MD5 and SHA-1 for identifying files.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+An indicator is a lead whose meaning depends on context. The IP may host many unrelated services, and a shared cloud address can be legitimate. A recently registered domain raises concern but does not establish malicious use. A hash absent from one endpoint tool means only that the tool did not report that exact file. Compare the domain in DNS logs, proxy records, certificate details, and the user’s browsing timeline. Match the IP with destination port, time, and server name where available. Resolve the file hash against the exact collected file and record its source, size, and acquisition time. Check whether the username was active on the affected device and whether the process tree shows the file being opened. A confidence judgment should explain both supporting and contrary observations. If the evidence is limited to an alert feed, use a reversible, narrowly scoped monitoring or review step under policy. If several independent logs show the same endpoint contacting the domain and launching the matching file, containment becomes more supportable. Avoid broad blocks against shared infrastructure without ownership review because they can interrupt unrelated business services. Record the indicator’s provenance, first and last seen times, affected asset, confidence, and expiry or revalidation date. That makes later teams able to distinguish a durable finding from stale intelligence.
 
 ## Summary
 
@@ -119,3 +123,54 @@ Two users opened the file, one connection succeeded. The analyst isolates both l
 - Inward searches reveal how many hosts and users are affected.
 - Hashes and IPs are easy for attackers to change; behaviours are not.
 - Record artifacts in a structured, defanged form with times in UTC.
+
+```oca-lab
+{
+  "id": "cbrops-4-9-branch-decision",
+  "type": "branch",
+  "title": "Correlate alert artifacts",
+  "prompt": "Choose the response supported by the evidence, then reassess after the new case fact appears.",
+  "start": "artifacts",
+  "nodes": {
+    "artifacts": {
+      "prompt": "The alert lists a domain, IP, hash, and account. A domain lookup is recent, the IP is shared hosting, and endpoint telemetry shows one matching user visit but no matching file. Which next step is defensible?",
+      "choices": [
+        {
+          "label": "Correlate proxy, DNS, endpoint process, and authentication records for the same time window, then document confidence and choose a narrow control if corroborated.",
+          "verdict": "best",
+          "outcome": "Each reported indicator can be checked against an independent record.",
+          "explain": "Independent records can establish whether the user’s device resolved and contacted the domain and whether a file ran. Scope any response to supported assets and indicators.",
+          "next": "followup"
+        },
+        {
+          "label": "Block the entire hosting range and disable the user account based only on the alert bundle.",
+          "verdict": "avoid",
+          "outcome": "Unrelated customers on the shared service could be disrupted.",
+          "explain": "The evidence is not specific enough for a broad block or account disable. Shared hosting may carry unrelated services, and a visit does not prove execution."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The records show a matching DNS answer and proxy connection, but no file execution. What should the analyst report?",
+      "choices": [
+        {
+          "label": "Report confirmed contact only, retain the distinction from execution, and ask the service owner to validate the business purpose.",
+          "verdict": "best",
+          "outcome": "The case confirms contact and leaves execution open.",
+          "explain": "The available evidence establishes contact but not execution. State that limit and validate the plausible business explanation."
+        },
+        {
+          "label": "State that the endpoint is compromised because the domain was recently registered.",
+          "verdict": "avoid",
+          "outcome": "A network observation is misreported as endpoint compromise.",
+          "explain": "Registration age is a risk clue, not proof of compromise. The records do not establish execution or unauthorized activity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict An alert contains a domain, a public IP address, a file hash, and a username. The same IP appears in a vendor status page, the domain has a recent registration record, and the hash is absent from the endpoint console. Should the analyst block every indicator immediately? State the minimum correlation that justifies action and how to keep a false positive from spreading.
+Do not block all four indicators on alert-feed evidence alone. Correlate domain, destination, file, user, and time across endpoint, DNS, proxy, and authentication records, then use a narrow reversible control if the evidence supports it. Revisit the evidence before escalating the conclusion.
+:::

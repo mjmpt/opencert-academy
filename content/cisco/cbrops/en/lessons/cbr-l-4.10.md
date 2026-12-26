@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SOC at a university receives a report from the identity team: someone is trying passwords against the VPN portal, and the attempts come from many different IP addresses. The VPN appliance sends plain text logs to the SIEM, but the SIEM has no parser for this new appliance yet. The analyst must pull the user names and source IPs out of 600,000 raw log lines, count failures per user, and then write a detection rule that fires on future attacks. The only tool that works on the raw text is a regular expression.
+:::
 
 ## What you need to know
 
@@ -116,20 +116,27 @@ Run in the SIEM over 24 hours, it extracts three fields from every authenticatio
 
 The analyst saves the pattern as a field extraction and builds a rule: more than 50 distinct user names with result FAIL from more than 20 distinct source IPs in 10 minutes. The rule is tested against the attack window (it fires) and against a normal week (it does not). The analyst also adds the extraction to the parser request for the SIEM team, since a proper parser will be faster than regex on every search.
 
-## Common pitfalls
+### Keep a regression sample
+Give the parser owner one matching line and two near misses. Include a line that says ERROR later in the message and another that starts with a timestamp in a different format. Agree on the expected classification before updating the reporting rule. Compare matched line numbers as well as counts. Two versions can return the same total while selecting different incidents.
 
+:::predict The approved log pattern must match a date followed by a space and the literal text ERROR; the sample `2026-11-24 ERROR disk full` should match, while `2026-11-24 INFO disk full` should not. What pattern should the analyst choose?
+Use an anchored pattern such as `^[0-9]{4}-[0-9]{2}-[0-9]{2} ERROR`; it matches the date and required level without matching the INFO line.
+:::
+
+:::warning Common pitfalls
 - **Forgetting to escape dots.** `.` matches any character, not only a dot.
 - **Greedy matches.** `".*"` can swallow everything between the first and last quote on a line.
 - **No anchors.** Unanchored patterns match inside longer strings you did not intend.
 - **Testing only on positives.** Check lines that should not match.
 - **Slow patterns.** Nested quantifiers and leading `.*` hurt performance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read and write patterns with character classes, anchors, quantifiers and groups.
 - Know `\d`, `\w`, `\s`, `.`, `^`, `$`, `*`, `+`, `?`, `{n,m}` and `|`.
 - Recognize patterns for IP addresses, hashes and email addresses.
 - Explain why escaping and anchoring matter in log searches.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 06:10 on a Monday, staff at a dental clinic group find that patient scheduling software will not open and every shared folder contains files ending in `.lckd` and a text file named `RESTORE_FILES.txt`. The IT provider calls the SOC. Early triage shows that two weeks earlier, a receptionist's PC began contacting an unknown server every few minutes, and that a file server had an unpatched remote service. The SOC lead must explain to the clinic owner how the attack likely unfolded, from the first foothold to the encryption, and what each stage looked like on the endpoints.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,75 @@ The beaconing every five minutes, with small jitter, from a PC to a new external
 
 An alert on Office spawning PowerShell, a C2 beaconing detection, patching the file server service, or blocking the shadow copy deletion would each have broken the chain. The clinic restores from offline backups taken nine days earlier and treats the stolen data as a breach of patient information.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cbrops-2-8-proxy-attribution",
+  "type": "branch",
+  "title": "Resolve the proxy attribution",
+  "prompt": "The backend sees only a proxy address. A trusted proxy record maps the request to a workstation, but the client address header is accepted only from known proxy networks.",
+  "start": "trust",
+  "nodes": {
+    "trust": {
+      "prompt": "Which evidence should support client attribution?",
+      "choices": [
+        {
+          "label": "Trust any client address header present in the backend request.",
+          "verdict": "avoid",
+          "outcome": "The report may attribute a request to an unverified header value.",
+          "explain": "A client can supply an untrusted header unless the backend restricts accepted values to the authorized proxy path."
+        },
+        {
+          "label": "Use the trusted proxy record and confirm the backend accepted it from the authorized proxy path at the aligned time.",
+          "verdict": "best",
+          "outcome": "The address is checked against the trusted proxy path.",
+          "explain": "The trusted insertion point and matching timestamp support the mapped workstation attribution.",
+          "next": "scope"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The request returned success, but the logs contain no export size or audit detail. What is the defensible report?",
+      "choices": [
+        {
+          "label": "Report confirmed data theft because the request used an export path.",
+          "verdict": "avoid",
+          "outcome": "The report claims a loss without evidence of transferred data.",
+          "explain": "A path and success status do not prove which data was returned or whether the requester obtained it."
+        },
+        {
+          "label": "Record the mapped workstation request and successful response, then seek application audit data before claiming records were retrieved.",
+          "verdict": "best",
+          "outcome": "The incident record distinguishes a successful request from its contents.",
+          "explain": "The logs establish a request and response status, not the content or quantity returned."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating ransomware as a single event.** Encryption is the last step of a long intrusion.
 - **Ignoring regular low-volume connections.** Beaconing is small but persistent.
 - **Restoring without removing access.** Attackers with stolen credentials can return; reset accounts and close the entry point.
 - **Backups on the same network.** Ransomware deletes or encrypts reachable backups.
 - **Forgetting data theft.** Double extortion means a breach even after a clean restore.
+:::
 
-## Exam focus
+:::predict WEB-207 backend logs show only the proxy IP, while the trusted proxy record maps the same request to workstation 10.7.4.18 and the application records a successful export response. What can be attributed, and what still needs confirmation?
+Attribute the request to the mapped workstation based on the trusted proxy record and aligned time. A successful response supports that the endpoint returned a response, but does not establish its contents or the human operator. Check application export audit details and identity records before claiming specific data was retrieved.
+:::
 
+:::exam-lens Exam focus
 - Explain buffer overflows and the protections against them.
 - Describe C2 channels, beaconing and how they are detected.
 - Identify malware types from their behavior.
 - Describe the stages of a ransomware attack and the signs at each stage.
+:::
+
+### Evidence review and competing explanations
+
+During review of incident WEB-207, the web team says the application server logged only the reverse proxy address, while the proxy dashboard shows a request from a staff workstation. A load balancer can change what the backend sees, so those addresses are not necessarily contradictory. The analyst verifies that the trusted proxy inserted the client address field and that the backend accepts it only from the proxy network. If arbitrary clients can supply that field, it cannot reliably identify the source. The request time also differs because one system logs UTC and the other local time. After normalizing timestamps, the records align on a request to an administrative export path. A deployment ticket explains that the endpoint was added for a migration, but its access list should have been restricted to the service account. The benign migration explanation accounts for the path and timing, not for the workstation identity or access method. The team checks authentication and authorization records before deciding whether data was returned. If only a status code is available, the record should say the request occurred, not that records were downloaded. Preserve proxy, application, and identity logs together because each answers a different part of the event. Correct the trust configuration and logging policy through change control so future investigations do not depend on an ambiguous client header.
 
 ## Summary
 

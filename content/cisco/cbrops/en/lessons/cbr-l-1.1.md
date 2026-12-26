@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 It is Monday morning in the security operations center (SOC) of a regional bank. Three alerts are waiting in the queue. The first says that a database export of customer records was copied to a personal cloud storage account. The second says that the hash of a payment configuration file changed overnight, outside any change window. The third says that the online banking portal is answering one request in five, because of a flood of traffic from thousands of addresses. The shift lead asks the junior analyst to write the first line of each ticket: which security goal was hit, and how badly. The analyst needs one simple model to describe all three. That model is the CIA triad.
+:::
 
 ## What you need to know
 
@@ -112,20 +112,32 @@ The hashes differ, so the file changed. The next question is whether the change 
 
 The shift lead ranks the tickets. The availability incident is customer-facing right now, so it gets immediate mitigation. The confidentiality incident may involve legal notification deadlines, so it starts the breach process in parallel. The integrity incident could redirect payments, so the payment team checks the file before the next batch run. All three are high priority, for different reasons, and the triad made those reasons easy to state.
 
-## Common pitfalls
+### Ticket triage: separate evidence from conclusion
 
+For INC-2201, the proxy record establishes that a 182 MB file went to a personal storage domain. It does not by itself establish the full contents, whether the transfer completed, or who could access the destination. Preserve the proxy event, account identity, destination details, and file metadata, then have the data owner confirm whether the export includes customer records. Restrict the account or destination through the approved incident process while the breach assessment determines scope. Keep the impact line provisional until content and access are verified.
+
+For INC-2202, the SHA-256 mismatch is direct evidence of change, not attribution. Compare the current file with the last approved version, search the change record for the time window, and review authentication and file integrity logs for the account and host involved. Do not overwrite the file before preserving evidence. The payment team should assess the routing content and decide whether a controlled restore is needed before the next batch. A valid change ticket would alter the unauthorized-change conclusion, but the observed hash difference still needs explanation.
+
+For INC-2203, the request increase and customer failures establish an availability impact. They do not prove that records were disclosed. Check the load balancer's time series, service health, and mitigation telemetry, then ask whether any independent data-access indicator exists. The three tickets can remain parallel: customer-service mitigation, potential disclosure assessment, and payment integrity review have different owners and deadlines.
+
+:::warning Common pitfalls
 - **Calling every incident a "breach".** A DDoS that takes a site offline is an availability incident; no data may have been disclosed.
 - **Forgetting the second goal.** Ransomware with data theft hits both availability and confidentiality.
 - **Treating encryption as the answer to everything.** Encryption protects confidentiality, but does not stop deletion or a DDoS.
 - **Assuming a hash proves who made a change.** A hash shows that data changed; signatures and logs show who.
 - **Maximizing one goal blindly.** Controls that stop people working damage availability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define confidentiality, integrity and availability in one sentence each.
 - Classify an attack or incident by the goal or goals it affects.
 - Match controls to goals: encryption and access control to confidentiality, hashing and signatures to integrity, redundancy and backups to availability.
 - Recognize that some incidents affect more than one goal.
+:::
+
+:::predict A proxy records a 182 MB customer export to personal storage, while the payment file hash changes before the approved window and the portal has an 80 percent failure rate. Which CIA goals are evidenced, and does the outage alone prove disclosure?
+Confidentiality and integrity have direct indicators, and availability is affected by the failed requests. The outage alone does not establish disclosure. Verify the exported content and recipient, compare the payment file with its approved version, and investigate service telemetry separately.
+:::
 
 ## Summary
 

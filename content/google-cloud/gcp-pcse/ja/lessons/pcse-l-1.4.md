@@ -1,14 +1,62 @@
 ---
 id: pcse-l-1.4
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-1.4
 lang: ja
-title: "認可制御の管理と実装"
-summary: "最小権限のIAMロール、職務分離、IAM Conditions、IAM拒否ポリシー、Access Context Manager、Policy Intelligence、グループベースのバインディング、Privileged Access Managerを実装します。"
+title: 認可制御の管理と実装
+summary: 最小権限のIAMロール、職務分離、IAM Conditions、IAM拒否ポリシー、Access Context Manager、Policy Intelligence、グループベースのバインディング、Privileged Access Managerを実装します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/iam/docs/overview
+  title: IAM overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - iam
+  - roles
+- url: https://cloud.google.com/iam/docs/conditions-overview
+  title: Overview of IAM Conditions (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - iam conditions
+- url: https://cloud.google.com/iam/docs/deny-overview
+  title: Deny policies (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - deny policies
+- url: https://cloud.google.com/access-context-manager/docs/overview
+  title: Access Context Manager Overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - access context manager
+- url: https://cloud.google.com/iam/docs/pam-overview
+  title: Privileged Access Manager overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - privileged access manager
+- url: https://cloud.google.com/policy-intelligence/docs/overview
+  title: Policy Intelligence overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - policy intelligence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるEC企業で、同じ週に2つの認可インシデントが発生しました。1つ目は、共有の本番プロジェクトで`roles/editor`ロールを持っていたジュニアエンジニアが、請求書アーカイブを保存していたCloud Storageバケットを誤って削除し、ファイアウォールルールも変更してしまったことです。2つ目は、オンコールエンジニアがインシデントチケット対応時しか本番VMに触れないにもかかわらず、24時間365日常時`roles/compute.admin`アクセスを保持したままになっていることです。リードエンジニアから、常時の広範なロールを最小権限に置き換え、職務分離を強制し、厳格な拒否ガードレールを追加し、デバイスとIPコンテキストによってアクセスを制限し、Just-in-Time昇格を導入するよう指示されました。
+:::
+
+:::predict 請求書エクスポートのジョブは `billing-export@fin-prod.iam.gserviceaccount.com` として実行されます。ログには `gs://fin-prod-invoices/2026/12/` に対する `storage.objects.get` が記録されています。このサービスアカウントには `gs://fin-prod-reports/` に限定した条件付きオブジェクト閲覧者バインディングがあり、拒否ポリシーは報告されていません。最小権限に沿った直接の修正は何ですか？
+承認済みの請求書エクスポート要件を確認します。このIDが請求書オブジェクトを読む必要があるなら、請求書バケットに限定したオブジェクト閲覧者権限をエクスポート用サービスアカウントに付与します。既存のレポート用条件は維持し、ジョブの実効IDを検証します。要求されたリソースが条件の範囲外であることが不一致の理由です。プロジェクトの Editor に広げると無関係な権限まで付与されます。
+:::
 
 ## 押さえておくべきこと
 
@@ -136,22 +184,57 @@ gcloud iam policies create deny-bucket-delete \
 
 4番目に、`oncall-engineers@corp.example`向けに**Privileged Access Manager（PAM）**エンタイトルメントを作成し、インシデント発生時にのみ`oncall-leads@corp.example`の承認を得て最大2時間`roles/compute.instanceAdmin.v1`をリクエストできるようにします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **基本ロールにIAM Conditionsをアタッチしようとすること。** Google Cloudは`roles/owner`、`roles/editor`、`roles/viewer`に対するIAM Conditionsを拒否します。必ず先に事前定義ロールまたはカスタムロールに切り替えてください。
 - **IAM拒否ポリシーと組織ポリシーを混同すること。** 組織ポリシーはプロジェクト全体での**リソース構成**（外部IPの無効化など）を制限するのに対し、IAM拒否ポリシーはプリンシパルに対する特定の**IAM権限**をブロックします。
 - **広範な拒否ポリシーで`exceptionPrincipals`を忘れること。** 明示的な例外グループなしに`principalSet://goog/public:all`をロックアウトすると、自動化されたTerraformサービスアカウントや緊急用管理者の正当なメンテナンスまでブロックされるおそれがあります。
 - **カスタムロールのメンテナンス負荷を軽視すること。** Google CloudがAPIを追加しても、カスタムロールは新しい権限を自動的に受け取りません。最小権限を満たせる場合は常に事前定義ロールを使用し、IAM Recommenderで使用状況を監視してください。
 - **広範なロールを削除する前にPolicy Simulatorでテストしないこと。** IAM RecommenderとPolicy Simulatorを実行せずに本番環境で`roles/editor`を直接取り消すと、ドキュメント化されていない自動化が停止するおそれがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **IAM拒否ポリシーは許可ポリシーより前に評価され**、`roles/owner`よりも優先されること、また`exceptionPrincipals`で対象を絞った除外を設定できることを把握する。
 - 属性ベースの許可ルール（期限、リソース名プレフィックス、リソースタグ）には**IAM Conditions**を使用し、IP、地域、デバイスの信頼コンテキストには**Access Context Manager**を使用する。
 - **Policy Intelligence**ツールを正確に選択する: **IAM Recommender**（未使用の権限）、**Policy Analyzer**（誰が何にアクセスできるか）、**Policy Simulator**（変更前の影響テスト）、**Policy Troubleshooter**（アクセスが成功または失敗した理由）。
 - 期限付きの承認ゲート付きJIT付与によって常時の管理特権を排除するには、**Privileged Access Manager（PAM）**を使用する。
+:::
+
+```oca-lab
+{
+  "id": "pcse-14-invoice-auth-branch",
+  "type": "branch",
+  "title": "請求書エクスポートのアクセス要求を解決する",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "エクスポートチケットには billing サービスアカウントが記載されていますが、監査記録には別の実行時プリンシパルが表示されています。管理者が最初に確認すべきことは何ですか？",
+      "choices": [
+        {"label": "ワークロードに設定されたサービスアカウントを確認し、監査プリンシパルを追跡する", "verdict": "best", "outcome": "IDの証拠が実行中のエクスポートジョブと一致しました。", "explain": "チケットで想定したIDに付与したロールでは、別のプリンシパルを認可できません。IAMを編集する前にワークロード設定と要求IDを確認します。", "next": "scope"},
+        {"label": "どちらのIDでも進めるよう、想定アカウントにプロジェクト Editor を付与する", "verdict": "avoid", "outcome": "要求の原因は不明なままで、プロジェクト全体のアクセスが拡大します。", "explain": "広い付与をしても要求元のIDは特定できず、請求書オブジェクトの読み取りと無関係な権限まで追加されます。"}
+      ]
+    },
+    "scope": {
+      "prompt": "監査プリンシパルを確認しました。その条件付きオブジェクト閲覧者バインディングはレポートバケットを指定していますが、承認済みジョブは請求書バケットを読み取ります。証拠に合う変更は何ですか？",
+      "choices": [
+        {"label": "すべての条件を削除し、プロジェクトに storage admin を付与する", "verdict": "avoid", "outcome": "ポリシーが無関係なストレージ管理まで許可します。", "explain": "証拠が示すのはリソース境界の不一致であり、プロジェクト内のバケットやオブジェクトを管理する必要性ではありません。"},
+        {"label": "このサービスアカウントに承認済み請求書バケットのオブジェクト閲覧者を付与して再テストする", "verdict": "best", "outcome": "ジョブは承認済みデータ境界内だけで読み取りアクセスを得ます。", "explain": "バケットに限定した付与により、確認済みプリンシパルと必要な読み取り操作を指定リソースに対応させ、レポート用条件も弱めません。"}
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
+
+### 認可の証拠を診断する
+
+請求書エクスポートのチケットでは、すぐにロールを変更せず、失敗した操作から調査します。プリンシパル、報告された不足権限、リソース名、要求時刻、呼び出し元が人間のIDかサービスアカウントかを記録します。広いロールはエラーを消せても、作業範囲を大幅に超えるアクセスを許すことがあります。考えられる原因は、ユーザーに必要な権限がないこと、既存バインディングの条件が満たされないこと、または許可バインディングがあっても組織やフォルダの拒否ポリシーが権限をブロックしていることです。実効ポリシーと該当条件を調べてから原因を判断します。
+
+Policy Troubleshooter と Policy Analyzer は異なる問いに答えます。Troubleshooter は特定のプリンシパル、権限、リソース、コンテキストを評価します。Analyzer はリソースにアクセスできる主体、または主体が到達できるリソースを探します。時間条件やリソース条件が満たされない場合、無条件のプロジェクトロールを追加しないでください。データ所有者に意図した境界を確認してから条件を直します。拒否ポリシーが原因なら、親リソースでその権限を意図的に禁止しているか確認します。意図した拒否を狭い許可バインディングで迂回しようとしてはいけません。拒否が優先されます。
+
+グループメンバーシップも原因になり得ます。正しいグループバインディングがあっても、ユーザーがまだメンバーでない場合や、古いネストグループが異動後もアクセスを残す場合があります。ID管理手順で所属を検証し、個人への直接バインディングより管理対象グループを優先します。サービスアカウントでは、実際のワークロードIDを確認します。VMにチームの想定と異なるサービスアカウントが設定されていることがあります。ログで観測したIDを記録し、デプロイチケットに書かれた名前をそのまま信頼しないでください。
+
+一時昇格には担当者、範囲、理由、有効期限が必要です。構成済みの場合、Privileged Access Manager は適格な Just-In-Time アクセス手順を支援できますが、通常の最小権限ロールや要求権限の確認に代わるものではありません。Access Context Manager の条件はアクセスコンテキスト要件を加えられますが、属性が実際のポリシーを反映して初めて有効です。実リソースと代表的な拒否ケースで狭い変更をテストし、一時的な付与を削除して監査証拠を保管します。
 
 - 基本ロール（`Owner`、`Editor`、`Viewer`）を、最も狭いリソーススコープでCloud Identityグループにバインドされた事前定義ロールまたはカスタムロールに置き換えます。
 - 鍵管理、デプロイパイプライン、データアクセス全体で職務分離を強制し、均一なバケットレベルのアクセスを有効にしてレガシーCloud Storage ACLを排除します。

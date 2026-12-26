@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce company's SOC runs an IDS with thousands of signatures and a SIEM with about two hundred correlation rules. Last month, an attacker logged in with a stolen but valid password, browsed the order database slowly over two weeks and copied it out in small pieces. No rule fired, because nothing matched a known pattern. The CISO asks the SOC manager whether the company needs "AI detection" and what it would actually add. The SOC manager wants to explain the difference between rule-based detection and behavioral and statistical detection, and how each would have handled this attack.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,32 @@ The manager's answer to the CISO: behavioral and statistical detection would lik
 
 When an anomaly is confirmed malicious, the team writes a rule for the specific pattern, for example "database export queries from a VPN session on an unmanaged device". That rule is precise and cheap, and the behavioral layer keeps watching for the next unknown pattern.
 
-## Common pitfalls
+### Worked detection review: test the reporting explanation
 
+The valid account reading four times its usual order records over two weeks is a behavioral deviation, not proof of misuse. Start by checking the baseline window, the account's normal role, the number of records, and whether a project or reporting cycle changed. Compare activity with peer accounts that have the same job function, and look for the specific data fields and systems accessed. A known signature not firing is expected when the behavior is unusual but not represented by a rule; it does not clear the account.
+
+The reporting-job explanation should be checked against a scheduled job record, its service identity, owner, source host, and expected output. If the user account itself performed the reads interactively, that differs from a service process reading the same records. Preserve sign-in context and query audit events so the owner can verify timing and scope. If the job explains the activity, document the evidence and consider whether the baseline needs a controlled update. Do not automatically absorb unexplained activity into normal behavior, because doing so can train the detection to accept a real change in risk.
+
+A useful detection may combine a statistical threshold with a rule for a known sensitive dataset or a new destination. Keep the threshold reviewable and measure false positives after legitimate reporting changes. If an alert is repeatedly explained by a specific approved job, add a narrow condition tied to that job rather than suppressing every read by the account. Retain the original anomaly and the reason it was resolved so future reviewers can distinguish a benign workload from a similar event with different process or access evidence.
+
+:::warning Common pitfalls
 - **Expecting signatures to catch new attacks.** Signatures only match what someone already described.
 - **Treating every anomaly as an attack.** Unusual is not malicious; check business context.
 - **Training baselines on a compromised environment.** Attacker activity can become part of "normal".
 - **Static thresholds.** Fixed limits miss slow attacks and flood the queue during busy periods; use adaptive baselines.
 - **Choosing one approach.** Combine rules for known threats with behavior and statistics for unknown ones.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare rule-based (signature) detection with behavioral (anomaly) and statistical detection.
 - Identify which approach detects known versus unknown threats.
 - Explain the false positive and false negative tendencies of each.
 - Describe why a baseline is needed for behavioral detection and how sliding windows help.
+:::
+
+:::predict A valid account reads four times its usual order records over two weeks, but no known signature fires. What does the deviation establish, and how should reporting-job explanations be evaluated?
+It establishes an anomaly worth investigating, not malicious activity. Compare the account, device, destination, query audit, approved service identity, and schedule. A legitimate job should match its documented identity and behavior.
+:::
 
 ## Summary
 

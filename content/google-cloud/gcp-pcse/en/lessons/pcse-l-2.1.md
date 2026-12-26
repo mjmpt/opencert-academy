@@ -38,9 +38,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team runs an external customer portal behind a global external Application Load Balancer and an internal admin dashboard on Compute Engine VMs. During a penetration test, the testers report four weaknesses: the public portal lacks OWASP SQL injection and DDoS rate-limiting protection, engineers open SSH port 22 on public IP addresses to administer backend VMs, outbound workloads can fetch arbitrary executables from any internet domain, and internal microservices use self-signed TLS certificates without a managed root of trust. You must build a layered perimeter defense covering ingress, egress, L7 inspection, DNS integrity, certificates, and API surface reduction.
+:::
+
+:::predict An admin VM has no external IP, its VPC firewall allows TCP 22 only from `35.235.240.0/20`, the administrator's IAP tunnel succeeds, but the guest login is denied; the administrator can still open the internal operations web app through IAP. Which next check directly fits the failure boundary?
+Check the VM guest login path, including the administrator's OS Login or approved guest account configuration and required login permissions. The successful tunnel shows the IAP and network path are working, while the separate web app access does not prove guest OS login is configured. Do not widen the firewall or add a public IP.
+:::
 
 ## What you need to know
 
@@ -164,22 +168,61 @@ Third, deploy a **Secure Web Proxy** policy in `us-central1` allowing egress onl
 
 Fourth, stand up a **Certificate Authority Service** CA pool (`internal-sub-ca-pool`) in DevOps tier to issue short-lived mTLS certificates for internal services, enable **DNSSEC** on the public Cloud DNS zone (`gcloud dns managed-zones update public-zone --dnssec-state=on`), and restrict enabled project APIs via `constraints/gcp.restrictServiceUsage`.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Opening `0.0.0.0/0` on TCP port 22 for SSH instead of using IAP.** Public SSH invites automated brute-force attacks. Always remove external IPs and allow ingress only from `35.235.240.0/20` with `roles/iap.tunnelResourceAccessor`.
 - **Enabling Cloud Armor without attaching it to a backend service.** Creating a security policy does nothing until you bind it to the target external load balancer backend service.
 - **Using Cloud Armor for outbound VPC egress filtering.** Cloud Armor only inspects inbound traffic hitting external load balancers. Use **Secure Web Proxy** or Cloud NGFW FQDN rules for egress control.
 - **Confusing network tags with IAM-governed secure tags in firewall rules.** Any user with `compute.instances.setTags` can attach a legacy network tag to a VM and gain firewall exceptions. Use Cloud NGFW firewall policies with **secure tags** governed by IAM.
 - **Skipping WAF preview mode before blocking in production.** Turning on strict OWASP rules (`sqli-v33-stable`) without `--preview` can block legitimate application payloads with false positives. Test in preview mode first and inspect logs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose **Cloud Armor** for edge DDoS protection, OWASP WAF filtering, geolocation blocking, and rate limiting on external Application Load Balancers.
 - Choose **Identity-Aware Proxy (IAP)** for zero-trust web app access (integrating Access Context Manager) and **IAP TCP forwarding (`35.235.240.0/20`)** for SSH/RDP to private VMs without public IPs.
 - Know when to use **Cloud NGFW** (hierarchical policies, secure tags, L7 IPS via firewall endpoints) versus **Secure Web Proxy** (egress HTTP/HTTPS FQDN filtering, TLS inspection, service-account-aware rules).
 - Use **Certificate Authority Service** for managed private PKI (mTLS, internal certs), **Cloud DNSSEC** for public zone integrity, and **Service Usage restrictions** to minimize enabled APIs.
+:::
 
 ## Summary
+
+### Triage the perimeter from observed traffic
+
+The support ticket reports two separate symptoms: customers see bursts of rejected HTTPS requests at the portal, and administrators need access to private virtual machines. A third finding is that build workers can reach unapproved external package destinations. These symptoms cross distinct enforcement points. Start with request logs and the resource path. Identify whether the portal request reached the external load balancer backend, whether the administrator is accessing a web application or opening an SSH tunnel, and whether the build worker's destination is HTTP or HTTPS. A single perimeter product cannot cover every path.
+
+For a portal request, inspect the Cloud Armor security policy attached to the relevant backend service and review its matched rule and preview or enforcement outcome. A policy object that is not attached does not protect the backend. A rate limit may also treat many users behind one corporate NAT as one source, so compare the observed key and request distribution with the business pattern before increasing or decreasing a threshold. A WAF match can be a real malicious request or a legitimate payload that resembles a rule signature. Preserve the log evidence, test a narrow preview adjustment where supported, and obtain application owner validation before changing production enforcement.
+
+For administrator access, distinguish an identity-aware web app request from a TCP connection to a VM. IAP access to a web application and IAP TCP forwarding solve different access paths. For a private VM, verify that the instance has no unnecessary external address, that the firewall permits the IAP TCP forwarding source range on the required port, and that the user has the required tunnel and VM login permissions. If a tunnel opens but login fails, the cause may be guest OS identity configuration rather than the network path. Do not open SSH broadly to test a suspected IAM issue.
+
+For build egress, Cloud Armor is not the appropriate control because it protects supported load balancer traffic. Secure Web Proxy can apply HTTP and HTTPS destination controls, including workload identity conditions in supported configurations. Cloud NGFW is relevant for network firewall policy and supported layer 7 inspection. Determine whether the destination is a domain, an IP, or a non-HTTP protocol, then choose the control that sees that traffic. Certificate Authority Service supports private certificate issuance and DNSSEC protects DNS response integrity; neither is an egress filtering substitute. Organization policy can reduce exposed service surface but does not inspect each request.
+
+Every change needs a validation path. For a WAF update, test representative application requests and inspect backend health. For IAP, test from an authorized administrator identity and confirm an unauthorized identity remains denied. For egress, verify that the required package registry succeeds and an unapproved destination is denied in the intended enforcement point. Keep logs, policy version, affected resources, approver, and rollback step with the change record. This separates a routing or health problem from an authorization problem and avoids broad exceptions that hide the actual cause.
+
+
+
+```oca-lab
+{
+  "id": "pcse-21-perimeter-triage-branch",
+  "type": "branch",
+  "title": "Triage perimeter access and egress",
+  "start": "portal",
+  "nodes": {
+    "portal": {
+      "prompt": "A customer portal reports rejected requests after a policy change. The external load balancer is healthy, and Cloud Armor logs show a specific rule matched the requests. What is the next safe diagnostic step?",
+      "choices": [
+        {"label": "Disable every security policy rule and leave the backend exposed", "verdict": "avoid", "outcome": "The rejection symptom may disappear while unrelated protections are removed.", "explain": "A broad disablement destroys the evidence boundary and removes controls that did not match the reported requests."},
+        {"label": "Review matched request samples with the application owner and validate a narrow preview adjustment", "verdict": "best", "outcome": "The team can distinguish a false positive from an unwanted request before enforcement changes.", "explain": "The healthy backend and matching rule focus investigation on the policy decision. A narrow, reviewed preview change preserves useful evidence and limits impact.", "next": "egress"}
+      ]
+    },
+    "egress": {
+      "prompt": "Build workers can reach an unapproved HTTPS package host. Cloud Armor has no matching inbound load balancer event for these connections. Which control should the network team assess?",
+      "choices": [
+        {"label": "Assess Secure Web Proxy policy for the worker identity and approved destination set", "verdict": "best", "outcome": "The egress request is evaluated at a control designed for outbound web traffic.", "explain": "The evidence describes outbound HTTPS. Secure Web Proxy is suited to HTTP and HTTPS destination policy, with workload identity conditions in supported configurations."},
+        {"label": "Add a Cloud Armor rule to the portal backend and assume it filters worker egress", "verdict": "avoid", "outcome": "The workers' outbound connections remain outside the portal backend policy path.", "explain": "Cloud Armor protects supported load balancer traffic. A backend policy does not govern unrelated outbound connections from build workers."}
+      ]
+    }
+  }
+}
+```
 
 - Minimize public IP exposure with `compute.vmExternalIpAccess`, reserving external IPs for managed perimeter gateways.
 - Cloud Armor provides edge DDoS and L7 WAF defenses for external load balancers, while Secure Web Proxy governs outbound HTTP/HTTPS egress by FQDN and workload identity.

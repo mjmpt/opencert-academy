@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new tier 1 analyst at a managed security service provider is reading the provider's runbook, which lists 14 tasks an analyst might perform on a case. The shift lead asks the analyst to sort the tasks into the NIST incident handling steps so they understand when each one happens and who usually owns it. The list includes items such as "check the alert against the asset inventory", "decide incident priority", "image the hard drive", "update the ticket timeline", "notify the customer" and "write the final report". Some items appear in more than one step. Sorting them is a common exam task too.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,24 @@ Post-incident activity
 
 The shift lead points out two items the analyst first placed in the wrong step. "Image the hard drive" was put in detection and analysis because images are analyzed. In the NIST process, evidence gathering is listed under containment, eradication and recovery, although the analysis of that evidence feeds back into understanding the incident. "Notify the customer" was put at the end. Notification belongs in detection and analysis, right after prioritization, because the customer may need to make decisions during containment.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating notification as the last step.** It happens early, guided by the plan.
 - **Forgetting documentation runs throughout.** Every step updates the record.
 - **Confusing validation with containment.** Confirming an alert is analysis, blocking is containment.
 - **Skipping clock synchronization.** Correlation fails when log sources disagree on time.
 - **Mixing up prioritization factors.** NIST uses functional impact, information impact and recoverability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign analysis tasks to NIST steps: preparation, detection and analysis, containment eradication and recovery, post-incident activity.
 - Know the activities listed under detection and analysis: vectors, signs, sources, analysis, documentation, prioritization, notification.
 - Know the three prioritization factors.
 - Recognize that evidence gathering and handling sit in the containment step.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+The response coordinator should use the organization’s incident authority and escalation process. Engage the SOC and system owner to preserve relevant access and transfer logs, identify the account and device, and determine whether copying occurred or was only attempted. Legal, security leadership, and the contract or compliance owner should assess contractual and regulatory duties. The supplier may need prompt coordination, but an authorized contact should share only verified information through an approved channel. A manager’s urgency is important, yet a speculative external statement can create confusion or disclose protected details. Do not delay a required report while waiting for perfect certainty; instead, legal and compliance staff should establish the applicable threshold and deadline from the governing contract and rules. For a defense contractor, the program and contract context can affect reporting, so identify the affected system boundary, data marking, customer, and applicable clause before asserting a particular duty. HR may be relevant if employee conduct is involved, but it should not be presumed that the user acted intentionally. Communications staff can prepare consistent messages once facts and authority are established. Law enforcement, insurers, customers, and suppliers may be stakeholders depending on impact and policy. Maintain a contact log with time, person, channel, facts shared, and decisions. The two competing risks are under-notification and uncontrolled disclosure. Role clarity and documented escalation resolve them: preserve evidence, identify the data and systems, convene authorized decision makers, and make timely, accurate notifications.
 
 ## Summary
 
@@ -120,3 +124,7 @@ The shift lead points out two items the analyst first placed in the wrong step. 
 - Notify early, as the plan says.
 - Evidence handling, removal and restoration belong to containment, eradication and recovery.
 - Documentation runs through every step; lessons learned close the loop.
+
+:::predict A contractor reports that a project folder containing controlled technical drawings was copied to an unmanaged laptop. The endpoint owner is traveling, the supplier asks for details, and a manager suggests contacting the regulator immediately. Who should be engaged first, and what facts should be established before external statements?
+Engage the incident lead, SOC, system owner, legal, and contract or compliance owner. Establish verified scope and applicable reporting duties before an authorized external statement. Revisit the evidence before escalating the conclusion.
+:::

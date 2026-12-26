@@ -1,14 +1,57 @@
 ---
 id: pcse-l-3.3
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-3.3
 lang: ja
-title: "AIワークロードの保護"
-summary: "GoogleのSecure AI Framework（SAIF）を適用し、IaaSおよびPaaSモデルトレーニングパイプラインを保護し、Model Armorでプロンプトと応答をスクリーニングし、Gemini Enterprise Agent Platformのセキュリティ制御を構成します。"
+title: AIワークロードの保護
+summary: GoogleのSecure AI Framework（SAIF）を適用し、IaaSおよびPaaSモデルトレーニングパイプラインを保護し、Model Armorでプロンプトと応答をスクリーニングし、Gemini Enterprise Agent Platformのセキュリティ制御を構成します。
+origin: ai-draft
+sources:
+- url: https://safety.google/cybersecurity-advancements/saif/
+  title: Google's Secure AI Framework (SAIF) (Google Safety Center)
+  checked: 2026-12-08
+  expect:
+  - secure ai framework
+- url: https://cloud.google.com/security-command-center/docs/model-armor-overview
+  title: Model Armor overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - model armor
+- url: https://cloud.google.com/gemini/enterprise/docs/overview
+  title: What is Gemini Enterprise? (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - gemini enterprise
+- url: https://cloud.google.com/gemini/enterprise/docs/access-control
+  title: IAM roles and permissions for Gemini Enterprise (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - gemini enterprise
+- url: https://cloud.google.com/vertex-ai/docs/general/cmek
+  title: CMEK for Gemini platform (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cmek
+- url: https://cloud.google.com/vertex-ai/docs/general/vpc-service-controls
+  title: VPC Service Controls with Gemini platform (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - vpc service controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある大手ヘルスケアグループが、患者記録で学習させたカスタムの臨床要約ファインチューニングモデルと、社内ナレッジストアをクエリしてバックエンドツールをトリガーする**Gemini Enterprise Agent Platform**上に構築された社内カスタマーサポートエージェントという2つのAIイニシアチブを立ち上げようとしています。ローンチ前に、レッドチームが3つの脅威を特定しました。患者記録に含まれる生のPIIがトレーニング中に記憶されたりプロンプトで漏えいしたりする可能性があること、攻撃者がアップロードされたサポートチケット内に**間接プロンプトインジェクション**の指示を埋め込み、ツール呼び出しを通じてAIエージェントに社内レコードを持ち出させるおそれがあること、そしてCompute Engine VM上のトレーニングクラスタがパブリックIPとオープンなCloud Storageアクセスを持っていることです。トレーニングパイプラインとランタイムのエージェントプラットフォームの両方を保護する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -103,20 +146,72 @@ Model Armorテンプレートを検証し、個々の開発者がプロンプト
 
 最後に、サポートエージェントのRAGコネクタが（Workforce Identity Federation / Cloud Identityユーザートークン経由で）**ユーザー単位のACL強制**を維持するよう構成し、明示的なユーザー確認が付与されない限りツール実行サービスアカウントを読み取り専用操作に制限します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "pcse-3-3-clinical-ai-boundary",
+  "type": "branch",
+  "title": "臨床モデルの境界を確認する",
+  "prompt": "トレーニング入力の制御からエージェントの実行時境界まで、証拠をたどってください。",
+  "start": "dataset",
+  "nodes": {
+    "dataset": {
+      "prompt": "トレーニング用エクスポートに患者識別情報が含まれています。CMEKとVPC Service Controlsの境界はすでに有効です。次に何を判断しますか？",
+      "choices": [
+        {
+          "label": "トレーニングジョブを一時停止し、バージョン管理されたトレーニングデータセットを承認する前に、Sensitive Data Protectionによる匿名化結果を検証する。",
+          "next": "agent",
+          "verdict": "best",
+          "outcome": "モデルに入力する前にトレーニングデータの内容を確認できる",
+          "explain": "暗号化と境界制御はストレージとサービス境界を保護します。読み取り可能なレコードから識別子を取り除くものではありません。データセットはトレーニング入力になる前に匿名化と検証を通過する必要があります。"
+        },
+        {
+          "label": "バケットでCMEKが使われ、プロジェクトがサービス境界内にあるため、トレーニングを続ける。",
+          "verdict": "avoid",
+          "outcome": "機密値がモデル入力に残る",
+          "explain": "これらの制御は内容をサニタイズしません。認可されたジョブは識別子を読み取り、トレーニングに取り込む可能性があります。"
+        }
+      ]
+    },
+    "agent": {
+      "prompt": "サポートエージェントが1つの広範な権限を持つサービスアカウントで内部文書を取得しています。確認されたアクセス境界に最も適切に対処する変更はどれですか？",
+      "choices": [
+        {
+          "label": "共有アカウントを維持し、最終応答から未認可の文書をModel Armorが削除すると想定する。",
+          "verdict": "avoid",
+          "outcome": "取得レイヤーに過剰なアクセス権が残る",
+          "explain": "応答のスクリーニングは取得時の認可に代わるものではありません。共有IDは応答生成前に、呼び出し元の権限を超える文書を取得できます。"
+        },
+        {
+          "label": "取得時に呼び出しユーザーの文書ACLを維持し、各エージェントツールのIDを必要な操作に限定する。",
+          "verdict": "best",
+          "outcome": "エージェントが認可済みのグラウンディング資料だけを受け取る",
+          "explain": "ユーザー単位のACL強制により、取得元でレコードが制限されます。ツールの認証情報を限定すると、取得後にエージェントが実行できる操作も制約され、安全でない要求の影響を軽減できます。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloud AIセキュリティの例示的な演習です。Google Cloud、Vertex AI、GeminiはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携しておらず、Googleから推奨も受けていません。"
+}
+```
 
+:::warning よくある落とし穴
 - **単一の過剰特権サービスアカウントでRAG / エージェント検索を実行すること。** エージェントがユーザーID ACLを渡さずに共有の管理者サービスアカウントを使用してエンタープライズデータストアをクエリすると、すべての従業員が閲覧を許可されていない人事文書や役員文書の要約をエージェントに依頼できてしまいます。
 - **墨消しされていないPIIでモデルをトレーニングまたはファインチューニングすること。** CMEKやVPC Service Controlsがあっても、モデルの重みに記憶された機密レコードがモデル出力に現れる可能性があります。必ず最初にSensitive Data Protectionでデータセットを匿名化してください。
 - **VPC Service Controlsだけでプロンプトインジェクションを防げると想定すること。** VPC Service Controlsはプロジェクト境界を越える不正な*ネットワーク/API*のデータ持ち出しは阻止しますが、意味的なプロンプトテキストは検査しません。プロンプトおよび応答におけるプロンプトインジェクション、ジェイルブレイク、PII漏えいをブロックするには、VPC-SCと**Model Armor**を組み合わせてください。
 - **PaaSトレーニングジョブやIaaS GPU VMにデフォルトサービスアカウントを使用すること。** デフォルトサービスアカウントは広範な権限を保持していることがよくあります。必ず特定のトレーニングバケットとレジストリのみにスコープされた専用のカスタムサービスアカウントをアタッチしてください。
 - **CMEK、SDP、Model Armorのリージョン一致を忘れること。** Model Armorテンプレート、KMS CMEK鍵、およびVertex AI / Geminiエンドポイントは、同じサポート対象リージョン（`us-central1`や`europe-west4`など）に一致している必要があります。
+:::
 
-## 試験のポイント
+:::predict 臨床モデルのファインチューニング審査で、トレーニングバケットではCMEKが有効でVPC Service Controls境界内にある一方、サンプルのエクスポートに患者名と記録番号が残っていることが判明しました。この証拠からどの制御の不足が分かりますか。トレーニングを続ける前に何を行うべきですか？
+データセットは匿名化を完了していません。CMEKは保存データを保護し、VPC Service Controlsはサービスへのアクセス経路を制限しますが、認可されたトレーニングジョブが読み取れる内容から識別子を除去するものではありません。ジョブを停止し、元データにSensitive Data Protectionの匿名化ワークフローを実行してください。結果のフィールドを臨床データポリシーに照らして検証し、承認済みのサニタイズ済みデータセットだけで学習します。入力を追跡できるよう、データセットのバージョンと検証結果を記録してください。
+:::
 
+:::exam-lens 試験のポイント
 - **IaaSホスト型とPaaSホスト型のAIワークロード間での責任共有のシフト**を理解する（IaaSでの顧客によるOS/イメージ/VM強化 対 PaaSでのCMEK、VPC-SC、IAMを備えたプラットフォーム管理コンピュート）。
 - ランタイムのLLMおよびエージェントのプロンプト/応答保護には**Model Armor**（プロンプトインジェクション/ジェイルブレイク検出、安全でないURLチェック、SDP PII墨消し、フロア設定）を選択する。
 - **Gemini Enterprise Agent Platform**およびエージェント型システムの保護方法を把握する: グラウンディングデータストアでの**ユーザー単位のドキュメントACL強制**、**最小権限ツールスコープ**、**CMEK**、**データレジデンシ**、**Access Transparency**、および**VPC Service Controls**。
 - モデルのトレーニングやRAGインデックス作成の前に**Sensitive Data Protection（SDP）**を適用し、**GoogleのSecure AI Framework（SAIF）**に沿って防御を整合させる。
+:::
 
 ## まとめ
 

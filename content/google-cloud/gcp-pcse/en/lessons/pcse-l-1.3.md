@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Following a credential-stuffing alert against a contractor portal, your security operations center asks you to harden authentication across your Google Cloud organization. An assessment shows three gaps: Cloud Identity users have no minimum password length enforced and never have to re-authenticate their web or `gcloud` CLI sessions, several unvetted third-party web applications hold broad OAuth scopes to read project data, and 2-step verification (2SV) is optional with SMS codes allowed for privileged administrators. You must establish strict password, session, SSO, OAuth, and 2SV controls tailored by organizational unit and group.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,42 @@ gcloud auth login --force
 
 Finally, verify your IAM audit logs (`login` audit events in Admin console reporting and Cloud Audit Logs) to confirm no admin logins occur without `FIDO2` security key challenges and that restricted third-party OAuth client requests are blocked.
 
-## Common pitfalls
+:::predict A privileged administrator reports that a security key prompt appeared during enrollment, but the sign-in log for the failed console session shows a successful SAML response from the corporate IdP followed by a Google session denial. Other users in the same OU can sign in. Which layer should the administrator inspect first?
+Inspect the administrator's Google-side 2SV enrollment and privileged policy assignment first. The IdP assertion succeeded, and the failure occurs after that event, so changing the SAML certificate or relaxing the IdP policy is not supported by this evidence. Confirm the account's assigned OU or group policy and registered security keys through the approved recovery process.
+:::
 
+### Diagnose the authentication boundary from event order
+
+Authentication controls are easier to troubleshoot when each system is treated as a separate boundary. A user password is checked by Google when Google handles sign-in, or by the external IdP when a SAML profile sends the user there. Google Cloud session control can require another authentication step after an initial sign-in. OAuth app controls govern whether an application can obtain or use authorized scopes. 2SV adds a factor to the interactive identity flow. These controls overlap in a user experience, but a failure at one stage does not prove that every other stage is misconfigured.
+
+In the case above, the successful SAML response narrows the search. Confirm the event timestamps and the account that received the assertion. Then check whether the account is in the intended privileged OU or group, whether the policy requires a security key, whether the user has enrolled the required key, and whether a session reauthentication condition was reached. A successful response from an IdP does not establish that Google accepted the complete session. Likewise, a user saying “the password is correct” does not establish that the account satisfied 2SV or session policy.
+
+A competing explanation is an IdP certificate or audience mismatch. That usually appears earlier in the federation exchange and would tend to affect more than one person assigned the same profile. Another possibility is that an administrator is in an unexpected group and received a stricter policy than peers. Compare the effective assignments rather than assuming that the OU label alone describes all policy. Do not remove the security requirement simply to restore access. Use a documented recovery method, confirm the account identity, and retain the audit trail.
+
+For OAuth incidents, distinguish user sign-in from application authorization. A user can successfully authenticate and still be blocked from granting an app a sensitive scope because the app is not trusted under API controls. Record the client identity, requested scopes, resource, and policy decision. If the application is a required business tool, review its publisher, ownership, data handling, and minimum necessary scopes before allowlisting it. A blanket change from Restricted to permissive access hides the cause and increases exposure for every user.
+
+Session controls also need precise interpretation. A browser prompt may be caused by a Cloud session reauthentication policy, a general web session limit, or the IdP's own session lifetime. A cached CLI credential is a different client context from a browser session. When a user reports that the console works but a command fails, record the command, account, active credential context, and time of failure. Avoid asking users to repeatedly authorize until the evidence is captured, because repeated prompts can obscure the original event sequence and encourage unsafe approval habits.
+
+Policy rollout should use a pilot population with a known recovery contact. Communicate enrollment steps before requiring 2SV, verify that each privileged person has the required phishing-resistant authenticator, and confirm backup recovery arrangements. Test both a normal sign-in and a recovery scenario. For a SAML change, include a test user in the assigned group and a protected emergency account outside the external dependency. Keep the prior configuration and change record available until the pilot confirms the expected result.
+
+SMS and voice methods provide weaker protection against account takeover than origin-bound security keys. They can still appear in legacy populations or recovery settings, so inventory the actual methods available to each user group. Do not infer the applied setting from a policy screenshot alone. Verify the user's effective enrollment options and the logged challenge type. For privileged access, a phishing-resistant factor should be the expected path, and recovery should require an accountable administrative process.
+
+A useful incident note records the identity, assigned policy, event sequence, client type, IdP result, Google decision, factor result, and corrective action. This separates observed facts from hypotheses. In this example, the evidence points to Google-side factor or policy state because the SAML assertion succeeded and the denial followed it. If the account's assignment and enrollment are correct, compare the exact denial reason with session-control events before changing any SSO configuration.
+
+:::warning Common pitfalls
 - **Enabling 2SV enforcement immediately without an enrollment period.** Users who have not yet registered a second factor are locked out on the spot and overwhelm the helpdesk. Always announce and configure a new-user enrollment window first.
 - **Allowing SMS or voice 2SV for privileged administrators.** SIM-swapping attacks bypass SMS codes easily. Restrict administrators to FIDO2 security keys (`Only security key`).
 - **Forgetting that super administrators bypass SAML SSO.** Tightening password and MFA policies only inside Okta or Entra ID leaves Google Cloud super admin accounts unprotected unless you also enforce strong Cloud Identity password length and FIDO2 2SV on Google's side.
 - **Ignoring `gcloud` CLI and OAuth tokens when setting web session timeouts.** Setting only general web session duration leaves long-lived `gcloud` CLI sessions or third-party OAuth refresh tokens active. Configure **Google Cloud session control** and **API Controls (OAuth App Access Control)** together.
 - **Enrolling only one hardware security key per admin.** If an admin loses their single key, recovery requires super admin intervention or temporary bypass codes. Require at least two registered security keys per privileged user.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how **Cloud Identity password policies** and **Google Cloud session control** apply by organizational unit (OU) and group, and how session control affects both console and `gcloud` CLI sessions.
 - Understand **SAML 2.0 SSO** roles (Google as Service Provider, external IdP as Identity Provider), **SSO profiles by OU/group**, and the rule that **super administrators bypass third-party SSO**.
 - Use **API Controls (OAuth App Access Control)** to block untrusted third-party apps from accessing Google Cloud APIs.
 - Choose **security keys (Only security key)** for phishing-resistant 2SV on privileged accounts, and configure enrollment windows when rolling out 2SV.
+:::
 
 ## Summary
 

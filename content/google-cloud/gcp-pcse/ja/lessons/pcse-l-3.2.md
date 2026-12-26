@@ -1,14 +1,62 @@
 ---
 id: pcse-l-3.2
 exam: gcp-pcse
+exam_version: English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)
+objective_ids:
+- pcse-3.2
 lang: ja
-title: "保存時、転送時、使用時の暗号化の管理"
-summary: "Googleデフォルト暗号化、CMEK、Cloud HSM、Cloud EKMの選択、鍵のローテーション、失効、インポートの管理、Cloud Storageオブジェクトライフサイクルポリシーの構成、Confidential Computingの有効化を行います。"
+title: 保存時、転送時、使用時の暗号化の管理
+summary: Googleデフォルト暗号化、CMEK、Cloud HSM、Cloud EKMの選択、鍵のローテーション、失効、インポートの管理、Cloud Storageオブジェクトライフサイクルポリシーの構成、Confidential Computingの有効化を行います。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/docs/security/encryption/default-encryption
+  title: Default encryption at rest (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - default encryption
+- url: https://cloud.google.com/docs/security/encryption-in-transit
+  title: Encryption in transit (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - encryption in transit
+- url: https://cloud.google.com/kms/docs/cmek
+  title: Customer-managed encryption keys (CMEK) (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cmek
+- url: https://cloud.google.com/kms/docs/ekm
+  title: Cloud External Key Manager (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - external key manager
+- url: https://cloud.google.com/kms/docs/hsm
+  title: Cloud HSM (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - cloud hsm
+- url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+  title: Confidential Computing overview (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - confidential computing
+- url: https://cloud.google.com/storage/docs/lifecycle
+  title: Object Lifecycle Management (Google Cloud)
+  checked: 2026-12-08
+  expect:
+  - object lifecycle management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 欧州の銀行規制当局がフィンテック企業のGoogle Cloud環境を監査し、3つの要件を指摘しました。1つ目は、Cloud Storage、BigQuery、Persistent Diskのコア元帳データはGoogle管理のデフォルト鍵のみに依存できないため、銀行が鍵のローテーションを制御し、暗号学的なキルスイッチを持つ必要があること、さらに極めて機密性の高い1つの規制対象保管庫については、鍵をGoogle Cloudの完全に外側にある銀行のオンプレミスHSM内に保管する必要があることです。2つ目は、Cloud Storage内の一時的なトランザクションステージングオブジェクトを、ローテーションされた鍵で暗号化されていても保持期限後に低コストのアーカイブストレージへ移行し、クリーンにパージする必要があることです。3つ目は、メモリ上で暗号化されていない不正検知モデルを処理する分析ワークロードについて、インフラレベルの検査から**使用中のデータ**を保護する必要があることです。各要件に対して適切な暗号化モデルと鍵ライフサイクル設計を選択する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -142,20 +190,71 @@ gcloud compute instances create fraud-scorer-cvm \
   --project=prod-fintech-01
 ```
 
-## よくある落とし穴
+:::predict 監査チケットには、元帳バケットの現在のCMEKバージョンが昨日ローテーションされた一方、古いオブジェクトの読み取りでは以前のバージョンが引き続き使われ、成功しているとあります。この証拠から何が分かりますか。また、管理者は何を保持する必要がありますか。
+ローテーションにより、新しい暗号化処理に使うプライマリバージョンが選択されました。読み取りが成功していることから、古い暗号文は以前の鍵バージョンに依存していると分かります。そのバージョンで暗号化されたデータが残っている間は、それらのバージョンを有効な状態で保持してください。あるいは、古いバージョンの破棄を予定する前に、対象オブジェクトを再暗号化し、生成された世代を検証します。
+:::
 
+```oca-lab
+{
+  "id": "pcse-l-3-2-ledger-key-response",
+  "type": "branch",
+  "title": "元帳鍵のアラートへの対応",
+  "prompt": "オブジェクトと鍵バージョンの証拠を使い、元に戻せる統制された対応を選択してください。",
+  "start": "read-failure",
+  "nodes": {
+    "read-failure": {
+      "prompt": "オペレーターがCMEKバージョンを無効にした後、元帳オブジェクトの読み取りが失敗し始めました。オブジェクトの世代は変わっておらず、書き換えの記録もありません。調査中に取る最も安全な初動は何ですか。",
+      "choices": [
+        {
+          "label": "読み取れないオブジェクトを削除し、ライフサイクルルールが後で代替を作成することに頼る。",
+          "verdict": "avoid",
+          "outcome": "鍵の利用可能性を解決せず、既知の唯一の暗号文コピーを失うおそれがあります。",
+          "explain": "ライフサイクルルールは削除した元帳データを再作成しません。また、このオブジェクトの復号には元の鍵バージョンが必要です。オブジェクトを保持し、承認済みの変更プロセスに従って鍵バージョンの復旧を調整してください。"
+        },
+        {
+          "label": "正確な鍵バージョンとオブジェクトの依存関係を確認し、承認されている場合はそのバージョンを復元してから、追加変更の前に読み取りを検証する。",
+          "next": "archive-transition",
+          "verdict": "best",
+          "outcome": "変更されていない暗号文に対して、元に戻せる鍵の状態を確認します。",
+          "explain": "世代が変わっておらず書き換えもないことから、元の暗号文は以前の鍵バージョンに依存していると分かります。承認済みの手順で対象バージョンだけを復元し、アクセスを検証して依存関係を記録してください。"
+        }
+      ]
+    },
+    "archive-transition": {
+      "prompt": "別のステージングオブジェクトは明日Archiveへ移行する予定です。バケットポリシーには移行ルールがありますが、このオブジェクトにはコンプライアンスホールドが有効です。運用担当者はどう見込むべきですか。",
+      "choices": [
+        {
+          "label": "ライフサイクルアクションが必ず実行されるものとして扱い、予定どおりオブジェクトのクラスを変更するために今すぐホールドを解除する。",
+          "verdict": "avoid",
+          "outcome": "ストレージ最適化を強制するために保持制御を解除しています。",
+          "explain": "有効なホールドはコンプライアンス制御であり、適用される承認に従って扱う必要があります。ストレージクラスの移行を早めるために解除してはいけません。記録管理責任者とホールドの目的および許可されるライフサイクル動作を確認してください。"
+        },
+        {
+          "label": "ホールドを維持し、オブジェクトに適用されるライフサイクル条件を確認して、後日の移行を記録管理責任者と調整する。",
+          "verdict": "best",
+          "outcome": "ライフサイクルの適格性を確認しながら、保持要件を維持します。",
+          "explain": "オブジェクト単位のホールドは、削除や移行の時期を確認する必要があることを示す重要な証拠です。ホールドを維持し、運用変更を予定する前にルールと保持要件を検証してください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ローテーション直後に古いCMEK鍵バージョンを破棄すること。** Cloud KMS鍵をローテーションしても、新しい書き込み用のプライマリバージョンが変更されるだけです。既存のデータは以前の鍵バージョンでラップされたまま残ります。再暗号化する前に古いバージョンを破棄すると、過去のデータが永久に読み取り不能になります。
 - **インポートされた（BYOK）鍵で自動ローテーションが機能すると期待すること。** Cloud KMSの自動ローテーションは、Googleが生成したKMS鍵（`SOFTWARE`または`HSM`）でのみ機能します。インポートされた鍵およびCloud EKM鍵は、外部鍵マネージャーのワークフローまたは新しいインポートを通じてローテーションする必要があります。
 - **データと同じプロジェクトにCloud KMS鍵を配置し、アプリチームに`roles/owner`または`roles/cloudkms.admin`を付与すること。** アプリチームが鍵を失効させたり監査証跡を無効化したりできないよう、KMS管理は専用のセキュリティプロジェクトに分離してください。
 - **Confidential VMの作成時に`--maintenance-policy=TERMINATE`を省略すること。** メモリ鍵は物理CPUの内部に存在するため、Confidential VMはライブマイグレーションをサポートしていません。`TERMINATE`が構成されていないと作成に失敗します。
 - **Cloud KMS鍵が保護対象のリソースと同じロケーションに存在しなければならないことを忘れること。** `us-central1`の鍵は`europe-west4`のバケットやBigQueryデータセットを暗号化できません（マルチリージョンリソースには、サポートされている場合、一致するマルチリージョン鍵または`global`鍵が必要です）。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Googleデフォルト暗号化**（構成不要）、**CMEK**（顧客によるローテーション、IAM制御、無効化/破棄）、**Cloud HSM**（FIPS 140-2 Level 3ハードウェア）、**Cloud EKM**（鍵がGoogle Cloud外に留まる + Key Access Justifications）、および**CSEK**（すべての呼び出しで鍵を送信、Googleには保存されない）から適切に選択する。
 - Cloud KMS鍵のライフサイクルの事実を把握する: **ローテーションは新しい書き込みにのみ影響する**、**最小24時間のスケジュールされた破棄ウィンドウ**（期限切れ前は`restore`可能）、および**保護レベルは作成後に変更できない**。
 - シナリオで（RAM内の）**使用中のデータの暗号化**やマルチパーティのアテステーションが求められる場合は、常に**Confidential Computing**（`Confidential VM`、`Confidential GKE Nodes`、`Confidential Space`）を使用する。
 - ストレージ階層化、コンプライアンスの不変性、スケジュール削除を管理するために、**オブジェクトライフサイクル管理**と保持ポリシー（`バケットロック`）を組み合わせる。
+:::
 
 ## まとめ
 

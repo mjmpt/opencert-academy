@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company with 400 staff had its first serious incident last quarter: an attacker used a stolen developer token to read a private code repository. The response worked, but slowly. Nobody knew who could approve taking the build system offline, the legal team heard about it from a customer, and the engineers kept notes in three different chat channels. The board asks for a proper incident response plan before the next audit. The security manager, who came from the SOC, is asked to write it and to explain to the leadership team what goes in a plan, what does not, and how it differs from the procedures the SOC already uses.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,24 @@ The security manager drafts a plan with these headings:
 
 Each problem from the token incident now has an answer in the plan. The authority section says the CTO may take the build system offline. The communication section requires legal to be informed within one hour of any confirmed access to customer-related data. A single incident channel is created for each incident, and the IR lead keeps one timeline. A token-theft playbook lists the steps: revoke the token, review audit logs for its use, rotate secrets that the repository contained, and check for new deploy keys. A tabletop exercise is scheduled for next month to test the plan.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Writing only technical procedures.** The plan must cover authority, communication and metrics.
 - **No senior management approval.** The team then stalls when it needs to act.
 - **One channel for everything.** Use out-of-band communication if core systems may be compromised.
 - **A plan nobody tests.** Exercises reveal gaps before a real incident does.
 - **Never updating it.** Contacts and systems change; review at least yearly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List the elements of an incident response plan from SP 800-61: mission, strategies and goals, management approval, organizational approach, communication, metrics, roadmap, fit in the organization.
 - Distinguish policy, plan, procedures and playbooks.
 - Know that Rev. 3 aligns incident response with CSF 2.0 functions.
 - Recognize why management approval and communication plans matter.
+:::
+
+## Case review: evidence, alternatives, and resolution
+
+Preparation determines whether the team has logging, contacts, authority, and tested recovery options before an event. Detection and analysis then validate the signal, identify affected assets, assess impact, and decide whether the event meets incident criteria. Here, the update explanation is plausible, but the temporary-directory process and new destination are conflicting evidence. Check the change record, signer and expected install path, process parent, DNS and proxy history, and whether peers received the same update. Do not treat encryption as proof of benign or malicious content. If policy and the incident lead support containment, isolate the workstation in a way that preserves management access and business evidence. Capture volatile details when appropriate, record time and actions, and preserve relevant logs before removing files. Eradication follows a supported understanding of root cause; recovery verifies that a trusted state is restored and monitors for recurrence. Post-incident work updates detections and procedures. The older five-phase presentation remains useful for organizing work, while current guidance connects incident response to broader risk management. A tempting alternative is to wipe the workstation immediately because the process looks suspicious. That may stop activity, but it can destroy evidence and leave the entry point unresolved. Another is to wait for perfect certainty. That can permit continued harm. Use an explicit confidence and impact threshold, choose proportionate containment, and document who authorized it. Reassess as new facts arrive.
 
 ## Summary
 
@@ -113,3 +117,7 @@ Each problem from the token incident now has an answer in the plan. The authorit
 - Procedures and playbooks give the step-by-step detail.
 - Communication covers internal teams, external parties and out-of-band channels.
 - Review and test the plan regularly; Rev. 3 frames it within CSF 2.0.
+
+:::predict A finance workstation sends an unusual encrypted connection to a new domain. The user reports a software update, but endpoint telemetry shows a newly started process from a temporary directory. What should the incident handler do next under the lifecycle, and what evidence should be preserved before cleanup?
+Validate the update explanation while preserving endpoint and centralized evidence. Apply proportionate authorized containment if active risk meets the threshold, then eradicate and recover from a trusted state. Revisit the evidence before escalating the conclusion.
+:::

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SOC's monthly review shows 18,000 IDS alerts, of which analysts closed 17,400 as "no action". The CISO reads this as "the IDS is 97% noise" and wants to cut the budget. The SOC manager disagrees: many of those alerts were real attacks that simply did not affect the company, some were authorized scans, and a few attacks never raised an alert at all. She asks a senior analyst to explain the classifications properly, using examples from the month, so the CISO can see what the numbers mean.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,78 @@ The IDS is not 97% noise. About 61% of alerts were real attacks that had no impa
 4. New SIEM rule: many failed API logons then success from same source (covers the FN)
 ```
 
-## Common pitfalls
+### Reconcile an alert count with the case register
+A review team classifies 20 alerts from a controlled validation period. Sixteen correspond to events the detector was intended to flag. Of those sixteen, ten were stopped by another control before any service was affected. The four remaining alerts represent ordinary activity that did not satisfy the intended condition.
 
+The detector produced sixteen true positives and four false positives. Reporting only the six incidents with observed impact as correct detections would make the detector look less accurate whenever the preventive control worked. Report the ten prevented events separately so the operations lead can evaluate the preventive control without distorting detection quality.
+
+The reviewer then asks how many qualifying events the detector missed. The alert list alone cannot supply that number. Compare an independent register of known events with the detector output using the same scope and time window. If that register documents two additional qualifying events without alerts, investigate those two as potential false negatives. First verify that the detector covered the relevant services and that the alert export includes the entire period. An incomplete export can create an apparent miss. Keep the final classification linked to the source records and the version of the detection rule used during the review.
+
+:::predict The alert is an Apache exploit attempt against a host running IIS, and the response is HTTP 404. What is the correct classification?
+It is a true positive with no impact if the traffic really was an exploit attempt, because the alert is accurate but the target did not run the affected service and the response shows no successful action.
+:::
+
+```oca-lab
+{
+  "id": "cbrops-l-4.2-case-branch",
+  "type": "branch",
+  "title": "Classify the IDS alert",
+  "prompt": "Use the case evidence at each step. Choose the supported defensive administration action.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "A verified attempt targets an Apache component. Inventory confirms the IIS service and all backends lack that component. A 404 response and endpoint review show no impact. How should the analyst classify the alert?",
+      "choices": [
+        {
+          "label": "Mark it false positive because the target did not run Apache.",
+          "verdict": "avoid",
+          "outcome": "The record incorrectly dismisses a real attempt.",
+          "explain": "A target mismatch can prevent impact even when the detector identified the activity correctly."
+        },
+        {
+          "label": "Classify the IIS-targeted exploit alert as true positive, no impact, and verify target inventory and response evidence before tuning.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The attempted activity and actual impact are recorded separately.",
+          "explain": "The detection correctly identified the attempt. The service inventory and follow-up checks rule out the targeted component on this path."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "A second alert has a 404 response but the backend inventory is missing. What can the responder conclude?",
+      "choices": [
+        {
+          "label": "Copy the no-impact conclusion from the first service.",
+          "verdict": "avoid",
+          "outcome": "The second service inherits an unverified assumption.",
+          "explain": "The documented backend check covered only the first service."
+        },
+        {
+          "label": "Keep impact under review and request the backend inventory and application logs.",
+          "verdict": "best",
+          "outcome": "The second event retains an explicit evidence gap.",
+          "explain": "A response code alone cannot establish what an upstream application processed."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling benign events false positives.** The detection was correct; handle them with exceptions.
 - **Treating "no impact" as "false positive".** The attack was real; it just did not succeed.
 - **Over-tuning.** Suppressing rules to cut noise can create false negatives.
 - **Ignoring false negatives.** They are found only by hunting, reviews and incidents; look for them.
 - **Judging impact from the alert alone.** Check response codes, host data and follow-on activity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify alerts as true positive, false positive, true negative or false negative.
 - Identify benign events and how they differ from false positives.
 - Decide whether an event had impact, using target, response and host evidence.
 - Explain the tuning trade-off between false positives and false negatives.
+:::
 
 ## Summary
 

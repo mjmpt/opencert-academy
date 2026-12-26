@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital is installing a new intrusion detection and prevention appliance in front of its electronic health record (EHR) servers. The security team wants it **inline** so it can block attacks. The clinical systems team is worried: if the appliance fails or blocks a legitimate request, doctors may not reach patient records during an emergency. The network team suggests a **tap** instead. The SOC lead must explain both options, what each sees and can do, and recommend a design that protects both security and availability.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,74 @@ During the change window, the team pulls power from the active inline device. Th
 
 On day three, an IPS signature blocks a legitimate EHR software update because its file resembles an exploit pattern. Because the signature had been set to prevent mode too early, clinicians saw an error for 20 minutes. The rule goes back to detect-only, the vendor confirms the false positive, and the team adds an exception for the update server. This is the main operational risk of inline devices, and the reason new rules start in detect mode.
 
-## Common pitfalls
+### Measure the visibility gap
+A bypass starts at 12:02 and ends at 12:19. The passive recorder reports dropped traffic between 12:07 and 12:11. Record seventeen minutes without inline inspection and four minutes of incomplete passive evidence within that interval. Ask the application owners for service logs covering those four minutes. Avoid treating the two intervals as consecutive outages or reporting that the passive recorder reconstructed every request.
 
+:::predict The inline IPS pair is configured to fail open, and the passive tap continues capturing while the SOC receives an inspection-down alert. What protection remains during the outage?
+Traffic availability remains through the bypass, while the tap and IDS preserve passive visibility; prevention by the inline pair is unavailable until inspection returns.
+:::
+
+```oca-lab
+{
+  "id": "cbrops-l-4.4-case-branch",
+  "type": "branch",
+  "title": "Handle inline inspection failure",
+  "prompt": "Use the case evidence at each step. Choose the supported defensive administration action.",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "The approved continuity plan keeps traffic flowing when an inline sensor fails. The bypass is active and a passive sensor receives copies. What should operations do?",
+      "choices": [
+        {
+          "label": "Disable the bypass to force traffic through the failed inline device and assume the tap provides prevention.",
+          "verdict": "avoid",
+          "outcome": "The change risks an outage without restoring inspection.",
+          "explain": "The failed inline device cannot provide its normal control, and a passive copy cannot stop forwarded traffic."
+        },
+        {
+          "label": "Keep the approved fail-open bypass, confirm the inspection-down alert, and use tap and IDS records for visibility until inline inspection is restored.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "Service continues with reduced protection documented.",
+          "explain": "A passive sensor can observe copied traffic while the approved bypass maintains connectivity."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The inline appliance now reports healthy. What should the owner verify before closing the incident?",
+      "choices": [
+        {
+          "label": "Confirm the live path leaves bypass and an approved test appears in inline inspection records.",
+          "verdict": "best",
+          "outcome": "The owner verifies both forwarding and inspection.",
+          "explain": "Appliance health alone cannot show whether production traffic traverses it."
+        },
+        {
+          "label": "Close when the passive sensor produces another event.",
+          "verdict": "avoid",
+          "outcome": "Inline enforcement remains unverified.",
+          "explain": "The passive sensor was already producing events during bypass."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting an IPS inline without a failure plan.** Decide fail-open or fail-closed and test it.
 - **Expecting a passive IDS to block.** It can only alert or trigger other devices.
 - **Relying on SPAN for forensics on busy links.** It can drop packets; taps are more complete.
 - **Turning on all prevent rules at once.** False positives inline become outages.
 - **Forgetting to monitor the monitor.** Alert when sensors stop receiving traffic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare inline interrogation with taps and traffic monitoring.
 - Explain blocking capability, latency and failure impact of each.
 - Distinguish taps from SPAN ports.
 - Choose a placement for a scenario that balances security and availability.
+:::
 
 ## Summary
 

@@ -26,9 +26,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fast-growing media enterprise has 140 Google Cloud projects sitting directly beneath its Organization node with no folders. Production and sandbox workloads sit side by side, developers in several projects created public Cloud Storage buckets and Compute Engine VMs with external IP addresses, and an engineer accidentally enabled Cloud KMS keys in a non-EU region. You are tasked with redesigning the Google Cloud resource hierarchy so teams can create projects through an automated factory while strict guardrails and audit separation apply automatically by environment.
+:::
+
+:::predict A project factory creates `media-sandbox-42` under the Sandbox folder, but a VM deployment is rejected because external IP access is disallowed; the same template succeeds in a legacy project under the organization root, and the factory identity has the required Compute permissions. Which evidence-led fix addresses the control boundary?
+Keep the organization policy at the intended Sandbox or environment parent and redesign the deployment to use the approved private access pattern, or request a documented exception if the workload has a valid approved need. The location in the hierarchy explains the different effective constraint. Adding more IAM permissions to the factory identity cannot override an organization policy restriction.
+:::
 
 ## What you need to know
 
@@ -154,22 +158,36 @@ gcloud org-policies set-custom-constraint custom-gke-binauthz.yaml
 
 Finally, verify that application teams hold `roles/viewer` or workload roles only on their project or environment folder, while `roles/orgpolicy.policyAdmin` remains restricted to a small platform security group.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Granting IAM allow roles at the Organization level to convenience groups.** Because IAM allow policies are additive and inherited downward, an Organization-level grant cannot be removed on a child sandbox or production project.
 - **Assuming Project Owners can disable Organization Policies.** Project `Owner` (`roles/owner`) does not include `orgpolicy.policy.set`. Only `roles/orgpolicy.policyAdmin` at the org or folder can modify constraints.
 - **Expecting an Organization Policy to fix existing non-compliant resources.** Enforcing `storage.publicAccessPrevention` or `gcp.resourceLocations` blocks new non-compliant creations and updates, but existing buckets or VMs remain until remediated (detect them with Security Health Analytics).
 - **Skipping dry-run mode when rolling out strict list constraints.** Deploying `gcp.resourceLocations` or `iam.allowedPolicyMemberDomains` directly in `spec` can break existing third-party SaaS integrations or global services that require `global` scope. Always test with `dryRunSpec` first.
 - **Nesting folders deeper than four levels without a clear reason.** Deep folder trees slow down policy reviews and create complex inheritance surprises. Keep the hierarchy shallow and standardized via a project factory.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Understand **additive IAM inheritance** (cannot revoke inherited allow permissions at a lower node) versus **Organization Policy inheritance** (can be enforced globally or customized per folder where delegated).
 - Know when to use **pre-built organization policies** (`gcp.resourceLocations`, `compute.vmExternalIpAccess`, `iam.allowedPolicyMemberDomains`, `iam.disableServiceAccountKeyCreation`, `storage.uniformBucketLevelAccess`, `storage.publicAccessPrevention`) versus **Custom Organization Policies** (CEL rules on specific resource properties).
 - Use **dry-run mode** (`dryRunSpec`) to validate policy impact in audit logs before enforcing constraints in production.
 - Design folder hierarchies that isolate **Shared-Security / logging**, **Shared VPC host projects**, **Production**, and **Sandbox** environments.
+:::
 
 ## Summary
+
+### Resolve hierarchy signals before applying a guardrail
+
+The media enterprise's symptoms have different scopes. An external IP on a VM is a project or organization policy question. A KMS location requirement is a resource placement question. Public bucket access may be caused by an IAM grant, a bucket-level setting, or a missing organization policy constraint. Moving every project into one large folder would not answer which control failed, and a policy applied at the wrong parent could disrupt unrelated teams. Map each requirement to the resource it governs and identify the intended inheritance point before changing the tree.
+
+Folders represent administrative and policy boundaries. A useful hierarchy can reflect stable distinctions such as environment, business unit, or regulated workload, provided those distinctions have owners and different controls. Do not make a folder for every transient project team or application if it creates many nearly identical policy branches. Projects hold workloads, APIs, billing associations, and project-level IAM. A project can be moved within its permitted organization, but the move changes inherited policy and access. Review effective permissions and organization policies on the destination path before scheduling it. Have an application owner validate service dependencies and a platform owner validate the parent policy set.
+
+Inherited allow policies are additive across the hierarchy, while organization policies constrain what resources may do. This means a child folder policy does not automatically erase access inherited from an ancestor. Conversely, an organization policy constraint may block an operation even when a user has an IAM role that would otherwise permit it. When a project factory fails to create a project, compare the error with the factory identity's project creation permission and the organization's allowed resource settings. When a deployment fails to create a resource in a region, inspect the effective resource location policy before changing the workload's IAM permissions.
+
+Treat policy rollout as a lifecycle. Inventory current projects and classify them by owner, environment, data handling, and operational dependency. Draft the target hierarchy and identify which existing projects would inherit new controls. Use dry-run or policy simulation capabilities where available to assess impact, then review exceptions with the accountable service owner. Apply the smallest parent-level control that covers the intended population. A control on the organization is appropriate only when its rule is genuinely universal. Document approved exceptions with a reason, owner, and review date instead of leaving unexplained project-level drift.
+
+Custom constraints should address a real gap that a predefined constraint does not cover. Their resource type, method, and condition must match the supported organization policy model. Validate the constraint definition and test it against a representative allowed and denied operation before broad enforcement. A custom rule that checks the wrong field may appear active while failing to govern the intended behavior. Keep the enforcement decision separate from project migration so an unexpected policy result can be diagnosed without mixing two changes.
+
+
 
 - The Google Cloud hierarchy (Organization -> Folders -> Projects -> Resources) governs IAM inheritance, organization policies, billing, and isolation.
 - IAM allow policies inherit additively downward, so bind broad roles rarely and scope workload roles to folders or projects.

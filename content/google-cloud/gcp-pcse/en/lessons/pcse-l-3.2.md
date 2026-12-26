@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A European banking regulator audits a fintech's Google Cloud environment and flags three requirements. First, core ledger data in Cloud Storage, BigQuery, and Persistent Disks cannot rely solely on Google-managed default keys; the bank must control key rotation and have a cryptographic kill switch, with one ultra-sensitive regulatory vault requiring keys stored entirely outside Google Cloud inside the bank's on-premises HSM. Second, temporary transaction staging objects in Cloud Storage must transition to lower-cost archival storage and be purged cleanly after retention expires, even if encrypted with rotated keys. Third, an analytics workload processing unencrypted fraud models in memory must protect data **in use** from infrastructure-level inspection. You must choose the right encryption model and key lifecycle design for each requirement.
+:::
 
 ## What you need to know
 
@@ -178,20 +178,71 @@ gcloud compute instances create fraud-scorer-cvm \
   --project=prod-fintech-01
 ```
 
-## Common pitfalls
+:::predict An audit ticket says a ledger bucket's current CMEK version rotated yesterday, but reads of older objects still use prior versions and succeed; what does this evidence establish, and what must the administrator retain?
+Rotation selected a new primary version for new encryption operations. Successful reads show older ciphertext still depends on its earlier key versions. Retain those enabled versions while data encrypted under them remains, or first re-encrypt the affected objects and verify the resulting generations before scheduling any old version for destruction.
+:::
 
+```oca-lab
+{
+  "id": "pcse-l-3-2-ledger-key-response",
+  "type": "branch",
+  "title": "Respond to a ledger key alert",
+  "prompt": "Use object and key-version evidence to choose a reversible, controlled response.",
+  "start": "read-failure",
+  "nodes": {
+    "read-failure": {
+      "prompt": "A ledger object read began failing after an operator disabled its CMEK version. The object generation is unchanged and no rewrite is recorded. What is the safest immediate response while investigating?",
+      "choices": [
+        {
+          "label": "Delete the unreadable object and rely on the lifecycle rule to create a replacement later.",
+          "verdict": "avoid",
+          "outcome": "The only known ciphertext copy may be lost without addressing key availability.",
+          "explain": "A lifecycle rule does not recreate deleted ledger data, and the object still needs its original key version to decrypt. Preserve the object and coordinate key-version recovery under the approved change process."
+        },
+        {
+          "label": "Confirm the exact key version and object dependency, then restore that version if authorized and verify reads before making further changes.",
+          "next": "archive-transition",
+          "verdict": "best",
+          "outcome": "The reversible key state is checked against the unchanged ciphertext.",
+          "explain": "The unchanged generation and absent rewrite indicate the original ciphertext still depends on its prior key version. Restore only the identified version through the authorized process, then verify access and record the dependency."
+        }
+      ]
+    },
+    "archive-transition": {
+      "prompt": "A separate staging object is due to move to Archive tomorrow. The bucket policy shows the transition rule, while a compliance hold is active on that object. What should operations expect?",
+      "choices": [
+        {
+          "label": "Treat the lifecycle action as guaranteed and remove the hold now so the object changes class on schedule.",
+          "verdict": "avoid",
+          "outcome": "A retention control is removed to force a storage optimization.",
+          "explain": "An active hold is a compliance control and must be handled under its governing approval. Do not remove it to accelerate a class transition. Confirm the hold's purpose and allowed lifecycle behavior with the records owner."
+        },
+        {
+          "label": "Keep the hold, verify the object's applicable lifecycle conditions, and coordinate any later transition with the records owner.",
+          "verdict": "best",
+          "outcome": "The retention requirement remains intact while lifecycle eligibility is reviewed.",
+          "explain": "The object-specific hold is material evidence that deletion or transition timing needs review. Preserve it and validate the rule and retention requirements before scheduling operational changes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Destroying old CMEK key versions immediately after rotation.** Rotating a Cloud KMS key only changes the primary version for new writes; existing data remains wrapped by previous key versions. Destroying an older version before re-encrypting makes historical data permanently unreadable.
 - **Expecting automatic rotation to work on imported (BYOK) keys.** Cloud KMS automatic rotation works only for Google-generated KMS keys (`SOFTWARE` or `HSM`). Imported keys and Cloud EKM keys must be rotated via external key manager workflows or new imports.
 - **Putting Cloud KMS keys in the same project as the data and granting `roles/owner` or `roles/cloudkms.admin` to app teams.** Separate KMS administration into a dedicated security project so app teams cannot revoke keys or disable audit trails.
 - **Omitting `--maintenance-policy=TERMINATE` when creating Confidential VMs.** Confidential VMs do not support live migration because memory keys reside inside the physical CPU; creation fails unless `TERMINATE` is configured.
 - **Forgetting that Cloud KMS keys must reside in the same location as the protected resource.** A key in `us-central1` cannot encrypt a bucket or BigQuery dataset in `europe-west4` (multi-regional resources require matching multi-region or `global` keys where supported).
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose among **Google default encryption** (zero config), **CMEK** (customer rotation, IAM control, disable/destroy), **Cloud HSM** (FIPS 140-2 Level 3 hardware), **Cloud EKM** (keys stay outside Google Cloud + Key Access Justifications), and **CSEK** (key sent on every call, never stored by Google).
 - Know Cloud KMS key lifecycle facts: **rotation only affects new writes**, **24-hour minimum scheduled destruction window** (`restore` possible before expiry), and **protection level cannot change after creation**.
 - Use **Confidential Computing** (`Confidential VMs`, `Confidential GKE Nodes`, `Confidential Space`) whenever a scenario requires encrypting **data in use** (in RAM) or multi-party attestation.
 - Combine **Object Lifecycle Management** with retention policies (`Bucket Lock`) to manage storage tiering, compliance immutability, and scheduled deletion.
+:::
 
 ## Summary
 
