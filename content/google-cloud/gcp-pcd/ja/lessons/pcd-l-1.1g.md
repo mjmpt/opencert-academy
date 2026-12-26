@@ -108,8 +108,8 @@ Cloud Scheduler at night
 - 並列度を制限し、完了状況と滞留を監視する。
 :::
 
-:::predict スケジュール済みレポートが遅れることがあり、緊急の顧客refreshが重複することもあります。Schedulerログはdispatch成功を示し、対象endpointは断続的な503を返します。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
-dispatchログが示すのはSchedulerが対象リクエストを開始したことだけです。refresh業務IDをCloud Tasksの配信試行とworker完了記録に照合し、reconciliation jobの所要時間と重複実行を確認します。503の間はrefreshを冪等にし再試行を制限します。夜間scheduleは有限のreconciliation開始に使い、期間ごとの完了記録を持つCloud Run jobで処理します。
+:::predict スケジュール済みレポートが遅れることがあり、緊急の顧客データ更新が重複することもあります。Scheduler のログはディスパッチ成功を示し、対象エンドポイントは断続的に 503 を返します。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+ディスパッチのログが示すのは Scheduler が対象リクエストを開始したことだけです。更新の業務 ID を Cloud Tasks の配信試行とワーカー完了記録に照合し、照合ジョブの所要時間と重複実行を確認します。503 の間は更新処理を冪等にし、再試行を制限します。夜間スケジュールは有限の照合処理を開始するために使い、期間ごとの完了記録を持つ Cloud Run job で処理します。
 :::
 
 ```oca-lab
@@ -117,41 +117,41 @@ dispatchログが示すのはSchedulerが対象リクエストを開始したこ
   "id": "gcppcd-scheduled-work-branch",
   "type": "branch",
   "title": "遅延処理とスケジュール処理を切り分ける",
-  "prompt": "夜間レポートが遅れ、顧客refreshが重複します。Schedulerはdispatch成功を報告し、対象は断続的な503を返しています。",
+  "prompt": "夜間レポートが遅れ、顧客データ更新が重複します。Scheduler はディスパッチ成功を報告し、対象は断続的に 503 を返しています。",
   "start": "evidence",
   "nodes": {
     "evidence": {
       "prompt": "管理者が最初に調べるべきことは何ですか？",
       "choices": [
         {
-          "label": "直ちに再試行数を増やし、レポートworkerを増やす。",
+          "label": "直ちに再試行数を増やし、レポート ワーカーも増やす。",
           "verdict": "avoid",
-          "outcome": "対象が失敗中に負荷を増やす可能性があります。",
-          "explain": "断続的な503だけでは過負荷、重複配信、job時間のどれが原因か分かりません。"
+          "outcome": "対象が失敗している間に負荷を増やす可能性があります。",
+          "explain": "断続的な 503 だけでは、過負荷、重複配信、ジョブ時間のどれが原因か分かりません。"
         },
         {
-          "label": "refresh業務IDをtask配信試行とworker完了に照合し、レポートjobの所要時間と重複を調べる。",
+          "label": "更新の業務 ID を task の配信試行とワーカー完了記録に照合し、レポート ジョブの所要時間と重複を調べる。",
           "next": "mitigation",
           "verdict": "best",
           "outcome": "配信、重複処理、バッチ遅延を記録で区別できます。",
-          "explain": "Schedulerのdispatch成功は作業完了を示しません。再試行や同時実行設定を変える前に相関を取り、障害境界を特定します。"
+          "explain": "Scheduler のディスパッチ成功は作業完了を示しません。再試行や同時実行設定を変える前に相関を取り、障害境界を特定します。"
         }
       ]
     },
     "mitigation": {
-      "prompt": "503後にtaskが再配信され、夜間reconciliationは有限処理と分かりました。安全なサービス設計は何ですか？",
+      "prompt": "503 の後に task が再配信され、夜間照合は有限処理だと分かりました。安全なサービス設計は何ですか？",
       "choices": [
         {
-          "label": "refreshを冪等にして再試行を制限し、scheduleからCloud Run jobを開始して期間ごとの完了を記録する。",
+          "label": "更新処理を冪等にして再試行を制限し、スケジュールから Cloud Run job を開始して期間ごとの完了を記録する。",
           "verdict": "best",
-          "outcome": "再配信を安全に収束させ、レポート完了を観測できます。",
-          "explain": "Cloud Tasksは遅延HTTP処理に、Cloud Run jobは定期scheduleで開始する有限処理に適します。"
+          "outcome": "再配信を安全に収束させ、レポートの完了を観測できます。",
+          "explain": "Cloud Tasks は遅延 HTTP 処理に、Cloud Run job は定期スケジュールで開始する有限処理に適します。"
         },
         {
-          "label": "短いScheduler HTTPリクエスト内で全reconciliationを行い、dispatch成功を完了として扱う。",
+          "label": "短い Scheduler HTTP リクエスト内で照合をすべて実行し、ディスパッチ成功を完了として扱う。",
           "verdict": "avoid",
-          "outcome": "長い処理はtimeoutし、dispatch成功でも追跡不能になり得ます。",
-          "explain": "対象は実際の完了を報告する必要があり、有限バッチを短いリクエストの継続に依存させるべきではありません。"
+          "outcome": "長い処理はタイムアウトし、ディスパッチ成功でも進捗を追跡できなくなるおそれがあります。",
+          "explain": "対象は実際の完了を報告する必要があります。有限バッチを短いリクエストの継続に依存させるべきではありません。"
         }
       ]
     }
