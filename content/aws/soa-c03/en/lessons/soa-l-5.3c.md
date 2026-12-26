@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing plant reaches its cloud application over a Site-to-Site VPN. Last night the plant lost access to the application for twenty minutes, and the VPN connection showed as up in the console the whole time. This morning the VPN is stable, but the plant's file server cannot reach a subnet in the VPC, while the application subnet works. The network team also wants a plan to move the heavy traffic to a Direct Connect connection. Your change window is Sunday. You must find why one subnet is cut off, document the VPN checks, and write a short plan for the Direct Connect move that starts with the layer that failed last night.
 
 This lesson covers hybrid connectivity in Domain 5.3. A hybrid path has several layers: the customer gateway device on premises, the tunnels or the Direct Connect connection, the AWS gateway that attaches to the VPC, and the routes that carry traffic to each subnet. A connection that shows as up can still fail at the routing layer. The exam expects you to know which layer each symptom points to, and what each AWS service provides.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ aws directconnect describe-virtual-interfaces
 
 The plan starts with the layer that failed last night. The VPN connection showed as up, so the first check is the route layer, which the steps above covered. Direct Connect adds a physical and layer 2 step, so write the plan with a check for the virtual interface state and the VLAN configuration before any traffic moves. Keep the VPN as the backup path, and check that the two paths do not advertise the same prefixes with conflicting preferences.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Trusting a tunnel that shows up as the whole answer.** The tunnel can be up while a subnet route is missing. Check the route table of the subnet.
 - **Forgetting that BGP route advertisements can be missing for one prefix.** Compare the advertised prefixes with the subnets that need access.
 - **Assuming the network ACL does not matter because the route is correct.** The network ACL can block the traffic at the subnet.
 - **Treating a down virtual interface as an AWS fault without checking the layer 2 settings.** The documentation names layer 2 issues as a common cause when the connection is up.
 - **Planning a Direct Connect move without a backup path.** Keep the VPN available until the Direct Connect path is tested.
 - **Advertising the same prefixes on both paths without a preference.** Traffic can take an unexpected path.
+:::
 
-## Exam focus
+:::predict The VPN connection and both tunnels report up, but the file-server subnet cannot reach an on-premises prefix. The application subnet works. What is the next check?
+Compare the file-server subnet route table and propagated or static routes for that exact on-premises prefix with the working application subnet. Tunnel health does not prove that each subnet has a usable route.
+:::
 
+:::exam-lens Exam focus
 - Describe the Site-to-Site VPN components: the VPN connection, its two tunnels, the customer gateway, and the target gateway.
 - Explain why a VPN can be up while one subnet is unreachable, and check the route tables and network ACLs.
 - Distinguish public and private virtual interfaces and the role of a Direct Connect gateway.
 - Know that a virtual interface can be down while the connection is up, and that layer 2 issues are one cause.
 - Keep a backup path for a hybrid design, and check that the routes on both paths are correct.
+:::
 
 ## Summary
 

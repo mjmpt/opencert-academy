@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment service writes its errors to a CloudWatch Logs log group. Last month the security team asked for proof of how long logs are kept, and the on-call team asked for an alarm when the service logs more than ten payment errors in five minutes. Nobody wrote an alarm, because the errors exist only as text lines in the log group. Your task is to set the retention for the log group, create a metric filter that counts the errors, and attach an alarm to the new metric.
+:::
 
 ## What you need to know
 
@@ -112,21 +112,84 @@ Notice the statistic. The metric is a count of events, so the right statistic is
 | Subscription filter | Events sent to another service | Another system must react to each event |
 | Logs Insights query | Ad hoc results | Investigating past events |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Leaving retention at Never Expire.** Old debug logs accumulate and cost money. Set retention on every group when you create it.
 2. **Expecting a filter to count history.** Metric filters act on new events only. Query past events with Logs Insights.
 3. **No default value on the metric filter.** Without a default, quiet periods have no data and the alarm shows INSUFFICIENT_DATA.
 4. **Using Average on a count.** Counts need Sum.
 5. **Broad filter patterns.** A pattern that matches `error` in any field can count harmless lines. Test the pattern on sample events first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Set and change log group retention to meet a stated requirement.
 - Create a metric filter with the right pattern, namespace, name and default value.
 - Choose between a metric filter and a subscription filter for a given need.
 - Connect a metric filter to a CloudWatch alarm and pick the correct statistic.
 - Explain why a metric filter does not report events that were written before it existed.
+:::
+
+### Separate latency symptoms from metric delivery
+
+A morning ticket says the payment API p99 is above 1.2 seconds, but the page did not arrive. The 60-second dashboard has data for the `checkout` load balancer dimension, and the latest four p99 values are 1.31, 1.28, 1.35, and 0.72 seconds. The alarm history contains no state transition. Two explanations compete: the alarm has a different metric identity or threshold, or its M-out-of-N rule has not been met. A third possibility is that the page route failed even though the alarm transitioned. Inspect alarm configuration and history before changing the threshold. If the configuration is p99 above 1 second, three of five, then three breaches satisfy the rule, and a missing transition points toward a mismatched dimension or stale alarm configuration. If only two of five points breach, the quiet third point may explain why it remains OK. Confirm the exact timestamps and period boundaries because dashboard points may not align with evaluation windows.
+
+A useful operational record includes the namespace, metric name, dimension values, statistic, unit, period, threshold, comparison operator, and datapoints-to-alarm. These fields let another administrator compare the alarm to the graph without guessing. Inspect the alarm's state reason and history for the same interval. A dashboard can plot one resource while an alarm watches a similarly named resource. A load balancer replacement can also change the resource dimension. Do not copy a friendly display name as if it were the full dimension value.
+
+If the alarm did transition but nobody received the page, follow the action path independently. Confirm the ALARM action is configured, then inspect the SNS topic subscription and delivery status using the approved operational console. A successful state transition proves the metric evaluation worked; it does not prove a person received the message. Conversely, an inactive subscription does not explain an alarm that never left OK. Keeping detection and notification as separate checks reduces the chance of changing working alarm logic to repair a delivery issue.
+
+The recovery test should be controlled and observable. Use a staging metric or an approved test alarm rather than injecting artificial load into production. Confirm an expected transition, notification, and subsequent OK state. If using a production alarm test is required by local procedure, coordinate with the on-call team and document the expected message. Do not assume that receiving a test notification proves the production metric dimensions are correct. Verify the actual alarm definition and live metric series after the test.
+
+When resolving the ticket, state which explanation the evidence supports and which alternatives were ruled out. For example, “the metric identity matches, three evaluation points breached, the alarm changed state at 10:04, but the topic subscription was inactive” is more useful than “CloudWatch failed.” If the alarm stayed OK because the configured rule was two of five and only one point breached, explain that the policy behaved as configured and propose a change only if the service's response requirement justifies it.
+
+:::predict Four p99 points are 1.31, 1.28, 1.35, and 0.72 seconds; the alarm is p99 above 1 second, three of five, and no page arrived. What evidence should be checked first?
+Check the alarm metric identity, evaluation history, and configured three-of-five rule against aligned period timestamps. Three breaches should satisfy that rule, so if they are in the same evaluation window, inspect state transition and SNS delivery separately.
+:::
+
+```oca-lab
+{
+  "id": "soa-c03-1-1b-alarm-delivery-triage",
+  "title": "Trace the missing checkout latency page",
+  "prompt": "Use the supplied alarm and metric evidence to identify the next safe check.",
+  "start": "compare-series",
+  "nodes": {
+    "compare-series": {
+      "prompt": "The checkout ALB p99 points are 1.31, 1.28, 1.35, and 0.72 seconds. The alarm is p99 above 1 second, three of five. What should you verify first?",
+      "choices": [
+        {
+          "label": "Lower the threshold immediately to 0.5 seconds and wait for another page.",
+          "verdict": "avoid",
+          "outcome": "The alarm is made more sensitive without resolving the mismatch",
+          "explain": "A lower threshold can create noisy notifications and does not establish whether the alarm watches the plotted resource or why delivery failed."
+        },
+        {
+          "label": "Compare the exact alarm dimensions and evaluation timestamps with the plotted checkout series.",
+          "next": "trace-action",
+          "verdict": "best",
+          "outcome": "The metric evaluation is checked against the same resource and periods",
+          "explain": "Three displayed breaches are meaningful only if they belong to the alarm’s exact dimension and aligned evaluation window. This check can distinguish a metric mismatch from an action delivery issue."
+        }
+      ]
+    },
+    "trace-action": {
+      "prompt": "The alarm history confirms an ALARM transition at 10:04 for the matching metric, but the on-call channel has no message. What should be checked next?",
+      "choices": [
+        {
+          "label": "Inspect the configured SNS action and subscription delivery status, then run an approved controlled notification check.",
+          "verdict": "best",
+          "outcome": "The notification path is investigated independently",
+          "explain": "The metric evaluation already transitioned. Confirming the action target and subscription tests the remaining delivery path without disturbing the working alarm rule."
+        },
+        {
+          "label": "Change the alarm to a one-of-one rule so it transitions earlier.",
+          "verdict": "avoid",
+          "outcome": "Evaluation logic is altered despite a recorded transition",
+          "explain": "The history proves evaluation reached ALARM. A faster rule cannot repair an action that did not deliver after that transition."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
 ## Summary
 

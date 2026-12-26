@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The order service on a managed PostgreSQL database became slow after a release on Monday. Response times rose from 180 ms to 2.4 seconds at peak. The application team blames the database instance size. The database team asks you to find out what the database is doing during the slow periods, which queries cost the most, and whether the problem is a lock, a missing index or simply too much load. The ticket asks for a short written finding with the evidence, before anyone changes the instance class.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,84 @@ Replace the resource identifier with the value that the first command returns. T
 
 The finding should answer three questions: what was slow, what the database was waiting for, and which statement caused the wait. The instance class is a separate question. Do not resize until the waits show CPU or memory is the limit, because a bigger instance does not shorten a lock wait.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Judging the database by CPU alone.** Blocked sessions use little CPU and still make requests slow. Read the load and the waits.
 2. **Resizing before the finding.** A bigger instance does not remove a lock wait or a bad query plan. Show the evidence first.
 3. **Comparing with no baseline.** A high load is only a finding when a normal window looks different. Always compare two windows.
 4. **Averages for latency.** The average can hide the peak that customers felt. Use a percentile or a maximum for the latency metric.
 5. **Alarm with no follow-up.** An alarm on database load tells you that something changed. Keep the Performance Insights window in the alarm notification so the on-call engineer starts in the right place.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read database load over time and filter it by waits to find what the sessions are doing.
 - Use waits and SQL statements to find the cause of a slow database.
 - Choose a comparison window and explain why a baseline matters.
 - Explain how CloudWatch alarms and Performance Insights work together.
 - Decide when a larger instance class is justified, based on the waits.
+:::
+
+### Build a finding another operator can reproduce
+
+At 09:12, order updates begin timing out. Performance Insights shows average database load rising from 2.5 to 11.8 sessions. CPU is 32 percent, and the largest wait group is a row lock. One SQL digest accounts for most of that lock-related load. The instance-size proposal has an intuitive appeal because the load chart rose, but the CPU evidence does not show saturation. A second possible explanation is storage latency. A third is a broad connection surge that made the database slow. Compare wait categories and top SQL during the same 30-minute interval with the prior Tuesday at similar request volume. If lock waits dominate while I/O waits remain near baseline, storage is a weak explanation. If connection counts rise but the lock digest remains the main contributor, session growth may amplify the problem without being its initiating cause.
+
+Start with the exact resource and time range. Confirm the DB instance selected, its resource identifier if using the API, timezone, and time resolution. Then review database load over time and group it by waits. Select the interval where customer impact begins rather than averaging an entire day. Filter by SQL statements and note the leading digest or query identifier. Compare with a baseline that has similar business activity. These steps form a repeatable trail from symptom to evidence. A screenshot without the chosen filters or time range is difficult for a second operator to interpret.
+
+The evidence supports a finding of lock contention associated with a statement, but it does not by itself prove why the lock was held. A long transaction, a new transaction order, or a retry pattern could all contribute. Ask the application team to map the digest to the deployment and review transaction duration with approved tooling. Avoid changing isolation behavior or terminating sessions as a first response without an authorized incident procedure. Those actions can affect data consistency or interrupt valid work. The safe administrative task is to identify and communicate the evidence, then coordinate a controlled remediation.
+
+CloudWatch helps detect the change and provide an alarm timeline. Performance Insights helps explain what active sessions are doing. Neither replaces the other. A CPU alarm can remain quiet during lock contention, so database load or latency may be a more useful signal for this incident. Alarms should still be tuned to the service objective and evaluated across appropriate periods. The notification should identify the DB resource and relevant dashboard so the responder can open the same context quickly.
+
+Close the initial investigation with a compact record: customer symptom, start and end times, baseline, database load change, dominant wait category, top SQL identifier, CPU and connection context, and unresolved alternatives. State what would change your conclusion. For example, if the lock category falls after a release rollback while traffic stays similar, that supports the release connection. If I/O waits rise instead, revise the hypothesis. A finding that includes falsifying evidence is more useful than a confident label with no comparison. Revisit it after remediation and confirm that both the wait profile and customer latency return toward baseline.
+
+:::predict At 09:12, load rises from 2.5 to 11.8 sessions, CPU stays at 32 percent, and one SQL digest dominates row-lock waits. What should the incident finding state?
+State that the incident window shows increased database load dominated by row-lock waits associated with the identified SQL digest, while CPU remains low. Compare a similar baseline and investigate the transaction mapped to that digest before recommending a resize.
+:::
+
+```oca-lab
+{
+  "id": "soa-c03-1-3b-order-db-wait-finding",
+  "title": "Turn order database waits into a finding",
+  "prompt": "Use the incident window and wait profile to choose a defensible next step.",
+  "start": "wait-profile",
+  "nodes": {
+    "wait-profile": {
+      "prompt": "At 09:12, load rises from 2.5 to 11.8 sessions, CPU is 32 percent, row-lock waits dominate, and one SQL digest leads the load view. What should the finding say?",
+      "choices": [
+        {
+          "label": "The incident is dominated by row-lock waits associated with the leading SQL digest; compare a similar baseline and map the digest to the release.",
+          "next": "test-alternative",
+          "verdict": "best",
+          "outcome": "The report connects measured waits to a specific investigation path",
+          "explain": "This states what the data shows without claiming the digest alone proves the transaction defect. The baseline and release mapping test whether the change is related."
+        },
+        {
+          "label": "The instance class is too small because active session count increased.",
+          "verdict": "avoid",
+          "outcome": "A capacity conclusion is asserted without matching saturation evidence",
+          "explain": "Load counts active sessions, including waiters. Low CPU and dominant row-lock waits do not establish CPU capacity as the limiting resource."
+        }
+      ]
+    },
+    "test-alternative": {
+      "prompt": "The similar baseline has low lock waits, and the digest appeared after Monday’s release; I/O waits stayed near baseline. What is the best next administrative action?",
+      "choices": [
+        {
+          "label": "Resize the database immediately because load is higher, then close the incident if the graph drops.",
+          "verdict": "avoid",
+          "outcome": "A mitigation could mask the lock pattern without resolving it",
+          "explain": "More capacity does not necessarily shorten lock waits. Closing on a load change alone would leave customer latency and the transaction behavior unverified."
+        },
+        {
+          "label": "Coordinate with the application owner to map the digest to the release and review transaction duration using approved diagnostics.",
+          "verdict": "best",
+          "outcome": "The likely change is investigated with its owning team",
+          "explain": "The timing and wait comparison strengthen the release hypothesis. Transaction review can identify why locks remain held while preserving a measured, authorized response."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
 ## Summary
 

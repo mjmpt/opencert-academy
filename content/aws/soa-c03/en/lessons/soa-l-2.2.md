@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal claims system runs in one Availability Zone. A network fault in that zone last month took the application offline for 47 minutes, and the database did not come back until a manual restart. The architecture review asks for a design that keeps the service available when one zone fails. The change must keep the same endpoint name for users, and the database must keep its data. You are asked to explain each layer of the new design and what it protects against.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,81 @@ Test the design. During a planned game day, stop the targets in one zone and wat
 | RDS Multi-AZ | Primary instance or zone failure | Data deleted by a bad query |
 | Read replica | Read load and reporting | Automatic failover of writes |
 
-## Common pitfalls
 
+## Separating an AZ issue from an application issue
+
+During a Tuesday change window, checkout errors rise from 0.4 percent to 9 percent. The Application Load Balancer reports targets in two Availability Zones, but the incident dashboard shows that 92 percent of requests are landing on one zone. The database is configured for Multi-AZ, and its event history shows no failover. The first proposed explanation is that the database standby failed. A second explanation is that the load balancer has no usable targets in the other zone. A third is that the application deployment is returning errors independently of zone placement.
+
+The target health history gives the useful distinction. Targets in the second zone failed their health checks after a local configuration change, while the database remained available and showed no failover event. This supports an application target problem, not a database availability event. Multi-AZ database deployment provides a standby and failover capability. It does not repair unhealthy application targets or guarantee that requests are distributed evenly when one zone has no healthy capacity. Likewise, an ALB spanning subnets in two zones does not prove that the registered targets in both zones are healthy.
+
+The response should restore and verify application health in the affected zone, then review the target health check path and recent deployment configuration. Do not start a database failover simply because the word availability appears in the alert. Confirm the database endpoint, connection errors, and RDS events first. If the database evidence is healthy, a failover could add disruption without addressing the cause. After recovery, check that each enabled zone has healthy targets and that the load balancer can route to them. Record zone-level target counts alongside overall request success, since an aggregate green metric can conceal an empty zone.
+
+:::predict Checkout errors are 9 percent, 92 percent of requests use one zone, second-zone targets fail health checks after a config change, and RDS events show no failover. What is the first corrective action?
+Restore target health in the affected zone and validate the health check path and deployment change. The observed target failures directly explain the skew, while database events contradict the proposed database-failover cause. Verify healthy targets and request distribution in both zones before closing the incident.
+:::
+
+```oca-lab
+{
+  "id": "soa-c03-l22-zone-target-triage",
+  "type": "branch",
+  "title": "Triage uneven multi-AZ checkout traffic",
+  "prompt": "Use the incident evidence at each step to choose the next safe administrative action.",
+  "start": "target-health",
+  "nodes": {
+    "target-health": {
+      "prompt": "Checkout errors are 9 percent. The ALB sends 92 percent of requests to zone A. Zone B targets fail health checks after a configuration change. What should the on-call operator do first?",
+      "choices": [
+        {
+          "label": "Force an RDS failover because checkout errors indicate the database standby is unhealthy.",
+          "verdict": "avoid",
+          "outcome": "A disruptive action is proposed without supporting database evidence",
+          "explain": "The RDS event history records no failover and the evidence identifies failed application targets. A database action does not restore zone B targets."
+        },
+        {
+          "label": "Restore zone B target health by checking the changed configuration and health check path, then verify both zones have healthy targets.",
+          "next": "database-evidence",
+          "verdict": "best",
+          "outcome": "The confirmed unhealthy target condition is addressed",
+          "explain": "The target health record ties the traffic skew to zone B. Repair and verify that condition before changing the database path."
+        }
+      ]
+    },
+    "database-evidence": {
+      "prompt": "Zone B targets now pass health checks, but checkout errors remain elevated. RDS events still show no failover. Which evidence should guide the next step?",
+      "choices": [
+        {
+          "label": "Review application and database connection metrics around the configuration change, then compare successful requests by zone.",
+          "verdict": "avoid",
+          "outcome": "The team checks correlated application evidence before another change",
+          "explain": "Healthy targets remove one known fault, but persistent errors need a fresh comparison of application responses and connection metrics."
+        },
+        {
+          "label": "Compare checkout success and database connection metrics after target recovery, then keep the incident open until user impact is verified.",
+          "verdict": "best",
+          "outcome": "Recovery is measured against the failing transaction",
+          "explain": "Healthy targets remove one known fault, but persistent errors need a fresh comparison of application responses and connection metrics."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 1. **Only the load balancer is multi-zone.** The application still fails when its one zone fails. Check every tier.
 2. **Subnets without routes.** A second zone's subnet with no route to the NAT gateway fails quietly. Test from that zone.
 3. **Assuming the standby serves reads.** In the single-standby configuration it does not. Use a read replica for read scaling.
 4. **Treating Multi-AZ as a backup.** A deleted table is replicated. Keep backups with a separate retention policy.
 5. **Enabling Multi-AZ during business hours.** Apply the change in an agreed window, so that the team controls when it happens and who is watching.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design a load balancer and an Auto Scaling group that span at least two Availability Zones.
 - Explain what a listener, a target group and a health check do in an Application Load Balancer.
 - Describe how RDS Multi-AZ fails over and what the standby does and does not serve.
 - Check that each tier of an architecture runs in more than one zone with the right routes.
 - Separate high availability from backup, and explain what each one protects against.
+:::
 
 ## Summary
 

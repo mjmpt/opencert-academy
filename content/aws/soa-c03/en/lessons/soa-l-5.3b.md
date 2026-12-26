@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Customers report that some requests to the public website time out. The load balancer shows no 5xx errors, the web servers are healthy, and the CloudFront distribution shows normal cache hit rates. A web application firewall (WAF) rule was changed the day before. Your manager asks for the cause within two hours and wants evidence that is not a guess. You must choose which logs to read, enable any log that is missing, and show which layer drops or changes the requests.
 
 This lesson covers the log sources named in the Domain 5.3 task. Each log answers a different question. VPC flow logs show IP traffic at the network interface, subnet or VPC level. Load balancer access logs show each request that reached the load balancer. WAF logs show the rules that matched each web request. CloudFront standard logs show each viewer request to the distribution. The skill for the exam is choosing the log that answers the question, and knowing where the log goes.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,26 @@ Read the flow log records for the source addresses of the failed requests. If th
 
 Finally, use CloudFront standard logs to confirm what viewers received. If the viewer logs show requests that never reached the origin during the outage, the cause may be in the cache settings or the origin, and the origin logs decide which. Record which log answered which question in the ticket, so the next engineer can repeat the analysis.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting HTTP details from flow logs.** Flow logs record network metadata. Use the load balancer, WAF or CloudFront logs for HTTP detail.
 - **Reading the load balancer logs for the last minute.** Log files arrive every 5 minutes, and delivery is eventually consistent.
 - **Enabling flow logs and expecting records at once.** Check the destination and the delivery permissions when records do not appear.
 - **Assuming the origin served every request.** A cached response does not reach the origin, so origin logs can miss those requests.
 - **Logging everything to the most expensive destination without a reason.** Choose the destination that fits the question and the retention need.
 - **Forgetting that the WAF log shows the matched rules.** The matched rule tells you which change to review.
+:::
 
-## Exam focus
+:::predict CloudFront logs show viewer requests, WAF logs show a terminating block for the same request IDs, and ALB logs contain no matching requests. Which layer explains the missing ALB entries?
+The WAF decision explains them: the requests were blocked before reaching the load balancer. Compare the matched rule and change history for those request IDs before considering an ALB change.
+:::
 
+:::exam-lens Exam focus
 - Match each question to its log: flow logs for IP traffic, load balancer access logs for requests and responses, WAF logs for matched rules, CloudFront standard logs for viewer requests.
 - Know the documented destinations for each log: CloudWatch Logs, S3, or Data Firehose for flow logs and WAF logs, and an S3 bucket for load balancer access logs.
 - Account for the 5-minute publishing interval of load balancer access logs when you plan a search.
 - Recognize that a cached response does not reach the origin, so origin logs can be incomplete.
 - Enable the missing log first, then read the evidence, then change the configuration.
+:::
 
 ## Summary
 

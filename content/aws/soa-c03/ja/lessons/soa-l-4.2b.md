@@ -1,16 +1,50 @@
 ---
 id: soa-l-4.2b
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-4.2
 lang: ja
-title: "AWS Certificate Manager による転送中のデータの暗号化と Secrets Manager によるシークレットの保管"
-summary: "ACM で TLS 証明書を発行および更新し、ロードバランサーと CloudFront に関連付けます。認証情報はコードに書かず、Secrets Manager に保管してローテーションします。"
+title: AWS Certificate Manager による転送中のデータの暗号化と Secrets Manager によるシークレットの保管
+summary: ACM で TLS 証明書を発行および更新し、ロードバランサーと CloudFront に関連付けます。認証情報はコードに書かず、Secrets Manager に保管してローテーションします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager?
+  checked: 2026-12-08
+  expect:
+  - AWS Certificate Manager
+  - TLS
+- url: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html
+  title: Managed certificate renewal in AWS Certificate Manager
+  checked: 2026-12-08
+  expect:
+  - Managed certificate renewal
+  - renew
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: 2026-12-08
+  expect:
+  - Managed rotation
+  - automatic rotation
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager?
+  checked: 2026-12-08
+  expect:
+  - Secrets Manager
+  - Encryption keys
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Web チームは、Application Load Balancer を通じて HTTPS でショップを公開しています。証明書の期限が金曜日の夕方に切れ、オンコールのエンジニアが更新の通知メールを見つけるまで 90 分間、サイトにブラウザーの警告が表示されました。同じ週に、開発者が Git の履歴の設定ファイルに書かれたデータベースのパスワードを見つけました。変更作業は次の火曜日です。証明書をマネージドな更新の対象にし、データベースのパスワードをマネージドなシークレットに移し、アプリケーションが実行時にそのシークレットを読むようにする必要があります。
 
 このレッスンは、ドメイン 4.2 の 2 つの部分を扱います。AWS Certificate Manager（ACM）は、TLS 証明書によって転送中のデータを保護します。AWS Secrets Manager は認証情報を保護します。認証情報は、攻撃者がコードやログを読んだときに最も弱い部分になりがちです。試験では、手動での更新と手動でのローテーションを不要にするマネージドな選択肢を選び、それでもサービス側で必要になる作業を説明できるかが問われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -84,22 +118,72 @@ aws secretsmanager get-secret-value \
 
 最後に、証明書の状態とローテーションの状態を毎週確認し、どちらも運用ログに記録します。シークレットの値や秘密鍵をチケットに貼り付けないでください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **発行後に DNS 検証レコードを削除すること。** 更新は、証明書が期限切れになるまで静かに失敗します。レコードを残し、期限切れのアラームを追加してください。
 - **インポートした証明書をマネージドなものとみなすこと。** ACM はインポートした証明書を更新しません。その期限は自分で追跡してください。
 - **データベースのパスワードをコードやコンテナイメージにハードコードすること。** 実行時に Secrets Manager から読み取り、最小限のアクセスを持つロールを使ってください。
 - **対応しているマネージドなシークレットに、カスタムのローテーション関数を選ぶこと。** マネージドなローテーションは構成要素が少なくなります。マネージドなローテーションが合わない場合にのみ、カスタムの形式を使ってください。
 - **アプリケーションを更新せずにシークレットをローテーションすること。** アプリが古い値をキャッシュしている場合、ローテーションされたパスワードでアプリが動かなくなります。ローテーションのたびに読み取りをテストしてください。
 - **デバッグログにシークレットを出力すること。** ログに出た値は漏えいです。例に示したように、テストでは出力をリダイレクトしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 対応する AWS サービスの TLS 証明書には ACM を選び、検証が有効なままであれば ACM が発行した証明書は自動的に更新されることを知っておく。
 - ACM はインポートした証明書を更新しないことを認識する。
 - アプリケーションが実行時に読む認証情報には Secrets Manager を選び、Secrets Manager が KMS でシークレットを暗号化することを知っておく。
 - 対応しているシークレットにはマネージドなローテーションを選び、カスタムのローテーション関数は別の選択肢であることを知っておく。
 - 期限切れの証明書をトラブルシューティングするときは、まず検証レコードを確認する。
+:::
+
+```oca-lab
+{
+  "id": "tls-secret-operations",
+  "title": "証明書と認証情報の作業を切り分ける",
+  "type": "branch",
+  "start": "tls",
+  "nodes": {
+    "tls": {
+      "prompt": "パブリックロードバランサーは ACM 証明書を正常に提示しています。デプロイレビューで、アプリケーションホストにコピーされた環境ファイルにデータベースのパスワードがあることがわかりました。未解決の問題はどれですか。",
+      "choices": [
+        {
+          "label": "データベース認証情報がデプロイ設定に露出したままです。Secrets Manager に移し、アプリケーションロールに取得を許可します。",
+          "verdict": "best",
+          "outcome": "ファイルで配布せずにパスワードを取得できます。",
+          "explain": "ACM が保護するのは TLS エンドポイントです。データベースパスワードは管理しません。該当する保管と取得の制御は Secrets Manager です。",
+          "next": "rotate"
+        },
+        {
+          "label": "ACM 証明書を更新し、データベースシークレットに関連付ける。",
+          "verdict": "avoid",
+          "outcome": "ファイルにパスワードが残ります。",
+          "explain": "証明書の更新は TLS 証明書のライフサイクルに対処するもので、このデータベースパスワードの保管を代替できません。"
+        }
+      ]
+    },
+    "rotate": {
+      "prompt": "アプリケーションはシークレットを取得するようになりましたが、ローテーション後にデータベース接続が拒否されます。ログでは、アプリケーションが以前の値をキャッシュしていることがわかります。運用担当者は何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "ローテーションの手順とアプリケーションの値の再取得動作を合わせて確認し、最新の値を再取得して接続できることを確かめてから、ローテーションを正常と判断する。",
+          "verdict": "best",
+          "outcome": "新しい接続で現在の認証情報を検証できます。",
+          "explain": "ローテーションでは認証情報の更新に加え、利用側が最新の値を使うことも必要です。キャッシュされた値がタイミングの問題を説明しており、ACM の障害を示すものではありません。"
+        },
+        {
+          "label": "ローテーションを永久に無効化し、環境ファイルにパスワードを戻す。",
+          "verdict": "avoid",
+          "outcome": "次の認証情報の変更で同じ障害が起こり得ます。",
+          "explain": "元の露出を再発させ、利用側の値の更新経路も診断できません。ローテーションと取得の動作を検証してください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict ロードバランサーは有効な ACM 証明書を提示していますが、アプリケーションはデプロイ設定に埋め込まれた認証情報でデータベースに接続しています。データベース認証情報を保護する制御はどれですか。
+認証情報を Secrets Manager に移し、アプリケーションロールがそのシークレットだけを取得できるようにします。ACM 証明書が保護するのは TLS エンドポイントであり、データベースパスワードの保管やローテーションは行いません。移行後、アプリケーションがシークレットを取得してデータベースに接続できることを確認し、デプロイ設定とその保守手順から埋め込み値を削除します。
+:::
 
 ## まとめ
 

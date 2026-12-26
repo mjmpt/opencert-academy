@@ -1,16 +1,44 @@
 ---
 id: soa-l-5.1c
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-5.1
 lang: ja
-title: "1 つのアカウントにおけるネットワーク保護サービスの監査: Network Firewall、AWS WAF、Shield、DNS Firewall"
-summary: "各保護サービスがどの層をフィルタリングするか、1 つのアカウントで各サービスをどう監査するか、そして監査をトラフィックとコストに見合った規模に保つ方法を解説します。"
+title: '1 つのアカウントにおけるネットワーク保護サービスの監査: Network Firewall、AWS WAF、Shield、DNS Firewall'
+summary: 各保護サービスがどの層をフィルタリングするか、1 つのアカウントで各サービスをどう監査するか、そして監査をトラフィックとコストに見合った規模に保つ方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html
+  title: What is AWS Network Firewall?
+  checked: 2026-12-08
+  expect:
+  - Network Firewall
+  - stateful
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html
+  title: What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?
+  checked: 2026-12-08
+  expect:
+  - AWS WAF
+  - web ACL
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-overview.html
+  title: How Resolver DNS Firewall works
+  checked: 2026-12-08
+  expect:
+  - DNS Firewall
+  - domain list
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 外部監査で、クラウドチームは、ある本番アカウントについて、どのネットワーク保護サービスが導入されているか、それぞれが何を対象としているか、そしてどのような不備が残っているかを示すよう求められています。このアカウントには、パブリックの Application Load Balancer、アウトバウンドのインターネットアクセスを持つ VPC、ワークロードからの DNS クエリの一群があります。監査人はマルチアカウントの設計は求めていません。チームには 2 週間と限られた予算があります。1 つのアカウントの在庫を作成し、保護されていない経路を見つけ、重要な不備を解消するための最小限の変更を提案する必要があります。
 
 このレッスンは、ドメイン 5.1 のタスクで挙げられている保護サービスを扱います。各サービスは異なる層で動作します。AWS WAF は Web リクエストをフィルタリングし、AWS Network Firewall は VPC 内を通過するトラフィックを検査し、Route 53 Resolver DNS Firewall は DNS クエリをフィルタリングし、AWS Shield は分散型サービス妨害（DDoS）攻撃からの保護を提供します。試験では、ある制御がどの層を保護するか、そして問題に示されたトラフィックに合うかどうかを知っているかが問われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -72,22 +100,31 @@ aws route53resolver list-firewall-rule-group-associations
 
 提案ではコストが重要です。各サービスが検査するトラフィックを明記し、リスクをカバーできる最小の層を選んでください。大量のインターネットトラフィックの経路にあるファイアウォールは、1 つのロードバランサーに付ける Web ACL よりも運用コストがかかります。このレッスンは価格を示していないため、判断の前に、料金ページで現在の料金を確認してください。料金は変わるためです。
 
-## よくある落とし穴
+```oca-lab
+{
+"id":"soa-531-protection-audit-branch","type":"branch","title":"保護コントロールを追跡する","prompt":"インシデントの証拠から、最初に確認すべきコントロールプレーンを特定します。","start":"request","nodes":{"request":{"prompt":"監査チケットにはリクエスト URI、WAF のブロックアクション、一致したマネージドルールが記録されています。Network Firewall のフローレコードでは接続が検査サブネットに到達しています。管理者は最初に何を確認すべきですか？","choices":[{"label":"記録された URI について web ACL のルール一致と変更履歴を確認する。","verdict":"best","outcome":"証拠はアプリケーションリクエストに対する判断を示しています。","explain":"WAF のレコードには web ACL のルールとリクエスト URI が記録されています。この証拠はアプリケーション層の判断を直接特定し、承認済みの変更と比較できるルールとイベントを示します。","next":"scope"},{"label":"ブロックされたリクエストは必ず VPC の検査レイヤーで失敗したはずなので、Network Firewall のルートを変更する。","verdict":"avoid","outcome":"このリクエストの証拠ではネットワークルートの変更は裏付けられません。","explain":"記録されたフローは検査サブネットに到達し、WAF イベントには明示的なブロックとルール一致が記録されています。ルーティングを変更しても記録された web ACL の判断には対処できず、無関係なトラフィックに影響する可能性があります。"}]},"scope":{"prompt":"ルール履歴には新しい URI 条件があり、同じホストへの他のリクエストは成功しています。影響に見合った次の対応は何ですか？","choices":[{"label":"条件を承認済みのアプリケーション要件と比較し、変更管理プロセスで範囲を絞ったルール調整をテストして、一致したリクエストを確認する。","verdict":"best","outcome":"修正は変更された条件と観測可能な証拠に結び付いています。","explain":"範囲を絞った比較で意図した保護を維持しながら、新条件を有効なリクエストと照合できます。変更記録とその後の WAF の一致結果で、調整が今回の問題を解決したか確認できます。"},{"label":"監査が終わるまでサイト全体の web ACL を無効にする。","verdict":"avoid","outcome":"この対応は無関係なリクエスト保護まで取り除きます。","explain":"証拠は1つの条件に絞られ、他のリクエストは成功しています。web ACL 全体を無効にすると影響範囲が広がり、問題と関係のないコントロールも失われます。"}]}}}
+```
 
+:::warning よくある落とし穴
 - **HTTP ではないトラフィックに WAF を使うこと。** Web ACL は Web リクエストを検査します。VPC のトラフィックの検査には Network Firewall を使ってください。
 - **新しい WAF ルールをカウントモードのまま放置すること。** カウントモードはテストです。テストの後に、ブロックするかどうかを判断してください。
 - **DNS Firewall が内容を検査すると想定すること。** DNS Firewall は、ドメイン名で DNS クエリをフィルタリングします。
 - **ルールグループを作成し、VPC への関連付けを忘れること。** ルールグループは、VPC に関連付けられるまで効果がありません。
 - **保護対象のリソースの一覧を確認せずに Shield Advanced の保護を主張すること。** 意図ではなく、一覧を監査してください。
 - **ルートを計画せずに Network Firewall をデプロイすること。** ルートテーブルがファイアウォールのエンドポイントを誤った場所に向けていると、トラフィックが止まることがあります。
+:::
 
-## 試験のポイント
+:::predict WAF では終端ブロックルールによるリクエストが記録され、Network Firewall のフローレコードでは接続が検査サブネットに到達したと示されています。管理者はまずどのサービスを確認しますか？
+WAF ルールの一致内容と、その URI に関する最近の変更を確認します。記録はアプリケーション層での判断を示しています。この証拠からネットワークルートの変更は導けません。
+:::
 
+:::exam-lens 試験のポイント
 - 各サービスを層に対応付ける。Web リクエストには WAF、VPC のトラフィック検査には Network Firewall、DNS クエリには DNS Firewall、DDoS 保護には Shield を選ぶ。
 - 在庫用のコマンドで 1 つのアカウントを監査し、各制御の証拠を保管する。
 - WAF ルールでトラフィックをブロックする前に、カウントモードでテストする。
 - DNS Firewall のルールグループは、クエリをフィルタリングするために VPC に関連付けられている必要があることを知っておく。
 - 記載されたリスクをカバーする最小の制御を選び、検査対象のトラフィックのコストを考慮する。
+:::
 
 ## まとめ
 

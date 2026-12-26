@@ -21,11 +21,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data team stores customer invoices in an S3 bucket and a reporting database. An audit finds that the invoices and the database snapshots are encrypted, but nobody can say which key protects them, who may use it, or whether the key rotates. The auditor also asks how the team decided which data needs stronger protection. Your change window is Saturday morning. You must document the classification, choose the right key for each class, and set the key policy so that only the reporting role can decrypt.
 
 This lesson starts with classification, because the classification decides the key choice. Then it covers AWS KMS key types, automatic rotation, and key policies. The exam tests whether you can match a data class to a key type and explain who controls the key.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ Apply the policy with `aws kms put-key-policy --key-id ... --policy-name default
 
 Finally, record the result. The audit evidence is the key ID, the classification tag, the rotation status, and the key policy version. Keep the key ID in the internal runbook, not in a public document.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Encrypting everything with one key.** One key for public and restricted data makes it hard to limit use. Use a key per class where the policy differs.
 - **Writing an IAM allow and expecting it to work with a narrow key policy.** A key policy that does not enable IAM policies blocks IAM allows. Add the account statement.
 - **Assuming an AWS managed key is customizable.** You cannot change its key policy. Use a customer managed key when you need control.
 - **Forgetting rotation on customer managed keys.** Enable automatic rotation and check the status. Do not rely on memory.
 - **Deleting a key that still protects data.** A key deletion makes the data unreadable. Use the pending deletion window and check dependent resources first.
 - **Treating classification as a document.** Without tags or controls, nobody can check whether the scheme is applied.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a data classification to a key type: customer managed for strict control, AWS managed or AWS owned for default protection.
 - Explain the default key policy and why IAM allows need the key policy to enable IAM.
 - Know that automatic rotation is an option for customer managed keys and how to check its status.
 - Use a key policy deny or a narrow allow to limit decrypt to a specific role.
 - Troubleshoot an access denied error on an encrypted resource by checking the key policy and the caller's permissions.
+:::
+
+:::predict The reporting role can read an invoice object, but decrypt fails. The object metadata identifies a customer managed KMS key, and the role policy allows kms:Decrypt. What should you verify before changing the role policy?
+Check the KMS key policy and the exact key ARN used by the object. IAM permission alone may not provide the required authorization when the key policy does not enable that access path. Confirm the role is the intended principal, the key is enabled and usable in the relevant Region, and the application references the correct key before making a narrowly scoped policy change.
+:::
 
 ## Summary
 

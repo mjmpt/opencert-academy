@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company connects its data center to a VPC with a VPN. Developers in the cloud cannot resolve the hostnames of the on-premises ERP system, and the on-premises servers cannot resolve the names of the private database in the VPC. The network team also needs to know which names the cloud workloads query, because a security review asked for DNS evidence for the last thirty days. Your change window is next Tuesday. You must set up name resolution in both directions and turn on query logging for the public zone that the review named.
 
 This lesson covers the DNS part of hybrid networking that the exam places under Domain 5.2. Route 53 Resolver answers DNS queries for VPCs. Inbound endpoints let on-premises clients query the VPC resolver. Outbound endpoints and forwarding rules let the VPC send queries for chosen domains to on-premises DNS servers. Query logging records the queries that Route 53 answers for a public hosted zone.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,73 @@ aws route53 create-query-logging-config \
 
 Keep the output of the forwarding test and the list of endpoint IDs in the change record. Do not paste the on-premises IP addresses into a public document.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "soa-52b-resolver-path-branch",
+  "type": "branch",
+  "title": "Follow the DNS query path",
+  "prompt": "Choose the next administrative check from the resolver evidence.",
+  "start": "vpc-query",
+  "nodes": {
+    "vpc-query": {
+      "prompt": "A VPC workload resolves public names, but lookup of files.corp.example fails. The VPC has an outbound Resolver endpoint and a rule for corp.example. What should you verify first?",
+      "choices": [
+        {
+          "label": "Replace the VPC resolver with a new inbound endpoint because private names require inbound forwarding.",
+          "verdict": "avoid",
+          "outcome": "The proposed endpoint direction does not fit the query source and destination.",
+          "explain": "The query originates from a VPC workload and must go to on-premises DNS. An outbound endpoint and a matching forwarding rule serve that direction; an inbound endpoint receives queries sent into the VPC from external networks."
+        },
+        {
+          "label": "Confirm that the forwarding rule is associated with this VPC and that its target IPs are the approved on-premises DNS servers.",
+          "verdict": "best",
+          "outcome": "The check tests whether this VPC sends the matching suffix to the intended resolvers.",
+          "explain": "Public resolution demonstrates that the VPC resolver is available. The failure is specific to the corporate suffix, so rule association and target addresses are the relevant administrative evidence.",
+          "next": "return-path"
+        }
+      ]
+    },
+    "return-path": {
+      "prompt": "The rule is associated and names the correct DNS servers, but query logs show no response before timeout. What evidence should be checked next?",
+      "choices": [
+        {
+          "label": "Check the endpoint security group, network reachability, and on-premises DNS response path for the configured target addresses.",
+          "verdict": "best",
+          "outcome": "The investigation now covers delivery and return of the forwarded query.",
+          "explain": "A correct rule establishes the intended forwarding decision but does not prove that packets reach the target or that replies can return. Compare endpoint configuration and both sides of the network path with the timeout window."
+        },
+        {
+          "label": "Add a second identical forwarding rule and assume duplicate rules will repair the missing response.",
+          "verdict": "avoid",
+          "outcome": "Rule duplication does not explain the absent reply.",
+          "explain": "The existing matching rule is associated and targets the expected servers. The remaining evidence concerns transport or server response, so another equivalent rule adds ambiguity without testing the failed leg."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using an inbound endpoint for VPC-to-on-premises queries.** Inbound is for queries that arrive at the VPC. Outbound with a forwarding rule is for queries that leave.
 - **Creating the forwarding rule and forgetting the association.** A rule that is not associated with the VPC has no effect on that VPC.
 - **Blocking port 53 in the endpoint security group.** Allow port 53 in the direction of the queries you need.
 - **Expecting query logs to show every DNS query.** Public query logging records the queries that resolvers send to Route 53 for the zone.
 - **Creating a DNS Firewall rule group without associating it.** The rule group filters nothing until it is associated with the VPC.
 - **Testing from outside the VPC.** A forwarding rule applies to queries from resources in the associated VPC, so test from inside it.
+:::
 
-## Exam focus
+:::predict A VPC workload resolves public names, but corp.example queries time out. The forwarding rule is associated with the VPC and lists the correct on-premises DNS IPs. What should you investigate next?
+Check the outbound endpoint security group, network path to the target addresses, and whether the on-premises DNS servers return replies. The rule selects the destination but does not prove that the query and response can traverse the path.
+:::
 
+:::exam-lens Exam focus
 - Choose inbound endpoints for on-premises clients that query AWS names, and outbound endpoints with forwarding rules for VPC clients that query on-premises names.
 - Explain why a forwarding rule must be associated with the VPC.
 - Know that public DNS query logging sends logs to CloudWatch Logs and that the logs show queries that resolvers send to Route 53.
 - Distinguish Resolver DNS Firewall (filters by domain name) from query logging (records queries).
 - Troubleshoot a name that does not resolve by checking the direction, the forwarding rule, its association and the endpoint security group.
+:::
 
 ## Summary
 

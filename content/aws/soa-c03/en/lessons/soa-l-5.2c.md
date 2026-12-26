@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company serves product images and a downloadable catalog from an S3 bucket. Users in Asia report that a corrected catalog file still shows the old prices an hour after the fix. The same team also runs a game server, and players want one fixed address that does not change when the service moves between Regions. Your change window is Friday. You must fix the stale cache, set the cache lifetime for each content type, and choose between CloudFront and Global Accelerator for the game server.
 
 This lesson covers content and service delivery in Domain 5.2. Amazon CloudFront is a content delivery network (CDN) that caches content at edge locations close to viewers. AWS Global Accelerator gives you static IP addresses that route traffic over the AWS global network to endpoints in the nearest Region. The two services solve different problems, and the exam often asks which one fits a stated need.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,26 @@ Check the static IP addresses in the output and record them in the runbook. Add 
 
 Finally, turn on CloudFront standard logs for the distribution if they are not on. The access logs record each viewer request, which lets you check whether the old file was served after the invalidation finished.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting an invalidation to be the only fix.** An origin header can set a longer lifetime, so check the headers when the stale content returns.
 - **Leaving a long Default TTL on a file that changes often.** Use a short TTL or a versioned file name.
 - **Using invalidation on every release.** Versioned file names avoid the cost and the wait.
 - **Choosing CloudFront for a game server that needs a fixed IP address.** CloudFront caches web content. Global Accelerator gives static IP addresses.
 - **Assuming Global Accelerator caches content.** It routes traffic. It does not store copies of your files.
 - **Checking the change in one place only.** Check the cache behavior, the cache policy and the origin headers together.
+:::
 
-## Exam focus
+:::predict A CloudFront object remains stale after the origin file was replaced. The object uses a long cache lifetime and no invalidation was requested. Which supported correction fits this incident?
+Use a versioned object name for the changed content and update the page to reference it, or submit a targeted invalidation when the existing path must remain. Replacing origin bytes alone does not immediately remove cached copies.
+:::
 
+:::exam-lens Exam focus
 - Match CloudFront to web content caching and Global Accelerator to fixed IP addresses for non-web services.
 - Explain the cache lifetime settings: Minimum, Maximum and Default TTL, plus Cache-Control and Expires headers at the origin.
 - Choose invalidation for a one-time correction and versioned file names for content that changes often.
 - Know that CloudFront standard logs record each viewer request, which helps confirm what users received.
 - Explain that Global Accelerator static IP addresses stay the same when endpoints change Region.
+:::
 
 ## Summary
 

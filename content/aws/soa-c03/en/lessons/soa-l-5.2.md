@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail site runs in two AWS Regions. The primary Region serves all users. When the primary database failed in October, the team had to change the DNS record by hand, and the outage lasted forty minutes because the old answer stayed in caches. The next change must send users to the secondary Region automatically when the primary fails, and it must send European users to the European endpoint in normal operation. Your change window is Thursday. You must choose the routing policies, add health checks, and set the record TTL so that a failover completes in a predictable time.
 
 This lesson covers Amazon Route 53 routing policies and health checks. Routing policies decide which DNS answer a client gets. Health checks decide whether an endpoint can receive traffic. The exam asks you to match the policy to the requirement, and to explain how a health check affects the answer.
+:::
 
 ## What you need to know
 
@@ -135,22 +135,26 @@ For the European users, add a geolocation record set with its own `SetIdentifier
 
 Finally, test. Query the record from a resolver in each location, then confirm the answer. Simulate a failure by pointing the health check at a path that returns an error, and check that the answer changes to the secondary after the failure threshold is reached. Restore the health check, and record the result.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a health check with a simple policy and expecting failover.** Failover needs the failover routing policy. A simple record does not switch.
 - **Choosing geolocation when you need latency.** Geolocation follows the user's location in a rule, and latency follows measured network latency.
 - **Setting a long TTL on a failover record.** Clients keep the old answer until the TTL ends.
 - **Forgetting the default geolocation record.** Users whose location matches no rule may get no answer.
 - **Reusing a caller reference when you create a health check.** The caller reference must be unique for each request.
 - **Treating multivalue answer as a load balancer.** It returns several healthy records. It does not balance connections.
+:::
 
-## Exam focus
+:::predict Two Route 53 records have equal weights, but one is marked unhealthy by its associated health check. Which record should be returned to a new DNS query?
+The healthy record should be eligible while the unhealthy record is excluded from the response. Confirm the health check status and remember that resolver caches may continue using an earlier answer until its TTL expires.
+:::
 
+:::exam-lens Exam focus
 - Match each requirement to a routing policy: failover for active-passive, weighted for gradual change, latency for performance, geolocation for location rules.
 - Explain how a failover record uses a health check to choose between primary and secondary.
 - Explain that the TTL controls how long resolvers keep an old answer, and why it affects the switch time.
 - Distinguish geolocation (user location) from geoproximity (resource location and bias).
 - Troubleshoot a failover that did not switch by checking the routing policy, the health check and the TTL, in that order.
+:::
 
 ## Summary
 

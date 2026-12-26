@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 06:40 a web server in the production fleet stops answering health checks from the load balancer. The EC2 console still shows the instance as **running**, and the application team says the process list looks normal. The change window opens at 22:00, and customers see errors now. You must find out whether the problem is in AWS infrastructure or inside the instance, choose the right recovery step, and make sure the next failure is caught before customers call.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,37 @@ aws ec2 wait instance-status-ok --instance-ids i-0abc1234def567890
 
 If the checks had shown `Instance: impaired` instead, the sequence would change. You would read the system log from the console, reboot, and check the operating system configuration. The fix follows the failed check, not the symptom the application team describes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Rebooting for a system status failure.** A reboot keeps the same host. Stop and start the instance instead.
 2. **Assuming "running" means healthy.** Read both status checks before deciding.
 3. **Forgetting the public IP change.** Stop and start can change the public address. Use an Elastic IP for endpoints that must stay fixed.
 4. **No alarm on StatusCheckFailed.** An outage found by customers means the monitoring failed, not the instance alone.
 5. **Assuming the Auto Scaling group replaces the instance.** It replaces an instance only when its health check reports unhealthy and the group uses that check. Confirm the group's health check settings.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read the EC2 status checks and decide whether a failure is in the AWS infrastructure or in the instance.
 - Choose stop and start, reboot or configuration repair for a given failed check.
 - Explain the side effects of stop and start, including public IP addresses and instance store data.
 - Create a CloudWatch alarm for status check failures and decide what actions it should run.
 - Use the CLI to read instance status in a repeatable way.
+:::
+
+### Read throughput and latency as a set
+
+During a nightly report, a database host shows higher read latency than usual and the job takes twice as long. The storage dashboard shows queue depth rising, but average IOPS are below the volume's provisioned limit. One explanation is that the instance is too small to deliver the volume's configured performance. Another is that the workload uses large sequential reads and has reached a throughput ceiling. A third is that the application changed its access pattern and is issuing many small random reads. Those explanations require different evidence. Compare read bytes per second, read operations per second, queue length, and instance EBS bandwidth during the same interval. High bytes with modest operation count suggests throughput pressure. High operation count with smaller transfers points more toward IOPS. A queue that grows while both volume and instance limits are below their ceilings suggests the bottleneck may be elsewhere, such as a query plan or a downstream dependency.
+
+Do not infer a storage limit from latency alone. Latency can rise because the application waits on a lock, because the operating system is busy, or because a burst of reads arrives together. Use a baseline from a comparable report run and note the job phase. A backup or maintenance task can overlap with the report and change the storage picture. Match timestamps across application logs and CloudWatch graphs before deciding the bottleneck. If the slow period begins exactly when a different batch starts, the competing workload is relevant evidence, not background noise.
+
+For gp3, IOPS and throughput can be configured independently within service limits. That separation is useful when the measured workload needs one resource more than the other. It does not remove the instance's EBS bandwidth ceiling. If the instance has reached its EBS allowance, increasing volume throughput alone may not improve the application. Check the instance's documented EBS capability and current utilization before approving a volume change. If the volume has headroom and the instance is saturated, a suitable instance configuration may be the limiting factor. If neither is near a limit, resizing either one is not yet supported by the evidence.
+
+A safe change alters one variable and defines a comparison. For example, record the current gp3 throughput and IOPS settings, the workload's bytes and operations, and the queue behavior. Change only the measured constrained setting during an approved window. Run the same report workload, compare duration and storage metrics, and retain the prior values for rollback. If the latency improves but job duration does not, storage may have been one contributor rather than the only cause. If the setting rises but measured throughput remains flat, the application or instance may not be able to use the extra capacity.
+
+A larger EC2 instance is not a universal storage fix. It adds cost and may leave an under-provisioned volume unchanged. A higher provisioned IOPS value is equally weak if the evidence points to sequential throughput. The decision should name the saturated resource, show the observation window, identify the proposed setting, and specify the success measure. That makes the change reviewable and helps prevent an expensive adjustment based on a single dramatic graph.
+
+:::predict A nightly report has rising queue depth, IOPS below the volume setting, read throughput below its volume limit, and instance EBS bandwidth at its ceiling. Which constraint should the change proposal address first?
+Address the instance EBS bandwidth constraint first. The volume has configured headroom, while the instance is at its delivery ceiling. Validate with the same report workload after an approved instance change.
+:::
 
 ## Summary
 

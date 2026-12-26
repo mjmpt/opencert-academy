@@ -1,16 +1,50 @@
 ---
 id: soa-l-4.1c
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-4.1
 lang: ja
-title: "Organizations、IAM Identity Center、AWS Config による複数アカウント環境のセキュリティ確保"
-summary: "サービスコントロールポリシー、IAM Identity Center のアクセス許可セット、Config の適合パック、Trusted Advisor のセキュリティチェックを、アカウントをまたいでどう連携するかとともに解説します。"
+title: Organizations、IAM Identity Center、AWS Config による複数アカウント環境のセキュリティ確保
+summary: サービスコントロールポリシー、IAM Identity Center のアクセス許可セット、Config の適合パック、Trusted Advisor のセキュリティチェックを、アカウントをまたいでどう連携するかとともに解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs)
+  checked: 2026-12-08
+  expect:
+  - management account
+  - explicit
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: 2026-12-08
+  expect:
+  - IAM Identity Center
+  - permission sets
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs for AWS Config
+  checked: 2026-12-08
+  expect:
+  - conformance pack
+  - remediation
+- url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+  title: AWS Trusted Advisor
+  checked: 2026-12-08
+  expect:
+  - Trusted Advisor
+  - close security gaps
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 会社は、AWS アカウントを 1 つから 12 に移行しました。財務、開発、本番環境にはそれぞれ独自のアカウントがあり、共有のログ記録アカウントに監査証跡があります。監査人から 3 つの要求がありました。本番環境で誰も CloudTrail を停止できないことの証明、エンジニアが IAM ユーザーではなく会社の ID でサインインしていることの証明、暗号化のベースラインを満たしていないアカウントを示すレポートです。変更作業は 1 回の週末だけで、本番チームはサービスを停止できません。
 
 このレッスンでは、複数アカウントの制御がどのように組み合わさるかを扱います。AWS Organizations は、サービスコントロールポリシーを通じて各アカウントの外枠を設定します。IAM Identity Center は、アクセス許可セットを使って人にアカウントへのアクセスを与えます。AWS Config はリソースの設定をルールと照合し、適合パックはそのルールをまとめます。Trusted Advisor はアカウント単位のセキュリティチェックを追加します。それぞれの制御は別の質問に答えるため、試験では、要件に合う制御を選べるかが問われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -101,22 +135,72 @@ aws configservice describe-conformance-pack-compliance \
 
 上記のパック名は例です。デプロイの結果に表示された名前を使ってください。非準拠のルールごとに、不合格のリソースが一覧表示されます。その一覧が、本番チームの変更計画になります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **SCP が管理アカウントを止めると想定すること。** SCP は管理アカウントに影響しません。別の制御で保護してください。
 - **SCP で権限を付与しようとすること。** SCP は制限するだけです。ID は、自分のポリシーまたはリソースポリシーで許可を受けている必要があります。
 - **Identity Center の稼働後にエンジニア用の IAM ユーザーを作成すること。** 長期的なキーを持つユーザーは、一元化されたサインインとセッションの有効期限を回避してしまいます。
 - **Config ルールの非準拠を修正済みとして読むこと。** 非準拠の結果は検出結果です。修復には、本番環境への影響についての判断が必要です。
 - **Trusted Advisor を完全な監査とみなすこと。** そのチェックは推奨事項であり、使えるチェックはサポートプランによって異なります。
 - **適合パックを 1 つのアカウントにだけデプロイすること。** 12 アカウントの監査では、対象のすべてのアカウントとリージョンにパックが必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - SCP を選んでメンバーアカウントの権限の上限を設定し、管理アカウントには影響しないことを覚えておく。
 - 従業員のアカウントアクセスにはアクセス許可セットを使う IAM Identity Center を選ぶ。
 - Config の適合パックがルールをまとめ、非準拠を検出すること、そして修復がその後に非準拠を修正できることを知っておく。
 - Trusted Advisor はカテゴリごとに推奨事項を提示し、使えるチェックはサポートプランによって決まることを理解する。
 - 複数アカウントの要件を適切な制御に対応付け、誤った制御で権限を付与しないようにする。
+:::
+
+```oca-lab
+{
+  "id": "org-guardrail-review",
+  "title": "組織の統制レイヤーを追跡する",
+  "type": "branch",
+  "start": "org",
+  "nodes": {
+    "org": {
+      "prompt": "財務チームにアクセス許可セットが割り当てられていますが、サービス操作が拒否されます。アクセス許可セットは操作を許可しています。アカウントが属する OU の SCP には明示的な拒否があります。どのレイヤーをレビューすべきですか。",
+      "choices": [
+        {
+          "label": "アカウントに適用される OU ポリシーの継承を追跡し、組織の変更手順に沿って SCP の明示的な拒否をレビューする。",
+          "verdict": "best",
+          "outcome": "継承された制限が明らかになります。",
+          "explain": "SCP はアカウントで使用できる権限の上限を設定します。ID のアクセス許可セットで明示的な拒否を上書きすることはできません。",
+          "next": "verify"
+        },
+        {
+          "label": "アクセス許可セットにアクションを再度追加し、ユーザーへの割り当てをもう 1 つ作る。",
+          "verdict": "avoid",
+          "outcome": "割り当てを追加しても拒否は解除されません。",
+          "explain": "アクセス許可セットはすでにアクションを許可しています。割り当てを重複させても、組織レベルの境界は変わりません。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "SCP がブロック要因だと確認されました。サービス所有者は、1 つのワークロードアカウントでそのアクションが必要だと記録しています。展開前に管理者は何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "ワークロードがすぐ再試行できるように、組織全体から SCP を削除する。",
+          "verdict": "avoid",
+          "outcome": "無関係なアカウントまで保護を失います。",
+          "explain": "組織全体からの削除は、記録されたアカウントの必要範囲を超え、関係のないワークロードのガードレールも取り除きます。"
+        },
+        {
+          "label": "提案された SCP の対象範囲とアカウントの配置をレビューし、ガードレール変更後もアクセス許可セットが必要なタスクだけを許可することを確認する。",
+          "verdict": "best",
+          "outcome": "対象アカウントに限定して例外を検証できます。",
+          "explain": "組織の境界変更と ID への許可付与は別々の判断です。意図したアカウント範囲と、最小権限の ID 許可の両方を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict ユーザーに財務アカウントのアクセス許可セットが割り当てられていますが、サービス設定の変更が拒否されます。アクセス許可セットにはそのアクションが含まれていますが、アカウントが属する組織単位の SCP はそのサービスを拒否しています。どのレイヤーが結果を説明しますか。
+組織レベルの SCP が説明します。SCP はメンバーアカウントで使用できる権限の上限を定めるため、ID のアクセス許可セットがアクションを許可していても、SCP の明示的な拒否が優先されます。組織の変更手順で OU のポリシー継承と拒否を確認します。
+:::
 
 ## まとめ
 

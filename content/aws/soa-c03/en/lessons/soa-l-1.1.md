@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On Tuesday, the support team reports that the checkout API feels slow every weekday around 11:00. Nobody was paged. The team has CloudWatch CPU graphs for the web servers, but no alarm on response time. Your change ticket asks you to create an alarm that fires when the slow requests start, and to make sure it does not fire on a single short spike. You also need to explain to the team why the CPU graph looked normal while customers waited.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,37 @@ The `--treat-missing-data` option tells CloudWatch what to do when there are no 
 | Maximum | Short bursts, peak CPU | One outlier triggers a page |
 | Sum | Error counts, request totals | Used on a rate-type metric |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Wrong dimension value.** A load balancer alarm with the wrong ARN suffix stays in INSUFFICIENT_DATA. Copy the value from the console or from `describe-load-balancers`, then check the alarm state after one period.
 2. **One period for a noisy metric.** A single breach pages people for normal bursts. Use M out of N with at least 3 periods for latency.
 3. **Average for latency.** An average looks healthy while customers wait. Use a percentile.
 4. **Treating INSUFFICIENT_DATA as OK.** A stopped agent looks like silence. Alarm on missing data for critical metrics.
 5. **Hard-coded notification targets.** Putting email addresses in the alarm means every change of on-call person needs an alarm edit. Use an SNS topic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the namespace, metric name and dimensions needed to monitor a given resource.
 - Choose the right statistic (Average, Maximum, Sum or a percentile) for the symptom in the scenario.
 - Explain evaluation periods and datapoints to alarm, and pick a setting that avoids false alarms.
 - Recognise the three alarm states and decide what INSUFFICIENT_DATA means for an operator.
 - Configure alarm actions for both ALARM and OK.
+:::
+
+### Diagnose the signal before changing the alarm
+
+Suppose the checkout team gives you a dashboard export for 10:00 to 10:20. The ALB request count is steady, the average target response time is 240 ms, and the p99 rises above 1.4 seconds in four consecutive one-minute periods. The existing alarm watches average response time at 1 second and remains OK. The first explanation is that the threshold is too high. Another is that the alarm watches the wrong load balancer dimension. A third is that the application has a slow tail while most requests remain quick. The dimensions and underlying metric data distinguish these cases. If the alarm history shows the expected `AWS/ApplicationELB` metric and exact load balancer dimension, but Average remains below threshold, the alarm is doing what it was configured to do. The percentile graph supports a tail-latency problem. Lowering an average threshold may still fail to express the customer impact as clearly as a percentile alarm.
+
+Use a small time window and inspect the series, statistic, and dimension together. A graph label is not sufficient evidence because a dashboard can display a different statistic or aggregate. Check that the metric is for the intended resource, then inspect individual periods rather than only the long-window summary. If traffic volume is very low, percentile values can be unstable or unavailable. In that case, pair latency with request count and error metrics, and avoid treating one request as proof of a widespread outage. The operational question is whether the slow tail is repeated and relevant to users, not whether one plotted number is alarming in isolation.
+
+For this case, keep a three-of-five evaluation window if the team wants to tolerate two short quiet periods while still reacting to persistent slow minutes. Choose that behavior from incident tolerance, not from a habit of always using the same period count. A three-of-three rule is more decisive about consecutive breaches but can miss intermittent degradation. A one-of-one rule reacts quickly but can page on a transient spike. State the expected detection delay in the change record so the on-call team understands the tradeoff.
+
+Missing data needs separate reasoning. A quiet service may naturally publish no request latency points, while an active service that stops publishing a heartbeat has a monitoring failure. `notBreaching` can prevent an idle service from paging, but it can conceal a broken metric pipeline if silence is abnormal. `breaching` can be suitable for an always-present signal but can create false pages during expected idle periods. Confirm the publisher behavior and traffic pattern before setting this option. Alarm state history and metric publication are evidence; a blank chart alone does not establish that the service is healthy.
+
+Finally verify the action path. Confirm the alarm is associated with the intended SNS topic, that the topic subscription is active, and that a controlled test reaches the on-call channel. An ALARM state without an effective notification is a detection success and an operational failure. Record the metric identity, statistic, period, evaluation rule, missing-data behavior, and notification result in the ticket. This gives the next operator enough context to tell a data problem from a delivery problem.
+
+:::predict The ALB p99 is above 1 second in three consecutive 60-second periods, average latency is 240 ms, and the alarm remains OK with a one-second Average threshold. What should the operator verify and change?
+Verify the alarm metric identity and dimension, then configure the intended p99 statistic and evaluation rule. The current Average can remain below threshold while the slow tail breaches. Confirm that the p99 series belongs to the checkout load balancer before changing the alarm.
+:::
 
 ## Summary
 

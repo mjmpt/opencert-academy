@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nightly reporting job on an EC2 instance now takes five hours instead of two. The application team says the instance is "too small" and asks for a bigger type. Before the change window, you check the metrics. CPU is at 25 percent on average. The disk queue is long, and the volume that holds the report data is a general purpose volume that was sized for a much smaller dataset. Your ticket is to find the real bottleneck, decide whether a bigger instance or a different volume is the right fix, and prove the result after the change.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,37 @@ Verify the change with the metrics, not with the setting alone. Look at the volu
 
 The application team asked for a bigger instance. A bigger instance costs more, and it does not raise the limit of a saturated gp3 volume. Show the team the storage numbers first. If CPU and memory are both low, the instance size is not the problem.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Resizing the instance without measuring storage.** The job may stay slow because the volume is the limit. Measure both.
 2. **Using an average to judge a stall.** Short stalls disappear in an average. Look at the maximum or a percentile too.
 3. **Raising the volume setting above what the instance can use.** The instance's EBS limit caps the result. Check the instance type first.
 4. **Choosing gp2 for new work.** gp3 gives separate control of IOPS and throughput. Choose gp3 unless the workload needs io2.
 5. **Changing several settings at once.** You cannot tell which change helped. Change one setting, measure, then decide.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify whether a workload is limited by IOPS, throughput, instance EBS bandwidth or CPU, using the metrics.
 - Choose an EBS volume type for a workload with random small I/O or large sequential I/O.
 - Explain why an EBS-optimised instance matters when the volume has provisioned IOPS.
 - Modify a gp3 volume's performance settings and verify the result with metrics.
 - Explain why an average can hide a performance problem.
+:::
+
+### Use wait evidence to test the resize proposal
+
+An order API slows after a release. At peak, response time rises from 180 ms to 2.4 seconds, database load rises from 3 to 14 average active sessions, and CPU remains around 35 percent. The application team argues for a larger database class because load increased. The database team sees a large lock wait category and one update statement appearing at the top of the SQL load view. A competing explanation is that storage reads became slow, while another is that a connection pool opened too many sessions. CPU alone does not settle the question. Filter the incident window by wait event and compare the same weekday before the release. A dominant lock wait coupled with a new update statement supports transaction contention. If instead I/O waits dominate and the query list shows broad scans, investigate query behavior and storage. If the instance is mostly idle but application latency remains high, inspect connection and network evidence outside the database.
+
+Database load is an average count of active sessions, including sessions running and sessions waiting. It is not a percentage utilization measure and it does not identify a cause by itself. A value above the number of vCPUs can indicate queued work, but the wait breakdown explains whether sessions are waiting for CPU, locks, or another resource. Read the timeline and grouped dimensions together. The top SQL statement can be a symptom or a contributor; a frequently executed cheap query may rank highly by total load, while one blocked update may be more operationally important. Compare its behavior before and after the release.
+
+A sound finding names the interval, baseline, dominant wait category, and statement identifier or normalized statement shown by the tool. Include the number of active sessions and CPU context, but do not claim that a wait category proves the exact code defect. For example, lock waits establish contention, not which transaction should be redesigned. Coordinate with the application owner to map the statement to the release change and inspect transaction boundaries using approved diagnostics. Avoid copying sensitive SQL literals into a broad incident channel. Use the query identifier and approved access controls for detailed investigation.
+
+Retention and window selection matter. If the incident began outside retained history, do not imply that a missing graph means no database load. Choose a window that captures the onset and recovery, then compare it with a normal period of similar traffic. A low traffic baseline can make a routine peak appear exceptional. If the issue is intermittent, inspect narrower windows around customer reports and retain enough context to see what happened before and after. Keep timezone and period resolution consistent between the incident and baseline.
+
+Resizing can help when evidence shows CPU saturation or another capacity limit. It does not remove a lock held by a long transaction, and it may simply allow more sessions to contend at once. Make the resize decision after the wait evidence and workload context are written down. If an immediate capacity change is needed for service restoration, treat it as a mitigation, record the uncertainty, and schedule a follow-up to verify whether the underlying wait pattern changed. This separates service recovery from root-cause claims.
+
+:::predict After a release, database load rises to 14 sessions while CPU is 35 percent; Performance Insights shows dominant lock waits and a new update statement. What is the supported first finding?
+Report lock contention associated with the new update statement as the leading evidence, then map it to the release and inspect transaction behavior. The observations do not support CPU saturation as the reason to resize.
+:::
 
 ## Summary
 

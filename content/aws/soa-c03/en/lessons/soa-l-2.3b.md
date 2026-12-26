@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A developer runs a migration script against the production orders database at 14:05. The script deletes about 4,000 rows from the wrong table. The incident is found at 14:20, and the business needs the data back as it was at 14:00. The same afternoon, a second ticket asks for a backup of an EBS volume that holds the reporting files, before a risky operating system upgrade. You must choose the right recovery mechanism for each case and explain the steps and their limits.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,34 @@ Replace the snapshot ID with the value that the first command returns. The wait 
 
 Record both recovery points in the change ticket: the RDS restore time and the snapshot ID. The next model or engineer should not have to guess which copy is which.
 
-## Common pitfalls
 
+## Choosing a recovery point from the incident timeline
+
+The database team confirms that the migration began at 14:05 and the first incorrect delete completed at 14:08. Monitoring detected the problem at 14:20. The request to restore the state as of 14:00 points to an RDS point-in-time restore, provided the database engine and configuration support that feature and the requested time is within the available retention period. Restoring to a new DB instance allows validation before the team changes application traffic. Rewinding the existing instance in place would remove valid writes made after 14:00 and would make rollback harder.
+
+A snapshot is a separate recovery choice. The reporting volume is an EBS volume and the change is an operating system upgrade, not a database transaction error. A snapshot before the maintenance window gives a volume recovery point. Its completion status and timestamp should be checked before the upgrade begins. Snapshot creation is incremental after the initial snapshot, but the operator still needs to track the snapshot as a complete recovery point. The database point-in-time restore and EBS snapshot solve different problems; neither substitutes for the other.
+
+Competing explanations for a slow restore include insufficient capacity in the target environment, a large database, or an incorrect restore time. Confirm the target DB configuration and restore request before escalating a service issue. After restore, validate row counts and application behavior against the incident record. For EBS, record the volume ID, snapshot ID, encryption context, and intended replacement procedure. The recovery runbook should state who validates data and who approves the endpoint change. A successful restore operation is not by itself proof that the business data is correct.
+
+:::predict A migration deleted rows at 14:08, detection was at 14:20, and the request is the database state at 14:00; the separate change concerns an EBS reporting volume. Which recovery methods fit?
+Restore the RDS database to a new instance at 14:00 and validate it before traffic changes. Create and verify an EBS snapshot before the volume maintenance. The database timeline calls for point-in-time recovery, while the volume change needs a volume recovery point.
+:::
+
+:::warning Common pitfalls
 1. **Restoring over production.** A point-in-time restore creates a new instance. Copy back the rows you need, rather than replacing the good data.
 2. **Assuming any time is available.** Times outside the retention window cannot be restored. Check the retention setting before the incident.
 3. **Snapshot without quiescing the application.** A snapshot of a busy database can hold a half-written state. Flush or pause writes first.
 4. **Deleting snapshots by hand without checking.** Each snapshot is independent, but a backup policy may still depend on it. Use the backup tooling to manage the lifecycle.
 5. **No restore check.** A restored volume that was never mounted proves little. Mount it and read the files.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that EBS snapshots are incremental and that each one is a complete point-in-time copy.
 - Restore an EBS volume from a snapshot and attach it without changing the original.
 - Use RDS point-in-time recovery within the retention period, and explain that it creates a new instance.
 - Choose between a volume snapshot and a database point-in-time restore for a given incident.
 - Record recovery points so that the restore can be traced later.
+:::
 
 ## Summary
 

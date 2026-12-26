@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The product team launches a marketing campaign on Friday evening. The web tier runs on six instances at a fixed size, and the last campaign pushed CPU to 95 percent for two hours, with slow pages and some failed requests. The change ticket asks you to make the web tier grow and shrink with demand, keep at least four instances running at all times, never run more than twelve, and avoid a flapping loop where instances are added and removed every minute.
+:::
 
 ## What you need to know
 
@@ -109,21 +109,37 @@ Now the arithmetic. Suppose the group runs six instances at 80 percent average C
 | Step scaling | Alarm thresholds and steps | Different response sizes at different loads | More alarms to maintain |
 | Simple scaling | One alarm and a cooldown | Legacy setups | Slow to react when cooldown is long |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Minimum set to zero for a stateful tier.** The group may terminate every instance when the metric is quiet. Set the minimum to the smallest safe capacity.
 2. **No warm-up or a warm-up that is too short.** New instances look busy, so the policy adds more. Measure the boot time and set the warm-up to match.
 3. **Relying on EC2 health checks only.** An application that returns errors while its instance is running is not replaced. Use the ELB health check for web tiers.
 4. **One zone.** A single-zone group has no spare capacity elsewhere when its zone fails.
 5. **Maximum set too high.** A runaway metric can scale to the maximum and cost money. Set the maximum from the budget, not from the largest number you hope to need.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain minimum, maximum and desired capacity, and how each one limits scaling.
 - Build a launch template and use it in an Auto Scaling group across several Availability Zones.
 - Choose a target tracking policy for a given metric and target value.
 - Use cooldown and instance warm-up to prevent oscillation, and explain the default cooldown.
 - Connect the group to a load balancer health check so unhealthy instances are replaced.
+:::
+
+### Validate scaling against the service's actual bottleneck
+
+Before the campaign, the web tier has six instances and average CPU reaches 82 percent for 40 minutes during a rehearsal. The target tracking policy targets 50 percent, but the request queue continues to grow after two instances launch. The team suspects the policy is too slow. Other explanations include a long application warm-up, an unhealthy target group, or a downstream database limit that more web instances cannot fix. Inspect scaling activity timestamps, instance lifecycle and warm-up, target health, request latency, and database connection counts in the same interval. If new instances take four minutes to become healthy but the policy evaluates them after two, the configured warm-up may not match reality. If targets are healthy and CPU drops while request latency stays high and database connections rise, the web tier may not be the remaining bottleneck.
+
+Minimum, desired, and maximum capacity are operational boundaries, not promises of performance. A minimum of four protects baseline availability but does not mean four instances can handle peak load. A maximum of twelve caps cost and downstream pressure, but a cap that is too low can leave requests queued. Desired capacity is the current goal. Scaling activity history explains why the group changed that goal and whether launches succeeded. Review failed launches and capacity constraints before raising the maximum. If the subnet lacks addresses or the instance type is unavailable, a larger limit will not create usable capacity.
+
+Target tracking works best when the selected metric changes predictably with demand and additional instances can relieve it. Average CPU is useful for CPU-bound work, but it may be a poor signal for an application limited by request concurrency or a database. Choose a metric that reflects the workload and scales with adding instances. Keep a second operational view of latency and errors so the team can see whether the target value corresponds to user experience. A healthy CPU target with worsening latency can indicate that scaling is addressing the wrong layer.
+
+Warm-up should reflect observed time from launch to meaningful service, including boot, configuration, application startup, and target health. It is not just the operating system boot time. During a controlled rehearsal, record when the instance launches, when it becomes healthy, and when its metrics represent normal work. Set warm-up based on that evidence and review after a deployment changes startup behavior. Cooldown concepts differ by policy type, so verify the relevant setting rather than assuming every policy waits identically. Target tracking manages its own alarms and scaling behavior; avoid adding conflicting manual adjustments without understanding the interaction.
+
+Test scale-out and scale-in behavior under an approved load plan. Confirm the group respects the minimum and maximum, new instances register healthy, and the application can safely drain requests during termination. Check capacity across both selected Availability Zones, and verify launch template version, instance profile, and user data on newly launched instances. If the campaign is predictable, scheduled capacity can provide a baseline before demand arrives, while target tracking handles variation. Keep a rollback plan that restores the prior policy and desired capacity. Record cost bounds and the downstream system's safe connection capacity so the web tier cannot scale beyond what dependent services can support.
+
+:::predict Two instances launch during campaign rehearsal, CPU falls, but latency stays high as database connections rise. What should the operator investigate before raising the Auto Scaling maximum?
+Investigate the downstream database connection and latency evidence first. The web tier CPU improved, so more web instances may amplify database pressure without reducing user latency. Confirm target health and database capacity before changing the group maximum.
+:::
 
 ## Summary
 

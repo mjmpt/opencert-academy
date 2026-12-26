@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public status website runs in two regions. The primary region serves all customers, and a standby region is ready but idle. During a regional incident last quarter, the team switched traffic by hand, and it took 40 minutes because someone had to find the right DNS records and change them under pressure. The change ticket asks for automatic failover: when the primary endpoint fails its health check, DNS should send users to the standby without manual steps. You must also explain what the health check sees, and what it cannot see.
+:::
 
 ## What you need to know
 
@@ -121,21 +121,34 @@ Test the failover in a planned window. Make the primary health endpoint return a
 | Latency | Lowest measured latency | Users spread across regions |
 | Simple | Only one record | Single endpoint with no health logic |
 
-## Common pitfalls
 
+## Interpreting a failover health alarm
+
+A regional service desk reports that the primary application endpoint is slow. Route 53 health checks mark the primary unhealthy, and the failover record now answers with the secondary endpoint. The secondary returns HTTP 200 for its health path, but the customer workflow still fails because its product catalog is four hours behind. Two explanations compete: DNS failover did not occur, or the secondary application is reachable but not ready to serve the business function. The resolver logs show new answers for the secondary record, so the first explanation is not supported. The health path only tested the web process, not catalog freshness.
+
+This distinction matters because a health check is a defined probe, not a general statement that a site is healthy. A TCP check can show a port accepts connections. An HTTP check can show a path returns an accepted status. Neither automatically validates database replication, required dependencies, or the customer transaction. Choose a health path that reflects the service behavior that should trigger routing, while keeping it reliable enough that a transient dependency blip does not cause repeated endpoint changes.
+
+For this incident, the operator should confirm the secondary’s replication lag and application readiness before considering it a valid destination. Preserve the current DNS record evidence and the health check status timeline. If the secondary cannot serve current catalog data, route policy alone cannot make it ready. The recovery plan may require restoring replication and validating a representative transaction. After the incident, update the health endpoint design so its documented signal matches the failover requirement. Review TTL and resolver behavior as part of the timeline, but do not mistake cached answers for proof that the authoritative health decision failed.
+
+:::predict Route 53 answers with the secondary after the primary check fails. The secondary health path returns HTTP 200, but catalog replication is four hours behind and customer workflows fail. What should the operator conclude?
+DNS failover occurred, but the secondary is not functionally ready for this workload. Check replication and transaction readiness, then adjust the health signal and recovery procedure so a passing probe represents the required service condition.
+:::
+
+:::warning Common pitfalls
 1. **A health check on the wrong path.** A check on the home page can pass while the API is broken. Use a path that tests the service.
 2. **A long TTL.** Resolvers keep the old answer for the full TTL. Set a short TTL on the failover records.
 3. **Forgetting the secondary.** A failover pair with no working secondary turns an outage into a total outage. Test the secondary too.
 4. **Assuming instant failover.** The delay is the check interval times the threshold, plus caching. Measure it in a drill.
 5. **Health check that cannot reach the endpoint.** A security group or firewall that blocks the Route 53 checkers marks a healthy service as failed. Allow the checker addresses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure a failover routing policy with a primary and a secondary record.
 - Create an HTTP or HTTPS health check with the right path, interval and threshold.
 - Explain how TTL and resolver caching affect the time to failover.
 - Choose between failover, weighted and latency routing for a given need.
 - Decide what a health check can and cannot detect, and design the health endpoint accordingly.
+:::
 
 ## Summary
 

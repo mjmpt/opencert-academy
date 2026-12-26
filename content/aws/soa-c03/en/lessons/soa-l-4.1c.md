@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your company moved from one AWS account to twelve. Finance, development, and production each have their own account, and a shared logging account holds the audit trail. An auditor asks for three things: proof that nobody can turn off CloudTrail in production, proof that engineers sign in with company identities and not IAM users, and a report that shows which accounts break the encryption baseline. The change window is a single weekend, and the production team cannot stop services.
 
 This lesson covers how the multi-account controls fit together. AWS Organizations sets the outer limit for each account through service control policies. IAM Identity Center gives people access to accounts with permission sets. AWS Config checks resource settings against rules, and conformance packs bundle those rules. Trusted Advisor adds security checks at the account level. Each control answers a different question, and the exam tests whether you pick the one that fits.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,72 @@ aws configservice describe-conformance-pack-compliance \
 
 The pack name above is an example. Use the name that your deployment returns. Each noncompliant rule lists the resources that fail, and that list becomes the change plan for the production team.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming an SCP stops the management account.** SCPs do not affect the management account. Protect it with separate controls.
 - **Using an SCP to grant permissions.** An SCP only limits. Identities still need an allow in their own policy or in a resource policy.
 - **Creating IAM users for engineers after Identity Center is live.** Users with long-term keys bypass the central sign-in and the session expiry.
 - **Reading a Config rule as a fix.** A noncompliant result is a finding. Remediation needs a decision about production impact.
 - **Using Trusted Advisor as a full audit.** Its checks are recommendations, and the available checks depend on the support plan.
 - **Deploying a conformance pack to one account only.** An audit of twelve accounts needs the pack in each account and Region in scope.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose an SCP to set the maximum permissions for member accounts, and remember that it does not affect the management account.
 - Pick IAM Identity Center for workforce access with permission sets.
 - Know that Config conformance packs bundle rules and that they detect noncompliance, which remediation can then fix.
 - Recognize that Trusted Advisor gives recommendations in categories, and that the checks you can use depend on the support plan.
 - Match a multi-account requirement to the right control without granting permissions through the wrong one.
+:::
+
+```oca-lab
+{
+  "id": "org-guardrail-review",
+  "title": "Trace the organization control",
+  "type": "branch",
+  "start": "org",
+  "nodes": {
+    "org": {
+      "prompt": "Finance receives the permission set, but a service operation is denied. The permission set allows it; the account is under an OU SCP with an explicit deny. Which layer should the review address?",
+      "choices": [
+        {
+          "label": "Trace the account’s OU policy inheritance and review the explicit SCP deny through the organization change path.",
+          "verdict": "best",
+          "outcome": "The inherited restriction becomes visible.",
+          "explain": "The SCP limits the maximum permissions available in the account. An identity permission set cannot override its explicit deny.",
+          "next": "verify"
+        },
+        {
+          "label": "Add the action to the permission set again and create a second user assignment.",
+          "verdict": "avoid",
+          "outcome": "The extra assignment leaves the denial intact.",
+          "explain": "The permission set already allows the action. Duplicating the assignment does not change the organization level boundary."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The SCP is confirmed as the blocker. The service owner documents a valid need for the action in one workload account. What should the administrator verify before rollout?",
+      "choices": [
+        {
+          "label": "Remove the SCP from the whole organization so the workload can retry immediately.",
+          "verdict": "avoid",
+          "outcome": "Unrelated accounts lose the guardrail.",
+          "explain": "Organization wide removal exceeds the documented account need and removes a guardrail for unrelated workloads."
+        },
+        {
+          "label": "Review the proposed SCP scope and account placement, then verify the permission set still grants only the required task after the guardrail change.",
+          "verdict": "best",
+          "outcome": "The exception can be tested within its intended account.",
+          "explain": "Changing the organization boundary and the identity grant are separate decisions. Confirm both the intended account scope and the least privilege identity permission."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A user receives a permission set for the finance account, yet an attempted service configuration change is denied. The permission set includes the action, and the account is in an organizational unit with an SCP denying that service. What layer explains the result?
+The SCP sets the maximum available permissions for principals in the account. It does not grant the action, and an allow in the permission set cannot override an applicable explicit deny. Confirm the account and OU policy path, then revise the governance control through the approved organization change process if the action is justified.
+:::
 
 ## Summary
 

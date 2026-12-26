@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An external audit asks the cloud team to show, for one production account, which network protection services are in place, what each one covers, and what gaps remain. The account has a public application load balancer, a VPC with outbound internet access, and a set of DNS queries from workloads. The auditor does not ask for a multi-account design. The team has two weeks and a limited budget. You must produce a single-account inventory, find the uncovered paths, and recommend the smallest change that closes the gaps that matter.
 
 This lesson covers the protection services named in the Domain 5.1 task. Each service works at a different layer: AWS WAF filters web requests, AWS Network Firewall inspects traffic that moves through the VPC, Route 53 Resolver DNS Firewall filters DNS queries, and AWS Shield provides protection against distributed denial of service (DDoS) attacks. The exam tests whether you know which layer a control protects and whether it fits the traffic in the question.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,52 @@ Finally, write the report. Each row has the resource, the protection service, th
 
 Cost matters in the recommendation. Name the traffic that each service inspects, and choose the smallest layer that covers the risk. A firewall in the path of heavy internet traffic costs more to run than a web ACL on a single load balancer. Check the pricing page for the current charges before the decision, because pricing changes and this lesson does not state prices.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "soa-531-protection-audit-branch",
+  "type": "branch",
+  "title": "Trace the protection control",
+  "prompt": "Use the incident evidence to identify the control plane that should be reviewed first.",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "The audit ticket contains a request URI, a WAF block action, and a matching managed rule. The Network Firewall flow record shows the connection reached the inspection subnet. What should the administrator inspect first?",
+      "choices": [
+        {"label": "Review the web ACL rule match and its change history for the recorded URI.", "verdict": "best", "outcome": "The evidence points to an application request decision.", "explain": "The WAF record names a web ACL rule and a request URI. That evidence directly identifies the application layer decision and gives the reviewer a specific rule and event to compare with the approved change." , "next": "scope"},
+        {"label": "Change the Network Firewall route because any blocked request must have failed at the VPC inspection layer.", "verdict": "avoid", "outcome": "A network route change is unsupported by this request evidence.", "explain": "The recorded flow reached the inspection subnet, while the WAF event records an explicit block and rule match. Changing routing would not address the documented web ACL decision and could affect unrelated traffic."}
+      ]
+    },
+    "scope": {
+      "prompt": "The rule history shows a new URI condition, while other requests to the same host succeed. What is the proportionate next action?",
+      "choices": [
+        {"label": "Compare the condition with the approved application requirement, then test a narrow rule adjustment in the change process and review its matched requests.", "verdict": "best", "outcome": "The correction is tied to the changed condition and observable evidence.", "explain": "A narrow comparison preserves the intended protection while checking the specific new condition against a valid request. The change record and subsequent WAF matches show whether the adjustment resolves this case."},
+        {"label": "Disable the web ACL for the entire site until the audit closes.", "verdict": "avoid", "outcome": "The response removes unrelated request protections.", "explain": "The evidence isolates one condition and shows other requests succeed. Disabling the whole web ACL expands the impact and discards controls that have not been implicated."}
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using WAF for traffic that is not HTTP.** A web ACL inspects web requests. Use Network Firewall for VPC traffic inspection.
 - **Leaving a new WAF rule in count mode forever.** Count mode is a test. Decide whether to block after the test.
 - **Assuming DNS Firewall inspects content.** It filters DNS queries by domain name.
 - **Creating a rule group and forgetting the VPC association.** The rule group has no effect until it is associated with the VPC.
 - **Claiming Shield Advanced coverage without checking the protected resource list.** Audit the list, not the intent.
 - **Deploying Network Firewall without planning the routes.** Traffic can stop if the route table points to the firewall endpoint in the wrong place.
+:::
 
-## Exam focus
+:::predict A request is recorded by WAF with a terminating block rule, while the Network Firewall flow record shows the connection reached the inspection subnet. Which service should the administrator review first?
+Review the WAF rule match and its recent change against the request URI. The records identify an application-layer decision; a network route change is not supported by this evidence.
+:::
 
+:::exam-lens Exam focus
 - Match each service to its layer: WAF for web requests, Network Firewall for VPC traffic inspection, DNS Firewall for DNS queries, Shield for DDoS protection.
 - Audit a single account with inventory commands and keep the evidence for each control.
 - Use count mode to test a WAF rule before you block traffic.
 - Know that a DNS Firewall rule group must be associated with a VPC to filter its queries.
 - Choose the smallest control that covers the stated risk, with the cost of the inspected traffic in mind.
+:::
 
 ## Summary
 

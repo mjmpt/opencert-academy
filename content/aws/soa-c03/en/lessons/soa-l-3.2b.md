@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security audit finds that six S3 buckets in the data account allow public read access. Nobody approved it. The buckets were created by three different teams, and the fix must happen for every current bucket and for every new one. The change ticket asks for a rule that detects public buckets and a remediation that removes the public access, so the team does not depend on someone reading the audit report. Some buckets hold data that teams legitimately publish, so the rule must target only the buckets that should be private.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,32 @@ Start a manual remediation for one bucket with `aws configservice start-remediat
 
 After the trial, set `Automatic` to `true` in a new configuration, and keep the same role and scope. Record the change and the date in the ticket, so that a reviewer can see when the automatic fix went live.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Remediation role with broad permissions.** The role should allow only what the document needs. Narrow it before you enable automatic remediation.
 2. **Automatic remediation on day one.** It can break a legitimate publish flow. Trial with manual runs first.
 3. **Exceptions without review.** An exception tag hides a bucket from the rule forever. Review the exceptions each quarter.
 4. **Rule and remediation with different scopes.** A remediation that can reach resources outside the rule will change things the rule never judged. Keep them aligned.
 5. **No record of the change.** An automatic fix that nobody can explain looks like a mystery in the next audit. Keep the Config history and the execution record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what an AWS Config rule evaluates, and how its compliance result and history support an audit.
 - Attach a remediation action that runs a Systems Manager document to a noncompliant resource.
 - Decide between manual and automatic remediation, and justify the choice.
 - Scope a rule with tags and exceptions so that only the intended resources are evaluated.
 - Set the remediation role to the minimum permissions the document requires.
+:::
 
+:::predict The Config rule flags bucket ledger-archive as public, but its owner says it is an approved publication bucket. The ticket confirms the other five flagged buckets contain internal exports. Should one remediation action automatically change all six?
+No. First confirm the publication exception against the bucket owner and the intended data classification. Scope automatic remediation to the five private buckets or encode an approved, reviewable exception for the publication bucket. A Config rule evaluates configuration; it does not know the business purpose. Validate both current resources and future evaluations before enabling a broad action.
+:::
+
+### Evidence before enabling remediation
+A rule result and a successful remediation are separate facts. For the six buckets, record the rule name, resource identifier, evaluation time, compliance status, and the configuration detail that caused the result. A bucket policy finding can differ from an account level public access setting, so inspect the signal the selected rule actually evaluates. Do not infer that every public access path has the same cause from a shared status label.
+The first competing explanation is that the rule is stale. Ask Config to evaluate the resource again and compare the latest result with the current bucket configuration. If it remains noncompliant, inspect the evaluated property and rule parameters. The second explanation is an intentional exception. Confirm the owner, publication requirement, data classification, and approved exposure with the service owner. A verbal statement is not enough to turn an audit exception into a permanent control bypass.
+Before automating, test the remediation action against a nonproduction bucket with the same relevant configuration. Confirm the Systems Manager document parameters, execution role permissions, and resulting bucket state. A remediation may succeed as a Systems Manager execution while leaving the Config rule noncompliant if it changes a different property than the rule checks. Conversely, a rule can become compliant while an unintended access path remains outside that rule's scope. Re-evaluate the resource and independently inspect the access settings named in the ticket.
+Use automatic remediation only where the desired state is unambiguous. For private export buckets, blocking public access may be the approved outcome. For a publication bucket, route the case through an exception or an explicitly designed rule scope. Keep the exception owner, rationale, review date, and allowed exposure in the change record. This makes the boundary visible to the next reviewer and prevents a broad remediation from silently breaking a legitimate publication workflow.
+For new buckets, verify that recording and the rule cover the resource type and account where it is created. If a team creates resources in another account or Region, confirm the rule and remediation are deployed there too. A conformance pack can distribute a set of Config rules and remediation actions, but rollout still needs a controlled test, an owner, and evidence that each target account reports the expected evaluation. Report detection coverage separately from successful repair. A healthy dashboard should show which resources were evaluated, which actions ran, and which resources were confirmed compliant afterward.
 ## Summary
 
 - AWS Config records configurations and evaluates them with rules.

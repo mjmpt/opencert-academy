@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On Monday morning the security operations channel shows forty new findings. Three are critical: a GuardDuty finding about unusual API calls from an unknown address, an Inspector finding on a container image with a known vulnerability, and an AWS Config finding that an S3 bucket allows public read. A Security Hub summary shows the same resources under several standards. Your job is to decide which findings need action today, fix them, and show that the fixes stuck. The change window is Tuesday night, and the production team wants a list of each finding, its owner, and its status.
 
 This lesson covers the detection and reporting services that feed Domain 4.2. Each service finds a different kind of problem. Security Hub collects the results into one view, and it scores accounts against standards. Your work is to triage, remediate, and verify. The exam asks which service reports which kind of issue, and what the next step should be.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,26 @@ For the GuardDuty finding, follow the containment steps in the finding's resourc
 
 Finally, export the list of findings with owner, status and change reference for the auditor. Do not include access keys or account secrets in the export.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating GuardDuty as a configuration scanner.** GuardDuty reports suspicious behavior. Use Config and Security Hub for configuration checks.
 - **Closing a finding without a verification.** A finding should move to resolved after the resource is checked, not when a ticket is marked done.
 - **Enabling Security Hub in one Region and expecting all Regions to appear.** Findings are per Region unless you set up aggregation.
 - **Auto-remediating everything.** Automatic fixes can break production. Decide per rule whether the fix is safe.
 - **Ignoring the principal in a GuardDuty finding.** A stopped activity can still have created access. Check CloudTrail before closing.
 - **Sharing the export with secrets in it.** Export titles, resources and statuses, not credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match each service to its finding type: GuardDuty for suspicious behavior, Inspector for vulnerabilities, Config for failed settings, Security Hub for collected results against standards.
 - Triage by severity and exposure, and record accepted risks with a reason.
 - Verify remediation with the source service, then update the workflow status.
 - Know that Security Hub findings are per Region unless aggregation is set up.
 - Choose a containment step for a GuardDuty finding, and check CloudTrail before closing it.
+:::
+
+:::predict Security Hub shows a critical public bucket control failure and an Inspector finding for a vulnerable package in an image that is not deployed. Which evidence should drive each remediation decision?
+For the bucket, inspect the Config or Security Hub control evidence and verify the live bucket access settings before applying the approved block and checking reevaluation. For the image, use Inspector package and image details, then confirm deployment status with the workload owner. Severity matters, but exposure and resource context distinguish immediate containment from planned rebuild.
+:::
 
 ## Summary
 
