@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utility company operates three distinct host classes: corporate office laptops, internet-facing customer portal servers, and fixed-function control-room operator stations. An audit reveals three operational gaps: critical software updates wait up to ninety days for approval, operator stations can execute arbitrary scripts downloaded by users, and endpoint alerts land inside a siloed console nobody monitors after hours. The security engineering lead must establish risk-based patch governance, strict application allowlisting, and actionable Endpoint Detection and Response (EDR) operations without causing downtime on operator consoles.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,26 @@ tiers:
 
 Notice `auto_isolate_edr: false` on operator consoles: if a suspicious event triggers an alert, the SOC receives an immediate high-priority ticket and coordinates directly with control-room engineers before isolating a station that monitors physical infrastructure. On corporate laptops, automated EDR containment remains enabled to halt rapid spread during off-hours incidents.
 
-## Common pitfalls
+:::predict An EDR alert identifies a newly patched management agent as blocked by application allowlisting. The package hash matches the approved change ticket, and the endpoint reports no other suspicious events. What is the safest next action?
+Validate the package signer, hash, version, and deployment scope against the approved ticket, then update the allowlist through the controlled change process for that publisher or package. Keep EDR monitoring active and confirm the agent starts on a pilot endpoint before wider deployment.
+:::
 
+:::warning Common pitfalls
 - Treating patch SLAs identically for every vulnerability and asset. Prioritize internet-facing and identity-critical systems facing active threats instead of stalling on flat 90-day cycles.
 - Enforcing hash-based application allowlisting on rapidly updating developer laptops. Use publisher rules, managed package sources, or dedicated build sandboxes instead.
 - Switching allowlisting directly to enforce mode without an audit phase. Undocumented vendor updaters and signed helper scripts will break production workflows immediately.
 - Enabling automatic EDR isolation on critical OT, clinical, or domain infrastructure without operations sign-off. An automated false positive can cause a severe safety or availability outage.
 - Monitoring only OS patches while forgetting third-party applications, browsers, container base images, and hardware firmware.
 - Leaving EDR tamper protection disabled or storing uninstall keys in shared team scripts, making it easy for compromised local admins to blind responders.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design risk-based patch governance using asset criticality, exposure, exploitation status, phased rollout rings, and compensating controls for deferred systems.
 - Compare hash, publisher-certificate, and path-based application allowlisting rules across maintenance effort and security strength.
 - Explain why allowlisting reverses denylist assumptions and why audit-only baselining precedes enforcement.
 - Evaluate EDR telemetry, tamper protection, fleet triage, and safe automated containment policies for IT versus critical operational hosts.
 - Integrate patching, allowlisting, and EDR alerts into unified change-management and asset-inventory workflows.
+:::
 
 ## Summary
 

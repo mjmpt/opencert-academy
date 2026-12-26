@@ -1,14 +1,52 @@
 ---
 id: sx-l-3.4
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.4
 lang: ja
-title: "ハードウェア信頼の起点: HSM、TPM、UEFI Secure Boot、メジャーブート"
-summary: "検証済みハードウェアモジュール、ファームウェア検証、暗号学的ブート計測にプラットフォーム完全性と高価値鍵の保護を根付かせます。"
+title: 'ハードウェア信頼の起点: HSM、TPM、UEFI Secure Boot、メジャーブート'
+summary: 検証済みハードウェアモジュール、ファームウェア検証、暗号学的ブート計測にプラットフォーム完全性と高価値鍵の保護を根付かせます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/193/final
+  title: NIST SP 800-193, Platform Firmware Resiliency Guidelines
+  checked: 2026-12-22
+  expect:
+  - firmware
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3, Security Requirements for Cryptographic Modules
+  checked: 2026-12-22
+  expect:
+  - cryptographic module
+- url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+  title: AWS CloudHSM overview
+  checked: 2026-12-22
+  expect:
+  - CloudHSM
+- url: https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview
+  title: Trusted Platform Module overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - trusted platform module
+- url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot
+  title: Secure Boot (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - secure boot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融サービスのインフラチームは、400台の支社ワークステーションと2つの地域決済処理クラスタのハードウェア刷新を準備しています。最近の内部監査で、ルート認証局（CA）の秘密鍵が汎用仮想マシンのファイルシステム上に置かれていることが見つかりました。さらに、ワークステーションがブート完全性強制のないレガシーBIOS互換モードで構成されていることも分かりました。あなたは、署名鍵の管理をOS管理者から分離し、OS読み込み前にすべてのブート段階を検証し、リモートポリシーエンジンへ改ざん検知可能なプラットフォーム状態の証跡を提供するハードウェアベースの信頼アーキテクチャを設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -87,22 +125,26 @@ EOF
 
 計画済みのファームウェア更新ウィンドウでは、管理者はTPMにシールされたディスク鍵が壊れるのを防ぐため、スケジュール再起動の間だけ承認済みPCRポリシーを更新するかPCR連動の自動鍵解放を一時停止し、ベンダー署名のファームウェア更新と最新の `dbx` 失効リストを適用し、信頼された参照ホストから新しいベースラインPCRダイジェストを取得して、更新後ポリシーへ暗号化鍵を再シールします。HSMバックエンドのCAでは、複数のセキュリティ担当官が立ち会う文書化されたキーセレモニーで鍵を生成し、署名付き監査ログで記録し、本番投入前にテスト署名で検証します。
 
-## よくある誤り
+:::predict 監査で、汎用VM上にCA秘密鍵があり、支社のワークステーションではレガシーBIOSモードがまだ許可されていると判明しました。鍵の管理では何を優先し、リモートポリシーではどのブート証跡を検証すべきですか？
+CA鍵を適切な検証済みHSMへ移し、管理権限を分割します。UEFI Secure Bootを強制し、リモートアテステーションでTPM PCRに基づくメジャーブート状態を検証します。
+:::
 
+:::warning よくある誤り
 - HSMの予算承認が遅れたという理由でCAやコード署名の秘密鍵をソフトウェアキーストアへ保管すること。高価値のルート鍵と発行鍵はエクスポート不可属性を付けた検証済みハードウェアモジュール内へ配置します。
 - UEFI Secure Bootを有効にしながら `dbx` 失効更新を怠ること。既知の悪性ブートローダーが実行されないよう、ベンダーの失効リストを迅速に追跡し展開します。
 - 日常の軽微な更新で変化する揮発性PCRだけへディスク暗号化鍵をシールし、自動再シールワークフローを持たないこと。ユーザーが繰り返し復旧モードにロックされないようパッチ連携を計画します。
 - クオラム強制や試験済みバックアップ復旧なしに単一管理者のHSM資格情報へ依存すること。デュアルコントロールを強制し、隔離環境で待機系モジュールへの鍵復元を訓練します。
 - クラウド管理のHSMだからプロバイダーが鍵ライフサイクルガバナンスを持つと思い込むこと。鍵生成、ローテーション、暗号担当官権限、パーティションバックアップの説明責任は顧客に残ります。
 - ベアメタルサーバーでレガシーBIOS互換モードや未認証のBMCインタフェースを有効なままにすること。レガシーブート経路を無効化し、帯域外管理インタフェースを専用ネットワークに隔離します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - HSM（集中的、高スループット、マルチテナント向け鍵保護）とTPM（ローカルプラットフォームID、シーリング、ブート計測）の違いを区別します。
 - ファームウェアおよびBMC統制を評価する際、NIST SP 800-193のレジリエンス概念（保護、検知、復旧）を適用します。
 - UEFI Secure Bootデータベース（PK、KEK、`db`、`dbx`）がブート完全性を強制する仕組みと、メジャーブートがアテステーション向けにPCRを拡張する仕組みを説明します。
 - FIPS 140-3セキュリティレベルおよびクオラム統制（デュアルコントロール、知識分割、M-of-N）を規制要件や職務分離要件に対応付けます。
 - SED、TPMシールされたディスク暗号化、計画済みファームウェア更新を組み合わせる際の運用上のトレードオフを特定します。
+:::
 
 ## まとめ
 

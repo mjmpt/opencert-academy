@@ -1,14 +1,52 @@
 ---
 id: sx-l-4.2
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-4.2
 lang: ja
-title: "CVSS、EPSS、KEV、資産重要度を用いたリスクベースの脆弱性優先順位付け"
-summary: "深刻度スコア、悪用確率、既知の悪用状況、到達可能性、業務重要度を組み合わせて、防御的修正の順序を正確に決めます。"
+title: CVSS、EPSS、KEV、資産重要度を用いたリスクベースの脆弱性優先順位付け
+summary: 深刻度スコア、悪用確率、既知の悪用状況、到達可能性、業務重要度を組み合わせて、防御的修正の順序を正確に決めます。
+origin: ai-draft
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-22
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://www.first.org/cvss/
+  title: Common Vulnerability Scoring System (FIRST)
+  checked: 2026-12-22
+  expect:
+  - Common Vulnerability Scoring System
+- url: https://www.first.org/epss/
+  title: Exploit Prediction Scoring System (FIRST)
+  checked: 2026-12-22
+  expect:
+  - exploit prediction scoring system
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: Known Exploited Vulnerabilities Catalog (CISA)
+  checked: 2026-12-22
+  expect:
+  - Known Exploited Vulnerabilities
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning
+  checked: 2026-12-22
+  expect:
+  - patch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 12,000台のエンドポイントとクラウドワークロードに対する完全な認証付きスキャン後、ある製造企業のセキュリティプラットフォームは38,000件の未解決所見を報告し、そのうち640件がベース深刻度スコアで「高」または「緊急」と評価されました。インフラエンジニアが週次変更ウィンドウで安全に適用できる主要メンテナンスパッチは40件のみです。CVSS（Common Vulnerability Scoring System）ベーススコアだけでバックログを並べ替えると、内部ラボツールが前面に出てしまい、積極的な悪用カタログに載っているインターネット公開IDゲートウェイの欠陥が後回しになります。限られたパッチ適用能力を業務被害の可能性が最も高い露出へ向けるため、説明可能なリスクベース優先順位付けモデルを構築する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -109,22 +147,72 @@ def assign_sla_tier(finding: dict) -> str:
 
 運用チームは更新済み脅威フィードも自動取得し、日次キュー再計算前にスキーマ完全性を検証します。ルール表をバージョン管理内に置くことで、リスク委員会、監査人、エンジニアが任意のチケットのSLA期限根拠を正確に検査できます。
 
-## よくある誤り
+:::predict CVE-BはKEVに掲載され、インターネット到達可能な決済ゲートウェイに影響し、EPSSも高い値ですが、所有者によるとパッチ適用枠は2日後です。CVE-Aは隔離されたQAイメージ上にあり、CVSSスコアはより高い値です。適用枠までCVE-Bの優先度を下げるべきですか？
+いいえ。適用枠の都合でリスク評価を下げてはいけません。CVE-Bは既知の悪用情報と外部到達性、業務上重要な資産という条件が重なっています。直ちに暫定緩和策を評価し、ゲートウェイの露出と変更経路を検証して、承認済みの緊急変更または代替制御を調整します。所有者、期限、残余リスク、監視策を記録します。CVE-Aの高いCVSS値だけで、隔離QA環境の優先度が自動的に上がるわけではありません。
+:::
 
+```oca-lab
+{
+  "id": "securityx-42-remediation-priority-review",
+  "type": "branch",
+  "title": "脆弱性キューの優先順位を決める",
+  "start": "rank",
+  "nodes": {
+    "rank": {
+      "prompt": "インベントリでは、CVE-Aは本番経路のない隔離テストイメージ上にあり、既知の悪用はありません。CVE-BはCVSS 7.4でKEVカタログに掲載され、EPSSが高く、インターネット到達可能な決済ゲートウェイに影響します。緊急キューの先頭に置くチケットはどれですか？",
+      "choices": [
+        {
+          "label": "CVSS基本値が高いCVE-Aを最優先し、CVE-Bは次の通常パッチ枠まで待つ。",
+          "verdict": "avoid",
+          "outcome": "露出した既知悪用のリスクが放置される",
+          "explain": "隔離されたQAイメージには本番経路も既知の悪用もありません。より高いCVSS値だけを根拠にすると、公開された重要資産への現実的なリスクを見落とします。"
+        },
+        {
+          "label": "CVE-Bを直ちに緩和計画の対象にし、ゲートウェイの露出と変更経路を検証する。",
+          "verdict": "best",
+          "next": "plan",
+          "outcome": "悪用の証拠と業務上の露出を反映したキューになる",
+          "explain": "KEV掲載、高いEPSS、インターネット到達性、決済資産の重要性が重なっています。CVSS基本値だけで順位を決めず、暫定制御と修正計画をすぐに調整します。"
+        }
+      ]
+    },
+    "plan": {
+      "prompt": "決済ゲートウェイの所有者は、修正脆弱なコンポーネントが有効だと確認しましたが、パッチには2時間の決済メンテナンス時間が必要です。その時間を調整する間、リスク所有者は何を記録すべきですか？",
+      "choices": [
+        {
+          "label": "メンテナンス時間を申請したため、脆弱性をクローズ扱いにする。",
+          "verdict": "avoid",
+          "outcome": "予定された変更を検証済み修復と取り違える",
+          "explain": "申請しただけでは脆弱なコンポーネントにパッチが適用されたことも、露出が変わったことも分かりません。承認済み変更を完了し、導入状態を確認するまで課題をオープンのままにします。"
+        },
+        {
+          "label": "影響を受ける資産と証拠を記録し、迅速な担当者と期限を設定し、検証日を定めた一時的な露出低減策を承認する。",
+          "verdict": "best",
+          "outcome": "緊急性と運用上の制約を同時に管理する",
+          "explain": "予定されたパッチ適用は実行可能な対応です。一時的で期限があり検証可能な対策により、待機中の露出を減らします。記録には、期限を例外的に設定する理由と完了責任者を残します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - CVSSベーススコアのみで優先順位を付け、理論スコアが高い隔離ラボホストを、悪用確認済みの公開ゲートウェイより緊急扱いすること。常に深刻度へ脅威および資産文脈を組み合わせます。
 - EPSS確率をCVSS影響と混同すること。EPSSが高いことは悪用可能性の高さを意味し、必ずしも影響の大きさを意味しません。逆にEPSSが低くても重要データベース上の影響が消えるわけではありません。
 - ベーススコアが中程度に見えるという理由でCISA KEV所見を通常の月次パッチ扱いすること。確認済み悪用には迅速な修正または文書化された封じ込めが必要です。
 - インターネット公開フラグ、環境タグ、責任者が欠けた古い資産インベントリに対してスコアリングすること。スキャン計画と並行してCMDBとクラウドラベルの欠落を是正します。
 - 自動再スキャン検証やパッチ適用証跡なしで、エンジニアの自己申告によりチケットを自動クローズすること。
 - 無期限のリスク受容を作って期限切れ所見を隠すこと。すべての例外に経営層の承認、補完統制、必須の有効期限を求めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CVSSベース深刻度、CVSS環境調整、EPSS可能性スコア、CISA KEVカタログ掲載の目的を区別します。
 - 資産重要度、インターネット到達可能性、既存統制、業務影響を統合して、競合する所見間の修正優先順位を決めます。
 - セキュリティの緊急性と安全な運用変更管理能力の均衡を取る階層型修正SLAを設計します。
 - リスクベースの脆弱性管理が単一の数値評価ではなく可能性と影響の双方を追跡する理由を説明します。
 - SLA遵守率、MTTR、バックログ滞留、期限切れ間近のリスク例外などのガバナンス指標を特定します。
+:::
 
 ## まとめ
 

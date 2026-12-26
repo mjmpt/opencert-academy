@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance enterprise has accumulated a dozen overlapping security tools, yet board members keep asking whether recent budget increases actually address the threats targeting their industry. Sector briefings describe growing risks involving initial access through identity misuse, persistent unauthorized accounts, and data exfiltration from cloud stores. The security architect wants to avoid buying yet another point product on vendor promises alone. You must map verified threat intelligence to a common defensive framework, score existing telemetry and control coverage objectively, and prioritize remediation investments by risk reduction per dollar.
+:::
 
 ## What you need to know
 
@@ -126,22 +126,26 @@ Next, the team ranks remediation proposals inside a governance review table comb
 
 After each quarterly deployment, defenders run a tabletop validation confirming that test log entries traverse the ingestion pipeline, generate expected SOC tickets, and update the version-controlled coverage register with dated evidence.
 
-## Common pitfalls
+:::predict A quarterly ATT&CK coverage review shows three techniques with no endpoint alert, but the affected servers do send process telemetry to the SIEM. A recent tabletop also found that responders could not identify the owner for a legacy file server. Should the team buy a new endpoint product immediately?
+Not from this evidence alone. Process telemetry indicates some visibility, but it does not show that a useful detection exists or that responders can act on it. First verify the data fields and retention, document which defensive behaviors are observable, test an approved detection against representative records, and assign an owner to the legacy server. Then compare the remaining gap with risk, existing controls, operational cost, and response capacity. The map is a planning aid, not proof that a product purchase closes a gap.
+:::
 
+:::warning Common pitfalls
 - Marking a framework category as fully protected just because a vendor datasheet claims coverage, without verifying actual agent deployment, log ingestion, or active alerting.
 - Treating static indicator lists as a substitute for behavioral mapping and foundational preventive controls.
 - Attempting to fix every single category simultaneously instead of ranking gaps by threat relevance, asset exposure, and remediation cost.
 - Measuring security maturity only by alert count or rule count rather than separating visibility, detection fidelity, and preventive hardening.
 - Neglecting revalidation after cloud migrations, acquisitions, or log pipeline updates, allowing coverage scores to become stale fiction.
 - Purchasing new tools before maximizing telemetry, configuration baselines, and IAM protections inside platforms the organization already owns.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why behavioral mapping (such as high-level MITRE ATT&CK tactics) provides more durable defensive planning than static indicator lists alone.
 - Distinguish telemetry visibility, detection capability, and preventive hardening when auditing control coverage.
 - Prioritize defensive investments by intersecting sector threat relevance, business asset criticality, current gap severity, and cost/effort.
 - Combine threat-informed frameworks like ATT&CK with foundational safeguard catalogs such as CIS Controls to prevent blind spots.
 - Describe how periodic tabletop and control validation exercises verify that documented coverage matches live operational reality.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company replaces a monolithic checkout service with containerized microservices on Kubernetes, event-driven serverless functions for receipt delivery, and a third-party SaaS customer support platform. Two weeks before peak season, an internal architecture review finds privileged containers running as root, a single over-privileged IAM role shared by twelve serverless functions, and unreviewed SaaS OAuth integrations holding read access to customer orders. The security engineering lead must harden each cloud-native layer without delaying the seasonal freeze.
+:::
 
 ## What you need to know
 
@@ -141,22 +141,74 @@ kubectl auth can-i --list \
 
 For the serverless receipt functions, the team splits the shared role into individual function roles limited to a single storage prefix and message queue. Secrets move out of plain configuration variables into a managed secrets store with automatic rotation. SaaS administrators revoke unapproved OAuth integrations and require security review before connecting new apps to customer order records.
 
-## Common pitfalls
+:::predict A container image passes its registry signature check, but its runtime requests privileged mode and mounts the host filesystem. Does the valid signature establish that this workload is safe to deploy?
+No. The signature supports provenance and integrity of the image, while the runtime settings still create excessive host access. Review image contents, permissions, secrets, and runtime policy separately, then approve only the minimum required capabilities.
+:::
 
+```oca-lab
+{
+  "id": "sx25b-image-runtime",
+  "type": "branch",
+  "title": "Review a cloud workload release",
+  "prompt": "A registry signature is valid, but runtime access and SaaS permissions still need review.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The deployment ticket requests privileged container mode and a host path. What is the release decision?",
+      "choices": [
+        {
+          "label": "Approve because the signed image proves the runtime is trustworthy.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "Image provenance does not validate runtime permissions. Privileged mode and host mounts need independent justification and least privilege."
+        },
+        {
+          "label": "Hold the release, ask the owner to document the required host access, and test a restricted runtime profile.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "This preserves the provenance evidence while addressing excessive runtime authority before deployment.",
+          "next": "release"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "The revised workload runs without host access. The SaaS integration requests broad tenant read access although it uses one project. What next?",
+      "choices": [
+        {
+          "label": "Grant tenant-wide read access to avoid future integration failures.",
+          "verdict": "avoid",
+          "outcome": "Control gap remains",
+          "explain": "The observed project workflow does not justify access to all tenant data."
+        },
+        {
+          "label": "Scope the integration to the required project, record its owner, and review its permissions after a pilot.",
+          "verdict": "best",
+          "outcome": "Controlled evidence-based decision",
+          "explain": "Narrow scope matches demonstrated need and creates an accountable review point."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative defensive administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Sharing one IAM execution role across multiple serverless functions. A flaw in a low-risk notification function gains access to every resource used by higher-risk functions.
 - Deploying container images using mutable tags like `latest`. You lose reproducibility and cannot prove which scanned build is running in production.
 - Assuming namespaces alone isolate pod network traffic. Without explicit NetworkPolicy rules, compromised pods in one namespace can still reach services in another.
 - Storing API keys or database passwords in serverless environment variables or container build layers. Anyone with read access to configuration metadata or image layers can recover them.
 - Ignoring cloud metadata service exposure inside container nodes. Leaving unauthenticated metadata endpoints reachable allows workloads to retrieve host-level IAM credentials.
 - Approving SaaS OAuth integrations permanently without reviewing requested scopes. Over-broad integrations persist even after the employee who authorized them leaves the company.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the four-layer cloud-native security model (cloud, cluster, container, code) and NIST SP 800-190 component protections.
 - Harden container lifecycles with minimal immutable images, digest pinning, registry scanning, admission signing checks, Pod Security Standards, and NetworkPolicy.
 - Scope serverless execution roles per function, validate event inputs, protect secrets externally, and set concurrency limits.
 - Govern SaaS security through centralized SSO, MFA, OAuth integration reviews, data sharing controls, and SSPM monitoring.
 - Protect cloud control planes and metadata endpoints with session-oriented token requirements, least-privilege IAM, and immutable audit logs.
+:::
 
 ## Summary
 

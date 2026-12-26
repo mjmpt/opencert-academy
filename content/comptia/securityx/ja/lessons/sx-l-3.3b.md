@@ -1,14 +1,72 @@
 ---
 id: sx-l-3.3b
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.3
 lang: ja
-title: "DNSSEC、802.1X/NAC、IDS/IPS、セキュアルーティングのトラブルシューティング"
-summary: "DNSSEC検証、IEEE 802.1XとNACオンボーディング、インラインIDS/IPSチューニング、BGPルートセキュリティにわたるエンタープライズネットワーク信頼障害を診断します。"
+title: DNSSEC、802.1X/NAC、IDS/IPS、セキュアルーティングのトラブルシューティング
+summary: DNSSEC検証、IEEE 802.1XとNACオンボーディング、インラインIDS/IPSチューニング、BGPルートセキュリティにわたるエンタープライズネットワーク信頼障害を診断します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/81/2/final
+  title: NIST SP 800-81-2, Secure Domain Name System (DNS) Deployment Guide
+  checked: 2026-12-22
+  expect:
+  - Secure Domain Name System
+- url: https://www.rfc-editor.org/rfc/rfc9364.html
+  title: RFC 9364, DNS Security Extensions (DNSSEC)
+  checked: 2026-12-22
+  expect:
+  - DNSSEC
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS)
+  checked: 2026-12-22
+  expect:
+  - Intrusion Detection and Prevention
+- url: https://csrc.nist.gov/pubs/sp/800/189/final
+  title: 'NIST SP 800-189, Resilient Interdomain Traffic Exchange: BGP Security and DDoS Mitigation'
+  checked: 2026-12-22
+  expect:
+  - Resilient Interdomain Traffic Exchange
+- url: https://www.rfc-editor.org/rfc/rfc8210.html
+  title: RFC 8210, The Resource Public Key Infrastructure (RPKI) to Router Protocol, Version 1
+  checked: 2026-12-22
+  expect:
+  - The Resource Public Key Infrastructure (RPKI) to Router Protocol
+  - trusted cache
+- url: https://www.rfc-editor.org/rfc/rfc6811.html
+  title: RFC 6811, BGP Prefix Origin Validation
+  checked: 2026-12-22
+  expect:
+  - BGP Prefix Origin Validation
+  - 'NotFound: No VRP Covers the Route Prefix'
+  - 'Invalid: At least one VRP Covers the Route Prefix'
+- url: https://www.rfc-editor.org/rfc/rfc8481.html
+  title: RFC 8481, Clarifications to BGP Origin Validation Based on RPKI
+  checked: 2026-12-22
+  expect:
+  - policy MUST NOT be applied
+  - Set State, Don't Act
+- url: https://www.rfc-editor.org/rfc/rfc3849.html
+  title: RFC 3849, IPv6 Address Prefix Reserved for Documentation
+  checked: 2026-12-22
+  expect:
+  - 2001:DB8::/32
+  - reserved prefix for use in documentation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業のキャンパスで、DNSSEC鍵ロールオーバーを完了し、2フロアでIEEE 802.1Xポート強制を有効化し、境界IPSを検知専用からインライン遮断へ切り替え、エッジBGPルーターにRPKI Route Origin Validationを展開しました。20分以内に、再帰リゾルバーが公開パートナードメインに `SERVFAIL` を返し、会議室の電話がネットワーク接続を失い、社内ERPのレポートジョブが転送途中で遮断され、1つの地域プレフィックスがルーティングテーブルから消えました。ネットワークセキュリティエンジニアは、暗号学的検証やネットワークアクセス制御を取り外さずに、各サービスをクリーンに復旧させる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -90,22 +148,74 @@ dig +short partner.example.org DNSKEY
 
 4つ目に、文書用の例として、構成済みルートポリシーが消失した `/48` を拒否する状況を考えます。カバーするVRPは `2001:db8:1200::/40`（`maxLength: 40`）であるため、ルーターはより細かい `2001:db8:1234::/48` を `Invalid` に分類します。RFC 3849はこのアドレスを文書用に予約しており、実トラフィックに使ったりグローバルに広報したりしてはいけません。実際の変更では、エンジニアはまず本番のプレフィックスと発信元ASNが承認済みであることを確認します。次に、リソース保有者がレジストリの手続きでROAを更新し、計画済みのプレフィックス長を許可します。これでルートはVRPに一致し、構成済みポリシーが受け入れられるようになります。未承認の発信元に対する拒否も維持できます。
 
-## よくある誤り
+:::predict 検証リゾルバーは1つのパートナーゾーンに `SERVFAIL` を返しますが、検証を無効にした診断クエリではアドレスが返ります。親のDSキータグは子ゾーンの有効なDNSKEYと異なり、ほかのドメインは通常どおり名前解決できます。運用者はどうすべきですか？
+親のDSレコードが有効なDNSKEYと一致するよう、パートナーゾーンの所有者に修正を依頼し、通常の検証が復旧したことを確認します。証拠から、このゾーン固有のDNSSECチェーン破損と判断できます。リゾルバーの検証は有効なままにし、全体ポリシーの変更で不一致を隠さないでください。
+:::
 
+```oca-lab
+{
+  "id": "sx33b-dnssec-nac",
+  "type": "branch",
+  "title": "キャンパスの信頼性アラート2件を切り分ける",
+  "prompt": "リゾルバーとアクセス制御の証拠を使い、範囲を限定した修正を特定します。",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "パートナーの1つのドメインで検証に失敗します。検証を無効にしたクエリではデータが返り、親のDSが子のDNSKEYと一致しません。次の対応は何ですか？",
+      "choices": [
+        {
+          "label": "検証を有効なまま維持し、不一致の証拠をパートナーのDNS所有者に提示して、DS修正後に再テストする。",
+          "verdict": "best",
+          "outcome": "証拠に基づく管理された判断",
+          "explain": "証拠はゾーン固有のチェーン不一致を示しており、所有者主導の修正を支持します。",
+          "next": "release"
+        },
+        {
+          "label": "パートナーから回答があるまで、すべての社内リゾルバーでDNSSEC検証を無効にする。",
+          "verdict": "avoid",
+          "outcome": "制御上のギャップが残る",
+          "explain": "すべてのドメインの検証失敗が見えなくなり、保護制御が弱まります。"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "会議用電話機で802.1X認証に失敗します。RADIUSログには該当機器のクライアント証明書がありません。同じスイッチ上のノートPCは正常に認証されています。何をレビューすべきですか？",
+      "choices": [
+        {
+          "label": "承認済み電話機プロファイルを必要なACLとともに制限付き音声VLANで使用し、その後ポート状態を確認する。",
+          "verdict": "best",
+          "outcome": "証拠に基づく管理された判断",
+          "explain": "証拠から旧式機器の認証上のギャップが特定され、制約を設けた文書化済みプロファイルが妥当と判断できます。"
+        },
+        {
+          "label": "未認証の機器をすべて本番ユーザーVLANへ移動する。",
+          "verdict": "avoid",
+          "outcome": "制御上のギャップが残る",
+          "explain": "これでは認証されていない機器に対するアクセス境界がなくなります。"
+        }
+      ]
+    }
+  },
+  "trademark": "防御的な管理業務を題材にした演習です。CompTIAおよびSecurityXはCompTIA, Inc.の商標です。OpenCert AcademyはCompTIAと提携または推薦関係にありません。"
+}
+```
+
+:::warning よくある誤り
 - 単一のパートナードメインが `SERVFAIL` を返したたびに、リゾルバー全体でDNSSEC検証を無効化すること。破損した `DS` や期限切れ `RRSIG` を確認し、権威ゾーン側を修正します。
 - プリンター、VoIP電話、レガシーIoT機器を事前調査せずに企業スイッチポートをいきなりクローズド802.1X強制へ切り替えること。
 - 承認済みの広報計画と一致しない `maxLength` を設定すること。狭すぎると正規ルートが一致しません。広すぎると、記載されたASNに計画以上の細分化広報を許可します。
 - 1つの社内ジョブが誤検知を起こしたときにIPSシグネチャカテゴリ全体を無効化すること。代わりに狭く、文書化された期限付き例外を作成します。
 - 送信ファイアウォールでTCPポート53を遮断すること。DNSSECの大容量応答フォールバックが壊れ、断続的な検証失敗の原因になります。
 - RPKI-to-Routerキャッシュの鮮度やRADIUSサーバーのフェイルオーバーペアを見落とし、コアキャンパス接続性の単一障害点を作ること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `DS`、`DNSKEY`、`RRSIG` 有効期限、時刻同期、TCP/53フォールバックを確認し、DNSSECの `SERVFAIL` をトラブルシューティングします。
 - サプリカント証明書、RADIUS共有シークレット、動的VLAN割り当て、レガシー機器向けMAB隔離にわたってIEEE 802.1X認証障害を診断します。
 - 誤検知チューニング、フェイルオープン対フェイルクローズ設計、フロー対称性、スループットボトルネックを含むインラインIDS/IPSのトレードオフを管理します。
 - カバーするVRP、発信元ASN、`maxLength` に基づいてRPKI Route Origin Validation状態を解釈し、運用者が構成したルートポリシーを適用します。
 - 標的を絞った構成変更を行う前に、読み取り専用のプロトコル診断を使って暗号学的またはポリシー上の障害を切り分けます。
+:::
 
 ## まとめ
 

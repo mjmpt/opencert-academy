@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a weekend certificate rotation and identity provider policy update, three urgent tickets arrive Monday morning. Finance analysts cannot sign in to a SaaS expense tool using SAML SSO. Developers receive redirect errors when signing in to an internal web portal via OpenID Connect (OIDC). Windows domain users in a branch office fail to access an internal file share over Kerberos while local accounts still work. The IAM engineer must isolate each protocol failure systematically rather than disabling security controls to restore access.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,26 @@ The JWKS contains the new `kid` from Sunday's rotation, while the internal porta
 
 Third, comparing the SAML metadata XML from the finance SaaS tool against the IdP shows the SaaS tenant still holds the old token-signing certificate thumbprint. Uploading the new IdP certificate alongside the old one (staged rollover) restores SSO for finance without disabling signature verification.
 
-## Common pitfalls
+:::predict The federation trace shows a SAML response received at 10:14:08 UTC, but its assertion expires at 10:14:00 UTC. DNS and application health checks pass, and the user can sign in to other services. What is the leading cause?
+The assertion is expired when the service provider evaluates it, most likely because of clock skew or an incorrect validity window. Compare identity provider and service provider time, then inspect assertion timestamps and skew policy before changing signing certificates or disabling MFA.
+:::
 
+:::warning Common pitfalls
 - Disabling SAML signature verification, OIDC issuer checks, or MFA policies to troubleshoot quickly. Never weaken production verification to isolate a bug.
 - Rotating IdP signing certificates in a hard cutover instead of staging both old and new certificates across relying parties first.
 - Overlooking NTP drift at remote branch offices. A few minutes of clock skew breaks Kerberos, TOTP, and tight SAML/JWT lifetimes simultaneously.
 - Registering duplicate SPNs when migrating a service between accounts, causing silent Kerberos failures or unwanted fallback to NTLM.
 - Hardcoding a static JWKS file inside an application instead of dynamically fetching keys via the discovery endpoint with bounded caching.
 - Passing secrets, refresh tokens, or full SAML assertions into unsecured ticketing systems or public online decoders during troubleshooting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose SAML failures involving signing certificate rotation, ACS URLs, `Audience` restrictions, clock skew, and `NameID` claims.
 - Troubleshoot OIDC/OAuth issues including `redirect_uri`, PKCE, `state`/`nonce`, `iss`/`aud`, and stale JWKS caches.
 - Resolve Kerberos outages caused by clock skew, missing or duplicate SPNs, DNS canonicalization, and encryption type mismatches.
 - Differentiate MFA failure modes across TOTP, push notifications, and FIDO2/WebAuthn relying party constraints.
 - Apply safe troubleshooting practices that preserve cryptographic verification and protect sensitive tokens in logs and tickets.
+:::
 
 ## Summary
 

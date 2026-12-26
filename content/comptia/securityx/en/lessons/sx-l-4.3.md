@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An energy utility subscribes to five commercial threat feeds and participates in a sector Information Sharing and Analysis Center (ISAC). Every morning, thousands of raw IP addresses and domain indicators flow directly into the perimeter firewall blocklist without vetting or expiration. Last week, a shared cloud hosting address on an unreviewed feed broke a vendor billing integration for four hours, while executives complained that monthly threat briefings read like raw log dumps rather than risk decisions. You must formalize the threat intelligence lifecycle, adopt standardized exchange formats, enforce handling markings, and govern sharing trust across partners.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,72 @@ ti_ingestion_policy:
 
 After deploying this policy, raw indicators start in alert-only mode until confidence, safelist checks, and business-service collision checks pass. Quarterly feedback sessions retire feeds that generate zero unique detections or high false-positive rates, lowering licensing costs while improving alert quality.
 
-## Common pitfalls
+:::predict A partner shares an indicator marked TLP:AMBER through the approved sector community. Your team wants to place it in a public customer bulletin, while a second analyst notes that the indicator is four months old and has no confidence or expiry field. What should happen first?
+Keep the indicator within the sharing boundaries associated with its marking and confirm the community’s handling rules before wider distribution. Separately assess its age, source, confidence, context, and current relevance against your own telemetry. The marking does not establish that the indicator is accurate or current, and the missing expiry does not authorize public release. Ask the originating partner for context through the approved channel, record the assessment, and create an audience-appropriate internal product. Share externally only after the authorized owner confirms both handling permission and value.
+:::
 
+```oca-lab
+{
+  "id": "securityx-43-partner-indicator-handling",
+  "type": "branch",
+  "title": "Assess and share partner intelligence",
+  "start": "assess",
+  "nodes": {
+    "assess": {
+      "prompt": "A sector partner sends an indicator marked TLP:AMBER. It is four months old and includes no confidence or expiry field. A local proxy record from yesterday contains the same value. What should the analyst do first?",
+      "choices": [
+        {
+          "label": "Publish the indicator publicly because local telemetry confirms it appeared once.",
+          "verdict": "avoid",
+          "outcome": "A single observation does not remove sharing limits or establish current meaning",
+          "explain": "The partner's marking still governs handling, and one proxy match does not establish confidence, context, or continued relevance. Preserve the local event and assess it through approved internal channels."
+        },
+        {
+          "label": "Keep the marking boundary, validate source context and local event details, and ask the partner for confidence and freshness information through the approved community channel.",
+          "verdict": "best",
+          "next": "share",
+          "outcome": "Handling and analytic validity are checked separately",
+          "explain": "The event is useful context, but its age and missing confidence require validation. The marking continues to constrain distribution while the team obtains context."
+        }
+      ]
+    },
+    "share": {
+      "prompt": "The partner confirms the indicator remains under review and permits sharing with named community members only. Your own proxy event is confirmed as a match, but no other source has corroborated it. What product is appropriate?",
+      "choices": [
+        {
+          "label": "Describe the indicator as a confirmed campaign signature in a public bulletin and omit the partner attribution.",
+          "verdict": "avoid",
+          "outcome": "The claim exceeds the evidence and breaks the agreed audience boundary",
+          "explain": "One local match and a partner review do not establish a campaign. Removing attribution does not cancel the sharing restriction or improve confidence."
+        },
+        {
+          "label": "Send a restricted internal note to authorized community recipients with the source, timestamp, match context, uncertainty, and handling marking.",
+          "verdict": "best",
+          "outcome": "Recipients receive useful evidence with its limits",
+          "explain": "The report communicates the observed match without presenting it as confirmed broad activity. It respects the partner's sharing condition and gives recipients enough context to assess relevance."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Feeding unvetted external IP indicators straight into inline firewall blocklists, risking outages when shared cloud, CDN, or partner infrastructure overlaps. Score confidence and check business safelists before blocking.
 - Treating threat indicators as permanent rules with no expiration date. Because infrastructure changes rapidly, enforce time-to-live (TTL) expiration and regular revalidation.
 - Confusing STIX and TAXII roles. Remember that STIX defines the structured JSON data representation, while TAXII provides the HTTPS transport service.
 - Skipping the planning and feedback stages of the intelligence lifecycle. Without PIRs and consumer feedback, teams buy overlapping feeds that fail to answer real risk questions.
 - Sharing internal incident data externally without legal review, customer-data sanitization, or explicit TLP markings. One careless disclosure can erode partner trust and violate privacy obligations.
 - Treating high-volume feed counts as proof of program maturity. Measure value by prevented incidents, updated detections, and informed risk decisions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Sequence and explain the six stages of the threat intelligence lifecycle, especially Priority Intelligence Requirements and feedback loops.
 - Match strategic, operational, and tactical intelligence products to their appropriate stakeholders and decision horizons.
 - Distinguish STIX (structured representation) from TAXII (automated transport protocol) in threat exchange architectures.
 - Apply TLP 2.0 handling labels accurately (`TLP:RED`, `TLP:AMBER`, `TLP:AMBER+STRICT`, `TLP:GREEN`, `TLP:CLEAR`) when sharing across partners, MSSPs, and communities.
 - Evaluate governance controls for external feeds and ISAC participation, including source reliability, sanitization, confidence thresholds, safelists, and indicator expiration.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital is moving a scheduling service into a shared cloud platform. An audit found that security rules exist in several places, staff do not know which procedure is current, and nobody owns the inventory of data flows. The security director needs an operating model that assigns decisions, keeps configuration changes reviewable, and gives employees a consistent way to handle routine issues.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,26 @@ This example does not require a single commercial GRC product. A controlled repo
 | Inventory or CMDB record | Connects assets, owners, and dependencies | Scheduling service linked to its cloud resources and support team | Is the record current and reconciled? |
 | Governance tool | Tracks owners, evidence, and status | Dashboard flags a control review past due | Has a person confirmed the mapped evidence? |
 
-## Common pitfalls
+:::predict A cloud scheduling service has an approved access policy, but its data-flow inventory names no owner and two procedures have conflicting revision dates. Which item should the security director resolve first?
+Name an accountable service and data-flow owner, then establish the authoritative approved procedure and reconcile the records. The conflicting dates mean staff cannot reliably apply the control, while the missing owner prevents anyone from validating the flow. A fresh policy statement alone would not resolve either operational gap. Record the decision, approval, affected teams, and review trigger.
+:::
 
+:::warning Common pitfalls
 - Treating a policy as a complete procedure. Write the operational steps separately and assign them to a role.
 - Copying framework controls without deciding applicability. Map each requirement to a business need, owner, and evidence source.
 - Keeping an inventory with no update process. Add discovery and reconciliation responsibilities to service onboarding and change workflows.
 - Giving two teams accountability for one decision. Name one accountable role and identify supporting teams as responsible or consulted.
 - Counting course completion as proof of effective training. Check understanding and observe the related work practice.
 - Automating stale mappings. Assign a human owner to validate changes in obligations, systems, and control evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish mandatory policy and standards from procedures and nonbinding guidance.
 - Choose governance records that make ownership, approval, and evidence traceable.
 - Connect configuration changes to a known asset, baseline, approver, and rollback plan.
 - Use a responsibility matrix to resolve gaps and overlaps in security work.
 - Treat framework and GRC tools as management aids that require tailoring and review.
+:::
 
 ## Summary
 

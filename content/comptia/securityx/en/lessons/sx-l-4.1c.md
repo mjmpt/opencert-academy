@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hybrid healthcare organization receives a single alert reporting unusual outbound object storage reads from a cloud compute instance. The cloud operations team thinks it is a routine backup job, but the backup window ended four hours earlier. Single-source inspection cannot confirm whether an authorized engineer ran a manual export, a service credential was misused, or an endpoint initiated an unauthorized change. You must pivot across cloud, identity, network, and endpoint telemetry to establish what actually happened and scope the risk before initiating disruptive containment.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,26 @@ journalctl --since "2026-12-22 13:55:00 UTC" --until "2026-12-22 14:30:00 UTC" \
 
 By synthesizing all four timelines, the analyst determines whether a legitimate change ticket lacked a notification update or whether an unapproved script abused a reporting credential, then escalates with exact asset IDs, session identifiers, byte counts, and containment targets.
 
-## Common pitfalls
+:::predict An identity provider records a privileged sign-in from a new region, the cloud audit trail shows a role change three minutes later, and endpoint telemetry shows the administrator laptop asleep during that interval. The VPN gateway has no matching session. Which conclusion is supported?
+The records support treating the sequence as a high-priority identity and cloud control-plane anomaly, but they do not prove who operated the account or how access occurred. Preserve the event IDs and time ranges, validate clock offsets and session identifiers, check approved travel and service automation, and review token and device context. The sleeping endpoint and missing VPN session weigh against the expected administrator path. Revoke active sessions and temporarily constrain the affected role according to incident authority while scope is checked. Do not claim a specific cause from geography alone.
+:::
 
+:::warning Common pitfalls
 - Concluding an incident is benign after inspecting only one log source, such as checking firewall allows without checking identity role assumptions. Always corroborate across at least two planes.
 - Neglecting data-plane storage and API logs while collecting only control-plane events. Control-plane logs miss unauthorized reads inside existing buckets or databases.
 - Assuming encrypted traffic removes network monitoring value. DNS queries, flow volumes, timing intervals, and server name metadata remain valuable investigative anchors.
 - Failing to attach workload and asset ownership labels before logs reach storage. Missing context stalls triage when containers disappear or IP addresses recycle via DHCP.
 - Querying broad unbounded time ranges without join keys, which slows SIEM searches and obscures causal sequence. Anchor pivots on exact UTC timestamps and entity identifiers.
 - Relying on endpoint logs alone for SaaS or serverless issues where no host agent exists. Pair cloud audit and identity feeds with network edge records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Differentiate the evidence provided by cloud, identity, network, and endpoint telemetry planes.
 - Select appropriate join keys to pivot across logs and build an end-to-end chronological timeline.
 - Compensate for encrypted traffic and ephemeral container lifespans with metadata, DNS, proxy logs, and immediate off-host forwarding.
 - Integrate asset criticality, data sensitivity, and change-ticket context into triage prioritization.
 - Distinguish control-plane configuration events from data-plane access events when scoping cloud exposure.
+:::
 
 ## Summary
 

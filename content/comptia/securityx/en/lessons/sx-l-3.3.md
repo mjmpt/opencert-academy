@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a network maintenance window, an enterprise migrates a branch site to a new IKEv2 IPsec tunnel, tightens egress firewall rules between segmentation zones, and enables outbound TLS inspection for corporate workstations. At shift start, three outages appear: the site-to-site VPN negotiates Phase 1 yet drops application traffic, a legacy payment client fails TLS handshakes through the proxy, and a redundant firewall pair sporadically resets long-lived database connections. The network security engineer must locate each root cause systematically using protocol evidence and policy logs.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,74 @@ sudo nft list ruleset
 
 The TLS trace confirms the payment client enforces certificate pinning and mTLS client authentication. Rather than disabling TLS inspection globally, the engineer adds a narrow, owner-approved, domain-validated bypass entry strictly for the payment API endpoint and documents its expiry review. Third, enabling active-active state synchronization (or enforcing symmetric routing via consistent ECMP/priority paths) stops the redundant firewall pair from dropping long-lived database sessions.
 
-## Common pitfalls
+:::predict A branch VPN passes 64-byte probes, but a 1,372-byte payload with fragmentation prohibited fails. Both peers show an established Child SA. Which fault deserves investigation first?
+Investigate effective path MTU, blocked fragmentation-needed feedback, and TCP MSS handling. The established Child SA makes a basic Phase 1 failure less likely, while the size-dependent symptom points to an MTU black hole. Confirm selectors and routing as supporting checks before changing crypto policy.
+:::
 
+```oca-lab
+{
+  "id": "sx33-firewall-vpn-triage",
+  "type": "branch",
+  "title": "Triage VPN and firewall symptoms",
+  "prompt": "Follow the packet evidence and choose a scoped diagnostic response.",
+  "start": "vpn",
+  "nodes": {
+    "vpn": {
+      "prompt": "A branch VPN passes small probes, but larger transfers fail when fragmentation is prohibited. Both peers report an established Child SA. What should the administrator check first?",
+      "choices": [
+        {
+          "label": "Lower the tunnel encryption strength and disable fragmentation controls across the VPN fleet.",
+          "verdict": "avoid",
+          "outcome": "Unnecessary security and scope change",
+          "explain": "The available evidence does not indicate a crypto mismatch, and a fleet-wide change would expand risk without isolating the path issue."
+        },
+        {
+          "label": "Check effective path MTU, fragmentation-needed feedback, and TCP MSS handling, then compare tunnel counters and routes.",
+          "verdict": "best",
+          "outcome": "MTU evidence collected",
+          "explain": "The size-dependent failure with an established Child SA points to an MTU black hole. Read-only path and tunnel checks can confirm it before a targeted change.",
+          "next": "firewall"
+        }
+      ]
+    },
+    "firewall": {
+      "prompt": "A redundant firewall pair sporadically resets database sessions. Logs show outbound packets on one peer and return packets on the other, whose session table lacks the connection. What should be verified?",
+      "choices": [
+        {
+          "label": "Add a broad permit rule for database traffic on both peers without checking the return path.",
+          "verdict": "avoid",
+          "outcome": "Session cause remains unresolved",
+          "explain": "A permit rule does not supply missing connection state or correct asymmetric routing, and it can widen access unnecessarily."
+        },
+        {
+          "label": "Confirm symmetric routing and session-state synchronization for the affected flow, using route and session logs.",
+          "verdict": "best",
+          "outcome": "Stateful path isolated",
+          "explain": "The two peers see opposite directions and the return peer lacks state, which supports checking asymmetric routing and synchronization for this path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative defensive administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Leaving Phase 2 selectors slightly misaligned across a site-to-site VPN (for example, `/23` on one side and `/24` on the other). Both peers must match traffic selectors identically.
 - Blocking all ICMP traffic blindly at perimeter firewalls. Dropping ICMP Type 3 Code 4 (Fragmentation Needed) breaks Path MTU Discovery across VPN tunnels and causes silent stalls.
 - Assuming a corporate root CA installed in the Windows or macOS trust store covers every application. Custom runtimes, CLI tools, and pinned apps fail TLS inspection unless handled explicitly.
 - Placing broad allow or deny rules without reviewing hit counts and ordering, shadowing narrower exception rules below them.
 - Downgrading TLS versions or weakening IPsec crypto suites to make a migration pass quickly. Fix the mismatched peer configuration or upgrade the legacy endpoint instead.
 - Inspecting decrypted TLS traffic belonging to sensitive personal or regulated financial categories without documented legal review and approved bypass lists.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Troubleshoot stateful firewall failures involving rule order shadowing, asymmetric routing, NAT pools, and Layer 7 application matching.
 - Diagnose IPsec VPN failures separately across Phase 1 (IKE SA, UDP 500/4500), Phase 2 (Child SA, PFS, selectors), and Path MTU/MSS clamping.
 - Identify TLS inspection failure modes including certificate pinning, isolated application CA bundles, mTLS breakage, and TLS 1.3 compatibility.
 - Balance decryption visibility against privacy, regulatory exclusions, and narrow, documented bypass policies.
 - Use read-only session tables, route lookups, SA listings, and TLS handshake traces to verify fixes before altering global policies.
+:::
 
 ## Summary
 

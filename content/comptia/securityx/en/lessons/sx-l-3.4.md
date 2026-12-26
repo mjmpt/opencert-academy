@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services infrastructure team is preparing for a hardware refresh across 400 branch workstations and two regional payment-processing clusters. During a recent internal audit, reviewers found that a root certificate authority (CA) private key resided on a general-purpose virtual machine file system. They also found workstations configured in legacy BIOS compatibility mode without boot integrity enforcement. You must design a hardware-backed trust architecture that separates signing key custody from operating system administrators, verifies every boot stage before the OS loads, and gives remote policy engines tamper-evident evidence of platform state.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ EOF
 
 In a planned firmware update window, administrators avoid breaking TPM-sealed disk keys by updating the authorized PCR policy or suspending PCR-bound automatic key release strictly for the scheduled reboot, applying the vendor-signed firmware update and latest `dbx` revocation list, capturing the new baseline PCR digests from a trusted reference host, and re-sealing the encryption key against the updated policy. For HSM-backed CAs, key generation occurs during a documented key ceremony attended by multiple security officers, recorded with signed audit logs, and verified with test signatures before placing the CA in production.
 
-## Common pitfalls
+:::predict The audit found a CA private key on a general-purpose VM, and branch workstations still allow legacy BIOS mode. Which control should the team prioritize first for key custody, and what boot evidence should remote policy verify?
+Move the CA key into an appropriately validated HSM with split administrative control, enforce UEFI Secure Boot, and have remote attestation verify measured boot state from TPM PCRs.
+:::
 
+:::warning Common pitfalls
 - Storing CA or code-signing private keys in software keystores because an HSM budget request was delayed. Place high-value root and issuing keys inside validated hardware modules with non-exportable attributes.
 - Enabling UEFI Secure Boot while neglecting `dbx` revocation updates. Track and deploy vendor revocation lists promptly so known-bad boot loaders cannot execute.
 - Sealing disk encryption keys solely to volatile PCRs that change after routine minor updates without an automated resealing workflow. Plan patch orchestration so users are not repeatedly locked into recovery mode.
 - Relying on single-administrator HSM credentials without quorum enforcement or tested backup recovery. Enforce dual control and rehearse key restoration onto a standby module in an isolated environment.
 - Assuming a cloud-managed HSM means the provider owns key lifecycle governance. The tenant remains accountable for key creation, rotation, crypto-officer permissions, and partition backups.
 - Leaving legacy BIOS compatibility mode or unauthenticated BMC interfaces active on bare-metal servers. Disable legacy boot paths and isolate out-of-band management interfaces on dedicated networks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish between an HSM (centralized, high-throughput, multi-tenant key protection) and a TPM (local platform identity, sealing, and boot measurement).
 - Apply NIST SP 800-193 resiliency concepts (protect, detect, recover) when evaluating firmware and BMC controls.
 - Explain how UEFI Secure Boot databases (PK, KEK, `db`, `dbx`) enforce boot integrity and how measured boot extends PCRs for attestation.
 - Match FIPS 140-3 security levels and quorum controls (dual control, split knowledge, M-of-N) to regulatory and separation-of-duties requirements.
 - Identify operational tradeoffs when combining SEDs, TPM-sealed disk encryption, and scheduled firmware updates.
+:::
 
 ## Summary
 

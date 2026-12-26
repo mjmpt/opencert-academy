@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional manufacturing firm operates three custom CNC controllers running an unsupported 32-bit operating system because the vendor software cannot run on a modern OS and replacement machines cost millions of dollars with an 18-month lead time. An external compliance audit flags the systems for missing security patches, weak TLS cipher support, and absence of host-based EDR. You cannot unplug the machines immediately without halting customer deliveries. You must design a defensible compensating-control wrapper, document a time-bound risk exception, and establish a realistic migration plan.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,73 @@ Administrators verify the compensating controls continuously rather than assumin
 3. Verify offline golden backups of CNC machine parameters and firmware images quarterly by checking cryptographic checksums against an isolated store.
 4. Trigger a mandatory executive review 60 days before `expiration_date` to confirm replacement procurement remains on track.
 
-## Common pitfalls
+:::predict The CNC controllers cannot be replaced for 18 months, lack patches and EDR, and production cannot stop. What is the defensible near-term response?
+Place the controllers behind compensating segmentation and tightly allowlisted conduits, document a time-bound risk exception with an owner, and track a funded migration plan.
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-5b-branch",
+  "type": "branch",
+  "title": "Contain a legacy controller safely",
+  "prompt": "Choose a safe administrative action from the supplied evidence.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A controller cannot be patched during production. Passive monitoring shows it only needs the engineering workstation and historian on documented ports. Which action should the team take first?",
+      "choices": [
+        {
+          "label": "Apply an allowlist for those required peers and ports, then verify the approved traffic in passive monitoring.",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "The controller retains its documented paths.",
+          "explain": "Passive observation verifies that required operations continue."
+        },
+        {
+          "label": "Allow the entire plant network to reach the controller.",
+          "verdict": "avoid",
+          "outcome": "Unrelated systems can reach the device.",
+          "explain": "Only two peers need specific ports."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The allowed flows work. How should the patch exception be managed?",
+      "choices": [
+        {
+          "label": "Leave the exception open until replacement funding appears.",
+          "verdict": "avoid",
+          "outcome": "The exposure has no review date or accountable decision owner.",
+          "explain": "A time-bound exception keeps risk and migration decisions visible for review."
+        },
+        {
+          "label": "Record the exception owner, expiration date, compensating controls, and migration milestone.",
+          "verdict": "best",
+          "outcome": "Risk acceptance and migration work become reviewable and time-bound.",
+          "explain": "A named owner and expiry make the exception accountable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Issuing open-ended risk exceptions with no expiry date or named business owner. Unreviewed exceptions turn into invisible permanent debt that stalls modernization budgets.
 - Assuming an "air-gapped" network is immune without controlling vendor laptops, diagnostic tablets, and USB drives. Enforce dedicated scanning kiosks and temporary logged access workflows.
 - Leaving broad outbound access or shared firewall rules attached to a legacy subnet after a migration concludes. Retire unused ACLs and service accounts immediately during decommissioning.
 - Placing multiple legacy hosts in the same unrestricted subnet so one compromised host spreads laterally to the rest. Enforce microsegmentation that blocks peer-to-peer traffic even within the legacy VLAN.
 - Treating IT security managers as authorized risk acceptors for business operations. Risk acceptance must come from the accountable business executive who owns the operational and financial impact.
 - Skipping backup validation for specialized controllers. If an aging disk fails, an unverified configuration image may not restore custom machine calibrations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select appropriate compensating controls when patching, EDR installation, or modern encryption cannot be deployed directly on a legacy or certified system.
 - Compare isolation methods (VLAN microsegmentation, hardened proxies, data diodes, physical air gaps) based on cost, maintenance friction, and threat exposure.
 - Verify that a compensating-control design addresses the same risk objective, does not add unacceptable side effects, and remains continuously monitored.
 - Define required elements of a formal risk exception: asset scope, gap justification, compensating controls, residual risk, executive sign-off, expiration date, and funded remediation plan.
 - Plan secure decommissioning so stale firewall rules, credentials, and media do not create residual exposure.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services security operations center (SOC) receives roughly 4,500 automated alerts per week, and analysts close more than 90 percent as benign administrative noise. Last month, a high-impact unauthorized privilege change went unnoticed for two hours because the matching alert sat buried behind duplicate scanner warnings. The SOC manager asks you to replace ad hoc vendor rules with a governed detection engineering lifecycle built on correlation, environmental baselining, measurable rule testing, and disciplined alert tuning.
+:::
 
 ## What you need to know
 
@@ -144,22 +144,72 @@ inhibit_rules:
 
 When engineers run the new rule in audit mode for two weeks before enabling paging, alert volume drops from 4,500 weekly notices to 180 contextual alerts, while scheduled tabletop tests confirm the rule still fires reliably on simulated suspicious sign-ins.
 
-## Common pitfalls
+:::predict A payroll alert fires 41 times after a scheduled quarter-end job, and every event has the approved service account, the change ticket window, and the same payroll host. A separate identity alert shows that the account signed in from an unregistered workstation outside that window. Should you suppress the service account from both detections?
+No. The batch of expected payroll events supports tuning the first rule with the approved host and change window as documented context. The unregistered workstation and out-of-window identity event are materially different evidence and must remain visible. Review event joins and ownership, retain a test case for the unusual sign-in, and measure alert volume and detection coverage after the change. A broad account exclusion would hide the signal that changes the risk assessment.
+:::
 
+```oca-lab
+{
+  "id": "securityx-41b-payroll-detection-review",
+  "type": "branch",
+  "title": "Tune a noisy payroll detection",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "Payroll generated 41 alerts on the approved host during change CHG-8841. One sign-in from an unregistered workstation occurred after the window. Which action preserves useful coverage?",
+      "choices": [
+        {
+          "label": "Suppress all events for the payroll service account.",
+          "verdict": "avoid",
+          "outcome": "A distinct identity signal becomes invisible",
+          "explain": "The account also appeared on an unregistered workstation outside the approved window. An account-wide suppression removes the very context that separates routine batch activity from a case needing review."
+        },
+        {
+          "label": "Scope the noisy rule to the approved payroll host and change window, then retain a separate identity condition for the workstation and time deviation.",
+          "verdict": "best",
+          "next": "validate",
+          "outcome": "Routine volume is reduced while the exception remains testable",
+          "explain": "The ticket, host, and timing explain the 41-event cluster. The workstation exception conflicts with that evidence, so it remains a distinct detection path with a regression test."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "After the scoped change, the routine batch no longer pages, but the unregistered workstation still creates an alert. What is the next review step?",
+      "choices": [
+        {
+          "label": "Disable the identity condition because the main rule now has fewer alerts.",
+          "verdict": "avoid",
+          "outcome": "A useful independent signal is discarded",
+          "explain": "Lower volume in one rule does not explain or resolve the out-of-window workstation event. Keep the condition until its evidence is investigated and the owner accepts a documented disposition."
+        },
+        {
+          "label": "Close the change after checking the exception alert, retained test data, and alert-volume baseline with the payroll owner.",
+          "verdict": "best",
+          "outcome": "Tuning is measured against both noise and coverage",
+          "explain": "The known batch is quieter and the unusual workstation remains detectable. Confirming both outcomes and recording the owner makes the tuning auditable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Creating broad permanent exclusions such as excluding an entire domain or administrator group whenever a rule is noisy. Scope exceptions tightly to source, resource, purpose, and expiration date.
 - Enabling new detection rules directly in paging mode without historical backtesting or an audit-only burn-in period. Always measure expected volume and false-positive rate first.
 - Optimizing solely for fewer alerts without testing detection recall. Dropping alert volume can hide severe false negatives unless verified with controlled validation tests.
 - Building baselines during abnormal windows such as outages or major migrations, which embeds anomalous behavior as the new normal. Document and review baseline windows.
 - Writing alerts with no playbook reference, owner, or severity rationale. Every paging rule needs clear triage steps for the receiving analyst.
 - Treating correlation as a substitute for missing core log sources. Verify telemetry coverage and timestamp accuracy before layering complex rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare signature, heuristic, anomaly, and correlation detection approaches and choose the best fit for a given monitoring objective.
 - Interpret true positives, false positives, true negatives, and false negatives when evaluating detection tuning trade-offs.
 - Design population-specific baselines and multi-source correlation logic that reduces noise while preserving detection fidelity.
 - Apply detection-as-code practices, including version control, backtesting, audit-mode staging, scoped expiring exceptions, and alert grouping.
 - Explain how alert fatigue degrades incident response timelines and how measurable tuning prevents both noise overload and blind spots.
+:::
 
 ## Summary
 

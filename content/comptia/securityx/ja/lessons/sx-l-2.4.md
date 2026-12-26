@@ -1,14 +1,47 @@
 ---
 id: sx-l-2.4
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.4
 lang: ja
-title: "エンタープライズのアクセスとIDフローを設計する"
-summary: "IDのライフサイクル、認証、フェデレーション、アクセスモデル、ポリシー判断、証明書管理を認可境界に結び付けます。"
+title: エンタープライズのアクセスとIDフローを設計する
+summary: IDのライフサイクル、認証、フェデレーション、アクセスモデル、ポリシー判断、証明書管理を認可境界に結び付けます。
+origin: ai-draft
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-19
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-12-19
+  expect:
+  - Digital Identity Guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: 2026-12-19
+  expect:
+  - Zero Trust Architecture
+- url: https://www.rfc-editor.org/rfc/rfc9700.html
+  title: RFC 9700, Best Current Practice for OAuth 2.0 Security
+  checked: 2026-12-19
+  expect:
+  - Best Current Practice
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の保険会社が別会社と合併し、共通の請求プラットフォームへ請求担当者をアクセスさせる必要があります。従業員の役割が変わり、契約者は短期間だけ利用し、パートナーサービスは状態更新を交換します。IDチームは全員に一つのロールを割り当て、連携には共有アカウントを使おうとしています。セキュリティアーキテクトは、IDの作成、各要求の認可、業務要件の変更時にアクセスを終了する方法を定めます。
+:::
 
 ## 知っておくべきこと
 
@@ -84,22 +117,26 @@ Online Certificate Status Protocol（OCSP）Staplingでは、サーバーがTLS�
 | 条件付きアクセス | 現在の文脈がセッション規則に合うか | 状況に応じて要件を調整する | 信号が古い、または判断根拠として誤用される場合がある |
 | PKI証明書 | 信頼した発行者が鍵を特定用途のIDに結び付けたか | サービスや端末のIDを支える | 発行、鍵保護、更新、失効の運用が必要 |
 
-## よくある誤り
+:::predict 請求業務の契約者が昨日、担当地域を変更しました。IDプロバイダーは新しい地域属性を送っていますが、請求アプリケーションには以前の地域ロールが残り、アクセス確認は来月の予定です。今すぐ行うべき管理策は何ですか？
+請求資源の所有者が直ちにアプリケーションの認可を確認して修正し、実効権限を検証して変更証跡を保管します。認証が新しく、属性が最新でも、連携先アプリケーションのローカル許可が更新された証拠にはなりません。予定された確認日まで既知の古い認可を放置してはいけません。
+:::
 
+:::warning よくある誤り
 - 認証成功をすべての資源への許可とみなすこと。サービスと資源の境界で認可します。
 - 全利用者に一つの広いロールを与えること。職務に権限を結び付け、定期確認します。
 - OAuthアクセストークンを万能なID証明とみなすこと。発行者、対象者、スコープ、用途を検証します。
 - 契約者とサービスIDに所有者や期限を持たせないこと。ライフサイクル削除を明示的な手順にします。
 - SSO導入で各サービスのデプロビジョニングが不要になると思うこと。フェデレーション対応とローカル権限の削除を確認します。
 - 用途確認なしに証明書を更新すること。台帳、更新、失効、復旧記録を維持します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 本人確認、認証、認可、アカウンティングを分けて理解します。
 - 職務、属性、資源要件に応じてRBAC、ABAC、他のモデルを選びます。
 - フェデレーションとSSOにおけるIdPとSPの責任を説明します。
 - 人とサービスのIDに最小権限、文脈、ライフサイクル削除を適用します。
 - PKIの役割、証明書用途、状態、期限、失効を運用手順として管理します。
+:::
 
 ## まとめ
 

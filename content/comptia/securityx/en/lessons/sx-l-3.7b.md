@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A telecommunications company retains billing records for 15 years and signs firmware for equipment that may stay in service for a decade. The operations team finds key and certificate settings in several application repositories, device profiles, and a hardware security module. No one owns a complete inventory. The security architect must document where cryptography is used, maintain safe key lifecycles, and plan supported standards changes without interrupting billing or equipment updates.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,26 @@ The team then checks the inventory with the service owners and providers. The ar
 
 For a supported service, engineers test a standards update in staging. They verify that the library and HSM configuration are supported, that clients can complete the approved workflow, and that logs identify the provider and key version without exposing secrets. They also test backup restoration and the documented rollback. The change board reviews evidence before rollout. After deployment, the owner checks service health and records any compatibility issue in the inventory.
 
-## Common pitfalls
+:::predict The inventory shows a signing key nearing rotation, but its recovery copy and permitted uses are unclear. What should the key owner verify before rotating it?
+Confirm the key purpose, owner, approved backup and recovery controls, dependencies, and staged rotation procedure; record the new key and retire the old one according to policy.
+:::
 
+:::warning Common pitfalls
 - **Putting secret material in an inventory.** Record references and metadata. Keep key material inside approved cryptographic services.
 - **Using one key for unrelated purposes.** Separate encryption, signing, authentication, and key wrapping responsibilities.
 - **Deleting a deactivated key before checking retained data.** Map archives and backups to key versions and verify recovery first.
 - **Assuming a product supports a standard because its name appears on a roadmap.** Confirm the supported version, configuration, and validation status with the provider.
 - **Changing application code and HSM settings at the same time without staging.** Test each dependency and keep a rollback path.
 - **Inventing a cryptographic combination to work around a missing feature.** Track the gap and use approved, documented implementations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match key creation, use, deactivation, recovery, and destruction to a documented lifecycle.
 - Explain why key separation and controlled recovery protect service continuity and accountability.
 - Identify useful fields in a cryptographic inventory or CBOM without including secrets.
 - Recognize the administrative roles of FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA.
 - Plan a standards change around provider support, dependencies, testing, approval, monitoring, and rollback.
+:::
 
 ## Summary
 

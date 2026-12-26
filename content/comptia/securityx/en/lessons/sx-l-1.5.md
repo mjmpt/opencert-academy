@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer wants staff to use a generative AI assistant to summarize claim notes and draft customer letters. Some teams already paste sensitive records into consumer services, and managers have not agreed how employees should verify generated text. The security architect needs an adoption plan that protects customer information, sets clear limits on what the assistant may do, and gives staff a safe path for approved use.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,26 @@ This plan does not assume that a model can guarantee the accuracy of its output.
 | Integration | Inventoried connection with a named owner | Untracked plugin or agent with unclear data access | Approval, permission review, logging, and removal process |
 | Monitoring | Limited records needed to audit use | Raw sensitive prompts retained indefinitely | Purpose-bound logs, access control, and retention schedule |
 
-## Common pitfalls
+:::predict A risk register rates a supplier outage as low because the supplier passed its annual questionnaire, but the service map shows that the supplier is the only route for dispatch approvals. Which evidence should drive the next review?
+Reassess the risk using the service dependency and business impact. The questionnaire is point-in-time evidence about the supplier and does not establish that the organization can operate without the service. Confirm outage tolerance, recovery options, contractual support, and accountable owners, then update the risk rationale and treatment decision.
+:::
 
+:::warning Common pitfalls
 - Approving a tool before defining its purpose and authority. Write down permitted tasks and decisions first.
 - Assuming public or consumer terms fit restricted business data. Review the specific enterprise service and its data commitments.
 - Giving an assistant broad access for convenience. Limit identities, data sources, and actions to the approved task.
 - Treating human review as a checkbox. Give the reviewer source records, time, authority, and a way to reject the output.
 - Logging every prompt without a privacy purpose. Keep only the evidence needed for accountability and incident response.
 - Expanding a pilot without checking changes. Reassess when the supplier, model, integration, or workflow changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Set an approved purpose, owner, user group, data scope, and decision boundary for an AI capability.
 - Reduce data disclosure through classification, minimization, retention, and approved service selection.
 - Apply least privilege to assistants and connected services.
 - Use human approval for consequential actions and verify outputs against authoritative sources.
 - Monitor changes and errors, and revise or stop use when controls no longer fit the risk.
+:::
 
 ## Summary
 

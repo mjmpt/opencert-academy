@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer merges with another company and must give claims staff access to a shared claims platform. Some employees change roles, contractors need short-term access, and a partner service exchanges status updates. The identity team proposes a single role for everyone and a shared integration account. The security architect must define how identities are created, how each request is authorized, and how access ends when the business need changes.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ This process keeps identity, authorization, and lifecycle evidence linked. It av
 | Conditional access | Does current context meet session policy? | Adapts requirements to context | Signals can be stale or incorrectly treated as decisive |
 | PKI certificate | Does a trusted issuer bind this key to an intended identity and use? | Supports service and device identity | Issuance, key protection, renewal, and revocation must be operated |
 
-## Common pitfalls
+:::predict A claims contractor changed regions yesterday. The identity provider now sends the new region claim, but the claims application still grants the former regional role and its access review is due next month. Which control should happen now?
+Have the claims resource owner review and correct the application authorization immediately, then verify effective permissions and retain change evidence. Fresh authentication and a current claim do not prove that the relying application updated its local grant. The scheduled review is not a reason to leave a known stale authorization in place.
+:::
 
+:::warning Common pitfalls
 - Treating successful authentication as permission for every resource. Apply authorization at the service and resource boundary.
 - Giving all users one broad role. Map permissions to duties and review the grants over time.
 - Treating OAuth access tokens as universal identity proof. Validate the token's issuer, audience, scope, and intended use.
 - Leaving contractor and service identities without owners or expiry. Make lifecycle removal an explicit workflow.
 - Assuming SSO removes the need to deprovision each service. Confirm federation mappings and local grants are removed.
 - Allowing certificates to renew without ownership or intended-use review. Maintain inventory, renewal, revocation, and recovery records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate proof of identity, authentication, authorization, and accounting.
 - Select RBAC, ABAC, or other policy models based on duties, attributes, and resource requirements.
 - Explain IdP and SP responsibilities in federation and SSO.
 - Apply least privilege, conditional context, and lifecycle removal to human and service identities.
 - Manage PKI roles, certificate purpose, status, expiry, and revocation as an operational process.
+:::
 
 ## Summary
 

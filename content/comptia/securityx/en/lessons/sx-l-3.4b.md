@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare consortium wants two hospitals and a genomics lab to run joint analytics on patient records inside a public cloud. Encryption at rest protects stored datasets and TLS 1.3 protects network transfers, but compliance officers point out that decrypted records still appear in host RAM during computation. They ask for an architecture that reduces trust in the cloud hypervisor, prevents host administrators from inspecting active memory, and requires cryptographic proof of the exact software running inside each compute node before the key management service releases decryption keys.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,73 @@ When deploying a new enclave image version, the engineering workflow follows fou
 3. Update the KMS or attestation policy through change control to allow the new approved measurement while staging a rollback window and decommissioning retired digests once all instances rotate.
 4. During runtime, the enclave generates an ephemeral RSA key pair inside protected memory, includes the public key in the attestation request, and submits it to KMS. KMS encrypts the returned data key to that ephemeral public key so the parent host only sees ciphertext passing over the local channel.
 
-## Common pitfalls
+:::predict The cloud host must not inspect active patient data, and the KMS requires proof of the compute software before releasing keys. What should the consortium require?
+Use confidential computing with remote attestation bound to the approved workload measurement, and release keys only after the attestation policy passes.
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-4b-branch",
+  "type": "branch",
+  "title": "Attest before releasing analytics keys",
+  "prompt": "Choose a safe administrative action from the supplied evidence.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The consortium has confidential VMs enabled. A node reports a measurement outside the approved set, while the application requests a patient-data key. Which action should the team take first?",
+      "choices": [
+        {
+          "label": "Grant access based on the cloud account alone.",
+          "verdict": "avoid",
+          "outcome": "The node receives a key despite the mismatch.",
+          "explain": "The account identifies the requester but cannot confirm the software state."
+        },
+        {
+          "label": "Reject key release and quarantine the node for review.",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "The failed measurement blocks access.",
+          "explain": "The policy requires evidence about the running workload."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A replacement boots from an approved image. What must precede key release?",
+      "choices": [
+        {
+          "label": "Reuse the previous node's last successful report.",
+          "verdict": "avoid",
+          "outcome": "The report refers to a different machine.",
+          "explain": "An old result cannot establish what the replacement is running."
+        },
+        {
+          "label": "Verify fresh attestation and bind release to that workload.",
+          "verdict": "best",
+          "outcome": "The replacement must satisfy the same measurement checks.",
+          "explain": "The replacement has its own execution state, so it needs current evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating confidential computing as a substitute for application patching or input validation. A software flaw inside a TEE exposes plaintext inside the very boundary you tried to protect.
 - Leaving debug flags enabled in production attestation policies. A debug-enabled enclave permits memory inspection and violates the entire confidentiality guarantee.
 - Accepting attestation quotes without verifying freshness (a caller-supplied nonce). Without a fresh nonce, an attacker can replay an older valid quote from a compliant instance.
 - Building enclave images on unverified developer workstations rather than reproducible pipelines. If you cannot trust the build digest, remote attestation only proves you are running an unverified binary reliably.
 - Forgetting to rotate allowed measurement hashes after emergency patches. Stale policy values either block legitimate rollouts or keep older vulnerable enclave versions authorized for key release.
 - Assuming TEEs prevent host-level denial of service. Keep multi-region failover and resilient recovery objectives in your availability design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how confidential computing protects data in use compared to encryption at rest and in transit.
 - Select between process enclaves, confidential VMs, and isolated companion enclaves by balancing trusted computing base size against refactoring effort.
 - Walk through remote attestation roles (attester, verifier, relying party) and explain why nonces, vendor certificate chains, and reproducible measurements are mandatory.
 - Identify residual risks in TEE deployments, including application flaws, unsupported platform components, debug configuration, and host availability limits.
 - Connect attestation policies to automated key release and short-lived workload identities.
+:::
 
 ## Summary
 

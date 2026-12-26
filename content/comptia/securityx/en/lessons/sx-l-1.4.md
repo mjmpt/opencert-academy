@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll provider plans to let customers upload employee data through a new portal. The design includes a cloud storage service, a vendor support team, and an export to a payroll processor. The change board asks security to identify what must be protected and which safeguards belong in the release plan. The security architect uses a threat model to structure defensive decisions without running tests against a live service.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ This record guides architecture and operations. It does not include steps to dis
 | Business impact review | Set priorities based on service and user impact | What payroll work cannot wait for the next processing cycle? | Recovery and resilience requirements |
 | Threat model refresh | Keep assumptions aligned with system changes | Did a new provider receive access to production data? | Updated risk decisions and assigned work |
 
-## Common pitfalls
+:::predict An incident report shows a suspicious sign-in alert, a help-desk password reset, and a later account lockout, but the three systems use different time zones and no shared case identifier. What should the response lead do before attributing the events to one cause?
+Normalize timestamps with their source offsets, preserve original event values, and correlate the records using identity, event sequence, and available request references. The sequence may represent one incident, a benign reset followed by a separate lockout, or delayed ingestion. Preserve those competing explanations until evidence supports one, and document uncertainty rather than merging events solely because they concern the same account.
+:::
 
+```oca-lab
+{
+  "id": "sx-securityx-14-event-timeline",
+  "type": "branch",
+  "title": "Correlate the incident timeline",
+  "start": "timeline",
+  "nodes": {
+    "timeline": {
+      "prompt": "The sign-in alert, password reset, and account lockout use different time zones and have no shared case identifier. What should be checked first?",
+      "choices": [
+        {
+          "label": "Preserve raw timestamps and offsets, normalize to a common timeline, and correlate identity and event details while retaining alternate explanations.",
+          "verdict": "best",
+          "outcome": "Events can be ordered consistently.",
+          "explain": "Offsets allow the original local times to be reconstructed.",
+          "next": "follow"
+        },
+        {
+          "label": "Merge the events into one confirmed incident because the same username appears in each.",
+          "verdict": "avoid",
+          "outcome": "Separate events could be conflated.",
+          "explain": "A username alone cannot establish a causal link."
+        }
+      ]
+    },
+    "follow": {
+      "prompt": "The reset precedes the alert by 22 minutes, but its ticket names a different requester. What next?",
+      "choices": [
+        {
+          "label": "Discard the original offsets and attribute the events based on proximity.",
+          "verdict": "avoid",
+          "outcome": "The timeline loses its audit trail.",
+          "explain": "Proximity cannot resolve conflicting requester details."
+        },
+        {
+          "label": "Keep both explanations open, validate the requester and authentication evidence with service owners, and document facts that support or weaken each explanation.",
+          "verdict": "best",
+          "outcome": "The requester discrepancy is investigated.",
+          "explain": "The ticket may explain why the reset occurred independently."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative security administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Treating a diagram as the final result. Record concerns, owners, decisions, and evidence beside it.
 - Writing a generic threat list unrelated to service data or boundaries. Tie each concern to an actual component or business outcome.
 - Turning threat modeling into unauthorized probing. Keep it a design review unless a separately approved assessment is in scope.
 - Modeling only the cloud service and omitting suppliers or support roles. Include dependencies that handle data or administer the service.
 - Marking every concern critical. Apply consistent impact criteria and assign residual risk to an authorized owner.
 - Letting the model go stale after a release. Add event-driven updates to architecture and supplier change processes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify assets, information flows, trust boundaries, and assumptions that affect control choices.
 - Use threat categories as defensive review prompts rather than operational instructions.
 - Connect a modeled concern to impact, an appropriate control, an owner, and evidence.
 - Choose modeling scope and method to fit the service decision.
 - Refresh a model when architecture, suppliers, data, or obligations change.
+:::
 
 ## Summary
 

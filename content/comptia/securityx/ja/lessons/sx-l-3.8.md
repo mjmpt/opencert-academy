@@ -1,14 +1,52 @@
 ---
 id: sx-l-3.8
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.8
 lang: ja
-title: "保存時および通信時の暗号化適用、TLS 1.3、エンベロープ暗号化階層"
-summary: "認証付き対称暗号モードを選定し、TLS 1.3とmTLS通信経路を強化し、KMSエンベロープ暗号化階層によってストレージ保護を拡張します。"
+title: 保存時および通信時の暗号化適用、TLS 1.3、エンベロープ暗号化階層
+summary: 認証付き対称暗号モードを選定し、TLS 1.3とmTLS通信経路を強化し、KMSエンベロープ暗号化階層によってストレージ保護を拡張します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/fips/197/final
+  title: FIPS 197, Advanced Encryption Standard (AES)
+  checked: 2026-12-22
+  expect:
+  - advanced encryption standard
+- url: https://csrc.nist.gov/pubs/sp/800/38/d/final
+  title: NIST SP 800-38D, Galois/Counter Mode (GCM) and GMAC
+  checked: 2026-12-22
+  expect:
+  - Galois/Counter Mode
+- url: https://csrc.nist.gov/pubs/sp/800/111/final
+  title: NIST SP 800-111, Guide to Storage Encryption Technologies
+  checked: 2026-12-22
+  expect:
+  - storage encryption
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+  title: AWS KMS cryptographic details
+  checked: 2026-12-22
+  expect:
+  - envelope encryption
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: NIST SP 800-52 Rev. 2, TLS Implementation Guidelines
+  checked: 2026-12-22
+  expect:
+  - TLS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 EC物流プラットフォームが、出荷マニフェスト、顧客請求書、ドライバーのテレメトリーをオブジェクトストレージ、マネージドリレーショナルデータベース、分散Kubernetesマイクロサービスに保存しています。最近のアーキテクチャレビューで、完全性検証のないレガシーCBCモードのファイル暗号化、クラスター内での平文HTTPによるマイクロサービス間通信、そしてアプリケーション環境変数に保存された単一の静的AES鍵で40 TBのオブジェクトデータを暗号化している問題が見つかりました。通信保護を再設計し、認証付き暗号モードを選定し、スケーラブルなエンベロープ暗号化階層を実装する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -104,22 +142,73 @@ server {
 2. 暗号文が別顧客のテナント間でリプレイされないよう、KMS復号呼び出し時に`encryption_context_aad`の完全一致を必須にします。
 3. 未暗号化の内部セグメントに機微ペイロードが露出しないよう、TLS終端ポイントをエンドツーエンドで監査します（ロードバランサーとバックエンドポッド間をmTLSで再暗号化）。
 
-## よくある誤り
+:::predict 基盤には認証されていないCBC暗号化ファイル、平文の内部HTTP、40 TBに共用する固定鍵があります。チームはどの変更を行うべきですか？
+保存データには認証付き暗号モードを使い、サービス間通信にはmTLSを導入します。データごとのDEKを管理対象KEKでラップするエンベロープ暗号化を採用します。
+:::
 
+```oca-lab
+{
+  "id": "sx-l-3-8-branch",
+  "type": "branch",
+  "title": "共用データ暗号鍵を置き換える",
+  "prompt": "提示された証拠に基づいて、安全な管理操作を選んでください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "ストレージレビューで、アプリケーションの環境変数に固定鍵が1つあり、整合性検査のない旧式CBC暗号文が見つかりました。 最初に何をしますか。",
+      "choices": [
+        {
+          "label": "同じ鍵を使い続け、復旧を検証せずにファイルをその場で新しいモードへ切り替える。",
+          "verdict": "avoid",
+          "outcome": "唯一のコピーが読み取れなくなるおそれがあります。",
+          "explain": "上書き変換に失敗した場合、検証済みの復旧手段がありません。"
+        },
+        {
+          "label": "鍵のラップを承認済みKMSへ移し、段階的な検証と切り戻しを伴う認証付き再暗号化を計画する。",
+          "verdict": "best",
+          "next": "verify",
+          "outcome": "アプリケーション環境から鍵管理を分離できます。",
+          "explain": "ラッピングを管理することで長期使用する鍵の直接露出を抑えます。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "鍵管理の準備ができました。移行をどう検証しますか。",
+      "choices": [
+        {
+          "label": "すべてのオブジェクトを一度に変換し、旧コピーを直ちに削除する。",
+          "verdict": "avoid",
+          "outcome": "変換障害が起きると、検証済みの復旧用コピーが残らないおそれがあります。",
+          "explain": "段階的な変換と復元確認により、移行中のデータ可用性を守れます。"
+        },
+        {
+          "label": "代表的なデータセットで試行し、認証付き復号と復元の動作を確認してから、計画的な展開を行います。",
+          "verdict": "best",
+          "outcome": "変換範囲を広げる前に、チームは正確性と復旧を検証します。",
+          "explain": "代表的な試行により、データと復旧手順が引き続き利用できる証拠を得られる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - 新規アプリケーション暗号化でECBモードや未認証CBCモードを使用すること。常にAES-256-GCMやChaCha20-Poly1305などのAEAD構成を選びます。
 - 同じAES-GCM鍵でnonce/IVを再利用すること。nonce再利用は機密性と認証タグの両方を破壊します。
 - データベースTDEやボリューム暗号化が侵害済みアプリアカウントやDBAによる無許可`SELECT`クエリを防げると思い込むこと。高影響の属性にはフィールド単位暗号化と厳格な最小権限を追加します。
 - エンベロープ暗号化を使わず大容量ファイルをKMS API呼び出しで直接暗号化すること。ローカルでDEKを生成し、ラップ済みDEKのみをKMSへ送ります。
 - 状態変更を行うAPIエンドポイントでTLS 1.3の`0-RTT`アーリーデータを有効のままにすること。アプリ層で明示的に緩和しない限り、アーリーデータには完全なリプレイ保護がありません。
 - エッジロードバランサーでTLSを終端し、共有の内部VPCやクラスターサブネットで平文HTTPを送ること。内部サービス間はmTLSでエンドツーエンド暗号化を強制します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 適切な暗号モード（AES-GCM、ChaCha20-Poly1305、AES-XTS）を選定し、ECBや未認証CBCが危険な理由を説明します。
 - mTLS、IPsec、MACsecと並べて、TLS 1.3のセキュリティ改善点（必須の一時的PFS、レガシー暗号削除、1-RTT高速化、0-RTTリプレイ注意点）を説明します。
 - それぞれが対処する脅威境界に応じて、ボリューム暗号化、データベースTDE、アプリケーションのフィールド単位暗号化を区別します。
 - エンベロープ暗号化（大容量データを暗号化するDEK、KMS/HSM内でDEKをラップするKEK、暗号文をコンテキストへ紐付けるAAD）を図解・説明します。
 - 運用上、nonceの一意性とエンドツーエンドのTLS終端方針が重要な理由を説明します。
+:::
 
 ## まとめ
 

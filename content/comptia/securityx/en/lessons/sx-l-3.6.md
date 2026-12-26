@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A growing SaaS company deploys microservices across three cloud regions and 12 Kubernetes clusters. After an external penetration test finds publicly readable storage buckets, over-privileged container pods, and SSH hardening drift across dozens of Linux hosts, leadership asks the security engineering team to prevent misconfigurations before they reach production rather than fixing them manually after quarterly audits. You must build an automated pipeline combining Infrastructure as Code (IaC), policy as code (PaC), and configuration management without slowing down legitimate releases.
+:::
 
 ## What you need to know
 
@@ -141,22 +141,26 @@ spec:
 
 Notice the `validate` parameter in the Ansible copy task: it tests SSH syntax before replacing the active file, preventing a typo from locking out fleet access. Running `serial: "20%"` limits blast radius while ensuring the first ring passes health checks before the remaining hosts converge.
 
-## Common pitfalls
+:::predict A proposed infrastructure change would alter shared production settings, while the repository contains no verified plan output. What should the administrator require before approval?
+Require a reviewed, version-controlled plan and policy checks before apply, with scoped credentials, a change window, and a tested rollback path.
+:::
 
+:::warning Common pitfalls
 - Storing Terraform state files in unencrypted local folders or public buckets. Always use an encrypted remote backend with access control, versioning, and state locking.
 - Deploying new policy-as-code rules directly in enforce mode without first measuring existing violations in audit mode. Unannounced hard blocks push engineers to request emergency bypasses.
 - Writing shell scripts inside configuration management tools that append lines unconditionally instead of using idempotent modules. Duplicate lines break determinism and cause unexpected service restarts.
 - Granting CI/CD pull-request validation jobs the same privileged deployment credentials used to mutate production. Separate read-only planning roles from protected apply roles.
 - Allowing manual hotfixes in cloud consoles without backporting changes into Git. Unreconciled drift gets silently overwritten during the next automated deployment.
 - Neglecting syntax validation and canary batching in automated hardening runs. A single broken firewall or SSH rule pushed to 100 percent of hosts creates an instant self-inflicted outage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Differentiate the roles of IaC (provisioning cloud infrastructure), PaC (enforcing rules automatically at CI or admission time), and configuration management (converging OS and software baselines).
 - Apply idempotency, dry-run validation, canary batching, and least-privilege runner separation to prevent automation-driven outages or privilege escalation.
 - Protect IaC state files, lock provider/module versions, and verify build provenance against software supply-chain threats.
 - Select audit versus enforce rollout stages when adopting policy as code across existing production environments.
 - Decide when immutable image rebuilds are preferable to in-place configuration patching.
+:::
 
 ## Summary
 

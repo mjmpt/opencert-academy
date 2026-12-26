@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A multi-site hospital network confirms unauthorized lateral movement across two non-clinical billing servers and receives alerts of credential misuse on a privileged support account. Clinical leadership fears an abrupt full-network shutdown would disrupt patient care, while the legal team demands clear timelines for regulatory notification decisions. Multiple departments begin posting conflicting status updates in separate chat channels. You must stand up structured incident command, select proportionate containment that protects clinical operations, sequence eradication and validated recovery, and run a blameless post-incident review that permanently reduces risk.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,26 @@ next_exec_brief_utc: "2026-12-22T19:30:00Z"
 
 Once forensic snapshots finish and root-cause access vectors are closed, engineers follow a gated recovery checklist: restore billing data from the immutable pre-incident backup verified clean, deploy rebuilt servers onto the patched production subnet, rotate service credentials and TLS certificates, enforce enhanced SIEM alerting on the restored tier for 14 days, and hold the formal post-incident review seven business days later. Every action item (such as shortening stale privileged token lifetimes and automating billing-VLAN egress alerts) enters the tracked engineering backlog with an assigned owner and completion target.
 
-## Common pitfalls
+:::predict Two billing servers show unauthorized internal scans and a privileged support account has an out-of-pattern sign-in, while clinical network telemetry remains clear. The clean backup has a matching hash, but credential exposure is unresolved. Is it safe to restore the billing service now?
+No. The matching hash supports copy integrity, not the backup’s cleanliness or the closure of the access path. Keep the affected servers contained, preserve evidence, rotate exposed credentials, rebuild from a trusted image, and validate the backup against the approved recovery criteria. Bring the billing tier back only through the Incident Commander’s recovery gates, with clinical and service owners informed and heightened monitoring in place. Escalate containment if new evidence expands the scope.
+:::
 
+:::warning Common pitfalls
 - Allowing the Incident Commander to get pulled into hands-on log queries instead of coordinating decisions, timelines, stakeholders, and escalations. Keep command and investigation roles distinct.
 - Shutting down entire mission-critical networks impulsively when targeted host quarantine or token revocation would stop spread safely. Align containment directly to business impact and safety constraints.
 - Relying on the potentially compromised corporate email or chat platform for sensitive response coordination. Maintain verified out-of-band communication channels and offline playbook copies.
 - Returning systems to production after wiping a single artifact without rotating exposed credentials, patching the root cause, or rebuilding compromised hosts from trusted images.
 - Allowing unapproved external or internal speculation before legal counsel reviews verified facts. Route all official communications through designated spokespeople.
 - Turning the post-incident review into a blame exercise or filing the final report on a shelf with no tracked remediation tickets. Focus on systemic fixes with owners and deadlines.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply NIST SP 800-61 Rev. 3 coordination concepts linking incident response with enterprise risk management, legal, communications, and operations.
 - Separate Incident Commander duties from hands-on technical investigation and maintain authoritative timestamped status logs.
 - Choose proportionate short-term, long-term, or full isolation containment strategies balancing spread prevention against operational safety.
 - Sequence eradication and recovery properly: credential rotation, root-cause closure, trusted image rebuilds, verified clean backup restoration, and enhanced post-recovery monitoring.
 - Design blameless post-incident reviews that convert root-cause findings into tracked controls, updated playbooks, and targeted tabletop exercises.
+:::
 
 ## Summary
 

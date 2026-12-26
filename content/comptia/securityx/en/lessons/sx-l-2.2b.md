@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A transit operator runs a scheduling platform built from a commercial application, vendor libraries, specialized network equipment, and a long-supported database. A supplier announces that one library will reach end of support before the next major upgrade. Operations asks whether it can ignore the notice because no incident has occurred. The security architect must map dependencies, set a proportionate response, and plan a supported migration without creating an unsafe emergency change.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,26 @@ The organization begins migration before the deadline and retains evidence for t
 | Retire the service | Business use has ended or a safe replacement is ready | Data disposition, account removal, inventory update | Residual integrations or records may be overlooked |
 | Accept residual risk | An authorized owner approves a bounded exposure | Scope, rationale, safeguards, approval, reassessment | Acceptance is not remediation and needs review |
 
-## Common pitfalls
+:::predict A supplier notice names a component version used by the transit scheduling product, while operations reports no service issue and procurement confirms active support for the overall product. What is the next defensible decision?
+Verify the deployed product version and component relationship with the supplier and service owner, then assess applicability, exposure, support options, and business impact. No observed incident does not show that the component is unaffected, and product-level support does not resolve a component-specific notice. Record the evidence and choose tested remediation or monitored treatment through change control.
+:::
 
+:::warning Common pitfalls
 - Treating a component list as proof of safety. Link it to deployed versions, context, owners, and supplier notices.
 - Waiting until end of support to identify a replacement. Start migration planning while testing time remains.
 - Updating a critical dependency without compatibility and rollback planning. Use a representative environment and clear acceptance criteria.
 - Assuming a supplier owns every consequence. Define shared responsibilities and internal service ownership.
 - Accepting an unsupported product without a time limit. Record the authorized owner, safeguards, and replacement trigger.
 - Retiring software but leaving access or data behind. Include identities, routes, records, storage, licenses, and monitoring in closure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify direct and indirect supplier dependencies that affect service risk.
 - Use component and asset records to scope a supplier notice.
 - Choose an update, replacement, temporary safeguard, or retirement based on evidence and service impact.
 - Understand the assurance value and limitations of software and hardware records.
 - Plan end-of-life actions that remove access, preserve required data, and update service dependencies.
+:::
 
 ## Summary
 

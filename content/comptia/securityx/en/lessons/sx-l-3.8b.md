@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail healthcare enterprise feeds production billing tables into a non-production analytics warehouse and customer support portal. Support agents need to confirm the last four digits of an account number, analysts need aggregate regional trends without viewing patient names, and compliance teams want to stop raw payment card numbers from leaving email or endpoint channels. Standard full-database encryption alone cannot solve these workflow needs because authorized application screens display plaintext values. You must select the right mix of tokenization, format-preserving encryption, masking, DLP, and privacy-enhancing controls.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,26 @@ actions:
 
 When designing the analytics feed, replace the dynamic view with an ETL pipeline applying **static data masking and de-identification** before data ever lands in the warehouse. Verify that DLP alert logs record metadata (user, rule matched, file hash, destination) without copying the full leaked sensitive payload into lower-trust SIEM indices.
 
-## Common pitfalls
+:::predict Support needs only the last four account digits, analytics needs trends, and payment numbers must not leave endpoint or email channels. What controls meet those needs?
+Use role-based dynamic masking for support, statically masked or de-identified analytics feeds, and staged DLP policies to detect and restrict sensitive egress.
+:::
 
+:::warning Common pitfalls
 - Treating dynamic data masking as equivalent to encryption or strong authorization. The database still stores the original value, so apply least privilege and restrict access to the underlying data.
 - Copying raw production databases to developer or staging environments and planning to mask them "later." Always apply static masking inside the extraction pipeline before non-production storage receives data.
 - Deploying DLP straight into hard-block mode across the entire company without a tuning period. High false-positive rates disrupt legitimate invoicing and drive staff toward shadow channels.
 - Calling pseudonymized datasets "anonymous." If a separately held lookup table or combination of quasi-identifiers can re-identify individuals, privacy regulations still treat the dataset as personal data.
 - Logging raw matched sensitive values inside DLP incident alerts. Record rule IDs, counts, and redacted context so the security monitoring platform does not become an unprotected duplicate vault.
 - Choosing FPE without confirming that the implementation, key handling, and access controls meet the organization's approved requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare vaulted tokenization, standard AEAD encryption, and format-preserving encryption (NIST SP 800-38G) for scope reduction and legacy compatibility.
 - Distinguish static masking (permanent obfuscation for non-production copies), dynamic masking (role-based view redaction), pseudonymization, and true anonymization.
 - Map DLP controls across endpoint (in use), network/email/SaaS (in motion), and repository scanning (at rest), emphasizing accurate classification and staged rollout.
 - Recognize core privacy-enhancing cryptography concepts: differential privacy, homomorphic encryption, secure multi-party computation (SMPC), and zero-knowledge proofs (ZKPs).
 - Explain why masking does not replace encryption or authorization, and protect the underlying data and alert logs.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional manufacturer runs finance systems in its data center, collaboration services in a public cloud, and production planning on a hosted platform. An audit found inconsistent access reviews, duplicate security alerts, and uncertainty about where controlled drawings are stored. The security architect must coordinate the controls across providers and internal teams without assuming that one product sees the whole environment.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,73 @@ This is a governance design, not an instruction to discover systems. The archite
 | Monitoring | Cloud audit and service events | Endpoint, network, and application logs | Source coverage, time consistency, retention, and escalation |
 | Supplier connection | Managed API or support channel | Vendor maintenance path | Contract, identity, scope, data, and offboarding |
 
-## Common pitfalls
+:::predict Cloud audit events show successful access reviews, while the on-premises file service has no review record for the same engineering group. A unified dashboard is green because it ingests only cloud events. What does the dashboard establish?
+It establishes that the dashboard is receiving configured cloud evidence, not that hybrid access review is complete. Confirm the on-premises source, owner, review population, and reporting health. Reconcile group membership across both environments and record any gap as a coverage issue. A green status based on partial scope should be corrected before it is used as a control effectiveness claim.
+:::
 
+```oca-lab
+{
+  "id": "sx-securityx-23-hybrid-coverage",
+  "type": "branch",
+  "title": "Check hybrid control coverage",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A dashboard is green from cloud review events, while the on-premises engineering file service has no review record. What should be checked first?",
+      "choices": [
+        {
+          "label": "Treat the green dashboard as proof that the hybrid review is complete.",
+          "verdict": "avoid",
+          "outcome": "The dashboard overstates coverage.",
+          "explain": "The file service supplied no record."
+        },
+        {
+          "label": "Mark evidence scope partial, verify the on-premises source and owner, and reconcile the group across both environments.",
+          "verdict": "best",
+          "outcome": "The missing service is visible.",
+          "explain": "Cloud events cover only part of the review scope.",
+          "next": "follow"
+        }
+      ]
+    },
+    "follow": {
+      "prompt": "The file-service owner says a review ran, but its export failed before reaching the dashboard. What next?",
+      "choices": [
+        {
+          "label": "Preserve the review evidence, repair and verify ingestion, and keep dashboard coverage incomplete until evidence is visible and reconciled.",
+          "verdict": "best",
+          "outcome": "The export can be reconciled.",
+          "explain": "Comparing source and destination verifies delivery after repair."
+        },
+        {
+          "label": "Leave the dashboard green because the owner says the review happened.",
+          "verdict": "avoid",
+          "outcome": "Ingestion remains broken.",
+          "explain": "An owner's statement cannot recover the missing records."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative security administration exercise. CompTIA and SecurityX are trademarks of CompTIA, Inc. OpenCert Academy is not affiliated with or endorsed by CompTIA."
+}
+```
+
+:::warning Common pitfalls
 - Assuming cloud provider controls cover customer identities and data. Record shared responsibilities by service.
 - Adding duplicate monitoring tools without assigning alert owners. Consolidate useful evidence and define response paths.
 - Using labels that do not affect storage or sharing behavior. Connect classification to enforceable rules and employee guidance.
 - Blocking a department before testing the policy. Pilot changes, measure false matches, and provide an exception process.
 - Treating a control assessment as a scan result. Combine approved evidence with design and operating review.
 - Leaving legacy integrations in place after their owner changes. Reconfirm purpose and remove access when it is no longer needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Combine identity, segmentation, data protection, monitoring, and recovery as separate layers.
 - Account for provider and customer responsibilities in hybrid systems.
 - Apply classification and DLP rules across storage and transfer without treating automation as final authority.
 - Place monitoring and sensor functions to provide useful coverage and response evidence.
 - Assess effectiveness through approved scope, evidence, owners, and remediation.
+:::
 
 ## Summary
 

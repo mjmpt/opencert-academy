@@ -1,14 +1,62 @@
 ---
 id: sx-l-3.7b
 exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-3.7
 lang: ja
-title: "鍵のライフサイクル、暗号アジリティ、標準への移行"
-summary: "暗号の利用箇所を一覧化し、鍵をライフサイクルに沿って管理し、対応サービスとベンダーを確認して標準変更を計画します。"
+title: 鍵のライフサイクル、暗号アジリティ、標準への移行
+summary: 暗号の利用箇所を一覧化し、鍵をライフサイクルに沿って管理し、対応サービスとベンダーを確認して標準変更を計画します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: 'NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management: General'
+  checked: 2026-12-22
+  expect:
+  - key management
+  - key-inventory management
+  - originator-usage period
+- url: https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final
+  title: 'Considerations for Achieving Crypto Agility: Strategies and Practices (NIST CSWP 39-upd1)'
+  checked: 2026-12-22
+  expect:
+  - cryptographic (crypto) agility
+  - replace and adapt cryptographic algorithms
+- url: https://csrc.nist.gov/pubs/ir/8547/final
+  title: NIST IR 8547, Transition to Post-Quantum Cryptography Standards
+  checked: 2026-12-22
+  expect:
+  - approach to transitioning
+  - post-quantum digital signature algorithms
+  - key-establishment schemes
+- url: https://csrc.nist.gov/pubs/fips/203/final
+  title: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard
+  checked: 2026-12-22
+  expect:
+  - ML-KEM
+- url: https://csrc.nist.gov/pubs/fips/204/final
+  title: FIPS 204, Module-Lattice-Based Digital Signature Standard
+  checked: 2026-12-22
+  expect:
+  - ML-DSA
+- url: https://csrc.nist.gov/pubs/fips/205/final
+  title: FIPS 205, Stateless Hash-Based Digital Signature Standard
+  checked: 2026-12-22
+  expect:
+  - SLH-DSA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 通信事業者は課金記録を15年間保持し、10年間使う可能性がある機器のファームウェアに署名します。運用チームが確認すると、複数のアプリケーションリポジトリ、機器プロファイル、hardware security module に鍵と証明書の設定がありました。完全な一覧を管理する担当者はいません。セキュリティアーキテクトは、暗号の利用箇所を記録し、安全な鍵のライフサイクルを維持し、課金サービスや機器更新を止めずに対応可能な標準変更を計画する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,22 +109,26 @@ NIST IR 8547 は、NIST の移行方針を説明しています。適用され�
 
 対応済みのサービスでは、エンジニアがステージングで標準変更をテストします。ライブラリとHSM構成がサポートされていること、クライアントが承認済み手順を完了できること、ログに秘密を露出せずに提供元と鍵バージョンが記録されることを確認します。バックアップの復元と文書化されたロールバックもテストします。展開前に変更審査会が証拠を確認します。展開後、所有者がサービス状態を確認し、互換性の問題をインベントリに記録します。
 
-## よくある誤り
+:::predict 台帳では署名鍵のローテーションが近い一方、復旧用コピーと許可された用途が不明です。ローテーション前に鍵の所有者は何を確認すべきですか？
+鍵の用途、所有者、承認済みバックアップと復旧統制、依存関係、段階的なローテーション手順を確認します。新しい鍵を記録し、ポリシーに従って旧鍵を廃止します。
+:::
 
+:::warning よくある誤り
 - **秘密情報をインベントリへ記録すること。** 参照情報とメタデータを記録します。鍵素材は承認済み暗号サービスの中に保持します。
 - **無関係な用途に同じ鍵を使うこと。** 暗号化、署名、認証、鍵のラッピングを分離します。
 - **保持データを確認せず無効化済み鍵を削除すること。** アーカイブとバックアップを鍵バージョンに対応付けてから復旧を検証します。
 - **製品ロードマップに標準名があればサポート済みと考えること。** 対応バージョン、構成、検証状況を提供元に確認します。
 - **ステージングを使わずアプリケーションコードとHSM設定を同時に変更すること。** 各依存関係をテストし、ロールバック手段を保ちます。
 - **機能不足を埋めるため独自の暗号構成を作ること。** その不足を記録し、承認済みで文書化された実装を使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 鍵の作成、使用、無効化、復旧、破棄を文書化されたライフサイクルに対応付けます。
 - 鍵の用途分離と管理された復旧が、サービス継続性と説明責任を守る理由を説明します。
 - 暗号インベントリやCBOMに含める有用な項目を特定し、秘密情報を含めないようにします。
 - FIPS 203 ML-KEM、FIPS 204 ML-DSA、FIPS 205 SLH-DSAの管理上の役割を識別します。
 - 提供元の対応、依存関係、テスト、承認、監視、ロールバックを含む標準変更を計画します。
+:::
 
 ## まとめ
 
