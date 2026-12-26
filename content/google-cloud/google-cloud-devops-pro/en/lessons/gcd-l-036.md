@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A platform team receives an incident notification that a dashboard’s database connections chart is blank. The service is responding slowly, but the chart has no recent points and the alert did not fire. Engineers initially assume the database stopped publishing metrics. The team must determine whether the issue is the workload, the query, permissions, project scope, or the telemetry pipeline.
+:::
 
 ## What you need to know
 
@@ -71,22 +72,26 @@ Once restored, test the alert independently. A dashboard chart is a visualizatio
 | Custom metric is missing everywhere | Producer, writer identity, ingestion | Agent status, API errors, deployment changes |
 | Data appears only over a wider window | Sampling, delay, or chosen time range | Collection interval and timestamps |
 
-## Common pitfalls
+:::predict A Monitoring chart is blank for the last hour; the selected project is correct, the metric has recent samples in another chart, and the dashboard filter names a retired service label. What should you test?
+Correct the service label and validate the chart’s resource and time filters against a known recent sample before changing instrumentation or permissions.
+:::
 
+:::warning Common pitfalls
 - Concluding that a service stopped emitting because one chart is empty ignores filters and time range. Reproduce the query in Metrics Explorer.
 - Switching projects at random can conceal a scope error. Record where the dashboard lives and which project owns the time series.
 - Granting broad IAM roles to solve a view problem can create unnecessary access. Confirm the principal and required Monitoring permission first.
 - Deleting and recreating a metric may destroy useful history or create duplicate series. Diagnose the existing writer and labels before replacement.
 - Assuming dashboards and alert policies share an identical query can leave an alert broken after a chart fix. Check each policy’s condition independently.
 - Treating no events as a collection failure can trigger unnecessary remediation. Check expected activity and metric sampling cadence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate query, time range, project scope, permission, and collection causes of missing data.
 - Use Metrics Explorer to test a dashboard query independently.
 - Validate metric names, resource types, labels, and metrics-scope membership.
 - Inspect custom metric producers and write errors when built-in signals are not involved.
 - Verify alert policies separately from dashboard widgets after remediation.
+:::
 
 ## Summary
 

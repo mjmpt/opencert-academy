@@ -52,9 +52,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A product team runs a support assistant on Gemini models. Its bill rises after engineers add a longer policy prompt, include full conversation history, and enable tool use. The project dashboard shows a flat input-token line, but cached-token metrics rose and one model's output has become much longer. Finance wants a forecast, while the service owner needs to keep answer quality and response time within target. The team must understand what the token reports mean before changing prompts or traffic paths.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ A nightly classification job can wait for asynchronous results. Engineers compar
 
 Finally, the owner forecasts next month's usage using request growth, observed token distributions, cache hit assumptions, and retry rates. The forecast includes high-demand scenarios, not only the recent average. Actual usage is reconciled after rollout. If token use per resolved case falls but retries or support escalations rise, the team reverses or adjusts the prompt change. This keeps FinOps decisions tied to useful outcomes.
 
-## Common pitfalls
+:::predict A Gemini dashboard shows flat input tokens but higher cache-read tokens and output tokens; the model metric definition says input includes cached reads, while response usage metadata confirms longer outputs. What should finance count?
+Use response usage metadata and billing exports for actual consumption, apply the documented metric semantics without adding cache reads twice, and investigate the output increase separately.
+:::
 
+:::warning Common pitfalls
 - **Treating a token estimate as the final billable count.** Use response usage metadata for actual request consumption.
 - **Adding cached tokens to input without checking model semantics.** Some metrics already include them and would double count.
 - **Optimizing prompt length without evaluating answers.** Compare quality, safety, retries, and latency on representative tasks.
 - **Caching content without a reuse and lifetime calculation.** Include cache creation, storage duration, and expected hits.
 - **Sharing tenant-specific information through a common cache.** Enforce the same access boundary for cached context as for the source data.
 - **Moving interactive work to batch to pursue lower cost.** Confirm the task can meet an asynchronous completion target.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish estimated token counts from actual response usage metadata.
 - Interpret input, output, and cached-token metrics according to model-specific semantics.
 - Choose prompt reduction, context caching, model selection, or batch inference for an appropriate workload.
 - Forecast token consumption from task volume, usage distributions, cache behavior, and retries.
 - Validate token optimization against quality, safety, latency, and successful-work measures.
+:::
 
 ## Summary
 

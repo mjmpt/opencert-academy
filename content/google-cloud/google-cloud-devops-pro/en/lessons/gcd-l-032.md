@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform sees intermittent checkout delays spanning its frontend, inventory API, and payment service. Each service has separate logs, and the operations team cannot tell whether the delay begins in one dependency or accumulates across the request. The team needs trace correlation and a retention design that limits exposure of sensitive diagnostic data.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,70 @@ The team chooses head-based probabilistic sampling for ordinary traffic and moni
 
 A privacy review checks span attributes and log payloads using synthetic data. The team grants trace and log access through role assignments to the incident response group. It separately configures log bucket routing and retention for audit evidence. A review records the telemetry owner, data classification, sampling policy, and access path. A scheduled test confirms that a sample request can be traced and that its logs remain queryable for the period required by policy.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcd-032-trace-boundary",
+  "title": "checkout trace handoff",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "At the checkout boundary, frontend logs carry trace ID tr-7f2, payment logs carry request key pay-91, and the timeout is 2.4 seconds. Choose a safe correlation step.",
+      "choices": [
+        {
+          "label": "Change the global trace sampling rate until a payment span appears.",
+          "verdict": "avoid",
+          "outcome": "More traces are sampled without repairing the broken link.",
+          "explain": "Changing sampling cannot restore a missing trace context and can increase volume without resolving the boundary fault."
+        },
+        {
+          "label": "Inspect timestamped boundary logs and verify trace-context propagation for tr-7f2 before assigning ownership.",
+          "verdict": "best",
+          "outcome": "The logs show whether the payment request kept its trace context.",
+          "explain": "The boundary evidence tests propagation and correlation directly. Increasing sampling does not repair missing context and changes telemetry volume.",
+          "next": "node-2"
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "The boundary records show payment received pay-91 at the matching time but no trace context. What should the team do next?",
+      "choices": [
+        {
+          "label": "Raise payment instance count because the customer saw a timeout.",
+          "verdict": "avoid",
+          "outcome": "Extra instances leave the missing context unresolved.",
+          "explain": "The timeout alone gives no evidence that the payment service lacks capacity."
+        },
+        {
+          "label": "Fix propagation in the checkout-to-payment client, then validate a known request across both services.",
+          "verdict": "best",
+          "outcome": "A new test request can be followed across both services.",
+          "explain": "The correlated boundary identifies missing context; validate the instrumentation path before making a capacity change unsupported by the trace."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A checkout trace ends at the payment service while the customer request timed out; the trace ID appears on the frontend log, but the payment log uses a different request field. What is the next diagnostic step?
+Use the shared trace context and timestamps to verify propagation at the service boundary, then correlate the payment log with the trace ID before concluding that the payment service is the source.
+:::
+
+:::warning Common pitfalls
 - **Treating an incomplete trace as proof that a dependency was not called.** Check sampling, propagation, and instrumentation coverage.
 - **Assuming Cloud Trace offers tail sampling.** Use a collector architecture if delayed decisions are required.
 - **Using a single trace to estimate a fleet-wide percentile.** Use metrics for aggregate distributions and traces for examples.
 - **Treating sampling as redaction.** Remove sensitive attributes before telemetry leaves the service.
 - **Assuming central routing grants safe access.** Apply least-privilege IAM at destinations and query interfaces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how spans and propagated context connect work across services.
 - Distinguish head-based sampling from tail-based sampling and identify Cloud Trace’s limitation.
 - Use metrics, logs, traces, and synthetic checks together to investigate latency.
 - Protect diagnostic data through instrumentation choices, routing, retention, and IAM.
+:::
 
 ## Summary
 

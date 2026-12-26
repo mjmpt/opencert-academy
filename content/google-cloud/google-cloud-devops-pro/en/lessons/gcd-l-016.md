@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has a Cloud Build pipeline that creates a container image and deploys it to a test service. The production deployment currently rebuilds the branch after a manager approves a change. A dependency update merged during the approval window, so the deployed image was never the image that passed tests. The team needs a traceable artifact flow and an approval point tied to the exact candidate.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,30 @@ If the production repository resides in a separate project, an administrator gra
 
 When a build is rejected, the team corrects the issue and follows the documented resubmission process. It does not silently bypass approval by creating an alternate trigger with broader access. If the source changes after validation, the candidate is rebuilt, checks run again, and the new artifact receives a new digest. The approval refers to the current candidate only.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Rebuilding mutable source after approval.** Promote the validated artifact or rerun checks for the new build.
 - **Looking only at the build YAML service account.** Trigger-executed builds use the trigger’s configured identity.
 - **Granting project-wide roles to solve a repository error.** Grant the needed role on the repository boundary.
 - **Approving before seeing validation results.** Keep automated checks ahead of the release decision.
 - **Assuming a release tag proves artifact integrity.** Verify the digest and its source build record.
 - **Allowing trigger edits without review.** Trigger changes can alter source selection, approval, and access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the service account actually used by a trigger-launched build.
 - Grant Artifact Registry access at the correct project boundary.
 - Distinguish trigger filtering, build approval, and artifact identity.
 - Preserve the relationship between tested source and deployed image.
 - Place human approval where it controls release execution without replacing automated validation.
+:::
+
+### Artifact publication evidence
+
+A build passes compilation and tests but fails to publish an image. The log says the destination repository does not exist. The release manager suspects the trigger identity lacks permission. The repository administrator confirms the destination was never provisioned in the requested region. Missing destination and denied write are separate conditions; a broader role cannot safely substitute for creating the correct repository. After provisioning, a retry reaches it but receives permission denied. The team then checks the trigger’s service account and effective repository access. A narrowly scoped writer grant resolves this second failure. Record both causes rather than labeling them generically as permissions. Approval is a separate release boundary. A pending build should be reviewed against source revision, build result, artifact digest, and target environment. Approval does not repair a failed build or prove the image came from the intended commit. Separate build execution from human approval where supported. Retain build identifier, revision, digest, repository, approver, time, and deployment reference. A mutable tag is helpful to people but does not uniquely identify reviewed bytes. If a tag moves, the release record should still name the digest actually deployed. Recheck that the approved artifact matches the deployment input.
+
+:::predict The first publish reports a missing repository; after provisioning the intended location, retry reports permission denied for the trigger identity. What are the two corrections?
+Provision the intended repository in the correct location, then grant the configured build identity only the repository write permission needed to publish. Verify the artifact identity before approval.
+:::
 
 ## Summary
 

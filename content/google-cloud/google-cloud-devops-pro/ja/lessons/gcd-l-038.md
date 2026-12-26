@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-038
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+lang: ja
 title: ワークロードの需要に基づいてコスト管理を構築する
 summary: アラートと適用制御を混同せずに、クラウドとモデルのコストを予測、配分、最適化します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/billing/docs/how-to/finops-hub
+  title: Optimize costs with FinOps hub
+  checked: '2026-12-13'
+  expect:
+  - historical usage metrics
+  - Potential savings/month
+- url: https://docs.cloud.google.com/billing/docs/how-to/budgets
+  title: Create, edit, or delete budgets and budget alerts
+  checked: '2026-12-13'
+  expect:
+  - doesn't automatically cap
+  - budget alert threshold rules
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options
+  title: Consumption options
+  checked: '2026-12-13'
+  expect:
+  - Reduce prompt size
+  - Right-size your Provisioned Throughput
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput
+  title: Provisioned Throughput overview
+  checked: '2026-12-13'
+  expect:
+  - fixed-cost
+  - fixed-term subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、レコメンデーションサービスと社内データジョブを Google Cloud に移行しました。財務チームは支出の増加を把握していますが、その原因が本番トラフィック、アイドル状態のテスト環境、新しい生成 AI 機能のどれなのか判断できません。エンジニアリングチームは、予想される運用コストを予測し、チームが活用できるアラートを設定し、サービス停止を引き起こしたり誤った支出上限を約束したりせずに無駄を減らす必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,22 +92,26 @@ Provisioned Throughput は、対応モデルの容量を固定期間、固定コ
 
 毎月、責任者は実績と予測のコスト、未配賦支出、推奨事項の状況、ワークロードのパフォーマンス、完了した対応を確認します。採用した機会にはすべて、責任者と期限を割り当てます。却下した推奨事項には、ピーク時の容量要件や、まだ廃止できない依存関係など、簡潔な理由を記録します。こうすることで、単なる削減項目のスプレッドシートではなく、根拠に基づく財務レビューを実現できます。
 
-## よくある落とし穴
+:::predict 計画済みのトラフィック増加後、プロジェクトの予算アラートが 80% を超えました。請求エクスポートでは増加分の大半が1つのバッチワークロードに割り当てられていますが、予算は使用を停止しません。担当者は何をすべきですか？
+予測と費用の割り当てを確認し、サービス担当者と明示的なワークロード制御またはスケジュール変更を適用します。予算通知はシグナルとして扱い、自動上限とは見なしません。
+:::
 
+:::warning よくある落とし穴
 - **予算アラートを支出上限として扱う。** 予算の種類と適用制御の動作を確認します。
 - **平均的な1か月だけを基に予測する。** 増加、ピーク、スケジュール、アーキテクチャの前提を含めます。
 - **平均使用率だけで適正規模への変更を提案する。** ピーク負荷時の飽和状態とサービス目標を確認します。
 - **最大のスパイクに合わせてスループットを予約する。** 安定需要を測定し、使用率が低くなるリスクを定量化します。
 - **品質を確認せずにモデルコストを下げる。** 代表的なタスクセットで出力品質とレイテンシを検証します。
 - **未配賦コストを無視する。** チームが最大のコスト要因に対応できるよう、ラベルの責任者を明確にします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コストの検知、配賦、予測、最適化の制御を区別する。
 - アラートのみの予算は通知するが、使用量を制限しないことを理解する。
 - レイテンシ、トークン量、需要の変動性に基づいてモデルと処理オプションを選択する。
 - 持続的な需要と使用率のリスクに照らして Provisioned Throughput を評価する。
 - ワークロードの信頼性とサービス目標に照らしてコストの推奨事項を確認する。
+:::
 
 ## まとめ
 

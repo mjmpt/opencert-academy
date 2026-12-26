@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company reports slow checkout after moving several services to Google Cloud. The infrastructure dashboard shows healthy virtual machines, but customers still experience intermittent delays. The platform team needs to connect user facing symptoms to the affected service, then decide whether an optimization recommendation is safe to apply.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,70 @@ Before applying, record a baseline for checkout latency, database saturation, an
 
 For an incident where the chart is empty, the order of checks matters. Confirm the selected project, application registration, observability scope, permissions, and instrumentation. Then inspect project-level metrics and traces to determine whether data exists outside the app dashboard. This separates a telemetry setup problem from a service performance problem and avoids making a capacity change from incomplete evidence.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcd-037-recommendation-review",
+  "title": "dependency regression and recommendation",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "The affected route’s error rate rose after a dependency update; an Active Assist recommendation also proposes a resource adjustment and has no reviewer assessment. What should the operator verify?",
+      "choices": [
+        {
+          "label": "Apply the resource recommendation immediately because it is categorized as valuable.",
+          "verdict": "avoid",
+          "outcome": "A second variable changes before the regression is understood.",
+          "explain": "Immediate application skips review and does not test the dependency evidence."
+        },
+        {
+          "label": "Compare route traces and release timing, then review the recommendation’s assumptions and impact before a controlled test.",
+          "verdict": "best",
+          "outcome": "The review separates the release timeline from the sizing proposal.",
+          "explain": "Route-level telemetry and the release provide competing evidence. Review and test before applying a recommendation with unassessed impact.",
+          "next": "node-2"
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "The test confirms the dependency rollback removes the errors, while the recommendation remains unrelated to the route. What is the next step?",
+      "choices": [
+        {
+          "label": "Record the rollback evidence and route the recommendation for separate owner review.",
+          "verdict": "best",
+          "outcome": "The incident record retains a clear before-and-after comparison.",
+          "explain": "One change isolated the cause. Bundling an unrelated adjustment would weaken attribution and add unverified impact."
+        },
+        {
+          "label": "Apply the resource change too so both suspected causes are removed.",
+          "verdict": "avoid",
+          "outcome": "The resource change introduces another untested risk.",
+          "explain": "Recovery already followed the rollback. Evaluate the sizing proposal under a separate change plan."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Application Monitoring shows a 30% error-rate increase for one route; a recommendation proposes a resource change, but its impact has not been reviewed and the error began with a new dependency version. What is the safe next step?
+Correlate the route error with dependency telemetry and release timing, then review the recommendation’s assumptions and impact before testing a reversible change.
+:::
+
+:::warning Common pitfalls
 - **Starting with a VM chart for every symptom.** Begin from the application and follow the affected dependency.
 - **Treating a recommendation as an instruction.** Review the evidence and workload context before applying it.
 - **Using averages alone.** Check distributions and affected populations when the telemetry supports them.
 - **Assuming missing telemetry means healthy service.** Verify registration, scope, permissions, and instrumentation.
 - **Changing capacity without a baseline.** Define a user facing success measure and rollback condition first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose application centered monitoring when a resource list does not explain user impact.
 - Use traffic, latency, and error signals together to narrow a performance hypothesis.
 - Recognize the role of App Hub registration, telemetry, and observability scope.
 - Evaluate an Active Assist recommendation against workload and reliability needs.
+:::
 
 ## Summary
 

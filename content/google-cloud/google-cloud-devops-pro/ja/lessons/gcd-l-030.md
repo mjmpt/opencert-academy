@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-030
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+lang: ja
 title: 診断価値を保ちながらテレメトリー量を抑制する
 summary: 診断価値を保ちながらテレメトリー量を抑制する。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/monitoring/settings
+  title: Metrics scopes overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - A metrics scope in Cloud Monitoring lets you define
+  - The scoping project stores the alerting policies
+- url: https://docs.cloud.google.com/monitoring/api/v3/metric-model
+  title: Components of the metric model (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - number of unique combinations of values
+  - metric cardinality
+- url: https://docs.cloud.google.com/monitoring/synthetic-monitors/create
+  title: Create a synthetic monitor (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Synthetic monitors let you periodically test
+  - records the execution status and latency
+- url: https://docs.cloud.google.com/monitoring/docs/metrics-management
+  title: View and manage metric usage (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - analyze ingestion volume
+  - identify unused high-cost metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済プロバイダーは、レイテンシ指標にラベルを追加した後、課金に関するアラートを受け取りました。エンジニアはリージョン別およびリリース別の比較を必要としていますが、現在この指標には、ほぼすべてのリクエストについて一意の時系列が含まれています。サービスオーナーは、インシデント対応に必要なシグナルを維持しながら、取り込み量を減らす必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,20 +86,24 @@ summary: 診断価値を保ちながらテレメトリー量を抑制する。
 
 定期的なレビューで一連の対応を完了します。高コストの指標が、アラート、ダッシュボード、サービスレベル目標、または定期的な調査を支えているかを確認します。重複するシグナルや古いラベルを特定します。既知のオーナーがいない指標は、削除する前にサービスチームに連絡します。短期間の移行でしか必要ない測定項目には、変更記録に削除日を設定します。これにより、短期的なデバッグ用ディメンションが恒久的なコストになるのを防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ラベルキーを数えて、取り得る値を無視する。** 値と監視対象リソースの組み合わせを見積もります。
 - **ダッシュボードにないという理由で指標を削除する。** アラート、SLO、インシデント対応手順も確認します。
 - **データ計画なしに指標記述子を置き換える。** まずクエリへの影響と履歴データの損失を把握します。
 - **範囲が限定されないラベルの最初の修正として除外を使う。** 他の場所でもテレメトリーを有用に保てるよう、送信スキーマを修正します。
 - **リクエストコンテキストを完全に削除する。** カーディナリティの高い詳細は、アクセスを制御したログやトレースに移します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ラベル値とカーディナリティを調べ、指標の取り込み増加を診断する。
 - 不要な時系列が導入される場所に応じて制御方法を選ぶ。
 - 顧客への影響を検出し、説明するために十分なシグナルを維持する。
 - 指標の除外と、発生源でのインストルメンテーションおよび Prometheus の再ラベル付けを区別する。
+:::
+
+:::predict 運用メトリクススコープに本番プロジェクトを追加した後、そのプロジェクトのダッシュボードが空白です。プロジェクト内のグラフは動作し、中央の閲覧者にはそのプロジェクトの monitoring.viewer ロールがありません。空白のグラフは、サービスがメトリクスを送信しなくなった証拠ですか？
+いいえ。メトリクススコープは可視性を一元化しますが、IAM アクセス権は付与しません。プロジェクト内のグラフが動作しているためテレメトリーは存在し、閲覧者権限の不足が中央側の欠落を説明します。承認済みの IAM 手順で必要最小限のアクセスを付与し、中央のグラフとアラートポリシーを検証します。フィルターや期間の誤りもあり得るため、アクセス修正後に確認します。スコープ自体を権限付与とみなしてはいけません。
+:::
 
 ## まとめ
 

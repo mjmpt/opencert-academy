@@ -1,14 +1,40 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-006
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+lang: ja
 title: エージェントの信頼性を高めるための Provisioned Throughput の計画
 summary: 実際のリクエスト形状からモデルのスループットを見積もり、依存関係を考慮したレビューで容量判断を自動化します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/measure-provisioned-throughput
+  title: Calculate Provisioned Throughput requirements
+  checked: '2026-12-13'
+  expect:
+  - Provisioned Throughput is measured in tokens per second
+  - Throughput doesn't accumulate
+  - Provisioned Throughput needs
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models
+  title: Supported models
+  checked: '2026-12-13'
+  expect:
+  - specific model ID and not a model alias
+  - doesn't include or bypass quotas for other tools
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるカスタマーサポート企業は、社内ナレッジを基に回答を作成するエージェントを運用しています。平日のピーク時には応答レイテンシが上昇し、一部のリクエストは容量を予測しにくい経路に流れます。信頼性チームは、Provisioned Throughput（PT）が適しているかを判断し、実際のリクエスト形状から需要を見積もり、予約容量がエージェントのすべての依存先をカバーするとは仮定せずに、安全な容量レビューを自動化する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,21 +90,29 @@ recommendation: compare required throughput, observed spillover, and headroom
 
 モデルバージョンを切り替えるリリースでは、デプロイ前にそのバージョンで PT がサポートされることと、容量に関する前提を検証します。エイリアスは独立して移動することがありますが、対応経路では特定のバージョン識別子が必要です。フォールバック経路もテストしてください。専用容量向けのトラフィックのみをエージェントが送信する場合、超過リクエストは共有容量のトラフィックと同じ経路を通らないことがあります。選択したリクエストモードは、信頼性設計とユーザーの期待に合致させる必要があります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **毎分のクエリ数だけで容量を決める。** 入力サイズ、出力サイズ、モダリティ、ピーク時のリクエスト率を含めてください。
 - **PT がグラウンディングやエージェントのツールもカバーすると仮定する。** 各依存先のクォータを個別に確認し、監視してください。
 - **PT のワークフローにモデルエイリアスを使う。** 対応する正確なモデルバージョン ID を確認してください。
 - **アイドル状態の容量が蓄積されると考える。** 未使用のスループットは持ち越されないため、ピーク時間帯に合わせて計画してください。
 - **短時間の急増を基に変更を自動化する。** 測定期間、文書化された推奨事項、承認、変更後の検証を用いてください。
 - **平均レイテンシだけを SLO の指標にする。** テールレイテンシ、エラー、別経路への流出、タスクの完了率を含めてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - PT の容量を、リクエスト数や他のサービスクォータと区別する。
 - スループット見積もりに必要なモデル固有の入力項目を特定する。
 - モデル容量に余裕があっても、エージェントの依存先が信頼性を制限する可能性があると理解する。
 - 運用データとレビュー済みの推奨事項を使って、自動化の方針を決める。
+:::
+
+### ケースレビュー: SLO と容量の証拠
+
+チェックアウトサービスがリリース中にレイテンシ目標を超過しました。リクエスト数は横ばいで、CPU はアラートしきい値未満ですが、エラーバジェット消費率のアラートが発生しています。当番チームはリージョン容量不足を疑い、リリース担当者は下流依存先の遅延を疑っています。ルート、リージョン、依存先ごとのレイテンシを比較し、ロールアウト時刻と照合します。リクエスト数が横ばいなら単純な需要急増の可能性は下がりますが、偏ったトラフィックや特定リソースの飽和は否定できません。CPU が低くても、接続プール枯渇、ストレージ遅延、依存先の待ち行列は起こり得ます。エラーバジェットのアラートは信頼性が目標より速く消費されていることを示しますが、根本原因は特定しません。変更が関係していれば追加ロールアウトを止め、現在のテレメトリ期間を保存して、影響を受けたリビジョンを直前の正常版と比較します。単一の集計ダッシュボードではなく、原因候補を区別できる信号に基づいて緩和策を選びます。
+
+:::predict リリース後にレイテンシが上がりましたが、リクエスト量と集計 CPU は横ばいです。依存先の回帰とリージョン容量不足を最もよく区別する証拠は何ですか？
+ロールアウト時刻に合わせてルート、リージョン、依存先別のレイテンシを分解し、影響を受けたリビジョンを直前の版と比較します。
+:::
 
 ## まとめ
 

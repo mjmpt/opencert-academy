@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments provider receives a billing alert after adding labels to a latency metric. Engineers need per-region and per-release comparisons, but the metric now contains a unique series for nearly every request. The service owner must reduce ingestion while retaining the signals needed for incident response.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,24 @@ For other high-volume metrics, the owner checks the Metrics Management page for 
 
 A periodic review closes the loop. The team asks whether each expensive metric supports an alert, dashboard, service-level objective, or recurring investigation. It identifies duplicate signals and stale labels. For a metric with no known owner, it contacts the service team before removal. If the measure is needed only for a short migration, it sets a removal date in the change record. This prevents short-term debug dimensions from becoming permanent costs.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Counting label keys but ignoring their possible values.** Estimate combinations across values and monitored resources.
 - **Dropping a metric because it is not on a dashboard.** Check alerts, SLOs, and incident procedures too.
 - **Replacing a metric descriptor without a data plan.** Understand query impact and historical data loss first.
 - **Using exclusions as the first fix for unbounded labels.** Correct the emitting schema so telemetry remains useful elsewhere.
 - **Removing request context entirely.** Move high-cardinality details to controlled logs or traces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose a metric-ingestion increase by inspecting label values and cardinality.
 - Select a control based on where the unwanted series are introduced.
 - Preserve enough signals to detect and explain customer impact.
 - Distinguish metric exclusion from source-side instrumentation and Prometheus relabeling.
+:::
+
+:::predict A dashboard is blank for one production project after it was added to the operations metrics scope; project-local charts work, and the central viewer lacks the monitoring.viewer role there. Is the blank chart evidence that the service stopped emitting metrics?
+No. A metrics scope centralizes visibility but does not grant IAM access. The working local chart demonstrates that telemetry exists, while the missing viewer permission explains the central gap. Grant the narrowly scoped required access through the approved IAM process, then verify the central chart and alert policy. A filter or time-range error remains possible, so check those after access is corrected rather than treating the scope itself as a permission grant.
+:::
 
 ## Summary
 

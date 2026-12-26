@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-029
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+lang: ja
 title: サービスのテレメトリーを、メトリクスに埋もれずに収集する
 summary: サービスのテレメトリーを、メトリクスに埋もれずに収集する。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/monitoring/settings
+  title: Metrics scopes overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - A metrics scope in Cloud Monitoring lets you define
+  - The scoping project stores the alerting policies
+- url: https://docs.cloud.google.com/monitoring/api/v3/metric-model
+  title: Components of the metric model (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - number of unique combinations of values
+  - metric cardinality
+- url: https://docs.cloud.google.com/monitoring/synthetic-monitors/create
+  title: Create a synthetic monitor (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Synthetic monitors let you periodically test
+  - records the execution status and latency
+- url: https://docs.cloud.google.com/monitoring/docs/metrics-management
+  title: View and manage metric usage (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - analyze ingestion volume
+  - identify unused high-cost metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の食品卸売業者が、注文 API を Cloud Run に移行しています。倉庫のシフト交代時に、サポート担当者は注文の遅延を確認しますが、リクエストが遅いのか、失敗しているのか、それとも単に発生していないのかを判断できません。プラットフォームチームは、プロジェクトをまたいで役立つシグナルと、顧客の経路を実際に確認する合成チェックを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -52,20 +89,71 @@ Cloud Monitoring のメトリクススコープは、スコーププロジェク
 
 メトリクスの無駄を減らすため、運用担当者は Metrics Management を開き、取り込み量、クエリ、ダッシュボード、アラートポリシーでの使用状況、カーディナリティを確認します。ダッシュボードがないメトリクスをすべて、むやみに除外することはしません。メトリクスは、まれにしか発生しないアラート、サービスレベル目標、調査を支えている可能性があります。候補となるメトリクスについて、担当者は発生元、用途、削除した場合の影響を確認します。その後、チームは管理された変更として計測方法または除外ルールを更新し、必要なアラートに引き続きデータが届くことを確認します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **リクエスト識別子をメトリクスラベルに追加する。** イベント単位の識別子はログやトレースに記録し、ラベルの値は上限のあるものにします。
 - **系列がないことをゼロとして扱う。** その結論を出す前に、収集、権限、フィルター、時間範囲を確認します。
 - **合成チェックだけを使う。** 外部経路のテストと、内部のサービスおよびアプリケーションテレメトリーを組み合わせます。
 - **あらゆるログメッセージのメトリクスを作成する。** 安定したイベントから、運用上の用途がある場合にのみメトリクスを導出します。
 - **メトリクススコープでアクセス権が付与されると思い込む。** IAM は別途設定し、スコーププロジェクトから可視性を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - モニタリングの問いに、組み込みメトリクス、カスタムメトリクス、ログベースのメトリクス、合成チェックのいずれを使うか対応付ける。
 - ラベルとリソースのディメンションが時系列のカーディナリティにどう影響するかを理解する。
 - メトリクススコープで何を一元化でき、何が変わらないかを説明する。
 - 観測可能なサービスの状態を示し、担当者が明確なアラートシグナルを選ぶ。
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-029-cardinality-branch",
+  "type": "branch",
+  "title": "安全にメトリクスのカーディナリティを下げる",
+  "prompt": "証拠に基づく最も安全な運用対応を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "レイテンシ指標に customer_id を追加した後、取り込み量が2倍になりました。構造化ログにはすでにその ID が保持されています。チームは最初に何を変更すべきですか？",
+      "choices": [
+        {
+          "label": "customer_id を値の範囲が限定された運用ディメンションに置き換え、リクエスト詳細はアクセス制御されたログに保持する。",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "メトリクススキーマを修正",
+          "explain": "レイテンシシグナルとイベント単位の調査経路を維持しながら、範囲が限定されない時系列の発生源を取り除きます。"
+        },
+        {
+          "label": "レイテンシ指標全体を Monitoring から除外する。",
+          "verdict": "avoid",
+          "outcome": "有用なレイテンシ証拠を喪失",
+          "explain": "証拠が示す問題は危険なラベル1つです。指標を捨てると重要な傾向とアラート入力も失われます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "インストルメンテーションを更新しました。変更を完了するためにどの証拠を確認すべきですか？",
+      "choices": [
+        {
+          "label": "静かな開発時間だけを確認し、削減完了と判断する。",
+          "verdict": "avoid",
+          "outcome": "ピーク時の動作は不明",
+          "explain": "低トラフィックでは、値の範囲を限定したディメンションが本番規模でどう動くか、アラートにデータが残るかを確認できません。"
+        },
+        {
+          "label": "ピーク負荷時の時系列量を確認し、ダッシュボード、アラート、ログベースの調査が引き続き機能することを検証する。",
+          "verdict": "best",
+          "outcome": "コストとカバレッジを確認",
+          "explain": "代表的なトラフィックでカーディナリティの低下を検証し、サービスの可観測性が維持されていることを確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict 指標に customer_id ラベルを追加した後、Monitoring の取り込み量が2倍になりました。ダッシュボードとアラートポリシーではそのラベルの使用がなく、構造化リクエストログには顧客 ID が保持されています。コスト管理のため、指標全体を除外すべきですか？
+いいえ。原因は値の範囲が限定されないラベルであり、指標全体を削除すると有用なレイテンシシグナルも失われます。region や response class など値の範囲が限定されたディメンションを保持するようインストルメンテーションを変更し、顧客単位の調査情報はアクセス制御されたログに移します。その後、ピークトラフィック時の時系列数とアラート動作を確認します。一般的なトラフィック増加も別の説明として考えられますが、変更時期とカーディナリティの証拠からスキーマ変更が原因と判断できます。除外する前に利用先を確認します。
+:::
 
 ## まとめ
 

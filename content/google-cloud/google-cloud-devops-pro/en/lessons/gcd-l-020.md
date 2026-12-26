@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs its build workers in an external CI platform and stores a downloaded service account key in a protected variable. A security review finds that the key has broad permissions and no reliable expiry. The platform team needs a workload identity flow that can issue temporary access and limit which CI jobs may use it.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,28 @@ Federated access can fail because the external token is expired, a claim changed
 
 The short token lifetime means long-running processes may need to obtain fresh credentials. Use the supported authentication library or credential configuration so refresh behavior follows the identity flow. Avoid taking a token from one job and passing it to another; the second job should prove its own identity. This preserves the connection between job context and access decision.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Replacing a key with an unrestricted federation condition.** Restrict claims to the approved workload context.
 - **Giving a federated identity broad project roles.** Grant only the resource permissions required by that pipeline.
 - **Treating short lifetime as a complete security control.** Narrow roles, protect identity configuration, and monitor access.
 - **Sharing one service account across unrelated pipelines.** Use dedicated identities where access needs differ.
 - **Logging external or Google tokens during debugging.** Record nonsecret request context instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how federation establishes external workload identity without a service account key.
 - Distinguish direct resource access from service account impersonation.
 - Apply attribute conditions and least-privilege IAM to limit trusted workloads.
 - Compare short-lived credentials with copyable long-lived keys and plan migration safely.
+:::
+
+### Federation claim mismatch
+
+An external CI job fails to exchange its identity token after a repository migration. Someone proposes removing the provider condition. The identity administrator compares issuer, audience, repository and branch claims, provider mapping, and condition. The repository claim changed; the token is otherwise valid. A competing theory is that a Google resource role was removed, but exchange fails before a Google token is issued, so downstream authorization cannot explain this stage. Update the mapping and condition through review to admit only the intended repository and protected branch. Test an approved job and an untrusted branch; the former receives short-lived credentials and the latter is denied. Federation validation, claim mapping, conditions, token exchange, impersonation, and resource authorization are separate stages. Diagnose the stage before changing permissions. Short-lived tokens reduce exposure time compared with long-lived keys but do not make broad roles safe. A workflow with broad deployment rights can still cause harm while a token is valid. Use narrow roles and dedicated service accounts where impersonation is required. Protect pipeline and identity configuration because changes there can alter who is trusted. During migration, compare effective permissions and audit records, move consumers in a controlled order, disable the old key after adoption evidence, and monitor for forgotten jobs. If the provider cannot supply stable identity claims, choose a supported alternative rather than weakening trust.
+
+:::predict A valid CI token fails federation exchange before any Google access token is issued; its repository claim changed during migration. What should be reviewed first?
+Review provider claim mapping and the attribute condition against documented token claims. Update narrowly for the intended repository and branch, then test allowed and denied jobs.
+:::
 
 ## Summary
 

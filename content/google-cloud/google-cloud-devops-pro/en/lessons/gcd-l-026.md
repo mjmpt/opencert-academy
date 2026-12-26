@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media processing team runs an image metadata API on GKE. Its morning imports create bursts, but the service also slows during ordinary traffic because Pods wait on a third-party metadata endpoint. The on-call team needs to choose an autoscaling signal, preserve service stability, and turn each incident into a better capacity model.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,24 @@ Continuous improvement closes the loop. After a peak, compare forecast and actua
 
 Lifecycle planning also includes graceful retirement. Before removing a workload or changing its scaling policy, identify its owner, callers, data flows, dashboards, alerts, and rollback path. A service with no recent traffic may still serve a scheduled job or emergency route. Use observed usage and dependency maps to confirm the lifecycle decision. For a decommission, communicate the date, verify consumers have moved, and remove obsolete permissions and alerts only after the service is no longer needed. This prevents a cost optimization from becoming an unnoticed outage.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Scaling on a convenient metric instead of the bottleneck.** Validate the metric against latency, queue age, and dependency behavior.
 - **Assuming HPA creates nodes.** Track pending Pods and node-pool capacity as separate signals.
 - **Ignoring metric availability.** Verify the current value and adapter before depending on custom or external metrics.
 - **Setting no upper bound.** Establish a safe ceiling based on quota and dependency throughput.
 - **Treating one successful load test as a forecast.** Revisit the model when request mix or dependencies change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match CPU, custom, and external metrics to workload behavior.
 - Distinguish application replica scaling from infrastructure capacity scaling.
 - Identify scheduling, quota, and dependency limits that constrain autoscaling.
 - Use post-incident measurements to revise the scaling model.
+:::
+
+:::predict GKE CPU utilization stays below target while queue age and request latency rise whenever the third-party metadata endpoint slows; Pods are not CPU-bound and replica count is at its configured maximum. Should the team lower the CPU target to force more replicas?
+No. The evidence points to downstream wait and a maximum-replica ceiling, not CPU pressure. First inspect concurrency, queueing, endpoint latency, and safe downstream capacity; then choose a scaling signal that reflects pending work and adjust the cap only within quota and dependency limits. Lowering a CPU target may add Pods without improving blocked requests and could increase pressure on the dependency. Validate with a controlled load window.
+:::
 
 ## Summary
 

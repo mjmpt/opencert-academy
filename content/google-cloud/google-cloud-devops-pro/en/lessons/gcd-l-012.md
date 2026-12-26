@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a small image-processing API from a VM to Cloud Run. The security review finds that the container expects to write temporary files and invoke privileged host tools. The platform team must decide whether to preserve the old assumptions, change the application, or select a different runtime while maintaining a safe rollout.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,74 @@ Select based on required host access and operational ownership. Do not move an a
 
 The threat model also needs a clear boundary for outbound requests. An isolated process can still make harmful requests if its identity and network reach are broad. Limit egress where the architecture allows it, validate destinations in application code, and review logs for unusual calls. Rotate credentials through managed secret mechanisms instead of embedding them in the image. These controls complement the platform’s isolation boundary and help contain a compromised process. Reassess them whenever the service gains a new integration or tool.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming root in the image grants host root access. Cloud Run restricts host capabilities regardless of the configured Linux user.
 - Relying on sudo or privileged mode. Refactor the application or choose a runtime that supports the required operation.
 - Treating local container files as durable storage. Put authoritative state in an appropriate managed data service.
 - Giving an automation agent a human administrator identity. Create a narrow service identity and review every API permission.
 - Calling a successful deployment healthy. Validate requests, dependencies, logs, and service indicators before shifting production traffic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify Cloud Run host restrictions and namespace isolation.
 - Decide whether an application fits a serverless container contract.
 - Separate runtime isolation from IAM, network, and application authorization.
 - Plan a staged deployment with service health checks and rollback.
+:::
+
+### Runtime identity incident
+
+A Cloud Run revision starts and serves requests, but its log records a denied read of one named Secret Manager secret. The image digest changed while the service account did not. The first theory is that the new non-root container user cannot read a local file. That does not explain a managed secret access denial. A competing theory is blocked ingress, but the request reached application code. The team checks the revision’s runtime identity and the secret’s IAM policy, confirms the exact intended principal with the service owner, then grants only the required secret access at the narrowest suitable scope. It does not grant the deploying engineer project-wide access: the human deployer and runtime identity perform different jobs. The follow-up verifies startup and an expected request on a new revision. For future triage, distinguish startup or port-contract failures, invocation denial, and downstream authorization failures. Compare image digest, revision identity, secret reference, ingress, and traffic allocation before changing multiple controls. If all are changed together, the evidence that isolated the fault is lost. A passing deployment status also says nothing about whether a downstream dependency is authorized.
+
+:::predict Requests reach the revision, and logs identify a denied read of one secret by the unchanged service identity. Which boundary should be checked first, and what correction is appropriate?
+Check the runtime identity’s access to the named secret. Confirm the intended principal, grant only the needed secret access, and verify the new revision.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-012-runtime-boundary",
+  "type": "branch",
+  "title": "Triage a Cloud Run access failure",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The revision serves requests but logs a denied read of one secret by svc-orders. Which check comes first?",
+      "choices": [
+        {
+          "label": "Grant the deploying engineer broad project access.",
+          "verdict": "avoid",
+          "outcome": "The runtime principal remains unverified.",
+          "explain": "The human deployer is not the workload identity, and broad access exceeds the evidence."
+        },
+        {
+          "label": "Inspect svc-orders access to the named secret.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The evidence localizes the failure to workload authorization.",
+          "explain": "The request reached application code and the denial identifies a downstream secret read."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The owner confirms svc-orders should read only this secret. What is the correction?",
+      "choices": [
+        {
+          "label": "Grant the required access to svc-orders on that secret and verify a new revision.",
+          "verdict": "best",
+          "outcome": "The fix matches the named dependency.",
+          "explain": "Resource level access limits the correction to the confirmed workload dependency."
+        },
+        {
+          "label": "Make the service publicly invokable.",
+          "verdict": "avoid",
+          "outcome": "An unrelated boundary is weakened.",
+          "explain": "Invoker access controls callers and does not authorize secret reads."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

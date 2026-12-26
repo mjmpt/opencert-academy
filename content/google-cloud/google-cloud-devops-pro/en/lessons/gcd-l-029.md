@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor is moving its order API to Cloud Run. During a warehouse shift change, support sees delayed orders but cannot tell whether requests are slow, failing, or simply absent. The platform team needs useful signals across projects and a synthetic check that exercises the customer path.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,71 @@ Next, the team creates a synthetic monitor for a test endpoint. The script check
 
 To reduce metric waste, an operator opens Metrics Management and reviews ingestion volume, usage in queries, dashboards, and alert policies, along with cardinality. The operator does not blindly exclude every metric lacking a dashboard. A metric may support an alert, a service-level objective, or an investigation that occurs infrequently. For a candidate metric, the owner identifies its source, use, and effect of removal. Then the team updates instrumentation or an exclusion rule in a controlled change and checks that required alerts still have data.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Adding request identifiers as metric labels.** Put event-level identifiers in logs or traces and keep labels bounded.
 - **Treating a missing series as zero.** Check collection, permissions, filters, and time range before drawing that conclusion.
 - **Using only synthetic checks.** Pair external path tests with internal service and application telemetry.
 - **Creating a metric for every log message.** Derive a metric only from a stable event with an operational use.
 - **Assuming a metrics scope grants access.** Configure IAM separately and verify visibility from the scoping project.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a monitoring question to built-in metrics, custom metrics, log-based metrics, or synthetic checks.
 - Recognize how labels and resource dimensions affect time-series cardinality.
 - Explain what a metrics scope centralizes and what it does not change.
 - Choose an alert signal that represents an observable service condition and has an owner.
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-029-cardinality-branch",
+  "type": "branch",
+  "title": "Reduce metric cardinality safely",
+  "prompt": "Choose the safest evidence-led operational response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ingestion doubled after customer_id was added to a latency metric, while structured logs already retain that identifier. What should the team change first?",
+      "choices": [
+        {
+          "label": "Replace customer_id with bounded operational dimensions and retain request detail in controlled logs.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Metric schema corrected",
+          "explain": "This removes the unbounded series source while preserving the latency signal and event-level investigation path."
+        },
+        {
+          "label": "Exclude the entire latency metric from Monitoring.",
+          "verdict": "avoid",
+          "outcome": "Useful latency evidence lost",
+          "explain": "The evidence points to one unsafe label. Dropping the metric removes an important trend and alert input."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Instrumentation is updated. What evidence should close the change?",
+      "choices": [
+        {
+          "label": "Check only a quiet development hour and declare the reduction complete.",
+          "verdict": "avoid",
+          "outcome": "Peak behavior remains unknown",
+          "explain": "Low volume cannot show whether bounded dimensions behave at production scale or whether alerts still have data."
+        },
+        {
+          "label": "Check series volume during peak load and verify dashboards, alerts, and log-based investigation still work.",
+          "verdict": "best",
+          "outcome": "Cost and coverage checked",
+          "explain": "Representative traffic tests cardinality reduction and confirms the service remains observable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict Monitoring ingestion doubled after a metric gained a customer_id label; dashboards and alert policies show no use of that label, while structured request logs retain customer IDs. Should the team exclude the whole metric to control cost?
+No. The unbounded label is the cause, and removing the whole metric would discard its useful latency signal. Change instrumentation to retain bounded dimensions such as region and response class, move customer-level investigation to controlled logs, then verify series count and alert behavior over peak traffic. A general traffic increase is a competing explanation, but the timing and cardinality evidence identify the schema change. Review consumers before any exclusion.
+:::
 
 ## Summary
 

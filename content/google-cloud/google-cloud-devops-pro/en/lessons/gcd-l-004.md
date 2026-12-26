@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics provider runs a patient scheduling service in three Google Cloud projects. A production firewall rule was changed in the console during an incident, and the staging environment no longer matches production. The platform lead wants infrastructure changes reviewed, repeatable, and traceable to a ticket before a change reaches production.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,74 @@ For an emergency console edit, the operator records the resource, field, reason,
 
 A useful change record ties together the original ticket, source revision, automated checks, exact plan, approval, execution identity, and outcome. Keep secrets out of the source diff and logs. Inputs that vary between environments should be explicit, reviewed, and constrained to approved values. A reviewer should be able to answer what changes, where it changes, and which authority is making it happen without relying on an engineer's local shell history. Keep a documented threshold for changes that need additional review, such as organization-wide IAM, shared network routes, or deletion of durable storage. The threshold should reflect service impact and blast radius, not just the number of lines in a diff. Small changes can have a large effect when they alter a shared default.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a clean source diff as proof of safety.** Read the planned actions and affected dependencies as well as the code.
 - **Applying a plan after its inputs changed.** Recreate and review the plan for the exact revision and target.
 - **Allowing two controllers to own the same field.** Assign an authoritative owner or split resource boundaries.
 - **Putting credentials in variables committed to Git.** Use an approved secret and identity mechanism, and keep logs from exposing values.
 - **Accepting emergency drift indefinitely.** Reconcile the intended outcome into code after incident response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how declarative configuration records desired infrastructure state.
 - Choose version control and automated validation to make changes traceable.
 - Distinguish a generated plan from an approval or guarantee of safety.
 - Identify state, drift, and resource ownership as operational concerns.
+:::
+
+### Case review: Declarative drift
+
+A reviewed Terraform change previews replacement of a production database even though the ticket only changes a label. The source configuration shows the existing region and tier, while the plan reports a provider-computed field difference. One explanation is genuine configuration drift; another is a provider or state interpretation change that makes replacement appear necessary. Do not apply while the impact is unexplained. Compare the plan’s before and after values, state version, provider version, and resource lifecycle rules. Check whether an out-of-band change was made and whether the field is immutable for this resource. A refresh or provider upgrade can change the plan, but neither should be used as a blind way to silence it. Reproduce in a nonproduction deployment with the same provider and inputs. If the replacement is still required, obtain explicit data migration and recovery approval. A label-only ticket is not authorization for database replacement.
+
+:::predict A plan for a label-only change proposes database replacement, while state and source configuration otherwise agree. What is the safest next action?
+Hold apply and investigate the exact replacement diff, provider and state context in a comparable nonproduction deployment.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-004-terraform-replacement-branch",
+  "type": "branch",
+  "title": "Review an unexpected replacement plan",
+  "start": "plan",
+  "nodes": {
+    "plan": {
+      "prompt": "A label-only change proposes replacing the production database. Source and state show the same region and tier, but the plan includes a provider-computed field difference. What is the next decision?",
+      "choices": [
+        {
+          "label": "Apply because the requested source change only adjusts a label.",
+          "verdict": "avoid",
+          "outcome": "The plan's actual impact would be ignored.",
+          "explain": "The planned action, not the operator's intent, determines what apply may do. Replacement can interrupt service or data availability."
+        },
+        {
+          "label": "Hold apply and inspect the replacement diff, provider version, state version, and resource lifecycle behavior.",
+          "next": "reproduce",
+          "verdict": "best",
+          "outcome": "The destructive change remains blocked until its cause is understood.",
+          "explain": "The ticket does not authorize replacement. The evidence leaves provider interpretation and drift as competing explanations that need targeted comparison."
+        }
+      ]
+    },
+    "reproduce": {
+      "prompt": "The same provider and inputs reproduce the replacement in a nonproduction deployment. What should happen before any production apply?",
+      "choices": [
+        {
+          "label": "Determine whether the field is immutable, then obtain explicit migration and recovery approval if replacement is required.",
+          "verdict": "best",
+          "outcome": "A verified replacement is treated as a planned service change.",
+          "explain": "Reproduction supports a real provider or resource constraint. Production still needs an impact plan and owner approval beyond the label ticket."
+        },
+        {
+          "label": "Refresh state repeatedly until the plan stops showing replacement.",
+          "verdict": "avoid",
+          "outcome": "State churn could hide the cause without reducing risk.",
+          "explain": "Refresh is not a substitute for understanding an immutable field or provider behavior. Keep the plan evidence and resolve the difference explicitly."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

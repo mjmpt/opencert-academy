@@ -1,14 +1,47 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-028
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.3
+lang: ja
 title: 安全にロールバックしてサービス容量を回復する
 summary: 安全にロールバックしてサービス容量を回復する。証拠、範囲を限定した変更、測定に基づくフィードバックを通じて運用管理を適用します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/roll-back
+  title: Roll back a target
+  checked: '2026-12-13'
+  expect:
+  - Cloud Deploy creates a new rollout resource based on a previous release
+  - last release with a successful rollout
+  - last known good release
+- url: https://docs.cloud.google.com/deploy/docs/overview
+  title: Overview of Cloud Deploy
+  checked: '2026-12-13'
+  expect:
+  - triggering a rollout against the last successfully deployed release
+  - Cloud Deploy collects metrics and audit details
+- url: https://docs.cloud.google.com/run/docs/about-instance-autoscaling
+  title: About instance autoscaling in Cloud Run services
+  checked: '2026-12-13'
+  expect:
+  - Cloud Run autoscaling adjusts the number of container instances
+  - custom CPU and concurrency targets
+  - maximum instances limit is a limit for each revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 リリース後、クレーム処理サービスで障害率が上昇します。Cloud Deployでは本番環境へのロールアウトが完了したと表示される一方、インシデントダッシュボードでは新たに有効化されたコードパスで障害が発生していることが示されています。リリースマネージャーは既知の正常なリリースに戻し、トラフィックが実際に回復したことを確認し、次のデプロイに向けて安全な進行経路を確保する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -59,21 +92,25 @@ gcloud deploy targets rollback production \
 インシデント対応中は、チームがロールバックの証拠を保持します。リリース識別子、ロールアウトの状態、ターゲット、トラフィック分布、関連する指標の期間を記録します。これにより、対応者はロールバックの効果と、同時に発生した依存関係の復旧とを区別できます。インシデント記録には顧客識別子や運用上の詳細が含まれることがあるため、アクセス範囲を限定します。記録を承認済みの変更に紐付け、組織の保持ルールに従ってください。
 
 ロールバックのリハーサルでは、隠れた前提条件も特定できます。チームは非本番ターゲットを使って、リリースが引き続き利用可能であること、パイプラインのIDに必要な権限があること、アラートが復元されたバージョンを認識することを確認できます。リハーサルではCLI構文だけでなく、判断の流れと検証手順もテストします。各手順にかかる時間と、意図されたオペレーターがチームのアクセス制御下で実行できるかを記録します。リリースプロセスやスキーマポリシーが変わったら、運用手順書を更新します。
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ロールバックでデータも元に戻ると思い込む。** 書き込みとスキーマ変更を確認し、必要に応じて承認済みの補償計画を使用します。
 - **誤ったターゲットやリリースを選ぶ。** 実行前に環境と成功した履歴を確認します。
 - **ロールアウトのステータスだけで復旧を宣言する。** ユーザー向けのSLIと実際のトランザクションを確認します。
 - **欠陥のあるバージョンをスケールする。** 容量を増やす前に、正しいバージョンであることを確認します。
 - **インシデント後の対応を省略する。** 調査結果を、測定可能な成果を伴う担当者付きの変更に結び付けます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - マネージドデリバリーのロールバックで、以前のリリースからロールアウトがどのように作成されるか説明する。
 - ターゲット、リリース、状態の互換性、デプロイ後の健全性を確認する。
 - ロールバック、トラフィック切り替え、容量拡張を区別する。
 - コードのロールバックでは元に戻らないデータや依存関係の条件を認識する。
 - インシデントの証拠を使ってリリース管理と復旧時間を改善する。
+:::
+
+:::predict Cloud Deploy はロールアウト完了を示していますが、新しい本番リリースで決済タイムアウトが増加し、以前のリリースも利用可能です。完了ステータスはロールアウトが健全であることを示しますか？
+いいえ。完了はロールアウトの進行状況を示すもので、アプリケーションの健全性を示すものではありません。サービス指標とリリース固有の証拠を確認し、デプロイプロセスを通じて既知の正常なリリースへロールバックした後、トラフィックが実際に戻り、タイムアウトが減ったことを検証します。一時的な依存先の遅延もあり得るため、依存先テレメトリーと影響のないリビジョンを比較します。それでも新リリースへの集中は、調査中の封じ込めを支持します。ロールバックを記録し、失敗したリリースを診断用に保持します。
+:::
 
 ## まとめ
 

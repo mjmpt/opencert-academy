@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A payment services company has production workloads in four projects and a separate operations project. The on-call team sees only the operations project’s metrics, while a compliance review asks whether a regional policy guarantees that all telemetry and application data stay in one jurisdiction. The platform lead must improve visibility and describe the actual control boundaries accurately.
+:::
 
 ## What you need to know
 
@@ -91,20 +92,28 @@ For audit evidence, keep separate records for the hierarchy policy, metrics scop
 
 Use staged rollout. Begin with a test folder and one representative project. Confirm that authorized teams can deploy in approved locations, unauthorized locations fail with a clear policy error, and responders can query the required telemetry. Expand to additional folders after service owners approve the effect. Record exceptions with an owner and review date instead of weakening a broad parent policy without traceability.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming a metrics scope grants every permission.** It provides a shared query view, while IAM still controls access and administration.
 - **Assuming a monitoring project stores all monitored metrics.** The scope aggregates visibility; it does not relocate the source time series.
 - **Calling a location constraint a complete residency guarantee.** It covers supported resource creation behavior and has documented limitations.
 - **Expecting old resources to become compliant automatically.** Inventory and migrate them using each service’s process.
 - **Using one policy test identity.** Test the actual deployment principal because its permissions and workflow differ from an administrator’s.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a metrics scope when operators need a multi-project metrics view.
 - Distinguish scoping project administration from monitored project ownership.
 - Identify the location constraint’s nonretroactive and service-specific behavior.
 - Separate telemetry visibility, IAM authorization, and data residency evidence.
+:::
+
+### Case review: Monitoring scope
+
+A service owner says the dashboard lost a production time series after a project migration. The destination project is visible in the metrics scope, and the dashboard query still names the original metric type. Competing causes include a changed monitored-resource label, a time-range mismatch, or an ingestion delay. First test the metric in Metrics Explorer using the destination project and a narrow recent interval. Then inspect the resource labels and project identity recorded on a known-good time series. A metrics scope controls which projects can contribute monitoring data; it does not rename metrics or repair a query that filters on an obsolete project label. If the data is present under a different resource identity, update the query deliberately and preserve a before-change comparison. If it is absent, check ingestion and permissions before broadening the scope. A scope change that adds unrelated projects can mask the actual defect and expose dashboards to confusing duplicate series.
+
+:::predict The destination project appears in the metrics scope, and Metrics Explorer shows recent points with a new project label. What is the likely correction?
+Update the dashboard filter to match the observed resource labels, then compare the result against the known-good series.
+:::
 
 ## Summary
 

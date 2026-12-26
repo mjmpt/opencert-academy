@@ -35,8 +35,9 @@ status: draft
 exam_version: Exam guide live November 23, 2026
 ---
 
-## Scenario
+:::brief Scenario
 A payroll platform has a 99.9% availability objective over a rolling 30-day window. An infrastructure change is scheduled after a month with higher failure rates, while the customer agreement permits a lower level of availability. Product leadership asks whether the team should ship the change, pause releases, or alter the objective. The SRE team must make the decision from a user-relevant indicator, a measurable objective, and the remaining error budget.
+:::
 
 ## What you need to know
 
@@ -78,22 +79,73 @@ The business SLA is checked separately. It promises a monthly service level unde
 
 Record the SLI, objective, period, remaining budget, burn rate, change decision, and follow-up owner. Repeated misses call for investigation and system improvement. Lowering the target to make reports green does not improve reliability.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using an infrastructure metric as a proxy for user success.** Validate that the SLI tracks an outcome users notice.
 - **Changing the denominator during an incident.** Keep eligible-event rules stable and explain any approved change.
 - **Confusing an SLO with an SLA.** Read the contract for external commitments and use the SLO to manage operations.
 - **Treating budget as a fixed number of minutes.** Calculate it from the SLI, goal, traffic, and compliance period.
 - **Freezing every change at low budget.** Define a risk policy that distinguishes feature work from reliability mitigation.
 - **Setting 100% as a target.** A 100% SLO leaves no error budget and can make rational change decisions impossible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select request-based or windows-based SLI methods that fit the user requirement.
 - Identify the SLI, target, and compliance period that define an SLO.
 - Calculate the simple error budget from eligible events and the target percentage.
 - Distinguish internal reliability objectives from external contractual commitments.
 - Apply budget and burn-rate signals to change decisions, including mitigation and rollback.
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-022-budget-branch",
+  "type": "branch",
+  "title": "Protect payroll reliability",
+  "prompt": "Choose the safest evidence-led operational response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The payroll SLI meets its 30-day target, but recent request failures are concentrated during submissions. What should the SRE do before approving the infrastructure change?",
+      "choices": [
+        {
+          "label": "Inspect the SLI definition and recent request-level failures, then hold the change while assessing current budget burn.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Current impact assessed",
+          "explain": "The aggregate window can hide a fresh cluster. Verify denominator, user workflow, and burn before adding change risk."
+        },
+        {
+          "label": "Proceed because the rolling monthly number remains above target.",
+          "verdict": "avoid",
+          "outcome": "Recent failures ignored",
+          "explain": "A passing aggregate does not establish current health. The submission path is already showing user impact."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The request SLI confirms a fast burn and the candidate change is not required for recovery. What is the next action?",
+      "choices": [
+        {
+          "label": "Defer the change, restore stable service, and resume only after the agreed indicator and budget policy support it.",
+          "verdict": "best",
+          "outcome": "Change risk contained",
+          "explain": "This protects users while leaving the objective and measurement intact. Reassess after recovery with the service owner."
+        },
+        {
+          "label": "Redefine eligible requests to exclude the failing submission path.",
+          "verdict": "avoid",
+          "outcome": "Measurement loses user meaning",
+          "explain": "Changing the denominator to hide failures corrupts the indicator and does not restore payroll submissions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The payroll availability SLI is 99.94% for the rolling window, yet the last 40 minutes show 18% failed employee submissions while health checks remain green. Should the team treat the month’s SLI as proof that the scheduled change is safe?
+No. The SLI is aggregated over a longer window and may conceal a concentrated current failure. Validate the request-based indicator, its eligible-request denominator, and the affected workflow before deciding. Green process checks are a competing but weaker signal because they do not establish successful user submissions. Pause the risky change while investigating the recent burn and restore service reliability.
+:::
 
 ## Summary
 

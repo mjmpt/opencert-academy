@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company moved its recommendation service and internal data jobs to Google Cloud. The finance team sees rising spend but cannot tell whether it comes from production traffic, idle test environments, or a new generative AI feature. Engineering must forecast the expected run rate, give teams usable alerts, and reduce waste without creating an outage or promising a false spending cap.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,26 @@ The team evaluates Provisioned Throughput using measured steady demand, not the 
 
 Each month the owners review actual versus forecast cost, unallocated spend, recommendation status, workload performance, and actions completed. They assign an owner and due date to every accepted opportunity. Rejected recommendations include a short reason, such as a peak capacity requirement or a dependency that cannot yet be retired. This creates a financial review with evidence, not merely a spreadsheet of cuts.
 
-## Common pitfalls
+:::predict A project budget alert crossed 80% after a planned traffic increase; billing export attributes most growth to one batch workload, and the budget does not stop usage. What should the owner do?
+Confirm forecast and attribution, then apply an explicit workload control or schedule change with the service owner; treat the budget notification as a signal, not an automatic cap.
+:::
 
+:::warning Common pitfalls
 - **Treating a budget alert as a spending cap.** Confirm the budget type and enforcement behavior.
 - **Forecasting from a single average month.** Include growth, peaks, schedules, and architecture assumptions.
 - **Applying a rightsizing suggestion from average utilization alone.** Check saturation and service objectives at peak load.
 - **Buying reserved throughput for the maximum spike.** Measure steady demand and quantify low utilization risk.
 - **Reducing model cost without a quality check.** Validate output quality and latency against a representative task set.
 - **Ignoring unallocated cost.** Fix label ownership so teams can act on the largest drivers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish cost detection, attribution, forecasting, and optimization controls.
 - Recognize that alerts-only budgets notify but do not cap usage.
 - Select model and processing options based on latency, token volume, and demand variability.
 - Evaluate Provisioned Throughput against sustained demand and utilization risk.
 - Review cost recommendations against workload reliability and service objectives.
+:::
 
 ## Summary
 

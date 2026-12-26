@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team has enabled an AI coding assistant in its developers’ IDEs. Engineers want the assistant to inspect repository issues and query a staging service through MCP. The security review finds that one proposed local server would inherit each engineer’s broad cloud credentials. The team must preserve useful assistance while restricting what the assistant can read and change.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,76 @@ The assistant is configured in the IDE according to the server’s documentation
 
 During periodic review, the platform team checks whether the server is still needed, whether its version changed, and whether its permissions remain minimal. If the tool adds a new write operation, the team evaluates it as a new capability rather than accepting it automatically. If a security incident occurs, administrators can revoke the dedicated identity and remove the server configuration without rotating every developer’s personal credential.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the assistant’s suggestion is validated because it cites a source.** Verify the current documentation and test the behavior.
 - **Running an MCP server with broad developer credentials.** Use a dedicated, narrow identity and remove unneeded credential inheritance.
 - **Granting write tools when read access is enough.** Match enabled operations to the concrete workflow.
 - **Sending production logs or customer data into prompts.** Classify and redact input before sharing it with the assistant.
 - **Letting an agent execute deployment steps from a workstation.** Keep production deployment behind reviewed pipeline controls.
 - **Treating a server update as a routine editor update.** Reassess code, dependencies, permissions, and behavior after changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how MCP servers extend an AI assistant and why they require trust review.
 - Distinguish tool access from approval of generated code.
 - Apply least privilege to identities and tool operations.
 - Keep sensitive information out of unapproved development contexts.
 - Retain human review, tests, and deployment gates around AI-generated changes.
+:::
+
+### MCP tool review
+
+A developer requests an MCP server for repository suggestions. The proposed server can run arbitrary commands and read a production configuration directory. The team considers inaccurate model output, but the immediate boundary is tool capability and process access. They inventory the server source, version, identity, tools, files, and outbound connections. A competing claim is that IDE citations make the integration safe. Citations help a developer inspect grounding; they do not prove tool calls are harmless or data stays in an approved boundary. The owner removes production access and unnecessary execution capability, then tests a reviewed server against a disposable repository using a nonproduction identity. Evaluate suggestion quality, tool invocations, errors, and data paths separately. Developers review generated changes with ordinary engineering controls. One successful demonstration does not replace code review, access recertification, or maintenance of server versions. Approve an ongoing integration only when it has a named owner and a documented purpose. Restrict its working directory and identity where supported. If the task only needs repository reading, do not infer it needs shell write access. Remove the pilot when no owner accepts its continuing review obligations.
+
+:::predict The IDE assistant cites code sources, but its MCP server can execute commands and read production configuration. What must the pilot owner do before activation?
+Reject this configuration. Remove production data access and unnecessary command capability, review the server and identity, then test the constrained setup with disposable nonproduction material.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-014-mcp-review",
+  "type": "branch",
+  "title": "Review an MCP development pilot",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The MCP server can execute arbitrary commands and read production configuration, although the pilot needs repository suggestions. What comes first?",
+      "choices": [
+        {
+          "label": "Enable it because IDE citations make tool actions safe.",
+          "verdict": "avoid",
+          "outcome": "The capability boundary remains uncontrolled.",
+          "explain": "Citations aid inspection but do not constrain what a server executes or reads."
+        },
+        {
+          "label": "Reject this configuration and remove unnecessary command capability and production access.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The pilot scope now matches its task.",
+          "explain": "Execution and production data access exceed the stated need and require restriction before activation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After constraining the server and naming an owner, how should the pilot proceed?",
+      "choices": [
+        {
+          "label": "Allow automatic merge after one successful suggestion.",
+          "verdict": "avoid",
+          "outcome": "A single demo is mistaken for assurance.",
+          "explain": "One successful result says nothing about future output, permissions, or updates."
+        },
+        {
+          "label": "Test on disposable nonproduction data, review tool invocations, and review generated changes normally.",
+          "verdict": "best",
+          "outcome": "The pilot tests utility and operational boundaries.",
+          "explain": "A controlled repository tests behavior while preserving human review of code and tool activity."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A media company deploys a new Cloud Run revision for its account API. Most requests remain fast, but some customers report timeouts during the morning traffic peak. Average latency looks normal, and the team is considering adding instances without knowing whether requests wait for capacity, execute slowly, or stall on a dependency.
+:::
 
 ## What you need to know
 
@@ -70,22 +71,26 @@ Record the hypothesis, evidence, and result in the incident timeline. For exampl
 | Client error has no matching Cloud Run request | Upstream gateway or network path | Load balancer, gateway, DNS, routing, firewall |
 | p99 rises while average remains stable | Limited slow-request population | Filter by revision, region, request type, and trace |
 
-## Common pitfalls
+:::predict Cloud Run p95 latency rose from 400 ms to 2.1 s after a release; request volume is stable, instance startup latency is unchanged, and traces show 1.4 s inside a database call. Which hypothesis fits best?
+Investigate the database dependency and the released query path first, using correlated traces and logs; the stable startup evidence does not support scaling cold starts as the primary cause.
+:::
 
+:::warning Common pitfalls
 - Scaling instances before identifying where latency accumulates can add cost without fixing a dependency bottleneck. Use latency breakdowns first.
 - Looking only at the mean hides tail regressions. Compare percentiles and segment by revision or region.
 - Assuming low CPU means there is no saturation overlooks single-threaded code and worker-pool limits. Inspect concurrency and application queues.
 - Treating a missing trace as proof of no dependency call ignores sampling and instrumentation gaps. Check logs and add explicit spans where needed.
 - Blaming Cloud Run for an error that never reached the service wastes time. Compare client, gateway, and platform records.
 - Changing timeout and concurrency settings together makes the result hard to interpret. Adjust one control and observe the same traffic pattern.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Scope a latency symptom by time, revision, region, and percentile.
 - Use pending and execution latency to distinguish routing or capacity delay from application work.
 - Correlate Cloud Monitoring metrics with request logs and traces.
 - Check upstream gateways and dependencies when the platform has no matching request.
 - Choose a mitigation based on evidence rather than a single average metric.
+:::
 
 ## Summary
 

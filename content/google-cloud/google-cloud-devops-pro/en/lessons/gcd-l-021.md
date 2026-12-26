@@ -43,8 +43,9 @@ status: draft
 exam_version: Exam guide live November 23, 2026
 ---
 
-## Scenario
+:::brief Scenario
 A regional retailer runs a checkout API on Cloud Run. A release candidate passed unit tests, but the security team found that the build identity can modify production IAM and the release process deploys a mutable image tag. The platform group needs a pipeline that limits build authority, evaluates image findings, and makes production verify evidence for the exact artifact that passed review.
+:::
 
 ## What you need to know
 
@@ -98,22 +99,26 @@ This fragment only identifies the build identity and image label. It does not im
 
 Test both deployment paths: an authorized digest deploys, and an image without required evidence is denied. Audit policy changes, signer access, and deployment decisions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Trusting a mutable tag.** Resolve and approve the digest, then deploy that same digest.
 - **Treating a completed scan as a pass.** Evaluate results against a written policy; pending or unavailable results are not clean results.
 - **Giving the build identity production administration.** Separate build and deploy authority and grant only needed permissions.
 - **Assuming provenance is an approval.** Add a policy decision and a trusted attestation when deployment must require approval evidence.
 - **Letting the signer share unrestricted build authority.** Protect signing and restrict who can request signatures.
 - **Skipping negative tests.** Verify that missing or invalid attestations block the production deployment path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a dedicated user-managed build identity when default permissions are too broad.
 - Distinguish vulnerability findings, provenance, attestations, and deployment enforcement.
 - Explain why image digests bind scan and approval evidence to an immutable artifact.
 - Select least-privilege IAM boundaries across build, signing, and deployment stages.
 - Evaluate what a scan can and cannot establish about an artifact.
+:::
+
+:::predict A checkout release has digest sha256:7ac9 in the scan record, but the production revision resolves the mutable tag to sha256:91bd. The build log shows source revision 4f2c and successful tests. Is the production image covered by the scan and test evidence?
+No. The digest mismatch means the deployed bytes differ from the reviewed artifact, regardless of the shared tag. Hold or roll back deployment, resolve the immutable digest, and require provenance plus the required attestation for that digest. The competing explanation is that the tag merely moved after a safe promotion; that still breaks the evidence chain. A successful build log describes the earlier digest, not the current one.
+:::
 
 ## Summary
 

@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company runs separate production projects for its order API, data pipeline, and warehouse dashboard. Each team created a VPC, so security rules and subnet ranges now differ. The network group wants central control of routes and firewalls while application teams retain control of their compute resources.
+:::
 
 ## What you need to know
 
@@ -80,20 +81,53 @@ For a service project already running workloads, build a migration plan instead 
 
 Organization policies can further constrain eligible host projects or subnets. These constraints affect new attachments or new resources in documented ways, and some do not affect existing attachments or resources. Read the specific constraint’s behavior before using it as a migration control. Test the policy with the deployment identity that production pipelines use, because a human administrator may have different permissions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting project attachment to move existing VMs.** Attachment enables participation; existing resources may need recreation or a supported migration.
 - **Granting service administrators network administrator permissions.** This defeats the separation of duties. Grant subnet use at the required scope.
 - **Sharing every subnet by default.** Future subnets may become available more broadly. Share all only when that is the intended boundary.
 - **Assuming the host project pays for every workload.** Workload resources are attributed to their service projects under the documented billing model.
 - **Ignoring subnet region.** Choose a zone compatible with the subnet’s region and validate this in deployment configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the host project as the owner of the shared network and service projects as workload containers.
 - Select Shared VPC when teams need separate project administration with centrally managed networking.
 - Distinguish permission to use a subnet from permission to administer its network.
 - Plan explicit migration for existing resources rather than assuming attachment changes them.
+:::
+
+### Case review: Shared VPC ownership
+
+A product team reports that a new service project cannot create a VM on subnet `apps-prod`. The host project owner confirms the subnet exists and the service project is attached. Two explanations remain: the VM request names a subnet in the wrong region, or the deploying identity lacks the required host-project network permissions. Read the failed operation details and compare the requested region and subnet URI with the subnet inventory. If they match, inspect the service account and its network-use permissions on the host project. A third possibility is an organization policy or quota restriction, which should be tested from the returned error rather than inferred from the project attachment. Attachment provides access to shared network resources under the configured model; it does not grant every workload identity permission to use every subnet. Keep billing and service ownership in their respective projects, and avoid moving the subnet simply to make the error disappear.
+
+:::predict The VM request names the correct regional subnet and the error identifies a permission denial for the deployment service account. What should the administrator check next?
+Review the required host-project network permissions for that service account and grant only the needed access.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-002-shared-vpc-branch",
+  "type": "branch",
+  "title": "Resolve the shared subnet deployment failure",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "The service project is attached to the host project. The failed VM operation names subnet apps-prod-us in the requested region and reports a permission denial for the deployment service account. What do you inspect?",
+      "choices": [
+        {"label": "Check the service account's required network-use permissions on the host project and subnet.", "next": "verify", "verdict": "best", "outcome": "The evidence points to authorization at the shared network boundary.", "explain": "The operation reports permission denial and names the correct regional subnet. Confirm the exact principal and grant only the required host-project access."},
+        {"label": "Move the subnet to the service project and retry with a project owner account.", "verdict": "avoid", "outcome": "Ownership and least privilege would be changed without diagnosing the denial.", "explain": "The subnet exists in the intended host project and the error identifies a principal. Moving it and using an owner account would obscure the permission gap."}
+      ]
+    },
+    "verify": {
+      "prompt": "A narrow network-use permission is added for the deployment identity. What evidence confirms the fix?",
+      "choices": [
+        {"label": "Repeat the deployment with the same identity and subnet, then confirm the VM operation succeeds.", "verdict": "best", "outcome": "The original failing path is tested directly.", "explain": "Keeping identity, region, and subnet constant isolates the permission change and produces useful audit evidence."},
+        {"label": "Treat successful project attachment as proof and close the ticket without another operation.", "verdict": "avoid", "outcome": "The effective permission has not been validated.", "explain": "Attachment establishes the shared VPC relationship but does not prove this service account can use the subnet."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

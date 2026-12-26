@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media platform is replacing a recommendation service used by several customer applications. The new build passes integration tests, but a full production switch could affect every region at once. The on-call team needs a rollout plan that advances only when staged traffic and service signals support the next step.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,28 @@ A canary strategy depends on an old version that can share traffic. When no old 
 
 A sensible rollout design also considers regional diversity. If the product operates in multiple regions, one region may act as an early stage only when it represents the dependencies and traffic patterns of later regions. A region with different data residency, network path, or customer mix may not be a valid proxy. Document the assumptions and monitor each expansion.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a tiny canary without enough requests.** Define a minimum sample requirement and mark sparse data inconclusive.
 - **Advancing because a dashboard is empty.** Treat missing samples as unknown, not as zero failures.
 - **Assuming the first deployment includes canary phases.** Confirm whether an existing version is available for traffic splitting.
 - **Ignoring database compatibility.** Make schema changes safe across both old and new application versions.
 - **Stopping measurement at 100% traffic.** Watch for delayed effects during a defined stabilization period.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a staged strategy that reduces blast radius while producing meaningful evidence.
 - Explain how canary phases and verification jobs relate in Cloud Deploy.
 - Use telemetry thresholds and minimum samples to decide whether to advance.
 - Recognize that rollback depends on compatibility and a recoverable prior version.
+:::
+
+### Canary gate review
+
+A team proposes promotion after ten minutes if CPU remains below 70 percent. The new revision receives half as many requests as the stable revision. CPU may pass while latency or errors worsen. The team adds customer-facing success and latency measures, keeps CPU as diagnostic evidence, and requires representative volume. A possible explanation for higher latency is a different request mix. Comparing request classes shows similar traffic, and the latency regression persists, supporting a change-related issue. A canary limits exposure; it does not make weak metrics meaningful. Define metric source, evaluation interval, minimum sample, threshold, and action for missing data before rollout. The gate should pause when required telemetry is absent. Include an owner who can interpret results and a recovery plan. Metrics from Google Cloud Observability should be scoped to the delivery pipeline and target under review. Watch for delayed data, smoothing windows, and unrelated traffic. A named 25 percent stage describes a rollout step, not statistical confidence. Record stage timing and decision. If analysis pauses, check data quality and rollout state before manually advancing. A forced promotion needs an owner and rationale. For an initial deployment there is no old version for direct comparison, so establish a suitable baseline rather than inventing a control.
+
+:::predict At a 25 percent canary, CPU passes but latency is higher than the stable revision under comparable volume and request mix. Should promotion continue?
+Pause promotion. The customer-facing regression is direct negative evidence; passing a CPU-only threshold does not establish acceptable service behavior.
+:::
 
 ## Summary
 

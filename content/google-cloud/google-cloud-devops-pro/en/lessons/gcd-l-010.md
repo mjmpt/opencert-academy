@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail group has separate GKE clusters for checkout, analytics, and development across projects. Platform staff need a shared view and consistent fleet features, while service owners must retain control of their cluster workloads. The change ticket asks whether registering the clusters in one fleet means merging their runtime or access boundaries.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,28 @@ Fleets help normalize management across clusters. They do not erase cluster boun
 
 For a staged rollout, define an exit condition before adding more members. The team can require the first cluster to remain healthy for a full business cycle, then review access logs and feature behavior. If a member is decommissioned, remove or update its membership through the documented lifecycle and reconcile the inventory. This closes the loop between fleet records and active infrastructure. Keep a contact for each member so an alert or policy change reaches an accountable service owner. A fleet inventory is useful only when ownership and lifecycle data stay current.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming membership merges clusters. Each cluster remains a separate runtime with its own workloads and configuration.
 - Registering every cluster by project pattern. Check environment, owner, eligibility, and intended feature scope first.
 - Treating fleet visibility as workload authorization. Validate IAM and Kubernetes permissions independently.
 - Assuming external cluster registration moves application traffic. The Connect Agent supports management connectivity; design application networking separately.
 - Enabling a fleet feature without checking its prerequisites. Read the feature’s cluster type, version, and identity requirements before rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a logical fleet from a single Kubernetes cluster.
 - Select membership based on ownership, environment, and feature scope.
 - Explain the role of the fleet host project and Connect Agent.
 - Preserve project, cluster, network, and workload authorization boundaries.
+:::
+
+### Case review: Fleet scope review
+
+A platform operator registers the checkout cluster in the production fleet. The fleet inventory now shows the cluster, but the workload team cannot read a namespaced deployment and assumes fleet registration should grant access. A competing explanation is that the fleet feature requires additional configuration, but membership alone is not Kubernetes authorization. Test the operator’s Kubernetes identity against the namespace and inspect the relevant RBAC binding. Separately verify that the intended fleet feature is enabled and healthy. The two checks answer different questions: fleet membership confirms a management relationship, while Kubernetes authorization determines workload actions. Do not grant broad cluster-admin rights to resolve a namespace read failure. If the task is fleet-level visibility, use the narrow fleet permissions required; if it is workload access, request a namespace-scoped role from the service owner. Record both outcomes so fleet health is not confused with application health.
+
+:::predict The checkout cluster is listed as a fleet member, but a workload engineer receives a Kubernetes forbidden response reading one namespace. What boundary should be checked?
+Inspect the engineer’s Kubernetes identity and namespace RBAC binding; fleet membership does not grant workload access.
+:::
 
 ## Summary
 

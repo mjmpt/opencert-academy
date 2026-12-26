@@ -1,14 +1,54 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-039
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.1
+lang: ja
 title: エージェントの実行経路と運用状態を監視する
 summary: エージェントのテレメトリーを計測し、トレースとツールのパフォーマンスを調査して、遅延と障害を減らしながら機密性の高い会話データを保護します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/scale/runtime/monitoring
+  title: Set up monitoring for Agent Runtime
+  checked: '2026-12-13'
+  expect:
+  - Agent Runtime automatically collects and processes operational metrics for deployed agents
+  - Request count
+  - Request latencies
+- url: https://docs.cloud.google.com/stackdriver/docs/observability/agent-observability
+  title: Agent observability in Google Cloud
+  checked: '2026-12-13'
+  expect:
+  - Application Monitoring in Google Cloud provides both agent observability and application observability
+  - Logs provide information about events and errors
+  - Traces provide information about execution paths
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing
+  title: Set up tracing for agents
+  checked: '2026-12-13'
+  expect:
+  - Cloud Trace lets you analyze the performance of your agents by tracing the timeline of operations for each query
+  - enables the agent traces, logs, and metrics
+  - doesn't include prompts and response data
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/traces
+  title: View agent traces
+  checked: '2026-12-13'
+  expect:
+  - a directed acyclic graph (DAG) of its spans, inputs and outputs, and metadata attributes
+  - Configure agent tracing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新しいナレッジコネクタとツールを有効にした後、サポートエージェントの応答に時間がかかるようになりました。月次アプリケーションダッシュボードでは平均応答時間は依然として良好ですが、顧客からは応答の間や、ときどき同じアクションが重複するという報告があります。オンコールチームは、遅延の原因がモデル呼び出し、ツール呼び出し、エージェントランタイムのどれにあるかを特定し、診断データに顧客のプロンプトが含まれていないか確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,22 +95,72 @@ Agent Runtime は、デプロイ済みエージェントの運用メトリクス
 
 簡潔な運用ダッシュボードには、トラフィック、p95 レイテンシ、エラー率、モデルとツールのレイテンシ、リクエストあたりの呼び出し数、ランタイム使用率を表示します。アラートでは、定義済みの評価期間を使って集計メトリクスを確認します。ランブックには、アラートからトレースへ進み、次に関連ログと担当する依存先を確認する手順を記載します。また、テレメトリーのエクスポートとサンプリングにより、個別のトレースが遅れて届いたり、欠落したりする場合があることも記載し、応答担当者がトレースの不在を根拠として使う前に、取得範囲を確認できるようにします。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcd-039-agent-tool-latency",
+  "title": "エージェント検索の回帰",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "エージェントのリクエスト量は安定していますが、検索コネクタ変更後に p95 が上昇し、トレースには検索スパンの繰り返しがあります。最適な調査はどれですか？",
+      "choices": [
+        {
+          "label": "すべてのエージェントリクエストでプロンプトと応答の内容記録を有効にする。",
+          "verdict": "avoid",
+          "outcome": "調査には不要なメッセージ本文まで収集されます。",
+          "explain": "この運用比較に広範な内容記録は不要であり、機密データの露出範囲を広げます。"
+        },
+        {
+          "label": "リクエスト ID を使い、コネクタのバージョン別に検索スパンの時間と空結果ログを比較する。",
+          "verdict": "best",
+          "outcome": "メッセージ本文を収集せずにコネクタ別の遅延を調べられます。",
+          "explain": "運用スパンとログを使えば、既存の内容記録境界を維持したままコネクタの仮説を検証できます。",
+          "next": "node-2"
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "新しいコネクタバージョンが空結果を返し、再試行を発生させています。モデルスパンには変化がありません。担当者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "テストデプロイで再試行処理またはコネクタの動作を修正し、リクエストあたりの呼び出し数、レイテンシ、品質を比較する。",
+          "verdict": "best",
+          "outcome": "ツールの再試行を減らすと処理時間が短縮するか確認できます。",
+          "explain": "繰り返されるツールスパンが追加時間を説明し、モデルスパンが変わらないため、容量の仮説は弱まります。品質も含めてコネクタ修正を検証します。"
+        },
+        {
+          "label": "エージェント応答全体が遅いため、モデル容量を増やす。",
+          "verdict": "avoid",
+          "outcome": "容量を変更しても検索の呼び出しが繰り返されます。",
+          "explain": "モデルの処理能力を増やしてもコネクタの再試行動作は変わりません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict 検索ツール変更後にエージェントの p95 レイテンシが上昇しました。リクエスト数は一定で、トレースには検索スパンの繰り返しがあり、プロンプト内容の記録は無効です。最初の修正を決めるため、どの証拠を使うべきですか？
+リクエスト ID を使い、ツール呼び出し数、ツールレイテンシ、空結果ログ、バージョン導入時刻を比較します。別途データレビューで許可されない限り、プロンプト記録は無効のままにします。
+:::
+
+:::warning よくある落とし穴
 - **単一の平均値をエージェントの性能として扱う。** パーセンタイル、障害、リクエストごとの作業量を比較します。
 - **遅延の場所を特定する前にモデルやランタイムの容量を増やす。** トレースを使い、推論、ツール、アプリケーションコードを区別します。
 - **組み込みメトリクスにフレームワークのテレメトリーがすべて含まれると思い込む。** 最新のランタイムと SDK の構成を確認します。
 - **トレースがないことを、遅いリクエストがなかった証拠として扱う。** サンプリング、エクスポートの遅延、スコープ、計測を考慮します。
 - **トラブルシューティングのためにプロンプトを既定で記録する。** 内容記録の個別の制御とデータ取り扱いを確認してから有効にします。
 - **運用状態を応答品質の代わりとして使う。** 対応している評価指標を別途監視します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - メトリクス、トレース、ログを組み合わせて、エージェントのレイテンシや障害の原因を特定する。
 - モデル、ツール、ランタイム、エンドツーエンドのパフォーマンス指標を区別する。
 - テレメトリーの前提条件を確認し、サンプリングやエクスポートの遅延による欠落を解釈する。
 - 運用メタデータと、機密性の高いプロンプトや応答の記録を区別する。
 - 比較可能なトラフィック、レイテンシ、エラー、品質指標を使って最適化を検証する。
+:::
 
 ## まとめ
 

@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has separate Google Cloud projects for development, quality assurance, and production. Engineers maintain Terraform locally, and a missed input caused a production deployment to use the wrong network. The platform team wants a managed deployment record with previews, revisions, and an auditable execution path.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,28 @@ If a preview proposes replacing a shared network, stop and investigate before ap
 
 An operational handoff should include deployment name and location, source revision, input set identifier, preview result, approval record, execution identity, resulting revision, and post-deployment checks. Avoid embedding sensitive values in the handoff. This record supports an audit and gives the on-call engineer enough context to tell a failed preview from a partially completed apply.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using Infra Manager for application rollout orchestration.** Keep infrastructure lifecycle separate from application traffic and health management.
 - **Assuming the managed runner is persistent.** Treat its Cloud Build environment as ephemeral and use documented runtime capabilities.
 - **Reusing unvalidated production inputs in another environment.** Check project, region, and policy boundaries before preview and apply.
 - **Approving a preview for a moving source reference.** Pin the source revision so the applied configuration matches reviewed content.
 - **Treating retries as proof that an apply fully succeeded.** Inspect logs, deployment status, state, and actual service health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how Infra Manager executes Terraform configurations and tracks revisions.
 - Decide when managed infrastructure execution fits a Google Cloud deployment workflow.
 - Use preview output as input to a review and authorization decision.
 - Distinguish infrastructure resource management from application delivery.
+:::
+
+### Case review: Infrastructure Manager update
+
+An Infrastructure Manager deployment preview succeeds, but the update later fails before resources change. The preview used the expected Terraform configuration and a pinned provider, so reviewers initially suspect a transient service issue. The operation record instead shows that the deployment runtime could not read a referenced object from the input bucket. Competing explanations include a malformed resource plan or insufficient permissions on the destination project. Separate the phases: preview validates a proposed Terraform plan, while execution still depends on runtime access to inputs and APIs. Confirm the deployment identity, bucket object path, and access scope, then inspect the update operation status. Do not broaden project-wide permissions until the failing read is identified. If permissions are correct, check whether the object generation or path changed between preview and update. Preserve the deployment record and rerun only after the input is stable. A successful preview is evidence about the plan, not proof that every execution dependency will work.
+
+:::predict A preview completed, but the update operation records a denied read of the declared input object. What evidence should be checked before retrying?
+Verify the deployment identity, exact object path and access to that object, including whether the referenced generation changed.
+:::
 
 ## Summary
 

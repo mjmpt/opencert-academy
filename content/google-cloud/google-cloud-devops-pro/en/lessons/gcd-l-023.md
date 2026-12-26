@@ -36,8 +36,9 @@ status: draft
 exam_version: Exam guide live November 23, 2026
 ---
 
-## Scenario
+:::brief Scenario
 A healthcare software team promotes a container from test to production after a scanner reports no critical findings. A release engineer notices that the deployment uses a tag that was repointed after the scan completed. The team needs evidence that follows the exact image through review and a control that rejects an image when required evidence is absent.
+:::
 
 ## What you need to know
 
@@ -91,21 +92,25 @@ A reviewer can trace a rejected release in this order:
 
 Do not infer that a successful build implies successful scanning, or that a successful scan implies an approved deployment. Each stage has its own output and failure conditions. Alert on delays and failed stages so an operator knows whether the release is blocked by a real finding, missing data, or policy configuration. Re-run checks only against the captured digest; rebuilding changes the artifact and requires new evidence.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Deploying a mutable tag after scanning.** Carry the digest from the scan through deployment and compare it with the attested digest.
 - **Treating no findings as proof of safety.** Check scan completion and understand the coverage and policy threshold.
 - **Using provenance as an approval.** Provenance describes the build; a separate trusted decision must authorize release.
 - **Signing before checks finish.** Restrict signing to the stage that evaluates all required evidence.
 - **Letting the build edit its own enforcement policy.** Separate policy administration from build and deploy identities.
 - **Reusing evidence after a rebuild.** Require evidence for the new digest, even when source revision appears unchanged.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish vulnerability findings, build provenance, attestations, and deployment policy.
 - Follow an artifact by digest through scanning, signing, and deployment.
 - Select a control that enforces a release condition at deployment time.
 - Identify why a pending scan or mismatched digest cannot satisfy an evidence requirement.
+:::
+
+:::predict A scanned container digest has no critical findings, but provenance names an unexpected source repository and a build identity with production IAM administration. Is the clean scan enough to approve promotion?
+No. A vulnerability scan addresses supported known package findings, not source authenticity or build authority. The source mismatch and excessive build permissions are independent reasons to hold promotion. Verify the source revision and build provenance, narrow the build identity, then have the controlled signer attest the reviewed digest. The alternative explanation that the scanner found no issue does not resolve who built the image.
+:::
 
 ## Summary
 

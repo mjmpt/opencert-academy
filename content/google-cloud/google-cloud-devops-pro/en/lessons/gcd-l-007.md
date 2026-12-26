@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional payments company runs integration tests against a private GKE cluster and an internal package mirror. Its default Cloud Build workers can reach public dependencies but cannot route to either private endpoint. The platform team needs a managed build environment with narrowly scoped connectivity and a predictable source address for firewall review.
+:::
 
 ## What you need to know
 
@@ -86,20 +87,53 @@ For a private GKE cluster, confirm whether the control plane has a public or pri
 
 During cutover, run the same integration suite on the old and new worker configurations. Compare resolved dependency versions, test results, and access logs. Watch for builds that silently rely on public egress. If the private pool is meant to be mandatory, evaluate the organization policy constraint for allowed worker pools. Apply it only after approved pipelines have been migrated, since enforcement can stop builds that still depend on the default pool.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a private pool as an automatic VPN.** Configure the documented private connection and routes.
 - **Assuming VPC peering chains transit.** Account for Google's non-transitive peering behavior.
 - **Using `NO_PUBLIC_EGRESS` before inventorying dependencies.** Test source, package, and API access first.
 - **Confusing routing with IAM.** Verify both path and identity permissions.
 - **Allowlisting the wrong address.** Distinguish internal pool ranges from external egress addresses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a private pool when the build must access private network resources.
 - Distinguish a worker pool's network path from its service account permissions.
 - Recognize the shared VPC attachment and non-transitive peering constraints.
 - Predict the effect of removing public egress on dependency retrieval.
+:::
+
+### Case review: Private pool connectivity
+
+A Cloud Build private pool can resolve `packages.corp.example` but package downloads time out. A developer workstation succeeds, and the build identity has read access to the repository. The team considers rotating credentials, but two network explanations are more plausible: the private pool is attached to a VPC with a missing route, or a firewall rule blocks the destination port. DNS success proves only name resolution. Compare the resolved address with the intended private endpoint, inspect routes in both directions, and review firewall logs for the pool source range. A proxy requirement or endpoint allowlist can also explain why the workstation succeeds while the pool fails. If the TCP connection reaches the repository and returns an authorization response, then investigate identity. Avoid opening broad egress as a diagnostic shortcut. Make one scoped network correction, rerun a small read-only fetch, and retain the successful destination and timestamp as evidence. Network reachability and service authorization are separate checks.
+
+:::predict The pool resolves the private repository name but times out before any HTTP response. What should be examined before credential rotation?
+Check the resolved endpoint, bidirectional routes, firewall decisions and any repository allowlist for the pool source range.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-007-private-pool-timeout-branch",
+  "type": "branch",
+  "title": "Separate private pool connectivity from identity",
+  "start": "timeout",
+  "nodes": {
+    "timeout": {
+      "prompt": "A private pool resolves packages.corp.example but times out before receiving HTTP. The deployment identity has repository read access. Which check comes first?",
+      "choices": [
+        {"label": "Compare the resolved address, pool routes, firewall decisions, and repository source allowlist.", "next": "probe", "verdict": "best", "outcome": "The investigation follows the observed network failure stage.", "explain": "DNS works, but no HTTP response arrives. That points to reachability or filtering before service authorization."},
+        {"label": "Rotate the build identity credentials and grant broader repository roles.", "verdict": "avoid", "outcome": "Credential changes do not address a connection timeout.", "explain": "The request has not reached an HTTP authorization decision. Broadening roles adds access without evidence that IAM caused the timeout."}
+      ]
+    },
+    "probe": {
+      "prompt": "The route is valid and firewall logs show the pool source is denied at the repository destination port. What is the next step?",
+      "choices": [
+        {"label": "Request a narrowly scoped rule for the pool source range and required destination, then repeat a read-only fetch.", "verdict": "best", "outcome": "The suspected network control is tested with bounded access.", "explain": "The firewall log identifies the blocked path. A narrow rule and repeat probe verify the correction without opening general egress."},
+        {"label": "Allow all outbound traffic from every build pool to avoid future timeouts.", "verdict": "avoid", "outcome": "The diagnostic evidence would be answered with excessive network access.", "explain": "Only one source and destination path is implicated. Broad egress expands exposure and makes future failures harder to attribute."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

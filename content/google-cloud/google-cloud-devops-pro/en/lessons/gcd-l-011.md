@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company runs a regional GKE Standard cluster and has a narrowly staffed change window. A node upgrade started near the end of the approved window and paused before all nodes completed. The operations ticket asks how to reduce disruption while keeping the cluster supported, and what the maintenance policy does not guarantee.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,28 @@ A managed runtime changes the patch workflow. It does not make application compa
 
 Maintenance policy should be reviewed after changes to release channels, cluster locations, or support coverage. A window that worked for one region may not align with staffing in another. Record the timezone and the people who will observe the operation. For multi-cluster upgrades, stagger changes so a single issue does not affect every production region at once. Compare the outcome against the change objective and revise the playbook when the actual pause or completion behavior differs from the team’s expectation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a maintenance window as a hard guarantee. Critical maintenance and underlying service work can follow different rules.
 - Using exclusions as a recurring freeze. Exclusions do not recur; create each period and retain a support plan.
 - Disabling node auto-upgrade without an owner. Assign manual upgrade responsibility and track version support.
 - Equating control-plane health with application health. Monitor workload readiness and service indicators during changes.
 - Repeating a paused upgrade without reading its operation state. Determine whether it is expected to resume or needs intervention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare maintenance windows with exclusions and understand precedence.
 - Explain why maintenance policy does not stop every form of maintenance.
 - Choose an upgrade approach with its window behavior in mind.
 - Identify the continuing patch and compatibility responsibilities for managed runtimes.
+:::
+
+### Maintenance event review
+
+A checkout team reports that three nodes changed during a weekday peak although its maintenance window is Saturday. The operator compares the cluster configuration, event timeline, and node pool upgrade record. The scheduled upgrade began before the maintenance exclusion was saved. A second possible explanation is that the operator inspected staging because both clusters have similar names. Project number, location, and node pool in the event record match production, ruling that out. A window controls when eligible maintenance may begin. An exclusion does not reverse work already started or guarantee every platform operation can wait. The team records UTC timestamps, event type, scope, and user impact, then configures future controls at the correct scope. It also checks workload replicas and disruption tolerance. If the event was an auto-upgrade, review the documented upgrade controls; if it was a repair, establish which controls apply from the event type. Monitoring the next eligible period tests the change. A calendar entry alone is not proof that the cluster has the intended policy.
+
+:::predict The production node upgrade began at 14:00 UTC and the exclusion was saved at 14:20 UTC. What conclusion and follow-up are supported by this evidence?
+The exclusion could not prevent an operation already underway. Confirm the event type and timestamps, configure future controls at the correct cluster or node pool scope, and observe the next eligible period.
+:::
 
 ## Summary
 
