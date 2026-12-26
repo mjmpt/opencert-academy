@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider runs Vault servers as pods on a shared Kubernetes cluster. A security review finds that a mesh sidecar terminates TLS before traffic reaches Vault, the container entrypoint is overridden in one Helm values file, and several teams can schedule workloads on the same worker nodes. The platform owner must decide whether the deployment still meets Vault's security assumptions and which controls need to change before storing production credentials.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,75 @@ For node placement, use taints, tolerations, node selectors, and admission contr
 
 Finally, verify host-level memory controls, crash-dump handling, and storage isolation with the infrastructure team. Document who can access nodes, persistent volumes, snapshots, and recovery material. A pod-level policy cannot answer these host questions on its own. Record the evidence and schedule a retest after chart, Kubernetes, kernel, or storage changes.
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict The review confirms plaintext between a TLS-terminating sidecar and Vault, a root entrypoint override in one values file, and shared worker nodes. What blocks production approval and what evidence closes the review?
+Keep the deployment out of production until TLS is protected through the Vault listener and every intermediary hop, and the running process is verified to use the intended unprivileged identity. The plaintext segment exposes traffic internally, while the entrypoint override invalidates the image-level assumption. Shared nodes remain a separate boundary risk requiring an explicit tenancy decision. Evidence includes rendered deployment configuration, observed process identity in a running pod, client certificate validation, and confirmation that no hop forwards plaintext. Review who can use node shells, pod exec, debug containers, and secret-bearing volumes. Namespace separation alone does not close shared-node risk. The decision record should state remediations, accepted risks, and ownership of node and cluster administration before production credentials are loaded.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-024-decision",
+  "type": "branch",
+  "title": "Evidence based operations decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "TLS terminates before Vault and an override runs Vault as root. What should block approval?",
+      "choices": [
+        {
+          "label": "Require end-to-end TLS protection and verify effective runtime identity before approval.",
+          "verdict": "best",
+          "outcome": "Two approval blockers remain visible.",
+          "explain": "Check the connection from the proxy to Vault and the process identity after overrides are applied.",
+          "next": "second"
+        },
+        {
+          "label": "Approve because TLS exists at the mesh and the image defaults to an unprivileged user.",
+          "verdict": "avoid",
+          "outcome": "The review misses a clear network segment and a privileged process.",
+          "explain": "The image default cannot establish how the deployed process runs."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Those gaps are fixed, but workloads still share worker nodes. What closes the remaining review?",
+      "choices": [
+        {
+          "label": "Assume namespace separation proves node risks are isolated.",
+          "verdict": "avoid",
+          "outcome": "The shared host remains unexamined.",
+          "explain": "Namespaces separate resources logically. They do not establish dedicated worker nodes."
+        },
+        {
+          "label": "Document shared-node risk, restrict scheduling and access, and record an explicit isolation decision.",
+          "verdict": "best",
+          "outcome": "The owner makes an explicit node isolation decision.",
+          "explain": "Scheduling controls and access restrictions address the shared host boundary directly."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a namespace as a complete tenant boundary.** Assess shared nodes, cluster administrators, kernel exposure, and storage services.
 - **Terminating TLS at an internal proxy.** Confirm encryption continues to the Vault listener.
 - **Assuming the container's configured user is effective.** Inspect the rendered workload and running process after all overrides.
 - **Allowing core dumps for easier diagnosis.** Disable dumps or protect them as sensitive memory artifacts.
 - **Adding privilege to satisfy a platform limitation.** Validate compatible storage and deployment options before relaxing controls.
 - **Reviewing only Kubernetes manifests.** Check node access, swap, storage, backups, and debug permissions with their owners.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which VM-oriented hardening assumptions need review in a container platform.
 - Explain why TLS should remain protected across intermediary hops.
 - Assess risks from root processes, core dumps, swap, and shared nodes.
 - Recognize that namespaces alone do not guarantee isolation from cluster or node administrators.
 - Connect platform constraints such as `IPC_LOCK` with storage and deployment choices.
+:::
 
 ## Summary
 

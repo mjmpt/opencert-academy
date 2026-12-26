@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility's Vault administrators discover that the only retained root token was exposed in an old automation log. The cluster remains healthy, and the unseal key shares are held by separate custodians. The incident lead must obtain a replacement credential without creating another plaintext copy in the incident record or handing broad access to the whole team.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,26 @@ After obtaining the token, the incident lead performs only the authorized remedi
 
 A clean closeout records the Vault endpoint, operation identifier or nonce, custodians who participated, threshold completion, recipient identity, time window, remediation performed, and confirmation that temporary copies were removed. The record should not contain the root token, OTP, key shares, or private key material. A separate reviewer checks the audit trail and validates that normal operator access remains through least-privilege tokens.
 
-## Common pitfalls
+:::predict A root token regeneration request is approved, but the ticket names no recipient for the resulting token and no public key for encrypting the output. Should the operator begin the ceremony?
+No. The operator should resolve the delivery and custody gaps first, including identifying the authorized recipient and arranging the documented encryption method. Root token regeneration creates a new highly privileged token, so a valid approval does not by itself define safe handling of the result. Confirm the scope, participants, completion record, and recovery plan before starting. Do not place generated token material in the ticket or a shared terminal transcript.
+:::
 
+:::warning Common pitfalls
 - **Using root for ordinary administration.** Create task-specific policies and tokens for routine work.
 - **Saving the OTP beside its encoded output.** Send them over separate approved channels and combine only in the controlled session.
 - **Pasting key shares into a shell command.** Submit them at the prompt or through an approved protected input path.
 - **Choosing a PGP key by display name alone.** Verify its fingerprint and intended recipient before initialization.
 - **Assuming the new token fixes an exposure by itself.** Follow the incident plan to neutralize the old credential and remove copies.
 - **Restarting after a disconnect without checking status.** Inspect the operation and follow the documented continuation path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the quorum based workflow used to regenerate a root token.
 - Choose OTP or PGP protection based on the recipient and key handling design.
 - Explain why the OTP and encoded result must remain separated until decoding.
 - Distinguish root token use from routine policy scoped authentication.
 - Recognize that secure handling includes terminal output, key shares, and cleanup.
+:::
 
 ## Summary
 

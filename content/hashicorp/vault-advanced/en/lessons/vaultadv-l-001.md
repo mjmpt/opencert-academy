@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll provider has moved application credentials out of configuration files and into Vault. Teams ask for one common mount, but their needs differ: a deployment pipeline needs current static values, a database service needs short-lived accounts, and an issuing service needs certificates. The Vault administrator must choose engines by behavior and mount them at stable, documented paths before granting application access.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,29 @@ Before announcing readiness, validate mount type and options with `vault secrets
 
 If the enable command reports that the path already exists, pause. Compare the listed type and options with the ticket. An existing `kv` mount may be KV v1, while the team expects versioned behavior. Enabling another engine at `kv` will not correct the mismatch. Plan a migration with explicit export, import, policy, and consumer steps rather than disabling a populated mount. Test the migration away from production first and verify the resulting data with the owning service team.
 
-## Common pitfalls
+## Worked case review
 
+A change ticket requests a second mount because the application team reports that writes to `reports/` now return an error. The operator checks the mount table and finds an existing KV engine at `reports/`, while the service owner says the desired change is only to keep prior values during updates. The competing explanation is that the engine is absent or unhealthy. The evidence points to a lifecycle mismatch, not a missing mount: enabling at an occupied path returns an error, and changing the existing engine type would risk data. First identify the engine and version already mounted, then confirm the required history behavior with the owner. Preserve the path and data. Change the existing mount configuration only through the supported configuration operation, after reviewing its current settings and recovery expectations. Validate a controlled write and read in the approved environment, and verify that the application policy still addresses the intended path. Do not solve an overwrite concern by adding a parallel mount with a confusing name. Record the mount path, engine type, owner, and rollback evidence in the change ticket.
+
+:::predict The `reports/` path is already occupied by KV, and the requirement is retained versions. What should the operator verify and change before retrying the application write?
+
+Verify the existing mount type and versioned behavior, then adjust the existing KV configuration to the approved version-retention requirement. Enabling another engine at the same path cannot fix the lifecycle setting and returns an error.
+:::
+
+:::warning Common pitfalls
 - **Treating all engines as secret files.** Determine whether the data is static, versioned, leased, or issued, then select the engine that implements that lifecycle.
 - **Assuming KV v1 has recoverable history.** It overwrites the previous value. Choose KV v2 when version history and recovery are required.
 - **Mounting a duplicate after an error.** Inspect the current mount and reconcile its type and owner before choosing any new path.
 - **Assuming enablement completes configuration.** Read the engine reference and configure its backend, roles, or retention settings before production use.
 - **Granting configuration rights to every reader.** Separate the capabilities for consuming secrets from those that administer the engine.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a requested secret lifecycle to KV, database, PKI, or another appropriate engine.
 - Explain what a custom mount path changes for clients and policy paths.
 - Distinguish enabling an engine from configuring it for use.
 - Compare KV v1 overwrite behavior with KV v2 version and deletion behavior.
+:::
 
 ## Summary
 

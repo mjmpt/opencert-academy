@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public benefits agency receives an alert that a contractor account created a temporary diagnostic Pod and read a Secret during an outage investigation. The Pod was deleted, but the audit team cannot tell whether the credential could reach the API server or whether application data was exposed. The security lead asks the platform team to map the request path, identify each trust boundary, and distinguish confirmed facts from assumptions.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,30 @@ Trace the data plane separately. Identify the workload Pods that held the data, 
 
 Close the analysis with a boundary map. One compact record might say: contractor workstation to API endpoint over TLS; external identity maps to a username and groups; API authentication succeeds; authorization permits Pod creation but not Secret reads; admission permits the Pod under a namespace policy; scheduler places it on node N; kubelet starts image digest D; Pod can reach only named internal dependencies under enforced policy; mounted data volume uses storage control S. Each statement should link to current evidence, and uncertain facts should stay explicitly uncertain.
 
-## Common pitfalls
+## Case review
 
+Build the timeline around boundaries where identity or protection changes: client to API server, API server to stored object, controller to Pod, Pod to dependency, and telemetry to its destination. For each boundary, name the actor, resource, direction, and evidence source. A threat model becomes useful when it predicts what logs or controls should exist and makes gaps visible. For example, an audit policy can explain API mutations but not an HTTP request handled inside a container. A network flow record may show a connection but not the user who caused the application to make it. Keep those claims separate in the incident record.
+
+:::predict Evidence: an API request from a workload identity was denied, while application logs show a separate successful request to a database. Which event belongs in the Kubernetes API threat model, and why is neither record enough to describe the entire incident?
+The denied API request is a control-plane event and can be evaluated through authentication, authorization, admission, and audit evidence. The successful database request is an application data-plane event. Neither record alone describes both paths. Correlate identity, timestamps, workload, API response, and network or application telemetry without treating a denial as proof that all access was blocked.
+:::
+
+:::warning Common pitfalls
 - **Treating the cluster edge as the only boundary.** Trace identity, node, workload, storage, and external service transitions.
 - **Conflating authentication and authorization.** Record the established identity separately from each allowed API action.
 - **Assuming a deleted Pod leaves no evidence.** Check audit, controller, provider, registry, and storage records, then note retention limits.
 - **Calling a Secret confidential because of its object type.** Check read permissions, encryption, mounts, logs, nodes, and backups.
 - **Assuming policy intent proves enforcement.** Validate selectors, bindings, plugin support, and representative traffic.
 - **Overstating a negative search.** State what logs and time range were available, and distinguish no observed event from no event.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a request through identity, authorization, admission, scheduling, and execution.
 - Identify trust boundaries where credentials, privilege, network reachability, or data storage changes.
 - Match RBAC, TLS, encryption at rest, and NetworkPolicy to the specific flow each controls.
 - Analyze how a compromised workload could reach the API, other Pods, nodes, or external services.
 - Separate configuration evidence from evidence that an action actually occurred.
+:::
 
 ## Summary
 

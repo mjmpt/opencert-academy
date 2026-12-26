@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company is replacing a single Vault server before onboarding its production deployment pipeline. The platform ticket requires three Vault nodes across separate failure zones, with no external database service to operate. The team must choose a supported storage model and ensure every node has durable data and reachable cluster communication before initialization.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,77 @@ During review, compare each node's configuration side by side. The backend type 
 
 For an existing deployment using another backend, do not simply replace its `storage` stanza and start Vault. Backend migration is a data movement operation with product-specific procedures and recovery requirements. Stop and follow the documented migration process, preserve a recoverable backup, and verify data after migration. A configuration-only change can make existing data appear missing because the new backend starts empty; that does not mean the original secrets were deleted.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vault-advanced-l-007-raft-design",
+  "type": "branch",
+  "title": "Review the Raft node plan",
+  "prompt": "Use node address, storage, and membership evidence to select the safe next step.",
+  "start": "config",
+  "nodes": {
+    "config": {
+      "prompt": "A proposed three-node cluster gives two nodes the same API address and omits cluster_addr. Raft data is on persistent storage. What must happen before nodes join?",
+      "choices": [
+        {
+          "label": "Correct and verify each node address and configure cluster communication addresses before joining one node at a time.",
+          "next": "rollout",
+          "verdict": "best",
+          "outcome": "Peer identity and communication are explicit",
+          "explain": "Persistent storage is useful, but it does not resolve duplicate node identity or missing cluster communication configuration."
+        },
+        {
+          "label": "Join all nodes because Raft replication will infer the missing addresses.",
+          "verdict": "avoid",
+          "outcome": "Deployment starts with unresolved communication configuration",
+          "explain": "The evidence identifies required address configuration. Replication does not supply omitted node settings."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "The first new node has joined and reports healthy. Existing membership shows the cluster has a majority. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Join the remaining nodes together, then inspect membership after the full batch.",
+          "verdict": "avoid",
+          "outcome": "Multiple changes become difficult to isolate",
+          "explain": "A healthy first join is evidence for one step only. Concurrent joins make failures and membership changes harder to diagnose."
+        },
+        {
+          "label": "Record membership and health, join one node, and verify cluster health before proceeding with the next.",
+          "verdict": "best",
+          "outcome": "Each membership change has a clear validation point",
+          "explain": "One-at-a-time joining preserves observable checkpoints and allows the operator to stop if health or majority changes."
+        }
+      ]
+    }
+  }
+}
+```
 
+## Worked case review
+
+A new service needs a three-node Integrated Storage deployment. The draft configuration gives every node the same `api_addr`, omits a distinct `cluster_addr`, and places Raft data on a filesystem that also holds verbose logs. The proposal claims that replicated storage makes these choices harmless. Replication does not remove node identity or local capacity requirements. Confirm each node has a stable, reachable address appropriate to its role, that cluster communication can use the configured cluster address, and that storage capacity and persistence are monitored. Review firewall paths between members and ensure TLS settings match the addresses clients and peers use. Keep the data directory on durable storage with enough headroom for expected growth and operational recovery. A one-node-at-a-time rollout allows the team to observe membership and health before proceeding. The acceptance evidence should show each node is identified correctly, joins the intended cluster, and the cluster retains a majority during the planned maintenance scenario. Do not infer quorum safety from a successful initial start. Record the node map, storage location, backup plan, and owner in the change.
+
+:::predict Two nodes in the draft share one API address and `cluster_addr` is absent. What must be corrected before joining the nodes?
+
+Assign and verify the correct reachable address for each node and configure the cluster address used for peer communication. Replicated data does not compensate for ambiguous node identity or missing cluster communication configuration.
+:::
+
+:::warning Common pitfalls
 - **Using ephemeral container storage.** Mount a persistent host or orchestrator volume at the configured Raft path and verify it survives replacement.
 - **Reusing a node ID.** Assign a distinct stable ID and check peer membership before admitting a server.
 - **Advertising loopback.** Set `cluster_addr` to the server's routable cluster endpoint, not `127.0.0.1` for a multi-host cluster.
 - **Opening only the API port.** Allow the required node cluster traffic between Vault servers and restrict it to those peers.
 - **Adding a second HA backend.** Integrated Storage supplies the backend and HA behavior; do not add `ha_storage` alongside it.
 - **Tuning Raft before measuring.** Keep defaults until metrics and a specific diagnosis justify a change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Raft integrated storage when the scenario calls for built-in storage with replicated cluster data.
 - Identify `path`, `node_id`, and `cluster_addr` as distinct configuration responsibilities.
 - Recognize the cluster endpoint as separate from the client API endpoint.
 - Explain why persistent local storage, restricted peer networking, and backups solve different operational problems.
+:::
 
 ## Summary
 

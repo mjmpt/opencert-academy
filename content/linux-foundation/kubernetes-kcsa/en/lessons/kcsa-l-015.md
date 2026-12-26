@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer finds that a compromised reporting pod can connect to application and database pods across several namespaces. The platform team needs to limit routine east-west traffic while preserving the web-to-api and api-to-database paths. They also need a safe rollout that will reveal unsupported enforcement or missing DNS access before a production outage.
+:::
 
 ## What you need to know
 
@@ -135,22 +135,78 @@ Server-side dry run checks API validation without creating the policy. It does n
 
 For default-deny egress, add DNS access using the actual DNS Pod labels and service port for the cluster. Those details are deployment-specific. Also check whether the plugin evaluates traffic before or after service address translation. A policy based on an external CIDR may behave differently along a load-balanced path. Test from the workload namespace, capture the outcome, and keep a rollback policy ready for the change window.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A product team reports that its checkout Pod cannot call the inventory Service after a default-deny policy was introduced. The checkout Pod is Ready, DNS returns the Service name, and the inventory Service has ready endpoints. A request from a permitted operations Pod succeeds, while the checkout request times out. The team first checks whether the policy selects the checkout Pod and whether an egress rule permits the destination and required port. It separately checks whether the inventory side permits ingress from the checkout labels. This avoids treating DNS success as proof of allowed data traffic. A second ticket says an unrelated namespace can still reach a public endpoint. The administrator verifies the selector labels and policy enforcement support in the network plugin before changing rules. Evidence shows that the default-deny policy selects checkout, but no egress allow rule covers inventory; the inventory ingress policy does permit checkout. The other namespace has a differently labeled Pod not selected by the intended restriction. The resolution adds a narrowly scoped egress allowance for the inventory destination and corrects the selector after validating the namespace labels. Tests include the intended checkout-to-inventory flow and a blocked unrelated destination. The team does not add a broad all-ports rule or assume that a NetworkPolicy object alone proves enforcement. It records both source and destination selectors, protocol and port, plugin behavior, and test results. This turns two superficially similar reachability complaints into separate policy-selection and missing-egress findings.
+
+:::predict Checkout resolves inventory and the Service has ready endpoints. Inventory ingress allows checkout, but checkout's selected default-deny policy has no egress allowance for inventory. Which policy change restores only the required flow?
+Add an egress rule selecting checkout and allowing the inventory destination on the documented application port, then test that flow and a denied unrelated destination. DNS and ready endpoints already work; a broad allow rule would exceed the evidence.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-015-case-branch",
+  "type": "branch",
+  "title": "Diagnose a denied service flow",
+  "prompt": "Checkout resolves the inventory Service and ready endpoints exist. The inventory ingress policy allows checkout. A default-deny policy selects checkout, but its egress rules do not allow inventory. A separate unrelated namespace has a label that does not match the intended selector. Choose the first correction.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Checkout resolves the inventory Service and ready endpoints exist. The inventory ingress policy allows checkout. A default-deny policy selects checkout, but its egress rules do not allow inventory. A separate unrelated namespace has a label that does not match the intended selector. Choose the first correction.",
+      "choices": [
+        {
+          "label": "Add a narrowly scoped checkout egress allowance for inventory on the application port, then test allowed and denied flows.",
+          "verdict": "best",
+          "outcome": "Evidence-based first decision",
+          "explain": "The missing egress rule explains the timeout while ingress and endpoints are already confirmed.",
+          "next": "validate"
+        },
+        {
+          "label": "Allow all egress from every namespace so DNS and application traffic cannot be blocked.",
+          "verdict": "avoid",
+          "outcome": "Unsafe broad response",
+          "explain": "The evidence identifies one missing destination rule. A cluster-wide allowance removes unrelated boundaries."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The intended flow succeeds, but the unrelated namespace remains outside the policy selector. What follows?",
+      "choices": [
+        {
+          "label": "Correct and verify the selector labels against the intended workload, then test that workload and a nonselected workload.",
+          "verdict": "best",
+          "outcome": "Evidence-based resolution",
+          "explain": "The separate evidence is a selector mismatch, not a port or endpoint issue. Confirm actual labels before changing policy scope."
+        },
+        {
+          "label": "Add another inventory ingress rule because all policy failures are caused by destination ingress.",
+          "verdict": "avoid",
+          "outcome": "Unsupported response",
+          "explain": "Inventory ingress already allows checkout. The unrelated Pod is not selected by the intended restriction."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the API object enforces itself.** Confirm NetworkPolicy support and test actual packet outcomes with the installed network implementation.
 - **Writing a deny policy to cancel a broad allow.** Matching NetworkPolicies combine allowed traffic additively. Remove or narrow the broad permission.
 - **Isolating egress without preserving DNS.** Add a narrowly scoped DNS rule and validate name resolution before promoting the baseline.
 - **Confusing selector logic.** Put namespace and Pod selectors in one peer entry when both must match. Separate list entries represent alternatives.
 - **Treating a Service as an authorization control.** A stable Service address helps discovery and load balancing. It does not replace policy.
 - **Trusting a wide IP block indefinitely.** Prefer stable labels for in-cluster workloads and review external ranges as dependencies change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which component implements NetworkPolicy enforcement in a cluster.
 - Determine when a Pod is isolated for ingress or egress and how multiple policies combine.
 - Read peer selectors accurately, including namespace and Pod selector scope.
 - Recognize the effects of default-deny egress on DNS and other dependencies.
 - Distinguish layer 3 and layer 4 policy from TLS, HTTP, service identity, and node security controls.
+:::
 
 ## Summary
 

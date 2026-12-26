@@ -36,11 +36,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security operations team has approved a new single-node Vault deployment for a regulated application. The operator completed the preflight review, and the service is confirmed to use Shamir sealing. A separate custodian team holds the unseal shares. The operator must initialize the backend, bring Vault into service, and provide evidence that the first-start process succeeded without exposing credentials in the change record.
 
 This lesson focuses on the sequence after the preparation decision. Initialization, unsealing, and readiness are separate states. A service can be initialized but sealed. It can be unsealed but still fail readiness checks or lack the intended authentication configuration. Treat each transition as a gate, and record its result before moving to the next step.
+:::
 
 ## What you need to know
 
@@ -96,15 +96,19 @@ If the procedure fails, stop at the current stage. Preserve backend data, record
 | Unsealed | Vault can access its encrypted data | Check storage, peers, TLS, and administrative access |
 | Ready for operations | Health and access design meet the deployment criteria | Record sanitized evidence and hand over to service owners |
 
-## Common pitfalls
+:::predict During a planned initialization, the command returns an initial root token and unseal key shares, but the runbook records only the command exit status. What evidence must the operator verify and protect before declaring the cluster ready?
+Verify the returned initialization material was handled according to the approved custody plan, confirm the required unseal progress and cluster readiness, and confirm the initial root token was stored or encrypted as planned rather than copied into an ordinary ticket. A successful command alone does not establish that the key holders can unseal the server or that the sensitive output is safely controlled. Record nonsecret completion evidence and have the designated custodians confirm their parts.
+:::
 
+:::warning Common pitfalls
 Do not infer that a successful init means the service is ready. Initialization creates the starting state; unsealing and service checks remain. Do not run init on every HA node. Shared storage uses one initialization followed by the appropriate peer workflow. Do not put an unseal share in the command line, because process inspection and history can expose it. Interactive entry is safer when it is paired with protected terminal handling.
 
 A status check against the wrong address can mislead the operator. Always verify endpoint identity and TLS before interpreting state. Also avoid treating the root token as a recovery key. The credentials have separate purposes, and loss or exposure requires the response appropriate to the credential type.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Read the scenario for the lifecycle state and seal mechanism. If the backend is already initialized, the next action is not another initialization. For Shamir sealing, provide enough shares to meet the threshold through the controlled unseal workflow. For auto-unseal, validate the external seal dependency. After unsealing, verify health and access configuration before handing the service to users.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider moves a customer portal into a Kubernetes cluster and connects it to a managed database outside the cluster. A penetration test finds a public API endpoint with a broad network path to worker nodes, plus an internal service that still accepts unencrypted traffic. The platform team must map each connection, protect the relevant boundary, and avoid assuming that one TLS setting secures every hop.
+:::
 
 ## What you need to know
 
@@ -75,22 +75,30 @@ Troubleshoot failures layer by layer. First confirm DNS resolution and routing t
 
 During a migration, retain a precise rollback plan. Changing a public route, certificate, or NetworkPolicy can affect many clients at once. Stage the new certificate and trust bundle, validate a representative client, then switch routing in a controlled manner. Keep the prior configuration available until the new path is proven. Record the expected source, destination, protocol, identity, and owner so the next operator can tell whether a requested exception is legitimate.
 
-## Common pitfalls
+### Trace an internal API denial
 
+A review traces an external request through an ingress endpoint to a frontend Pod and then to an internal API. The ingress record shows a successful request, the frontend health check is green, and the API log shows a denial for the frontend’s service identity. A network engineer suspects the external firewall because the request began outside the cluster. The internal denial occurs after the frontend handled the request, so the evidence places the failure at the service identity or authorization boundary. Verify the identity used on the internal call and the API policy. Preserve the external path and firewall configuration until evidence shows a failure there.
+
+:::predict At which trust boundary does the evidence place the denial?
+The denial is at the internal API authorization boundary: ingress accepted the request and the frontend is healthy, while the API records a denial for the frontend identity. Verify that identity and its permitted API action rather than changing the external firewall.
+:::
+
+:::warning Common pitfalls
 - **Assuming TLS covers every hop.** Mark each connection leg and configure transport protection on every required segment.
 - **Treating Ingress as a network firewall.** Use infrastructure controls for reachability and a controller for the routing behavior it implements.
 - **Trusting any certificate from a known CA.** Validate the intended server name, certificate usage, chain, and validity.
 - **Writing NetworkPolicy without checking plugin support.** Confirm enforcement and test the resulting allowed and blocked flows.
 - **Allowing broad egress to fix one failing dependency.** Identify the specific destination and required protocol, then scope the exception.
 - **Ignoring alternate paths.** Check direct Pod, node, load balancer, and API routes that may bypass the intended gateway.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish network reachability controls from TLS peer authentication and Kubernetes authorization.
 - Trace traffic through load balancers, Ingress controllers, Services, and Pods.
 - Recognize that TLS termination at one hop does not automatically protect later hops.
 - Explain how NetworkPolicy constrains selected Pod traffic and why enforcement depends on the network implementation.
 - Identify certificate name and trust validation as part of secure connectivity.
+:::
 
 ## Summary
 

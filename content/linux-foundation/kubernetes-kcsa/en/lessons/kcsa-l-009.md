@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments provider adds a latency-sensitive reporting service to a Kubernetes cluster. The Pod stays Pending even though every node appears healthy, and a deployment engineer proposes setting `spec.nodeName` to force it onto a nearby worker. The platform team needs to determine whether the scheduler is rejecting the nodes, ranking them poorly, or unable to complete its API interaction. The team must preserve policy and avoid bypassing placement controls during the incident.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,73 @@ If the Pod appears feasible but never binds, the incident shifts to scheduler he
 
 Once the Pod is bound, the node's kubelet owns the next part of the lifecycle. Check `kubectl get pod -o wide` and the Pod's events for image pull errors, volume attachment failures, or container startup problems. Those conditions happen after placement, so repeatedly tuning scheduler scores will not fix them. This stage distinction makes the response faster and keeps incident changes narrow.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kubernetes-kcsa-009-case-branch",
+  "type": "branch",
+  "title": "Scheduler diagnosis",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Events show zero feasible nodes because the Pod requires zone-b and all eligible nodes are zone-a. What is the best action?",
+      "choices": [
+        {
+          "label": "Set nodeName to a healthy zone-a node to get past Pending.",
+          "outcome": "The workload could run outside its approved zone.",
+          "verdict": "avoid",
+          "explain": "Direct assignment ignores the scheduling decision the team needs to validate."
+        },
+        {
+          "label": "Resolve the approved zone requirement or provide eligible capacity in zone-b, then observe normal scheduling.",
+          "outcome": "The workload has a path to eligible capacity.",
+          "verdict": "best",
+          "explain": "A required zone constraint filters candidates before scoring. Verify that a suitable node in the approved zone can accept the Pod.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "After nodes match the required zone, events show feasible candidates but placement favors one node. What should be reviewed?",
+      "choices": [
+        {
+          "label": "Review active scoring inputs and distinguish preference from mandatory policy.",
+          "outcome": "The placement can be compared with the configured preferences.",
+          "verdict": "best",
+          "explain": "Several eligible nodes may receive different scores. A preference does not exclude other candidates."
+        },
+        {
+          "label": "Change the Pod API credentials because scoring chose an unexpected candidate.",
+          "outcome": "Placement remains unexplained.",
+          "verdict": "avoid",
+          "explain": "Client authentication does not determine the relative scores of eligible nodes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Scheduler case: A Pod remains Pending. Events report zero feasible nodes because the Pod requires zone-b, while every eligible node label shows zone-a. The scheduler is healthy. What should the on-call engineer change?
+
+Resolve the approved zone requirement or provide eligible capacity in zone-b. The event and node labels show a hard feasibility mismatch, so changing scoring weights or scheduler API credentials cannot help. Preserve the workload’s intended availability and data locality requirements while confirming which is authoritative with the service owner. After correction, verify a normal scheduling event and binding. Assigning nodeName would bypass the scheduler’s evaluation and hide the mismatch.
+:::
+
+:::warning Common pitfalls
 - **Treating a healthy node as feasible.** Check requests, selectors, affinity, taints, and storage requirements.
 - **Confusing scoring with filtering.** A low ranking does not mean a candidate was rejected.
 - **Using `nodeName` as a routine repair.** Correct the constraint or capacity issue and retain normal scheduling.
 - **Assuming the scheduler starts containers.** The kubelet acts after the API server records the binding.
 - **Running independent schedulers over the same nodes.** Give separate instances disjoint node pools or use profiles in one process.
 - **Granting broad API rights to fix a forbidden response.** Verify the scheduler identity and intended role first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the scheduler's role in assigning a Pod to a Node.
 - Distinguish the filtering stage from scoring and binding.
 - Identify common hard constraints that can leave a Pod pending.
 - Recognize that API access protects scheduler operations and kubelet execution follows binding.
 - Compare profiles with independent scheduler instances when configuration isolation is needed.
+:::
 
 ## Summary
 

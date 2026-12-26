@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team is moving its checkout service from a shared public registry to a private company registry. During a test rollout, some nodes can pull the image while newly provisioned nodes report an authorization failure. The security review also finds production manifests using the `latest` tag. The team must fix access and make the selected image consistent across nodes and restarts.
+:::
 
 ## What you need to know
 
@@ -74,11 +74,11 @@ A production pull path depends on DNS, network routes, TLS trust, registry healt
 The administrator first creates a pull Secret in the `checkout` namespace using the documented kubectl command. Run it in a protected terminal so credentials do not enter shell history or shared logs. The values below are placeholders; use the approved registry endpoint and a narrowly scoped pull identity.
 
 ```sh
-kubectl create secret docker-registry regcred \\
-  --docker-server=registry.example.org \\
-  --docker-username=checkout-puller \\
-  --docker-password='<supplied-securely>' \\
-  --docker-email=platform@example.org \\
+kubectl create secret docker-registry regcred \
+  --docker-server=registry.example.org \
+  --docker-username=checkout-puller \
+  --docker-password='<supplied-securely>' \
+  --docker-email=platform@example.org \
   --namespace=checkout
 ```
 
@@ -105,21 +105,29 @@ When a pull fails, read the Pod event before changing credentials. `unauthorized
 
 After recovery, rotate any exposed credential, validate that the old credential no longer works, and audit where it was used. Record the approved image digest and retention requirement with the release. A rollback is safe only when the old digest remains retrievable and compatible with the current configuration. Check both the new image pull and the application readiness signal; a successful image download alone does not establish service health.
 
-## Common pitfalls
+### Two replicas with the same tag
 
+A scheduled restart follows an image rollout. The workload specification uses a mutable `stable` tag, and the two replicas report different image identities after the restart. The deployment owner says both Pods use the same tag, so the replicas must be equivalent. The incident record also shows that the registry tag moved during the maintenance window. The tag is a pointer and can resolve to different content over time. Compare the observed identities and the intended release digest, then pin the approved digest in the workload specification. Record the change and confirm the replicas converge. This resolves the disagreement without assuming that either replica is compromised or that the registry is unavailable.
+
+:::predict What evidence best explains why two replicas using `stable` can run different image contents?
+The registry record shows the tag moved, and the replicas report different image identities. A tag can resolve to changing content, so matching tag text does not prove matching bytes. Compare against the release digest and pin that digest to make the intended artifact explicit.
+:::
+
+:::warning Common pitfalls
 - **Using `latest` for a controlled production rollout.** Pin the manifest to the release digest.
 - **Assuming a private repository is automatically safe.** Restrict publishers and validate artifacts before promotion.
 - **Creating the pull Secret in the wrong namespace.** Create it where the Pod runs and reference it in the Pod template.
 - **Putting registry passwords in manifests or source control.** Use a Secret and limit its access and lifetime.
 - **Testing only on a warm node.** Verify pulls on a node without the image cached.
 - **Treating `Always` as an integrity control.** It changes pull behavior; use separate verification policy for trust.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how registry permissions and image pull credentials differ from artifact verification.
 - Compare tag and digest references and predict the effect of pull policies.
 - Identify why an `imagePullSecret` must be available to the Pod in its namespace.
 - Diagnose pull failures using Pod events and the relevant registry, network, or credential layer.
+:::
 
 ## Summary
 

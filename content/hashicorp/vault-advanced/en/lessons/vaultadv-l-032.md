@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs a Vault Enterprise primary cluster in its eastern region. A growing western engineering group reports slow reads of shared KV secrets and high latency for Transit encryption requests. The team is considering a western Vault cluster, but it must preserve a single authoritative write path and avoid replicating a restricted mount.
+:::
 
 ## What you need to know
 
@@ -105,8 +105,15 @@ Monitor replication status, connectivity, remote write-ahead-log progress, and l
 
 The right design follows the data and request pattern. Regional reads and Transit operations can benefit from a nearby secondary. Regional write autonomy is not a performance replication capability. Disaster recovery and backup need their own design.
 
-## Common pitfalls
+## Worked case: Regional latency after enabling replication
 
+A team reports that a replicated regional cluster improved read latency, but an application write still has a round trip to the primary. The secondary's status is healthy and its local read returns the expected value after a recent update, although a second test immediately after another update briefly returns the previous value. Operators propose that the replication link is down, that the secondary is meant to accept all replicated writes locally, or that the observation reflects asynchronous replication. Compare the evidence before changing topology. A healthy status and successful local reads argue against a total link failure. The write behavior matches the shared-state model because writes to replicated state are forwarded to the primary. The brief old read is compatible with asynchronous propagation, so it is not by itself proof of a broken cluster. Record the update time, secondary response, and replication status, then repeat a controlled read after allowing propagation. Keep application routing stable because each performance cluster has its own tokens and leases. If the requirement is immediate read-after-write consistency, the application must use an appropriate primary path for that operation rather than assuming a secondary provides synchronous visibility.
+
+:::predict The secondary is healthy, a replicated read is briefly stale after an update, and a shared-state write travels to the primary. What is the most supported explanation?
+Performance replication is asynchronous, while shared-state writes are forwarded to the primary. The brief stale read is consistent with propagation delay. Retest after propagation and route consistency-sensitive operations appropriately; do not infer link failure from one stale observation.
+:::
+
+:::warning Common pitfalls
 - Treating performance replication as disaster recovery. It serves active workloads and does not copy tokens, leases, or local mounts.
 - Enabling the secondary before backing it up. Existing secondary data, auth methods, secrets, and root token are deleted during activation.
 - Expecting strong read-after-write consistency in another region. Replication is asynchronous, and secondary reads can be briefly stale.
@@ -114,14 +121,15 @@ The right design follows the data and request pattern. Regional reads and Transi
 - Forgetting filters after issuing a fresh activation token. Recreate that secondary's filter after updating it.
 - Giving a local mount the same path as a shared mount. The conflict can stop replication for the secondary.
 - Assuming automated storage snapshots replicate. Configure snapshots on each performance cluster.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select performance replication for regional throughput and locality, not as a substitute for DR.
 - Identify which reads and operations are local and which writes are forwarded to the primary.
 - Explain token and lease locality and the need for client reauthentication after cluster changes.
 - Recognize asynchronous replication, possible stale reads, and disconnected-secondary behavior.
 - Plan path filters, local mounts, backups, network ports, and the data-destructive activation step.
+:::
 
 ## Summary
 

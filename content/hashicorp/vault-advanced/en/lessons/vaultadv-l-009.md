@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company runs a nightly reconciliation service on virtual machines outside its Kubernetes clusters. The service needs read access to one Vault key-value path, but its old deployment image contains a long-lived Vault token. Security has asked the platform team to replace that token and document how each instance gets machine identity without exposing reusable credentials in image layers or build logs.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,76 @@ A safe rollout starts with a nonproduction role and a test path. Confirm that th
 
 After cutover, revoke the old token and remove it from deployment configuration, image history, and build variables. Rotate any credential that may have been exposed. Record the role name, policy, issuer owner, token behavior, and incident contact in the service runbook. The operator should be able to disable or replace this identity without changing unrelated roles.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vault-advanced-l-009-approle-delivery",
+  "type": "branch",
+  "title": "Recover a failed AppRole delivery",
+  "prompt": "Use broker and workload evidence to separate credential delivery from policy scope.",
+  "start": "delivery",
+  "nodes": {
+    "delivery": {
+      "prompt": "The policy allows only the intended read path. Broker records show a wrapped SecretID response was delivered twice using the same wrapping token, and the workload has no successful unwrap. What is the next action?",
+      "choices": [
+        {
+          "label": "Generate a fresh wrapped SecretID for the intended delivery and verify one successful unwrap without logging credential values.",
+          "next": "access",
+          "verdict": "best",
+          "outcome": "The target receives a valid delivery attempt",
+          "explain": "Wrapping tokens are short-lived and single-use. Reusing the same token does not repair delivery; a fresh wrapped response is needed."
+        },
+        {
+          "label": "Add broader paths to the role policy so the workload can retry authentication.",
+          "verdict": "avoid",
+          "outcome": "Policy is widened without addressing delivery",
+          "explain": "The evidence shows the target did not unwrap credentials. Policy scope applies after authentication and cannot fix failed delivery."
+        }
+      ]
+    },
+    "access": {
+      "prompt": "The new delivery unwraps once and login succeeds. The service can read its approved path, but the team has not tested a neighboring path. What is the next check?",
+      "choices": [
+        {
+          "label": "Grant the role a broader policy preemptively to avoid a future denial.",
+          "verdict": "avoid",
+          "outcome": "Unneeded access is granted without evidence",
+          "explain": "A successful approved read does not justify expanding access. First test the explicit boundary."
+        },
+        {
+          "label": "Test a neighboring path that should be denied, then document the result and retain the narrow policy if it is denied.",
+          "verdict": "best",
+          "outcome": "Both required access and isolation are verified",
+          "explain": "A negative test checks the policy boundary. The documented evidence supports keeping the current narrow scope."
+        }
+      ]
+    }
+  }
+}
+```
 
+## Worked case review
+
+A nightly reconciliation service fails after a deployment. The image build log contains no credential, but the service’s runtime configuration points to a SecretID issued for another instance and the broker log shows that wrapped delivery was retried. Two theories compete: the role policy is wrong, or the workload consumed an expired or already-used wrapping token and never obtained a fresh SecretID. Inspect the role binding and policy against the required path, then review nonsecret issuance metadata and delivery timestamps. Never copy SecretID or wrapping token values into the ticket. Because wrapping tokens are short-lived and single-use, each intended delivery attempt needs a fresh wrapped response. Confirm the target received the correct response, unwrap occurred once, and login used the matching RoleID and SecretID. Once authentication succeeds, test the exact allowed read and a neighboring denied path. If access is granted too broadly, correct the policy; if delivery failed, repair the broker workflow. Do not widen policy to compensate for missing credentials. Revoke or rotate exposed credentials and remove the former long-lived token from deployment artifacts after cutover.
+
+:::predict The broker retried delivery, and the target has no successful login. What should be checked before changing the role policy?
+
+Check whether the target received and unwrapped a fresh, valid one-time wrapping token, and whether it then used the matching RoleID and SecretID. A delivery failure does not justify broadening the policy.
+:::
+
+:::warning Common pitfalls
 - **Putting SecretID in an image or user data.** Deliver it at runtime through a protected broker and avoid persistent build artifacts.
 - **Treating a wrapping token as reusable.** It is designed for one unwrap, so generate a new one for each delivery attempt.
 - **Sharing one role across unrelated applications.** Create separate roles and policies to improve containment and audit attribution.
 - **Setting a one-use limit without testing scale events.** Confirm how many instances and retries consume credentials during deployment.
 - **Assuming AppRole itself provides an identity trust anchor.** Protect and monitor the broker that issues credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the RoleID from the SecretID and explain their confidentiality needs.
 - Choose AppRole when machine credentials require a controlled brokered workflow.
 - Explain how response wrapping reduces SecretID exposure during delivery.
 - Match role policies and credential constraints to the workload’s narrow access needs.
+:::
 
 ## Summary
 

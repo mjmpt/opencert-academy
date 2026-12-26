@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital's security team finds worker-node addresses reachable from a general-purpose operations subnet. Their scan reports that kubelet HTTPS endpoints respond, and an older runbook assumes that network access is harmless because Kubernetes RBAC protects the API server. The platform lead must verify kubelet authentication and authorization separately, restrict who can reach the endpoint, and preserve the monitoring agent's approved access. The change needs to reduce exposure without interrupting node management.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,27 @@ If the monitoring agent starts receiving 401 responses, the team checks whether 
 
 The closing evidence records the effective settings, allowed source ranges, test identities, denied test result, monitoring health, and node readiness. The security team schedules a follow-up to verify every node pool, including autoscaled and replacement nodes. A secure setting on existing workers is incomplete if a bootstrap template later creates nodes with weaker flags or opens the endpoint to a larger subnet.
 
-## Common pitfalls
+:::predict Kubelet endpoint case: A permitted monitoring host receives 401 after a node configuration rollout, while an unapproved workstation is now blocked at the firewall. What should the responder check before changing authorization?
 
+Keep the firewall restriction because it is producing the intended denial for the unapproved source. A 401 points to authentication, so verify the monitoring client identity, certificate or token validity, and kubelet webhook authentication path to the API server. Do not change authorization mode to AlwaysAllow; that would not repair an identity that failed authentication and would weaken a separate control. After repair, confirm the approved monitor succeeds and the workstation remains unable to connect.
+:::
+
+:::warning Common pitfalls
 - **Assuming the API server's RBAC protects direct kubelet traffic.** Verify kubelet authentication and authorization independently.
 - **Treating HTTPS as authorization.** TLS protects transport; identity and permissions still need review.
 - **Leaving anonymous access enabled.** Disable it and test with approved identities.
 - **Using `AlwaysAllow` to fix a 403.** Correct the intended identity permissions instead.
 - **Forgetting the read-only port.** Confirm it is disabled with `readOnlyPort: 0`.
 - **Checking only one config file.** Account for flags, drop-ins, and distribution management.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the kubelet as a powerful node-local API endpoint.
 - Separate transport security, authentication, authorization, and network controls.
 - Recognize anonymous access and an enabled read-only port as exposure risks.
 - Explain how webhook authorization relates kubelet requests to API-server permissions.
 - Diagnose 401 and 403 responses without weakening controls broadly.
+:::
 
 ## Summary
 

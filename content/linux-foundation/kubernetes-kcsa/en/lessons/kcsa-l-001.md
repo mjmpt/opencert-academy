@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is preparing a Kubernetes service for online orders. A review finds a public control-plane endpoint, an old base image, an application dependency with a known flaw, and a container that runs as root. The operations lead needs a way to sort findings by where they arise and assign owners without assuming that one platform setting solves every problem.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,25 @@ Finally, developers update the vulnerable dependency, run automated tests, and p
 
 Assign each corrective action to the team that configures the control, not simply the team that discovered the symptom. The cloud platform team may restrict an endpoint. The Kubernetes team may tighten an API role. The application team may fix unsafe parsing. A shared review prevents a gap between teams, especially where provider identities and Kubernetes permissions connect.
 
-## Common pitfalls
+:::predict Four Cs incident: A deployment is accepted, but a newly introduced privileged Pod can write a host path and reaches an API credential. Which first response best addresses the evidence without treating a successful admission as proof of safety?
 
+The team should contain the affected workload through its approved incident process, then inspect the admission policy and Pod security context, hostPath mount, and service account access as separate control failures. The request being accepted shows only that admission permitted it. It does not show that configuration and runtime controls are adequate. Restore a compliant workload definition, reduce unnecessary identity access, and verify the replacement Pod has no host write path. Record which control failed at each layer so a later image or policy change does not conceal the remaining exposure.
+:::
+
+:::warning Common pitfalls
 - **Treating the four Cs as isolated silos.** Record dependencies because a cloud identity, cluster role, and workload may form one access path.
 - **Assuming a managed service secures customer workloads.** Verify the provider's documented boundary and inspect customer-controlled settings.
 - **Calling an image scan a code review.** Scanning can identify known package issues, but application logic still needs review and testing.
 - **Treating a container as a virtual machine.** Containers share the host kernel, so limit process privilege and host access.
 - **Closing a ticket after changing a manifest.** Confirm admission accepted the setting and the running workload has the intended configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name Cloud, Cluster, Container, and Code and distinguish their security concerns.
 - Map a control to the layer that enforces it while noticing cross-layer dependencies.
 - Explain why provider responsibility does not remove customer configuration duties.
 - Select layered controls instead of relying on one preventive measure.
+:::
 
 ## Summary
 

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software operator is standardizing Vault nodes across two data centers. During the last incident, one node wrote useful server messages to a local file that was not collected, while another sent text records to the central log pipeline. The operations lead needs a consistent configuration that preserves enough detail, survives restarts and rotation, and does not create unbounded storage growth.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,28 @@ For troubleshooting, an approved change may temporarily set a higher level throu
 
 After the diagnostic window, the operator restores the baseline in the authoritative configuration source, removes any temporary override, and verifies the effective setting after reload or restart. They confirm that logs are still arriving centrally and that rotated archives follow retention rules. The change ticket records the configuration revision and the validation result, not a copy of secret-bearing operational data.
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict After restart, node-a emits debug messages that are not collected centrally and its disk usage rises; node-b emits info and is collected. What should the operator correct first?
+Correct collection and level consistency before adding detail. Node-a already emits more records, yet its output is missing centrally and local storage is growing. Preserve relevant records, verify the configured destination and rotation behavior, and return the node to the approved level after the incident question is answered. Compare effective configuration after restart on both nodes, since a local override may explain the mismatch. Raising verbosity further cannot repair a missing destination. Validate the correction by confirming records from each node arrive centrally and that local storage remains bounded. The change record should name the selected level, format, destination, rotation owner, and restart check. This resolves an observable collection fault without assuming it caused the Vault incident.
+:::
+
+:::warning Common pitfalls
 - **Setting debug permanently to avoid missing events.** Keep a normal baseline and use a time-bounded increase when needed.
 - **Changing only one node by hand.** Update the authoritative configuration and check all nodes for overrides.
 - **Assuming SIGHUP updates every component.** Verify documented plugin behavior and plan a restart when required.
 - **Selecting JSON without testing ingestion.** Validate fields, timestamp parsing, and alert queries end to end.
 - **Writing files without retention limits.** Configure rotation and monitor disk usage and archive access.
 - **Using Vault file rotation and external rotation without coordination.** Select a clear ownership model and test it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the supported log levels, formats, and configuration surfaces.
 - Choose settings that support collection and bounded troubleshooting.
 - Recognize the documented default level and limits of dynamic changes.
 - Distinguish Vault operational output from audit device configuration.
 - Include rotation, retention, and collector validation in an operational design.
+:::
 
 ## Summary
 

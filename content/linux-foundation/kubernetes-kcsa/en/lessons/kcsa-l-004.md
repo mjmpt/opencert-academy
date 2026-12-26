@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs a customer API and an internal report worker in one Kubernetes cluster. A new team requests a namespace, but the security engineer finds that namespaces alone do not stop Pod traffic or prevent privileged containers from requesting host access. The change window must add practical isolation while preserving the API's database path.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,26 @@ For every layer, the change record names the owner and validation. RBAC review c
 6. Apply and test network policy with the deployed network plugin.
 7. Reassess whether cluster sharing matches tenant trust requirements.
 
-## Common pitfalls
+:::predict Isolation case: A namespace contains trusted build jobs and an internet-facing application. One workload requests host networking and a hostPath mount, while the rest need neither. Which boundary change best limits blast radius?
 
+Separate the workloads into namespaces with distinct trust and policy expectations, then apply Pod Security Admission enforcement appropriate to each. The exceptional workload must be reviewed against its actual requirement and alternatives. Do not weaken the shared namespace policy to accommodate one Pod. Evidence should include the admission result for a compliant application Pod and rejection of the prohibited configuration, plus review of who can change namespace labels or policy. Namespace separation alone is not a complete boundary if workload identities or node access remain broad.
+:::
+
+:::warning Common pitfalls
 - **Treating a namespace as a complete boundary.** Combine it with authorization, admission, network, and node controls.
 - **Using Privileged as the default.** Choose the least permissive profile compatible with the workload.
 - **Confusing warn or audit with enforcement.** Only enforce rejects a nonconforming request.
 - **Assuming NetworkPolicy always works.** Verify support in the deployed network plugin.
 - **Applying default deny without mapping flows.** Preserve DNS, health checks, dependencies, and monitoring intentionally.
 - **Using latest without upgrade review.** Pin and test policy versions when predictable behavior is required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare namespace grouping with stronger isolation boundaries.
 - Match Pod Security Admission modes to observe, report, or reject behavior.
 - Recognize the distinct purpose and limits of NetworkPolicy.
 - Select an isolation approach based on workload trust and shared infrastructure risk.
+:::
 
 ## Summary
 

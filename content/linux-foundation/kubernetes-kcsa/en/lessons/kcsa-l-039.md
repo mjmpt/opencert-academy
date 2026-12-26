@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team allows each product group to create Deployments. An internal review finds workloads requesting hundreds of replicas and inconsistent owner labels. The platform lead wants requests checked at the API boundary, with a staged rollout that does not unexpectedly stop production deployments.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,78 @@ The CEL expression assumes `spec.replicas` is present in the evaluated object as
 
 For a webhook alternative, the team would check existing configurations, service endpoints, certificates, selectors, timeouts, failure behavior, and health monitoring. Kubernetes documentation provides commands to enumerate mutating and validating webhook configurations. Every change should test both the allowed and rejected cases, upgrades, and service interruption behavior. The final control should be owned like other production dependencies, with alerts and a rollback path.
 
-## Common pitfalls
+### The rejected Pod specification
 
+A deployment update is rejected by admission. The response names `spec.containers[0].securityContext.privileged` and the policy requires the field to be false. The submitting identity is authenticated and authorized to update Deployments. The application owner points out that the prior version ran, and suspects a temporary API outage. The API response is a policy rejection before persistence, not evidence of an outage. Compare the submitted rendered object with the last accepted object, remove the unnecessary privileged setting, and resubmit through the normal pipeline. Keep the admission rule enabled. If the workload genuinely requires an exception, document its scope and approval rather than weakening the rule for the namespace.
+
+:::predict Why was the update rejected, and what should the engineer change before resubmitting?
+Admission rejected the submitted object because its privileged field violates the stated policy. Authentication and authorization succeeded, and the response names the field. Remove the unnecessary setting from the rendered workload and resubmit; do not disable the policy.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-039-admission-rejection-branch",
+  "type": "branch",
+  "title": "Correct the rejected workload update",
+  "prompt": "Read the admission response and rendered object before resubmission.",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "Admission names the privileged field as violating policy. Authentication and authorization succeeded. What action?",
+      "choices": [
+        {
+          "label": "Remove the unnecessary privileged setting from the rendered Deployment and resubmit normally.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The rejected field is corrected",
+          "explain": "The response identifies a policy violation before persistence. Correct that field and retain enforcement."
+        },
+        {
+          "label": "Disable the namespace policy so this request passes.",
+          "verdict": "avoid",
+          "outcome": "Enforcement is weakened broadly",
+          "explain": "The response identifies a field violation, not policy service failure."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The corrected object is accepted. What closes the change record?",
+      "choices": [
+        {
+          "label": "Keep only the success message and delete the rejection.",
+          "verdict": "avoid",
+          "outcome": "Decision evidence is lost",
+          "explain": "The rejection documents how enforcement led to correction."
+        },
+        {
+          "label": "Retain rejection, corrected object, policy version, submitting identity, and accepted result under normal retention rules.",
+          "verdict": "best",
+          "outcome": "The decision is traceable",
+          "explain": "The evidence connects initial decision, remediation, policy, actor, and final outcome."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes admission policy exercise. Kubernetes is a registered trademark of The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Creating only the policy object.** A ValidatingAdmissionPolicy needs a corresponding binding before it affects requests.
 - **Confusing a failed expression with an evaluation error.** Binding validation actions govern failed checks; policy failurePolicy governs evaluation failures.
 - **Enforcing a broad rule immediately.** Start with a defined scope and gather warnings or audit evidence before denial.
 - **Using a webhook for a simple field rule without need.** A remote service adds availability and latency dependencies that CEL may avoid.
 - **Assuming admission replaces RBAC.** Admission evaluates object content; RBAC controls which identities may call API operations.
 - **Ignoring namespace selection.** Verify labels and selector behavior so the binding reaches exactly the intended workloads.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place admission after authentication and authorization and before persistence.
 - Distinguish mutation from validation and identity authorization.
 - Explain the roles of a ValidatingAdmissionPolicy, its binding, and optional parameters.
 - Compare in-process CEL policy with an external admission webhook.
 - Choose warning, audit, denial, and failure behavior with availability and enforcement goals in mind.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs several Kubernetes clusters for internal services. An audit finds that a shared automation credential can create workloads in every namespace, and the team cannot tell which identity changed a sensitive ConfigMap. The platform lead asks you to explain the API server's request path and recommend controls that restrict access while preserving an investigation trail.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,27 @@ Next review admission policy. If the cluster uses Pod Security Admission, ensure
 
 Finally, check audit coverage for the sensitive ConfigMap. Verify the policy records the relevant resource and write verbs, confirm the destination is protected, and ensure the retention period meets the hospital's incident response requirements. Use metadata-level auditing unless responders require object bodies and the privacy owner approves that exposure. Run a harmless change in a test namespace, then locate the corresponding event and confirm identity, namespace, resource, verb, and outcome are visible. Keep test data free of real patient information.
 
-## Common pitfalls
+:::predict API server case: A client receives 403 from the API endpoint. Its certificate is accepted, and audit evidence records the intended user, but the request is outside that user’s role. Should the team change endpoint exposure or authentication?
 
+No. The evidence indicates successful authentication followed by an authorization denial. Keep endpoint exposure and authentication unchanged. Review the specific request, subject, namespace, and applicable Role or ClusterRole bindings, then grant only the needed permission if the work is approved. Verify both the intended request and a neighboring out-of-scope request. A network change cannot correct a 403 after the API server has identified the caller, and broadening a role would exceed the evidence.
+:::
+
+:::warning Common pitfalls
 - **Treating a valid credential as permission.** Authentication establishes identity. Inspect the authorization rule for the requested verb and resource.
 - **Granting `cluster-admin` to avoid pipeline errors.** Find the specific denied request and grant only the needed namespace and resource access.
 - **Using a ClusterRoleBinding by habit.** Confirm whether access must cross namespaces. Prefer a RoleBinding when the intended scope is one namespace.
 - **Assuming admission replaces RBAC.** Admission evaluates objects after authorization. Both stages need a clear policy purpose.
 - **Logging every request body without review.** Request bodies may carry secrets or personal data. Choose audit levels with privacy and retention owners.
 - **Assuming managed control planes remove customer duties.** Confirm who manages the API endpoint, identity, authorization, audit export, and policy configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace API requests through identity, authorization, admission, validation, and persistence.
 - Distinguish the question each security control answers.
 - Compare namespaced RoleBindings with cluster-wide bindings when limiting access.
 - Explain why API audit events need protected retention and suitable detail levels.
 - Identify API endpoint and credential exposure as control-plane risks.
+:::
 
 ## Summary
 

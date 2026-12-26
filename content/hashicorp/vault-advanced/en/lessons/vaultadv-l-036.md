@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services operator has separate Vault Enterprise namespaces for application teams. Security requires every production write to carry an approved change identifier, while a contractor identity must not operate outside its assigned organization. ACL policies already restrict paths, but the audit team wants contextual rules that apply across requests or follow a token regardless of path.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,30 @@ Use three test cases for a rollout: a compliant contractor request, a request wi
 
 If a policy causes unexpected denials, identify whether it is an RGP or EGP, read its attachment and enforcement level, and reproduce the request with a test identity. Avoid changing several policy types at once. For an EGP, check path matching and prefix behavior. For an RGP, check the identity or group association, namespace relationships, and the attributes the rule actually reads. Keep a break-glass procedure tested, while remembering that root-token generation has special behavior and root tokens bypass Sentinel checks.
 
-## Common pitfalls
+## Worked case: A policy blocks a planned mount change
 
+During a maintenance window, a Vault write is rejected by a Sentinel policy attached to the relevant operation. The operator's ACL token has the expected capability, the request targets the approved namespace, and the policy evaluation identifies a required metadata value as absent. The application owner says the change is urgent and asks to switch enforcement to advisory for this request. The evidence distinguishes the ACL authorization layer from Sentinel's contextual policy check: the token can be authorized at the ACL layer while a governing Sentinel policy still rejects the operation. First verify the policy attachment point, the input fields evaluated, and the enforcement level. If the missing metadata is genuinely required, correct the change request and rerun the same operation. If the policy input is wrong, use the policy owner's reviewed change process. Do not relax enforcement based only on urgency, and do not infer that a successful ACL capability check means the Sentinel condition passed. Record the evaluation result and the corrected input so the next reviewer can reproduce the decision.
+
+:::predict ACL capability is present, but the attached Sentinel evaluation rejects the request because required change metadata is absent. What should happen next?
+Complete and validate the required metadata, then repeat the operation under the existing enforcement level. ACL capability does not override Sentinel evaluation, and urgency alone does not justify changing enforcement.
+:::
+
+:::warning Common pitfalls
 - **Treating Sentinel as a replacement for ACLs.** Preserve the ACL grant and use Sentinel as an additional condition.
 - **Using an RGP for one endpoint condition.** Attach an EGP to the relevant path when the control is endpoint-specific.
 - **Starting with hard enforcement before observing traffic.** Test at advisory or in a nonproduction scope first.
 - **Assuming every unauthenticated endpoint supports EGPs.** Check endpoint support, especially recovery paths.
 - **Ignoring Sentinel evaluation cost.** Benchmark broad policies and avoid unnecessary request-path work.
 - **Treating soft-mandatory override as routine access.** Audit and review every exception.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish ACL, RGP, and EGP attachment and purpose.
 - Trace authenticated and unauthenticated policy evaluation order.
 - Select advisory, soft-mandatory, or hard-mandatory based on rollout and control needs.
 - Explain override visibility, root-token behavior, and performance implications.
 - Recognize the Enterprise licensing requirement.
+:::
 
 ## Summary
 

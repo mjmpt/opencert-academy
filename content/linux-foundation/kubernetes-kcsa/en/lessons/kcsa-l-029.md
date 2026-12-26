@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives an alert that a public image-processing endpoint launched an unexpected shell process. The application Pod has no host mounts, but it can read a mounted API token and make outbound connections. The response team must stop the activity, preserve evidence, and prevent a redeployed replica from repeating the same exposure.
+:::
 
 ## What you need to know
 
@@ -127,22 +127,30 @@ kubectl logs -n media image-worker-7f6b8d7c9f-km2r4 --previous
 
 A controlled rollout can replace compromised instances after remediation. Verify the new Pod security context, readiness, and expected service behavior. Review events and telemetry for repeated anomalies. If an application needs an exception, document the path, owner, and review date instead of relaxing the whole Pod.
 
-## Common pitfalls
+## Case review
 
+The incident evidence must distinguish controls from outcomes. A non-root identity and dropped capabilities constrain some actions. A writable mount remains a place the process may alter files, and a mounted token may grant API access according to its permissions. Admission checks can reject future Pod specifications but do not continuously inspect a process. Identify the owning controller, capture the image and Pod configuration, and compare them with the approved version. Then coordinate isolation, credential response, and template correction. Verify the replacement configuration and application behavior, since an overly broad hardening change can also interrupt legitimate writes.
+
+:::predict Evidence: a running container is non-root with all capabilities dropped, but its writable volume contains a newly created executable and a service account token is mounted. Which claim is justified by the hardening settings?
+The settings reduce selected process authority, but they do not prove the workload is safe or prevent writes to the mounted volume. Investigate the executable’s provenance and process activity, review whether the token is required and exposed, and check the controller template. Avoid claiming that non-root or a read-only root filesystem removed the foothold.
+:::
+
+:::warning Common pitfalls
 - **Treating a container as a VM.** A container shares the host kernel. Use layered controls and keep the runtime and nodes maintained.
 - **Assuming the default blocks privilege escalation.** The documented default is true when the field is absent. Set the required value explicitly.
 - **Deleting only the running Pod.** A controller can recreate it from an unchanged vulnerable template. Fix the template and artifact.
 - **Setting a read-only root and ignoring writable mounts.** Attackers can still alter data in mounted volumes. Inventory every mount and its permissions.
 - **Disabling all service account access without checking dependencies.** First determine whether the application calls the API, then scope or disable the token intentionally.
 - **Calling an admission profile runtime protection.** Admission evaluates Pod specifications. Pair it with runtime monitoring and incident response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the possible impact after code runs inside a container, including identity, capabilities, mounts, credentials, and network reach.
 - Choose security context settings that reduce privilege without assuming they repair vulnerable code.
 - Distinguish Pod admission controls from runtime enforcement and detection.
 - Explain why controller templates and image sources must be remediated along with a compromised replica.
 - Recognize that a read-only root filesystem still permits writes to explicitly mounted writable volumes.
+:::
 
 ## Summary
 

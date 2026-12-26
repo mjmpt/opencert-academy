@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is preparing a new Kubernetes namespace for a patient scheduling service. A security review finds that the design diagram shows only the ingress and application Pods, while the service account, image build pipeline, secrets, API server, and database connection are missing. The platform team needs a repeatable way to find design threats, assign mitigations, and show that the controls were checked before the change window.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,30 @@ The reviewer does not put real credentials in the model. The evidence should be 
 
 The model is stored with the service’s design record and linked to the change request. During implementation, a new external controller is added. That change creates a new process and new trust relationship, so the model is updated before launch. After deployment, security telemetry and incident findings can reveal incorrect assumptions. The model is then revised and the relevant mitigations retested. This lifecycle use is more valuable than treating the exercise as a one-time approval artifact.
 
-## Common pitfalls
+### Reconstruct a configuration change
 
+A threat review for an internal analytics service lists a public ingress, a workload identity, a mounted configuration Secret, and an administrator who can change admission policy. The team initially records only external attackers as a threat. A recent ticket shows an authorized deployment change accidentally exposed a debug endpoint, while no evidence indicates an external intrusion. The model should include mistakes and privileged changes as well as hostile external actors. Map each asset and trust boundary to a plausible threat, then choose controls that address the path, such as restricting ingress and reviewing policy changes. Keep the incident fact separate from hypothetical scenarios so the team does not overstate what occurred.
+
+:::predict Which threat category is supported by the debug endpoint ticket, and how should it affect the model?
+The ticket supports an accidental configuration error by an authorized actor, not evidence of external intrusion. Add that failure mode to the model and map it to ingress restrictions and reviewed policy changes while keeping confirmed incident facts distinct from scenarios.
+:::
+
+:::warning Common pitfalls
 - **Starting with a threat list before defining scope.** First identify assets, components, actors, data flows, and boundaries so the analysis stays relevant.
 - **Treating a namespace as proof of tenant isolation.** Examine actual authorization, admission, network, and node controls.
 - **Using STRIDE as a severity score.** It categorizes possible threats. Apply the organization’s risk method separately.
 - **Using ATT&CK as a complete design model.** Use it to organize adversary behavior and detection coverage, then use architecture-specific analysis for system paths.
 - **Recording mitigations without evidence.** Name the owner and the test, review, or telemetry that demonstrates the control works.
 - **Leaving the model unchanged after architecture changes.** Revisit it when new flows, identities, components, or incidents alter assumptions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how threat models connect system scope, assumptions, threats, mitigations, and validation.
 - Choose STRIDE when categorizing possible threat types around components or flows.
 - Choose ATT&CK when organizing adversary behaviors, threat intelligence, or detection coverage.
 - Identify Kubernetes trust boundaries and trace identities and protected data across them.
 - Distinguish a candidate threat from a verified weakness and a tested mitigation.
+:::
 
 ## Summary
 

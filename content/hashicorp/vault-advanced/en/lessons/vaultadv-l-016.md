@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software operator reviews a Vault cluster after a cryptographic control audit. The auditor asks how the team advances the storage encryption key and whether existing records remain readable. The operator must choose the correct Vault operation, confirm the cluster-wide effect, and preserve evidence that the new key became current.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,26 @@ After the operation, the on-call handoff includes the cluster name, timestamp, p
 
 If the cluster is unavailable or unsealed status is in doubt, pause. Check status and the documented seal procedure. A seal or recovery problem concerns access to the root key and is not repaired by running an encryption-key rotation. Likewise, replacing compromised operator shares may require a rekey procedure even if encryption rotation was already completed. Choose an operation based on which key layer and custody control is affected.
 
-## Common pitfalls
+:::predict After an encryption key rotation, a dashboard shows a new active key version while older stored data remains readable. Does that observation prove that all older keys can now be deleted?
+No. The new version is used for new encryption, while older key versions remain necessary to decrypt data encrypted under them. A new active version and successful reads show that rotation progressed, not that historical ciphertext has been re-encrypted or that old key versions are disposable. Follow the documented key lifecycle and retention behavior, verify representative reads, and keep the key ring intact unless a supported lifecycle operation establishes that removal is safe.
+:::
 
+:::warning Common pitfalls
 - **Calling rekey when the encryption key must advance.** Use `operator rotate` for the key ring’s active encryption key.
 - **Expecting rotation to rewrite all stored data.** Older entries remain to decrypt older ciphertext.
 - **Running rotation separately on each HA node.** Rotation is cluster-scoped because the nodes share storage.
 - **Deleting old key versions as cleanup.** Historical ciphertext may still depend on them.
 - **Changing automatic policy during an unrelated rotation.** Review policy updates as a separate approved change.
 - **Repeating a command without checking status.** Inspect the key term and command result before retrying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the relationship between the key ring, root key, and seal mechanism.
 - Distinguish encryption-key rotation from share rekeying.
 - Recognize that new writes use the new key while historical keys remain available for decryption.
 - Apply the cluster-level scope of rotation in an HA deployment.
 - Interpret automatic rotation controls as policy settings that need deliberate values.
+:::
 
 ## Summary
 

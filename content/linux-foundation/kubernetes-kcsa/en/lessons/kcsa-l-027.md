@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider isolates a compromised API Pod after an alert shows unexpected outbound traffic. A new Pod appears minutes later with the same image and service account, and the behavior returns. The incident lead needs to distinguish normal controller recovery from an attacker’s durable foothold, then remove the source without destroying required patient records.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,35 @@ Finally, validate access paths. Check whether the compromised service account co
 
 Storage lifecycle decisions should be reviewed with the application owner and storage operator together. Confirm backup coverage, restore permissions, encryption responsibilities, and the reclaim behavior before deleting a claim. A successful mount proves access, but it does not prove that retained data can be restored or that deletion meets retention policy.
 
-## Common pitfalls
+## Case review
 
+Trace the control path from the Deployment to its ReplicaSet and Pod, then trace the access path from the process to mounted data and API credentials. Keep evidence for each layer: owner references, template, image identity, Pod events, volume mounts, service account settings, and relevant logs. The same symptom can have competing causes, such as a manual recreation or controller reconciliation. The owner reference and matching template help distinguish them. A lasting response changes the source that recreates the workload and verifies the new instance, while any credential rotation follows the organization’s dependency and incident process.
+
+
+
+During the review, compare the replacement Pod with the prior Pod rather than relying on its name. A controller-generated name can change while the workload template remains identical. The owner reference, labels, image reference, service account, and mounted volumes provide stronger continuity evidence. A new Pod that has the same template and returns immediately after deletion supports reconciliation as the explanation. If the owner reference points elsewhere or the image differs, keep those alternatives open and check the deployment history before attributing the event to the same source.
+
+The resolution should have separate checkpoints. First preserve incident records and coordinate any isolation with the workload owner. Next correct the controller-managed configuration and review the image and credential exposure. After rollout, inspect the replacement Pod and compare its effective settings with the approved change. Finally, check service health and confirm the old credential is no longer usable when rotation is required. This sequence avoids treating a successful rollout as proof that every exposed credential or persistence path has been addressed.
+
+:::predict Evidence: a deleted Pod reappeared with the same image and mounted service account token. The Deployment template still references both. What does the replacement tell you, and where must remediation be made?
+The replacement is consistent with the controller restoring its declared desired state. Deleting the Pod did not fix the source. Review and correct the Deployment template and image, then address token exposure and verify the replacement Pod’s identity and mounts. Preserve incident evidence and coordinate containment with the service owner.
+:::
+
+:::warning Common pitfalls
 - **Deleting only the Pod.** Its controller may recreate the same unsafe template. Identify and correct the owning workload first.
 - **Assuming the image tag proves what ran.** Compare immutable image identity and release evidence rather than relying only on a mutable tag.
 - **Treating a persistent volume as disposable.** Establish data retention and reclaim behavior before deleting claims or backing storage.
 - **Rotating only the Kubernetes token.** A process may have exposed credentials accepted by external systems. Rotate them with their issuers.
 - **Removing evidence too early.** Preserve logs and object metadata under incident procedures before changing state.
 - **Confusing reconciliation with compromise.** Replica recreation is expected controller behavior; investigate why the desired template is unsafe.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize why deletion of a Pod may not remove persistence when a controller still declares it.
 - Trace identity, workload templates, and storage as separate possible footholds.
 - Choose evidence sources that establish how a workload returned.
 - Distinguish a Pod’s lifecycle from the lifecycle of associated persistent data.
+:::
 
 ## Summary
 

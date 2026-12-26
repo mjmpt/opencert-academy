@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national laboratory's Vault service is undergoing a scheduled recovery exercise. The primary root token is held offline, and the exercise requires generating a replacement using a PGP key controlled by the security duty officer. A submission stalls after two custodians participate, so the operator must determine whether the operation is waiting, misdirected, or unsafe to continue.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,74 @@ If the output cannot be decrypted, do not send the private key to the operator o
 
 Close the exercise with a short review. Confirm the intended Vault endpoint, the nonce, threshold completion, recipient, time, successful test action, token revocation, and absence of temporary token files. Review audit records through the organization's normal process. Record any deviation and assign remediation to a named owner. The exercise is successful only when staff can explain both the mechanics and the custody controls.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vaultadv-l-14-case-branch",
+  "type": "branch",
+  "title": "Check the authorized recipient before recovery",
+  "prompt": "Review all evidence in each node before choosing. Each decision has one best response and one response to avoid.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A root token regeneration is approved. The ticket names an authorized recipient, but the PGP public key fingerprint in the request differs from the recipient’s recorded fingerprint. What should the operator do?",
+      "choices": [
+        {
+          "label": "Use the submitted key because the request is approved and the ceremony is time sensitive.",
+          "verdict": "avoid",
+          "outcome": "An unverified key could send the result to the wrong recipient.",
+          "explain": "Approval does not resolve a recipient key mismatch. The encrypted result could be unusable or delivered under the wrong custody assumption."
+        },
+        {
+          "label": "Stop before starting and reconcile the fingerprint with the authorized recipient through the established process.",
+          "verdict": "best",
+          "outcome": "The recipient mismatch is resolved before the ceremony.",
+          "explain": "Confirming the key identity is a prerequisite to safe output handling.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The ceremony completes, but the recipient cannot decrypt the encrypted result. The operator has the ceremony status and the original key fingerprint record. What is the best next step?",
+      "choices": [
+        {
+          "label": "Preserve the status and investigate the public and private key match with the token custodian before deciding on any further ceremony.",
+          "verdict": "best",
+          "outcome": "Custodians can investigate delivery without disclosing the result.",
+          "explain": "Decryption failure is a delivery issue to diagnose. Repeating the ceremony immediately risks unnecessary privileged changes."
+        },
+        {
+          "label": "Publish the result unencrypted in the restricted incident channel so work can continue.",
+          "verdict": "avoid",
+          "outcome": "The incident channel would contain an unprotected credential.",
+          "explain": "A restricted channel is still not the approved method for exposing root token material."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
 
+:::predict A regeneration ceremony has collected the required unseal key contributions, but the final output cannot be decrypted with the provided PGP private key. The operator can still see the ceremony status. What is the correct next diagnosis?
+Treat the ceremony and output-delivery problem as separate evidence. Confirm that the public key used to encrypt the result corresponds to the authorized recipient's available private key, and inspect the documented regeneration output and status before deciding whether to continue or restart. Do not repeat the ceremony merely because decryption failed, and do not expose an unencrypted result to make delivery easier. Preserve the status and involve the designated token custodian.
+:::
+
+:::warning Common pitfalls
 - **Treating a stalled count as a reason to restart.** Inspect the pending operation and nonce before any new initialization.
 - **Accepting shares from whoever is available.** Compare every participant with the approved custodian list.
 - **Debugging by changing endpoints casually.** Verify the target independently and keep the operation context consistent.
 - **Dealing with PGP failure by sending private key material.** Validate the key pair and recipient path without sharing the private key.
 - **Leaving the generated token active after an exercise.** Revoke it after the authorized task and verify cleanup.
 - **Keeping complete terminal transcripts as evidence.** Retain only the necessary non-secret metadata in restricted storage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read operation progress against the expected key share threshold.
 - Diagnose a stalled ceremony by checking endpoint, operation identity, and share custody.
 - Select a protected output mechanism based on recipient custody.
 - Handle interruption by inspecting status before continuing or restarting.
 - Include token revocation and evidence cleanup in the operational closeout.
+:::
 
 ## Summary
 

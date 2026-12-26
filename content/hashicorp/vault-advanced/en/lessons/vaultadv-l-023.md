@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment company finds a Vault token copied into a container image during a release review. Every replica uses the same long-lived credential, so the team cannot tell which workload requested a database password. The platform lead must replace the embedded token with an identity flow that proves which workload is running and gives it only its required policy.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,30 @@ During rollout, remove the static token from the deployment specification and re
 
 Record the service account, namespace, Vault auth mount, role, policy, token TTL, and responsible application owner. Alert on repeated authentication failures and review audit events for unexpected role use. When a workload is renamed or moved, update the binding deliberately rather than broadening it to a wildcard. A namespace migration can change the identity tuple, so coordinate the Kubernetes and Vault changes as one deployment.
 
-## Common pitfalls
+### Case evidence and decision
 
+The change owner should also inventory every location where the shared credential may have propagated, including image tags and deployment references, then coordinate a controlled replacement using the supported token lifecycle procedure. Avoid assuming that deleting one image tag removes copies already pulled by nodes. Confirm the new role mapping against the intended workload identity and capture only non-secret authentication metadata in the ticket. This creates a verifiable migration record without spreading credential material.
+
+:::predict A release audit finds one shared Vault token in an image used by twelve replicas; a Kubernetes service account identity is available and each replica needs one read path. Which remediation addresses attribution and scope?
+Remove the embedded token and use the workload's trusted platform identity with the corresponding Vault auth method. Bind the role to the specific service account identity and attach a policy limited to the required read path. Rebuilding the image is insufficient if the replacement still embeds a common token. Determine whether the exposed token remains valid and respond through documented administrative controls without copying it into tickets or logs. Then test authentication from a representative replica, inspect the resulting policy behavior, and confirm a write or unrelated path is denied. Roll out gradually and verify that each replica authenticates through the intended identity flow. Identity proof answers who is calling; policy answers what it may do. Both are required for least privilege.
+:::
+
+:::warning Common pitfalls
 - **Putting a Vault token in an image.** Remove it, revoke it, and treat image history and build artifacts as exposed.
 - **Binding a role to the default service account.** Create a dedicated account so unrelated pods cannot inherit the same identity.
 - **Using a broad namespace or wildcard binding.** Bind the exact service account and namespace required by the workload.
 - **Assuming the pod JWT is the Vault token.** The JWT proves platform identity; Vault separately issues a Vault token with policies and a TTL.
 - **Ignoring reviewer-token lifecycle.** Choose a supported review pattern and test expiration, renewal, and API access.
 - **Testing only successful login.** Also verify denied paths and rejection of an unbound identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why secure introduction avoids static credentials in application artifacts.
 - Select a platform identity that matches the workload environment.
 - Identify the service account and namespace bindings that constrain Kubernetes auth.
 - Distinguish Kubernetes TokenReview credentials from the Vault token returned to a client.
 - Relate authentication identity to the policies and TTL attached to the issued Vault token.
+:::
 
 ## Summary
 

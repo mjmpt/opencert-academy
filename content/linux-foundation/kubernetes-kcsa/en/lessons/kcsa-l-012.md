@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team moves a Kubernetes cluster from an older Linux node image to a supported image with nftables enabled. After the maintenance window, internal Service traffic works, but an external scan finds a NodePort reachable on a management interface. The platform engineer must explain what kube-proxy configures, identify how proxy mode changes firewall behavior, and narrow the node addresses that may receive NodePort traffic.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,78 @@ For incident analysis, keep the questions separate: Did the client reach the nod
 | NetworkPolicy | Controls permitted Pod network flows when supported by the network plugin | Validate policy enforcement and default-deny intent |
 | Application authentication | Determines whether a request is authorized by the service | Required even when network access is restricted |
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+During the migration, the service desk receives two reports that appear contradictory. A finance client cannot reach the reporting NodePort, while a connection from a management subnet reaches the same node and port. EndpointSlice output shows ready backends, and an in-cluster request to the Service succeeds. A packet capture confirms that the finance packet reaches the node interface but does not complete the NodePort path. The management connection is observed on an address outside the intended service-facing subnet. Operators propose changing application authentication, but that cannot explain the different network paths before the application receives a request. Another proposal is to hand-edit packet rules on the affected node. That may temporarily obscure the symptom, yet kube-proxy reconciles managed forwarding state and the edit would not express durable intent. The team compares active kube-proxy mode, effective nodePortAddresses configuration, host firewall rules, and node address assignments on a working and failing node. Evidence shows the migration selected nftables mode, the configured address range does not include the finance-facing node address, and the management interface remains in scope. The resolution is to correct the approved service-facing address range and explicitly allow only required traffic in the host firewall. The change is canaried on one node and tested from both finance and management networks. Service endpoints and application authentication remain unchanged because neither explains the observed interface-specific behavior. Operators then verify the effective configuration and reachability on every node, rather than assuming a DaemonSet update means all nodes behave identically.
+
+:::predict Ready endpoints serve in-cluster requests. External packets reach the node, but the intended finance interface is excluded by effective nodePortAddresses, while the management interface accepts traffic. What should the team correct first?
+Correct the effective NodePort address scope to include the approved finance-facing node range and exclude the management range, then validate the host firewall on a canary. The endpoint and in-cluster evidence locates the issue at node exposure. Application authentication and manual generated-rule edits do not fix that configuration boundary.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-012-case-branch",
+  "type": "branch",
+  "title": "Trace NodePort exposure",
+  "prompt": "A canary node uses nftables mode. Ready endpoints exist and in-cluster Service traffic succeeds. Finance packets reach the node but fail; management packets reach a NodePort on an unintended interface. Effective nodePortAddresses excludes the finance-facing range and includes the management address. Choose the next diagnostic and correction.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A canary node uses nftables mode. Ready endpoints exist and in-cluster Service traffic succeeds. Finance packets reach the node but fail; management packets reach a NodePort on an unintended interface. Effective nodePortAddresses excludes the finance-facing range and includes the management address. Choose the next diagnostic and correction.",
+      "choices": [
+        {
+          "label": "Compare effective nodePortAddresses and host firewall behavior on the canary, then test the approved finance range and excluded management interface.",
+          "verdict": "best",
+          "outcome": "Evidence-based first decision",
+          "explain": "The evidence points to node address scope and firewall behavior. Canary checks should confirm both intended reachability and unintended denial.",
+          "next": "validate"
+        },
+        {
+          "label": "Change application authentication and restart the API because a reachable NodePort proves an application identity failure.",
+          "verdict": "avoid",
+          "outcome": "Unsafe broad response",
+          "explain": "Packets differ by node interface before an application request is established. Authentication does not correct NodePort address scope."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The approved finance range is added, but management access remains possible. What is the next step?",
+      "choices": [
+        {
+          "label": "Hand-edit the current node's generated forwarding rules and treat the symptom as resolved.",
+          "verdict": "avoid",
+          "outcome": "Unsupported response",
+          "explain": "kube-proxy manages forwarding state and may reconcile manual edits. Durable intent belongs in supported configuration and firewall policy."
+        },
+        {
+          "label": "Apply the approved host firewall restriction and verify the effective proxy configuration and both network paths on each node.",
+          "verdict": "best",
+          "outcome": "Evidence-based resolution",
+          "explain": "Address selection and firewall policy are separate controls. Validate each node after the managed configuration converges."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating kube-proxy as an authorization control.** It forwards traffic; application identity and network policy serve different purposes.
 - **Assuming the firewall is unchanged after a mode migration.** nftables mode does not add the same NodePort firewall accommodation as iptables mode.
 - **Leaving NodePort available on every interface.** Set an intentional address scope and verify the active configuration.
 - **Checking only the control plane object.** Confirm the mode and resulting behavior on every node.
 - **Editing generated packet rules directly.** Change the controller's configuration or host firewall policy instead.
 - **Changing proxy mode without checking the kernel.** Verify prerequisites and test a canary before cluster-wide rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain kube-proxy's role in implementing Service virtual IP and endpoint forwarding.
 - Compare the purpose of proxy modes without treating them as authentication systems.
 - Identify NodePort exposure and the role of node address selection.
 - Recognize the firewall implications when moving from iptables to nftables mode.
 - Troubleshoot Service reachability by checking node, proxy, endpoint, policy, and application layers.
+:::
 
 ## Summary
 

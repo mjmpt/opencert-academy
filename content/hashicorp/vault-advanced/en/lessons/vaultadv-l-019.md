@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider receives an alert that a service identity read a production database credential outside its normal deployment window. The security analyst has audit records from two devices, and needs to determine which API operation occurred, whether it succeeded, and which identity made it. The team must preserve evidence without treating a repeated copy as a second Vault request.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,74 @@ The analyst should avoid inferring that the person named by a service account pe
 
 A useful investigation worksheet separates observed facts from hypotheses. Observed facts include the request ID, API path, operation, timestamps, entity identifier, error status, and device provenance. Hypotheses include which person initiated the call, why it occurred, and whether the activity was approved. Assign each hypothesis an independent evidence source. For example, an orchestrator audit trail can link a workload identity to a deployment, while a change record can show authorization. Neither source should overwrite the original Vault event.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vaultadv-l-19-case-branch",
+  "type": "branch",
+  "title": "Reconstruct an audit transaction",
+  "prompt": "Review all evidence in each node before choosing. Each decision has one best response and one response to avoid.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The export contains a request and response with the same request.id. The response was delivered before the request line, and a second device has a copy of the request only. What should the analyst do?",
+      "choices": [
+        {
+          "label": "Treat the response as unrelated because it arrived first, then count the request as failed.",
+          "verdict": "avoid",
+          "outcome": "Arrival order creates a false failure record.",
+          "explain": "Delivery order is not a transaction key and request-only evidence cannot establish the outcome."
+        },
+        {
+          "label": "Pair by request.id, inspect the matching response, and preserve which device supplied each copy.",
+          "verdict": "best",
+          "outcome": "The request and response are paired by their shared identifier.",
+          "explain": "The ID correlates the transaction while provenance preserves collection evidence.",
+          "next": "resolution"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The matching response has no error field and contains response data. The request names a service identity and sensitive path, but no change record is attached. What conclusion is supported?",
+      "choices": [
+        {
+          "label": "The API response appears successful; validate workload ownership and approval independently before attributing the action or intent.",
+          "verdict": "best",
+          "outcome": "The API result is separated from approval evidence.",
+          "explain": "This conclusion separates response outcome from authorization and human attribution."
+        },
+        {
+          "label": "The named service identity proves its owner personally approved and performed the read.",
+          "verdict": "avoid",
+          "outcome": "The attribution to a person is unsupported.",
+          "explain": "A display name is not proof of a person or business approval."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
 
+:::predict Two audit records share request.id req-81, but the response line appears first in the collector export and has no error field. What can the analyst conclude, and what is the next check?
+The line order does not determine transaction order. Pair the response and request by request.id, retain each record's source-device provenance, and inspect the matching response as the evidence of outcome. Absence of an error in that matching response supports a successful API response, while the request alone would not. The analyst should then validate the path, caller context, timestamp, and approval through independent records before attributing intent.
+:::
+
+:::warning Common pitfalls
 - **Treating a request record as proof of success.** Pair it with the response using `request.id` and inspect the response error.
 - **Assuming adjacent lines belong together.** Concurrent API calls can interleave and collectors can reorder records.
 - **Counting every device copy as a separate API call.** Deduplicate by request ID while retaining device provenance.
 - **Turning off HMAC for readable dashboards.** Use safe identity fields and controlled lookup procedures instead of exposing token values.
 - **Equating a display name with a person.** Validate workload ownership, authentication context, and source network.
 - **Using operational logs as an audit trail.** Process diagnostics and API transaction records answer different questions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Vault audit entries from server operational logs.
 - Pair request and response records by the request object's ID.
 - Interpret path, operation, auth context, timestamps, and response errors together.
 - Explain duplicate records across devices and deduplicate without losing provenance.
 - Treat HMACed token identifiers and sensitive response data carefully.
+:::
 
 ## Summary
 

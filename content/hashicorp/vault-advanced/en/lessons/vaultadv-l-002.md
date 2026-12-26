@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical scheduling company uses Vault KV v2 for integration credentials. During an overnight change, an engineer writes a new endpoint key with an incomplete value, and a batch job begins failing. The on-call administrator needs to restore the prior value quickly, then reduce the chance of an accidental overwrite without making retention unlimited or granting broad delete privileges.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,76 @@ To test the design outside production, create a disposable KV v2 mount and a non
 
 When a data owner asks for removal, clarify whether the request means hiding one current version, destroying selected versions, or deleting all key metadata. Confirm the request's scope and retention obligations. A soft delete is reversible and may not meet a requirement to purge data. Conversely, destroying all versions when the request only concerns an exposed current value can remove useful incident evidence and complicate recovery. Make the action auditable and verify it using metadata and the relevant API response.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vault-advanced-l-002-kv-recovery",
+  "type": "branch",
+  "title": "Resolve a KV v2 rollback request",
+  "prompt": "Use the supplied version and service evidence to choose a safe recovery action.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The team/api mount is KV v2. Version 8 is current and the service rejects its rotated password. Version metadata shows version 7 is still present. What is the first action?",
+      "choices": [
+        {
+          "label": "Inspect version 7, confirm with the service owner that it is intended, then restore it through a controlled write.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "History is retained and a known value can be restored",
+          "explain": "The prior version remains available. Confirming ownership prevents restoring stale or unrelated data, and a controlled write preserves version history."
+        },
+        {
+          "label": "Permanently destroy version 7 immediately because the current value failed.",
+          "verdict": "avoid",
+          "outcome": "The available recovery value is removed",
+          "explain": "Failure of version 8 does not establish that version 7 is wrong. Permanent destruction is unnecessary and removes a recovery option."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The owner confirms version 7 is correct. Metadata shows no later concurrent update. What should the operator do next?",
+      "choices": [
+        {
+          "label": "Delete all metadata for the key and ask the application to retry.",
+          "verdict": "avoid",
+          "outcome": "History and recovery context are discarded",
+          "explain": "Metadata deletion is broader than restoring the confirmed value and does not make the right credential current."
+        },
+        {
+          "label": "Restore the confirmed value using the supported KV v2 operation, then test the service and record the resulting version without exposing the secret.",
+          "verdict": "best",
+          "outcome": "The service is checked against the selected value",
+          "explain": "The evidence supports restoring version 7. A controlled write makes it current while preserving the audit trail; testing confirms the consumer recovered."
+        }
+      ]
+    }
+  }
+}
+```
 
+## Worked case review
+
+During a release, an operator updates `team/api` with a rotated database password. The deployment then reports authentication failures, and the application team asks for the old value back. The evidence shows that the mount is KV v2, the operator wrote a new version, and the older version remains available. A second ticket asks to remove a value from normal reads while retaining a recovery path. These are different operations. The first is a rollback decision: inspect version metadata and the relevant prior value, confirm it belongs to the intended service, then restore through a controlled write so the current version reflects the approved credential. The second is a soft deletion decision, which should not be confused with permanent destruction. The operator should capture the affected path and version in the ticket, limit who can inspect the value, and coordinate the restoration or rotation with the service owner. Metadata deletion has a broader effect on the key’s version history and needs explicit approval. Check-and-set can help prevent an update from silently overwriting a value changed by another operator; it does not prove that the proposed value is correct. The safe resolution is to compare the expected version with current metadata, ensure no concurrent update occurred, then perform the narrow operation and test the consumer. Avoid pasting the secret into the ticket or diagnostic transcript.
+
+:::predict A KV v2 write created a new version and the service rejects it. The prior version is still present. Which recovery action preserves history while making the approved prior value current?
+
+Inspect the version history, confirm the prior value is the intended credential, and restore it through a new controlled write. That keeps the history and makes the selected value current; permanent destruction is unnecessary.
+:::
+
+:::warning Common pitfalls
 - **Calling soft delete permanent.** Soft-deleted data can be undeleted. Use the documented destroy operation for permanent removal of selected version data.
 - **Assuming KV v1 has an undo history.** A write overwrites the old value. Select KV v2 when retained versions are part of the recovery design.
 - **Treating a history count as access control.** Restrict read, update, delete, undelete, destroy, and metadata operations through policy.
 - **Writing without checking the current version.** Use CAS when concurrent or stale writers could overwrite a newer value.
 - **Removing metadata to clear one bad value.** Determine whether the request requires deletion of the entire key history before using metadata deletion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the recovery difference between KV v1 and KV v2.
 - Distinguish soft deletion, undelete, destroy, and metadata deletion.
 - Identify when CAS is useful for protecting updates from stale writers.
 - Select retention and policy controls that meet operational recovery requirements.
+:::
 
 ## Summary
 

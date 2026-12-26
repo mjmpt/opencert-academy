@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software provider receives an audit finding after a firewall change exposes the etcd client port to a shared operations subnet. The control plane still uses TLS, but several support hosts can reach the endpoint. The cluster team must narrow the network path, verify client authentication, and ensure backup recovery does not expose patient-related configuration data.
+:::
 
 ## What you need to know
 
@@ -82,11 +82,11 @@ The team inventories routes to the etcd client port and identifies API server no
 An etcd client command used by an authorized operator should specify the intended endpoint and certificate material rather than disabling verification:
 
 ```sh
-ETCDCTL_API=3 etcdctl \\
-  --endpoints=https://10.2.0.9:2379 \\
-  --cacert=/etc/kubernetes/pki/etcd/ca.crt \\
-  --cert=/etc/kubernetes/pki/etcd/server.crt \\
-  --key=/etc/kubernetes/pki/etcd/server.key \\
+ETCDCTL_API=3 etcdctl \
+  --endpoints=https://10.2.0.9:2379 \
+  --cacert=/etc/kubernetes/pki/etcd/ca.crt \
+  --cert=/etc/kubernetes/pki/etcd/server.crt \
+  --key=/etc/kubernetes/pki/etcd/server.key \
   endpoint health
 ```
 
@@ -98,22 +98,30 @@ The data protection owner reviews the API server's encryption configuration and 
 
 Finally, the team tests a recent etcd snapshot in an isolated recovery environment. The test records the snapshot timestamp, software version, required certificates, restore steps, and validation checks for API availability and representative objects. The team stores the evidence in its protected operations system, not in a public repository. It repeats the exercise after significant changes to etcd, Kubernetes, encryption providers, or backup storage.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+At 02:10 a control-plane maintenance ticket reports intermittent API timeouts. The database team notes that etcd data is encrypted at rest, and the cluster operator confirms that client-to-server TLS is active. A third observation is more concerning: a recent backup restore test used a snapshot whose access record is incomplete. The competing explanations include network latency, a failed etcd member, and an unsafe backup handling path. The operator checks API server and etcd health evidence, member status, request latency, and the maintenance timeline before changing cluster settings. The members are healthy and latency returns to normal after a separate network interruption. This resolves the immediate timeout without treating encryption as proof that backups are controlled. In a separate follow-up, the team verifies who can read snapshot storage, how backup encryption keys are protected, and whether a restore can be performed using the approved process. It restricts snapshot access to the backup role, records retention and restore ownership, and repeats a restore test in an isolated environment. The team does not rotate etcd certificates during the availability incident because transport trust was not implicated and a certificate change could introduce another failure mode. The result is two actions with separate evidence: network recovery for the outage, and an auditable backup control improvement. This distinction matters because encryption in transit and at rest protects different paths, while neither guarantees that a copied snapshot is available only to authorized recovery staff.
+
+:::predict API timeouts coincide with a network interruption; etcd members are healthy and latency returns to normal after the network recovers. TLS is active, but the latest restore test has incomplete snapshot access records. Which action addresses the remaining security evidence?
+Restrict and document snapshot storage access, protect the backup key under the approved process, and repeat an isolated restore test. The network event explains the timeout, while healthy etcd and active TLS do not establish who can access a copied backup.
+:::
+
+:::warning Common pitfalls
 - **Relying only on a private subnet.** Internal hosts can be compromised or misrouted. Require TLS client identity as well as network restriction.
 - **Assuming TLS means least privilege.** TLS authenticates the connection and protects transport. It does not by itself narrow the datastore permissions of a trusted client.
 - **Treating API encryption as disk encryption.** API resource encryption, storage-media encryption, and backup encryption cover different copies and boundaries.
 - **Encrypting new writes but ignoring existing records.** Follow the documented migration and verification steps for previously stored data.
 - **Using a shared client certificate.** Shared credentials make attribution and revocation difficult. Issue and protect credentials for the intended API server clients.
 - **Taking backups without restoration tests.** Verify that the snapshot and required recovery material work in an isolated environment before relying on them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why direct etcd read or write access presents a control-plane risk.
 - Select network isolation and mutual TLS controls for API server to etcd traffic.
 - Distinguish transport encryption, API data encryption at rest, disk encryption, and backup encryption.
 - Recognize the operational need for consistent encryption configuration and protected key material across API servers.
 - Describe why backup validation and supported upgrade procedures are part of etcd security.
+:::
 
 ## Summary
 

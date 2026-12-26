@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is preparing evidence for a customer security review. The questionnaire asks how its managed Kubernetes platform aligns with recognized security frameworks. The security analyst has scanner results and cluster policies, but no traceable link between a requirement, the control owner, and evidence from the production environment.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,30 @@ The analyst then uses a scanner as one evidence source. They capture the benchma
 
 Finally, the analyst compares evidence with the required outcome and records a gap if the proof is incomplete. A clean scan can still leave unanswered questions about account reviews, change approvals, incident handling, or data retention. The review therefore includes interviews and process artifacts where required. Results are reported with limits and follow-up dates, giving management a useful posture picture rather than a binary claim of universal compliance.
 
-## Common pitfalls
+### Review the production evidence
 
+A control review covers one production cluster and a benchmark report generated six months ago from a staging cluster. The report lists several passing checks, but the production cluster changed its API configuration last month. The service owner argues the benchmark proves current compliance. The auditor asks for scope, date, and evidence of the current production setting. The report cannot establish that because its environment and time do not match. Treat it as historical evidence, identify controls that apply to production, and collect current evidence from the target cluster. Record exceptions and owners rather than translating a benchmark score into a blanket compliance claim.
+
+:::predict Can the staging benchmark establish the current production cluster’s compliance state?
+No. It applies to staging and predates a production configuration change. Use it as historical context, then gather evidence from the production cluster for the applicable controls and record scope and collection date.
+:::
+
+:::warning Common pitfalls
 - **Treating a framework as a product configuration guide.** Translate outcomes into controls that fit the organization and platform.
 - **Using a generic benchmark for a managed service without checking scope.** Select the matching provider benchmark and separate inherited from customer controls.
 - **Claiming a clean scan proves compliance.** Confirm evidence coverage, process operation, exceptions, and the requirement's full scope.
 - **Treating crosswalks as equivalence.** A mapping supports review but does not make two frameworks interchangeable.
 - **Submitting undated or unidentified reports.** Preserve target identity, benchmark version, tool version, date, and exclusions.
 - **Hiding exceptions to improve a score.** Document rationale, compensating controls, approval, owner, and review date.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why frameworks structure risk outcomes while benchmarks give platform-specific recommendations.
 - Distinguish NIST CSF profiles and outcomes from implementation instructions.
 - Select a CIS Kubernetes or managed-service benchmark that matches the environment.
 - Trace a requirement to an owned control and evidence with scope and date.
 - Recognize why one scanner result cannot establish compliance by itself.
+:::
 
 ## Summary
 

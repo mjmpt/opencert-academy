@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team runs claims, eligibility, and reporting workloads in separate Kubernetes namespaces. A network firewall permits broad east-west traffic because service addresses change during scaling. The security review asks for authenticated encrypted service calls and a clear rule that only the claims API may call the eligibility endpoint.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,30 @@ After applying a test policy, the team checks proxy synchronization, exercises a
 
 For production, the rollout is staged by namespace or workload cohort. The team observes connection telemetry, checks for plaintext clients, and only then enforces strict mode across the intended scope. It retains a change record describing the principal, selector, expected callers, test results, and rollback condition. A mesh certificate rotation plan and control-plane access review are included in routine operations. A security boundary is only dependable when identity issuance and policy delivery remain trustworthy.
 
-## Common pitfalls
+### A denied service connection
 
+A service team reports that requests from `checkout` to `ledger` fail after a mesh policy rollout. The service identity is present in the workload record, and the destination reports that encrypted connections arrive, but the authorization decision denies the caller. The application owner suspects certificate rotation because the change window included certificate work. The platform operator compares the identity in the request with the principal allowed by the destination policy and finds they differ. Encryption alone does not grant authorization. Correct the intended policy subject through review and test the allowed and denied paths in the staged environment. Do not disable mutual authentication to make the request pass.
+
+:::predict What evidence distinguishes an authorization mismatch from a failed encrypted connection?
+The destination reports an encrypted connection and records an authorization denial, with a caller identity that does not match the policy subject. That points to policy identity selection, not failed transport encryption. Update and validate the policy under change control.
+:::
+
+:::warning Common pitfalls
 - **Equating encryption with permission.** mTLS authenticates peers and protects traffic. Add authorization policy to limit allowed callers.
 - **Leaving permissive mode indefinitely.** It accepts plaintext as well as mutual TLS. Migrate clients and enforce strict mode when compatibility checks pass.
 - **Assuming mesh installation denies traffic by default.** Istio allows requests where no authorization policy applies. Define and test intended access rules.
 - **Using unstable Pod IPs as identity.** Prefer workload identity and verify the actual trust domain and service account mapping.
 - **Applying source principal rules without mTLS.** Identity attributes require authenticated peer context. Establish strict transport expectations first.
 - **Ignoring non-mesh clients and probes.** Inventory these paths before enforcement, then confirm health checks and integrations after rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how mesh proxies, control-plane configuration, and certificate authorities contribute to workload communication security.
 - Distinguish peer authentication and mTLS from request authorization.
 - Compare permissive and strict modes and recognize plaintext acceptance in permissive mode.
 - Describe staged policy rollout and the role of telemetry in validating adoption.
 - Explain how mesh controls complement network segmentation and Kubernetes controls.
+:::
 
 ## Summary
 

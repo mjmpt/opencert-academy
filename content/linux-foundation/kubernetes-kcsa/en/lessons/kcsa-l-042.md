@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services platform team receives an audit request for the images running in its Kubernetes production cluster. The auditor asks which source revision produced a critical image, what dependencies it contains, who controlled the build, and whether the deployed digest matches the approved release. The team has a vulnerability scan and a registry tag, but those records do not establish the full chain from source to running workload.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,78 @@ An auditor may request a trace for one running Pod. The operator starts with its
 
 If a check fails, the team does not relabel the artifact to make the record pass. It quarantines or blocks deployment according to policy, investigates the mismatch, and records the exception process if an authorized emergency path is used. Emergency approval still needs an accountable approver, scope, reason, and follow-up. The control owner updates the evidence map when the build service, registry, admission policy, or retention process changes. Compliance is an operational cycle of requirements, controls, evidence, and review.
 
-## Common pitfalls
+### Compare the SBOM with the deployment
 
+A supplier handoff includes a source revision, build provenance, an SBOM, and a deployment record. The source revision and build output match, but the deployed digest differs from the digest in the build evidence. The supplier says the SBOM lists all packages and should satisfy the audit. An SBOM supports component inventory; it does not connect the deployed artifact to the controlled build. Hold acceptance, identify the deployed digest from the runtime record, and request authentic provenance and inventory for that exact artifact. Map the evidence to the applicable development and release controls, with an owner and retention location. Do not infer a compliant build from the inventory alone.
+
+:::predict Why does the SBOM fail to close the audit gap in this handoff?
+The SBOM describes components but the deployed digest does not match the artifact tied to the build evidence. It cannot establish that the running artifact came from that build. Obtain evidence tied to the exact deployed digest and verify its origin.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-042-compliance-evidence-branch",
+  "type": "branch",
+  "title": "Close the deployed artifact evidence gap",
+  "prompt": "Match each evidence item to the exact artifact identity.",
+  "start": "digest",
+  "nodes": {
+    "digest": {
+      "prompt": "Deployed digest differs from provenance; the SBOM names the build artifact. What can the auditor conclude?",
+      "choices": [
+        {
+          "label": "The SBOM alone does not establish that the deployed artifact came from the recorded build.",
+          "next": "request",
+          "verdict": "best",
+          "outcome": "Inventory stays within scope",
+          "explain": "An SBOM describes components. The digest mismatch leaves the artifact relationship unverified."
+        },
+        {
+          "label": "The SBOM proves the deployed artifact is compliant because its package list is complete.",
+          "verdict": "avoid",
+          "outcome": "Inventory is mistaken for provenance",
+          "explain": "Inventory does not tie a different deployed digest to the controlled build or approval."
+        }
+      ]
+    },
+    "request": {
+      "prompt": "What evidence should the team seek before accepting the release?",
+      "choices": [
+        {
+          "label": "A statement that the digests are equivalent, without build records.",
+          "verdict": "avoid",
+          "outcome": "The discrepancy is asserted away",
+          "explain": "An unsupported statement does not establish artifact identity or origin."
+        },
+        {
+          "label": "Authentic provenance and inventory tied to the deployed digest, plus approval for that same identity.",
+          "verdict": "best",
+          "outcome": "Evidence matches the running artifact",
+          "explain": "Matching the digest across origin, inventory, and approval addresses the chain gap."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes software supply-chain exercise. Kubernetes is a registered trademark of The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating an SBOM as proof of a secure build.** Use it as component inventory and pair it with authenticated build and deployment evidence.
 - **Relying on a mutable tag for traceability.** Bind release records and approvals to an immutable digest.
 - **Assuming a signature means the image is safe.** Verify the signer under policy, then assess provenance, content, and applicable security checks.
 - **Claiming a framework label equals compliance.** Map each applicable requirement to a control, evidence, owner, and retention rule.
 - **Scanning source while deploying an unrelated image.** Verify that scan, SBOM, provenance, approval, and runtime identity refer to the same artifact.
 - **Ignoring manifests and admission changes.** Evidence should cover relevant deployment configuration and cluster enforcement as well as images.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why supply-chain compliance requires traceable evidence across source, build, artifact, and deployment.
 - Distinguish SBOM inventory, provenance, signatures, vulnerability results, and runtime identity.
 - Describe how SLSA provenance can increase confidence in artifact origin and build process.
 - Recognize SSDF as a secure development practice framework and map requirements to evidence.
 - Identify why immutable digests and admission controls matter to Kubernetes workload assurance.
+:::
 
 ## Summary
 

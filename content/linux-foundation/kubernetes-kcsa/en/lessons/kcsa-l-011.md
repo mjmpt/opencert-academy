@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs its order API on a managed Kubernetes cluster. A new image needs a kernel operation that its current seccomp policy blocks, so a developer asks the on-call engineer to make the container privileged. The engineer must identify which component launches the container, determine whether the syscall is genuinely required, and choose a control that does not hand the workload broad host authority.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,30 @@ For each change, record the application version, node image, runtime version, pr
 | Privileged container | Grants broad host-level authority | Greatly weakens isolation | Only tightly controlled node infrastructure when unavoidable |
 | Sandboxed runtime | Adds another isolation boundary | Compatibility and resource costs vary | Higher-risk workloads after testing |
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+At 09:12 the order API deployment reports one unavailable replica after an image update. The Pod event says the container was created and then terminated. The application log records an operation-not-permitted response during startup. The old image remains healthy on the same node pool. A developer proposes privileged mode because it would remove the immediate obstacle. That proposal is a competing explanation and remedy, not evidence that the application needs host authority. The team compares the image digest, runtime version, Pod security context, and seccomp setting between revisions. It reproduces the failure in staging with the same node image, then observes the specific denied operation using the team's existing runtime diagnostics. Image pull and CRI connectivity are eliminated because the process starts and reaches the failing code path. The operation is required by this release, but unrelated capabilities and host access are not. The resolution is an owned, narrow seccomp adjustment for the required call, tested with the normal non-root identity and dropped capabilities. The platform team stages the profile on eligible nodes, tests a canary, confirms readiness and the expected application operation, and records the previous profile for rollback. Privileged mode is rejected because it would broaden access far beyond the observed need. If the operation cannot be isolated safely, the release is held while the application owner changes the dependency; an urgent ticket does not turn uncertainty into justification for host access.
+
+:::predict The new order API exits after process creation. Its event identifies a seccomp denial; the previous image runs on the same node, and image retrieval and runtime connectivity succeeded. Which response matches this evidence without granting broad host access?
+Allow the identified required syscall in a reviewed profile, retain the other restrictions, and test the canary before rollout. The process reached application startup and the denial is specific, so the profile is the implicated control. Privileged mode would also bypass unrelated protections and does not follow from the evidence.
+:::
+
+:::warning Common pitfalls
 - **Treating a container as a virtual machine.** Containers share the node kernel. Patch and isolate nodes as part of workload security.
 - **Using privileged mode to clear a denial.** Identify the failed operation and grant a narrow control where justified.
 - **Assuming all runtime defaults match.** Test profiles against the actual runtime implementation and release.
 - **Writing a custom seccomp profile without ownership.** Version, distribute, test, and roll it back like application configuration.
 - **Leaving capabilities enabled because the image is trusted.** Image provenance does not prove that the process needs host privileges.
 - **Changing runtime and workload policy together.** Separate changes so an incident can be diagnosed and rolled back cleanly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace container creation from kubelet through CRI to a node runtime.
 - Distinguish runtime responsibilities from API server and scheduler responsibilities.
 - Explain how seccomp, Linux capabilities, and security contexts constrain a process.
 - Recognize why privileged containers weaken host isolation.
 - Select a runtime or workload control based on a specific security need and compatibility test.
+:::
 
 ## Summary
 

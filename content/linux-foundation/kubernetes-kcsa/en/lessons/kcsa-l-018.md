@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal transit agency has consolidated dozens of application namespaces into a managed cluster. An internal review finds a maintenance Pod running as root with host networking, and a developer asks to keep that design because it makes packet troubleshooting easy. The platform team needs a safer workload baseline while preserving a documented path for exceptional workloads.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,78 @@ When a workload fails under Restricted, identify the exact forbidden field and i
 
 A rollout should also account for application compatibility. Test the chosen profile against startup, health checks, mounted files, and required Linux capabilities in a representative namespace. Record the exception owner, scope, review date, and rollback path so temporary access does not become an undocumented permanent setting.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A node maintenance agent is denied when it tries to inspect a device, while ordinary application Pods continue to run. The agent's owner says a previous release used host access, but the current manifest requests a privileged container, host networking, and a broad hostPath mount. Node events show the Pod was rejected by namespace enforcement before scheduling. This evidence differs from a runtime failure: the process never started, so syscall diagnostics cannot explain the rejection. The security team compares the agent's stated device task with each requested host capability and mount. It finds that the device path is the only documented requirement; host networking and unrelated host directories are not used by the task. The owner tests a dedicated, narrowly scoped hostPath and the minimum required process settings in an isolated maintenance namespace under an approved policy. They validate the device operation and confirm that unrelated host files are not visible. The final change is reviewed as infrastructure access, limited to the intended nodes and operators, and documented with a rollback. Broad privilege is removed. If the narrow configuration cannot perform the required operation, the team pauses rollout and obtains evidence for each additional permission rather than copying the old manifest. This case separates admission evidence from runtime behavior and makes the exception proportionate to a verified maintenance function. Ordinary workload policy is not weakened to accommodate one agent, and successful admission is followed by a check that the host boundary is actually as narrow as the manifest claims.
+
+:::predict The maintenance Pod is rejected by namespace enforcement before scheduling. Its task needs one device path, but its manifest also requests host networking and broad hostPath access. Which revision should be tested?
+Remove the broad requests and test a narrowly scoped device path with only the required process settings in an approved isolated namespace. Rejection happened at admission, and the stated task does not justify unrelated host access.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-018-case-branch",
+  "type": "branch",
+  "title": "Narrow a node agent exception",
+  "prompt": "A maintenance agent is rejected at admission. Its documented task needs one device path. The manifest also requests privileged mode, host networking, and broad hostPath access. No process starts, and ordinary applications remain healthy. Choose the first response.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A maintenance agent is rejected at admission. Its documented task needs one device path. The manifest also requests privileged mode, host networking, and broad hostPath access. No process starts, and ordinary applications remain healthy. Choose the first response.",
+      "choices": [
+        {
+          "label": "Remove unrelated host requests and test a narrowly scoped device path under an approved policy in isolation.",
+          "verdict": "best",
+          "outcome": "Evidence-based first decision",
+          "explain": "Admission evidence points to the requested Pod shape. The documented device task is narrower than the present host access.",
+          "next": "validate"
+        },
+        {
+          "label": "Enable privileged mode throughout the namespace so the rejected agent can start.",
+          "verdict": "avoid",
+          "outcome": "Unsafe broad response",
+          "explain": "That weakens every workload boundary and is broader than the one identified device requirement."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The isolated test can perform the device operation with the narrow mount. What is the rollout decision?",
+      "choices": [
+        {
+          "label": "Restore the old broad manifest because the agent succeeded once in isolation.",
+          "verdict": "avoid",
+          "outcome": "Unsupported response",
+          "explain": "The test demonstrates that broad access is unnecessary and does not establish safe production scope."
+        },
+        {
+          "label": "Review the limited exception, restrict eligible nodes and operators, then canary and verify the host boundary.",
+          "verdict": "best",
+          "outcome": "Evidence-based resolution",
+          "explain": "Successful function supports the minimal configuration. Scope, review, and post-admission verification remain necessary."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Assuming Baseline means fully hardened.** It blocks important escalations but permits more workload shapes than Restricted. Select the level based on workload risk.
 - **Setting `runAsNonRoot` without testing the image.** Verify image user metadata, file ownership, startup scripts, and mounted data permissions.
 - **Adding hostPath to solve a file access problem.** Correct the claim, mount, or application path instead of exposing node files.
 - **Leaving capabilities at their image defaults.** Drop unnecessary capabilities and add only what the workload genuinely requires.
 - **Treating an admission pass as a complete security review.** Admission checks Pod fields, not storage encryption, vulnerable code, identity grants, or node patching.
 - **Changing namespace policy broadly for one exception.** Isolate and document exceptional workloads so other teams retain the stronger baseline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare Privileged, Baseline, and Restricted by the kinds of Pod behavior each allows.
 - Recognize why privileged mode, host namespaces, and hostPath increase host exposure.
 - Select security context fields for non-root execution, privilege escalation prevention, and capability reduction.
 - Distinguish Pod-level defaults from container-level process settings.
 - Treat versioned profile enforcement as one layer in a broader workload security design.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health service is preparing a release after a contractor account was found in an old build system. The running image still has a familiar tag, but the team cannot show which source revision produced it or whether the image changed after approval. The platform administrator needs a defensible chain of evidence before allowing the deployment controller to roll out the release.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,77 @@ The digest placeholder must be replaced with a real digest from the approved rel
 
 For incident readiness, retain enough evidence to answer who built the image, from which revision, with which workflow and dependencies, which digest was signed, which policy accepted it, and which clusters ran it. Avoid putting signing secrets into manifests or image layers. Restrict CI credentials to the operations they need, rotate them through the organization's credential process, and log changes to signer configuration. A separate emergency process can restore service, but its exception should preserve the digest and reason for later review.
 
-## Common pitfalls
+### Verify the release digest
 
+A release ticket for `billing-api` contains a registry digest, an SBOM, a provenance record, and a signature verification result. The digest in the deployment approval differs from the digest named in the provenance record. The release manager says the tag is unchanged, while the auditor says the evidence chain is broken. A tag is not the identity that resolves this mismatch. The consumer must compare the immutable artifact identity across the records and verify the provenance issuer against policy. Pause promotion until the release record and deployment approval refer to the same artifact. Do not edit the evidence to make the mismatch disappear; determine whether the wrong artifact was approved or a record was attached incorrectly.
+
+:::predict Should the team promote this release because the tag is unchanged, given that the approved digest differs from the provenance digest?
+No. The digest mismatch means the approval does not identify the artifact whose provenance is supplied. A stable tag cannot repair that gap. Hold promotion, establish which digest was built and verified, and regenerate or correct the approval chain from authentic records.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-033-release-evidence-branch",
+  "type": "branch",
+  "title": "Resolve the artifact evidence mismatch",
+  "prompt": "Use the release record before deciding whether to promote.",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "The approved Deployment digest differs from the provenance digest. The tag is unchanged. What next?",
+      "choices": [
+        {
+          "label": "Hold promotion and reconcile the digest against authentic build and provenance records.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The identity gap is contained",
+          "explain": "A tag can move and cannot resolve a digest mismatch. Promotion waits for matching evidence."
+        },
+        {
+          "label": "Promote because the tag is unchanged and an SBOM is present.",
+          "verdict": "avoid",
+          "outcome": "The mismatch remains",
+          "explain": "An SBOM inventories components and a tag is mutable. Neither matches approval to provenance."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Provenance is confirmed for one digest, but approval names another. What closes the gap?",
+      "choices": [
+        {
+          "label": "Edit the approval to the confirmed digest without investigating its history.",
+          "verdict": "avoid",
+          "outcome": "The authorization trail is obscured",
+          "explain": "A record edit could hide which artifact was authorized. Preserve evidence and use the approved correction process."
+        },
+        {
+          "label": "Keep promotion blocked, establish which digest was authorized, then issue a traceable correction tied to verified evidence.",
+          "verdict": "best",
+          "outcome": "The approval chain becomes auditable",
+          "explain": "Resolve the discrepancy and document a correction connecting authorization to the verified artifact."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes artifact governance exercise. Kubernetes is a registered trademark of The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a tag as immutable.** Pin the deployment to a digest and retain the human-readable release tag separately.
 - **Assuming a digest proves publisher identity.** Verify a signature against a trusted identity and policy.
 - **Treating a green scan as a complete security case.** Combine scanning with provenance, review, and deployment controls.
 - **Checking an image before deployment but allowing another reference later.** Enforce policy at the cluster boundary and compare the admitted reference.
 - **Trusting a signature without evaluating the signer.** Limit accepted identities and validate the statement's required claims.
 - **Keeping no build evidence.** Retain source, workflow, digest, and policy results for investigation and audit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish integrity, publisher identity, provenance, vulnerability findings, and admission decisions.
 - Trace the relationship between source revision, build process, image digest, and deployed workload.
 - Explain why Kubernetes image pulling alone does not establish a trustworthy software supply chain.
 - Identify the trust assumptions in signing and verification.
+:::
 
 ## Summary
 

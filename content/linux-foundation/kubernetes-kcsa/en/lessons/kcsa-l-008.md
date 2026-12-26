@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company reports that completed Jobs are not being cleaned up and newly approved nodes remain unscheduled for longer than expected. During the incident, an engineer proposes granting a controller manager identity broad access to all cluster resources. You need to explain what the controller manager does, how its controllers interact with the API, and how to diagnose the failure without expanding privileges blindly.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,27 @@ If the logs show a forbidden response, capture the exact username or service acc
 
 For a self-managed highly available control plane, verify that controller manager instances use the documented leader election settings. Confirm only expected instances participate and that lease updates succeed. If leadership is flapping, inspect API latency, network reachability, clock synchronization, and recent certificates or configuration changes. Do not force leadership by deleting coordination objects unless the supported recovery procedure explicitly requires it. A lease is coordination state, and an uninformed deletion can prolong instability.
 
-## Common pitfalls
+:::predict Controller manager case: A controller repeatedly attempts to reconcile an object, but events show its API request is forbidden. Which investigation separates a controller defect from an authorization problem?
 
+Check the controller manager’s configured identity and the exact forbidden API operation against its intended role. A forbidden response means the API server received and evaluated the request; it is different from a failed connection or an object that cannot be reconciled for a resource reason. Compare the role rules with the controller’s documented responsibility and the affected resource scope. Restore only missing authorized permissions, then observe whether reconciliation succeeds. Do not grant cluster-admin as a diagnostic shortcut.
+:::
+
+:::warning Common pitfalls
 - **Blaming the controller manager for every pending Pod.** The scheduler places Pods on nodes. Use events to identify the component reporting the failure.
 - **Treating reconciliation as approval.** Controllers implement object state. Protect object write paths with RBAC and admission policy.
 - **Granting broad permissions after a forbidden error.** Record the denied verb and resource, then verify the component's expected permission set.
 - **Confusing a core controller with an application operator.** Review third-party code, custom resources, RBAC, and lifecycle independently.
 - **Assuming multiple manager processes should all be active.** Confirm leader election and the supported high-availability design.
 - **Restarting before collecting evidence.** Preserve logs, events, audit records, and recent configuration before changing a control-plane process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the controller manager as the process that runs core control loops.
 - Explain reconciliation as repeated comparison between observed and desired object state.
 - Distinguish controller manager work from API server and scheduler responsibilities.
 - Identify service account credentials, RBAC, component flags, and deployment integrity as security concerns.
 - Explain why leader election supports high availability without eliminating failure modes.
+:::
 
 ## Summary
 

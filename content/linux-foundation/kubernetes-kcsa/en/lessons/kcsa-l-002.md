@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs a managed Kubernetes cluster in a public cloud. A security assessment finds that a test node has a public address, a Pod can reach the instance metadata endpoint, and an unused cloud role remains attached to the worker identity. The platform team must reduce infrastructure exposure while preserving the provider integrations that create load balancers and attach volumes.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,71 @@ A useful evidence record includes the service boundary document, network rule re
 
 Avoid turning every infrastructure decision into a one-time checklist. Cloud accounts and Kubernetes clusters change continuously. Infrastructure as code and policy review can make approved network and identity boundaries repeatable. Monitoring should alert on unexpected public endpoints, broad role changes, and new access paths where the provider exposes those events. Alerts need an owner and a response procedure.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kubernetes-kcsa-002-case-branch",
+  "type": "branch",
+  "title": "Cloud infrastructure boundary",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "A test Pod can reach metadata and the node role includes unrelated permissions. What is the best first control?",
+      "choices": [
+        {
+          "label": "Restrict metadata access from the workload network and verify the provider supported control from the test Pod.",
+          "outcome": "The workload loses the unnecessary metadata path.",
+          "verdict": "best",
+          "explain": "Test the provider control from the affected workload network and verify that approved infrastructure functions still operate.",
+          "next": "step2"
+        },
+        {
+          "label": "Remove every cloud permission from the node role before mapping controller dependencies.",
+          "outcome": "The controller may lose required permissions.",
+          "verdict": "avoid",
+          "explain": "Removing the entire role changes existing controller dependencies before they have been identified."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "After the metadata denial is confirmed, how should the team narrow the role?",
+      "choices": [
+        {
+          "label": "Keep the role unchanged because network denial removes every identity risk.",
+          "outcome": "The unused cloud privileges remain.",
+          "verdict": "avoid",
+          "explain": "A network restriction on one path cannot remove permissions granted to an identity."
+        },
+        {
+          "label": "Map controller operations, remove unrelated actions in a staged change, then review provider audit evidence.",
+          "outcome": "The role retains only the verified operations.",
+          "verdict": "best",
+          "explain": "A staged policy change lets the operator compare observed controller activity with the intended permissions."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Cloud boundary case: A test Pod on a publicly addressed worker can reach metadata, while the worker role has permissions unrelated to cluster storage and load balancing. Which finding should the team resolve first, and what evidence must it preserve?
+
+Treat the metadata path as the urgent workload-to-cloud credential exposure, and restrict it using the provider-supported protection for the actual Pod network. Preserve a before and after reachability result from that Pod context. In parallel, remove unrelated role permissions only after mapping the cloud controller operations that need them and observing provider audit records after a staged change. The public node address is a separate exposure to close by narrowing ingress. A single “node is private” result would not prove the Pod cannot reach metadata or that the role is least privilege.
+:::
+
+:::warning Common pitfalls
 - **Assuming the provider owns every layer in a managed cluster.** Confirm the service boundary and name the customer-controlled settings.
 - **Using a broad node identity for application access.** Prefer scoped workload identity when available and remove unused node permissions.
 - **Blocking the API endpoint and stopping there.** Validate authentication and authorization independently of network reachability.
 - **Ignoring metadata access from Pods.** Test from workload network contexts and protect credentials exposed through metadata.
 - **Reviewing a volume but not its snapshots.** Include provider-side backups and direct storage permissions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how managed and self-managed clusters change operator responsibilities.
 - Identify provider identity, metadata, network, node, and storage risks.
 - Select layered controls for infrastructure exposure and cloud API permissions.
 - Distinguish network reachability from Kubernetes authentication and authorization.
+:::
 
 ## Summary
 

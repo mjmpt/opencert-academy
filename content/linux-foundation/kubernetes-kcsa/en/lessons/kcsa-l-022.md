@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional media company is moving a database password from a Deployment manifest into a Kubernetes Secret. During review, an engineer assumes that the Secret is safe because its value appears as base64 text and the object is stored in the cluster. The security team must explain the difference between encoding and encryption, constrain who can retrieve the value, and define a rotation process that does not expose credentials in source control or shell history.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,30 @@ If creating a generic Secret interactively, Kubernetes documentation demonstrate
 
 Rotation is coordinated: obtain a replacement credential, update the Secret, reload consumers, verify application health, then revoke the old credential. Confirm each replica has switched. Record the Secret name, namespace, owner, and result, never the value. Investigate audit events if an unexpected identity had read access.
 
-## Common pitfalls
+## Case review
 
+In the change record, distinguish Secret creation, storage protection, API authorization, and consumption by a Pod. Each is a separate exposure path. A Secret object can be visible through API permissions even when no volume mount exists, while a mounted value can be read by a process with access to that filesystem path. The investigation should identify which route the evidence supports. Review the service account’s bindings, workload references, and audit status rather than assuming that a Secret’s type or encoded representation makes it safe. Record the response status and exact object before changing access.
+
+:::predict Incident evidence: a workload Secret is mounted into one container, and an audit record shows an unrelated service account requested that Secret and received a successful response. The application team says the value is base64 encoded. What does the record establish, and what should responders do first?
+The successful response establishes that the service account obtained the Secret through the API. Base64 encoding is not encryption or access control. Preserve the audit event and correlate the service account with its workload and owner, then restrict the excessive permission and rotate the exposed value through the approved process. Check other uses before rotation to avoid an avoidable outage. A mount in one container does not explain an API read by another identity.
+:::
+
+:::warning Common pitfalls
 - **Treating base64 as encryption.** Anyone with read access can decode the value. Use access controls and configure encryption at rest where required.
 - **Committing encoded data.** Base64 strings in Git are still credentials. Keep values out of tracked manifests and review history for accidental disclosure.
 - **Granting broad Secret reads.** Avoid wildcard Secret permissions and unnecessary list or watch access.
 - **Ignoring Pod creation rights.** A user may retrieve a Secret indirectly by changing a workload that can mount it.
 - **Assuming environment variables rotate live.** Plan a restart or rollout when the application reads values only at container startup.
 - **Forgetting backups and logs.** Verify that backup stores, diagnostics, and application logs do not disclose the credential.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why base64 encoding does not provide confidentiality.
 - Identify RBAC and workload permissions as paths to Secret values.
 - Distinguish encryption at rest from access control and transport encryption.
 - Compare Secret volume mounts with environment-variable consumption, including rotation behavior.
 - Describe a safe credential rotation sequence without exposing the value.
+:::
 
 ## Summary
 

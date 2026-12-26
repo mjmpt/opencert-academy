@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is preparing a namespace for a new claims service. Its security review requires new Pods to meet a defined baseline, but an older maintenance workload in the same cluster still needs time to remove a host-level setting. The cluster administrator must stage policy changes without accidentally blocking unrelated namespaces.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,78 @@ The first command confirms which policy modes and versions are active. The Deplo
 | `warn` | Allowed with a response warning | Give submitting users actionable feedback |
 | `audit` | Allowed, with violation recorded in audit event | Support centralized observation and review |
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A claims Deployment is accepted during a staged policy rollout, but its replacement Pod is rejected. The namespace has restricted enforcement pinned to a policy version; warning and audit labels are also present. The controller event identifies a Pod template field that violates the selected profile. The release manager concludes that the enforce label must be ignored because the Deployment object exists. Another engineer proposes changing enforcement to privileged to restore replicas. The operator compares the namespace labels, Deployment template, ReplicaSet events, and the exact rejected field. The Deployment request and the controller's later Pod request are distinct admission events, so successful creation of the higher-level object does not establish that its Pod was admitted. Audit and warning modes add evidence but do not override enforcement. The application owner corrects the specific template field in staging and submits a representative replacement Pod. The API server admits it, and the resulting replica becomes Ready. The team then rolls the corrected Deployment gradually and verifies events and availability. It keeps the pinned profile version for the change so behavior remains reproducible. No exemption is added because the workload can comply after a manifest correction. This resolves the competing explanations with admission evidence, rather than blaming scheduling or loosening policy. The ticket includes the rejected field, namespace policy labels, test result, and rollback revision. During later cluster upgrades, the policy version will be reviewed deliberately so a profile change is not hidden inside an unrelated application rollout.
+
+:::predict A Deployment is accepted, but its controller-created Pod is rejected with a violation of the namespace's pinned restricted enforce profile. What is the best next action?
+Correct the identified Pod template field, test a representative Pod under the same labels, then roll out and inspect replica events. Deployment admission does not guarantee Pod admission, and the event identifies a template violation rather than a need for a broad exemption.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-019-case-branch",
+  "type": "branch",
+  "title": "Resolve a rejected controller Pod",
+  "prompt": "A Deployment object was accepted. Its controller-created Pod is rejected. Namespace labels show restricted enforcement pinned to a policy version, and the event identifies one noncompliant field in the Pod template. Warning and audit labels are also set. Choose the next action.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A Deployment object was accepted. Its controller-created Pod is rejected. Namespace labels show restricted enforcement pinned to a policy version, and the event identifies one noncompliant field in the Pod template. Warning and audit labels are also set. Choose the next action.",
+      "choices": [
+        {
+          "label": "Correct the identified template field and test a representative Pod under the same namespace labels.",
+          "verdict": "best",
+          "outcome": "Evidence-based first decision",
+          "explain": "The event identifies an admission violation. Test the actual Pod shape before rollout.",
+          "next": "validate"
+        },
+        {
+          "label": "Change enforcement to privileged because the Deployment object exists and replicas should start.",
+          "verdict": "avoid",
+          "outcome": "Unsafe broad response",
+          "explain": "Deployment acceptance does not prove Pod admission. Broadening enforcement ignores the specific rejected field."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The corrected test Pod is admitted and becomes Ready. What should happen next?",
+      "choices": [
+        {
+          "label": "Roll out the corrected template gradually and inspect replica events and availability while retaining the pinned policy version.",
+          "verdict": "best",
+          "outcome": "Evidence-based resolution",
+          "explain": "A successful representative test supports a controlled rollout and preserves reproducible policy behavior."
+        },
+        {
+          "label": "Delete the namespace policy labels because warning and audit already provide equivalent rejection.",
+          "verdict": "avoid",
+          "outcome": "Unsupported response",
+          "explain": "Warning and audit do not reject violations. Removing enforcement changes the security outcome unnecessarily."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a warning as a block.** Warning mode reports a problem but admits the request. Use enforce when the requirement is to reject it.
 - **Assuming the Deployment request proves Pod admission.** Controllers create Pods after the Deployment is accepted. Check Pod status and events during rollout.
 - **Using `latest` without planning for upgrades.** A cluster upgrade can change the profile represented by latest. Pin a version when repeatable policy behavior matters, then schedule deliberate version changes.
 - **Confusing admission policy with RBAC.** Pod Security Admission checks Pod fields. RBAC controls which API operations an identity can request. Configure both for their separate purposes.
 - **Applying labels to the wrong namespace.** Policy labels are namespace-scoped. Verify the namespace name in the change record and check labels after applying them.
 - **Broadening an exemption to fix one workload.** Exemptions bypass checks. Repair the specification or isolate a justified exception, and keep cluster-level exemptions narrow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the `Privileged`, `Baseline`, and `Restricted` profiles by increasing constraint.
 - Identify `enforce`, `warn`, and `audit` as separate admission modes with different effects.
 - Recognize that namespace labels choose policy level and version.
 - Explain why a controller-created Pod can fail even after its Deployment object is accepted.
 - Separate Pod admission from authentication, RBAC authorization, image review, and network controls.
+:::
 
 ## Summary
 

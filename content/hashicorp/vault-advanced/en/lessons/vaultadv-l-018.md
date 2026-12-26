@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider's Vault cluster remains available, but a Monday morning dashboard shows a sharp rise in request latency and one alert for failed operations. The on-call engineer sees a high counter total and proposes restarting the active node. The service owner asks for evidence that distinguishes a real degradation from a scrape gap or a metric interpreted incorrectly.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,25 @@ If the failure counter total is high but its rate is flat and low, the total may
 | One latency spike | The active node must restart | Correlate repeated samples, resource signals, and logs |
 | Flat usage gauge | No change occurred recently | Check its collection interval and scrape freshness |
 
-## Common pitfalls
+:::predict A service incident begins at 14:02, while a plotted Vault counter rises in a dashboard whose telemetry is aggregated on a ten-second interval. Can the first changed sample identify the exact request that caused the incident?
+No. Aggregated telemetry can show a pattern and help narrow the interval, but it does not identify an individual API transaction. The first changed sample may reflect collection and aggregation timing, and a counter increase does not itself establish cause. Compare related metrics over the affected interval, account for scrape timing, and correlate the pattern with request-level audit records and operational logs where available. Keep the claim limited to what each signal actually records.
+:::
 
+:::warning Common pitfalls
 - **Alerting on a lifetime counter total.** Alert on a rate or increase over a stated window.
 - **Treating a missing series as zero.** Verify scrape success, labels, node role, and metric update cadence.
 - **Ignoring units and metric type.** Read the reference and choose a query that matches counter, gauge, or summary behavior.
 - **Using a single universal threshold.** Establish deployment baselines and alert on sustained deviations.
 - **Restarting before capturing evidence.** Preserve samples and correlate logs because restarts can reset counters.
 - **Assuming every node reports identical metrics.** Account for leader-only and node-specific values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish counters, gauges, and summaries and choose an appropriate way to read each.
 - Explain why metric freshness and node role affect interpretation.
 - Use trends and correlated signals instead of an isolated total or fixed threshold.
 - Separate telemetry collection problems from Vault service health problems.
+:::
 
 ## Summary
 

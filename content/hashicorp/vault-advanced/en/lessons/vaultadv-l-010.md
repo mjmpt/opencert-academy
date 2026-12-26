@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs separate reporting and invoicing pods in a managed Kubernetes cluster. Both need Vault, but the reporting job may read only a reporting credential and the invoicing service may read only its own database password. An audit finds that both deployments use the default service account and a static Vault token copied into manifests. The platform team needs workload authentication tied to Kubernetes identity and a repeatable way to test each binding.
+:::
 
 ## What you need to know
 
@@ -117,20 +117,29 @@ Test the binding using a token from the reporting pod and the matching role. Con
 
 When a pod is recreated, its service account identity remains the selector, while its projected token material may change. The client or Vault Agent must read the available current token and reauthenticate as needed. Monitor authentication failures, TokenReview API errors, and token renewal behavior during rollouts. Document who owns the reviewer identity, how its permissions are reviewed, and how to rotate or replace its credentials.
 
-## Common pitfalls
+## Worked case review
 
+A rollout moves reporting and invoicing pods to Kubernetes auth. Reporting can log in, invoicing is denied, and Vault logs show TokenReview errors during the invoicing attempts. Both deployments still show the default service account in their manifests. One team proposes binding the Vault role to every service account in the namespace; another suspects the reviewer identity cannot call TokenReview. Read the evidence by layer. First verify the actual service account and namespace presented by the pod against the role binding. Then check Vault’s Kubernetes API address, CA trust, and reviewer authorization. A TokenReview error points to the validation path and must not be hidden by widening the role. Give each workload a purpose-specific service account and role, grant TokenReview capability only to the Vault-side reviewer identity, and keep each policy limited to its own path. Test positive access for each workload and a negative cross-role login. Capture the effective pod identity and the relevant safe error details, excluding tokens. After rollout, verify token rotation and reauthentication behavior and assign ownership for reviewer credentials and cluster upgrades.
+
+:::predict Reporting authenticates but invoicing gets TokenReview errors, and both pods use the default account. What should be corrected and validated before widening the role?
+
+Give each workload its intended service account and verify namespace binding, then repair Vault’s reviewer authorization or API trust indicated by TokenReview errors. Test each workload’s own path and cross-role denial before rollout.
+:::
+
+:::warning Common pitfalls
 - **Using the default service account for every pod.** Create purpose-specific service accounts and bind roles to exact names and namespaces.
 - **Giving application pods TokenReview permissions.** Grant the reviewer capability to the Vault-side identity that performs validation.
 - **Confusing JWT signature validation with TokenReview.** Confirm which validation path the selected auth method uses.
 - **Ignoring API reachability or CA trust.** Test Vault-to-cluster connectivity and TLS trust before changing role bindings.
 - **Widening access to fix a mismatch.** Inspect issuer, audience, namespace, service account, and reviewer configuration first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how Kubernetes service-account tokens authenticate workloads to Vault.
 - Explain the purpose of TokenReview and the Vault identity that needs access to it.
 - Map service account names and namespaces to distinct Vault policies.
 - Compare Kubernetes auth with JWT auth using Kubernetes-issued tokens.
+:::
 
 ## Summary
 

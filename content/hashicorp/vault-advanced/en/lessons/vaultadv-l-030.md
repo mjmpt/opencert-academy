@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs thousands of short-lived render jobs that read a small set of configuration values from Vault. During a traffic spike, the platform team sees token storage activity rise with job starts. The security team wants to reduce token persistence overhead, but the application also renews credentials and relies on a central process to revoke them during incident response.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,26 @@ The change is validated in stages. First, confirm the token type and policy usin
 
 An operational runbook should include the token type, issuing auth method, policy name, TTL, expected renewal behavior, and the incident owner. It should also state how to rotate or disable the underlying identity if a credential leaks. Never put a real token in the runbook. Use a placeholder and direct operators to the approved credential channel.
 
-## Exam focus
-
+:::exam-lens Exam focus
 The objective is to use batch tokens. Recognize why their lightweight, non-persistent behavior can suit high-volume workloads and distinguish that benefit from the richer lifecycle capabilities associated with service tokens. The scenario’s decisive clue is usually whether it values reduced token storage overhead or requires renewal and individual revocation.
 
 Evaluate the whole credential flow. A batch token still has policies and an expiry boundary. The auth method must issue credentials safely, the application must tolerate reauthentication, and administrators must know how to contain exposure. Select the token type that meets these operational requirements rather than assuming all tokens behave identically.
+:::
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict Render jobs finish in minutes and can authenticate on each start, but the design renews tokens and responders revoke individual credentials. Which token choice fits?
+Keep service tokens unless the team changes the renewal and response requirements. The workload is high volume, but two observed requirements depend on service-token lifecycle behavior: renewing an existing credential and revoking an individually tracked token. Batch tokens can reduce persistence overhead, but selecting them while leaving those assumptions in place breaks the operating model. Compare in nonproduction only after changing the client to reauthenticate and validating the issuing method's supported containment procedure. Measure issuance bursts and retries, not only storage writes. Retain a narrow policy, set a lifetime aligned with job duration, and keep token values out of images and logs. Choose from lifecycle requirements, not throughput alone.
+:::
+
+:::warning Common pitfalls
 - **Expecting batch tokens to renew like service tokens.** Design the client to authenticate again when needed.
 - **Assuming operators can revoke each batch token as a stored record.** Validate the available containment procedure for the issuing method and token type.
 - **Using broad policies to simplify the workflow.** Keep access narrow even when credentials are short lived.
 - **Choosing batch tokens only from a throughput claim.** Load-test issuance, reads, retries, and authentication recovery together.
 - **Setting TTL without considering job duration.** Test expiry at realistic boundaries and handle reauthentication safely.
 - **Logging token strings for troubleshooting.** Record non-secret request metadata and protect credentials from logs and artifacts.
+:::
 
 ## Summary
 

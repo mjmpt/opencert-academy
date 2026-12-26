@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider is preparing a production Vault cluster after an internal review found that its service runs as root and its load balancer terminates TLS before forwarding requests over plain HTTP. The change ticket also shows that the Vault account can edit its own binary and configuration. The platform team needs a hardening plan that preserves the approved API path while reducing host and transit exposure.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,76 @@ Close the ticket with evidence: effective service identity, file ownership, core
 | Disabled swap and core dumps | Sensitive memory copied to disk | Check host and service settings after deployment |
 | Restricted firewall paths | Unneeded reachability | Test from approved and unapproved source networks |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vault-advanced-l-003-boundary-diagnosis",
+  "type": "branch",
+  "title": "Diagnose a client path failure",
+  "prompt": "Use the source subnet and listener evidence to isolate the failed layer.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "Vault health succeeds locally. Clients from subnet B fail TLS validation; DNS resolves to the configured endpoint, and the listener certificate name does not match that endpoint. What should be checked first?",
+      "choices": [
+        {
+          "label": "Compare the endpoint name with the listener certificate identity and correct the specific mismatch.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The observed TLS failure is addressed at its source",
+          "explain": "The evidence identifies a certificate name mismatch. Local health does not validate the client TLS path, and a broad firewall rule cannot fix certificate identity."
+        },
+        {
+          "label": "Allow every source network through the firewall and disable client certificate checks.",
+          "verdict": "avoid",
+          "outcome": "The boundary is widened while TLS validation is bypassed",
+          "explain": "Neither action resolves the name mismatch. It also removes a useful security check and obscures the actual cause."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "After correcting the certificate name, clients still cannot reach the listener. Route testing from subnet B shows the destination port is blocked by one scoped firewall rule. What is the next action?",
+      "choices": [
+        {
+          "label": "Replace the certificate again without changing network policy.",
+          "verdict": "avoid",
+          "outcome": "The remaining reachability failure persists",
+          "explain": "TLS identity now matches, but route evidence identifies a separate network block."
+        },
+        {
+          "label": "Allow only the required client source to the Vault listener, then repeat TLS and health checks from subnet B.",
+          "verdict": "best",
+          "outcome": "Reachability is restored with a narrow rule",
+          "explain": "A scoped rule addresses the measured block while retaining TLS validation and the intended service boundary."
+        }
+      ]
+    }
+  }
+}
+```
 
+## Worked case review
+
+A host hardening change is followed by intermittent client failures. The service runs under a dedicated unprivileged account, Vault listens with TLS, and the reverse proxy health check succeeds locally but fails from the application subnet. One engineer proposes loosening the firewall for every source; another suspects the listener certificate or an incorrect advertised address. Compare evidence before changing the boundary. Confirm the configured listener address and TLS settings, then test name resolution, route, and certificate trust from the affected client segment. Review host firewall and proxy rules for the specific destination and source. If the certificate name does not match the endpoint used by clients, broadening ingress cannot repair certificate validation. If the route is blocked, replacing the certificate cannot repair reachability. Keep diagnostics free of tokens and avoid disabling TLS checks as a workaround. Resolve the specific mismatch, then rerun the same health and application request from the user’s network path. Record which layer failed and the narrow change made. The goal is to preserve end-to-end TLS and a deliberate service boundary while restoring the exact required path.
+
+:::predict Clients in one subnet cannot connect, while a local health check succeeds. What evidence should be compared before expanding firewall access?
+
+Compare the client route and name resolution, listener address, TLS certificate name and trust, and the scoped firewall or proxy rule from that subnet. Local success does not establish client reachability, and an all-source rule would conceal the failing layer.
+:::
+
+:::warning Common pitfalls
 - **Leaving the process as root for convenience.** Provision a service identity and grant only the runtime paths it needs.
 - **Protecting only client-to-proxy traffic.** Keep TLS on the proxy-to-Vault segment and other Vault connections.
 - **Assuming the account cannot replace a binary because the file is read-only.** Review parent directory ownership and write permissions too.
 - **Disabling mlock without considering swap.** For Integrated Storage, assess memory-mapped file behavior and separately protect swap.
 - **Treating a healthy status as proof of hardening.** Verify effective permissions, listener behavior, and network policy independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a dedicated unprivileged service account and limit its writable paths.
 - Trace TLS across every proxy and storage segment.
 - Evaluate mlock, Integrated Storage, memory pressure, and swap as related decisions.
 - Recognize core dumps, host limits, and firewall rules as production controls.
+:::
 
 ## Summary
 

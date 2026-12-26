@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic runs a patient portal in a Kubernetes cluster. A change review finds that any Pod in the application namespace can connect to the billing database, and a compromised reporting Pod could make outbound connections to arbitrary destinations. The platform team must constrain traffic while preserving the portal-to-API and API-to-database flows, then prove that the selected network plugin enforces the rules.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,30 @@ The dry run validates the API request; it does not prove packet filtering. Test 
 
 Roll out a default-deny policy only with an inventory of required DNS, telemetry, control dependencies, and application flows. A default-deny egress rule can prevent name resolution and make an application appear down even when its service policy is correct. Add explicit required allows and test in a staging namespace before production. Keep rollback steps ready, since reverting a policy may restore broad connectivity.
 
-## Common pitfalls
+## Case review
 
+The operator’s flow record identifies source Pod labels, destination, direction, protocol, and port. Those fields should be matched against the policy, rather than treating a policy name as proof of coverage. Evaluate the selected Pods and direction first, then each peer and port condition. Multiple allowed policies contribute to the allowed set, so a new narrow policy cannot subtract an existing broad allowance. If the required destination is represented by a changing set of Pods, use governed labels and validate them. Compare one known good flow with one prohibited flow after rollout and record the plugin’s observed behavior.
+
+:::predict Evidence: a policy selects the web Pods for ingress and allows the gateway on TCP 8443. A suspicious connection is outbound from a web Pod to an unapproved peer. Does this ingress rule contain that flow?
+No. The observed connection is egress from the web Pod. An ingress policy does not isolate outbound traffic. Confirm whether an egress policy selects the web Pod, identify applicable additive allowances, and test the intended destination restriction in a supported CNI. Preserve required DNS and service paths explicitly.
+:::
+
+:::warning Common pitfalls
 - **Assuming the API object enforces itself.** Confirm the network plugin supports NetworkPolicy and verify behavior with traffic tests.
 - **Selecting the wrong Pods.** Compare policy selectors with workload template labels and live labels after deployment.
 - **Forgetting direction.** Ingress and egress isolation are separate; specify both when both boundaries matter.
 - **Expecting deny precedence.** Applicable policy allows are additive. Remove broad allows and inspect every policy that selects the Pod.
 - **Using policy as an API permission control.** Use RBAC for Kubernetes API actions and NetworkPolicy for Pod network flows.
 - **Applying default deny without dependency mapping.** Account for DNS, monitoring, and required external services, then validate from a test Pod.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine which Pods a policy selects and which direction it isolates.
 - Trace ingress and egress rules through peer selectors, namespace labels, ports, and IP blocks.
 - Explain why policy enforcement depends on the network plugin.
 - Distinguish workload traffic controls from RBAC and Layer 7 controls.
 - Identify non-portable assumptions involving host networking, node traffic, and address translation.
+:::
 
 ## Summary
 

@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company investigates a compromised build worker in a shared Kubernetes cluster. The worker's Pod ran as root, requested a host-mounted directory, and used a service account with permission to create RoleBindings. The incident team must determine which boundaries failed and stop the route from a container foothold to broader cluster authority.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,30 @@ A “yes” answer identifies a permission to investigate. It does not mean the 
 
 During an incident, preserve relevant audit logs and Pod specifications before changing resources. Contain the compromised workload, revoke or rotate credentials that may have been exposed, and remove excessive bindings. A container restart alone does not remove a malicious RoleBinding or invalidate a copied token. Review other Pods using the same service account and examine node-level evidence when a host boundary may have been crossed.
 
-## Common pitfalls
+### Admission checks for new Pods
 
+A namespace review finds a service account allowed to create Pods, and an existing Deployment whose container security context disables privilege escalation. An engineer claims the setting proves that workloads cannot gain additional privileges. A second reviewer notes that the service account can create a different Pod and that admission rules are not shown in the ticket. The actual evidence establishes a constrained setting on one declared container and a separate workload creation permission. It does not establish that all submitted Pods receive the same constraints. The team should review the effective security context and admission coverage for the namespace, then reduce Pod creation rights if the service account does not need them. Keep the approved Deployment unchanged while the review runs.
+
+:::predict Does the existing Deployment’s `allowPrivilegeEscalation: false` setting prove every Pod created by this service account is constrained?
+No. The evidence applies to the container in that Deployment. The service account’s Pod creation permission is a separate authority path, and the ticket has no evidence that admission applies the same restriction to other Pods. Inspect effective settings and namespace admission coverage before concluding broader enforcement.
+:::
+
+:::warning Common pitfalls
 - **Treating a non-root UID as the entire defense.** Also inspect capabilities, host namespaces, mounts, service account access, and admission policy.
 - **Assuming Pod Security Admission controls RBAC.** It evaluates Pod specifications. Review API permissions separately.
 - **Leaving an API token mounted by default.** Disable token automounting for workloads with no API requirement.
 - **Granting `bind` or `escalate` to simplify deployment.** Use a controlled administrator or deployment process instead of giving applications role-construction powers.
 - **Using wildcard permissions for future flexibility.** Name exact API groups, resources, and verbs, then review them as APIs evolve.
 - **Deleting the compromised Pod and stopping there.** Inspect persistent bindings, credentials, node state, and other workloads sharing its identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between container privilege and Kubernetes API authorization.
 - Recognize privileged mode, host namespace sharing, hostPath, capabilities, and root execution as risk signals.
 - Explain what `allowPrivilegeEscalation` contributes and why it does not replace other controls.
 - Identify sensitive RBAC verbs and permissions that can enable impersonation, token access, or workload execution.
 - Choose layered prevention, least privilege, and incident response actions for an escalation path.
+:::
 
 ## Summary
 

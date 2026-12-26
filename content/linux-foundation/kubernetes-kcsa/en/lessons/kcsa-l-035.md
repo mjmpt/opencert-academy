@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives an alert that a payment service began returning intermittent errors after a routine deployment. The on-call team needs to determine whether the cause is resource pressure, a failing dependency, or an unexpected change to cluster access. Logs exist only on worker nodes, and the dashboard shows CPU usage but no request path or record of who changed the deployment.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,77 @@ A practical collection review checks the pipeline from source to destination. Co
 | API audit events | Who called the Kubernetes API and what was targeted? | Scope depends on policy and backend delivery |
 | Metrics API | What CPU and memory usage is available for nodes and Pods? | Narrow resource view, not a full monitoring system |
 
-## Common pitfalls
+### Node pressure during an outage
 
+During a payment delay, the dashboard shows longer request times than usual. The application log contains repeated timeout messages, the API audit record shows no corresponding write failures, and the metrics show node resource pressure beginning at the same time. One team proposes an RBAC change because the incident is in a sensitive namespace. Another proposes restarting every Pod. The current evidence supports resource pressure as a competing explanation and does not show an authorization denial. Correlate timestamps, workload metrics, and node condition history before changing access. If the pressure aligns with the latency, address capacity or workload behavior through the normal change process, then retain the audit evidence to show why the RBAC hypothesis was not supported.
+
+:::predict Which explanation is best supported by these signals, and what evidence weakens the RBAC theory?
+Node resource pressure starts with the latency, while the audit records show no corresponding write denial. That timing supports a capacity or workload issue more directly than RBAC. Correlate the specific affected workload and node metrics before restarting or changing permissions.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-l-035-signal-triage-branch",
+  "type": "branch",
+  "title": "Triage the payment latency evidence",
+  "prompt": "Compare timing and signal type before selecting a response.",
+  "start": "signals",
+  "nodes": {
+    "signals": {
+      "prompt": "Latency rises with node pressure. Logs show timeouts; audit records show no write denials. What first?",
+      "choices": [
+        {
+          "label": "Correlate the workload with node metrics and condition history before changing permissions.",
+          "next": "response",
+          "verdict": "best",
+          "outcome": "The leading hypothesis is tested",
+          "explain": "Pressure aligns with latency and no authorization denial is recorded. Correlation tests the cause."
+        },
+        {
+          "label": "Expand RBAC because the service handles payments.",
+          "verdict": "avoid",
+          "outcome": "Sensitivity is mistaken for evidence",
+          "explain": "The timing is unexplained by RBAC, and no denied writes appear. Broader access adds risk."
+        }
+      ]
+    },
+    "response": {
+      "prompt": "Metrics confirm the affected Pod shares the pressured node and its usage rises with latency. What response fits?",
+      "choices": [
+        {
+          "label": "Restart every Pod and close the incident if the dashboard clears.",
+          "verdict": "avoid",
+          "outcome": "The cause may recur",
+          "explain": "A restart does not establish a durable correction and can lose useful state."
+        },
+        {
+          "label": "Address the measured capacity or workload condition through change control, then compare signals after the change.",
+          "verdict": "best",
+          "outcome": "Response follows measured cause",
+          "explain": "Follow-up tests whether intervention changed the correlated signals and retains the audit evidence."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes observability exercise. Kubernetes is a registered trademark of The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating `kubectl top` as complete monitoring.** It provides resource usage through the Metrics API. Use a separate metrics pipeline for history, broad signals, and alerting.
 - **Keeping logs only on nodes.** A node failure or Pod replacement can remove local evidence. Forward records to independently managed storage.
 - **Assuming audit records include every useful field.** The audit policy controls what is captured. Review it against incident questions and sensitive-data constraints.
 - **Collecting every label as a metric dimension.** High-cardinality values can overwhelm storage. Keep dimensions bounded and place detailed context in controlled logs.
 - **Trusting a green dashboard without collection checks.** A stale dashboard can look quiet. Alert on scrape gaps, forwarding failures, and audit export errors.
 - **Giving workloads write access to central evidence.** Separate collection credentials and backend administration from ordinary workload identities.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish metrics, logs, traces, and audit events by the questions each answers.
 - Explain why the Metrics API and `kubectl top` do not replace a monitoring pipeline.
 - Describe how API audit policy and backend choices affect security investigations.
 - Identify risks from node-local retention, sensitive telemetry, and collection failures.
+:::
 
 ## Summary
 

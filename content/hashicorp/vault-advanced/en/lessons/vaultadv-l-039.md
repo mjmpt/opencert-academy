@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments service runs on a dedicated Linux host and must read database credentials from Vault after restart. The operations team currently copies a token into a deployment environment variable, where it can appear in diagnostics. They want Vault Agent to authenticate from the host identity and provide a narrowly accessible token file to the service.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,77 @@ A deployment review should test four states. On a clean start, confirm Agent aut
 | Method response wrapping | The client must validate the wrapped response origin | Agent cannot unwrap and renew that wrapped token |
 | Sink response wrapping | Agent must retain renewal behavior while delivering a wrapped token | The wrapping path is generic and is not method-origin evidence |
 
-## Common pitfalls
+## Worked case: Agent starts but the service gets permission denied
 
+A Linux service host reports successful Agent authentication. The token sink exists at `/run/payments/vault-token`, but its owner and group are `root:root` with mode `0600`; the payments process runs as a separate service account. Agent logs show no authentication error, and the Vault policy grants the intended secret read. The service reports that it cannot read the token file. Possible causes include the wrong auth mount, an insufficient Vault policy, or a local filesystem boundary. The successful authentication and existing sink make the file access evidence decisive for this symptom. Check path ownership and directory traversal permissions, then set the intended owner or a narrowly scoped group according to the host provisioning design. Verify the actual rendered mode and service read access without printing the token. Do not solve this by making the file world-readable or putting the token into an environment dump. Separately test the token's capability if the service can read the file but Vault denies the secret request. That distinguishes local delivery from Vault authorization.
+
+:::predict Agent authenticated and wrote a `0600 root:root` sink; the service account cannot read it. What is the direct cause and safe fix?
+The local file ownership and mode exclude the service account. Provision the sink directory and file for the intended service identity or a narrowly scoped group, then verify access without exposing token contents. Vault policy changes do not fix local read permission.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-039-evidence-branch",
+  "type": "branch",
+  "title": "Resolve the Agent sink permission failure",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Agent authenticated and wrote `/run/payments/vault-token` as `root:root` mode `0600`. The payments process uses a separate account and reports it cannot read the file.",
+      "choices": [
+        {
+          "label": "Correct directory and sink ownership for the service identity or a narrowly scoped group, then verify access without displaying the token.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The service can access the sink with restricted permissions.",
+          "explain": "The file mode excludes the service account. This is a local delivery boundary, independent of successful Vault authentication."
+        },
+        {
+          "label": "Make the sink world-readable so the service can open it immediately.",
+          "verdict": "avoid",
+          "outcome": "Unrelated local users could read the sink.",
+          "explain": "World-readable token delivery exposes a credential to unrelated local users and is not required by the evidence."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After provisioning the intended group, the service account can open the sink. A sanitized request status now reports permission denied at the Vault secret path.",
+      "choices": [
+        {
+          "label": "Print the token in the service logs and grant a broad policy until the request succeeds.",
+          "verdict": "avoid",
+          "outcome": "A sensitive value is exposed in the logs.",
+          "explain": "Credential disclosure and broad authorization do not diagnose the path-specific denial. Use capability and context evidence safely."
+        },
+        {
+          "label": "Inspect the workload token's effective capability on the exact secret path and verify auth namespace and mount context.",
+          "verdict": "best",
+          "outcome": "The check separates local file access from Vault authorization.",
+          "explain": "The local read issue is resolved. A Vault denial now calls for checking token policy and request routing context, not changing file permissions again."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault administration exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - Putting a SecretID or token in an image, environment dump, or repository. Deliver bootstrap credentials through a protected runtime mechanism.
 - Allowing every local user to read the sink. Provision a private directory and a narrowly scoped group.
 - Assuming auto-auth can manage a limited-use token. Use a compatible token configuration and check the method documentation.
 - Treating method wrapping and sink wrapping as equivalent. Account for the different renewal and origin-validation behavior.
 - Adding several sinks for convenience. Identify consumers and secure every copy before enabling one.
 - Debugging a failed login by printing credentials. Inspect method status and sanitized Agent logs instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate the role of an auto-auth method from the role of a sink.
 - Choose token delivery based on the workload's local access boundary.
 - Predict how wrapping affects Agent renewal and what creation-path evidence is available.
 - Recognize that limited-use tokens are unsupported by auto-auth tracking.
 - Include namespace, mount, policy, and filesystem controls in a production configuration decision.
+:::
 
 ## Summary
 
