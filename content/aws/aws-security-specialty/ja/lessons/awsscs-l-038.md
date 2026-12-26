@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-038
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: ja
 title: リソースが変更される前にデプロイルールを適用する
 summary: テンプレート検証とデプロイ時の制御を組み合わせ、安全でない設定を早期に検出し、適用ポイントで阻止します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - Set the Hook mode to either warn users about non-compliance or prevent non-compliant operations
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融サービスチームは、インフラストラクチャテンプレートで暗号化とパブリックアクセスの設定に一貫性がないことに気付きました。ビルドパイプラインでは構文を確認しますが、開発者は有効なテンプレートを送信して、公開状態のストレージリソースを作成できてしまいます。セキュリティ責任者は、開発中にすばやくフィードバックを得るとともに、チームが別のパイプラインを使用している場合でもスタック操作を評価する一元的な制御を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -61,22 +91,26 @@ rule storage_requires_encryption when %storage !empty {
 
 成熟したワークフローでは、ポリシーの状態と導入範囲の両方を追跡します。CIの結果が成功でも、本番Hookが有効である証明にはなりません。Hookの警告があっても、ソース管理下のすべてのテンプレートがチェックされている証明にはなりません。ルールのバージョン、Hook設定、対象アカウントとリージョン、モード、例外の担当者を記録します。制御レビューでは、これらの記録を実際のデプロイ経路とアカウント一覧と照合します。
 
-## よくある落とし穴
+:::predict テンプレートはローカルの Guard 構文チェックに合格しますが、チームごとに異なるパイプラインからデプロイできます。運用時の判定を一元化するには何を使うべきですか？
+適切に設定した CloudFormation Hook を使ってスタック操作を評価し、関連する操作について強制モードと適用範囲を確認します。
+:::
 
+:::warning よくある落とし穴
 - **Guardによる検証をデプロイの阻止と見なす。** パイプラインが結果を反映する場合に限り、CLIチェックは操作を阻止します。操作時に評価するにはHookを使用します。
 - **Hookを警告モードのまま無期限にする。** 警告は証拠であり、適用ではありません。移行基準と担当者を定めます。
 - **曖昧または範囲の広すぎるルールを作成する。** 特定のリソースプロパティと有効な例外をテストし、見逃しと不必要な変更の阻止の両方を避けます。
 - **Hookが全体を対象にすると仮定する。** 実際の設定で、リソースタイプ、アクション、アカウント、リージョン、スタックフィルターを確認します。
 - **アクセス制御の代わりにポリシーチェックを使う。** GuardとHooksは、IAM、組織のガードレール、実行時検出の代わりにはなりません。
 - **ルールの保守を軽視する。** 制御を理解しやすく保つため、ルールをバージョン管理し、変更をテストし、例外の承認者を文書化します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 開発パイプラインでのテンプレート検証と、スタック操作中の評価を区別する。
 - JSONまたはYAML設定に対するポリシーをコードとして扱うチェックにはGuardを選ぶ。
 - Hooksは非準拠の操作に対して警告または阻止できると理解する。
 - リソースタイプ、アクション、デプロイ先を含む制御範囲を評価する。
 - デプロイポリシーをID制御およびデプロイ後のモニタリングと組み合わせる。
+:::
 
 ## まとめ
 

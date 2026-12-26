@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-020
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ko
 title: 컴퓨팅 취약점을 찾고 패치 규정 준수를 관리합니다
 summary: 이미지 및 런타임 조사 결과를 통제된 패치 배포 및 의미 있는 규정 준수 증거와 결합합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+  - 'Basic scanning provides the following:'
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - automates the process of patching managed nodes
+  - patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사가 여러 서비스에서 사용하는 이미지에서 심각한 라이브러리 결함을 발견합니다. 같은 계정에 운영 체제 업데이트가 누락된 오래된 EC2 인스턴스도 있습니다. 대응 팀은 노출된 시스템을 식별하고, 안전하게 패치하며, 위험이 남아 있는 시스템을 보여줘야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,21 +92,25 @@ EC2 플릿에서는 먼저 Systems Manager 관리형 노드 범위를 확인합�
 
 조사 결과가 누락되었다면 서비스 활성화, 지원 리소스 범위, 리포지토리 스캔 구성, 아티팩트 보관 여부를 확인합니다. 패치 상태의 경우 노드가 관리형인지, 작업이 성공적으로 완료되었는지, 규정 준수 스냅샷이 언제 캡처되었는지 확인합니다. 결과가 없다는 것은 취약점이 없다는 뜻이 아니라 범위가 누락되었다는 뜻일 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 현재 프로덕션 이미지 다이제스트에서 심각한 라이브러리 문제가 발견되었고, 여러 EC2 노드에는 이전 작업의 패치 준수 결과가 표시됩니다. 개선 완료를 보고하기 전에 어떤 근거가 필요합니까?
+문제를 배포된 다이제스트와 영향받은 서비스에 연결하고, 승인된 이미지를 다시 빌드해 시험한 다음 새 다이제스트가 배포되고 최신 검사 결과가 나왔는지 확인합니다. EC2의 경우 관리형 노드 범위와 각 준수 스냅샷의 시각을 확인하고, 승인된 기준선으로 최신 검사를 실행한 뒤 카나리와 통제된 유지보수 절차를 통해 패치를 배포합니다. 실제 패키지 버전과 변경 후 서비스 상태를 확인합니다. 노드가 누락되거나 연결할 수 없거나 오래된 준수 데이터만 있는 동안에는 전체 노드가 안전하다고 보고하지 않습니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 이미지 스캔 성공을 영구적인 승인으로 간주하면 새로 공개된 취약점을 놓칩니다. 게시 후에도 조사 결과를 갱신하는 방식을 사용합니다.
 - 패치 규정 준수를 전반적인 보안과 동일시하면 자격 증명, 구성, 노출을 간과합니다. 해당 통제는 별도의 검토 항목으로 유지합니다.
 - 사용 가능한 모든 업데이트를 즉시 설치하면 워크로드가 중단될 수 있습니다. 기준선, 카나리 배포, 상태 검증을 사용합니다.
 - Patch Manager가 주요 OS 업그레이드를 수행할 것으로 기대하면 패치와 마이그레이션을 혼동하게 됩니다. 업그레이드는 별도의 변경으로 계획합니다.
 - 실제 리소스를 확인하지 않고 예외를 종료하면 노출이 해결되지 않은 채 남습니다. 수정된 버전을 확인하거나 문서화된 위험 결정을 유지합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 필요한 패키지 유형과 시점 범위를 다루는 스캔 유형을 선택합니다.
 - 알려진 취약점 조사 결과와 의심스러운 런타임 동작을 구분합니다.
 - 기준선으로 규정 준수를 정의하고 그 한계를 파악합니다.
 - 변경 요구 사항에 따라 스캔 전용 또는 스캔 및 설치를 선택합니다.
 - 플릿에 문제가 없다고 결론 내리기 전에 관리 범위와 조사 결과의 최신성을 확인합니다.
+:::
 
 ## 요약
 

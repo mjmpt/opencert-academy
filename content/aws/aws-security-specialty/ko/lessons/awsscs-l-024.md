@@ -1,14 +1,55 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-024
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ko
 title: 안전한 하이브리드 경로를 구성하고 불필요한 도달 가능성을 줄입니다
 summary: 하이브리드 환경에 적합한 프라이빗 연결 및 세분화 제어를 선택한 다음, 필요하지 않은 경로를 식별하고 제거합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design secure connectivity between hybrid and multi-cloud networks
+  - Identify unnecessary network access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - Use a transit gateway
+  - which acts as a central hub
+  - Connect your VPCs to your on-premises networks using AWS Virtual Private Network
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+  title: What is AWS Site-to-Site VPN?
+  checked: '2026-12-13'
+  expect:
+  - AWS Site-to-Site VPN
+- url: https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html
+  title: What is Network Access Analyzer?
+  checked: '2026-12-13'
+  expect:
+  - identify potential network paths that do not meet your specified requirements
+- url: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
+  title: What is AWS Verified Access?
+  checked: '2026-12-13'
+  expect:
+  - you can provide secure access to your applications without requiring the use of a virtual private network (VPN)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조업체가 생산 원격 측정 애플리케이션을 위해 공장 네트워크를 AWS에 연결합니다. 분석을 위해 두 번째 클라우드 환경을 추가하고 있으며, 기존 VPN 설계에서는 여러 광범위한 사무실 네트워크가 VPC에 액세스할 수 있습니다. 보안 운영팀은 복원력 있는 연결을 유지하면서 각 애플리케이션에 도달할 수 있는 사용자와 워크로드를 제한해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -58,22 +99,72 @@ Network Access Analyzer는 지정된 액세스 범위를 기준으로 리소스�
 
 계획된 터널 장애 조치 중 운영팀은 터널 상태, 라우트 선택 및 공장에서 수집 엔드포인트로 보내는 합성 요청을 확인합니다. 애플리케이션 소유자는 레코드가 도착하는지 확인합니다. 팀은 분석 VPC가 공장 컨트롤러로 연결을 시작할 수 없는 상태도 검증합니다. 긍정 및 부정 테스트를 모두 변경 증거에 포함합니다. 이를 통해 단순한 “터널 작동 중” 지표로는 놓칠 수 있는 의도하지 않은 라우트 전파를 발견합니다.
 
-## 흔히 발생하는 문제
+:::predict 근거 확인: 파트너 서비스에 광범위한 하이브리드 경로로 접근할 수 있지만, 워크로드에는 관리형 서비스 엔드포인트 하나만 필요합니다. 팀은 노출 범위를 어떻게 줄여야 합니까?
+필요한 출발지, 목적지, 프로토콜, 서비스 권한을 문서화한 다음 지원되는 경우 적절한 프라이빗 엔드포인트 또는 PrivateLink 경로를 사용합니다. 남아 있는 광범위한 접근 권한이 있는지 경로와 보안 경계를 점검하고, Network Access Analyzer를 사용해 명시한 요구 사항에 어긋나는 경로를 찾습니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-024-private-path",
+  "type": "branch",
+  "title": "하이브리드 서비스 경로 검토",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "워크로드에 지원되는 관리형 서비스 하나가 필요하지만, 하이브리드 경로는 광범위한 네트워크 접근을 허용합니다. 설계 검토에서 우선할 방안은 무엇입니까?",
+      "choices": [
+        {
+          "label": "애플리케이션이 이미 서비스에 연결되므로 광범위한 하이브리드 경로를 유지합니다.",
+          "verdict": "avoid",
+          "outcome": "워크로드가 관련 없는 목적지에도 계속 접근할 수 있습니다.",
+          "explain": "요청이 성공하면 연결 가능성은 확인됩니다. 검토에서는 경로의 범위도 다뤄야 합니다."
+        },
+        {
+          "label": "지원되는 프라이빗 엔드포인트 경로를 평가하고 경로와 권한 범위를 필요한 서비스로 제한합니다.",
+          "verdict": "best",
+          "outcome": "서비스 권한 확인은 유지하면서 네트워크 접근 범위를 좁힙니다.",
+          "explain": "프라이빗 연결은 노출을 줄일 수 있지만, 그 자체로 서비스 접근 권한을 부여하지는 않습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Network Access Analyzer에서 파트너 서브넷으로부터 의도하지 않은 경로를 찾았습니다. 담당자는 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "해당 경로가 요구 사항 범위 밖인지 확인하고, 원인이 되는 경로나 경계를 조정한 뒤 분석을 다시 실행합니다.",
+          "verdict": "best",
+          "outcome": "검토에서 수정 조치를 해당 경로와 연결하고, 이후 요구 사항 충족 여부를 확인합니다.",
+          "explain": "탐지 결과는 평가가 필요한 잠재 경로이며, 재분석으로 수정된 설계를 점검합니다."
+        },
+        {
+          "label": "최근 트래픽 로그에 일치하는 트래픽이 없으므로 예상 밖의 경로를 무시합니다.",
+          "verdict": "avoid",
+          "outcome": "파트너 서브넷에 가능한 경로가 여전히 남아 있습니다.",
+          "explain": "설정 탐지 결과는 잠재적인 접근 가능성을 나타냅니다. 일부 기간에 관찰된 트래픽이 없다고 해서 문제가 해결되는 것은 아닙니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - VPN 또는 Direct Connect를 권한 부여 제어로 취급합니다. 라우트와 워크로드 필터를 사용해 네트워크 흐름을 제한하세요.
 - 전용 링크가 자동으로 암호화를 제공한다고 가정합니다. 선택한 서비스와 링크 요구 사항을 확인하세요.
 - 모든 라우트를 transit hub를 통해 광고합니다. 라우트 표시 범위를 문서화된 통신 요구 사항으로 제한하세요.
 - 터널 작동 알림만을 상태 점검으로 사용합니다. 실제 애플리케이션 흐름과 예상된 반환 경로를 검증하세요.
 - 소유권을 확인하지 않고 분석기 결과에 나온 경로를 제거합니다. 먼저 업무상 요구 사항과 대체 경로를 검증하세요.
 - 사용자 애플리케이션 액세스와 워크로드 네트워킹을 혼동합니다. 적합한 경우 사용자 세션에는 자격 증명 인식 액세스를 사용하고 워크로드 제어는 분리하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 토폴로지와 연결 요구 사항을 바탕으로 VPN, Direct Connect 및 Transit Gateway를 선택합니다.
 - MACsec은 적용 범위가 제한된 링크 보호이며 애플리케이션 정책이 아님을 인식합니다.
 - 네트워크 연결과 애플리케이션에 대한 사용자 권한 부여를 구분합니다.
 - 도달 가능성 분석을 사용해 승인된 액세스 설계를 위반하는 경로를 식별합니다.
 - 하이브리드 라우트를 세분화하고 장애 조치 및 금지된 흐름을 모두 검증합니다.
+:::
 
 ## 요약
 

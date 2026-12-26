@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: ko
 title: AWS 리소스 간 프라이빗 경로와 암호화
 summary: 네트워크 프라이버시와 TLS 암호화를 구분하고 서비스 간 경로의 암호화를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement controls for data in transit
+  - AWS PrivateLink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic
+  - does not affect network throughput or latency
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - TLS protects against eavesdropping, data tampering, and man-in-the-middle attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 서비스 회사가 애플리케이션 VPC에서 관리형 서비스로 거래 파일을 이동하고, 별도의 데이터 VPC에서 분석을 실행합니다. 네트워크 검토 결과 서비스 엔드포인트에 프라이빗하게 연결되는 것으로 확인되었지만, 애플리케이션 팀은 프라이빗 라우팅만으로 페이로드가 암호화된다고 가정합니다. 보안 아키텍트는 프라이빗 연결이 제공하는 기능, TLS가 여전히 필요한 위치, 트래픽을 중단하지 않고 확인하는 방법을 정의해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,20 +85,24 @@ VPC Flow Logs는 네트워크 인터페이스를 오가는 IP 트래픽 정보�
 
 사고 대응 인계 시 엔드포인트 ID, 네트워크 인터페이스 ID, 시간 범위, 소스 ID, 서비스 요청 ID, 관련 구성 버전을 보존하세요. 이를 통해 다음 담당 엔지니어는 라우팅 문제, 권한 거부, TLS 핸드셰이크 실패를 구분할 수 있습니다. 예상하지 못한 공용 경로가 증거로 확인되면 경로를 수정하고 클라이언트에서 검증하세요. 경로가 예상된 것이지만 연결이 평문이라면 프로토콜을 변경하거나 서비스 경계에서 암호화를 강제하세요. 확인된 공백을 해소하는 데 필요한 최소 제어를 적용한 뒤 긍정 테스트와 부정 테스트를 모두 반복하세요.
 
-## 흔한 함정
+:::predict 근거 확인: Flow Logs에는 애플리케이션이 예상한 프라이빗 엔드포인트를 통해 관리형 서비스에 도달한 것으로 나타나지만, 팀에는 해당 연결의 암호화 근거가 없습니다. 다음으로 무엇을 확인해야 합니까?
+흐름 기록은 네트워크 경로에 관한 근거로만 취급합니다. 애플리케이션 연결이 TLS를 사용하는지 확인하기 위해 클라이언트 프로토콜과 서비스 문서 또는 TLS를 인식하는 연결 메타데이터를 살펴봅니다. 각 홉을 따로 기록합니다. 프라이빗 엔드포인트만으로는 데이터 암호화가 입증되지 않으며 다른 연결도 보호되지 않습니다.
+:::
 
+:::warning 흔한 함정
 - **프라이빗 엔드포인트를 암호화라고 부르기.** 경로 제어로 취급하고 프로토콜 암호화는 별도로 검증하세요.
 - **프런트엔드 TLS 리스너가 모든 내부 홉을 보호한다고 가정하기.** 각 연결을 추적하고 개별적으로 평가하세요.
 - **TLS 증거로 Flow Logs 사용하기.** Flow Logs는 IP 트래픽을 설명하며 협상된 암호화 세부 정보를 보여 주지 않습니다.
 - **엔드포인트 권한 부여 무시하기.** 네트워크 연결성과 ID 및 리소스 정책 검토를 함께 수행하세요.
 - **수명 주기 계획 없이 서비스 암호화 활성화하기.** 서비스별 요구 사항을 확인하고 단계적 변경을 테스트하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 프라이빗 연결과 전송 중 암호화 보호를 구분합니다.
 - 서비스 지원 여부와 네트워크 노출 요구 사항에 따라 엔드포인트 패턴을 선택합니다.
 - 서비스별 리소스 간 암호화 설정을 식별합니다.
 - Flow Logs와 TLS 인식 로그를 각각 답할 수 있는 질문에 맞춥니다.
+:::
 
 ## 요약
 

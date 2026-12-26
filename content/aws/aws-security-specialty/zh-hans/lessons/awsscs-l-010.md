@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-010
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: zh-hans
 title: 为响应做好人员、流程和技术准备
 summary: 在安全事件发生前，明确响应人员、决策权限、访问权限和证据处理方式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - All AWS users within an organization should have a basic understanding of security incident response processes
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_incident_response_develop_management_plans.html
+  title: SEC10-BP02 Develop incident management plans (AWS Well-Architected)
+  checked: '2026-12-13'
+  expect:
+  - The first document to develop for incident response is the incident response plan.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务公司已在其生产账户中启用 GuardDuty，但一条非工作时间产生的调查结果在 47 分钟内无人处理。值班工程师不清楚谁有权隔离受影响的工作负载、日志保留在哪里，也不确定应用程序负责人能否批准停机。安全总监要求制定一份适用于多个账户并可在下次事件发生前进行测试的响应计划。
+:::
 
 ## 你需要了解的内容
 
@@ -43,13 +71,13 @@ AWS 将事件响应分为准备、运营和事件后活动。准备工作涵盖�
 响应计划可以采用以下决策顺序：
 
 ```text
-Validate finding and affected resource
-  -> classify severity and assign incident commander
-  -> preserve relevant evidence
-  -> select containment action with service owner
-  -> verify containment and monitor for spread
-  -> remove cause and recover from known-good state
-  -> document decisions, gaps, and follow-up owners
+验证调查结果和受影响资源
+  -> 对严重程度分类并指定事件指挥负责人
+  -> 保全相关证据
+  -> 与服务负责人共同选择遏制措施
+  -> 验证遏制效果并监控是否扩散
+  -> 移除原因并从已知良好状态恢复
+  -> 记录决策、差距和后续负责人
 ```
 
 此顺序仅供参考，并非严格的瀑布流程。如果遏制失败或出现新的指标，应返回分析阶段。AWS 将检测、分析、遏制、根除和恢复描述为可能重复进行、并非只发生一次或严格按顺序进行的阶段。记录团队为何返回到较早的阶段。
@@ -65,20 +93,28 @@ Validate finding and affected resource
 | 技术 | 可以使用哪些数据和操作？ | 日志路径、角色访问权限、经过测试的工具和控制 |
 | 改进 | 如何修复缺口？ | 调查结果、负责人、截止日期、重新测试结果 |
 
-## 常见陷阱
+### 准备情况审查：让权限路径可供验证
 
+这 47 分钟的延迟既是协调失败，也是检测结果。对于每一类发现，都要记录由谁负责分流、谁有权批准遏制措施，以及谁负责在受影响的账户中执行获批更改。应用负责人应了解响应人员会保留哪些证据，以及隔离操作可能对服务造成什么影响。安全账户应提供集中发现信息和保留日志的位置，但集中查看能力不会自动赋予响应人员更改工作负载的权限。为负责人无法联系的情况指定升级联系人，并设定有时限的决策路径。在桌面演练中使用模拟发现，逐步走查通知、账户识别、证据采集、遏制批准和操作后验证。演练应能暴露权限缺失或交接不清的问题，同时避免隔离真实工作负载。记录结果并更新操作手册，然后用修正后的角色再次演练该情景。只有指定人员能够说明各自职责以及每一步所需证据时，计划才算准备就绪。
+
+:::predict 一条 GuardDuty 发现因职责归属和权限不明确而搁置了 47 分钟；在下一次事件发生前，响应计划必须明确哪些事项？
+明确指定值班决策负责人、应用和安全联系人、遏制权限、证据存放位置以及跨账户升级路径。演练范围明确的响应流程，让响应人员能够保留日志并作出获批的隔离决定，而不必等待权限交接问题得到临时解释。
+:::
+
+:::warning 常见陷阱
 - **将部署工具视为完整计划。** 检测工具无法分配权限，也无法批准会造成干扰的操作。应在规划技术的同时定义角色和决策权限。
 - **假设管理账户无所不能。** 跨账户访问取决于角色和策略配置。应测试准确无误且经过批准的响应人员访问路径。
 - **为所有事件编写同一套响应流程。** 凭证暴露、恶意软件和数据公开需要不同的遏制措施。应设置分支和决策标准。
 - **在遏制期间破坏上下文。** 过早删除或重建资源可能会移除证据。在情况允许时，应保留相关资料。
 - **将改进事项留在会议记录中。** 应指定负责人并重新测试重要修复。否则，同样的访问或联系人缺口仍会存在。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将人员、流程和技术准备与运营就绪情况联系起来。
 - 区分准备、事件运营和事件后改进。
 - 选择能够降低影响并保留调查选项的遏制措施。
 - 认识到云环境中的事件响应会跨越账户、区域、团队和证据来源。
+:::
 
 ## 总结
 

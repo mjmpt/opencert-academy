@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: zh-hans
 title: 在 AWS 存储服务中全面应用静态加密
 summary: 为新数据、现有数据、快照和恢复路径选择存储加密控制。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 encrypts an object before saving it to disk
+  - Amazon S3 will enable encryption by default
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+  - Region-specific setting
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  title: Encrypting Amazon RDS resources
+  checked: '2026-12-13'
+  expect:
+  - Data that is encrypted at rest includes the underlying storage
+  - Amazon RDS uses an AWS Key Management Service key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗保健分析团队正在解决一项审计发现，涉及未加密的对象上传、数据库快照和块存储卷。审计员还询问，启用默认设置是否会改变现有数据。平台负责人需要制定按服务逐步推出的方案，以保护新写入的数据，并纳入旧资源的迁移计划。
+:::
 
 ## 你需要了解的内容
 
@@ -67,20 +98,24 @@ EBS 默认加密按账户和区域配置。在某个区域启用后，新卷和�
 5. 使用密钥测试读取、写入、备份和恢复角色。
 6. 记录证据，并在迁移获批前保留回滚所需材料。
 
-## 常见问题
+:::predict 审计清单显示存在未加密的旧 EBS 卷，而默认加密仅在目标区域启用。还有哪项发现尚未解决？
+现有卷和快照保持不变；安排创建加密副本和替换卷，然后验证受保护的恢复路径。
+:::
 
+:::warning 常见问题
 - **误以为默认设置具有追溯效力。** S3 和 EBS 默认设置适用于之后的操作。应单独清点并转换旧数据。
 - **只检查主要资源。** RDS 备份、快照和只读副本都会涉及加密，因此必须纳入恢复规划。
 - **使用客户管理密钥却未测试服务角色。** 如果所需主体无权使用密钥，数据可能无法访问。
 - **误以为账户默认设置涵盖所有区域。** EBS 默认加密需要在每个区域单独配置。
 - **忽略迁移成本和停机时间。** 快照副本、替换卷和数据库还原都需要时间、容量和经过测试的切换流程。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将加密控制与 S3、EBS 或 RDS 对应起来，并区分新资源与现有数据。
 - 了解 SSE-KMS 何时可以提供密钥策略控制，以及何时会产生密钥权限依赖。
 - 说明实例加密保护哪些 RDS 构件。
 - 为现有未加密资源选择转换或迁移路径。
+:::
 
 ## 总结
 

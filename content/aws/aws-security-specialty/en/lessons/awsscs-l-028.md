@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team needs to create application roles during deployments. A recent review found that one delegated role attached administrator access to a temporary role used by a contractor. The cloud security lead must let the team create approved roles while ensuring that no role it creates can exceed the platform's permitted service set.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ For an unexpected grant, start with IAM Access Analyzer's finding and confirm th
 
 Document the decision in an authorization record: workload owner, trusted principal, permitted actions, resource scope, conditions, boundary, organization controls, and review date. Include a reason for wildcard resources or broad actions. For ABAC, state the tag authority and allowed vocabulary. This helps reviewers distinguish a deliberate share from accidental external access.
 
-## Common pitfalls
+:::predict Evidence check: A deployment role can create application roles, and a review found it could attach administrator permissions. Which guardrail should constrain the permissions of roles it creates?
+Apply a permissions boundary that limits the maximum permissions available to delegated roles, and restrict which boundary and policies the deployment role may attach. Confirm that the boundary itself does not grant access and test the resulting role against permitted and prohibited actions.
+:::
 
+:::warning Common pitfalls
 - **Treating a permissions boundary as a role policy.** It defines the ceiling. Attach a separate grant that gives the role only the task actions.
 - **Allowing delegated operators to alter the ceiling.** Separate routine role creation from boundary authoring and attachment controls.
 - **Trusting mutable tags.** Protect tag write actions and test missing, malformed, and mismatched values.
 - **Making one role cover unrelated workloads.** A session policy can narrow a session, but distinct trust and lifecycle needs often require separate roles.
 - **Treating an Access Analyzer finding as automatically malicious.** Confirm the principal and business purpose, then narrow or document the access.
 - **Testing only the successful case.** Include negative tests for another project, a missing tag, and an action outside the boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select RBAC for stable duties and ABAC when trusted attributes can safely scale authorization.
 - Explain why tag governance is part of an ABAC security design.
 - Use a permissions boundary to constrain delegated role creation while preserving separate permission grants.
 - Recognize that session policies narrow temporary permissions and do not grant additional access.
 - Investigate unintended access with Access Analyzer and authorization failures with policy simulation plus live policy review.
+:::
 
 ## Summary
 

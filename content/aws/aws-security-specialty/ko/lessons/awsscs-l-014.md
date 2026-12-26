@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-014
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: ko
 title: 의심스러운 AWS 자격 증명 사용에 대응하기
 summary: 노출된 액세스 키 또는 역할 세션을 조사하고, 해당 액세스를 차단한 뒤 접근한 대상을 확인합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  title: Remediating potentially compromised AWS credentials
+  checked: '2026-12-13'
+  expect:
+  - Identify the potentially compromised IAM entity and the API call used
+  - This type of key is a long term customer-managed credential
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  title: Revoke IAM role temporary security credentials
+  checked: '2026-12-13'
+  expect:
+  - Revoke active sessions
+  - all users with current sessions created by assuming the role are denied access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 클라우드 보안 분석가가 익숙하지 않은 네트워크에서 API 키를 사용해 컴퓨팅 리소스를 생성했다는 GuardDuty 결과를 받습니다. 이 키는 배포 파이프라인에서 사용하는 자동화 역할에 속하므로, 종속성을 확인하지 않고 액세스를 비활성화하면 릴리스가 중단될 수 있습니다. 사고 대응팀은 자격 증명 유형을 식별하고, 무단 사용을 차단하며, 영향을 받았을 수 있는 리소스와 데이터를 파악해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -59,22 +84,72 @@ IAM Identity Center 권한 집합 세션은 별도의 취소 절차를 사용합
 
 간결한 이벤트 조회는 의심스러운 IP만이 아니라 자격 증명 식별 정보와 시간 범위를 사용해야 합니다. 예를 들어 조사 메모에는 보안 주체, API 이벤트 이름, 리소스 ID, 관련 리전을 기록하고, 조회 정의는 승인된 증거 시스템에 저장할 수 있습니다. 팀이 종속성과 증거 요건을 검토하기 전에는 광범위한 자동 삭제를 피합니다.
 
-## 흔한 실수
+:::predict CloudTrail에는 파이프라인 역할 세션으로 익숙하지 않은 출처에서 컴퓨팅 리소스를 생성한 기록이 있으며, 예약된 릴리스도 여전히 해당 역할에 의존합니다. 첫 번째로 내려야 할 안전한 결정은 무엇입니까?
+해당 세션을 무단 사용 가능성이 있는 것으로 보고, 기반 자격 증명 유형과 역할 세션을 식별한 뒤 파이프라인 책임자와 즉시 격리 결정을 조율합니다. 장기 IAM 키만 관련된 자격 증명이라고 단정하지 않습니다. 임시 역할 자격 증명이라면 지원되는 방법으로 해당 활성 세션을 취소합니다. 영구 액세스 키라면 종속성과 대체 배포 경로를 확인한 뒤 해당 키를 비활성화합니다. 이벤트 세부 정보를 보존하고 세션이 생성한 리소스를 모두 확인하며, 정상 릴리스를 복원하기 전에 새로운 무단 활동이 멈췄는지 검증합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-014-credential-branch",
+  "type": "branch",
+  "title": "파이프라인 역할 세션 격리",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudTrail에서 익숙하지 않은 리소스 생성을 파이프라인 역할 세션과 연결했습니다. 릴리스는 여전히 해당 역할에 의존합니다. 대응 담당자는 격리 방법을 선택하기 전에 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "자격 증명 유형, 세션, 영향받은 작업, 파이프라인 책임자를 확인합니다.",
+          "verdict": "best",
+          "outcome": "팀이 릴리스 상황을 보존하면서 특정 대상을 겨냥한 대응을 선택할 수 있습니다.",
+          "explain": "자격 증명 유형에 따라 적용할 취소 또는 비활성화 방법이 달라집니다.",
+          "next": "second"
+        },
+        {
+          "label": "계정의 모든 배포 신원을 즉시 비활성화합니다.",
+          "verdict": "avoid",
+          "outcome": "활동이 격리되었는지 확인하지 못한 채 무관한 릴리스까지 중단될 수 있습니다.",
+          "explain": "광범위한 중단은 특정 보안 주체와 종속성을 파악하기 어렵게 합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "역할 세션이 무단 사용으로 확인되었습니다. 다음으로 사고 책임자는 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "관련 활성 세션을 취소하고 생성된 리소스를 목록화한 뒤 활동이 멈췄는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "대응이 해당 세션을 겨냥하고 지속되는 영향을 확인합니다.",
+          "explain": "세션 취소와 후속 근거 확인으로 활성 임시 자격 증명을 처리합니다."
+        },
+        {
+          "label": "IAM 사용자 키를 비활성화하면 모든 역할 세션이 끝난다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "임시 역할 자격 증명과 해당 세션은 별도로 처리해야 합니다.",
+          "explain": "관찰된 역할 세션의 자격 증명이 장기 사용자 키와 같지 않을 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **임시 `ASIA` 키를 IAM 사용자 키로 취급.** 역할 세션을 추적하고 관련 활성 세션을 취소합니다.
 - **사람 또는 워크로드 자격 증명만 비활성화하고 이미 발급된 세션을 활성 상태로 둠.** 자격 증명 유형에 맞는 세션 취소 절차를 적용합니다.
 - **영향을 평가하지 않고 공유 역할의 세션을 취소.** 이 작업은 해당 역할을 사용하는 모든 사용자의 현재 세션을 거부할 수 있으므로, 긴급 결정을 조율하거나 기록합니다.
 - **사용처와 노출 경로를 찾기 전에 보안 비밀을 교체.** 먼저 차단한 다음 새 값이 노출될 수 있는 모든 출처를 수정합니다.
 - **관리 이벤트만 검색.** 객체 수준 액세스가 범위에 포함되면 관련 데이터 이벤트를 활성화하고 검토합니다.
 - **기록을 보존하기 전에 의심스러운 리소스를 삭제.** 사고 범위를 파악하는 데 필요한 이벤트 기록과 리소스 구성을 보존합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 장기 IAM 키와 임시 STS 자격 증명을 구분하고 역할 세션을 추적합니다.
 - 보안 주체 유형에 맞는 자격 증명 차단 작업을 선택합니다.
 - 공유 역할의 활성 세션 취소가 미치는 광범위한 영향을 파악합니다.
 - CloudTrail과 리소스 컨텍스트를 사용해 활동을 평가하고 영향을 받은 자산의 범위를 파악합니다.
 - 노출된 보안 비밀은 유출된 프로세스를 수정한 뒤 교체합니다.
+:::
 
 ## 요약
 

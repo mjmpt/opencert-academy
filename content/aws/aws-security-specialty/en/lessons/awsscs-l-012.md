@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform has a written response plan and a quarantine runbook, but neither has been exercised since a new payment service moved to a separate account. During an audit, responders discover that the runbook uses an outdated resource tag and the application team has no recovery contact. The security manager needs an exercise program that reveals these failures without disrupting customer traffic.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,70 @@ If the team uses Fault Injection Service, it separately defines the experimentâ€
 | Synthetic alert drill | Routing, acknowledgement, log access, tooling | Does not recreate all pressure of a real incident |
 | Controlled fault experiment | Workload behavior under a defined fault | Does not by itself validate security investigation procedures |
 
-## Common pitfalls
+:::predict The payment service moved accounts, the runbook still selects the old resource tag, and no recovery contact is listed. What should the exercise expose first?
+The exercise should verify the account boundary, target selection, and human escalation path before any containment action. Use a tabletop or controlled simulation with a harmless test resource. Ask the operator to identify the intended account and resource, then observe whether validation rejects the stale tag and routes the failure to an available owner. Record the time to detect the mismatch, who can approve a correction, and whether recovery ownership is clear. Update the runbook and contact map, then repeat the same scenario to confirm the correction. A successful document review alone would not demonstrate that responders can reach the right account or recover the service.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-012-exercise-branch",
+  "type": "branch",
+  "title": "Exercise account migration",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The payment service is in a new account. The quarantine runbook still selects an old tag and the recovery contact is missing. What should the exercise lead test first?",
+      "choices": [
+        {
+          "label": "Confirm account, target and contact using a harmless test resource.",
+          "verdict": "best",
+          "outcome": "The stale target and escalation gap become visible without customer impact.",
+          "explain": "A controlled exercise checks whether the documented path works in the new account.",
+          "next": "second"
+        },
+        {
+          "label": "Run the old runbook against a production resource to see what happens.",
+          "verdict": "avoid",
+          "outcome": "A wrong resource may be changed and recovery ownership is still unknown.",
+          "explain": "Production execution does not safely test an unvalidated target."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The team has corrected the tag and added a recovery owner. What is the best follow up?",
+      "choices": [
+        {
+          "label": "Close the audit item because the document was edited.",
+          "verdict": "avoid",
+          "outcome": "The actual access and recovery path remains untested.",
+          "explain": "A text update does not establish operational readiness."
+        },
+        {
+          "label": "Repeat the scenario and verify target rejection, escalation and recovery handoff.",
+          "verdict": "best",
+          "outcome": "The team has evidence that the revised process works end to end.",
+          "explain": "A repeat exercise validates the corrections and records measurable outcomes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing only the document.** Confirm that people can use the tools and access paths named in it.
 - **Running an unbounded production scenario.** Define scope, abort authority, and recovery before starting any exercise with real resources.
 - **Confusing resilience with incident response.** Fault testing may validate application behavior while leaving escalation and evidence workflows untested.
 - **Declaring success because an alert fired.** Follow the signal through assignment, investigation, decision, action, and verification.
 - **Closing findings without retesting.** Confirm the corrected role, contact, or integration works under the same test condition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match tabletop, technical drill, and fault experiment to the outcome being tested.
 - Recommend safe scope, authorization, stop conditions, and evidence collection.
 - Measure handoffs and access against organization-defined criteria.
 - Treat post-exercise gaps as owned improvements that require verification.
+:::
 
 ## Summary
 

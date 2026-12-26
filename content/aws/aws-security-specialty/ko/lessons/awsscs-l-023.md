@@ -1,14 +1,52 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-023
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ko
 title: 네트워크 필터링 및 트래픽 증거 문제 해결
 summary: 라우트, 보안 그룹, 네트워크 ACL 평가, 흐름 로그 증거를 구분하여 차단되거나 예상치 못한 흐름을 진단합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design and troubleshoot appropriate network controls
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Control traffic using security groups
+  checked: '2026-12-13'
+  expect:
+  - Security groups are stateful
+  - A security group controls the traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network ACLs
+  checked: '2026-12-13'
+  expect:
+  - We evaluate the rules in order
+  - starting with the lowest numbered rule
+  - NACLs are stateless
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic going to and from network interfaces
+  - Diagnosing overly restrictive security group rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 회사가 내부 로드 밸런서 뒤에 새로운 결제 서비스를 배포합니다. 상태 확인은 통과하지만 보안 변경 후 한 작업자 서브넷에서 보내는 애플리케이션 요청이 시간 초과됩니다. 대기 중인 엔지니어는 모든 워크로드의 접근을 확대하지 않고 어떤 네트워크 계층이 흐름을 차단하는지 파악해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +94,26 @@ VPC Flow Logs는 구성 위치에 따라 네트워크 인터페이스, 서브넷
 
 흐름 레코드는 인터페이스, 주소, 프로토콜, 포트, 시간으로 조회할 수 있습니다. 애플리케이션 로그, 로드 밸런서 로그, 네트워크 레코드 간에 시계와 시간대를 일치시킵니다. 거부된 레코드는 필터링 결정을 나타낼 수 있지만 정확히 어떤 정책 규칙이 원인이었는지 반드시 알려 주는 것은 아닙니다. 인터페이스와 방향을 사용해 관련 보안 그룹이나 서브넷 ACL을 찾은 다음 현재 구성을 확인합니다. 트래픽이 수락되었다는 것은 관찰된 네트워크 계층이 이를 허용했다는 뜻입니다. TLS 협상, 인증 또는 애플리케이션 요청이 성공했다는 의미는 아닙니다.
 
-## 흔한 실수
+:::predict 근거 확인: 연결 시도가 애플리케이션 로그에 없고, 보고된 출발지 주소는 알려져 있습니다. 규칙을 변경하기 전에 대응 담당자는 어떤 근거를 대조해야 합니까?
+양방향의 경로와 서브넷 네트워크 ACL을 확인한 다음, 상태를 추적하는 보안 그룹 규칙과 해당 시간대의 Flow Logs를 살펴봅니다. 애플리케이션 이벤트가 없다는 사실만으로 어느 네트워크 계층이 연결을 차단했는지는 알 수 없습니다. 근거에서 불일치가 드러난 계층만 변경합니다.
+:::
 
+:::warning 흔한 실수
 - 시간 초과 하나를 진단하려고 VPC 전체에서 모든 프로토콜을 엽니다. 정확한 5-튜플을 파악하고 정당한 흐름만 추가합니다.
 - 연결되지 않은 보안 그룹을 확인합니다. 실제 네트워크 인터페이스나 로드 밸런서에 연결된 그룹을 확인합니다.
 - ACL 인바운드 규칙이 응답을 허용한다고 가정합니다. ACL은 각 방향을 독립적으로 평가합니다.
 - 광범위한 허용 규칙 뒤에 좁은 ACL 거부 규칙을 둡니다. 처음 일치하는 규칙이 적용됩니다.
 - 흐름 로그 데이터가 없다는 사실을 패킷이 전송되지 않았다는 증거로 취급합니다. 범위, 시간, 전달 상태, 쿼리 필드를 확인합니다.
 - 네트워크에서 수락된 지점에서 확인을 멈춥니다. 리스너와 애플리케이션이 요청을 처리하는지 확인합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 상태 저장 방식의 보안 그룹 동작과 상태 비저장 방식의 ACL 평가를 구분합니다.
 - 어떤 항목이 일치하는지 판단할 때 ACL 규칙 순서를 적용합니다.
 - 라우트, 인터페이스, 서브넷 연결 관계, 흐름 증거를 사용해 문제를 해결합니다.
 - 초기 요청이 허용되어도 반환 트래픽이 실패할 수 있는 이유를 파악합니다.
 - 로깅으로 장애 범위를 좁히되 이를 패킷 캡처나 애플리케이션 검증으로 오인하지 않습니다.
+:::
 
 ## 요약
 

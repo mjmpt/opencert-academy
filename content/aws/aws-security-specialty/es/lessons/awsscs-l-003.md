@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-003
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: es
 title: Diseñe alarmas que generen señales de seguridad útiles
-summary: Elija alarmas de métricas o registros, gestione deliberadamente los datos faltantes y valide las notificaciones antes
-  de depender de una alerta.
+summary: Elija alarmas de métricas o registros, gestione deliberadamente los datos faltantes y valide las notificaciones antes de depender de
+  una alerta.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+  - Create and manage automations to perform regular assessments and investigations
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - An alarm invokes actions only when the alarm changes state
+  - You can specify how each alarm treats missing data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms (AWS)
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch doesn't test or validate the actions that you specify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística ve que el panel de CloudWatch se pone gris para la alarma de tasa de errores de una API crítica durante un despliegue. El equipo de guardia supuso que el color gris significaba que todo estaba bien y no advirtió que la métrica había dejado de recibirse. Una segunda alarma permanece en rojo porque usa un ARN de tema de SNS no válido. El responsable de la supervisión debe hacer que los estados sean interpretables y verificar que las acciones de alarma lleguen a una persona responsable real.
+:::
 
 ## Lo que necesita saber
 
@@ -50,12 +81,12 @@ El equipo configura un destino de notificación y luego lo valida mediante un ca
 Por ejemplo, la revisión de la definición de la alarma registra estas decisiones:
 
 ```text
-Signal: Api5xxCount
-Source: application metric from production service
-Dimensions: Service=shipping-api, Environment=prod
-Missing data: breaching for the independent telemetry heartbeat
-Action: SNS topic owned by the on-call platform group
-Test evidence: state transition, notification receipt, owner acknowledgement
+Señal: Api5xxCount
+Fuente: métrica de aplicación del servicio de producción
+Dimensiones: Service=shipping-api, Environment=prod
+Datos ausentes: se consideran incumplimiento para el latido de telemetría independiente
+Acción: tema de SNS a cargo del grupo de plataforma de guardia
+Evidencia de prueba: transición de estado, recepción de notificación y confirmación del responsable
 ```
 
 El equipo evita configurar los datos faltantes como incumplimiento del umbral para todas las métricas. Algunas métricas son dispersas por naturaleza. En esos casos, el responsable compara el período de la alarma con la emisión esperada y decide si debe ignorarse un punto faltante, tratarse como incumplimiento del umbral o tratarse como un valor que no lo incumple. Se documenta el motivo para que los cambios futuros no reduzcan distintos patrones de telemetría a una sola política.
@@ -64,22 +95,30 @@ Para reducir las notificaciones repetidas, el equipo crea una alarma compuesta s
 
 Después del despliegue, el responsable de la supervisión revisa el historial de alarmas, las transiciones de estado y la evidencia de entrega. Si una alarma permanece en `INSUFFICIENT_DATA`, la investigación comprueba las condiciones de publicación de métricas del recurso, las dimensiones, el acceso a la cuenta y la Región. Si permanece en `ALARM` sin notificación, el equipo comprueba la acción configurada, los permisos del tema, el estado de la suscripción y el historial. Son rutas de falla distintas y no deben reducirse a una afirmación vaga de que CloudWatch no funciona.
 
-## Errores comunes
+### Revisión de alarmas: distinguir el estado de la entrega
 
+El panel gris no le indica a quien responde que la API se recuperó. Inspeccione el motivo del estado de la alarma, los períodos de evaluación, el umbral y el tratamiento de los datos faltantes; luego confirme que la métrica esperada siga llegando durante la implementación. Si la métrica dejó de llegar, la alarma podría estar en estado de datos insuficientes y no en estado normal. Para la alarma que permanece roja, valide el ARN del tema SNS configurado frente al tema previsto y compruebe que la acción de la alarma tenga permiso para publicar en él. El estado correcto de una alarma y la entrega de una notificación son comprobaciones de aceptación distintas. Use una ventana de prueba controlada con la persona de respuesta presente, registre el cambio de estado y el resultado de entrega, y restablezca la configuración de producción aprobada al terminar la prueba. Asigne el destino de notificación a una persona responsable que pueda mantenerlo. Así se evita interpretar un color como prueba de que la detección o la respuesta funcionan.
+
+:::predict Una alarma de API crítica se pone gris durante una implementación y otra permanece roja porque su ARN del tema SNS no es válido. ¿Qué debe comprobar primero la persona responsable de la supervisión?
+Considere el gris como datos insuficientes o faltantes hasta comprobar la configuración de la alarma y el flujo de métricas, no como señal de buen estado. Por separado, valide el ARN exacto del tema SNS, los permisos y la entrega mediante una prueba controlada de la acción de alarma; después, documente el estado de evaluación y la recepción por parte de quien responde.
+:::
+
+:::warning Errores comunes
 - **Interpretar `INSUFFICIENT_DATA` como un estado saludable.** Determine si debería haberse emitido la métrica y, cuando corresponda, genere alarmas ante la falta de telemetría.
 - **Suponer que se validó la acción de la alarma.** Confirme que el destino exista y realice una prueba segura de notificación integral.
 - **Usar una alarma de métricas para un patrón de eventos sin una métrica.** Considere una alarma de registros o un flujo de resultados del servicio cuando se ajusten mejor a la señal.
 - **Permitir que una alarma compuesta oculte los estados de sus componentes.** Mantenga visibles las alarmas subyacentes para facilitar el diagnóstico.
 - **Aplicar una sola política de datos faltantes a todas las métricas.** Adapte el comportamiento a la cadencia esperada de la señal.
 - **Confundir la prueba del estado de la alarma con la validación de la métrica.** Un estado forzado prueba la entrega de la acción, no la definición de la métrica.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione alarmas de métricas, registros o compuestas según la señal y la decisión prevista.
 - Interprete `INSUFFICIENT_DATA` en relación con la publicación esperada de métricas.
 - Verifique los destinos de las acciones y distinga la evaluación de alarmas de la entrega de notificaciones.
 - Use condiciones compuestas para reducir el ruido y conservar los detalles necesarios para el diagnóstico.
 - Tenga en cuenta las limitaciones entre cuentas y las de tipos de acciones en diseños centralizados.
+:::
 
 ## Resumen
 

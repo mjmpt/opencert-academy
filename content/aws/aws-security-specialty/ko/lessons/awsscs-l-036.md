@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: ko
 title: 테스트된 조직 가드레일로 계정 프로비저닝
 summary: 계정 발급, 조직 정책 및 신뢰할 수 있는 서비스 통합을 적용하면서 필수 운영을 중단하지 마세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - OrganizationAccountAccessRole
+  - Member accounts can only be created in the root
+  - Policies attached to the root immediately apply
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - do not grant permissions
+  - maximum available permissions
+  - thoroughly testing the impact
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted access
+  - service-linked role
+  - using only the trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 회사가 배송 추적 서비스를 위한 새 프로덕션 계정을 개설하고 있습니다. 플랫폼 팀에는 반복 가능한 계정 기준선이 필요하고, 보안 팀은 조직 수준의 가시성을 요구하며, 서비스 팀에는 배포에 필요한 충분한 액세스 권한이 필요합니다. 이전에 서둘러 SCP를 배포하면서 배포 역할이 필수 구성 값을 읽지 못하도록 차단된 적이 있으므로, 새 계정은 상속된 제어를 확인하면서 프로비저닝하고 테스트해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -68,22 +102,26 @@ Organizations를 직접 사용하는 조직의 경우 권한이 있는 관리자
 
 마지막으로 대표적인 자격 증명으로 테스트합니다. 배포 역할이 의도한 제한된 작업을 수행할 수 있고 의도된 경계를 넘을 수 없는지 확인합니다. 인시던트 역할을 계속 사용할 수 있고 필수 로그가 중앙 계정에 도착하는지도 확인합니다. 예상치 못한 상속 제어로 인해 거부된 호출이 있는지 검토합니다. 승인된 템플릿, 정책 버전, 테스트 결과 및 계정 소유자를 함께 보관해 나중에 조사자가 생성 당시의 의도를 파악할 수 있도록 합니다.
 
-## 흔히 발생하는 문제
+:::predict 새 운영 계정에 배포 역할이 필요한 구성 값을 읽지 못하도록 차단했던 SCP가 상속됩니다. 배포 승인 기준에는 무엇이 포함되어야 합니까?
+상속된 정책과 필요한 IAM 권한 부여를 검토한 다음, 워크로드를 시작하기 전에 대상 조직 단위에서 계정 기준 구성과 배포 역할을 테스트합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 새 계정에는 조직 제한이 없다고 가정하면 루트에 연결된 정책을 놓칠 수 있습니다. 계정을 생성하기 전에 상속 경로를 검토하세요.
 - Control Tower 환경에서 Organizations를 통해 계정을 생성하면 등록되지 않은 상태로 남을 수 있습니다. Account Factory 또는 지원되는 Control Tower API를 사용하세요.
 - 광범위한 IAM 허용 정책을 추가해도 SCP 제한을 넘을 수 없습니다. 검토를 통해 올바른 정책 계층을 확인하고 조정하세요.
 - 허용 목록 설계에서 대체 정책 없이 FullAWSAccess를 제거하면 모든 멤버 계정 작업이 차단될 수 있습니다. 정책을 연결하기 전에 전체 정책 경로를 모델링하세요.
 - Organizations에서 직접 신뢰할 수 있는 액세스를 비활성화하면 서비스 정리 절차를 우회할 수 있습니다. 가능한 경우 서비스 자체 비활성화 워크플로를 사용하세요.
 - 계정 프로비저닝 성공 표시만으로 준비가 완료되었다고 판단하면 로깅 및 운영 실패를 놓칠 수 있습니다. 워크로드, 보안 및 복구 경로를 테스트하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 조직의 거버넌스 모델에 맞는 중앙 계정 프로비저닝 워크플로를 선택합니다.
 - 상속된 루트 및 OU 정책이 새 멤버 계정에 미치는 영향을 예측합니다.
 - IAM 권한 누락과 SCP 제한의 차이를 진단합니다.
 - 신뢰할 수 있는 액세스와 서비스 연결 역할이 상위 수준에서 허용하는 내용을 설명합니다.
 - 조직 정책을 광범위하게 연결하기 전에 테스트하는 안전한 배포 계획을 세웁니다.
+:::
 
 ## 요약
 

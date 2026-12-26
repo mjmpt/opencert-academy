@@ -1,16 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-006
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ja
 title: ログ証拠を保全し、配信の完全性を証明する
 summary: 配信、アクセス、完全性の検証、暗号化、保持の各制御を分離して、監査に耐えうるログアーカイブを構築します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS)
+  checked: '2026-12-13'
+  expect:
+  - This file is called a digest file.
+  - validate the integrity of CloudTrail log files
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with S3 Object Lock (AWS)
+  checked: '2026-12-13'
+  expect:
+  - write-once-read-many (WORM) model
+  - retention period
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  title: Encrypting CloudTrail log files with AWS KMS keys (SSE-KMS) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - SSE-KMS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 規制対象の決済を扱うチームが、監査で指摘を受けました。中央の CloudTrail バケットには何年分ものイベントが保存されていますが、広範な S3 権限を持つ管理者がオブジェクトを削除でき、配信されたファイルが到着後に変更されたかどうかを示せる人もいません。チームにはセキュリティアカウント、組織の証跡、法務が承認した保持ポリシーがあります。是正措置では、証拠を保全しつつ、インシデント対応の問い合わせのたびに専門家を待たなくて済むようにし、アクセス制御を強化しても証跡の配信が止まらないようにする必要があります。
 
 セキュリティ責任者は、問題を個別の問いに分けます。イベントは生成され、配信されているか。レビュー担当者は改ざんを検知できるか。運用担当者や侵害された管理者が、保持対象の証拠を削除できるか。誰がアーカイブを読み取れ、誰が復号できるか。これらの制御には重なる部分がありますが、どれか1つですべてを証明できるわけではありません。書き込みの成功が証明するのは、その時点で配信されたことです。暗号化は機密性を保護します。オブジェクト保持は削除を制限します。CloudTrail のログファイル検証は、配信された CloudTrail ログファイルとダイジェストファイルの完全性を示す証拠を提供します。監査に耐えうる設計では、各問いにどの制御が答えるのかを明確にし、展開前に相互の影響をテストします。
+:::
 
 ## 知っておくべきこと
 
@@ -63,20 +93,24 @@ aws cloudtrail validate-logs \
 
 運用監視では、配信エラーと、証跡、S3 バケットポリシー、KMS キーポリシー、保持設定の変更を対象にアラートを設定します。定期的な演習では、サンプル期間を選び、その期間の CloudTrail ファイルを検証し、調査担当者としてサンプルを取得し、保持制御が適用されることを確認して、結果が監査記録に残ることを確認します。これにより、バケットの存在だけを確認するのではなく、依存関係を含むワークフロー全体を検証できます。
 
-## よくある落とし穴
+:::predict セキュリティバケットに CloudTrail ファイルが届きますが、広範な S3 管理者権限で削除でき、レビュー担当者はファイルの完全性を示せません。チームはどの個別の統制を検証すべきですか？
+CloudTrail ログファイル検証が有効で、ダイジェストファイルを検証できることを確認します。削除を制限する承認済みの保持制御を使い、最小権限に基づく S3 と KMS のアクセスを確認します。完全性、保持、機密性、配信は異なるリスクに対応するため、ポリシー変更後もトレイル配信が成功することをテストします。
+:::
 
+:::warning よくある落とし穴
 - **検証を削除防止と見なす。** 検証により、変更や関連データの欠落を明らかにできます。保持による保護がなければ、権限のあるプリンシパルによるオブジェクトの削除は防げません。保持と制限的な権限を追加します。
 - **保持を真正性の証明と見なす。** Object Lock は、設定されたモードと期間に従ってオブジェクトを保持します。CloudTrail ファイルを検証し、証跡とアーカイブを設定するプロセスを保護します。
 - **配信をテストせずにバケットポリシーを厳格化する。** 証跡を除外する条件やリソースパスを設定すると、新しいログの配信が止まる可能性があります。実際の証跡でテストし、変更後の配信状態を監視します。
 - **KMS 経路をテストせずに暗号化する。** キーポリシーによって CloudTrail の書き込みや対応担当者の読み取りがブロックされる可能性があります。展開前に、想定する ID を使って両方の操作を確認します。
 - **検証の成功がテレメトリの網羅性を証明すると考える。** 検証で確認するのは配信されたログの完全性です。イベントの網羅範囲、セレクター、アカウントとリージョンの登録状況、配信状態は別途テストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 完全性検証、不変の保持、暗号化、アクセス制御を、それぞれが対処するリスクに基づいて区別する。
 - アカウントをまたいで証拠を保全しながら、配信を正常に保つログアーカイブ制御を選ぶ。
 - KMS キーの権限が CloudTrail の配信と調査の両方にどう影響するかを特定する。
 - 後日の完全性レビューにおいて、ダイジェストファイルと保護されたアーカイブ設定が重要な理由を説明する。
+:::
 
 ## まとめ
 

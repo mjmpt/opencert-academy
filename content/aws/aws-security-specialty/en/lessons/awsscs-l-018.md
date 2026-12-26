@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing company sees automated bursts against its search API during a popular event sale. CloudFront serves the public hostname, AWS WAF is associated with the distribution, and an Application Load Balancer still has a public DNS name. The security team needs to reduce abusive request pressure while ensuring that clients cannot reach the origin without passing through the edge controls.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,26 @@ An operational sequence is:
 
 The sequence matters because an aggressive origin restriction can produce an outage even when the WAF is correct. Conversely, a tuned WAF is ineffective for requests that enter through an unprotected origin route. Change the ACL and origin policy as coordinated changes, with clear ownership and rollback criteria.
 
-## Common pitfalls
+:::predict Search traffic is bursting, but the ALB still has a public DNS name that bypasses CloudFront. Should the team rely on a WAF rate rule alone?
+No. First establish a path that restricts direct origin access to the intended CloudFront distribution, then verify both the public edge route and direct origin behavior. A rate rule can reduce matching request pressure at the associated web ACL, but it does not close an independent route to the ALB. Set a path specific threshold from observed normal traffic, evaluate it before blocking, and monitor legitimate search requests as well as origin load after enforcement.
+:::
 
+:::warning Common pitfalls
 - **Treating a rate threshold as universal.** Establish normal rates per path and client behavior before enforcement.
 - **Trusting arbitrary forwarded client IP headers.** Use only identity values established by a trusted proxy path.
 - **Leaving the origin publicly reachable.** Test the origin directly and restrict bypass access.
 - **Assuming DNS removal closes access.** Verify network reachability and origin listeners independently.
 - **Caching personalized content as public.** Review cache keys, headers, and behavior for authenticated or dynamic responses.
 - **Using WAF rate controls as the only DDoS plan.** Match application controls with suitable DDoS protection and capacity response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use a rate-based WAF rule to count or block matching requests above a defined rate.
 - Evaluate aggregation criteria and false-positive risk for shared clients.
 - Ensure origin access cannot bypass CloudFront and its web ACL.
 - Distinguish application request filtering from caching and DDoS mitigation.
 - Validate all hostnames and origin paths during a security change.
+:::
 
 ## Summary
 

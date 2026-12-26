@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-014
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: pt-br
 title: Responda ao uso suspeito de credenciais da AWS
 summary: Investigue uma chave de acesso ou sessão de função exposta, contenha seu acesso e verifique o que ela alcançou.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  title: Remediating potentially compromised AWS credentials
+  checked: '2026-12-13'
+  expect:
+  - Identify the potentially compromised IAM entity and the API call used
+  - This type of key is a long term customer-managed credential
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  title: Revoke IAM role temporary security credentials
+  checked: '2026-12-13'
+  expect:
+  - Revoke active sessions
+  - all users with current sessions created by assuming the role are denied access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um analista de segurança na nuvem recebe uma descoberta do GuardDuty indicando que uma chave de API foi usada de uma rede desconhecida para criar recursos de computação. A chave pertence a uma função de automação usada por um pipeline de implantação, portanto desativar o acesso sem verificar as dependências poderia interromper as versões. A equipe de resposta a incidentes precisa identificar o tipo de credencial, interromper o uso não autorizado e determinar quais recursos e dados podem ter sido afetados.
+:::
 
 ## O que você precisa saber
 
@@ -59,22 +84,72 @@ Em seguida, a equipe revisa a origem do pipeline de versões. Um artefato de com
 
 Uma consulta concisa de eventos deve usar a identidade da credencial e o intervalo de tempo, em vez de apenas o IP suspeito. Por exemplo, uma anotação da investigação pode identificar a entidade principal, os nomes dos eventos de API, os IDs dos recursos e as Regiões relacionadas, com as definições da consulta armazenadas no sistema de evidências aprovado. Evite exclusões automatizadas amplas até que a equipe tenha revisado as dependências e os requisitos de evidência.
 
-## Erros comuns
+:::predict O CloudTrail mostra uma origem desconhecida criando recursos de computação com uma sessão de função de pipeline, enquanto as versões agendadas ainda dependem dessa função. Qual é a primeira decisão segura?
+Trate a sessão como potencialmente não autorizada, identifique o tipo de credencial subjacente e a sessão da função, e coordene uma decisão imediata de contenção com a pessoa responsável pelo pipeline. Não conclua que a chave IAM de longa duração é a única credencial envolvida. Para credenciais temporárias de função, revogue as sessões ativas pertinentes pelo mecanismo compatível; para uma chave de acesso persistente, desative a chave específica depois de confirmar as dependências e um caminho alternativo de implantação. Preserve os detalhes do evento, inventarie os recursos criados pela sessão e verifique se a nova atividade não autorizada foi interrompida antes de retomar as versões normais.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-014-credential-branch",
+  "type": "branch",
+  "title": "Conter uma sessão de função de pipeline",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O CloudTrail associa a criação desconhecida de recursos a uma sessão de função de pipeline. As versões ainda dependem dessa função. O que a equipe de resposta deve determinar antes de escolher a contenção?",
+      "choices": [
+        {
+          "label": "Identifique o tipo de credencial, a sessão, as ações afetadas e a pessoa responsável pelo pipeline.",
+          "verdict": "best",
+          "outcome": "A equipe pode escolher uma resposta direcionada e preservar o contexto das versões.",
+          "explain": "O tipo de credencial determina qual ação compatível de revogação ou desativação se aplica.",
+          "next": "second"
+        },
+        {
+          "label": "Desative imediatamente todas as identidades de implantação da conta.",
+          "verdict": "avoid",
+          "outcome": "Versões sem relação com o incidente podem parar sem comprovar que a atividade foi contida.",
+          "explain": "Uma interrupção ampla obscurece a identidade específica e suas dependências."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A sessão da função foi confirmada como não autorizada. O que a liderança do incidente deve fazer em seguida?",
+      "choices": [
+        {
+          "label": "Revogue as sessões ativas pertinentes, inventarie os recursos criados e verifique se a atividade parou.",
+          "verdict": "best",
+          "outcome": "A resposta se concentra na sessão e verifica se o impacto continua.",
+          "explain": "A revogação da sessão e as evidências de acompanhamento tratam das credenciais temporárias ativas."
+        },
+        {
+          "label": "Presuma que desativar a chave do usuário IAM encerra todas as sessões de função.",
+          "verdict": "avoid",
+          "outcome": "As credenciais temporárias de função e suas sessões exigem tratamento específico.",
+          "explain": "A sessão observada da função pode não usar a mesma credencial que uma chave de usuário de longa duração."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar uma chave temporária `ASIA` como uma chave de usuário do IAM.** Rastreie a sessão da função e revogue as sessões ativas relevantes.
 - **Desativar a identidade humana ou da carga de trabalho e deixar ativas as sessões já emitidas.** Aplique o procedimento de revogação de sessões correspondente ao tipo de identidade.
 - **Revogar uma função compartilhada sem avaliar o impacto.** A ação pode negar as sessões atuais de todos os usuários dessa função; coordene ou registre uma decisão de emergência.
 - **Fazer a rotação de um segredo antes de encontrar seus consumidores e o caminho da exposição.** Contenha primeiro e, em seguida, corrija todas as origens que possam revelar o substituto.
 - **Pesquisar somente eventos de gerenciamento.** Habilite e revise os eventos de dados relevantes quando o escopo incluir acesso em nível de objeto.
 - **Excluir recursos suspeitos antes de preservar os registros.** Retenha o histórico de eventos e a configuração dos recursos necessários para determinar o escopo do incidente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie chaves de longo prazo do IAM de credenciais temporárias do STS e rastreie sessões de função.
 - Selecione uma ação de contenção de credenciais adequada ao tipo de entidade principal.
 - Reconheça o amplo efeito da revogação de sessões ativas de uma função compartilhada.
 - Use o CloudTrail e o contexto dos recursos para avaliar as atividades e determinar o escopo dos ativos afetados.
 - Faça a rotação de segredos expostos somente depois de corrigir o processo que os vazou.
+:::
 
 ## Resumo
 

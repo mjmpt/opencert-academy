@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-012
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ko
 title: 대응 계획을 연습하고 검증합니다
 summary: 연습과 측정 가능한 점검을 통해 커뮤니케이션, 액세스 및 대응 절차의 공백을 드러냅니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Recommend procedures to test and validate the effectiveness of an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - The phases should serve as guidance when you respond
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - Post-incident activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 플랫폼에는 서면 대응 계획과 격리 런북이 있지만, 새 결제 서비스가 별도 계정으로 이동한 이후 둘 다 연습한 적이 없습니다. 감사 중 대응 담당자는 런북이 오래된 리소스 태그를 사용하고 있으며 애플리케이션 팀에 복구 연락처가 없다는 사실을 발견합니다. 보안 관리자는 고객 트래픽을 중단하지 않으면서 이러한 실패를 드러낼 연습 프로그램이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -43,13 +71,13 @@ AWS Fault Injection Service는 AWS 워크로드에 장애를 주입하는 통제
 테스트 헌장에는 다음과 같은 간단한 체크리스트를 사용할 수 있습니다.
 
 ```text
-Objective: verify detection-to-responder handoff and evidence access
-Scope: non-production account, one tagged test workload, one Region
-Start: facilitator issues the synthetic event
-Pass criteria: event routed, owner identified, log access confirmed
-Stop: real customer impact, scope violation, or unexpected resource change
-Evidence: timestamps, event ID, access result, decision record
-Follow-up: named owner and due date for each gap
+목표: 탐지에서 대응자로의 인계 및 증거 액세스 검증
+범위: 비프로덕션 계정, 태그된 테스트 워크로드 하나, 리전 하나
+시작: 진행자가 합성 이벤트를 발생시킴
+통과 기준: 이벤트 라우팅, 담당자 확인, 로그 액세스 확인
+중지 조건: 실제 고객 영향, 범위 위반 또는 예상치 못한 리소스 변경
+증거: 타임스탬프, 이벤트 ID, 액세스 결과, 결정 기록
+후속 조치: 각 공백의 지정 담당자 및 기한
 ```
 
 실행 후 팀은 경보가 올바른 대기열에 도달했지만 퇴사한 직원에게 호출이 전달된 것을 확인합니다. 역할 전환은 작동했지만 새 계정이 아카이브 액세스 정책에 포함되지 않아 테스트 로그 쿼리가 실패했습니다. 진행자는 이를 별개의 발견 사항으로 기록합니다. 플랫폼 소유자는 온콜 순번을 업데이트하고, 중앙 로깅 팀은 정책을 업데이트하고 검토합니다. 두 번째 점검으로 두 변경 사항을 확인합니다. 의미 있는 약점을 찾는 데 실제 침해나 광범위한 권한 부여는 필요하지 않았습니다.
@@ -65,20 +93,70 @@ Follow-up: named owner and due date for each gap
 | 합성 경보 훈련 | 라우팅, 확인, 로그 액세스, 도구 | 실제 사고의 모든 압박 상황을 재현하지 못함 |
 | 통제된 장애 실험 | 정의된 장애 상황에서의 워크로드 동작 | 보안 조사 절차를 단독으로 검증하지 못함 |
 
-## 일반적인 실수
+:::predict 결제 서비스가 다른 계정으로 이동했지만 런북은 여전히 이전 리소스 태그를 선택하고 복구 연락 담당자는 없습니다. 훈련에서 무엇을 먼저 드러내야 합니까?
+격리 조치에 앞서 계정 경계, 대상 선택, 담당자에게 알리는 경로를 확인해야 합니다. 무해한 시험 리소스를 사용해 도상 훈련이나 통제된 모의 훈련을 진행합니다. 운영자에게 의도한 계정과 리소스를 식별하게 한 뒤, 검증 과정에서 오래된 태그를 거부하고 연락 가능한 책임자에게 실패를 전달하는지 관찰합니다. 불일치 탐지 시간, 수정 승인자, 복구 책임이 분명한지를 기록합니다. 런북과 연락처 정보를 갱신하고 같은 시나리오를 반복해 수정 사항을 확인합니다. 문서만 검토해서는 대응 담당자가 올바른 계정에 접근하거나 서비스를 복구할 수 있음을 입증할 수 없습니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-012-exercise-branch",
+  "type": "branch",
+  "title": "계정 이전 훈련",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "결제 서비스가 새 계정에 있습니다. 격리 런북은 여전히 이전 태그를 선택하고 복구 연락 담당자는 없습니다. 훈련 책임자는 무엇을 먼저 시험해야 합니까?",
+      "choices": [
+        {
+          "label": "무해한 시험 리소스를 사용해 계정, 대상, 연락 담당자를 확인합니다.",
+          "verdict": "best",
+          "outcome": "고객에게 영향을 주지 않고 오래된 대상과 알림 공백을 드러낼 수 있습니다.",
+          "explain": "통제된 훈련으로 새 계정에서 문서화된 절차가 작동하는지 확인합니다.",
+          "next": "second"
+        },
+        {
+          "label": "실제 운영 리소스에 이전 런북을 실행해 결과를 확인합니다.",
+          "verdict": "avoid",
+          "outcome": "잘못된 리소스가 변경될 수 있고 복구 책임도 여전히 불분명합니다.",
+          "explain": "검증되지 않은 대상을 실제 운영 환경에서 실행하는 것은 안전한 시험이 아닙니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "팀이 태그를 수정하고 복구 책임자를 추가했습니다. 다음으로 가장 적절한 조치는 무엇입니까?",
+      "choices": [
+        {
+          "label": "문서를 수정했으므로 감사 항목을 종료합니다.",
+          "verdict": "avoid",
+          "outcome": "실제 접근 및 복구 경로는 여전히 시험되지 않았습니다.",
+          "explain": "문서 내용을 바꿔도 운영 준비가 확인되는 것은 아닙니다."
+        },
+        {
+          "label": "시나리오를 반복해 대상 거부, 알림, 복구 인계를 확인합니다.",
+          "verdict": "best",
+          "outcome": "수정된 절차가 처음부터 끝까지 작동한다는 근거를 확보합니다.",
+          "explain": "반복 훈련으로 수정 사항을 검증하고 측정 가능한 결과를 기록합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **문서만 테스트합니다.** 문서에 명시된 도구와 액세스 경로를 사람들이 사용할 수 있는지 확인합니다.
 - **범위가 정해지지 않은 프로덕션 시나리오를 실행합니다.** 실제 리소스를 사용하는 연습을 시작하기 전에 범위, 중단 권한 및 복구 방법을 정의합니다.
 - **복원력과 사고 대응을 혼동합니다.** 장애 테스트로 애플리케이션 동작은 검증할 수 있지만 에스컬레이션 및 증거 워크플로는 테스트하지 않을 수 있습니다.
 - **경보가 울렸다는 이유로 성공을 선언합니다.** 신호가 할당, 조사, 의사 결정, 조치 및 확인으로 이어지는지 추적합니다.
 - **다시 테스트하지 않고 발견 사항을 종료합니다.** 수정된 역할, 연락처 또는 통합이 동일한 테스트 조건에서 작동하는지 확인합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 테이블탑, 기술 훈련 및 장애 실험을 테스트할 결과에 맞춥니다.
 - 안전한 범위, 승인, 중지 조건 및 증거 수집을 권고합니다.
 - 조직이 정의한 기준에 따라 인계와 액세스를 측정합니다.
 - 연습 후 발견된 공백은 담당자가 정해진 개선 사항으로 다루고 검증해야 합니다.
+:::
 
 ## 요약
 

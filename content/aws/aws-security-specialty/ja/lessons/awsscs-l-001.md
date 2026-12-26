@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-001
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ja
 title: AWS組織全体の監視範囲を構築する
 summary: ワークロードのリスクをアカウントとリージョンの監視範囲に落とし込み、集中管理された検出結果と健全性シグナルを使ってギャップを検出します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze workloads to determine monitoring requirements
+  - Aggregate security and monitoring events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  title: Creating and updating findings in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - normalizes findings from all sources into a standard syntax and format
+  - aggregates new and updated findings automatically from all linked Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ソフトウェア企業には、管理アカウント、セキュリティツール用アカウント、2つの製品チーム用の個別の本番アカウントがあります。監査の結果、あるチームがセキュリティ部門に知らせずに新しいリージョンを有効化していたこと、別のチームがGuardDutyのアラートを自分たちのアカウントでしか受信していないことが判明しました。セキュリティ責任者は、アカウントの増加に追随し、インシデント発生前に監視のギャップを可視化できる設計を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -46,13 +76,13 @@ GuardDutyは潜在的なセキュリティ問題を検出し、検出結果を�
 記憶しているコンソール設定ではなく、観察可能な証拠に基づくチェックリストを使います。
 
 ```text
-Account: 444455556666
-Region: eu-central-1
-Trail expected: OrgSecurityTrail
-Trail status: logging enabled, latest delivery checked
-Detectors expected: GuardDuty, Security Hub CSPM
-Aggregation destination: security account, approved home Region
-Alert owner: cloud-security on-call
+アカウント: 444455556666
+リージョン: eu-central-1
+想定Trail: OrgSecurityTrail
+Trailの状態: ログ記録が有効で、最新の配信を確認済み
+想定する検知サービス: GuardDuty、Security Hub CSPM
+集約先: セキュリティアカウント、承認済みのホームリージョン
+アラート担当者: クラウドセキュリティ当番
 ```
 
 組織トレイルでは、管理者または委任管理者に必要な権限が必要です。配信エラーを検証するときは、メンバーアカウントでトレイルの詳細または`get-trail-status`を確認します。中央のS3バケットポリシーで配信が許可されていること、選択したKMSキーに必要な使用権限が付与されていることを確認します。トレイルからCloudWatch Logsに送信する場合は、そのロールと送信先の設定も確認します。目的は、トレイルの設定ページだけでなく、配信経路全体をテストすることです。
@@ -61,21 +91,29 @@ Alert owner: cloud-security on-call
 
 新しいアカウントを登録するときは、アカウントとリージョンの一覧を実際に有効化されているサービスと照合します。簡単な自動評価によって、不足している検出器、委任管理の未設定、古い送信先設定などを報告できます。評価結果をプラットフォーム所有者に送ります。これは、AWS ConfigやSystems Managerなどのサービスを通じて管理されるコントロールを含め、定期的な評価と調査を重視する試験目標に沿っています。
 
-## よくある落とし穴
+### 網羅性のレビュー: 登録状況を可視化する
 
+監査には、リージョンの網羅性と検出結果の可視性という別々の不足があります。中央管理者は、管理アカウントの設定によってすべてのワークロードが自動的に登録されたと思い込まず、新たに有効化したリージョンも含め、各メンバーアカウントで対象とするリージョンを確認する必要があります。セキュリティアカウントには、担当を割り当てられるだけのアカウントとリージョンの情報を添えて、検出結果を集約します。対象アカウントの一覧を維持し、定期的にサービスの登録済みメンバーと照合します。アカウントの追加時やリージョンの有効化時には、サービスが稼働していること、無害なテストまたは既知の状態確認が中央画面に表示されることを導入手順で確認します。登録や集約が不完全なら、検出結果がないことは脅威がない証拠になりません。各確認の担当者と証拠を記録し、次回の監査で意図的に対象外とした範囲と偶発的な漏れを区別できるようにします。GuardDutyだけですべての統制を証明したり、すべてのワークロードの事象を説明したりできると考えず、サービスの網羅性を他の関連シグナルと組み合わせます。
+
+:::predict あるワークロードアカウントでセキュリティチームに知らせず新しいリージョンが有効化され、別のアカウントでは GuardDuty の検出結果がそのアカウント内に留まっています。セキュリティ責任者はどの網羅性の変更を求めるべきですか？
+組織レベルの GuardDuty 管理を確立し、セキュリティツール用アカウントに委任管理者を設定して、対象範囲内のすべてのアカウントとリージョンが登録済みであることを確認します。検出結果を中央に集約し、新しいアカウントやリージョンが気づかれない盲点にならないよう、登録状況のずれを監視します。
+:::
+
+:::warning よくある落とし穴
 - **マルチリージョントレイルがすべてのリージョンをカバーしていると考える。** 各メンバーアカウントで、有効化済みリージョンとオプトインリージョンを確認します。
 - **トレイルの作成を配信成功の証拠とみなす。** 検証と配信の状態、送信先ポリシー、暗号化権限を確認します。
 - **検出器を無効のまま、検出結果だけを一元化する。** アカウントとリージョンごとに検出器の登録を検証します。
 - **ダッシュボードだけをアラート経路にする。** 重要な状態について、通知、担当者、対応手順を定義します。
 - **検出結果とメトリクスを混同する。** セキュリティ検出結果とメトリクスのしきい値では、ソースと評価の動作が異なります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークロードのリスクを具体的な監視要件とシグナルソースに落とし込む。
 - アカウント全体の監視範囲が必要な場合は、組織レベルの収集を選択する。
 - 監視の死角を生む可能性があるリージョンと送信先の確認事項を特定する。
 - 正規化された検出結果を使って分析を集約しながら、ソースのコンテキストを保持する。
 - アラート設計に担当者と検証を含める。
+:::
 
 ## まとめ
 

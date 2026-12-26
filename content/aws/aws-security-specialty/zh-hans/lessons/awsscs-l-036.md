@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: zh-hans
 title: 使用经过测试的组织护栏配置账户
 summary: 应用账户供应、组织策略和可信服务集成，同时确保所需操作不受影响。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - OrganizationAccountAccessRole
+  - Member accounts can only be created in the root
+  - Policies attached to the root immediately apply
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - do not grant permissions
+  - maximum available permissions
+  - thoroughly testing the impact
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted access
+  - service-linked role
+  - using only the trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司正在为货运跟踪服务开设新的生产账户。平台团队需要可重复使用的账户基线，安全团队要求具备组织级可见性，服务团队则需要足够的访问权限来进行部署。此前，一次仓促推出的 SCP 阻止部署角色读取必需的配置值，因此必须在新账户配置过程中查看并测试其继承的控制措施。
+:::
 
 ## 需要了解的内容
 
@@ -68,22 +102,26 @@ SCP 定义成员账户中 IAM 用户和角色可执行操作的上限。SCP 本�
 
 最后，使用有代表性的身份进行测试。确认部署角色可以执行预期的有限操作，且不能越过预定边界。确认事件响应角色仍可使用，并且所需日志已送达中央账户。检查被拒绝的调用中是否存在意外继承的控制措施。将获批的模板、策略版本、测试结果和账户负责人信息放在一起保存，以便后续调查人员了解创建账户时的预期配置。
 
-## 常见陷阱
+:::predict 新生产账户继承了一项 SCP，该策略此前阻止部署角色读取必需的配置值。上线门禁应包含什么？
+审查继承的策略和所需的 IAM 授权，然后在工作负载上线前，于目标组织单元中测试账户基线和部署角色。
+:::
 
+:::warning 常见陷阱
 - 以为新账户没有组织限制，就会忽略附加到根目录的策略。创建账户前应审查继承路径。
 - 在 Control Tower 环境中通过 Organizations 创建账户，可能导致账户未纳管。应使用 Account Factory 或受支持的 Control Tower API。
 - 添加宽泛的 IAM 允许规则无法克服 SCP 限制。应通过审查找出并调整正确的策略层。
 - 在允许列表设计中移除 FullAWSAccess 而不替换它，可能阻止成员账户执行所有操作。附加策略前应对完整策略路径进行建模。
 - 直接通过 Organizations 禁用可信访问，可能会绕过服务清理流程。如果可用，应使用服务自身的禁用工作流。
 - 将账户供应成功的绿色状态当作账户已就绪的证明，会遗漏日志记录和运营故障。应测试工作负载、安全和恢复路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择符合组织治理模型的集中式账户供应工作流。
 - 判断根目录和 OU 的继承策略对新成员账户的影响。
 - 诊断 IAM 授权缺失与 SCP 限制之间的差异。
 - 从较高层面说明可信访问和服务相关角色允许执行的操作。
 - 规划安全的推出流程，在广泛附加策略之前先测试组织策略。
+:::
 
 ## 总结
 

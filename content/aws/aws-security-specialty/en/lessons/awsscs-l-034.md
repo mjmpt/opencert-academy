@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team stores API tokens and database credentials in Secrets Manager. The security architect receives a requirement to use a customer managed KMS key for a subset of secrets, audit key usage, and preserve access during a controlled key migration. The team must understand what KMS encrypts, which metadata remains visible, and how key authorization can block an otherwise valid secret read.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,72 @@ For cross-account access, the owner coordinates a resource policy on the secret 
 
 The change record captures key identifiers, policy review, version transition, test results, and rollback owner, but no secret value. Keep the previous key available according to retention and recovery needs. Deletion or disabling can make encrypted data unavailable.
 
-## Common pitfalls
+:::predict The healthcare team must migrate selected secrets to a customer managed KMS key while preserving service availability. What should be validated before switching?
+Confirm the destination key policy and Secrets Manager role access, then test retrieval and rotation for representative secrets before moving production references.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-034-secret-key-branch",
+  "type": "branch",
+  "title": "Move secrets to a managed key",
+  "start": "access",
+  "nodes": {
+    "access": {
+      "prompt": "Selected Secrets Manager values must move to a customer managed KMS key. What should the team check before changing production references?",
+      "choices": [
+        {
+          "label": "Test destination key policy and secret retrieval for the workload role.",
+          "verdict": "best",
+          "outcome": "The application has a verified authorized retrieval path.",
+          "explain": "Secret access depends on both service permissions and key authorization.",
+          "next": "cutover"
+        },
+        {
+          "label": "Change the key setting and assume existing role access carries over.",
+          "verdict": "avoid",
+          "outcome": "Production retrieval may fail after the change.",
+          "explain": "The new key has its own authorization requirements."
+        }
+      ]
+    },
+    "cutover": {
+      "prompt": "The pilot retrieves its secret successfully. What is the next safe validation before broad rollout?",
+      "choices": [
+        {
+          "label": "Test the rotation workflow and confirm the application reads the rotated value.",
+          "verdict": "best",
+          "outcome": "The team validates both retrieval and credential lifecycle.",
+          "explain": "A successful initial read does not prove rotation behavior."
+        },
+        {
+          "label": "Disable the old key immediately for every secret.",
+          "verdict": "avoid",
+          "outcome": "Unmigrated dependencies may lose access.",
+          "explain": "Keep the documented rollback path until migration evidence is complete."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Saying KMS directly encrypts the whole Secrets Manager value.** KMS protects the data key; Secrets Manager uses that data key for envelope encryption.
 - **Assuming the encrypted value hides all details.** Names, descriptions, tags, rotation settings, and key identifiers can remain visible.
 - **Checking only the IAM identity policy.** KMS key policy and organization controls can also prevent the operation.
 - **Removing the old key immediately after reassociation.** Existing versions, rollback, and retained material may still depend on it.
 - **Giving an application key administration rights.** Separate routine cryptographic use from policy and lifecycle administration.
 - **Treating a CloudTrail event as proof of safe handling.** Audit access, then independently prevent plaintext from entering application logs or outputs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how envelope encryption uses KMS and a data key for a Secrets Manager value.
 - Distinguish encrypted secret values from visible secret metadata.
 - Trace authorization across Secrets Manager permissions and KMS key policy controls.
 - Select a customer managed key when policy control or supported cross-account access is required.
 - Plan a key change around versions, access tests, rollback, and the old key's lifecycle.
+:::
 
 ## Summary
 

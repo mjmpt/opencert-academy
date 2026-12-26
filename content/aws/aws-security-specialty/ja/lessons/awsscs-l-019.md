@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-019
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ja
 title: 堅牢化されたコンピュートイメージを構築し、ワークロードのロールを割り当てる
 summary: 再現可能なイメージのベースラインを確立し、マシン、タスク、実行の各権限を分離する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Design, implement, and troubleshoot security controls for compute workloads
+  - Design and implement hardened Amazon EC2 AMIs and container images
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  title: Security in Amazon EC2
+  checked: '2026-12-13'
+  expect:
+  - Managing the guest operating system and software deployed to the guest operating system
+  - Configuring the IAM roles that are attached to the instance
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域決済会社では、3つのチームが手動で管理しているイメージからEC2インスタンスを起動しています。あるイメージには古い診断エージェントと共有SSHキーが含まれています。セキュリティチームは、アプリケーション向けに管理されたベースラインと明確な権限境界を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -60,21 +90,71 @@ ECSでは、タスク定義に別々のロールを定義します。実行ロ�
 
 アプリケーションでアクセス拒否が報告された場合、管理者ポリシーをアタッチして問題を解決してはいけません。ログからAPIアクション、リソース、呼び出し元のアイデンティティを特定します。プロセスが実際にどのロールを引き受けたかを確認します。その後、範囲を限定したポリシーステートメントを調整し、アプリケーションの処理経路をテストします。それでもアクセスが拒否される場合は、アクションの範囲を広げる前に、信頼ポリシー、アクセス許可の境界、組織ポリシー、リソースポリシーを確認します。
 
-## よくある落とし穴
+:::predict 手作業で管理された AMI に共有 SSH キーが含まれており、請求処理ワーカーには無関係なアプリケーションも使うロールが割り当てられています。次のリリースで何を変更すべきですか？
+共有キーを含まないレビュー済みイメージをビルドし、漏えいした認証情報を削除してローテーションします。ビルド検査に合格した後でのみ、バージョンを付けた AMI を公開します。請求処理ワーカーには、必要な設定およびキュー操作に権限を限定した専用インスタンスロールを割り当てます。ロールの信頼関係と権限を検証し、起動したインスタンスに意図したプロファイルが関連付けられていることを確認します。コンテナ化された処理では、アプリケーションの権限をタスクロールに、サービス起動時の権限を実行ロールに分けます。デプロイとともに、イメージのバージョンとロールの対応関係を記録します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "イメージとワークロードの ID を修正する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "共有 SSH キーが AMI に埋め込まれ、請求処理ワーカーが広範な権限を持つロールを共有しています。是正計画に含めるべき内容は何ですか？",
+      "choices": [
+        {
+          "label": "AMI はそのままにして、ワーカーに管理者ポリシーを追加する。",
+          "verdict": "avoid",
+          "outcome": "すべてのイメージコピーに認証情報が残り、実行時のアクセス権も拡大する。",
+          "explain": "広範な権限を与えても、イメージの出所や漏えいした認証情報の問題は解決しない。"
+        },
+        {
+          "label": "キーを削除してローテーションし、イメージを再ビルドして、専用ワーカーロールの権限を限定する。",
+          "verdict": "best",
+          "outcome": "新しい起動環境で、引き継がれた認証情報と無関係な権限を避けられる。",
+          "explain": "イメージの内容と実行時 ID は別々の制御であり、両方の修正が必要である。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "再ビルドしたイメージは検査に合格しました。デプロイ境界を確認するには何をすべきですか？",
+      "choices": [
+        {
+          "label": "テストインスタンスを起動し、承認済みイメージのバージョンと関連付けられたロールを確認する。",
+          "verdict": "best",
+          "outcome": "デプロイされた成果物と実行時 ID がレビュー済みのリリースに一致する。",
+          "explain": "実際の起動状態を確認すれば、テンプレートからのずれを検出できる。"
+        },
+        {
+          "label": "ロールが正しい証拠としてイメージスキャンに頼る。",
+          "verdict": "avoid",
+          "outcome": "成果物のスキャンでは、実行時に関連付けられた権限を検証できない。",
+          "explain": "イメージの出所とロールの割り当てをそれぞれ検証する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 開発者のキーをイメージに埋め込むと、そのコピーすべてに認証情報が引き継がれます。キーを削除してローテーションし、アタッチされたロールを使用します。
 - イメージスキャンだけでセキュリティレビューが完了すると考えると、安全でない構成や過剰な実行時権限を見落とします。ビルドとアイデンティティをそれぞれレビューします。
 - コンテナコードに実行ロールを与えると、起動時の権限がアプリケーションに公開される可能性があります。コードにはタスクロールを、サービス操作には実行ロールを使用します。
 - 関連のないワークロード間で1つのロールを再利用すると、インシデントの封じ込めが難しくなります。アプリケーションと目的ごとにロールを分離します。
 - 準拠したイメージならインスタンスも準拠すると考えると、起動後の変更が考慮されません。稼働中のフリートを監視し、クリーンなベースラインから再構築します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 繰り返し実行でき、検証可能な堅牢化AMIまたはコンテナイメージのプロセスを選ぶ。
 - EC2インスタンスプロファイルと、そこから付与されるIAMロールの権限を区別する。
 - ECSのタスク権限と実行権限を区別する。
 - ポリシーを変更する前に、アプリケーションコードが使用するプリンシパルを追跡する。
 - イメージの来歴と実行時のフリート可視性を組み合わせる。
+:::
 
 ## まとめ
 

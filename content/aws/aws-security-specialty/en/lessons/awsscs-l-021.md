@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has operators connecting to EC2 hosts through a shared bastion and long-lived SSH keys. The same team is adding a generative AI assistant that can retrieve internal runbooks. Security review calls for auditable administration and controls against unsafe model inputs and outputs.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,26 @@ Before release, security staff test direct and indirect prompt injection, attemp
 
 A model service timeout should not cause the application to skip authorization. A content filter outage should not silently expose unrestricted data. A logging outage should trigger the application's defined handling for sensitive operations. Set these behaviors explicitly and exercise them in tests. The safest fallback may be to allow a low-risk read operation while blocking state changes, but that decision must come from the system's risk design.
 
-## Common pitfalls
+:::predict Evidence check: The analytics team can restrict Session Manager to approved EC2 instances and log sessions, while the assistant retrieves only user-authorized runbooks. What should the security review verify before removing the bastion?
+Verify managed-node connectivity, least-privilege session and operating-system permissions, log delivery, and tested break-glass access. For the assistant, confirm retrieval authorization and server-side validation of every tool action; prompt wording alone cannot enforce either boundary.
+:::
 
+:::warning Common pitfalls
 - Removing a bastion before validating Systems Manager connectivity can strand responders. Test ordinary and emergency paths first.
 - Treating session access as harmless ignores the operating system permissions granted after login. Restrict both connection and host privilege.
 - Assuming a VPC attachment blocks public invocation confuses network egress with function authorization. Review invocation policies independently.
 - Relying on prompt instructions to prevent data leakage leaves retrieved data and tools exposed. Enforce access in application services.
 - Executing generated commands or queries directly turns untrusted output into authority. Validate structured arguments and use constrained operations.
 - Logging complete prompts by default can preserve sensitive data unnecessarily. Define the investigation value and retention limits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose managed administrative access that reduces exposed inbound paths and supports auditing.
 - Identify the IAM and node prerequisites behind an administrative session.
 - Review runtime identity and invocation boundaries for compute services.
 - Recognize prompt injection, excessive tool authority, and sensitive data disclosure risks.
 - Apply server-side authorization and validation to model-initiated actions.
+:::
 
 ## Summary
 

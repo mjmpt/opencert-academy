@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-018
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ko
 title: 원본을 보호하고 악의적인 요청 속도를 제어하세요
 summary: 엣지의 속도 제어와 원본 접근 제한을 결합하여 공개 클라이언트가 의도된 검사 지점을 우회하지 못하게 하세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - exceed a specified number of requests in a single minute
+  - you can associate it with your resources to begin providing protection for them
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - origin server stores the original, definitive version
+  - keeping objects private and controlling who accesses them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 티켓 판매 회사가 인기 이벤트 티켓 판매 중 검색 API에 대한 자동화된 요청이 급증하는 현상을 확인했습니다. CloudFront가 공개 호스트 이름을 제공하고, AWS WAF가 배포와 연결되어 있으며, Application Load Balancer에도 여전히 공개 DNS 이름이 있습니다. 보안 팀은 악의적인 요청으로 인한 부하를 줄이는 동시에 클라이언트가 엣지 제어를 거치지 않고 원본에 도달하지 못하도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -59,22 +84,26 @@ API 속도 규칙의 경우 팀은 알려진 피크 트래픽을 바탕으로 �
 
 이 순서가 중요한 이유는 WAF가 올바르게 설정되어 있어도 과도한 원본 제한이 서비스 중단을 일으킬 수 있기 때문입니다. 반대로 조정된 WAF도 보호되지 않은 원본 경로로 들어오는 요청에는 효과가 없습니다. 명확한 담당자와 롤백 기준을 정하고 ACL과 원본 정책을 조정된 변경 사항으로 함께 변경하세요.
 
-## 흔한 함정
+:::predict 검색 트래픽이 급증하지만 ALB에는 CloudFront를 우회할 수 있는 공용 DNS 이름이 남아 있습니다. 팀이 WAF 속도 제한 규칙에만 의존해야 합니까?
+아니요. 먼저 의도한 CloudFront 배포판만 원본 서버에 직접 접근하도록 제한하는 경로를 마련한 뒤, 공용 엣지 경로와 원본 서버 직접 접근을 모두 확인합니다. 속도 제한 규칙은 연결된 웹 ACL에서 일치하는 요청 부담을 줄일 수 있지만 ALB로 향하는 별도 경로를 차단하지는 않습니다. 관찰된 정상 트래픽을 바탕으로 경로별 임계값을 정하고 차단 전에 평가하며, 적용 후 정상 검색 요청과 원본 서버 부하를 살핍니다.
+:::
 
+:::warning 흔한 함정
 - **속도 임계값이 보편적이라고 간주하기.** 차단을 적용하기 전에 경로와 클라이언트 동작별 정상 속도를 설정하세요.
 - **임의의 전달 클라이언트 IP 헤더를 신뢰하기.** 신뢰할 수 있는 프록시 경로에서 설정된 ID 값만 사용하세요.
 - **원본을 공개 상태로 두기.** 원본에 직접 접근을 시도하고 우회 접근을 제한하세요.
 - **DNS 제거로 접근이 차단된다고 가정하기.** 네트워크 접근 가능성과 원본 리스너를 별도로 확인하세요.
 - **개인화된 콘텐츠를 공개 콘텐츠로 캐싱하기.** 인증 또는 동적 응답에 대해 캐시 키, 헤더, 동작을 검토하세요.
 - **WAF 속도 제어를 유일한 DDoS 대응 계획으로 사용하기.** 애플리케이션 제어를 적절한 DDoS 보호 및 용량 대응과 함께 사용하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 속도 기반 WAF 규칙을 사용하여 정의된 속도를 초과하는 일치 요청을 집계하거나 차단합니다.
 - 공유 클라이언트에 대한 집계 기준과 오탐 위험을 평가합니다.
 - 원본 접근이 CloudFront와 해당 웹 ACL을 우회하지 못하도록 합니다.
 - 애플리케이션 요청 필터링과 캐싱 및 DDoS 완화를 구분합니다.
 - 보안 변경 중 모든 호스트 이름과 원본 경로를 검증합니다.
+:::
 
 ## 요약
 

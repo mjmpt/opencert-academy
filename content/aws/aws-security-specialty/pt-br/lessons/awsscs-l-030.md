@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: pt-br
 title: Caminhos privados e criptografia entre recursos da AWS
 summary: Separe a privacidade da rede da criptografia TLS e valide a criptografia nos caminhos entre serviços.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement controls for data in transit
+  - AWS PrivateLink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic
+  - does not affect network throughput or latency
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - TLS protects against eavesdropping, data tampering, and man-in-the-middle attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de serviços financeiros move arquivos de transações de uma VPC de aplicação para um serviço gerenciado e executa análises em uma VPC de dados separada. A revisão da rede mostra que o endpoint do serviço é acessado de forma privada, mas a equipe de aplicação presume que o roteamento privado, por si só, criptografa a carga útil. O arquiteto de segurança deve definir o que a conectividade privada oferece, onde o TLS continua sendo necessário e como verificar o tráfego sem interrompê-lo.
+:::
 
 ## O que você precisa saber
 
@@ -55,20 +85,24 @@ Habilite os logs de fluxo da VPC no escopo de recurso relevante e envie-os a um 
 
 Para transferir informações à equipe de resposta a incidentes, preserve o ID do endpoint, os IDs das interfaces de rede, o intervalo de tempo, a identidade de origem, os IDs de solicitação do serviço e a revisão de configuração relevante. Isso permite que outro engenheiro diferencie um problema de roteamento de uma negação de autorização ou de uma falha de handshake TLS. Se as evidências mostrarem uma rota pública inesperada, corrija o caminho e valide a partir do cliente. Se a rota for esperada, mas a conexão estiver sem criptografia, altere o protocolo ou imponha criptografia no limite do serviço. Aplique o menor controle que corrija a lacuna demonstrada e repita os testes positivos e negativos.
 
-## Erros comuns
+:::predict Verificação de evidências: O Flow Logs mostra que uma aplicação alcançou um serviço gerenciado pelo endpoint privado esperado, mas a equipe não tem evidências sobre a criptografia dessa conexão. O que deve verificar em seguida?
+Trate o registro de fluxo somente como evidência do caminho de rede. Verifique o protocolo do cliente e a documentação do serviço ou os metadados de conexão com suporte a TLS para determinar se a conexão da aplicação usa TLS. Registre cada trecho separadamente, pois um endpoint privado não comprova a criptografia dos dados transmitidos nem protege outras conexões.
+:::
 
+:::warning Erros comuns
 - **Chamar um endpoint privado de criptografia.** Trate-o como um controle de caminho e verifique separadamente a criptografia do protocolo.
 - **Presumir que um listener TLS na interface proteja todos os saltos internos.** Analise cada conexão separadamente.
 - **Usar logs de fluxo como prova de TLS.** Eles descrevem o tráfego IP, não os detalhes da criptografia negociada.
 - **Ignorar a autorização do endpoint.** Combine a revisão da conectividade de rede com a revisão das políticas de identidade e de recurso.
 - **Ativar a criptografia do serviço sem planejar o ciclo de vida.** Verifique os requisitos específicos do serviço e teste uma alteração gradual.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a conectividade privada da proteção criptográfica em trânsito.
 - Selecione um padrão de endpoint com base no suporte do serviço e nas necessidades de exposição da rede.
 - Identifique configurações de criptografia entre recursos específicas do serviço.
 - Associe os logs de fluxo e os logs compatíveis com TLS às perguntas que cada um pode responder.
+:::
 
 ## Resumo
 

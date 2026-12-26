@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company finds a critical library flaw in an image used by several services. The same account has older EC2 instances with missing operating system updates. The response team needs to identify exposure, patch safely, and show which systems remain at risk.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,25 @@ A useful operational record includes the baseline version, operation time, targe
 
 If findings are missing, check service enablement, supported resource coverage, repository scan configuration, and whether the artifact is archived. For patch status, check whether the node is managed, whether the operation completed successfully, and when its compliance snapshot was captured. A missing result may mean missing coverage rather than absence of vulnerabilities.
 
-## Common pitfalls
+:::predict The current production image digest has a critical library finding, and several EC2 nodes show patch compliance from an older operation. What evidence is needed before reporting remediation?
+Map the finding to the deployed digest and affected services, rebuild and test an approved image, then confirm deployment of its new digest and refreshed scan results. For EC2, check managed node coverage and the timestamp of each compliance snapshot, run a current scan against the approved baseline, and deploy patches through a canary and controlled maintenance process. Verify the actual package version and post change service health. Do not describe the fleet as clear while nodes are missing, unreachable, or represented only by stale compliance data.
+:::
 
+:::warning Common pitfalls
 - Treating a successful image scan as permanent approval ignores newly disclosed vulnerabilities. Use an approach that refreshes findings after publication.
 - Equating patch compliance with overall security overlooks identity, configuration, and exposure. Keep those controls in separate review lanes.
 - Installing every available update immediately can break workloads. Use baselines, canaries, and health validation.
 - Expecting Patch Manager to perform a major OS upgrade confuses patching with migration. Plan upgrades as a separate change.
 - Closing an exception without checking the actual resource leaves exposure unresolved. Confirm the fixed version or retain a documented risk decision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a scan type that covers the package classes and timing required.
 - Distinguish known vulnerability findings from suspicious runtime behavior.
 - Use patch baselines to define compliance and understand their limits.
 - Select scan-only or scan-and-install based on the change requirement.
 - Check management coverage and finding freshness before concluding that a fleet is clear.
+:::
 
 ## Summary
 

@@ -1,14 +1,55 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-024
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ja
 title: ハイブリッド環境の経路を保護し、不要な到達可能性を減らす
 summary: ハイブリッド環境向けのプライベート接続とセグメンテーションの制御を選択し、不要な経路を特定して削除します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design secure connectivity between hybrid and multi-cloud networks
+  - Identify unnecessary network access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - Use a transit gateway
+  - which acts as a central hub
+  - Connect your VPCs to your on-premises networks using AWS Virtual Private Network
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+  title: What is AWS Site-to-Site VPN?
+  checked: '2026-12-13'
+  expect:
+  - AWS Site-to-Site VPN
+- url: https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html
+  title: What is Network Access Analyzer?
+  checked: '2026-12-13'
+  expect:
+  - identify potential network paths that do not meet your specified requirements
+- url: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
+  title: What is AWS Verified Access?
+  checked: '2026-12-13'
+  expect:
+  - you can provide secure access to your applications without requiring the use of a virtual private network (VPN)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造業者は、生産テレメトリ用アプリケーションのために、工場ネットワークを AWS に接続しています。分析用に2つ目のクラウド環境が追加される一方、当初の VPN 設計では、複数の広範なオフィスネットワークから VPC にアクセスできます。セキュリティ運用チームは、どのユーザーとワークロードが各アプリケーションに到達できるかを制限しながら、回復力のある接続を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -60,22 +101,72 @@ Network Access Analyzer は、指定されたアクセス範囲に基づいて�
 
 
 
-## よくある落とし穴
+:::predict 証拠の確認: パートナーのサービスには広範なハイブリッドルート経由で接続できますが、ワークロードが必要とするのは一つのマネージドサービスエンドポイントです。チームはどのように露出を減らすべきですか。
+必要な送信元、宛先、プロトコル、サービス認可を文書化し、対応している場合は適切なプライベートエンドポイントまたはPrivateLink経路を使います。ルートとセキュリティ境界を調べ、広範なアクセスが残っていないか確認します。Network Access Analyzerを使い、明示した要件に反する経路を特定します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-024-private-path",
+  "type": "branch",
+  "title": "ハイブリッドサービス経路を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ワークロードは対応済みのマネージドサービスを一つ使う必要がありますが、ハイブリッドルートでは広範なネットワーク接続が許可されています。設計レビューで優先すべき内容は何ですか。",
+      "choices": [
+        {
+          "label": "アプリケーションがすでにサービスへ接続できるため、広範なハイブリッドルートを維持する。",
+          "verdict": "avoid",
+          "outcome": "ワークロードから無関係な宛先へのアクセスも残ります。",
+          "explain": "リクエストが成功したことは接続性を示します。レビューではルートの範囲も検討する必要があります。"
+        },
+        {
+          "label": "対応するプライベートエンドポイント経路を評価し、ルートと認可の範囲を必要なサービスに限定する。",
+          "verdict": "best",
+          "outcome": "サービス認可の確認を維持しながら、ネットワーク接続の範囲を絞れます。",
+          "explain": "プライベート接続で露出を減らせますが、それだけでサービスへのアクセスが許可されるわけではありません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Network Access Analyzerが、パートナーのサブネットから意図しない経路を特定しました。所有者は何をすべきですか。",
+      "choices": [
+        {
+          "label": "その経路が要件の範囲外であることを確認し、該当するルートまたは境界を修正して、分析を再実行する。",
+          "verdict": "best",
+          "outcome": "経路に対応した修正を行い、その後に要件を満たすことを確認できます。",
+          "explain": "検出結果は評価すべき潜在的な経路を示します。再実行すれば、設計の修正後の状態を確認できます。"
+        },
+        {
+          "label": "最近のFlow Logsに該当する通信がないため、予期しない経路を無視する。",
+          "verdict": "avoid",
+          "outcome": "パートナーのサブネットから利用できる可能性のあるルートが残ります。",
+          "explain": "設定の検出結果は、接続可能な経路を示します。サンプル期間中に通信が観測されなかったとしても、問題は解消しません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - VPN または Direct Connect を認可制御として扱う。ネットワークフローの制限にはルートとワークロードフィルターを使用します。
 - 専用リンクなら自動的に暗号化されると思い込む。選択したサービスとリンクの要件を確認します。
 - Transit Gateway を通じてすべてのルートを広報する。ルートの可視性を、文書化された通信要件に限定します。
 - トンネル稼働中のアラートだけを正常性テストにする。実際のアプリケーションフローと想定される戻りの経路を検証します。
 - 所有者を確認せず、アナライザーの検出結果にある経路を削除する。先に業務要件と代替経路を確認します。
 - ユーザーのアプリケーションアクセスとワークロードのネットワーク接続を混同する。適切な場合はユーザーセッションに ID を認識するアクセス制御を使用し、ワークロードには別の制御を適用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トポロジーと接続要件に基づいて VPN、Direct Connect、Transit Gateway を選択する。
 - MACsec は適用範囲が限定されたリンク保護であり、アプリケーションポリシーではないと理解する。
 - ネットワーク接続と、アプリケーションに対するユーザー認可を区別する。
 - 到達性分析を使用して、承認済みのアクセス設計に違反する経路を特定する。
 - ハイブリッド環境のルートをセグメント化し、フェイルオーバーと禁止フローの両方を検証する。
+:::
 
 ## まとめ
 

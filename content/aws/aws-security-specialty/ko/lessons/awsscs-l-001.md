@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-001
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ko
 title: AWS 조직 전반의 모니터링 범위 구축
 summary: 워크로드 위험을 계정 및 리전 범위로 구체화한 다음, 중앙 집중식 조사 결과와 상태 신호를 사용해 누락된 부분을 탐지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze workloads to determine monitoring requirements
+  - Aggregate security and monitoring events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  title: Creating and updating findings in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - normalizes findings from all sources into a standard syntax and format
+  - aggregates new and updated findings automatically from all linked Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 의료 소프트웨어 회사에는 관리 계정, 보안 도구 계정, 두 제품 팀을 위한 별도의 프로덕션 계정이 있습니다. 감사 결과, 한 팀은 보안 팀에 알리지 않고 새 리전을 활성화했고, 다른 팀은 자체 계정에서만 GuardDuty 알림을 받고 있는 것으로 드러났습니다. 보안 책임자는 계정 증가에 맞춰 확장되고 사고가 발생하기 전에 누락된 부분을 확인할 수 있는 범위 설계가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -46,13 +76,13 @@ GuardDuty는 잠재적인 보안 문제를 탐지하고 조사 결과를 생성�
 기억에 의존한 콘솔 설정 대신 관찰 가능한 증거에 연결된 체크리스트를 사용합니다.
 
 ```text
-Account: 444455556666
-Region: eu-central-1
-Trail expected: OrgSecurityTrail
-Trail status: logging enabled, latest delivery checked
-Detectors expected: GuardDuty, Security Hub CSPM
-Aggregation destination: security account, approved home Region
-Alert owner: cloud-security on-call
+계정: 444455556666
+리전: eu-central-1
+예상 Trail: OrgSecurityTrail
+Trail 상태: 로깅 활성화, 최근 전달 확인
+예상 탐지기: GuardDuty, Security Hub CSPM
+집계 대상: 보안 계정, 승인된 홈 리전
+경보 담당자: cloud-security 당직자
 ```
 
 조직 추적의 경우 관리자 또는 위임된 관리자가 필요한 권한을 보유해야 합니다. 전달 오류를 검증할 때 멤버 계정에서 추적 세부 정보 또는 `get-trail-status`을 검토합니다. 중앙 S3 버킷 정책에서 전달을 허용하고 선택한 KMS 키가 필요한 사용 권한을 부여하는지 확인합니다. 추적이 CloudWatch Logs로 전송되는 경우 해당 역할과 대상 구성도 검증합니다. 핵심은 추적 구성 페이지뿐 아니라 전체 경로를 테스트하는 것입니다.
@@ -61,21 +91,29 @@ Alert owner: cloud-security on-call
 
 새 계정을 등록할 때 계정 및 리전 인벤토리를 실제 활성화된 서비스와 대조합니다. 간단한 자동 평가를 통해 누락된 탐지기, 위임된 관리 부재 또는 오래된 대상 구성을 보고할 수 있습니다. 평가 결과는 플랫폼 소유자에게 전달합니다. 이는 AWS Config 및 Systems Manager와 같은 서비스를 통해 관리되는 제어를 포함하여 정기적인 평가와 조사에 중점을 둔 시험 목표와도 부합합니다.
 
-## 흔히 발생하는 실수
+### 범위 검토: 등록 상태를 확인 가능하게 만들기
 
+감사에서 확인된 공백은 두 가지입니다. 리전 범위와 탐지 결과의 가시성입니다. 중앙 관리자는 관리 계정 설정만으로 모든 워크로드가 자동 등록되었다고 가정하지 말고, 새로 활성화한 리전을 포함해 각 멤버 계정에 필요한 리전이 모두 포함되었는지 확인해야 합니다. 보안 계정에는 담당자를 지정할 수 있도록 계정과 리전 정보가 충분히 포함된 통합 탐지 결과가 전달되어야 합니다. 대상 계정 목록을 관리하고 정기적으로 서비스에 등록된 멤버와 대조하세요. 계정을 추가하거나 리전을 활성화할 때 온보딩 절차에서 서비스가 활성 상태인지, 무해한 테스트나 알려진 상태 확인 결과가 중앙 화면에 나타나는지 확인해야 합니다. 등록이나 통합이 불완전하다면 탐지 결과가 없다는 사실만으로 위협이 없다고 볼 수 없습니다. 다음 감사에서 의도적으로 제외한 범위와 실수로 빠진 범위를 구별할 수 있도록 각 확인 항목의 담당자와 근거를 기록하세요. GuardDuty 하나로 모든 통제 상태를 입증하거나 모든 워크로드 이벤트를 설명하려 하지 말고, 서비스 범위를 다른 관련 신호와 함께 확인하세요.
+
+:::predict 한 워크로드 계정에서 보안팀에 알리지 않고 새 리전을 활성화했고, 다른 계정은 GuardDuty 탐지 결과를 자체 계정에만 보관합니다. 보안 책임자는 어떤 범위 변경을 요구해야 합니까?
+조직 수준의 GuardDuty 관리와 보안 도구 계정의 위임 관리를 설정한 다음, 범위에 포함되는 모든 계정과 리전이 등록되었는지 확인합니다. 탐지 결과를 중앙으로 통합하고 등록 상태의 변화를 모니터링해 새 계정이나 리전이 조용히 감시 공백이 되지 않도록 합니다.
+:::
+
+:::warning 흔히 발생하는 실수
 - **다중 리전 추적만으로 모든 리전의 범위가 확보되었다고 간주합니다.** 각 멤버 계정의 활성화된 리전과 옵트인 리전을 확인합니다.
 - **추적 생성이 성공적인 전달을 의미한다고 가정합니다.** 검증 및 전달 상태, 대상 정책, 암호화 권한을 확인합니다.
 - **탐지기를 비활성화한 채 조사 결과만 중앙 집중화합니다.** 계정과 리전별로 탐지기 등록을 검증합니다.
 - **대시보드를 유일한 경보 경로로 사용합니다.** 중요한 상태에 대한 알림, 담당자 및 대응 절차를 정의합니다.
 - **조사 결과와 지표를 혼동합니다.** 보안 조사 결과와 지표 임계값은 소스와 평가 동작이 다릅니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 워크로드 위험을 구체적인 모니터링 요구 사항과 신호 소스로 구체화합니다.
 - 계정 전반의 범위가 필요할 때 조직 수준 수집을 선택합니다.
 - 모니터링 사각지대를 유발할 수 있는 리전 및 대상 확인 항목을 파악합니다.
 - 정규화된 조사 결과를 사용해 소스 맥락을 유지하면서 분석 결과를 집계합니다.
 - 경보 설계에 담당자와 검증 절차를 포함합니다.
+:::
 
 ## 요약
 

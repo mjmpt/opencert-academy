@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment service team deploys a Lambda function to inspect suspicious transaction metadata. The function returns successful invocations, but its CloudWatch Logs group is empty during an incident review. The platform engineer must determine whether the function is not emitting logs, lacks upload permissions, or writes to a different configured group.
+:::
 
 ## What you need to know
 
@@ -63,7 +63,7 @@ Use a controlled test invocation with a harmless request identifier. First read 
 ```bash
 aws lambda get-function-configuration --function-name risk-inspector --region us-east-1
 aws iam get-role --role-name risk-inspector-execution
-aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
+aws lambda invoke --cli-binary-format raw-in-base64-out --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
 ```
 
 The response file describes the invocation result; it is not the log record. The analyst uses the returned function configuration to determine the destination group and checks the execution role for the three required Logs actions. The deployed execution role matters, not a similarly named role attached to a development function.
@@ -88,22 +88,30 @@ When the function has multiple published versions or aliases, compare the loggin
 
 For a concise evidence trail, capture the function name and version, Region, invocation timestamp, execution role ARN, configured log group, and the test request identifier. Redact payloads and credentials. If the role was updated, record the policy change and test only after the new configuration is active. Then confirm that the matching event appears in the destination stream. This prevents a false recovery claim based on logs from a different deployment or a manual invocation that did not follow the production route.
 
-## Common pitfalls
+### Log review: follow the producer and destination separately
 
+Successful invocation status confirms that the handler returned, not that a log record reached the group being reviewed. Inspect the function's configured Region and log group name, and verify whether the function creates or uses a different group. Check the execution role for the required CloudWatch Logs actions and resource scope, then inspect recent errors that would indicate denied writes. A broad permission grant is not the first diagnostic step. Compare a controlled invocation that emits a distinctive, non-sensitive marker with the expected group and timestamp. If the marker appears elsewhere, correct the destination assumption or configuration; if no record appears and a permission error is present, make the smallest approved role change and test again. Do not write secrets or transaction data into diagnostic output. Keep the review focused on whether the producer emitted, the role could deliver, and the reviewer queried the right destination.
+
+:::predict Lambda invocations succeed, but the expected CloudWatch Logs group is empty during review; what should the platform engineer compare before changing permissions?
+Check whether the function emits to standard output or the logging library, inspect its configured log group and Region, and compare the execution role's log permissions with recent delivery errors. Confirm the expected group and a fresh invocation before concluding that missing permissions are the cause.
+:::
+
+:::warning Common pitfalls
 - **Inspecting only the default group.** Read the function's configured destination because it can be changed.
 - **Granting broad Logs access immediately.** Identify which required action is missing and scope the repair.
 - **Checking the developer role.** Lambda uses its execution role, so inspect the role attached to the deployed function.
 - **Searching immediately after invocation.** Account for the documented 5 to 10 minute visibility interval.
 - **Confusing invocation success with log success.** Runtime execution and CloudWatch delivery have separate evidence.
 - **Logging sensitive input to prove delivery.** Use a harmless correlation marker and keep payload data out of diagnostic logs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the Lambda execution role and configured CloudWatch log group.
 - Recall the three upload permissions: create group, create stream, and put log events.
 - Distinguish role authorization failures from a wrong group, Region, or time window.
 - Allow for the documented delay before logs appear.
 - Verify delivery with a fresh, non-sensitive test event.
+:::
 
 ## Summary
 

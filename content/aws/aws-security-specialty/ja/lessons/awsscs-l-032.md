@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: ja
 title: 保存データを保護するKMSキーを管理する
 summary: キーの管理と暗号処理での使用を分離し、ローテーションと復旧を通じてアクセスを維持します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html
+  title: Default key policy
+  checked: '2026-12-13'
+  expect:
+  - If you don't provide one, AWS KMS creates one for you.
+  - key administrators have permissions to manage the KMS key
+  - key users to use the KMS key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+  - IAM groups are not valid principals in a key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+  - change your applications or aliases to use the new KMS keys
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融会社が、S3のエクスポートとデータベースのバックアップをカスタマーマネージドKMSキーに移行しています。レビュー中にセキュリティチームは、1人のエンジニアがキーポリシーを書き換え、すべてのデータセットを復号できることを発見しました。チームには、運用上の役割を分け、保持対象のバックアップを保護するキーの安全なライフサイクルを確立する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +98,71 @@ KMSキーポリシーは、キーにアタッチされたリソースポリシ�
 
 キーごとに、その目的、所有アカウント、リージョン、管理者ロール、使用者ロール、統合サービス、ローテーション設定、復旧手順、削除の責任者を記録します。キーポリシーの変更は、IDの権限変更と同様にレビューします。運用モデルで可能な限り、キー管理とデータアクセスには別々のロールを使用します。ワークロード移行後に許可を再確認してください。古いキーグラントによって、意図した期間より長くアクセスが維持される場合があるためです。
 
-## よくある落とし穴
+:::predict 財務部門のレビューで、あるエンジニアが KMS キーポリシーを編集し、保持されているすべてのバックアップを復号できることが判明しました。所有者が優先すべき制御は何ですか？
+ポリシー管理とキーの使用を分離し、両方の権限を承認済みのロールとデータセットに限定して、バックアップにアクセスするための検証済み復旧経路を維持します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "キーの職務を分離する",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "金融会社で、あるエンジニアがキーポリシーを変更し、すべてのバックアップセットを復号できることが判明しました。アクセスレビューでは何を推奨すべきですか？",
+      "choices": [
+        {
+          "label": "キーポリシーの変更と承認済みバックアップの使用を分離します。",
+          "verdict": "best",
+          "outcome": "通常業務の単一ロールに、委任と平文アクセスの両方を管理させません。",
+          "explain": "職務を分離し、キーの使用をバックアップロールと必要なキーに限定します。",
+          "next": "rollout"
+        },
+        {
+          "label": "複合ロールを維持し、使用のたびにチケットへ記録します。",
+          "verdict": "avoid",
+          "outcome": "レビューの合間も広範なアクセス経路が利用可能なままです。",
+          "explain": "チケットを記録しても、恒常的なポリシー権限と復号権限は縮小されません。"
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "保持されたバックアップを、予定された復旧テスト中に復元する必要があります。所有者はまず何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "テストのため、財務チーム全体に復号権限を付与します。",
+          "verdict": "avoid",
+          "outcome": "テストによってアクセス範囲が復旧処理を超えて広がります。",
+          "explain": "指定された復元ロールを使用し、アクセス範囲を広げて制限をなくさないようにします。"
+        },
+        {
+          "label": "復元ロールがキーを使用できることと、ポリシー所有者が変更をレビューできることを確認します。",
+          "verdict": "best",
+          "outcome": "責任の所在が明確なキー管理のもとで復旧アクセスをテストします。",
+          "explain": "復元手順では、職務を統合せずに承認済みのキー使用を可能にする必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **IAMの許可だけで十分だと思い込む。** キーポリシーでIAMへの委任が許可されているか、プリンシパルが直接指定されているかを確認します。
 - **管理者と使用者を同じ役割として扱う。** ポリシー管理者は使用を委任できるため、ポリシー変更を厳しく管理します。
 - **キーポリシーにIAMグループを指定する。** 有効なロールプリンシパルを使用するか、IAMへの委任とグループにアタッチしたポリシーを使用します。
 - **ローテーションを新しいキーへの再暗号化と同じものとみなす。** マテリアルのローテーションと新しいKMSキーへの移行は、異なる要件に対応します。
 - **稼働中のリソースだけを調べてキーを削除する。** 保持されているスナップショットやバックアップが、何年もそのキーを必要とする場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アクセス障害の原因が、キーポリシー、IDポリシー、グラント、エンドポイントポリシーのどれにあるか判断する。
 - キー管理と暗号処理での使用許可を区別する。
 - チームのメンバー構成が頻繁に変わる場合に、IAMへの委任またはロールプリンシパルを選択する。
 - 古い暗号文のためにキーマテリアルを保持する必要がある理由を説明する。
 - バックアップと復旧の依存関係を踏まえてキーの削除を評価する。
+:::
 
 ## まとめ
 

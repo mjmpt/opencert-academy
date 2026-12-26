@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: es
 title: Evaluar el cumplimiento de los recursos con AWS Config
-summary: Use las reglas y los paquetes de conformidad de AWS Config para evaluar la configuración de los recursos frente a
-  los requisitos de seguridad.
+summary: Use las reglas y los paquetes de conformidad de AWS Config para evaluar la configuración de los recursos frente a los requisitos de seguridad.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules and remediation actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de servicios de salud recibe un hallazgo de auditoría que indica que varios buckets de S3 permiten el acceso público. El equipo de seguridad necesita una forma repetible de identificar los recursos afectados, distinguir las infracciones actuales de la falta de evidencias y mostrar cuándo se cumplió el control. Una hoja de cálculo exportada una vez por trimestre no permite determinar si un bucket cambió después de la exportación.
+:::
 
 ## Lo que debe saber
 
@@ -62,21 +92,71 @@ Un paquete de conformidad puede agrupar controles relacionados, como almacenamie
 | Paquete de conformidad | Se deben implementar varios controles de forma coherente | ¿Qué cuentas, regiones, versiones de reglas y parámetros se incluyen? |
 | Revisión manual | La evidencia depende de un contexto que una regla no puede conocer | ¿Quién realizó la revisión y qué artefactos la respaldan? |
 
-## Errores comunes
+:::predict La regla de acceso público de S3 informa NON_COMPLIANT para dos buckets e INSUFFICIENT_DATA para un tercero. ¿Qué debería indicar el informe de auditoría?
+Informa dos incumplimientos evaluados y una brecha de evidencia sin resolver. No cuentes el tercer bucket como conforme hasta que el registro y la evaluación generen evidencia utilizable.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "Resolver la evidencia de cumplimiento",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "La regla de acceso público detecta dos buckets no conformes y uno con datos insuficientes. ¿Cómo debería clasificar los resultados el analista?",
+      "choices": [
+        {
+          "label": "Cuenta los tres como conformes hasta que responda un responsable.",
+          "verdict": "avoid",
+          "outcome": "El informe oculta tanto los incumplimientos como la falta de evidencia.",
+          "explain": "La falta de evaluación no permite declarar cumplimiento."
+        },
+        {
+          "label": "Registra por separado dos incumplimientos y una brecha de evidencia.",
+          "verdict": "best",
+          "outcome": "El informe conserva los estados evaluados y desconocidos.",
+          "explain": "Los datos insuficientes no demuestran que la configuración cumpla.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "Se corrige la configuración del grabador para el bucket desconocido. ¿Qué cierra la brecha de evidencia?",
+      "choices": [
+        {
+          "label": "Espera a que se complete la evaluación y luego registra su estado y marca de tiempo.",
+          "verdict": "best",
+          "outcome": "El informe usa un resultado concreto de la evaluación.",
+          "explain": "La evidencia requiere que la regla se evalúe una vez que el registro esté disponible."
+        },
+        {
+          "label": "Reutiliza el estado de la hoja de cálculo del trimestre anterior.",
+          "verdict": "avoid",
+          "outcome": "El estado actual del recurso sigue sin verificarse.",
+          "explain": "Una exportación desactualizada no demuestra la configuración más reciente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar `INSUFFICIENT_DATA` como conforme.** Resuelva la falta de evidencia de registro o evaluación e informe la deficiencia hasta que haya un resultado.
 - **Suponer que una regla cubre todas las cuentas y regiones.** Verifique el alcance de la implementación y del registro frente al inventario de controles.
 - **Usar el nombre de una regla como prueba de su comportamiento.** Inspeccione su lógica, parámetros, tipos de recursos y activador.
 - **Modificar automáticamente recursos de producción al detectarlos por primera vez.** Pruebe la acción y evalúe el impacto en la carga de trabajo antes de habilitar la corrección automática.
 - **Comparar porcentajes de cumplimiento entre bases que han cambiado.** Registre el alcance y las versiones de las reglas para que los informes de tendencias usen poblaciones comparables.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione AWS Config cuando un requisito exija evaluar configuraciones de recursos registradas con respecto a reglas.
 - Distinga el resultado de una regla de una evaluación general de seguridad o de una prueba del comportamiento de una aplicación.
 - Reconozca el significado de los resultados conforme, no conforme, no aplicable y con datos insuficientes.
 - Use paquetes de conformidad para agrupar e implementar reglas de Config relacionadas de forma coherente.
 - Separe la evaluación de la corrección y tenga en cuenta el alcance, las regiones y el retraso de evidencia.
+:::
 
 ## Resumen
 

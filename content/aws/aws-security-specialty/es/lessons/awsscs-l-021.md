@@ -1,15 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: es
 title: Administración segura de cargas de trabajo y barreras de protección para aplicaciones
-summary: Elimine la administración entrante rutinaria y aplique protecciones por capas a las cargas de trabajo en tiempo de
-  ejecución y de IA generativa.
+summary: Elimine la administración entrante rutinaria y aplique protecciones por capas a las cargas de trabajo en tiempo de ejecución y de IA
+  generativa.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
+  title: Security in AWS Lambda
+  checked: '2026-12-13'
+  expect:
+  - security, governance, and compliance for AWS Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de análisis sanitario tiene operadores que se conectan a hosts de EC2 mediante un bastión compartido y claves SSH de larga duración. El mismo equipo está incorporando un asistente de IA generativa que puede recuperar procedimientos internos. La revisión de seguridad exige una administración auditable y controles contra entradas y salidas inseguras del modelo.
+:::
 
 ## Lo que necesita saber
 
@@ -60,22 +89,26 @@ Antes del lanzamiento, el personal de seguridad prueba la inyección de instrucc
 
 Un tiempo de espera del servicio de modelos no debe hacer que la aplicación omita la autorización. Una interrupción del filtro de contenido no debe exponer silenciosamente datos sin restricciones. Una interrupción del registro debe activar el comportamiento definido por la aplicación para las operaciones confidenciales. Defina explícitamente estos comportamientos y póngalos a prueba. La alternativa más segura puede ser permitir una operación de lectura de bajo riesgo y bloquear los cambios de estado, pero esa decisión debe derivarse del diseño de riesgos del sistema.
 
-## Errores comunes
+:::predict Verificación de evidencia: El equipo de análisis puede restringir Session Manager a instancias EC2 aprobadas y registrar las sesiones, mientras el asistente recupera únicamente los procedimientos operativos autorizados por los usuarios. ¿Qué debe verificar la revisión de seguridad antes de retirar el bastion?
+Verifique la conectividad de los nodos administrados, los permisos de sesión y del sistema operativo con privilegios mínimos, la entrega de registros y el acceso de emergencia probado. Para el asistente, confirme la autorización de recuperación y la validación en el servidor de cada acción de herramienta; la redacción de las instrucciones por sí sola no puede imponer ninguno de esos límites.
+:::
 
+:::warning Errores comunes
 - Eliminar un bastión antes de validar la conectividad de Systems Manager puede dejar sin acceso a quienes deben responder a incidentes. Pruebe primero las rutas comunes y de emergencia.
 - Considerar inocuo el acceso a una sesión ignora los permisos del sistema operativo concedidos después del inicio de sesión. Restrinja tanto la conexión como los privilegios del host.
 - Suponer que una conexión a una VPC bloquea la invocación pública confunde la salida de red con la autorización de la función. Revise las políticas de invocación de forma independiente.
 - Confiar en las instrucciones de las instrucciones para evitar fugas de datos deja expuestos los datos recuperados y las herramientas. Aplique los controles de acceso en los servicios de la aplicación.
 - Ejecutar directamente comandos o consultas generados convierte una salida no confiable en autoridad. Valide los argumentos estructurados y utilice operaciones restringidas.
 - Registrar todas las instrucciones completas de forma predeterminada puede conservar datos confidenciales innecesariamente. Defina el valor para las investigaciones y los límites de conservación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija un acceso administrativo gestionado que reduzca las rutas entrantes expuestas y facilite la auditoría.
 - Identifique los requisitos previos de IAM y del nodo para una sesión administrativa.
 - Revise la identidad en tiempo de ejecución y los límites de invocación de los servicios de cómputo.
 - Reconozca los riesgos de inyección de instrucciones, autoridad excesiva de las herramientas y divulgación de datos confidenciales.
 - Aplique autorización y validación del lado del servidor a las acciones iniciadas por el modelo.
+:::
 
 ## Resumen
 

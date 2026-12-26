@@ -1,15 +1,56 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-024
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: es
 title: Asegure las rutas híbridas y reduzca la conectividad innecesaria
-summary: Seleccione controles de conectividad privada y segmentación para entornos híbridos y, después, identifique y elimine
-  las rutas que no sean necesarias.
+summary: Seleccione controles de conectividad privada y segmentación para entornos híbridos y, después, identifique y elimine las rutas que no
+  sean necesarias.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design secure connectivity between hybrid and multi-cloud networks
+  - Identify unnecessary network access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - Use a transit gateway
+  - which acts as a central hub
+  - Connect your VPCs to your on-premises networks using AWS Virtual Private Network
+- url: https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html
+  title: What is AWS Site-to-Site VPN?
+  checked: '2026-12-13'
+  expect:
+  - AWS Site-to-Site VPN
+- url: https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html
+  title: What is Network Access Analyzer?
+  checked: '2026-12-13'
+  expect:
+  - identify potential network paths that do not meet your specified requirements
+- url: https://docs.aws.amazon.com/verified-access/latest/ug/what-is-verified-access.html
+  title: What is AWS Verified Access?
+  checked: '2026-12-13'
+  expect:
+  - you can provide secure access to your applications without requiring the use of a virtual private network (VPN)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un fabricante conecta la red de su planta a AWS para una aplicación de telemetría de producción. Se está agregando un segundo entorno en la nube para análisis, y el diseño de VPN original permite que varias redes de oficina amplias accedan a la VPC. El equipo de operaciones de seguridad necesita conectividad resiliente y, al mismo tiempo, limitar qué usuarios y cargas de trabajo pueden llegar a cada aplicación.
+:::
 
 ## Lo que necesita saber
 
@@ -61,22 +102,72 @@ Durante una conmutación por error planificada del túnel, el equipo de operacio
 
 
 
-## Errores comunes
+:::predict Verificación de evidencia: Se puede acceder a un servicio de un socio mediante una ruta híbrida amplia, aunque la carga de trabajo necesita un solo endpoint de servicio administrado. ¿Cómo debe reducir el equipo la exposición?
+Documente el origen, el destino, el protocolo y la autorización del servicio requeridos; luego use un endpoint privado adecuado o una ruta de PrivateLink cuando sea compatible. Inspeccione las rutas y los límites de seguridad para detectar accesos amplios que permanezcan, y use Network Access Analyzer para identificar rutas que incumplan el requisito declarado.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-024-private-path",
+  "type": "branch",
+  "title": "Revisar una ruta híbrida a un servicio",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una carga de trabajo necesita un servicio administrado compatible, pero su ruta híbrida permite un alcance de red amplio. ¿Cuál es la revisión de diseño preferida?",
+      "choices": [
+        {
+          "label": "Conservar la ruta híbrida amplia porque la aplicación ya llega al servicio.",
+          "verdict": "avoid",
+          "outcome": "La carga de trabajo mantiene el acceso a destinos ajenos.",
+          "explain": "Una solicitud que funciona demuestra conectividad. La revisión también debe evaluar el alcance de la ruta."
+        },
+        {
+          "label": "Evaluar una ruta compatible con endpoint privado y limitar las rutas y la autorización al servicio requerido.",
+          "verdict": "best",
+          "outcome": "El diseño reduce el alcance de red y mantiene las comprobaciones de autorización del servicio.",
+          "explain": "La conectividad privada puede reducir la exposición, pero no concede acceso al servicio por sí sola.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Network Access Analyzer identifica una ruta no deseada desde una subred del socio. ¿Qué debe hacer la persona responsable?",
+      "choices": [
+        {
+          "label": "Confirmar que la ruta queda fuera del requisito, ajustar la ruta o el límite responsable y volver a ejecutar el análisis.",
+          "verdict": "best",
+          "outcome": "La corrección se vincula con la ruta y luego se vuelve a confirmar el requisito.",
+          "explain": "Un hallazgo es una ruta potencial que debe evaluarse, y volver a ejecutar el análisis comprueba el diseño revisado."
+        },
+        {
+          "label": "Descartar la ruta inesperada porque los registros de flujo recientes no muestran tráfico coincidente.",
+          "verdict": "avoid",
+          "outcome": "La subred del socio aún conserva una ruta posible.",
+          "explain": "Un hallazgo de configuración describe un alcance potencial. La falta de tráfico observado en una muestra no lo resuelve."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Tratar VPN o Direct Connect como controles de autorización. Use rutas y filtros de carga de trabajo para restringir los flujos de red.
 - Suponer que un enlace dedicado proporciona cifrado automáticamente. Compruebe los requisitos del servicio y del enlace seleccionados.
 - Anunciar todas las rutas a través de un concentrador de tránsito. Limite la visibilidad de las rutas a las necesidades de comunicación documentadas.
 - Usar una alerta de túnel activo como única prueba de estado. Verifique un flujo de aplicación real y la ruta de retorno prevista.
 - Eliminar una ruta indicada por un hallazgo del analizador sin confirmar quién es el responsable. Primero valide el requisito del negocio y la ruta de reemplazo.
 - Confundir el acceso de usuarios a aplicaciones con las comunicaciones de red entre cargas de trabajo. Cuando corresponda, use acceso basado en identidad para las sesiones de usuario y mantenga controles separados para las cargas de trabajo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione VPN, Direct Connect y Transit Gateway según la topología y los requisitos de conexión.
 - Reconozca MACsec como protección del enlace con un alcance limitado, no como una política de aplicación.
 - Distinga la conectividad de red de la autorización de usuarios para acceder a una aplicación.
 - Use el análisis de conectividad para identificar rutas que incumplan un diseño de acceso aprobado.
 - Segmente las rutas híbridas y verifique tanto la conmutación por error como los flujos prohibidos.
+:::
 
 ## Resumen
 

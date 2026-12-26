@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: pt-br
 title: Aplicar criptografia em repouso nos serviços de armazenamento da AWS
-summary: Selecione controles de criptografia de armazenamento para dados novos, dados existentes, snapshots e caminhos de
-  recuperação.
+summary: Selecione controles de criptografia de armazenamento para dados novos, dados existentes, snapshots e caminhos de recuperação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 encrypts an object before saving it to disk
+  - Amazon S3 will enable encryption by default
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+  - Region-specific setting
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  title: Encrypting Amazon RDS resources
+  checked: '2026-12-13'
+  expect:
+  - Data that is encrypted at rest includes the underlying storage
+  - Amazon RDS uses an AWS Key Management Service key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de dados de saúde está encerrando uma constatação de auditoria sobre uploads de objetos sem criptografia, snapshots de banco de dados e volumes de blocos. O auditor também pergunta se habilitar um padrão altera os dados existentes. O responsável pela plataforma precisa de uma implantação serviço por serviço que proteja novas gravações e inclua um plano de migração para recursos antigos.
+:::
 
 ## O que você precisa saber
 
@@ -68,20 +98,24 @@ Use esta sequência durante uma análise de projeto:
 5. Teste as funções de leitura, gravação, backup e recuperação com a chave.
 6. Registre as evidências e mantenha o material de reversão até a aprovação da migração.
 
-## Armadilhas comuns
+:::predict O inventário de auditoria mostra volumes EBS antigos sem criptografia, enquanto a criptografia por padrão está habilitada somente na região de destino. Qual constatação continua em aberto?
+Os volumes e snapshots existentes permanecem inalterados. Agende cópias criptografadas e volumes substitutos e, em seguida, verifique o caminho de recuperação protegido.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar um padrão como retroativo.** Os padrões do S3 e do EBS regem ações futuras. Faça o inventário e converta os dados legados separadamente.
 - **Verificar apenas o recurso principal.** Backups, snapshots e réplicas do RDS têm implicações de criptografia e devem ser incluídos no planejamento de recuperação.
 - **Usar uma chave gerenciada pelo cliente sem testar as funções de serviço.** Os dados podem ficar indisponíveis se os principais necessários não puderem usar a chave.
 - **Presumir que o padrão da conta abrange todas as Regiões.** A criptografia padrão do EBS é configurada de forma independente em cada Região.
 - **Ignorar os custos da migração e o tempo de inatividade.** Cópias de snapshots, volumes de substituição e restaurações de bancos de dados exigem tempo, capacidade e uma transferência testada.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe o controle de criptografia ao S3, EBS ou RDS e diferencie recursos novos de dados existentes.
 - Reconheça quando SSE-KMS oferece controle da política da chave e cria uma dependência de permissão para a chave.
 - Explique quais artefatos do RDS são protegidos pela criptografia da instância.
 - Escolha um caminho de conversão ou migração quando um recurso existente não tiver criptografia.
+:::
 
 ## Resumo
 

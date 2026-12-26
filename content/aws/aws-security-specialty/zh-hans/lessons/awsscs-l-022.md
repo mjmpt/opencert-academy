@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: zh-hans
 title: 按信任边界划分 VPC 流量
 summary: 选择与应用程序流量相匹配的子网、安全组、网络 ACL 和防火墙边界，然后验证最终路径。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design network segmentation based on security requirements
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - A subnet is a range of IP addresses in your VPC
+  - Use route tables to determine where network traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+  - Security groups are stateful
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Network ACLs
+  checked: '2026-12-13'
+  expect:
+  - allows or denies specific inbound or outbound traffic at the subnet level
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性健康分析公司正将报告服务迁移到 AWS。其公共 API、应用程序工作节点和数据库目前共用一个子网，审计发现一些临时管理规则从未删除。变更工单要求设置边界以限制横向移动，同时保留已记录的 API 到工作节点再到数据库的流量路径。
+:::
 
 ## 你需要了解的内容
 
@@ -57,21 +94,71 @@ Amazon VPC 提供逻辑隔离的网络，你可以定义其中的地址范围、
 
 如果变更后 API 无法连接，运维人员会跟踪一个五元组：源地址、源端口、目标地址、目标端口和协议。检查路由表以确认下一跳。按规则顺序检查两个方向的 ACL。验证安全组引用以及实际关联的网络接口。VPC Flow Logs 有助于确定流量是否在受支持的观测点被接受或拒绝，但不能代替对路由意图或应用程序运行状况的检查。
 
-## 常见陷阱
+:::predict 证据核查：应用层只需通过一个端口访问数据库，但其子网还承载其他无关工作负载。团队应先收紧哪一道边界？
+将数据库和应用工作负载放入符合其信任级别和所需流量的边界中。允许应用安全组通过所需端口访问数据库，然后检查子网路由和网络 ACL 规则，找出意外路径。规则应保持精确，并验证预期流量和被拒绝的流量。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "审查子网边界",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "某服务子网有一条通往数据库子网的路由，应用需要 TCP 5432。哪项变更最能限制工作负载的通信路径？",
+      "choices": [
+        {
+          "label": "允许应用安全组通过 TCP 5432 访问数据库安全组。",
+          "verdict": "best",
+          "outcome": "采用精确的工作负载规则后，所需的应用流量仍可正常通过。",
+          "explain": "该规则明确了预期的源、目标和端口。",
+          "next": "second"
+        },
+        {
+          "label": "允许子网中的所有服务使用数据库的所有端口。",
+          "verdict": "avoid",
+          "outcome": "无关工作负载获得了不必要的访问能力。",
+          "explain": "只需要应用通过 TCP 5432 建立连接。允许所有端口和来源超出了这一要求。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Flow Logs 显示预期连接，但另一个无关子网也能访问数据库。审查人员应怎么做？",
+      "choices": [
+        {
+          "label": "由于日志中出现了预期连接，因此结束审查。",
+          "verdict": "avoid",
+          "outcome": "无关子网仍保留数据库访问权限。",
+          "explain": "预期流量证明有一条路径可用，但无法排除网络配置允许的其他路径。"
+        },
+        {
+          "label": "检查子网路由和网络 ACL 的范围，移除不必要的路径，然后重新核验所需流量。",
+          "verdict": "best",
+          "outcome": "移除额外路径后，应用仍可访问数据库。",
+          "explain": "Flow Logs 揭示实际观察到的流量，而路由和 ACL 审查可以发现仍然可能存在的路径。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将子网视为防火墙。子网定义资源放置位置和地址范围。应分别检查路由表和过滤控制。
 - 每个层都使用整个 VPC 作为来源。应将规则范围限定为需要连接的工作负载；在支持的情况下，优先使用安全组关系。
 - 忘记 ACL 的返回流量。ACL 是无状态的。应对请求和响应方向进行建模，并包括相关端口范围。
 - 添加防火墙却不更改路由。确认在需要时，预期路径的两个方向都会经过检查。
 - 假设连通性就能证明权限最小化。应测试必要和禁止的流量，然后审查放行这些流量的规则。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据安全组、网络 ACL 和网络防火墙的范围与行为进行匹配。
 - 区分路由决策与数据包过滤决策。
 - 围绕已记录的信任边界划分公共、应用程序和数据工作负载。
 - 涉及无状态控制时，跟踪两个方向的流量。
 - 判断提议的规则是否只允许预期的工作负载关系。
+:::
 
 ## 总结
 

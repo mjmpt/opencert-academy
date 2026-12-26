@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank has twelve AWS accounts and a workforce of engineers, analysts, and auditors. Each account contains local IAM users, and staff retain access after moving teams because account owners update users on different schedules. The security team wants one workforce sign-in, centrally assigned account access, and a reliable way to remove access when a person leaves.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,26 @@ When a contractor leaves, disable or remove the contractor at the source identit
 | Direct SAML federation to IAM roles | Organization SAML IdP | Role trust and the IdP's role selection | Existing SAML portal or a defined direct federation integration |
 | Individual IAM users | IAM user credentials in each account | Local IAM policies and groups | Limited cases that specifically require an IAM user identity |
 
-## Common pitfalls
+:::predict Evidence check: An engineer changes teams, but local IAM users remain in several accounts and access removal happens on different schedules. What control addresses the lifecycle gap?
+Centralize workforce authentication with the organization’s identity provider and assign account access through centrally managed federation. Remove the departed employee’s provider assignment and verify that account access is revoked. Review any separately provisioned IAM users because federation does not remove those identities automatically.
+:::
 
+:::warning Common pitfalls
 - **Treating a successful IdP login as proof of AWS authorization.** Check the account assignment, role trust, and role permissions as separate stages.
 - **Keeping one IAM user per employee in every account.** Prefer a workforce federation path to reduce duplicate long-term credentials and scattered lifecycle updates.
 - **Granting a broad permission set because it is centrally managed.** Central provisioning can distribute excessive access just as efficiently as appropriate access.
 - **Confusing a SAML provider with a role permission policy.** The provider and trust policy establish who may assume a role; the role policy grants actions.
 - **Assuming group removal cancels issued sessions immediately.** Follow the incident process for active temporary credentials and validate deprovisioning behavior.
 - **Using a single weak recovery path for privileged sign-in.** Protect high-impact identities with strong MFA and test recovery without weakening the normal control.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish workforce authentication from AWS role authorization.
 - Choose centralized IAM Identity Center assignments for workforce access across accounts.
 - Trace SAML authentication through an IdP, trusted IAM role, STS, and temporary credentials.
 - Diagnose whether a failure is in identity source, account assignment, role trust, or permissions.
 - Select MFA and lifecycle controls that preserve secure and attributable access.
+:::
 
 ## Summary
 

@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-027
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: pt-br
 title: Criar autorização a partir de camadas de políticas e confiança explícita
-summary: Rastreie como as políticas de identidade, recurso, limite, sessão e organização se combinam e, em seguida, diagnostique
-  uma falha de acesso a uma função entre contas.
+summary: Rastreie como as políticas de identidade, recurso, limite, sessão e organização se combinam e, em seguida, diagnostique uma falha de
+  acesso a uma função entre contas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - resource-based policies
+  - identity-based policies
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic
+  checked: 2026-12-13
+  expect:
+  - explicit deny
+  - intersection
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - does not provide permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia armazena pacotes de lançamento aprovados em uma conta central do S3. Uma função de compilação em uma conta de produção separada precisa ler um prefixo, enquanto os desenvolvedores não devem obter o mesmo acesso. Uma implantação é bem-sucedida no ambiente de preparação, mas a produção recebe `AccessDenied`. O engenheiro de segurança precisa identificar a camada de autorização ausente sem ampliar o acesso ao bucket para funções de todas as contas.
+:::
 
 ## O que você precisa saber
 
@@ -67,22 +98,72 @@ O Simulador de Políticas do IAM pode testar muitos efeitos de políticas de ide
 
 Para uma análise de privilégio mínimo, anote a tupla de acesso antes de criar a política: principal, ação, recurso e condições necessárias. Para essa carga de trabalho, ela é composta pela função de compilação assumida, `s3:GetObject`, pelo padrão de ARN do objeto de lançamento e por qualquer contexto exigido pela empresa. Não inclua `s3:ListBucket`, a menos que a compilação realmente liste as chaves. Se a listagem for necessária, conceda essa permissão separadamente no ARN do bucket e restrinja o prefixo com a condição apropriada. Os ARNs de objetos e de buckets têm formatos de recurso diferentes.
 
-## Erros comuns
+:::predict Verificação de evidências: A função de compilação de produção tem uma política de identidade que permite leituras no S3, mas o bucket central rejeita o acesso e sua política menciona outra função. Qual camada de autorização precisa de atenção?
+Verifique todo o caminho de autorização entre contas. O chamador precisa de uma política de identidade que permita a solicitação, e a política de recursos do bucket deve autorizar a função ou entidade principal de produção pretendida. Depois, verifique os limites de permissões, as políticas de sessão e os controles da organização para encontrar restrições explícitas. Preserve o escopo do prefixo em vez de ampliar o acesso a todas as funções.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-027-cross-account-policy",
+  "type": "branch",
+  "title": "Revisar o acesso ao S3 entre contas",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma função de compilação de produção tem uma permissão de identidade para um prefixo do S3, mas a política do bucket menciona somente a função de preparação. O que deve ser corrigido?",
+      "choices": [
+        {
+          "label": "Autorizar a função de produção pretendida na política do bucket, preservando a restrição ao prefixo.",
+          "verdict": "best",
+          "outcome": "A política de recursos agora menciona o chamador de produção sem ampliar o escopo dos dados.",
+          "explain": "O acesso entre contas exige as camadas pertinentes de autorização do chamador e do recurso.",
+          "next": "second"
+        },
+        {
+          "label": "Adicionar novamente a mesma permissão de prefixo à política de identidade de produção.",
+          "verdict": "avoid",
+          "outcome": "A política do bucket continua mencionando somente a preparação.",
+          "explain": "Duplicar uma permissão de identidade não supre a autorização ausente na conta do recurso."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A solicitação atualizada ainda é negada, e a função tem um limite de permissões. Quais evidências o engenheiro deve inspecionar?",
+      "choices": [
+        {
+          "label": "Verificar o limite e quaisquer controles de sessão, organização ou negação explícita em relação à ação solicitada.",
+          "verdict": "best",
+          "outcome": "O engenheiro pode identificar uma camada de política limitadora antes de alterar as permissões.",
+          "explain": "Uma permissão de identidade não prevalece sobre restrições explícitas nem sobre um limite que exclua a ação."
+        },
+        {
+          "label": "Remover a restrição ao prefixo da política do bucket e tentar novamente.",
+          "verdict": "avoid",
+          "outcome": "A concessão no recurso fica mais ampla sem explicar a negação.",
+          "explain": "Alterar o escopo do recurso não determina se o limite ou outra política restringe esta solicitação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Confundir autenticação com autorização.** Assumir uma função com sucesso comprova que a relação de confiança funcionou. Isso não comprova que a função pode ler o objeto solicitado.
 - **Tratar um limite como concessão de permissão.** Um limite pode restringir as permissões de identidade de uma função, mas outra política aplicável precisa conceder a ação solicitada.
 - **Supor que SCPs concedem acesso.** Uma permissão em uma SCP apenas mantém uma ação disponível dentro do máximo da organização. A identidade ainda precisa de uma concessão de permissão.
 - **Usar uma política de confiança da função como concessão do S3.** A confiança controla `AssumeRole`; as políticas de permissão da função e do bucket regem as solicitações de objetos.
 - **Testar somente o caminho do console.** O console pode fazer chamadas adicionais de API. Reproduza a ação de API e o recurso que falharam em vez de tratar o sucesso no console como comprovação.
 - **Usar um curinga amplo para eliminar a negação.** Determine se a divergência está no principal, na ação, no ARN do recurso, na condição ou na proteção e, em seguida, corrija somente essa camada.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Separe a confiança da função das permissões concedidas a uma sessão da função.
 - Identifique quando o acesso entre contas precisa de autorização tanto do lado do recurso quanto do lado da identidade.
 - Diferencie uma concessão de um limite de permissões, uma política de sessão, uma SCP ou uma RCP.
 - Aplique a precedência da negação explícita e entenda os casos de união e interseção.
 - Use o Simulador de Políticas do IAM e o Access Analyzer como auxiliares de diagnóstico e, em seguida, verifique o contexto real das políticas.
+:::
 
 ## Resumo
 

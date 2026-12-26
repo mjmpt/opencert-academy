@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has three teams launching EC2 instances from manually maintained images. One image contains an old diagnostic agent and a shared SSH key. The security team needs a controlled baseline and a clear permission boundary for applications.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,71 @@ A deployment check should compare the task definition's role ARNs with the appro
 
 When an application reports access denied, do not solve the incident by attaching an administrator policy. Identify the API action, resource, and calling identity from logs. Confirm which role the process actually assumed. Then adjust the narrow policy statement and test the application path. If access is still denied, inspect the trust policy, permission boundary, organization policy, and resource policy before widening the action set.
 
-## Common pitfalls
+:::predict A manually maintained AMI contains a shared SSH key, and an invoice worker is assigned a role used by unrelated applications. What should the next release change?
+Build a reviewed image without the shared key, remove and rotate the exposed credential, and publish a versioned AMI only after its build checks pass. Assign the invoice worker a dedicated instance role scoped to its required configuration and queue actions. Verify the role trust and permissions, then inspect a launched instance to confirm the intended profile is attached. For containerized work, keep application permissions in the task role and service startup permissions in the execution role. Record the image version and role mapping with the deployment.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "Repair image and workload identity",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A shared SSH key is baked into an AMI, and an invoice worker shares a broad role. What belongs in the remediation plan?",
+      "choices": [
+        {
+          "label": "Keep the AMI and add an administrator policy to the worker.",
+          "verdict": "avoid",
+          "outcome": "The credential remains in every image copy and runtime access grows.",
+          "explain": "A broad permission does not fix image provenance or exposed credentials."
+        },
+        {
+          "label": "Remove and rotate the key, rebuild the image, and scope a dedicated worker role.",
+          "verdict": "best",
+          "outcome": "New launches avoid inherited credentials and unrelated permissions.",
+          "explain": "Image contents and runtime identity are separate controls and both need correction.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The rebuilt image passed checks. What should verify the deployment boundary?",
+      "choices": [
+        {
+          "label": "Launch a test instance and confirm its approved image version and attached role.",
+          "verdict": "best",
+          "outcome": "The deployed artifact and runtime identity match the reviewed release.",
+          "explain": "Inspecting the actual launch catches drift from the template."
+        },
+        {
+          "label": "Rely on the image scan as proof that the role is correct.",
+          "verdict": "avoid",
+          "outcome": "Artifact scanning does not validate attached runtime permissions.",
+          "explain": "Verify image provenance and role assignment independently."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Baking a developer key into an image creates a credential that every copy inherits. Remove it, rotate it, and use an attached role.
 - Treating an image scan as a complete security review misses unsafe configuration and excessive runtime permissions. Review the build and the identity separately.
 - Giving container code the execution role can expose startup permissions to the application. Use the task role for code and the execution role for service operations.
 - Reusing one role across unrelated workloads makes incident containment harder. Separate roles by application and purpose.
 - Assuming a compliant image guarantees compliant instances ignores post-launch changes. Monitor the live fleet and rebuild from a clean baseline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select hardened AMI or container-image processes that can be repeated and validated.
 - Distinguish an EC2 instance profile from the IAM role permissions it conveys.
 - Distinguish ECS task permissions from execution permissions.
 - Trace the principal used by application code before changing a policy.
 - Combine image provenance with runtime fleet visibility.
+:::
 
 ## Summary
 

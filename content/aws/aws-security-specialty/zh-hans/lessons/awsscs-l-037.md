@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-037
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: zh-hans
 title: 使用 StackSets 部署账户基线
 summary: 使用支持 Organizations 的 StackSets，在账户加入或变更组织单元时一致地部署经批准的安全基线。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - With service-managed permissions, you can deploy stack instances to accounts managed by AWS Organizations
+  - automatic deployments to accounts that you add to your organization in the future
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗软件公司在 AWS Organizations 中设有独立的生产、开发和安全账户。审计人员发现，部分账户缺少标准配置记录器和事件联系参数。平台团队需要向现有成员账户部署经批准的基线，并确保新建账户也能获得该基线，而不必依赖工程师记住检查清单。
+:::
 
 ## 需要了解的内容
 
@@ -58,22 +88,72 @@ AWS CloudFormation StackSets 可将堆栈扩展到多个账户和区域。StackS
 | 自行管理式 StackSet | 团队创建管理角色和执行角色 | 已配置角色和信任关系的账户 | 团队负责维护角色设置和目标选择 |
 | 每账户手动堆栈 | 本地凭证和权限 | 单独选择的账户 | 新账户需要单独操作 |
 
-## 常见陷阱
+:::predict 多个现有成员账户缺少获批的配置记录器和事件联系人参数。哪种部署方法能同时覆盖当前账户和未来账户？
+使用 StackSet 部署到获批的组织单元以覆盖现有成员账户，并为新账户配置自动部署，然后验证实例状态和资源是否存在。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "部署账户基线",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "现有生产账户缺少获批的记录器。平台团队部署前应检查 StackSets 的哪种目标范围？",
+      "choices": [
+        {
+          "label": "以获批的生产组织单元为目标，并验证账户覆盖范围。",
+          "verdict": "best",
+          "outcome": "基线范围限定为预期的工作负载账户。",
+          "explain": "按 OU 指定目标可明确部署账户范围。",
+          "next": "newaccounts"
+        },
+        {
+          "label": "不检查排除项就将所有组织单元设为目标。",
+          "verdict": "avoid",
+          "outcome": "资源可能会被部署到非预期账户。",
+          "explain": "广泛指定目标前，先确认管理账户和专用账户的处理方式。"
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "当前成员账户已显示基线。团队应如何覆盖未来账户？",
+      "choices": [
+        {
+          "label": "启用受支持的自动部署，并验证新的 StackSet 实例。",
+          "verdict": "best",
+          "outcome": "新的适用范围内账户会收到获批的基线工作流。",
+          "explain": "自动部署可覆盖初次推广后创建的账户。"
+        },
+        {
+          "label": "依赖账户负责人记住手动检查清单。",
+          "verdict": "avoid",
+          "outcome": "覆盖情况取决于非正式步骤。",
+          "explain": "可重复的部署流程能提供更有力的证据。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **习惯性地将整个组织设为目标。** 首先确定哪些 OU 应拥有该资源，以及是否有意排除管理账户。
 - **误以为委派管理员受 OU 限制。** AWS 授予其面向整个组织的广泛部署能力；应相应保护委派账户。
 - **忘记可信访问的前提条件。** 确认 Organizations 已启用所有功能模式，并由获授权的管理账户管理员激活访问权限。
 - **认为自动部署没有风险。** 账户移动和移除可能会改变堆栈实例。启用前应定义资源保留和删除行为。
 - **重复使用不受支持的模板功能。** 服务托管式 StackSets 不支持嵌套堆栈、宏或转换。应尽早测试实际模板路径。
 - **混淆中央所有权和应用所有权。** 将基线资源保持为可分离状态，避免 StackSet 更新意外管理其他团队拥有的工作负载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 需要向 AWS Organizations 管理的账户集中部署时，选择服务托管权限。
 - 区分组织和 OU 目标与跨组织部署。
 - 理解可信访问和委派管理员的权限范围。
 - 考虑账户加入目标 OU 或在目标 OU 之间移动时的自动部署行为。
 - 选择 StackSets 前，识别模板功能限制。
+:::
 
 ## 总结
 

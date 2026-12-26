@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-034
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: pt-br
 title: Protegendo chaves criptográficas e valores secretos com o KMS
 summary: Aplique criptografia de envelope, controles de política de chaves e acesso auditável a segredos e material criptográfico.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+  - Secrets Manager re-encrypts
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-encryption-key.html
+  title: Change the encryption key for a Secrets Manager secret
+  checked: '2026-12-13'
+  expect:
+  - access the secret from another account
+  - access the secret from another account
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys.
+  - Key policies are the primary way to control access to KMS keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de dados de saúde armazena tokens de API e credenciais de banco de dados no Secrets Manager. O arquiteto de segurança recebe o requisito de usar uma chave KMS gerenciada pelo cliente para um subconjunto de segredos, auditar o uso da chave e preservar o acesso durante uma migração controlada de chave. A equipe precisa entender o que o KMS criptografa, quais metadados permanecem visíveis e como a autorização da chave pode bloquear uma leitura de segredo que, de outra forma, seria válida.
+:::
 
 ## O que você precisa saber
 
@@ -55,11 +86,11 @@ A equipe de análise primeiro faz o inventário dos segredos que precisam de uma
 A interação do serviço pode ser representada da seguinte forma:
 
 ```text
-Application role
-  -> Secrets Manager GetSecretValue for one secret
-  -> Secrets Manager asks KMS to decrypt the encrypted data key
-  -> Secrets Manager decrypts the secret value and returns it
-  -> Application uses value without logging or returning it
+Função da aplicação
+  -> Secrets Manager GetSecretValue para um segredo
+  -> Secrets Manager solicita ao KMS a descriptografia da chave de dados criptografada
+  -> Secrets Manager descriptografa o valor do segredo e o retorna
+  -> Aplicação usa o valor sem registrá-lo em log nem retorná-lo
 ```
 
 Durante a migração, a equipe concede ao serviço e à carga de trabalho pretendida o acesso necessário à nova chave KMS gerenciada pelo cliente. Ela altera a chave de criptografia do segredo pelo fluxo de trabalho compatível do Secrets Manager e, em seguida, recupera o segredo como a função da aplicação. Verifica o comportamento das versões atual e anterior relevante para seu plano de reversão. Os operadores inspecionam o CloudTrail em busca dos eventos esperados do KMS e do Secrets Manager, mas não copiam texto simples para o tíquete de alteração. Se a recuperação falhar, verificam a chave associada ao segredo, o estado da chave, a política de chave, a política de identidade e qualquer negação no nível da organização antes de alterar permissões.
@@ -68,22 +99,72 @@ Para acesso entre contas, o proprietário coordena uma política de recurso no s
 
 O registro da alteração documenta os identificadores das chaves, a revisão da política, a transição de versões, os resultados dos testes e o responsável pela reversão, mas não inclui valores secretos. Mantenha a chave anterior disponível conforme as necessidades de retenção e recuperação. A exclusão ou desativação pode tornar os dados criptografados indisponíveis.
 
-## Armadilhas comuns
+:::predict A equipe de saúde precisa migrar segredos selecionados para uma chave KMS gerenciada pelo cliente sem interromper a disponibilidade do serviço. O que deve ser validado antes da mudança?
+Confirme a política da chave de destino e o acesso da função do Secrets Manager. Em seguida, teste a recuperação e a rotação de segredos representativos antes de alterar as referências de produção.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-034-secret-key-branch",
+  "type": "branch",
+  "title": "Migre os segredos para uma chave gerenciada",
+  "start": "access",
+  "nodes": {
+    "access": {
+      "prompt": "Valores selecionados do Secrets Manager precisam ser migrados para uma chave KMS gerenciada pelo cliente. O que a equipe deve verificar antes de alterar as referências de produção?",
+      "choices": [
+        {
+          "label": "Teste a política da chave de destino e a recuperação do segredo pela função da carga de trabalho.",
+          "verdict": "best",
+          "outcome": "O aplicativo tem um caminho de recuperação autorizado e verificado.",
+          "explain": "O acesso ao segredo depende tanto das permissões do serviço quanto da autorização da chave.",
+          "next": "cutover"
+        },
+        {
+          "label": "Altere a configuração da chave e presuma que o acesso da função existente será mantido.",
+          "verdict": "avoid",
+          "outcome": "A recuperação em produção pode falhar após a alteração.",
+          "explain": "A nova chave tem seus próprios requisitos de autorização."
+        }
+      ]
+    },
+    "cutover": {
+      "prompt": "O piloto recupera o segredo com êxito. Qual é a próxima validação segura antes da implantação ampla?",
+      "choices": [
+        {
+          "label": "Teste o fluxo de rotação e confirme que o aplicativo lê o valor rotacionado.",
+          "verdict": "best",
+          "outcome": "A equipe valida tanto a recuperação quanto o ciclo de vida da credencial.",
+          "explain": "Uma leitura inicial bem-sucedida não comprova o comportamento da rotação."
+        },
+        {
+          "label": "Desative imediatamente a chave antiga para todos os segredos.",
+          "verdict": "avoid",
+          "outcome": "Dependências ainda não migradas podem perder o acesso.",
+          "explain": "Mantenha o caminho de reversão documentado até que as evidências da migração estejam completas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Dizer que o KMS criptografa diretamente todo o valor do Secrets Manager.** O KMS protege a chave de dados; o Secrets Manager usa essa chave de dados para a criptografia de envelope.
 - **Presumir que o valor criptografado oculta todos os detalhes.** Nomes, descrições, tags, configurações de rotação e identificadores de chave podem permanecer visíveis.
 - **Verificar somente a política de identidade do IAM.** A política de chave do KMS e os controles da organização também podem impedir a operação.
 - **Remover a chave antiga imediatamente após reassociá-la.** Versões existentes, reversão e material retido ainda podem depender dela.
 - **Conceder direitos de administração de chaves a uma aplicação.** Separe o uso criptográfico rotineiro da administração de políticas e do ciclo de vida.
 - **Tratar um evento do CloudTrail como prova de tratamento seguro.** Audite o acesso e, em seguida, impeça de forma independente que texto simples apareça em logs ou saídas da aplicação.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como a criptografia de envelope usa o KMS e uma chave de dados para um valor no Secrets Manager.
 - Diferencie os valores secretos criptografados dos metadados visíveis do segredo.
 - Rastreie a autorização entre as permissões do Secrets Manager e os controles da política de chave do KMS.
 - Escolha uma chave gerenciada pelo cliente quando forem necessários controle da política ou acesso entre contas compatível.
 - Planeje a alteração de chave considerando versões, testes de acesso, reversão e o ciclo de vida da chave antiga.
+:::
 
 ## Resumo
 

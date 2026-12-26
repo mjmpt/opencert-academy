@@ -1,14 +1,52 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-023
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ja
 title: ネットワークフィルタリングとトラフィックの証拠をトラブルシューティングする
 summary: ルート、セキュリティグループ、ネットワーク ACL の評価、フローログの証拠を切り分け、ブロックされたフローや予期しないフローを診断します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design and troubleshoot appropriate network controls
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Control traffic using security groups
+  checked: '2026-12-13'
+  expect:
+  - Security groups are stateful
+  - A security group controls the traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network ACLs
+  checked: '2026-12-13'
+  expect:
+  - We evaluate the rules in order
+  - starting with the lowest numbered rule
+  - NACLs are stateless
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic going to and from network interfaces
+  - Diagnosing overly restrictive security group rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社が、内部ロードバランサーの背後に新しい決済サービスをデプロイします。ヘルスチェックは成功しますが、セキュリティ変更後、あるワーカーサブネットからのアプリケーションリクエストがタイムアウトします。オンコールエンジニアは、すべてのワークロードのアクセスを広げることなく、どのネットワーク層がフローをブロックしているかを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +94,26 @@ VPC Flow Logs は、設定場所に応じて、ネットワークインターフ
 
 フローレコードは、インターフェイス、アドレス、プロトコル、ポート、時刻でクエリできます。アプリケーションログ、ロードバランサーログ、ネットワークレコード間で時計とタイムゾーンを揃えます。拒否レコードはフィルタリングの判断を示す場合がありますが、どのポリシー行が原因だったかを必ずしも特定するわけではありません。インターフェイスと方向を使って、該当するグループまたはサブネット ACL を特定し、稼働中の設定を調べます。許可されたトラフィックは、観測されたネットワーク層がそれを許可したことを意味します。TLS ネゴシエーション、認証、またはアプリケーションリクエストの成功を確認するものではありません。
 
-## よくある落とし穴
+:::predict 証拠の確認: アプリケーションログに接続試行がなく、報告された送信元アドレスは判明しています。ルールを変更する前に、対応担当者はどの証拠を照合すべきですか。
+両方向のルートとサブネットのネットワークACLを確認し、次にステートフルなセキュリティグループルールと該当時間帯のFlow Logsを調べます。アプリケーションイベントがないだけでは、どのネットワーク層が接続を遮断したか特定できません。証拠から不一致が確認できた層だけを変更します。
+:::
 
+:::warning よくある落とし穴
 - 1 つのタイムアウトを診断するために、VPC 全体からすべてのプロトコルを開放する。正確な 5 タプルを特定し、根拠のあるフローだけを追加します。
 - アタッチされていないセキュリティグループを調べる。実際のネットワークインターフェイスまたはロードバランサーに設定されたグループを確認します。
 - インバウンド ACL ルールが応答を許可すると考える。ACL は各方向を個別に評価します。
 - 広範な許可ルールの後に限定的な ACL 拒否ルールを配置する。最初に一致したルールが適用されます。
 - フローログデータがないことを、パケットが送信されなかった証拠として扱う。対象範囲、時刻、配信状況、クエリフィールドを確認します。
 - ネットワークで許可された時点で調査を終える。リスナーとアプリケーションがリクエストを処理することを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ステートフルなセキュリティグループの動作と、ステートレスな ACL の評価を区別する。
 - どのエントリが一致するか判断する際に、ACL のルール順序を適用する。
 - ルート、インターフェイス、サブネットの関連付け、フローの証拠を使ってトラブルシューティングする。
 - 初期リクエストが許可されていても、戻りトラフィックが失敗する理由を理解する。
 - ログを使って障害を絞り込み、パケットキャプチャやアプリケーション検証と混同しない。
+:::
 
 ## まとめ
 

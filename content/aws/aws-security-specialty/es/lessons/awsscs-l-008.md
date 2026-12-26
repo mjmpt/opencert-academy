@@ -1,15 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-008
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: es
 title: Reparar la entrega de registros de Lambda comprobando el rol y el grupo de registros
-summary: Diagnostique el registro de Lambda verificando los permisos del rol de ejecución, el grupo de destino y el momento
-  en que se obtiene la evidencia.
+summary: Diagnostique el registro de Lambda verificando los permisos del rol de ejecución, el grupo de destino y el momento en que se obtiene
+  la evidencia.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Remediate misconfiguration of resources
+  - troubleshooting missing logs
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - logs:CreateLogGroup
+  - logs:CreateLogStream
+  - logs:PutLogEvents
+  - 5 to 10 minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de servicios de pago implementa una función de Lambda para inspeccionar metadatos de transacciones sospechosas. La función devuelve invocaciones correctas, pero el grupo de CloudWatch Logs está vacío durante la revisión de un incidente. El ingeniero de plataforma debe determinar si la función no emite registros, carece de permisos de carga o escribe en otro grupo configurado.
+:::
 
 ## Lo que necesita saber
 
@@ -36,7 +63,7 @@ Use una invocación de prueba controlada con un identificador de solicitud inocu
 ```bash
 aws lambda get-function-configuration --function-name risk-inspector --region us-east-1
 aws iam get-role --role-name risk-inspector-execution
-aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
+aws lambda invoke --cli-binary-format raw-in-base64-out --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
 ```
 
 El archivo de respuesta describe el resultado de la invocación; no es el registro. El analista usa la configuración devuelta de la función para determinar el grupo de destino y comprueba que el rol de ejecución tenga las tres acciones necesarias de Logs. Importa el rol de ejecución implementado, no un rol con nombre similar asociado a una función de desarrollo.
@@ -61,22 +88,30 @@ Cuando la función tiene varias versiones o alias publicados, compare la configu
 
 Para mantener un registro conciso de la evidencia, capture el nombre y la versión de la función, la Región, la marca de tiempo de la invocación, el ARN del rol de ejecución, el grupo de registros configurado y el identificador de solicitud de prueba. Oculte las cargas útiles y las credenciales. Si se actualizó el rol, registre el cambio de política y realice la prueba solo después de que la nueva configuración esté activa. Luego, confirme que el evento coincidente aparece en el flujo de destino. Así se evita afirmar una recuperación basándose en registros de otra implementación o en una invocación manual que no siguió la ruta de producción.
 
-## Errores comunes
+### Revisión de registros: seguir por separado al productor y al destino
 
+El estado de invocación correcta confirma que el controlador terminó, no que un registro haya llegado al grupo que se está revisando. Inspeccione la Región configurada para la función y el nombre del grupo de registros, y verifique si la función crea o utiliza otro grupo. Compruebe que el rol de ejecución tenga las acciones necesarias de CloudWatch Logs y el alcance de recursos adecuado; después, inspeccione los errores recientes que indiquen escrituras denegadas. Otorgar permisos amplios no es el primer paso de diagnóstico. Compare una invocación controlada que emita una marca distintiva y no confidencial con el grupo y la hora esperados. Si la marca aparece en otro lugar, corrija la suposición o configuración del destino; si no aparece ningún registro y hay un error de permisos, realice el cambio mínimo aprobado en el rol y vuelva a probar. No escriba secretos ni datos de transacciones en la salida de diagnóstico. Centre la revisión en determinar si el productor emitió el registro, si el rol pudo entregarlo y si la persona revisora consultó el destino correcto.
+
+:::predict Las invocaciones de Lambda se completan correctamente, pero el grupo de CloudWatch Logs esperado está vacío durante la revisión. ¿Qué debe comparar la persona ingeniera de plataforma antes de cambiar los permisos?
+Compruebe si la función emite datos a la salida estándar o mediante la biblioteca de registro; inspeccione el grupo de registros y la Región configurados, y compare los permisos de registro del rol de ejecución con los errores recientes de entrega. Confirme cuál es el grupo esperado y realice una invocación nueva antes de concluir que la causa es la falta de permisos.
+:::
+
+:::warning Errores comunes
 - **Inspeccionar solo el grupo predeterminado.** Lea el destino configurado para la función, ya que puede cambiarse.
 - **Conceder de inmediato acceso amplio a Logs.** Identifique qué acción necesaria falta y limite el alcance de la corrección.
 - **Comprobar el rol del desarrollador.** Lambda usa su rol de ejecución, así que inspeccione el rol asociado a la función implementada.
 - **Buscar inmediatamente después de la invocación.** Tenga en cuenta el intervalo de visibilidad documentado de 5 a 10 minutos.
 - **Confundir el éxito de la invocación con el del registro.** La ejecución del entorno de ejecución y la entrega a CloudWatch cuentan con evidencias distintas.
 - **Registrar datos de entrada confidenciales para demostrar la entrega.** Use un marcador de correlación inocuo y mantenga los datos de las cargas útiles fuera de los registros de diagnóstico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique el rol de ejecución de Lambda y el grupo de registros de CloudWatch configurado.
 - Recuerde los tres permisos de carga: crear el grupo, crear el flujo y escribir eventos de registro.
 - Diferencie los fallos de autorización del rol de un grupo, una Región o un intervalo de tiempo equivocados.
 - Tenga en cuenta la demora documentada antes de que aparezcan los registros.
 - Verifique la entrega con un evento de prueba nuevo y no confidencial.
+:::
 
 ## Resumen
 

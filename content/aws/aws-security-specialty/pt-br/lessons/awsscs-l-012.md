@@ -1,15 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-012
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: pt-br
 title: Exercite e valide o plano de resposta
-summary: Use exercícios e verificações mensuráveis para identificar lacunas na comunicação, no acesso e nos procedimentos
-  de resposta.
+summary: Use exercícios e verificações mensuráveis para identificar lacunas na comunicação, no acesso e nos procedimentos de resposta.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Recommend procedures to test and validate the effectiveness of an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - The phases should serve as guidance when you respond
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - Post-incident activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de varejo tem um plano de resposta por escrito e um manual de quarentena, mas nenhum dos dois foi exercitado desde que um novo serviço de pagamento foi transferido para uma conta separada. Durante uma auditoria, os responsáveis pela resposta descobrem que o manual usa uma tag de recurso desatualizada e que a equipe da aplicação não tem um contato de recuperação. O gerente de segurança precisa de um programa de exercícios que revele essas falhas sem interromper o tráfego dos clientes.
+:::
 
 ## O que você precisa saber
 
@@ -44,13 +71,13 @@ A verificação técnica usa um evento sintético em uma conta que não é de pr
 Um documento de planejamento do teste pode usar uma lista compacta:
 
 ```text
-Objective: verify detection-to-responder handoff and evidence access
-Scope: non-production account, one tagged test workload, one Region
-Start: facilitator issues the synthetic event
-Pass criteria: event routed, owner identified, log access confirmed
-Stop: real customer impact, scope violation, or unexpected resource change
-Evidence: timestamps, event ID, access result, decision record
-Follow-up: named owner and due date for each gap
+Objetivo: verificar o encaminhamento entre detecção e resposta e o acesso às evidências
+Escopo: conta não produtiva, uma carga de teste identificada por tag, uma Região
+Início: facilitador emite o evento sintético
+Critérios de aprovação: evento encaminhado, responsável identificado, acesso ao log confirmado
+Parar se houver impacto real ao cliente, violação de escopo ou alteração inesperada de recurso
+Evidência: horários, ID do evento, resultado de acesso, registro da decisão
+Acompanhamento: responsável designado e prazo para cada lacuna
 ```
 
 Após a execução, a equipe descobre que o alerta chegou à fila correta, mas a notificação foi enviada a um ex-funcionário. A assunção da função funcionou, enquanto a consulta ao log de teste falhou porque a nova conta não foi incluída na política de acesso ao arquivo. O facilitador registra esses pontos como descobertas separadas. O proprietário da plataforma atualiza a rotação; a equipe de registro central atualiza e revisa a política. Uma segunda verificação confirma as duas mudanças. O teste não exigiu uma violação real nem uma concessão ampla de permissões para encontrar pontos fracos relevantes.
@@ -66,20 +93,70 @@ Se a equipe usar o Fault Injection Service, ela definirá separadamente os alvos
 | Simulação de alerta sintético | Roteamento, confirmação de recebimento, acesso a logs, ferramentas | Não reproduz toda a pressão de um incidente real |
 | Experimento controlado de falha | Comportamento do workload sob uma falha definida | Não valida, por si só, os procedimentos de investigação de segurança |
 
-## Erros comuns
+:::predict O serviço de pagamentos mudou de conta, o manual ainda seleciona a etiqueta antiga do recurso e não há contato de recuperação listado. O que o exercício deve revelar primeiro?
+Antes de qualquer ação de contenção, o exercício deve verificar o limite da conta, a seleção do alvo e o caminho de escalonamento humano. Use um exercício de mesa ou uma simulação controlada com um recurso de teste inofensivo. Peça à pessoa operadora que identifique a conta e o recurso pretendidos, depois observe se a validação rejeita a etiqueta desatualizada e encaminha a falha a uma pessoa responsável disponível. Registre o tempo para detectar a divergência, quem pode aprovar uma correção e se a responsabilidade pela recuperação está clara. Atualize o manual e o mapa de contatos, depois repita o mesmo cenário para confirmar a correção. Uma revisão documental bem-sucedida, por si só, não demonstraria que a equipe de resposta consegue acessar a conta certa ou recuperar o serviço.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-012-exercise-branch",
+  "type": "branch",
+  "title": "Exercício de migração de conta",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O serviço de pagamentos está em uma conta nova. O manual de quarentena ainda seleciona uma etiqueta antiga e falta o contato de recuperação. O que a liderança do exercício deve testar primeiro?",
+      "choices": [
+        {
+          "label": "Confirme a conta, o alvo e o contato usando um recurso de teste inofensivo.",
+          "verdict": "best",
+          "outcome": "O alvo desatualizado e a lacuna no escalonamento ficam visíveis sem impacto aos clientes.",
+          "explain": "Um exercício controlado verifica se o caminho documentado funciona na conta nova.",
+          "next": "second"
+        },
+        {
+          "label": "Execute o manual antigo em um recurso de produção para ver o que acontece.",
+          "verdict": "avoid",
+          "outcome": "Um recurso errado pode ser alterado e a responsabilidade pela recuperação continua desconhecida.",
+          "explain": "A execução em produção não testa com segurança um alvo não validado."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A equipe corrigiu a etiqueta e adicionou uma pessoa responsável pela recuperação. Qual é o melhor acompanhamento?",
+      "choices": [
+        {
+          "label": "Feche o item de auditoria porque o documento foi editado.",
+          "verdict": "avoid",
+          "outcome": "O caminho real de acesso e recuperação continua sem teste.",
+          "explain": "Uma atualização de texto não comprova prontidão operacional."
+        },
+        {
+          "label": "Repita o cenário e verifique a rejeição do alvo, o escalonamento e a transferência da recuperação.",
+          "verdict": "best",
+          "outcome": "A equipe tem evidências de que o processo revisado funciona de ponta a ponta.",
+          "explain": "A repetição do exercício valida as correções e registra resultados mensuráveis."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Testar somente o documento.** Confirme que as pessoas conseguem usar as ferramentas e os caminhos de acesso mencionados nele.
 - **Executar um cenário de produção sem limites.** Defina o escopo, a autoridade para abortar e a recuperação antes de iniciar qualquer exercício com recursos reais.
 - **Confundir resiliência com resposta a incidentes.** Os testes de falhas podem validar o comportamento da aplicação, mas deixar sem teste os fluxos de escalonamento e de evidências.
 - **Declarar sucesso porque um alerta foi acionado.** Acompanhe o sinal por todas as etapas: atribuição, investigação, decisão, ação e verificação.
 - **Encerrar as descobertas sem testar novamente.** Confirme que a função, o contato ou a integração corrigidos funcionam nas mesmas condições de teste.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe a discussão de mesa, a simulação técnica e o experimento de falha ao resultado que está sendo testado.
 - Recomende escopo seguro, autorização, condições de parada e coleta de evidências.
 - Meça as transferências de responsabilidade e os acessos segundo critérios definidos pela organização.
 - Trate as lacunas encontradas após o exercício como melhorias atribuídas a responsáveis e que precisam ser verificadas.
+:::
 
 ## Resumo
 

@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-010
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ko
 title: 대응을 위한 인력, 프로세스, 기술을 준비합니다
 summary: 보안 이벤트가 발생하기 전에 대응 담당자, 의사 결정 권한, 접근 권한, 증거 처리 방식을 정의합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - All AWS users within an organization should have a basic understanding of security incident response processes
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_incident_response_develop_management_plans.html
+  title: SEC10-BP02 Develop incident management plans (AWS Well-Architected)
+  checked: '2026-12-13'
+  expect:
+  - The first document to develop for incident response is the incident response plan.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 의료 서비스 회사는 프로덕션 계정에서 GuardDuty를 활성화했지만, 업무 시간 외에 발생한 탐지 결과가 47분 동안 처리되지 않았습니다. 당직 엔지니어는 누가 영향을 받은 워크로드를 격리할 수 있는지, 로그가 어디에 보관되는지, 애플리케이션 소유자가 서비스 중단을 승인할 수 있는지 알지 못했습니다. 보안 책임자는 계정 전반에 적용할 수 있고 다음 인시던트가 발생하기 전에 테스트할 수 있는 대응 계획을 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -43,13 +71,13 @@ AWS는 인시던트 대응을 준비, 운영, 인시던트 후 활동으로 구�
 대응 계획에는 다음과 같은 의사 결정 순서를 사용할 수 있습니다.
 
 ```text
-Validate finding and affected resource
-  -> classify severity and assign incident commander
-  -> preserve relevant evidence
-  -> select containment action with service owner
-  -> verify containment and monitor for spread
-  -> remove cause and recover from known-good state
-  -> document decisions, gaps, and follow-up owners
+탐지 결과와 영향받은 리소스 검증
+  -> 심각도 분류 및 사고 지휘자 지정
+  -> 관련 증거 보존
+  -> 서비스 담당자와 격리 조치 선택
+  -> 격리 검증 및 확산 모니터링
+  -> 원인 제거 및 정상 상태로부터 복구
+  -> 결정, 공백, 후속 작업 담당자 문서화
 ```
 
 이 순서는 지침이지 엄격한 순차 절차가 아닙니다. 격리에 실패하거나 새로운 지표가 나타나면 분석 단계로 돌아갑니다. AWS는 탐지, 분석, 격리, 제거, 복구를 엄격한 순서로 한 번만 수행되지 않을 수 있는 단계로 설명합니다. 팀이 이전 단계로 돌아간 이유를 기록합니다.
@@ -65,20 +93,28 @@ Validate finding and affected resource
 | 기술 | 어떤 데이터와 조치를 사용할 수 있는가? | 로그 경로, 역할 접근 권한, 테스트된 도구와 제어 |
 | 개선 | 격차를 어떻게 수정하는가? | 발견 사항, 담당자, 기한, 재테스트 결과 |
 
-## 흔한 실수
+### 준비 상태 검토: 권한 경로를 시험 가능하게 만들기
 
+47분 지연은 탐지 결과인 동시에 조정 실패입니다. 각 finding 유형마다 분류를 담당하는 사람, 격리를 승인할 수 있는 사람, 영향을 받는 계정에서 승인된 변경을 실행할 사람을 기록합니다. 애플리케이션 담당자는 대응자가 어떤 증거를 보존할지, 격리 조치가 서비스에 어떤 영향을 줄 수 있는지 알아야 합니다. 보안 계정은 중앙 finding과 보존된 로그 위치를 제공해야 하지만, 중앙에서 확인할 수 있다고 해서 대응자에게 워크로드를 변경할 권한이 자동으로 부여되는 것은 아닙니다. 담당자가 응답할 수 없을 때 연락할 상위 담당자와 기한이 정해진 의사 결정 경로를 지정합니다. 테이블톱 훈련에서는 합성 finding을 사용해 알림, 계정 식별, 증거 수집, 격리 승인, 조치 후 검증 순서로 진행합니다. 실제 워크로드를 격리하지 않고도 권한 누락이나 인계 불명확성을 훈련에서 드러내야 합니다. 결과를 기록하고 대응 절차서를 갱신한 뒤, 수정된 역할로 같은 상황을 다시 연습합니다. 지정된 사람들이 각 단계에서 자신의 책임과 필요한 증거를 설명할 수 있을 때만 계획이 준비된 것입니다.
+
+:::predict 담당자와 권한이 불분명해 GuardDuty finding이 47분 동안 처리되지 않았습니다. 다음 사고 전에 대응 계획에 무엇을 명확히 정해야 하나요?
+당직 의사 결정 책임자, 애플리케이션 및 보안 연락 담당자, 격리 권한, 증거 위치, 계정 간 상위 보고 경로를 지정합니다. 범위가 정해진 대응 훈련을 진행해 대응자가 로그를 보존하고 불분명한 권한 인계를 기다리지 않으면서 승인된 격리 결정을 내릴 수 있도록 합니다.
+:::
+
+:::warning 흔한 실수
 - **도구 배포를 완성된 계획으로 취급합니다.** 탐지 도구는 권한을 지정하거나 서비스에 영향을 주는 조치를 승인할 수 없습니다. 기술과 함께 역할과 의사 결정을 정의합니다.
 - **관리 계정이 모든 작업을 할 수 있다고 가정합니다.** 계정 간 접근은 역할 및 정책 구성에 달려 있습니다. 승인된 대응 경로를 정확히 테스트합니다.
 - **모든 이벤트에 동일한 대응을 작성합니다.** 자격 증명 노출, 악성 코드, 공개 데이터 노출은 서로 다른 격리 조치가 필요합니다. 분기와 의사 결정 기준을 사용합니다.
 - **격리 중 맥락을 파괴합니다.** 리소스를 너무 일찍 삭제하거나 재구축하면 증거가 사라질 수 있습니다. 상황이 허용하는 경우 관련 아티팩트를 보존합니다.
 - **개선 사항을 회의록에만 남깁니다.** 담당자를 지정하고 중요한 수정 사항을 재테스트합니다. 그렇지 않으면 동일한 접근 권한이나 연락처 격차가 남습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 인력, 프로세스, 기술 준비를 운영 준비 상태와 연결합니다.
 - 준비, 인시던트 운영, 인시던트 후 개선을 구분합니다.
 - 조사 선택지를 보존하면서 영향을 줄이는 격리 조치를 선택합니다.
 - 클라우드 인시던트 대응이 계정, 리전, 팀, 증거 출처에 걸쳐 이루어짐을 파악합니다.
+:::
 
 ## 요약
 

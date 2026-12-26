@@ -1,15 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-016
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: es
 title: Coloque controles perimetrales en el límite de las solicitudes
-summary: Elija y asocie protecciones de AWS WAF en el perímetro público de una aplicación y, después, valide su efecto sin
-  interrumpir el tráfico legítimo.
+summary: Elija y asocie protecciones de AWS WAF en el perímetro público de una aplicación y, después, valide su efecto sin interrumpir el tráfico
+  legítimo.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - fine-grained control over all of the HTTP(S) web requests
+  - test and tune them in a staging or testing environment
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - worldwide network of data centers called edge locations
+  - specify origin servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista regional ofrece su tienda en línea mediante Amazon CloudFront, con un Application Load Balancer como origen. Durante una promoción, aumentan considerablemente los intentos de relleno de credenciales y las sondas de inyección, mientras que el servicio de atención al cliente informa que algunas solicitudes normales de pago ya están fallando. El ingeniero de seguridad debe aplicar controles de solicitudes en el perímetro público, preservar la ruta al origen y demostrar que las reglas nuevas no bloquearán a compradores legítimos.
+:::
 
 ## Lo que necesita saber
 
@@ -61,22 +86,26 @@ resource "aws_wafv2_web_acl_association" "storefront" {
 
 La sintaxis del proveedor y del recurso puede cambiar, así que valide el esquema exacto del recurso con la versión del proveedor de AWS que se utilice. La revisión de seguridad también debe inspeccionar las reglas de la ACL web, la acción predeterminada, el alcance, la configuración de registro y las restricciones del origen. La asociación por sí sola no demuestra que una regla sea eficaz ni segura.
 
-## Errores comunes
+:::predict Las solicitudes de pago ya están fallando durante la promoción, y la regla de WAF propuesta coincide tanto con sondeos como con algunas solicitudes normales. ¿Debe el equipo cambiar la regla directamente a bloqueo?
+No. Mantenga la regla candidata en modo de conteo o en otro estado de evaluación que no bloquee, mientras revisa solicitudes de muestra y registros para detectar coincidencias legítimas de pago. Confirme el alcance y la asociación de la ACL, identifique la condición exacta de coincidencia y pruebe solicitudes representativas de clientes. Ajuste o excluya la condición solo cuando las pruebas respalden el cambio; luego impleméntelo mediante el proceso de cambios y supervise las solicitudes bloqueadas y el estado del servicio. El origen es un límite independiente, así que verifique su restricción por separado del ajuste de la regla perimetral.
+:::
 
+:::warning Errores comunes
 - **Asociar un alcance incorrecto.** Compruebe si el servicio protegido requiere alcance de CloudFront o regional antes de crear la ACL.
 - **Bloquear tras la primera observación.** Use el entorno de ensayo y el modo de recuento en producción para encontrar falsos positivos antes de aplicar el bloqueo.
 - **Suponer que la asociación protege el origen.** Pruebe si el balanceador de carga acepta solicitudes públicas directas y restrinja las rutas que permiten omitir el perímetro.
 - **Usar una excepción amplia para un falso positivo.** Limite las exclusiones a la regla, ruta o componente de solicitud específicos que se investigaron.
 - **Esperar una propagación global instantánea.** Supervise durante el intervalo de propagación documentado y verifique el comportamiento desde las ubicaciones pertinentes.
 - **Tratar WAF como protección DDoS completa.** Adapte el control a la amenaza e incluya consideraciones sobre Shield y la capacidad del origen cuando corresponda.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione una ACL web cuando los controles deban inspeccionar atributos de solicitudes HTTP(S) y actuar sobre ellos.
 - Haga coincidir el alcance de la ACL de CloudFront o regional con el recurso protegido.
 - Use el modo de recuento y pruebas representativas para reducir el riesgo de falsos positivos.
 - Distinga la entrega de CloudFront, el filtrado de solicitudes de WAF y la protección DDoS de Shield.
 - Verifique que no se pueda omitir los controles perimetrales previstos mediante un origen expuesto.
+:::
 
 ## Resumen
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-001
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: zh-hans
 title: 构建覆盖 AWS 组织的监控
 summary: 将工作负载风险转化为账户和区域覆盖范围，然后利用集中式调查发现和运行状况信号检测缺口。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze workloads to determine monitoring requirements
+  - Aggregate security and monitoring events
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  title: Creating and updating findings in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - normalizes findings from all sources into a standard syntax and format
+  - aggregates new and updated findings automatically from all linked Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗软件公司设有一个管理账户、一个安全工具账户，以及两个产品团队各自独立的生产账户。审计发现，一个团队启用了新区域，却没有通知安全团队；另一个团队只在自己的账户中接收 GuardDuty 警报。安全负责人需要设计一种随账户增长而扩展的覆盖方案，并在事件发生前使监控缺口清晰可见。
+:::
 
 ## 需要了解的内容
 
@@ -46,13 +76,13 @@ GuardDuty 检测潜在安全问题并生成调查发现。Security Hub CSPM 可�
 使用与可观测证据关联的检查清单，而不是依赖记忆中的控制台设置：
 
 ```text
-Account: 444455556666
-Region: eu-central-1
-Trail expected: OrgSecurityTrail
-Trail status: logging enabled, latest delivery checked
-Detectors expected: GuardDuty, Security Hub CSPM
-Aggregation destination: security account, approved home Region
-Alert owner: cloud-security on-call
+Account：444455556666
+Region：eu-central-1
+预期的 Trail：OrgSecurityTrail
+Trail 状态：已启用日志记录，并已检查最近一次交付
+预期的检测服务：GuardDuty、Security Hub CSPM
+聚合目标：安全账户中的获批主区域
+告警负责人：云安全值班人员
 ```
 
 对于组织跟踪，管理员或委派管理员必须拥有所需权限。验证交付错误时，请在成员账户中查看跟踪详细信息或 `get-trail-status`。确认中央 S3 存储桶策略允许交付，并确保所选 KMS 密钥授予所需的使用权限。如果跟踪发送到 CloudWatch Logs，也要验证其角色和目标配置。关键在于测试完整路径，而不只是跟踪配置页面。
@@ -61,21 +91,29 @@ Alert owner: cloud-security on-call
 
 新账户加入时，请将账户和区域清单与实际启用的服务进行比较。简短的自动化评估可以报告缺失的检测器、未配置的委派管理或过期的目标配置。将评估结果发送给平台负责人。这符合考试目标对定期评估和调查的强调，包括通过 AWS Config 和 Systems Manager 等服务管理的控制措施。
 
-## 常见陷阱
+### 覆盖审查：让成员加入情况可见
 
+审计发现两个彼此独立的缺口：区域覆盖范围和调查发现的可见性。中央管理员应核实每个成员账户所需的区域范围，包括新启用的区域，而不能想当然地认为管理账户中的设置会自动让所有工作负载加入。安全账户应接收汇总后的调查发现，并包含足够的账户和区域信息，以便分派负责人。维护预期账户清单，并按计划将其与服务中已加入的成员进行比对。新增账户或启用区域时，加入流程应确认服务已启动，并且无害的测试事件或已知状态检查会显示在中央视图中。如果加入或汇总不完整，没有调查发现并不能证明不存在威胁。为每项检查记录负责人和证据，使下次审计能够区分有意排除的范围与意外缺口。将服务覆盖情况与其他相关信号结合起来，不要指望 GuardDuty 单独证明每项控制都有效，或解释每个工作负载事件。
+
+:::predict 一个工作负载账户启用了新区域，却没有通知安全团队；另一个账户则把自己的 GuardDuty 调查发现留在本地。安全负责人应要求哪些覆盖范围变更？
+建立组织级 GuardDuty 管理，并在安全工具账户中设置委派管理员，然后核实所有范围内的账户和区域均已加入。集中汇总调查发现并监控加入状态的变化，避免新账户或新区域悄然成为盲区。
+:::
+
+:::warning 常见陷阱
 - **将多区域跟踪视为覆盖所有区域的证明。** 检查每个成员账户已启用的区域和选择加入区域。
 - **认为创建跟踪就代表交付成功。** 检查验证和交付状态、目标策略以及加密权限。
 - **集中调查发现，却让检测器保持禁用状态。** 按账户和区域验证检测器的注册情况。
 - **只依靠控制面板作为警报渠道。** 为重要情况定义通知、负责人和响应流程。
 - **混淆调查发现与指标。** 安全调查发现和指标阈值具有不同的来源和评估行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将工作负载风险转化为具体的监控要求和信号来源。
 - 当需要覆盖整个组织的账户时，选择组织级别的数据收集方式。
 - 找出可能造成监控盲区的区域和目标位置检查项。
 - 使用规范化调查发现汇总分析，同时保留来源上下文。
 - 在警报设计中纳入负责人和验证流程。
+:::
 
 ## 总结
 

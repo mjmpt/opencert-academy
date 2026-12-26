@@ -1,14 +1,37 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-040
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: zh-hans
 title: 汇总 AWS 组织中的合规性发现
 summary: 集中管理资源合规性证据，同时保留账户、区域和规则范围。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
+  title: Aggregating AWS Config data
+  checked: '2026-12-13'
+  expect:
+  - An aggregator is an AWS Config resource type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造公司为生产、工程和安全分别设有 AWS 账户。内部审计询问所有生产区域中的必需加密控制是否均已通过。每个账户都有本地 AWS Config 规则，但各账户团队提交的电子表格格式各异，时间戳也不一致。安全团队需要一个集中视图，并保留源账户和区域信息，以便负责人调查每项发现。
+:::
 
 ## 需要了解的内容
 
@@ -66,21 +89,25 @@ AWS Config 聚合器会将源账户和区域中的配置及合规性数据收集
 
 新加入的源账户需要时间完成记录器设置和评估。在此期间，应报告账户加入流程尚未完成。如果某个区域未使用，应记录原因以及决定是否将其排除的规则。如果未记录某类资源，应判断该资源与控制措施无关，还是构成真正的缺口。这些决定应纳入控制设计，而不是在审计期间临时解释。
 
-## 常见误区
+:::predict 聚合器遗漏了一个出现在组织清单中的生产账户。中央加密报告能否声称覆盖完整？
+不能。核对源配置和授权，验证该账户及区域中的记录器和规则覆盖情况，并在数据到达前将报告标记为不完整。
+:::
 
+:::warning 常见误区
 - **认为聚合器会部署控制措施。** 验证每个源账户都配置了预期的记录器和规则或一致性包。
 - **将集中式控制面板视为覆盖完整的证明。** 根据权威清单核对源账户和区域。
 - **转交发现时未提供源上下文。** 包括账户、区域、规则、资源标识符、状态和评估时间。
 - **报告通过率时未注明分母。** 说明群体范围，并区分缺失评估与通过结果。
 - **只在报告中更改例外。** 记录正式批准，并在源控制流程中落实获准的范围。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 AWS Config 聚合器如何集中源账户和区域数据。
 - 区分数据收集与规则部署和评估。
 - 确认源记录、规则覆盖和授权的必要性。
 - 在考虑账户、区域、规则和数据新鲜度的情况下评估组织范围内的合规性。
 - 将修复工作转交给资源负责人，并验证后续评估结果。
+:::
 
 ## 总结
 

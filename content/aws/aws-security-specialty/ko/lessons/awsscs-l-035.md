@@ -1,14 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-035
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: ko
 title: 보안 책임을 중심으로 계정 경계를 구축합니다
 summary: 팀이 중앙 거버넌스 아래에서 독립적으로 운영할 수 있도록 AWS 계정과 위임된 서비스를 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html
+  title: Terminology and concepts for AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collection of AWS accounts
+  - management account
+  - organizational units
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - multi-account environment
+  - Account Factory
+  - centralized governance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 의료 서비스 제공업체는 AWS 계정 하나에서 열두 개로 성장했습니다. 애플리케이션 팀은 실험 환경과 프로덕션 리소스를 공유하고, 재무 팀은 비용을 명확하게 귀속할 수 없으며, 보안 팀은 조직 전체 도구를 실행할 격리된 공간이 없습니다. 클라우드 책임자는 팀이 배포할 수 있으면서 중앙 담당자가 거버넌스와 감사 액세스를 유지할 수 있도록 계정 경계를 설정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,15 +80,15 @@ SCP는 루트 사용자도 포함해 멤버 계정에 적용되지만 관리 계
 검토 가능한 계정 맵은 다음과 같습니다.
 
 ```text
-Organization root
-├── Security OU
-│   └── Security tooling account
-├── Production OU
-│   ├── Patient portal account
-│   └── Claims account
-└── Nonproduction OU
-    ├── Development account
-    └── Sandbox account
+조직 루트
+├── 보안 OU
+│   └── 보안 도구 계정
+├── 프로덕션 OU
+│   ├── 환자 포털 계정
+│   └── 보험 청구 계정
+└── 비프로덕션 OU
+    ├── 개발 계정
+    └── 샌드박스 계정
 ```
 
 먼저 모든 기능이 활성화된 조직을 만들거나 확인합니다. 다음으로 보안 및 워크로드 OU를 설정합니다. Control Tower 환경에서는 Account Factory를 통해 새 계정을 프로비저닝하여 구성된 계정 기준선을 적용하고 거버넌스에 등록합니다. AWS는 Control Tower로 관리되는 조직에서 새 계정을 만들 때 Account Factory 또는 해당 API를 사용하도록 권장합니다. Organizations를 통해 직접 만든 계정은 자동으로 등록되지 않을 수 있습니다.
@@ -74,22 +101,26 @@ OU에 SCP를 적용하기 전에 배포와 운영에서 사용하는 API 작업�
 
 마무리 단계에서는 계정 자체에서 테스트합니다. 중앙 담당자가 승인된 역할을 맡을 수 있는지, 워크로드 소유자가 예상 작업을 완료할 수 있는지, 로깅이 중앙 대상으로 도착하는지 확인합니다. 계정 생성 및 조직 변경에 대한 CloudTrail 이벤트를 확인합니다. 계정 이동에 성공했다는 것은 계층 구조가 변경되었다는 뜻이지 모든 통합이나 운영 절차가 계속 작동한다는 뜻은 아닙니다.
 
-## 일반적인 실수
+:::predict 서비스 제공업체는 열두 개 계정에 걸쳐 보안 도구를 격리하고 비용을 관리해야 합니다. 클라우드 책임자는 공유 보안 운영을 어디에 배치해야 합니까?
+지원되는 공유 도구는 전용 멤버 보안 계정에서 운영하고, 명시적 역할을 통해 조직 거버넌스와 감사 접근을 관리합니다.
+:::
 
+:::warning 일반적인 실수
 - 공유 보안 도구를 관리 계정에 두면 일상적인 실수의 영향이 커집니다. 지원되는 경우 전용 멤버 계정을 사용합니다.
 - SCP를 허용 정책으로 간주하면 필요한 권한이 누락됩니다. 필요한 IAM 권한 부여 정책도 연결합니다.
 - SCP가 관리 계정 사용자를 제한한다고 가정하는 것은 잘못입니다. 별도의 자격 증명 및 운영 제어로 해당 계정을 보호합니다.
 - Control Tower 환경에서 Organizations에 직접 계정을 만들면 Control Tower 등록이 누락될 수 있습니다. 거버넌스가 적용되는 프로비저닝에는 Account Factory 또는 해당 API를 사용합니다.
 - 파일럿 없이 루트 수준 거부 정책을 적용하면 조직 전체에서 필요한 서비스가 중단될 수 있습니다. 파일럿 OU에서 먼저 테스트하고 서비스 사용 현황을 확인합니다.
 - OU를 부서만을 기준으로 만들면 프로덕션과 개발 제어가 섞일 수 있습니다. 정책 및 운영 요구에 따라 구성하고, 보고 세부 정보에는 태그를 사용합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 관리, 보안 도구 및 워크로드를 분리하는 다중 계정 구조를 선택합니다.
 - Organizations의 계정 계층 구조와 Control Tower의 랜딩 존 오케스트레이션을 구분합니다.
 - SCP의 권한 상한과 IAM 권한 부여의 차이를 파악합니다.
 - 정책 적용 위치를 계획할 때 OU 상속을 고려합니다.
 - 조직에서 사용하는 거버넌스 워크플로를 통해 계정을 프로비저닝합니다.
+:::
 
 ## 요약
 

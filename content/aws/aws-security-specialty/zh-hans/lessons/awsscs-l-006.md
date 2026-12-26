@@ -1,16 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-006
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: zh-hans
 title: 保留日志证据并证明交付完整性
 summary: 通过分别管理交付、访问、完整性验证、加密和保留控制，构建可经受审查的日志存档。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS)
+  checked: '2026-12-13'
+  expect:
+  - This file is called a digest file.
+  - validate the integrity of CloudTrail log files
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with S3 Object Lock (AWS)
+  checked: '2026-12-13'
+  expect:
+  - write-once-read-many (WORM) model
+  - retention period
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  title: Encrypting CloudTrail log files with AWS KMS keys (SSE-KMS) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - SSE-KMS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某受监管的支付团队收到一项审计发现：其中央 CloudTrail 存储桶保存着多年的事件，但拥有广泛 S3 权限的管理员可以删除对象，而且没有人能证明已交付的文件抵达后是否发生过更改。该团队拥有独立的安全账户、组织跟踪和经法务批准的保留策略。整改必须保全证据，同时不能让每次事件响应查询都依赖专家，也不能因收紧访问控制而中断跟踪的交付。
 
 安全负责人将问题拆分为几个独立的问题：事件是否正在生成和交付？审查人员能否检测到篡改？操作员或遭入侵的管理员能否删除保留的证据？谁可以读取存档，谁可以解密？这些控制彼此相关，但没有任何一个能证明所有其他方面。一次成功写入只能证明当时交付成功。加密保护机密性。对象保留限制删除。CloudTrail 日志文件验证为已交付的 CloudTrail 日志文件和摘要文件提供完整性证据。可经受审查的设计应说明每项控制回答哪个问题，并在推出前测试各项控制之间的交互。
+:::
 
 ## 需要了解的内容
 
@@ -63,20 +93,24 @@ aws cloudtrail validate-logs \
 
 在运维监控方面，警报会覆盖交付错误，以及对跟踪、S3 存储桶策略、KMS 密钥策略和保留配置的更改。定期演练会选取一个样本时间段，验证其中的 CloudTrail 文件，以调查人员身份检索样本，检查保留控制是否生效，并确认结果已记录在审计记录中。这样可以验证整个工作流及其依赖项，而不是只测试存储桶是否存在。
 
-## 常见陷阱
+:::predict 安全存储桶收到了 CloudTrail 文件，但拥有广泛权限的 S3 管理员可以删除文件，审查人员也无法证明文件完整性。团队应分别核实哪些控制？
+确认已启用 CloudTrail 日志文件验证且能够检查摘要文件，使用已批准的保留控制限制删除，并审查遵循最小权限原则的 S3 和 KMS 访问权限。策略变更后应测试跟踪投递是否仍然成功，因为完整性、保留、机密性和投递分别应对不同风险。
+:::
 
+:::warning 常见陷阱
 - **将验证当作预防。** 验证可以揭示修改或材料缺失，但在没有保留保护时，无法阻止获授权的主体删除对象。应增加保留控制并限制权限。
 - **将保留当作真实性证明。** Object Lock 会根据配置的模式和期限保留对象。应验证 CloudTrail 文件，并保护用于配置跟踪和存档的流程。
 - **收紧存储桶策略时不测试交付。** 排除跟踪的条件或资源路径可能会阻止新日志交付。应使用实际跟踪进行测试，并在更改后监控交付状态。
 - **加密后不测试 KMS 路径。** 密钥策略可能会阻止 CloudTrail 写入或响应人员读取。推出前，应使用预期身份验证这两种操作。
 - **假设验证成功就证明遥测完整。** 验证检查已交付日志的完整性。应另行测试事件覆盖范围、选择器、账户和区域加入情况以及交付运行状况。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据完整性验证、不可变保留、加密和访问控制各自应对的风险，区分这些控制。
 - 选择可跨账户保全证据且保持交付正常运行的日志存档控制。
 - 识别 KMS 密钥权限对 CloudTrail 交付和调查的影响。
 - 说明摘要文件和受保护的存档配置为何对后续完整性审查很重要。
+:::
 
 ## 总结
 

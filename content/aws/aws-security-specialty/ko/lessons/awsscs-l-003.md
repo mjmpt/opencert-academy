@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-003
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ko
 title: 유용한 보안 신호를 생성하는 경보 설계
 summary: 지표 또는 로그 경보를 선택하고, 누락 데이터를 의도적으로 처리하며, 경보에 의존하기 전에 알림을 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+  - Create and manage automations to perform regular assessments and investigations
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - An alarm invokes actions only when the alarm changes state
+  - You can specify how each alarm treats missing data
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+  title: Using Amazon CloudWatch alarms (AWS)
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch doesn't test or validate the actions that you specify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 물류 회사에서 배포 중 중요 API의 오류율 경보가 CloudWatch 대시보드에서 회색으로 바뀌는 현상이 발생했습니다. 대기 중인 팀은 회색이 정상 상태를 뜻한다고 생각해 지표 수신이 중단된 사실을 알아차리지 못했습니다. 두 번째 경보는 잘못된 SNS 주제 ARN을 사용해 계속 빨간색으로 표시됩니다. 모니터링 담당자는 상태를 해석하기 쉽게 만들고, 경보 작업이 실제 대응 담당자에게 전달되는지 확인해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -49,12 +80,12 @@ CloudWatch 경보는 경보 유형에 따라 SNS 게시, 조사 시작, OpsItem 
 예를 들어 경보 정의 검토에는 다음 결정 사항이 기록됩니다.
 
 ```text
-Signal: Api5xxCount
-Source: application metric from production service
-Dimensions: Service=shipping-api, Environment=prod
-Missing data: breaching for the independent telemetry heartbeat
-Action: SNS topic owned by the on-call platform group
-Test evidence: state transition, notification receipt, owner acknowledgement
+신호: Api5xxCount
+소스: 프로덕션 서비스의 애플리케이션 지표
+차원: Service=shipping-api, Environment=prod
+데이터 누락: 독립 원격 측정 하트비트의 위반 상태
+조치: 당직 플랫폼 그룹이 소유한 SNS 주제
+테스트 증거: 상태 전환, 알림 수신, 담당자 확인
 ```
 
 팀은 모든 지표에 누락 데이터를 위반으로 설정하지 않습니다. 일부 지표는 본래 드물게 발생합니다. 이러한 지표의 경우 담당자가 경보 기간을 예상 방출 주기와 비교하고, 누락된 데이터 포인트를 무시할지, 위반으로 처리할지, 비위반으로 처리할지 결정합니다. 향후 변경 시 서로 다른 텔레메트리 패턴을 하나의 정책으로 단순화하지 않도록 이유를 기록합니다.
@@ -63,22 +94,30 @@ Test evidence: state transition, notification receipt, owner acknowledgement
 
 배포 후 모니터링 담당자는 경보 기록, 상태 전환 및 전달 증거를 검토합니다. 경보가 `INSUFFICIENT_DATA` 상태로 남아 있으면 리소스의 지표 게시 조건, 차원, 계정 액세스 및 리전을 조사합니다. 알림 없이 `ALARM` 상태로 남아 있으면 구성된 작업, 주제 권한, 구독 상태 및 기록을 확인합니다. 이는 서로 다른 장애 경로이므로 CloudWatch가 고장 났다는 모호한 설명으로 뭉뚱그려서는 안 됩니다.
 
-## 일반적인 실수
+### 경보 검토: 상태와 전달 구분하기
 
+회색 대시보드만으로는 API가 복구되었다고 판단할 수 없습니다. 경보의 상태 사유, 평가 기간, 임계값, 누락 데이터 처리 방식을 확인한 다음 배포 중에도 예상 지표가 계속 들어오는지 확인하세요. 지표가 중단되었다면 경보는 정상 상태가 아니라 데이터 부족 상태일 수 있습니다. 계속 빨간색인 경보는 설정된 SNS topic ARN이 의도한 토픽과 일치하는지 확인하고, 경보 작업에 해당 토픽으로 게시할 권한이 있는지 점검하세요. 올바른 경보 상태와 알림 전달은 별도의 승인 확인 항목입니다. 대응 담당자가 참여하는 통제된 시험 시간대를 정하고 상태 전이와 전달 결과를 기록한 다음, 시험 후 승인된 운영 설정으로 복구하세요. 알림 대상을 관리할 수 있는 담당자를 지정하세요. 이렇게 하면 팀이 색상만 보고 탐지나 대응이 작동한다고 오해하는 일을 막을 수 있습니다.
+
+:::predict 배포 중 심각한 API 경보가 회색으로 바뀌고, 다른 경보는 SNS topic ARN이 잘못되어 계속 빨간색입니다. 모니터링 담당자는 무엇을 먼저 확인해야 합니까?
+회색 상태를 정상으로 간주하지 말고, 경보 설정과 지표 흐름을 확인할 때까지 데이터 부족 또는 누락으로 취급합니다. 별도로 정확한 SNS topic ARN과 권한을 확인하고, 통제된 경보 작업 시험으로 전달을 검증한 다음 평가 상태와 대응 담당자의 수신 여부를 기록합니다.
+:::
+
+:::warning 일반적인 실수
 - **`INSUFFICIENT_DATA`을 정상 상태로 해석합니다.** 지표가 게시되어야 하는지 확인하고, 적절한 경우 텔레메트리 누락에 대한 경보를 설정합니다.
 - **경보 작업이 검증되었다고 가정합니다.** 대상이 존재하는지 확인하고 안전한 종단 간 알림 테스트를 수행합니다.
 - **지표가 없는 이벤트 패턴에 지표 경보를 사용합니다.** 신호에 더 적합하다면 로그 경보나 서비스 조사 워크플로를 고려합니다.
 - **복합 경보가 구성 요소의 상태를 가리게 둡니다.** 진단을 위해 기본 경보를 계속 표시합니다.
 - **모든 지표에 동일한 누락 데이터 정책을 적용합니다.** 신호의 예상 주기에 맞춰 동작을 설정합니다.
 - **경보 상태 테스트와 지표 검증을 혼동합니다.** 강제 상태는 작업 전달을 테스트할 뿐, 지표 정의를 검증하지 않습니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 신호와 의도한 결정에 따라 지표, 로그 또는 복합 경보를 선택합니다.
 - 예상 지표 게시와 관련해 `INSUFFICIENT_DATA`을 해석합니다.
 - 작업 대상을 검증하고 경보 평가와 알림 전달을 구분합니다.
 - 진단 세부 정보를 유지하면서 소음을 줄이도록 복합 조건을 사용합니다.
 - 중앙 집중식 설계에서 교차 계정 제한과 작업 유형 제한을 고려합니다.
+:::
 
 ## 요약
 

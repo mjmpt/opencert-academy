@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+lang: zh-hans
 title: 使用 AWS Config 评估资源合规性
 summary: 使用 AWS Config 规则和一致性包，根据安全要求评估资源配置。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6, Security Foundations and Governance
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+  - Implement a secure and consistent deployment strategy for cloud resources
+- url: https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html
+  title: Evaluating resources with AWS Config rules
+  checked: '2026-12-13'
+  expect:
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+  - Use AWS Config to evaluate the configuration settings of your AWS resources.
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs
+  checked: '2026-12-13'
+  expect:
+  - conformance pack
+  - AWS Config rules and remediation actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务公司收到一项审计发现，指出多个 S3 存储桶允许公开访问。安全团队需要一种可重复的方法，用于识别受影响的资源、区分当前违规与证据缺失，并说明控制措施何时通过。每季度导出一次的电子表格无法证明存储桶在导出后是否发生了变化。
+:::
 
 ## 需要了解的内容
 
@@ -61,21 +92,71 @@ Config 规则评估资源配置。它们不能证明应用程序行为安全、�
 | 一致性包 | 多项控制需要一致部署 | 包含哪些账户、区域、规则版本和参数？ |
 | 手动审查 | 证据取决于规则无法获取的上下文 | 由谁执行了审查？哪些材料可作为支持证据？ |
 
-## 常见陷阱
+:::predict S3 公有访问规则对两个存储桶报告 NON_COMPLIANT，对第三个报告 INSUFFICIENT_DATA。审计报告应如何表述？
+报告两项已评估的违规和一个尚未解决的证据缺口；在记录和评估产生可用证据之前，不要将第三个存储桶计为合规。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-039-config-evidence-branch",
+  "type": "branch",
+  "title": "解决合规证据问题",
+  "start": "status",
+  "nodes": {
+    "status": {
+      "prompt": "公有访问规则发现两个不合规存储桶和一个数据不足的存储桶。分析人员应如何分类结果？",
+      "choices": [
+        {
+          "label": "在负责人回复之前，将三个存储桶都计为合规。",
+          "verdict": "avoid",
+          "outcome": "报告掩盖了违规和缺失的证据。",
+          "explain": "缺少评估结果不能作为通过的依据。"
+        },
+        {
+          "label": "分别跟踪两项违规和一个证据缺口。",
+          "verdict": "best",
+          "outcome": "报告保留了已评估状态和未知状态。",
+          "explain": "数据不足不能证明配置合规。",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "未知存储桶的记录器配置已修正。怎样才能弥补证据缺口？",
+      "choices": [
+        {
+          "label": "等待评估完成，然后记录其状态和时间戳。",
+          "verdict": "best",
+          "outcome": "报告采用了明确的评估结果。",
+          "explain": "记录功能可用后，还需要规则评估才能形成证据。"
+        },
+        {
+          "label": "沿用上一季度电子表格中的状态。",
+          "verdict": "avoid",
+          "outcome": "当前资源状态仍未得到验证。",
+          "explain": "过期的导出文件无法证明最新配置。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将 `INSUFFICIENT_DATA` 视为合规。** 解决记录或评估证据缺失的问题，并在结果产生之前报告该缺口。
 - **假设规则涵盖所有账户和区域。** 根据控制清单核实部署和记录范围。
 - **将规则名称当作行为证明。** 检查其逻辑、参数、资源类型和触发条件。
 - **首次检测到问题时就自动更改生产资源。** 启用自动修正之前，先测试操作并评估对工作负载的影响。
 - **比较基准发生变化后的合规百分比。** 记录范围和规则版本，以便使用可比较的资源群体生成趋势报告。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当要求根据规则评估已记录的资源配置时，选择 AWS Config。
 - 区分规则结果、总体安全评估和应用程序行为证明。
 - 理解合规、不合规、不适用和数据不足结果的含义。
 - 使用一致性包一致地打包和部署相关的 Config 规则。
 - 将评估与修正分开，并考虑范围、区域和证据延迟。
+:::
 
 ## 总结
 

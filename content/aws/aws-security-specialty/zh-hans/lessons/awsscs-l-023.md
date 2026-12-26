@@ -1,14 +1,52 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-023
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: zh-hans
 title: 排查网络筛选和流量证据
 summary: 通过分别检查路由、安全组、网络 ACL 评估和流日志证据，诊断被阻止的流量和异常流量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design and troubleshoot appropriate network controls
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Control traffic using security groups
+  checked: '2026-12-13'
+  expect:
+  - Security groups are stateful
+  - A security group controls the traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network ACLs
+  checked: '2026-12-13'
+  expect:
+  - We evaluate the rules in order
+  - starting with the lowest numbered rule
+  - NACLs are stateless
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic going to and from network interfaces
+  - Diagnosing overly restrictive security group rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在内部负载均衡器后部署了新的支付服务。运行状况检查通过，但一次安全变更后，来自某个工作节点子网的应用程序请求超时。值班工程师必须确定是哪个网络层阻止了流量，同时避免为所有工作负载扩大访问权限。
+:::
 
 ## 需要了解的内容
 
@@ -56,22 +94,26 @@ summary: 通过分别检查路由、安全组、网络 ACL 评估和流日志证
 
 可以按接口、地址、协议、端口和时间查询流量记录。确保应用程序日志、负载均衡器日志和网络记录中的时钟和时区一致。拒绝记录可能表明发生了筛选决策，但不一定能指出具体是哪一条策略规则导致的。根据接口和方向定位相关的安全组或子网 ACL，然后检查实时配置。已接受的流量意味着观察到的网络层允许了它，但不能确认 TLS 协商、身份验证或应用程序请求成功。
 
-## 常见陷阱
+:::predict 证据核查：应用日志中没有某次连接尝试的记录，且已知报告中的源地址。响应人员在更改规则前应比对哪些证据？
+检查两个方向的路由和子网网络 ACL，然后查看有状态安全组规则，以及对应时间段的相关 Flow Logs。应用事件缺失并不能说明是哪一网络层阻止了连接。只更改证据表明存在不匹配的那一层。
+:::
 
+:::warning 常见陷阱
 - 为排查一个超时而开放整个 VPC 的所有协议。确定准确的五元组，只添加有充分依据的流量规则。
 - 查看未附加的安全组。确认实际网络接口或负载均衡器上的安全组。
 - 假设入站 ACL 规则允许响应。ACL 会分别评估每个方向。
 - 将较窄的 ACL 拒绝规则放在宽泛允许规则之后。第一个匹配的规则生效。
 - 将缺少流日志数据视为未发送数据包的证据。检查范围、时间、传送状态和查询字段。
 - 在网络层接受流量后就停止排查。确认侦听器和应用程序进程是否处理了请求。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分有状态的安全组行为和无状态的 ACL 评估。
 - 根据 ACL 规则顺序判断哪条规则匹配。
 - 使用路由、接口、子网关联和流量证据进行故障排查。
 - 了解为什么初始请求获准后，返回流量仍可能失败。
 - 使用日志缩小故障范围，同时不要将日志误认为数据包捕获或应用程序验证。
+:::
 
 ## 总结
 

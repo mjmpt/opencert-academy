@@ -1,15 +1,49 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: pt-br
 title: Provisione contas com controles organizacionais testados
-summary: Aplique o provisionamento de contas, as políticas da organização e as integrações com serviços confiáveis sem interromper
-  as operações necessárias.
+summary: Aplique o provisionamento de contas, as políticas da organização e as integrações com serviços confiáveis sem interromper as operações
+  necessárias.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html
+  title: Creating a member account in an organization with AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - OrganizationAccountAccessRole
+  - Member accounts can only be created in the root
+  - Policies attached to the root immediately apply
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - do not grant permissions
+  - maximum available permissions
+  - thoroughly testing the impact
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted access
+  - service-linked role
+  - using only the trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de logística está abrindo uma nova conta de produção para um serviço de rastreamento de remessas. A equipe de plataforma precisa de uma configuração básica de conta repetível, a equipe de segurança exige visibilidade no nível da organização e a equipe de serviço precisa de acesso suficiente para implantar. Uma implantação apressada de SCP bloqueou anteriormente uma função de implantação que precisava ler um valor de configuração. Por isso, a nova conta deve ser provisionada e testada com seus controles herdados em vista.
+:::
 
 ## O que você precisa saber
 
@@ -69,22 +103,26 @@ Após a criação da conta, valide a visibilidade central. Configure o serviço 
 
 Por fim, teste com identidades representativas. Confirme que a função de implantação pode executar a ação limitada pretendida e não pode ultrapassar o limite definido. Confirme que a função de resposta a incidentes continua utilizável e que os logs necessários chegam à conta central. Revise as chamadas negadas em busca de um controle herdado inesperado. Mantenha juntos o modelo aprovado, a versão da política, os resultados dos testes e o proprietário da conta para que investigadores futuros possam determinar o que se pretendia no momento da criação.
 
-## Erros comuns
+:::predict Uma nova conta de produção herda uma SCP que antes impedia uma função de implantação de ler um valor de configuração necessário. O que deve fazer parte do controle de liberação?
+Revise as políticas herdadas e as concessões IAM necessárias. Em seguida, teste a configuração básica da conta e a função de implantação na unidade organizacional de destino antes de iniciar a carga de trabalho.
+:::
 
+:::warning Erros comuns
 - Presumir que uma conta nova não tem restrições organizacionais ignora as políticas anexadas à raiz. Revise o caminho herdado antes de criá-la.
 - Criar uma conta pelo Organizations em um ambiente do Control Tower pode deixá-la sem inscrição. Use o Account Factory ou a API compatível do Control Tower.
 - Uma permissão ampla de IAM não supera uma restrição de SCP. Identifique e ajuste a camada correta de política por meio de revisão.
 - Remover FullAWSAccess sem substituí-la em um projeto com lista de permissão pode bloquear todas as ações na conta-membro. Modele o caminho completo das políticas antes de anexá-las.
 - Desabilitar o acesso confiável diretamente pelo Organizations pode ignorar a limpeza do serviço. Quando disponível, use o próprio fluxo de desativação do serviço.
 - Considerar um resultado verde de provisionamento da conta como prova de prontidão ignora falhas de registro em log e operacionais. Teste os caminhos da carga de trabalho, de segurança e de recuperação.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um fluxo central de provisionamento de contas que corresponda ao modelo de governança da organização.
 - Preveja o efeito das políticas herdadas da raiz e das OUs sobre uma nova conta-membro.
 - Diagnostique a diferença entre concessões de IAM ausentes e uma restrição de SCP.
 - Explique em alto nível o que o acesso confiável e as funções vinculadas ao serviço permitem.
 - Planeje uma implantação segura que teste as políticas da organização antes de anexá-las amplamente.
+:::
 
 ## Resumo
 

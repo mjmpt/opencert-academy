@@ -1,15 +1,47 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: pt-br
 title: Centralize o acesso da força de trabalho com federação
-summary: Escolha um padrão de federação de identidade para usuários da força de trabalho e trace o caminho de autenticação
-  até as contas da AWS.
+summary: Escolha um padrão de federação de identidade para usuários da força de trabalho e trace o caminho de autenticação até as contas da AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - connect your existing identity provider
+  - permission sets
+  - AWS access portal
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - without you having to create an IAM user
+  - AssumeRoleWithSAML
+  - temporary security credentials
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS Multi-factor authentication in IAM
+  checked: '2026-12-13'
+  expect:
+  - phishing-resistant MFA
+  - Passkeys and security keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um banco regional tem doze contas da AWS e uma força de trabalho composta por engenheiros, analistas e auditores. Cada conta contém usuários locais do IAM, e os funcionários mantêm o acesso depois de mudar de equipe porque os responsáveis pelas contas atualizam os usuários em momentos diferentes. A equipe de segurança quer um único acesso para a força de trabalho, acesso às contas atribuído centralmente e uma maneira confiável de remover o acesso quando alguém sai da empresa.
+:::
 
 ## O que você precisa saber
 
@@ -57,22 +89,26 @@ Quando um prestador de serviços sai da empresa, desative-o ou remova-o do siste
 | Federação SAML direta para funções do IAM | IdP SAML da organização | Relação de confiança da função e seleção de função pelo IdP | Portal SAML existente ou integração de federação direta definida |
 | Usuários individuais do IAM | Credenciais de usuário do IAM em cada conta | Políticas e grupos locais do IAM | Casos limitados que exigem especificamente uma identidade de usuário do IAM |
 
-## Erros comuns
+:::predict Verificação de evidências: Um engenheiro muda de equipe, mas ainda há usuários locais do IAM em várias contas e a remoção de acesso ocorre em cronogramas diferentes. Qual controle resolve a lacuna no ciclo de vida?
+Centralize a autenticação da força de trabalho com o provedor de identidade da organização e atribua o acesso às contas por federação gerenciada centralmente. Remova a atribuição do funcionário desligado no provedor e confirme a revogação do acesso às contas. Revise também os usuários do IAM provisionados separadamente, pois a federação não remove essas identidades automaticamente.
+:::
 
+:::warning Erros comuns
 - **Tratar um acesso bem-sucedido ao IdP como prova de autorização na AWS.** Verifique a atribuição da conta, a relação de confiança da função e as permissões da função como etapas separadas.
 - **Manter um usuário do IAM por funcionário em cada conta.** Prefira um caminho de federação da força de trabalho para reduzir credenciais duplicadas de longa duração e atualizações de ciclo de vida dispersas.
 - **Conceder um conjunto de permissões amplo porque ele é gerenciado centralmente.** O provisionamento central pode distribuir acesso excessivo com a mesma eficiência que distribui acesso adequado.
 - **Confundir um provedor SAML com uma política de permissões da função.** O provedor e a política de confiança estabelecem quem pode assumir uma função; a política da função concede ações.
 - **Presumir que a remoção de um grupo cancela imediatamente as sessões emitidas.** Siga o processo de incidente para credenciais temporárias ativas e valide o comportamento do desprovisionamento.
 - **Usar um único caminho de recuperação fraco para acesso privilegiado.** Proteja identidades de alto impacto com MFA robusta e teste a recuperação sem enfraquecer o controle normal.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a autenticação da força de trabalho da autorização de funções da AWS.
 - Escolha atribuições centralizadas do IAM Identity Center para o acesso da força de trabalho entre contas.
 - Trace a autenticação SAML por um IdP, uma função confiável do IAM, o STS e credenciais temporárias.
 - Diagnostique se uma falha está na fonte de identidade, na atribuição da conta, na relação de confiança da função ou nas permissões.
 - Selecione controles de MFA e de ciclo de vida que preservem um acesso seguro e atribuível.
+:::
 
 ## Resumo
 

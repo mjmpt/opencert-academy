@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-005
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: zh-hans
 title: 选择并关联网络与工作负载日志
 summary: 将网络和应用程序日志源与调查问题匹配，然后集中收集并查询记录，避免将缺失数据误认为正常活动。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design, threats, and attacks
+  - Use AWS services to normalize, parse, and correlate logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems, applications, and AWS services
+  - CloudWatch Logs also supports querying your logs with a powerful query language
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - modified, deleted, or unchanged
+  - does not validate the integrity of the files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某支付平台发现反复登录失败，随后有来自陌生网络的连接成功建立。CloudTrail 显示发生了角色变更，但事件响应团队无法确定访问了哪个服务端点，也无法确认应用程序是否接受了这些请求。日志负责人必须整合网络、DNS、负载均衡器和应用程序记录，同时说明每种来源能够和不能够证明什么。
+:::
 
 ## 需要了解的内容
 
@@ -62,22 +93,26 @@ fields @timestamp, requestId, principal, action, result, sourceIp
 
 对于重复发生的调查，团队可以使用 CloudWatch Logs 指标筛选器匹配定义明确的模式，并使用告警监控需要及时关注的速率。筛选器的效果取决于事件格式和筛选条件。请求 ID 等高基数值通常适合作为查询维度，但不一定适合作为指标维度。单独的原始日志保留路径可以在汇总指标触发告警时保留上下文。告警和证据存储应一同设计，但它们服务于不同的响应阶段。
 
-## 常见陷阱
+:::predict CloudTrail 在陌生登录活动后记录了一次角色变更，但响应人员无法确认终端或应用是否接受了请求。应关联哪些证据？
+将 CloudTrail 身份与 API 活动和 VPC Flow Logs 网络流量记录、Route 53 Resolver DNS 活动查询日志、负载均衡器已处理请求的访问日志以及应用接受请求的记录关联起来。明确说明每种来源的局限；没有任何单一日志能证明完整链路。
+:::
 
+:::warning 常见陷阱
 - **期望流日志显示 HTTP 内容。** 使用服务访问记录和应用程序记录获取请求级证据。
 - **只启用 CloudTrail。** 根据实际架构和威胁问题添加网络和工作负载日志源。
 - **仅根据近似时间戳关联记录。** 优先使用传递下来的标识符，并保留时间戳上下文。
 - **假设 Resolver 日志涵盖所有 DNS 路径。** 确认每个工作负载的查询由哪个解析器处理。
 - **将每条日志复制到所有分析服务。** 选择符合运维需求的搜索和存档目标。
 - **将查询无结果解读为没有活动的证据。** 验证配置、传送状态、筛选条件、保留期限和时间覆盖范围。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据流量路径选择 VPC、Transit Gateway、DNS、边缘和应用程序日志。
 - 说明流量元数据能够显示什么，以及无法证明什么。
 - 在 CloudWatch Logs 交互式分析和基于 S3 的存档分析之间做出选择。
 - 识别解析、规范化、时间戳和关联标识符等跨源问题。
 - 在解读空搜索结果之前，验证日志配置和传送情况。
+:::
 
 ## 总结
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-017
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ko
 title: 로깅과 통제된 변경으로 엣지 규칙 운영
 summary: AWS WAF 로그, 지표 및 단계적 규칙 작업을 사용해 증거나 가용성을 잃지 않고 엣지 보안을 문제 해결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  title: Logging AWS WAF protection pack traffic
+  checked: '2026-12-13'
+  expect:
+  - detailed information about traffic that is analyzed by your web ACL
+  - CloudWatch Logs log group
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+  title: Testing and tuning your AWS WAF protections
+  checked: '2026-12-13'
+  expect:
+  - test and tune it in a staging or testing environment
+  - count mode with your production traffic
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - propagation time can be from a few seconds to a number of minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 예약 서비스가 퍼블릭 API를 CloudFront 뒤로 옮기고 AWS WAF 웹 ACL을 연결했습니다. 관리형 규칙 그룹을 활성화한 후 일부 모바일 클라이언트에서 간헐적으로 403 응답이 발생하지만, 오리진은 다른 많은 호출에 대해 성공 응답을 보고합니다. 대기 중인 보안 엔지니어는 적용을 변경하기 전에 엣지의 결정과 규칙, 요청 및 영향을 받은 릴리스 간의 연관성을 보여 주는 증거가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -51,22 +81,72 @@ AWS는 변경 사항을 스테이징 또는 테스트 환경에서 검증한 다
 
 반복적인 운영을 위해 차단된 요청의 예상치 못한 증가와 같이 의미 있는 지표를 기준으로 경보를 생성하되, 로그 및 영향을 받은 경로를 안내하는 런북을 함께 마련합니다. 급증은 공격, 클라이언트 릴리스 결함 또는 규칙 배포로 인해 발생할 수 있습니다. 허용 조건을 광범위하게 하기 전에 대응 과정에서 이러한 원인을 분류해야 합니다. 경보 임계값은 서비스의 정상 트래픽과 합의된 대응 목표를 반영해야 합니다.
 
-## 일반적인 실수
+:::predict 관리형 규칙 그룹을 활성화한 뒤 모바일 클라이언트에서 간헐적으로 403 응답이 발생하지만 일부 원본 서버 호출은 성공합니다. 규칙을 바꾸기 전에 당직 엔지니어는 어떤 근거를 수집해야 합니까?
+실패한 요청의 시각과 경로를 WAF 로그, CloudFront 기록, 애플리케이션 로그에서 대조한 다음 WAF의 종료 규칙과 동작을 살펴봅니다. 영향받은 요청과 성공한 요청을 비교하고, 불필요한 개인정보를 수집하지 않으면서 릴리스, 헤더, 요청 형태를 기록합니다. 오탐이라는 근거가 있으면 범위를 좁힌 제한 또는 예외를 적용하고 차단 모드 전에 집계 모드에서 시험합니다. 다른 트래픽에는 규칙 그룹을 계속 적용하고, 변경 사항을 기록하며, 배포 후 모바일 흐름과 보안 신호를 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-017-waf-branch",
+  "type": "branch",
+  "title": "간헐적인 엣지 차단 추적",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "관리형 규칙 그룹을 변경한 뒤 모바일 클라이언트에서 간헐적인 403 응답이 보고됩니다. 엔지니어는 무엇을 먼저 살펴봐야 합니까?",
+      "choices": [
+        {
+          "label": "실패한 요청을 WAF, CloudFront, 애플리케이션 근거와 대조합니다.",
+          "verdict": "best",
+          "outcome": "거부 계층과 종료 규칙을 식별할 수 있습니다.",
+          "explain": "상태 코드만으로는 어느 계층이 요청을 거부했는지 알 수 없습니다.",
+          "next": "second"
+        },
+        {
+          "label": "403 보고만으로 웹 ACL 전체를 비활성화합니다.",
+          "verdict": "avoid",
+          "outcome": "일치 조건을 밝히지 않은 채 모든 엣지 보호가 제거됩니다.",
+          "explain": "요청 근거를 사용해 규칙과 영향받은 트래픽을 분리해 파악합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "로그에서 한 규칙이 모바일 요청 형태에 오탐을 일으키는 것으로 확인되었습니다. 어떻게 통제된 방식으로 조정해야 합니까?",
+      "choices": [
+        {
+          "label": "관리형 규칙 그룹을 빈 ACL로 교체합니다.",
+          "verdict": "avoid",
+          "outcome": "변경으로 무관한 보호까지 제거되며 원인을 겨냥하지도 않습니다.",
+          "explain": "근거로 확인된 오탐에만 변경 범위를 한정합니다."
+        },
+        {
+          "label": "범위가 좁은 예외를 추가하고 집계 모드에서 시험한 뒤 모바일 흐름을 검증합니다.",
+          "verdict": "best",
+          "outcome": "다른 보호 기능을 계속 활성화한 채 오탐을 해결합니다.",
+          "explain": "범위가 제한된 변경은 적용 전에 검토하고 배포 후 확인할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **403 응답만으로 진단하는 경우.** WAF, CloudFront 및 애플리케이션 증거를 연관시켜 요청을 거부한 계층을 찾습니다.
 - **샘플을 전체 기록으로 취급하는 경우.** 상세 레코드가 필요한 조사에 적절한 로그 대상을 활성화하고 보호합니다.
 - **엔드포인트 하나의 문제를 해결하려고 광범위한 규칙 그룹을 변경하는 경우.** 특정 일치 항목을 대상으로 하고 관련 없는 경로에 대한 테스트를 반복합니다.
 - **로그의 데이터 노출을 잊는 경우.** 모든 대상에서 액세스, 보존, 내보내기 및 민감한 필드를 제한합니다.
 - **롤백이 즉시 적용된다고 가정하는 경우.** 롤백 구성이 전파된 후 영향을 받은 엣지 위치를 관찰합니다.
 - **대응 경로 없이 경보를 설정하는 경우.** 지표에 로그 쿼리, 담당자 및 실행 가능한 런북을 연결합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 조사 담당자에게 요청 및 일치 규칙 세부 정보가 필요한 경우 WAF 로깅을 선택합니다.
 - 로깅과 샘플링 및 Security Lake 수집 설정을 구분합니다.
 - 뷰어에서 WAF를 거쳐 오리진까지 차단된 요청의 경로를 추적합니다.
 - 오탐을 문제 해결할 때 카운트 모드, 범위가 좁은 예외 및 대표적인 검증을 적용합니다.
 - 변경 계획에 전파, 롤백 및 민감한 로그 데이터를 포함합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-015
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: pt-br
 title: Coordenar as ações de resposta a incidentes da triagem à recuperação
-summary: Transforme um alerta de segurança na nuvem em uma resposta autorizada e com escopo definido, evidências e restauração
-  verificada do serviço.
+summary: Transforme um alerta de segurança na nuvem em uma resposta autorizada e com escopo definido, evidências e restauração verificada do serviço.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Operations is the core of performing incident response
+  - these phases do not necessarily happen sequentially
+- url: https://docs.aws.amazon.com/security-ir/latest/userguide/recover.html
+  title: Recover, AWS Security Incident Response User Guide
+  checked: '2026-12-13'
+  expect:
+  - restore systems to normal operation
+  - AWS Security Incident Response does not directly help with recovery of systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software para o setor de saúde recebe vários alertas de segurança relacionados em duas contas da AWS. Um alerta diz respeito a um acesso incomum a um bucket de armazenamento, enquanto outro informa a criação de um novo recurso de computação em uma Região desconhecida. O comandante da resposta precisa mobilizar as equipes para conter danos imediatos, determinar o escopo, preservar evidências e restaurar o serviço, sem presumir que toda ação siga uma sequência fixa.
+:::
 
 ## O que você precisa saber
 
@@ -63,22 +87,26 @@ Para erradicar a ameaça, o responsável remove o artefato, corrige a saída do 
 
 Uma revisão final identifica ações com responsáveis: impedir a criação de artefatos com credenciais, emitir alertas sobre o uso não aprovado de funções e ensaiar a revogação de sessões. Cada ação tem um responsável, um prazo e um novo teste. Encerre o caso depois de confirmar que as ameaças foram contidas, as evidências foram retidas e os riscos não resolvidos foram atribuídos a responsáveis.
 
-## Armadilhas comuns
+:::predict Um alerta mostra acesso incomum a um bucket e outro relata computação nova em uma Região desconhecida. Qual fase da resposta o comandante deve priorizar?
+O comandante deve orientar a análise imediata e a contenção direcionada em paralelo, com base no risco apresentado por cada recurso. A equipe deve preservar os registros de acesso relevantes, confirmar a pessoa responsável pela computação e a conta, e restringir a atividade claramente não autorizada com controles reversíveis. Não deve esperar um inventário completo antes de reduzir o dano ativo. Ao mesmo tempo, a equipe de resposta deve evitar alterações amplas no bucket ou na conta até compreender as dependências legítimas. Novas evidências podem levar a equipe de volta à análise, por isso registre decisões, responsáveis e horários no registro do incidente.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar as fases como uma sequência de mão única.** Retorne à análise quando novas evidências alterarem o escopo.
 - **Presumir que o recurso indicado no alerta representa todo o incidente.** Acompanhe identidades e atividades de API relacionadas nas contas e Regiões relevantes.
 - **Esperar ter certeza enquanto o dano continua.** Use uma medida de contenção proporcional e reversível e documente sua justificativa.
 - **Apagar configurações antes de preservá-las.** Mantenha a política original, o estado do recurso e os registros de eventos necessários para a análise.
 - **Considerar uma verificação do serviço como prova de recuperação segura.** Valide também a causa raiz, os controles de identidade, os registros e o monitoramento de ameaças.
 - **Encerrar o caso com lições vagas.** Atribua ações corretivas específicas, responsáveis, prazos e critérios para novos testes.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Aplique as fases de detecção, análise, contenção, erradicação e recuperação a um incidente em evolução.
 - Equilibre a rapidez da contenção com as necessidades de evidência, disponibilidade e reversibilidade.
 - Correlacione descobertas com o histórico de identidades, recursos e eventos para avaliar o escopo.
 - Restaure a partir de um estado seguro conhecido e verifique se a ameaça não retorna.
 - Transforme as descobertas do incidente em melhorias de controle atribuídas a responsáveis e passíveis de teste.
+:::
 
 ## Resumo
 

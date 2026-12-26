@@ -1,15 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-015
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: es
 title: Coordine las acciones ante incidentes desde la clasificación inicial hasta la recuperación
-summary: Convierta una alerta de seguridad en la nube en una respuesta autorizada y de alcance definido, con pruebas y restauración
-  verificada del servicio.
+summary: Convierta una alerta de seguridad en la nube en una respuesta autorizada y de alcance definido, con pruebas y restauración verificada
+  del servicio.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Operations is the core of performing incident response
+  - these phases do not necessarily happen sequentially
+- url: https://docs.aws.amazon.com/security-ir/latest/userguide/recover.html
+  title: Recover, AWS Security Incident Response User Guide
+  checked: '2026-12-13'
+  expect:
+  - restore systems to normal operation
+  - AWS Security Incident Response does not directly help with recovery of systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software sanitario recibe varias alertas de seguridad relacionadas en dos cuentas de AWS. Una alerta se refiere a un acceso inusual a un bucket de almacenamiento, mientras que otra informa de un nuevo recurso de cómputo en una Región desconocida. El comandante de respuesta necesita que los equipos contengan el daño inmediato, determinen el alcance, preserven las pruebas y restablezcan el servicio sin dar por sentado que cada acción sigue una secuencia fija.
+:::
 
 ## Lo que necesita saber
 
@@ -63,22 +88,26 @@ Para erradicar la amenaza, el responsable elimina el artefacto, corrige el resul
 
 La revisión final identifica acciones asignadas: impedir la creación de artefactos que contengan credenciales, generar alertas ante el uso de roles no aprobado y practicar la revocación de sesiones. Cada acción tiene un responsable, una fecha límite y una nueva prueba. Cierre el caso después de confirmar que las amenazas están contenidas, las pruebas se han conservado y los riesgos sin resolver tienen un responsable asignado.
 
-## Errores comunes
+:::predict Una alerta muestra acceso inusual a un bucket y otra informa de nuevo cómputo en una región desconocida. ¿A qué fase de respuesta debe dar prioridad quien dirige el incidente?
+Debe dirigir el análisis inmediato y la contención específica en paralelo, según el riesgo que presente cada recurso. El equipo debe preservar los registros de acceso pertinentes, confirmar quién es responsable del cómputo y de la cuenta, y restringir la actividad claramente no autorizada con controles reversibles. No debe esperar a tener un inventario completo para reducir el daño activo. A la vez, quienes responden deben evitar cambios amplios en el bucket o la cuenta hasta entender las dependencias legítimas. Las pruebas nuevas pueden hacer que el equipo vuelva al análisis, así que registre las decisiones, las personas responsables y las marcas de tiempo en el registro del incidente.
+:::
 
+:::warning Errores comunes
 - **Tratar las fases como una secuencia de una sola dirección.** Vuelva al análisis cuando nuevas pruebas cambien el alcance.
 - **Suponer que el recurso mencionado en la alerta abarca todo el incidente.** Rastree las identidades y la actividad de API relacionada en las cuentas y Regiones pertinentes.
 - **Esperar a tener certeza mientras continúa el daño activo.** Aplique una medida de contención proporcional y reversible, y documente su fundamento.
 - **Borrar la configuración antes de preservarla.** Conserve la política original, el estado del recurso y los registros de eventos necesarios para el análisis.
 - **Considerar una comprobación del servicio como prueba de que la recuperación es segura.** Valide también la causa raíz, los controles de identidad, el registro y la supervisión de amenazas.
 - **Cerrar el caso con conclusiones imprecisas.** Asigne acciones correctivas específicas, responsables, fechas y criterios para repetir las pruebas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Aplique la detección, el análisis, la contención, la erradicación y la recuperación a un incidente cambiante.
 - Equilibre la rapidez de la contención con las pruebas, la disponibilidad y la reversibilidad.
 - Correlacione los hallazgos con el historial de identidades, recursos y eventos para evaluar el alcance.
 - Restaure desde un estado seguro conocido y verifique que la amenaza no regrese.
 - Convierta los hallazgos del incidente en mejoras de control asignadas y comprobables.
+:::
 
 ## Resumen
 

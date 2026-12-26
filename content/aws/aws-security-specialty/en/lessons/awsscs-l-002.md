@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform's security team receives GuardDuty findings in several account consoles, but the on-call engineer sees only email summaries with no link to the affected resource. During a response, analysts discover that an automatically suppressed finding never reached the notification workflow. The team must route selected events centrally, retain investigation data, and define what suppression means for the workflow.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,75 @@ For retention, the security team decides whether to export the full finding even
 
 Finally, the team reviews suppression rules with service owners. A rule may be reasonable for a known benign test resource, but it should be narrowly scoped and periodically reviewed. If the risk changes, remove or revise the suppression. The design record should say whether suppression intentionally prevents EventBridge notification, so responders do not mistake silence for absence of activity.
 
-## Common pitfalls
+### Routing review: verify the event that disappeared
 
+Use one finding identifier as a trace key. Compare its source account and Region, finding type, and severity with the EventBridge rule pattern, then inspect whether it matched and which target was invoked. A target that received another finding does not prove this event followed the same path. Review suppression as a deliberate routing decision: determine whether the event is hidden only from a notification or also removed from a response queue, and document who may suppress it and how that action is audited. The analyst needs a link to the affected resource and enough source context to begin triage. After adjusting the rule, replay or generate a safe representative event and confirm both the central record and the intended on-call notification. Avoid broadening every rule to forward all findings without considering volume and ownership; selected routing should preserve meaningful signals while retaining a way to investigate suppressed records.
+
+:::predict Several GuardDuty findings arrive in account consoles, but one suppressed finding never starts notification; what should the response owner verify before changing suppression?
+Trace the finding through the routing rule and target, and confirm whether suppression intentionally excludes it from downstream workflow. Define suppression semantics explicitly, preserve the finding for investigation when required, and test a representative selected event through the central notification path with the affected resource link intact.
+:::
+```oca-lab
+{
+  "id": "awsscs-002-finding-route-suppression",
+  "type": "branch",
+  "title": "Trace the suppressed finding through central routing",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "An automatically suppressed GuardDuty finding did not notify the on-call engineer. What should the responder inspect first?",
+      "choices": [
+        {
+          "label": "Trace the finding ID through the EventBridge pattern, suppression decision, and target invocation record.",
+          "verdict": "best",
+          "outcome": "The team can identify whether the event was excluded, failed to match, or failed at delivery.",
+          "explain": "A missing notice can occur at multiple points. Following one finding and its event records preserves the distinction before a rule is changed.",
+          "next": "semantics"
+        },
+        {
+          "label": "Disable every suppression rule and forward all findings to the same email target.",
+          "verdict": "avoid",
+          "outcome": "Notification volume may increase while the original routing failure remains unidentified.",
+          "explain": "Broadly removing suppression does not show where this finding left the path and can overwhelm responders. Trace the selected event first."
+        }
+      ]
+    },
+    "semantics": {
+      "prompt": "The rule intentionally suppresses a low-priority finding from email. What should the security owner confirm?",
+      "choices": [
+        {
+          "label": "Confirm the finding remains available for investigation where required, and document exactly which downstream action suppression skips.",
+          "verdict": "best",
+          "outcome": "Analysts can distinguish notification filtering from loss of the underlying investigation record.",
+          "explain": "Suppression needs an explicit workflow meaning and audit trail. A quiet notification path should not silently erase evidence the team needs. "
+        },
+        {
+          "label": "Treat suppression as proof the finding is harmless and delete its record.",
+          "verdict": "avoid",
+          "outcome": "The team loses the ability to review the finding and its affected resource later.",
+          "explain": "Suppression is a routing choice, not a threat verdict. Preserve records according to the response and retention requirements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Creating a rule without a target.** A pattern by itself does not notify or process anyone.
 - **Assuming the rule sees every possible finding.** Suppression rules can prevent automatically archived findings from reaching EventBridge.
 - **Treating a notification as durable evidence.** Plan explicit retention for findings needed beyond the service retention period.
 - **Using a broad pattern for automated changes.** Narrow the match and constrain permissions before enabling remediation.
 - **Ignoring repeat-event frequency.** Understand aggregation before interpreting quiet periods as resolved incidents.
 - **Testing only the detector.** Exercise rule matching, target permissions, subscriber delivery, and the responder handoff.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish event production from EventBridge routing and target processing.
 - Select an event pattern that captures the required security findings.
 - Recognize the delivery effect of GuardDuty suppression rules.
 - Choose targets according to notification, automation, and retention needs.
 - Check aggregation frequency and downstream failure visibility.
+:::
 
 ## Summary
 

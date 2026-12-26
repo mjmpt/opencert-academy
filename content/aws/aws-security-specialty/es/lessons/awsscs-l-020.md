@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-020
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: es
 title: Encuentre vulnerabilidades de cómputo y gestione el cumplimiento de parches
-summary: Combine los hallazgos de imágenes y del entorno de ejecución con una implementación de parches controlada y evidencia
-  de cumplimiento significativa.
+summary: Combine los hallazgos de imágenes y del entorno de ejecución con una implementación de parches controlada y evidencia de cumplimiento
+  significativa.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+  - 'Basic scanning provides the following:'
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - automates the process of patching managed nodes
+  - patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios detecta una falla crítica en una biblioteca incluida en una imagen que usan varios servicios. La misma cuenta tiene instancias EC2 antiguas a las que les faltan actualizaciones del sistema operativo. El equipo de respuesta necesita identificar la exposición, aplicar parches de forma segura y mostrar qué sistemas siguen en riesgo.
+:::
 
 ## Lo que necesita saber
 
@@ -62,21 +93,25 @@ Un registro operativo útil incluye la versión de la línea base, la hora de la
 
 Si faltan hallazgos, compruebe la habilitación del servicio, la cobertura de recursos compatibles, la configuración de análisis del repositorio y si el artefacto está archivado. Para el estado de los parches, compruebe si el nodo está administrado, si la operación se completó correctamente y cuándo se capturó su instantánea de cumplimiento. La falta de un resultado puede indicar falta de cobertura y no ausencia de vulnerabilidades.
 
-## Errores comunes
+:::predict El resumen criptográfico de la imagen de producción actual tiene un hallazgo crítico en una biblioteca, y varios nodos EC2 muestran cumplimiento de parches según una operación antigua. ¿Qué pruebas hacen falta antes de informar que se corrigió?
+Vincule el hallazgo con el resumen criptográfico desplegado y los servicios afectados, reconstruya y pruebe una imagen aprobada, y luego confirme el despliegue de su nuevo resumen y los resultados actualizados del análisis. Para EC2, compruebe la cobertura de los nodos administrados y la hora de cada instantánea de cumplimiento, ejecute un análisis actual con la base aprobada y despliegue los parches mediante una instancia canaria y un proceso de mantenimiento controlado. Verifique la versión real del paquete y el estado del servicio después del cambio. No describa la flota como libre de problemas si faltan nodos, no están disponibles o solo figuran en datos de cumplimiento obsoletos.
+:::
 
+:::warning Errores comunes
 - Considerar que un análisis exitoso de una imagen constituye una aprobación permanente ignora las vulnerabilidades divulgadas posteriormente. Use un enfoque que actualice los hallazgos después de la publicación.
 - Equiparar el cumplimiento de parches con la seguridad general pasa por alto la identidad, la configuración y la exposición. Mantenga esos controles en líneas de revisión separadas.
 - Instalar de inmediato todas las actualizaciones disponibles puede interrumpir las cargas de trabajo. Use líneas base, grupos canarios y validación del estado.
 - Esperar que Patch Manager realice una actualización principal del sistema operativo confunde la aplicación de parches con la migración. Planifique las actualizaciones como un cambio independiente.
 - Cerrar una excepción sin comprobar el recurso real deja la exposición sin resolver. Confirme la versión corregida o conserve una decisión de riesgo documentada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija un tipo de análisis que cubra las clases de paquetes y los plazos necesarios.
 - Distinga los hallazgos de vulnerabilidades conocidas del comportamiento sospechoso en tiempo de ejecución.
 - Use líneas base de parches para definir el cumplimiento y comprenda sus límites.
 - Elija entre solo análisis y análisis e instalación según los requisitos del cambio.
 - Compruebe la cobertura de administración y la actualidad de los hallazgos antes de concluir que una flota está libre de problemas.
+:::
 
 ## Resumen
 

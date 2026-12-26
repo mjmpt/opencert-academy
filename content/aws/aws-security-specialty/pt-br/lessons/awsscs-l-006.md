@@ -1,17 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-006
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: pt-br
 title: Preserve as evidências dos logs e comprove a integridade da entrega
-summary: Crie um arquivo de logs defensável separando os controles de entrega, acesso, validação de integridade, criptografia
-  e retenção.
+summary: Crie um arquivo de logs defensável separando os controles de entrega, acesso, validação de integridade, criptografia e retenção.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS)
+  checked: '2026-12-13'
+  expect:
+  - This file is called a digest file.
+  - validate the integrity of CloudTrail log files
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with S3 Object Lock (AWS)
+  checked: '2026-12-13'
+  expect:
+  - write-once-read-many (WORM) model
+  - retention period
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  title: Encrypting CloudTrail log files with AWS KMS keys (SSE-KMS) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - SSE-KMS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de pagamentos regulamentada recebe uma constatação de auditoria: seu bucket central do CloudTrail contém anos de eventos, mas administradores com permissões amplas do S3 podem excluir objetos, e ninguém consegue demonstrar se os arquivos entregues foram alterados após a chegada. A equipe tem uma conta de segurança separada, uma trilha da organização e uma política de retenção aprovada pelo departamento jurídico. A correção deve preservar as evidências sem fazer com que cada consulta de resposta a incidentes dependa de um especialista, e deve evitar interromper a entrega da trilha quando os controles de acesso forem reforçados.
 
 O líder de segurança divide o problema em perguntas distintas. Os eventos estão sendo gerados e entregues? Um revisor consegue detectar alterações? Um operador ou administrador comprometido pode remover evidências retidas? Quem pode ler o arquivo e quem pode descriptografá-lo? Esses controles se sobrepõem, mas nenhum deles comprova todos os outros. Uma gravação bem-sucedida comprova a entrega naquele momento. A criptografia protege a confidencialidade. A retenção de objetos restringe a exclusão. A validação de arquivos de log do CloudTrail fornece evidências de integridade para os arquivos de log e de resumo entregues pelo CloudTrail. Um projeto defensável especifica qual controle responde a cada pergunta e testa as interações antes da implantação.
+:::
 
 ## O que você precisa saber
 
@@ -64,20 +93,24 @@ A política da chave é testada dos dois lados. Uma entrega representativa da tr
 
 Para o monitoramento operacional, os alarmes abrangem erros de entrega e alterações na trilha, na política do bucket do S3, na política da chave do KMS e na configuração de retenção. Um exercício periódico seleciona um intervalo de amostra, valida seus arquivos do CloudTrail, recupera uma amostra como investigador, verifica se o controle de retenção se aplica e confirma que os resultados são registrados no registro de auditoria. Isso comprova o fluxo de trabalho entre suas dependências, em vez de testar apenas se existe um bucket.
 
-## Erros comuns
+:::predict O bucket de segurança recebe arquivos do CloudTrail, mas administradores amplos de S3 podem excluí-los e as pessoas que revisam não conseguem demonstrar a integridade dos arquivos. Que controles distintos a equipe deve validar?
+Confirme que a validação de arquivos de log do CloudTrail está habilitada e que os arquivos de resumo podem ser verificados; use um controle de retenção aprovado que restrinja a exclusão e revise o acesso de privilégio mínimo ao S3 e ao KMS. Teste se a entrega da trilha continua funcionando após mudanças na política, pois integridade, retenção, confidencialidade e entrega tratam de riscos diferentes.
+:::
 
+:::warning Erros comuns
 - **Tratar a validação como prevenção.** A validação pode revelar alterações ou material ausente. Ela não impede que um principal autorizado exclua um objeto sem proteção de retenção. Adicione retenção e permissões restritivas.
 - **Tratar a retenção como autenticidade.** O Object Lock preserva um objeto de acordo com o modo e o período configurados. Valide os arquivos do CloudTrail e proteja o processo que configura a trilha e o arquivo.
 - **Reforçar a política do bucket sem testar a entrega.** Uma condição ou caminho de recurso que exclua a trilha pode interromper a chegada de novos logs. Teste com a trilha real e monitore o status da entrega após as alterações.
 - **Criptografar sem testar o caminho do KMS.** Uma política de chave pode bloquear as gravações do CloudTrail ou a leitura pelos responsáveis pela resposta. Verifique as duas operações usando as identidades pretendidas antes da implantação.
 - **Supor que uma validação bem-sucedida comprova a telemetria completa.** A validação verifica a integridade dos logs entregues. Teste separadamente a cobertura de eventos, os seletores, a inclusão de contas e Regiões e a integridade da entrega.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie a validação de integridade, a retenção imutável, a criptografia e o controle de acesso pelos riscos que cada um trata.
 - Selecione controles de arquivamento de logs que preservem evidências entre contas e mantenham a entrega funcional.
 - Identifique como as permissões da chave do KMS afetam tanto a entrega do CloudTrail quanto a investigação.
 - Explique por que os arquivos de resumo e a configuração protegida do arquivo são importantes para uma análise posterior de integridade.
+:::
 
 ## Resumo
 

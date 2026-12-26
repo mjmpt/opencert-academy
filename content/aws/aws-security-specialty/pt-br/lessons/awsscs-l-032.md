@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: pt-br
 title: Governar chaves do KMS que protegem dados armazenados
 summary: Separe a administração de chaves do uso criptográfico e preserve o acesso durante a rotação e a recuperação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html
+  title: Default key policy
+  checked: '2026-12-13'
+  expect:
+  - If you don't provide one, AWS KMS creates one for you.
+  - key administrators have permissions to manage the KMS key
+  - key users to use the KMS key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+  - IAM groups are not valid principals in a key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+  - change your applications or aliases to use the new KMS keys
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa financeira está migrando exportações do S3 e backups de banco de dados para chaves do KMS gerenciadas pelo cliente. Durante a revisão, a equipe de segurança descobre que um engenheiro pode tanto reescrever políticas de chaves quanto descriptografar todos os conjuntos de dados. A equipe precisa separar as responsabilidades operacionais e estabelecer um ciclo de vida seguro para as chaves que protegem backups retidos.
+:::
 
 ## O que você precisa saber
 
@@ -61,21 +98,71 @@ Antes de excluir uma chave, o responsável pelos dados pesquisa referências no 
 
 Para cada chave, registre sua finalidade, conta proprietária, região, função administradora, funções de usuário, serviços integrados, configuração de rotação, procedimento de recuperação e responsável pela exclusão. Revise as alterações na política da chave como alterações de privilégios de identidade. Mantenha a administração da chave e o acesso aos dados em funções separadas quando o modelo operacional permitir. Verifique as permissões novamente após uma migração de carga de trabalho, pois concessões de chave obsoletas podem preservar o acesso por mais tempo do que o previsto.
 
-## Armadilhas comuns
+:::predict A revisão financeira constata que um engenheiro pode editar uma política de chave KMS e descriptografar todos os backups retidos. Qual controle o responsável deve priorizar?
+Separe a administração da política do uso da chave, restrinja ambas as permissões a funções e conjuntos de dados aprovados e mantenha um caminho de recuperação testado para o acesso aos backups.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "Separe as responsabilidades pelas chaves",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A empresa financeira constata que um engenheiro pode alterar a política da chave e descriptografar todos os conjuntos de backup. O que a revisão de acesso deve recomendar?",
+      "choices": [
+        {
+          "label": "Separe as alterações da política da chave do uso aprovado dos backups.",
+          "verdict": "best",
+          "outcome": "Nenhuma função rotineira deve controlar tanto a delegação quanto o acesso ao texto sem formatação.",
+          "explain": "Separe as responsabilidades e limite o uso da chave à função de backup e à chave necessária.",
+          "next": "rollout"
+        },
+        {
+          "label": "Mantenha a função combinada e registre cada uso em um chamado.",
+          "verdict": "avoid",
+          "outcome": "O caminho de acesso amplo continua disponível entre as revisões.",
+          "explain": "Um chamado não reduz a autoridade permanente sobre a política e a descriptografia."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "Um backup retido precisa ser restaurado durante um teste de recuperação agendado. O que o responsável deve verificar primeiro?",
+      "choices": [
+        {
+          "label": "Conceda permissão de descriptografia a toda a equipe financeira para o teste.",
+          "verdict": "avoid",
+          "outcome": "O teste amplia o acesso para além da carga de trabalho de recuperação.",
+          "explain": "Use a função de restauração identificada e não elimine nenhum limite ampliando o acesso."
+        },
+        {
+          "label": "Confirme que a função de restauração pode usar a chave e que o responsável pela política pode revisar as alterações.",
+          "verdict": "best",
+          "outcome": "O acesso de recuperação é testado com administração de chaves sob responsabilidade definida.",
+          "explain": "O fluxo de restauração precisa de uso autorizado da chave sem combinar responsabilidades."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Presumir que uma permissão do IAM é suficiente.** Confirme se a política da chave permite a delegação do IAM ou nomeia diretamente o principal.
 - **Tratar administradores e usuários como a mesma função.** Administradores de políticas podem delegar o uso, portanto controle rigorosamente as alterações de política.
 - **Colocar um grupo do IAM na política da chave.** Use um principal de função válido ou a delegação do IAM com uma política associada ao grupo.
 - **Equiparar rotação à criptografia novamente com uma nova chave.** A rotação do material e a migração para uma nova chave do KMS atendem a requisitos diferentes.
 - **Excluir uma chave após verificar apenas os recursos ativos.** Snapshots e backups retidos ainda podem precisar dela por anos.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Determine se uma falha de acesso decorre da política da chave, da política de identidade, de uma concessão ou da política de endpoint.
 - Diferencie permissões de administração da chave das permissões de uso criptográfico.
 - Escolha a delegação do IAM ou um principal de função quando a associação à equipe mudar com frequência.
 - Explique por que a rotação não elimina a necessidade de reter o material da chave para textos cifrados antigos.
 - Avalie a exclusão de chaves considerando as dependências de backup e recuperação.
+:::
 
 ## Resumo
 

@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives an audit finding after a database password appears in a deployment repository. The application team also shares one database login across a batch job and two web services. You must move the credential to a controlled store, limit which workloads can retrieve it, and establish a rotation process that does not cause an avoidable outage.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ Plan rotation with measurable checks. Record its state without copying the crede
 
 After deployment, monitor rotation failures and authentication errors. Route alerts to an owner who can distinguish a failed rotation from an application outage. If the rotation fails before the target accepts the new value, preserve service and investigate the stage that failed. If the target changed but the secret store did not advance to the expected version, follow the documented recovery procedure for that rotation strategy. Never solve a rotation incident by printing the value into a shared terminal transcript.
 
-## Common pitfalls
+:::predict A database password was committed to a deployment repository, and three workloads share it. What should the incident owner do first?
+Treat the credential as exposed, rotate it at the database, move the new value to the approved secret store, and migrate workloads to distinct least-privilege access.
+:::
 
+:::warning Common pitfalls
 - **Treating encrypted storage as automatic rotation.** `SecureString` protects a value at rest, but a separate process must change the target credential and stored value.
 - **Granting account-wide read access.** Scope the role to the secret it needs, then add KMS permissions only when required by the selected key.
 - **Rotating without testing consumers.** Validate fresh connections, caches, pools, and restart behavior before production scheduling.
 - **Putting credentials in command arguments.** Shell history, process inspection, and automation logs can expose literal values.
 - **Believing secret metadata is confidential.** Keep names and descriptions free of passwords, tokens, and sensitive customer details.
 - **Assuming successful retrieval means safe handling.** Review application logs, traces, and error reporting so retrieved values do not escape.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Secrets Manager when credentials need managed rotation or other secret lifecycle controls.
 - Distinguish secret storage from the IAM and KMS permissions required to retrieve plaintext.
 - Design workload access around a role and a narrowly scoped secret resource.
 - Identify metadata, command-line, and logging paths that can reveal sensitive values.
 - Treat rotation as a coordinated change to the store, the target system, and application consumers.
+:::
 
 ## Summary
 

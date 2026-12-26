@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company operates customer workloads in 18 AWS accounts. A compromised deployment credential could affect several accounts, yet responders currently share a broad administrator role that is rarely used and has not been exercised. The security architect must design a response plan that gives responders timely access, defines safe automated actions, and leaves an auditable record.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,24 @@ The team also configures an event to create an OpsItem for a selected alarm, wit
 | Automatic remediation | Stable, low-risk action with reliable conditions | Guardrails, idempotency, monitoring, tested rollback |
 | Break-glass access | Exceptional action outside routine permissions | Activation criteria, logging, notification, review |
 
-## Common pitfalls
+:::predict The new payment account has an unfamiliar provisioning path and no tested responder role. Should the runbook attempt containment there?
+No. The incident lead should pause before the mutating step, confirm the account identity and approved responder access path, and use the read-only investigation role to establish scope. The account inventory must identify how the account was created and which role is actually configured. If the runbook cannot validate its target and caller, it should stop without changing resources. The team can then provision or approve the correct role, test its trust and permissions, and resume under incident command with an execution record.
+:::
 
+:::warning Common pitfalls
 - **Assuming `OrganizationAccountAccessRole` exists everywhere.** Invited and differently provisioned accounts may not receive it. Inventory account creation methods and test access.
 - **Giving a runbook administrator permissions.** Its service role should cover only the actions and resources required by the workflow.
 - **Automating based on an unvalidated alarm.** A signal can be stale, duplicated, or benign. Validate target and incident context before disruptive remediation.
 - **Treating an OpsItem as an incident verdict.** OpsCenter organizes operational work. Human triage or defined logic must establish the security response.
 - **Ignoring partial failure.** Confirm the resulting resource state and make failures visible in the incident record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish response coordination from IAM authorization.
 - Select a runbook when remediation is repeatable and its inputs and permissions can be bounded.
 - Identify account provisioning differences that affect cross-account responder access.
 - Balance automatic remediation with approval for high-impact actions.
+:::
 
 ## Summary
 

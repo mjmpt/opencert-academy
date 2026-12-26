@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-002
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ko
 title: 보안 탐지 결과를 실행 가능한 워크플로로 라우팅
 summary: EventBridge 규칙과 대상을 사용해 유용한 컨텍스트와 보존 기간을 유지하면서 GuardDuty 탐지 결과를 대응 담당자에게 전달합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Aggregate security and monitoring events
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - GuardDuty automatically publishes (sends) findings as events to Amazon EventBridge
+  - create an EventBridge rule and a target for GuardDuty
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  title: Amazon EventBridge event bus (AWS)
+  checked: '2026-12-13'
+  expect:
+  - EventBridge then evaluates the event against each rule defined for that event bus
+  - EventBridge then sends the event to the targets specified for that rule.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 결제 플랫폼의 보안 팀은 여러 계정 콘솔에서 GuardDuty 탐지 결과를 받지만, 대기 중인 엔지니어에게는 영향을 받은 리소스 링크가 없는 이메일 요약만 표시됩니다. 대응 중 분석가들은 자동으로 억제된 탐지 결과가 알림 워크플로에 도달하지 않았다는 사실을 발견합니다. 팀은 선택한 이벤트를 중앙에서 라우팅하고, 조사 데이터를 보존하며, 억제가 워크플로에서 어떤 의미인지 정의해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -65,22 +96,75 @@ SNS는 구독자에게 알림을 팬아웃할 수 있습니다. Lambda는 이벤
 
 마지막으로 팀은 서비스 소유자와 억제 규칙을 검토합니다. 알려진 정상 테스트 리소스에 대한 규칙은 타당할 수 있지만 범위를 좁게 설정하고 정기적으로 검토해야 합니다. 위험이 바뀌면 억제를 제거하거나 수정하세요. 대응 담당자가 무응답을 활동 부재로 오해하지 않도록 설계 기록에 억제가 의도적으로 EventBridge 알림을 차단하는지 명시해야 합니다.
 
-## 일반적인 실수
+### 라우팅 검토: 사라진 이벤트 확인하기
 
+탐지 결과 ID 하나를 추적 키로 사용하세요. 소스 계정과 리전, 탐지 결과 유형 및 심각도를 EventBridge 규칙 패턴과 대조한 다음, 일치 여부와 호출된 대상이 무엇인지 확인하세요. 다른 탐지 결과를 받은 대상이 있다고 해서 이 이벤트도 같은 경로를 거쳤다는 뜻은 아닙니다. 억제를 의도적인 라우팅 결정으로 검토하세요. 이벤트가 알림에서만 숨겨지는지, 대응 대기열에서도 제거되는지 확인하고, 누가 억제할 수 있으며 그 작업을 어떻게 감사하는지 기록하세요. 분석가가 분류를 시작할 수 있도록 영향을 받은 리소스 링크와 충분한 출처 정보가 필요합니다. 규칙을 조정한 뒤 안전한 대표 이벤트를 재생하거나 생성하고, 중앙 기록과 지정된 당직 알림이 모두 도착하는지 확인하세요. 양과 담당자를 고려하지 않은 채 모든 규칙을 넓혀 모든 탐지 결과를 전달하지 마세요. 선별 라우팅은 의미 있는 신호를 보존하면서 억제된 기록도 조사할 방법을 남겨야 합니다.
+
+:::predict 여러 GuardDuty 탐지 결과가 계정 콘솔에 도착하지만, 억제된 한 건은 알림을 시작하지 않습니다. 대응 담당자는 억제 설정을 바꾸기 전에 무엇을 확인해야 합니까?
+라우팅 규칙과 대상을 따라 탐지 결과를 추적하고, 억제가 후속 워크플로에서 해당 항목을 의도적으로 제외하는지 확인합니다. 억제의 의미를 명확히 정하고, 필요한 경우 탐지 결과를 조사 가능하게 보존하며, 영향을 받은 리소스 링크가 유지된 상태로 대표 이벤트가 중앙 알림 경로를 통과하는지 시험합니다.
+:::
+```oca-lab
+{
+  "id": "awsscs-002-finding-route-suppression",
+  "type": "branch",
+  "title": "억제된 탐지 결과를 중앙 라우팅 경로에서 추적하기",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "GuardDuty 탐지 결과가 자동으로 억제되어 당직 엔지니어에게 알림이 가지 않았습니다. 대응 담당자는 무엇부터 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "EventBridge 패턴, 억제 결정, 대상 호출 기록을 따라 탐지 결과 ID를 추적합니다.",
+          "verdict": "best",
+          "outcome": "팀은 이벤트가 제외되었는지, 규칙과 일치하지 않았는지, 전달 과정에서 실패했는지 확인할 수 있습니다.",
+          "explain": "알림이 누락되는 지점은 여러 곳일 수 있습니다. 탐지 결과 하나와 관련 이벤트 기록을 따라가면 규칙을 바꾸기 전에 각 가능성을 구별할 수 있습니다.",
+          "next": "semantics"
+        },
+        {
+          "label": "모든 억제 규칙을 비활성화하고 모든 탐지 결과를 동일한 이메일 대상으로 전달합니다.",
+          "verdict": "avoid",
+          "outcome": "원래 라우팅 실패 원인은 밝혀지지 않은 채 알림량만 늘어날 수 있습니다.",
+          "explain": "억제를 광범위하게 없애도 이 탐지 결과가 경로에서 어디서 빠졌는지는 알 수 없고 대응 담당자가 과부하될 수 있습니다. 먼저 선택한 이벤트를 추적하세요."
+        }
+      ]
+    },
+    "semantics": {
+      "prompt": "규칙이 낮은 우선순위 탐지 결과를 이메일에서 의도적으로 억제합니다. 보안 담당자는 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "필요한 경우 탐지 결과를 조사에 계속 사용할 수 있는지 확인하고, 억제로 건너뛰는 후속 작업이 정확히 무엇인지 기록합니다.",
+          "verdict": "best",
+          "outcome": "분석가는 알림 필터링과 조사 원본 기록의 손실을 구별할 수 있습니다.",
+          "explain": "억제에는 명시적인 워크플로 의미와 감사 기록이 필요합니다. 알림 경로를 조용하게 만든다고 팀에 필요한 근거까지 사라져서는 안 됩니다."
+        },
+        {
+          "label": "억제를 탐지 결과가 무해하다는 증거로 보고 기록을 삭제합니다.",
+          "verdict": "avoid",
+          "outcome": "팀은 나중에 탐지 결과와 영향을 받은 리소스를 검토할 수 없게 됩니다.",
+          "explain": "억제는 라우팅 선택이며 위협 판정이 아닙니다. 대응 및 보존 요구사항에 따라 기록을 보존하세요."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **대상 없이 규칙을 생성합니다.** 패턴만으로는 누구에게도 알림을 보내거나 이벤트를 처리하지 않습니다.
 - **규칙이 모든 탐지 결과를 확인한다고 가정합니다.** 억제 규칙은 자동으로 보관된 탐지 결과가 EventBridge에 도달하지 못하게 할 수 있습니다.
 - **알림을 영구적인 증거로 취급합니다.** 서비스 보존 기간보다 오래 보관해야 하는 탐지 결과는 명시적으로 보존 계획을 세우세요.
 - **자동 변경에 광범위한 패턴을 사용합니다.** 수정 작업을 활성화하기 전에 매칭 범위를 좁히고 권한을 제한하세요.
 - **반복 이벤트 빈도를 무시합니다.** 조용한 기간을 인시던트 해결로 해석하기 전에 집계 동작을 파악하세요.
 - **탐지기만 테스트합니다.** 규칙 매칭, 대상 권한, 구독자 전달, 대응 담당자 인계까지 테스트하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 이벤트 생성과 EventBridge 라우팅 및 대상 처리를 구분합니다.
 - 필요한 보안 탐지 결과를 포착하는 이벤트 패턴을 선택합니다.
 - GuardDuty 억제 규칙이 전달에 미치는 영향을 파악합니다.
 - 알림, 자동화, 보존 요구 사항에 따라 대상을 선택합니다.
 - 집계 빈도와 다운스트림 실패 가시성을 확인합니다.
+:::
 
 ## 요약
 

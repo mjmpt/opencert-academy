@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: zh-hans
 title: 在不使用长期 AWS 密钥的情况下验证工作负载身份
 summary: 为机器身份选择角色凭证、OIDC 联合身份验证或跨账户角色代入。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+  - instance profile
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - JSON Web Token (JWT)
+  - map to an IAM role
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+  title: Temporary security credentials in IAM
+  checked: '2026-12-13'
+  expect:
+  - generated dynamically
+  - limited lifetime
+  - AWS Security Token Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在 Amazon EC2 上运行文档处理器，通过托管 CI 系统部署基础设施，并在单独的 AWS 账户中运行报告服务。以前使用的部署密钥曾被复制到构建变量中，项目转交给其他团队后，该密钥仍处于启用状态。安全团队需要每个工作负载都能证明自己的身份，同时不在代码或映像文件中存储可重复使用的 IAM 访问密钥。
+:::
 
 ## 需要了解的内容
 
@@ -57,22 +91,26 @@ OpenID Connect (OIDC) 联合身份验证允许外部工作负载提交来自已�
 
 诊断故障时，应分别检查令牌获取、角色代入、凭证刷新和服务授权。OIDC 令牌过期或被拒绝，通常指向颁发者、受众、主体或作业配置问题。STS 返回访问被拒绝，通常指向信任关系或源权限问题。凭证起初有效，之后失效，可能表示应用程序缓存了凭证，而没有使用可刷新的提供程序。代入角色后服务级别的访问被拒绝，则需要检查身份策略、资源策略、权限边界和组织控制。
 
-## 常见问题
+:::predict 证据核查：构建运行器当前在配置中存储了 IAM 访问密钥，而该工作负载支持 OIDC 联合身份验证。应采用哪种凭证方式替换已存储的密钥？
+配置工作负载，通过受支持的 OIDC 信任关系获取临时角色凭证。将角色信任限制为预期的身份声明，并且只授予构建所需的操作权限。验证凭证签发和权限，然后撤销并从运行器配置中删除长期密钥。
+:::
 
+:::warning 常见问题
 - **在容器映像中嵌入 IAM 访问密钥。** 使用角色或 OIDC 流程，让工作负载在运行时获取临时凭证。
 - **为共享主机上的所有进程授予 EC2 角色权限。** 在可行时分离工作负载或使用服务级角色。
 - **信任 OIDC 颁发者，却不设置声明条件。** 限制哪些工作负载身份可以使用其令牌交换角色凭证。
 - **认为角色信任策略会授予服务权限。** 信任策略控制角色代入；权限策略控制操作。
 - **在临时凭证过期后仍缓存这些凭证。** 使用受支持的提供程序刷新凭证，并处理刷新错误。
 - **认为成功代入角色就一定能访问资源。** 还要检查资源策略、KMS 密钥策略和组织控制。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用工作负载角色和临时凭证替换嵌入的长期密钥。
 - 将 EC2 应用程序与实例配置文件及基于角色的凭证传递方式相匹配。
 - 对兼容的外部自动化使用 OIDC 联合身份验证，无需存储 AWS 密钥。
 - 同时评估调用方代入角色的权限和目标角色的信任策略。
 - 将身份验证失败与授权失败分开排查。
+:::
 
 ## 总结
 

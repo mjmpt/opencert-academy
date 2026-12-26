@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-012
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ja
 title: 演習を実施し、対応計画を検証する
 summary: 演習と測定可能なチェックを使って、コミュニケーション、アクセス、対応手順の不足を明らかにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Recommend procedures to test and validate the effectiveness of an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - The phases should serve as guidance when you respond
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - Post-incident activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売プラットフォームには、文書化された対応計画と隔離手順書がありますが、新しい決済サービスが別のアカウントに移行して以来、どちらも演習されていません。監査中、対応担当者は手順書で古いリソースタグが使われていること、アプリケーションチームに復旧時の連絡先がないことを発見します。セキュリティマネージャーは、顧客トラフィックを妨げずにこうした問題を明らかにする演習プログラムを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -43,13 +71,13 @@ AWS Fault Injection Serviceは、AWSワークロードに障害を注入する�
 テスト計画書には、次のような簡潔なチェックリストを使えます。
 
 ```text
-Objective: verify detection-to-responder handoff and evidence access
-Scope: non-production account, one tagged test workload, one Region
-Start: facilitator issues the synthetic event
-Pass criteria: event routed, owner identified, log access confirmed
-Stop: real customer impact, scope violation, or unexpected resource change
-Evidence: timestamps, event ID, access result, decision record
-Follow-up: named owner and due date for each gap
+目的: 検知から対応者への引き継ぎと証拠へのアクセスを検証する
+対象範囲: 非本番アカウント、タグ付きテスト用ワークロード1つ、リージョン1つ
+開始: 進行役が模擬イベントを発行する
+合格条件: イベントが配送され、担当者が特定され、ログへのアクセスを確認できること
+停止条件: 実際の顧客への影響、対象範囲からの逸脱、予期しないリソース変更
+証拠: タイムスタンプ、イベントID、アクセス結果、判断記録
+後続対応: 各未解決点に担当者と期限を設定する
 ```
 
 実施後、チームはアラートが正しいキューに届いたものの、退職した従業員にページ通知が送られていたことを発見します。ロールの引き受けには成功しましたが、新しいアカウントがアーカイブアクセス方針に含まれていなかったため、テスト用ログのクエリに失敗しました。ファシリテーターは、これらを別々の発見事項として記録します。プラットフォームオーナーは当番ローテーションを更新し、中央ログ記録チームは方針を更新してレビューします。2回目のチェックで両方の変更を確認します。有意義な弱点を見つけるために、実際の侵害や広範な権限付与は必要ありませんでした。
@@ -65,20 +93,70 @@ Follow-up: named owner and due date for each gap
 | 合成アラート訓練 | ルーティング、受領確認、ログアクセス、ツール | 実際のインシデントに伴うあらゆる緊張を再現しない |
 | 管理された障害実験 | 定義済みの障害下におけるワークロードの動作 | それだけではセキュリティ調査手順を検証できない |
 
-## よくある落とし穴
+:::predict 支払いサービスのアカウントが移行されましたが、ランブックは古いリソースタグを選択したままで、復旧連絡先も登録されていません。演習では最初に何を明らかにすべきですか？
+封じ込めを行う前に、アカウント境界、対象の選択、人へのエスカレーション経路を検証します。無害なテストリソースを使って机上演習または管理されたシミュレーションを行います。オペレーターに対象のアカウントとリソースを特定してもらい、古いタグが検証で拒否され、対応可能な責任者に失敗が通知されるかを確認します。不一致の検知にかかった時間、修正を承認できる人、復旧責任者が明確かどうかを記録します。ランブックと連絡先一覧を更新し、同じシナリオを再実施して修正を確認します。文書を確認しただけでは、対応者が正しいアカウントに到達できることや、サービスを復旧できることは実証されません。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-012-exercise-branch",
+  "type": "branch",
+  "title": "アカウント移行の演習",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "支払いサービスは新しいアカウントにあります。隔離ランブックはまだ古いタグを選択し、復旧連絡先もありません。演習の責任者は最初に何をテストすべきですか？",
+      "choices": [
+        {
+          "label": "無害なテストリソースを使い、アカウント、対象、連絡先を確認する。",
+          "verdict": "best",
+          "outcome": "顧客に影響を与えずに、古い対象指定とエスカレーションの不備を明らかにできる。",
+          "explain": "管理された演習で、新しいアカウントにおいて文書化された手順が機能するかを確認できる。",
+          "next": "second"
+        },
+        {
+          "label": "実際にどうなるかを確かめるため、本番リソースに古いランブックを実行する。",
+          "verdict": "avoid",
+          "outcome": "誤ったリソースが変更されるおそれがあり、復旧の責任者も不明なままである。",
+          "explain": "本番環境での実行では、未検証の対象を安全にテストできない。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "チームはタグを修正し、復旧責任者を追加しました。次に行う最善の対応は何ですか？",
+      "choices": [
+        {
+          "label": "文書を編集したので監査項目を完了にする。",
+          "verdict": "avoid",
+          "outcome": "実際のアクセス経路と復旧手順は未検証のままである。",
+          "explain": "文書の更新だけでは、運用準備が整ったことにならない。"
+        },
+        {
+          "label": "シナリオを再実施し、対象の拒否、エスカレーション、復旧の引き継ぎを確認する。",
+          "verdict": "best",
+          "outcome": "改訂した手順が最初から最後まで機能した証拠をチームが得られる。",
+          "explain": "演習を再実施すれば、修正を検証し、測定可能な結果を記録できる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **文書だけをテストする。** 文書に記載されたツールとアクセス経路を担当者が使えることを確認します。
 - **範囲を定めずに本番シナリオを実施する。** 実リソースを使う演習を始める前に、範囲、中止権限、復旧方法を定めます。
 - **レジリエンスとインシデント対応を混同する。** フォールトテストでアプリケーションの動作を検証しても、エスカレーションや証拠に関するワークフローが未テストのままになることがあります。
 - **アラートが発火しただけで成功と判断する。** シグナルが割り当て、調査、意思決定、対応、検証へと進む過程を追います。
 - **再テストせずに発見事項をクローズする。** 同じテスト条件で修正済みのロール、連絡先、連携機能が動作することを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - テストする成果に合わせて、机上演習、技術訓練、障害実験を使い分けます。
 - 安全な範囲、承認、停止条件、証拠収集を推奨します。
 - 組織が定めた基準に照らして、引き継ぎとアクセスを測定します。
 - 演習後の不足を、検証が必要な担当者付きの改善項目として扱います。
+:::
 
 ## まとめ
 

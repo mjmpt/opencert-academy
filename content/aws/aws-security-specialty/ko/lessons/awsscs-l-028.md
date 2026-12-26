@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: ko
 title: 경계, 태그, 세션 정책으로 위임된 액세스 제한
 summary: 역할 기반 권한 부여와 속성 기반 권한 부여 중에서 선택하고, 안전한 위임을 위해 경계를 사용하며, 과도한 권한을 조사합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - permissions boundary
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - session policies
+  - do not grant permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 운영팀은 배포 중에 애플리케이션 역할을 생성해야 합니다. 최근 검토에서 위임된 역할 하나가 계약업체가 사용하는 임시 역할에 관리자 액세스 권한을 연결한 사실이 발견되었습니다. 클라우드 보안 책임자는 팀이 승인된 역할을 생성할 수 있도록 허용하면서, 팀이 생성하는 어떤 역할도 플랫폼에서 허용된 서비스 집합을 초과하지 않도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,22 +94,26 @@ IAM Access Analyzer는 계정이나 조직 외부에 공유된 리소스를 식�
 
 권한 부여 기록에 워크로드 소유자, 신뢰하는 보안 주체, 허용된 작업, 리소스 범위, 조건, 경계, 조직 제어 및 검토 날짜를 문서화합니다. 와일드카드 리소스나 광범위한 작업을 사용하는 이유도 기록합니다. ABAC의 경우 태그 권한 주체와 허용된 어휘를 명시합니다. 이렇게 하면 검토자가 의도된 공유와 실수로 발생한 외부 액세스를 구분할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 근거 확인: 배포 역할은 애플리케이션 역할을 만들 수 있고, 검토 결과 관리자 권한도 부여할 수 있는 것으로 드러났습니다. 이 역할이 만드는 역할의 권한을 제한하려면 어떤 안전장치를 적용해야 합니까?
+위임된 역할이 가질 수 있는 최대 권한을 제한하는 권한 경계를 적용하고, 배포 역할이 연결할 수 있는 경계와 정책도 제한합니다. 경계 자체가 접근 권한을 부여하지 않는지 확인하고, 생성된 역할로 허용된 작업과 금지된 작업을 시험합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **권한 경계를 역할 정책으로 취급하는 경우.** 경계는 상한을 정의합니다. 역할에 작업에 필요한 작업만 부여하는 별도의 권한 부여 정책을 연결합니다.
 - **위임된 운영자가 상한을 변경하도록 허용하는 경우.** 일반 역할 생성과 경계 작성 및 연결 제어를 분리합니다.
 - **변경 가능한 태그를 신뢰하는 경우.** 태그 쓰기 작업을 보호하고 누락, 형식 오류, 불일치 값을 테스트합니다.
 - **서로 관련 없는 워크로드에 하나의 역할을 사용하는 경우.** 세션 정책으로 세션 범위를 좁힐 수 있지만 신뢰 및 수명 주기 요구 사항이 서로 다르면 별도 역할이 필요한 경우가 많습니다.
 - **Access Analyzer 결과를 자동으로 악의적인 것으로 취급하는 경우.** 보안 주체와 비즈니스 목적을 확인한 다음 액세스 범위를 좁히거나 문서화합니다.
 - **성공 사례만 테스트하는 경우.** 다른 프로젝트, 태그 누락, 경계 밖 작업에 대한 부정 테스트를 포함합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 안정적인 업무에는 RBAC를 선택하고, 신뢰할 수 있는 속성으로 권한 부여를 안전하게 확장할 수 있을 때는 ABAC를 선택합니다.
 - 태그 거버넌스가 ABAC 보안 설계의 일부인 이유를 설명합니다.
 - 권한 부여는 별도로 유지하면서 위임된 역할 생성을 제한하기 위해 권한 경계를 사용합니다.
 - 세션 정책은 임시 권한을 좁히며 추가 액세스 권한을 부여하지 않는다는 점을 파악합니다.
 - 의도하지 않은 액세스는 Access Analyzer로, 권한 부여 실패는 정책 시뮬레이션과 실제 정책 검토로 조사합니다.
+:::
 
 ## 요약
 

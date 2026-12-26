@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider has grown from one AWS account to twelve. Application teams share production resources with experiments, finance cannot attribute costs cleanly, and the security team has no isolated place to run organization-wide tools. The cloud lead must set account boundaries that let teams deploy while central staff retain governance and audit access.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,26 @@ For an existing member account, agree on the target OU and inspect the policies 
 
 At closeout, test from the account itself. Confirm that central staff can assume approved roles, workload owners can complete expected tasks, and logging arrives in its central destination. Check CloudTrail events for account creation and organizational changes. A successful account move proves that the hierarchy changed; it does not prove that every integration or operating procedure still works.
 
-## Common pitfalls
+:::predict The provider needs isolated security tooling and cost ownership across twelve accounts. Where should the cloud lead place shared security operations?
+Use a dedicated member security account for supported shared tools, with organization governance and audit access managed through explicit roles.
+:::
 
+:::warning Common pitfalls
 - Putting shared security tooling in the management account increases the impact of routine mistakes. Use a dedicated member account where supported.
 - Treating an SCP as an allow policy leads to missing permissions. Attach the required IAM grants as well.
 - Assuming SCPs constrain management-account users is incorrect. Protect that account with separate identity and operational controls.
 - Creating accounts directly in Organizations under Control Tower can leave them outside Control Tower enrollment. Use Account Factory or its API for governed provisioning.
 - Applying a root-level deny without a pilot can break required services across the organization. Test on a pilot OU and inspect service usage first.
 - Building OUs only around departments can mix production and development controls. Organize around policy and operational needs, then use tags for reporting detail.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a multi-account structure that separates management, security tooling, and workloads.
 - Distinguish Organizations account hierarchy from Control Tower landing-zone orchestration.
 - Recognize the difference between an SCP permission ceiling and an IAM permission grant.
 - Account for OU inheritance when planning where a policy will apply.
 - Provision accounts through the governance workflow used by the organization.
+:::
 
 ## Summary
 

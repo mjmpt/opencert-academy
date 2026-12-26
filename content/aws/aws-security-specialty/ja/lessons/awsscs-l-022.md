@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: ja
 title: 信頼境界に沿ってVPCトラフィックを分割する
 summary: アプリケーションの通信フローに合うサブネット、セキュリティグループ、ネットワークACL、ファイアウォールの境界を選び、結果として生じる経路を検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design network segmentation based on security requirements
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - A subnet is a range of IP addresses in your VPC
+  - Use route tables to determine where network traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+  - Security groups are stateful
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Network ACLs
+  checked: '2026-12-13'
+  expect:
+  - allows or denies specific inbound or outbound traffic at the subnet level
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療分析会社が、レポートサービスをAWSに移行しています。現在、パブリックAPI、アプリケーションワーカー、データベースは1つのサブネットを共有しており、監査では一時的な管理ルールが削除されずに残っていることが判明しました。変更チケットでは、文書化されたAPIからワーカー、データベースへの通信フローを維持しながら、横方向の移動を制限する境界が求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -57,21 +94,71 @@ AWS Network Firewallは、集中検査やネットワークレベルのポリシ
 
 変更後にAPIが接続できない場合、運用担当者は1つの5タプルを追跡します。5タプルは、送信元アドレス、送信元ポート、宛先アドレス、宛先ポート、プロトコルです。ルートテーブルで次のホップを確認します。ACLを両方向とルール順で確認します。セキュリティグループの参照と実際のネットワークインターフェイスへの関連付けを検証します。VPC Flow Logsは、対応する観測ポイントでトラフィックが許可または拒否されたかを判断するのに役立ちますが、ルートの意図やアプリケーションの健全性の確認に代わるものではありません。
 
-## よくある落とし穴
+:::predict 証拠の確認: アプリケーション層には一つのポートでデータベースへ接続する必要がありますが、そのサブネットには無関係なワークロードもあります。チームはどの境界を最初に厳格化すべきですか。
+信頼関係と必要な通信経路に沿って、データベースとアプリケーションのワークロードを別々の境界に配置します。アプリケーションのセキュリティグループから、必要なポートでデータベースへ接続できるようにし、その後、サブネットのルートとネットワークACLに意図しない経路がないか確認します。ルールの範囲を絞り、許可する通信と拒否する通信を検証します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "サブネット境界を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "サービス用サブネットにはデータベース用サブネットへのルートがあり、アプリケーションはTCP 5432を使う必要があります。ワークロード間の経路を最も適切に制限する変更はどれですか。",
+      "choices": [
+        {
+          "label": "アプリケーションのセキュリティグループから、データベースのセキュリティグループへのTCP 5432接続を許可する。",
+          "verdict": "best",
+          "outcome": "範囲を絞ったワークロードルールにより、必要なアプリケーション通信を維持できます。",
+          "explain": "このルールでは、意図する送信元、宛先、ポートを指定します。",
+          "next": "second"
+        },
+        {
+          "label": "サブネット内のすべてのサービスに、すべてのデータベースポートの利用を許可する。",
+          "verdict": "avoid",
+          "outcome": "無関係なワークロードにも不要な接続権限が与えられます。",
+          "explain": "必要なのはTCP 5432を使うアプリケーション接続だけです。すべてのポートと送信元を許可すると、必要な範囲を超えます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Flow Logsには想定どおりの接続が記録されていますが、無関係な別のサブネットからもデータベースへ接続できます。レビューでは何をすべきですか。",
+      "choices": [
+        {
+          "label": "ログに想定した接続があるため、レビューを完了する。",
+          "verdict": "avoid",
+          "outcome": "無関係なサブネットからデータベースへのアクセスが残ります。",
+          "explain": "想定した通信の記録は、経路が一つ機能していることを示します。ネットワーク設定で許可されている別の経路がないことまでは証明しません。"
+        },
+        {
+          "label": "サブネットのルートとネットワークACLの範囲を調べ、不要な経路を削除してから、必要な通信を再確認する。",
+          "verdict": "best",
+          "outcome": "余分な経路を削除しても、アプリケーションからデータベースへ接続できます。",
+          "explain": "Flow Logsで確認できるのは観測された通信です。ルートとACLのレビューでは、引き続き利用可能な経路も特定できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - サブネットをファイアウォールとして扱う。サブネットは配置とアドレス範囲を定義します。ルートテーブルとフィルタリング制御は別々に確認してください。
 - すべての階層でVPC全体を送信元に指定する。必要な接続だけを許可するようルールの範囲を絞り、対応している場合はセキュリティグループ間の関係を使ってください。
 - ACLの戻りトラフィックを忘れる。ACLはステートレスです。関連するポート範囲を含め、要求と応答の両方向をモデル化してください。
 - ルートを変更せずにファイアウォールを追加する。必要な場合は、意図した経路が両方向で検査を通過することを確認してください。
 - 接続できることを最小権限の証明とみなす。必要なフローと禁止すべきフローをテストし、それらを許可したルールを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - セキュリティグループ、ネットワークACL、ネットワークファイアウォールを、それぞれの範囲と動作に合わせる。
 - ルーティングの判断とパケットフィルタリングの判断を分ける。
 - 文書化された信頼境界を中心に、パブリック、アプリケーション、データの各ワークロードを分割する。
 - ステートレスな制御がある場合は、両方向を追跡する。
 - 提案されたルールが、意図したワークロード間の関係だけを許可するか判断する。
+:::
 
 ## まとめ
 

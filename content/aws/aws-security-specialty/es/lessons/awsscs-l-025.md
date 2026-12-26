@@ -1,15 +1,47 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: es
 title: Centralice el inicio de sesión del personal mediante la federación
-summary: Elija un patrón de federación de identidades para los usuarios del personal y trace su ruta de autenticación hacia
-  las cuentas de AWS.
+summary: Elija un patrón de federación de identidades para los usuarios del personal y trace su ruta de autenticación hacia las cuentas de AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center?
+  checked: '2026-12-13'
+  expect:
+  - connect your existing identity provider
+  - permission sets
+  - AWS access portal
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - without you having to create an IAM user
+  - AssumeRoleWithSAML
+  - temporary security credentials
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS Multi-factor authentication in IAM
+  checked: '2026-12-13'
+  expect:
+  - phishing-resistant MFA
+  - Passkeys and security keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco regional tiene doce cuentas de AWS y un equipo de ingenieros, analistas y auditores. Cada cuenta contiene usuarios locales de IAM, y el personal conserva el acceso después de cambiar de equipo porque los responsables de las cuentas actualizan los usuarios en distintos momentos. El equipo de seguridad quiere un único inicio de sesión para el personal, acceso a las cuentas asignado centralmente y una forma confiable de retirar el acceso cuando una persona se va.
+:::
 
 ## Lo que necesita saber
 
@@ -57,22 +89,26 @@ Cuando un contratista se va, deshabilítelo o elimínelo en el sistema de identi
 | Federación SAML directa a roles de IAM | IdP SAML de la organización | Confianza del rol y selección de rol del IdP | Portal SAML existente o integración de federación directa definida |
 | Usuarios individuales de IAM | Credenciales de usuario de IAM en cada cuenta | Políticas y grupos locales de IAM | Casos limitados que requieren específicamente una identidad de usuario de IAM |
 
-## Errores comunes
+:::predict Verificación de evidencia: Un ingeniero cambia de equipo, pero quedan usuarios IAM locales en varias cuentas y el acceso se revoca en distintos momentos. ¿Qué control resuelve la brecha del ciclo de vida?
+Centralice la autenticación del personal con el proveedor de identidad de la organización y asigne el acceso a las cuentas mediante federación administrada de forma centralizada. Quite la asignación del empleado que se fue en el proveedor y verifique que se revoque su acceso a las cuentas. Revise por separado los usuarios IAM aprovisionados, porque la federación no elimina automáticamente esas identidades.
+:::
 
+:::warning Errores comunes
 - **Tratar un inicio de sesión exitoso en el IdP como prueba de autorización en AWS.** Revise por separado la asignación de cuenta, la confianza del rol y los permisos del rol.
 - **Mantener un usuario de IAM por empleado en cada cuenta.** Prefiera una ruta de federación del personal para reducir las credenciales duplicadas de larga duración y las actualizaciones del ciclo de vida dispersas.
 - **Conceder un conjunto de permisos amplio porque se administra centralmente.** El aprovisionamiento central puede distribuir el acceso excesivo con la misma eficacia que el acceso adecuado.
 - **Confundir un proveedor SAML con una política de permisos de rol.** El proveedor y la política de confianza establecen quién puede asumir un rol; la política del rol concede acciones.
 - **Suponer que retirar a alguien de un grupo cancela de inmediato las sesiones emitidas.** Siga el proceso de incidentes para las credenciales temporales activas y valide el comportamiento de la baja de usuarios.
 - **Usar una única ruta de recuperación débil para el inicio de sesión privilegiado.** Proteja las identidades de alto impacto con MFA sólida y pruebe la recuperación sin debilitar el control normal.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la autenticación del personal de la autorización de roles de AWS.
 - Elija asignaciones centralizadas de IAM Identity Center para el acceso del personal a varias cuentas.
 - Trace la autenticación SAML a través de un IdP, un rol de IAM de confianza, STS y credenciales temporales.
 - Diagnostique si un fallo se encuentra en la fuente de identidad, la asignación de cuenta, la confianza del rol o los permisos.
 - Seleccione controles de MFA y del ciclo de vida que mantengan un acceso seguro y atribuible.
+:::
 
 ## Resumen
 

@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-002
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: ja
 title: セキュリティ検出結果を実行可能なワークフローにルーティングする
 summary: EventBridgeのルールとターゲットを使用して、有用なコンテキストと保持を維持しながらGuardDutyの検出結果を対応担当者に届けます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Aggregate security and monitoring events
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - GuardDuty automatically publishes (sends) findings as events to Amazon EventBridge
+  - create an EventBridge rule and a target for GuardDuty
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  title: Amazon EventBridge event bus (AWS)
+  checked: '2026-12-13'
+  expect:
+  - EventBridge then evaluates the event against each rule defined for that event bus
+  - EventBridge then sends the event to the targets specified for that rule.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある決済プラットフォームのセキュリティチームは、複数のアカウントコンソールでGuardDutyの検出結果を受け取っていますが、オンコール担当者に届くのは、影響を受けたリソースへのリンクがないメールの要約だけです。対応中に、抑制された検出結果が通知ワークフローに一度も届いていないことが分析担当者によって判明します。チームは、選択したイベントを一元的にルーティングし、調査データを保持し、抑制がワークフローにどのような影響を与えるかを定義する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +96,75 @@ SNSは、通知をサブスクライバーに配信できます。Lambdaは、�
 
 最後に、チームはサービス所有者とともに抑制ルールを見直します。既知の無害なテストリソースに対するルールは妥当な場合がありますが、対象範囲を絞り、定期的に見直す必要があります。リスクが変化したら、抑制を削除または修正します。対応担当者が無活動と誤認しないよう、抑制によってEventBridge通知が意図的に妨げられるかどうかを設計記録に明記します。
 
-## よくある落とし穴
+### ルーティングのレビュー: 消えたイベントを確認する
 
+検出結果の識別子を一つ選び、追跡キーとして使います。その検出結果の送信元アカウントとリージョン、種類、重要度を EventBridge ルールのパターンと照合し、一致したか、どのターゲットが呼び出されたかを調べます。別の検出結果を受信したターゲットがあっても、このイベントが同じ経路を通った証拠にはなりません。抑制を意図的なルーティング判断として見直し、通知だけから隠すのか、対応キューからも除外するのかを判断し、誰が抑制できるか、その操作がどう監査されるかを記録します。分析担当者が初期調査を始められるよう、影響を受けたリソースへのリンクと十分な送信元情報を用意します。ルールの調整後、安全な代表イベントを再生または生成し、中央記録と予定されたオンコール通知の両方を確認します。量と担当を考慮せず、すべてのルールを広げて全検出結果を転送することは避けます。選択的なルーティングで重要なシグナルを保ちつつ、抑制された記録も調査できるようにします。
+
+:::predict 複数の GuardDuty 検出結果が各アカウントのコンソールに届きますが、抑制された一件では通知が始まりません。抑制を変更する前に、対応責任者は何を確認すべきですか？
+検出結果をルーティングルールとターゲットに沿って追跡し、抑制によって後続のワークフローから意図的に除外されたか確認します。抑制の意味を明確に定義し、必要な場合は調査用に検出結果を保持します。影響を受けたリソースへのリンクを保ったまま、選択した代表イベントが中央通知経路を通ることをテストします。
+:::
+```oca-lab
+{
+  "id": "awsscs-002-finding-route-suppression",
+  "type": "branch",
+  "title": "抑制された検出結果を中央ルーティング経路で追跡する",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "GuardDuty の検出結果が自動的に抑制され、オンコール担当者に通知されませんでした。対応者は最初に何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "検出結果 ID を使い、EventBridge パターン、抑制の判断、ターゲット呼び出し記録を順に追跡します。",
+          "verdict": "best",
+          "outcome": "チームは、イベントが除外されたのか、一致しなかったのか、配信時に失敗したのかを特定できます。",
+          "explain": "通知が欠ける箇所は複数あります。一件の検出結果とそのイベント記録を追えば、ルールを変更する前に原因を区別できます。",
+          "next": "semantics"
+        },
+        {
+          "label": "すべての抑制ルールを無効にし、全検出結果を同じメールターゲットに転送する。",
+          "verdict": "avoid",
+          "outcome": "元のルーティング障害を特定できないまま、通知量が増える可能性があります。",
+          "explain": "抑制を一律に解除しても、この検出結果がどこで経路から外れたかは分からず、対応者を圧倒するおそれがあります。まず対象イベントを追跡します。"
+        }
+      ]
+    },
+    "semantics": {
+      "prompt": "ルールは重要度の低い検出結果を意図的にメールから抑制しています。セキュリティ責任者は何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "必要な場合に検出結果を調査できる状態で保持し、抑制によってどの後続処理が省略されるのかを正確に記録します。",
+          "verdict": "best",
+          "outcome": "分析担当者は通知のフィルタリングと、調査記録そのものの消失を区別できます。",
+          "explain": "抑制には、ワークフロー上の明確な意味と監査記録が必要です。通知が静かな経路でも、チームに必要な証拠を気づかれずに消してはいけません。"
+        },
+        {
+          "label": "抑制を検出結果が無害である証拠とみなし、その記録を削除する。",
+          "verdict": "avoid",
+          "outcome": "チームは後から検出結果と影響を受けたリソースを確認できなくなります。",
+          "explain": "抑制はルーティングの選択であり、脅威の判定ではありません。対応と保持の要件に従って記録を残します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ターゲットを設定せずにルールを作成する。** パターンだけでは、誰にも通知されず、何の処理も実行されません。
 - **ルールがあらゆる検出結果を確認できると思い込む。** 抑制ルールによって、自動的にアーカイブされた検出結果がEventBridgeに届かなくなる場合があります。
 - **通知を永続的な証拠として扱う。** サービスの保持期間を超えて必要な検出結果には、明示的な保持方法を計画します。
 - **自動変更に広範なパターンを使う。** 修復を有効にする前に、マッチング条件を絞り、権限を制限します。
 - **繰り返しイベントの頻度を無視する。** 静かな期間をインシデントの解決と解釈する前に、集約の動作を理解します。
 - **検出器だけをテストする。** ルールのマッチング、ターゲット権限、サブスクライバーへの配信、対応担当者への引き継ぎをテストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - イベントの生成と、EventBridgeによるルーティングおよびターゲットでの処理を区別する。
 - 必要なセキュリティ検出結果を捕捉するイベントパターンを選ぶ。
 - GuardDutyの抑制ルールが配信に与える影響を理解する。
 - 通知、自動化、保持の要件に応じてターゲットを選ぶ。
 - 集約頻度と下流の障害を検知する方法を確認する。
+:::
 
 ## まとめ
 

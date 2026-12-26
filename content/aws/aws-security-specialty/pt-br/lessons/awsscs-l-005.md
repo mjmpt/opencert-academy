@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-005
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: pt-br
 title: Selecione e correlacione logs de rede e de workloads
-summary: Associe fontes de logs de rede e de aplicações a uma investigação e, em seguida, centralize e consulte os registros
-  sem confundir dados ausentes com atividade benigna.
+summary: Associe fontes de logs de rede e de aplicações a uma investigação e, em seguida, centralize e consulte os registros sem confundir dados
+  ausentes com atividade benigna.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design, threats, and attacks
+  - Use AWS services to normalize, parse, and correlate logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems, applications, and AWS services
+  - CloudWatch Logs also supports querying your logs with a powerful query language
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - modified, deleted, or unchanged
+  - does not validate the integrity of the files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de pagamentos detecta repetidas falhas de login seguidas por conexões bem-sucedidas de uma rede desconhecida. O CloudTrail mostra uma alteração de função, mas a equipe de resposta a incidentes não consegue determinar qual endpoint de serviço foi acessado nem se a aplicação aceitou as solicitações. O responsável pelos logs precisa combinar registros de rede, DNS, balanceador de carga e aplicação, documentando o que cada fonte pode ou não comprovar.
+:::
 
 ## O que você precisa saber
 
@@ -63,22 +94,26 @@ O líder do incidente registra a declaração de cobertura junto com as descober
 
 Para investigações recorrentes, a equipe pode usar filtros de métricas do CloudWatch Logs para padrões bem definidos e alarmes para taxas que exigem atenção imediata. Um filtro só é tão bom quanto o formato e a seleção dos eventos. Valores de alta cardinalidade, como IDs de solicitação, geralmente pertencem às dimensões das consultas, não necessariamente às dimensões das métricas. Um caminho separado de retenção de logs brutos preserva o contexto quando uma métrica resumida aciona um alerta. Os alertas e o armazenamento de evidências devem ser projetados em conjunto, mas atendem a etapas diferentes da resposta.
 
-## Armadilhas comuns
+:::predict O CloudTrail registra uma alteração de função após uma atividade de login incomum, mas a equipe de resposta não consegue confirmar o endpoint nem a aceitação pela aplicação. Que evidências devem ser correlacionadas?
+Correlacione a identidade e a atividade de API do CloudTrail com os fluxos de rede dos VPC Flow Logs, a atividade de DNS dos logs de consulta do Route 53 Resolver, as solicitações processadas nos logs de acesso do balanceador de carga e a aceitação nos registros da aplicação. Deixe explícitos os limites de cada fonte; nenhum registro isolado comprova toda a sequência.
+:::
 
+:::warning Armadilhas comuns
 - **Esperar que os logs de fluxo revelem conteúdo HTTP.** Use registros de acesso do serviço e da aplicação como evidência no nível da solicitação.
 - **Habilitar apenas o CloudTrail.** Adicione fontes de rede e de workloads com base na arquitetura real e na questão de segurança.
 - **Associar registros apenas com base em horários aproximados.** Prefira identificadores propagados e preserve o contexto dos carimbos de data e hora.
 - **Presumir que os logs do Resolver cobrem todos os caminhos DNS.** Confirme qual resolvedor processa as consultas de cada workload.
 - **Copiar todos os logs para todos os serviços de análise.** Selecione destinos de pesquisa e arquivo que atendam às necessidades operacionais.
 - **Interpretar a ausência de resultados como prova de que não houve atividade.** Verifique a configuração, a integridade da entrega, os filtros, a retenção e a cobertura do período.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione logs de VPC, transit gateway, DNS, borda e aplicação com base no caminho do tráfego.
 - Explique o que os metadados de fluxo podem mostrar e o que não permitem determinar.
 - Escolha entre análise interativa no CloudWatch Logs e análise arquivada com base no S3.
 - Identifique análise sintática, normalização, carimbos de data e hora e identificadores de correlação como questões que envolvem várias fontes.
 - Valide a configuração e a entrega dos logs antes de interpretar uma pesquisa sem resultados.
+:::
 
 ## Resumo
 

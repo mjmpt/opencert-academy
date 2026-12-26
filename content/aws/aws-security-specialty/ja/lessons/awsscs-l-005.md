@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-005
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ja
 title: ネットワークとワークロードのログを選択して相関分析する
 summary: ネットワークとアプリケーションのログソースを調査対象に対応付け、データがないことを正常な活動と誤認せずに、記録を一元化してクエリを実行します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design, threats, and attacks
+  - Use AWS services to normalize, parse, and correlate logs
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is Amazon CloudWatch Logs? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - centralize the logs from all of your systems, applications, and AWS services
+  - CloudWatch Logs also supports querying your logs with a powerful query language
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - modified, deleted, or unchanged
+  - does not validate the integrity of the files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある決済プラットフォームで、ログイン失敗が繰り返された後、見慣れないネットワークからの接続が成功しました。CloudTrailにはロール変更が記録されていますが、インシデント対応チームには、どのサービスエンドポイントにアクセスしたのか、アプリケーションがリクエストを受け付けたのかが分かりません。ログ管理者は、各ソースで何を証明でき、何を証明できないかを記録しながら、ネットワーク、DNS、ロードバランサー、アプリケーションの記録を組み合わせる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,22 +93,26 @@ fields @timestamp, requestId, principal, action, result, sourceIp
 
 繰り返し行う調査では、明確に定義されたパターンにCloudWatch Logsメトリクスフィルターを使用し、迅速な対応が必要な発生率にアラームを設定できます。フィルターの精度はイベント形式と選択範囲に左右されます。リクエストIDなどのカーディナリティの高い値は、通常、メトリクスのディメンションではなくクエリのディメンションに適しています。別の未加工ログ保持経路があれば、集計メトリクスがアラートを発したときに文脈を確認できます。アラートと証拠の保存は合わせて設計する必要がありますが、対応の異なる段階で使われます。
 
-## よくある落とし穴
+:::predict 不審なログインの後に CloudTrail がロール変更を記録しましたが、対応者は接続先やアプリケーションが要求を受け付けたか確認できません。どの証拠を突き合わせるべきですか？
+CloudTrail の ID と API アクティビティを、ネットワーク通信の VPC Flow Logs、DNS アクティビティの Route 53 Resolver クエリログ、処理した要求のロードバランサーアクセスログ、受け付け結果のアプリケーション記録と突き合わせます。各情報源の限界を明示し、単一のログで一連の流れすべてを証明できると考えないでください。
+:::
 
+:::warning よくある落とし穴
 - **フローログにHTTPの内容が記録されると期待する。** リクエストレベルの証拠には、サービスのアクセスログとアプリケーションログを使用します。
 - **CloudTrailだけを有効にする。** 実際のアーキテクチャと脅威に関する問いに基づいて、ネットワークとワークロードのログソースを追加します。
 - **おおよそのタイムスタンプだけでレコードを結合する。** 引き継がれる識別子を優先し、タイムスタンプの文脈を保持します。
 - **ResolverログがすべてのDNS経路を網羅すると想定する。** 各ワークロードのクエリをどのリゾルバーが処理するか確認します。
 - **すべてのログをすべての分析サービスにコピーする。** 運用上のニーズに合った検索先とアーカイブ先を選びます。
 - **クエリ結果がないことを活動がなかった証拠と解釈する。** 設定、配信状態、フィルター、保持期間、時間範囲を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トラフィック経路に基づいて、VPC、トランジットゲートウェイ、DNS、エッジ、アプリケーションのログを選択する。
 - フローメタデータで確認できることと、証明できないことを説明する。
 - CloudWatch Logsの対話型分析と、S3を使ったアーカイブ分析を使い分ける。
 - 解析、正規化、タイムスタンプ、相関識別子が、複数ソースにまたがる課題であると特定する。
 - 空の検索結果を解釈する前に、ログ設定と配信を検証する。
+:::
 
 ## まとめ
 

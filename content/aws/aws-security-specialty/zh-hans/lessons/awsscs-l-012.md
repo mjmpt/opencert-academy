@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-012
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: zh-hans
 title: 演练并验证响应计划
 summary: 通过演练和可衡量的检查，发现通信、访问和响应程序中的缺口。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Recommend procedures to test and validate the effectiveness of an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - The phases should serve as guidance when you respond
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - Post-incident activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某零售平台有一份书面的响应计划和一份隔离运行手册，但自新的支付服务迁移到单独账户后，两者都没有经过演练。审计期间，响应人员发现运行手册使用了过时的资源标签，而且应用程序团队没有恢复联系人。安全经理需要制定一套演练计划，在不影响客户流量的情况下发现这些问题。
+:::
 
 ## 你需要了解的内容
 
@@ -43,13 +71,13 @@ AWS Fault Injection Service 可以在 AWS 工作负载中注入故障以运行�
 测试章程可以使用简明清单：
 
 ```text
-Objective: verify detection-to-responder handoff and evidence access
-Scope: non-production account, one tagged test workload, one Region
-Start: facilitator issues the synthetic event
-Pass criteria: event routed, owner identified, log access confirmed
-Stop: real customer impact, scope violation, or unexpected resource change
-Evidence: timestamps, event ID, access result, decision record
-Follow-up: named owner and due date for each gap
+目标：验证从检测到响应人员的交接及证据访问
+范围：非生产账户、一个带标签的测试工作负载、一个区域
+开始：协调员发出模拟事件
+通过条件：事件已路由、已确定负责人、已确认日志访问权限
+停止条件：出现真实客户影响、超出范围或资源发生意外更改
+证据：时间戳、事件 ID、访问结果、决策记录
+后续工作：为每项差距指定负责人和截止日期
 ```
 
 演练结束后，团队发现警报到达了正确的队列，但页面通知发送给了一名前员工。角色承担成功了，但由于新账户未纳入归档访问策略，测试日志查询失败。引导人员将这些记录为两项独立发现。平台负责人更新值班轮班组；中央日志团队更新并审查策略。第二次检查确认两项变更均已生效。团队无需进行真实入侵或广泛授予权限，就发现了有意义的弱点。
@@ -65,20 +93,70 @@ Follow-up: named owner and due date for each gap
 | 合成警报演练 | 路由、确认、日志访问、工具 | 无法重现真实事件带来的全部压力 |
 | 受控故障实验 | 工作负载在既定故障下的行为 | 本身无法验证安全调查程序 |
 
-## 常见陷阱
+:::predict 付款服务已迁移到其他账户，运行手册仍选择旧资源标签，而且没有列出恢复联系人。演练首先应暴露什么问题？
+在采取任何遏制措施前，演练应先验证账户边界、目标选择和人工升级路径。使用桌面推演或受控模拟，并选用无害的测试资源。要求操作员指出目标账户和资源，然后观察验证逻辑是否会拒绝过期标签，并将失败情况转交给可联系的负责人。记录发现不匹配所需的时间、谁有权批准修正，以及恢复责任是否明确。更新运行手册和联系人表，再重复同一场景以确认修正有效。仅审阅文档并不能证明响应者能找到正确账户或恢复服务。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-012-exercise-branch",
+  "type": "branch",
+  "title": "演练账户迁移",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "付款服务已迁移到新账户。隔离运行手册仍选择旧标签，而且缺少恢复联系人。演练负责人首先应测试什么？",
+      "choices": [
+        {
+          "label": "使用无害的测试资源确认账户、目标和联系人。",
+          "verdict": "best",
+          "outcome": "这样可以在不影响客户的情况下发现过期目标和升级联络缺口。",
+          "explain": "受控演练可验证文档中的操作路径能否在新账户中奏效。",
+          "next": "second"
+        },
+        {
+          "label": "对生产资源运行旧版手册，看看会发生什么。",
+          "verdict": "avoid",
+          "outcome": "可能会错误地更改资源，而且恢复负责人仍不明确。",
+          "explain": "在生产环境中执行无法安全验证未经确认的目标。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "团队已修正标签并指定恢复负责人。接下来最好怎么做？",
+      "choices": [
+        {
+          "label": "因为文档已编辑，所以关闭审计事项。",
+          "verdict": "avoid",
+          "outcome": "实际访问和恢复路径仍未经过测试。",
+          "explain": "仅更新文字不能证明已具备实际操作能力。"
+        },
+        {
+          "label": "重复演练场景，验证目标拒绝、升级联络和恢复交接。",
+          "verdict": "best",
+          "outcome": "团队已获得修订流程端到端有效的证据。",
+          "explain": "再次演练可以验证修正，并记录可衡量的结果。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **只测试文档。** 确认人员能够使用文档中列出的工具和访问路径。
 - **运行没有边界的生产场景。** 在使用真实资源进行任何演练之前，明确范围、中止权限和恢复方案。
 - **混淆弹性与事件响应。** 故障测试可能验证应用程序行为，但升级处理和证据工作流仍未经测试。
 - **因警报触发就宣告成功。** 沿信号路径检查分派、调查、决策、行动和验证。
 - **未复测就关闭发现项。** 在相同测试条件下确认修正后的角色、联系人或集成能够正常工作。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据待测试的结果，选择桌面推演、技术演练或故障实验。
 - 建议采用安全的范围、授权、停止条件和证据收集方式。
 - 根据组织定义的标准衡量交接和访问情况。
 - 将演练后的缺口视为有负责人跟进且需要验证的改进项。
+:::
 
 ## 总结
 

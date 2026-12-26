@@ -1,15 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-035
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+lang: pt-br
 title: Crie limites entre contas com base nas responsabilidades de segurança
-summary: Organize as contas e os serviços delegados da AWS para que as equipes possam operar de forma independente sob governança
-  centralizada.
+summary: Organize as contas e os serviços delegados da AWS para que as equipes possam operar de forma independente sob governança centralizada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html
+  title: Terminology and concepts for AWS Organizations (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collection of AWS accounts
+  - management account
+  - organizational units
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+  title: What Is AWS Control Tower? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - multi-account environment
+  - Account Factory
+  - centralized governance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um provedor regional de saúde cresceu de uma conta da AWS para doze. As equipes de aplicação compartilham recursos de produção com experimentos, o departamento financeiro não consegue atribuir os custos com clareza e a equipe de segurança não tem um local isolado para executar ferramentas em toda a organização. O líder de nuvem precisa definir limites entre contas que permitam às equipes fazer implantações, enquanto a equipe central mantém o acesso de governança e auditoria.
+:::
 
 ## O que você precisa saber
 
@@ -54,15 +80,15 @@ O provedor cria uma conta de segurança para sua equipe central de detecção, c
 Um mapa de contas que pode ser revisado poderia ser assim:
 
 ```text
-Organization root
-├── Security OU
-│   └── Security tooling account
-├── Production OU
-│   ├── Patient portal account
-│   └── Claims account
-└── Nonproduction OU
-    ├── Development account
-    └── Sandbox account
+Raiz da organização
+├── OU de segurança
+│   └── Conta de ferramentas de segurança
+├── OU de produção
+│   ├── Conta do portal do paciente
+│   └── Conta de sinistros
+└── OU não produtiva
+    ├── Conta de desenvolvimento
+    └── Conta de sandbox
 ```
 
 Primeiro, crie ou confirme a organização com todos os recursos habilitados. Em seguida, estabeleça as OUs de segurança e de cargas de trabalho. Em um ambiente do Control Tower, provisione novas contas por meio do Account Factory para que recebam a linha de base de conta configurada e sejam incluídas na governança. A AWS recomenda que organizações gerenciadas pelo Control Tower usem o Account Factory ou suas APIs para novas contas. Uma conta criada diretamente pelo Organizations pode não ser incluída automaticamente.
@@ -75,22 +101,26 @@ Para uma conta membro existente, defina a OU de destino e inspecione as polític
 
 Ao concluir, faça testes na própria conta. Confirme que a equipe central pode assumir as funções aprovadas, que os responsáveis pelas cargas de trabalho podem concluir as tarefas esperadas e que os logs chegam ao destino central. Verifique os eventos do CloudTrail para criação de contas e alterações organizacionais. Uma movimentação de conta bem-sucedida comprova que a hierarquia mudou, mas não comprova que todas as integrações ou procedimentos operacionais continuam funcionando.
 
-## Armadilhas comuns
+:::predict O provedor precisa de ferramentas de segurança isoladas e de atribuição de custos em doze contas. Onde o líder de nuvem deve colocar as operações de segurança compartilhadas?
+Use uma conta membro dedicada à segurança para as ferramentas compartilhadas compatíveis. Gerencie a governança da organização e o acesso de auditoria por meio de funções explícitas.
+:::
 
+:::warning Armadilhas comuns
 - Colocar ferramentas de segurança compartilhadas na conta de gerenciamento aumenta o impacto de erros rotineiros. Use uma conta membro dedicada quando houver suporte.
 - Tratar uma SCP como uma política de permissão leva à falta de permissões. Anexe também as concessões necessárias do IAM.
 - É incorreto presumir que as SCPs restringem usuários da conta de gerenciamento. Proteja essa conta com controles de identidade e operacionais separados.
 - Criar contas diretamente no Organizations sob o Control Tower pode deixá-las fora da inclusão no Control Tower. Use o Account Factory ou sua API para provisionamento governado.
 - Aplicar uma negação no nível da raiz sem um piloto pode interromper serviços necessários em toda a organização. Teste em uma OU piloto e inspecione primeiro o uso dos serviços.
 - Criar OUs apenas com base nos departamentos pode misturar controles de produção e desenvolvimento. Organize-as conforme as necessidades de política e operação, e use tags para detalhes de relatórios.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione uma estrutura com várias contas que separe gerenciamento, ferramentas de segurança e cargas de trabalho.
 - Diferencie a hierarquia de contas do Organizations da orquestração da landing zone do Control Tower.
 - Reconheça a diferença entre o teto de permissões de uma SCP e uma concessão de permissões do IAM.
 - Considere a herança das OUs ao planejar onde uma política será aplicada.
 - Provisione contas pelo fluxo de governança usado pela organização.
+:::
 
 ## Resumo
 

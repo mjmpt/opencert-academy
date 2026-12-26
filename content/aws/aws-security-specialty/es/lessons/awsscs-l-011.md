@@ -1,15 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: es
 title: Crear planes de respuesta y automatización controlada
-summary: Convierta los roles de respuesta y las capacidades de servicio en planes documentados, manuales de procedimientos
-  y acciones controladas.
+summary: Convierta los roles de respuesta y las capacidades de servicio en planes documentados, manuales de procedimientos y acciones controladas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - a runbook drives incident response and mitigation
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software opera cargas de trabajo de clientes en 18 cuentas de AWS. Una credencial de implementación comprometida podría afectar varias cuentas; sin embargo, actualmente quienes responden comparten un rol de administrador amplio que rara vez se usa y que no se ha puesto a prueba. El arquitecto de seguridad debe diseñar un plan de respuesta que proporcione acceso oportuno a quienes responden, defina acciones automatizadas seguras y deje un registro auditable.
+:::
 
 ## Lo que necesita saber
 
@@ -77,20 +104,24 @@ El equipo también configura un evento para crear un OpsItem para una alarma sel
 | Corrección automática | Acción estable y de bajo riesgo con condiciones confiables | Salvaguardas, idempotencia, supervisión, reversión probada |
 | Acceso de emergencia | Acción excepcional fuera de los permisos rutinarios | Criterios de activación, registro, notificación, revisión |
 
-## Errores comunes
+:::predict La cuenta de pagos nueva tiene una ruta de aprovisionamiento desconocida y ningún rol de respuesta probado. ¿Debe el procedimiento intentar la contención allí?
+No. La persona a cargo del incidente debe detenerse antes del paso que modifica recursos, confirmar la identidad de la cuenta y la ruta de acceso aprobada para responder, y usar el rol de investigación de solo lectura para determinar el alcance. El inventario de cuentas debe indicar cómo se creó la cuenta y qué rol está configurado realmente. Si el procedimiento no puede validar el destino y a quien lo ejecuta, debe detenerse sin cambiar recursos. Después, el equipo puede aprovisionar o aprobar el rol correcto, probar su relación de confianza y sus permisos, y reanudar el trabajo bajo el mando del incidente con un registro de ejecución.
+:::
 
+:::warning Errores comunes
 - **Suponer que `OrganizationAccountAccessRole` existe en todas partes.** Es posible que las cuentas invitadas y las aprovisionadas de otra manera no lo reciban. Inventaríe los métodos de creación de cuentas y pruebe el acceso.
 - **Conceder permisos de administrador a un manual de procedimientos.** Su rol de servicio debe abarcar únicamente las acciones y los recursos que requiere el flujo de trabajo.
 - **Automatizar a partir de una alarma no validada.** Una señal puede estar desactualizada, duplicada o ser inocua. Valide el objetivo y el contexto del incidente antes de aplicar correcciones disruptivas.
 - **Tratar un OpsItem como un veredicto sobre el incidente.** OpsCenter organiza el trabajo operativo. La clasificación humana o la lógica definida debe establecer la respuesta de seguridad.
 - **Ignorar los errores parciales.** Confirme el estado resultante del recurso y haga visibles los errores en el registro del incidente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la coordinación de respuestas de la autorización de IAM.
 - Seleccione un manual de procedimientos cuando la corrección sea repetible y se puedan limitar sus entradas y permisos.
 - Identifique las diferencias de aprovisionamiento de cuentas que afectan el acceso de quienes responden entre cuentas.
 - Equilibre la corrección automática con la aprobación para las acciones de gran impacto.
+:::
 
 ## Resumen
 

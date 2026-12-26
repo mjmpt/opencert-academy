@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company has a management account, a security tooling account, and separate production accounts for two product teams. An audit finds that one team enabled a new Region without notifying security, while another team receives GuardDuty alerts only in its own account. The security lead needs a coverage design that follows account growth and makes gaps visible before an incident.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,29 @@ For security findings, generate a safe test signal in a dedicated test account w
 
 When a new account is enrolled, compare the account and Region inventory against the actual enabled services. A short automated assessment can report missing detectors, absent delegated administration, or a stale destination configuration. Route the assessment result to the platform owner. This aligns with the exam objective's emphasis on regular assessments and investigations, including controls managed through services such as AWS Config and Systems Manager.
 
-## Common pitfalls
+### Coverage review: make enrollment observable
 
+The audit has two separate gaps: Region coverage and finding visibility. A central administrator should verify the intended Region set for each member account, including newly enabled Regions, rather than assuming that management-account setup automatically enrolled every workload. The security account should receive aggregated findings with enough account and Region context to route ownership. Keep an inventory of expected accounts and compare it with the service's enrolled members on a scheduled basis. When an account is added or a Region is enabled, the onboarding process should confirm that the service is active and that a harmless test or known status check appears in the central view. A missing finding is not evidence that no threat exists if enrollment or aggregation is incomplete. Record the owner and evidence for each check so the next audit can distinguish a deliberately excluded scope from an accidental gap. Pair service coverage with other relevant signals instead of expecting GuardDuty to prove every control or explain every workload event by itself.
+
+:::predict One workload account enabled a new Region without informing security, while another account keeps its own GuardDuty findings local; what coverage changes should the security lead require?
+Establish organization-level GuardDuty administration and delegated administration in the security tooling account, then verify every in-scope account and Region is enrolled. Aggregate findings centrally and monitor enrollment drift so a new account or Region cannot silently become a blind spot.
+:::
+
+:::warning Common pitfalls
 - **Treating a multi-Region trail as proof of all-Region coverage.** Check enabled and opt-in Regions for each member account.
 - **Assuming trail creation means successful delivery.** Inspect validation and delivery status, destination policies, and encryption permissions.
 - **Centralizing findings but leaving detectors disabled.** Validate detector enrollment per account and Region.
 - **Using a dashboard as the only alert path.** Define notification, ownership, and response procedures for important conditions.
 - **Confusing findings with metrics.** A security finding and a metric threshold have different source and evaluation behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate workload risks into specific monitoring requirements and signal sources.
 - Choose organization-level collection when account-wide coverage is required.
 - Identify Region and destination checks that can create monitoring blind spots.
 - Use normalized findings to aggregate analysis while retaining source context.
 - Include ownership and validation in an alert design.
+:::
 
 ## Summary
 

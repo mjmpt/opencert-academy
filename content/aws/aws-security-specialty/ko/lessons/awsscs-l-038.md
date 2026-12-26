@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-038
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: ko
 title: 리소스가 변경되기 전에 배포 규칙 적용
 summary: 템플릿 검증과 배포 시점 제어를 결합하여 안전하지 않은 구성을 일찍 발견하고 적용 지점에서 차단합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+- url: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html
+  title: Creating and managing CloudFormation Hooks
+  checked: '2026-12-13'
+  expect:
+  - evaluate your CloudFormation resources before allowing stack creation, modification, or deletion
+  - Set the Hook mode to either warn users about non-compliance or prevent non-compliant operations
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 서비스 팀은 인프라 템플릿의 암호화 및 퍼블릭 액세스 설정이 일관되지 않음을 발견합니다. 빌드 파이프라인은 구문을 검사하지만, 개발자는 노출된 스토리지 리소스를 만드는 유효한 템플릿을 제출할 수 있습니다. 보안 책임자는 개발 중 빠른 피드백과 팀이 다른 파이프라인을 사용하더라도 스택 작업을 평가하는 중앙 제어를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,22 +91,26 @@ rule storage_requires_encryption when %storage !empty {
 
 성숙한 워크플로는 정책 상태와 롤아웃 범위를 모두 추적합니다. CI 결과가 성공이라고 해서 프로덕션 Hook이 활성화되어 있음을 증명하지는 않습니다. Hook 경고가 있다고 해서 모든 템플릿이 소스 제어에서 검사됨을 증명하지도 않습니다. 규칙 버전, Hook 구성, 대상 계정과 리전, 모드, 예외 담당자를 기록합니다. 제어 검토 중에는 해당 기록을 실제 배포 경로 및 계정 인벤토리와 비교합니다.
 
-## 흔한 문제
+:::predict 템플릿이 로컬 Guard 구문 검사를 통과했지만, 팀마다 서로 다른 파이프라인으로 배포할 수 있습니다. 운영 시점에 중앙에서 판단하려면 무엇을 사용해야 합니까?
+스택 작업을 평가하도록 적절히 구성한 CloudFormation Hook을 사용하고, 관련 작업에 대한 적용 모드와 범위를 확인합니다.
+:::
 
+:::warning 흔한 문제
 - **Guard 검증이 배포를 방지한다고 여김.** CLI 검사는 파이프라인이 결과를 따를 때만 작업을 차단합니다. 작업 시점 평가에는 Hook을 사용합니다.
 - **Hook을 경고 모드로 무기한 유지함.** 경고는 증거이지 적용이 아닙니다. 전환 기준과 담당자를 정합니다.
 - **모호하거나 지나치게 광범위한 규칙을 작성함.** 구체적인 리소스 속성과 유효한 예외를 테스트하여 오탐과 불필요하게 차단되는 변경을 모두 방지합니다.
 - **Hook 적용 범위가 전역이라고 가정함.** 실제 구성에서 리소스 유형, 작업, 계정, 리전 및 스택 필터를 확인합니다.
 - **액세스 제어 대신 정책 검사를 사용함.** Guard와 Hooks는 IAM, 조직 가드레일 또는 런타임 탐지를 대체하지 않습니다.
 - **규칙 유지 관리를 소홀히 함.** 제어를 이해하기 쉬운 상태로 유지할 수 있도록 규칙 버전을 관리하고 변경 사항을 테스트하며 예외 승인자를 문서화합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 개발 파이프라인의 템플릿 검증과 스택 작업 중 평가를 구분합니다.
 - JSON 또는 YAML 구성에 대한 정책 코드 검사에 Guard를 선택합니다.
 - Hooks가 비준수 작업에 경고하거나 이를 방지할 수 있음을 알아둡니다.
 - 리소스 유형, 작업 및 배포 위치를 포함한 제어 범위를 평가합니다.
 - 배포 정책을 자격 증명 제어 및 배포 후 모니터링과 함께 사용합니다.
+:::
 
 ## 요약
 

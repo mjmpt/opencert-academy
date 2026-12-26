@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company has GuardDuty enabled in its production accounts, but an after-hours finding sat untouched for 47 minutes. The on-call engineer could not tell who could isolate the affected workload, where logs were retained, or whether the application owner could approve a shutdown. The security director asks for a response plan that can be used across accounts and tested before the next incident.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,28 @@ During the first review, the analyst discovers the backup contact number is obso
 | Technology | Which data and actions are available? | Log paths, role access, tested tools and controls |
 | Improvement | How are gaps corrected? | Findings, owners, due dates, retest results |
 
-## Common pitfalls
+### Readiness review: make the authority path testable
 
+The 47-minute delay is a coordination failure as well as a detection outcome. For each finding class, record who owns triage, who can approve containment, and who executes an approved change in the affected account. The application owner should understand what evidence responders will preserve and what service impact an isolation action may cause. The security account should provide the central finding and retained log location, but central visibility does not automatically grant the responder authority to change a workload. Define an escalation contact for an unavailable owner and a time-bound decision path. In a tabletop exercise, use a synthetic finding and walk through notification, account identification, evidence capture, containment approval, and post-action verification. The exercise should reveal missing permissions or unclear handoffs without isolating a real workload. Record the outcome and update the runbook, then repeat the scenario with the corrected roles. A plan is ready only when named people can explain their responsibilities and the evidence they need at each step.
+
+:::predict A GuardDuty finding sat untouched for 47 minutes because ownership and authority were unclear; what must the response plan make explicit before another incident?
+Name the on-call decision owner, the application and security contacts, containment authority, evidence locations, and escalation path across accounts. Rehearse a scoped response so responders can preserve logs and make an approved isolation decision without waiting for an undefined permission handoff.
+:::
+
+:::warning Common pitfalls
 - **Treating a tool deployment as a complete plan.** A detector cannot assign authority or approve a disruptive action. Define roles and decisions alongside technology.
 - **Assuming the management account can do everything.** Cross-account access depends on role and policy configuration. Test the exact approved responder path.
 - **Writing one response for every event.** Credential exposure, malware, and public data exposure require different containment choices. Use branches and decision criteria.
 - **Destroying context during containment.** Deleting or rebuilding a resource too early can remove evidence. Preserve relevant artifacts when the situation permits.
 - **Leaving improvements as meeting notes.** Assign owners and retest important fixes. Otherwise the same access or contact gap remains.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate people, process, and technology preparation to operational readiness.
 - Distinguish preparation, incident operations, and post-incident improvement.
 - Choose containment that reduces impact while preserving investigation options.
 - Recognize that cloud incident response spans accounts, Regions, teams, and evidence sources.
+:::
 
 ## Summary
 

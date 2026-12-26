@@ -1,14 +1,43 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: ko
 title: 워크로드 보안 관리 및 애플리케이션 가드레일
 summary: 일상적인 인바운드 관리를 제거하고 런타임 및 생성형 AI 워크로드에 계층화된 보호를 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
+  title: Security in AWS Lambda
+  checked: '2026-12-13'
+  expect:
+  - security, governance, and compliance for AWS Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석팀의 운영자는 공유 배스천을 통해 EC2 호스트에 접속하고 수명이 긴 SSH 키를 사용합니다. 같은 팀은 내부 런북을 검색할 수 있는 생성형 AI 어시스턴트를 추가하고 있습니다. 보안 검토에서는 감사 가능한 관리 방식과 안전하지 않은 모델 입력 및 출력에 대한 제어를 요구합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -59,22 +88,26 @@ EC2 Instance Connect는 지원되는 연결 흐름을 사용하는 또 다른 �
 
 모델 서비스 시간 초과로 인해 애플리케이션이 권한 부여를 건너뛰어서는 안 됩니다. 콘텐츠 필터가 중단되어도 제한되지 않은 데이터가 조용히 노출되어서는 안 됩니다. 로깅이 중단되면 민감한 작업에 대해 애플리케이션에 정의된 처리가 실행되어야 합니다. 이러한 동작을 명시적으로 설정하고 테스트에서 확인합니다. 가장 안전한 대체 동작은 위험도가 낮은 읽기 작업은 허용하고 상태 변경은 차단하는 것일 수 있지만, 이 결정은 시스템의 위험 설계에 따라야 합니다.
 
-## 일반적인 실수
+:::predict 근거 확인: 분석 팀은 Session Manager를 승인된 EC2 인스턴스로 제한하고 세션을 기록할 수 있으며, 보조 도구는 사용자가 권한을 부여한 운영 지침서만 가져옵니다. 배스천 호스트를 제거하기 전에 보안 검토에서 무엇을 확인해야 합니까?
+관리형 노드 연결, 최소 권한 원칙에 따른 세션 및 운영 체제 권한, 로그 전달, 그리고 시험을 마친 비상 접근을 확인합니다. 보조 도구의 경우 검색 권한과 모든 도구 동작에 대한 서버 측 검증을 확인합니다. 프롬프트 문구만으로는 어느 경계도 강제할 수 없습니다.
+:::
 
+:::warning 일반적인 실수
 - Systems Manager 연결을 검증하기 전에 배스천을 제거하면 대응 담당자가 접근할 수 없게 될 수 있습니다. 먼저 일반 경로와 비상 경로를 테스트합니다.
 - 세션 액세스를 무해하다고 보면 로그인 후 부여되는 운영 체제 권한을 간과하게 됩니다. 연결과 호스트 권한을 모두 제한합니다.
 - VPC 연결이 퍼블릭 호출을 차단한다고 가정하면 네트워크 송신과 함수 권한 부여를 혼동하게 됩니다. 호출 정책을 별도로 검토합니다.
 - 프롬프트 지시로 데이터 유출을 막으려 하면 검색된 데이터와 도구가 노출됩니다. 애플리케이션 서비스에서 액세스를 강제합니다.
 - 생성된 명령이나 쿼리를 직접 실행하면 신뢰할 수 없는 출력에 권한을 부여하게 됩니다. 구조화된 인수를 검증하고 제한된 작업을 사용합니다.
 - 기본적으로 전체 프롬프트를 기록하면 민감한 데이터가 불필요하게 보존될 수 있습니다. 조사에 필요한 가치와 보존 한도를 정의합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 노출된 인바운드 경로를 줄이고 감사를 지원하는 관리형 관리 액세스를 선택합니다.
 - 관리 세션에 필요한 IAM 및 노드 사전 요구 사항을 파악합니다.
 - 컴퓨팅 서비스의 런타임 자격 증명과 호출 경계를 검토합니다.
 - 프롬프트 인젝션, 과도한 도구 권한 및 민감한 데이터 공개 위험을 인식합니다.
 - 모델이 시작하는 작업에 서버 측 권한 부여와 검증을 적용합니다.
+:::
 
 ## 요약
 

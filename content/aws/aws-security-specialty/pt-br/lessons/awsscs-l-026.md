@@ -1,14 +1,48 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+lang: pt-br
 title: Autentique workloads sem chaves AWS de longa duração
 summary: Selecione credenciais de função, federação OIDC ou assunção de função entre contas para identidades de máquina.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+  - instance profile
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html
+  title: OIDC federation
+  checked: '2026-12-13'
+  expect:
+  - do not store AWS credentials long-term
+  - JSON Web Token (JWT)
+  - map to an IAM role
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html
+  title: Temporary security credentials in IAM
+  checked: '2026-12-13'
+  expect:
+  - generated dynamically
+  - limited lifetime
+  - AWS Security Token Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software executa um processador de documentos no Amazon EC2, implanta infraestrutura a partir de um sistema de CI hospedado e opera um serviço de relatórios em uma conta AWS separada. Uma antiga chave de implantação foi copiada para uma variável de compilação e continuou ativa depois que o projeto mudou de equipe. A equipe de segurança precisa que cada workload comprove sua identidade sem armazenar chaves de acesso IAM reutilizáveis no código ou em arquivos de imagem.
+:::
 
 ## O que você precisa saber
 
@@ -57,22 +91,26 @@ Para o serviço de relatórios em uma conta separada, permita que sua função d
 
 Ao diagnosticar uma falha, analise separadamente a obtenção do token, a assunção da função, a renovação de credenciais e a autorização do serviço. Um token OIDC expirado ou rejeitado aponta para o emissor, o público-alvo, o assunto ou a configuração do job. Uma resposta de acesso negado do STS aponta para a confiança ou as permissões de origem. Credenciais que funcionam inicialmente e falham depois podem indicar que a aplicação as armazenou em cache, em vez de usar um provedor que as renova. Uma negação de acesso no nível do serviço após a assunção da função exige a revisão das políticas de identidade, das políticas de recursos, dos limites de permissões e dos controles da organização.
 
-## Armadilhas comuns
+:::predict Verificação de evidências: Um executor de compilação armazena atualmente uma chave de acesso do IAM na configuração, e a carga de trabalho oferece suporte à federação OIDC. Qual forma de obter credenciais deve substituir a chave armazenada?
+Configure a carga de trabalho para obter credenciais temporárias de função por meio da relação de confiança OIDC compatível. Restrinja a confiança da função às declarações de identidade esperadas e conceda somente as ações de compilação necessárias. Valide a emissão de credenciais e as permissões. Depois, revogue e remova a chave de longa duração da configuração do executor.
+:::
 
+:::warning Armadilhas comuns
 - **Incorporar uma chave de acesso IAM em uma imagem de contêiner.** Use uma função ou um fluxo OIDC para que o workload obtenha credenciais temporárias em tempo de execução.
 - **Conceder à função do EC2 permissões para todos os processos em um host compartilhado.** Separe os workloads ou use funções no nível do serviço quando disponíveis.
 - **Confiar em um emissor OIDC sem condições para as declarações.** Restrinja quais identidades de workload podem trocar seus tokens pela função.
 - **Presumir que a política de confiança da função concede permissões ao serviço.** A confiança controla a assunção; as políticas de permissões controlam as ações.
 - **Armazenar credenciais temporárias em cache além do prazo de expiração.** Use um provedor compatível que as renove e trate os erros de renovação.
 - **Presumir que assumir uma função garante acesso a um recurso.** Verifique também as políticas de recursos, as políticas de chaves KMS e os controles da organização.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Substitua chaves incorporadas de longa duração por funções de workload e credenciais temporárias.
 - Associe aplicações EC2 a um perfil de instância e à entrega de credenciais baseada em função.
 - Use federação OIDC para automação externa compatível sem segredos AWS armazenados.
 - Avalie tanto a autoridade do chamador para assumir uma função quanto a política de confiança da função de destino.
 - Solucione falhas de autenticação separadamente das falhas de autorização.
+:::
 
 ## Resumo
 

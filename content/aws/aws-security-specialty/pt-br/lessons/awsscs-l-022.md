@@ -1,15 +1,52 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+lang: pt-br
 title: Segmente o tráfego da VPC por limite de confiança
-summary: Escolha limites de sub-rede, grupo de segurança, ACL de rede e firewall que correspondam aos fluxos da aplicação
-  e, em seguida, verifique os caminhos resultantes.
+summary: Escolha limites de sub-rede, grupo de segurança, ACL de rede e firewall que correspondam aos fluxos da aplicação e, em seguida, verifique
+  os caminhos resultantes.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: SCS-C03 Infrastructure Security task 3.3
+  checked: '2026-12-13'
+  expect:
+  - Design and troubleshoot network security controls
+  - Design network segmentation based on security requirements
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - A subnet is a range of IP addresses in your VPC
+  - Use route tables to determine where network traffic
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+  - Security groups are stateful
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Network ACLs
+  checked: '2026-12-13'
+  expect:
+  - allows or denies specific inbound or outbound traffic at the subnet level
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de análise de dados de saúde está migrando um serviço de relatórios para a AWS. Sua API pública, os processos de trabalho da aplicação e o banco de dados compartilham atualmente uma sub-rede, e uma auditoria encontrou regras administrativas temporárias que nunca foram removidas. A solicitação de mudança pede limites que restrinjam a movimentação lateral e preservem o fluxo documentado de API para processo de trabalho e banco de dados.
+:::
 
 ## O que você precisa saber
 
@@ -58,21 +95,71 @@ A implantação é feita em etapas. Primeiro, a equipe registra as rotas e regra
 
 Se a API não conseguir se conectar após a mudança, o operador rastreia uma tupla de cinco elementos: endereço de origem, porta de origem, endereço de destino, porta de destino e protocolo. A tabela de rotas confirma o próximo salto. A ACL é verificada nas duas direções e na ordem das regras. As referências aos grupos de segurança e as associações reais às interfaces de rede são verificadas. Os VPC Flow Logs podem ajudar a determinar se o tráfego foi aceito ou rejeitado nos pontos de observação compatíveis, mas não substituem a verificação da intenção das rotas nem da integridade da aplicação.
 
-## Erros comuns
+:::predict Verificação de evidências: A camada da aplicação precisa acessar o banco de dados por uma porta, mas a sub-rede também hospeda cargas de trabalho sem relação com ela. Qual limite a equipe deve restringir primeiro?
+Coloque o banco de dados e as cargas de trabalho da aplicação em limites que reflitam o nível de confiança e os fluxos necessários. Permita que o grupo de segurança da aplicação alcance o grupo de segurança do banco de dados pela porta necessária. Em seguida, revise as rotas da sub-rede e as regras da ACL de rede para identificar caminhos indesejados. Mantenha a regra restrita e valide o tráfego esperado e o negado.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-022-subnet-boundary",
+  "type": "branch",
+  "title": "Revisar um limite de sub-rede",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma sub-rede de serviço tem uma rota para uma sub-rede de banco de dados, e a aplicação precisa de TCP 5432. Qual alteração limita melhor o caminho da carga de trabalho?",
+      "choices": [
+        {
+          "label": "Permitir que o grupo de segurança da aplicação alcance o grupo de segurança do banco de dados por TCP 5432.",
+          "verdict": "best",
+          "outcome": "O fluxo necessário da aplicação continua disponível com uma regra restrita para a carga de trabalho.",
+          "explain": "A regra especifica a origem, o destino e a porta pretendidos.",
+          "next": "second"
+        },
+        {
+          "label": "Permitir que todos os serviços da sub-rede usem todas as portas do banco de dados.",
+          "verdict": "avoid",
+          "outcome": "Cargas de trabalho sem relação com o banco de dados passam a ter acesso desnecessário.",
+          "explain": "Somente a conexão da aplicação por TCP 5432 é necessária. Permitir todas as portas e origens excede essa necessidade."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O Flow Logs mostra a conexão esperada, mas uma segunda sub-rede sem relação com a aplicação também consegue alcançar o banco de dados. O que a revisão deve fazer?",
+      "choices": [
+        {
+          "label": "Encerrar a revisão porque a conexão esperada aparece nos registros.",
+          "verdict": "avoid",
+          "outcome": "A sub-rede sem relação com a aplicação continua com acesso ao banco de dados.",
+          "explain": "O fluxo esperado confirma um caminho funcional. Isso não descarta outros caminhos permitidos pela configuração de rede."
+        },
+        {
+          "label": "Inspecionar as rotas da sub-rede e o escopo da ACL de rede, remover o caminho desnecessário e verificar novamente os fluxos necessários.",
+          "verdict": "best",
+          "outcome": "O banco de dados continua acessível à aplicação, enquanto o caminho adicional é removido.",
+          "explain": "O Flow Logs revela o tráfego observado, enquanto a revisão de rotas e ACLs pode identificar caminhos que continuam possíveis."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Tratar uma sub-rede como firewall. Uma sub-rede define a localização e o intervalo de endereços. Inspecione separadamente as tabelas de rotas e os controles de filtragem.
 - Usar uma origem que abrange toda a VPC para cada camada. Restrinja as regras à carga de trabalho que precisa da conexão, de preferência por meio de relações entre grupos de segurança quando houver suporte.
 - Esquecer o tráfego de retorno da ACL. As ACLs são stateless. Modele as direções de solicitação e resposta, incluindo os intervalos de portas relevantes.
 - Adicionar um firewall sem alterar as rotas. Confirme que o caminho pretendido passa pela inspeção nas duas direções, quando necessário.
 - Presumir que a conectividade comprova o privilégio mínimo. Teste os fluxos necessários e proibidos e, em seguida, revise as regras que os permitiram.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe grupos de segurança, ACLs de rede e firewalls de rede ao escopo e comportamento de cada um.
 - Separe as decisões de roteamento das decisões de filtragem de pacotes.
 - Segmente as cargas de trabalho públicas, de aplicação e de dados com base em limites de confiança documentados.
 - Rastreie as duas direções quando houver um controle stateless.
 - Identifique se uma regra proposta permite somente a relação pretendida entre cargas de trabalho.
+:::
 
 ## Resumo
 

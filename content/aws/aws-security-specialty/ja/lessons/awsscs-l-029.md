@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-029
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: ja
 title: 公開サービス境界で TLS を強制する
 summary: Amazon S3 と Application Load Balancer の境界で TLS 制御を選択し、検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - HTTP transmits data in plain text
+  - aws:SecureTransport
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html
+  title: Security policies for your Application Load Balancer
+  checked: '2026-12-13'
+  expect:
+  - An HTTPS listener requires a security policy
+  - An HTTPS listener requires a security policy.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、パートナーからのアップロードを Amazon S3 で受け取り、Application Load Balancer（ALB）を通じて管理ポータルを提供しています。監査の結果、1 つの統合が依然として HTTP リクエストを送信しており、環境間で ALB の TLS ポリシーに一貫性がないことが判明しました。チームは、暗号化されていない S3 リクエストを拒否し、古いクライアント向けの段階的な移行手段を維持しながら、意図したリスナーポリシーを使用する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,20 +89,70 @@ aws elbv2 describe-ssl-policies \
 
 変更期間中に、各環境へ一貫してポリシーをデプロイし、デプロイ後にリスナーの設定を検証して、承認済みクライアントから実際の TLS リクエストを送信します。証明書のホスト名と信頼チェーンも検証されることを確認してください。ID が正しく検証されなければ、TLS 暗号化だけではクライアントが意図したサービスに到達したことを証明できません。アプリケーションエラーとハンドシェイクの結果を監視します。セキュリティ承認を条件として、ロールバック用に以前の設定を利用できる状態にしておきます。
 
-## よくある落とし穴
+:::predict 証拠の確認: S3ポリシーはHTTPを拒否していますが、ALBログによると、二つの環境でクライアントが異なるプロトコルをネゴシエートしています。リスナー設定を標準化する前に、チームは何を確認すべきですか。
+S3のHTTPS必須設定は維持し、利用可能な接続証拠を使ってALBクライアントがネゴシエートしたプロトコルを別途調査します。最低要件を満たす、承認済みのマネージドリスナーセキュリティポリシーを選び、対応クライアントを段階的にテストします。各環境で設定済みポリシーとTLS接続先の本人性を正しく検証できたことを確認します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-029-tls-rollout",
+  "type": "branch",
+  "title": "TLSポリシーの展開を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "S3は平文リクエストを拒否していますが、環境によってALBクライアントがネゴシエートするプロトコルは異なります。展開前に何をすべきですか。",
+      "choices": [
+        {
+          "label": "接続証拠からクライアントを調査し、承認済みのリスナーポリシーを選んで段階的に適用する。",
+          "verdict": "best",
+          "outcome": "互換性を確認し、証拠に基づいて一貫したポリシーを適用できます。",
+          "explain": "段階的な変更により、選択したプロトコルポリシーで失敗する可能性のあるクライアントを特定できます。",
+          "next": "second"
+        },
+        {
+          "label": "一つの環境でネゴシエーションに成功したことを根拠に、全クライアントで問題ないと判断する。",
+          "verdict": "avoid",
+          "outcome": "ほかの承認済みクライアントが展開後に接続できなくなるおそれがあります。",
+          "explain": "二つの環境では、クライアントが異なるプロトコルをネゴシエートしています。必要な各クライアントが、変更案のリスナーポリシーに対応することを確認します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "リスナー変更後、承認済みクライアントの一つが接続に失敗しました。運用担当者はまず何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "失敗した接続を調べる前に、すべてのリスナーを恒久的に元へ戻す。",
+          "verdict": "avoid",
+          "outcome": "互換性の問題を説明できないままです。",
+          "explain": "緊急のロールバックでサービスを復旧できる場合はありますが、恒久的な判断には、失敗したクライアントとポリシーに関する証拠が必要です。"
+        },
+        {
+          "label": "そのクライアントが対応するネゴシエーションプロトコル、証明書の検証、実際に展開されたリスナーポリシーを確認する。",
+          "verdict": "best",
+          "outcome": "修正を決める前に、互換性または設定の問題に関する証拠を切り分けられます。",
+          "explain": "ハンドシェイク失敗には複数の原因があるため、クライアントと展開済みのリスナー設定を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **エンドポイントが HTTPS をサポートするため、HTTPS が強制されると思い込む。** 平文リクエストを拒否するポリシーを追加します。
 - **転送の強制とプロトコルの最低要件を混同する。** HTTPS のみを求めるには `aws:SecureTransport` を、バージョンのしきい値には `s3:TlsVersion` を使用します。
 - **暗黙の ALB デフォルトに依存する。** デプロイ方法をまたいでリスナーポリシーを明示的に設定し、確認します。
 - **クライアントを特定する前にポリシーを変更する。** 接続の証拠と段階的な展開を使って、互換性の問題を見つけます。
 - **フロントエンドとバックエンドを 1 つの TLS ネゴシエーションとして扱う。** 各接続区間と、ドキュメントに記載された ALB のバックエンド動作を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - HTTPS のみを強制する制御と、最低 TLS バージョン条件を使う制御を選択する。
 - プロトコルと暗号方式のネゴシエーションにおける ALB セキュリティポリシーの役割を特定する。
 - ポリシーを厳格化する前に、接続の証拠を使って互換性を管理する。
 - クライアントとロードバランサー間の保護と、サービス間の制御を区別する。
+:::
 
 ## まとめ
 

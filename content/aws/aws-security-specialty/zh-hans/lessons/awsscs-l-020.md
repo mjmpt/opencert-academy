@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-020
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: zh-hans
 title: 发现计算资源漏洞并管理补丁合规性
 summary: 将镜像和运行时发现结果与受控补丁部署及有意义的合规性证据结合起来。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+  - 'Basic scanning provides the following:'
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - automates the process of patching managed nodes
+  - patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在多个服务使用的镜像中发现了一个严重的库漏洞。同一账户中还有较旧的 EC2 实例缺少操作系统更新。响应团队需要识别暴露情况、安全地打补丁，并说明哪些系统仍有风险。
+:::
 
 ## 需要了解的内容
 
@@ -61,21 +92,25 @@ Patch Manager 不会在补丁可用前对其进行测试，也不会执行主要
 
 如果缺少发现结果，请检查服务是否已启用、受支持资源的覆盖范围、存储库扫描配置，以及制品是否已归档。对于补丁状态，请检查节点是否受管、操作是否成功完成，以及合规性快照的采集时间。缺少结果可能意味着覆盖范围不足，而不代表没有漏洞。
 
-## 常见陷阱
+:::predict 当前生产镜像摘要存在一项严重库漏洞，而几台 EC2 节点显示的补丁合规结果来自较早的一次操作。报告修复完成前需要哪些证据？
+将漏洞发现对应到已部署的摘要和受影响服务，重建并测试获批镜像，然后确认已部署其新摘要且扫描结果已更新。对于 EC2，检查受管节点覆盖情况和每份合规快照的时间戳，针对获批基准运行当前扫描，并通过金丝雀发布和受控维护流程部署补丁。验证实际软件包版本和变更后的服务运行状况。节点缺失、无法连接或仅有过期合规数据时，不要宣称整个实例集群已无问题。
+:::
 
+:::warning 常见陷阱
 - 将成功的镜像扫描视为永久批准，会忽略新披露的漏洞。采用能够在镜像发布后刷新发现结果的方法。
 - 将补丁合规性等同于整体安全性，会忽视身份、配置和暴露情况。分别审查这些控制措施。
 - 立即安装所有可用更新可能导致工作负载中断。使用基准、金丝雀部署和运行状况验证。
 - 期待 Patch Manager 执行主要操作系统升级，是将打补丁与迁移混为一谈。将升级作为单独的变更进行规划。
 - 未检查实际资源就关闭例外，会使暴露问题悬而未决。确认版本已修复，或保留有记录的风险决定。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择涵盖所需软件包类别和时间要求的扫描类型。
 - 区分已知漏洞发现结果与可疑的运行时行为。
 - 使用补丁基准定义合规性，并了解其局限。
 - 根据变更要求选择仅扫描或扫描并安装。
 - 在得出机群不存在问题的结论前，检查管理覆盖范围和发现结果的时效性。
+:::
 
 ## 总结
 

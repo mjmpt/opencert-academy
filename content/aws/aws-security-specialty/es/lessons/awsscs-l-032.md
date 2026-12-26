@@ -1,14 +1,51 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: es
 title: Administre las claves de KMS que protegen los datos almacenados
 summary: Separe la administración de claves del uso criptográfico y mantenga el acceso mediante la rotación y la recuperación.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-default.html
+  title: Default key policy
+  checked: '2026-12-13'
+  expect:
+  - If you don't provide one, AWS KMS creates one for you.
+  - key administrators have permissions to manage the KMS key
+  - key users to use the KMS key
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+  - IAM groups are not valid principals in a key policy
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+  - change your applications or aliases to use the new KMS keys
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+  title: Delete an AWS KMS key
+  checked: '2026-12-13'
+  expect:
+  - data becomes unrecoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa financiera está migrando las exportaciones de S3 y las copias de seguridad de bases de datos a claves de KMS administradas por el cliente. Durante la revisión, el equipo de seguridad descubre que un ingeniero puede modificar las políticas de claves y descifrar todos los conjuntos de datos. El equipo necesita separar las responsabilidades operativas y establecer un ciclo de vida seguro para las claves que protegen las copias de seguridad retenidas.
+:::
 
 ## Lo que necesita saber
 
@@ -61,21 +98,71 @@ Antes de eliminar una clave, el responsable de los datos busca referencias en el
 
 Para cada clave, registre su propósito, la cuenta propietaria, la región, el rol de administrador, los roles de usuario, los servicios integrados, la configuración de rotación, el procedimiento de recuperación y el responsable de la eliminación. Revise los cambios en las políticas de claves como cambios en los privilegios de identidad. Mantenga la administración de claves y el acceso a los datos en roles separados cuando el modelo operativo lo permita. Vuelva a comprobar los permisos después de una migración de cargas de trabajo, ya que las concesiones de claves obsoletas pueden mantener el acceso por más tiempo del previsto.
 
-## Errores habituales
+:::predict La revisión financiera detecta que un ingeniero puede editar una política de clave de KMS y descifrar todas las copias de seguridad retenidas. ¿Qué control debería priorizar el responsable?
+Separa la administración de políticas del uso de claves, limita ambos permisos a roles y conjuntos de datos aprobados, y conserva una ruta de recuperación probada para acceder a las copias de seguridad.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-032-kms-duty-branch",
+  "type": "branch",
+  "title": "Separar las responsabilidades de las claves",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "La empresa financiera descubre que un ingeniero puede cambiar la política de clave y descifrar todos los conjuntos de copias de seguridad. ¿Qué debería recomendar la revisión de acceso?",
+      "choices": [
+        {
+          "label": "Separa los cambios a la política de clave del uso aprobado de las copias de seguridad.",
+          "verdict": "best",
+          "outcome": "Ningún rol habitual debe controlar tanto la delegación como el acceso al texto sin cifrar.",
+          "explain": "Separa las responsabilidades y limita el uso de la clave al rol de copia de seguridad y a la clave necesaria.",
+          "next": "rollout"
+        },
+        {
+          "label": "Conserva el rol combinado y registra cada uso en una solicitud de cambio.",
+          "verdict": "avoid",
+          "outcome": "La ruta de acceso amplia sigue disponible entre revisiones.",
+          "explain": "Una solicitud de cambio no reduce la autoridad permanente sobre las políticas y el descifrado."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "Se debe restaurar una copia de seguridad retenida durante una prueba de recuperación programada. ¿Qué debería verificar primero el responsable?",
+      "choices": [
+        {
+          "label": "Concede permiso para descifrar a todo el equipo financiero durante la prueba.",
+          "verdict": "avoid",
+          "outcome": "La prueba amplía el acceso más allá de la carga de trabajo de recuperación.",
+          "explain": "Usa el rol de restauración designado y conserva los límites de acceso."
+        },
+        {
+          "label": "Confirma que el rol de restauración pueda usar la clave y que el responsable de la política pueda revisar los cambios.",
+          "verdict": "best",
+          "outcome": "El acceso de recuperación se prueba con una administración de claves y responsabilidades claramente asignadas.",
+          "explain": "El flujo de restauración necesita un uso autorizado de la clave sin combinar responsabilidades."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Suponer que basta con un permiso de IAM.** Confirme que la política de claves permite la delegación de IAM o nombra directamente a la entidad principal.
 - **Tratar a los administradores y a los usuarios como si tuvieran el mismo rol.** Los administradores de políticas pueden delegar el uso, por lo que los cambios en las políticas deben controlarse estrictamente.
 - **Incluir un grupo de IAM en la política de claves.** Use una entidad principal de rol válida o la delegación de IAM con una política asociada al grupo.
 - **Equiparar la rotación con el nuevo cifrado mediante una clave nueva.** La rotación del material y la migración a una clave de KMS nueva resuelven requisitos diferentes.
 - **Eliminar una clave tras comprobar solo los recursos activos.** Las instantáneas y las copias de seguridad retenidas aún podrían necesitarla durante años.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Determine si un fallo de acceso se debe a la política de claves, la política de identidad, una concesión o la política del punto de enlace.
 - Distinga los permisos de administración de claves de los permisos de uso criptográfico.
 - Elija la delegación de IAM o una entidad principal de rol cuando la pertenencia al equipo cambie con frecuencia.
 - Explique por qué la rotación no elimina la necesidad de conservar el material de la clave para el texto cifrado antiguo.
 - Evalúe la eliminación de claves considerando las dependencias de las copias de seguridad y la recuperación.
+:::
 
 ## Resumen
 

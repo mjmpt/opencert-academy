@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+lang: ko
 title: AWS 스토리지 서비스 전반에 저장 데이터 암호화 적용
 summary: 새 데이터, 기존 데이터, 스냅샷 및 복구 경로에 적용할 스토리지 암호화 제어를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.html
+  title: Setting default server-side encryption behavior for Amazon S3 buckets
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 encrypts an object before saving it to disk
+  - Amazon S3 will enable encryption by default
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html
+  title: Enable Amazon EBS encryption by default
+  checked: '2026-12-13'
+  expect:
+  - Encryption by default has no effect on existing EBS volumes or snapshots
+  - Region-specific setting
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html
+  title: Encrypting Amazon RDS resources
+  checked: '2026-12-13'
+  expect:
+  - Data that is encrypted at rest includes the underlying storage
+  - Amazon RDS uses an AWS Key Management Service key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 분석팀이 암호화되지 않은 객체 업로드, 데이터베이스 스냅샷, 블록 볼륨에 관한 감사 지적을 해결하고 있습니다. 감사자는 기본값을 활성화하면 기존 데이터도 변경되는지 묻습니다. 플랫폼 담당자는 새 쓰기를 보호하고 기존 리소스의 마이그레이션 계획도 포함하는 서비스별 배포 방안을 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -67,20 +98,24 @@ RDS의 경우 담당자는 선택한 키를 사용해 암호화된 스냅샷 복
 5. 키를 사용하는 읽기, 쓰기, 백업 및 복구 역할을 테스트합니다.
 6. 증거를 기록하고 마이그레이션이 승인될 때까지 롤백 자료를 보존합니다.
 
-## 흔히 발생하는 문제
+:::predict 감사 인벤토리에서 암호화되지 않은 오래된 EBS 볼륨이 확인되었지만, 기본 암호화는 대상 리전에서만 활성화되어 있습니다. 어떤 발견 사항이 아직 해결되지 않았습니까?
+기존 볼륨과 스냅샷은 그대로 유지됩니다. 암호화된 복제본과 대체 볼륨을 준비한 다음, 보호된 복구 경로를 확인합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **기본값을 소급 적용되는 설정으로 취급합니다.** S3 및 EBS 기본값은 앞으로 수행할 작업을 제어합니다. 기존 데이터는 별도로 인벤토리를 작성하고 변환합니다.
 - **주요 리소스만 확인합니다.** RDS 백업, 스냅샷 및 복제본에도 암호화 영향이 있으므로 복구 계획에 포함해야 합니다.
 - **서비스 역할을 테스트하지 않고 고객 관리형 키를 사용합니다.** 필요한 보안 주체가 키를 사용할 수 없으면 데이터에 액세스하지 못할 수 있습니다.
 - **계정 기본값이 모든 리전에 적용된다고 가정합니다.** EBS 기본 암호화는 리전별로 별도 구성합니다.
 - **마이그레이션 비용과 다운타임을 무시합니다.** 스냅샷 복사, 대체 볼륨 및 데이터베이스 복원에는 시간과 용량이 필요하며 전환 절차를 테스트해야 합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 암호화 제어를 S3, EBS 또는 RDS에 맞추고 신규 리소스와 기존 데이터를 구분합니다.
 - SSE-KMS가 키 정책 제어를 제공하고 키 권한 종속성을 만든다는 점을 파악합니다.
 - 인스턴스 암호화로 보호되는 RDS 아티팩트를 설명합니다.
 - 기존 리소스가 암호화되지 않은 경우 변환 또는 마이그레이션 경로를 선택합니다.
+:::
 
 ## 요약
 

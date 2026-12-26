@@ -1,14 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+lang: ja
 title: 境界、タグ、セッションポリシーで委任アクセスを制限する
 summary: ロールベース認可と属性ベース認可を使い分け、安全な委任のために境界を使用し、過剰な権限を調査する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities
+  checked: 2026-12-13
+  expect:
+  - maximum permissions
+  - permissions boundary
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html
+  title: Control access to IAM resources using tags
+  checked: 2026-12-13
+  expect:
+  - control access based on tags
+  - aws:PrincipalTag
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - session policies
+  - do not grant permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域運用チームは、デプロイ時にアプリケーションロールを作成する必要があります。最近のレビューで、委任されたロールの1つが、請負業者が使用する一時ロールに管理者アクセス権を付与していたことが判明しました。クラウドセキュリティ責任者は、チームが承認済みのロールを作成できるようにしつつ、作成したロールがプラットフォームで許可されたサービスの範囲を超えないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,22 +94,26 @@ IAM Access Analyzerは、アカウントまたは組織の外部と共有され�
 
 認可の記録に、ワークロードの所有者、信頼するプリンシパル、許可するアクション、リソース範囲、条件、境界、組織の制御、レビュー日を記録します。ワイルドカードリソースや広範なアクションには、その理由も記載します。ABACでは、タグを管理する権限と許可する値の一覧を明記します。これにより、レビュー担当者は意図的な共有と誤った外部アクセスを見分けやすくなります。
 
-## よくある落とし穴
+:::predict 証拠の確認: デプロイロールはアプリケーションロールを作成でき、レビューで管理者権限を付与できることが判明しました。このロールが作成するロールの権限を制限するガードレールは何ですか。
+委任先ロールが持てる最大権限を制限する権限境界を適用し、デプロイロールが付与できる境界とポリシーを制限します。境界自体はアクセスを許可しないことを確認し、許可する操作と禁止する操作の両方で、作成後のロールをテストします。
+:::
 
+:::warning よくある落とし穴
 - **アクセス許可の境界をロールポリシーとして扱う。**境界が定めるのは上限です。ロールにタスクで必要なアクションのみを許可する別のポリシーをアタッチしてください。
 - **委任されたオペレーターに上限を変更させる。**日常的なロール作成と、境界の作成およびアタッチの制御を分離してください。
 - **変更可能なタグを信頼する。**タグの書き込みアクションを保護し、値の欠落、不正な形式、不一致をテストしてください。
 - **無関係なワークロードを1つのロールで扱う。**セッションポリシーでセッションの範囲を狭められますが、信頼関係やライフサイクルの要件が異なる場合は、別々のロールが必要になることがよくあります。
 - **Access Analyzerの検出結果を自動的に悪意あるものとみなす。**プリンシパルとビジネス上の目的を確認し、その後アクセス範囲を狭めるか、記録してください。
 - **成功するケースだけをテストする。**別プロジェクト、タグの欠落、境界外のアクションを対象とする否定テストも含めてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 職務が安定している場合はRBACを選び、信頼できる属性によって認可を安全に拡張できる場合はABACを選ぶ。
 - タグのガバナンスがABACのセキュリティ設計の一部である理由を説明する。
 - アクセス許可の境界を使って、別個の権限付与を維持しながら、委任されたロール作成を制限する。
 - セッションポリシーは一時的な権限を狭め、追加のアクセス権を付与しないことを理解する。
 - 意図しないアクセスはAccess Analyzerで調査し、認可の失敗はポリシーシミュレーションと実際のポリシーレビューを組み合わせて調査する。
+:::
 
 ## まとめ
 

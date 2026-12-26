@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-010
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: ja
 title: 対応に向けて人員、プロセス、テクノロジーを準備する
 summary: セキュリティイベントが発生する前に、対応者、意思決定権限、アクセス、証拠の取り扱いを定義します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/aspects-of-aws-incident-response.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - All AWS users within an organization should have a basic understanding of security incident response processes
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_incident_response_develop_management_plans.html
+  title: SEC10-BP02 Develop incident management plans (AWS Well-Architected)
+  checked: '2026-12-13'
+  expect:
+  - The first document to develop for incident response is the incident response plan.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療サービス企業では、本番アカウントでGuardDutyが有効になっていますが、営業時間外に検出された結果が47分間放置されました。当番エンジニアは、影響を受けたワークロードを隔離できる人、ログの保管場所、アプリケーション所有者が停止を承認できるかどうかを把握できませんでした。セキュリティディレクターは、アカウント間で使用でき、次のインシデント前にテストできる対応計画を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -43,13 +71,13 @@ AWSは、インシデント対応を準備、運用、インシデント後の�
 対応計画では、次の意思決定手順を使用できます。
 
 ```text
-Validate finding and affected resource
-  -> classify severity and assign incident commander
-  -> preserve relevant evidence
-  -> select containment action with service owner
-  -> verify containment and monitor for spread
-  -> remove cause and recover from known-good state
-  -> document decisions, gaps, and follow-up owners
+検出結果と影響を受けたリソースを検証する
+  -> 重大度を分類し、インシデント指揮者を割り当てる
+  -> 関連証拠を保全する
+  -> サービス担当者とともに封じ込め対応を選ぶ
+  -> 封じ込めを検証し拡大を監視する
+  -> 原因を取り除き、正常と確認済みの状態から復旧する
+  -> 判断、未解決点、後続対応の担当者を記録する
 ```
 
 この手順は指針であり、厳格なウォーターフォールではありません。封じ込めに失敗した場合や新たな兆候が見つかった場合は、分析に戻ります。AWSは、検出、分析、封じ込め、根絶、復旧を、1度だけ、または厳密な順序で実施されるとは限らないフェーズとして説明しています。チームが前のフェーズに戻った理由を記録します。
@@ -65,20 +93,28 @@ Validate finding and affected resource
 | テクノロジー | どのデータとアクションを利用できるか | ログ経路、ロールアクセス、テスト済みのツールとコントロール |
 | 改善 | 不足をどのように修正するか | 検出事項、担当者、期限、再テスト結果 |
 
-## よくある落とし穴
+### 準備状況レビュー: 権限の経路を検証可能にする
 
+47分の遅延は、検知結果であると同時に連携上の失敗です。各所見の種類について、トリアージの担当者、封じ込めを承認できる人、影響を受けるアカウントで承認済みの変更を実行する人を記録します。アプリケーション担当者は、対応者がどの証拠を保全するのか、隔離操作でどのようなサービス影響が起こり得るかを把握しておく必要があります。セキュリティアカウントには所見の集約先とログの保管場所を用意します。ただし、中央で状況を確認できても、対応者にワークロードを変更する権限が自動的に付与されるわけではありません。担当者が不在の場合のエスカレーション先と、期限を定めた判断経路を決めます。机上演習では合成した所見を使い、通知、アカウントの特定、証拠の取得、封じ込めの承認、実施後の検証までを確認します。実際のワークロードを隔離せずに、権限不足や不明確な引き継ぎを明らかにできる演習にします。結果を記録して手順書を更新し、役割を修正したうえで同じシナリオをもう一度実施します。各段階で誰が何を担い、どの証拠が必要かを担当者が説明できて初めて、計画は実施可能と判断できます。
+
+:::predict 所有者と権限が不明確だったため、GuardDutyの所見が47分間放置されました。次のインシデントが起きる前に、対応計画で何を明確にする必要がありますか。
+当番の判断責任者、アプリケーションとセキュリティの連絡先、封じ込めの承認権限、証拠の保管場所、アカウント間のエスカレーション経路を明記します。範囲を限定した対応訓練を行い、担当者がログを保全し、未定義の権限引き継ぎを待たずに承認済みの隔離判断を実行できることを確認します。
+:::
+
+:::warning よくある落とし穴
 - **ツールの導入を完全な計画とみなす。** 検出ツールでは、権限を割り当てたり、影響の大きいアクションを承認したりできません。テクノロジーと合わせて役割と意思決定を定義します。
 - **管理アカウントですべて実行できると思い込む。** アカウント間アクセスは、ロールとポリシーの構成に依存します。承認済みの対応者経路を正確にテストします。
 - **すべてのイベントに同じ対応を記述する。** 認証情報の露出、マルウェア、公開データの露出では、適切な封じ込め方法が異なります。分岐と判断基準を使用します。
 - **封じ込め中に状況情報を破棄する。** リソースの早すぎる削除や再構築によって証拠が失われることがあります。状況が許す限り、関連する成果物を保全します。
 - **改善事項を会議メモのままにする。** 担当者を割り当て、重要な修正を再テストします。そうしなければ、同じアクセスや連絡先の不足が残ります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 人員、プロセス、テクノロジーの準備を運用準備状況に関連付ける。
 - 準備、インシデント運用、インシデント後の改善を区別する。
 - 調査の選択肢を維持しながら影響を減らす封じ込め方法を選ぶ。
 - クラウドのインシデント対応が、アカウント、リージョン、チーム、証拠ソースをまたぐことを理解する。
+:::
 
 ## まとめ
 

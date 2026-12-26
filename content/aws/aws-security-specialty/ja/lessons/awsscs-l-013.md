@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-013
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: ja
 title: 侵害された可能性のある EC2 インスタンスを封じ込めて調査する
 summary: EC2 の検出結果をトリアージし、証拠を保全しながらワークロードを隔離し、再構築するタイミングを判断します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - Isolate the potentially compromised Amazon EC2 instance
+  - existing tracked connections won't be terminated
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Minimize and limit the scope of the security event
+  - Restore systems to known safe state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるリージョンの決済サービスで、EC2 アプリケーションホストが既知の悪意あるアドレスと通信しているという重大度の高い GuardDuty の検出結果が発生しました。このインスタンスは顧客のリクエストを処理しているため、停止すると取引が中断する可能性がありますが、ネットワークアクセスを変更せずにおくと、さらなる被害のリスクがあります。インシデント責任者は、ホストを封じ込め、調査の選択肢を保全し、信頼できる復旧方法を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,31 +81,35 @@ GuardDuty の重大度は対応の優先順位付けに役立ちますが、チ�
 有用なケースログには、アクション、実施者、タイムスタンプ、対象リソース、理由、結果を記録します。たとえば、次のようになります。
 
 ```text
-14:08Z finding recorded: GuardDuty finding ID and instance ID
-14:16Z node drained by service owner, pool capacity confirmed
-14:21Z isolation security group attached, ordinary groups removed
-14:25Z new external connection test denied
-14:31Z forensic snapshot request approved under incident procedure
+14:08Z 検出事項の記録: GuardDuty 検出事項 IDとインスタンスID
+14:16Z サービス担当者がノードを排出しプール容量を確認
+14:21Z 隔離用セキュリティグループを関連付けし通常グループを削除
+14:25Z 新しい外部接続テストを拒否
+14:31Z インシデント手順に基づくフォレンジック snapshot要求を承認
 ```
 
 時系列には事実を記録します。仮説には仮説であることを明記します。セキュリティグループの変更に失敗した場合は、対象インスタンスとリージョンを確認してから再試行し、より広いリソース群に対して同じコマンドを繰り返さないでください。誤った封じ込め操作は、二度目の停止を引き起こし、証拠を混乱させる可能性があります。
 
-## よくある落とし穴
+:::predict GuardDuty の検出結果には顧客向けホストが一台記載されており、そのインスタンスには調査に必要な証拠が残っている可能性があります。通信を止めるためにインスタンスを終了すべきですか？
+まず、承認済みの封じ込め制御を使ってホストのネットワークアクセスを制限し、インスタンスの識別情報、現在の制御、検出結果、タイムスタンプを記録します。必要な証拠をチームが判断する前に終了すると、稼働中のリソースが失われます。インシデント責任者はサービスへの影響を調整し、承認済みの手順でデータを保全します。その後、調査担当者が活動を評価し、クリーンな代替環境のほうが安全か判断できます。リソース設定と関連するテレメトリで封じ込めを確認し、代替環境のデプロイは疑わしいホストとは分けて行います。
+:::
 
+:::warning よくある落とし穴
 - **証拠の保全が必要かを評価する前にホストを終了する。** 承認済みの手順でデータを保全してから、置き換えたほうが安全か判断します。
 - **許容範囲の広い別のセキュリティグループをアタッチしたままにする。** 隔離グループの適用後、関連付けられているグループの一覧全体を確認します。
 - **セキュリティグループですべての稼働中のフローが閉じると思い込む。** 追跡中の既存の接続は残ることがあります。必要に応じて、文書化されているネットワーク ACL の選択肢を検討します。
 - **マルウェアスキャンの成功をクリーンな状態の証明として扱う。** ホストの証拠、イメージの履歴、認証情報、関連リソースを照合します。
 - **基本的なヘルスチェック後に元のホストを復旧する。** 永続化された侵害や根本原因が不明な場合は再構築します。
 - **ワークロードの依存関係を忘れる。** 封じ込めを進めながら、容量をドレインし、サービスへの影響を調整します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 検出結果の状況と関連するテレメトリを使い、アクティビティが想定どおりか評価する。
 - 新しいトラフィックを制限しつつ、既存の接続を考慮したネットワーク隔離を選択する。
 - 破壊的な修復の前に証拠を保全し、対応アクションを記録する。
 - 不正なアクティビティを確実に特定して停止できない場合は、インスタンスを置き換える。
 - 復旧完了を宣言する前に、置き換えたインスタンスとサービスを検証する。
+:::
 
 ## まとめ
 

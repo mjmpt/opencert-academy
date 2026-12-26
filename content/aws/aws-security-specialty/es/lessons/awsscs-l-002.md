@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-002
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+lang: es
 title: Enrute los hallazgos de seguridad a flujos de trabajo prácticos
-summary: Use reglas y destinos de EventBridge para enviar los hallazgos de GuardDuty a los responsables, preservando el contexto
-  útil y la retención.
+summary: Use reglas y destinos de EventBridge para enviar los hallazgos de GuardDuty a los responsables, preservando el contexto útil y la retención.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Aggregate security and monitoring events
+  - Create metrics, alerts, and dashboards to detect anomalous data and events
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - GuardDuty automatically publishes (sends) findings as events to Amazon EventBridge
+  - create an EventBridge rule and a target for GuardDuty
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  title: Amazon EventBridge event bus (AWS)
+  checked: '2026-12-13'
+  expect:
+  - EventBridge then evaluates the event against each rule defined for that event bus
+  - EventBridge then sends the event to the targets specified for that rule.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo de seguridad de una plataforma de pagos recibe hallazgos de GuardDuty en las consolas de varias cuentas, pero el ingeniero de guardia solo ve resúmenes por correo electrónico sin enlaces al recurso afectado. Durante una respuesta, los analistas descubren que un hallazgo suprimido automáticamente nunca llegó al flujo de notificaciones. El equipo debe enrutar de forma centralizada los eventos seleccionados, conservar los datos de investigación y definir qué implica la supresión para el flujo de trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -66,22 +96,75 @@ En cuanto a la retención, el equipo de seguridad decide si exporta el evento co
 
 Por último, el equipo revisa las reglas de supresión con los propietarios de los servicios. Una regla puede ser razonable para un recurso de prueba conocido como benigno, pero debe tener un alcance reducido y revisarse periódicamente. Si cambia el riesgo, elimine o revise la supresión. El registro de diseño debe indicar si la supresión impide intencionalmente las notificaciones de EventBridge, para que los responsables no confundan el silencio con la ausencia de actividad.
 
-## Errores comunes
+### Revisión del enrutamiento: verificar el evento que desapareció
 
+Use un identificador de hallazgo como clave de seguimiento. Compare su cuenta y Región de origen, tipo de hallazgo y gravedad con el patrón de la regla de EventBridge; después, compruebe si coincidió y qué destino se invocó. Que un destino haya recibido otro hallazgo no demuestra que este evento haya seguido la misma ruta. Revise la supresión como una decisión deliberada de enrutamiento: determine si el evento se oculta solo de una notificación o también se elimina de una cola de respuesta, y documente quién puede suprimirlo y cómo se audita esa acción. La persona analista necesita un enlace al recurso afectado y suficiente contexto de origen para comenzar la clasificación. Tras ajustar la regla, reproduzca o genere un evento representativo seguro y confirme tanto el registro central como la notificación prevista para la guardia. No amplíe todas las reglas para reenviar todos los hallazgos sin considerar el volumen y la responsabilidad; el enrutamiento selectivo debe conservar señales útiles y permitir investigar los registros suprimidos.
+
+:::predict Llegan varios hallazgos de GuardDuty a las consolas de las cuentas, pero un hallazgo suprimido nunca inicia una notificación. ¿Qué debe verificar la persona responsable de la respuesta antes de cambiar la supresión?
+Siga el hallazgo por la regla de enrutamiento y el destino, y confirme si la supresión lo excluye deliberadamente del flujo de trabajo posterior. Defina de forma explícita el significado de la supresión, conserve el hallazgo para investigarlo cuando sea necesario y pruebe un evento representativo seleccionado a través de la ruta central de notificación, manteniendo el enlace al recurso afectado.
+:::
+```oca-lab
+{
+  "id": "awsscs-002-finding-route-suppression",
+  "type": "branch",
+  "title": "Siga el hallazgo suprimido por el enrutamiento central",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "Un hallazgo de GuardDuty suprimido automáticamente no notificó a la persona ingeniera de guardia. ¿Qué debe inspeccionar primero quien responde?",
+      "choices": [
+        {
+          "label": "Siga el ID del hallazgo por el patrón de EventBridge, la decisión de supresión y el registro de invocación del destino.",
+          "verdict": "best",
+          "outcome": "El equipo podrá determinar si el evento fue excluido, no coincidió con la regla o falló durante la entrega.",
+          "explain": "Una notificación ausente puede deberse a varios puntos del flujo. Seguir un hallazgo y sus registros de eventos permite distinguirlos antes de cambiar una regla.",
+          "next": "semantics"
+        },
+        {
+          "label": "Desactive todas las reglas de supresión y reenvíe todos los hallazgos al mismo destino de correo electrónico.",
+          "verdict": "avoid",
+          "outcome": "El volumen de notificaciones puede aumentar mientras sigue sin identificarse el fallo de enrutamiento original.",
+          "explain": "Eliminar la supresión de forma generalizada no revela en qué punto salió del flujo este hallazgo y puede saturar al equipo de respuesta. Primero siga el evento seleccionado."
+        }
+      ]
+    },
+    "semantics": {
+      "prompt": "La regla suprime deliberadamente por correo electrónico un hallazgo de prioridad baja. ¿Qué debe confirmar la persona responsable de seguridad?",
+      "choices": [
+        {
+          "label": "Confirme que el hallazgo siga disponible para investigarlo cuando sea necesario y documente exactamente qué acción posterior omite la supresión.",
+          "verdict": "best",
+          "outcome": "Las personas analistas pueden distinguir entre el filtrado de notificaciones y la pérdida del registro de investigación subyacente.",
+          "explain": "La supresión necesita un significado explícito dentro del flujo de trabajo y un rastro de auditoría. Una ruta de notificación silenciosa no debe borrar sin aviso evidencia que el equipo necesita. "
+        },
+        {
+          "label": "Considere que la supresión demuestra que el hallazgo es inofensivo y elimine su registro.",
+          "verdict": "avoid",
+          "outcome": "El equipo pierde la posibilidad de revisar más adelante el hallazgo y el recurso afectado.",
+          "explain": "La supresión es una decisión de enrutamiento, no un veredicto sobre la amenaza. Conserve los registros según los requisitos de respuesta y retención."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Crear una regla sin un destino.** Un patrón por sí solo no notifica ni procesa nada.
 - **Suponer que la regla detecta todos los hallazgos posibles.** Las reglas de supresión pueden impedir que los hallazgos archivados automáticamente lleguen a EventBridge.
 - **Tratar una notificación como evidencia duradera.** Planifique una retención explícita para los hallazgos necesarios más allá del período de retención del servicio.
 - **Usar un patrón amplio para cambios automatizados.** Restrinja la coincidencia y limite los permisos antes de habilitar la remediación.
 - **Ignorar la frecuencia de los eventos repetidos.** Comprenda la agregación antes de interpretar los períodos de silencio como incidentes resueltos.
 - **Probar solo el detector.** Compruebe la coincidencia de la regla, los permisos del destino, la entrega a los suscriptores y la transferencia al responsable.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Diferencie la producción de eventos del enrutamiento de EventBridge y el procesamiento del destino.
 - Seleccione un patrón de evento que capture los hallazgos de seguridad requeridos.
 - Reconozca el efecto de entrega de las reglas de supresión de GuardDuty.
 - Elija destinos según las necesidades de notificación, automatización y retención.
 - Compruebe la frecuencia de agregación y la visibilidad de los fallos posteriores.
+:::
 
 ## Resumen
 

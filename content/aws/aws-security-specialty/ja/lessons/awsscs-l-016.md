@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-016
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: ja
 title: リクエスト境界にエッジ制御を配置する
 summary: パブリックなアプリケーションエッジで AWS WAF の保護を選択して関連付け、その効果を検証しながら正当なトラフィックを妨げないようにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - fine-grained control over all of the HTTP(S) web requests
+  - test and tune them in a staging or testing environment
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - worldwide network of data centers called edge locations
+  - specify origin servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、オリジンとして Application Load Balancer を使用し、Amazon CloudFront 経由でオンラインストアを提供しています。プロモーション中に、クレデンシャルスタッフィングやインジェクションのプローブが急増する一方、カスタマーサポートから、通常のチェックアウトリクエストの一部もすでに失敗していると報告がありました。セキュリティエンジニアは、パブリックエッジにリクエスト制御を配置し、オリジンへの経路を維持するとともに、新しいルールが正当な購入者をブロックしないことを実証する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -60,22 +85,26 @@ resource "aws_wafv2_web_acl_association" "storefront" {
 
 プロバイダーやリソースの構文は変更されることがあるため、使用中の AWS プロバイダーのバージョンに対応する正確なリソーススキーマを検証してください。セキュリティレビューでは、ウェブ ACL のルール、デフォルトアクション、スコープ、ログ記録設定、オリジン制限も確認する必要があります。関連付けだけでは、ルールが有効かつ安全であることを証明できません。
 
-## よくある落とし穴
+:::predict 昇格作業中にチェックアウト要求がすでに失敗しており、提案中の WAF ルールは調査用プローブと一部の正常な要求の両方に一致します。チームはルールを直接ブロックモードに切り替えるべきですか？
+いいえ。サンプル要求とログを確認し、正常なチェックアウト要求に一致していないか調べる間、候補ルールは count などの非ブロック評価状態に保ちます。ACL の適用範囲と関連付けを確認し、一致条件を特定して、代表的な顧客要求でテストします。証拠で変更の妥当性が確認できた場合に限り、条件を絞るか除外し、その後、変更手順に従ってデプロイします。ブロックされた要求とサービスの健全性の両方を監視します。オリジンは別の境界なので、エッジルールの調整とは独立して制限を検証します。
+:::
 
+:::warning よくある落とし穴
 - **誤ったスコープを関連付ける。** ACL を作成する前に、保護対象のサービスに CloudFront スコープと Regional スコープのどちらが必要かを確認してください。
 - **最初の観測でブロックする。** 適用前に、ステージングと本番のカウントモードを使って誤検知を見つけてください。
 - **関連付けによってオリジンも保護されると思い込む。** ロードバランサーがパブリックからの直接リクエストを受け付けるかをテストし、迂回経路を制限してください。
 - **1 件の誤検知に対して広範な例外を使う。** 除外範囲は、調査した特定のルール、パス、またはリクエストコンポーネントに限定してください。
 - **グローバルへの即時伝播を期待する。** ドキュメントに記載された伝播期間中に監視し、該当する場所から動作を検証してください。
 - **WAF を完全な DDoS 保護と見なす。** 脅威に合った制御を選び、必要に応じて Shield とオリジンのキャパシティも考慮してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - HTTP(S) リクエスト属性を検査してアクションを実行する制御には、ウェブ ACL を選択する。
 - CloudFront と Regional の ACL スコープを保護対象リソースに合わせる。
 - 誤検知のリスクを減らすため、カウントモードと代表的なテストを使用する。
 - CloudFront の配信、WAF のリクエストフィルタリング、Shield の DDoS 保護を区別する。
 - 公開されているオリジンが意図したエッジ制御を迂回できないことを確認する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-037
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: ko
 title: StackSets를 사용한 계정 기준 구성 배포
 summary: 조직을 인식하는 StackSets를 사용해 승인된 보안 기준 구성을 일관되게 배포하여 계정이 추가되거나 조직 단위가 변경될 때 적용되도록 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - With service-managed permissions, you can deploy stack instances to accounts managed by AWS Organizations
+  - automatic deployments to accounts that you add to your organization in the future
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 회사는 AWS Organizations에서 프로덕션, 개발, 보안 계정을 별도로 운영합니다. 감사 결과 일부 계정에 표준 구성 레코더와 인시던트 연락처 파라미터가 없는 것으로 확인되었습니다. 플랫폼 팀은 기존 멤버 계정에 승인된 기준 구성을 배포하고, 엔지니어가 체크리스트를 기억해서 실행하지 않아도 새 계정에 적용되도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,22 +88,72 @@ AWS Organizations의 계정에는 서비스 관리형 권한을 사용하면 Clo
 | 자체 관리형 StackSet | 팀이 관리 및 실행 역할 생성 | 역할과 신뢰가 구성된 계정 | 팀이 역할 설정 및 대상 선택 유지 관리 |
 | 계정별 수동 스택 | 로컬 자격 증명 및 권한 | 개별적으로 선택한 계정 | 새 계정에는 별도 조치 필요 |
 
-## 일반적인 실수
+:::predict 기존 멤버 계정 여러 개에 승인된 구성 레코더와 사고 연락처 매개 변수가 없습니다. 현재 계정과 미래 계정 모두에 적용하려면 어떤 배포 방식이 적절합니까?
+기존 멤버 계정에는 승인된 조직 단위를 대상으로 StackSet을 사용하고, 새 계정에는 자동 배포를 설정합니다. 그런 다음 인스턴스 상태와 리소스 존재 여부를 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "계정 기준 구성 배포",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "기존 운영 계정에 승인된 레코더가 없습니다. 배포 전에 플랫폼 팀은 어떤 StackSets 대상을 검토해야 합니까?",
+      "choices": [
+        {
+          "label": "승인된 운영 조직 단위를 대상으로 지정하고 계정 적용 범위를 검증합니다.",
+          "verdict": "best",
+          "outcome": "기준 구성이 의도한 워크로드 계정에 한정됩니다.",
+          "explain": "조직 단위 대상 지정을 통해 배포 대상 계정이 명확해집니다.",
+          "next": "newaccounts"
+        },
+        {
+          "label": "제외 항목을 확인하지 않고 모든 조직 단위를 대상으로 지정합니다.",
+          "verdict": "avoid",
+          "outcome": "의도하지 않은 계정에 리소스가 배포될 수 있습니다.",
+          "explain": "대상을 넓히기 전에 관리 계정과 특수 계정의 처리 방식을 확인합니다."
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "현재 멤버 계정에 기준 구성이 적용되었습니다. 미래 계정은 어떻게 포함해야 합니까?",
+      "choices": [
+        {
+          "label": "지원되는 자동 배포를 활성화하고 새 StackSet 인스턴스를 확인합니다.",
+          "verdict": "best",
+          "outcome": "범위에 포함되는 새 계정에 승인된 기준 구성 워크플로가 적용됩니다.",
+          "explain": "자동 배포를 사용하면 최초 적용 후 생성되는 계정도 처리할 수 있습니다."
+        },
+        {
+          "label": "계정 소유자가 수동 점검 목록을 기억해 실행하리라 기대합니다.",
+          "verdict": "avoid",
+          "outcome": "적용 범위가 비공식 절차에 달려 있습니다.",
+          "explain": "반복 가능한 배포 절차가 더 강한 증거를 제공합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **습관적으로 조직 전체를 대상으로 지정.** 먼저 리소스를 소유해야 하는 OU와 관리 계정을 의도적으로 제외할지 확인합니다.
 - **위임된 관리자의 범위가 OU로 제한된다고 가정.** AWS는 이들에게 조직 전체에 배포할 수 있는 광범위한 기능을 부여하므로 위임된 계정을 적절히 보호합니다.
 - **신뢰할 수 있는 액세스의 전제 조건을 잊음.** Organizations의 모든 기능 모드를 확인하고 권한이 있는 관리 계정 관리자가 액세스를 활성화하도록 합니다.
 - **자동 배포를 무해한 기능으로 취급.** 계정 이동과 제거로 스택 인스턴스가 변경될 수 있습니다. 자동 배포를 활성화하기 전에 리소스 보존 및 삭제 동작을 정의합니다.
 - **지원되지 않는 템플릿 기능을 재사용.** 서비스 관리형 StackSets는 중첩 스택, 매크로 또는 변환을 지원하지 않습니다. 실제 템플릿 경로를 초기에 테스트합니다.
 - **중앙 소유권과 애플리케이션 소유권을 혼합.** 기준 구성 리소스를 분리해 StackSet 업데이트가 다른 팀이 소유한 워크로드를 실수로 관리하지 않도록 합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - AWS Organizations에서 관리하는 계정에 중앙 배포할 때 서비스 관리형 권한을 선택합니다.
 - 조직 및 OU 대상 지정과 조직 간 배포를 구분합니다.
 - 신뢰할 수 있는 액세스와 위임된 관리자 범위를 파악합니다.
 - 대상 OU에 계정을 추가하거나 이동할 때 자동 배포가 미치는 영향을 고려합니다.
 - StackSets를 선택하기 전에 템플릿 기능 제약 사항을 확인합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-015
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: ko
 title: 분류부터 복구까지 인시던트 대응 조치 조율
 summary: 클라우드 보안 경보를 범위가 정해지고 승인된 대응으로 전환하여 증거를 확보하고 서비스 복구를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Operations is the core of performing incident response
+  - these phases do not necessarily happen sequentially
+- url: https://docs.aws.amazon.com/security-ir/latest/userguide/recover.html
+  title: Recover, AWS Security Incident Response User Guide
+  checked: '2026-12-13'
+  expect:
+  - restore systems to normal operation
+  - AWS Security Incident Response does not directly help with recovery of systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 회사가 두 AWS 계정에서 서로 관련된 여러 보안 경보를 받습니다. 한 경보는 스토리지 버킷에 대한 비정상적인 액세스와 관련되고, 다른 경보는 익숙하지 않은 리전에서 새 컴퓨팅 리소스가 생성되었음을 보고합니다. 대응 지휘관은 모든 조치가 정해진 순서대로 진행된다고 가정하지 않으면서 팀이 즉각적인 피해를 억제하고, 범위를 파악하고, 증거를 보존하고, 서비스를 복구하도록 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,22 +87,26 @@ AWS는 인시던트 운영을 탐지, 분석, 억제, 제거, 복구 단계로 �
 
 최종 검토에서 담당자가 지정된 조치를 확인합니다. 자격 증명이 포함된 아티팩트를 방지하고, 승인되지 않은 역할 사용에 경보를 설정하며, 세션 취소 절차를 연습합니다. 각 조치에는 담당자, 완료 기한, 재테스트가 지정됩니다. 위협이 억제되고 증거가 보존되었으며 해결되지 않은 위험에 담당자가 지정되었음을 확인한 뒤 사례를 종료합니다.
 
-## 흔히 저지르는 실수
+:::predict 한 경고는 버킷에 대한 비정상 접근을 보여 주고, 다른 경고는 낯선 리전에 새 컴퓨팅 리소스가 생겼다고 알립니다. 지휘관은 어떤 대응 단계를 우선해야 합니까?
+지휘관은 각 리소스의 위험을 바탕으로 즉시 분석과 대상 지정 격리를 함께 지시해야 합니다. 팀은 관련 접근 기록을 보존하고 컴퓨팅 리소스의 책임자와 계정을 확인하며, 명백히 무단인 활동을 되돌릴 수 있는 통제로 제한해야 합니다. 현재 피해를 줄이기 전에 전체 목록이 완성될 때까지 기다리면 안 됩니다. 동시에 정당한 종속성을 파악하기 전에는 버킷이나 계정에 광범위한 변경을 가하지 않아야 합니다. 새 근거로 분석 단계로 돌아갈 수 있으므로 결정, 책임자, 시각을 사고 기록에 남깁니다.
+:::
 
+:::warning 흔히 저지르는 실수
 - **단계를 한 방향으로만 진행되는 순서로 취급합니다.** 새로운 증거로 범위가 달라지면 분석으로 돌아갑니다.
 - **경보에 명시된 리소스가 인시던트의 전체 범위라고 가정합니다.** 관련 계정과 리전 전체에서 보안 주체와 관련 API 활동을 추적합니다.
 - **피해가 계속되는 동안 확실한 판단을 기다립니다.** 근거를 기록하고 적절하며 되돌릴 수 있는 억제 조치를 사용합니다.
 - **구성을 보존하기 전에 삭제합니다.** 분석에 필요한 원래 정책, 리소스 상태, 이벤트 기록을 보존합니다.
 - **서비스 점검을 보안 복구의 증거라고 봅니다.** 근본 원인, 보안 주체 제어, 로깅, 위협 모니터링도 검증합니다.
 - **모호한 교훈만 남기고 사례를 종료합니다.** 구체적인 시정 조치, 담당자, 날짜, 재테스트 기준을 지정합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 변화하는 인시던트에 탐지, 분석, 억제, 제거, 복구 단계를 적용합니다.
 - 억제 속도와 증거, 가용성, 되돌릴 수 있는 정도의 균형을 맞춥니다.
 - 탐지 결과를 보안 주체, 리소스, 이벤트 이력과 연관시켜 범위를 평가합니다.
 - 안전성이 확인된 상태에서 복구하고 위협이 재발하지 않는지 검증합니다.
 - 인시던트 조사 결과를 담당자가 지정된 테스트 가능한 제어 개선으로 전환합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-037
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: es
 title: Implementación de líneas base de cuentas con StackSets
-summary: Use StackSets compatibles con la organización para implementar líneas base de seguridad aprobadas de manera uniforme
-  a medida que se incorporan cuentas y estas cambian de unidad organizativa.
+summary: Use StackSets compatibles con la organización para implementar líneas base de seguridad aprobadas de manera uniforme a medida que se
+  incorporan cuentas y estas cambian de unidad organizativa.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - With service-managed permissions, you can deploy stack instances to accounts managed by AWS Organizations
+  - automatic deployments to accounts that you add to your organization in the future
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software sanitario tiene cuentas independientes de producción, desarrollo y seguridad en AWS Organizations. Los auditores descubren que algunas cuentas carecen de un registrador de configuración estándar y de un parámetro de contacto para incidentes. El equipo de plataforma debe implementar una línea base aprobada en las cuentas miembro existentes y garantizar que las cuentas recién creadas también la reciban, sin depender de que un ingeniero recuerde una lista de verificación.
+:::
 
 ## Lo que necesita saber
 
@@ -59,22 +89,72 @@ Si una instancia falla, no amplíe de inmediato los permisos ni vuelva a intenta
 | StackSet autoadministrado | El equipo crea los roles de administración y ejecución | Cuentas donde estén configurados los roles y la relación de confianza | El equipo mantiene la configuración de roles y la selección de destinos |
 | Pila manual por cuenta | Credenciales y permisos locales | Cuenta seleccionada individualmente | Las cuentas nuevas requieren una acción independiente |
 
-## Errores comunes
+:::predict A varias cuentas miembro existentes les faltan el grabador de configuración aprobado y el parámetro de contacto para incidentes. ¿Qué método de despliegue cubre las cuentas actuales y futuras?
+Usa un StackSet dirigido a las unidades organizativas aprobadas para las cuentas miembro existentes y configura el despliegue automático para las cuentas nuevas. Después, verifica el estado de las instancias y la presencia de los recursos.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "Desplegar la configuración base de la cuenta",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A las cuentas de producción existentes les falta el grabador aprobado. ¿Qué destino de StackSets debería revisar el equipo de plataforma antes del despliegue?",
+      "choices": [
+        {
+          "label": "Dirige el despliegue a las unidades organizativas de producción aprobadas y valida la cobertura de las cuentas.",
+          "verdict": "best",
+          "outcome": "La configuración base se limita a las cuentas de carga de trabajo previstas.",
+          "explain": "La selección por unidad organizativa deja explícito el conjunto de cuentas del despliegue.",
+          "next": "newaccounts"
+        },
+        {
+          "label": "Dirige el despliegue a todas las unidades organizativas sin comprobar las exclusiones.",
+          "verdict": "avoid",
+          "outcome": "Se podrían crear recursos en cuentas no previstas.",
+          "explain": "Confirma cómo se tratarán las cuentas de administración y las especializadas antes de ampliar el alcance."
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "Las cuentas miembro actuales muestran la configuración base. ¿Cómo debería cubrir el equipo las cuentas futuras?",
+      "choices": [
+        {
+          "label": "Habilita el despliegue automático admitido y verifica las nuevas instancias de StackSet.",
+          "verdict": "best",
+          "outcome": "Las cuentas nuevas dentro del alcance reciben el flujo aprobado de configuración base.",
+          "explain": "El despliegue automático cubre la creación de cuentas posterior al despliegue inicial."
+        },
+        {
+          "label": "Confía en que los responsables de las cuentas recuerden la lista de comprobación manual.",
+          "verdict": "avoid",
+          "outcome": "La cobertura depende de un paso informal.",
+          "explain": "Un proceso de despliegue repetible aporta evidencia más sólida."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Seleccionar toda la organización como destino por costumbre.** Primero determine qué OU deben tener el recurso y si se excluye deliberadamente la cuenta de administración.
 - **Suponer que los administradores delegados están limitados a las OU.** AWS les concede amplias capacidades de implementación en la organización; proteja debidamente la cuenta delegada.
 - **Olvidar los requisitos previos del acceso de confianza.** Verifique que Organizations esté en modo de todas las características y active el acceso desde una cuenta de administración autorizada.
 - **Tratar la implementación automática como inocua.** Los traslados y las eliminaciones de cuentas pueden cambiar las instancias de pila. Defina la retención de recursos y el comportamiento de eliminación antes de habilitarla.
 - **Reutilizar características de plantilla no admitidas.** Los StackSets administrados por el servicio no admiten pilas anidadas, macros ni transformaciones. Pruebe pronto el flujo real de la plantilla.
 - **Mezclar la propiedad central con la de las aplicaciones.** Mantenga separados los recursos de la línea base para que una actualización de StackSet no administre accidentalmente cargas de trabajo que pertenecen a otro equipo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione permisos administrados por el servicio para implementar de forma centralizada en cuentas administradas por AWS Organizations.
 - Distinga la selección de destinos por organización y OU de la implementación entre organizaciones.
 - Reconozca el alcance del acceso de confianza y de los administradores delegados.
 - Tenga en cuenta la implementación automática cuando se agregan cuentas a las OU seleccionadas como destino o se trasladan dentro de ellas.
 - Identifique las restricciones de las características de plantilla antes de elegir StackSets.
+:::
 
 ## Resumen
 

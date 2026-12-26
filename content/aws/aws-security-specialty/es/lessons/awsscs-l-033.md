@@ -1,15 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-033
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+lang: es
 title: Controles del ciclo de vida de secretos para credenciales de aplicaciones
-summary: Seleccione un almacén de secretos administrado, limite los permisos de recuperación, rote las credenciales y evite
-  que se divulguen a través de los procesos de implementación y registro.
+summary: Seleccione un almacén de secretos administrado, limite los permisos de recuperación, rote las credenciales y evite que se divulguen a
+  través de los procesos de implementación y registro.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Store credentials and other sensitive information in AWS Secrets Manager
+  - Rotate your secrets
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+  - Only the parameter value is encrypted
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html
+  title: Rotate AWS Secrets Manager secrets
+  checked: '2026-12-13'
+  expect:
+  - Rotation is the process of periodically updating a secret.
+  - Rotation is the process of periodically updating a secret.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista regional recibe una observación de auditoría después de que una contraseña de base de datos aparece en un repositorio de implementación. El equipo de aplicaciones también comparte un mismo inicio de sesión de base de datos entre un trabajo por lotes y dos servicios web. Debe trasladar la credencial a un almacén controlado, limitar las cargas de trabajo que pueden recuperarla y establecer un proceso de rotación que no provoque una interrupción evitable.
+:::
 
 ## Lo que necesita saber
 
@@ -72,22 +103,26 @@ Planifique la rotación con comprobaciones medibles. Registre su estado sin copi
 
 Después de la implementación, supervise los fallos de rotación y los errores de autenticación. Envíe las alertas a un responsable que pueda distinguir una rotación fallida de una interrupción de la aplicación. Si la rotación falla antes de que el destino acepte el valor nuevo, mantenga el servicio y analice la etapa que falló. Si el destino cambió, pero el almacén de secretos no avanzó a la versión esperada, siga el procedimiento de recuperación documentado para esa estrategia de rotación. Nunca resuelva un incidente de rotación imprimiendo el valor en la transcripción compartida de una terminal.
 
-## Errores comunes
+:::predict Se guardó una contraseña de base de datos en un repositorio de despliegue y tres cargas de trabajo la comparten. ¿Qué debería hacer primero el responsable del incidente?
+Trata la credencial como expuesta, rótala en la base de datos, guarda el nuevo valor en el almacén de secretos aprobado y migra las cargas de trabajo a accesos diferenciados con privilegios mínimos.
+:::
 
+:::warning Errores comunes
 - **Tratar el almacenamiento cifrado como rotación automática.** `SecureString` protege un valor en reposo, pero un proceso independiente debe cambiar la credencial de destino y el valor almacenado.
 - **Conceder acceso de lectura a toda la cuenta.** Limite el rol al secreto que necesita y luego agregue permisos de KMS solo cuando la clave seleccionada los requiera.
 - **Rotar sin probar los consumidores.** Valide las conexiones nuevas, las cachés, los grupos de conexiones y el comportamiento de reinicio antes de programar la rotación de producción.
 - **Incluir credenciales en argumentos de comandos.** El historial del shell, la inspección de procesos y los registros de automatización pueden exponer valores literales.
 - **Creer que los metadatos del secreto son confidenciales.** Mantenga los nombres y las descripciones libres de contraseñas, tokens y datos confidenciales de clientes.
 - **Suponer que una recuperación correcta implica un manejo seguro.** Revise los registros, las trazas y los informes de errores de la aplicación para evitar que se filtren los valores recuperados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija Secrets Manager cuando las credenciales necesiten rotación administrada u otros controles del ciclo de vida de secretos.
 - Distinga el almacenamiento de secretos de los permisos de IAM y KMS necesarios para recuperar texto sin cifrar.
 - Diseñe el acceso de la carga de trabajo en torno a un rol y un recurso secreto con permisos limitados.
 - Identifique los metadatos y las vías de línea de comandos y registro que pueden revelar valores confidenciales.
 - Considere la rotación como un cambio coordinado en el almacén, el sistema de destino y los consumidores de la aplicación.
+:::
 
 ## Resumen
 

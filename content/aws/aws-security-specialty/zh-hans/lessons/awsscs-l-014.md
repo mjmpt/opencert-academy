@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-014
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: zh-hans
 title: 响应可疑的 AWS 凭证使用
 summary: 调查已暴露的访问密钥或角色会话，限制其访问，并检查其访问过的内容。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-creds.html
+  title: Remediating potentially compromised AWS credentials
+  checked: '2026-12-13'
+  expect:
+  - Identify the potentially compromised IAM entity and the API call used
+  - This type of key is a long term customer-managed credential
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  title: Revoke IAM role temporary security credentials
+  checked: '2026-12-13'
+  expect:
+  - Revoke active sessions
+  - all users with current sessions created by assuming the role are denied access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 云安全分析师收到一条 GuardDuty 调查结果，显示某个 API 密钥从陌生网络被用于创建计算资源。该密钥属于部署管道使用的自动化角色，因此，如果不检查依赖项就禁用访问，可能会导致发布中断。事件团队必须识别凭证类型、阻止未授权使用，并确定哪些资源和数据可能受到影响。
+:::
 
 ## 需要了解的内容
 
@@ -59,22 +84,72 @@ IAM Identity Center 权限集会话使用自己的撤销流程。由 IAM Identit
 
 简洁的事件查询应使用凭证身份和时间范围，而不应只依赖可疑 IP。例如，调查记录可以标明主体、API 事件名称、资源 ID 和相关区域，并将查询定义存储在经批准的证据系统中。在团队检查依赖项和证据要求之前，避免大范围自动删除。
 
-## 常见陷阱
+:::predict CloudTrail 显示，有陌生来源通过流水线角色会话创建计算资源，而计划中的发布仍依赖该角色。首先应做出什么安全决策？
+将该会话视为可能未经授权，识别底层凭证类型和角色会话，并与流水线负责人协调，立即决定遏制措施。不要认定只有长期 IAM 密钥参与了操作。对于临时角色凭证，应通过受支持的机制撤销相关活动会话；对于持久访问密钥，应先确认依赖关系和替代部署路径，再禁用对应密钥。保留事件详情，清点该会话创建的资源，并在恢复正常发布前验证未经授权的活动已停止。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-014-credential-branch",
+  "type": "branch",
+  "title": "遏制流水线角色会话",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CloudTrail 将陌生资源创建活动关联到流水线角色会话。发布仍依赖该角色。选择遏制措施前，响应者应先确认什么？",
+      "choices": [
+        {
+          "label": "识别凭证类型、会话、受影响的操作和流水线负责人。",
+          "verdict": "best",
+          "outcome": "团队由此可以选择有针对性的响应，同时保留发布相关情况。",
+          "explain": "凭证类型决定应采用哪种受支持的撤销或禁用操作。",
+          "next": "second"
+        },
+        {
+          "label": "立即禁用账户中的所有部署身份。",
+          "verdict": "avoid",
+          "outcome": "无关发布可能会中断，却无法证明相关活动已被遏制。",
+          "explain": "大范围中断会掩盖具体主体和依赖关系。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "已确认该角色会话未经授权。事件负责人接下来应怎么做？",
+      "choices": [
+        {
+          "label": "撤销相关活动会话，清点已创建资源，并验证活动已停止。",
+          "verdict": "best",
+          "outcome": "响应措施针对该会话，并检查是否仍有影响。",
+          "explain": "撤销会话并收集后续证据，可处理仍在活动的临时凭证。"
+        },
+        {
+          "label": "认为禁用 IAM 用户密钥就会结束所有角色会话。",
+          "verdict": "avoid",
+          "outcome": "临时角色凭证及其会话需要专门处理。",
+          "explain": "观察到的角色会话所用凭证，可能与长期用户密钥不同。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将临时 `ASIA` 密钥当作 IAM 用户密钥处理。** 追踪其角色会话，并撤销相关活动会话。
 - **禁用人员或工作负载身份，却让已颁发的会话继续活动。** 根据身份类型应用会话撤销流程。
 - **未评估影响就撤销共享角色的会话。** 此操作可能拒绝该角色所有用户的当前会话；应协调处理或记录紧急决策。
 - **未查明密钥的使用方和暴露途径就轮换密钥。** 先遏制，然后修复所有可能泄露替换密钥的来源。
 - **只搜索管理事件。** 如果调查范围包含对象级访问，应启用并检查相关数据事件。
 - **保留记录之前就删除可疑资源。** 留存界定事件范围所需的事件历史和资源配置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分长期 IAM 密钥和临时 STS 凭证，并追踪角色会话。
 - 选择与主体类型匹配的凭证遏制操作。
 - 了解撤销共享角色活动会话的广泛影响。
 - 使用 CloudTrail 和资源上下文评估活动并确定受影响资产的范围。
 - 只有在修正导致密钥泄露的流程后，才轮换已暴露的密钥。
+:::
 
 ## 总结
 

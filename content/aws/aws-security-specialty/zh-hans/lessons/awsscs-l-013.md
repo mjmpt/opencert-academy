@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-013
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: zh-hans
 title: 隔离并调查可能已遭入侵的 EC2 实例
 summary: 对 EC2 调查发现进行初步研判，在保留证据的同时隔离工作负载，并决定何时重建实例。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - Isolate the potentially compromised Amazon EC2 instance
+  - existing tracked connections won't be terminated
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Minimize and limit the scope of the security event
+  - Restore systems to known safe state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域支付服务收到一条高严重性 GuardDuty 调查发现，指出一台 EC2 应用主机正在与已知恶意地址通信。该实例处理客户请求，因此停止它可能中断交易，但保持其网络访问不变又可能造成进一步损害。事件负责人必须遏制该主机、保留调查选项，并选择可信的恢复路径。
+:::
 
 ## 需要了解的内容
 
@@ -56,31 +81,35 @@ GuardDuty 严重性有助于确定响应优先级，但团队仍需评估影响�
 有用的案例日志会记录操作、执行人、时间戳、目标资源、原因和结果。例如：
 
 ```text
-14:08Z finding recorded: GuardDuty finding ID and instance ID
-14:16Z node drained by service owner, pool capacity confirmed
-14:21Z isolation security group attached, ordinary groups removed
-14:25Z new external connection test denied
-14:31Z forensic snapshot request approved under incident procedure
+14:08Z 记录调查结果：GuardDuty finding ID 和实例 ID
+14:16Z 服务负责人排空节点，并确认资源池容量
+14:21Z 绑定隔离安全组，并移除常规安全组
+14:25Z 新的外部连接测试被拒绝
+14:31Z 按事件流程批准取证快照请求
 ```
 
 保持时间线客观。将假设明确标记为假设。如果安全组变更失败，应停止操作并检查目标实例和区域，而不是对更大范围的资源重复执行命令。错误的遏制操作可能造成第二次中断，并混淆证据。
 
-## 常见陷阱
+:::predict GuardDuty 发现指出一台面向客户的主机，该实例可能包含调查所需的证据。响应者是否应终止该实例以停止通信？
+响应者应先使用获批的遏制控制限制主机的网络访问，同时记录实例身份、当前控制措施、发现详情和时间戳。团队尚未决定需要哪些证据前，终止操作会移除仍在运行的资源。事件负责人应协调服务影响，并按照获批流程保全数据。之后，调查人员可以评估活动情况，并决定部署干净的替代实例是否更安全。应根据资源配置和相关遥测验证遏制效果，并将替代部署与可疑主机分开处理。
+:::
 
+:::warning 常见陷阱
 - **在评估证据需求前终止主机。** 先通过获准的流程保留数据，再决定替换是否更安全。
 - **仍有其他宽松的安全组附加在主机上。** 应用隔离组后，验证完整的关联列表。
 - **认为安全组会关闭所有活动连接。** 已跟踪的现有连接可能仍然存在；必要时考虑文档中所述的网络 ACL 选项。
 - **将恶意软件扫描成功当作系统干净的证明。** 结合主机证据、映像历史、凭证和相关资源进行分析。
 - **基本健康检查通过后就恢复原主机。** 如果持久化机制或根本原因仍不确定，应重建实例。
 - **忽略工作负载依赖关系。** 在实施遏制的同时排空容量并协调服务影响。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用调查发现的背景信息和相关遥测数据，评估活动是否符合预期。
 - 选择能够限制新流量，同时考虑现有连接的网络隔离措施。
 - 在采取破坏性修复措施前保留证据并记录响应操作。
 - 如果无法可靠地识别并阻止未经授权的活动，则替换实例。
 - 在宣布恢复完成前，验证替换实例和服务。
+:::
 
 ## 总结
 

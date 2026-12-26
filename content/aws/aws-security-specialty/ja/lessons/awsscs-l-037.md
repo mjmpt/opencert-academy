@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: ja
 id: awsscs-l-037
+exam: aws-security-specialty
+objective_ids:
+- awsscs-governance-6.2
+lang: ja
 title: StackSets を使用したアカウントベースラインのデプロイ
 summary: Organizations を認識する StackSets を使用して、承認済みのセキュリティベースラインを一貫してデプロイします。アカウントの追加や組織単位の変更にも対応できます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-orgs-associate-stackset-with-org.html
+  title: Create CloudFormation StackSets with service-managed permissions
+  checked: '2026-12-13'
+  expect:
+  - StackSet can target your entire organization
+  - StackSet can target your entire organization
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: StackSets concepts
+  checked: '2026-12-13'
+  expect:
+  - With service-managed permissions, you can deploy stack instances to accounts managed by AWS Organizations
+  - automatic deployments to accounts that you add to your organization in the future
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain6.html
+  title: SCS-C03 Domain 6
+  checked: '2026-12-13'
+  expect:
+  - Implement a secure and consistent deployment strategy for cloud resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: SCS-C03, in use beginning 2025-12-02
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェア企業は、AWS Organizations 内に本番、開発、セキュリティ用のアカウントを個別に持っています。監査人は、一部のアカウントに標準の構成レコーダーとインシデント連絡先パラメータがないことを発見しました。プラットフォームチームは、既存のメンバーアカウントに承認済みのベースラインをデプロイするとともに、エンジニアがチェックリストを覚えておくことに頼らず、新しく作成されたアカウントにも確実に適用する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -58,22 +88,72 @@ AWS Organizations 内のアカウントでは、サービスマネージド型�
 | セルフマネージド型 StackSet | チームが管理ロールと実行ロールを作成 | ロールと信頼関係を設定したアカウント | チームがロール設定とターゲット選択を維持 |
 | アカウントごとの手動スタック | ローカルの認証情報とアクセス許可 | 個別に選択したアカウント | 新しいアカウントには個別の対応が必要 |
 
-## よくある落とし穴
+:::predict 既存の複数のメンバーアカウントに、承認済みの設定レコーダーとインシデント連絡先パラメーターがありません。既存アカウントと今後のアカウントの両方に対応するデプロイ方法は何ですか？
+承認済みの組織単位を対象とする StackSet を使って既存メンバーへ展開し、新規アカウントには自動デプロイを設定します。その後、インスタンスの状態とリソースの存在を確認します。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-037-stackset-branch",
+  "type": "branch",
+  "title": "アカウントのベースラインをデプロイする",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "既存の本番アカウントに承認済みレコーダーがありません。デプロイ前に、プラットフォームチームはどの StackSets の対象範囲を確認すべきですか？",
+      "choices": [
+        {
+          "label": "承認済みの本番組織単位を対象にし、アカウントの網羅状況を検証します。",
+          "verdict": "best",
+          "outcome": "ベースラインの対象は、意図したワークロードアカウントに限定されます。",
+          "explain": "組織単位を対象にすることで、デプロイ先を明確にできます。",
+          "next": "newaccounts"
+        },
+        {
+          "label": "除外対象を確認せず、すべての組織単位を対象にします。",
+          "verdict": "avoid",
+          "outcome": "意図しないアカウントにリソースがデプロイされる可能性があります。",
+          "explain": "対象範囲を広げる前に、管理アカウントと特殊用途アカウントの扱いを確認します。"
+        }
+      ]
+    },
+    "newaccounts": {
+      "prompt": "現在のメンバーアカウントにはベースラインが適用されています。今後のアカウントにはどう対応すべきですか？",
+      "choices": [
+        {
+          "label": "サポート対象の自動デプロイを有効にし、新しい StackSet インスタンスを検証します。",
+          "verdict": "best",
+          "outcome": "対象範囲内の新規アカウントに、承認済みのベースライン適用手順が実行されます。",
+          "explain": "自動デプロイにより、初回展開後に作成されたアカウントにも対応できます。"
+        },
+        {
+          "label": "アカウント所有者が手動チェックリストを忘れず実行することに頼ります。",
+          "verdict": "avoid",
+          "outcome": "網羅性が非公式な手順に左右されます。",
+          "explain": "再現可能なデプロイ手順により、より確かな証拠を得られます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **習慣的に組織全体をターゲットにする。** まず、どの OU がリソースを所有すべきか、また管理アカウントを意図的に除外するかを確認します。
 - **委任管理者の範囲が OU に限定されると思い込む。** AWS は委任管理者に組織全体への広範なデプロイ能力を付与します。それに応じて委任先のアカウントを保護してください。
 - **信頼されたアクセスの前提条件を忘れる。** Organizations のすべての機能が有効なモードであることを確認し、権限を持つ管理アカウント管理者がアクセスを有効化します。
 - **自動デプロイにリスクがないと考える。** アカウントの移動や削除によってスタックインスタンスが変わる場合があります。有効化する前に、リソースの保持と削除の動作を定義してください。
 - **未サポートのテンプレート機能を再利用する。** サービスマネージド型 StackSets は、ネストされたスタック、マクロ、変換をサポートしません。実際に使うテンプレートの処理経路を早い段階でテストしてください。
 - **中央管理とアプリケーション所有を混在させる。** ベースラインのリソースを分離し、StackSet の更新が別のチームの所有するワークロードを誤って管理しないようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS Organizations が管理するアカウントに中央からデプロイする場合は、サービスマネージド型のアクセス許可を選びます。
 - 組織および OU をターゲットにする方法と、組織をまたぐデプロイを区別します。
 - 信頼されたアクセスと委任管理者の権限範囲を理解します。
 - ターゲット OU へのアカウントの追加や OU 間の移動に伴う自動デプロイを考慮します。
 - StackSets を選択する前に、テンプレート機能の制約を特定します。
+:::
 
 ## まとめ
 

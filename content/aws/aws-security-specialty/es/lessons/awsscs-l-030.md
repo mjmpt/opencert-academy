@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+lang: es
 title: Rutas privadas y cifrado entre recursos de AWS
 summary: Separe la privacidad de red del cifrado TLS y valide el cifrado en las rutas entre servicios.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain5.html
+  title: 'Content Domain 5: Data Protection'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement controls for data in transit
+  - AWS PrivateLink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html
+  title: Logging IP traffic using VPC Flow Logs
+  checked: '2026-12-13'
+  expect:
+  - capture information about the IP traffic
+  - does not affect network throughput or latency
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - TLS protects against eavesdropping, data tampering, and man-in-the-middle attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de servicios financieros traslada archivos de transacciones desde una VPC de aplicación a un servicio administrado y ejecuta análisis en una VPC de datos independiente. La revisión de red muestra que se accede al punto de conexión del servicio de forma privada, pero el equipo de aplicaciones supone que el enrutamiento privado por sí solo cifra la carga útil. El arquitecto de seguridad debe definir qué proporciona la conectividad privada, dónde sigue siendo necesario TLS y cómo verificar el tráfico sin interrumpirlo.
+:::
 
 ## Lo que necesita saber
 
@@ -55,20 +85,24 @@ Habilite los registros de flujo de VPC en el ámbito de recursos pertinente y en
 
 Para transferir la respuesta a un incidente, conserve el ID del punto de conexión, los ID de las interfaces de red, el intervalo de tiempo, la identidad de origen, los ID de solicitud del servicio y la revisión de configuración pertinente. Esto permite que otro ingeniero distinga un problema de enrutamiento de una denegación de autorización o un error de negociación TLS. Si la evidencia muestra una ruta pública inesperada, corrija la ruta y valide desde el cliente. Si la ruta es la esperada pero la conexión está en texto sin cifrar, cambie el protocolo o aplique el cifrado en el límite del servicio. Aplique el control mínimo que cierre la brecha demostrada y, a continuación, repita las pruebas positivas y negativas.
 
-## Errores comunes
+:::predict Verificación de evidencia: Flow Logs muestra que una aplicación llegó a un servicio administrado por el endpoint privado previsto, pero el equipo no tiene evidencia sobre el cifrado de esa conexión. ¿Qué debe comprobar a continuación?
+Considere el registro del flujo solo como evidencia de la ruta de red. Compruebe el protocolo del cliente y la documentación del servicio o los metadatos de conexión que detectan TLS para determinar si la conexión de la aplicación usa TLS. Registre cada tramo por separado, ya que un endpoint privado no demuestra el cifrado de la carga útil ni protege otras conexiones.
+:::
 
+:::warning Errores comunes
 - **Llamar cifrado a un punto de conexión privado.** Considérelo un control de ruta y verifique por separado el cifrado del protocolo.
 - **Suponer que un receptor TLS frontal protege todos los saltos internos.** Trace y evalúe cada conexión por separado.
 - **Usar los registros de flujo como prueba de TLS.** Describen tráfico IP, no los detalles del cifrado negociado.
 - **Ignorar la autorización del punto de conexión.** Combine la conectividad de red con la revisión de las políticas de identidad y recursos.
 - **Activar el cifrado del servicio sin planificar su ciclo de vida.** Compruebe los requisitos específicos del servicio y pruebe el cambio de forma gradual.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la conectividad privada de la protección criptográfica en tránsito.
 - Seleccione un patrón de punto de conexión según la compatibilidad del servicio y las necesidades de exposición de la red.
 - Identifique los ajustes de cifrado entre recursos específicos del servicio.
 - Relacione los registros de flujo y los registros compatibles con TLS con las preguntas que cada uno puede responder.
+:::
 
 ## Resumen
 

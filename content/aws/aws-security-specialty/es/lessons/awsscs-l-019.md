@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-019
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: es
 title: Crear imágenes de cómputo reforzadas y asignar roles a las cargas de trabajo
 summary: Establezca una línea base de imágenes repetible y separe los permisos de máquina, tarea y ejecución.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Design, implement, and troubleshoot security controls for compute workloads
+  - Design and implement hardened Amazon EC2 AMIs and container images
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  title: Security in Amazon EC2
+  checked: '2026-12-13'
+  expect:
+  - Managing the guest operating system and software deployed to the guest operating system
+  - Configuring the IAM roles that are attached to the instance
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de pagos tiene tres equipos que lanzan instancias EC2 desde imágenes mantenidas manualmente. Una imagen contiene un agente de diagnóstico antiguo y una clave SSH compartida. El equipo de seguridad necesita una línea base controlada y un límite de permisos claro para las aplicaciones.
+:::
 
 ## Lo que necesita saber
 
@@ -60,21 +90,71 @@ Una comprobación de implementación debe comparar los ARN de los roles de la de
 
 Cuando una aplicación informa de un acceso denegado, no resuelva el incidente asociando una política de administrador. Identifique la acción de la API, el recurso y la identidad que realiza la llamada a partir de los registros. Confirme qué rol asumió realmente el proceso. Luego ajuste la declaración de política específica y pruebe la ruta de la aplicación. Si el acceso sigue denegándose, inspeccione la política de confianza, el límite de permisos, la política de la organización y la política de recursos antes de ampliar el conjunto de acciones.
 
-## Errores comunes
+:::predict Una AMI mantenida manualmente contiene una clave SSH compartida y un trabajador de facturación tiene asignado un rol que usan aplicaciones ajenas. ¿Qué debe cambiar en el próximo despliegue?
+Cree una imagen revisada sin la clave compartida, elimine y rote la credencial expuesta, y publique una AMI con versión solo después de superar las comprobaciones de compilación. Asigne al trabajador de facturación un rol de instancia exclusivo, limitado a las acciones necesarias de configuración y cola. Verifique la relación de confianza y los permisos del rol, y luego inspeccione una instancia iniciada para confirmar que tiene adjunto el perfil previsto. En cargas de trabajo en contenedores, mantenga los permisos de la aplicación en el rol de tarea y los permisos de inicio del servicio en el rol de ejecución. Registre la versión de la imagen y la correspondencia de roles con el despliegue.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "Corregir la identidad de la imagen y de la carga de trabajo",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una clave SSH compartida está incorporada en una AMI y un trabajador de facturación comparte un rol amplio. ¿Qué debe incluir el plan de corrección?",
+      "choices": [
+        {
+          "label": "Conservar la AMI y añadir una política de administrador al trabajador.",
+          "verdict": "avoid",
+          "outcome": "La credencial permanece en cada copia de la imagen y aumenta el acceso durante la ejecución.",
+          "explain": "Un permiso amplio no corrige el origen de la imagen ni las credenciales expuestas."
+        },
+        {
+          "label": "Eliminar y rotar la clave, reconstruir la imagen y limitar un rol exclusivo para el trabajador.",
+          "verdict": "best",
+          "outcome": "Los nuevos inicios evitan credenciales heredadas y permisos ajenos.",
+          "explain": "El contenido de la imagen y la identidad durante la ejecución son controles distintos; ambos requieren corrección.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La imagen reconstruida superó las comprobaciones. ¿Qué debe verificar el límite del despliegue?",
+      "choices": [
+        {
+          "label": "Iniciar una instancia de prueba y confirmar la versión de imagen aprobada y el rol adjunto.",
+          "verdict": "best",
+          "outcome": "El artefacto desplegado y la identidad durante la ejecución coinciden con la versión revisada.",
+          "explain": "Inspeccionar el inicio real detecta diferencias con la plantilla."
+        },
+        {
+          "label": "Confiar en el análisis de la imagen como prueba de que el rol es correcto.",
+          "verdict": "avoid",
+          "outcome": "El análisis del artefacto no valida los permisos adjuntos durante la ejecución.",
+          "explain": "Verificar por separado el origen de la imagen y la asignación del rol."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Incluir una clave de desarrollador en una imagen crea una credencial que hereda cada copia. Elimínela, rótela y use un rol asociado.
 - Considerar que un análisis de imagen equivale a una revisión de seguridad completa pasa por alto las configuraciones inseguras y los permisos excesivos en tiempo de ejecución. Revise por separado la compilación y la identidad.
 - Dar al código del contenedor el rol de ejecución puede exponer permisos de inicio a la aplicación. Use el rol de tarea para el código y el rol de ejecución para las operaciones del servicio.
 - Reutilizar un rol en cargas de trabajo no relacionadas dificulta contener incidentes. Separe los roles por aplicación y propósito.
 - Suponer que una imagen conforme garantiza que las instancias también lo sean ignora los cambios posteriores al lanzamiento. Supervise la flota activa y vuelva a crear las imágenes desde una línea base limpia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione procesos de imágenes AMI reforzadas o de imágenes de contenedor que se puedan repetir y validar.
 - Distinga un perfil de instancia EC2 de los permisos del rol IAM que proporciona.
 - Distinga los permisos de tarea de ECS de los permisos de ejecución.
 - Rastree la entidad principal que utiliza el código de la aplicación antes de cambiar una política.
 - Combine la procedencia de las imágenes con la visibilidad de la flota en tiempo de ejecución.
+:::
 
 ## Resumen
 

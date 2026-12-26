@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company receives several related security alerts across two AWS accounts. One alert concerns unusual access to a storage bucket, while another reports a new compute resource in an unfamiliar Region. The response commander needs teams to contain immediate harm, establish scope, preserve evidence, and restore service without assuming that every action follows a fixed sequence.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ For eradication, the owner removes the artifact, corrects the build output, rota
 
 A final review identifies owned actions: prevent credential-bearing artifacts, alert on unapproved role use, and rehearse session revocation. Each action has an owner, due date, and retest. Close after confirming threats are contained, evidence retained, and unresolved risks assigned.
 
-## Common pitfalls
+:::predict One alert shows unusual bucket access and another reports new compute in an unfamiliar Region. Which response phase should the commander prioritize?
+The commander should direct immediate analysis and targeted containment in parallel, based on the risk each resource presents. The team should preserve the relevant access records, confirm the compute owner and account, and restrict clearly unauthorized activity with reversible controls. It should not wait for a complete inventory before reducing active harm. At the same time, responders should avoid broad changes to the bucket or account until they understand legitimate dependencies. New evidence may send the team back to analysis, so keep decisions, owners, and timestamps in the incident record.
+:::
 
+:::warning Common pitfalls
 - **Treating the phases as a one-way sequence.** Return to analysis when new evidence changes scope.
 - **Assuming the alert’s named resource is the whole incident.** Follow identities and related API activity across the relevant accounts and Regions.
 - **Waiting for certainty while active harm continues.** Use a proportionate, reversible containment step and document its basis.
 - **Erasing configuration before preserving it.** Keep the original policy, resource state, and event records needed for analysis.
 - **Calling a service check proof of security recovery.** Validate the root cause, identity controls, logging, and threat monitoring too.
 - **Closing the case with vague lessons.** Assign specific corrective actions, owners, dates, and retest criteria.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply detection, analysis, containment, eradication, and recovery to a changing incident.
 - Balance containment speed against evidence, availability, and reversibility.
 - Correlate findings with identity, resource, and event history to assess scope.
 - Restore from a known safe state and verify that the threat does not return.
 - Turn incident findings into owned, testable control improvements.
+:::
 
 ## Summary
 

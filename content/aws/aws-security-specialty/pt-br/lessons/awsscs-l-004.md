@@ -1,15 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: pt-br
 title: Centralize a atividade da organização com o CloudTrail
-summary: Projete uma trilha da organização e um destino S3 protegido que forneçam aos investigadores cobertura consistente
-  de contas e Regiões.
+summary: Projete uma trilha da organização e um destino S3 protegido que forneçam aos investigadores cobertura consistente de contas e Regiões.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Design and implement logging solutions
+  - Configure logging for AWS services and applications
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/create-s3-bucket-policy-for-cloudtrail.html
+  title: Amazon S3 bucket policy for CloudTrail (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - add an aws:SourceArn condition key
+  - CloudTrail must have the required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um provedor regional de software para saúde tem uma conta de gerenciamento e 14 contas de workloads no AWS Organizations. Durante uma auditoria, os investigadores descobrem que duas contas não têm histórico de API retido porque cada equipe configurou as trilhas de forma diferente. A liderança de segurança precisa de registros de atividade consistentes em uma conta controlada pela segurança, com uma forma de identificar falhas de entrega e preservar evidências.
+:::
 
 ## O que você precisa saber
 
@@ -61,22 +90,71 @@ A equipe também testa o comportamento do ciclo de vida da conta. Ela cria uma c
 
 Para análise, o provedor envia eventos selecionados ao CloudWatch Logs para pesquisas operacionais de curto prazo e retém o arquivo S3 para investigações mais longas. Os analistas usam o CloudWatch Logs Insights para consultas direcionadas e o Athena para registros arquivados, quando apropriado. O resultado de uma consulta não é a fonte de verdade da cobertura de eventos. Antes de declarar que não houve atividade suspeita, um investigador verifica o intervalo de tempo, o escopo de contas e Regiões, a categoria de eventos e o status da entrega da trilha. “Nenhum evento correspondente” só tem significado se a fonte necessária estava registrando e entregando eventos durante esse intervalo.
 
-## Armadilhas comuns
+:::predict Duas das 14 contas de carga de trabalho não têm histórico de API retido, embora as equipes digam que habilitaram trilhas de maneiras diferentes. Que projeto de evidências para toda a organização a pessoa responsável pela segurança deve adotar?
+Use uma trilha da organização que registre os eventos de gerenciamento necessários em todas as contas-membro e Regiões e entregue os registros a um destino sob responsabilidade da equipe de segurança. Verifique centralmente o estado da entrega e a chegada dos objetos; em seguida, retenha as evidências conforme a política aprovada, com um processo monitorado para falhas, em vez de depender da configuração local da trilha de cada equipe.
+:::
+```oca-lab
+{
+  "id": "awsscs-004-org-trail-gap",
+  "type": "branch",
+  "title": "Projete a trilha de auditoria para uma organização em crescimento",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "Cada equipe de carga de trabalho administra sua própria trilha. A auditoria precisa de registros consistentes de eventos de gerenciamento das contas-membro atuais e futuras em todas as Regiões habilitadas. Que projeto a pessoa responsável deve propor?",
+      "choices": [
+        {
+          "label": "Mantenha as trilhas separadas e peça uma captura de tela a cada equipe uma vez por ano.",
+          "verdict": "avoid",
+          "outcome": "Contas novas podem operar por meses sem os registros necessários.",
+          "explain": "Uma revisão anual da configuração não preenche lacunas no histórico de eventos retido."
+        },
+        {
+          "label": "Use uma trilha organizacional multirregional com um destino sob responsabilidade da equipe de segurança.",
+          "verdict": "best",
+          "outcome": "A equipe de segurança consegue administrar centralmente a cobertura necessária.",
+          "explain": "Uma trilha organizacional cobre as contas-membro sem exigir que cada equipe de carga de trabalho recrie a mesma configuração.",
+          "next": "delivery"
+        }
+      ]
+    },
+    "delivery": {
+      "prompt": "A trilha registra alterações na política do bucket. A auditoria também precisa de evidências de leitura de objetos em um bucket S3 confidencial. O que a pessoa responsável deve adicionar?",
+      "choices": [
+        {
+          "label": "Selecione eventos de dados de objetos S3 para o bucket e as operações de leitura necessários; depois, verifique a entrega com uma leitura de teste aprovada.",
+          "verdict": "best",
+          "outcome": "A pessoa que revisa consegue verificar uma leitura de objeto junto com a atividade de gerenciamento.",
+          "explain": "Alterações na política do bucket e leituras de objetos são categorias de eventos diferentes. Um seletor direcionado limita a coleta ao escopo solicitado."
+        },
+        {
+          "label": "Mantenha apenas eventos de gerenciamento e amplie o período de retenção.",
+          "verdict": "avoid",
+          "outcome": "A política armazenada cobre um período maior, mas ainda omite as leituras de objetos.",
+          "explain": "A retenção altera por quanto tempo os eventos selecionados são mantidos. Ela não adiciona um tipo de evento que nunca foi selecionado."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - **Presumir que uma trilha abrange automaticamente toda a organização.** Verifique se ela é uma trilha da organização e se as Regiões pretendidas estão incluídas.
 - **Tratar eventos de gerenciamento como histórico de acesso a objetos.** Selecione eventos de dados para os recursos em que as operações em nível de objeto são relevantes.
 - **Ignorar o status da entrega após a configuração.** Um recurso de trilha pode existir enquanto o destino rejeita gravações.
 - **Corrigir a entrega ampliando o acesso ao bucket.** Corrija o principal, o caminho do recurso, a permissão de criptografia ou a condição de ARN de origem específica.
 - **Habilitar a validação de integridade e presumir que os arquivos foram verificados.** Agende ou execute a validação e retenha o resultado.
 - **Usar uma consulta sem resultados como prova de que não houve atividade.** Estabeleça a cobertura da fonte de eventos e a entrega bem-sucedida para o intervalo de tempo.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie eventos de gerenciamento de eventos de dados de recursos e selecione a cobertura necessária.
 - Escolha a coleta da organização e de várias Regiões quando for necessária cobertura centralizada das contas.
 - Identifique a política do bucket de destino e as permissões de criptografia como dependências da entrega.
 - Explique por que a validação de integridade do CloudTrail exige uma ação de validação separada.
 - Combine armazenamento durável no S3 com um caminho adequado de pesquisa ou análise.
+:::
 
 ## Resumo
 

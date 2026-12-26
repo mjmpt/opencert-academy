@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-020
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: pt-br
 title: Encontrar vulnerabilidades de computação e gerenciar a conformidade de patches
-summary: Combine descobertas de imagens e de execução com a implantação controlada de patches e evidências de conformidade
-  relevantes.
+summary: Combine descobertas de imagens e de execução com a implantação controlada de patches e evidências de conformidade relevantes.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+  - Deploy patches across compute resources to maintain secure and compliant environments
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+  - 'Basic scanning provides the following:'
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS Systems Manager Patch Manager
+  checked: '2026-12-13'
+  expect:
+  - automates the process of patching managed nodes
+  - patch compliance data represents a point-in-time snapshot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia encontra uma falha crítica em uma biblioteca usada em uma imagem por vários serviços. A mesma conta tem instâncias EC2 mais antigas sem atualizações do sistema operacional. A equipe de resposta precisa identificar a exposição, aplicar patches com segurança e mostrar quais sistemas continuam em risco.
+:::
 
 ## O que você precisa saber
 
@@ -62,21 +92,25 @@ Um registro operacional útil inclui a versão da linha de base, o horário da o
 
 Se não houver descobertas, verifique a habilitação do serviço, a cobertura de recursos compatíveis, a configuração de verificação do repositório e se o artefato está arquivado. Para o status dos patches, verifique se o nó é gerenciado, se a operação foi concluída com êxito e quando o instantâneo de conformidade foi capturado. A ausência de um resultado pode significar falta de cobertura, e não ausência de vulnerabilidades.
 
-## Erros comuns
+:::predict O resumo criptográfico da imagem de produção atual tem uma descoberta crítica de biblioteca, e vários nós EC2 mostram conformidade de aplicação de correções de uma operação antiga. Que evidências são necessárias antes de informar que a correção foi concluída?
+Associe a descoberta ao resumo criptográfico implantado e aos serviços afetados, recrie e teste uma imagem aprovada, depois confirme a implantação do novo resumo criptográfico e os resultados atualizados da verificação. Para EC2, confira a cobertura dos nós gerenciados e o horário de cada instantâneo de conformidade, execute uma verificação atual em relação à linha de base aprovada e implante as correções por meio de um processo controlado de manutenção e implantação gradual. Verifique a versão real do pacote e a integridade do serviço após a mudança. Não declare a frota livre de problemas enquanto houver nós ausentes, inacessíveis ou representados apenas por dados de conformidade desatualizados.
+:::
 
+:::warning Erros comuns
 - Tratar uma verificação de imagem bem-sucedida como aprovação permanente ignora vulnerabilidades divulgadas posteriormente. Use uma abordagem que atualize as descobertas após a publicação.
 - Equiparar conformidade de patches à segurança geral ignora identidade, configuração e exposição. Mantenha esses controles em frentes de revisão separadas.
 - Instalar imediatamente todas as atualizações disponíveis pode interromper cargas de trabalho. Use linhas de base, implantações canário e validação de integridade.
 - Esperar que o Patch Manager execute uma atualização de versão principal do sistema operacional confunde aplicação de patches com migração. Planeje as atualizações como uma mudança separada.
 - Encerrar uma exceção sem verificar o recurso real deixa a exposição sem solução. Confirme a versão corrigida ou mantenha uma decisão de risco documentada.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um tipo de verificação que cubra as classes de pacotes e o momento necessários.
 - Diferencie descobertas de vulnerabilidades conhecidas de comportamentos suspeitos durante a execução.
 - Use linhas de base de patches para definir a conformidade e entenda seus limites.
 - Selecione somente verificação ou verificação e instalação de acordo com o requisito da mudança.
 - Verifique a cobertura de gerenciamento e a atualidade das descobertas antes de concluir que a frota está livre de vulnerabilidades.
+:::
 
 ## Resumo
 

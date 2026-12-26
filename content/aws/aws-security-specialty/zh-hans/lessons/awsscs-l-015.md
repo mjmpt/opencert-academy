@@ -1,14 +1,39 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-015
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+lang: zh-hans
 title: 协调从分诊到恢复的事件处置行动
 summary: 将云安全警报转化为范围明确、获授权的响应，保留证据并验证服务已恢复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/operations.html
+  title: Operations, Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - Operations is the core of performing incident response
+  - these phases do not necessarily happen sequentially
+- url: https://docs.aws.amazon.com/security-ir/latest/userguide/recover.html
+  title: Recover, AWS Security Incident Response User Guide
+  checked: '2026-12-13'
+  expect:
+  - restore systems to normal operation
+  - AWS Security Incident Response does not directly help with recovery of systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗软件公司在两个 AWS 账户中收到数条相关安全警报。一条警报涉及对存储桶的异常访问，另一条报告称在一个陌生区域出现了新的计算资源。事件指挥官需要各团队控制即时危害、确定影响范围、保留证据并恢复服务，同时不能假设每项行动都遵循固定顺序。
+:::
 
 ## 需要掌握的知识
 
@@ -62,22 +87,26 @@ AWS 将事件处置划分为检测、分析、遏制、根除和恢复。检测�
 
 最终复盘确定了具体责任行动：防止生成包含凭证的构件、针对未批准的角色使用行为发出警报，以及演练会话撤销。每项行动都有负责人、截止日期和重新测试要求。确认威胁已得到遏制、证据已保留且未解决的风险均已分配负责人后，关闭事件。
 
-## 常见误区
+:::predict 一条警报显示存储桶访问异常，另一条报告陌生区域中出现新的计算资源。指挥人员应优先安排哪个响应阶段？
+指挥人员应根据各资源带来的风险，同时安排即时分析和有针对性的遏制。团队应保留相关访问记录，确认计算资源的负责人和账户，并通过可逆控制限制明显未经授权的活动。不要等到清单全部查完才开始减少正在造成的损害。同时，在了解存储桶或账户的合法依赖关系前，避免进行大范围更改。新证据可能要求团队重新分析，因此应在事件记录中保留决策、负责人和时间戳。
+:::
 
+:::warning 常见误区
 - **把各阶段当作单向流程。** 新证据改变影响范围时，应返回分析阶段。
 - **认为警报中提到的资源就是整个事件的全部范围。** 在相关账户和区域内追踪身份及关联 API 活动。
 - **在危害仍持续时等待完全确定。** 采取适度且可逆的遏制措施，并记录依据。
 - **在保留配置之前就将其清除。** 留存分析所需的原始策略、资源状态和事件记录。
 - **把服务检查结果当作安全恢复的证明。** 还要验证根本原因、身份控制、日志记录和威胁监控。
 - **以含糊的经验教训结案。** 分配具体的纠正措施、负责人、日期和重新测试标准。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将检测、分析、遏制、根除和恢复应用于不断变化的事件。
 - 在遏制速度与证据、可用性和可逆性之间取得平衡。
 - 关联调查结果与身份、资源和事件历史，以评估影响范围。
 - 从已知安全状态恢复，并验证威胁不会再次出现。
 - 将事件调查结果转化为有负责人、可测试的控制改进。
+:::
 
 ## 总结
 

@@ -1,14 +1,40 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-009
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: pt-br
 title: Diagnosticar lacunas nos alarmes do CloudWatch e falsa confiança
 summary: Rastreie um alerta desde a entrada de métricas ou logs, passando pelo estado do alarme, até a configuração da ação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Analyze the functionality, permissions, and configuration of resources
+  - Create metrics, alerts, and dashboards
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - A metric alarm watches a single CloudWatch metric
+  - A log alarm monitors the results of a CloudWatch Logs Insights query
+  - CloudWatch doesn’t test or validate the actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um centro de operações de segurança não recebe notificações quando as falhas de autenticação aumentam bruscamente em um aplicativo. O painel do CloudWatch mostra um gráfico, mas os responsáveis pela resposta não conseguem determinar se o alarme avaliou os dados pretendidos, entrou no estado ALARM ou falhou ao invocar sua ação. O responsável pelo serviço precisa de uma sequência de diagnóstico que preserve a distinção entre detecção e notificação.
+:::
 
 ## O que você precisa saber
 
@@ -33,10 +59,10 @@ As ações dos alarmes ocorrem quando há mudanças de estado, com uma exceção
 Para um alerta de falha de autenticação, comece com um intervalo de tempo conhecido e um evento de teste inofensivo. Confirme que o log de origem chegou ao grupo de logs pretendido. Execute a consulta do Logs Insights diretamente e verifique se ela retorna a contagem que o alarme deve avaliar. Em seguida, inspecione o histórico de estado do alarme e o destino da ação configurada.
 
 ```text
-Input: application authentication events
-Query: count matching failures by evaluation window
-Alarm: threshold comparison over configured periods
-Action: SNS topic or approved incident workflow
+Entrada: eventos de autenticação da aplicação
+Consulta: contar falhas correspondentes por janela de avaliação
+Alarme: comparação do limite nos períodos configurados
+Ação: tópico SNS ou fluxo de incidente aprovado
 ```
 
 Para um alarme de métrica, inspecione o namespace, o nome da métrica, as dimensões, a estatística, o limite e os períodos de avaliação. Para um alarme de logs, inspecione a consulta, o agendamento, os grupos selecionados e a saída agregada. Para um alarme composto, rastreie a expressão da regra e cada alarme referenciado. Não ajuste as três camadas de uma só vez. Corrija um defeito identificado, execute o teste novamente e registre se o alarme mudou de estado e se o destino da ação o recebeu.
@@ -55,22 +81,75 @@ Por fim, verifique o caminho de recuperação. Um alarme que entra uma vez no es
 | Regra composta | Estados dos alarmes filhos e expressão da regra | Uma dependência nunca atinge o estado exigido |
 | Ação | Destino configurado e evidências de entrega | Destino de SNS ou incidente inválido ou sem autorização |
 
-## Armadilhas comuns
+### Revisão de diagnóstico: preserve a distinção entre detecção e resposta
 
+Comece pela métrica exata, pelo namespace, pelas dimensões e pelo intervalo de tempo exibidos no painel. Confirme se o alarme avalia a mesma série, e não um gráfico semelhante, e examine o histórico de estado no período do aumento. Se não ocorreu uma transição para ALARM, investigue o limite, os períodos de avaliação, a estatística e a configuração de dados ausentes antes de alterar o destino da notificação. Se o alarme entrou em ALARM, examine a configuração e o histórico das ações, confirme o ARN do tópico SNS e as permissões de publicação e verifique se a entrega chegou ao assinante. Mesmo a entrega confirmada de uma notificação não prova que a pessoa responsável a viu ou confirmou o recebimento. Por isso, inclua um teste de recebimento pela pessoa de plantão no exercício de resposta. Mantenha alinhados os horários do evento e do alarme, pois a publicação atrasada de métricas pode alterar o momento da avaliação. Use um sinal de teste controlado e uma pessoa responsável identificada para validar toda a sequência sem criar um alarme de produção sem limites. Registre em que ponto a sequência parou, faça então a correção pontual e repita a mesma verificação das evidências.
+
+:::predict As falhas de autenticação aumentam bruscamente e o painel exibe um gráfico, mas nenhuma pessoa responsável recebeu um aviso. Que sequência comprova se houve falha na detecção ou na notificação?
+Primeiro, examine a métrica e as dimensões do alarme, o limite, o período de avaliação, o histórico de estado e o tratamento de dados ausentes. Se ele entrou em ALARM, verifique a ação configurada, o ARN do tópico, a permissão de publicação e o registro de entrega usando um teste controlado. Um gráfico, por si só, não comprova a avaliação nem a notificação.
+:::
+```oca-lab
+{
+  "id": "awsscs-009-alarm-to-notification",
+  "type": "branch",
+  "title": "Descubra em que ponto a sequência do alerta de autenticação parou",
+  "start": "evaluate",
+  "nodes": {
+    "evaluate": {
+      "prompt": "As falhas de autenticação aumentam bruscamente e o painel mostra a métrica em um gráfico, mas ninguém responsável recebe o aviso. Qual é a primeira separação diagnóstica?",
+      "choices": [
+        {
+          "label": "Substitua imediatamente o tópico SNS, pois todo alerta silencioso deve indicar uma falha de notificação.",
+          "verdict": "avoid",
+          "outcome": "Uma possível incompatibilidade na métrica ou na avaliação fica sem análise, e talvez o destino nem seja o problema.",
+          "explain": "Primeiro, determine se o alarme entrou em ALARM. Se não entrou, investigue a série avaliada e as configurações antes de examinar o caminho da ação."
+        },
+        {
+          "label": "Examine as dimensões exatas da métrica do alarme e o histórico de estado para determinar se ele entrou em ALARM.",
+          "verdict": "best",
+          "outcome": "A próxima verificação é escolhida conforme a detecção tenha avaliado a série pretendida e alterado o estado.",
+          "explain": "Um gráfico não comprova a avaliação do alarme. A métrica, as dimensões, o limite e o histórico de estado demonstram se houve detecção.",
+          "next": "notify"
+        }
+      ]
+    },
+    "notify": {
+      "prompt": "O histórico do alarme confirma uma transição para ALARM, mas ninguém responsável recebeu a mensagem. O que a pessoa responsável deve verificar?",
+      "choices": [
+        {
+          "label": "Reduza ainda mais o limite do alarme e aguarde outro pico de falhas de autenticação.",
+          "verdict": "avoid",
+          "outcome": "Alterar o limite de detecção não acrescenta evidências sobre a falha na ação de notificação.",
+          "explain": "O alarme já entrou em ALARM. Examine a ação configurada e os registros de entrega, depois faça um teste com uma pessoa responsável presente."
+        },
+        {
+          "label": "Verifique o ARN do tópico configurado, a autorização para publicar, o histórico da ação e a entrega ao assinante usando um teste controlado.",
+          "verdict": "best",
+          "outcome": "A pessoa responsável pode identificar se a falha ocorreu na ação, na permissão do tópico ou na entrega final.",
+          "explain": "Depois de confirmar a detecção, rastreie a sequência de notificação e confirme o recebimento. Um gráfico válido ou o estado do alarme, por si só, não comprova a entrega."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar um gráfico do painel como teste do alarme.** Verifique separadamente a entrada e o histórico de estado do alarme.
 - **Reduzir o limite antes de validar a consulta.** Confirme que o evento foi ingerido e que a consulta retorna a contagem pretendida.
 - **Interpretar `INSUFFICIENT_DATA` como sinal de ataque.** Verifique se o recurso monitorado emite dados nesse estado e analise o tratamento de dados ausentes.
 - **Presumir que o CloudWatch validou uma ação do SNS.** Verifique se o destino existe e pode receber a ação.
 - **Ignorar os alarmes filhos em um alarme composto.** Rastreie todas as condições da regra composta.
 - **Usar uma mudança manual de estado como prova de ponta a ponta.** Ela testa um estado temporário, não o caminho do produtor ou da consulta.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie as entradas de alarmes de métrica, de logs e compostos.
 - Rastreie falhas desde os dados do produtor, passando pela avaliação do alarme, até a entrega da ação.
 - Interprete `INSUFFICIENT_DATA` considerando os dados ausentes e o comportamento dos recursos.
 - Valide dimensões, resultados de consultas, histórico de estado e destinos das ações configuradas.
 - Reconheça que alarmes compostos podem reduzir o ruído, mas dependem da correção dos alarmes filhos.
+:::
 
 ## Resumo
 

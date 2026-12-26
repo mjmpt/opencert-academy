@@ -1,14 +1,43 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-021
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: zh-hans
 title: 安全的工作负载管理与应用防护措施
 summary: 移除常规入站管理路径，并为运行时和生成式 AI 工作负载实施分层防护。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Configure secure administrative access to compute resources
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html
+  title: AWS Systems Manager Session Manager
+  checked: '2026-12-13'
+  expect:
+  - Session Manager provides secure node management without the need to open inbound ports, maintain bastion hosts, or manage SSH keys.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html
+  title: Security in AWS Lambda
+  checked: '2026-12-13'
+  expect:
+  - security, governance, and compliance for AWS Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗保健分析团队的运维人员通过共享堡垒主机和长期使用的 SSH 密钥连接 EC2 主机。同一团队正在添加一个能够检索内部运行手册的生成式 AI 助手。安全审查要求管理操作可审计，并要求采取措施防范不安全的模型输入和输出。
+:::
 
 ## 需要掌握的知识
 
@@ -59,22 +88,26 @@ OWASP 关于大型语言模型应用的指导可用作威胁分类参考，但�
 
 模型服务超时不应导致应用程序跳过授权。内容过滤器中断不应导致不受限制的数据被悄然暴露。日志记录中断时，应触发应用程序为敏感操作定义的处理方式。明确设定这些行为，并在测试中验证。最安全的回退方式可能是允许低风险读取操作，同时阻止状态更改，但这一决策必须基于系统的风险设计。
 
-## 常见陷阱
+:::predict 证据核查：分析团队可以将 Session Manager 限制为连接经批准的 EC2 实例并记录会话，同时助手只检索用户授权的运行手册。移除堡垒主机前，安全审查应核实什么？
+核实受管节点连接、遵循最小权限原则的会话权限和操作系统权限、日志交付情况，以及经过测试的紧急故障访问方式。对于助手，应确认检索授权，并对每项工具操作进行服务器端验证；仅靠提示措辞无法强制执行这两项边界。
+:::
 
+:::warning 常见陷阱
 - 在验证 Systems Manager 连接之前移除堡垒主机，可能导致响应人员无法访问系统。应先测试常规路径和紧急路径。
 - 将会话访问视为无害，会忽略登录后授予的操作系统权限。应同时限制连接权限和主机权限。
 - 认为 VPC 连接会阻止公开调用，是将网络出站与函数授权混为一谈。应独立审查调用策略。
 - 依赖提示指令防止数据泄露，会使检索数据和工具暴露。应在应用服务中强制执行访问控制。
 - 直接执行生成的命令或查询，会将不可信输出转变为权限。应验证结构化参数并使用受限操作。
 - 默认记录完整提示可能会不必要地保留敏感数据。应明确调查价值和保留期限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够减少暴露的入站路径并支持审计的托管式管理访问方式。
 - 识别管理会话所需的 IAM 和节点先决条件。
 - 审查计算服务的运行时身份和调用边界。
 - 识别提示注入、工具权限过大和敏感数据泄露风险。
 - 对模型发起的操作实施服务器端授权和验证。
+:::
 
 ## 总结
 

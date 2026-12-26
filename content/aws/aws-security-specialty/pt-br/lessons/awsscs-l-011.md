@@ -1,14 +1,42 @@
 ---
-exam: aws-security-specialty
-lang: pt-br
 id: awsscs-l-011
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+lang: pt-br
 title: Crie planos de resposta e automação controlada
 summary: Transforme funções de resposta e recursos de serviço em planos documentados, procedimentos operacionais e ações controladas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain2.html
+  title: 'Content Domain 2: Incident Response'
+  checked: '2026-12-13'
+  expect:
+  - Design and test an incident response plan
+- url: https://docs.aws.amazon.com/incident-manager/latest/userguide/runbooks.html
+  title: AWS Well-Architected Security Pillar
+  checked: '2026-12-13'
+  expect:
+  - a runbook drives incident response and mitigation
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html
+  title: AWS official technical documentation
+  checked: '2026-12-13'
+  expect:
+  - automatically create an OpsItem in OpsCenter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de software opera workloads de clientes em 18 contas da AWS. Uma credencial de implantação comprometida poderia afetar várias contas, mas atualmente os responsáveis pela resposta compartilham uma função ampla de administrador, que raramente é usada e nunca foi testada. O arquiteto de segurança deve elaborar um plano de resposta que conceda acesso oportuno aos responsáveis, defina ações automatizadas seguras e mantenha um registro auditável.
+:::
 
 ## O que você precisa saber
 
@@ -76,20 +104,24 @@ A equipe também configura um evento para criar um OpsItem para um alarme seleci
 | Correção automática | Ação estável e de baixo risco com condições confiáveis | Proteções, idempotência, monitoramento, reversão testada |
 | Acesso emergencial | Ação excepcional fora das permissões rotineiras | Critérios de ativação, registro, notificação, revisão |
 
-## Erros comuns
+:::predict A nova conta de pagamentos tem um fluxo de provisionamento desconhecido e nenhuma função de resposta testada. O manual deve tentar conter o incidente nessa conta?
+Não. A liderança do incidente deve pausar antes da etapa que altera recursos, confirmar a identidade da conta e o caminho de acesso aprovado para a equipe de resposta, e usar a função de investigação somente leitura para determinar o escopo. O inventário de contas deve identificar como a conta foi criada e qual função está realmente configurada. Se o manual não puder validar o alvo e a identidade que faz a chamada, deve parar sem alterar recursos. Em seguida, a equipe pode provisionar ou aprovar a função correta, testar sua relação de confiança e permissões, e retomar sob o comando do incidente com um registro de execução.
+:::
 
+:::warning Erros comuns
 - **Presumir que `OrganizationAccountAccessRole` existe em todas as contas.** Contas convidadas e provisionadas de outra forma talvez não a recebam. Faça o inventário dos métodos de criação de contas e teste o acesso.
 - **Conceder permissões de administrador a um procedimento.** A função de serviço deve abranger apenas as ações e os recursos necessários ao fluxo de trabalho.
 - **Automatizar com base em um alarme não validado.** Um sinal pode estar desatualizado, duplicado ou ser benigno. Valide o alvo e o contexto do incidente antes de executar uma correção disruptiva.
 - **Tratar um OpsItem como uma conclusão sobre o incidente.** O OpsCenter organiza o trabalho operacional. A triagem humana ou uma lógica definida deve estabelecer a resposta de segurança.
 - **Ignorar falhas parciais.** Confirme o estado resultante do recurso e torne as falhas visíveis no registro do incidente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a coordenação da resposta da autorização do IAM.
 - Selecione um procedimento quando a correção for repetível e suas entradas e permissões puderem ser limitadas.
 - Identifique diferenças no provisionamento de contas que afetam o acesso dos responsáveis entre contas.
 - Equilibre a correção automática com a aprovação para ações de alto impacto.
+:::
 
 ## Resumo
 

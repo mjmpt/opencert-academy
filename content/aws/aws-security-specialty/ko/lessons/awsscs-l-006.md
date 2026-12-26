@@ -1,16 +1,46 @@
 ---
-exam: aws-security-specialty
-lang: ko
 id: awsscs-l-006
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+lang: ko
 title: 로그 증거를 보존하고 전달 무결성 입증
 summary: 전달, 액세스, 무결성 검증, 암호화, 보존 제어를 분리하여 방어 가능한 로그 아카이브를 구축합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity (AWS)
+  checked: '2026-12-13'
+  expect:
+  - This file is called a digest file.
+  - validate the integrity of CloudTrail log files
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with S3 Object Lock (AWS)
+  checked: '2026-12-13'
+  expect:
+  - write-once-read-many (WORM) model
+  - retention period
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/encrypting-cloudtrail-log-files-with-aws-kms.html
+  title: Encrypting CloudTrail log files with AWS KMS keys (SSE-KMS) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - SSE-KMS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 규제 대상 결제 팀이 감사 지적을 받았습니다. 중앙 CloudTrail 버킷에는 수년간의 이벤트가 저장되어 있지만, 광범위한 S3 권한을 가진 관리자가 객체를 삭제할 수 있고, 전달된 파일이 도착한 후 변경되었는지 입증할 수 있는 사람이 없습니다. 팀에는 별도의 보안 계정, 조직 추적, 법무 부서가 승인한 보존 정책이 있습니다. 개선 조치는 모든 사고 대응 조회가 전문가를 기다리게 하지 않으면서 증거를 보존해야 하며, 액세스 제어를 강화할 때 추적의 전달이 중단되지 않도록 해야 합니다.
 
 보안 책임자는 문제를 별개의 질문으로 나눕니다. 이벤트가 생성되고 전달되고 있는가? 검토자가 변조를 감지할 수 있는가? 운영자나 침해된 관리자가 보존 중인 증거를 제거할 수 있는가? 누가 아카이브를 읽을 수 있고, 누가 복호화할 수 있는가? 이러한 제어는 서로 겹치지만, 어느 하나도 다른 제어의 역할을 모두 입증하지는 않습니다. 쓰기 성공은 해당 시점의 전달을 입증합니다. 암호화는 기밀성을 보호합니다. 객체 보존은 삭제를 제한합니다. CloudTrail 로그 파일 검증은 전달된 CloudTrail 로그 파일과 다이제스트 파일의 무결성 증거를 제공합니다. 방어 가능한 설계는 각 질문에 어떤 제어가 답하는지 명시하고, 배포 전에 상호작용을 테스트합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,20 +93,24 @@ aws cloudtrail validate-logs \
 
 운영 모니터링에서는 전달 오류와 추적, S3 버킷 정책, KMS 키 정책, 보존 구성의 변경을 경보로 감지합니다. 정기 훈련에서는 샘플 구간을 선택해 해당 CloudTrail 파일을 검증하고, 조사자 역할로 샘플을 검색하며, 보존 제어가 적용되는지 확인하고, 결과가 감사 기록에 포함되는지 확인합니다. 이렇게 하면 버킷이 존재하는지만 테스트하는 것이 아니라 종속 항목 전반에 걸쳐 작업 흐름이 동작함을 입증할 수 있습니다.
 
-## 흔한 함정
+:::predict 보안 버킷에 CloudTrail 파일이 도착하지만 광범위한 S3 관리자 권한으로 파일을 삭제할 수 있고, 검토자는 파일 무결성을 입증하지 못합니다. 팀은 서로 다른 어떤 통제를 검증해야 합니까?
+CloudTrail 로그 파일 검증이 활성화되어 있고 다이제스트 파일을 확인할 수 있는지 점검합니다. 삭제를 제한하는 승인된 보존 통제를 사용하고 최소 권한의 S3 및 KMS 접근 권한을 검토합니다. 무결성, 보존, 기밀성, 전달은 서로 다른 위험에 대응하므로 정책 변경 후에도 추적 전달이 계속 성공하는지 시험합니다.
+:::
 
+:::warning 흔한 함정
 - **검증을 예방으로 간주하기.** 검증은 변경이나 자료 누락을 드러낼 수 있습니다. 보존 보호 없이 권한 있는 보안 주체가 객체를 삭제하는 것은 막지 못합니다. 보존과 제한적인 권한을 추가하십시오.
 - **보존을 진위성으로 간주하기.** Object Lock은 구성된 모드와 기간에 따라 객체를 보존합니다. CloudTrail 파일을 검증하고 추적 및 아카이브를 구성하는 절차를 보호하십시오.
 - **전달을 테스트하지 않고 버킷 정책을 강화하기.** 추적을 제외하는 조건이나 리소스 경로는 새 로그의 전달을 중단시킬 수 있습니다. 실제 추적으로 테스트하고 변경 후 전달 상태를 모니터링하십시오.
 - **KMS 경로를 테스트하지 않고 암호화하기.** 키 정책은 CloudTrail 쓰기 또는 대응 담당자의 읽기를 막을 수 있습니다. 배포 전에 예정된 자격 증명을 사용해 두 작업을 모두 확인하십시오.
 - **검증 성공이 원격 측정의 완전성을 증명한다고 가정하기.** 검증은 전달된 로그의 무결성을 검사합니다. 이벤트 범위, 선택기, 계정 및 리전 등록, 전달 상태는 별도로 테스트하십시오.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 무결성 검증, 변경 불가 보존, 암호화, 액세스 제어를 각각의 대응 위험에 따라 구분합니다.
 - 계정 전반에 걸쳐 증거를 보존하면서 전달 기능을 유지하는 로그 아카이브 제어를 선택합니다.
 - KMS 키 권한이 CloudTrail 전달과 조사 모두에 미치는 영향을 파악합니다.
 - 다이제스트 파일과 보호된 아카이브 구성이 이후 무결성 검토에 중요한 이유를 설명합니다.
+:::
 
 ## 요약
 

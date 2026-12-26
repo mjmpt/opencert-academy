@@ -1,14 +1,41 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-008
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+lang: zh-hans
 title: 修复 Lambda 日志传送：检查角色和日志组
 summary: 通过验证执行角色权限、目标组和证据时间，诊断 Lambda 日志记录问题。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS Certified Security Specialty)'
+  checked: '2026-12-13'
+  expect:
+  - Remediate misconfiguration of resources
+  - troubleshooting missing logs
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - logs:CreateLogGroup
+  - logs:CreateLogStream
+  - logs:PutLogEvents
+  - 5 to 10 minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 支付服务团队部署了一个 Lambda 函数，用于检查可疑交易元数据。该函数的调用均成功返回，但在事件审查期间，其 CloudWatch Logs 组为空。平台工程师必须确定是函数未生成日志、缺少上传权限，还是写入了其他已配置的组。
+:::
 
 ## 需要了解的内容
 
@@ -35,7 +62,7 @@ AWS 指出，调用后日志可能需要 5 到 10 分钟才会显示。记录调
 ```bash
 aws lambda get-function-configuration --function-name risk-inspector --region us-east-1
 aws iam get-role --role-name risk-inspector-execution
-aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
+aws lambda invoke --cli-binary-format raw-in-base64-out --function-name risk-inspector --payload '{"requestId":"log-check-2026-12-13"}' response.json --region us-east-1
 ```
 
 响应文件描述的是调用结果，而不是日志记录。分析人员根据返回的函数配置确定目标组，并检查执行角色是否具有所需的三个 Logs 操作。重要的是已部署函数使用的执行角色，而不是附加到开发函数的同名角色。
@@ -60,22 +87,30 @@ aws lambda invoke --function-name risk-inspector --payload '{"requestId":"log-ch
 
 为保留简洁的证据链，请记录函数名称和版本、区域、调用时间戳、执行角色 ARN、已配置的日志组以及测试请求标识符。对载荷和凭证进行脱敏。如果更新了角色，请记录策略变更，并仅在新配置生效后进行测试。然后确认目标日志流中出现了匹配事件。这样可以避免根据其他部署的日志，或未遵循生产调用路径的手动调用，错误地宣称问题已恢复。
 
-## 常见陷阱
+### 日志审查：分别追踪产生日志的一方与目标位置
 
+调用成功状态只能确认处理程序已返回，不能确认日志记录已到达正在审查的日志组。检查函数配置的区域和日志组名称，并确认函数是否创建或使用了其他日志组。检查执行角色是否具有所需的 CloudWatch Logs 操作权限及适当的资源范围，再查看近期错误，确认是否有写入被拒绝的情况。诊断的第一步不应是授予宽泛权限。比较一次受控调用的预期日志组和时间戳，并让调用输出一个有辨识度且不含敏感信息的标记。如果标记出现在别处，应修正目标位置的假设或配置；如果没有记录且存在权限错误，则进行范围最小且已获批准的角色变更，然后再次测试。不要将密钥或交易数据写入诊断输出。审查时应聚焦于产生日志的一方是否输出、角色是否能够投递，以及审查人员是否查询了正确的目标位置。
+
+:::predict Lambda 调用成功，但审查期间预期的 CloudWatch Logs 日志组为空。平台工程师在更改权限前应比较什么？
+检查函数是否向标准输出或日志库写入内容，查看其配置的日志组和区域，并将执行角色的日志权限与近期投递错误进行比较。在认定原因是权限缺失前，先确认预期日志组并执行一次新的调用。
+:::
+
+:::warning 常见陷阱
 - **只检查默认组。** 函数的目标位置可以更改，因此应读取函数配置。
 - **立即授予宽泛的 Logs 访问权限。** 找出缺少的必需操作，并限定修复范围。
 - **检查开发人员角色。** Lambda 使用执行角色，因此应检查附加到已部署函数的角色。
 - **调用后立即搜索。** 考虑文档所述的 5 到 10 分钟可见时间间隔。
 - **混淆调用成功和日志成功。** 运行时执行和 CloudWatch 传送需要分别取证。
 - **记录敏感输入以证明日志已传送。** 使用无害的关联标记，并避免在诊断日志中写入载荷数据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 确认 Lambda 执行角色和已配置的 CloudWatch 日志组。
 - 记住三个上传权限：创建日志组、创建日志流和写入日志事件。
 - 区分角色授权失败与日志组、区域或时间范围错误。
 - 为日志显示预留文档所述的延迟时间。
 - 使用新的非敏感测试事件验证传送情况。
+:::
 
 ## 总结
 

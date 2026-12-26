@@ -37,11 +37,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regulated payments team receives an audit finding: its central CloudTrail bucket contains years of events, but administrators with broad S3 permissions can delete objects, and no one can show whether delivered files changed after arrival. The team has a separate security account, an organization trail, and a retention policy approved by legal. The remediation must preserve evidence without making every incident response query wait on a specialist, and it must avoid breaking the trail's delivery when access controls are tightened.
 
 The security lead separates the problem into distinct questions. Are events being generated and delivered? Can a reviewer detect alteration? Can an operator or compromised administrator remove retained evidence? Who can read the archive, and who can decrypt it? These controls overlap, but none proves all the others. A successful write proves delivery at that moment. Encryption protects confidentiality. Object retention constrains deletion. CloudTrail log file validation supplies integrity evidence for delivered CloudTrail log files and digest files. A defensible design states which control answers each question and tests the interactions before rollout.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,24 @@ The key policy is tested from both sides. A representative trail delivery is che
 
 For operational monitoring, alarms cover delivery errors and changes to the trail, its S3 bucket policy, the KMS key policy, and retention configuration. A periodic exercise selects a sample interval, validates its CloudTrail files, retrieves a sample as an investigator, checks that the retention control applies, and confirms that the results are captured in the audit record. This proves the workflow across its dependencies, rather than only testing that a bucket exists.
 
-## Common pitfalls
+:::predict The security bucket receives CloudTrail files, but broad S3 administrators can delete them and reviewers cannot demonstrate file integrity; which distinct controls should the team validate?
+Confirm CloudTrail log file validation is enabled and digest files can be checked, use an approved retention control that constrains deletion, and review least-privilege S3 and KMS access. Test that trail delivery still succeeds after policy changes because integrity, retention, confidentiality, and delivery answer different risks.
+:::
 
+:::warning Common pitfalls
 - **Treating validation as prevention.** Validation can reveal modification or missing material. It does not stop an authorized principal from deleting an object without retention protection. Add retention and restrictive permissions.
 - **Treating retention as authenticity.** Object Lock preserves an object under its configured mode and period. Validate CloudTrail files and protect the process that configures the trail and archive.
 - **Tightening bucket policy without testing delivery.** A condition or resource path that excludes the trail can stop new logs. Test with the real trail and monitor delivery status after changes.
 - **Encrypting without testing the KMS path.** A key policy can block CloudTrail writes or responder reads. Verify both operations using the intended identities before rollout.
 - **Assuming successful validation proves complete telemetry.** Validation checks delivered log integrity. Separately test event coverage, selectors, account and Region enrollment, and delivery health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish integrity validation, immutable retention, encryption, and access control by the risks each addresses.
 - Select log archive controls that preserve evidence across accounts while keeping delivery functional.
 - Identify how KMS key permissions affect both CloudTrail delivery and investigation.
 - Explain why digest files and protected archive configuration matter to a later integrity review.
+:::
 
 ## Summary
 

@@ -1,15 +1,45 @@
 ---
-exam: aws-security-specialty
-lang: es
 id: awsscs-l-017
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+lang: es
 title: Opere las reglas de borde con registro y cambios controlados
-summary: Use los registros, las métricas y las acciones de reglas por etapas de AWS WAF para solucionar problemas de seguridad
-  en el borde sin perder evidencias ni disponibilidad.
+summary: Use los registros, las métricas y las acciones de reglas por etapas de AWS WAF para solucionar problemas de seguridad en el borde sin
+  perder evidencias ni disponibilidad.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  title: Logging AWS WAF protection pack traffic
+  checked: '2026-12-13'
+  expect:
+  - detailed information about traffic that is analyzed by your web ACL
+  - CloudWatch Logs log group
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html
+  title: Testing and tuning your AWS WAF protections
+  checked: '2026-12-13'
+  expect:
+  - test and tune it in a staging or testing environment
+  - count mode with your production traffic
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - propagation time can be from a few seconds to a number of minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un servicio de programación de citas médicas trasladó su API pública detrás de CloudFront y asoció una ACL web de AWS WAF. Después de habilitar un grupo de reglas administradas, algunos clientes móviles reciben respuestas 403 de forma intermitente, mientras que el origen informa respuestas correctas para muchas otras llamadas. El ingeniero de seguridad de guardia necesita evidencias que vinculen la decisión en el borde con una regla, una solicitud y la versión afectada antes de cambiar la aplicación de reglas.
+:::
 
 ## Lo que necesita saber
 
@@ -52,22 +82,72 @@ Después de que las evidencias demuestran que el falso positivo está contenido,
 
 Para las operaciones recurrentes, cree una alarma basada en una métrica significativa, como un aumento inesperado de solicitudes bloqueadas, y acompáñela de un runbook que indique cómo consultar los registros y encontrar las rutas afectadas. Un aumento repentino puede deberse a un ataque, un defecto en una versión del cliente o el despliegue de una regla. Antes de ampliar las condiciones de permiso, la respuesta debe clasificar esas causas. Los umbrales de alerta deben reflejar el tráfico normal del servicio y un objetivo de respuesta acordado.
 
-## Errores comunes
+:::predict Los clientes móviles reciben respuestas 403 intermitentes después de activar un grupo de reglas administrado, mientras que algunas solicitudes al origen funcionan. ¿Qué pruebas debe reunir la persona de guardia antes de cambiar la regla?
+Correlacione la hora y la ruta de una solicitud fallida entre los registros de WAF, CloudFront y la aplicación; después, examine en WAF la regla que terminó la evaluación y su acción. Compare solicitudes de clientes afectados con las que funcionan y anote el despliegue, los encabezados y la forma de la solicitud, sin recopilar datos personales innecesarios. Si las pruebas indican un falso positivo, aplique una excepción o restricción de alcance específica y pruébela en modo de conteo antes de hacerla cumplir. Mantenga el grupo de reglas activado para el resto del tráfico, registre el cambio y confirme el flujo móvil y las señales de seguridad después del despliegue.
+:::
 
+```oca-lab
+{
+  "id": "awsscs-017-waf-branch",
+  "type": "branch",
+  "title": "Rastrear denegaciones intermitentes en el perímetro",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Los clientes móviles informan respuestas 403 intermitentes después de un cambio en un grupo de reglas administrado. ¿Qué debe inspeccionar primero la persona responsable?",
+      "choices": [
+        {
+          "label": "Correlacionar una solicitud fallida con las pruebas de WAF, CloudFront y la aplicación.",
+          "verdict": "best",
+          "outcome": "Se puede identificar la capa que rechazó la solicitud y la regla que terminó la evaluación.",
+          "explain": "El código de estado por sí solo no identifica qué capa rechazó la solicitud.",
+          "next": "second"
+        },
+        {
+          "label": "Desactivar toda la ACL web basándose en el informe de respuestas 403.",
+          "verdict": "avoid",
+          "outcome": "Se eliminan todas las protecciones perimetrales sin identificar la condición coincidente.",
+          "explain": "Usar pruebas de la solicitud para aislar la regla y el tráfico afectado."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Los registros muestran que una regla coincide por error con la forma de una solicitud móvil. ¿Cuál es el ajuste controlado?",
+      "choices": [
+        {
+          "label": "Sustituir el grupo de reglas administrado por una ACL vacía.",
+          "verdict": "avoid",
+          "outcome": "El cambio elimina protecciones ajenas al problema y no se dirige a la causa.",
+          "explain": "Limitar el cambio al falso positivo demostrado por las pruebas."
+        },
+        {
+          "label": "Añadir una excepción específica, probarla en modo de conteo y validar el flujo móvil.",
+          "verdict": "best",
+          "outcome": "Se corrige el falso positivo y las demás protecciones siguen activas.",
+          "explain": "Un cambio acotado puede revisarse antes de aplicarlo y comprobarse después del despliegue."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar una respuesta 403 como diagnóstico.** Correlacione las evidencias de WAF, CloudFront y la aplicación para localizar la capa que rechaza la solicitud.
 - **Tratar las muestras como un historial completo.** Habilite y proteja un destino de registro adecuado para las investigaciones que requieran registros detallados.
 - **Cambiar un grupo de reglas amplio para corregir un punto de conexión.** Diríjase a la coincidencia específica y repita las pruebas en rutas no relacionadas.
 - **Olvidar la exposición de datos en los registros.** Restrinja el acceso, la retención, las exportaciones y los campos sensibles en todos los destinos.
 - **Suponer que la reversión es instantánea.** Observe las ubicaciones de borde afectadas después de que se propague la configuración de reversión.
 - **Generar alertas sin una ruta de respuesta.** Acompañe las métricas de consultas de registros, responsables y un runbook práctico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione el registro de WAF cuando los investigadores necesiten detalles de solicitudes y reglas coincidentes.
 - Distinga el registro de la configuración del muestreo y la recopilación de Security Lake.
 - Rastree una solicitud bloqueada desde el visor, pasando por WAF, hasta el origen.
 - Aplique el modo de recuento, excepciones limitadas y validación representativa para solucionar falsos positivos.
 - Incluya la propagación, la reversión y los datos sensibles de los registros en la planificación de cambios.
+:::
 
 ## Resumen
 

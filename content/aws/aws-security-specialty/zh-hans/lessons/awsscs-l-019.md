@@ -1,14 +1,44 @@
 ---
-exam: aws-security-specialty
-lang: zh-hans
 id: awsscs-l-019
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+lang: zh-hans
 title: 构建强化型计算镜像并分配工作负载角色
 summary: 建立可重复的镜像基线，并分离机器、任务和执行权限。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Design, implement, and troubleshoot security controls for compute workloads
+  - Design and implement hardened Amazon EC2 AMIs and container images
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security.html
+  title: Security in Amazon EC2
+  checked: '2026-12-13'
+  expect:
+  - Managing the guest operating system and software deployed to the guest operating system
+  - Configuring the IAM roles that are attached to the instance
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司有三个团队，均从手动维护的镜像启动 EC2 实例。其中一个镜像包含旧版诊断代理和共享 SSH 密钥。安全团队需要受控基线，以及清晰的应用权限边界。
+:::
 
 ## 需要了解的内容
 
@@ -60,21 +90,71 @@ Lambda 函数同样具有执行角色。函数运行时会从该角色获得权�
 
 当应用报告访问被拒绝时，不要通过附加管理员策略来解决问题。从日志中确定 API 操作、资源和调用身份。确认进程实际代入了哪个角色。然后调整范围严格限定的策略语句，并测试应用路径。如果访问仍被拒绝，应在扩大操作集之前检查信任策略、权限边界、组织策略和资源策略。
 
-## 常见陷阱
+:::predict 手动维护的 AMI 中含有共享 SSH 密钥，而发票工作节点被分配了一个供无关应用使用的角色。下一次发布应如何更改？
+构建经过审查且不含共享密钥的镜像，移除并轮换已暴露的凭证，并且仅在构建检查通过后发布带版本号的 AMI。为发票工作节点分配专用实例角色，并将权限限制在其所需的配置和队列操作范围内。验证角色信任关系和权限，然后检查已启动的实例，确认其关联了预期配置文件。对于容器化工作负载，将应用权限放在任务角色中，将服务启动权限放在执行角色中。随部署记录镜像版本和角色映射。
+:::
 
+```oca-lab
+{
+  "id": "awsscs-019-image-role-branch",
+  "type": "branch",
+  "title": "修复镜像和工作负载身份",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "AMI 中内置了共享 SSH 密钥，而且发票工作节点共用一个权限宽泛的角色。修复计划应包含什么？",
+      "choices": [
+        {
+          "label": "保留该 AMI，并为工作节点添加管理员策略。",
+          "verdict": "avoid",
+          "outcome": "每个镜像副本中仍保留该凭证，运行时访问权限还会扩大。",
+          "explain": "宽泛权限无法修复镜像来源问题或已暴露的凭证。"
+        },
+        {
+          "label": "移除并轮换密钥，重新构建镜像，并为工作节点设置范围受限的专用角色。",
+          "verdict": "best",
+          "outcome": "新启动的实例不会继承凭证或无关权限。",
+          "explain": "镜像内容和运行时身份属于不同控制措施，两者都需要修正。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "重建的镜像已通过检查。应如何验证部署边界？",
+      "choices": [
+        {
+          "label": "启动测试实例，确认其使用获批的镜像版本并关联正确角色。",
+          "verdict": "best",
+          "outcome": "已部署的构件和运行时身份与经过审查的发布内容一致。",
+          "explain": "检查实际启动的实例可以发现模板与实际配置之间的偏差。"
+        },
+        {
+          "label": "将镜像扫描结果作为角色配置正确的证明。",
+          "verdict": "avoid",
+          "outcome": "构件扫描无法验证关联的运行时权限。",
+          "explain": "分别验证镜像来源和角色分配。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将开发人员密钥烘焙进镜像，会产生每个副本都会继承的凭证。移除并轮换该密钥，然后使用附加的角色。
 - 将镜像扫描视为完整安全审核，会遗漏不安全的配置和过多的运行时权限。应分别审核构建过程和身份。
 - 让容器代码使用执行角色，可能会将启动权限暴露给应用。代码使用任务角色，服务操作使用执行角色。
 - 在互不相关的工作负载之间重复使用同一个角色，会增加事件遏制的难度。应按应用和用途分离角色。
 - 假设合规镜像能保证实例合规，会忽略启动后的更改。监控在线机群，并从干净的基线重新构建。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择可重复且可验证的强化 AMI 或容器镜像流程。
 - 区分 EC2 实例配置文件与其传递的 IAM 角色权限。
 - 区分 ECS 任务权限与执行权限。
 - 在更改策略前，追踪应用代码使用的主体。
 - 将镜像来源追踪与运行时机群可见性结合起来。
+:::
 
 ## 总结
 
