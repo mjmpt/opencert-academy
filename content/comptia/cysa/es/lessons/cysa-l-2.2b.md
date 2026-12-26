@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.2b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.2
 lang: es
 title: Lectura de resultados de nmap, escáneres web y postura en nube
 summary: Cómo interpretar resultados de mapeadores de red, escáneres de aplicaciones web e informes de errores de configuración en la nube.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://csrc.nist.gov/glossary/term/false_positive
+  title: False positive (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - false positive
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El mismo día recibe tres resultados: un escaneo de mapeo de una subred nueva, un informe de escaneo web del portal de clientes y un informe de postura de una suscripción de nube recién abierta. Cada uno tiene su propia terminología. Los equipos que leen solo la página de resumen corrigen lo que resalta la herramienta y pasan por alto la frase importante de las pruebas. Esta lección enseña a leer cada tipo de resultado y obtener la decisión necesaria.
+:::
 
 ## Lo que necesita saber
 
@@ -108,22 +136,36 @@ Confirme qué objetos contiene el bucket y quién es su responsable. Si guarda e
 | ¿Está expuesto este recurso de nube? | Informe de postura y luego registros de acceso |
 | ¿Se corrigió el problema? | Nuevo escaneo con el mismo método |
 
-## Errores habituales
+### Ejemplo trabajado: conciliar tres vistas del analizador
 
+Un ticket de cambio indica que el mes pasado se trasladó un portal de clientes detrás de un balanceador de carga. Un análisis de red todavía muestra el antiguo host de aplicación accesible por un puerto de administración. Por separado, un análisis Web informa que falta un encabezado de seguridad en el portal público, mientras que la herramienta de postura en la nube señala que un depósito de almacenamiento de objetos se puede leer públicamente. Son tres observaciones distintas. Combinar todo en un ticket genérico de «exposición crítica» ocultaría tanto la responsabilidad como la evidencia.
+
+Primero, compruebe la identidad y la hora del activo. Compare el nombre del host, la dirección, la marca de tiempo del análisis y el registro de inventario. Pregunte al responsable de la plataforma si el host antiguo se retiró o se conservó para administración. Valide la accesibilidad desde el segmento de prueba aprobado y revise la regla actual del cortafuegos. Si el host solo debe ser accesible desde la red de administración, documente ese alcance y verifique las restricciones de origen. No infiera exposición pública a partir de un análisis hecho dentro de esa red.
+
+A continuación, reproduzca el hallazgo Web contra la URL actual del portal y registre la respuesta afectada. La falta de un encabezado puede ser un problema válido de configuración, pero su impacto depende de la aplicación y los datos que gestiona. Envíe la observación al responsable Web con la página exacta y la evidencia de respuesta. Para el depósito, inspeccione la política de acceso efectiva y los registros recientes mediante herramientas administrativas autorizadas. Confirme si el acceso público está habilitado, si los objetos contienen datos empresariales y si el analizador identificó la cuenta y región correctas.
+
+Cree registros separados con los mismos campos de evidencia: activo, herramienta de origen, marca de tiempo, punto de vista de prueba, condición observada, responsable y estado de validación. Pida a cada responsable que confirme la finalidad empresarial y la exposición. Después de un cambio aprobado, repita el análisis con un método comparable. Un resultado desaparecido solo es útil si el nuevo análisis cubrió el mismo activo y la misma ruta. Si el analizador no puede acceder al recurso tras el cambio, compruebe el acceso y el alcance de la herramienta antes de cerrar el problema. Así se conserva una cadena clara desde la observación hasta la decisión sin tratar una etiqueta del analizador como prueba de impacto.
+
+:::predict Un analizador informa de una interfaz de administración expuesta, pero el responsable del servicio afirma que solo es accesible desde una subred de administración. ¿Qué debe verificar el analista antes de asignar gravedad?
+El analista debe comparar el destino y la ruta del analizador con el diagrama de red aprobado, comprobar las reglas del cortafuegos y del grupo de seguridad en la nube y confirmar la interfaz desde un punto de vista autorizado. El hallazgo sigue sin confirmarse hasta que la exposición observada se pueda reproducir y la identidad del activo esté clara. Un banner no demuestra por sí solo que la versión sea vulnerable y una dirección privada no prueba el aislamiento. Registre la evidencia, la ubicación de la prueba y la incertidumbre restante para que el responsable tome una decisión fundamentada.
+:::
+
+:::warning Errores habituales
 - **Leer solo la columna de gravedad.** El campo de pruebas determina si el hallazgo es real.
 - **Interpretar filtrado como cerrado.** Filtrado significa que un dispositivo bloqueó el sondeo. El servicio aún podría existir.
 - **Usar una sola configuración de tiempo y puertos.** `-T4` es rápido, pero puede pasar por alto servicios en redes lentas. Los escaneos predeterminados omiten muchos puertos. Use `-p-` para descubrirlos.
 - **Corregir el error de nube antes de revisar accesos.** Preserve y revise los registros; después corrija.
 - **Confiar sin validar en hallazgos de baja confianza.** Repita la comprobación o márquelos como no confirmados.
 - **Omitir los límites del escaneo no autenticado.** Indique qué no pudo alcanzar el escáner.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Interprete los estados de puerto y los servicios de nmap e indique qué implica cada resultado.
 - Evalúe un hallazgo web por su confianza, pruebas y validación manual.
 - Reconozca errores de configuración de nube y el orden correcto ante una posible exposición.
 - Relacione hallazgos distintos para identificar una ruta de ataque.
 - Elija el paso de validación que confirme o refute un resultado.
+:::
 
 ## Resumen
 

@@ -1,14 +1,48 @@
 ---
 id: cysa-l-1.5
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.5
 lang: es
 title: Eficiencia y mejora de procesos en operaciones de seguridad
-summary: Procesos estandarizados, automatización, playbooks, integración de herramientas y métricas para que un SOC pequeño gestione más alertas con menos errores.
+summary: Procesos estandarizados, automatización, playbooks, integración de herramientas y métricas para que un SOC pequeño gestione más alertas
+  con menos errores.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: Security orchestration, automation, and response (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - orchestration
+- url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+  title: Federal Government Cybersecurity Incident and Vulnerability Response Playbooks (CISA)
+  checked: 2026-11-23
+  expect:
+  - playbooks
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - performance
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations (NIST)
+  checked: 2026-11-23
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El SOC cierra unas 420 alertas al día con ocho analistas. La mitad son falsos positivos y una cuarta parte requiere las mismas cuatro consultas manuales. Los analistas pasan la mañana copiando direcciones IP en cinco pestañas del navegador. El mes pasado, una alerta de intrusión real esperó 19 horas detrás de duplicados. La dirección le pide reducir el tiempo de triaje sin contratar más personal. La solución combina mejora de procesos, estandarización y automatización, y una manera de medir si funcionaron.
+:::
 
 ## Lo que necesita saber
 
@@ -63,17 +97,17 @@ Elija la gestión de informes de phishing y mejórela en cuatro pasos.
 **2. Escriba el playbook.**
 
 ```text
-Trigger: user clicks "Report phish" -> mailbox rule delivers to phish@
-1. Extract sender, headers, URLs, attachments (automated)
-2. Enrich: URL reputation, attachment hash verdict, sandbox detonation (automated)
-3. Search: other recipients of same message ID or subject within 7 days (automated)
-4. Decide:
-     verdict malicious  -> step 5
-     verdict clean      -> reply to user, close
-     verdict unknown    -> route to analyst
-5. Respond: purge from all mailboxes (approval if > 50 recipients), block URL and sender,
-   list users who clicked, force password reset for credential entry
-6. Document: ticket updated, metrics tagged, detection rule candidate noted
+Activador: el usuario hace clic en "Report phish" -> la regla del buzón entrega el mensaje a phish@
+1. Extraer remitente, encabezados, URL y archivos adjuntos (automatizado)
+2. Enriquecer: reputación de URL, veredicto del hash del archivo adjunto y detonación en entorno aislado (automatizado)
+3. Buscar: otros destinatarios del mismo ID de mensaje o asunto durante los últimos 7 días (automatizado)
+4. Decidir:
+     veredicto malicioso -> paso 5
+     veredicto limpio -> responder al usuario y cerrar
+     veredicto desconocido -> asignar a un analista
+5. Responder: eliminar de todos los buzones (se requiere aprobación si hay más de 50 destinatarios), bloquear URL y remitente,
+   enumerar usuarios que hicieron clic y forzar el restablecimiento de contraseña si introdujeron credenciales
+6. Documentar: actualizar ticket, etiquetar métricas y anotar un posible candidato a regla de detección
 ```
 
 **3. Implemente los pasos automatizados.** El flujo de SOAR usa la API del gateway de correo para el paso 1 y la API del sandbox para el paso 2:
@@ -94,22 +128,26 @@ Trate los playbooks como código: control de versiones, revisión por pares, pru
 
 Las reglas que nadie entiende, las integraciones que fallan sin avisar y las listas de permitidas que nunca vencen son deuda técnica. Programe revisiones regulares: retire reglas sin uso, pruebe las integraciones y revise las listas.
 
-## Errores habituales
+:::predict Un flujo de phishing reduce el tiempo mediano de cierre de 47 minutos a 12, pero una revisión descubre que un mensaje se eliminó de 37 buzones antes de que un analista confirmara el veredicto. ¿La mejora tuvo éxito y qué debe cambiar?
+La métrica de velocidad mejoró, pero el flujo tiene un límite de decisión inseguro. Mantenga la extracción, el enriquecimiento, la búsqueda de destinatarios y las actualizaciones de tickets automatizados. Exija un veredicto revisado antes de una eliminación masiva u otra acción de gran impacto y conserve un registro de aprobación en el caso. Mida tanto el tiempo de respuesta como la precisión de las acciones, incluidas las eliminaciones equivocadas y los mensajes maliciosos que no se detectaron. Revise el evento para identificar por qué se omitió el control y actualice y versione la guía operativa. Pruebe el flujo revisado con casos históricos representativos en preparación. Si el servicio de aprobación o la fuente de enriquecimiento no están disponibles, derive el caso al proceso manual documentado en lugar de considerar que la falta de datos indica un resultado limpio.
+:::
 
+:::warning Errores habituales
 - **Automatizar antes de estandarizar.** Si cada analista gestiona una alerta de cinco maneras, el playbook codificará una de ellas sin criterio.
 - **Automatizar demasiadas acciones de contención.** Desactivar automáticamente la cuenta del director financiero por un falso positivo puede causar un problema serio. Añada aprobaciones o umbrales de confianza.
 - **Medir solo la velocidad.** Rápido e incorrecto es peor que lento y correcto. Mida la calidad junto con la velocidad.
 - **Ignorar el agotamiento de los analistas.** El ruido y la repetición provocan rotación. Reduzca el trabajo rutinario deliberadamente.
 - **No asignar responsables.** Los playbooks se deterioran. Defina una persona responsable y una fecha de revisión.
 - **No detectar fallos silenciosos.** Si una integración deja de añadir contexto sin emitir una alerta, los analistas pueden confiar en datos incompletos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique qué tareas conviene automatizar y cuáles requieren criterio humano.
 - Explique la función de playbooks, runbooks, SOAR y enriquecimiento.
 - Elija métricas adecuadas e interprételas sin sacar conclusiones engañosas.
 - Describa los pasos de mejora: estandarizar, ajustar, priorizar y revisar.
 - Reconozca riesgos de automatización, como amplificar errores y depender de herramientas.
+:::
 
 ## Resumen
 

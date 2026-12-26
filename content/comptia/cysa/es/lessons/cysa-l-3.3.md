@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.3
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.3
 lang: es
 title: 'Técnicas de respuesta: alcance, adquisición de pruebas y cadena de custodia'
-summary: Cómo determinar el alcance de un incidente activo, recopilar pruebas volátiles y no volátiles en el orden correcto, verificar su integridad con hashes, mantener la cadena de custodia y conservar registros y pruebas de nube para análisis posterior.
+summary: Cómo determinar el alcance de un incidente activo, recopilar pruebas volátiles y no volátiles en el orden correcto, verificar su integridad
+  con hashes, mantener la cadena de custodia y conservar registros y pruebas de nube para análisis posterior.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El EDR de una empresa de ingeniería alerta sobre extracción de credenciales en un servidor de archivos a las 14:05. En pocos minutos, el analista ve que la misma cuenta de administrador inicia sesión en otros tres servidores. La dirección quiere borrar y reconstruir los servidores de inmediato «por seguridad». El analista sabe que así destruiría las pruebas necesarias para entender cómo entró el atacante, qué datos consultó y qué otros sistemas están afectados. Esta lección cubre técnicas para actuar rápido sin perder pruebas útiles.
+:::
 
 ## Lo que necesita saber
 
@@ -78,16 +107,16 @@ Mantenga un registro del caso con cada acción, comando o herramienta exactos, s
 ## Cómo funciona en la práctica
 
 ```text
-14:05 EDR alert: LSASS access on FS-01 by unknown process
-14:08 Pivot: same admin account (svc-backup) signed in to FS-02, APP-01, DC-02 since 13:40
-14:12 Incident commander approves: isolate FS-01, FS-02, APP-01 via EDR network containment
-      (DC-02 cannot be isolated without impact -> monitor closely, restrict svc-backup)
-14:15 Disable svc-backup; reset its password; revoke Kerberos tickets (later krbtgt plan)
-14:20 Memory capture on FS-01, FS-02, APP-01 through EDR; hashes recorded
-14:50 VM snapshots of all three; SIEM export 7 days back for svc-backup and the hosts
-15:30 Chain of custody form for each item:
-      Item: FS-01 memory image | SHA-256: 9f2c...e1 | Collected by: A. Analyst 14:22
-      Stored: evidence share \\ev01\case-2211 (restricted) | Transfers: none yet
+14:05 Alerta de EDR: acceso a LSASS en FS-01 por proceso desconocido
+14:08 Investigación: la misma cuenta de administrador (svc-backup) inició sesión en FS-02, APP-01 y DC-02 desde las 13:40
+14:12 El comandante del incidente aprueba aislar FS-01, FS-02 y APP-01 mediante contención de red de EDR
+      (DC-02 no se puede aislar sin causar impacto -> supervisar de cerca y restringir svc-backup)
+14:15 Deshabilitar svc-backup; restablecer su contraseña; revocar tickets Kerberos (plan krbtgt posterior)
+14:20 Captura de memoria en FS-01, FS-02 y APP-01 mediante EDR; hashes registrados
+14:50 Instantáneas de VM de los tres; exportación de SIEM de los 7 días anteriores para svc-backup y los hosts
+15:30 Formulario de cadena de custodia para cada elemento:
+      Elemento: imagen de memoria de FS-01 | SHA-256: 9f2c...e1 | Recogido por: A. Analyst 14:22
+      Almacenado: recurso compartido de evidencias \\ev01\case-2211 (restringido) | Transferencias: ninguna todavía
 ```
 
 Calcule el hash de una imagen en Windows y Linux:
@@ -105,20 +134,34 @@ Los equipos pequeños no pueden crear imágenes de todos los sistemas. Priorice 
 
 Revise el registro en cada relevo de turno para que el siguiente analista sepa exactamente qué se recopiló y qué sigue pendiente.
 
-## Errores habituales
+### Ejemplo trabajado: preservar un conjunto limitado de evidencias
 
+Un ticket del servicio de asistencia indica que a las 09:10 apareció una solicitud de inicio de sesión inesperada en una estación de trabajo de finanzas. El endpoint sigue encendido y el analista asignado ve un aviso de que los registros centrales rotarán a la mañana siguiente. El analista abre un caso y registra el nombre del host, el usuario asignado, la zona horaria, el número de ticket y la fuente horaria usada por el sistema de supervisión. Estos datos permiten a quienes revisen después comparar registros sin mezclar inadvertidamente la hora local con la central.
+
+El analista exporta primero los registros pertinentes de identidad y alertas de endpoint mediante herramientas aprobadas, conserva las exportaciones originales e indica el intervalo de consulta. Como la información volátil se puede perder al apagar el equipo, se comunica con el líder del incidente y sigue el procedimiento de recopilación aprobado por la organización. No reinicia el dispositivo para facilitar el trabajo. Una persona de respuesta cualificada recopila los datos volátiles autorizados, registra la herramienta y las horas de inicio y finalización, y guarda el resultado en la ubicación de evidencias restringida.
+
+Para cada elemento de evidencia, el registro de custodia identifica quién lo recopiló, cuándo, de qué fuente, dónde se almacenó y cada transferencia posterior. Un hash criptográfico puede ayudar a demostrar que una copia almacenada no cambió desde su adquisición, pero no demuestra que la fuente original fuera exacta ni que la recopilación estuviera completa. Por tanto, las notas del caso deben incluir tanto el hash como el método de adquisición.
+
+El alcance se limita a la estación de trabajo y la cuenta identificada hasta que otras evidencias respalden su ampliación. El analista comprueba si la misma cuenta tiene actividad de autenticación en otros activos administrados y registra los resultados. Si aparece un segundo dispositivo, se documenta como una actualización de alcance con su propio registro de evidencias. Este límite disciplinado mantiene útil la investigación y evita afirmaciones sin respaldo.
+
+:::predict Una estación de trabajo sigue encendida, el usuario informa de un inicio de sesión sospechoso y el almacén central de registros rotará los datos durante la noche; ¿qué evidencia debe priorizar el analista?
+Registre la hora del incidente y la identidad del sistema, conserve de inmediato los registros centrales disponibles y coordine la recopilación de datos volátiles antes de apagar o reiniciar, si está autorizada y el equipo puede realizarla. El analista debe capturar para cada elemento la hora de recopilación, quién lo recogió, la fuente, el método y el destino. El alcance puede basarse en el informe del usuario, registros de autenticación, alertas del endpoint y datos de propiedad de activos, pero no debe tratar un indicador como prueba de que todos los dispositivos están afectados. Calcule hashes de los archivos adquiridos cuando corresponda, conserve los originales en modo de solo lectura y mantenga un registro de custodia para cada transferencia. Si la recopilación no se puede completar de forma segura, documente la limitación y escale en vez de improvisar.
+:::
+
+:::warning Errores habituales
 - **Reiniciar o borrar antes de recopilar la memoria.**
 - **Analizar las pruebas originales** en vez de copias verificadas.
 - **No calcular hashes ni mantener la cadena de custodia.**
 - **Limitar demasiado el alcance** y omitir cuentas y servicios de nube.
 - **Dejar que caduquen los registros** durante una investigación larga.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Determine el alcance mediante pivotes, cronologías y revisión de cuentas y red.
 - Aplique el orden de volatilidad al recopilar pruebas.
 - Use hashes y cadena de custodia para proteger la integridad de las pruebas.
 - Elija métodos de adquisición para sistemas físicos, virtuales y de nube.
+:::
 
 ## Resumen
 

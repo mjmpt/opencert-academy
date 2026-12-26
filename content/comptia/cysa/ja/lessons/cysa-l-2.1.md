@@ -1,14 +1,47 @@
 ---
 id: cysa-l-2.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.1
 lang: ja
 title: 適切な脆弱性スキャン方法の選択
 summary: 資産の検出、内部および外部スキャン、認証済みとエージェント方式のスキャン、パッシブとアクティブの方法、障害に弱いシステムへの特別な配慮を扱います。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks (Center for Internet Security)
+  checked: 2026-11-23
+  expect:
+  - benchmarks
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院の四半期脆弱性スキャンで、医療機器ネットワークに40件、社内ネットワークに6,000件の指摘が報告されました。3週間後、輸液ポンプのベンダーから、テスト中の非認証スキャンでポンプ2台が停止したと連絡がありました。同時に監査担当者から、全サーバーを認証付きでスキャンしている証拠を求められています。サーバーには徹底した方法を使い、壊れやすい機器には穏やかな方法を使い、それぞれで分かることと分からないことを正確に説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -69,22 +102,22 @@ CMDB lists 847 assets in this range. 66 unknown hosts to investigate.
 **手順2: スキャンプロファイルを設定する。** サーバーでは専用アカウントを使って認証済みチェックを有効にします。
 
 ```text
-Scan policy: Servers-Credentialed
-  Credentials: svc-vulnscan (SSH key, sudo for read-only commands; Windows local admin via LAPS vault)
-  Port range: default + 1-65535 on DMZ only
-  Max simultaneous hosts: 20
-  Max checks per host: 4
-  Safe checks only: ON
-  Time window: Sat 01:00-05:00
+スキャンポリシー: Servers-Credentialed
+  認証情報: svc-vulnスキャン (SSH 鍵、読み取り-のみコマンド用sudo、Windows ローカル管理はLAPS vault経由)
+  ポート範囲: 初期設定 + DMZのみ1-65535
+  同時実行ホスト上限: 20
+  ホスト当たり確認上限: 4
+  安全な確認のみ: ON
+  時間帯: 土曜 01:00-05:00
 ```
 
 **手順3: 認証が成功したことを確認する。** 認証済みスキャンでログインに失敗すると、気付かれずに非認証スキャンへ切り替わることがあります。ホストごとの「authentication succeeded」プラグイン結果を確認します。
 
 ```text
-Auth result summary
-  Authentication succeeded: 801 hosts
-  Authentication failed:     38 hosts  -> fix: expired key, firewall block, UAC remote restrictions
-  Not attempted:              8 hosts  -> not in scope
+認証結果の要約
+  認証成功: 801 ホスト
+  認証失敗: 38 ホスト -> 修正: 期限切れ鍵、ファイアウォール遮断、UAC リモート制限
+  未試行: 8 ホスト -> 対象範囲外
 ```
 
 この確認をしなければ、38台のホストについて問題なしという報告に意味はありません。
@@ -105,22 +138,26 @@ Auth result summary
 | 動的アプリスキャン | 実行中のアプリケーション | 実際の動作 | テスト用インスタンスが必要で、網羅性に限界がある |
 | 静的解析と構成分析 | コードとライブラリ | パイプラインの早期に実行できる | 指摘されたコードが実際に到達可能とは限らない |
 
-## よくある落とし穴
+:::predict 認証情報付きスキャンはサーバー 801台の認証成功、38台の失敗を報告し、検出で見つかったホスト 66台を一覧に含めませんでした。チームは脆弱性網羅率が完全と報告できますか？
+いいえ。結果には2つの網羅率欠落があります。認証失敗38台は限定的なネットワーク観点しか得ていない可能性があるため調査します。発見された66台を資産台帳、担当者記録、承認済み除外と照合します。対象範囲に追加するか対象外の理由を文書化します。検出事項総数だけでなく資産グループごとのスキャン方法と認証状態を報告します。医療デバイスには承認済み受動的またはベンダー合意方式を使い、可視性の限界を示します。アクセスまたは対象範囲修正後に後続対応スキャンを予約し、元台帳と比較して完了主張を証拠で裏付けます。
+:::
 
+:::warning よくある落とし穴
 - **認証失敗を問題なしとみなす。** 認証が成功したか必ず確認します。
 - **本番の障害に弱いシステムをサーバーと同じ方法でスキャンする。** スキャンで機器が停止する可能性があります。ベンダーの指針、保守時間帯、安全なプロファイルを使います。
 - **スキャン用アカウントにドメイン管理者権限を与える。** 最小権限を使い、認証情報をVaultに保存します。
 - **把握済みの資産だけをスキャンする。** 先に資産を検出し、未知のホストも調査事項とします。
 - **1つの方法に依存する。** 外部スキャンでは未適用パッチが分からず、認証済みスキャンではファイアウォールが公開する範囲が分かりません。
 - **スキャン頻度が低すぎる。** 四半期スキャンでは確認の間が90日空き、多くのエクスプロイトが出回るまでの期間を超えることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 資産とリスクに応じて、認証済みかどうか、エージェント方式かどうか、アクティブかパッシブかを選びます。
 - スキャン前に資産検出と台帳整備が必要な理由を説明します。
 - 脆弱性スキャン、設定ベンチマーク、侵入テストを区別します。
 - OT、医療機器、その他の障害に弱いシステムに必要な特別な配慮を認識します。
 - シナリオからスキャン範囲、認証、頻度の問題を特定します。
+:::
 
 ## まとめ
 

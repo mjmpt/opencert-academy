@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three alerts arrive within ten minutes. The web application firewall flags a burst of requests with `' OR 1=1` in a search parameter. The identity provider reports a successful sign-in for a finance user from a country the company does not operate in, minutes after the same user signed in from the head office. A third ticket forwards an email that looks like a shipping notice and asks for a login. They come from three tools and one adversary might be behind all of them. You need to read each artifact on its own terms and decide which deserves attention first.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,30 @@ The `From` shows your own domain, the `Return-Path` shows another, SPF fails, DK
 | New inbox forwarding rule | High | Sign-in preceding it from a new IP |
 | Burst of failed logons, then success | High | Same source for all attempts |
 
-## Common pitfalls
+### Worked example: linking identity and email evidence
 
+At 09:44, the identity provider records a successful sign-in from an unfamiliar device. The user reports approving a push shortly before the event. An email delivered earlier that morning claims to come from Accounts Payable, but its envelope sender differs from the visible sender and its authentication results fail. Treat these as related leads, not a proven chain. Preserve the message with complete headers and record the original identity event fields. Ask the identity team to review the session, device registration, MFA prompt history, and resources accessed after sign-in. Search mailbox audit records for forwarding rules, delegate changes, or application consent created in the same period. If evidence confirms unauthorized access, follow the account containment procedure and document each action. If the user was traveling or using a managed secure access service, location alone may be misleading; device and session details still need review. The case record should distinguish confirmed observations from the suspected connection between the message and sign-in.
+
+:::predict Evidence: the identity log shows a new device and a geographically distant successful sign-in after the user approved a push, while the message headers fail SPF and DMARC for a claimed internal sender. Which event gets immediate priority?
+Review the session and MFA history, then contain the account session under the response plan while preserving the original email. The sign-in and mail evidence may be connected, but verify access and mailbox changes before asserting the relationship.
+:::
+
+:::warning Common pitfalls
 - **Alerting only on failures.** The dangerous event is the success after many failures, or the success from a new place.
 - **Trusting the visible From address.** Always read the authentication results and the envelope sender.
 - **Treating every scanner hit as an attack on you.** Internet-facing apps see injection strings constantly. Look at the response, not the request alone.
 - **Forgetting the post-compromise step.** Mailbox rules, new app consents and new API keys are how attackers stay in after a password reset.
 - **Over-trusting geolocation.** VPNs and mobile carriers produce false impossible travel. Corroborate with device and session data.
 - **Not preserving the message.** Export the original email with headers before the gateway purges it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify application attack indicators from log lines and decide whether the attack succeeded.
 - Distinguish brute force, password spraying and credential stuffing from their patterns.
 - Read email authentication results and header fields to recognize spoofing and phishing.
 - Spot identity compromise signals and the persistence actions that follow.
 - Prioritize alerts by likely impact and by linkage between them.
+:::
 
 ## Summary
 

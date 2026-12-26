@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After the phishing incident, the insurer's CISO funds a small "threat-informed defense" program. The SOC lead must decide which attack techniques matter most to the company, check whether current tools would detect them, and run a first purple team exercise with the internal red team within six weeks. The board wants a one-page summary of progress each quarter.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,79 @@ Store exercise results in a shared tracker next to the coverage map. Each row li
 
 Share a summary of the tracker with the red team so the next exercise builds on what was learned.
 
-## Common pitfalls
+:::predict The SOC coverage map marks a technique as “detected,” but the underlying log source stopped forwarding events during last month's test. Can the CISO report that coverage as validated?
+No. Mark the status as unverified or currently not covered, restore the data source, and rerun an authorized test with a recorded expected event. Capture whether the control prevented, logged, detected, and supported response. A vendor capability or an old successful test does not establish current coverage when the required telemetry is absent.
+:::
+```oca-lab
+{
+  "id": "cysa-31b-coverage-branch-v1",
+  "type": "branch",
+  "title": "Validate a detection coverage claim",
+  "start": "telemetry",
+  "nodes": {
+    "telemetry": {
+      "prompt": "A technique is marked detected, but the required endpoint events did not reach the SIEM during the latest review. What should the coverage owner do?",
+      "choices": [
+        {
+          "label": "Keep detected because the SIEM rule is enabled",
+          "verdict": "avoid",
+          "outcome": "The map overstates operational coverage.",
+          "explain": "An enabled rule without input events cannot demonstrate detection."
+        },
+        {
+          "label": "Mark the claim unverified and restore event collection",
+          "verdict": "best",
+          "outcome": "The map reflects the actual evidence gap.",
+          "explain": "A detection cannot be validated when its necessary telemetry is missing.",
+          "next": "exercise"
+        }
+      ]
+    },
+    "exercise": {
+      "prompt": "Event forwarding is restored in a test environment. What evidence should the purple team record during its authorized check?",
+      "choices": [
+        {
+          "label": "Expected event, observed alert, response timing, and follow-up owner",
+          "verdict": "best",
+          "outcome": "The result can be repeated and tied to a specific improvement.",
+          "explain": "Evidence and ownership support a defensible coverage status and next action."
+        },
+        {
+          "label": "Only that the test tool completed without an error",
+          "verdict": "avoid",
+          "outcome": "There is no proof that telemetry, detection, or response worked.",
+          "explain": "Tool completion does not show what the blue team received or did."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked example: make a coverage claim testable
+
+The insurer's SOC plans a small purple team exercise around a behavior identified in its threat profile. Before the exercise, the detection engineer confirms which data component the proposed analytic needs, whether the endpoint and SIEM are configured to collect it, and which team can view the resulting event. The exercise owner writes down the authorized hosts, time window, success criteria, and stop conditions. This turns “we have a rule” into a question that can be answered from observable results.
+
+During the check, the red team performs only the approved emulation step on the designated test host. The blue team records the endpoint event, SIEM ingestion time, alert time, and analyst action. If the endpoint blocks the behavior, the outcome is prevention. If it allows the behavior but generates a usable alert, the result may count as detection. If an event exists without an alert, it is logged only. If required data never arrives, the test exposes a collection gap. The team should preserve these distinctions in the coverage map.
+
+The detection engineer then checks whether the alert contains enough context to support a response. A notification that names a host but omits the user, process relationship, or timestamp may be difficult to act on. The SOC records the missing fields and assigns an owner to improve collection or rule logic. The team reruns the same authorized check after the change, using comparable conditions. It also notes false positives and any impact on routine administration so tuning does not silently suppress useful signals.
+
+The exercise tracker links the technique, test date, scope, data source, expected behavior, observed result, analyst action, and follow-up ticket. The quarterly report summarizes verified coverage and unresolved gaps in plain business terms. It avoids claiming that a whole technique is covered because one narrow test succeeded. Coverage applies only to the tested behavior, data path, and environment. If the SIEM migrates or endpoint logging changes, the owner schedules a new validation. That discipline keeps the map current and gives leadership an honest view of defensive capability.
+
+:::warning Common pitfalls
 - **Coverage maps based on vendor claims** rather than tests.
 - **Writing rules without the data source** being collected.
 - **Testing in production without authorization** or rules of engagement.
 - **Huge exercises with no follow-up.** Small, frequent and tracked works better.
 - **Ignoring false positives**, which erode trust in new detections.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain threat-informed defense and how ATT&CK supports it.
 - Describe purple team exercises and adversary emulation.
 - Recognize testing methodologies such as OSSTMM and OWASP guides and the need for authorization.
 - Report detection coverage honestly and use it to prioritize work.
+:::
 
 ## Summary
 

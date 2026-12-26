@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An EDR alert says `winword.exe` spawned `powershell.exe` with an encoded command on a sales workstation. The user is already offline for the day. You have remote read access to the host. Before you decide whether this is a macro-based dropper or an admin script, you need to read the operating system the way an attacker sees it: which process started which, what it left behind to survive a reboot, and which logs record it. Analysts who know only the alert text stall here. Analysts who know the operating system can move.
+:::
 
 ## What you need to know
 
@@ -131,21 +131,70 @@ A binary named like a kernel thread, running from `/tmp`, deleted after launch a
 | Who has admin? | Local Administrators group | `sudo` group, `sudoers`, UID 0 |
 | What is listening? | `netstat -ano`, `Get-NetTCPConnection` | `ss -tulpn` |
 
-## Common pitfalls
+:::predict Evidence: an office document starts PowerShell, the decoded command retrieves remote content, and a process with a misleading name runs from a temporary directory on Linux. What should the analyst establish before cleanup?
+Preserve the process tree, command line, paths, hashes, relevant logs, and current connections, then search for the same indicators on other hosts. These facts support suspicious execution and persistence. Document missing telemetry and avoid treating the tool name alone as proof.
+:::
+```oca-lab
+{
+  "id": "cysa-11b-process-triage",
+  "type": "branch",
+  "title": "Triage an unexpected process",
+  "start": "parent",
+  "nodes": {
+    "parent": {
+      "prompt": "EDR records winword.exe starting PowerShell on a user laptop. What is the best first triage step?",
+      "choices": [
+        {
+          "label": "Preserve the process record and collect its command line, parent, path, signature, and time.",
+          "verdict": "best",
+          "outcome": "The analyst has evidence to assess execution and can continue into scoped host review.",
+          "explain": "A document spawning a shell is suspicious, but context and preserved details are needed to judge it.",
+          "next": "scope"
+        },
+        {
+          "label": "Delete the document and restart the laptop immediately.",
+          "verdict": "avoid",
+          "outcome": "Volatile context may be lost before the event is understood.",
+          "explain": "Preserve relevant evidence and follow the incident process before cleanup."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The command line and file hash are preserved. What should you check next to determine whether the event is limited to this laptop?",
+      "choices": [
+        {
+          "label": "Assume one alert means one affected host and close the case.",
+          "verdict": "avoid",
+          "outcome": "Related activity may remain undetected.",
+          "explain": "Scope requires checking available records across other hosts."
+        },
+        {
+          "label": "Search authorized SIEM and EDR records for the same hash, parent-child pattern, and destination across the fleet.",
+          "verdict": "best",
+          "outcome": "The team can identify related hosts and record the coverage limits.",
+          "explain": "Fleet searches test scope using indicators from the preserved event."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Judging by name alone.** Malware copies legitimate names. Check path, signature, parent and hash.
 - **Running tools on the suspect host that change evidence.** Prefer read-only collection and capture volatile data first (processes, connections) before rebooting or cleaning.
 - **Stopping at the first persistence entry.** Attackers plant several. Remove one and the host returns next reboot.
 - **Forgetting that logging is opt-in.** If 4688 command lines or script block logging are off, say so in the report and recommend enabling them.
 - **Treating admin tools as proof of attack.** PowerShell, `psexec` and `wmic` are used by administrators too. Context and sequence decide.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify abnormal parent-child process relationships and unexpected image paths.
 - Name where persistence is stored on Windows and Linux and which logs show its creation.
 - Choose the right log or command to answer a triage question on a given operating system.
 - Explain why command-line and script logging matter for investigations.
 - Understand file permissions, SUID and account files as privilege escalation clues.
+:::
 
 ## Summary
 

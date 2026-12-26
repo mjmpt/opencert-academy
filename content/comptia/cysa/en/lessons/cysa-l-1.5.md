@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The SOC closes about 420 alerts a day with eight analysts. Half are false positives, and a quarter need the same four manual lookups. Analysts spend the morning copying IP addresses into five browser tabs. Last month a real intrusion alert waited 19 hours because it sat behind duplicates. Leadership asks you to cut triage time without adding headcount. The answer is a mix of process improvement, standardization and automation, and a way to measure whether they worked.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,26 @@ Treat playbooks like code: version control, peer review, test in a staging envir
 
 Rules nobody understands, integrations that fail silently and allow lists that never expire are all debt. Schedule regular reviews: retire unused rules, test integrations, review the allow list.
 
-## Common pitfalls
+:::predict A phishing workflow cuts median closure time from 47 minutes to 12, but a review finds that one message was purged from 37 mailboxes before an analyst confirmed its verdict. Did the improvement succeed, and what should change?
+The speed metric improved, but the workflow has an unsafe decision boundary. Keep automated extraction, enrichment, recipient search, and ticket updates. Require a reviewed verdict before broad purge or other high-impact action, and preserve an approval record in the case. Measure both response time and action accuracy, including mistaken purges and missed malicious messages. Review the event to identify why the gate was skipped, then update and version the playbook. Test the revised workflow with representative historical cases in staging. If the approval service or enrichment source is unavailable, route the case to the documented manual process rather than treating missing data as a clean result.
+:::
 
+:::warning Common pitfalls
 - **Automating before standardizing.** If analysts handle an alert five different ways, the playbook will encode one of them arbitrarily.
 - **Over-automating containment.** An automated account disable triggered by a false positive on the CFO is a bad day. Add approval or confidence thresholds.
 - **Measuring only speed.** Fast and wrong is worse than slow and right. Track quality metrics with speed.
 - **Ignoring analyst burnout.** Noise and repetition cause turnover. Reduce toil on purpose.
 - **No ownership.** Playbooks decay. Name an owner and a review date.
 - **Silent failures.** An integration that stops enriching without alerting leaves analysts trusting empty context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which tasks are good candidates for automation and which need human judgment.
 - Explain the roles of playbooks, runbooks, SOAR and enrichment.
 - Choose appropriate metrics and interpret them without being misled.
 - Describe process improvement steps: standardize, tune, prioritize, review.
 - Recognize risks of automation such as bad automation at scale and tool dependency.
+:::
 
 ## Summary
 

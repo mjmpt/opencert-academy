@@ -1,14 +1,48 @@
 ---
 id: cysa-l-1.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: es
-title: "Arquitectura de sistemas y redes en las operaciones de seguridad"
-summary: "Cómo el registro, los sistemas operativos, la nube, los contenedores, la identidad, el cifrado y la segmentación determinan lo que puede observar y detener un analista."
+title: Arquitectura de sistemas y redes en las operaciones de seguridad
+summary: Cómo el registro, los sistemas operativos, la nube, los contenedores, la identidad, el cifrado y la segmentación determinan lo que puede
+  observar y detener un analista.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: Guide to Computer Security Log Management (NIST SP 800-92)
+  checked: 2026-12-13
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - log management
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-11-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Llega un ticket por fraude de nómina. Alguien cambió los datos bancarios de 14 empleados un viernes por la noche. La aplicación de RR. HH. indica que el cambio se hizo desde la cuenta de un gerente. El gateway VPN muestra que esa cuenta inició sesión desde Lisboa a las 21:58. El controlador de dominio muestra que la misma cuenta se autenticó desde la oficina a las 21:55. Un colega del equipo de análisis afirma que los registros no prueban nada porque el reloj del servidor de aplicaciones está adelantado siete minutos. Tiene tres fuentes de registros, un reloj que va adelantado y un gerente que pide una cronología para el lunes. Esta lección trata de la infraestructura que permite construirla: de dónde vienen los registros, cómo se recopilan y qué los hace fiables.
+:::
 
 ## Lo que necesita saber
 
@@ -101,22 +135,26 @@ Conserve los registros durante el tiempo que pueda tardar la detección más len
 | Red segmentada | Puntos de control y menor alcance de una intrusión | Más reglas que mantener |
 | Red plana | Fácil de operar | Movimiento lateral rápido y flujos ruidosos |
 
-## Errores habituales
+:::predict Evidencia: el reloj de la aplicación de RR. HH. adelanta 7 minutos y 4 segundos, el inicio de sesión de la estación precede al cambio bancario corregido y el inicio de sesión VPN ocurre después. ¿Qué puede establecer la cronología?
+Establece el orden de los eventos después de la corrección y convierte PC-0412 en un host útil para investigar. No demuestra que la estación enviara el cambio ni que estuviera comprometida; compruebe la cobertura del endpoint y los registros de sesión o solicitud de la aplicación antes de afirmarlo.
+:::
 
+:::warning Errores habituales
 - **Confiar en las marcas de tiempo sin comprobar el reloj.** Confirme la desviación mediante un evento compartido antes de construir una cronología. Compruebe la zona horaria por separado de la desviación del reloj.
 - **Suponer que existe una fuente porque el producto la admite.** Verifique que la directiva de auditoría esté activa, el agente se ejecute y lleguen eventos. Una fuente silenciosa parece un host sin actividad.
 - **Recopilarlo todo sin ajustar nada.** Terabytes de registros de depuración pueden ocultar los seis eventos necesarios. Determine qué pregunta responde cada fuente y recopile con ese propósito.
 - **Permitir que los administradores modifiquen sus propios registros.** Si quien administra un servidor también puede borrar su historial de auditoría, no hay separación de funciones.
 - **Ignorar los registros del plano de control de la nube.** Los registros del sistema operativo invitado no muestran a alguien que crea una clave de acceso por API.
 - **Guardar secretos en registros.** Una línea de depuración con un bearer token es una credencial expuesta que alguien puede encontrar con una búsqueda.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Determine qué fuente de registros responde a una pregunta y qué hacer cuando las fuentes discrepan. Primero compruebe la sincronización horaria.
 - Reconozca por qué los registros centralizados, protegidos y sincronizados son un requisito para detectar e investigar incidentes.
 - Aplique segmentación, Zero Trust, defensa en profundidad y superficie de ataque a un escenario de operaciones.
 - Distinga la recopilación con agente de la recopilación sin agente y el transporte fiable del transporte de mejor esfuerzo.
 - Explique cómo las decisiones de retención e integridad afectan el cumplimiento y las investigaciones.
+:::
 
 ## Resumen
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 You are handed three outputs on the same day. A network mapper run against a new subnet, a web scanner report for the customer portal and a cloud posture report for a recently opened subscription. Each speaks its own dialect. Teams that read only the summary page fix what the tool highlights and miss the sentence in the evidence that matters. This lesson trains you to read each output type and pull out the decision.
+:::
 
 ## What you need to know
 
@@ -127,22 +127,36 @@ You confirm which objects are inside and who owns the bucket. If it holds custom
 | Is this cloud resource exposed? | Posture report, then access logs |
 | Did we fix it? | Rescan with the same method |
 
-## Common pitfalls
+### Worked example: reconcile three scanner views
 
+A change ticket says a customer portal was moved behind a load balancer last month. A network scan still lists the former application host as reachable on a management port. A web scanner separately reports a missing security header on the public portal, while the cloud posture tool flags an object storage bucket as publicly readable. These are three distinct observations. Combining them into one generic “critical exposure” ticket would obscure both ownership and evidence.
+
+First, check asset identity and timing. Compare the host name, address, scan timestamp, and inventory record. Ask the platform owner whether the old host was decommissioned or retained for administration. Validate reachability from the approved test segment and review the current firewall rule. If the host is intentionally reachable only from the management network, document that scope and verify the source restrictions. Do not infer public exposure from a scan performed inside that network.
+
+Next, reproduce the web finding against the portal's current URL and record the affected response. A missing header can be a valid configuration issue, but its impact depends on the application and the data it handles. Send the observation to the web owner with the exact page and response evidence. For the bucket, inspect the effective access policy and recent access records through authorized administrative tools. Confirm whether public access is enabled, whether objects contain business data, and whether the scanner identified the correct account and region.
+
+Create separate records with the same evidence fields: asset, source tool, timestamp, test vantage, observed condition, owner, and validation status. Ask each owner to confirm business purpose and exposure. Rescan after an approved change using a comparable method. A disappeared result is useful only if the rescan covered the same asset and path. If the scanner cannot reach the resource after the change, check tool access and scope before closing the issue. This preserves a clear chain from observation to decision without treating a scanner label as proof of impact.
+
+:::predict A scanner reports an exposed admin interface, but the service owner says it is reachable only from a management subnet. What should the analyst verify before assigning severity?
+The analyst should compare the scanner's target and route with the approved network diagram, check the firewall and cloud security group rules, and confirm the interface from an authorized vantage point. The finding remains unconfirmed until the observed exposure is reproducible and the asset identity is clear. A banner alone does not establish a vulnerable version, and a private address alone does not prove isolation. Record the evidence, the test location, and the remaining uncertainty so the owner can make a measured decision.
+:::
+
+:::warning Common pitfalls
 - **Reading only the severity column.** The evidence column decides whether the finding is real.
 - **Treating filtered as closed.** Filtered means a device blocked the probe. A service may still be there.
 - **Scanning with a single timing and port set.** `-T4` is fast but can miss services on a slow network, and default scans skip many ports. Use `-p-` for discovery work.
 - **Fixing the cloud misconfiguration before checking access.** Preserve logs, review them, then remediate.
 - **Trusting low-confidence findings without validation.** Reproduce, or mark as unconfirmed.
 - **Leaving out the unauthenticated limits.** Say what the scanner could not reach.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret nmap port states and service output and say what each implies.
 - Judge a web scanner finding by confidence, evidence and manual validation.
 - Recognize cloud misconfiguration categories and the order of operations for a possible exposure.
 - Link separate findings into an attack path.
 - Pick the validation step that confirms or refutes a result.
+:::
 
 ## Summary
 

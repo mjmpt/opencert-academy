@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The priority list is done, and three tickets hit a wall. The finance system runs on a vendor-supported OS version that the vendor refuses to patch until next quarter. A production database server cannot reboot outside a quarterly window. A medical imaging workstation runs an unsupported Windows version because the scanner software would not run on anything newer. Remediation is where security meets operations, and the answer is rarely just "apply the patch".
+:::
 
 ## What you need to know
 
@@ -125,22 +125,36 @@ Note the distinction in the status field. "Mitigated" keeps the item on the dash
 
 When a KEV-listed flaw hits an internet-facing system, use an emergency change process: shorter approval, immediate action, full documentation afterward. Pre-agree the approvers so the process works at 02:00.
 
-## Common pitfalls
+### Worked example: keep mitigation distinct from remediation
 
+A supported application server has a critical update available, but the service owner reports that the vendor integration has not completed compatibility testing. The server handles internal case records and is reachable by a limited set of application hosts. The security team should not waive the update requirement based only on the owner’s concern, nor should it demand an untested production change without a rollback plan.
+
+The service owner provides the vendor dependency, the testing schedule, and the next release date. The vulnerability manager checks the inventory and network records to confirm which application hosts can reach the server. Operations verifies that an access restriction can be applied without interrupting the case workflow. The change is documented, reviewed, and tested for the intended source range. Monitoring is assigned to an operations owner, with a specific alert path if unexpected connections appear. These measures reduce exposure while compatibility work continues.
+
+The exception record identifies the affected assets, vulnerability, business service, accountable risk owner, rationale, control evidence, residual risk, expiry date, and required next review. It links to a remediation ticket with a test milestone and a planned deployment window. The review date should come before the exception expiry, so the owner has time to act if testing fails. If the system's exposure expands, or monitoring stops, the team reassesses immediately instead of waiting for the calendar reminder.
+
+After a successful deployment, the team checks the installed version and runs an appropriate validation scan. The result should show that the affected component is no longer present or vulnerable. If the scanner reports the same finding, investigate whether the patch failed, the scan reached a different instance, or the detection is stale. Keep the exception open until evidence resolves the discrepancy. Then update the record to fixed and retain the change evidence. This distinction gives service owners credit for risk reduction while keeping the remaining work visible.
+
+:::predict A legacy server cannot be patched this week, and its service owner requests a six-month exception. What should the vulnerability manager require before deciding?
+Require a named risk owner, the business reason, evidence of current exposure, a time-bounded compensating control, and a shorter review date tied to a patch plan. Confirm the control is operating and define how the team will detect a change in risk. An exception records accepted residual risk; it does not mark the flaw fixed. Revalidate after the approved change and close only when evidence shows the vulnerable condition is gone.
+:::
+
+:::warning Common pitfalls
 - **Marking a compensating control as fixed.** Keep the item open with a "mitigated" status until the real fix is applied.
 - **Exceptions without an expiry.** Permanent exceptions become permanent exposure.
 - **Patching without a rollback.** If the patch breaks the application, you need a way back.
 - **Not testing the compensating control.** A firewall rule that is never exercised may not work. Test with real traffic.
 - **Fixing the instance, not the source.** Patch the golden image or the template, or the flaw returns at the next deploy.
 - **Skipping owner approval.** Risk acceptance is a business decision. Security advises, owners decide.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between patching, configuration change, compensating control, isolation, acceptance and removal.
 - Identify common remediation inhibitors and how to work around them.
 - Write or evaluate an exception record: scope, control, owner, expiry.
 - Describe validation steps and evidence of a fix.
 - Explain how to handle emergency changes for actively exploited flaws.
+:::
 
 ## Summary
 

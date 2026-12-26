@@ -1,14 +1,42 @@
 ---
 id: cysa-l-3.3b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.3
 lang: ja
 title: 'インシデント対応技法: 封じ込め、根絶、復旧'
 summary: 隔離、セグメンテーション、アカウントと認証情報の操作などの封じ込め方法を選択・適用し、攻撃者の足場を取り除き、安全に再構築・復元し、復旧を検証して攻撃者の再侵入を監視する方法を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 エンジニアリング会社の調査で、攻撃者がVPN経由で漏えいしたサービスアカウントのパスワードを使い、ファイルサーバーから認証情報をダンプし、ドメインコントローラーを含む他の3台のサーバーへ移動したことが確認されました。インシデント指揮官は、見つかったマルウェアだけでなく攻撃者を確実に排除する封じ込めと根絶の計画、そして再侵入を許さずにサービスを再開する復旧計画を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -68,21 +96,21 @@ summary: 隔離、セグメンテーション、アカウントと認証情報�
 ## 実務での動作
 
 ```text
-Containment (Day 1)
-  - Isolate FS-01, FS-02, APP-01 via EDR; restrict DC-02 to admin VLAN only
-  - Disable svc-backup; block attacker VPN source IPs; require MFA on VPN for all users
-  - Block SMB/RDP between server VLANs except from admin jump hosts
-Eradication (Day 2-3)
-  - Hunt for persistence across all servers: scheduled tasks, services, WMI subscriptions
-  - Remove 2 attacker accounts found in AD; remove "Domain Admins" from svc-backup
-  - Reset all privileged and service account passwords; rotate KRBTGT twice, 10 hours apart
-  - Patch the VPN appliance; review VPN logs for other suspicious logins
-Recovery (Day 3-7)
-  - Rebuild FS-01, FS-02, APP-01 from gold images; restore file data from pre-13:30 backup
-  - DC-02: rebuild and re-promote after cleanup verification
-  - Monitoring: alerts on svc-backup, attacker IPs, LSASS access, new admin group members
-Validation
-  - Purple team re-runs credential dumping and lateral movement techniques -> detected and blocked
+封じ込め (日 1)
+  - EDR経由でFS-01、FS-02、アプリ-01を隔離。DC-02は管理 VLANだけに制限
+  - svc-バックアップを無効化、攻撃者VPN 情報源 IPを遮断、全ユーザーのVPNにMFA必須化
+  - 管理 jump ホスト以外からサーバー VLAN間のSMB/RDPを遮断
+根絶 (日 2-3)
+  - 全サーバーで永続化を探索: スケジュール済みタスク、サービス、WMI サブスクリプション
+  - ADで見つかった攻撃者アカウントを2件削除。svc-バックアップから「ドメイン Admins」を除去
+  - 全privileged/サービスアカウントのパスワードリセット。KRBTGTを10時間間隔で2回ローテーション
+  - VPN 機器にパッチ適用。他の不審ログインについてVPN ログを確認
+復旧 (日 3-7)
+  - gold イメージからFS-01、FS-02、アプリ-01を再構築。13:30前のバックアップからファイルデータを復元
+  - DC-02: 後処理検証後に再構築して再promote
+  - svc-バックアップ、攻撃者IP、LSASS アクセス、新管理グループ memberのアラートを監視
+検証
+  - パープルチームが認証情報窃取と横方向の移動手法を再実行 -> 検出・遮断
 ```
 
 根絶中に新しいローカル管理者とスケジュール済みタスクがないか確認します。
@@ -102,20 +130,34 @@ PS> Get-ScheduledTask | Where-Object {$_.Date -gt (Get-Date).AddDays(-14)}
 
 すべての確認が完了してから、インシデント指揮官がケースを承認してクローズします。最終報告と未完了の改善項目一覧へのリンクを短いクローズ記録に含めます。
 
-## よくある落とし穴
+### 事例: 封じ込め、検証、対象範囲拡大の順で進める
 
+内部アプリケーションサーバーの監視アラートが不審アカウントサインインで裏付けられます。サービス担当者は顧客ワークフローの遅延を確認し、ID 記録では同アカウントが2台目の管理ホストにもアクセスしています。インシデント責任者は事実と、2台に共通原因があるという仮説を分けます。アカウント担当者は予定済み保守作業ではないと確認します。
+
+対応チームはアカウント停止/サーバー隔離の権限をインシデント計画で確認します。ID、エンドポイント、アプリケーションの関連記録を保全し、指定承認者に最も影響の少ない有効対応を承認してもらいます。承認済み管理ツールでアカウントを停止し稼働中セッションを失効します。運用は文書化された変更権限の下で1台目を通常サービスから隔離します。顧客ワークフローを監視しサービス担当者に明確な状態を伝えます。
+
+アラートが止まっても封じ込め完了ではありません。分析担当者は2台目ホスト、関連アカウント活動、サービスログで継続アクセスの証拠を確認します。同じ活動があれば対象範囲を更新して同じ承認プロセスを適用します。なければ確認情報源と時間範囲を記録します。早すぎる終了と全システム影響という根拠のない主張の両方を避けます。
+
+根絶は確認済み原因と対象範囲に基づきます。対応担当は未承認アクセスを除去し、根本弱点を直してから復旧前に結果を検証します。復旧では信頼できる情報源からサービスを戻し監視を強化します。後の担当が判断を理解できるよう各対応、承認、影響、証拠参照をケースに残します。
+
+:::predict サーバーアラートが確認され、サービス担当者は顧客影響を報告し、同アカウントが2台目の管理ホストにも見つかりました。どの封じ込め判断を準備すべきですか？
+両ホストとアカウントを拡大中対象範囲として扱い、関連記録を保全し、サービス影響も考慮してリスクを下げる限定選択肢をインシデント指揮担当者へ提示します。承認対応、承認者、先に取る証拠を確認します。計画に基づけばアカウント停止やホスト隔離が適切な場合もありますが、選択は現アクセス、業務必要性、証拠要件によります。各対応後に2台目ホストを再確認し、理由と結果を記録します。目に見える成果物を1つ除去したことを根本原因の除去と同一視しません。
+:::
+
+:::warning よくある落とし穴
 - **攻撃者のアカウントや認証情報を残し、マルウェアだけを削除する。**
 - **部分的な封じ込めで攻撃者に気付かれ、破壊的な行動を誘発する。**
 - **侵害後に取得したバックアップから復元する。**
 - **強化と監視をせずにシステムを業務へ戻す。**
 - **初期侵入経路を忘れ、攻撃者に再侵入される。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 隔離、セグメンテーション、アカウント操作、ネットワークブロックなどから封じ込め方法を選びます。
 - 永続化、アカウント、認証情報、初期侵入経路を対象とする根絶計画を立てます。
 - 再構築、クリーンなバックアップの復元、強化、検証、監視で復旧します。
 - 恒久修正が遅れる場合に代替制御を使います。
+:::
 
 ## まとめ
 

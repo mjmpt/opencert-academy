@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital's quarterly vulnerability scan reports 40 findings on the network of medical devices and 6,000 on the corporate network. Three weeks later an infusion pump vendor tells you that an unauthenticated scan crashed two pumps during a test. At the same time the auditors want proof that every server is scanned with credentials. You need a scanning approach that is thorough for servers, gentle for fragile devices and honest about what each method can and cannot see.
+:::
 
 ## What you need to know
 
@@ -129,22 +129,26 @@ Without this check, a clean report on 38 hosts means nothing.
 | Dynamic app scan | Running application | Real behavior | Needs a test instance, not full coverage |
 | Static and composition scan | Code and libraries | Early in the pipeline | Findings may not be reachable |
 
-## Common pitfalls
+:::predict A credentialed scan reports successful authentication on 801 servers, fails on 38, and does not list 66 hosts found during discovery. Can the team report complete vulnerability coverage?
+No. The results show two coverage gaps. Investigate the 38 authentication failures because those hosts may have received only a limited network view. Reconcile the 66 discovered hosts with the asset inventory, ownership records, and approved exclusions. Add them to scope or document why they are outside it. Report the scan method and authentication status per asset group, not just a total finding count. For medical devices, use the approved passive or vendor-agreed method and state its visibility limits. Schedule a follow-up scan after access or scope is corrected, then compare the results with the original inventory so the completion claim is supported by evidence.
+:::
 
+:::warning Common pitfalls
 - **Treating a failed authentication as a clean host.** Always verify that credentials worked.
 - **Scanning production fragile systems like servers.** A scan can crash a device. Use vendor guidance, windows and safe profiles.
 - **Leaving scan accounts with domain admin rights.** Use least privilege and store the credential in a vault.
 - **Scanning only what you know about.** Discover first, and treat unknown hosts as findings.
 - **Relying on one method.** An external scan will not see missing patches, and a credentialed scan will not show what the firewall exposes.
 - **Scanning too rarely.** A quarterly scan leaves 90 days between looks, longer than many exploits take to appear.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose credentialed or not, agent or agentless, active or passive for a described asset and risk.
 - Explain why discovery and inventory precede scanning.
 - Distinguish vulnerability scanning from configuration benchmarking and from penetration testing.
 - Recognize special handling for OT, medical and other fragile systems.
 - Identify scan scope, authentication and frequency problems from a scenario.
+:::
 
 ## Summary
 

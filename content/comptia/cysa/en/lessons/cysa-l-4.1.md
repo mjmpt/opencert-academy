@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital's monthly vulnerability scan produces a 600-page PDF with 14,000 findings. It is emailed to all IT teams, and nothing changes: the server team says the list is unreadable, the clinical engineering team says its medical devices "cannot be patched", and the CIO asks a simple question nobody can answer: "Are we getting better or worse?" The vulnerability management lead must turn raw scan data into reports and plans that lead to action.
+:::
 
 ## What you need to know
 
@@ -128,20 +128,34 @@ Keep the notes short and factual.
 
 Store them with the owner's report so the history of agreements is easy to find.
 
-## Common pitfalls
+### Worked example: translating scan output into an action plan
 
+A hospital vulnerability report contains duplicate detections, old host names, and findings from clinical systems with different maintenance windows. The security analyst first validates that each asset is still active and maps it to the current owner. Duplicate records are grouped only when they refer to the same underlying issue on the same asset. The analyst retains the source export so the summary can be traced back to the scan evidence.
+
+The operations lead needs work that can be scheduled. The analyst groups confirmed findings by owner and identifies which are internet-facing, which affect sensitive services, and which have known operational constraints recorded in the asset inventory. Each action includes the verified host, finding identifier, detection date, evidence link, proposed fix or assessment step, and a requested completion date based on the approved risk process. Where the scanner result needs manual validation, that is stated as a validation task instead of a confirmed exposure.
+
+The executive view uses a few stable measures: critical findings by business service, overdue high-risk items, coverage gaps, and exceptions nearing expiry. It explains a change in scope if a new clinic or asset class was added since last month. Leadership sees the decision needed, such as a maintenance window or vendor escalation, while technical owners receive the details they need to act.
+
+The analyst tracks each response in the ticketing system. A closed ticket is not counted as resolved until the agreed verification confirms the finding is gone or the exception is formally approved. The next report shows what changed, what remains, and who owns the next step. This makes the report a control loop rather than a monthly snapshot.
+
+:::predict The monthly scan report shows 18 critical findings, but six belong to a retired asset group and four have approved exceptions; what should the analyst send to the operations lead?
+Reconcile scope and exception status first, then send the owner a short list of verified, actionable findings with affected asset, evidence date, business relevance, recommended next step, and due date. Keep the executive summary focused on the remaining risk and decisions needed. Do not silently remove records: explain how retired assets and exceptions were treated so totals remain traceable. Ask the asset owner to confirm ownership for any uncertain system, and route risk acceptance to the authorized approver. A report should help its reader make a decision, not require them to interpret raw scanner rows.
+:::
+
+:::warning Common pitfalls
 - **Sending raw scanner output** to everyone.
 - **Reporting only CVSS** without exploitability and asset context.
 - **No owners or dates** in action plans.
 - **Permanent exceptions** with no expiry or compensating controls.
 - **Metrics that reward closing easy findings** while critical ones age.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Tailor vulnerability reports to executives, owners, auditors and vendors.
 - Build action plans with owners, dates and verification.
 - Identify inhibitors to remediation and choose responses, including risk acceptance.
 - Use metrics, KPIs and SLAs such as MTTR and SLA compliance.
+:::
 
 ## Summary
 

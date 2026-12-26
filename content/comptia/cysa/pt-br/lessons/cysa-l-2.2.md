@@ -1,14 +1,48 @@
 ---
 id: cysa-l-2.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.2
 lang: pt-br
 title: Análise das saídas de ferramentas de avaliação de vulnerabilidades
-summary: Como interpretar resultados de scanners de rede, aplicações web, postura na nuvem e depuradores, separando achados verdadeiros de falsos positivos.
+summary: Como interpretar resultados de scanners de rede, aplicações web, postura na nuvem e depuradores, separando achados verdadeiros de falsos
+  positivos.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://csrc.nist.gov/glossary/term/false_positive
+  title: False positive (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - false positive
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://www.first.org/cvss/
+  title: Common Vulnerability Scoring System (FIRST)
+  checked: 2026-11-23
+  expect:
+  - common vulnerability scoring system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um relatório de scanner para os servidores web lista um achado “Crítico”, uma versão antiga de TLS habilitada, uma observação “Informativa” sobre um banner e outras 214 linhas. O responsável pelo sistema responde ao chamado: “Sua ferramenta está errada. Removemos esse módulo no mês passado.” Parte do trabalho é ler relatórios criticamente: quais campos importam, como interpretar um vetor CVSS, como decidir se um achado é real e como explicar o problema para que o responsável possa corrigi-lo.
+:::
 
 ## O que você precisa saber
 
@@ -132,22 +166,26 @@ O fabricante corrigiu esse pacote e o banner é enganoso. Marque o achado como f
 
 Produtos diferentes atribuem nomes diferentes às faixas CVSS, e alguns acrescentam uma pontuação de prioridade própria. Não compare números de ferramentas diferentes sem verificar o significado de cada um.
 
-## Erros comuns
+:::predict Um scanner classifica como vulnerável uma versão antiga de pacote, mas o changelog da distribuição registra um backport de segurança. Quais evidências devem sustentar o encerramento da constatação?
+O banner da versão, sozinho, não basta para decidir. Confirme o pacote instalado e a compilação exata da distribuição no host afetado; depois associe a entrada do changelog do fornecedor à vulnerabilidade relevante e à revisão corrigida do pacote. Verifique o método de detecção do plugin do scanner e se ele se baseou apenas em um banner. Se for seguro, use uma consulta independente e somente de leitura ao pacote ou evidências de scanner autenticado. Registre na constatação o host, a compilação observada, a referência do fornecedor, a data da verificação e o raciocínio. Marque como falso positivo somente quando as evidências estabelecerem que essa compilação instalada contém a correção. Se não for possível verificar o pacote ou as credenciais falharem, mantenha o resultado sem resolução e providencie uma verificação confiável. Uma pontuação alta não substitui a validação, e o encerramento deve continuar reproduzível na próxima varredura.
+:::
 
+:::warning Erros comuns
 - **Tratar o rótulo de severidade como risco.** Severidade é um dos fatores. O valor do ativo, a exposição e a exploração também importam.
 - **Aceitar resultados baseados em banner como prova.** Confira a versão do pacote ou execute um teste seguro.
 - **Marcar falsos positivos sem evidências.** O achado vai voltar e ninguém saberá por que foi encerrado.
 - **Ignorar falsos negativos.** Um resultado limpo com autenticação malsucedida não é limpo.
 - **Misturar versões CVSS.** Uma pontuação v2 e uma v3.1 para a mesma CVE são diferentes.
 - **Contar achados em vez de corrigir causas.** Um template ruim pode gerar centenas de linhas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Interprete um vetor ou pontuação CVSS e explique o que indica sobre a urgência.
 - Diferencie verdadeiros e falsos positivos e negativos e explique como confirmá-los.
 - Leia uma entrada de scanner e decida se as evidências são suficientes.
 - Explique por que as pontuações variam entre ferramentas e versões.
 - Identifique a causa raiz de vários achados semelhantes.
+:::
 
 ## Resumo
 

@@ -1,14 +1,48 @@
 ---
 id: cysa-l-2.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.2
 lang: es
 title: Análisis de resultados de herramientas de evaluación de vulnerabilidades
-summary: Lectura de resultados de escáneres de red, aplicaciones web y postura en nube, además de depuradores, para distinguir hallazgos reales de falsos positivos.
+summary: Lectura de resultados de escáneres de red, aplicaciones web y postura en nube, además de depuradores, para distinguir hallazgos reales
+  de falsos positivos.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://csrc.nist.gov/glossary/term/false_positive
+  title: False positive (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - false positive
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://www.first.org/cvss/
+  title: Common Vulnerability Scoring System (FIRST)
+  checked: 2026-11-23
+  expect:
+  - common vulnerability scoring system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El informe del escáner para sus servidores web indica un hallazgo «Crítico», una versión antigua de TLS activada, una nota «Informativa» sobre un banner y otras 214 líneas. El responsable del sistema responde al ticket: «Su herramienta se equivoca. Quitamos ese módulo el mes pasado». Parte del trabajo consiste en leer un informe de forma crítica: qué campos importan, cómo interpretar un vector CVSS, cómo determinar si un hallazgo es real y cómo explicarlo para que el responsable lo corrija.
+:::
 
 ## Lo que necesita saber
 
@@ -132,22 +166,26 @@ El proveedor corrigió el paquete y el banner induce a error. Marque el hallazgo
 
 Cada producto puede nombrar de forma distinta los intervalos CVSS, y algunos añaden una puntuación propia de prioridad. No compare números de herramientas distintas sin comprobar qué significa cada uno.
 
-## Errores habituales
+:::predict Un analizador marca vulnerable una versión antigua de un paquete, pero el registro de cambios de la distribución documenta una corrección de seguridad incorporada. ¿Qué evidencia debe respaldar el cierre del hallazgo?
+El número de versión por sí solo no basta para decidir. Confirme el paquete instalado y la compilación exacta de la distribución en el host afectado y compare la entrada del registro del proveedor con la vulnerabilidad pertinente y la revisión del paquete corregida. Compruebe el método de detección del complemento del analizador y si dependió solo de un anuncio de versión. Si es seguro, use una consulta de paquete independiente de solo lectura o evidencia de análisis autenticado. Registre el host, la compilación observada, la referencia del proveedor, la fecha de comprobación y el razonamiento en el hallazgo. Márquelo como falso positivo solo cuando la evidencia establezca que esa compilación instalada contiene la corrección. Si no se puede verificar el paquete o fallaron las credenciales, mantenga el resultado sin resolver y organice una comprobación fiable. Una puntuación alta no sustituye la validación y el cierre debe poder reproducirse durante el siguiente análisis.
+:::
 
+:::warning Errores habituales
 - **Confundir la etiqueta de gravedad con el riesgo.** La gravedad es un factor. También importan el valor del activo, la exposición y la explotación.
 - **Aceptar como prueba un resultado basado en banners.** Compruebe la versión del paquete o realice una prueba segura.
 - **Marcar falsos positivos sin pruebas.** El hallazgo volverá y nadie sabrá por qué lo cerró.
 - **Ignorar falsos negativos.** Un resultado limpio con autenticación fallida no es limpio.
 - **Mezclar versiones CVSS.** Una puntuación v2 y una v3.1 para la misma CVE pueden diferir.
 - **Contar hallazgos en vez de corregir causas.** Una plantilla deficiente puede generar cientos de filas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Interprete un vector o una puntuación CVSS e indique qué implica para la urgencia.
 - Distinga verdaderos y falsos positivos y negativos, y explique cómo confirmarlos.
 - Lea un resultado del escáner y decida si las pruebas bastan.
 - Explique por qué varían las puntuaciones entre herramientas y versiones.
 - Identifique la causa raíz de varios hallazgos similares.
+:::
 
 ## Resumen
 

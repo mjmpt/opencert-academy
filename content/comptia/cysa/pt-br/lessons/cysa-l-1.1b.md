@@ -1,14 +1,43 @@
 ---
 id: cysa-l-1.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: pt-br
 title: 'Conceitos de sistemas operacionais para analistas: Windows, Linux, processos e persistência'
-summary: 'Os componentes internos dos sistemas operacionais que o analista consulta na triagem: processos, serviços, registro, logs, tarefas agendadas, permissões de arquivos e locais onde o malware pode se ocultar.'
+summary: 'Os componentes internos dos sistemas operacionais que o analista consulta na triagem: processos, serviços, registro, logs, tarefas agendadas,
+  permissões de arquivos e locais onde o malware pode se ocultar.'
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/techniques/T1059/001/
+  title: 'Command and Scripting Interpreter: PowerShell, T1059.001 (MITRE ATT&CK)'
+  checked: 2026-11-23
+  expect:
+  - powershell
+- url: https://attack.mitre.org/tactics/TA0003/
+  title: Persistence, tactic TA0003 (MITRE ATT&CK)
+  checked: 2026-11-23
+  expect:
+  - persistence
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - log management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um alerta de EDR informa que `winword.exe` iniciou `powershell.exe` com um comando codificado em uma estação de trabalho de vendas. O usuário já encerrou o expediente. Você tem acesso remoto somente para leitura ao host. Antes de decidir se é um dropper baseado em macro ou um script administrativo, precisa interpretar o sistema operacional como um invasor faria: qual processo iniciou outro, o que foi deixado para sobreviver à reinicialização e quais logs registram a atividade. Analistas que conhecem apenas o texto do alerta ficam parados. Quem entende o sistema operacional consegue avançar.
+:::
 
 ## O que você precisa saber
 
@@ -112,21 +141,70 @@ Um binário com nome de thread do kernel, executado em `/tmp`, removido depois d
 | Quem tem privilégios de administrador? | Grupo Local Administrators | Grupo `sudo`, `sudoers`, UID 0 |
 | O que está escutando? | `netstat -ano`, `Get-NetTCPConnection` | `ss -tulpn` |
 
-## Erros comuns
+:::predict Evidência: um documento do Office inicia o PowerShell, o comando decodificado obtém conteúdo remoto e um processo com nome enganoso é executado em um diretório temporário no Linux. O que o analista deve estabelecer antes da limpeza?
+Preserve a árvore de processos, a linha de comando, os caminhos, os hashes, os logs relevantes e as conexões atuais; depois procure os mesmos indicadores em outros hosts. Esses fatos sustentam a hipótese de execução e persistência suspeitas. Registre a telemetria ausente e não trate apenas o nome da ferramenta como prova.
+:::
+```oca-lab
+{
+  "id": "cysa-11b-process-triage",
+  "type": "branch",
+  "title": "Faça a triagem de um processo inesperado",
+  "start": "parent",
+  "nodes": {
+    "parent": {
+      "prompt": "O EDR registra winword.exe iniciando o PowerShell em um laptop de usuário. Qual é a melhor primeira etapa da triagem?",
+      "choices": [
+        {
+          "label": "Preserve o registro do processo e colete sua linha de comando, processo pai, caminho, assinatura e horário.",
+          "verdict": "best",
+          "outcome": "O analista tem evidências para avaliar a execução e pode continuar com uma análise delimitada do host.",
+          "explain": "Um documento iniciar um shell é suspeito, mas é preciso preservar os detalhes e obter contexto para avaliar o caso.",
+          "next": "scope"
+        },
+        {
+          "label": "Exclua o documento e reinicie o laptop imediatamente.",
+          "verdict": "avoid",
+          "outcome": "O contexto volátil pode se perder antes que o evento seja compreendido.",
+          "explain": "Preserve as evidências relevantes e siga o processo de resposta a incidentes antes da limpeza."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "A linha de comando e o hash do arquivo foram preservados. O que você deve verificar em seguida para determinar se o evento se limita a este laptop?",
+      "choices": [
+        {
+          "label": "Presuma que um alerta significa um único host afetado e encerre o caso.",
+          "verdict": "avoid",
+          "outcome": "Pode haver atividade relacionada ainda não detectada.",
+          "explain": "Para determinar o escopo, é preciso verificar os registros disponíveis em outros hosts."
+        },
+        {
+          "label": "Pesquise nos registros autorizados de SIEM e EDR o mesmo hash, padrão de processo pai e filho e destino em toda a frota.",
+          "verdict": "best",
+          "outcome": "A equipe pode identificar hosts relacionados e registrar os limites de cobertura.",
+          "explain": "As buscas na frota avaliam o escopo usando indicadores do evento preservado."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Erros comuns
 - **Julgar apenas pelo nome.** Malware copia nomes legítimos. Verifique caminho, assinatura, processo pai e hash.
 - **Executar ferramentas no host suspeito que alteram evidências.** Prefira coleta somente para leitura e capture primeiro os dados voláteis, como processos e conexões, antes de reiniciar ou limpar.
 - **Parar na primeira entrada de persistência.** Invasores deixam várias. Remova uma e o host pode voltar na próxima reinicialização.
 - **Esquecer que o registro de logs é opcional.** Se as linhas de comando 4688 ou o registro de blocos de script estiverem desabilitados, informe isso no relatório e recomende habilitá-los.
 - **Tratar ferramentas administrativas como prova de ataque.** Administradores também usam PowerShell, `psexec` e `wmic`. O contexto e a sequência determinam o significado.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique relações anormais entre processos pai e filho e caminhos inesperados de imagem.
 - Saiba onde a persistência fica no Windows e no Linux e quais logs mostram sua criação.
 - Escolha o log ou comando correto para responder a uma pergunta de triagem em determinado sistema operacional.
 - Explique por que o registro de linhas de comando e scripts é importante nas investigações.
 - Entenda como permissões de arquivo, SUID e arquivos de contas podem indicar escalonamento de privilégios.
+:::
 
 ## Resumo
 

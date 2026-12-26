@@ -1,14 +1,42 @@
 ---
 id: cysa-l-3.2b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.2
 lang: ja
 title: インシデント対応計画、プレイブック、演習、CSIRTサービス
 summary: インシデント対応計画とプレイブックの作成・保守、机上および機能演習、CSIRTサービスの定義、事業継続と災害復旧への対応連携を扱います。
+origin: ai-draft
+sources:
+- url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+  title: CSIRT Services Framework version 2.1 (FIRST)
+  checked: 2026-11-24
+  expect:
+  - csirt
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済ページのインシデント後、小売業者の取締役会はインシデント対応準備を再構築する計画を承認しました。セキュリティマネージャーは最新のインシデント対応計画、可能性の高い5種類のインシデント向けプレイブック、経営陣との初回机上演習、社内CSIRTの担当範囲と外部委託範囲を明確にした説明を用意します。すべてを休暇シーズンの商戦前に整える必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,20 +99,20 @@ FIRSTの**CSIRT Services Framework**は、サービスを**情報セキュリテ
 小売業者の準備計画:
 
 ```text
-Month 1
-  - Rewrite IRP: add cloud and SaaS scope, decision rights (CIO can take checkout offline),
-    severity matrix, 24/7 on-call rota, external contacts
-  - Sign IR retainer; confirm insurer's notification requirements
-Month 2
-  - Playbooks: phishing, ransomware, compromised account, web compromise, data exfiltration
-  - Automate phishing triage in SOAR (header analysis, URL detonation, mailbox purge)
-Month 3
-  - Tabletop with CEO, CFO, CIO, legal, comms: ransomware on Black Friday morning
-    Findings: no pre-approved holding statement; backup restore time unknown; insurer
-    hotline not in contact list
-  - Functional exercise: restore the order database from backup -> 9 hours (target 4)
-Actions
-  - Prepare statements; test restores quarterly; update contact list; improve backup design
+月 1
+  - IRPを書き直す: クラウド/SaaS範囲、判断権限 (CIOは決済をオフラインにできる)、
+    重大度マトリクス、24/7 待機当番 rota、外部連絡先を追加
+  - インシデント対応待機契約に署名し、保険会社の通知要件を確認
+月 2
+  - 対応手順書: フィッシング、ランサムウェア、侵害アカウント、Web侵害、データ持ち出し
+  - SOARでフィッシングトリアージを自動化 (ヘッダー分析、URL実行、メールボックス削除)
+月 3
+  - CEO、CFO、CIO、法務、comms参加の机上演習: Black Friday朝のランサムウェア
+    所見: 事前承認済みholding 声明なし、バックアップ復元時間不明、保険会社
+    専用窓口が連絡先一覧にない
+  - 機能演習: バックアップからorder データ基本を復元 -> 9時間 (目標4時間)
+対応
+  - 声明を準備、四半期ごとに復元テスト、連絡先一覧更新、バックアップ設計を改善
 ```
 
 ### 計画を最新に保つ
@@ -101,20 +129,78 @@ Actions
 
 各準備確認の結果を日付と実施者の名前とともに記録し、繁忙期前に不合格項目を修正します。翌年も繰り返せるよう、チェックリストを計画とともに保管します。
 
-## よくある落とし穴
+### 事例: 演習所見を準備状況へつなぐ
 
+机上演習でインシデント指揮担当者がクラウド監査記録を求めましたが、記載連絡先は一般支援待ち行列に接続します。提供事業者名が計画にあるからと演習完了扱いにしません。調整担当者は遅延を記録し、契約担当者を特定して提供事業者の文書化済みインシデント連絡経路と必要アカウント情報を確認します。法務と調達部門が該当サービス条件を確認し、技術的担当者が提供可能ログ種類と要求認証方法を確認します。
+
+対応後の報告書で契約担当者に連絡先一覧更新、CSIRT 責任者に該当対応手順書への証拠依頼確認表追加を割り当てます。計画担当者はオンラインとオフライン両方のコピーを更新します。2回目の演習注入で待機当番分析担当者が経路を見つけられるか、提供事業者が期待連絡経路で要求を受領するかテストします。日付、参加者、残る制限とともに結果を記録します。
+
+判断権限にも同じ方法を使います。決済をオフラインにできる人が不明なら、経営層が承認者と上位連絡バックアップを指名します。対応手順書には対応担当者、承認地点、保全証拠、広報責任者を記載します。インシデント固有の判断余地を残しながら、対応者が動ける構造を与えます。
+
+:::predict 計画には古い保険会社専用窓口があり、クラウド提供事業者には別上位連絡経路があります。休日演習まで3週間です。調整担当者は何を優先しますか？
+まず稼働中連絡先と契約上の通知経路を確認し、演習でテストして欠落担当者を記録します。サービス名だけ記載されても、使える連絡先がなければ迅速な調整はできません。調整担当者はサービス隔離の承認者、オフライン計画の保管場所、クラウド証拠依頼の担当者を確認します。その後机上演習で現実的判断を試し、内部CSIRT、提供事業者、待機契約の境界理解を確認できます。各検出事項に担当者と期限を設定し、重要修正を繁忙期前に再テストします。
+:::
+
+```oca-lab
+{
+  "id": "cysa-32b-readiness-branch",
+  "type": "branch",
+  "title": "演習で見つかった連絡先欠落を解消する",
+  "start": "contact",
+  "nodes": {
+    "contact": {
+      "prompt": "机上演習中、計画内クラウド提供事業者連絡先が一般支援へ接続します。演習終了前に調整担当者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "契約担当者とインシデント経路を確認し、検証済み連絡方法を記録する。",
+          "verdict": "best",
+          "outcome": "対応者が使える上位連絡経路を得る。",
+          "explain": "担当者はサービス固有連絡先と必要要求情報を検証できる。",
+          "next": "authority"
+        },
+        {
+          "label": "提供事業者名があるので記載をそのまま残す。",
+          "verdict": "avoid",
+          "outcome": "一般待ち行列で対応が遅れるおそれがある。",
+          "explain": "テスト済み経路のない名称だけではインシデント支援を保証しません。"
+        }
+      ]
+    },
+    "authority": {
+      "prompt": "演習で決済を隔離できる人も不明と分かりました。計画担当者は何を記録すべきですか？",
+      "choices": [
+        {
+          "label": "実際の停止で対応者に決めてもらう。",
+          "verdict": "avoid",
+          "outcome": "影響の大きい判断が不明なまま残る。",
+          "explain": "計画には責任を負う承認者と上位連絡バックアップが必要です。"
+        },
+        {
+          "label": "対応手順書に承認者、バックアップ、対応担当者、確認日を指名する。",
+          "verdict": "best",
+          "outcome": "次の演習で判断権限を検証できる。",
+          "explain": "具体的な役割で封じ込め判断が実行可能かつ確認可能になる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **テストせず棚に置いたままの計画。**
 - **担当者や判断点がないプレイブック。**
 - **実際のインシデントまで経営陣が関与しない。**
 - **バックアップの復元時間を必要になるまで確認しない。**
 - **MDRプロバイダーがすべて対応すると考える。**責任範囲を明確にする必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インシデント対応計画に含まれる内容を説明します。
 - プレイブックと実行手順書を説明し、例を挙げます。
 - 机上、ウォークスルー、機能、実動の各演習を比較します。
 - CSIRTサービスとBC/DR計画とのつながりを説明します。
+:::
 
 ## まとめ
 

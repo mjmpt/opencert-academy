@@ -1,14 +1,48 @@
 ---
 id: cysa-l-1.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: pt-br
 title: Arquitetura de sistemas e redes para operações de segurança
-summary: Como logs, sistemas operacionais, plataformas de nuvem e contêineres, identidade, criptografia e segmentação determinam o que um analista consegue observar e impedir.
+summary: Como logs, sistemas operacionais, plataformas de nuvem e contêineres, identidade, criptografia e segmentação determinam o que um analista
+  consegue observar e impedir.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: Guide to Computer Security Log Management (NIST SP 800-92)
+  checked: 2026-12-13
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - log management
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-11-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um chamado de fraude na folha de pagamento chega para você. Alguém alterou os dados bancários de 14 funcionários em uma noite de sexta-feira. A aplicação de RH diz que a alteração veio da conta de um gerente. O gateway VPN mostra que essa conta fez login em Lisboa às 21:58. O controlador de domínio mostra a mesma conta se autenticando no escritório às 21:55. Um colega analista diz que os logs não provam nada porque o relógio do servidor da aplicação está sete minutos adiantado. Você tem três fontes de logs, um relógio adiantado e um gerente que quer uma linha do tempo até segunda-feira. Esta lição trata da infraestrutura que torna essa linha do tempo possível: a origem dos logs, como são coletados e o que os torna confiáveis.
+:::
 
 ## O que você precisa saber
 
@@ -101,22 +135,26 @@ Mantenha os logs pelo tempo necessário para cobrir a detecção mais lenta que 
 | Rede segmentada | Pontos de controle e menor alcance do incidente | Mais regras para manter |
 | Rede plana | Fácil de operar | Movimentação lateral rápida e tráfego ruidoso |
 
-## Erros comuns
+:::predict Evidência: o relógio do aplicativo de RH está adiantado 7 minutos e 4 segundos, o logon na estação de trabalho antecede a alteração bancária corrigida e o acesso pela VPN ocorre depois dela. O que a linha do tempo pode estabelecer?
+Ela estabelece a ordem dos eventos após a correção e torna PC-0412 um host útil para investigação. Não prova que a estação de trabalho enviou a alteração ou foi comprometida. Antes de afirmar isso, verifique a cobertura dos endpoints e os registros de sessão ou solicitação do aplicativo.
+:::
 
+:::warning Erros comuns
 - **Confiar nos timestamps sem verificar o relógio.** Confirme o desvio usando um evento compartilhado antes de montar uma linha do tempo. Verifique o fuso horário separadamente do desvio do relógio.
 - **Supor que uma fonte de logs existe porque o produto a oferece.** Verifique se a política de auditoria está habilitada, se o agente está em execução e se os eventos chegam. Uma fonte silenciosa pode parecer um host sem atividade.
 - **Coletar tudo sem ajustar nada.** Terabytes de logs de depuração podem esconder os seis eventos necessários. Defina que pergunta cada fonte responde e colete com esse objetivo.
 - **Permitir que administradores editem os próprios logs.** Se quem administra um servidor também pode apagar sua trilha de auditoria, falta separação de funções.
 - **Ignorar os logs do plano de controle da nuvem.** Logs do sistema operacional convidado não mostram alguém criando uma chave de acesso pela API.
 - **Guardar segredos nos logs.** Uma linha de depuração com um bearer token representa uma credencial exposta, pronta para ser encontrada em uma pesquisa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Decida qual fonte de logs responde a uma pergunta e o que fazer quando as fontes divergem. Primeiro, verifique a sincronização do horário.
 - Reconheça por que logs centralizados, protegidos e sincronizados são pré-requisitos para detecção e perícia forense.
 - Aplique segmentação, Zero Trust, defesa em profundidade e superfície de ataque a um cenário de operações.
 - Explique a diferença entre coleta com agente e sem agente, e entre transporte confiável e de melhor esforço.
 - Saiba que decisões sobre retenção e integridade têm consequências legais e investigativas.
+:::
 
 ## Resumo
 

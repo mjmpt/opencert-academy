@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The engineering firm's investigation confirms that an attacker used a leaked service account password over VPN, dumped credentials on a file server, and moved to three other servers, including a domain controller. The incident commander now needs a containment and eradication plan that actually removes the attacker, not just the malware that was found, and a recovery plan that brings services back without letting the attacker in again.
+:::
 
 ## What you need to know
 
@@ -122,20 +122,34 @@ Before the incident is closed, confirm that every affected credential was reset,
 
 Only then does the incident commander sign off the case, with a short closure note that links to the final report and the list of open improvement actions.
 
-## Common pitfalls
+### Worked example: contain, verify, then widen scope
 
+A monitoring alert on an internal application server is corroborated by an unusual account sign-in. The service owner confirms that a customer workflow is slow, and identity records show the account also accessed a second managed host. The incident lead records the facts separately from the hypothesis that both hosts share a cause. The account owner confirms the account is not part of a scheduled maintenance task.
+
+The response team checks the incident plan for authority to suspend the account and isolate a server. It preserves the relevant identity, endpoint, and application records first, then asks the designated approver to authorize the least disruptive effective action. The account is suspended and active sessions are revoked through approved administration tools. Operations isolates the first host from normal service under the documented change authority. The team monitors the customer workflow and gives the service owner a clear status update.
+
+Containment is not complete when the alert stops. Analysts review the second host, related account activity, and service logs for evidence of continuing access. If the second host shows matching activity, the incident scope is updated and the same approval process is applied. If it does not, the team records which sources were checked and the time range. This avoids both premature closure and an unsupported claim that every system is affected.
+
+Eradication follows the confirmed cause and scope. Responders remove unauthorized access, correct the underlying weakness, and verify the result before recovery. Recovery restores service from trusted sources with heightened monitoring. The case records each action, approval, effect, and evidence reference so another responder can understand the decision later.
+
+:::predict A server alert is confirmed, the service owner reports customer impact, and responders see the same account on a second managed host; what containment decision should be prepared?
+Treat both hosts and the account as a developing scope, preserve relevant records, and present the incident commander with bounded options that reduce risk while accounting for service impact. Confirm which actions are authorized, who can approve them, and what evidence should be captured first. Disabling an account or isolating a host may be appropriate under the plan, but the choice depends on current access, business need, and evidence requirements. Recheck the second host after each action and document the reason and result. Do not equate removing one visible artifact with removing the underlying cause.
+:::
+
+:::warning Common pitfalls
 - **Removing only the malware** while attacker accounts and credentials remain.
 - **Partial containment** that alerts the attacker and triggers destructive actions.
 - **Restoring from backups taken after the compromise.**
 - **Returning systems to service without hardening and monitoring.**
 - **Forgetting the initial access vector**, so the attacker walks back in.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose containment methods such as isolation, segmentation, account actions and network blocks.
 - Plan eradication of persistence, accounts, credentials and the initial access vector.
 - Recover by rebuilding, restoring clean backups, hardening, validating and monitoring.
 - Use compensating controls when permanent fixes are delayed.
+:::
 
 ## Summary
 

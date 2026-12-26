@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.4b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.4
 lang: ja
 title: 脆弱性管理プログラムの構築
 summary: スキャンを実効性のあるプログラムにするライフサイクル、役割、ポリシー、指標、例外的なケースの扱いを学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 2年前、会社はスキャナーを購入しました。現在、スキャナーは毎月レポートを作成していますが、誰も読まない共有メールボックスに送られています。監査担当者から、修正責任者、目標、重大な指摘数が減少していると判断する方法を質問されました。ツールはありますが、プログラムがありません。このレッスンでは、スキャンを脆弱性管理プログラムに変える役割、ポリシー、サイクル、指標、特殊なケースの扱いを説明します。
+:::
 
 ## 知っておくべきこと
 
@@ -72,29 +100,29 @@ RACI表（実行責任、説明責任、相談先、報告先）を使うと、�
 **1日目から30日目: 基盤を整える。**
 
 ```text
-- Inventory: reconcile network discovery, CMDB, cloud accounts and endpoint management.
-  Result: 4,820 assets, 3,970 in CMDB, 850 added; 61 with no owner -> escalate.
-- Policy v1: approved by CISO and CIO.
-- Roles: system owner named for each of 40 business services.
-- Scanner: credentialed profiles built per asset class; coverage baseline measured at 71 percent.
+- 台帳: ネットワーク検出、CMDB、クラウドアカウント、エンドポイント管理を照合。
+  結果: 資産 4,820件、CMDB内3,970件、850件追加、担当者不明61件 -> 上位連絡。
+- ポリシー v1: CISOとCIOが承認。
+- Role: 40 業務サービスそれぞれにシステム担当者を指定。
+- スキャナー: 資産種別別認証情報プロファイルを構築。網羅率基準値は71 %。
 ```
 
 **31日目から60日目: 運用する。**
 
 ```text
-- Weekly scan cycle; P1 and P2 findings opened as tickets automatically, assigned by asset owner.
-- SLA table published:
-    P1 48 hours   P2 7 days   P3 14 days   P4 30 days   P5 90 days
-- Weekly 30-minute review with IT operations on P1 and P2 items.
-- Exception process live: form, approver, expiry, compensating controls required.
+- 週次スキャン周期。P1/P2 検出事項はチケットを自動作成し、資産担当者へ割り当て。
+- SLA 表を公開:
+    P1 48時間   P2 7日   P3 14日   P4 30日   P5 90日
+- P1/P2項目をIT 運用と毎週30分確認。
+- 例外プロセス稼働: 書式、承認者、期限、代替管理策が必須。
 ```
 
 **61日目から90日目: 改善する。**
 
 ```text
-- Dashboard: coverage 93 percent, P1 SLA met 88 percent, 14 expired exceptions.
-- Root cause: 60 percent of recurring findings come from two base images; fixed in the build pipeline.
-- Executive report: backlog of criticals down from 410 to 126; KEV exposure down to 2 items with approved exceptions.
+- ダッシュボード: 網羅率 93 %、P1 SLA達成率88 %、期限切れ例外 14件。
+- 根本原因: 再発検出事項の60 %は2つの基本イメージ由来。ビルド処理工程で修正。
+- 経営層向け報告書: 重大未処理件数は410から126に減少。KEV 公開範囲は承認済み例外の2項目まで低下。
 ```
 
 **チケット自動化の例**（一般的な構文）:
@@ -134,22 +162,38 @@ when finding.priority in ("P1","P2") and finding.status == "new":
 | 管理された状態 | 指標、例外、自動化、パイプラインスキャンがある |
 | 最適化済み | 脅威インテリジェンスを使ったリスクベースの順位付け、継続的カバレッジ、開発へのフィードバックがある |
 
-## よくある落とし穴
+### 事例: 誤解を招く改善を診断する
 
+四半期確認でセキュリティ管理担当者は未解決検出事項が3分の1減ったと見ます。ダッシュボードは改善を示しますが、エンドポイントチームは最近認証方式を変更し、移行中にクラウドアカウント 2つが除外されました。管理担当者はスキャン結果と承認済み資産台帳を比較し、検出事項減少と同時に網羅率も落ちたと気付きます。まず欠落資産が廃止、移動、または単に評価対象外になったのかを調べます。
+
+資産担当者は古いテストセグメントが廃止されたと確認します。クラウドプラットフォームチームによると2 アカウントは本番環境ワークロードを保持しており、網羅率欠落です。管理担当者は承認済み認証情報プロセスでスキャナーアクセスを復旧する担当者を割り当て、アカウントが不可視になった日を記録します。対象システムの検出事項は有効ですが対象範囲を理解するまで前四半期と合計を直接比較できません。報告書では検出事項傾向の隣に実際の網羅率変化を示します。
+
+プログラムはライフサイクルの各段階も確認します。資産検出で存在物を特定し、ポリシーで評価頻度と担当者を定めます。スキャンが観測を作り、分析担当者が検証・優先付けします。修正チームはパッチまたは承認管理策を適用します。比較可能な再スキャンで結果を確認し、統制が期限超過項目と例外を確認します。スキャンツールが動き続けても、いずれかの段階で担当者がいなくなるとプロセスは停滞します。
+
+復旧したアカウントでは全体評価前に小規模の承認サンプルを検証します。クラウド担当者は検出事項を確認しサービス文脈を確認します。各承認項目にチケット、リスク基準の期限、修正担当者を割り当てます。変更後は同じリソースを再スキャンし元検出事項の解消を記録します。残る場合、チケットを繰返し終了/未解決せず、担当者と分析担当者が設定とスキャナー証拠を一緒に調べます。
+
+四半期要約では網羅率、新検出事項、検証済み終了、期限超過作業の経過、再発、期限間近の例外を分けます。管理担当者は初期減少の一部が可視性欠落によると説明し、網羅率復旧後の改善を報告します。これで経営層へ信頼性の高い説明を行い、次回確認の明確な基準値を作れます。注視が必要なシステムを隠さず、修正が速まったか問えます。
+
+:::predict 月次スキャンでは検出事項が減りましたが、複数業務単位が資産をスキャナーへ報告しなくなりました。脆弱性プログラムは改善しましたか？
+改善を結論する証拠が足りません。スキャン範囲の網羅率を資産台帳と比較し、欠落セグメントと担当者を特定してから承認済み網羅率を復旧します。検出事項傾向と既知資産の評価率を両方報告します。合計減少はリスク減少ではなく可視性低下の可能性があるため、修正時間や再発検出事項と並ぶプログラム指標として網羅率を扱います。
+:::
+
+:::warning よくある落とし穴
 - **責任者なしでスキャンする。** 修正担当者が割り当てられていない指摘は、ダッシュボードの飾りになります。
 - **合意のないSLA。** セキュリティ部門だけで決めた目標は機能しません。運用部門と経営陣と合意します。
 - **リスクではなく件数を数える。** 合計が減っても、KEV項目が増えていることがあります。
 - **例外管理を怠る。** 恒久的な例外はプログラムを弱めます。
 - **クラウドとサードパーティ資産を無視する。** 攻撃者はスキャナーの範囲を気にしません。
 - **セキュリティ部門だけに報告する。** 経営陣や所有者にも、用途に合ったデータが必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 脆弱性管理サイクルの段階と担当者を説明します。
 - ポリシー、SLA、例外、指標がプログラムの要素であると説明します。
 - ゼロデイ、レガシーシステム、サードパーティ、クラウド、OTなど特殊なケースに対応します。
 - 実際の進捗を示す指標を選びます。
 - プログラムをリスクとガバナンスの考え方に結び付けます。
+:::
 
 ## まとめ
 

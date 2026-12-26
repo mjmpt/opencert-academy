@@ -1,14 +1,47 @@
 ---
 id: cysa-l-1.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.2
 lang: es
-title: "Análisis de indicadores de posible actividad maliciosa"
-summary: "Indicadores de red, host, aplicación y usuario, y cómo distinguir una pista útil del ruido normal."
+title: Análisis de indicadores de posible actividad maliciosa
+summary: Indicadores de red, host, aplicación y usuario, y cómo distinguir una pista útil del ruido normal.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+  title: Indicator of compromise (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - indicator
+- url: https://attack.mitre.org/tactics/TA0011/
+  title: Command and Control, tactic TA0011 (MITRE ATT&CK)
+  checked: 2026-11-23
+  expect:
+  - command and control
+- url: https://attack.mitre.org/techniques/T1071/004/
+  title: 'Application Layer Protocol: DNS, technique T1071.004 (MITRE ATT&CK)'
+  checked: 2026-11-23
+  expect:
+  - dns
+- url: https://attack.mitre.org/techniques/T1566/
+  title: Phishing, technique T1566 (MITRE ATT&CK)
+  checked: 2026-11-23
+  expect:
+  - phishing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El lunes, redes abre un ticket por el tráfico saliente de un portátil de finanzas: cientos de bytes cada 60 segundos hacia la misma IP durante el fin de semana, aunque estaba suspendido. El servicio de asistencia no ve nada extraño. Determine si es malware, qué más revisar y qué pruebas lo confirmarían. Un indicador es una pista, no un veredicto. La lección explica cómo convertir señales de red y host en hallazgos.
+:::
 
 ## Lo que necesita saber
 
@@ -91,22 +124,75 @@ Si aparecen tres hosts, tiene un incidente, no solo una alerta.
 | Muchos inicios de sesión fallidos | Usuario que olvidó la contraseña | Muchas cuentas desde un origen y luego un inicio correcto |
 | DNS hacia muchos dominios nuevos | CDN, tecnología publicitaria | Nombres con alta entropía, respuestas TXT, un solo proceso |
 
-## Errores habituales
+:::predict Evidencia: un portátil hizo 4,312 conexiones HTTPS a una IP sin nombre de host, aproximadamente cada 60 segundos y con cantidades de bytes parecidas; EDR atribuye los sockets a un nombre similar al de un actualizador en un directorio público de usuarios. ¿Qué evidencia debe determinar si la actividad es legítima?
+Verifique la firma, el hash, la ruta y el propietario del ejecutable, así como su despliegue habitual; luego compare el destino y el proceso en toda la flota. La periodicidad por sí sola no es un veredicto. Conserve el patrón de red y registre qué confirma la evidencia del host y qué deja desconocido.
+:::
+```oca-lab
+{
+  "id": "cysa-12-indicator-triage",
+  "type": "branch",
+  "title": "Evalúe un patrón de conexión periódico",
+  "start": "pattern",
+  "nodes": {
+    "pattern": {
+      "prompt": "Un portátil se conecta a una dirección desconocida cada minuto con cantidades de bytes similares. ¿Cuál es el siguiente paso más adecuado?",
+      "choices": [
+        {
+          "label": "Declarar un compromiso basándose solo en el patrón temporal.",
+          "verdict": "avoid",
+          "outcome": "Se podría clasificar incorrectamente un actualizador o servicio de supervisión legítimo.",
+          "explain": "Una sola característica de red no demuestra actividad maliciosa."
+        },
+        {
+          "label": "Use EDR para identificar el proceso y conservar su ruta, firma y hash.",
+          "verdict": "best",
+          "outcome": "El analista puede comparar el comportamiento con una aplicación conocida y continuar determinando el alcance en la flota.",
+          "explain": "La periodicidad es un indicador, pero la identidad y el contexto del proceso ayudan a interpretarlo.",
+          "next": "compare"
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "El proceso tiene una ruta inusual y un hash desconocido. ¿Cómo debe comprobar el alcance el analista?",
+      "choices": [
+        {
+          "label": "Buscar solo en el portátil actual y tratar la ausencia de una segunda alerta como prueba de aislamiento.",
+          "verdict": "avoid",
+          "outcome": "Quedan hosts potencialmente relacionados sin revisar.",
+          "explain": "Un resultado local no permite determinar el alcance de toda la flota."
+        },
+        {
+          "label": "Busque en la telemetría de toda la flota el hash, la ruta y el destino; anote el intervalo de tiempo y la cobertura de sensores.",
+          "verdict": "best",
+          "outcome": "El equipo puede identificar hosts relacionados e indicar dónde la visibilidad es incompleta.",
+          "explain": "Los indicadores coherentes y una ventana de cobertura explícita hacen que el resultado de alcance se pueda revisar."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Ejemplo trabajado: separar un indicador de un veredicto
+
+Suponga que el patrón de conexión aparece en un solo portátil el sábado por la noche. Empiece por confirmar que los registros del cortafuegos usan la zona horaria esperada y que el cálculo de intervalos se basa en eventos ordenados de ese host. Un registro ausente puede hacer que un intervalo parezca más largo, así que indique si la recopilación fue continua. Luego, consulte a EDR por el proceso propietario y compare la ruta completa con el inventario de software aprobado. Compruebe el estado de la firma y el hash frente a la versión desplegada por TI. El nombre conocido de un producto en un directorio desconocido no basta para descartarlo. Si el archivo no está firmado o su hash no aparece en el despliegue aprobado, mantenga abierto el indicador y busque el mismo hash y destino en otros endpoints. Registre la ventana de consulta, las fuentes y el número de resultados. Si el sensor del endpoint estaba desconectado, marque el alcance como desconocido en vez de informar que ningún otro host se vio afectado. Esta secuencia proporciona al líder del incidente evidencia para decidir sin tratar un patrón como prueba.
+
+:::warning Errores habituales
 - **Tratar el tráfico regular como malicioso automáticamente.** Las actualizaciones de software y los agentes de supervisión también generan beacons. Identifique el proceso antes de decidir.
 - **Considerar un hallazgo un uso elevado de CPU.** Es una pista. Relaciónela con un nombre de proceso, un hash y una conexión de red.
 - **Detenerse en el primer host.** Si un portátil emite beacons, busque el mismo destino en todas partes, incluidos los hosts que ahora están apagados.
 - **Ignorar el tráfico cifrado.** No puede leer su contenido, pero sí medir los intervalos, el volumen, el destino y los detalles del certificado.
 - **Depender de una sola fuente de inteligencia.** Que ningún servicio de reputación marque una IP no significa que sea legítima. Los atacantes alquilan infraestructura nueva para cada campaña.
 - **Omitir la línea base.** Si no sabe qué es normal, cada anomalía es una conjetura.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca un indicador en un registro, paquete o descripción de proceso y clasifíquelo: beaconing, escaneo, exfiltración, persistencia, escalada de privilegios o evasión.
 - Decida qué fuente de datos adicional puede confirmar o refutar un indicador.
 - Separe las explicaciones probablemente benignas de las posiblemente maliciosas mediante líneas base.
 - Conozca los puertos y protocolos que suelen abusarse (445, 3389, 5985, 53, 443) y reconozca sus usos inusuales.
 - Elija el siguiente paso de investigación en lugar de pasar directamente a la contención cuando las pruebas son débiles.
+:::
 
 ## Resumen
 

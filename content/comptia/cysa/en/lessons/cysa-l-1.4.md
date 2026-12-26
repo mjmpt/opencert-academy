@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national CERT bulletin says a ransomware affiliate is hitting regional hospitals through a VPN appliance flaw, and lists twelve IP addresses and three file hashes. You work for a regional hospital group. Your manager asks two questions: "Are we in this bulletin?" and "How do we know what to do with it?" Threat intelligence is only useful when it changes a decision. This lesson covers what intelligence is, where it comes from, how it is rated and shared, and how it feeds the next lesson on hunting.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,26 @@ One hit: 198.51.100.77 authenticated to the VPN 19 days ago. That is a lead you 
 | False positive rate? | Tested against your logs | Hits on your CDN and cloud provider |
 | Share rules? | TLP label | None |
 
-## Common pitfalls
+:::predict A CERT bulletin names a VPN appliance version found in the asset inventory, and one listed address appears in an authentication log from 19 days ago. What should the analyst conclude and do first?
+The bulletin is relevant and the log match is a lead, not proof of compromise. Open a case, preserve the event and surrounding VPN records, validate the address and timestamp, and check whether the account and source match an approved connection. Search related authentication and endpoint telemetry for the same period. Record the source, confidence, and any limits in log coverage. If corroborating activity appears, follow the incident process. If it does not, retain the match as an investigated observation and continue monitoring. Do not treat every listed address as a confirmed adversary or block a shared service address without checking its role and impact. Expire temporary indicator controls and review them against updated intelligence.
+:::
 
+:::warning Common pitfalls
 - **Treating IOC lists as intelligence.** A list of IP addresses is data. Intelligence ties it to a threat, a confidence and a decision.
 - **Blocking without expiry.** Indicators go stale and addresses get reassigned. Old blocks break business traffic.
 - **Ignoring the sharing label.** Passing TLP:RED material to a vendor is a breach of trust that closes feeds to you.
 - **Only looking forward.** Compromises often predate the bulletin. Search history.
 - **Collecting without requirements.** A feed nobody asked for burdens analysts with irrelevant alerts.
 - **Believing high-confidence labels without checking.** Test a sample of indicators against your own telemetry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish strategic, operational, tactical and technical intelligence by audience and content.
 - Evaluate a source for reliability, timeliness and relevance.
 - Explain sharing mechanisms and constraints such as TLP, STIX and TAXII, and ISACs.
 - Turn a report into actions: search the past, add detections, update blocks, brief stakeholders.
 - Describe the intelligence cycle and where feedback fits.
+:::
 
 ## Summary
 

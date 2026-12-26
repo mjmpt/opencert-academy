@@ -1,14 +1,42 @@
 ---
 id: cysa-l-4.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.1
 lang: ja
 title: 脆弱性管理の報告とコミュニケーション
 summary: 読み手ごとの報告方法、実行計画の作成、レガシーシステムや業務上の制約など修正阻害要因への対応、指標とSLAによる進捗追跡を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - service level agreement
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-24
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院の月次脆弱性スキャンで、14,000件の指摘を含む600ページのPDFが作成されました。全ITチームへメールされますが、何も変わりません。サーバーチームは一覧が読めないと言い、臨床工学チームは医療機器に「パッチを適用できない」と答え、CIOからは誰も答えられない簡単な問いが出されます。「状況は改善しているのか、悪化しているのか」。脆弱性管理責任者は、生のスキャンデータを行動につながる報告と計画へ変える必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -77,17 +105,17 @@ summary: 読み手ごとの報告方法、実行計画の作成、レガシー�
 病院の新しい報告:
 
 ```text
-Executive one-pager (monthly)
-  - Critical findings on internet-facing systems: 12 -> 3 (target 0)
-  - SLA compliance: critical 71% (target 95%), high 64% (target 90%)
-  - Top risks: 4 medical device models on unsupported OS (segmented, vendor plan due Q2)
-  - Decision needed: approve weekend maintenance window for imaging servers
-Owner reports (weekly, from the scanner, filtered by owner tag)
-  - Server team: 38 hosts need the November OS update -> one change ticket closes 4,100 findings
-  - Web team: TLS configuration fixes on 6 sites
-Exceptions register
-  - Infusion pump fleet: vendor-controlled; compensating controls: isolated VLAN,
-    allow-list firewall, IDS monitoring; owner: clinical engineering; expires 2027-03-31
+経営層向け1ページ報告書 (月次)
+  - インターネットに公開されたシステムの重大な検出事項: 12 -> 3 (目標0)
+  - SLA遵守: 重大 71% (目標95%)、高 64% (目標90%)
+  - 主なリスク: 未サポートOSの医療デバイス 4 モデル (セグメント済み、ベンダー計画はQ2期限)
+  - 判断依頼: imaging サーバーの週末保守時間帯を承認
+担当者報告 (毎週、スキャナーから担当者タグでfilter)
+  - サーバーチーム: 38 ホストでNovember OS 更新が必要 -> 変更チケット 1件で検出事項 4,100件を終了
+  - Web チーム: 6 siteのTLS設定を修正
+例外 register
+  - Infusion pump 全端末: ベンダー管理。代替管理策: 隔離された VLAN、
+    allow-一覧ファイアウォール、IDS 監視。担当者: 臨床工学部門。期限: 2027-03-31
 ```
 
 ### 適切なコミュニケーション
@@ -108,20 +136,34 @@ Exceptions register
 
 合意の履歴を見つけやすいよう、所有者向け報告とともに保管します。
 
-## よくある落とし穴
+### 事例: スキャン出力を対応計画に変える
 
+病院脆弱性報告書には重複検出、旧ホスト名、異なる保守時間帯を持つ臨床システムの検出事項があります。セキュリティ分析担当者は各資産が稼働中かを検証し、現担当者に対応付けます。同一資産の同一根本問題だけを重複記録としてまとめます。要約からスキャン証拠へ遡れるよう情報源エクスポートを保持します。
+
+運用責任者には予定できる作業が必要です。分析担当者は確認済み検出事項を担当者ごとにまとめ、インターネットに公開されたか、機微なサービスに影響するか、資産台帳上の運用制約があるかを示します。各対応には検証済みホスト、検出事項 ID、検出日、証拠リンク、提案修正または評価手順、承認リスクプロセスに基づく期限を含めます。手動検証が必要なスキャナー結果は確定公開範囲ではなく検証作業と明記します。
+
+経営層観点は業務サービス別重大な検出事項、期限超過高-リスク項目、網羅率欠落、期限間近例外など安定指標を使います。前月以降に診療所や資産種別を追加した場合は対象範囲変更を説明します。経営層には保守時間帯やベンダー上位連絡等の判断事項を、技術的担当者には対応に必要な詳細を示します。
+
+分析担当者はチケット管理システムで各対応を追跡します。合意した検証で検出事項消失を確認するか例外を正式承認するまで、完了チケットを解決済みに数えません。次報告書には変更点、残件、次手順担当者を示します。これで報告書を月次スナップショットでなく管理策循環にします。
+
+:::predict 月次スキャン報告書には重大な検出事項 18件がありますが、6件は廃止資産グループ、4件は承認済み例外です。分析担当者は運用責任者へ何を送るべきですか？
+対象範囲と例外状態を照合し、影響資産、証拠日、業務上の重要性、推奨次の手順、期限を含む検証済み対応可能な短い一覧を送ります。経営層向け要約は残余リスクと必要判断に絞ります。記録を黙って除外せず、廃止資産/例外をどう扱ったか説明して合計を追跡可能にします。不明システムの担当者確認を資産担当者へ依頼し、リスク受け入れは権限ある承認者へ回します。報告書は読者が生スキャナー行を解釈せず判断できるようにします。
+:::
+
+:::warning よくある落とし穴
 - **生のスキャナー出力を全員へ送る。**
 - **悪用可能性と資産状況を示さずCVSSだけ報告する。**
 - **実行計画に責任者や期限がない。**
 - **期限や代替制御のない恒久的な例外。**
 - **重大な指摘が古くなる一方、簡単な指摘のクローズを評価する指標。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 経営陣、資産所有者、監査担当者、ベンダーに合わせて脆弱性報告を作ります。
 - 責任者、日付、検証を含む実行計画を作成します。
 - 修正阻害要因を特定し、リスク受容を含む対応を選びます。
 - MTTRやSLA準拠などの指標、KPI、SLAを使います。
+:::
 
 ## まとめ
 

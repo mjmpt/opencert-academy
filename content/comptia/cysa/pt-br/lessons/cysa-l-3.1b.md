@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.1
 lang: pt-br
 title: 'Aplicação de frameworks: defesa orientada por ameaças, purple teaming e cobertura de detecção'
-summary: 'Como analistas usam ATT&CK e outros frameworks no dia a dia: perfil de ameaça, mapeamento de detecções, exercícios purple team, testes com metodologias abertas e relatórios de cobertura.'
+summary: 'Como analistas usam ATT&CK e outros frameworks no dia a dia: perfil de ameaça, mapeamento de detecções, exercícios purple team, testes
+  com metodologias abertas e relatórios de cobertura.'
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Após o incidente de phishing, o CISO da seguradora financia um pequeno programa de “defesa orientada por ameaças”. O líder do SOC precisa decidir quais técnicas de ataque importam mais para a empresa, verificar se as ferramentas atuais as detectariam e realizar o primeiro exercício purple team com a equipe red interna em seis semanas. O conselho quer um resumo de progresso de uma página a cada trimestre.
+:::
 
 ## O que você precisa saber
 
@@ -58,28 +87,28 @@ A liderança não precisa de IDs de técnicas. Explique os resultados em termos 
 ## Como funciona na prática
 
 ```text
-Week 1: Threat profile
-  - Sector reports: ransomware affiliates, business email compromise, credential theft
-  - Top 15 techniques selected, e.g. T1566, T1059.001, T1003.001, T1021.001 (RDP),
-    T1047 (WMI), T1486, T1567 (exfil to cloud storage)
-Week 2-3: Coverage review
-  - T1003.001 LSASS dumping: EDR alert exists (detected)
-  - T1047 WMI remote execution: logged in EDR but no rule (logged only)
-  - T1567 exfiltration to cloud storage: no proxy content inspection (not covered)
-Week 4-5: Purple team exercise (authorized, test hosts, business hours)
-  - Red runs 8 techniques; blue watches SIEM and EDR live
-  - Results: 5 detected, 2 logged only, 1 missed; 3 new rules written and tested same day
-Week 6: Report
-  - One page: techniques tested, before/after status, next quarter's priorities
+Semana 1: perfil de ameaças
+  - Relatórios do setor: afiliados de ransomware, comprometimento de e-mail corporativo, roubo de credenciais
+  - Selecionadas as 15 principais técnicas, por exemplo T1566, T1059.001, T1003.001, T1021.001 (RDP),
+    T1047 (WMI), T1486, T1567 (exfiltração para armazenamento em nuvem)
+Semana 2-3: revisão de cobertura
+  - T1003.001 despejo de LSASS: existe alerta de EDR (detectado)
+  - T1047 execução remota por WMI: registrado no EDR, mas sem regra (somente registrado)
+  - T1567 exfiltração para armazenamento em nuvem: sem inspeção do conteúdo do proxy (sem cobertura)
+Semana 4-5: exercício de equipe roxa (autorizado, hosts de teste, horário comercial)
+  - Equipe vermelha executa 8 técnicas; equipe azul monitora SIEM e EDR ao vivo
+  - Resultados: 5 detectadas, 2 somente registradas, 1 não detectada; 3 regras novas escritas e testadas no mesmo dia
+Semana 6: relatório
+  - Uma página: técnicas testadas, estado antes/depois, prioridades do próximo trimestre
 ```
 
 Ideia de detecção para T1047, criada após o exercício:
 
 ```text
-Rule: Remote WMI process creation
-Logic: process_creation where parent = "WmiPrvSE.exe"
-       and child in ("powershell.exe","cmd.exe") and logon_type = network
-Tuning: exclude known management servers; review weekly false positives
+Regra: criação de processo remoto por WMI
+Lógica: process_creation onde parent = "WmiPrvSE.exe"
+       e child in ("powershell.exe","cmd.exe") e logon_type = network
+Ajuste: excluir servidores de gerenciamento conhecidos; revisar semanalmente falsos positivos
 ```
 
 ### Continuidade
@@ -94,20 +123,79 @@ Guarde os resultados dos exercícios em um rastreador compartilhado junto ao map
 
 Compartilhe um resumo do rastreador com a equipe red para que o exercício seguinte use os aprendizados.
 
-## Erros comuns
+:::predict O mapa de cobertura do SOC marca uma técnica como “detectada”, mas a fonte de logs parou de encaminhar eventos durante o teste do mês passado. O CISO pode informar que a cobertura foi validada?
+Não. Marque o estado como não verificado ou sem cobertura atual, restaure a fonte de dados e repita um teste autorizado com o evento esperado registrado. Capture se o controle preveniu, registrou, detectou e apoiou a resposta. Uma capacidade anunciada pelo fornecedor ou um teste antigo bem-sucedido não comprova cobertura atual quando falta a telemetria necessária.
+:::
+```oca-lab
+{
+  "id": "cysa-31b-coverage-branch-v1",
+  "type": "branch",
+  "title": "Valide uma alegação de cobertura de detecção",
+  "start": "telemetry",
+  "nodes": {
+    "telemetry": {
+      "prompt": "Uma técnica está marcada como detectada, mas os eventos de endpoint necessários não chegaram ao SIEM durante a revisão mais recente. O que o responsável pela cobertura deve fazer?",
+      "choices": [
+        {
+          "label": "Mantenha o estado detectado porque a regra do SIEM está habilitada",
+          "verdict": "avoid",
+          "outcome": "O mapa exagera a cobertura operacional.",
+          "explain": "Uma regra habilitada sem eventos de entrada não demonstra detecção."
+        },
+        {
+          "label": "Marque a alegação como não verificada e restaure a coleta de eventos",
+          "verdict": "best",
+          "outcome": "O mapa reflete a lacuna real de evidências.",
+          "explain": "Não é possível validar uma detecção quando falta a telemetria necessária.",
+          "next": "exercise"
+        }
+      ]
+    },
+    "exercise": {
+      "prompt": "O encaminhamento de eventos foi restaurado em um ambiente de teste. Quais evidências a equipe purple deve registrar durante a verificação autorizada?",
+      "choices": [
+        {
+          "label": "Evento esperado, alerta observado, tempo de resposta e responsável pelo acompanhamento",
+          "verdict": "best",
+          "outcome": "O resultado pode ser repetido e relacionado a uma melhoria específica.",
+          "explain": "Evidências e responsabilidades sustentam um estado de cobertura e uma próxima ação defensáveis."
+        },
+        {
+          "label": "Apenas que a ferramenta de teste terminou sem erro",
+          "verdict": "avoid",
+          "outcome": "Não há prova de que a telemetria, a detecção ou a resposta funcionaram.",
+          "explain": "A conclusão da ferramenta não mostra o que a equipe blue recebeu ou fez."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Exemplo resolvido: tornar uma alegação de cobertura testável
+
+O SOC da seguradora planeja um pequeno exercício purple team em torno de um comportamento identificado no perfil de ameaças. Antes do exercício, o engenheiro de detecção confirma qual componente de dados a análise proposta exige, se o endpoint e o SIEM estão configurados para coletá-lo e qual equipe pode ver o evento resultante. O responsável pelo exercício registra os hosts autorizados, a janela de tempo, os critérios de sucesso e as condições de interrupção. Assim, “temos uma regra” se transforma em uma pergunta que pode ser respondida com resultados observáveis.
+
+Durante a verificação, a equipe red executa somente a etapa de emulação aprovada no host de teste designado. A equipe blue registra o evento do endpoint, o horário de ingestão pelo SIEM, o horário do alerta e a ação do analista. Se o endpoint bloquear o comportamento, o resultado é prevenção. Se permitir o comportamento, mas gerar um alerta útil, o resultado pode contar como detecção. Se houver evento sem alerta, ele foi apenas registrado. Se os dados necessários nunca chegarem, o teste revela uma lacuna de coleta. A equipe deve preservar essas distinções no mapa de cobertura.
+
+O engenheiro de detecção verifica então se o alerta contém contexto suficiente para apoiar uma resposta. Uma notificação que cita um host, mas omite o usuário, a relação entre processos ou o horário, pode ser difícil de tratar. O SOC registra os campos ausentes e designa um responsável para aprimorar a coleta ou a lógica da regra. Após a alteração, a equipe repete a mesma verificação autorizada em condições comparáveis. Também registra falsos positivos e qualquer impacto na administração rotineira para que o ajuste não suprima sinais úteis sem aviso.
+
+O rastreador do exercício relaciona a técnica, a data do teste, o escopo, a fonte de dados, o comportamento esperado, o resultado observado, a ação do analista e o chamado de acompanhamento. O relatório trimestral resume a cobertura validada e as lacunas pendentes em termos simples de negócio. Ele não declara cobertura de uma técnica inteira porque um único teste restrito foi bem-sucedido. A cobertura se aplica somente ao comportamento, caminho de dados e ambiente testados. Se o SIEM migrar ou o registro de endpoint mudar, o responsável agenda nova validação. Essa disciplina mantém o mapa atualizado e oferece à liderança uma visão honesta da capacidade defensiva.
+
+:::warning Erros comuns
 - **Criar mapas de cobertura com base em alegações do fabricante**, sem testes.
 - **Escrever regras sem coletar a fonte de dados necessária.**
 - **Testar em produção sem autorização** ou regras de engajamento.
 - **Fazer exercícios enormes sem acompanhamento.** Exercícios pequenos, frequentes e registrados funcionam melhor.
 - **Ignorar falsos positivos**, que reduzem a confiança nas novas detecções.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique defesa orientada por ameaças e como ATT&CK a apoia.
 - Descreva exercícios purple team e emulação de adversários.
 - Reconheça metodologias como OSSTMM e guias OWASP e a necessidade de autorização.
 - Relate cobertura de detecção com honestidade e use-a para priorizar o trabalho.
+:::
 
 ## Resumo
 

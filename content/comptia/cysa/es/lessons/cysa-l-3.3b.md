@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.3b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.3
 lang: es
 title: 'Técnicas de respuesta: contención, erradicación y recuperación'
-summary: Cómo elegir y aplicar métodos de contención, como aislamiento, segmentación y acciones sobre cuentas y credenciales; eliminar el acceso del atacante; reconstruir y restaurar sistemas de forma segura; validar la recuperación y supervisar posibles regresos.
+summary: Cómo elegir y aplicar métodos de contención, como aislamiento, segmentación y acciones sobre cuentas y credenciales; eliminar el acceso
+  del atacante; reconstruir y restaurar sistemas de forma segura; validar la recuperación y supervisar posibles regresos.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 La investigación de la empresa de ingeniería confirma que un atacante usó por VPN la contraseña filtrada de una cuenta de servicio, extrajo credenciales de un servidor de archivos y pasó a otros tres servidores, incluido un controlador de dominio. El comandante del incidente necesita un plan de contención y erradicación que elimine al atacante y no solo el malware encontrado, además de un plan de recuperación que restablezca los servicios sin permitir una nueva entrada.
+:::
 
 ## Lo que necesita saber
 
@@ -68,21 +97,21 @@ En la nube, la contención utiliza grupos de seguridad, ACL de red y políticas 
 ## Cómo funciona en la práctica
 
 ```text
-Containment (Day 1)
-  - Isolate FS-01, FS-02, APP-01 via EDR; restrict DC-02 to admin VLAN only
-  - Disable svc-backup; block attacker VPN source IPs; require MFA on VPN for all users
-  - Block SMB/RDP between server VLANs except from admin jump hosts
-Eradication (Day 2-3)
-  - Hunt for persistence across all servers: scheduled tasks, services, WMI subscriptions
-  - Remove 2 attacker accounts found in AD; remove "Domain Admins" from svc-backup
-  - Reset all privileged and service account passwords; rotate KRBTGT twice, 10 hours apart
-  - Patch the VPN appliance; review VPN logs for other suspicious logins
-Recovery (Day 3-7)
-  - Rebuild FS-01, FS-02, APP-01 from gold images; restore file data from pre-13:30 backup
-  - DC-02: rebuild and re-promote after cleanup verification
-  - Monitoring: alerts on svc-backup, attacker IPs, LSASS access, new admin group members
-Validation
-  - Purple team re-runs credential dumping and lateral movement techniques -> detected and blocked
+Contención (día 1)
+  - Aislar FS-01, FS-02 y APP-01 mediante EDR; restringir DC-02 solo a la VLAN de administración
+  - Deshabilitar svc-backup; bloquear las direcciones IP de origen de la VPN del atacante; exigir MFA en la VPN para todos los usuarios
+  - Bloquear SMB/RDP entre VLAN de servidores, salvo desde hosts de salto de administración
+Erradicación (días 2-3)
+  - Buscar persistencia en todos los servidores: tareas programadas, servicios y suscripciones WMI
+  - Eliminar 2 cuentas del atacante encontradas en AD; quitar "Domain Admins" de svc-backup
+  - Restablecer las contraseñas de todas las cuentas privilegiadas y de servicio; rotar KRBTGT dos veces, con 10 horas de diferencia
+  - Aplicar parches al dispositivo VPN; revisar los registros de VPN para detectar otros inicios de sesión sospechosos
+Recuperación (días 3-7)
+  - Reconstruir FS-01, FS-02 y APP-01 desde imágenes maestras; restaurar datos de archivos desde la copia anterior a las 13:30
+  - DC-02: reconstruir y volver a promover después de verificar la limpieza
+  - Supervisión: alertas sobre svc-backup, direcciones IP del atacante, acceso a LSASS y nuevos miembros de grupos de administración
+Validación
+  - El equipo púrpura vuelve a ejecutar técnicas de volcado de credenciales y movimiento lateral -> detectadas y bloqueadas
 ```
 
 Compruebe administradores locales y tareas programadas nuevas durante la erradicación:
@@ -102,20 +131,34 @@ Antes de cerrar el incidente, confirme que se cambiaron todas las credenciales a
 
 Solo entonces el comandante firma el cierre con una nota breve que enlace al informe final y a las mejoras pendientes.
 
-## Errores habituales
+### Ejemplo trabajado: contener, verificar y luego ampliar el alcance
 
+Una alerta de supervisión en un servidor de aplicaciones interno se corrobora con un inicio de sesión inusual de una cuenta. El responsable del servicio confirma que un flujo de trabajo de clientes es lento y los registros de identidad muestran que la cuenta también accedió a un segundo host administrado. El líder del incidente registra los hechos por separado de la hipótesis de que ambos hosts tengan una causa común. El propietario de la cuenta confirma que no forma parte de una tarea de mantenimiento programada.
+
+El equipo de respuesta comprueba en el plan del incidente quién tiene autoridad para suspender la cuenta y aislar un servidor. Primero conserva los registros pertinentes de identidad, endpoint y aplicación y luego pide al aprobador designado que autorice la acción eficaz menos disruptiva. La cuenta se suspende y se revocan las sesiones activas mediante herramientas administrativas aprobadas. Operaciones aísla el primer host del servicio normal según la autoridad de cambio documentada. El equipo supervisa el flujo de trabajo de clientes y comunica claramente el estado al responsable del servicio.
+
+La contención no termina cuando desaparece la alerta. Los analistas revisan el segundo host, la actividad relacionada de la cuenta y los registros del servicio en busca de acceso persistente. Si el segundo host muestra actividad coincidente, se actualiza el alcance del incidente y se aplica el mismo proceso de aprobación. Si no la muestra, el equipo registra qué fuentes revisó y el intervalo de tiempo. Así se evitan tanto el cierre prematuro como una afirmación sin respaldo de que todos los sistemas están afectados.
+
+La erradicación sigue a la causa y al alcance confirmados. Quienes responden retiran el acceso no autorizado, corrigen la debilidad subyacente y verifican el resultado antes de la recuperación. La recuperación restablece el servicio desde fuentes confiables con supervisión reforzada. El caso registra cada acción, aprobación, efecto y referencia de evidencia para que otra persona pueda entender la decisión más adelante.
+
+:::predict Se confirma una alerta de servidor, el responsable del servicio informa de impacto en clientes y quienes responden ven la misma cuenta en un segundo host administrado; ¿qué decisión de contención deben preparar?
+Trate ambos hosts y la cuenta como un alcance en evolución, conserve los registros pertinentes y presente al comandante del incidente opciones delimitadas que reduzcan el riesgo y consideren el impacto en el servicio. Confirme qué acciones están autorizadas, quién puede aprobarlas y qué evidencia se debe capturar primero. Deshabilitar una cuenta o aislar un host podría ser adecuado según el plan, pero la decisión depende del acceso actual, la necesidad empresarial y los requisitos de evidencia. Vuelva a comprobar el segundo host después de cada acción y documente el motivo y el resultado. No confunda la eliminación de un artefacto visible con la eliminación de la causa subyacente.
+:::
+
+:::warning Errores habituales
 - **Eliminar solo el malware** mientras quedan cuentas y credenciales del atacante.
 - **Aplicar una contención parcial** que alerte al atacante y provoque acciones destructivas.
 - **Restaurar copias de seguridad creadas después de la vulneración.**
 - **Reactivar sistemas sin reforzarlos ni supervisarlos.**
 - **Olvidar el vector de acceso inicial**, y permitir que el atacante vuelva a entrar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija métodos de contención, como aislamiento, segmentación, acciones sobre cuentas y bloqueos de red.
 - Planifique la eliminación de persistencia, cuentas, credenciales y el vector inicial.
 - Recupere mediante reconstrucción, restauración de copias limpias, refuerzo, validación y supervisión.
 - Use controles compensatorios si se retrasa una solución permanente.
+:::
 
 ## Resumen
 

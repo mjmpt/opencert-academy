@@ -1,14 +1,42 @@
 ---
 id: cysa-l-1.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: ja
-title: "アナリストが知っておくべきOSの概念: Windows、Linux、プロセス、永続化"
-summary: "トリアージで確認するOS内部の要素を学びます。プロセス、サービス、レジストリ、ログ、スケジュール済みジョブ、ファイル権限、マルウェアの隠れ場所を扱います。"
+title: 'アナリストが知っておくべきOSの概念: Windows、Linux、プロセス、永続化'
+summary: トリアージで確認するOS内部の要素を学びます。プロセス、サービス、レジストリ、ログ、スケジュール済みジョブ、ファイル権限、マルウェアの隠れ場所を扱います。
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/techniques/T1059/001/
+  title: 'Command and Scripting Interpreter: PowerShell, T1059.001 (MITRE ATT&CK)'
+  checked: 2026-11-23
+  expect:
+  - powershell
+- url: https://attack.mitre.org/tactics/TA0003/
+  title: Persistence, tactic TA0003 (MITRE ATT&CK)
+  checked: 2026-11-23
+  expect:
+  - persistence
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - log management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 EDRアラートに、販売担当者のワークステーションで`winword.exe`がエンコードされたコマンドを付けて`powershell.exe`を起動したとあります。ユーザーはすでに退勤しています。ホストへのリモート読み取りアクセスはあります。マクロを使ったドロッパーか管理スクリプトかを判断する前に、攻撃者の視点でOSを読み取る必要があります。どのプロセスが何を起動し、再起動後も残るために何を残し、どのログに記録されたかを調べます。アラートの文面しか知らないアナリストはここで行き詰まります。OSを理解するアナリストは調査を進められます。
+:::
 
 ## 知っておくべきこと
 
@@ -112,21 +140,70 @@ $ crontab -u www-data -l
 | 誰が管理者権限を持つか | ローカルAdministratorsグループ | `sudo`グループ、`sudoers`、UID 0 |
 | 何が待ち受けているか | `netstat -ano`、`Get-NetTCPConnection` | `ss -tulpn` |
 
-## よくある落とし穴
+:::predict 証拠: Office 文書がPowerShellを起動し、復号したコマンドがリモート内容を取得し、Linuxでは紛らわしい名前のプロセスが一時的なディレクトリから実行されています。後処理前に分析担当者は何を確定すべきですか？
+プロセスツリー、コマンドライン、パス、ハッシュ、関連ログ、現在の接続を保全し、他ホストで同じ指標を検索します。これらの事実は不審な実行と永続化を裏付けます。テレメトリ欠落を記録しツール名だけを証拠としません。
+:::
+```oca-lab
+{
+  "id": "cysa-11b-process-triage",
+  "type": "branch",
+  "title": "予期しないプロセスをトリアージする",
+  "start": "parent",
+  "nodes": {
+    "parent": {
+      "prompt": "EDRはユーザーノートPCでwinword.exeがPowerShellを起動したと記録しました。最善の最初のトリアージ手順は何ですか？",
+      "choices": [
+        {
+          "label": "プロセス記録を保全し、コマンドライン、親、パス、署名、時刻を収集する。",
+          "verdict": "best",
+          "outcome": "分析担当者は実行を評価する証拠を得て、対象範囲を定めたホスト確認へ進める。",
+          "explain": "文書からシェル起動は不審ですが、判断には文脈と保全詳細が要ります。",
+          "next": "scope"
+        },
+        {
+          "label": "文書を削除してノートPCを直ちに再起動する。",
+          "verdict": "avoid",
+          "outcome": "イベント理解前に揮発性文脈が失われる可能性がある。",
+          "explain": "後処理前に関連証拠を保全しインシデントプロセスに従う。"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "コマンドラインとファイルハッシュは保全済みです。このノートPCに限定されるか判断するため次に何を確認しますか？",
+      "choices": [
+        {
+          "label": "アラートが1件なので影響ホストも1台と仮定しケースを終了する。",
+          "verdict": "avoid",
+          "outcome": "関連活動を見落とす可能性がある。",
+          "explain": "対象範囲は他ホストの利用可能記録も確認して決めます。"
+        },
+        {
+          "label": "許可済みSIEM/EDR 記録全体から同じハッシュ、親-子傾向、宛先を検索する。",
+          "verdict": "best",
+          "outcome": "関連ホストと網羅率制限を特定できる。",
+          "explain": "全端末検索で保全イベントの指標を使い対象範囲をテストする。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **名前だけで判断する。** マルウェアは正規の名前をコピーします。パス、署名、親プロセス、ハッシュを確認してください。
 - **証拠を変えるツールを疑わしいホストで実行する。** 読み取り専用の収集を優先します。再起動や駆除の前に、プロセスや接続などの揮発性データを取得します。
 - **最初に見つけた永続化項目で調査を終える。** 攻撃者は複数の仕組みを設置します。1つだけ削除すると、次の再起動後にホストが再び侵害されることがあります。
 - **ログの有効化が任意であることを忘れる。** 4688のコマンドライン記録やスクリプトブロックログが無効なら、レポートに記載し、有効化を推奨します。
 - **管理ツールを攻撃の証拠と決めつける。** PowerShell、`psexec`、`wmic`は管理者も使用します。状況と実行順序で判断します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 異常な親子プロセス関係と、想定外の実行ファイルパスを特定します。
 - WindowsとLinuxの永続化場所、および作成を示すログを挙げます。
 - OSごとのトリアージの問いに答えるログまたはコマンドを選びます。
 - 調査にコマンドラインログとスクリプトログが重要な理由を説明します。
 - ファイル権限、SUID、アカウントファイルが権限昇格の手掛かりになることを理解します。
+:::
 
 ## まとめ
 

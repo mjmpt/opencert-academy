@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer's SOC receives an alert on a Saturday night: card data may be leaking from the checkout servers. The on-call analyst is new and asks the team lead "what do I do first?". The company has an incident response plan, but it was written years ago, nobody has tested it, and it does not mention the cloud services the retailer now uses. A clear process, understood by everyone before an incident, is what turns panic into a controlled response.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,32 @@ Write down the containment choice, who approved it and why, in the case record. 
 
 Keep these records with the case for as long as the retention policy requires, and make them available to the lessons-learned meeting.
 
-## Common pitfalls
+### Worked example: choosing the next response action
 
+At 22:14, monitoring reports an unusual outbound connection from checkout-02. The alert is an event, not yet a confirmed incident. The analyst checks the process record and web change log. Both show activity outside the approved release window, and the payment service owner confirms customer transactions are affected. These independent facts support incident classification and a high functional impact. The analyst opens a case, records the source and collection times, and pages the incident commander under the escalation plan.
+
+The commander asks operations to remove checkout-02 from the serving pool while evidence is captured. This limits exposure while keeping the other checkout nodes available. The response team checks those nodes and the shared deployment history. A matching unauthorized change on checkout-03 expands the scope. The team records that update and obtains approval to remove that node from service. The sequence shows why scoping and containment can alternate. A first boundary is provisional until the next evidence review.
+
+The case log distinguishes confirmed facts from working hypotheses. It records who approved each action, the business effect, and the evidence preserved before changes. After clean recovery, the team compares the timeline with the plan. If a cloud log source was missing, the owner and due date for adding it become a preparation task. This closes the lifecycle loop with a concrete improvement rather than a general reminder.
+
+:::predict Checkout telemetry shows the payment page changed at 22:20, the outbound alert began six minutes earlier, and two sibling servers share the same deployment image; what should the incident lead do next?
+Validate the signals as one incident, open a case, and scope all three servers while preserving their current state. The lead should assign an owner to collect time-stamped logs and snapshots, ask the service owner about current payment impact, and record severity using business, information, and recovery impact. Containment can then be approved against the documented risk and evidence needs. The shared image is a lead to investigate, not proof that every server is compromised. Keep analysis active as containment proceeds, and update the scope when evidence changes. Once the affected systems and cause are understood, eradicate the cause, recover from trusted images, monitor service behavior, and document decisions for the post-incident review.
+:::
+
+:::warning Common pitfalls
 - **Wiping and rebuilding before collecting evidence**, which prevents root cause analysis.
 - **No pre-agreed authority** to take business systems offline.
 - **Plans that ignore cloud and SaaS services.**
 - **Skipping lessons learned** because the incident is "over".
 - **Poor timestamps and notes**, which weaken legal and regulatory reporting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put incident response phases in order and know what happens in each.
 - Explain how NIST SP 800-61 Rev. 3 aligns response with CSF 2.0 Functions.
 - Determine severity using functional impact, information impact and recoverability.
 - Identify the roles and stakeholders involved in a response.
+:::
 
 ## Summary
 

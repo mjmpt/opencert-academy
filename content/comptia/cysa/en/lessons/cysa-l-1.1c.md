@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retail chain moves its point-of-sale servers to a cloud provider and adds a new SD-WAN link to every store. Two weeks later a store manager's laptop is infected. The SOC finds that the laptop could reach the card-processing subnet because the stores share one flat VLAN. The cloud team meanwhile says the provider is responsible for security. The incident teaches two lessons at once: network design decides how far an infection travels, and cloud models decide who is responsible for logging and control. You are asked to review the design and say what should change.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,26 @@ index=fw action=deny src_zone=store-user dest_zone=store-pos
 | Jump host with MFA | Clear audit point | Extra hop, must be hardened |
 | Direct RDP or SSH from internet | None worth having | Constant brute-force traffic and exploits |
 
-## Common pitfalls
+:::predict Evidence: store-user devices need the proxy and inventory service, POS terminals need the payment gateway, and cloud control plane logging is enabled in each subscription. Which boundary should the analyst validate first when a store laptop is suspected?
+Verify that the store-user to POS path is denied and logged, then inspect the relevant flow records. The inventory map defines required communication; a VLAN label alone does not establish isolation. Confirm the rule and its telemetry in the actual policy and logs.
+:::
 
+:::warning Common pitfalls
 - **Calling a VLAN a security boundary.** Without filtering and logging between VLANs, nothing is separated.
 - **Assuming the cloud provider monitors your tenant.** Provider responsibility ends at the platform. Your configuration, identities and data are yours.
 - **Leaving audit logging for later.** Cloud audit logs that were never enabled cannot be retrieved after the incident.
 - **Exempting management networks from monitoring.** Attackers love the network that is "only for admins".
 - **Over-trusting SASE or ZTNA as a magic fix.** They concentrate logs and policy, which helps, but they depend on correct identity and device data.
 - **Forgetting ephemeral workloads.** Container and serverless evidence vanishes unless it is shipped off the node.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between segmentation, microsegmentation, NAC and ZTNA for a described risk.
 - Explain who is responsible for what in IaaS, PaaS and SaaS and what that means for logging.
 - Recognize attack surface reduction as a design goal that makes detection easier.
 - Identify where in a design an analyst gets the best visibility, and where a blind spot remains.
 - Describe why identity and device posture are central to Zero Trust decisions.
+:::
 
 ## Summary
 

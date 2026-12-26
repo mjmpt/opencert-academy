@@ -1,14 +1,42 @@
 ---
 id: cysa-l-4.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.2
 lang: ja
 title: セキュリティ運用とインシデント対応の報告・コミュニケーション
 summary: インシデント中と事後の関係者連絡、エスカレーション、規制当局と顧客への通知、インシデント報告、根本原因分析、教訓、平均検知時間や平均対応時間などSOCの指標を扱います。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: Root cause analysis (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - root cause
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社がランサムウェア攻撃を封じ込めました。倉庫管理サーバー2台が暗号化され、運用は9時間停止しました。CEOは取締役会向け報告を求め、法務チームは顧客や規制当局への通知が必要か質問し、保険会社は時系列を求めています。SOCマネージャーは暗号化開始後にしか攻撃を検知できなかった理由を知りたがっています。明確で正確な連絡は技術的対応と同じくらい重要です。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +98,22 @@ summary: インシデント中と事後の関係者連絡、エスカレーシ�
 ## 実務での動作
 
 ```text
-Board report (summary)
-  - What happened: ransomware encrypted 2 warehouse servers on 03 Nov; operations stopped 9h
-  - Cause: unpatched VPN appliance exploited 6 days earlier; attacker used valid admin account
-  - Detection: EDR alerted at encryption start; earlier lateral movement not alerted
-  - Data: no evidence of exfiltration (proxy and firewall logs reviewed); legal: no
-    personal data notification required; customers informed of delays
-  - Cost: estimated lost revenue and recovery costs; insurer notified within policy deadline
-  - Decisions requested: budget for 24/7 MDR; VPN replacement; MFA everywhere
-RCA (five whys)
-  - Why encrypted? Attacker had admin rights on servers.
-  - Why admin rights? Compromised admin account without MFA.
-  - Why compromised? Credentials harvested after VPN exploit.
-  - Why VPN exploitable? Patch released 3 weeks earlier, not applied.
-  - Why not applied? No SLA for network appliances; owner unclear.
-Metrics for this incident
-  - Dwell time: 6 days; MTTD (from first lateral movement): 5.5 days; time to contain: 50 min
+審査会報告書 (要約)
+  - 発生事項: 03 Novにランサムウェアが倉庫サーバー 2台を暗号化。運用停止は9時間
+  - 原因: 未パッチのVPN 機器が6日前に悪用され、攻撃者は正規管理アカウントを使用
+  - 検出: 暗号化開始時にEDRアラート。先行する横方向の移動にはアラートなし
+  - データ: 持ち出しの証拠なし (プロキシ/ファイアウォールログを確認)。法務: 個人データ通知は不要
+    顧客には遅延を通知
+  - コスト: 推定売上損失と復旧費用。ポリシー期限内に保険会社へ通知
+  - 求める判断: 24/7 MDR予算、VPN交換、全面的なMFA
+根本原因分析 (5つの whys)
+  - なぜ暗号化されたか: 攻撃者がサーバー上の管理権限を取得。
+  - なぜ管理権限を得たか: MFAなしの管理アカウントが侵害された。
+  - なぜ侵害されたか: VPN悪用後に認証情報が窃取された。
+  - なぜVPNを悪用できたか: パッチは3週間前に公開されたが未適用。
+  - なぜ未適用か: ネットワーク機器のSLAがなく、担当者も不明。
+このインシデントの指標
+  - 滞在時間: 6日。MTTD (初回横方向の移動から): 5.5日。封じ込めまで: 50分
 ```
 
 ### インシデント中の連絡
@@ -100,20 +128,80 @@ Metrics for this incident
 
 テンプレートは毎年見直します。
 
-## よくある落とし穴
+### 事例: インシデントの正確な続報を出す
 
+14:00にインシデント指揮担当者は経営層、法務、運用、保険会社向け更新を準備します。ケース記録が支える事実は3つです。倉庫サーバー 2台が9時間利用不能、対応チームは信頼済みシステムからサービスを復旧、ID 記録では最初のアラートより6日前に活動開始。指定範囲のプロキシ/ファイアウォールログは確認済みですがID可視性欠落は未解決です。更新にそれらと証拠情報源/時間範囲を明記します。
+
+経営層版は業務影響、現在サービス状態、求める判断、次更新時刻を説明します。業務判断に役立たない生ログや技術的指標は含めません。法務には既知データ分類、影響システム、関連日付、不確実性を渡し、法務担当者が該当義務を評価できるようにします。SOCは法的結論を発表しません。保険会社にはポリシー承認済み連絡先経路で必要通知と時系列を送り、コピーをケースに保存します。
+
+従業員向けには利用可能システムと問題報告先を広報チームが短く案内します。公開前に法務/広報が顧客文面を確認します。社内メールに影響があっても使える承認連絡経路で社内連絡します。各メッセージにタイムスタンプ/バージョンを付け、対応者が送信内容と時刻を識別できるようにします。
+
+復旧後チームは最初のアラートを原因全体とみなさず根本原因分析を行います。先行活動が見えなかった理由、資産/アカウント担当者不明が上位連絡を遅らせたか、検出を改善できる管理策を問います。各結論は証拠で裏付けるか未解決と表示します。対応に担当者、期限、検証方法を付けます。将来比較を有意にするためMTTD、封じ込め時間、復旧時間の開始/終了定義を併記します。
+
+:::predict 物流インシデントは封じ込め済みですがID ログに検出前6日の欠落があり、保険会社は今日時系列を求め、法務は通知要否を未決定です。SOC 管理担当者は何を伝えるべきですか？
+タイムスタンプ付き事実時系列を示し、現対象範囲、確認済み影響、未解決質問、次更新時刻を明確にラベルします。通知義務を判断する法務へ必要証拠を渡します。ポリシー承認済み連絡経路で保険会社へ必要情報を送り、審査会要約は運用影響、対応状況、求める判断に絞ります。ログ欠落が確実性を制限すると明記します。証拠がないことをデータアクセスがなかった証明にしません。
+:::
+
+```oca-lab
+{
+  "id": "cysa-42-incident-update-branch",
+  "type": "branch",
+  "title": "説明可能なインシデント更新を準備する",
+  "start": "facts",
+  "nodes": {
+    "facts": {
+      "prompt": "保険会社が時系列を求めていますがID ログに6日間の可視性欠落があります。更新に何を含めますか？",
+      "choices": [
+        {
+          "label": "記録がないので欠落中にアクセスはなかったと書く。",
+          "verdict": "avoid",
+          "outcome": "更新が根拠のない主張をする。",
+          "explain": "テレメトリ欠落から活動がなかったとは証明できません。"
+        },
+        {
+          "label": "確認済み時刻、証拠情報源、可視性欠落を未解決制限として列挙する。",
+          "verdict": "best",
+          "outcome": "読み手が既知事実と不確実性を区別できる。",
+          "explain": "事実時系列は証拠とその限界を両方示す必要があります。",
+          "next": "audience"
+        }
+      ]
+    },
+    "audience": {
+      "prompt": "法務は通知義務をまだ評価しています。SOCは何を提供しますか？",
+      "choices": [
+        {
+          "label": "既知データ、システム、日付、未解決質問を法務担当者へ送る。",
+          "verdict": "best",
+          "outcome": "法務担当者が評価に有用な証拠を受け取る。",
+          "explain": "SOCは正確な事実を渡し法務が通知要否を評価する。"
+        },
+        {
+          "label": "現在のログに基づき通知不要と宣言する。",
+          "verdict": "avoid",
+          "outcome": "不完全な証拠でSOCが法的結論を出してしまう。",
+          "explain": "法務担当者が事実と適用要件を使って義務を評価します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **侵害された連絡経路を使う。**
 - 分析完了前に**データ露出を推測する。**
 - 法務の関与が遅れて**通知期限を逃す。**
 - 情報を隠す**非難中心の教訓会議。**
 - **責任者や期限のない推奨事項。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 関係者とエスカレーション経路を特定し、それぞれに適切に連絡します。
 - 規制、契約、顧客への通知責任を説明します。
 - インシデント報告、根本原因分析、教訓に含まれる内容を説明します。
 - MTTD、MTTR、潜伏時間などのSOC指標を使います。
+:::
 
 ## まとめ
 

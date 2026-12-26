@@ -1,14 +1,53 @@
 ---
 id: cysa-l-2.4
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.4
 lang: es
 title: Tipos de controles, riesgo y programa de gestión de vulnerabilidades
-summary: Categorías y funciones de controles, gestión de parches y configuración, tratamiento de riesgos, excepciones y gestión de la superficie de ataque.
+summary: Categorías y funciones de controles, gestión de parches y configuración, tratamiento de riesgos, excepciones y gestión de la superficie
+  de ataque.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+- url: https://csrc.nist.gov/glossary/term/compensating_controls
+  title: Compensating controls (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - compensating
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (Center for Internet Security)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessments
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-11-23
+  expect:
+  - controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un nuevo responsable de cumplimiento pregunta por qué algunos controles del registro se etiquetan como «preventivos» y otros como «detectivos», por qué la política del firewall es «técnica» y la política de uso aceptable es «administrativa», y por qué la dirección firmó una «aceptación del riesgo» para un sistema heredado. Estas etiquetas influyen en auditorías, presupuestos y orden de trabajo. Esta lección presenta los conceptos de tipos de controles y tratamiento de riesgos, que la siguiente convierte en un programa de gestión de vulnerabilidades.
+:::
 
 ## Lo que necesita saber
 
@@ -86,12 +125,12 @@ Recomienda aislar y supervisar ahora y sustituirlo según el calendario. Se just
 **Paso 3: registre los controles por tipo.**
 
 ```text
-Control                                  Category    Function
-Network isolation to 3 hosts             Technical   Preventive (compensating)
-File integrity monitoring on shares      Technical   Detective
-Weekly access review by data owner       Operational Detective
-Decommission plan with date              Managerial  Corrective
-Backup copy offline, restore test        Technical   Corrective
+Control                                  Categoría    Función
+Aislamiento de red para 3 hosts          Técnico     Preventivo (compensatorio)
+Supervisión de integridad de archivos en recursos compartidos    Técnico     Detectivo
+Revisión semanal de acceso por el propietario de datos    Operativo     Detectivo
+Plan de retirada con fecha                Gerencial   Correctivo
+Copia de seguridad sin conexión y prueba de restauración       Técnico     Correctivo
 ```
 
 **Paso 4: documente y apruebe.** La entrada del registro de riesgos incluye el responsable, director de ingeniería; tratamiento, mitigar de forma provisional; riesgo residual, medio; próxima revisión, en 90 días; y la aprobación. Si el responsable decide aceptar el riesgo, el registro debe indicarlo, con fecha y firma.
@@ -102,22 +141,82 @@ Backup copy offline, restore test        Technical   Corrective
 
 Pregunte: «¿Es algo que implementamos o una decisión sobre el riesgo?». Implementar MFA es un control. Decidir contratar un seguro es transferir el riesgo. Escribir una política es un control directivo. Decidir, con aprobación, no implementar MFA en un sistema es aceptar el riesgo.
 
-## Errores habituales
+### Ejemplo trabajado: clasificar controles y opciones de tratamiento
 
+El responsable de un servicio de nómina informa que no se puede desplegar una actualización antes del procesamiento de fin de mes. El equipo cuenta con una política de acceso, un proceso de aprobación de cambios, una restricción de red y una revisión diaria de actividad privilegiada. Estas medidas tienen funciones distintas. La política y el proceso de aprobación orientan el comportamiento. La restricción de red es una salvaguarda técnica que limita quién puede acceder al servicio. La revisión de actividad es una medida de detección. Ninguno de estos datos demuestra por sí solo que se haya corregido la vulnerabilidad subyacente.
+
+La evaluación de riesgos comienza por el límite del sistema y su función empresarial. El analista confirma qué datos de nómina se procesan, quién depende del servicio y si se puede acceder al componente vulnerable mediante las conexiones permitidas. El responsable del servicio documenta las consecuencias de una interrupción durante el plazo de procesamiento. Luego, operaciones comprueba si se puede probar la actualización en un sistema representativo y si hay un despliegue reversible. El análisis considera tanto el riesgo de dejar la falla como el riesgo operativo de cambiar el servicio bajo presión.
+
+El equipo evalúa opciones de tratamiento. Puede reducir el riesgo limitando la accesibilidad y supervisando el acceso restante mientras prepara un parche probado. Puede evitar el riesgo deshabilitando temporalmente la función afectada si el negocio puede operar sin ella. Puede transferir parte del impacto financiero mediante un contrato o seguro adecuado, reconociendo que la transferencia no elimina la exposición técnica. Un líder autorizado puede aceptar el riesgo residual durante un período definido. Cada opción tiene un responsable y un requisito de evidencia.
+
+El registro de decisión identifica al aprobador, declara el alcance, enlaza la evidencia de exposición y las salvaguardas, y fija una fecha de revisión anterior al siguiente ciclo importante de procesamiento. También identifica al responsable del parche y las condiciones que activan una reevaluación inmediata, como un cambio del acceso de red o información nueva sobre explotación. Durante la revisión, el equipo verifica que los controles declarados sigan funcionando y que la actualización prevista haya llegado a las pruebas. Si cambian las condiciones, la aceptación anterior ya no responde a la pregunta de riesgo actual. Así se mantienen conectados el funcionamiento de los controles y la gobernanza de riesgos, sin confundirlos.
+
+:::predict Un departamento quiere aceptar el riesgo de un sistema sin parches porque la ventana de mantenimiento coincide con un plazo empresarial. ¿Qué debe distinguir el analista de seguridad en su recomendación?
+Explique la probabilidad y el impacto actuales, los controles que ya reducen la exposición y el riesgo restante. Identifique quién tiene autoridad para aceptar ese riesgo residual y durante cuánto tiempo. El analista puede recomendar una decisión, pero una excepción aprobada es una decisión de gobernanza, no un control técnico ni una prueba de corrección. Establezca una fecha de revisión y un plan concreto de tratamiento para que la decisión pueda cambiar si cambian las circunstancias.
+:::
+
+```oca-lab
+{
+  "id": "cysa-24-control-risk-branch-v1",
+  "type": "branch",
+  "title": "Revise una decisión temporal de riesgo",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "No se puede actualizar la nómina antes del fin de mes. Se verificó la restricción de red y el responsable del sistema solicita una excepción. ¿Cuál es el siguiente paso de gobernanza?",
+      "choices": [
+        {
+          "label": "Marcar la vulnerabilidad como corregida porque el acceso está restringido",
+          "verdict": "avoid",
+          "outcome": "La falla no resuelta desaparece del registro de correcciones.",
+          "explain": "Una salvaguarda compensatoria puede reducir el riesgo, pero no elimina la condición vulnerable."
+        },
+        {
+          "label": "Presentar el riesgo residual y las salvaguardas a un responsable de riesgos autorizado",
+          "verdict": "best",
+          "outcome": "La decisión la toma un aprobador responsable con evidencia de alcance definido.",
+          "explain": "El analista explica el riesgo y los controles; el responsable autorizado acepta o rechaza el riesgo residual.",
+          "next": "review"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "El aprobador acepta el riesgo hasta fin de mes. ¿Qué debe incluir el registro de excepción?",
+      "choices": [
+        {
+          "label": "Responsable, alcance, evidencia de controles, vencimiento, fecha de revisión y ticket de parches",
+          "verdict": "best",
+          "outcome": "La decisión temporal se puede comprobar y revisar.",
+          "explain": "Un registro fechado vincula el riesgo residual aceptado con el tratamiento y la validación continuos."
+        },
+        {
+          "label": "Una nota permanente que indique que el negocio aprobó el retraso",
+          "verdict": "avoid",
+          "outcome": "Nadie responde por la reevaluación o la corrección.",
+          "explain": "La aprobación necesita alcance, responsabilidad y un punto final para seguir teniendo sentido."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Confundir categoría y función.** Técnica describe cómo se implementa. Preventiva describe lo que hace. Un control tiene ambas características.
 - **Suponer que todo control compensatorio es equivalente.** Debe proporcionar protección comparable y se debe verificar.
 - **Aceptar riesgos sin responsable.** Seguridad no puede aceptar el riesgo del negocio en nombre del negocio.
 - **Tratar la transferencia como eliminación del riesgo.** El seguro paga después de la pérdida. El incidente sigue ocurriendo.
 - **Tratar cifras precisas como hechos.** Las estimaciones cuantitativas son aproximadas. Documente las suposiciones.
 - **No fijar una fecha de revisión.** Los riesgos cambian. Una entrada del registro sin revisión pierde vigencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Clasifique un control por categoría y función.
 - Reconozca controles compensatorios y detectivos en un escenario.
 - Elija y justifique una respuesta al riesgo: mitigar, transferir, evitar o aceptar.
 - Calcule SLE y ALE con los valores proporcionados.
 - Explique cómo la gestión de vulnerabilidades usa conceptos de riesgo.
+:::
 
 ## Resumen
 

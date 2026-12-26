@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.1
 lang: ja
 title: 'スキャン計画: 範囲、予定、機密性、安全な開発への統合'
 summary: 業務時間帯、スキャナーの配置、対象範囲、ソフトウェア開発パイプラインを考慮してスキャンを計画する方法を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks (CIS)
+  checked: 2026-11-23
+  expect:
+  - benchmarks
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるEコマース企業は金曜の午後、週で最も忙しい販売時間帯に全件スキャンを実施しました。スキャナーが決済サービスへ何千もの接続を開き、応答時間は3倍になり、サポート窓口に顧客から苦情が殺到しました。一方、開発チームは1日に2回リリースしますが、月次スキャンのため、脆弱なライブラリが数週間本番に残る可能性があります。有用な頻度でスキャンしつつ、安全に実施する計画が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -66,13 +94,13 @@ Eコマース企業の両方の問題を修正します。
 **1. 対象範囲と予定を書く。**
 
 ```text
-Scanning standard v2
-Internet-facing (shop.example.com, api.example.com): external scan weekly (Tue 03:00 UTC), plus after each release
-Internal servers: credentialed weekly, Sat 01:00-05:00 local
-Laptops: agent, continuous, report daily
-Checkout service: scan only with scanner at 5 requests/second, safe checks, never during Fri 12:00-20:00 local
-Cloud accounts: daily posture scan via API, plus on every IaC change
-Out of scope: payment processor hosted pages (contract forbids), partner API gateway
+Scanning 標準 v2
+インターネットに公開された (shop.例.com, api.例.com): 外部スキャンを毎週 (Tue 03:00 UTC)、各リリース後にも実施
+内部サーバー: 認証情報付き週次スキャン、土曜 01:00-05:00 ローカル
+ノートPC: エージェントで継続スキャン、日次報告書
+決済サービス: スキャナーは5 要求/秒、安全確認のみ。Fri 12:00-20:00 ローカルは実施しない
+クラウドアカウント: API経由で日次セキュリティ状態スキャン、各IaC変更後にも実施
+対象外: 決済処理業者のホスト型ページ (契約で禁止)、連携先 API ゲートウェイ
 ```
 
 **2. スキャナーを配置する。** サーバーVLANに内部スキャナー、クラウド仮想ネットワークにリモートエンジン、ネットワーク外のプロバイダーから外部スキャンを行います。ファイアウォールルールでスキャナーのアドレスから対象の管理ポートへの通信を許可し、ログを記録します。
@@ -90,8 +118,8 @@ Out of scope: payment processor hosted pages (contract forbids), partner API gat
 **4. パッチ後に確認する。** チームが修正を展開したら、その資産だけを再スキャンし、以前の結果と比較します。スキャナーが指摘を検出しなくなった時点でクローズします。
 
 ```text
-Finding: openssl 1.1.1k on web-04 (CVE-2021-3711)
-Rescan 2026-11-23 02:40: package openssl 3.0.13 installed -> RESOLVED
+検出事項: Web-04のopenssl 1.1.1k (CVE-2021-3711)
+再スキャン 2026-11-23 02:40: openssl 3.0.13 パッケージをインストール -> 解決済み
 ```
 
 **5. SBOMを活用する。** ライブラリに新しい重大な脆弱性が見つかったら、SBOM保管場所を検索します。
@@ -115,22 +143,72 @@ sbom/inventory-api-2026-11-18.json
 | 強度 | 安全なチェックとレート制限で何を保護するか |
 | パイプライン | 最も低コストで問題を見つける段階はどこか |
 
-## よくある落とし穴
+:::predict 予定スキャン中に決済サービスが遅くなり、同じ日に新リリースも配備されます。再開前にスキャン担当者は何をすべきですか？
+合意済み停止条件に従いスキャンを一時停止または縮小し、サービス担当者に連絡して時刻と影響を記録します。スキャナーの同時実行数と要求上限を確認し、決済サービス向けに承認された低影響時間帯を選びます。リリース後にもイベント-駆動型確認が必要ですが、安全プロファイルと許可済みステージング環境/本番環境目標を使います。静かな結果を解釈する前にスキャナー到達性と対象範囲を検証します。契約と担当者が明示的に承認しない限り決済処理業者等の第三者システムは除外します。調整後にサービス稼働状況とスキャン範囲の網羅率を比較し、延期確認を記録して再予定します。中断作業を完了と数えません。
+:::
 
+```oca-lab
+{
+  "id": "cysa-scan-plan-branch-01",
+  "type": "branch",
+  "title": "影響のあるスキャンから復旧する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "承認済みスキャン中に決済応答時間が伸び、担当者から顧客影響が報告されました。スキャン担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "停止計画に従って一時停止または負荷を抑えるし、担当者に通知して影響を記録する。",
+          "verdict": "best",
+          "outcome": "サービスを保護し、スキャン中断を記録する。",
+          "explain": "合意済み停止条件は運用上の被害を制限するためにあります。",
+          "next": "second"
+        },
+        {
+          "label": "すべての確認が終わるまで同じ頻度で続行する。",
+          "verdict": "avoid",
+          "outcome": "顧客影響が続く、または増えるおそれがある。",
+          "explain": "完全性を理由に、承認済みのサービス影響管理策を無視してはいけません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "スキャンが中断され、新リリースが予定されています。残りの評価をどう計画しますか？",
+      "choices": [
+        {
+          "label": "スキャナーが報告書を作ったのでスキャンを完了扱いにする。",
+          "verdict": "avoid",
+          "outcome": "報告書が不完全網羅率を隠す可能性がある。",
+          "explain": "中断評価には明示的網羅率と後続対応記録が必要です。"
+        },
+        {
+          "label": "安全な時間帯/プロファイルに合意し、対象範囲を検証して延期確認を記録・実行する。",
+          "verdict": "best",
+          "outcome": "チームは負荷を制御し、明確な網羅率記録を残して再開する。",
+          "explain": "再予定スキャンではサービスの機微性とリリース変更を考慮します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **業務のピーク時間にスキャンする。** サービス所有者と時間帯とレート制限を合意します。
 - **ファイアウォールが対象を隠す。** 配置場所が不適切だと、静かなレポートを問題なしと誤認します。
 - **中程度の指摘すべてでビルドを失敗させる。** チームはゲートを回避するようになります。重要な問題で失敗させ、その他は追跡します。
 - **SBOMや台帳がない。** ライブラリの問題が発表されても、影響システムを見つけられません。
 - **許可なくサードパーティをスキャンする。** 契約とプロバイダーポリシーを確認します。
 - **修正確認をしない。** チケットのクローズは主張です。再スキャンが証拠になります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 対象範囲、頻度、時間帯、配置、強度に基づいてスキャン計画を作ります。
 - 開発パイプラインの各種スキャンを適切な段階に配置する理由を説明します。
 - 修正後に検証スキャンを行う理由を説明します。
 - ファイアウォール、帯域幅、感度設定が結果に及ぼす影響を認識します。
 - スキャンの法的・契約上の境界を特定します。
+:::
 
 ## まとめ
 

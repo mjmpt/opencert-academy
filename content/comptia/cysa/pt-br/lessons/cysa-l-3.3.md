@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.3
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.3
 lang: pt-br
 title: 'Técnicas de resposta a incidentes: escopo, coleta de evidências e cadeia de custódia'
-summary: Como definir o escopo de um incidente ativo, coletar evidências voláteis e não voláteis na ordem correta, verificar integridade com hashes e preservar logs e evidências da nuvem para análise posterior.
+summary: Como definir o escopo de um incidente ativo, coletar evidências voláteis e não voláteis na ordem correta, verificar integridade com hashes
+  e preservar logs e evidências da nuvem para análise posterior.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O EDR de uma empresa de engenharia alerta sobre roubo de credenciais em um servidor de arquivos às 14:05. Em minutos, o analista vê a mesma conta de administrador fazendo login em outros três servidores. A gerência quer apagar e reconstruir os servidores imediatamente “por segurança”. O analista sabe que isso destruiria as evidências necessárias para entender como o invasor entrou, quais dados acessou e se outros sistemas foram afetados. Esta lição aborda técnicas para que os responsáveis ajam rápido e preservem evidências utilizáveis.
+:::
 
 ## O que você precisa saber
 
@@ -78,16 +107,16 @@ Mantenha um registro do caso com cada ação, o comando ou ferramenta exatos, o 
 ## Como funciona na prática
 
 ```text
-14:05 EDR alert: LSASS access on FS-01 by unknown process
-14:08 Pivot: same admin account (svc-backup) signed in to FS-02, APP-01, DC-02 since 13:40
-14:12 Incident commander approves: isolate FS-01, FS-02, APP-01 via EDR network containment
-      (DC-02 cannot be isolated without impact -> monitor closely, restrict svc-backup)
-14:15 Disable svc-backup; reset its password; revoke Kerberos tickets (later krbtgt plan)
-14:20 Memory capture on FS-01, FS-02, APP-01 through EDR; hashes recorded
-14:50 VM snapshots of all three; SIEM export 7 days back for svc-backup and the hosts
-15:30 Chain of custody form for each item:
-      Item: FS-01 memory image | SHA-256: 9f2c...e1 | Collected by: A. Analyst 14:22
-      Stored: evidence share \\ev01\case-2211 (restricted) | Transfers: none yet
+14:05 Alerta do EDR: acesso a LSASS em FS-01 por processo desconhecido
+14:08 Investigação: mesma conta de administrador (svc-backup) entrou em FS-02, APP-01 e DC-02 desde 13:40
+14:12 Comandante do incidente aprova: isolar FS-01, FS-02 e APP-01 por contenção de rede do EDR
+      (DC-02 não pode ser isolado sem impacto -> monitorar de perto, restringir svc-backup)
+14:15 Desativar svc-backup; redefinir sua senha; revogar tíquetes Kerberos (plano posterior para krbtgt)
+14:20 Captura de memória em FS-01, FS-02 e APP-01 pelo EDR; hashes registrados
+14:50 Snapshots de VM dos três; exportação do SIEM dos últimos 7 dias para svc-backup e os hosts
+15:30 Formulário de cadeia de custódia para cada item:
+      Item: imagem de memória de FS-01 | SHA-256: 9f2c...e1 | Coletado por: A. Analista 14:22
+      Armazenado: compartilhamento de evidências \\ev01\case-2211 (restrito) | Transferências: nenhuma até agora
 ```
 
 Calcule o hash de uma imagem no Windows e no Linux:
@@ -105,20 +134,34 @@ Equipes pequenas não conseguem criar imagens de todos os sistemas. Priorize os 
 
 Revise o registro do caso em cada troca de turno para que o próximo analista saiba exatamente o que foi coletado e o que ainda está pendente.
 
-## Erros comuns
+### Exemplo resolvido: preservar um conjunto restrito de evidências
 
+Um chamado de suporte informa que uma estação financeira exibiu uma solicitação de acesso inesperada às 09:10. O endpoint permanece ligado, e o analista responsável vê um aviso de retenção do log central de identidade para a manhã seguinte. O analista abre um caso e registra o nome do host, o usuário atribuído, o fuso horário, o número do chamado e a fonte de relógio usada pelo sistema de monitoramento. Esses detalhes permitem comparar registros depois sem misturar silenciosamente horários locais e centrais.
+
+Primeiro, o analista exporta os registros relevantes de identidade e alertas de endpoint por ferramentas aprovadas, preservando as exportações originais e anotando a janela da consulta. Como informações voláteis podem se perder ao desligar, ele contata o responsável pelo incidente e segue o procedimento aprovado de coleta da organização. Não reinicia o dispositivo para facilitar o trabalho. Um respondente qualificado coleta os dados voláteis autorizados, registra a ferramenta e os horários inicial e final e armazena o resultado no local restrito de evidências.
+
+Para cada evidência, o registro de custódia identifica quem a coletou, quando, de qual fonte, onde foi armazenada e cada transferência posterior. Um hash criptográfico pode ajudar a mostrar que uma cópia armazenada não mudou desde a aquisição, mas não prova que a fonte original era precisa nem que a coleta foi completa. Portanto, as notas do caso devem incluir o hash e o método de aquisição.
+
+O escopo permanece limitado à estação de trabalho e à conta identificada até que evidências relacionadas justifiquem ampliá-lo. O analista verifica se a mesma conta tem atividade de autenticação em outros ativos gerenciados e registra os resultados. Se surgir um segundo dispositivo, ele passa a ser uma atualização documentada do escopo, com registro próprio de evidências. Esse limite disciplinado mantém a investigação útil e evita afirmações sem suporte.
+
+:::predict Uma estação de trabalho continua ligada, o usuário relata um acesso suspeito e o armazenamento central de logs vai rotacionar os registros durante a noite. Quais evidências o analista deve priorizar?
+Registre o horário do incidente e a identidade do sistema, preserve imediatamente os logs centrais disponíveis e coordene a coleta de dados voláteis antes de desligar ou reiniciar, se houver autorização e capacidade na equipe. Para cada item, registre horário da coleta, coletor, fonte, método e destino. O escopo pode usar o relato do usuário, registros de autenticação, alertas de endpoint e dados de propriedade dos ativos, mas não trate um indicador como prova de que todos os dispositivos foram afetados. Calcule o hash dos arquivos adquiridos quando apropriado, mantenha os originais somente para leitura e registre a custódia de cada transferência. Se não for possível concluir a coleta com segurança, documente a limitação e escale o caso em vez de improvisar.
+:::
+
+:::warning Erros comuns
 - **Reiniciar ou apagar sistemas antes de coletar a memória.**
 - **Analisar a evidência original** em vez de cópias verificadas.
 - **Não registrar hashes ou cadeia de custódia.**
 - **Definir escopo estreito**, ignorando contas e serviços de nuvem.
 - **Deixar logs expirarem** durante uma investigação longa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Defina o escopo usando aprofundamento por indicadores, linhas do tempo e revisão de contas e rede.
 - Aplique a ordem de volatilidade na coleta de evidências.
 - Use hashes e cadeia de custódia para proteger a integridade.
 - Escolha métodos de coleta para sistemas físicos, virtuais e na nuvem.
+:::
 
 ## Resumo
 

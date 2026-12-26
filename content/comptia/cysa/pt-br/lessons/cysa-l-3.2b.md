@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.2b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.2
 lang: pt-br
 title: Planos e playbooks de resposta a incidentes, exercícios e serviços CSIRT
-summary: Como elaborar e manter um plano e playbooks de resposta a incidentes, realizar exercícios de mesa e funcionais, definir serviços CSIRT e relacionar resposta a incidentes à continuidade de negócios e à recuperação de desastres.
+summary: Como elaborar e manter um plano e playbooks de resposta a incidentes, realizar exercícios de mesa e funcionais, definir serviços CSIRT
+  e relacionar resposta a incidentes à continuidade de negócios e à recuperação de desastres.
+origin: ai-draft
+sources:
+- url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+  title: CSIRT Services Framework version 2.1 (FIRST)
+  checked: 2026-11-24
+  expect:
+  - csirt
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Após o incidente no checkout, o conselho da varejista aprova um projeto para reconstruir a prontidão da resposta a incidentes. O gerente de segurança deve entregar um plano atualizado, playbooks para os cinco tipos de incidente mais prováveis, um primeiro exercício de mesa com executivos e uma descrição clara do que o CSIRT interno faz e do que é terceirizado. Tudo precisa estar pronto antes da temporada de compras de fim de ano.
+:::
 
 ## O que você precisa saber
 
@@ -71,20 +100,20 @@ Incidentes modernos costumam envolver provedores de nuvem, fabricantes SaaS, pro
 Plano de prontidão da varejista:
 
 ```text
-Month 1
-  - Rewrite IRP: add cloud and SaaS scope, decision rights (CIO can take checkout offline),
-    severity matrix, 24/7 on-call rota, external contacts
-  - Sign IR retainer; confirm insurer's notification requirements
-Month 2
-  - Playbooks: phishing, ransomware, compromised account, web compromise, data exfiltration
-  - Automate phishing triage in SOAR (header analysis, URL detonation, mailbox purge)
-Month 3
-  - Tabletop with CEO, CFO, CIO, legal, comms: ransomware on Black Friday morning
-    Findings: no pre-approved holding statement; backup restore time unknown; insurer
-    hotline not in contact list
-  - Functional exercise: restore the order database from backup -> 9 hours (target 4)
-Actions
-  - Prepare statements; test restores quarterly; update contact list; improve backup design
+Mês 1
+  - Reescrever IRP: incluir escopo de nuvem e SaaS, direitos de decisão (CIO pode tirar o checkout do ar),
+    matriz de gravidade, escala de plantão 24/7, contatos externos
+  - Assinar contrato de resposta a incidentes; confirmar requisitos de notificação da seguradora
+Mês 2
+  - Playbooks: phishing, ransomware, conta comprometida, comprometimento da Web, exfiltração de dados
+  - Automatizar triagem de phishing no SOAR (análise de cabeçalhos, execução de URL em sandbox, remoção da caixa de correio)
+Mês 3
+  - Simulação de mesa com CEO, CFO, CIO, jurídico e comunicação: ransomware na manhã da Black Friday
+    Constatações: não havia comunicado inicial pré-aprovado; tempo de restauração do backup desconhecido; linha direta da seguradora
+    não estava na lista de contatos
+  - Exercício funcional: restaurar banco de dados de pedidos do backup -> 9 horas (meta 4)
+Ações
+  - Preparar comunicados; testar restaurações trimestralmente; atualizar lista de contatos; melhorar o projeto de backup
 ```
 
 ### Mantenha os planos atualizados
@@ -101,20 +130,78 @@ Antes de períodos de pico, faça uma verificação breve: escala de plantão co
 
 Registre o resultado de cada verificação com data e nome de quem a executou, corrija falhas antes do período de pico e mantenha o checklist junto ao plano para facilitar a repetição no ano seguinte.
 
-## Erros comuns
+### Exemplo resolvido: transformar uma constatação de exercício em prontidão
 
+Em um exercício de mesa, o comandante solicita registros de auditoria da nuvem, mas o contato listado direciona a uma fila geral de suporte. A equipe não deve considerar o exercício concluído apenas porque o plano cita o nome do fornecedor. O coordenador registra o atraso, identifica o responsável pelo contrato e confirma o canal de incidentes documentado pelo fornecedor e os dados de conta necessários. As equipes jurídica e de compras revisam os termos de serviço aplicáveis, enquanto o responsável técnico confirma quais tipos de log o serviço pode fornecer e como as solicitações são autenticadas.
+
+O relatório pós-ação designa o responsável pelo contrato para atualizar a lista de contatos e o líder do CSIRT para incluir uma breve lista de verificação de solicitação de evidências no playbook pertinente. O responsável pelo plano atualiza a cópia online e a offline. Uma nova injeção no exercício testa se o analista de plantão encontra o canal e se o fornecedor confirma a solicitação pelo meio esperado. O resultado é registrado com data, participantes e limitações restantes.
+
+O mesmo método se aplica à autoridade para decisões. Se ninguém sabe quem pode tirar o checkout do ar, a liderança deve nomear um aprovador e definir um substituto para escalonamento. O playbook deve identificar o responsável pela ação, o ponto de aprovação, as evidências a preservar e o responsável pelas comunicações. Isso dá aos respondentes estrutura suficiente para agir, mantendo espaço para julgamento específico do incidente.
+
+:::predict O plano de incidentes lista um telefone antigo da seguradora, o provedor de nuvem tem um canal de escalonamento separado e o exercício de feriado começa em três semanas. O que o coordenador deve priorizar?
+Primeiro, verifique os contatos ativos e os canais de notificação contratuais; depois teste-os no exercício e atribua responsáveis às lacunas. Um plano que cita um serviço, mas não oferece um contato funcional, não permite coordenação no prazo. O coordenador deve confirmar quem pode autorizar o isolamento do serviço, onde estão armazenadas cópias offline do plano e qual equipe responde às solicitações de evidências da nuvem. Em seguida, o exercício de mesa pode testar uma decisão realista e revelar se o CSIRT interno, o fornecedor e o serviço de resposta contratado entendem seus limites. Atribua cada constatação a um responsável e uma data e teste novamente correções importantes antes da alta temporada.
+:::
+
+```oca-lab
+{
+  "id": "cysa-32b-readiness-branch",
+  "type": "branch",
+  "title": "Resolva uma lacuna de contato identificada no exercício",
+  "start": "contact",
+  "nodes": {
+    "contact": {
+      "prompt": "Durante um exercício de mesa, o contato do provedor de nuvem no plano direciona ao suporte geral. O que o coordenador deve fazer antes do fim do exercício?",
+      "choices": [
+        {
+          "label": "Confirme com o responsável o canal de incidentes previsto no contrato e documente o caminho verificado.",
+          "verdict": "best",
+          "outcome": "Os respondentes obtêm um canal de escalonamento utilizável.",
+          "explain": "O responsável pode verificar o contato específico do serviço e os dados exigidos na solicitação.",
+          "next": "authority"
+        },
+        {
+          "label": "Mantenha a entrada como está porque o nome do fornecedor aparece nela.",
+          "verdict": "avoid",
+          "outcome": "A resposta pode perder tempo em uma fila geral.",
+          "explain": "Um nome sem um canal testado não comprova suporte a incidentes."
+        }
+      ]
+    },
+    "authority": {
+      "prompt": "O exercício também mostra que ninguém sabe quem pode isolar o checkout. O que o responsável pelo plano deve registrar?",
+      "choices": [
+        {
+          "label": "Peça aos respondentes que decidam durante uma interrupção real.",
+          "verdict": "avoid",
+          "outcome": "Uma decisão de alto impacto continua sem definição.",
+          "explain": "O plano precisa de um aprovador responsável e um substituto para escalonamento."
+        },
+        {
+          "label": "Identifique no playbook o aprovador, o substituto, o responsável pela ação e a data de revisão.",
+          "verdict": "best",
+          "outcome": "O próximo exercício pode validar a autoridade para decidir.",
+          "explain": "Funções específicas tornam a decisão de contenção acionável e verificável."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Planos guardados na prateleira** sem serem testados.
 - **Playbooks sem responsáveis ou pontos de decisão.**
 - **Falta de participação executiva** até ocorrer um incidente real.
 - **Desconhecer o tempo de restauração de backups** até precisar deles.
 - **Supor que o provedor MDR cuida de tudo**; responsabilidades devem estar claras.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva o conteúdo de um plano de resposta a incidentes.
 - Explique playbooks e runbooks e dê exemplos.
 - Compare exercícios de mesa, walkthrough, funcionais e de escala completa.
 - Explique serviços CSIRT e a relação com planos BC/DR.
+:::
 
 ## Resumo
 

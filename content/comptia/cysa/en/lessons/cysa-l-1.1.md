@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll fraud ticket lands on your desk. Someone changed the bank details of 14 employees on a Friday night. The HR application says the change came from a manager account. The VPN gateway shows that account logged in from Lisbon at 21:58. The domain controller shows the same account authenticating from the office at 21:55. Your analyst colleague says the logs prove nothing, because the application server clock is seven minutes ahead of the others. You have three log sources, one clock running fast, and a manager who wants a timeline by Monday. This lesson is about the plumbing that makes that timeline possible: where logs come from, how they are collected, and what makes them trustworthy.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,26 @@ Keep logs long enough for the slowest detection you realistically have. Many int
 | Segmented network | Choke points, smaller blast radius | Rule sprawl to maintain |
 | Flat network | Easy to run | Fast lateral movement, noisy flows |
 
-## Common pitfalls
+:::predict Evidence: the HR application clock is 7 minutes 4 seconds fast, the workstation logon precedes the corrected bank change, and the VPN login follows it. What can the timeline establish?
+It establishes the event order after correction and makes PC-0412 a useful host to investigate. It does not prove that the workstation submitted the change or was compromised; check endpoint coverage and the application's session or request records before making that claim.
+:::
 
+:::warning Common pitfalls
 - **Trusting timestamps without checking the clock.** Always confirm skew with a shared event before you build a timeline. Check the time zone separately from clock skew.
 - **Assuming a log source exists because the product supports it.** Verify that the audit policy is on, the agent is running and events arrive. A silent source looks the same as a quiet one.
 - **Collecting everything and tuning nothing.** Terabytes of debug logs hide the six events you need. Decide what each log source answers, then collect for that purpose.
 - **Letting admins edit their own logs.** If the person who administers a server can also purge its audit trail, you lack separation of duties.
 - **Ignoring cloud control plane logs.** Guest OS logs do not show someone creating an access key through the API.
 - **Storing secrets in logs.** A debug line with a bearer token is a credential leak waiting for a search.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which log source answers a given question, and what to do when sources disagree (check time sync first).
 - Recognize why central, protected, time-synchronized logging is a prerequisite for detection and forensics.
 - Place concepts such as segmentation, Zero Trust, defense in depth and attack surface in an operations scenario.
 - Explain the difference between agent-based and agentless collection, and between reliable and best-effort transport.
 - Know that retention and integrity are policy decisions with legal and investigative consequences.
+:::
 
 ## Summary
 

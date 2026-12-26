@@ -1,14 +1,37 @@
 ---
 id: cysa-l-1.3b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.3
 lang: pt-br
 title: 'Técnicas de análise: consultas, expressões regulares, scripts e análise de arquivos'
 summary: Prática de linha de comando e SIEM para classificar logs, extrair indicadores, decodificar dados e examinar arquivos.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - log management
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: Security orchestration, automation and response (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - orchestration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O log de acesso de um servidor web tem 3 GB. Alguém diz que o servidor foi sondado durante dois dias a partir de um único endereço e quer, na próxima hora, a lista de todos os URLs que retornaram 200 para esse endereço, ordenada pelo tamanho. O SIEM retém somente sete dias e a exportação é texto simples. Você pode abrir o arquivo em um editor e percorrê-lo, ou gastar cinco minutos com `grep`, `awk`, `sort` e uma expressão regular. Analistas que escrevem consultas e scripts pequenos transformam horas em minutos e conseguem repetir a análise no próximo incidente.
+:::
 
 ## O que você precisa saber
 
@@ -131,22 +154,75 @@ Desfazer a neutralização (`203[.]0[.]113[.]50`, `hxxp://`) evita cliques acide
 | Decodificar ofuscação | base64, hex, regex | Camadas múltiplas, conjunto de caracteres incorreto |
 | Repetir em muitos itens | Script | Segredos, limites de taxa, tratamento de erros |
 
-## Erros comuns
+:::predict Evidência: um log de autenticação do Linux contém 1,842 registros de senhas incorretas de uma origem, mas uma pesquisa separada não encontra autenticação aceita dessa origem. O que o analista pode concluir e qual é a próxima verificação?
+Os registros sustentam um padrão concentrado de falhas de autenticação, não um comprometimento bem-sucedido. Confirme o intervalo de tempo e a cobertura dos logs; depois verifique outras fontes de autenticação e contas relacionadas em busca de sucesso ou atividade subsequente. Preserve a consulta e seu escopo para que outro analista possa reproduzir o resultado.
+:::
+```oca-lab
+{
+  "id": "cysa-13b-auth-log-review",
+  "type": "branch",
+  "title": "Analise um padrão de falhas de autenticação",
+  "start": "failures",
+  "nodes": {
+    "failures": {
+      "prompt": "Uma consulta ao log encontra muitos registros de senha incorreta de uma origem. O que o analista deve fazer antes de descrever o evento?",
+      "choices": [
+        {
+          "label": "Confirme o formato do log, o intervalo de tempo e a cobertura da coleta; depois preserve a consulta e as contagens.",
+          "verdict": "best",
+          "outcome": "O padrão de falhas está documentado com o escopo das evidências.",
+          "explain": "Suposições sobre campos e intervalos ausentes podem mudar o significado de uma contagem.",
+          "next": "success"
+        },
+        {
+          "label": "Classifique como comprometimento confirmado da conta com base apenas nos registros de falha.",
+          "verdict": "avoid",
+          "outcome": "O relatório afirma mais do que as evidências estabelecem.",
+          "explain": "Uma falha de autenticação não demonstra que houve um acesso bem-sucedido."
+        }
+      ]
+    },
+    "success": {
+      "prompt": "A consulta de falhas foi validada e não há autenticação aceita nesse arquivo. Qual é a melhor próxima verificação?",
+      "choices": [
+        {
+          "label": "Verifique outras fontes de autenticação e a atividade de contas relacionadas no mesmo período.",
+          "verdict": "best",
+          "outcome": "O analista pode informar se evidências adicionais sustentam a ocorrência de acesso e identificar lacunas nas fontes.",
+          "explain": "Um arquivo pode não conter todos os caminhos de autenticação nem eventos subsequentes."
+        },
+        {
+          "label": "Trate o resultado vazio como prova de que nenhum acesso foi bem-sucedido em lugar algum.",
+          "verdict": "avoid",
+          "outcome": "A conclusão excede a cobertura da pesquisa.",
+          "explain": "Um resultado vazio se aplica somente à fonte e ao intervalo de tempo pesquisados."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Exemplo resolvido: tornar uma consulta de log verificável
+
+O responsável pelo incidente pergunta se uma sequência de falhas de logon ocorreu antes do acesso bem-sucedido de uma conta. Antes de filtrar, copie o log original para o local de análise aprovado e registre seu hash. Confirme o formato dos horários, o fuso e os campos da fonte examinando linhas representativas. Execute uma consulta restrita à conta e à janela do incidente; em seguida, salve o comando e a saída. Pesquise eventos de falha e de sucesso, pois contar apenas as falhas não responde se houve acesso depois delas. Se a fonte alternar arquivos durante a janela, localize os arquivos adjacentes e verifique o estado da coleta. Compare o endereço de origem com outras contas somente quando essa comparação estiver dentro do escopo de investigação aprovado. Uma contagem alta de um endereço pode refletir um serviço automatizado ou erro do usuário; portanto, inclua eventos de sucesso próximos e o contexto da conta. Informe a fonte exata, as datas, os critérios da consulta e se algum log relevante estava indisponível. Isso permite que outro analista reproduza o resultado e evita apresentar uma pesquisa vazia como prova de que não houve acesso.
+
+:::warning Erros comuns
 - **Supor a posição dos campos.** Confirme o formato do log antes de usar `$9` ou `$10`. Formatos personalizados alteram as posições.
 - **Usar expressões regulares muito abrangentes.** Um padrão que corresponde a texto demais gera falsos resultados. Teste com uma amostra pequena e use âncoras quando possível.
 - **Executar amostras para ver o que acontece.** Use `strings`, `file` e uma sandbox. Nunca dê duplo clique em uma estação de trabalho.
 - **Colar indicadores ativos.** Desfaça a neutralização de URLs e IPs em chamados e chats.
 - **Editar a única cópia de uma evidência.** Trabalhe em uma cópia e registre o hash do original.
 - **Deixar credenciais em scripts.** Revogue qualquer chave que tenha sido incluída em um repositório compartilhado.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Leia um comando ou consulta curta e explique o que retorna.
 - Escolha a técnica adequada para extrair, contar, decodificar ou identificar dados de logs.
 - Explique por que hashes, verificações de `file` e análise de strings são primeiras etapas seguras para arquivos desconhecidos.
 - Reconheça trechos de regex para endereços IP, domínios e hashes.
 - Descreva o valor de scripts e consultas versionadas para análises consistentes e repetíveis.
+:::
 
 ## Resumo
 

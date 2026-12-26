@@ -1,14 +1,48 @@
 ---
 id: cysa-l-2.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.1
 lang: pt-br
 title: Como escolher o método adequado de varredura de vulnerabilidades
-summary: Descoberta de ativos, varreduras internas e externas, varreduras autenticadas e baseadas em agente, métodos passivos e ativos e cuidados especiais com sistemas frágeis.
+summary: Descoberta de ativos, varreduras internas e externas, varreduras autenticadas e baseadas em agente, métodos passivos e ativos e cuidados
+  especiais com sistemas frágeis.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks (Center for Internet Security)
+  checked: 2026-11-23
+  expect:
+  - benchmarks
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A varredura trimestral de vulnerabilidades de um hospital informa 40 achados na rede de dispositivos médicos e 6.000 na rede corporativa. Três semanas depois, um fabricante de bombas de infusão avisa que uma varredura sem autenticação travou duas bombas durante um teste. Ao mesmo tempo, os auditores querem provas de que todos os servidores são examinados com credenciais. Você precisa de uma abordagem completa para servidores, cuidadosa com dispositivos frágeis e clara sobre o que cada método consegue ou não detectar.
+:::
 
 ## O que você precisa saber
 
@@ -69,22 +103,22 @@ CMDB lists 847 assets in this range. 66 unknown hosts to investigate.
 **Etapa 2: configurar o perfil.** Para servidores, habilite verificações autenticadas com uma conta dedicada.
 
 ```text
-Scan policy: Servers-Credentialed
-  Credentials: svc-vulnscan (SSH key, sudo for read-only commands; Windows local admin via LAPS vault)
-  Port range: default + 1-65535 on DMZ only
-  Max simultaneous hosts: 20
-  Max checks per host: 4
-  Safe checks only: ON
-  Time window: Sat 01:00-05:00
+Política de varredura: Servers-Credentialed
+  Credenciais: svc-vulnscan (chave SSH, sudo para comandos somente leitura; administrador local do Windows via cofre LAPS)
+  Intervalo de portas: padrão + 1-65535 somente na DMZ
+  Máximo de hosts simultâneos: 20
+  Máximo de verificações por host: 4
+  Somente verificações seguras: ATIVADO
+  Janela de execução: sáb. 01:00-05:00
 ```
 
 **Etapa 3: confirmar as credenciais.** Se uma varredura autenticada não consegue fazer login, pode passar silenciosamente a uma varredura sem credenciais. Verifique o resultado do plugin “autenticação bem-sucedida” em cada host.
 
 ```text
-Auth result summary
-  Authentication succeeded: 801 hosts
-  Authentication failed:     38 hosts  -> fix: expired key, firewall block, UAC remote restrictions
-  Not attempted:              8 hosts  -> not in scope
+Resumo do resultado de autenticação
+  Autenticação bem-sucedida: 801 hosts
+  Falha de autenticação: 38 hosts -> corrigir: chave expirada, bloqueio de firewall, restrições remotas do UAC
+  Não tentada: 8 hosts -> fora do escopo
 ```
 
 Sem essa verificação, um relatório limpo em 38 hosts não significa nada.
@@ -105,22 +139,26 @@ Sem essa verificação, um relatório limpo em 38 hosts não significa nada.
 | Varredura dinâmica de aplicação | Aplicação em execução | Observa comportamento real | Exige instância de teste, não cobre tudo |
 | Análise estática e de composição | Código e bibliotecas | Ocorre cedo no pipeline | Os achados podem não ser alcançáveis |
 
-## Erros comuns
+:::predict Uma varredura autenticada informa autenticação bem-sucedida em 801 servidores, falha em 38 e não lista 66 hosts encontrados durante a descoberta. A equipe pode declarar cobertura completa de vulnerabilidades?
+Não. Os resultados mostram duas lacunas de cobertura. Investigue as 38 falhas de autenticação, pois esses hosts talvez tenham recebido apenas uma visão de rede limitada. Reconcilie os 66 hosts descobertos com o inventário de ativos, os registros de propriedade e as exclusões aprovadas. Inclua-os no escopo ou documente por que estão fora dele. Informe o método de varredura e o estado de autenticação por grupo de ativos, não apenas a contagem total de constatações. Para dispositivos médicos, use o método passivo aprovado ou acordado com o fornecedor e declare seus limites de visibilidade. Agende uma nova varredura depois de corrigir o acesso ou o escopo; em seguida, compare os resultados com o inventário original para sustentar com evidências a declaração de conclusão.
+:::
 
+:::warning Erros comuns
 - **Tratar falha de autenticação como host limpo.** Confirme sempre se as credenciais funcionaram.
 - **Examinar sistemas frágeis de produção como se fossem servidores comuns.** Uma varredura pode travar um dispositivo. Siga a orientação do fabricante, use janelas e perfis seguros.
 - **Manter contas de varredura com privilégios de administrador de domínio.** Use o menor privilégio e guarde as credenciais em um cofre.
 - **Examinar somente ativos conhecidos.** Faça descoberta primeiro e trate hosts desconhecidos como achados.
 - **Depender de um único método.** Uma varredura externa não identifica patches ausentes, e uma autenticada não mostra o que o firewall expõe.
 - **Fazer varreduras com pouca frequência.** Uma varredura trimestral deixa 90 dias entre verificações, mais tempo do que muitos exploits levam para aparecer.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha entre varreduras autenticadas ou não, com agente ou sem agente, ativas ou passivas, conforme o ativo e o risco.
 - Explique por que descoberta e inventário vêm antes da varredura.
 - Diferencie varredura de vulnerabilidades, benchmark de configuração e teste de penetração.
 - Reconheça cuidados especiais para OT, dispositivos médicos e outros sistemas frágeis.
 - Identifique problemas de escopo, autenticação e frequência em um cenário.
+:::
 
 ## Resumo
 

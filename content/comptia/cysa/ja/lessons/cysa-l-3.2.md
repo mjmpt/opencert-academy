@@ -1,14 +1,42 @@
 ---
 id: cysa-l-3.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.2
 lang: ja
 title: 'インシデント対応プロセス: ライフサイクル、NIST SP 800-61 Rev. 3、CSF 2.0'
 summary: 準備から事後活動までの対応フェーズ、NIST SP 800-61 Rev. 3がCSF 2.0の機能へどう対応付けるか、SOCアナリストにとって各フェーズが何を意味するかを学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+- url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+  title: CSIRT Services Framework version 2.1 (FIRST)
+  checked: 2026-11-24
+  expect:
+  - csirt
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるオンライン小売業者のSOCに土曜夜アラートが届きます。決済サーバーからカードデータが流出している可能性があります。当番のアナリストは新任で、チームリーダーに「最初に何をすればよいですか」と尋ねます。会社にはインシデント対応計画がありますが、何年も前に作られ、テストされておらず、現在使っているクラウドサービスにも言及していません。インシデント前から全員が理解している明確なプロセスが、混乱を統制された対応へ変えます。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +93,22 @@ NIST SP 800-61のRevision 3（2025年）は、インシデント対応を**サ�
 小売業者の土曜のインシデントを段階的に見ます。
 
 ```text
-Detection & analysis
-  22:14 Alert: outbound connections from checkout-02 to unknown host on TCP 443
-  22:20 Analyst validates: new process injected into web server; JS file on checkout page changed
-  22:31 Severity: High (payment data, customer-facing); incident commander paged
-Containment
-  22:45 Remove checkout-02 from load balancer; block destination domain at WAF and proxy
-  23:05 Take memory capture and disk snapshot of checkout-02 before changes
-  23:20 Check checkout-01 and -03: same modified JS on -03 -> remove from pool too
-Eradication
-  Sun 02:00 Root cause: vulnerable plugin; attacker web shell found; remove, rotate secrets
-Recovery
-  Sun 06:00 Rebuild servers from clean images with patched plugin; file integrity monitoring on
-  Sun 08:00 Return to service with enhanced monitoring for 30 days
-Post-incident
-  Legal: card brands and acquirer notified per contract; regulator assessment
-  Lessons learned meeting within 2 weeks; plan updated with cloud runbooks
+検出と分析
+  22:14 アラート: checkout-02から未知ホストへのTCP 443 外向き接続
+  22:20 分析担当者確認: Web サーバーに新プロセスが注入。決済ページのJS ファイルが変更
+  22:31 重大度: 高 (決済データ、顧客向け)。インシデント指揮担当者へ連絡
+封じ込め
+  22:45 checkout-02をロードバランサーから除外。WAFとプロキシで宛先ドメインを遮断
+  23:05 変更前にcheckout-02のメモリ取得とディスクスナップショットを取得
+  23:20 checkout-01/-03を確認。-03にも同じ変更JS -> 対象群からも除外
+根絶
+  日曜 02:00 根本原因: 脆弱プラグイン。攻撃者のWeb シェルを発見し、削除して秘密情報をローテーション
+復旧
+  日曜 06:00 修正済みプラグインを含む問題なしイメージからサーバーを再構築。ファイル完全性監視を有効化
+  日曜 08:00 強化監視を30日間適用してサービス再開
+インシデント後
+  法務: 契約に従いカードブランドと加盟店契約会社へ通知。規制当局評価
+  2週間以内に教訓共有会議を実施。クラウド運用手順書で計画を更新
 ```
 
 ### 次のインシデントに備える
@@ -91,20 +119,32 @@ Post-incident
 
 保持ポリシーが定める期間、これらの記録をケースとともに保管し、教訓レビューで参照できるようにします。
 
-## よくある落とし穴
+### 事例: 次の対応を選ぶ
 
+22:14に監視がcheckout-02からの不審外向き接続を報告します。アラートはイベントであり、まだ確認済みインシデントではありません。分析担当者はプロセス記録とWeb 変更ログを確認します。両方に承認済みリリース時間外の活動があり、決済サービス担当者は顧客取引への影響を確認します。独立した事実がインシデント分類と高い機能影響を支えます。分析担当者はケースを開き、情報源と収集時刻を記録し、上位連絡計画に従いインシデント指揮担当者へ連絡します。
+
+指揮担当者は証拠取得中にcheckout-02を配信対象群から外すよう運用へ依頼します。他の決済ノードを稼働させつつ公開範囲を制限します。対応チームは他ノードと共有配備履歴を確認します。checkout-03にも同じ未承認変更が見つかり対象範囲が広がります。チームは更新を記録し、承認を得てそのノードもサービスから外します。この流れは対象範囲調査と封じ込めが交互に進む理由を示します。次の証拠確認まで初期境界は暫定です。
+
+ケースログは確定事実と作業仮説を区別します。誰が各対応を承認したか、業務影響、変更前に保全した証拠を記録します。問題なし復旧後、チームは時系列を計画と照合します。クラウドログ情報源が欠落していたなら、担当者と期限を定めて追加する作業を準備項目にします。一般的な注意喚起で終わらせず、具体的改善でライフサイクルを閉じます。
+
+:::predict 決済テレメトリでは決済ページ変更が22:20、外向きアラート開始がその6分前、同じ配備イメージを2台の兄弟サーバーが共有と分かりました。インシデント責任者は次に何をすべきですか？
+信号を1つのインシデントとして検証し、ケースを開いて3台すべての対象範囲を調べながら現状を保全します。責任者はタイムスタンプ付きログ/スナップショットの取得担当者を割り当て、サービス担当者に決済影響を確認し、業務、情報、復旧影響で重大度を記録します。その後、文書化したリスクと証拠要件に基づき封じ込めを承認できます。共有イメージは調査の手掛かりであり、全サーバーの侵害証明ではありません。封じ込め中も分析を続け、証拠に応じ対象範囲を更新します。影響システムと原因を理解してから原因を除去し、信頼済みイメージで復旧、サービス挙動を監視してpost-インシデント確認向け判断を記録します。
+:::
+
+:::warning よくある落とし穴
 - **証拠を収集する前に消去や再構築を行う。** 根本原因の分析ができなくなります。
 - **業務システムの停止権限を事前に決めていない。**
 - **クラウドやSaaSサービスを無視した計画。**
 - **インシデントが「終わった」と考え、教訓を振り返らない。**
 - **タイムスタンプや記録が不十分。** 法務や規制当局への報告が弱くなります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インシデント対応フェーズの順序と各段階の活動を説明します。
 - NIST SP 800-61 Rev. 3がCSF 2.0の機能に対応する方法を説明します。
 - 機能への影響、情報への影響、復旧可能性で重大度を判断します。
 - 対応に関わる役割と関係者を特定します。
+:::
 
 ## まとめ
 
