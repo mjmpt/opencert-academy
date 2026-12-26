@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A credit model improves a little every week as engineers tweak settings by intuition. Compute spend climbs, reviewers cannot reproduce the champion and finance asks when tuning stops. The ML lead introduces a tuning study: a defined search space, a trial budget, the held out metric that governs promotion and a parallel or sequential strategy chosen for wall clock time. The study must end with a setting the team can defend, not merely a number nobody can reproduce.
+:::
+
+
+:::predict A tuning study's champion improves the selected validation metric by 0.4 points after 80 trials, but an untouched time period shows no gain over the default; should the lead expand the search budget?
+Answer: No. Treat the apparent gain as unsupported on the untouched period, keep the simpler default unless further evidence changes the decision, and redirect the budget toward data or evaluation gaps rather than expanding a search that has not cleared its promotion margin.
+:::
 
 ## What you need to know
 
@@ -83,21 +88,21 @@ Search strategy choice deserves a worked comparison because trial cost dominates
 
 Good tuning governance is mostly decided before the first trial. Metric, budget, untouched check data and stop rule turn a search into an auditable experiment. Teams that fix those four items get defensible settings; teams that improvise get expensive opinions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Optimising training loss or a metric nobody uses for the decision.
 - Unbounded search spaces that burn budget on flat returns.
 - Selecting the winner on the same data used for hundreds of trials.
 - Retraining the winner with silently changed settings.
 - Running study after study with no predeclared stop margin.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define search space, budget and promotion metric in advance.
 - Choose parallel or sequential trials from cost and deadline.
 - Reserve untouched data for the final promotion check.
 - Log the study context beside the winning parameters.
 - Stop when rounds stop clearing the improvement margin.
+:::
 
 ## Summary
 

@@ -1,14 +1,42 @@
 ---
 id: pmle-l-2.1b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-2.1
 lang: ja
-title: "漏洩なしの前処理と特徴量エンジニアリング"
-summary: "カテゴリ、単位、外れ値の明示的な扱い、予測時点までの期間特徴量、ターゲットエンコーディングのフォールド外処理、特徴量ストアによる学習と提供の一貫性を扱います。"
+title: 漏洩なしの前処理と特徴量エンジニアリング
+summary: カテゴリ、単位、外れ値の明示的な扱い、予測時点までの期間特徴量、ターゲットエンコーディングのフォールド外処理、特徴量ストアによる学習と提供の一貫性を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - BigQuery overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore
+  title: Introduction to feature management in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to feature management
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview
+  title: AutoML training overview (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - AutoML training overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 解約モデルは平凡な品質で停滞しています。ノートブックは生列をそのまま学習に入れています。テキストとしての国コード、通貨が混ざった所得、誰も読まない自由テキスト項目、解約日の翌月にサポートチケットを数える特徴量です。主任エンジニアはモデリング議論を止め、前処理のやり直しを命じます。カテゴリを正しくエンコードし、単位を修正し、予測日時点の期間特徴量を作り、将来情報を使う特徴量がないことを証明することです。
+:::
 
 ## 押さえておくべきこと
 
@@ -67,21 +95,21 @@ GROUP BY a.customer_id, a.prediction_ts;
 
 各特徴量には3つの答えが必要です。どう計算されるか、いつ時点か、どのバージョンが提供したかです。そのようにレビューされた前処理は、学習開始前に本番失敗の一種全体を除去し、レビュー成果物はモデル文書としても機能します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - ラベルにない順序を暗示する整数としてカテゴリをエンコードすること。
 - 評価行を含む全行でターゲットエンコーディングを計算すること。
 - 予測時点ではなくデータセット末尾で終わる期間特徴量を作ること。
 - 999 のようなセンチネル値を測定値であるかのように学習に入れること。
 - 再学習や再評価なしに提供変換を変更すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - カテゴリを構造に従ってエンコードする。
 - 予測時点時点の期間特徴量を作る。
 - すべてのソース列の将来情報を監査する。
 - ターゲットエンコーディングにフォールド外手法を使う。
 - 学習と提供の特徴量定義を一貫させる。
+:::
 
 ## まとめ
 
@@ -90,3 +118,11 @@ GROUP BY a.customer_id, a.prediction_ts;
 - ターゲットエンコーディングはフォールド外の注意を必要とします。
 - 特徴量ストアは学習と提供を一貫させます。
 - 特徴量定義はモデルと一緒にバージョン管理してください。
+
+### ケースの証拠と判断
+
+`tickets_30d` という解約特徴量は解約との強い関係を示していますが、レビュー担当者はソースクエリが月末までのイベントを含むことに気づきました。予測は毎月1日に行われます。予測前に不満を持つ顧客がチケットを多く作るという説明もあります。もう一つは、集計が予測日より後のチケットを含み、見かけの関係に未来情報が混ざった可能性です。イベントのタイムスタンプフィルターを確認し、境界の前後にチケット日付を持つ顧客1人で手作業チェックを行います。クエリは予測タイムスタンプ以前のイベントだけを、明確な期間定義で含める必要があります。修正後に時間順評価を比較します。関係が残れば正当な過去シグナルかもしれません。消えれば以前のスコアは漏洩によるものでした。学習と提供で同じ特徴量ロジックを適用し、定義をバージョン管理して、次のクエリ編集で意味が変わらないようにします。ターゲットエンコーディングと正規化も、保留ラベルを使わず学習フォールド内で適合させます。
+
+:::predict 月初に月次解約スコアを作りますが、`tickets_30d` は月末までのイベントを含みます。漏洩を解消する変更は何ですか？
+各予測タイムスタンプでイベント集計を区切り、学習と提供に同一の定義を適用します。
+:::

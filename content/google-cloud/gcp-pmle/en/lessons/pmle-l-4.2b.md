@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A document understanding endpoint misses its latency target on general purpose machines. The ML engineer trials a larger machine and an accelerator configuration, comparing latency, replica needs and hourly cost. Finance asks why a pricier machine might be cheaper overall. The team also asks whether two small models can share a deployment shape instead of paying for two idle endpoints, and what co hosting changes about isolation and upgrades.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,29 @@ Co hosting decisions need neighbour analysis because pooled capacity couples oth
 
 Inference compute is unit economics under a latency constraint. Fewer, faster replicas often beat many cheap ones, accelerators pay only where the model uses them, and pooling trades isolation for utilisation. Load evidence at the target latency decides between shapes.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+Two candidate machine shapes meet the same request volume, but the larger shape has a higher hourly price and lower observed tail latency. Comparing hourly price alone favours the smaller option, while comparing only peak latency favours the larger one. The operational decision needs both service and cost evidence. Run representative traffic with identical model version, concurrency, request mix and warmup conditions. Capture throughput, p50 and tail latency, memory pressure, accelerator utilisation, failures and total serving cost over the same interval. A larger machine can reduce replica count or avoid queueing, but only if the workload uses its additional resources. An accelerator that sits idle is cost without value. Co-hosting may improve utilisation, yet it couples failure and resource contention between deployments. Evaluate each service’s peak and isolation needs before sharing. Leave headroom for burst traffic and model loading; a shape that barely passes steady state can fail during a refresh. Choose the configuration that meets the latency objective with acceptable cost and a documented margin, then validate after deployment using version-labelled metrics.
+
+:::predict The larger shape costs more per hour but halves tail latency in a test. What must be compared before choosing it?
+Compare total cost at the required throughput alongside tail latency, utilisation, failures and headroom on matched workloads. The hourly rate alone misses replica efficiency, while latency alone ignores whether the gain is worth its cost.
+:::
+
+:::warning Common pitfalls
 - Comparing hourly machine rates instead of cost per prediction.
 - Attaching accelerators to models whose kernels cannot use them.
 - Sizing replicas with no stated headroom rule.
 - Pooling models without a combined peak load test.
 - Comparing latency percentiles measured by different harnesses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compute unit cost at the latency target per shape.
 - Use accelerators where trial evidence shows gains.
 - State peak capacity and headroom assumptions.
 - Pool small models only with combined peak testing.
 - Prefer dedicated resources where isolation matters.
+:::
 
 ## Summary
 

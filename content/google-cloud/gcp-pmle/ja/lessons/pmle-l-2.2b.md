@@ -1,14 +1,47 @@
 ---
 id: pmle-l-2.2b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-2.2
 lang: ja
-title: "プロトタイピングワークフロー: ベースライン、小さな実験、明確な昇格"
-summary: "ベースラインによる測定された改善、明確な状態による信頼可能なノートブック結果、固定テーブルによる再現性、しきい値と運用コスト、エラークラスタによる次データ修正を扱います。"
+title: 'プロトタイピングワークフロー: ベースライン、小さな実験、明確な昇格'
+summary: ベースラインによる測定された改善、明確な状態による信頼可能なノートブック結果、固定テーブルによる再現性、しきい値と運用コスト、エラークラスタによる次データ修正を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction
+  title: Introduction to Agent Platform Workbench (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Agent Platform Workbench
+- url: https://docs.cloud.google.com/bigquery/docs/model-overview
+  title: Model creation workflow in BigQuery ML (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model creation workflow
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+  title: Model evaluation in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model evaluation in Gemini platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 価格チームには、現在の価格表を上回ることもあれば、欠けた列でクラッシュすることもあるノートブックがあります。プロダクトマネージャーは来月のモデルを求めます。ML エンジニアは規律あるプロトタイプスプリントを提案します。現在の価格表をベースラインとして再現し、明確な特徴量テーブルを1つ作り、単純なモデルを1つ学習し、後の見積もりで評価し、それから複雑さを検討します。チームは、英雄行為なしにノートブック探索を昇格候補に変えるワークフローを必要としています。
+:::
+
+
+:::predict 解約予測プロトタイプはランダム分割で順位付け性能が高く見えますが、評価に最新月が含まれず、大きな誤りは最近サポートへ問い合わせた顧客に集中しています。承認前に責任者は何を求めるべきですか？
+Answer: ベースラインと候補を同じ後続期間で比較し、ドメイン担当者とサポート問い合わせのエラー群を調べます。特徴量の変更が必要か、受容する制約かを記録したうえで、スクリプトによる再実行を昇格候補として検討します。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,21 +91,21 @@ WHERE quote_date >= DATE '2026-10-01';
 
 ワークフローは探索を証拠に変えます。ベースライン、固定テーブル、追跡再実行、事業単位指標は、昇格レビューが要求すべき成果物4つであり、それらすべてを作るノートブックは役割を果たしています。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 上回るベースラインなしに複雑なモデルから始めること。
 - 順序外セル実行で作られたノートブック結果を信頼すること。
 - パイプラインが再現できない手清掃ファイルでプロトタイピングすること。
 - 運用しきい値とそのコストなしにランキング指標を報告すること。
 - ドメインスタッフと最大エラーをレビューせずに昇格すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 同一評価行でベースラインを作る。
 - 結果を信頼する前にノートブックを再起動し、上から下へ実行する。
 - 特徴量テーブル、ラベル、スプリット日付をバージョン管理する。
 - 指標を事業単位としきい値コストに翻訳する。
 - 昇格前にエラーをクラスタ別にレビューする。
+:::
 
 ## まとめ
 

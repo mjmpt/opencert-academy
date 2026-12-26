@@ -1,14 +1,47 @@
 ---
 id: pmle-l-3.2b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.2
 lang: ja
-title: "ハイパーパラメータ・チューニングと指標駆動の学習決定"
-summary: "予算内で定義済み設定を探索するチューニング、事業判断に合う昇格指標、チューニング過剰適合を守る未使用データ、依然昇格ゲートを通る研究勝者、学習予算を守る停止規則を扱います。"
+title: ハイパーパラメータ・チューニングと指標駆動の学習決定
+summary: 予算内で定義済み設定を探索するチューニング、事業判断に合う昇格指標、チューニング過剰適合を守る未使用データ、依然昇格ゲートを通る研究勝者、学習予算を守る停止規則を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/hyperparameter-tuning-overview
+  title: Overview of hyperparameter tuning (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Overview of hyperparameter tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+  title: Model evaluation in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model evaluation in Gemini platform
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+  title: Introduction to Gemini platform Experiments (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini platform Experiments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 クレジットモデルは、エンジニアが直感で設定をいじるたびに週ごとに少し改善します。計算支出は上がり、レビュー担当者はチャンピオンを再現できず、財務はチューニングがいつ止まるか尋ねます。ML 責任者はチューニング研究を導入します。定義済み探索空間、試行予算、昇格を支配する保持指標、ウォールクロック時間向けに選ばれた並列または逐次戦略です。研究は、再現できない数値ではなく、チームが正当化できる設定で終わらなければなりません。
+:::
+
+
+:::predict チューニング研究では80回の試行後、最良候補が選択した検証指標を0.4ポイント改善しました。しかし未使用の期間ではデフォルト設定を上回りません。責任者は探索予算を増やすべきですか？
+Answer: いいえ。未使用期間で裏付けられていない改善として扱い、追加証拠で判断が変わらない限り、より単純なデフォルトを維持します。昇格マージンを満たしていない探索を拡大せず、データや評価の不足に予算を振り向けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,21 +97,21 @@ print(study["promotion_metric"], study["max_trials"], "trials")
 
 良好なチューニング・ガバナンスは主に最初の試行前に決まります。指標、予算、未使用チェックデータ、停止規則が、探索を監査可能実験に変えます。それら4項目を固定するチームは正当化できる設定を得ます。即興するチームは高くつく意見を得ます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 決定に誰も使わない指標や学習損失を最適化すること。
 - 平坦なリターンをバーンする無制限探索空間。
 - 数百試行に使われた同じデータで勝者を選ぶこと。
 - 無言に変わった設定で勝者を再学習すること。
 - 事前宣言された停止マージンなしに研究を何度も走らせること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 探索空間、予算、昇格指標を事前に定義する。
 - コストと期限から並列または逐次試行を選ぶ。
 - 最終昇格チェック向けに未使用データを確保する。
 - 勝利パラメータのそばに研究コンテキストを記録する。
 - ラウンドが改善マージンを上回らなくなったら止める。
+:::
 
 ## まとめ
 

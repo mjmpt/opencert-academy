@@ -1,14 +1,47 @@
 ---
 id: pmle-l-3.2
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.2
 lang: ja
-title: "Agent Platform 上のカスタム学習ジョブ"
-summary: "管理型実行として特注学習を走らせるカスタムジョブ、コードと成果物を保持するステージングバケット、最小権限に従うサービスアカウント、実行記録を保つ実験連携、出力をゲートする登録を扱います。"
+title: Agent Platform 上のカスタム学習ジョブ
+summary: 管理型実行として特注学習を走らせるカスタムジョブ、コードと成果物を保持するステージングバケット、最小権限に従うサービスアカウント、実行記録を保つ実験連携、出力をゲートする登録を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+  title: Serverless training overview (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Serverless training overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+  title: Run training job with experiment tracking (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Run training job with experiment tracking
+- url: https://docs.cloud.google.com/storage/docs/buckets
+  title: About Cloud Storage buckets (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - About Cloud Storage buckets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 音声分析チームは、BigQuery ML と AutoML が提供しないモデルアーキテクチャを必要としています。学習スクリプトは Cloud Storage のファイルを期待し、ステージングバケットにチェックポイントを書き、実験に指標を記録します。プラットフォームエンジニアは、正しい識別子、ステージング場所、実験連携でカスタム学習ジョブとして走らせ、手動ファイル移動なしに学習済みモデルをレジストリチームに渡さなければなりません。
+:::
+
+
+:::predict カスタムジョブは学習テーブルを読めますが、チェックポイントの書き込みに失敗します。同じスクリプトはエンジニアの広範な個人認証情報では成功します。安全な管理上の修正は何ですか。また、実行記録にはどの証拠を残すべきですか？
+Answer: ジョブのサービスアカウントに、設定済みチェックポイント保存先への必要最小限の書き込み権限を付与します。そのIDで再実行し、スクリプトまたはイメージ、データ識別子、サービスアカウント、ステージングパス、パラメータ、指標を実験に記録します。
+:::
 
 ## 押さえておくべきこと
 
@@ -71,21 +104,67 @@ job.run(
 
 カスタムジョブは、識別子、ステージング、追跡が取り付けられた管理型本番実行です。スクリプト内のアーキテクチャは特注で構いません。その周囲の枠は標準で、レビューされ、チームをまたいで同一であるべきです。そのため運用者は1つのパターンをよく学べます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "pmle-3-2-custom-job-branch",
+  "type": "branch",
+  "title": "管理対象の学習ジョブを安全に修復する",
+  "start": "checkpoint_failure",
+  "nodes": {
+    "checkpoint_failure": {
+      "prompt": "管理対象のカスタムジョブは入力を正常に読み込みますが、チェックポイントを書き込めません。エンジニアのアカウントには書き込み権限があります。適切な対応はどれですか？",
+      "choices": [
+        {
+          "label": "エンジニアの認証情報をスクリプトの環境に入れる",
+          "outcome": "ジョブが個人の秘密情報と、より広いアクセス権に依存します。",
+          "verdict": "avoid",
+          "explain": "個人の認証情報を埋め込むと漏えい範囲が広がり、従業員アカウントへの依存も生じます。ジョブのIDとリソース単位のアクセス制御を使います。"
+        },
+        {
+          "label": "ジョブのサービスアカウントに必要なチェックポイント書き込み権限だけを付与する",
+          "next": "artifact_handoff",
+          "outcome": "実行時に、宣言されたIDと必要なストレージパスを使用できます。",
+          "verdict": "best",
+          "explain": "ジョブは設定されたサービスアカウントで実行されます。そのIDに必要最小限の権限を設定し、個人の認証情報を借りずにジョブからパスをテストします。"
+        }
+      ]
+    },
+    "artifact_handoff": {
+      "prompt": "学習が完了し、モデル成果物が書き込まれました。プラットフォームチームはデプロイ担当へどう引き渡すべきですか？",
+      "choices": [
+        {
+          "label": "実行IDとデータIDを付けて、正確な出力を登録する",
+          "outcome": "レビュー担当者は登録したバージョンを管理対象の学習実行まで追跡できます。",
+          "verdict": "best",
+          "explain": "出力は成果物であり、自動的にデプロイされるものではありません。正確なバージョンを登録し、実験とデータへの関連付けを維持して、昇格判定を通じて評価します。"
+        },
+        {
+          "label": "ワークステーションにダウンロードし、新しい名前でアップロードする",
+          "outcome": "生成元の実行との確かな関連付けが引き継ぎで失われます。",
+          "verdict": "avoid",
+          "explain": "手作業でコピーするとバージョンの取り違えが起きやすくなり、記録された系統情報も途切れます。設定済みの出力先をジョブと登録記録に結び付けたままにします。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 学習サービスアカウントに広いプロジェクトロールを付与すること。
 - バケット名とデータ経路を学習コード内にだけ埋めること。
 - 再実行間でコンテナイメージと依存が固定されていないこと。
 - 成果物をノートパソコンにダウンロードし、ジョブへの来歴を失うこと。
 - 長い学習実行向けの失敗アラートやログ保持がないこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アーキテクチャや特徴量が特注でなければならないときにカスタムジョブを使う。
 - ステージングバケット、エントリーポイント、サービスアカウントを明示設定する。
 - ジョブを実験追跡記録に結び付ける。
 - デプロイ前にジョブ出力を登録する。
 - 学習識別子に最小権限を適用する。
+:::
 
 ## まとめ
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A lending team wants a default risk model, but the feature table mixes application data, bureau scores and collections notes from three years of systems. The ML engineer is asked to explore before any model talk: what columns exist, which values are missing, how labels are distributed, and whether bureau scores were even available at application time. The exploration report must end with a training table definition the modelling team can defend in review.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,21 @@ A final exploration artefact ties the findings together: a one page data contrac
 
 Exploration ends when each finding has a recorded decision. Grain, label definition, missingness cause and join timing all belong in the training table contract. Modelling starts from that contract, not from a raw table dump.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Joining tables at different grains and training on duplicated rows without noticing.
 - Reporting accuracy on a rare label problem where the majority class dominates.
 - Imputing missing values before asking why they are missing.
 - Joining current snapshot values that were recorded after the prediction moment.
 - Running full table profiles with no filter or column discipline and paying for it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the grain before joining tables for training.
 - Read label distribution and missingness by segment and time.
 - Apply point in time joins to prevent leakage.
 - Use filtered, column limited queries to control cost.
 - Record exploration decisions in a training table contract.
+:::
 
 ## Summary
 
@@ -106,3 +106,59 @@ Exploration ends when each finding has a recorded decision. Grain, label definit
 - Missingness has causes that change the fix.
 - Point in time joins prevent future leakage.
 - Cost discipline applies to exploration queries.
+
+### Case evidence and decision
+
+The exploration query returns 4.8 million application rows, but the expected monthly intake is 1.6 million. A joined bureau table contains multiple snapshots per application. The analyst suspects duplicate source ingestion. That is possible, but the join key and grain provide a more immediate explanation: joining one application to three bureau snapshots multiplies rows. A separate count of distinct application IDs before and after the join confirms the multiplication. The team should select the snapshot available at or before application time, then assert one row per application in the training table. Another concern is whether the apparent default rate changed after the join. Compare label counts at the base application grain and after the corrected join. Partition filters constrain the scan, while selecting only required columns keeps the investigation affordable. A count alone cannot identify the cause; grain, key cardinality, and timestamp semantics together resolve it. Save the query and row-count checkpoints so future source changes surface as explicit contract failures.
+
+:::predict A join triples row count while distinct application IDs remain unchanged, and the bureau table has three snapshots per application. What is the diagnosis and fix?
+The join multiplies the application grain. Select the latest snapshot available at application time and assert one output row per application.
+:::
+
+```oca-lab
+{
+  "id": "pmle-21-grain-audit",
+  "title": "Application table grain audit",
+  "type": "branch",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "id": "rows",
+      "prompt": "A joined training table has three times the expected row count. The bureau source has three timestamped snapshots per application. What should the analyst verify?",
+      "choices": [
+        {
+          "label": "Compare distinct application IDs and inspect join cardinality by application.",
+          "verdict": "best",
+          "outcome": "The row multiplication is isolated to the one-to-many bureau join.",
+          "explain": "The matching row count pattern points to join grain. Distinct-key and cardinality checks distinguish it from duplicated ingestion.",
+          "next": "followup"
+        },
+        {
+          "label": "Delete all repeated application IDs from the final table.",
+          "verdict": "avoid",
+          "outcome": "Valid snapshot history would be discarded without a point-in-time rule.",
+          "explain": "Blind deduplication can select an unavailable future snapshot. Establish the eligible timestamp first."
+        }
+      ]
+    },
+    "followup": {
+      "id": "snapshot",
+      "prompt": "The prediction moment is application submission, and bureau snapshots arrive later as well as earlier. Which table rule is suitable?",
+      "choices": [
+        {
+          "label": "Select the newest snapshot in the table for every application.",
+          "verdict": "avoid",
+          "outcome": "Later bureau information can leak into historical examples.",
+          "explain": "Newest overall may be after submission. That makes offline training use information unavailable when the prediction was made."
+        },
+        {
+          "label": "Select the latest bureau snapshot at or before submission and assert one row per application.",
+          "verdict": "best",
+          "outcome": "The join preserves application grain and point-in-time availability.",
+          "explain": "This rule respects both the one-row training grain and what the service could know at scoring time."
+        }
+      ]
+    }
+  }
+}
+```

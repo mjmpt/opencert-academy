@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A pricing team has a notebook that sometimes beats the current price book and sometimes crashes on a missing column. The product manager asks for a model next month. The ML engineer proposes a disciplined prototype sprint: reproduce the current price book as a baseline, build one clean feature table, train one simple model, evaluate on later quotes, and only then consider complexity. The team needs a workflow that converts notebook exploration into a promotion candidate without heroics.
+:::
+
+
+:::predict The churn prototype reports stronger ranking on a random split, but the latest month is absent from evaluation and the largest misses cluster among customers with recent support contacts; what should the lead require before approval?
+Answer: Compare the baseline and candidate on the same later time period, inspect the support-contact error cluster with domain staff, and record whether it needs a feature change or an accepted limitation before a scripted rerun is considered for promotion.
+:::
 
 ## What you need to know
 
@@ -77,21 +82,21 @@ Threshold economics deserve one worked pass because notebooks often stop at rank
 
 The workflow converts exploration into evidence. Baselines, frozen tables, tracked reruns and business unit metrics are the four artefacts a promotion review should demand, and a notebook that produces all four has done its job.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Starting with a complex model and no baseline to beat.
 - Trusting notebook results produced by out of order cell execution.
 - Prototyping on hand cleaned files the pipeline cannot reproduce.
 - Reporting ranking metrics without the operating threshold and its cost.
 - Promoting without reviewing the largest errors with domain staff.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build the baseline on identical evaluation rows.
 - Restart and run notebooks top to bottom before trusting results.
 - Version feature tables, labels and split dates.
 - Translate metrics into business units and threshold costs.
 - Review errors by cluster before promotion.
+:::
 
 ## Summary
 

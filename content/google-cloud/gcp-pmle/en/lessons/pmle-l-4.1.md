@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A trained fraud model sits in the registry while the payments service still calls a rule engine. The ML engineer must deploy a specific registry version to an endpoint, wire the payments service to request online predictions, and prove the response contains everything the decision logic needs. Product wants a staged rollout, so the deployment plan includes traffic control and a rollback version named before the first request shifts.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,77 @@ Caller integration testing deserves a staged example because endpoint deployment
 
 A serving deployment is four explicit choices plus a proof request. Version, shape, replicas and traffic split recorded in the ticket make rollout, cost review and rollback mechanical. Vague deployments turn each of those moments into archaeology during an incident.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A customer support endpoint begins returning a higher share of empty predictions immediately after a deployment. The alert is real, but the cause is not yet established. One hypothesis is a model regression. Another is that the caller started omitting a required feature, or that a request schema changed. Compare the deployed model version, endpoint traffic allocation, request fields and response status for the affected time window. Send a small set of approved golden requests through the serving contract and compare response shape and expected ranges with the recorded baseline. Do not retry every failure blindly: a malformed request will fail repeatedly, while transient capacity errors may recover. Separate client errors, server errors and valid responses with poor quality. A traffic split can limit exposure, but only if both versions receive comparable request populations and the split is recorded. Keep the prior version available until the candidate passes the defined quality and latency checks. The caller should own a bounded fallback when product policy permits one; silently substituting a default prediction can hide a broken contract.
+
+:::predict After a new endpoint version, empty responses rise. The request schema also changed that morning. What evidence should decide whether to roll back?
+Compare version-labelled responses and request fields against golden requests, then assess quality and error rates by version. A model rollback is warranted if the candidate is implicated under equivalent valid inputs. If requests are malformed across versions, repair the caller contract instead.
+:::
+
+```oca-lab
+{
+  "id": "gcp-pmle-endpoint-contract",
+  "type": "branch",
+  "title": "Endpoint contract triage",
+  "prompt": "Traffic to a newly deployed model version is producing empty responses.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Candidate golden requests fail while incumbent requests return the expected schema. What should the operator do?",
+      "choices": [
+        {
+          "label": "Increase candidate traffic to gather examples faster.",
+          "verdict": "avoid",
+          "outcome": "Exposure grows before diagnosis",
+          "explain": "More traffic increases impact and yields uncontrolled evidence. Preserve the incumbent path while validating candidate behaviour."
+        },
+        {
+          "label": "Pause candidate exposure, compare candidate request and response fields with the serving contract, and retain version-labelled evidence.",
+          "verdict": "best",
+          "outcome": "Candidate exposure is contained",
+          "explain": "The incumbent golden request passes and the symptom is candidate-specific. Contract comparison can identify a deployment mismatch.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "Both versions fail only when the caller omits a required field. What is the correct next action?",
+      "choices": [
+        {
+          "label": "Fix the caller to send the required field, then replay approved golden requests against both versions.",
+          "verdict": "best",
+          "outcome": "The shared input defect is corrected",
+          "explain": "Version-independent failure under malformed input identifies the caller contract as the cause."
+        },
+        {
+          "label": "Roll back the candidate and make no caller change.",
+          "verdict": "avoid",
+          "outcome": "A shared request defect remains",
+          "explain": "The same malformed input breaks both versions, so reverting only the candidate does not fix the contract violation."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - Deploying an unregistered file path instead of a registry version.
 - Shifting all traffic at once with no incumbent slice to roll back to.
 - Skipping the golden request test for input and output shapes.
 - Leaving the fallback decision for timeouts implicit in caller code.
 - No traffic record, so nobody can state which version served a disputed request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bind registry version, shape and replicas in deployment.
 - Send online requests for interactive decisions.
 - Use traffic splits for staged rollout.
 - Test response shape with a golden request.
 - Define caller fallback for serving failures.
+:::
 
 ## Summary
 

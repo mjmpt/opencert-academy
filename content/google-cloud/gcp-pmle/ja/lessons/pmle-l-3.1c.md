@@ -1,14 +1,47 @@
 ---
 id: pmle-l-3.1c
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.1
 lang: ja
-title: "プロトタイプを本番モデル設計へスケールする"
-summary: "プロトタイプは信号を証明し、設計は運用を証明し、管理されたデータ経路が便利な抽出に代わり、提供形状は呼び出し元期限に従い、昇格ゲートが本番トラフィックを守り、所有者とトリガーがモデルを生かし続けます。"
+title: プロトタイプを本番モデル設計へスケールする
+summary: プロトタイプは信号を証明し、設計は運用を証明し、管理されたデータ経路が便利な抽出に代わり、提供形状は呼び出し元期限に従い、昇格ゲートが本番トラフィックを守り、所有者とトリガーがモデルを生かし続けます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+  title: Serverless training overview (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Serverless training overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+  title: Introduction to Model Registry (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+  title: Get online inferences from a custom trained model (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Get online inferences from a custom trained model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プロトタイプは、単一フラットファイルの先月データでノートブックで良くスコアリングします。製品チームは来週すべての顧客向けにライブ化したいと考えています。ML 責任者は投入をブロックし、スケーリング設計を求めます。データ更新、学習頻度、提供形状、評価ゲート、所有権です。プロトタイプは信号を証明しました。設計課題は、その信号を無言の劣化なく本番量で運べることがモデルの周囲システムで証明できるかです。
+:::
+
+
+:::predict 再学習パイプラインはオフライン指標を通過しましたが、直近の本番週では特徴量の鮮度遅延とタイムアウト数の増加が見られます。スコアを根拠に候補を昇格すべきですか。また、別の原因として何を調べるべきですか？
+Answer: 提供経路を理解するまで昇格を保留します。特徴量配信の古さとエンドポイント容量またはタイムアウト動作を、モデル品質とは分けて調査し、該当する運用ゲートを通じて候補を検証します。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,21 +96,21 @@ for key, value in operating_plan.items():
 
 プロトタイプのスケーリングは、主に証明された信号の周囲に本番義務を追加することです。データガバナンス、提供形状、昇格ゲート、所有権が重要な追加4つであり、それぞれ最初の本番実行前に特定できます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 管理された更新経路なしにノートブック抽出から投入すること。
 - バッチ抽出で学習しながら異なるライブ変換から提供すること。
 - エンドポイントや新鮮特徴量が利用不可なときのフォールバックがないこと。
 - 評価ゲートや登録バージョンなしのファイルコピーによる昇格。
 - ライブモデル向けの名前付き所有者や再学習トリガーがないこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 規模で抽出を管理されたデータ経路に置き換える。
 - 学習と提供の特徴量定義を合わせる。
 - 呼び出し元期限から提供形状を選ぶ。
 - 評価とレジストリバージョンを通して昇格をゲートする。
 - 所有者、頻度、トリガー、ロールバックを特定する。
+:::
 
 ## まとめ
 

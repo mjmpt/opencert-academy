@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A demand forecasting model degrades after a promotion campaign changes ordering patterns, but the monthly retrain is two weeks away. The ML lead designs retraining triggers beyond the calendar: scheduled refreshes as the floor, drift alerts from model monitoring as an early warning, and performance decay on fresh labels as the decisive signal. Each trigger needs a threshold, an owner and a guard against retraining on broken data.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,74 @@ Trigger evidence snapshots deserve storage discipline. Each fired run retains th
 
 Triggers decide when to run the pipeline. Schedules set the freshness floor, sustained drift opens investigations, and fresh label decay provides decisive evidence. Guardrails and pause controls keep automation honest, and gates retain sole authority over promotion.
 
-## Common pitfalls
+:::predict A weekly risk model retraining job ran Monday as scheduled. The feature distribution alert also crossed its threshold, but the latest labels cover only 18% of the affected week and the alert is concentrated in one source. Should the team immediately promote a retrained model?
+No. First verify source freshness and validate whether the feature shift is real. Label coverage is too incomplete to establish quality decay, and the source concentration supports a data issue as a competing explanation. Record the trigger, wait for reliable labels or repair the source, then evaluate a candidate through the normal gate.
 
+For a risk model, separate a trigger signal from a retraining decision. Suppose a seven-day feature alert starts after a single source changes its category encoding, but the model version and other source distributions remain stable. Genuine population change is one explanation. A source transformation defect is another. Compare raw source values, transformed feature values, freshness and the affected slice before authorizing a candidate. If the new encoding maps a valid category to null, repair and backfill the source, then replay the trigger window. If the shift remains across independent sources and mature labels confirm worse outcomes, the evidence supports a training candidate. Preserve the alert threshold, window, source versions and label coverage with the run record. This makes later review able to distinguish a useful early warning from a noisy alert that happened to coincide with the weekly schedule.
+:::
+
+```oca-lab
+{
+  "id": "pmle-gcp-52-trigger-evidence",
+  "type": "branch",
+  "title": "Choose a retraining trigger",
+  "prompt": "The fraud feature alert followed a late source partition. Decide whether the trigger has enough evidence to launch a candidate.",
+  "start": "trigger",
+  "nodes": {
+    "trigger": {
+      "prompt": "The weekly schedule is due, but only 91% of partitions arrived and the drift alert is limited to the late source. What should happen first?",
+      "choices": [
+        {
+          "label": "Start training from the available rows because a drift alert proves the model is stale.",
+          "verdict": "avoid",
+          "outcome": "A source condition is mistaken for model decay",
+          "explain": "The alert follows a missing partition and cannot establish quality loss. Training on partial data may encode the outage into the candidate."
+        },
+        {
+          "label": "Wait for completeness or record an approved exception, then deduplicate the scheduled and event trigger by window key.",
+          "verdict": "best",
+          "outcome": "Trigger evidence is incomplete",
+          "explain": "The schedule establishes cadence, not readiness. The concentrated alert and missing partition make a source fault plausible; use the existing window key to avoid duplicate runs.",
+          "next": "decision"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "Labels mature four days later and confirm quality loss across three sources. What is the next decision?",
+      "choices": [
+        {
+          "label": "Repair or backfill the complete window, then evaluate a candidate against the incumbent through the defined gate.",
+          "verdict": "avoid",
+          "outcome": "Evidence supports action, but not bypassing controls",
+          "explain": "Cross-source quality loss supports retraining, while complete inputs and candidate evaluation remain necessary to establish that the fix improves outcomes."
+        },
+        {
+          "label": "Keep the alert record, verify the complete backfill, and launch one candidate using the governed trigger record.",
+          "verdict": "best",
+          "outcome": "The trigger now has complete evidence",
+          "explain": "Mature labels and multi-source impact resolve the source-only explanation. A complete backfill and one keyed run preserve reproducibility."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Calendar only retraining that misses regime changes between runs.
 - Retraining on one day drift blips with no sustained window rule.
 - Performance triggers firing on tiny labelled samples.
 - Automatic triggers with no owner, rationale or pause control.
 - Trigger thresholds loosened because gates keep blocking honestly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Set schedule cadence from measured decay and label delay.
 - Require sustained, material drift before retraining.
 - Fire performance triggers on volume protected floors.
 - Route every trigger through the same pipeline gates.
 - Record trigger evidence and review firing rates.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A churn model lives as a notebook, a manual SQL run and a wiki page with deployment steps. Every monthly refresh depends on one analyst remembering the order of operations. The ML lead commissions an end to end pipeline: scheduled feature builds, training, evaluation gate, registry promotion, deployment and monitoring hooks, with artefacts flowing between stages. The design review must settle stage boundaries and failure behaviour before anyone writes pipeline code.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,29 @@ Stage failure ownership deserves explicit naming because pipelines fail at bound
 
 Stage contracts, artefact identifiers and gate authority are the architecture. Code choices inside stages matter less than the boundaries between them, because boundaries decide who owns failures and where quality authority sits. Design the boundaries first, then implement stages inside them with standard patterns.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A scheduled pipeline starts twice for the same business date after an operator retries a delayed trigger. Both runs train successfully, and one registers a candidate before the other finishes. A team member attributes the duplicate to a scheduler defect; another notes that the pipeline has no stable run key. Inspect trigger timestamps, input snapshot identifiers, pipeline run IDs, registry versions and promotion records. If both executions use the same date and source snapshot, the design must make duplicate handling explicit even if the scheduler behaved as designed. Derive a stable identity from the intended data window and relevant source versions, then ensure registration and promotion check that identity. Do not collapse distinct data snapshots just because they share a calendar date. Separate retryable stage failure from a completed promotion so a rerun resumes safely without creating a second release. Gate outputs should include evaluation evidence and the exact candidate artefact. Test a failed gate, an interrupted run and duplicate triggers before relying on the schedule. The pipeline is operationally correct only when its recovery and failure paths preserve the same promotion policy as its successful path.
+
+:::predict Two runs for one date finish with different registry versions after an operator retry. Which pipeline control is missing?
+A stable run identity tied to the data window and source versions, enforced at registration and promotion. Scheduler retries are normal; the pipeline must distinguish a safe retry from a second promotion.
+:::
+
+:::warning Common pitfalls
 - A pipeline that is a notebook with pauses and no artefact contracts.
 - Deployment following training with no quality gate in between.
 - Gate logic scraping logs instead of reading an evaluation report.
 - Overlapping triggers promoting twice from the same data window.
 - Happy path only designs with no per stage failure behaviour.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Chain lifecycle stages with named artefacts between them.
 - Place evaluation gates with authority to block promotion.
 - Use human approval for high impact changes.
 - Tie run identity to data windows for idempotency.
 - Specify failure behaviour per stage.
+:::
 
 ## Summary
 

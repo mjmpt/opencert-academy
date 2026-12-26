@@ -29,9 +29,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturer asks for five capabilities in one programme: read invoice fields, classify defect photos, forecast spare part demand, summarise maintenance notes and score failure risk from sensor tables. The architecture lead must assign each capability to a build path and defend the choices on cost, complexity, latency and scalability. Training everything from scratch would exhaust the team, and buying everything as an API would miss the risk model that uses proprietary sensor history.
+:::
+
+
+:::predict A product team needs a nightly customer ranking table, accepts a four-hour completion window, and has no interactive caller; the prototype uses a supported managed model but its custom endpoint estimate includes idle replicas, what path should the architecture review prefer and why?
+Answer: Prefer scheduled batch prediction if the model and workflow fit the managed batch path, because the caller needs completed table results rather than request-time responses and the endpoint's idle capacity adds cost without meeting a stated need.
+:::
 
 ## What you need to know
 
@@ -87,21 +92,67 @@ The decision sheet earns its keep when volumes change, which they always do. Sup
 
 The path follows from data advantage plus operating constraints. Write the deciding constraint beside each choice so future teams can revisit the decision when volumes change. A choice without its deciding constraint recorded becomes unchallengeable folklore.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pmle-3-1-serving-shape-branch",
+  "type": "branch",
+  "title": "Choose a prediction path from caller evidence",
+  "start": "caller_need",
+  "nodes": {
+    "caller_need": {
+      "prompt": "A service must score a request in 150 ms and has a measured tenfold peak. Which architecture path should the design review test?",
+      "choices": [
+        {
+          "label": "A scheduled batch job that writes a table overnight",
+          "outcome": "The output arrives after the caller needs its decision.",
+          "verdict": "avoid",
+          "explain": "Batch fits asynchronous table consumption. It cannot satisfy a request-time response contract, so choosing it would leave the stated caller without a timely score."
+        },
+        {
+          "label": "An online endpoint sized and tested for peak demand",
+          "next": "endpoint_gate",
+          "outcome": "The serving option matches the interactive caller and measurable peak.",
+          "verdict": "best",
+          "explain": "The latency target and burst shape make online serving the candidate to validate. Capacity, feature access, and failure behavior still need measurement before launch."
+        }
+      ]
+    },
+    "endpoint_gate": {
+      "prompt": "The endpoint meets latency in a quiet test but times out during the forecast peak. What should the owner do before launch?",
+      "choices": [
+        {
+          "label": "Raise the timeout and declare the endpoint ready",
+          "outcome": "Longer waits can hide overload without meeting the caller contract.",
+          "verdict": "avoid",
+          "explain": "Changing a timeout does not demonstrate throughput or a safe caller experience. Keep the gate open until peak behavior and the response contract are both addressed."
+        },
+        {
+          "label": "Validate capacity and fallback behavior at representative peak load",
+          "outcome": "The launch gate now covers both normal response and degraded behavior.",
+          "verdict": "best",
+          "explain": "A quiet test does not establish peak readiness. Test the expected load, confirm capacity settings, and verify that callers have an approved fallback when scoring is unavailable."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Training custom models for standard tasks that managed APIs already solve.
 - Buying API behaviour for a task whose value lies in proprietary labels.
 - Choosing on benchmark quality while ignoring latency at real volume.
 - Forgetting operating cost and on call burden in the comparison.
 - Never revisiting the choice when volume grows by an order of magnitude.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign build paths from task shape and data advantage.
 - Score cost, complexity, latency and scalability together.
 - Prototype the top two paths on representative data.
 - Include operating shape in prototype tests.
 - Record the deciding constraint for each choice.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Finance notices the training bill tripled while model quality barely moved. The ML lead audits recent runs: oversized shapes idling on input waits, a tuning study with hundreds of trials on the largest configuration, and checkpoints written so often they dominate step time. She needs a throughput review that ties every hardware decision to cost per experiment and a rule for when a bigger machine is simply renting idle capacity.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,29 @@ Utilisation dashboards earn their keep when they split idle time by cause. Input
 
 Throughput work is bottleneck work. Profile evidence decides whether money goes to data paths, hardware shapes or study budgets, and cost per experiment keeps the conversation in units finance and engineers share. Renting idle capacity is the failure the audit exists to prevent.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+The Tuesday training queue is slow, but the job dashboard shows GPU utilisation near zero and feature extraction consuming most elapsed time. The team initially blames an undersized accelerator because the model is large. A second engineer points out that accelerator resize changed neither input throughput nor the wait between data partitions. Compare stage duration, examples processed per second, accelerator duty cycle and cost for the same fixed run before changing shape. If CPU preprocessing is serial or storage reads are throttled, buying a larger accelerator raises hourly spend while leaving the critical path intact. If accelerator duty cycle is high and batches arrive continuously, shape or batch tuning becomes plausible. Repeat runs on the same data snapshot, code revision and evaluation settings. Record warmup separately from steady state and include failed or abandoned tuning runs in experiment cost. A throughput gain that changes numerical behaviour, sampling or convergence is not a free infrastructure improvement. Check quality against the same acceptance criteria before declaring it successful.
+
+:::predict GPU usage stays low while data preparation dominates wall time. What should the team investigate first?
+Investigate preprocessing and input delivery, then remeasure the fixed workload before changing accelerator size. Low accelerator utilisation paired with a longer upstream stage is evidence that the accelerator is waiting. A larger shape is justified only after measurements show compute saturation.
+:::
+
+:::warning Common pitfalls
 - Buying larger shapes against an input bottleneck.
 - Budgeting studies by trial count while ignoring shape cost.
 - Checkpoint schedules that dominate step time.
 - Throughput changes adopted without a held out quality check.
 - Continuing tuning after compute saturation at high utilisation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Profile step time breakdown before changing hardware.
 - Express spend as cost per experiment at real utilisation.
 - Budget studies as approved numbers before launch.
 - Verify quality after throughput changes.
 - Stop throughput tuning at compute saturation.
+:::
 
 ## Summary
 

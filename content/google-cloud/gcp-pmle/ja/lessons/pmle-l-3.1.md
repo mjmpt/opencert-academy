@@ -1,14 +1,52 @@
 ---
 id: pmle-l-3.1
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.1
 lang: ja
-title: "タスクによる構築経路の選択: API、BigQuery ML、AutoML、カスタム、基盤モデル"
-summary: "タスク形状とデータの優位性が構築経路を選び、コスト、複雑さ、レイテンシ、スケールが同時にトレードオフし、管理経路、カスタム学習、基盤モデルの適合と、制約下での候補プロトタイピングを扱います。"
+title: 'タスクによる構築経路の選択: API、BigQuery ML、AutoML、カスタム、基盤モデル'
+summary: タスク形状とデータの優位性が構築経路を選び、コスト、複雑さ、レイテンシ、スケールが同時にトレードオフし、管理経路、カスタム学習、基盤モデルの適合と、制約下での候補プロトタイピングを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+  title: Introduction to ML in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to ML in BigQuery
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview
+  title: AutoML training overview (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - AutoML training overview
+- url: https://docs.cloud.google.com/gemini/platform/models/model-garden
+  title: Model garden overview (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Model garden overview
+- url: https://docs.cloud.google.com/vision/docs/drag-and-drop
+  title: Try the Cloud Vision API (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Vision API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 製造業者は1プログラムで5つの能力を求めています。請求書項目の読み取り、欠陥写真の分類、スペアパーツ需要の予測、保全メモの要約、センサーテーブルからの故障リスクスコアリングです。アーキテクチャ責任者は各能力を構築経路に割り当て、コスト、複雑さ、レイテンシ、拡張性で選択を正当化しなければなりません。すべてをゼロから学習するとチームは疲弊しますが、すべてを API として買うと、独自センサー履歴を使うリスクモデルを見逃します。
+:::
+
+
+:::predict 製品チームは夜間の顧客ランキングテーブルを必要とし、完了まで4時間を許容します。対話型の呼び出し元はありません。プロトタイプは対応済みの管理型モデルを使っていますが、カスタムエンドポイントの見積もりには待機レプリカが含まれています。アーキテクチャレビューでは、どの経路を、なぜ優先すべきですか？
+Answer: モデルとワークフローが管理型バッチ経路に適合するなら、スケジュール済みバッチ予測を優先します。呼び出し元が必要なのはリクエスト時の応答ではなく完成したテーブル結果であり、エンドポイントの待機容量は要件を満たさずにコストを増やすためです。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,21 +102,67 @@ for cap in capabilities:
 
 経路はデータ優位性と運用制約から従います。各選択のそばに決定的な制約を書き、量が変わったときに将来チームが決定を見直せるようにしてください。決定的な制約を記録しない選択は、異議申し立てできない伝承になります。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "pmle-3-1-serving-shape-branch",
+  "type": "branch",
+  "title": "呼び出し元の要件から予測経路を選ぶ",
+  "start": "caller_need",
+  "nodes": {
+    "caller_need": {
+      "prompt": "サービスはリクエストを150 ms以内にスコアリングする必要があり、ピーク負荷は実測で通常の10倍です。設計レビューではどのアーキテクチャを検証すべきですか？",
+      "choices": [
+        {
+          "label": "夜間にテーブルへ書き込むスケジュール済みバッチジョブ",
+          "outcome": "呼び出し元が判断を必要とする時刻より後に出力が届きます。",
+          "verdict": "avoid",
+          "explain": "バッチ処理は非同期のテーブル利用に適しています。リクエスト時の応答要件は満たせないため、これを選ぶと呼び出し元に必要なタイミングでスコアを返せません。"
+        },
+        {
+          "label": "ピーク需要に合わせて容量を設定し、試験するオンラインエンドポイント",
+          "next": "endpoint_gate",
+          "outcome": "このサービング方式は対話型の呼び出し元と実測ピークに合っています。",
+          "verdict": "best",
+          "explain": "レイテンシ目標と負荷の急増を踏まえると、オンラインサービングが検証候補です。公開前に容量、特徴量へのアクセス、障害時の動作を測定する必要があります。"
+        }
+      ]
+    },
+    "endpoint_gate": {
+      "prompt": "エンドポイントは低負荷のテストではレイテンシ要件を満たしますが、予測されるピーク時にタイムアウトします。公開前に担当者がすべきことは何ですか？",
+      "choices": [
+        {
+          "label": "タイムアウトを延ばしてエンドポイントの準備完了を宣言する",
+          "outcome": "待ち時間が延びても、過負荷を隠すだけで呼び出し元との契約を満たせない場合があります。",
+          "verdict": "avoid",
+          "explain": "タイムアウトの変更だけでは、スループットや安全な利用体験を証明できません。ピーク時の動作と応答要件の両方に対処するまで、判定を保留します。"
+        },
+        {
+          "label": "想定ピーク負荷で容量とフォールバック動作を検証する",
+          "outcome": "公開判定で通常時の応答と縮退時の動作の両方を確認できます。",
+          "verdict": "best",
+          "explain": "低負荷のテストではピーク時の準備状況を示せません。予想負荷を試し、容量設定を確認し、スコアリングできない場合に承認済みの代替手段が呼び出し元に提供されることを検証します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 管理型 API がすでに解く標準タスクにカスタムモデルを学習すること。
 - 価値が独自ラベルにあるタスクに API 動作を買うこと。
 - 本物の量でのレイテンシを無視してベンチマーク品質で選ぶこと。
 - 比較で運用コストと当番負担を忘れること。
 - 量が桁変わりしたときに選択を見直さないこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - タスク形状とデータ優位性から構築経路を割り当てる。
 - コスト、複雑さ、レイテンシ、拡張性を一緒にスコアリングする。
 - 代表データで最有力2経路をプロトタイピングする。
 - プロトタイプテストに運用形状を含める。
 - 各選択の決定的な制約を記録する。
+:::
 
 ## まとめ
 

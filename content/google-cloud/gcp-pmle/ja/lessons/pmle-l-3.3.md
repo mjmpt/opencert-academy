@@ -1,14 +1,47 @@
 ---
 id: pmle-l-3.3
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.3
 lang: ja
-title: "学習ハードウェアの選択: CPU、GPU、TPU マシン形状"
-summary: "ワークロード形状とフレームワークがハードウェア適合を決め、マシン形状がデバイス、メモリ、入力経路のバランスを取り、クォータとリージョンが実際のスケジュールを制約し、利用率が実現学習コストを支配し、証拠が希少キャパシティで依頼順を上回ります。"
+title: '学習ハードウェアの選択: CPU、GPU、TPU マシン形状'
+summary: ワークロード形状とフレームワークがハードウェア適合を決め、マシン形状がデバイス、メモリ、入力経路のバランスを取り、クォータとリージョンが実際のスケジュールを制約し、利用率が実現学習コストを支配し、証拠が希少キャパシティで依頼順を上回ります。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/compute/docs/gpus
+  title: GPU machine types (Compute Engine)
+  checked: 2026-12-10
+  expect:
+  - GPU machine types
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/overview
+  title: Serverless training overview (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Serverless training overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/distributed-training
+  title: Distributed training (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Distributed training
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 チーム3つが来月のアクセラレータを依頼します。表形式チームは、CPU で1時間で終わる勾配ブースティング実行に GPU を求めています。視覚チームは期限を外す画像学習に GPU ワーカーが必要です。言語チームは TPU マシンタイプが自社学習フレームワークに合うか尋ねます。プラットフォーム責任者は、依頼順ではなくワークロード証拠で希少アクセラレータキャパシティを割り当て、負けたチームにクォータとリージョン制限を説明しなければなりません。
+:::
+
+
+:::predict GPUの利用枠1つを3件が求めています。表形式データのジョブはCPUで既に50分で完了します。画像チームの実行は計算律速で使用率93%ですが、期限に間に合いません。TPUの依頼にはフレームワーク互換性の試行がありません。割り当てを最も強く裏付ける証拠を持つのはどのチームですか？
+Answer: マシン形状のメモリ適合性とリージョンクォータを条件として、画像チームが最も強い根拠を持ちます。試行で計算律速による期限超過が示されています。表形式チームとTPU依頼には、希少な容量を使う前にワークロード固有の証拠が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,21 +97,21 @@ for req in requests:
 
 ハードウェア割り当ては証拠演習です。利用率試行、メモリ適合、フレームワークサポート、クォータチェックが、誰が希少アクセラレータを得るかを決めます。最大形状は、プロファイルされていない依頼への正しい答えであることはまれです。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - CPU ですでに効率よく終わるジョブに GPU を依頼すること。
 - アクセラレータ形状を選ぶときにホストメモリと入力ワーカーを無視すること。
 - 形状のリージョンクォータを確認する前に期限を約束すること。
 - 優先経路がサポートしないハードウェアにフレームワークを強制すること。
 - 完了実行あたりコストではなく時間価格を比較すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークロード証拠に CPU、GPU、TPU 形状を対応付ける。
 - 試行実行から利用率とメモリ適合を求める。
 - 日付を約束する前にクォータとリージョン可用性を確認する。
 - データ経路向けホストリソースのバランスを取る。
 - 完了実行あたりコストでハードウェアを判断する。
+:::
 
 ## まとめ
 

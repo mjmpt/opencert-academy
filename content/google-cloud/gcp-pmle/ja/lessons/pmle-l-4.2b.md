@@ -1,14 +1,42 @@
 ---
 id: pmle-l-4.2b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-4.2
 lang: ja
-title: "推論計算の設定: マシンタイプ、アクセラレータ、共同ホスティング"
-summary: "総提供コストを下げられるより大きなマシン、ターゲットレイテンシでの単位コストが形状を決め、アクセラレータ価値はワークロード固有であり、余裕ポリシーがピーク動作を守り、共同ホスティングは分離と利用率をトレードオフします。"
+title: '推論計算の設定: マシンタイプ、アクセラレータ、共同ホスティング'
+summary: 総提供コストを下げられるより大きなマシン、ターゲットレイテンシでの単位コストが形状を決め、アクセラレータ価値はワークロード固有であり、余裕ポリシーがピーク動作を守り、共同ホスティングは分離と利用率をトレードオフします。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+  title: Configure compute resources for inference (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Configure compute resources for inference
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+  title: Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - Deploy a model by using the gcloud CLI
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/use-tpu
+  title: Deploy a model to Cloud TPU VMs (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Deploy a model to Cloud TPU VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 文書理解エンドポイントが汎用マシンでレイテンシターゲットを外します。ML エンジニアはより大きなマシンとアクセラレータ構成を試行し、レイテンシ、レプリカ需要、時間コストを比較します。財務はなぜより高価なマシンが全体では安くなるのか尋ねます。チームはまた、2つの小さいモデルが2つの待機エンドポイントの代金を払う代わりにデプロイ形状を共有できるか、そして共同ホスティングが分離とアップグレードについて何を変えるか尋ねます。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,21 +91,29 @@ for trial in trials:
 
 推論計算はレイテンシ制約下の単位経済学です。少なく速いレプリカがしばしば多くの安いレプリカを上回り、アクセラレータはモデルが使う場所でのみ払い、プーリングは分離と利用率をトレードオフします。ターゲットレイテンシでの負荷証拠が形状間を決めます。
 
-## よくある落とし穴
+### インシデントレビュー：競合する説明を解決する
 
+2 種類の候補マシン形状は同じリクエスト量を処理できますが、大きい形状は時間単価が高く、観測されたテールレイテンシは低くなっています。時間単価だけを比べると小さい形状が有利になり、ピークレイテンシだけを比べると大きい形状が有利になります。運用上の判断にはサービスとコストの両方の証拠が必要です。同じモデルバージョン、並列度、リクエスト構成、ウォームアップ条件で代表的なトラフィックを流します。同じ時間区間でスループット、p50 とテールレイテンシ、メモリ負荷、アクセラレータ使用率、失敗、サービング総コストを記録します。大きなマシンでレプリカ数を減らしたりキューを避けたりできますが、ワークロードが追加リソースを使う場合に限ります。アクセラレータがアイドル状態なら、価値のないコストが発生しています。複数サービスの同居で使用率は上がる可能性がありますが、デプロイ間で障害とリソース競合が共有されます。共有する前に各サービスのピークと分離要件を評価します。バーストトラフィックとモデル読み込みに備えて余裕を持たせます。定常状態をぎりぎり満たす形状では、更新時に失敗する可能性があります。許容可能なコストと文書化した余裕の範囲でレイテンシ目標を満たす構成を選び、デプロイ後にバージョン別指標で検証します。
+
+:::predict 大きい形状は時間単価が高い一方、テストではテールレイテンシが半減しました。選択前に何を比較すべきですか？
+条件をそろえたワークロードで、必要なスループットに対する総コストを、テールレイテンシ、使用率、失敗、容量の余裕と合わせて比較します。時間単価だけではレプリカ効率が分からず、レイテンシだけでは改善に見合うコストか判断できません。
+:::
+
+:::warning よくある落とし穴
 - 予測あたりコストではなく時間あたりマシン価格を比較すること。
 - カーネルが使えないモデルにアクセラレータを取り付けること。
 - 述べた余裕規則なしにレプリカをサイジングすること。
 - 複合ピーク負荷テストなしにモデルをプーリングすること。
 - 異なるハーネスで測られたレイテンシパーセンタイルを比較すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 形状ごとにレイテンシターゲットでの単位コストを計算する。
 - 試行証拠がゲインを示す場所でアクセラレータを使う。
 - ピークキャパシティと余裕前提を述べる。
 - 複合ピークテスト付きでのみ小さいモデルをプーリングする。
 - 分離が重要な場所では専用リソースを優先する。
+:::
 
 ## まとめ
 

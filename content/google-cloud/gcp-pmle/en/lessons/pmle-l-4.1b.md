@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer needs risk scores for forty million customer rows before a campaign, and a daily refresh for two million rows after that. The ML engineer rejects online endpoints for the backfill: the job has no interactive deadline and would need a small fleet of replicas to finish overnight. Batch prediction over stored data matches the shape. The design must cover input sources, output destinations, failure recovery and how batch results join back to customer records.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,29 @@ Incremental batch scoring needs a correctness argument because daily deltas accu
 
 The caller deadline selects the serving shape. Interactive decisions need endpoints. Stored data scoring with a later consumer needs batch jobs with versioned outputs and quality checks. Many systems run both shapes from one registered version.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+The nightly scoring job completed, yet the finance dashboard has fewer rows than the source snapshot. Completion status alone cannot show whether records were filtered intentionally, rejected, or lost in a partial write. First compare source snapshot identity and row counts with the batch job input manifest. Then inspect job state, output location, schema, partition dates, rejected-row records and duplicate keys. A late-arriving partition is one explanation; a changed eligibility rule is another. Resolve them by reconciling counts by partition and applying the documented filter to a small sample. Do not publish a partially written destination just because the job reports success. Write to a run-scoped destination, validate completeness and uniqueness, then expose the output to consumers. Keep online and batch feature definitions aligned by checking transformations and timestamps, not only column names. A shared model version does not guarantee equivalent inputs. If the batch uses a stale feature snapshot, prediction differences may appear as model drift even though the serving artefact is unchanged. Record the model and data identities in the output metadata so downstream analysts can reproduce the score.
+
+:::predict A batch run is marked complete but its output has fewer rows than the input manifest. Should consumers read it now?
+No. Reconcile partitions, rejects and duplicate handling, validate the run-scoped output, and publish it only after completeness matches the declared batch contract. Job completion reports execution state, not business completeness.
+:::
+
+:::warning Common pitfalls
 - Sizing an always on endpoint fleet for a bursty overnight backfill.
 - Overwriting the previous score table so disputes cannot be reconstructed.
 - Consuming partial batch output with no completion check.
 - Different feature logic between the batch and online paths.
 - No row count or distribution checks on the scored output.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose batch serving for stored data without interactive deadlines.
 - Version batch outputs with model and run identifiers.
 - Label partial outputs and check completion counts.
 - Keep batch and online feature definitions aligned.
 - Run distribution checks on scored tables.
+:::
 
 ## Summary
 

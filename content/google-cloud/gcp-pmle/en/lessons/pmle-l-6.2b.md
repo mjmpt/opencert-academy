@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support summarisation model passes launch evaluation, then quality complaints rise after a prompt change and a model version bump in the same week. Nobody can separate the causes because evaluation ran only at launch on the old prompt. The ML lead institutes continuous evaluation: a versioned evaluation set, scheduled scoring of live samples, segment breakdowns and promotion gates tied to evaluation artefacts. Testing becomes a standing system rather than a launch ceremony.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,74 @@ Human labelling capacity planning belongs in the evaluation budget beside comput
 
 Testing AI solutions is a standing evidence system. Versioned gold sets prove candidates, continuous live scoring proves production behaviour, and contract tests prove edges. Ownership and override discipline keep the system honest after launch enthusiasm fades.
 
-## Common pitfalls
+:::predict Prompt p9 and model m31 were deployed in the same change window. Weekly groundedness fell from 0.93 to 0.81 on a 400-case sample, while the retrieval index stayed at snapshot i44 and the evaluation set stayed at v12. What evidence should the evaluator collect next to distinguish prompt from model effects?
+Score a controlled comparison that changes one version axis at a time on the same v12 cases and fixed i44 snapshot. Compare p9 with the prior prompt on m31, then compare m31 with the prior model under a fixed prompt. The weekly aggregate cannot attribute a simultaneous change, but the stable index and set remove two confounders.
 
+Continuous evaluation also needs disciplined interpretation of delayed ground truth. If only resolved support cases receive a label, a weekly sample can overrepresent quick resolutions and omit difficult cases still open. One explanation for a metric change may be model quality; another may be a change in which cases have matured enough to score. Keep the sampling rule and label maturity distribution beside each trend, and compare like-for-like cohorts where possible. If high-impact queues have small counts, report uncertainty and collect targeted human review rather than presenting a volatile point estimate as a firm regression. Automated groundedness checks can provide frequent signals, but periodic human review should test whether those checks still match product expectations. The gate can then define which evidence blocks release, which prompts investigation and who may accept a time-limited exception. This keeps continuous scoring useful without treating every fluctuation as proof of a release failure.
+:::
+
+```oca-lab
+{
+  "id": "pmle-gcp-62b-evaluation-attribution",
+  "type": "branch",
+  "title": "Separate evaluation change effects",
+  "prompt": "Use controlled comparisons to attribute the groundedness regression.",
+  "start": "versions",
+  "nodes": {
+    "versions": {
+      "prompt": "Prompt p9 and model m31 changed together. Groundedness fell from 0.93 to 0.81 on the same 400 cases; index i44 and evaluation set v12 did not change. What test best separates the causes?",
+      "choices": [
+        {
+          "label": "Repeat the combined deployment on a larger sample and attribute any further drop to whichever change is newer.",
+          "verdict": "avoid",
+          "outcome": "More cases do not remove confounding",
+          "explain": "Both changes remain coupled in the proposed replay. Sample size cannot identify which simultaneous change caused the difference."
+        },
+        {
+          "label": "Compare prompts on fixed m31 and i44, then compare models with a fixed prompt and i44 on v12.",
+          "verdict": "best",
+          "outcome": "One axis changes in each comparison",
+          "explain": "The frozen cases and index control two factors; changing one version axis at a time can distinguish prompt and model effects.",
+          "next": "decision"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The controlled replay shows p9 lowers groundedness by 0.10 on both m30 and m31; changing the model shifts results by less than 0.01. What should the owner do?",
+      "choices": [
+        {
+          "label": "Treat the prompt as the leading cause, review its affected outputs, and revise or revert p9 before re-evaluating.",
+          "verdict": "best",
+          "outcome": "The controlled result isolates the prompt effect",
+          "explain": "The repeated prompt effect across both models is materially larger than the model difference. Inspect representative failures and test the revised prompt on the same set."
+        },
+        {
+          "label": "Roll back m31 alone because model versions are easier to audit.",
+          "verdict": "avoid",
+          "outcome": "Operational convenience conflicts with measured attribution",
+          "explain": "The controlled comparisons show little model effect. Reverting the model alone would leave the strong prompt-associated regression in place."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Launch only evaluation with no continuous live scoring.
 - Stale gold sets certifying models for a changed population.
 - Averaging away small queues or segments with high impact.
 - Prompt, model and index changes evaluated as one muddy bundle.
 - Overrides with no owner or expiry becoming permanent.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Version evaluation sets and refresh them on evidence.
 - Score live samples continuously as labels mature.
 - Stratify sampling by risk and segment.
 - Gate promotion on quality, segment and safety evidence.
 - Record overrides with owners and expiry dates.
+:::
 
 ## Summary
 

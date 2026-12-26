@@ -1,14 +1,42 @@
 ---
 id: pmle-l-5.1b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-5.1
 lang: ja
-title: "Agent Platform Pipelines コンポーネントによるパイプライン構築"
-summary: "成果物で単一ジョブコンポーネントを構成するパイプライン、タスク間にバージョンとしきい値を運ぶパラメータ、バージョン管理本番コードである定義、安全性に必要な宣言入力を要求する再利用、本番前にゲートがブロックすることを証明するテストを扱います。"
+title: Agent Platform Pipelines コンポーネントによるパイプライン構築
+summary: 成果物で単一ジョブコンポーネントを構成するパイプライン、タスク間にバージョンとしきい値を運ぶパラメータ、バージョン管理本番コードである定義、安全性に必要な宣言入力を要求する再利用、本番前にゲートがブロックすることを証明するテストを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+  title: Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini Enterprise Agent Platform Pipelines
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+  title: Run training job with experiment tracking (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Run training job with experiment tracking
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions
+  title: Get online inferences from a custom trained model (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Get online inferences from a custom trained model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 解約パイプラインスケッチは承認され、チームは実装を開始します。エンジニア1人は、特徴量構築、学習、評価、デプロイを単一コンポーネントで行うモノリシックスクリプトを書きます。評価失敗はフル再実行を強制します。責任者は定義を、型付き入力と出力、可能な場合はキャッシュされた段階結果、実験連携を持つコンポーネントに分けます。そのため段階は独立に再実行でき、成果物は検査可能なままになります。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,21 +92,77 @@ def evaluate_component(model_uri: str, eval_table: str,
 
 良好なパイプライン定義は主に良好なコンポーネント契約です。宣言入力が再利用を安全にし、段階境界が再実行を安くし、実験連携が実行を監査可能にします。フレームワークはオーケストレーションを供給します。チームは契約、テスト、ゲートを供給します。
 
-## よくある落とし穴
+### インシデントレビュー：競合する説明を解決する
 
+特徴量コンポーネントは成功を報告しましたが、パイプライン再実行後、下流の評価器は古い出力を読み込みました。オペレーターはキャッシュを疑っています。もう一つの可能性は、コンポーネントが変更可能なパスに書き込み、宣言された入力にソーススナップショットのバージョンが含まれていないことです。タスク入力、コンポーネント定義のバージョン、出力 URI、キャッシュ判定、実行記録を調べます。ソース識別子が変わっているのに宣言された入力に含まれていなければ、フレームワークがキャッシュ規則どおり動作していても再利用は誤り得ます。入力とコードが同じなのに下流パスが以前の実行を指している場合は、配線または出力識別子に問題がある可能性が高いです。ソースバージョンを変えた小規模な実行を 2 回行い、2 回目の出力で 1 回目の結果が再利用されないことを検証します。段階の出力は実行ごとに分けるかバージョン管理し、宣言した識別子を下流へ渡します。設定やデータ参照も含め、出力に影響する要素がすべて表現されている場合に限ってキャッシュします。キャッシュヒットは最適化の記録であり、意味的に同等である証拠ではありません。どのコンポーネントが成果物を生成したか、なぜ再利用が許可されたかを特定できる実行メタデータを保持します。
+
+:::predict ソーステーブルが変更された後もコンポーネントが出力を再利用しましたが、ソースバージョンは入力として宣言されていません。キャッシュ自体に欠陥がありますか？
+いいえ。コンポーネント契約に、出力へ影響する入力が含まれていません。ソースバージョンを宣言し、それを変えた焦点を絞った 2 回の実行テストで再利用が無効になることを確認します。
+:::
+
+```oca-lab
+{
+  "trademark": "Google Cloud の管理を例にした演習です。Google Cloud は Google LLC の商標です。OpenCert Academy は Google と提携していません。",
+  "id": "gcp-pmle-pipeline-cache-contract",
+  "type": "branch",
+  "title": "パイプラインのキャッシュ契約を確認",
+  "prompt": "再実行で古い特徴量出力が再利用されました。宣言済み入力と後続処理の成果物識別子を確認します。",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "ソースのスナップショットが変わりましたが、そのバージョンがコンポーネント入力にありません。適切な修正は何ですか？",
+      "choices": [
+        {
+          "label": "ソースのスナップショットバージョンを入力として宣言し、変更時に再利用が無効になることをテストする。",
+          "verdict": "best",
+          "outcome": "キャッシュキーにソースが反映される",
+          "explain": "出力に影響する入力が宣言されている場合に限り、安全に再利用できます。2回の実行によるテストで無効化を確認します。",
+          "next": "step2"
+        },
+        {
+          "label": "パイプライン内のすべてのコンポーネントでキャッシュを無効にする。",
+          "verdict": "avoid",
+          "outcome": "不足している依存関係が未記録のまま",
+          "explain": "キャッシュ全体を無効にすると、安全な再利用を失う一方で、この不備を覆い隠します。コンポーネント契約には引き続きソースバージョンが必要です。"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "入力契約を修正した後も、後続タスクが前回実行のURIを読み込みます。何を確認しますか？",
+      "choices": [
+        {
+          "label": "今回の実行における出力識別子と、後続処理へのパラメータ配線を確認し、使用URIが今回の実行と一致することを検証する。",
+          "verdict": "best",
+          "outcome": "成果物の受け渡しを検証した",
+          "explain": "新しい出力があるのに古いURIが後続処理で使われる場合、配線または識別子の伝達に問題があると考えられます。"
+        },
+        {
+          "label": "キャッシュの保持期間を延ばす。",
+          "verdict": "avoid",
+          "outcome": "保持期間を延ばしても配線は直らない",
+          "explain": "再計算後も古い参照先が使われている症状です。保持期間を延ばしてもパイプラインの配線は修正できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 後段失敗後にフル再実行を強制するモノリシックコンポーネント。
 - 安全な再利用を壊すバージョン・パラメータなきライブデータ読み。
 - 昇格を実証的にブロックしたことのない未テストゲート分岐。
 - バージョン規律なしに変えられるパイプライン定義。
 - フレームワークが製品のように感じられるために飛ばされるコンポーネントテスト。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 宣言入力と出力でコンポーネントを定義する。
 - 定義をコンパイルし、記録パラメータで実行を提出する。
 - コンポーネントとゲート分岐を局所テストする。
 - 宣言データ識別子を通してキャッシュを安全にする。
 - パイプライン実行を実験記録に結び付ける。
+:::
 
 ## まとめ
 

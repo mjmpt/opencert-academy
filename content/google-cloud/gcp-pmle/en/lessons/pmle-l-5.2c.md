@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The monthly retrain produces a candidate that beats the incumbent on the standard evaluation set. The product lead wants full traffic tonight. The ML lead insists on the safe promotion path: identical evaluation for both versions, a shadow scoring period, a small live slice with segment checks, and a rehearsed rollback. The negotiation ends with a promotion plan finance and product both sign.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,74 @@ Sign off mechanics close the promotion loop. The change ticket names the candida
 
 Safe promotion sequences evidence before exposure. Identical offline comparison, shadow scoring, sliced live traffic and retained rollback each retire a different risk. Skipping stages does not remove the risks. It transfers them to customers, which is why the plan is signed before traffic moves.
 
-## Common pitfalls
+:::predict Candidate model v18 improves overall recall from 0.84 to 0.87 on the same frozen evaluation set, but the small rural segment drops from 0.79 to 0.68 and its sample count is unchanged. Should the release advance because the aggregate metric improved?
+No. The unchanged sample makes the segment regression comparable, and the 0.11 drop breaches the segment floor even though aggregate recall rose. Block promotion, inspect errors for that segment, and keep incumbent v17 serving until the candidate passes the agreed per-segment gate.
 
+Promotion evidence needs both a common test and a controlled exposure plan. A candidate and incumbent should receive the same frozen examples, preprocessing contract and metric definitions. Otherwise, a changed sample or feature transform can look like model improvement. In the rural slice above, inspect the errors by input completeness, geography and label source before deciding whether the model or the evaluation data explains the decline. A noisy or incorrectly joined label set is a plausible competing explanation, but it does not justify ignoring a repeated decline on an unchanged reviewed sample. First verify labels and join keys. If the result holds, block promotion and revise the candidate. A canary then checks serving behaviour and live segment outcomes at limited exposure. The rollback threshold, owner and traffic step should be written before the canary starts, so pressure during a release does not redefine success after results arrive.
+:::
+
+```oca-lab
+{
+  "id": "pmle-gcp-52c-promotion-gate",
+  "type": "branch",
+  "title": "Gate a candidate model",
+  "prompt": "Use the frozen evaluation results and rollout evidence to decide whether promotion is allowed.",
+  "start": "metrics",
+  "nodes": {
+    "metrics": {
+      "prompt": "Candidate v18 raises overall recall from 0.84 to 0.87, but rural recall falls from 0.79 to 0.68 on the same 500 reviewed cases. What should the release owner do?",
+      "choices": [
+        {
+          "label": "Approve a full rollout because the aggregate metric improved.",
+          "verdict": "avoid",
+          "outcome": "Aggregate gain hides a material segment regression",
+          "explain": "The same sample size makes the segment comparison meaningful, and the stated floor is breached despite overall improvement."
+        },
+        {
+          "label": "Block promotion, inspect rural errors, and retain v17 until the candidate meets its segment floor.",
+          "verdict": "best",
+          "outcome": "The segment gate controls the release",
+          "explain": "The frozen set supports a like-for-like comparison. The specific decline requires remediation or a documented policy decision before traffic expands.",
+          "next": "decision"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "After a correction, rural recall reaches 0.80 and overall recall stays 0.86. The 5% canary has stable latency and no new error increase. What follows?",
+      "choices": [
+        {
+          "label": "Send all traffic to v18 immediately because the first canary was healthy.",
+          "verdict": "avoid",
+          "outcome": "A small canary does not establish full-load behaviour",
+          "explain": "The 5% result is limited evidence. Follow the ramp policy and keep segment checks active as exposure increases."
+        },
+        {
+          "label": "Advance only to the next approved traffic step and continue monitoring the rural slice and rollback signals.",
+          "verdict": "best",
+          "outcome": "Evidence supports a controlled next step",
+          "explain": "Both quality and current canary health support progression, while gradual ramping preserves a path to stop if slice performance changes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Comparing a fresh candidate against a stale incumbent measurement.
 - Promoting on small samples with no minimum volume rule.
 - Skipping shadow scoring where serving parity is unproven.
 - Removing the incumbent before a full business cycle completes.
 - Ignoring serving cost change in the promotion decision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare candidate and incumbent on identical evaluation data.
 - Use shadow scoring for paired live evidence.
 - Ramp through slices with segment floors.
 - Keep rollback ready through a full cycle.
 - Record cost impact beside quality gains.
+:::
 
 ## Summary
 

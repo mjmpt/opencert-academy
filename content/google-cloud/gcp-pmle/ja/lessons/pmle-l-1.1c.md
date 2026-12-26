@@ -1,14 +1,42 @@
 ---
 id: pmle-l-1.1c
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-1.1
 lang: ja
-title: "Agent Platform 上の AutoML: 表形式、画像、テキストモデル向けの管理型データセット"
-summary: "AutoML の自動化範囲、管理型データセットの必要性、アノテーション形状による目的選択、評価から登録、デプロイまでの流れを扱います。"
+title: 'Agent Platform 上の AutoML: 表形式、画像、テキストモデル向けの管理型データセット'
+summary: AutoML の自動化範囲、管理型データセットの必要性、アノテーション形状による目的選択、評価から登録、デプロイまでの流れを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/automl-training-overview
+  title: AutoML training overview (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - AutoML training overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview
+  title: Overview of creating managed datasets on Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Overview of creating managed datasets
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+  title: Introduction to Model Registry (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 施設会社は、モデリングチームを雇わずに3つの予測モデルを求めています。作業指示には表形式履歴からの優先度分類器が、点検写真には欠陥ラベルが、入居者メッセージにはトピック分類が必要です。プラットフォームチームは、運用スタッフがラベル付きデータを提供し、評価指標をレビューできるよう、かつて Vertex AI と呼ばれた Gemini Enterprise Agent Platform 上の管理型データセットと AutoML 学習を提案します。主任エンジニアは、AutoML が何を自動化し、データ所有者が何を依然管理し、学習済みモデルが管理されたデプロイのためにレジストリにどう到達するかを説明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,21 +90,21 @@ Console path for a tabular AutoML run
 
 アノテーション形状は学習予算の議論の前に目的を選びます。カテゴリラベル、ボックス、数値ターゲット、テキストトピックはそれぞれ異なる評価成果物を生み、レビュー会議は事業が実際に供給したアノテーションに合う成果物を求めるべきです。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - クラス別エラーをレビューせずに最初に学習したモデルをデプロイすること。
 - まれだが高くつく欠陥カテゴリを隠す総合スコアを使うこと。
 - 同じ点検からの行を選択を記録せずに学習とテストにスプリットすること。
 - Model Registry への登録がエンドポイントへのデプロイも意味すると仮定すること。
 - 収集中に定義が変わったラベルで、ラベルガイドを修正せずに学習すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - データセットから評価までの AutoML ワークフローを説明する。
 - アノテーション形状を画像、テキスト、表形式の目的に対応付ける。
 - AutoML 学習実行には管理型データセットを必須とする。
 - バージョン登録の前にクラス別エラーをレビューする。
 - レジストリのバージョン管理とエンドポイントデプロイを分ける。
+:::
 
 ## まとめ
 
@@ -85,3 +113,11 @@ Console path for a tabular AutoML run
 - アノテーション形状が学習目的を選びます。
 - 評価レビューが登録とデプロイに先行します。
 - レジストリバージョンによりロールバックは意図的な選択になります。
+
+### ケースの証拠と判断
+
+運用記録には、予測量は変わらない一方、最新評価コホートの再現率が下がり、ある地域で信用情報の更新遅延が見られるという3つの兆候があります。関係者はモデルの感度が落ちたとして判定しきい値の変更を提案します。指標を改善できる可能性はありますが、その地域のコホートだけが変化した理由にはなりません。別の担当者は直ちに再学習を提案します。行動変化に有効な可能性はありますが、遅延入力をそのまま学習して不備を固定化するおそれがあります。まず地域、イベント日、特徴量の鮮度別に結果を比較します。影響例の入力スナップショットを確認し、スコア時点で信用情報の値が存在したかを確かめます。遅延が確認されたら、取り込みのサービスレベルを修正し、運用可能な鮮度除外または代替策を定義します。本番で利用可能な入力に一致するコホートで評価し直します。データ品質の回復後も低下が続く場合に限り、母集団シフトやしきい値の妥当性を調べます。次回の診断に備え、鮮度と品質の両方を監視するアラートを設定します。
+
+:::predict 再現率が下がったのは、信用情報特徴量の鮮度が遅れている1地域だけです。最初に何を解決しますか？
+スコア時のスナップショットを検証し、文書化された鮮度経路を復旧して、本番で利用可能な入力で再評価します。しきい値変更や再学習では地域別の古い入力を直せません。
+:::

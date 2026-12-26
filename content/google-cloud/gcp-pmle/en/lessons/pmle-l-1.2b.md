@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A legal operations team wants a drafting assistant that summarises contracts and answers questions over clause libraries. Building a language model from scratch is out of scope, and a task specific API cannot summarise in the house style. The ML engineer proposes a foundational model from Model Garden through the Gemini API, with retrieved clause text in the prompt and an evaluation set of known answers. The team lead asks what Model Garden actually provides, how a model is accessed in production, and which parts of quality still belong to the application team.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,21 @@ Model version change control deserves a calendar as well as a configuration file
 
 Climb the customisation ladder only as far as your evaluation results require. Most business assistants start with a hosted foundation model, good retrieval and a scored evaluation set. Tuning is a response to measured failures, not a starting ritual.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling a foundation model a source of truth instead of grounding answers in retrieved text.
 - Tuning before fixing retrieval, then blaming the model for missing context.
 - Hard coding the model name in many places instead of keeping it in configuration.
 - Ignoring token volume when comparing a large model against a smaller one.
 - Deploying without an evaluation set of known answers to catch regressions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the Model Garden categories and what each is for.
 - Use the Gemini API generate content pattern from application code.
 - Ground answers in retrieved text and require citations.
 - Start with prompt and retrieval fixes before tuning.
 - Compare models on quality per cost and latency.
+:::
 
 ## Summary
 
@@ -107,3 +107,11 @@ Climb the customisation ladder only as far as your evaluation results require. M
 - Retrieval quality decides grounding quality.
 - Start customisation at the cheapest rung that passes evaluation.
 - Model choice trades quality against cost and latency.
+
+### Case evidence and decision
+
+The data steward finds that a product category has 18 percent missing values, while other categories have less than 2 percent. One analyst says to drop every incomplete row. A second says to fill every gap with the median. Both can erase meaning. The missingness may mark a recent product flow that never collected the field, or it may represent a failed source feed. Inspect missingness by product, date, and source system, then compare row counts against the upstream event log. If one feed stopped, repair ingestion and hold the affected period out of training. If the field is legitimately not collected for a product, represent that condition explicitly and avoid treating the imputed value as observed truth. Record the decision with the feature definition. A training-serving parity check must apply the same rule to incoming records. This evidence-based distinction prevents a convenient preprocessing default from turning an operational outage into a learned customer segment.
+
+:::predict A feature is absent for 18 percent of one product, but upstream event counts are normal and that product never collects it. Should rows be dropped as incomplete?
+Preserve them with a documented missingness representation that matches serving. The evidence indicates structural absence, not a broken feed.
+:::

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A public sector supplier prepares a benefits triage model for procurement review. The assessor asks for the risk register: where could the model harm applicants, leak personal data, decay silently or fail operationally, and what monitoring covers each risk? The ML lead must move beyond generic statements about bias and produce a structured register tied to this system, its data, its users and its failure modes.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,27 @@ Prioritisation turns the register from catalogue into plan. The lead scores each
 
 A credible risk register is specific, owned and signalled. Categories organise the workshop, affected parties set impact, and controls wired into pipelines and monitoring provide the evidence. The register then feeds evaluation design, monitoring thresholds and incident priorities for the life of the model.
 
-## Common pitfalls
+:::predict A claims model has a low average error, but an audit finds that one language group has twice the manual-review rate and a recent policy change is absent from the risk register. Which action should the owner take first?
+Update the risk register with the group-level disparity and the policy-change exposure, assign owners, and identify controls and evidence for each. The low average error does not resolve a concentrated impact, and the missing policy change means the register is not current enough to support a risk decision.
 
+Risk review should connect each concern to an observable control and a decision owner. For the claims service, the language-group disparity belongs alongside data representativeness, label quality and business impact risks. The missing policy change adds a separate governance risk because the current threshold may no longer match approved use. One explanation for higher manual review is a legitimate change in incoming case mix. Another is a feature or process that burdens one group. Compare like-for-like cases, validate group labels and inspect downstream review outcomes before assigning cause. The register should state what evidence will settle the question, who collects it and when the team will reassess. A risk entry without a control owner is only a concern list. A control without a measurable check cannot show whether exposure is falling. This makes the register useful during ordinary release decisions, not only during an annual audit.
+:::
+
+:::warning Common pitfalls
 - Generic risk statements naming no affected party, owner or signal.
 - Controls asserted in prose with no dashboard or gate enforcing them.
 - Risks identified once at launch and never reviewed after changes.
 - Averages hiding segment harm in risk discussions as in metrics.
 - Accepted risks recorded nowhere, so acceptance looks like oversight.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Categorise risks across data, model, operations and governance.
 - Name affected parties and impacts per system.
 - Walk lifecycle stages asking stage specific risk questions.
 - Tie every risk to a control, a signal and an owner.
 - Review the register on change triggers and incidents.
+:::
 
 ## Summary
 
