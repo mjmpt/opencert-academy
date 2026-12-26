@@ -111,7 +111,7 @@ Le rapport refuse le confort fondé sur l'activité. L'argent d'atténuation dé
           "label": "Accepter",
           "verdict": "avoid",
           "outcome": "Ne correspond pas à une suppression active",
-          "explain": "Accepterance takes no proactive action to eliminate the threat."
+          "explain": "Accepter le risque signifie ici que l’équipe ne prend aucune mesure préventive pour éliminer la menace."
         }
       ]
     },
