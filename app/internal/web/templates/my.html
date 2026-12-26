@@ -1,8 +1,10 @@
 {{define "content"}}
-<header class="simhead"><h1>{{.T "my.title"}}</h1></header>
+<header class="simhead"><h1>{{if .Static}}{{.T "dash.title"}}{{else}}{{.T "my.title"}}{{end}}</h1></header>
 {{if .Static}}
 {{/* Filled by static.js from the progress kept in this browser. */}}
 <div data-my data-src="/data/c/{{.Lang}}.json" data-i18n="{{.JSONT "course.done_of" "course.continue" "course.all_done" "sim.mode_learn" "sim.mode_exam" "my.open"}}">
+  <div data-dashboard><p class="muted">{{.T "static.loading"}}</p></div>
+  <h2>{{.T "dash.all"}}</h2>
   <ul class="mycourses" data-my-list></ul>
   <div data-my-empty hidden>
     <p>{{.T "my.empty"}}</p>

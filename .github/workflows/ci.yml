@@ -43,6 +43,10 @@ jobs:
           go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
       - name: Adaptive practice tests
         run: node tools/adaptive.test.cjs
+      - name: Dashboard calculations
+        run: |
+          TZ=UTC node tools/dashboard.test.cjs
+          TZ=America/Los_Angeles node tools/dashboard.test.cjs
       - name: Checks
         run: sh app/scan.sh
       - name: Source links (weekly only)

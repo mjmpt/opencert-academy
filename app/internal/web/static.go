@@ -109,6 +109,17 @@ func (p *Page) StaticCSP() string { return staticCSP }
 
 // staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
+	"dash.title", "dash.choose", "dash.today", "dash.prep",
+	"dash.formula", "dash.lessons", "dash.labs", "dash.confident",
+	"dash.remaining", "dash.plan", "dash.date", "dash.minutes",
+	"dash.days", "dash.save", "dash.saved", "dash.failed",
+	"dash.week", "dash.left", "dash.past", "dash.pace",
+	"dash.short", "dash.resume", "dash.read", "dash.lab",
+	"dash.review", "dash.gap", "dash.trend", "dash.trend_p",
+	"dash.none", "dash.topics", "dash.topic_p", "dash.missed",
+	"dash.unsure", "dash.activities", "dash.done", "dash.todo",
+	"dash.unavailable", "dash.all", "dash.budget", "dash.split",
+	"dash.no_data", "dash.review_p", "dash.start",
 	"adapt.title", "adapt.intro", "adapt.smart", "adapt.smart_p",
 	"adapt.diagnostic", "adapt.diagnostic_p", "adapt.weak", "adapt.due",
 	"adapt.mistakes", "adapt.unseen", "adapt.custom", "adapt.questions",
@@ -173,7 +184,7 @@ func (s *Server) pathsStatic(w http.ResponseWriter, r *http.Request) {
 // myStatic is "My courses" on the static site: an empty frame that static.js
 // fills from the progress kept in the browser.
 func (s *Server) myStatic(w http.ResponseWriter, r *http.Request) {
-	p := s.page(r, "my.title")
+	p := s.page(r, "dash.title")
 	s.render(w, http.StatusOK, "my", p)
 }
 
@@ -266,9 +277,41 @@ type staticExam struct {
 }
 
 type staticQuestionFile struct {
-	Exam      staticExam           `json:"exam"`
-	Lessons   map[string][2]string `json:"lessons"`
-	Questions []staticQuestion     `json:"questions"`
+	Exam      staticExam             `json:"exam"`
+	Lessons   map[string][2]string   `json:"lessons"`
+	Study     map[string]staticStudy `json:"study"`
+	Questions []staticQuestion       `json:"questions"`
+}
+
+type staticStudy struct {
+	Min        int         `json:"min"`
+	Labs       [][2]string `json:"labs,omitempty"`
+	Objectives []string    `json:"objectives"`
+}
+
+// Keep study metadata in the course's offline question file. Only the
+// selected course needs to load all of its lesson and question details.
+func courseStudy(lib *content.Library, exam, lang string) map[string]staticStudy {
+	out := map[string]staticStudy{}
+	for _, lesson := range lib.Course(exam, lang).Lessons {
+		study := staticStudy{Min: lesson.Minutes}
+		for _, lab := range lesson.Labs {
+			study.Labs = append(study.Labs, [2]string{lab.ID, lab.Title})
+		}
+		seen := map[string]bool{}
+		for _, id := range lesson.ObjectiveIDs {
+			parent := lib.ObjectiveOf(id)
+			if parent == "" {
+				parent = id
+			}
+			if !seen[parent] {
+				study.Objectives = append(study.Objectives, parent)
+				seen[parent] = true
+			}
+		}
+		out[lesson.ID] = study
+	}
+	return out
 }
 
 // objectiveLessonLinks returns the first exported lesson for each objective
@@ -294,6 +337,7 @@ func objectiveLessonLinks(lib *content.Library, exam, lang, base string) map[str
 // staticCourse is one course in a course index (data/c/<lang>.json): what
 // static.js needs for "My courses", the resume link and offline saving.
 type staticCourse struct {
+	Labs    []string    `json:"labs,omitempty"`
 	Name    string      `json:"n"`
 	Vendor  string      `json:"v"`
 	Level   string      `json:"lv"`
@@ -465,7 +509,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			langs = append(langs, "en")
 		}
 		for _, l := range langs {
-			f := staticQuestionFile{Exam: head, Lessons: objectiveLessonLinks(s.lib, e.ID, l, base)}
+			f := staticQuestionFile{Exam: head, Lessons: objectiveLessonLinks(s.lib, e.ID, l, base), Study: courseStudy(s.lib, e.ID, l)}
 			for _, d := range e.Domains {
 				f.Exam.Domains = append(f.Exam.Domains, staticDomain{ID: d.ID, Name: s.lib.DomainName(e.ID, l, d.ID, d.Name), Weight: d.WeightValue()})
 			}
@@ -515,6 +559,9 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			hasInteractive := false
 			for _, ls := range c.Lessons {
 				sc.Lessons = append(sc.Lessons, [3]string{ls.ID, ls.Title, base + lessonPage("/"+l+"/exams/"+e.ID+"/lessons/"+ls.ID+"/")})
+				for _, lab := range ls.Labs {
+					sc.Labs = append(sc.Labs, lab.ID)
+				}
 				if ls.HasInteractive {
 					hasInteractive = true
 				}

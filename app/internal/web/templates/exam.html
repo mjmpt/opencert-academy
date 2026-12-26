@@ -27,7 +27,7 @@
             <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
             <div><b>{{.T "course.progress"}}</b><p class="muted small">{{.T "course.done_of" .D.doneCount $total}}</p></div>
           </div>
-          {{if .Static}}<div data-week data-t-label="{{.T "course.week_label"}}" data-t-goal="{{.T "course.week_goal"}}" hidden></div>{{end}}
+          {{if .Static}}<div data-week data-labs="{{range $c.Lessons}}{{range .Labs}}{{.ID}} {{end}}{{end}}" hidden></div>{{end}}
           {{with .D.continue}}
             <p class="next" data-next-p>{{if $.D.doneCount}}{{$.T "course.continue_with"}}{{else}}{{$.T "course.start_with"}}{{end}}<b{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}</b></p>
             <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
@@ -40,7 +40,8 @@
         {{end}}
         {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "icon" "timer"}}{{.T "exam.practice"}}</a>{{end}}
         {{if $total}}
-          {{if .Static}}<p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "icon" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
+          {{if .Static}}<a class="textlink" data-dashboard-link href="{{.L "/my/"}}?course={{$e.ID}}">{{template "icon" "target"}}{{.T "dash.title"}}</a>
+          <p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "icon" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
           <p class="muted small card-hint">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
           {{else if not .User}}<p class="muted small card-hint">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
         {{end}}
