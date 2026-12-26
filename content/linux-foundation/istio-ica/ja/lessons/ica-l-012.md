@@ -1,14 +1,44 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-012
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-2
+lang: ja
 title: 順序付きマッチとルートの宛先を安全に組み合わせる
 summary: メッシュのルーティングルールを正確に設計し、マッチがどのように宛先を選択するかを確認します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-routing/
+  title: Request Routing (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PathPrefix
+- url: https://istio.io/latest/docs/concepts/traffic-management/
+  title: Traffic Management Concepts (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+- url: https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/
+  title: Traffic Shifting (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Apply weight-based routing
+  - approximately 50% of the time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェアチームは、安定したワークロードを持つ内部の `records` API と、新たにデプロイされた `v2` ワークロードを運用しています。予定された変更時間帯に、チームは新しいクライアントを示すリクエストを `v2` に送り、従来のクライアントは安定したワークロードに維持し、その他すべてのリクエストには安全なデフォルトを適用する必要があります。この変更は、1つのルーティングリソースを編集して元に戻せる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -94,21 +124,25 @@ kubectl get destinationrule,virtualservice -n health
 
 リソースに複数のマッチブロックが含まれている場合は、それぞれの選択肢を個別にテストします。1つのマッチに複数のフィールドが含まれている場合は、必要なフィールドをすべて満たすリクエストを送信します。テストの失敗は、プロキシの故障ではなく、ルートの条件が厳しすぎることが原因の場合もあります。重み付きルートでは、観測したリクエストが少ないと意図した比率が分からないことがあります。代表的なトラフィックを十分に生成し、宛先のバージョンを特定できるテレメトリを使ってください。
 
-## よくある落とし穴
+:::predict records API の変更中、x-client-ring: preview と /v2/search を含むリクエストが stable ワークロードに到達します。VirtualService では、ヘッダー指定のルートより前に限定されていない /v2 プレフィックスのルートがあります。ロールバック要求の対象はルーティングだけです。安全な修正は何ですか？
+ヘッダー条件とパス条件を満たす具体的なルートを、広い /v2 ルートより前に移動します。ルーティングだけを変更し、ワークロードや宛先ポリシーは変更しません。preview と通常のリクエストを再送し、各リクエストが意図した宛先に到達することを確かめます。オブジェクトが受理されたことだけでなく、実際のルート選択を検証します。
+:::
 
+:::warning よくある落とし穴
 - **広いルートを専用ルートより先に記述する。** 特定のトラフィックが誤った判断に進むことがあります。ルールの順序を慎重に決めてください。
 - **選択肢と結合条件を混同する。** 条件が同じマッチブロック内にあるか、別々のブロックにあるかを確認してください。
 - **未定義のサブセットを参照する。** `DestinationRule` サブセットを作成し、Pod のラベルがそのセレクターを満たすことを確認してください。
 - **重みを短時間内の正確な件数だと思い込む。** 重みを分配目標として扱い、代表的なトラフィック量で検証してください。
 - **呼び出し元が指定するヘッダーをセキュリティ境界として使う。** 認可の判断には ID とポリシーによる制御を使ってください。
 - **ルートを削除する前にバージョンを削除する。** 先にルーティングを更新し、廃止するサブセットを対象とする有効なルールがないことを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 指定されたホスト、パス、ヘッダー、メソッドに対して、順序付きルートのどれがマッチするかを判断する。
 - マッチブロックが結合条件または選択肢をどのように表すかを説明する。
 - 対象を絞ったリクエストルーティングと、重み付きトラフィックシフトを区別する。
 - サブセットの宛先から `DestinationRule` のセレクターとワークロードラベルまで追跡する。
+:::
 
 ## まとめ
 

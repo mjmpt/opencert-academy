@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs checkout and inventory workloads in one Kubernetes cluster. The platform team must move its mesh control plane to a supported release during a scheduled change window. Checkout has a strict error budget, so the team needs a way to validate the new control plane with a small workload group before moving the rest.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,25 @@ The canary gate is explicit. The change ticket says which namespace moved, who o
 
 If the gate passes, the operator proceeds by workload groups. Critical namespaces move during their own approved windows. After each group, the team confirms proxy readiness and application behavior before moving on. They preserve the old control plane until the last workload has moved and the rollback window has expired. Only then do they follow the documented cleanup steps. The operator checks for stale namespace labels, old control-plane deployments, and resources that should remain shared.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a control-plane canary as a request-weight split.** Revisions determine which control plane configures workloads. Use routing resources for application traffic weights.
 - **Changing labels without restarting pods.** Existing pods can keep their current proxy association. Follow the documented restart step and verify the actual proxy connection.
 - **Removing the old revision before the gate passes.** Keep it available for recovery until the migration is complete.
 - **Skipping minor releases on a large version jump.** The guide does not recommend jumping across more than two minor versions in one step. Plan supported intermediate transitions.
 - **Changing installation tools mid-upgrade.** Follow the upgrade procedure that matches how Istio was installed, and investigate ownership before adopting resources.
 - **Calling control-plane readiness a successful upgrade.** Check data-plane proxies and application signals, not only whether `istiod` pods are running.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose canary when a production team needs to validate a new control plane with a limited workload set.
 - Recognize in-place as a simpler replacement approach with a more concentrated change window.
 - Keep workload migration, proxy restart, validation, rollback, and old-revision cleanup in the upgrade plan.
 - Check the exact upgrade path, Kubernetes compatibility, and version distance before execution.
+:::
+
+:::predict The new canary control plane is ready and the pilot namespace proxies connect to it, but checkout latency exceeds the ticket’s stated gate. Should the team move the next namespace while investigating?
+No. A ready control plane and connected proxies do not satisfy the application health gate. Pause expansion, collect the agreed latency, proxy, and application evidence, and determine whether the change or an unrelated event explains the regression. If the gate fails, follow the documented rollback association and restart steps for the pilot while retaining the old revision.
+:::
 
 ## Summary
 

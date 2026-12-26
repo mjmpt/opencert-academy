@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company sees its package lookup service become unresponsive during a carrier outage. The service has several replicas, but one replica continues returning errors and callers keep sending it traffic. A capacity review also finds that a burst of concurrent requests can create more upstream work than the service can handle. The platform team needs to cap pressure and temporarily avoid endpoints that show repeated failures.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,73 @@ A failure test is not complete when the rule is accepted. Verify effective confi
 | Timeout | Ends waiting for a routed request | Request duration near configured deadline |
 | Locality failover | Shifts eligible traffic between localities | Traffic distribution changes by locality |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "istio-ica-020-endpoint-pressure",
+  "type": "branch",
+  "title": "Separate overload from endpoint failure",
+  "prompt": "A three-replica service has intermittent errors. Use telemetry to choose a control that matches the observed failure.",
+  "start": "telemetry",
+  "nodes": {
+    "telemetry": {
+      "prompt": "One of three replicas returns repeated 5xx responses. Pending counts are low and the other replicas succeed. Which signal should guide the response?",
+      "choices": [
+        {
+          "label": "Validate host-level errors and peer capacity, then consider conservative outlier detection.",
+          "verdict": "best",
+          "outcome": "You can assess whether two peers could carry the load.",
+          "explain": "Isolated host errors with low pending counts fit endpoint health more closely than client pressure. Verify the 5xx source and surviving peer capacity before tuning ejection.",
+          "next": "policy"
+        },
+        {
+          "label": "Set every caller connection limit near zero.",
+          "verdict": "avoid",
+          "outcome": "Healthy replicas also lose incoming work.",
+          "explain": "A near-zero global connection limit rejects traffic to healthy peers and does not selectively avoid the failing endpoint."
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "In a later burst all replicas remain healthy, but caller proxies report local overflow across destinations. Which setting warrants investigation?",
+      "choices": [
+        {
+          "label": "Increase ejection percentage to remove more endpoints.",
+          "verdict": "avoid",
+          "outcome": "Fewer endpoints remain to absorb the burst.",
+          "explain": "More ejection reduces available capacity during a broad overflow symptom and can turn partial degradation into total unavailability."
+        },
+        {
+          "label": "Review caller connection pool thresholds and correlate local overflow with application capacity.",
+          "verdict": "best",
+          "outcome": "You can locate a saturated pool before changing limits.",
+          "explain": "Local overflow across endpoints indicates caller-side limits or shared demand. Compare effective connection pool policy with service capacity and overflow counters."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating a low pool threshold as added backend capacity confuses caller-side protection with service scaling. Measure concurrency and choose values that preserve useful throughput.
 - Setting an error threshold too low can eject an endpoint after a transient event. Compare error patterns across hosts and test the policy before rollout.
 - Setting `maxEjectionPercent` without considering replica count can remove too much capacity. Calculate the surviving endpoint count under the policy.
 - Expecting outlier detection to fix an all-replica outage mistakes selection control for repair. Restore healthy endpoints or application capacity.
 - Enabling locality failover without checking alternate capacity can move the overload elsewhere. Exercise the failover path and watch both localities.
 - Reading every 503 as an upstream application response misses local proxy rejection and policy incompatibility. Correlate proxy and service telemetry, including TLS policy.
+:::
 
-## Exam focus
+:::predict One endpoint reports repeated 5xx responses while two peers remain healthy; all three show low CPU and connection counts. Should the team lower the destination connection limit to address this evidence?
+No. The evidence points to host-specific failures rather than caller pressure, so inspect the failing endpoint and consider a measured outlier detection policy while confirming peer capacity. Lowering a connection limit affects traffic pressure from the client proxy and may reject healthy requests without fixing the endpoint. Verify the source of the 5xx responses and monitor ejection and recovery.
+:::
 
+:::exam-lens Exam focus
 - Identify connection pool settings and outlier detection under a `DestinationRule` traffic policy.
 - Explain how consecutive errors, interval, ejection duration, and maximum ejection percentage affect host selection.
 - Distinguish endpoint ejection from application repair and workload scaling.
 - Choose between a timeout, retry, connection limit, and outlier detection based on the failure symptom.
 - Evaluate whether failover has eligible endpoints and enough capacity in the alternate locality.
+:::
 
 ## Summary
 

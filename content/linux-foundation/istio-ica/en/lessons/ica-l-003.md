@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs hundreds of small Kubernetes services and wants mesh encryption without changing each application deployment. A few checkout services also rely on HTTP routing rules and request level authorization. The platform team must select a data plane that supports both groups while keeping the rollout reversible.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ For rollback, the platform team removes ambient enrollment through its controlle
 
 During review, the change request should show the target namespace, selected mode, required Layer 7 features, policy tests, health signals, and rollback trigger. That makes the decision auditable. It also exposes a common hidden dependency: a team may say it needs “the mesh” when its actual requirement is a particular HTTP policy or extension. Naming that requirement prevents both overprovisioning and a failed migration.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Choosing ambient because it removes per pod proxies, then assuming HTTP routing works without a waypoint. Map every required feature to its data plane component before enrollment.
 - Treating ztunnel as a replacement for every Envoy function. Ztunnel handles Layer 3 and Layer 4 duties, not application HTTP termination or header parsing.
 - Enrolling a namespace and skipping verification. Confirm the actual traffic path and workload health after the label is applied.
 - Assuming an installed Istio control plane means every pod is meshed. Enrollment and injection or ambient labeling determine which workloads participate.
 - Migrating all services in one change. Start with a low risk group, test policy and telemetry, and expand only after the rollback path is clear.
 - Comparing modes only by proxy count. Include CNI redirection, node agents, optional waypoints, resource requests, and operational ownership in the design review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the per pod Envoy placement used by sidecar mode from the ambient node proxy model.
 - Associate ztunnel with secure Layer 4 traffic handling and waypoints with Layer 7 capabilities.
 - Recognize that sidecar and ambient workloads can coexist in a mesh that supports ambient mode.
 - Select a mode from concrete application requirements and operational constraints, not from a blanket claim that one mode is always better.
 - Include enrollment, component health, policy behavior, and rollback in an installation decision.
+:::
+
+:::predict A namespace enrolled in ambient mode has working encrypted service connections, but a requirement calls for HTTP header based authorization. The team proposes changing the namespace label to sidecar mode immediately. What evidence should guide the next design step?
+Confirm that the requirement is genuinely Layer 7 and identify the workload scope, then evaluate an ambient waypoint for that scope or a planned sidecar migration using the version’s documented feature support. ztunnel provides the Layer 4 secure overlay and cannot inspect HTTP headers. Existing success at Layer 4 does not satisfy the separate HTTP policy requirement.
+:::
 
 ## Summary
 

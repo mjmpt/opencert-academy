@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-005
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-3
+lang: zh-hans
 title: 使用经过审查的配置自定义 Istio 安装
 summary: 使用有版本控制的安装配置，有意调整 Istio 控制平面、网格和组件。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/setup/install/istioctl/
+  title: Install with Istioctl (Istio)
+  checked: '2026-12-13'
+  expect:
+  - strongly recommended for production
+  - manifest generate
+- url: https://istio.io/latest/docs/reference/config/istio.operator.v1alpha1/
+  title: IstioOperator Options (Istio)
+  checked: '2026-12-13'
+  expect:
+  - desired installed state of Istio components
+  - customization of the default profile values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域医疗网络正在为 Istio 部署准备生产集群。平台团队需要将访问日志发送到标准输出，并希望通过同一项经过审查的变更启用入口网关。一名运维人员提议使用一系列命令行覆盖项，但变更委员会需要一个可重复使用、能在安装前检查的配置工件。
+:::
 
 ## 需要了解的内容
 
@@ -79,20 +104,24 @@ istioctl install -f istio-install.yaml
 
 如果组织需要比较升级情况，请将生成的输出作为有版本控制的证据保留。差异可能揭示新增的集群范围资源，或小型覆盖文件中未体现的容器参数变化。当所选配置文件或捆绑图表在不同发行版之间发生变化时，差异尤其有用。差异本身无法说明实际操作影响，因此应将每项重大资源变化与发行说明及服务负责人的维护计划关联起来。
 
-## 常见问题
-
+:::warning 常见问题
 - **在未经验证的上下文中应用配置。** 运行任何安装命令前，请确认当前集群。
 - **将配置文件视为生产环境的保证。** 配置文件只是基准。请检查其中的组件，并只自定义工作负载所需的设置。
 - **将所有值都放在 `values` 下。** 如果安装 API 中有直接字段，应优先使用该字段；只有不存在更高层字段的图表设置才使用透传字段。
 - **审查使用不同输入生成的清单。** 请在渲染命令中包含所有预期的配置文件值和覆盖项。
 - **只保留命令历史记录。** 请将生产环境选择保存在经过审查的文件中，以便其他运维人员复现。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将请求的安装变更对应到配置文件、网格配置或组件配置层。
 - 说明为什么生产安装使用配置文件比零散的命令行覆盖项更有利。
 - 区分用户配置与渲染后的 Kubernetes 清单。
 - 验证目标上下文，并在应用变更前检查生成的输出。
+:::
+
+:::predict 经过审查的 IstioOperator 文件启用了 ingress gateway，但生成的 manifest 中没有预期的 gateway Deployment。当前配置文件是 `minimal`，且该文件的 `spec.values` 设置的是无关的 access log 字段。操作员首先应检查哪些证据？
+检查渲染后的组件配置，并在 `components` 部分显式启用 gateway。minimal 配置文件不会安装所有组件，而无关的 values 透传设置也不会启用 gateway。将 access log 设置保留在适当的网格配置层，重新生成 manifest，并在应用前比较目标资源。
+:::
 
 ## 总结
 

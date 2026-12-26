@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-027
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-2
+lang: ja
 title: コントロールプレーンの構成をソースからプロキシまで追跡する
 summary: Istiod が正常か、メッシュリソースを受け入れたか、プロキシが意図した構成を受信したかを診断します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze (Istio)
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域決済会社から、本番環境のリクエストに新しい `VirtualService` ルールが適用されていないとの報告がありました。Kubernetes リソースは存在しますが、変更時間帯の後も、1 つのレプリカが以前のサブセットにルーティングしています。プラットフォームオペレーターは、マニフェストが無効なのか、Istiod が更新を配布していないのか、影響を受けたプロキシに個別の接続問題があるのかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -67,20 +90,72 @@ istioctl analyze ./manifests/shop-routing.yaml
 | Istiod ポッドの準備状態とログ | コントロールプレーンのプロセスが準備できているか、何を報告したか | すべてのデータプレーンプロキシが特定の更新を受け入れたこと |
 | Kubernetes オブジェクトの確認 | API にどのような意図したリソースが保存されているか | Istiod がそれを変換して配布したこと |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **保存されたリソースを有効な構成とみなす。** 適用後に分析とプロキシの同期状況を確認します。
 - **証拠を集める前に Istiod を再起動する。** 状態とログを先に取得し、元の障害を診断できるようにします。
 - **`SYNCED` を正しいルーティングの証明とみなす。** 選択されたホスト、ゲートウェイ、生成されたプロキシルートも調べます。
 - **不完全なバンドルに対してローカルのみの分析を実行する。** 参照先のリソースを含めるか、稼働中のクラスターを対象に分析します。
 - **無関係なリリースのクライアントを使う。** バージョンを記録し、リリースに適した診断バイナリを使用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Kubernetes の意図したリソースと、プロキシに配布された構成を区別します。
 - 既知の構成検証の問題には `istioctl analyze` を選びます。
 - `istioctl proxy-status` を使ってプロキシの同期問題を特定します。
 - Istiod の正常性とログを、影響を受けた名前空間および変更時刻と照合します。
+:::
+
+:::predict generation 18 が保存され、live istioctl analyze に指摘はありません。shop proxy のうち 2 台は SYNCED で subset v2 にルーティングします。proxy shop/reviews-6c8d9f-7m2kq は STALE で、依然として v1 にルーティングします。他の replica は正常に応答します。どの障害段階が裏付けられますか。VirtualService の編集や Istiod の再起動の前に何を比較しますか？
+証拠が示すのは、全般的な validation failure ではなく、古い proxy 1 台への配信または確認応答の問題です。保存済み generation と問題のない analysis は意図した状態と既知の検査結果を示し、古いインストール済み route は data plane の不一致を示します。その Pod の identity、proxy status の詳細、正常な peer との route、control-plane 接続、Istiod logs を比較し、時刻を記録します。孤立した配信原因を理解する前に、妥当な route を変更したり全 Istiod replica を再起動したりしないでください。
+:::
+
+```oca-lab
+{
+  "id": "ica-l-027-proxy-sync-branch",
+  "type": "branch",
+  "title": "古い proxy を安全に追跡する",
+  "prompt": "保存済み generation と proxy の証拠を使い、control-plane 配信の問題を特定してください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "generation 18 が保存されています。analysis に問題はありません。proxy 2 台は v2 で SYNCED、1 台は v1 のまま STALE です。",
+      "choices": [
+        {
+          "label": "すべての replica が一致して見えるよう、VirtualService を v1 に戻す。",
+          "verdict": "avoid",
+          "outcome": "同期済みの 2 台まで意図したルートを失います。",
+          "explain": "共有ルートを戻すと 1 台だけの同期異常が隠れます。まず接続と有効な設定を比較します。"
+        },
+        {
+          "label": "status の詳細を取得し、古い Pod の route と control-plane 接続の証拠を同期済み peer と比較する。",
+          "verdict": "best",
+          "outcome": "不一致が 1 台の proxy に限定された。",
+          "explain": "1 台の古い instance に合わせて意図した routing を変更すると、正常な peer に対するレビュー済み意図を覆します。peer 比較なら承認済み resource を保って配信を調べられます。",
+          "next": "recheck"
+        }
+      ]
+    },
+    "recheck": {
+      "prompt": "古い Pod が再接続し、v2 を示すようになりました。何を確認して incident を完了しますか？",
+      "choices": [
+        {
+          "label": "その Pod で proxy-status と proxy-config を再実行し、制御された request を送り、時刻付きの変更前後の証拠を添付する。",
+          "verdict": "best",
+          "outcome": "対象 proxy が収束し、request path を確認した。",
+          "explain": "対象 proxy と request を検証できました。共有 control-plane 障害の証拠がない状況で mesh 全体を再起動すると影響が増えます。"
+        },
+        {
+          "label": "control plane が正常だと証明するため、すべての Istiod Pod を再起動する。",
+          "verdict": "avoid",
+          "outcome": "全プロキシに不要な再接続が発生します。",
+          "explain": "対象 Pod は再接続済みです。範囲を広げる前にリクエストで v2 への転送を確認します。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
 ## まとめ
 

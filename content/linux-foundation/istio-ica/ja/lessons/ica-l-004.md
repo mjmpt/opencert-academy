@@ -1,14 +1,45 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-004
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-2
+lang: ja
 title: アンビエントコンポーネントをインストールし、ワークロードを登録する
 summary: アンビエントのコントロールプレーンとデータプレーンのコンポーネントを順番にインストールして準備状況を確認し、安全にワークロードの名前空間を登録します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ambient/install/helm/
+  title: Install ambient mode with Helm
+  checked: '2026-12-13'
+  expect:
+  - base chart
+  - ztunnel chart
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - The ztunnel (Zero Trust tunnel) component is a purpose-built, per-node proxy
+  - Waypoint proxies run outside of application pods
+- url: https://istio.io/latest/docs/ambient/usage/add-workloads/
+  title: Add workloads to the mesh
+  checked: '2026-12-13'
+  expect:
+  - there is no need to restart applications
+  - istio.io/dataplane-mode=ambient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア会社が、本番環境への展開に先立ち、新しいステージングクラスターでアンビエントモードを有効にしようとしています。変更チケットでは、インストール手順、明示的なワークロード登録手順、意図したデータプレーンがトラフィックを処理していることを示す証拠が求められています。ステージングクラスターは統合テストにも使われているため、オペレーターは安全に削除できる手順も維持する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -87,22 +118,22 @@ kubectl get pods -n integration
 
 クリーンアップでは、オペレーターは文書化された手順に従って名前空間またはポッドの登録ラベルを削除し、アプリケーションの接続を確認してから、アンビエントチャートの削除を検討します。プラットフォームチームは、変更に明示的に削除が含まれ、すべての依存リソースを把握している場合を除き、CRD を保持します。チャートをアンインストールしても、設計上 CRD は削除されません。この違いを理解しておくことで、クリーンアップ作業によって他チームが使用する API 定義を予期せず削除する事態を防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 任意の順序でチャートをインストールする。ベースを先にインストールし、文書化された依存関係の順序に従います。
 - インストールだけで、すべてのアプリケーションが登録されると思い込む。アンビエントのサポートを導入する操作と、ワークロードを登録する操作は別です。
 - Helm のステータスだけで成功と判断する。ポッド、ノードの網羅状況、ワークロードの準備状況、実際のサービス通信を確認します。
 - すべてのワークロードに waypoint をインストールする。レイヤー 7 の要件で必要な場合に追加します。ztunnel は基本的なレイヤー 4 オーバーレイを担います。
 - ワークロードが登録されたまま CNI または ztunnel を削除する。先にワークロードの登録を解除し、トラフィック経路を確認します。
 - 通常のチャート削除時に Istio の CRD も削除する。Helm チャートの削除で CRD は自動的に削除されず、CRD の削除はカスタムリソースに影響する可能性があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - base、istiod、CNI、ztunnel、オプションの waypoint コンポーネントの役割を把握する。
 - 文書化されたアンビエントの Helm 順序を理解し、ベースコンポーネントを最初にインストールすることを認識する。
 - クラスター機能のインストールと、名前空間またはポッドの登録を区別する。
 - 展開範囲を広げる前に、コントロールプレーン、ノードのデータプレーン、ワークロードのトラフィックを確認する。
 - 登録済みワークロードの下でリダイレクトの依存先がなくならないよう、安全なクリーンアップ順序を適用する。
+:::
 
 ## まとめ
 
@@ -111,3 +142,33 @@ kubectl get pods -n integration
 - 登録は明示的に行い、名前空間またはワークロードグループに限定できます。
 - waypoint はオプションであり、レイヤー 7 機能が必要なワークロードに使用します。
 - アンビエントコンポーネントを削除する前に、ワークロードの登録を解除して状態を確認します。
+
+```oca-lab
+{
+  "id": "ica-l-004-ambient-enrollment-branch",
+  "type": "branch",
+  "title": "ambientのインストールと登録を検証する",
+  "prompt": "記録されたリリース、名前空間、準備状態の証拠を使い、次に行う管理手順を選択してください。",
+  "start": "ready",
+  "nodes": {
+    "ready": {
+      "prompt": "Helmではambientコンポーネントのリリースがデプロイ済みですが、パイロットをホストするノードでztunnel DaemonSetのポッドが1つ利用不能です。本番名前空間を登録すべきですか？",
+      "choices": [
+        {"label": "残りのztunnelポッドがそのノードをカバーするとして、本番を登録する。", "verdict": "avoid", "outcome": "ノードのカバレッジが健全になる前に登録範囲を広げる", "explain": "ambientの準備状態はワークロードに関係する各ノードで確認します。変更範囲を広げる前に、利用不能なポッドを解決し、そのイベントを調べてください。"},
+        {"label": "登録を保留し、該当ポッドとノードのイベントを調べ、パイロット各ノードでztunnelの準備状態を確認する。", "verdict": "best", "outcome": "ワークロードを参加させる前にデータプレーンを確認する", "explain": "リリース全体がデプロイ済みでも、ノード単位の問題が存在することがあります。ワークロードを登録する前にztunnelのカバレッジが健全であることを確認します。", "next": "enroll"}
+      ]
+    },
+    "enroll": {
+      "prompt": "パイロットのノードは健全です。ある名前空間には`istio.io/dataplane-mode=ambient`ラベルがなく、アプリケーションはLayer 4接続だけを必要としています。次に取る安全な手順は何ですか？",
+      "choices": [
+        {"label": "文書化されたambient登録ラベルをパイロット名前空間に適用し、代表的なワークロードのトラフィック経路を確認する。", "verdict": "best", "outcome": "登録を明示し、ワークロード単位で検証する", "explain": "このラベルにより名前空間がambientモードに参加します。登録後に実際のワークロード動作を確認してください。ノードプロキシの準備完了だけでは名前空間の参加は証明されません。"},
+        {"label": "基本接続にもすべてのambientワークロードで必要なため、先にwaypointをインストールする。", "verdict": "avoid", "outcome": "任意のLayer 7コンポーネントを必須と誤認している", "explain": "ambientワークロードはwaypointなしでもLayer 4セキュアオーバーレイを使用できます。ワークロードがLayer 7機能を必要とするときにwaypointを追加します。"}
+      ]
+    }
+  }
+}
+```
+
+:::predict ambientのインストール後、すべてのノードでztunnel DaemonSetはReadyですが、テスト名前空間にはambient登録ラベルがなく、トラフィックもメッシュの観測情報に現れません。これはztunnelのインストール失敗を示していますか？
+いいえ。DaemonSetのReadyはノードプロキシが存在することを示し、名前空間の登録がないことはワークロードがambientモード外である理由を説明します。名前空間とポッドの状態を確認し、対象の名前空間に文書化されたambient登録ラベルを適用して、代表的なワークロードのトラフィックとプロキシ経路を検証します。Layer 7動作が必要な場合に限りwaypointを追加します。
+:::

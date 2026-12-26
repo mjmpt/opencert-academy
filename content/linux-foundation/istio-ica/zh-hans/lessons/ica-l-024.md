@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-024
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-2
+lang: zh-hans
 title: 使用 mTLS 和 JWT 对工作负载进行身份验证
 summary: 为工作负载连接选择对等身份验证，为 JWT 选择请求身份验证，然后在授权规则中使用经过验证的身份声明。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio Security (Istio)
+  checked: '2026-12-13'
+  expect:
+  - mutual TLS
+- url: https://istio.io/latest/docs/tasks/security/authentication/authn-policy/
+  title: Authentication Policy (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PeerAuthentication
+  - RequestAuthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗平台已将其预约服务迁移到 Istio 网格中。内部服务必须仅接受来自网格工作负载的加密连接，同时，公共 API 路由还需要身份提供方颁发的签名访问令牌。运维团队必须配置这两项检查，且不能误把加密传输当作承载令牌有效的证明。
+:::
 
 ## 需要了解的内容
 
@@ -115,20 +139,24 @@ istioctl proxy-config listeners deploy/appointments -n care
 | RequestAuthentication | 存在令牌时经过验证的 JWT 属性 | 要求每个请求都包含令牌 | 验证获准的颁发者，并向策略提供声明 |
 | AuthorizationPolicy | 允许哪些匹配的请求 | 单独的加密身份 | 要求满足主体、声明、方法或路径条件 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将 PERMISSIVE 视为强制执行。** 它在迁移期间允许明文和 mTLS，因此客户端就绪后应切换到严格模式。
 - **认为 RequestAuthentication 会要求提供令牌。** 应配合要求经过验证的请求主体或声明的授权规则使用。
 - **将 JWT 身份与工作负载身份混为一谈。** 它们代表不同的参与方和信任来源。
 - **配置服务端口而非工作负载端口。** 对于任何端口级例外，都要验证目标 Pod 端口。
 - **只排查应用程序。** TLS 或 JWT 拒绝可能发生在代理中，请求尚未到达容器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 为入站工作负载 mTLS 模式选择 PeerAuthentication。
 - 选择 RequestAuthentication 来验证 JWT 颁发者和令牌。
 - 说明为什么需要授权来要求 JWT 身份或限制声明。
 - 将传输、令牌验证和授权故障作为不同层分别诊断。
+:::
+
+:::predict appointment 服务要求 STRICT peer mTLS，且 RequestAuthentication 验证颁发者 https://id.example.test。来自网格工作负载的请求完成了 TLS 握手，但收到 401。代理报告了对端身份，而请求没有 Authorization bearer token。另一个带无效令牌的请求也收到 401。责任在传输策略还是 JWT 验证？哪些两项检查可以区分它们？
+这些 HTTP 401 由 JWT 验证问题导致。对端身份证明连接已通过工作负载 mTLS 建立，但它不会提供或验证 bearer token。检查请求是否携带令牌，以及其颁发者、受众、签名和过期时间是否符合 RequestAuthentication 配置。然后分别测试有效令牌和缺少令牌的请求。STRICT peer mTLS 保护工作负载连接，但不能使缺失或无效的 JWT 变为可接受。
+:::
 
 ## 总结
 

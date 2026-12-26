@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company standardizes Kubernetes add-ons through Helm releases recorded by its GitOps team. The mesh change is assigned to an operator who must install Istio into a new cluster while preserving clear ownership of each component. The deployment ticket requires the custom resource definitions first, then the control plane, with an auditable status check after each stage.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,73 @@ If ingress is required, create a dedicated namespace and install the gateway cha
 
 An alternative is `istioctl install`, which selects an installation profile and applies a consolidated Istio configuration. It is not a Helm release. Keep one management approach authoritative for the same resource set. During a planned transition, follow Istio’s documented adoption or migration guidance, back up relevant resources, and review ownership implications before making changes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Installing `istiod` before the base chart.** The required API definitions may be missing; wait until the base release is deployed.
 - **Assuming Helm status means every pod is healthy.** Check deployments, pods, services, and recent events as separate evidence.
 - **Installing a gateway without a requirement.** Treat gateways as optional components with separate exposure and configuration decisions.
 - **Using mismatched chart versions.** Pin the release family and review each chart version before installation.
 - **Managing the same resources with Helm and `istioctl` at once.** Select an authoritative manager or use a documented migration plan.
 - **Repeating a failed install without inspecting leftovers.** Examine release state and Kubernetes resources before retrying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why the Istio base chart precedes the control plane chart.
 - Recognize Helm release names, namespaces, and status commands.
 - Distinguish the base, control-plane, and optional gateway components.
 - Select Helm when chart-based lifecycle tracking matches the operational model.
 - Verify both Helm release state and Kubernetes workload readiness.
+:::
+
+```oca-lab
+{
+  "id": "ica-l-002-helm-order-branch",
+  "type": "branch",
+  "title": "Install Helm components in dependency order",
+  "prompt": "Use the recorded release, namespace, and readiness evidence to choose the next controlled administration step.",
+  "start": "sequence",
+  "nodes": {
+    "sequence": {
+      "prompt": "The change ticket calls for a new v1.26 installation. `istio-base` is absent, and no Istio CRDs are established. What should the operator do first?",
+      "choices": [
+        {
+          "label": "Install the matching `istio/base` chart as the base release, then verify its Helm status and CRDs before installing `istiod`.",
+          "verdict": "best",
+          "outcome": "Base definitions are established before dependent control plane resources",
+          "explain": "The base chart supplies CRDs needed by later Istio resources. Verify the pinned chart version, release name, namespace, and CRD establishment before moving to the control plane.",
+          "next": "controlplane"
+        },
+        {
+          "label": "Install `istiod` first, then install the base chart if Kubernetes reports unknown kinds.",
+          "verdict": "avoid",
+          "outcome": "The dependency order is reversed",
+          "explain": "The control plane can depend on Istio API definitions. Installing it first can fail for a predictable dependency reason and complicate diagnosis."
+        }
+      ]
+    },
+    "controlplane": {
+      "prompt": "The base release is deployed and the required CRDs report Established. The `istiod` release is still absent. What is the next step?",
+      "choices": [
+        {
+          "label": "Install the gateway chart because gateways create the API definitions used by `istiod`.",
+          "verdict": "avoid",
+          "outcome": "An optional traffic component is mistaken for a prerequisite",
+          "explain": "A gateway is a separately selected component and does not replace the base chart’s CRDs. Follow the documented chart sequence for the selected installation."
+        },
+        {
+          "label": "Install the matching `istiod` chart in the planned namespace, then inspect Helm status and the Deployment readiness.",
+          "verdict": "best",
+          "outcome": "The control plane follows the verified base release",
+          "explain": "The base release and CRDs are now in place. Install the matching control plane and verify both Helm’s release state and Kubernetes workload readiness before adding optional components."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The `istiod` chart install reports that an Istio custom resource kind is unknown, while the Kubernetes API is otherwise healthy. Helm shows no deployed `istio-base` release in the target namespace. What is the next corrective action?
+Install the matching Istio base chart first and verify that its CRDs are established, then install or retry `istiod` using the same pinned release and intended namespace. The evidence points to missing API definitions, not a bad control plane value or a general API outage. Confirm the CRDs and release status before proceeding.
+:::
 
 ## Summary
 

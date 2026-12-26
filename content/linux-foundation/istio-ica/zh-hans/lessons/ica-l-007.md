@@ -1,14 +1,41 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-007
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-4
+lang: zh-hans
 title: 为生产网格选择 Istio 升级路径
 summary: 比较原地升级和金丝雀升级，规划兼容性检查，并有序地将工作负载迁移到新的控制平面修订版本。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrade, downgrade, and manage Istio across multiple control plane revisions
+  - Upgrade Istio by first running a canary deployment of a new control plane
+  - Upgrading across more than two minor versions
+- url: https://istio.io/latest/docs/setup/install/istioctl/
+  title: Install Istio with istioctl
+  checked: '2026-12-13'
+  expect:
+  - istioctl install
+  - strongly recommended for production
+  - manifest generate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性在线零售商在一个 Kubernetes 集群中运行结账和库存工作负载。平台团队必须在预定的变更窗口内，将网格控制平面迁移到受支持的版本。结账业务的错误预算严格，因此团队需要先用一小组工作负载验证新的控制平面，再迁移其余工作负载。
+:::
 
 ## 需要了解的内容
 
@@ -69,21 +96,25 @@ kubectl get namespaces --show-labels
 
 如果通过门槛，操作人员会按工作负载组逐步推进。关键命名空间会在各自获批的窗口内迁移。每迁移一组，团队都会先确认代理已就绪且应用行为正常，再继续迁移。团队会保留旧控制平面，直到最后一个工作负载迁移完成且回滚窗口结束。之后才按照文档说明的步骤进行清理。操作人员会检查过时的命名空间标签、旧控制平面部署，以及应继续共享的资源。
 
-## 常见问题
-
+:::warning 常见问题
 - **将控制平面金丝雀升级误认为请求权重拆分。** 修订版本决定哪个控制平面为工作负载配置。应用流量权重应使用路由资源。
 - **更改标签却不重启 Pod。** 现有 Pod 可能继续使用当前的代理关联。请遵循文档中的重启步骤，并验证代理实际连接到的控制平面。
 - **在通过门槛前移除旧修订版本。** 在迁移完成前保留旧版本，以便恢复。
 - **大幅跨越版本时跳过次要版本。** 指南不建议单步跨越两个以上次要版本。请规划受支持的中间版本转换。
 - **升级过程中更换安装工具。** 请遵循与 Istio 安装方式匹配的升级流程，并在接管资源前调查所有权情况。
 - **将控制平面就绪视为升级成功。** 不要只检查 `istiod` Pod 是否正在运行，还要检查数据平面代理和应用信号。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当生产团队需要用有限的一组工作负载验证新的控制平面时，选择金丝雀升级。
 - 认识到原地升级是更简单的替换方式，但变更会集中在一个窗口内。
 - 在升级计划中纳入工作负载迁移、代理重启、验证、回滚和旧修订版本清理。
 - 执行前检查确切的升级路径、Kubernetes 兼容性和版本跨度。
+:::
+
+:::predict 新的 canary 控制平面已就绪，试点命名空间中的代理也已连接到它，但 checkout 延迟超过工单规定的门槛。团队能否在调查期间迁移下一个命名空间？
+不能。控制平面就绪且代理已连接，并不代表应用健康门槛已满足。暂停扩展，收集约定的延迟、代理和应用证据，并判断回归是否由此次变更或无关事件引起。如果未达到门槛，按文档记录的关联切换和重启步骤回滚试点，同时保留旧 revision。
+:::
 
 ## 总结
 

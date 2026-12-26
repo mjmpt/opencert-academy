@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team operates an internal `records` API with a stable workload and a newly deployed `v2` workload. During a scheduled change window, the team must send requests marked for a new client to `v2`, keep legacy clients on the stable workload, and preserve a safe default for all other requests. The change needs to be reversible by editing one routing resource.
+:::
 
 ## What you need to know
 
@@ -124,21 +124,25 @@ Start with what the client actually sends: destination host, port, path, method,
 
 If the resource includes multiple match blocks, test each alternative separately. If a single match contains several fields, send a request satisfying every required field. A failed test may be caused by a route that is too narrow rather than a broken proxy. For weighted routes, several observed requests may not reveal the intended proportions. Generate enough representative traffic and use telemetry that identifies the destination version.
 
-## Common pitfalls
+:::predict During a records API change, requests with x-client-ring: preview and /v2/search reach the stable workload; the VirtualService places an unqualified /v2 prefix route before the header-specific route, and the rollback request must affect routing only. What is the safest correction?
+Reorder the routes so the combined preview header and /v2/search match is evaluated first, direct it to the v2 destination, and retain the stable default afterward. Then test preview, legacy, and unmatched requests independently. The observed stable response fits an earlier broad match, not necessarily a failed v2 deployment. A routing-only change is reversible in the VirtualService and avoids altering workload labels or the Kubernetes Service.
+:::
 
+:::warning Common pitfalls
 - **Writing a broad route before a specialized route.** Specific traffic can fall through the wrong decision. Order the rules deliberately.
 - **Confusing alternatives with combined conditions.** Check whether conditions share one match block or sit in separate blocks.
 - **Referencing an undefined subset.** Create the `DestinationRule` subset and ensure pod labels satisfy its selector.
 - **Assuming a weight is an exact short-window count.** Treat it as a distribution target and validate over representative volume.
 - **Using a caller header as a security boundary.** Use identity and policy controls for authorization decisions.
 - **Deleting a version before removing its route.** Update routing first and confirm no active rule targets the retiring subset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine which ordered route matches a given host, path, header, and method.
 - Explain how match blocks represent combined conditions or alternatives.
 - Distinguish targeted request routing from weighted traffic shifting.
 - Trace a subset destination to its `DestinationRule` selector and workload labels.
+:::
 
 ## Summary
 

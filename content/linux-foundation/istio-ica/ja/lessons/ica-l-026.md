@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-026
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-1
+lang: ja
 title: メッシュを変更する前にIstio構成を診断する
 summary: メッシュを変更する前にIstio構成を診断する。段階的な診断手順を使って、意図を検証し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze is a diagnostic tool
+  - It can run against a live cluster or a set of local configuration files
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームから、構成リリース後にあるサービスルートが予期しない応答を返すとの報告がありました。他の名前空間は正常で、コントロールプレーンも稼働しています。オンコールエンジニアは、さらに変更を加える前に、マニフェストが無効なのか、存在しないサービスを参照しているのか、それとも受理されたものの影響を受けたプロキシに配信されていないのかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,21 +99,25 @@ kubectl get endpointslices -n default
 
 元の不具合を修正したら、再度分析を実行し、通常の変更プロセスを通じて適用します。対象ワークロードについて`proxy-status`を再確認し、誤っていた特定のルートまたはエンドポイントの表示を調べます。次に制御されたリクエストを送信し、意図した応答が返ることを確認します。Podの再起動で症状が解消したという記録だけでなく、根本原因と証拠を添えてチケットを完了します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **適用の成功を実行時の証明とみなす。** アナライザーの出力と、プロキシが読み込んだ構成を確認します。
 - **古いistioctlバイナリを使う。** 現在の動作を診断する際は、コントロールプレーンにバージョンを合わせます。
 - **証拠を集める前に再起動する。** 再起動すると、タイミングやプロキシの状態を示す有用な手掛かりが消えることがあります。
 - **集約された状態だけを読む。** 影響を受けたPodを、同じワークロードの正常なピアと比較します。
 - **ルートの存在とエンドポイントの健全性を混同する。** ルート、クラスター、エンドポイントを別々の層として調べます。
 - **生成されたEnvoyの状態を手作業で修正する。** 元のリソースを修正し、Istiodに配信させます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ローカルマニフェストの分析と稼働中のクラスターの分析で、適切な診断ツールを選ぶ。
 - 不在、`SYNCED`、`STALE`、`NOT SENT`のプロキシ状態を慎重に解釈する。
 - ルート、クラスター、エンドポイントの原因を区別できるプロキシ構成の表示を選ぶ。
 - コンポーネントを変更または再起動する前に、範囲を絞って証拠をたどる。
+:::
+
+:::predict ルート変更は 10:12 に適用されました。10:14 の live analysis では指摘なし、VirtualService generation は 18 です。対象 proxy は SYNCED ですが、route table は subset v1 を示し、正常な peer は v2 を示します。Kubernetes object には v2 があり、宛先には一致する endpoint があります。最も有力なのは validation、delivery、route intent のどの段階ですか。不一致を解決する観察項目は何ですか？
+未解決なのは proxy にインストールされた状態です。analysis と保存済み object は意図した状態が妥当であることを示し、宛先 endpoint もあるため subset 欠落の可能性は低くなります。SYNCED は配信済み設定への確認応答を示しますが、意図した route が正しいことや、最新状態を調べたことまでは保証しません。対象 proxy の正確な route を peer と比較し、時刻と proxy status の詳細を確認して、調査した Pod が失敗リクエストを処理しているか確かめます。proxy identity を未確認のまま、妥当な resource を変更する事態を避けられます。
+:::
 
 ## まとめ
 

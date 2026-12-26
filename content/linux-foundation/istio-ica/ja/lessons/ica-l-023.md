@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-023
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-1
+lang: ja
 title: AuthorizationPolicy によるワークロードアクセス境界
 summary: AuthorizationPolicy を使用して、どのプリンシパルがどのワークロード操作に到達できるかを定義し、適用範囲を広げる前に有効なポリシーを検証します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  title: Authorization Policy Reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - AuthorizationPolicy
+- url: https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+  title: Authorization for HTTP traffic (Istio)
+  checked: '2026-12-13'
+  expect:
+  - AuthorizationPolicy
+  - principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の決済会社は、チェックアウト API を Istio ingress gateway の背後に移しました。セキュリティレビューで、クラスター内の認証済みサービスアカウントならどれでも、管理者向けの返金エンドポイントを呼び出せることが判明しました。チームは、ヘルスプローブ用の限定的な経路を維持しながら、請求 ID に返金情報の読み取りと更新を許可する、ワークロードを対象としたルールを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -85,20 +109,72 @@ kubectl logs deploy/checkout -n payments
 | 名前空間ポリシー | その名前空間内のすべてのワークロード | 共通の基準を適用する | 想定外のサービスにもルールが適用される可能性がある |
 | ルート名前空間ポリシー | セレクターがない場合はメッシュ全体 | 組織全体のガードレール | ミスが多くのチームに影響する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ポリシーが ID を作ると思い込む。** mTLS または JWT 検証を別途構成してから、そこで得られた ID を照合します。
 - **事前調査なしで ALLOW ルールを追加する。** allow ポリシーが適用されるワークロードでは、一致しないリクエストは拒否されます。
 - **不透明な TCP に HTTP フィールドを使う。** プロキシが観測するプロトコルに存在する属性を選択します。
 - **選択肢と論理積を混同する。** 複数のルールは選択肢を許可します。必須の制約は 1 つのルールにまとめます。
 - **適用成功を過信する。** 選択されたワークロードに対し、許可されるリクエストと拒否されるリクエストの両方を実行します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リクエストの許可または拒否が問われる場合は `AuthorizationPolicy` を選択します。
 - ワークロード、名前空間、メッシュの各スコープを区別します。
 - 最初の `ALLOW` ポリシーを導入した場合の影響を予測します。
 - プロキシが利用できる属性を使って、プリンシパルと操作を照合します。
+:::
+
+:::predict payments で適用中の ALLOW は billing の GET だけを許可します。別の ALLOW は cluster.local/ns/ledger/sa/billing-api に /v1/refunds の GET と PATCH を許可しますが、app=checkout を選択しています。実際の Pod は app=checkout-api です。ログの principal とパスは一致します。GET は成功し PATCH は 403 です。どの適用範囲が原因ですか？
+主な原因は selector の不一致です。ログ上の principal とリクエスト操作は意図したルールに一致しますが、デプロイ済みラベルが app=checkout-api なので、ポリシーは checkout Pod を選択していません。実際の Pod ラベルとポリシーの namespace を確認し、レビュー済み変更を通じて selector を修正したうえで、許可対象と拒否対象の principal の両方をテストします。namespace 全体への許可ルールは追加しないでください。403 だけなら identity の不一致も考えられますが、principal と操作の具体的な証拠により適用範囲が判別できます。
+:::
+
+```oca-lab
+{
+  "id": "ica-l-023-authz-scope-branch",
+  "type": "branch",
+  "title": "checkout ポリシーの適用範囲を確認する",
+  "prompt": "ポリシーとプロキシの証拠を使い、権限を広げずに拒否の原因を解決してください。",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "適用中の ALLOW は billing の GET だけを許可します。PATCH 用の ALLOW は app=checkout を選択しますが、実際は app=checkout-api です。PATCH が 403 を返す場合、何を変えますか？",
+      "choices": [
+        {
+          "label": "namespace、実際の label、選択対象 workload を調べ、レビュー済みポリシーの selector を修正して、許可対象と拒否対象の caller をテストする。",
+          "verdict": "best",
+          "outcome": "ポリシーが意図した Pod に適用される。",
+          "explain": "label の不一致でルールが対象に適用されないことを説明できます。selector を限定的に修正すればアクセス境界を維持できます。",
+          "next": "verify"
+        },
+        {
+          "label": "billing request を成功させるため、payments namespace のすべての principal に許可ルールを追加する。",
+          "verdict": "avoid",
+          "outcome": "無関係な呼び出し元にもアクセスを許す恐れがあります。",
+          "explain": "billing の ID は一致しています。広い許可は呼び出し元の制限を外し、セレクターの誤りを残します。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "修正後のポリシーは checkout Pod を選択しています。変更を完了するにはどの証拠が必要ですか？",
+      "choices": [
+        {
+          "label": "billing の GET と PATCH をテストし、無関係な principal もテストして拒否されることを確認する。選択された Pod の label とポリシー revision を記録する。",
+          "verdict": "best",
+          "outcome": "許可される経路と禁止される経路の両方を確認した。",
+          "explain": "許可と拒否の両方を確認し、意図した操作だけが許可されて権限が広がっていないことを示します。"
+        },
+        {
+          "label": "billing PATCH が成功したので十分と判断し、拒否テストを省略する。",
+          "verdict": "avoid",
+          "outcome": "意図しない許可を見逃す恐れがあります。",
+          "explain": "PATCH の成功で確認できるのは billing だけです。無関係な ID でも同じ操作を行い、拒否を確認します。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
 ## まとめ
 

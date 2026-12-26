@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has moved its checkout API behind an Istio ingress gateway. A security review finds that any authenticated service account in the cluster can call the administrative refund endpoint. The team needs a workload scoped rule that permits the billing identity to read and update refunds while preserving a narrow path for the health probe.
+:::
 
 ## What you need to know
 
@@ -110,20 +110,72 @@ For an emergency rollback, remove or revert the policy through the same deployme
 | Namespace policy | All workloads in its namespace | Shared baseline | Unplanned services may inherit the rule |
 | Root namespace policy | Mesh wide when selector is absent | Organization wide guardrails | A mistake affects many teams |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-023-authz-scope-branch",
+  "type": "branch",
+  "title": "Verify checkout policy scope",
+  "prompt": "Use the policy and proxy evidence to resolve the denial without expanding permissions.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "An active ALLOW grants only billing GET. A second ALLOW for billing PATCH selects app=checkout, but live pods use app=checkout-api. PATCH returns 403. What should change?",
+      "choices": [
+        {
+          "label": "Inspect namespace, live labels, and selected workloads, then correct the selector in the reviewed policy and test allowed and denied callers.",
+          "verdict": "best",
+          "outcome": "The policy is scoped to the intended pods.",
+          "explain": "A label mismatch explains why the rule does not govern the target. A narrow selector correction preserves the access boundary.",
+          "next": "verify"
+        },
+        {
+          "label": "Add an allow rule for every principal in the payments namespace so the billing request succeeds.",
+          "verdict": "avoid",
+          "outcome": "Unrelated callers may gain access.",
+          "explain": "The billing identity already matches. A broad grant bypasses the intended caller restriction while leaving the selector error in place."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The corrected policy selects the checkout pods. What evidence should close the change?",
+      "choices": [
+        {
+          "label": "Test billing GET and PATCH, then test an unrelated principal and confirm it is denied. Record the selected pod labels and policy revision.",
+          "verdict": "best",
+          "outcome": "Allowed and prohibited paths are both verified.",
+          "explain": "Positive and negative requests establish that the policy grants the intended operation without silently widening access."
+        },
+        {
+          "label": "Treat the successful billing PATCH as sufficient evidence and skip the negative test.",
+          "verdict": "avoid",
+          "outcome": "An unintended grant could go unnoticed.",
+          "explain": "A successful PATCH only tests billing. Repeat it with an unrelated identity and confirm rejection."
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
+:::warning Common pitfalls
 - **Assuming policy creates identity.** Configure mTLS or JWT validation separately, then match the resulting identity.
 - **Adding an ALLOW rule without inventory.** Unmatched requests become denied for workloads governed by allow policies.
 - **Using HTTP fields for opaque TCP.** Select attributes that exist for the protocol the proxy observes.
 - **Confusing alternatives with conjunctions.** Multiple rules grant alternatives; combine required constraints in one rule.
 - **Trusting a successful apply.** Exercise both positive and negative requests against the selected workload.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `AuthorizationPolicy` when a task asks to permit or deny workload requests.
 - Distinguish workload, namespace, and mesh scope.
 - Predict the effect of introducing the first `ALLOW` policy.
 - Match principals and operations using attributes available to the proxy.
+:::
+
+:::predict In payments, one active ALLOW grants only billing GET. Another grants GET and PATCH /v1/refunds to cluster.local/ns/ledger/sa/billing-api but selects app=checkout. Live pods use app=checkout-api. Logs confirm this principal and path. GET succeeds and PATCH returns 403. Which policy boundary explains the difference?
+The selector mismatch is the leading cause. The logged principal and request operation match the intended rule, but the policy selects no checkout pods because the deployed label is app=checkout-api. Confirm the live pod labels and policy namespace, then correct the selector through the reviewed change and test both allowed and denied principals. Do not add a namespace-wide allow rule. The 403 could otherwise suggest an identity mismatch, but the exact principal and operation evidence makes scope the distinguishing fact.
+:::
 
 ## Summary
 

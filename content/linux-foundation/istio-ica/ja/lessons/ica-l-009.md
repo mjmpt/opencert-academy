@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-009
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-1
+lang: ja
 title: メッシュサービスをイングレスゲートウェイ経由で公開する
 summary: パブリックホスト名を Istio イングレスゲートウェイ経由で内部 Kubernetes サービスにルーティングします。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/
+  title: Istio Ingress Gateways
+  checked: '2026-12-13'
+  expect:
+  - Istio ingress gateways
+  - Gateway configuration
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Ingress Gateway
+  checked: '2026-12-13'
+  expect:
+  - Secure Gateways
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療サービス企業が、予約 API を Kubernetes に移行します。アプリケーションチームはテストポッドから `appointments` サービスに接続できますが、外部クライアントにはアプリケーションのルートがないロードバランサーの応答が返されます。変更チケットでは、ネットワーク公開とアプリケーションルーティングの明確な境界を維持しながら、`api.example.test` が HTTPS 経由でサービスに到達できるよう求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -94,21 +118,71 @@ spec:
 
 ロードバランサーは正常でもアプリにトラフィックが届かない場合は、ルートのホストとゲートウェイの関連付けを調べてから、バックエンドサービスのエンドポイントを確認します。ブラウザーが証明書エラーを報告する場合は、VirtualService を変更する前に、証明書の SAN と認証情報の参照を確認します。不明なルートの応答が表示される場合は、リクエストのホストとパスをリスナーおよびルートの一致条件と比較します。これらの確認を行えば、DNS、TLS、サービスルーティングをまとめて変更せずに、各層の問題を切り分けられます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ica-l-009-decision-lab",
+  "title": "サービス変更を追跡して検証する",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "外部リクエストはゲートウェイに到達し、証明書も有効ですが、アプリケーションへのルートがありません。何を調べますか？",
+      "choices": [
+        {
+          "label": "ホスト、リスナー、ゲートウェイへのバインド、パス、宛先を照合する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "不足しているゲートウェイの関連付けを特定できます。",
+          "explain": "到達性と TLS は確認済みです。ルートの関連付けまたはマッチ条件が問題の可能性があります。"
+        },
+        {
+          "label": "DNS を変更し、有効な証明書を交換する。",
+          "verdict": "avoid",
+          "outcome": "同じパスは引き続きルートに一致しません。",
+          "explain": "DNS や証明書を変更しても、ルートのバインドは修正されません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "VirtualService は名前空間なしでゲートウェイを参照し、/v2 にマッチしています。対象を絞った修正はどれですか？",
+      "choices": [
+        {
+          "label": "バインドやパスを直さずにレプリカ数を増やす。",
+          "verdict": "avoid",
+          "outcome": "通信が届かない Pod が増えます。",
+          "explain": "パスが一致しなければレプリカに通信は届きません。"
+        },
+        {
+          "label": "istio-system/appointments-edge にバインドし、正しい Service ポートに意図した /v1 マッチを追加する。",
+          "verdict": "best",
+          "outcome": "ゲートウェイで対象パスを転送できます。",
+          "explain": "関連付けによりリスナーにルートが接続されます。同じパスを再送して転送先を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict ロードバランサーは 443/TCP を受け付け、api.example.test に対して有効な証明書を提示します。しかし、その Host ヘッダーを付けた /v1/appointments へのリクエストにはゲートウェイのデフォルト応答が返ります。appointments Service には 8080 ポートで Ready なエンドポイントがあります。最初にどの構成証拠を確認しますか？
+Gateway のセレクターとポート、VirtualService の hosts と gateways、パスのマッチ条件、宛先ホストと Service ポートを照合します。TCP 到達性、TLS、エンドポイントの準備状態だけでは、ルートがゲートウェイに関連付けられ、リクエストにマッチしていることは証明されません。
+:::
+
+:::warning よくある落とし穴
 - **VirtualService だけを作成する。** 外部から到達可能なプロキシは作成されません。ゲートウェイのワークロード、サービス、リスナーが存在することを確認します。
 - **ホスト名が一致していない。** DNS、リスナーのホスト、ルートのホスト、証明書名を一致させます。
 - **誤ったゲートウェイポッドを選択する。** Gateway のセレクターを決める前に、実際のラベルを確認します。
 - **ポッド IP アドレスにルーティングする。** エンドポイントの変更が透過的になるよう、Kubernetes Service を使います。
 - **Service ポートの代わりにコンテナポートを使う。** Service マニフェストを読み、宣言されたサービスのポートを転送先にします。
 - **エッジ TLS が内部ホップも保護すると想定する。** 必要に応じて、メッシュ内接続を別途評価して設定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ゲートウェイリスナーとバックエンドを選択するルートを区別する。
 - DNS とロードバランサーからリスナー、サービスの転送先まで、外部からの到達性をたどる。
 - ホストの不一致とバックエンドエンドポイントの問題を分けて診断する。
 - TLS 終端に必要な名前空間と証明書認証情報を特定する。
+:::
 
 ## まとめ
 

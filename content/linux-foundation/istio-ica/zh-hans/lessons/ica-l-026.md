@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-026
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-1
+lang: zh-hans
 title: 更改网格前诊断 Istio 配置
 summary: 更改网格前诊断 Istio 配置。使用分阶段的诊断路径验证预期并确认运行时行为。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze is a diagnostic tool
+  - It can run against a live cluster or a set of local configuration files
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗分析团队报告称，一次配置发布后，某个服务路由返回了意外响应。其他命名空间仍然正常，控制平面也在运行。值班工程师需要确定清单是否无效、是否引用了缺失的服务，或者配置虽已接受却未在再次更改前下发到受影响的代理。
+:::
 
 ## 需要了解的内容
 
@@ -75,21 +99,25 @@ kubectl get endpointslices -n default
 
 修正源缺陷后，重新运行分析，并通过常规变更流程应用配置。针对目标工作负载重新检查 `proxy-status`，并查看之前出错的特定路由或端点视图。然后发送受控请求，确认响应符合预期。关闭工单时应记录根本原因和证据，而不只是记录重启 Pod 后症状消失。
 
-## 常见误区
-
+:::warning 常见误区
 - **把成功应用配置当作运行时正常的证明。** 检查分析器输出和代理已加载的配置。
 - **使用过时的 istioctl 二进制文件。** 诊断当前行为时，应使其版本与控制平面版本匹配。
 - **收集证据前就重启。** 重启可能抹去有用的时间信息和代理状态线索。
 - **只查看汇总状态。** 将受影响的 Pod 与同一工作负载中的正常 Pod 进行比较。
 - **混淆路由存在与端点健康。** 将路由、集群和端点作为不同层分别检查。
 - **手动修复生成的 Envoy 状态。** 修正源资源，并让 Istiod 负责分发。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 为本地清单分析和运行中集群分析选择合适的诊断工具。
 - 谨慎解读代理处于缺失、`SYNCED`、`STALE` 和 `NOT SENT` 状态的情况。
 - 选择能够区分路由、集群和端点问题的代理配置视图。
 - 更改或重启组件前，沿着由局部证据构成的路径进行排查。
+:::
+
+:::predict 10:12 应用了路由变更。10:14 的实时分析没有报告问题；VirtualService generation 为 18。受影响代理处于 SYNCED 状态，但其路由表仍指向子集 v1，而健康对等代理指向 v2。Kubernetes 对象包含 v2，目标端也有匹配的端点。最有力的解释是验证、分发还是路由意图问题？哪项观察可以解决这一分歧？
+尚未解决的是代理已安装视图这一阶段。分析结果和已存储对象支持期望状态有效，匹配的目标端点也降低了子集缺失的可能性。SYNCED 表示代理确认了已分发的配置，并不证明路由符合预期或刚刚检查过。比较受影响代理上的确切路由与对等代理，检查时间戳和代理状态详情，然后确认检查的 Pod 是否正处理失败请求。这样可以避免根据未经核实的代理身份去修改有效资源。
+:::
 
 ## 总结
 

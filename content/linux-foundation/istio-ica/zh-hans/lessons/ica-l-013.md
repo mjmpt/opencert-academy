@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-013
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-3
+lang: zh-hans
 title: 使用 DestinationRule 子集整形服务流量
 summary: 定义服务级和特定版本的目标策略，然后将子集连接到路由规则。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - outlier detection
+- url: https://istio.io/latest/docs/concepts/traffic-management/
+  title: Traffic management concepts (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域性在线零售商在 Kubernetes 中运行 `catalog` 服务。新构建版本与稳定版本并行部署，发布团队希望为一小组内部测试人员设置路由。团队还需要一项服务级负载均衡策略，以及针对候选版本的单独连接数限制。路由和目标策略中的服务名称与子集名称必须一致。
+:::
 
 ## 需要了解的内容
 
@@ -110,21 +134,71 @@ spec:
 
 不要一开始就提高限制。更改限制可能会掩盖症状，却让路由继续指向错误的子集。同样，`kubectl apply` 成功只表示 Kubernetes 接受了该对象。它不能证明路由选择了该对象、端点标签匹配，或代理收到了预期配置。
 
-## 常见问题
+```oca-lab
+{
+  "id": "ica-l-013-decision-lab",
+  "title": "追踪并验证服务变更",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "candidate Pod 已就绪且标签正确，但预览流量使用稳定版，代理中也没有 candidate 集群。首先比较什么？",
+      "choices": [
+        {
+          "label": "比较 VirtualService 主机和子集与 DestinationRule 主机和子集，然后检查可见性。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "可核对路由引用与子集定义。",
+          "explain": "标签不会选择子集；路由名称和策略可见性必须能够解析。"
+        },
+        {
+          "label": "提高 candidate 的连接上限。",
+          "verdict": "avoid",
+          "outcome": "缺失的子集仍然不可用。",
+          "explain": "容量上限无法创建缺失的集群。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "名称匹配，但调用方命名空间看不到该规则。下一步是什么？",
+      "choices": [
+        {
+          "label": "增加副本，并假定可见性会随之改变。",
+          "verdict": "avoid",
+          "outcome": "新增副本仍然看不到该策略。",
+          "explain": "副本数不会改变命名空间可见性。"
+        },
+        {
+          "label": "在策略允许的范围内调整资源位置或导出可见性，完成协调后验证代理集群和响应。",
+          "verdict": "best",
+          "outcome": "预期调用方可以解析目标子集。",
+          "explain": "可见性决定策略解析；协调后应确认配置已下发。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict catalog DestinationRule 定义了 candidate 子集，标签为 version: candidate，连接上限为 40；就绪的 candidate Pod 也有该标签，但 preview 请求仍使用稳定端点，代理中看不到 candidate 集群。下一步修复应由哪些证据决定？
+比较 VirtualService 的目标主机和子集名称与 DestinationRule 的主机和 candidate 名称，然后验证调用方命名空间是否能看到该规则，并在协调完成后检查最终代理配置。匹配的 Pod 标签证明 candidate 端点存在，但 DestinationRule 子集本身不会转移流量。路由必须选择 candidate，且该客户端必须能解析到策略。由于 candidate 集群尚未被选择，不要提高连接上限。
+:::
+
+:::warning 常见问题
 - **将子集视为流量分流。** 在 VirtualService 中定义路由，然后在其中引用命名子集。
 - **在错误的命名空间中使用短主机名。** 如果命名空间解析可能存在歧义，请使用完全限定服务主机名。
 - **定义没有任何就绪 Pod 使用的标签。** 排查策略字段之前，请检查实际端点的标签和就绪状态。
 - **期望目标策略选择路由。** DestinationRule 在路由选定目标后控制其行为。
 - **假定端口覆盖会合并所有父级字段。** 查看文档中说明的覆盖语义，并明确指定所需的端口设置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 VirtualService 中的请求路由与 DestinationRule 中的目标策略。
 - 理解子集名称和标签选择器如何描述特定版本的端点。
 - 认识到路由必须明确引用子集，其策略才会生效。
 - 当观察不到策略时，评估主机命名空间解析和规则可见性。
 - 比较服务级、子集级和端口级流量策略。
+:::
 
 ## 总结
 

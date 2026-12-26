@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-002
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-1
+lang: zh-hans
 title: 按依赖顺序使用 Helm 安装 Istio 组件
 summary: 添加 Istio chart 仓库，在 istiod 之前安装基础 CRD，并验证 Helm release 和 Kubernetes 资源。
+origin: ai-draft
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/helm/
+  title: Install with Helm
+  checked: '2026-12-13'
+  expect:
+  - helm install
+  - istio-base
+- url: https://istio.io/v1.26/docs/setup/install/istioctl/
+  title: Install with Istioctl
+  checked: '2026-12-13'
+  expect:
+  - default profile
+  - manifest generate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司通过 Helm release 标准化 Kubernetes 附加组件，并由其 GitOps 团队记录这些 release。网格变更交由一名操作员负责，他必须在新集群中安装 Istio，同时明确各组件的归属。部署工单要求先安装自定义资源定义，再安装控制平面，并在每个阶段之后执行可审计的状态检查。
+:::
 
 ## 需要了解的内容
 
@@ -82,22 +107,73 @@ kubectl get events --namespace istio-system --sort-by=.lastTimestamp
 
 另一种方案是 `istioctl install`，它会选择一个安装配置档案并应用整合后的 Istio 配置。它不是 Helm release。对于同一组资源，应指定一种权威管理方式。在有计划的迁移过程中，请遵循 Istio 文档中的接管或迁移指南，备份相关资源，并在变更前审查归属方面的影响。
 
-## 常见陷阱
+```oca-lab
+{
+  "id": "ica-l-002-helm-order-branch",
+  "type": "branch",
+  "title": "按依赖顺序安装 Helm 组件",
+  "prompt": "根据记录的 release、命名空间和就绪状态证据，选择下一步受控管理操作。",
+  "start": "sequence",
+  "nodes": {
+    "sequence": {
+      "prompt": "变更工单要求安装新的 v1.26。`istio-base` 尚不存在，也没有建立任何 Istio CRD。运维人员首先应做什么？",
+      "choices": [
+        {
+          "label": "将匹配的 `istio/base` chart 安装为 base release，然后在安装 `istiod` 前验证其 Helm 状态和 CRD。",
+          "verdict": "best",
+          "outcome": "先建立基础定义，再创建依赖它们的控制平面资源",
+          "explain": "Base chart 提供后续 Istio 资源所需的 CRD。进入控制平面安装前，先核实固定的 chart 版本、release 名称、命名空间和 CRD 的 Established 状态。",
+          "next": "controlplane"
+        },
+        {
+          "label": "先安装 `istiod`，如果 Kubernetes 报告未知类型，再安装 base chart。",
+          "verdict": "avoid",
+          "outcome": "依赖顺序被颠倒",
+          "explain": "控制平面可能依赖 Istio API 定义。先安装控制平面可能因可预见的依赖问题而失败，也会增加诊断难度。"
+        }
+      ]
+    },
+    "controlplane": {
+      "prompt": "Base release 已部署，所需 CRD 的状态为 Established。`istiod` release 仍不存在。下一步是什么？",
+      "choices": [
+        {
+          "label": "安装 gateway chart，因为 gateway 会创建 `istiod` 使用的 API 定义。",
+          "verdict": "avoid",
+          "outcome": "把可选流量组件误当成前置条件",
+          "explain": "Gateway 是单独选择的组件，不能替代 base chart 提供的 CRD。请遵循所选安装方式的文档化 chart 顺序。"
+        },
+        {
+          "label": "在计划的命名空间中安装匹配的 `istiod` chart，然后检查 Helm 状态和 Deployment 就绪状态。",
+          "verdict": "best",
+          "outcome": "控制平面在已验证的 base release 之后安装",
+          "explain": "Base release 和 CRD 已就绪。安装匹配的控制平面，并在添加可选组件前验证 Helm release 状态和 Kubernetes 工作负载就绪状态。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **在 base chart 之前安装 `istiod`。** 所需的 API 定义可能缺失；应等到 base release 部署后再继续。
 - **认为 Helm 状态意味着每个 Pod 都正常。** 应分别检查部署、Pod、服务和近期事件，以获取不同方面的证据。
 - **没有需求却安装 gateway。** 将 gateway 视为可选组件，单独决定是否需要对外暴露以及如何配置。
 - **使用不匹配的 chart 版本。** 固定版本系列，并在安装前检查每个 chart 版本。
 - **同时使用 Helm 和 `istioctl` 管理同一批资源。** 选择一个权威管理器，或采用有文档记录的迁移计划。
 - **不检查遗留资源就重试失败的安装。** 重试前检查 release 状态和 Kubernetes 资源。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明为什么 Istio base chart 必须先于控制平面 chart 安装。
 - 识别 Helm release 名称、命名空间和状态命令。
 - 区分 base、控制平面和可选 gateway 组件。
 - 当基于 chart 的生命周期跟踪符合运维模型时，选择 Helm。
 - 同时验证 Helm release 状态和 Kubernetes 工作负载就绪情况。
+:::
+
+:::predict 安装 `istiod` chart 时报告 Istio 自定义资源类型未知，但 Kubernetes API 运行正常。Helm 显示目标命名空间中没有已部署的 `istio-base` release。下一步应如何纠正？
+先安装匹配版本的 Istio base chart，并确认其 CRD 已建立；然后使用相同的固定版本和目标命名空间安装或重试 `istiod`。证据指向 API 定义缺失，而不是控制平面参数错误或 API 整体故障。继续操作前确认 CRD 和 release 状态。
+:::
 
 ## 总结
 

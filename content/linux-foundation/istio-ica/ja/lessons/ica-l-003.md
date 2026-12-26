@@ -1,14 +1,45 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-003
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-2
+lang: ja
 title: ワークロードグループにデータプレーンを選択する
 summary: ワークロードの動作、機能要件、ロールアウトの境界、運用の責任範囲に基づいて、サイドカーデータプレーンとアンビエントデータプレーンを比較します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/overview/dataplane-modes/
+  title: Istio data plane modes
+  checked: '2026-12-13'
+  expect:
+  - sidecar mode
+  - ambient mode
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - At the base, the ztunnel secure overlay
+  - Waypoint proxies run outside of application pods
+- url: https://istio.io/latest/docs/ambient/usage/add-workloads/
+  title: Add workloads to the mesh
+  checked: '2026-12-13'
+  expect:
+  - there is no need to restart applications
+  - istio.io/dataplane-mode=ambient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、数百の小規模な Kubernetes サービスを運用しており、各アプリケーションのデプロイを変更せずにメッシュ暗号化を実現したいと考えています。一部のチェックアウトサービスは、HTTP ルーティングルールとリクエストレベルの認可にも依存しています。プラットフォームチームは、ロールアウトを元に戻せる状態に保ちながら、両方のグループをサポートするデータプレーンを選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,22 +97,22 @@ kubectl get pods -n catalog
 
 レビュー時には、変更リクエストに対象の名前空間、選択したモード、必要なレイヤー 7 機能、ポリシーテスト、正常性の指標、ロールバックのトリガーを記載します。これにより、判断を監査できるようになります。また、よくある隠れた依存関係も明らかになります。チームが「メッシュが必要」と言っていても、実際の要件は特定の HTTP ポリシーや拡張機能かもしれません。その要件を明示すれば、過剰なプロビジョニングと移行の失敗を防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - Pod ごとのプロキシが不要になるという理由でアンビエントを選び、waypoint なしで HTTP ルーティングが機能すると想定する。登録前に、必要な機能をそれぞれのデータプレーンコンポーネントに対応付けてください。
 - ztunnel がすべての Envoy 機能を置き換えると考える。ztunnel が処理するのはレイヤー 3 とレイヤー 4 の機能であり、アプリケーション HTTP の終端やヘッダーの解析ではありません。
 - 名前空間を登録した後、検証を省略する。ラベルを適用した後に、実際のトラフィック経路とワークロードの正常性を確認してください。
 - Istio のコントロールプレーンがインストール済みなら、すべての Pod がメッシュに参加していると考える。参加するワークロードは、登録とインジェクション、またはアンビエントのラベル設定によって決まります。
 - すべてのサービスを一度の変更で移行する。リスクの低いグループから始めて、ポリシーとテレメトリをテストし、ロールバック経路が明確になってから拡大してください。
 - プロキシの数だけでモードを比較する。設計レビューでは、CNI によるリダイレクト、ノードエージェント、必要に応じた waypoint、リソース要求、運用の責任範囲も考慮してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - サイドカーモードで各 Pod に配置される Envoy と、アンビエントのノードプロキシモデルを区別する。
 - ztunnel をセキュアなレイヤー 4 トラフィック処理に、waypoint をレイヤー 7 機能に関連付ける。
 - アンビエントモードをサポートするメッシュでは、サイドカーとアンビエントのワークロードを共存させられると理解する。
 - 一方のモードが常に優れているという一律の主張ではなく、具体的なアプリケーション要件と運用上の制約に基づいてモードを選ぶ。
 - インストールの判断に、登録、コンポーネントの正常性、ポリシーの動作、ロールバックを含める。
+:::
 
 ## まとめ
 
@@ -90,3 +121,7 @@ kubectl get pods -n catalog
 - waypoint はアプリケーション Pod の外部で実行され、必要なレイヤー 7 の動作を提供します。
 - 1 つのメッシュで、両方のデータプレーンモードを使うワークロードをサポートできます。
 - 各ワークロードグループの機能要件と運用要件に基づいてモードを選び、検証します。
+
+:::predict ambientモードに登録された名前空間では暗号化されたサービス接続が動作していますが、要件にはHTTPヘッダーに基づく認可が含まれます。チームは名前空間ラベルをすぐsidecarモードに変更しようとしています。次の設計判断では何を確認すべきですか？
+要件が本当にLayer 7機能を必要としているかを確認し、対象ワークロードの範囲を特定します。その上で、バージョンの機能サポートを示す文書に基づき、対象範囲へのambient waypoint導入、または計画的なsidecar移行を評価します。ztunnelはLayer 4のセキュアオーバーレイを提供し、HTTPヘッダーは検査できません。Layer 4で通信できることは、別個のHTTPポリシー要件を満たした証明にはなりません。
+:::

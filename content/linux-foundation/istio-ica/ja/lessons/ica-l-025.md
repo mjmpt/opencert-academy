@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-025
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-3
+lang: ja
 title: Istio の Ingress を TLS で保護する
 summary: Istio の Ingress を TLS で保護する。段階的な診断手順を使って、意図を検証し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - Secure Gateways
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio Security Concepts
+  checked: '2026-12-13'
+  expect:
+  - mutual TLS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の給与計算サービス事業者が、セキュリティ上の指摘を受けました。公開 API ゲートウェイは HTTPS を受け付けていますが、最近の証明書ローテーション後、1 つのホスト名で以前の証明書が配信されています。プラットフォームチームは、TLS がどこで終端されるのか、Istio が鍵ペアをどのように見つけるのか、指摘を解消する前にゲートウェイが意図した証明書を提示していることをどう証明するのかを明らかにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -88,21 +111,73 @@ kubectl logs -n istio-system deploy/istio-ingressgateway
 
 ローテーションでは、Secret を更新する前に置き換え用ファイルを検証します。承認された Secret 管理プロセスを通じて更新を適用し、配信をログで確認したうえで、提供しているすべてのホストをテストします。ゲートウェイレプリカが複数ある場合は、サービスの各エンドポイントで動作が一貫していることを確認します。以前の証明書を保持するのは文書化されたロールバック期間内に限り、その秘密鍵を診断用の証拠として公開しないでください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **TLS Secret をリスナーとして扱う。** Secret は認証情報を保存します。Gateway には、その名前を参照する TLS リスナーも必要です。
 - **名前空間を間違える。** Ingress ゲートウェイが認証情報を参照する名前空間と、Secret が作成された名前空間を確認してください。
 - **IP だけでテストする。** 実際のホスト名を指定し、SNI と証明書のホスト名検証で本番経路をテストしてください。
 - **証明書検証を無効にする。** ID 検証を省略したハンドシェイクでは、クライアントが期待するサーバーを信頼していることを確認できません。
 - **エッジ TLS とワークロード mTLS を混同する。** それぞれの接続区間を個別に文書化し、検証してください。
 - **SDS の配信確認をせずにローテーションする。** 有効なゲートウェイに認証情報が届いたことを確認し、クライアントに見える証明書をテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Gateway リスナー、TLS モード、ホスト、認証情報参照の役割を特定する。
 - サーバー側 TLS、相互 TLS、SNI パススルーを区別する。
 - Secret の内容、名前空間、ゲートウェイの選択、クライアントの SNI をたどって証明書の問題を調査する。
 - 到達可能性だけでなく、信頼性とホスト ID を確認する検証方法を選ぶ。
+:::
+
+:::predict 証明書ローテーション後、payroll.example.test は一方の gateway address では新しい証明書を提示しますが、もう一方では古い証明書を提示します。Gateway は credentialName payroll-edge を参照しています。gateway namespace の Secret には意図した証明書と一致する鍵があり、両方の Pod は Ready です。主な説明は hostname 選択、Secret の内容、Pod ごとの gateway 配布のどれですか。再起動前にどの証拠を集めますか？
+同じ hostname と credential で、一方の address が意図した証明書を提示し、もう一方が古いものを提示するため、主な説明は Pod ごとの gateway 配布または読み込み状態です。各 address を gateway Pod に対応付け、制御された handshake で提示証明書の fingerprint を取得し、proxy state とログを比較します。両方の Pod が同じ Gateway と credential namespace を選択していることも確認します。Ready であることは、読み込み済み証明書が最新である証拠にはなりません。クライアント側の fingerprint によって、共有 Secret の誤りと区別できます。
+:::
+
+```oca-lab
+{
+  "id": "ica-l-025-gateway-cert-branch",
+  "type": "branch",
+  "title": "ingress 証明書の配布を確認する",
+  "prompt": "クライアントから見える証拠を使い、gateway replica 間の証明書状態を追跡してください。",
+  "start": "mapping",
+  "nodes": {
+    "mapping": {
+      "prompt": "203.0.113.20 は payroll.example.test に fingerprint A を提示し、203.0.113.21 は fingerprint B を提示します。参照先 Secret には意図した証明書と一致する鍵があります。",
+      "choices": [
+        {
+          "label": "Secret を変更する前に、各 address を gateway Pod に対応付け、提示 fingerprint、読み込み済み proxy state、logs を比較する。",
+          "verdict": "best",
+          "outcome": "古い状態の gateway instance を特定した。",
+          "explain": "一方の address では同じ host と credential が機能し、Secret も正しいため、Pod ごとの比較で証拠を損なわず配布状態を調べられます。",
+          "next": "closeout"
+        },
+        {
+          "label": "不一致があれば内容が誤っている証拠だとして、共有 Secret を再度置き換える。",
+          "verdict": "avoid",
+          "outcome": "正常なゲートウェイにも再度変更が及びます。",
+          "explain": "一方は既に A を返しています。共有 Secret の再更新前に B を返すプロキシへの配信を確認します。"
+        }
+      ]
+    },
+    "closeout": {
+      "prompt": "影響を受けた proxy が同期した後、両方の address が fingerprint A を提示しました。ticket には何を記録しますか？",
+      "choices": [
+        {
+          "label": "Secret の内容と Pod の Ready condition だけを根拠に完了とする。",
+          "verdict": "avoid",
+          "outcome": "クライアントに古い証明書が返る可能性が残ります。",
+          "explain": "Ready 状態ではこのホスト名の証明書チェーンは分かりません。各アドレスでハンドシェイクを確認します。"
+        },
+        {
+          "label": "両方の address で hostname と chain を再確認し、一致する fingerprint と proxy status を記録して rollback 参照を残す。",
+          "verdict": "best",
+          "outcome": "すべての address でクライアントから見える動作を確認した。",
+          "explain": "Secret の内容と Ready 状態だけでは listener が提示する内容は証明できません。handshake で実際の外部結果を確認します。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
 ## まとめ
 

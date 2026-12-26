@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-002
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-1
+lang: ja
 title: Istio コンポーネントを依存関係の順序に従って Helm でインストールする
 summary: Istio チャートリポジトリを追加し、istiod の前にベース CRD をインストールして、Helm リリースと Kubernetes リソースを確認します。
+origin: ai-draft
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/helm/
+  title: Install with Helm
+  checked: '2026-12-13'
+  expect:
+  - helm install
+  - istio-base
+- url: https://istio.io/v1.26/docs/setup/install/istioctl/
+  title: Install with Istioctl
+  checked: '2026-12-13'
+  expect:
+  - default profile
+  - manifest generate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、GitOps チームが記録する Helm リリースを通じて Kubernetes アドオンを標準化しています。メッシュの変更は、新しいクラスターに Istio をインストールし、各コンポーネントの所有者を明確に保つ必要があるオペレーターに割り当てられました。デプロイチケットでは、まずカスタムリソース定義をインストールし、次にコントロールプレーンをインストールして、各段階の後に監査可能なステータス確認を行うことが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -82,22 +107,22 @@ ingress が必要な場合は、専用の名前空間を作成し、承認済み
 
 代わりに `istioctl install` を使う方法もあります。これはインストール プロファイルを選択し、Istio 設定をまとめて適用します。Helm リリースではありません。同じリソース一式には、単一の管理方法を信頼できるものとして使用してください。計画的な移行では、Istio の文書化された導入または移行ガイダンスに従い、関連リソースをバックアップしてから、変更を行う前に所有権への影響を確認してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **base チャートより先に `istiod` をインストールする。** 必要な API 定義が存在しない可能性があるため、base リリースがデプロイ済みになるまで待ってください。
 - **Helm のステータスがすべての Pod の正常性を意味すると考える。** デプロイメント、Pod、サービス、最近のイベントを、それぞれ独立した証拠として確認してください。
 - **要件がないのに gateway をインストールする。** gateway は、公開範囲と設定について個別の判断が必要なオプション コンポーネントとして扱ってください。
 - **一致しないチャートのバージョンを使う。** リリース系列を固定し、インストール前に各チャートのバージョンを確認してください。
 - **同じリソースを Helm と `istioctl` で同時に管理する。** 信頼できる管理ツールを一つ選ぶか、文書化された移行計画を使用してください。
 - **残存リソースを調査せずに失敗したインストールを繰り返す。** 再試行の前にリリースの状態と Kubernetes リソースを調べてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Istio の base チャートをコントロールプレーンのチャートより先にインストールする理由を説明する。
 - Helm のリリース名、名前空間、ステータス コマンドを見分ける。
 - base、コントロールプレーン、オプションの gateway コンポーネントを区別する。
 - チャートベースのライフサイクル追跡が運用モデルに合う場合に Helm を選択する。
 - Helm リリースの状態と Kubernetes ワークロードの準備状況の両方を確認する。
+:::
 
 ## まとめ
 
@@ -107,3 +132,33 @@ ingress が必要な場合は、専用の名前空間を作成し、承認済み
 - チャートのバージョンを選択した Istio リリースに揃えます。
 - Helm リリースがデプロイ済みであることは確認事項の一つであり、正常性を示す完全な証拠ではありません。
 - 同じリソースについて Helm と `istioctl` の所有権が競合しないようにします。
+
+```oca-lab
+{
+  "id": "ica-l-002-helm-order-branch",
+  "type": "branch",
+  "title": "依存関係の順序に従ってHelmコンポーネントをインストールする",
+  "prompt": "記録されたリリース、名前空間、準備状態の証拠を使い、次に行う管理手順を選択してください。",
+  "start": "sequence",
+  "nodes": {
+    "sequence": {
+      "prompt": "変更チケットではv1.26の新規インストールが指定されています。`istio-base`はなく、Istio CRDも確立されていません。最初に何をすべきですか？",
+      "choices": [
+        {"label": "一致する`istio/base` chartをベースリリースとしてインストールし、`istiod`の前にHelmの状態とCRDを確認する。", "verdict": "best", "outcome": "依存するコントロールプレーンリソースより先にベース定義が確立される", "explain": "ベースchartは後続のIstioリソースに必要なCRDを提供します。コントロールプレーンに進む前に、固定したchartバージョン、リリース名、名前空間、CRDの確立を確認します。", "next": "controlplane"},
+        {"label": "先に`istiod`をインストールし、Kubernetesが未知のkindを報告した場合にベースchartをインストールする。", "verdict": "avoid", "outcome": "依存関係の順序が逆になっている", "explain": "コントロールプレーンはIstio API定義に依存する場合があります。先にインストールすると、予測可能な依存関係エラーが発生し、診断が複雑になります。"}
+      ]
+    },
+    "controlplane": {
+      "prompt": "ベースリリースがデプロイされ、必要なCRDはEstablishedと報告されています。`istiod`リリースはまだありません。次の手順は何ですか？",
+      "choices": [
+        {"label": "gateway chartをインストールする。gatewayが`istiod`で使うAPI定義を作成するため。", "verdict": "avoid", "outcome": "任意のトラフィックコンポーネントを前提条件と誤認している", "explain": "gatewayは個別に選択するコンポーネントで、ベースchartのCRDの代わりにはなりません。選択したインストール方式の文書化されたchart順序に従います。"},
+        {"label": "一致する`istiod` chartを計画済みの名前空間にインストールし、Helmの状態とDeploymentの準備状態を確認する。", "verdict": "best", "outcome": "確認済みのベースリリースに続いてコントロールプレーンを導入する", "explain": "ベースリリースとCRDが準備できました。一致するコントロールプレーンをインストールし、任意のコンポーネントを追加する前にHelmのリリース状態とKubernetesワークロードの準備状態を確認します。"}
+      ]
+    }
+  }
+}
+```
+
+:::predict `istiod` chartのインストールでIstioカスタムリソースkindが不明というエラーが出ましたが、Kubernetes API自体は正常です。Helmには対象名前空間で`istio-base`がデプロイ済みと表示されていません。次に行う是正措置は何ですか？
+一致するIstio base chartを先にインストールし、CRDが確立されたことを確認してから、同じ固定リリースと意図した名前空間を使って`istiod`をインストールまたは再試行します。証拠が示すのはAPI定義の欠落であり、コントロールプレーン設定値の誤りや全般的なAPI障害ではありません。続行前にCRDとリリース状態を確認してください。
+:::

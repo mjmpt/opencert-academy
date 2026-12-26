@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs `checkout` and `catalog` inside one Kubernetes cluster. A new search interface should reach `catalog` only when callers request `/v2/search`; existing product pages must continue using the stable handler. The service team needs a mesh route that distinguishes the request shape without changing Kubernetes Services or exposing the route at the ingress.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,71 @@ For an internal call, the client chooses a service host and sends an HTTP reques
 
 This model provides a useful troubleshooting sequence. Confirm the request host and path first. Confirm the `VirtualService` host covers that name. Read HTTP routes in order. Check that the selected destination and port correspond to an existing service. If a subset is present, inspect its selector labels and endpoint membership through the associated `DestinationRule` and Kubernetes objects.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-011-decision-lab",
+  "title": "Trace and verify the service change",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A /v2/search request reaches stable. The broad /v2 route is first and both endpoint groups are ready. What change should come first?",
+      "choices": [
+        {
+          "label": "Move the specific /v2/search rule before the broad /v2 route.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "Search requests can reach the specific rule.",
+          "explain": "Ordered rules can let the broad match capture the request first."
+        },
+        {
+          "label": "Remove stable so only one group remains.",
+          "verdict": "avoid",
+          "outcome": "Ordinary users lose their stable destination.",
+          "explain": "Removing healthy stable endpoints creates risk and does not correct route order."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After reordering, what evidence closes the change?",
+      "choices": [
+        {
+          "label": "Check only that Kubernetes accepted the object.",
+          "verdict": "avoid",
+          "outcome": "The selected backend remains unknown.",
+          "explain": "Object acceptance does not prove which route handled traffic."
+        },
+        {
+          "label": "Replay preview search, ordinary product, and unmatched requests and verify their destinations.",
+          "verdict": "best",
+          "outcome": "You verify both the exception and the fallback.",
+          "explain": "Representative requests verify both the new match and fallback behavior."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A checkout request to catalog.shop.svc.cluster.local with path /v2/search still reaches the stable handler; the VirtualService has a /v2/search rule after a broad /v2 prefix rule, and both destinations have healthy endpoints. What should be corrected?
+Put the more specific /v2/search match before the broader /v2 match, then verify the destination of the specific rule and replay the same request. Healthy endpoints make backend failure less likely, while the ordered broad rule can capture the request before the specialized rule is evaluated. Do not change the Service selector or expose the route through ingress, because the evidence points to in-mesh rule ordering.
+:::
+
+:::warning Common pitfalls
 - **Putting a catch-all first.** A broad route can capture traffic before a later path rule. Place specific matches earlier.
 - **Using a service short name without checking namespace scope.** Write the fully qualified service host when clarity matters.
 - **Assuming the route creates a version group.** Define the subset in a `DestinationRule` and label the target workloads.
 - **Treating a header as authorization.** Headers can select traffic behavior, but access policy must be enforced separately.
 - **Expecting a route to implement an application path.** The application must serve the URI or a configured rewrite must intentionally change it.
 - **Calling a mesh-only rule an ingress configuration.** External traffic also needs the relevant gateway and listener configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when to use HTTP URI, header, or method matching.
 - Read route order and distinguish a specific rule from a default route.
 - Trace a matched request from host through destination and optional subset.
 - Separate internal mesh routing from ingress gateway exposure.
+:::
 
 ## Summary
 

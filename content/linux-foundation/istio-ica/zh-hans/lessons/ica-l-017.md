@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-017
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-5
+lang: zh-hans
 title: 将 SaaS 端点建模为 Istio 服务
 summary: 使用 ServiceEntry 注册外部 API，然后路由并验证网格内调用。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-control/
+  title: Accessing External Services
+  checked: '2026-12-13'
+  expect:
+  - ServiceEntry
+  - external services
+- url: https://istio.io/latest/docs/reference/config/networking/service-entry/
+  title: Service Entry
+  checked: '2026-12-13'
+  expect:
+  - ServiceEntry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域性保险公司的理赔平台会调用供应商托管的欺诈评分 API，地址为 `risk.example.net`。从开发人员笔记本发起调用时可以正常工作，但网格策略变更后，从已接入网格的生产命名空间发起调用会超时。平台团队需要一个稳定的服务名称，以便网格路由和遥测能够识别，同时让供应商端点继续位于 Kubernetes 之外。
+:::
 
 ## 需要了解的内容
 
@@ -76,20 +100,24 @@ istioctl proxy-config clusters deploy/claims-api.claims
 
 如果需要更严格的出站控制，安全团队可能会要求所有供应商流量都经过专用出站网关。这属于单独的设计：安装或选择网关、定义到该网关的路由，并确认网关的出站网络路径。服务条目用于命名外部目标，网关路由用于选择路径。通过测试请求和网关遥测证据验证两者。不要声称服务条目本身会创建出站允许列表。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将服务条目当作防火墙规则。** 它注册服务身份。请分别检查 Kubernetes 网络策略、云防火墙和外部路由。
 - **假设未知主机总是被阻止。** 检查网格出站流量策略和数据平面模式。
 - **使用供应商主机名背后可能变化的 IP。** 对动态公共端点优先使用 DNS 解析，并验证代理解析行为。
 - **为 SaaS 服务创建工作负载条目。** 对虚拟机等实际外部实例使用显式工作负载端点，而不要把它当作外部服务的通用要求。
 - **只在网格外测试。** 从受影响的工作负载运行受控测试，因为流量捕获和代理配置会改变路径。
+:::
 
-## 考试重点
+:::predict 已注册的 SaaS 主机名可在工作站解析，但网格内工作负载的请求失败，代理遥测也没有显示上游连接尝试。是否可以断定供应商端点不可用？
+不可以。首先验证 ServiceEntry 主机名、解析模式、端口、导出范围，以及调用工作负载的 sidecar 可见性。工作站 DNS 解析成功，并不能证明网格中存在注册表条目，也不能证明代理能够解析并路由到目标。如果注册表和出站策略均正确，再通过受控请求比较代理 DNS 与连接证据，然后判断是否应归因于 SaaS 供应商。
+:::
 
+:::exam-lens 考试重点
 - 判断外部主机何时需要 `ServiceEntry` 才能成为已知的网格服务。
 - 区分由 DNS 支持的外部服务与特定的非 Kubernetes 工作负载端点。
 - 将注册表配置与 DNS、网络可达性和防火墙控制区分开来。
 - 认识到需要集中式出站控制时，还要额外配置网关路由。
+:::
 
 ## 总结
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is preparing its production cluster for an Istio rollout. The platform team needs access logs sent to standard output and wants the ingress gateway enabled through the same reviewed change. An operator proposes a series of command-line overrides, but the change board needs a repeatable configuration artifact that can be inspected before installation.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,24 @@ Keep the file focused on settings owned by Istio installation. Application teams
 
 Treat generated output as versioned evidence when the organization needs to compare upgrades. A diff can reveal a new cluster-scoped resource or a changed container argument that does not appear in the small overlay. The diff is especially useful when the selected profile or bundled chart changes between releases. It cannot explain the operational effect by itself, so relate every material resource change to the release notes and the service owner's maintenance plan.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Applying against an unverified context.** Confirm the active cluster before any installation command.
 - **Treating a profile as a production guarantee.** A profile is a baseline. Inspect its components and customize only what the workload requires.
 - **Putting every value under `values`.** Prefer the direct installation API field when one exists, and reserve the pass-through for chart settings without a higher-level field.
 - **Reviewing a manifest generated with different inputs.** Include all intended profile and override values in the render command.
 - **Keeping only command history.** Store production choices in a reviewed file so another operator can reproduce them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a requested installation change to the profile, mesh configuration, or component configuration layer.
 - Explain why a production install benefits from a configuration file rather than scattered command-line overrides.
 - Distinguish the user configuration from the rendered Kubernetes manifest.
 - Verify target context and inspect generated output before applying changes.
+:::
+
+:::predict A reviewed IstioOperator file enables the ingress gateway, but the generated manifest does not contain the expected gateway Deployment. The active profile is `minimal`, and the file sets `spec.values` for an unrelated access log field. Which evidence should the operator inspect first?
+Inspect the rendered component configuration and explicitly enable the gateway in the `components` section. The minimal profile does not install every component, and an unrelated values pass-through does not enable a gateway. Keep the access log setting at its appropriate mesh configuration layer, regenerate, and compare the desired resources before applying.
+:::
 
 ## Summary
 

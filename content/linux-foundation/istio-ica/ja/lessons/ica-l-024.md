@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-024
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-2
+lang: ja
 title: mTLSとJWTでワークロードを認証する
 summary: ワークロード間の接続にはピア認証を、JWTにはリクエスト認証を選択し、検証済みのIDクレームを認可ルールで使用します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio Security (Istio)
+  checked: '2026-12-13'
+  expect:
+  - mutual TLS
+- url: https://istio.io/latest/docs/tasks/security/authentication/authn-policy/
+  title: Authentication Policy (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PeerAuthentication
+  - RequestAuthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療プラットフォームが、予約サービスをIstioメッシュに移行しました。内部サービスはメッシュ内のワークロードからの暗号化された接続のみを受け入れる必要があります。また、公開APIルートでは、IDプロバイダーが発行した署名付きアクセストークンも必要です。運用チームは、暗号化された通信をベアラートークンの有効性の証明と取り違えずに、両方のチェックを設定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -115,20 +139,24 @@ istioctl proxy-config listeners deploy/appointments -n care
 | RequestAuthentication | トークンがある場合の検証済みJWT属性 | すべてのリクエストにトークンを必須にすること | 受け入れる発行者を検証し、クレームをポリシーで利用可能にする |
 | AuthorizationPolicy | 一致したリクエストのうち許可するもの | それ自体による暗号学的なID | プリンシパル、クレーム、メソッド、またはパスの条件を必須にする |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **PERMISSIVEを強制と見なす。** 移行中は平文とmTLSの両方を許可するため、クライアントの準備ができたら厳格モードに移行します。
 - **RequestAuthenticationがトークンを必須にすると考える。** 検証済みのリクエストプリンシパルまたはクレームを必須にする認可ルールと組み合わせます。
 - **JWTとワークロードIDを同じものとして扱う。** これらは異なる主体と信頼元を表します。
 - **ワークロードポートではなくサービスのポートを設定する。** ポートレベルの例外では、宛先Podのポートを確認します。
 - **アプリケーションだけをデバッグする。** TLSまたはJWTの拒否は、リクエストがコンテナに到達する前にプロキシで発生することがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 受信ワークロードのmTLSモードにはPeerAuthenticationを選択します。
 - JWTの発行者とトークンの検証にはRequestAuthenticationを選択します。
 - JWT IDを必須にしたりクレームを制限したりするために、認可が必要な理由を説明します。
 - 通信、トークン検証、認可の失敗を別々のレイヤーとして診断します。
+:::
+
+:::predict appointment service は STRICT peer mTLS を要求し、RequestAuthentication は issuer https://id.example.test を検証します。mesh workload からのリクエストは TLS handshake を完了しますが、401 を受け取ります。プロキシは peer identity を報告しますが、リクエストに Authorization bearer token はありません。不正な token を付けた別のリクエストも 401 です。原因は transport policy と JWT validation のどちらですか。切り分けるために何を確認しますか？
+この HTTP 401 の原因は JWT validation です。peer identity は workload mTLS で接続が確立したことを示しますが、bearer token を提供したり検証したりするものではありません。リクエストに token があること、issuer、audience、signature、expiration が RequestAuthentication の条件を満たすことを確認します。その後、有効な token と token なしのリクエストを分けてテストします。STRICT peer mTLS は workload 間の接続を保護しますが、欠落または無効な JWT を受け入れ可能にはしません。
+:::
 
 ## まとめ
 

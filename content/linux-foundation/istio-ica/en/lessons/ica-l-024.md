@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform has moved its appointment service into an Istio mesh. The internal service must accept encrypted connections only from mesh workloads, while a public API route also needs a signed access token from the identity provider. The operations team must configure both checks without mistaking encrypted transport for proof that a bearer token is valid.
+:::
 
 ## What you need to know
 
@@ -140,20 +140,24 @@ Before production rollout, confirm that the token's issuer string exactly matche
 | RequestAuthentication | Validated JWT attributes when a token is present | Requirement that every request contain a token | Validate accepted issuers and expose claims to policy |
 | AuthorizationPolicy | Which matched requests are permitted | Cryptographic identity by itself | Require principal, claim, method, or path conditions |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating PERMISSIVE as enforcement.** It allows plaintext and mTLS during migration, so move to strict mode when clients are ready.
 - **Assuming RequestAuthentication requires a token.** Pair it with authorization rules that require a validated request principal or claim.
 - **Using JWT and workload identity interchangeably.** They represent different actors and trust sources.
 - **Configuring a service port instead of the workload port.** Verify the destination pod port for any port level exception.
 - **Debugging only the application.** TLS or JWT rejection can occur in the proxy before the request reaches the container.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose PeerAuthentication for inbound workload mTLS mode.
 - Choose RequestAuthentication to validate JWT issuers and tokens.
 - Explain why authorization is needed to require JWT identity or restrict claims.
 - Diagnose transport, token validation, and authorization failures as separate layers.
+:::
+
+:::predict The appointment service requires STRICT peer mTLS and RequestAuthentication validates issuer https://id.example.test. A request from a mesh workload completes a TLS handshake but receives 401. The proxy reports a peer identity, while the request has no Authorization bearer token. A second request with an invalid token also receives 401. Is the transport policy or JWT validation responsible, and what two checks separate them?
+JWT validation is responsible for these HTTP 401 results. The peer identity proves the connection established with workload mTLS, but it does not supply or validate a bearer token. Check that the request carries a token and that its issuer, audience, signature, and expiration satisfy the configured RequestAuthentication expectations. Then test a valid token and a missing-token request separately. STRICT peer mTLS protects the workload connection; it cannot make an absent or invalid JWT acceptable.
+:::
 
 ## Summary
 

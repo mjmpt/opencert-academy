@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-009
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-1
+lang: zh-hans
 title: 通过入口网关发布网格服务
 summary: 通过 Istio 入口网关将公共主机名路由到内部 Kubernetes 服务。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/
+  title: Istio Ingress Gateways
+  checked: '2026-12-13'
+  expect:
+  - Istio ingress gateways
+  - Gateway configuration
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Ingress Gateway
+  checked: '2026-12-13'
+  expect:
+  - Secure Gateways
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务公司将其预约 API 迁移到 Kubernetes。应用团队可以从测试 Pod 访问 `appointments` 服务，但外部客户端收到的负载均衡器响应中没有应用路由。变更工单要求通过 HTTPS 让 `api.example.test` 访问该服务，同时在网络暴露和应用路由之间保持清晰的边界。
+:::
 
 ## 需要了解的内容
 
@@ -94,21 +118,71 @@ spec:
 
 如果负载均衡器运行正常，但应用未收到流量，请检查路由的主机和网关绑定，然后检查后端服务端点。如果浏览器报告证书错误，请在更改 VirtualService 之前检查证书 SAN 和凭据引用。如果出现未知路由响应，请将请求的主机和路径与监听器及路由的匹配条件进行比较。这些检查可以隔离不同层，而不是同时更改 DNS、TLS 和服务路由。
 
-## 常见陷阱
+```oca-lab
+{
+  "id": "ica-l-009-decision-lab",
+  "title": "追踪并验证服务变更",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "外部请求已到达 gateway，证书有效，但应用路由不存在。应检查什么？",
+      "choices": [
+        {
+          "label": "比较主机、listener、gateway 绑定、路径和目标。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "可定位缺失的网关绑定。",
+          "explain": "可达性和 TLS 已确认，问题很可能在路由附加或匹配。"
+        },
+        {
+          "label": "更改 DNS 并替换有效证书。",
+          "verdict": "avoid",
+          "outcome": "该路径仍无法匹配路由。",
+          "explain": "DNS 和证书变更无法修复路由绑定。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "VirtualService 引用了未带命名空间的 gateway，且匹配 /v2。应采取什么针对性修复？",
+      "choices": [
+        {
+          "label": "增加副本，但不修复绑定或路径。",
+          "verdict": "avoid",
+          "outcome": "更多 Pod 等待无法到达的流量。",
+          "explain": "路径匹配后请求才能到达副本。"
+        },
+        {
+          "label": "绑定到 istio-system/appointments-edge，并添加指向正确 Service 端口的预期 /v1 匹配。",
+          "verdict": "best",
+          "outcome": "网关现在可以转发目标路径的请求。",
+          "explain": "绑定使路由关联到监听器。重放该路径的请求，检查目标。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict 负载均衡器在 443 上接受 TCP 连接，并提供对 api.example.test 有效的证书，但带有该 Host 标头且访问 /v1/appointments 的请求返回网关默认响应；appointments Service 在 8080 端口上有就绪端点。应首先检查哪些配置证据？
+确认 HTTPS Gateway listener 接受 api.example.test，VirtualService 主机名完全匹配，其 gateways 字段指定 istio-system/appointments-edge，并且 /v1 路由指向 appointments.appointments.svc.cluster.local 的 Service 端口 8080。现有证据已支持网络可达、证书选择和后端端点健康。更可能的问题是 listener 与路由的绑定或匹配，因此更改 DNS 或替换证书无法解决问题。
+:::
+
+:::warning 常见陷阱
 - **只创建 VirtualService。** 它不会创建外部可访问的代理。确认网关工作负载、服务和监听器都已存在。
 - **使用不匹配的主机名。** 使 DNS、监听器主机、路由主机和证书名称保持一致。
 - **选择了错误的网关 Pod。** 选择 Gateway 选择器之前，先检查实际标签。
 - **路由到 Pod IP。** 使用 Kubernetes Service，使端点变化对客户端保持透明。
 - **用容器端口代替 Service 端口。** 查看 Service 清单，并将路由指向其中声明的服务端口。
 - **假设边缘 TLS 覆盖内部链路。** 如有要求，应单独评估并配置网格内连接。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分网关监听器与用于选择后端的路由。
 - 沿着 DNS 和负载均衡器、监听器到服务目的地的路径追踪公共可达性。
 - 将主机不匹配问题与后端端点问题分开诊断。
 - 确认 TLS 终止所需的命名空间和证书凭据。
+:::
 
 ## 总结
 

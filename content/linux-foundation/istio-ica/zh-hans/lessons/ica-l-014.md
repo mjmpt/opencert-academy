@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-014
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-3
+lang: zh-hans
 title: 通过目标策略约束并保护上游服务
 summary: 使用 DestinationRule 连接池、负载均衡和异常点检测来管理上游行为。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - outlier detection
+- url: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+  title: Circuit breaking task (Istio)
+  checked: '2026-12-13'
+  expect:
+  - maxConnections
+  - if you exceed more than one connection and request concurrently
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某计费平台在每晚发票批处理启动后会遇到请求激增。`ledger` 服务变得饱和，调用方报告间歇性错误。服务负责人要求网格团队限制上游压力，并将持续失败的端点移出轮转。团队必须选择能够应对容量问题的 DestinationRule 控制项，同时避免把本地负载削减误认为是应用已修复。
+:::
 
 ## 需要了解的内容
 
@@ -83,21 +107,25 @@ spec:
 
 测试应包含恢复行为。端点停止失败后，应验证其是否按照配置的弹出行为重新提供服务。还应关注被弹出的端点所占比例。如果一个小型服务失去一半容量，仍在运行的 pod 可能会过载并引发更多错误。保护策略必须在团队预期的故障场景下保留足够的健康容量。
 
-## 常见陷阱
+:::predict 调整 ledger 连接池后，待处理请求恰好达到配置上限时，上游 503 开始增加；四个端点仍全部就绪，日志也没有反复出现特定端点的 5xx。团队应提高异常点弹出的激进程度吗？
+不应。证据指向突发并发下的连接池溢出，而不是持续失败的端点。将提供负载、队列限制、重试放大效应和每个代理的容量与基线比较，然后在受控变更中调整连接池或调用方行为。异常点检测用于处理符合已配置故障条件的端点。更激进地弹出端点可能缩小健康端点池，并增加剩余 Pod 的压力。
+:::
 
+:::warning 常见陷阱
 - **将连接池限制当成后端容量的增加。** 它只约束代理到上游的行为；容量不足时，应扩容或修复应用。
 - **根据单次测试失败设置激进的弹出阈值。** 应结合持续故障和充足的端点容量来判断弹出行为。
 - **调整连接池时忽略重试。** 故障期间重试会增加工作量，并可能加剧饱和。
 - **调整容量时更改 TLS。** 应保留所需的 TLS 模式，否则连接故障可能掩盖实际的连接池行为。
 - **假设对象创建成功就证明代理已启用策略。** 应在数据平面检查活动集群和端点配置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将连接池字段识别为上游流量量级控制项。
 - 区分负载均衡与通过异常点检测弹出端点。
 - 说明为什么弹出端点会将负载转移到剩余端点。
 - 认识重试、超时和连接池限制之间的相互作用。
 - 选择与受影响流量相匹配的服务、子集或端口范围。
+:::
 
 ## 总结
 

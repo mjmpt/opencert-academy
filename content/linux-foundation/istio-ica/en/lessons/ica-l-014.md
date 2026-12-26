@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A billing platform sees bursts of requests after a nightly invoice batch starts. The `ledger` service becomes saturated, and callers report intermittent errors. The service owner asks the mesh team to limit upstream pressure and remove persistently failing endpoints from rotation. The team must choose DestinationRule controls that address capacity without mistaking local load shedding for a repair of the application.
+:::
 
 ## What you need to know
 
@@ -108,21 +108,25 @@ Use a staged operational check:
 
 The test should include recovery behavior. Once an endpoint stops failing, verify it returns to service according to the configured ejection behavior. Also watch the percentage of endpoints ejected. If a small service loses half its capacity, the surviving pods can become overloaded and trigger more errors. A protection policy must preserve sufficient healthy capacity under the failure scenario the team expects.
 
-## Common pitfalls
+:::predict After a ledger connection-pool change, upstream 503s rise exactly when pending requests hit the configured ceiling; all four endpoints remain ready and logs show no repeated endpoint-specific 5xx pattern. Should the team increase outlier ejection aggressiveness?
+No. The evidence points to pool overflow under burst concurrency, not a persistently failing endpoint. Compare offered load, queue limits, retry amplification, and per-proxy capacity with the baseline, then adjust the pool or caller behavior in a controlled change. Outlier detection addresses endpoints that meet configured failure conditions. More aggressive ejection could reduce the healthy endpoint pool and increase pressure on the remaining pods.
+:::
 
+:::warning Common pitfalls
 - **Treating a pool limit as added backend capacity.** It only constrains proxy-to-upstream behavior; scale or repair the application when capacity is insufficient.
 - **Setting aggressive ejection thresholds from a single test failure.** Correlate ejection with sustained failure and enough endpoint capacity.
 - **Ignoring retries when tuning pools.** Retries add work during failure and can increase saturation.
 - **Changing TLS while adjusting capacity.** Preserve the required TLS mode or connection failures may obscure the actual pool behavior.
 - **Assuming successful object creation proves proxy activation.** Check the active cluster and endpoint configuration on the data plane.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify connection-pool fields as upstream volume controls.
 - Distinguish load balancing from endpoint ejection through outlier detection.
 - Explain why ejection can shift load to the remaining endpoints.
 - Recognize the interaction between retries, timeouts, and pool limits.
 - Select service, subset, or port scope to match the affected traffic.
+:::
 
 ## Summary
 

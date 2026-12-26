@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-001
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-1
+lang: zh-hans
 title: 使用 istioctl 安装 Istio，谨慎变更集群
 summary: 准备目标上下文，选择配置文件，使用已保存的配置进行安装，并验证生成的控制平面。
+origin: ai-draft
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/istioctl/
+  title: Install with Istioctl
+  checked: '2026-12-13'
+  expect:
+  - istioctl install
+  - default profile
+- url: https://istio.io/v1.26/docs/setup/additional-setup/config-profiles/
+  title: Installation Configuration Profiles
+  checked: '2026-12-13'
+  expect:
+  - default
+  - minimal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域医疗网络已批准在一个暂存集群中部署服务网格。平台工单注明了集群、版本、配置文件和一项必需的网格设置。此前的一次变更曾将测试配置文件安装到了错误的上下文中，因此变更经理现在要求操作员在接触 API 服务器之前证明目标正确，并检查渲染后的配置。
+:::
 
 ## 需要了解的内容
 
@@ -94,22 +119,26 @@ istioctl install --set profile=demo
 
 这种简洁形式便于探索配置文件，但不能替代将生产环境选择保存到经过审查的文件中。对于仅供审查的渲染路径，`istioctl manifest generate` 可以生成 Kubernetes YAML，但操作员必须另外规划命名空间创建和生命周期管理。不要将此命令与直接安装程序混淆。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **只相信上下文名称，而不检查端点。** 写入前，请根据变更记录确认当前上下文和集群身份。
 - **在生产集群中选择 demo。** 根据架构选择配置文件，没有需求时避免添加评估组件。
 - **混用来自不同版本的 `istioctl` 二进制文件和外部图表。** 使用版本匹配的制品并验证客户端版本。
 - **在未记录的命令行中设置大量选项。** 使用经过审查的文件，以便重复执行和审计变更。
 - **将生成的清单当作直接安装。** 使用离线渲染时，应规划验证、排序、命名空间和清理行为。
 - **安装程序提示成功后就停止。** 关闭变更前，检查控制平面资源和就绪状态。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 `istioctl install` 会将目标设为 Kubernetes 配置所选定的集群。
 - 区分 default、demo 和 minimal 配置文件的预期用途。
 - 选择配置文件以实现可重复且便于审查的安装。
 - 了解清单生成是单独的离线工作流，并承担额外的生命周期管理职责。
 - 安装后验证控制平面，而不能只依赖命令完成信息。
+:::
+
+:::predict 工单注明目标为暂存环境，但 `kubectl config current-context` 输出 `prod-west`；`cluster-info` 也显示生产 API 端点。已保存的 Istio 配置和配置文件均通过审查。操作员在渲染或安装前必须做什么？
+在运行任何会更改集群的命令前停止操作，切换到获批的暂存上下文，并使用团队可信的集群清单核实集群身份。然后使用固定版本的 Istio 渲染并检查已审查的配置。配置有效并不能消除目标集群错误的风险，仅凭上下文名称也不足以证明目标正确。
+:::
 
 ## 总结
 

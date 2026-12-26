@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs the `catalog` service in Kubernetes. A new build is deployed beside the stable build, and the release team wants a route for a small internal test group. The team also needs a service-wide balancing policy and a separate connection limit for the candidate version. The route and the destination policy must agree on the service name and subset name.
+:::
 
 ## What you need to know
 
@@ -135,21 +135,71 @@ Use the following diagnostic sequence for a policy that appears absent:
 
 Do not begin by increasing limits. A limit change may hide the symptom while leaving the route pointed at the wrong subset. Likewise, a successful `kubectl apply` only confirms that Kubernetes accepted the object. It does not prove that a route selects it, that endpoint labels match, or that proxies received the intended configuration.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-013-decision-lab",
+  "title": "Trace and verify the service change",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Candidate pods are ready and correctly labeled, but preview traffic uses stable and the proxy has no candidate cluster. What do you compare first?",
+      "choices": [
+        {
+          "label": "Compare VirtualService host and subset with DestinationRule host and subset, then check visibility.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "The route and subset references can be reconciled.",
+          "explain": "Labels do not select a subset; route names and policy visibility must resolve."
+        },
+        {
+          "label": "Raise the candidate connection limit.",
+          "verdict": "avoid",
+          "outcome": "The missing subset remains unavailable.",
+          "explain": "A capacity limit cannot create a missing cluster."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Names match, but the rule is invisible to the caller namespace. What is next?",
+      "choices": [
+        {
+          "label": "Add replicas and assume visibility changes.",
+          "verdict": "avoid",
+          "outcome": "More replicas share the same visibility gap.",
+          "explain": "Replica count does not change namespace visibility."
+        },
+        {
+          "label": "Adjust placement or export visibility under policy, reconcile, then verify proxy cluster and response.",
+          "verdict": "best",
+          "outcome": "The intended caller can resolve the subset.",
+          "explain": "Visibility governs policy resolution; confirm delivery after reconciliation."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict The catalog DestinationRule defines subset candidate with label version: candidate and a 40-connection cap; ready candidate pods have that label, but preview requests still use stable endpoints and the proxy shows no candidate cluster. What evidence should determine the next fix?
+Compare the VirtualService destination host and subset name with the DestinationRule host and candidate name, then verify rule visibility from the caller namespace and inspect the resulting proxy configuration after reconciliation. Matching pod labels prove candidate endpoints exist, but a DestinationRule subset does not divert traffic on its own. The route must select candidate, and the policy must resolve for that client. Do not raise the connection cap because the candidate cluster is not being selected.
+:::
+
+:::warning Common pitfalls
 - **Treating a subset as a traffic split.** Define routing in a VirtualService, then reference the named subset there.
 - **Using a short host from the wrong namespace.** Use a fully qualified service hostname when namespace resolution could be ambiguous.
 - **Defining labels that no ready pod has.** Check actual endpoint labels and readiness before diagnosing policy fields.
 - **Expecting a destination policy to choose a route.** The DestinationRule controls behavior after the route has selected a destination.
 - **Assuming port overrides merge all parent fields.** Review the documented override semantics and specify required port settings explicitly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish request routing in a VirtualService from destination policies in a DestinationRule.
 - Identify how a subset name and label selector describe version-specific endpoints.
 - Recognize that a route must explicitly reference a subset before its policy applies.
 - Evaluate host namespace resolution and rule visibility when a policy is not observed.
 - Compare service-level, subset-level, and port-level traffic policies.
+:::
 
 ## Summary
 

@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-023
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-1
+lang: zh-hans
 title: AuthorizationPolicy 作为工作负载访问边界
 summary: 使用 AuthorizationPolicy 定义哪些主体可以访问哪些工作负载操作，然后在扩大其范围之前验证生效的策略。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  title: Authorization Policy Reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - AuthorizationPolicy
+- url: https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+  title: Authorization for HTTP traffic (Istio)
+  checked: '2026-12-13'
+  expect:
+  - AuthorizationPolicy
+  - principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司已将其结账 API 部署在 Istio ingress gateway 后面。安全审查发现，集群中任何经过身份验证的服务账号都可以调用管理退款端点。团队需要一条限定工作负载范围的规则，允许 billing 身份读取和更新退款，同时保留一条范围狭窄的健康探测路径。
+:::
 
 ## 需要了解的内容
 
@@ -85,20 +109,72 @@ kubectl logs deploy/checkout -n payments
 | 命名空间策略 | 该命名空间中的所有工作负载 | 共享基线 | 未计划的服务可能继承该规则 |
 | 根命名空间策略 | 未设置 selector 时覆盖整个网格 | 组织范围的防护措施 | 错误会影响许多团队 |
 
-## 常见问题
+```oca-lab
+{
+  "id": "ica-l-023-authz-scope-branch",
+  "type": "branch",
+  "title": "验证 checkout 策略范围",
+  "prompt": "根据策略和代理证据解决拒绝问题，不要扩大权限。",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "当前生效的 ALLOW 仅允许 billing 的 GET。允许 billing 使用 PATCH 的另一条 ALLOW 选择 app=checkout，但实际标签为 app=checkout-api。PATCH 返回 403。应修改什么？",
+      "choices": [
+        {
+          "label": "检查命名空间、运行中的标签和被选中的工作负载，然后在已审核的策略中修正选择器，并测试允许和拒绝的调用。",
+          "verdict": "best",
+          "outcome": "策略已限定到预期的 Pod。",
+          "explain": "标签不匹配可以解释规则为何未作用于目标。仅修正狭窄范围内的选择器可保留访问边界。",
+          "next": "verify"
+        },
+        {
+          "label": "为 payments 命名空间中的每个 principal 添加允许规则，以确保 billing 请求成功。",
+          "verdict": "avoid",
+          "outcome": "无关调用方也可能获得访问权限。",
+          "explain": "billing 身份已匹配。宽泛授权绕过了调用方限制，却没有修复选择器。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "修正后的策略已选择 checkout Pod。需要哪些证据才能结束变更？",
+      "choices": [
+        {
+          "label": "测试 billing 的 GET 和 PATCH，然后使用无关 principal 测试并确认请求被拒绝。记录被选中 Pod 的标签和策略修订版本。",
+          "verdict": "best",
+          "outcome": "允许和禁止的路径都已验证。",
+          "explain": "正向和负向请求共同证明策略允许了预期操作，且没有悄然扩大访问范围。"
+        },
+        {
+          "label": "将 billing PATCH 成功视为充分证据，并跳过负向测试。",
+          "verdict": "avoid",
+          "outcome": "可能漏掉意外授权。",
+          "explain": "PATCH 成功仅验证了 billing。使用无关身份重复请求，确认请求被拒绝。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio 是 Linux Foundation 的商标。OpenCert Academy 与 Linux Foundation 无关联，也未获其认可。"
+}
+```
 
+:::warning 常见问题
 - **假设策略会创建身份。** 单独配置 mTLS 或 JWT 验证，然后匹配由此得到的身份。
 - **未梳理现有请求就添加 ALLOW 规则。** 对于受允许策略管辖的工作负载，未匹配的请求会被拒绝。
 - **对不透明 TCP 使用 HTTP 字段。** 选择代理能够观察到的协议属性。
 - **混淆可选条件和合取条件。** 多条规则会授予可选权限；将必须同时满足的约束组合在同一规则中。
 - **认为应用成功就万事大吉。** 针对选定的工作负载测试允许和拒绝的请求。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 当题目要求允许或拒绝工作负载请求时，选择 `AuthorizationPolicy`。
 - 区分工作负载范围、命名空间范围和网格范围。
 - 预测引入第一条 `ALLOW` 策略的影响。
 - 使用代理可用的属性匹配主体和操作。
+:::
+
+:::predict payments 中生效的 ALLOW 仅允许 billing 的 GET。另一条 ALLOW 允许 cluster.local/ns/ledger/sa/billing-api 对 /v1/refunds 使用 GET 和 PATCH，但选择的是 app=checkout。实际 Pod 使用 app=checkout-api。日志确认主体和路径匹配。GET 成功，PATCH 返回 403。哪条策略的作用范围能解释差异？
+selector 不匹配是最可能的原因。日志中的主体和请求操作符合预期规则，但由于已部署标签为 app=checkout-api，策略没有选中任何 checkout Pod。确认实时 Pod 标签和策略命名空间，然后通过经过审查的变更修正 selector，并测试允许和拒绝的主体。不要添加命名空间范围的 allow 规则。否则 403 也可能暗示身份不匹配，但准确的主体和操作证据表明，区别因素是策略范围。
+:::
 
 ## 总结
 

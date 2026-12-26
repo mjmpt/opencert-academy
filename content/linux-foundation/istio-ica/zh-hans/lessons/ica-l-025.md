@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-025
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-security-3
+lang: zh-hans
 title: 使用 TLS 保护 Istio 入口
 summary: 使用 TLS 保护 Istio 入口。采用分阶段诊断路径来验证配置意图并确认运行时行为。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - Secure Gateways
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Istio Security Concepts
+  checked: '2026-12-13'
+  expect:
+  - mutual TLS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性薪资服务提供商收到一项安全问题：其公共 API 网关接受 HTTPS 连接，但最近一次证书轮换后，有一个主机名仍在提供旧证书。平台团队必须确定 TLS 在哪里终止、Istio 如何找到密钥对，以及如何证明网关提供的是预期证书，然后才能关闭该问题。
+:::
 
 ## 需要了解的内容
 
@@ -88,21 +111,73 @@ kubectl logs -n istio-system deploy/istio-ingressgateway
 
 轮换时，应在更新 Secret 前验证替换文件。通过获批的密钥管理流程应用更新，然后测试每个服务主机并检查日志中的分发情况。如果有多个网关副本，应确认通过该服务各个端点观察到的行为一致。仅在文档规定的回滚窗口内保留旧证书，绝不要将其私钥作为诊断证据发布。
 
-## 常见问题
+```oca-lab
+{
+  "id": "ica-l-025-gateway-cert-branch",
+  "type": "branch",
+  "title": "验证入口证书分发",
+  "prompt": "根据客户端可见的证据追踪各网关副本上的证书状态。",
+  "start": "mapping",
+  "nodes": {
+    "mapping": {
+      "prompt": "地址 203.0.113.20 为 payroll.example.test 提供指纹 A，地址 203.0.113.21 提供指纹 B。被引用的 Secret 中包含预期证书及其匹配的密钥。",
+      "choices": [
+        {
+          "label": "将每个地址对应到网关 Pod，并在更改 Secret 之前比较其提供的指纹、已加载的代理状态和日志。",
+          "verdict": "best",
+          "outcome": "已将过期状态定位到一个网关实例。",
+          "explain": "同一主机名和凭据通过一个地址正常工作，而且 Secret 已正确。逐 Pod 比较可以检查分发情况，同时保留证据。",
+          "next": "closeout"
+        },
+        {
+          "label": "再次替换共享 Secret，因为任何不一致都证明其内容有误。",
+          "verdict": "avoid",
+          "outcome": "正常网关也会再次收到凭据变更。",
+          "explain": "一个地址已提供 A。再次轮换共享 Secret 前应检查向提供 B 的代理分发证书的情况。"
+        }
+      ]
+    },
+    "closeout": {
+      "prompt": "受影响代理完成同步后，两个地址现在都提供指纹 A。工单应记录什么？",
+      "choices": [
+        {
+          "label": "仅根据 Secret 内容和 Pod 的 Ready 状态结束工单。",
+          "verdict": "avoid",
+          "outcome": "客户端仍可能收到旧证书。",
+          "explain": "就绪状态无法证明此主机名实际提供的证书链。请逐个地址检查握手。"
+        },
+        {
+          "label": "在两个地址上重新检查主机名和证书链，记录匹配的指纹和代理状态，并保留回滚引用。",
+          "verdict": "best",
+          "outcome": "已在每个地址验证客户端可见的行为。",
+          "explain": "Secret 内容和就绪状态不能证明监听器实际提供了什么。TLS 握手可以检查实际的外部结果。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio 是 Linux Foundation 的商标。OpenCert Academy 与 Linux Foundation 无关联，也未获其认可。"
+}
+```
 
+:::warning 常见问题
 - **将 TLS Secret 当作监听器。** Secret 用于存储凭据材料。Gateway 仍需要配置 TLS 监听器并引用其名称。
 - **使用了错误的命名空间。** 确认入口网关期望凭据所在的位置，以及 Secret 的创建位置。
 - **只通过 IP 测试。** 提供实际主机名，以便通过 SNI 和证书主机名验证来测试生产路径。
 - **禁用证书检查。** 跳过身份验证的握手无法证明客户端信任预期服务器。
 - **混淆边缘 TLS 与工作负载双向 TLS。** 分别记录并验证连接的两段。
 - **轮换时未检查 SDS 分发。** 确认活动网关已收到凭据，然后测试客户端实际看到的证书。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 Gateway 监听器、TLS 模式、主机和凭据引用的作用。
 - 区分服务器端 TLS、双向 TLS 和 SNI 透传。
 - 从 Secret 内容、命名空间、网关选择和客户端 SNI 追踪证书故障。
 - 选择能够检查信任和主机身份，而非仅检查可达性的验证方法。
+:::
+
+:::predict 证书轮换后，通过一个网关地址访问 payroll.example.test 会呈现新证书，通过第二个地址则呈现旧证书。Gateway 引用 credentialName payroll-edge。网关命名空间中的 Secret 包含预期证书及匹配的密钥，而且两个 Pod 均为 Ready。最可能的解释是主机名选择、Secret 内容还是逐 Pod 网关分发？重启前应收集哪些证据？
+最可能的问题是逐 Pod 网关分发或已加载状态，因为相同主机名和凭据下，一个地址呈现预期证书，另一个却呈现旧证书。将每个地址映射到对应网关 Pod，通过受控握手记录实际呈现证书的指纹，并比较代理状态和日志。确认两个 Pod 选择了相同的 Gateway 和凭据命名空间。Ready 状态不能证明已加载证书是最新的。客户端看到的指纹可以将此情况与共享 Secret 配置错误区分开。
+:::
 
 ## 总结
 

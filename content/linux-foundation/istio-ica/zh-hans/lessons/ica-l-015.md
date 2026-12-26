@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-015
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-4
+lang: zh-hans
 title: 通过加权路由切换服务版本
 summary: 使用加权路由逐步开放新工作负载版本，并监控其影响。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/
+  title: Traffic Shifting (Istio)
+  checked: '2026-12-13'
+  expect:
+  - sequence of routing rules
+  - migrated traffic
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域票务公司正在替换 `inventory.shop.svc.cluster.local` 后面的库存 API。版本 1 能可靠处理结账，版本 2 则增加了新的预留路径。团队希望在有人值守的变更窗口期间有限度地向生产环境开放新版本，并在错误率上升时能够快速更改路由。两个版本必须能够独立扩缩容，并且不能把 Pod 数量当作流量控制手段。
+:::
 
 ## 需要了解的内容
 
@@ -91,21 +115,25 @@ spec:
 | DestinationRule 子集 | 哪些带标签的端点代表某个版本 | 分配给该版本的流量份额 |
 | 应用回滚 | 根据部署流程更改代码或数据行为 | 除非更改路由，否则不会立即改变代理的路由分配 |
 
-## 常见问题
-
+:::warning 常见问题
 - **扩缩 Pod，而不是切换请求流量。** 增加副本会影响可用容量，不会改变配置的版本流量份额。要调整流量分配，请更改路由权重。
 - **认为权重总和必须等于 100。** 权重是相对值。总和为 100 更便于人们理解，但比例由每个权重除以权重总和计算得出。
 - **路由到不存在的子集。** 在变更窗口开始前，检查 `DestinationRule` 子集名称和匹配的 Pod 标签。
 - **把小样本当作精确比例。** 百分比表示跨请求的分配目标，而不是固定顺序。请检查足够的样本和各版本指标。
 - **把路由回滚称为完整的版本发布回滚。** 它会更改后续匹配请求的去向。数据库变更、正在处理的工作和候选版本容量都需要单独处理。
+:::
 
-## 考试重点
+:::predict 结账服务发布期间，金丝雀版本承载 20% 流量，5xx 响应占 6%，而 stable 子集为 0.2%；请求量均衡，新 Pod 也通过了就绪检查。变更负责人下一步应怎么做？
+暂停提高权重，并比较金丝雀日志、依赖调用和版本专属配置与 stable 的差异，再决定是否回滚。证据表明错误率升高集中在新子集，但就绪检查通过只说明配置的探针正常。如果影响仍在，全面回滚可以作为保护措施，同时仍应查明依赖项或仅金丝雀使用的设置是否造成差异。不要仅凭就绪状态继续增加流量。
+:::
 
+:::exam-lens 考试重点
 - 将 `VirtualService` 识别为向各目标地址分配流量份额的资源。
 - 根据配置的权重计算相对流量份额。
 - 区分路由权重和 Deployment 副本扩缩容。
 - 确保子集引用与 `DestinationRule` 定义及工作负载标签相匹配。
 - 描述金丝雀发布的推进过程以及路由回滚的局限。
+:::
 
 ## 总结
 

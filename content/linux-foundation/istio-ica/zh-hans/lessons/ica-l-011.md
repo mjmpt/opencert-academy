@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-011
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-2
+lang: zh-hans
 title: 按主机、路径和工作负载版本路由网格请求
 summary: 使用 VirtualService 匹配条件和目标来选择预期的网格内服务端点。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-routing/
+  title: Request Routing (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PathPrefix
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域性在线零售商在一个 Kubernetes 集群中运行 `checkout` 和 `catalog`。新的搜索界面应仅在调用方请求 `/v2/search` 时访问 `catalog`；现有商品页面必须继续使用稳定的处理程序。服务团队需要一条网格路由，在不更改 Kubernetes Services 或将该路由暴露到入口的情况下区分请求形式。
+:::
 
 ## 需要了解的内容
 
@@ -93,21 +116,71 @@ istioctl analyze -n shop
 
 此模型提供了实用的故障排查顺序。首先确认请求主机和路径。确认 `VirtualService` 主机涵盖该名称。按顺序查看 HTTP 路由。检查所选目标和端口是否对应现有服务。如果存在子集，则通过关联的 `DestinationRule` 和 Kubernetes 对象检查其选择器标签和端点成员。
 
-## 常见问题
+```oca-lab
+{
+  "id": "ica-l-011-decision-lab",
+  "title": "追踪并验证服务变更",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "/v2/search 请求到达稳定版。宽泛的 /v2 路由排在第一位，且两个端点组都已就绪。首先应做什么更改？",
+      "choices": [
+        {
+          "label": "将具体的 /v2/search 规则移到宽泛的 /v2 路由之前。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "搜索请求可以匹配专用规则。",
+          "explain": "有序规则可能会让宽泛匹配先捕获请求。"
+        },
+        {
+          "label": "移除稳定版，只保留一个组。",
+          "verdict": "avoid",
+          "outcome": "普通用户失去了稳定版目标。",
+          "explain": "移除健康的稳定端点会带来风险，也无法修正路由顺序。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "重新排序后，哪些证据可以作为变更完成的依据？",
+      "choices": [
+        {
+          "label": "只检查 Kubernetes 是否接受了对象。",
+          "verdict": "avoid",
+          "outcome": "实际选中的后端仍不明确。",
+          "explain": "对象被接受不能证明哪个路由处理了流量。"
+        },
+        {
+          "label": "重放预览搜索、普通产品和不匹配请求，并验证各自目标。",
+          "verdict": "best",
+          "outcome": "可验证例外规则和回退行为。",
+          "explain": "代表性请求可以验证新匹配和回退行为。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict checkout 发往 catalog.shop.svc.cluster.local、路径为 /v2/search 的请求仍到达稳定处理程序；VirtualService 将 /v2/search 规则放在宽泛的 /v2 前缀规则之后，且两个目标都有健康端点。应修正什么？
+将更具体的 /v2/search 匹配规则移到更宽泛的 /v2 规则之前，然后验证该具体规则的目标并重放相同请求。端点健康使后端故障的可能性较低，而排在前面的宽泛规则可能会在检查专用规则之前捕获请求。不要更改 Service selector 或通过 ingress 暴露路由，因为证据指向网格内规则顺序。
+:::
+
+:::warning 常见问题
 - **将兜底规则放在首位。** 宽泛路由可能在后续路径规则之前捕获流量。应将具体匹配条件放在前面。
 - **使用服务短名称但未检查命名空间范围。** 在需要明确性的场景中，写出完全限定的服务主机名。
 - **假设路由会创建版本组。** 在 `DestinationRule` 中定义子集，并为目标工作负载添加标签。
 - **将标头视为授权。** 标头可以选择流量行为，但必须单独实施访问策略。
 - **期望路由实现应用路径。** 应用必须提供该 URI 的内容，或者通过已配置的重写有意更改该路径。
 - **将仅适用于网格的规则称为入口配置。** 外部流量还需要相应的网关和侦听器配置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 确定何时使用 HTTP URI、标头或方法匹配。
 - 理解路由顺序，区分具体规则和默认路由。
 - 跟踪匹配请求从主机到目标及可选子集的路径。
 - 区分内部网格路由和入口网关暴露。
+:::
 
 ## 总结
 

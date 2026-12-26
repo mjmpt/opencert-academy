@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a new `DestinationRule` for its catalog service. Requests from one client deployment return connection errors, while requests from a second namespace succeed. The operator needs to determine whether traffic reaches the expected proxy, whether Envoy has a matching route and cluster, and whether usable endpoints are present.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,24 @@ Read the output with the request path in mind. If endpoints are present and heal
 | Cluster exists, endpoints empty | Endpoint view, labels, and service discovery | Do eligible workloads match the subset? |
 | Healthy endpoints, errors continue | Destination proxy and application logs | Did the request reach the app, and what did it return? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Inspecting an arbitrary replica.** Use the exact source pod from the failing request and compare it with a healthy peer.
 - **Stopping after finding a route.** Continue to the selected cluster and its endpoint list.
 - **Assuming a cluster with no endpoints means Istiod is down.** Check service membership and subset labels first.
 - **Using a direct pod call as proof of mesh success.** It may bypass the route or policy under investigation.
 - **Dumping all proxy state without a hypothesis.** Follow listener, route, cluster, and endpoint evidence in order.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the roles of listeners, routes, clusters, and endpoints in Envoy configuration.
 - Select `proxy-status` to find synchronization issues and `proxy-config` to inspect installed state.
 - Trace a subset route to its cluster and available endpoint addresses.
 - Separate control-plane delivery, proxy routing, network reachability, and application response problems.
+:::
+
+:::predict A catalog request fails from storefront pod catalog-ui-7d9c8b7f5d-q2m8n. Its proxy route selects outbound|8080|v2|catalog.inventory.svc.cluster.local, the cluster exists, and the endpoint view is empty. The DestinationRule subset requires version=v2, but all ready catalog pods carry track=v2. A second namespace succeeds through a different route. Is this primarily a route, cluster, endpoint, or application failure, and what should be verified before changing labels?
+The endpoint membership is the leading failure stage. The client has a matching route and cluster, but the subset selector expects version=v2 while ready pods carry track=v2, so those pods do not qualify. Verify the live DestinationRule, service selectors, pod labels, and intended subset contract with the service owner before correcting the reviewed source configuration. The successful second namespace is not proof this path is healthy because it selects a different route. Recheck the endpoint list and controlled request after correction.
+:::
 
 ## Summary
 

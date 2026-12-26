@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll provider receives a security finding: its public API gateway accepts HTTPS, but a recent certificate rotation left one hostname serving the previous certificate. The platform team must establish where TLS terminates, how Istio finds the key pair, and how to prove that the gateway presents the intended certificate before closing the finding.
+:::
 
 ## What you need to know
 
@@ -112,21 +112,73 @@ In a real environment, use the actual assigned address, not the documentation ex
 
 For rotation, validate the replacement files before updating the Secret. Apply the update through the approved secret-management process, then test every served host and inspect logs for delivery. If multiple gateway replicas exist, verify that the observed behavior is consistent across the service's endpoints. Keep the prior certificate available only for the documented rollback window and never publish its private key as diagnostic evidence.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-025-gateway-cert-branch",
+  "type": "branch",
+  "title": "Verify ingress certificate delivery",
+  "prompt": "Trace certificate state across gateway replicas from client-visible evidence.",
+  "start": "mapping",
+  "nodes": {
+    "mapping": {
+      "prompt": "Address 203.0.113.20 serves fingerprint A and 203.0.113.21 serves fingerprint B for payroll.example.test. The referenced Secret contains the intended certificate and matching key.",
+      "choices": [
+        {
+          "label": "Map each address to its gateway pod and compare served fingerprints, loaded proxy state, and logs before changing the Secret.",
+          "verdict": "best",
+          "outcome": "The stale state is isolated to one gateway instance.",
+          "explain": "The same host and credential work through one address, and the Secret is already correct. Per-pod comparison tests delivery without obscuring evidence.",
+          "next": "closeout"
+        },
+        {
+          "label": "Replace the shared Secret again because any disagreement proves its contents are wrong.",
+          "verdict": "avoid",
+          "outcome": "The working gateway also receives another credential change.",
+          "explain": "One address already serves A. Check delivery to the proxy serving B before rotating a shared Secret again."
+        }
+      ]
+    },
+    "closeout": {
+      "prompt": "Both addresses now serve fingerprint A after the affected proxy synchronizes. What should the ticket record?",
+      "choices": [
+        {
+          "label": "Close from the Secret contents and Ready pod conditions alone.",
+          "verdict": "avoid",
+          "outcome": "A client may still receive the stale certificate.",
+          "explain": "Readiness does not test the chain presented for this hostname. Check the handshake on each address."
+        },
+        {
+          "label": "Repeat hostname and chain checks on both addresses, record the matching fingerprints and proxy status, and retain the rollback reference.",
+          "verdict": "best",
+          "outcome": "Client-visible behavior is verified on every address.",
+          "explain": "Secret contents and readiness do not prove what the listener presents. Handshakes test the actual external result."
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
+:::warning Common pitfalls
 - **Treating a TLS Secret as a listener.** A Secret stores credential material. The Gateway still needs a TLS listener referencing its name.
 - **Using the wrong namespace.** Verify where the ingress gateway expects the credential and where the Secret was created.
 - **Testing only by IP.** Supply the actual host name so SNI and certificate hostname verification test the production path.
 - **Disabling certificate checks.** A handshake that skips identity validation cannot establish that clients trust the expected server.
 - **Confusing edge TLS with workload mTLS.** Document and validate both connection legs separately.
 - **Rotating without checking SDS delivery.** Confirm the active gateway received the credential, then test the certificate clients see.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of the Gateway listener, TLS mode, host, and credential reference.
 - Distinguish server-side TLS from mutual TLS and SNI passthrough.
 - Trace certificate failures through Secret contents, namespace, gateway selection, and client SNI.
 - Select a verification method that checks trust and host identity rather than only reachability.
+:::
+
+:::predict After a certificate rotation, payroll.example.test presents the new certificate through one gateway address but an older certificate through a second. The Gateway references credentialName payroll-edge. The Secret in the gateway namespace contains the intended certificate and matching key, and both pods are Ready. Is hostname selection, Secret content, or per-pod gateway delivery the leading explanation, and what evidence should be collected before a restart?
+Per-pod gateway delivery or loaded state is the leading explanation because one address presents the intended certificate for the same hostname and credential while the other presents an older one. Map each address to its gateway pod, capture the served certificate fingerprint with a controlled handshake, and compare proxy state and logs. Confirm both pods select the same Gateway and credential namespace. Readiness does not prove that the loaded certificate is current. The client-side fingerprints distinguish this case from an incorrect shared Secret.
+:::
 
 ## Summary
 

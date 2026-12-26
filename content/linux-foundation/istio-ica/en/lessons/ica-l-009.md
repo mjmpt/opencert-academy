@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company moves its appointment API into Kubernetes. The application team can reach the `appointments` service from a test pod, but external clients receive a load balancer response with no application route. The change ticket asks for `api.example.test` to reach the service over HTTPS while preserving a clear boundary between network exposure and application routing.
+:::
 
 ## What you need to know
 
@@ -119,21 +119,71 @@ Test in layers. First resolve the external DNS name and connect to the gateway a
 
 If the load balancer is healthy but the app does not receive traffic, inspect the route's host and gateway binding, then inspect the backend service endpoints. If a browser reports a certificate error, check the certificate SANs and the credential reference before changing the VirtualService. If an unknown route response appears, compare the request's host and path with the listener and route matches. These checks isolate layers instead of changing DNS, TLS, and service routing together.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-009-decision-lab",
+  "title": "Trace and verify the service change",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The external request reaches the gateway, the certificate is valid, but the application route is absent. What do you inspect?",
+      "choices": [
+        {
+          "label": "Compare host, listener, gateway binding, path, and destination.",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "You can pinpoint the missing gateway binding.",
+          "explain": "Reachability and TLS are established; route attachment or match is the likely gap."
+        },
+        {
+          "label": "Change DNS and replace the valid certificate.",
+          "verdict": "avoid",
+          "outcome": "The same path still misses the route.",
+          "explain": "DNS and certificate changes do not fix a route binding."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The VirtualService references the gateway without its namespace and matches /v2. What is the focused fix?",
+      "choices": [
+        {
+          "label": "Increase replicas without fixing the binding or path.",
+          "verdict": "avoid",
+          "outcome": "More pods wait for traffic that never arrives.",
+          "explain": "A path must match before replicas can receive traffic."
+        },
+        {
+          "label": "Bind to istio-system/appointments-edge and add the intended /v1 match to the correct Service port.",
+          "verdict": "best",
+          "outcome": "The gateway can now route the intended path.",
+          "explain": "The binding attaches the route to the listener. Replay the path and check the destination."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict The load balancer accepts TCP on 443 and presents a certificate valid for api.example.test, but a request with that Host header to /v1/appointments returns the gateway default response; the appointments Service has ready endpoints on port 8080. Which configuration evidence should be checked first?
+Check that the HTTPS Gateway listener accepts api.example.test, that the VirtualService host matches exactly, that its gateways field names istio-system/appointments-edge, and that the /v1 route targets appointments.appointments.svc.cluster.local on Service port 8080. The evidence already supports network reachability, certificate selection, and backend endpoint health. The likely fault is the listener-to-route binding or match, so changing DNS or replacing the certificate would not address it.
+:::
+
+:::warning Common pitfalls
 - **Creating only a VirtualService.** It does not create an externally reachable proxy. Confirm a gateway workload, service, and listener exist.
 - **Using mismatched hostnames.** Align DNS, the listener host, route host, and certificate names.
 - **Selecting the wrong gateway pods.** Check actual labels before choosing the Gateway selector.
 - **Routing to a pod IP.** Use the Kubernetes Service so endpoint changes remain transparent.
 - **Using a container port in place of the Service port.** Read the Service manifest and target the declared service port.
 - **Assuming edge TLS covers internal hops.** Assess and configure the in-mesh connection separately when required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the gateway listener from the route that selects a backend.
 - Trace public reachability from DNS and load balancer through listener and service destination.
 - Diagnose a host mismatch separately from a backend endpoint problem.
 - Identify the namespace and certificate credential requirements for TLS termination.
+:::
 
 ## Summary
 
