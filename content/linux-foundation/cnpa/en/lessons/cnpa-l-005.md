@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health software company is moving a claims service from manually managed virtual machines to Kubernetes. Developers need a place to test schema changes, operations needs a production environment with controlled access, and auditors need evidence that a release passed checks before promotion. The platform team must explain how application environments relate to clusters, namespaces, workloads, and the infrastructure underneath them.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,61 @@ To decide whether a namespace is adequate, the platform lead writes down the req
 
 For short-lived pull request environments, automation should create a uniquely named namespace or cluster, install only non-production dependencies, run tests, publish the result, and remove resources. Cleanup must run after both success and failure. A scheduled inventory can find orphaned environments if a runner is interrupted. The platform API should show owners, expiration, and cost center so operators can identify stale resources without guessing.
 
-## Common pitfalls
+### Match the boundary to the evidence
 
+The claims release review includes concrete evidence that should be read together. The test record names image digest `sha256:abc123`, the test namespace reports a completed rollout, and synthetic transactions passed. The proposed production request names the same digest, but its configuration revision points to a different database endpoint and a production secret reference. The data owner confirms that the test dataset is synthetic. The security reviewer says the production namespace shares a cluster with internal development workloads. None of these facts alone settles the boundary question. The team must compare them with the stated requirement: keep production claims data and credentials outside the development team's administrative reach.
+
+Two explanations compete. A namespace with scoped roles, network policy, and admission controls may be sufficient if the requirement is separation of routine team access and the organization accepts shared cluster administration. A separate cluster and credential boundary may be necessary if cluster administrators or a cluster-wide failure must be outside the trust boundary. Calling either choice “isolated” without naming the threat or failure being addressed hides the decision. The owner writes down who can read secrets, administer nodes, change network rules, and restore data in each design.
+
+The release check also tests promotion. The image digest remains identical across test and production, while environment-specific configuration is reviewed separately. If the production pipeline rebuilds from a mutable tag, the successful test record no longer proves which artifact is being deployed. The database migration is assessed independently because reverting an image cannot necessarily reverse a schema change. The release plan states compatibility expectations, observation signals, and who can stop promotion.
+
+For temporary review environments, the team uses synthetic records, labels each environment with an owner and expiry, and confirms cleanup after both a passing test and an intentionally failed pipeline. The platform service reports the namespace and target cluster so operators can inspect the right resources. The final choice is documented as a set of controls and owners, not as a label. That gives the auditor evidence of why the selected boundary fits the requirement and gives the on-call team a usable recovery map.
+
+
+```oca-lab
+{
+  "id": "cnpa-005-environment-branch",
+  "type": "branch",
+  "title": "Choose a claims release boundary",
+  "start": "boundary",
+  "nodes": {
+    "boundary": {
+      "prompt": "Release evidence: the same image digest passed tests; the test dataset is synthetic; production claims data must be outside development-team administrative reach; the proposed namespace shares a cluster whose administrators can read its secrets. Which review action is best?",
+      "choices": [
+        {"label": "Approve the namespace because it has a different name from development.", "outcome": "The stated administrator trust boundary remains unmet.", "verdict": "avoid", "explain": "A namespace separates selected resources and policy scopes, but it does not remove shared cluster administrators from the trust boundary."},
+        {"label": "Write down the required trust boundary and compare namespace controls with a separate cluster and credential boundary before approving promotion.", "next": "promotion", "outcome": "The environment choice is evaluated against the actual access requirement.", "verdict": "best", "explain": "The evidence names who must not administer production data. Compare concrete control and failure boundaries, including who can read secrets, before selecting an implementation."}
+      ]
+    },
+    "promotion": {
+      "prompt": "Boundary review confirms the organization requires separation from shared cluster administrators. The test record names digest sha256:abc123, production proposes the same digest, and a separate production cluster is approved. What is the strongest release check?",
+      "choices": [
+        {"label": "Rebuild the image from the mutable latest tag in production and use the successful test result as evidence.", "outcome": "The tested artifact is no longer tied to the production candidate.", "verdict": "avoid", "explain": "A mutable tag or separate rebuild can identify a different artifact. The test result applies to the recorded digest, not an assumed equivalent build."},
+        {"label": "Promote the recorded digest, review production-specific configuration and secret references, and verify rollout and service health in the approved cluster.", "outcome": "Artifact identity, environment configuration, and runtime outcome are checked independently.", "verdict": "best", "explain": "The exact tested image is preserved while production configuration and the stronger boundary are evaluated on their own evidence."}
+      ]
+    }
+  }
+}
+```
+:::predict The test image digest passed, but the proposed production namespace shares a cluster with development and cluster administrators can read its secrets. Does the current evidence satisfy a requirement to keep production claims data outside development-team administrative reach?
+No. The shared administrator boundary remains. Write down the required trust boundary and compare scoped namespace controls with a separate cluster and credential boundary. Preserve the tested image digest, and review production configuration and data handling independently from the environment name.
+:::
+
+:::warning Common pitfalls
 - **Treating a namespace as a security boundary by itself.** Add access controls and policies, and choose a separate cluster when the required boundary is stronger.
 - **Using a different image build for each stage.** Promote the same immutable artifact so test evidence applies to the production candidate.
 - **Assuming managed Kubernetes owns the application.** The provider's control-plane responsibilities do not remove workload, data, identity, or recovery duties.
 - **Copying production data into test by convenience.** Approve and minimize data before transfer, then control access and retention.
 - **Checking only that Pods are running.** Verify service behavior, dependencies, and release-specific health signals.
 - **Ignoring cleanup for temporary environments.** Set ownership and expiry, and make cleanup resilient to failed jobs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that environment names express purpose and are implemented through infrastructure and process choices.
 - Compare namespace separation with separate clusters in terms of isolation and operational overhead.
 - Relate Kubernetes workloads, nodes, storage, and networking to the application environment.
 - Describe why the same artifact should move through controlled promotion stages.
 - Identify data, identity, availability, and cleanup requirements that differ by environment.
+:::
 
 ## Summary
 

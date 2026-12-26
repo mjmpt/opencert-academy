@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company has six product teams, and each team builds its own deployment scripts, secrets handling, and service dashboards. Teams request help through a shared operations queue, where platform engineers manually create namespaces and pipelines. The queue is growing, and a new platform portal is being proposed as the fix. Before building it, the platform lead needs to establish which user problems matter and how the team will learn whether the new service helps.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,35 @@ Review date: after the next two partner teams adopt it
 
 This process applies DevOps thinking in a platform context. Product and platform teams participate in a shared workflow, automated checks provide fast feedback, and operational ownership is explicit. The platform group removes repeated work while preserving a route for team-specific needs.
 
-## Common pitfalls
+### Turn user observations into a service hypothesis
 
+The healthcare queue provides useful evidence, but a queue total alone can mislead. A ticket may wait because an approval is required, because a team submitted incomplete information, or because platform staff are handling a genuine outage. The platform lead therefore samples recent tickets and separates time spent waiting for a user, an approver, and an operator. Interviews add context: developers describe copying the same service-account fields and discovering ownership requirements late in onboarding. Those observations point toward discoverability and repeated setup as the friction, rather than raw Kubernetes provisioning speed.
+
+The team writes down its competing explanations. One is that teams need a self-service interface. Another is that current instructions are incomplete and a maintained template would remove most rework. A third is that policy approvals, rather than tooling, dominate elapsed time. The pilot should distinguish them. Two product teams try the documented template on a real, nonproduction service. The observer notes where they pause, what information they search for, and which questions require platform staff. The team records the count of handoffs and elapsed time by stage instead of claiming a result from memory.
+
+The pilot is successful only if it improves the task without weakening controls. Reviewers check that required ownership and access fields remain present, and the product teams confirm they can explain the generated repository and deployment path. Feedback is grouped by recurring issue. If both teams miss the same field, improve the template or its instructions. If one service needs a different data boundary, document the exception and its owner instead of forcing an unsuitable default into the common path.
+
+The platform group publishes what it learned alongside the capability: eligible use, support contact, known limitations, and the next review date. It does not treat the first release as finished simply because the workflow runs. The service evolves when evidence shows that users still spend time on unnecessary decisions or when an operational change makes the old path unsafe. That is how shared responsibility becomes a product feedback loop rather than a slogan.
+:::predict The queue shows a three-day median wait, but sampled tickets include approval holds and incomplete requests. What evidence should the platform team collect before choosing a portal as the solution?
+Separate elapsed time by approval, user input, and operator work, then observe developers completing the repeated task. That evidence can show whether the main friction is a missing interface, unclear instructions, or a policy dependency. A portal is one possible delivery method and does not by itself remove any of those causes.
+:::
+
+:::warning Common pitfalls
 - **Building a portal before studying the workflow.** Observe users first so the interface addresses a real delay or failure.
 - **Treating adoption as the only success measure.** A mandatory tool can have high usage and still frustrate users. Pair usage data with outcome and feedback measures.
 - **Mandating one path for every workload.** Keep a well-supported default and define a safe exception route.
 - **Counting infrastructure objects as customer value.** Measure whether users can complete work more reliably or with less avoidable effort.
 - **Leaving support ownership implicit.** Document which team handles platform workflow failures and which team handles application defects.
 - **Trying to reach the highest maturity label.** Select the next improvement that fits user needs and available capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how platform engineering makes cross-functional DevOps cooperation visible through shared interfaces and workflows.
 - Identify internal users and gather evidence about their delivery problems before selecting a capability.
 - Describe a golden path as a supported default that includes usable guidance and guardrails.
 - Distinguish platform adoption from evidence that the platform improves user outcomes.
 - Use a maturity model to select a practical next step rather than pursuing a level for its own sake.
+:::
 
 ## Summary
 

@@ -1453,6 +1453,13 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 [dir="rtl"] .objectives li { padding: .35em .5em .35em .85em; }
 .objectives li + li { border-top: 1px solid var(--line); }
 .objectives .oid { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: .2em .55em; white-space: nowrap; flex: none; }
+/* Keep long objective IDs readable alongside translated descriptions. */
+.objectives li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.objectives .oid { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .objectives li { flex-direction: column; align-items: flex-start; gap: .3em; border-radius: var(--r-sm); }
+  .objectives .oid { border-radius: var(--r-sm); }
+}
 
 
 .palette { position: fixed; inset: 0; z-index: 90; display: none; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; background: rgba(7,12,23,.55); backdrop-filter: blur(6px); }

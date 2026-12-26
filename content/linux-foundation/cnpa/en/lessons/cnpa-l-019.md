@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer reports that an application deployment has two ready replicas when its release request specifies four. The platform team finds that a node was drained during maintenance, and one replacement Pod is still pending. The operator must explain how Kubernetes responds and distinguish a reconciliation delay from a failed declaration.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,36 @@ The operator then checks the Pod's owner and events. If it is owned by the expec
 
 This table narrows the next investigation step. It does not replace checking the actual status and event text. Once a cause is found, make the smallest correction at the owning boundary and confirm that the relevant controller observes and converges on it.
 
-## Common pitfalls
+### Worked case: separate scheduling from application health
 
+A release declares four replicas for the inventory API. At 10:15, only two are ready. The Deployment spec shows four desired replicas, its status shows four updated replicas, and the ReplicaSet lists four Pods. One Pod is Pending, one is Running but not Ready, and two are Ready. The on-call records those observations before choosing a corrective action. A rollout message saying “progressing” describes status, but it does not explain why two replicas are unavailable.
+
+The team tests the capacity hypothesis first. The Pending Pod's event reports that its requested CPU cannot fit on any eligible node. Node allocatable capacity and current requests support that message. This explains one missing ready replica. It does not explain the Running Pod. The application team checks that Pod's readiness probe response and sees a connection failure to the configured cache endpoint. The Pod is not ready because the application cannot pass its health check. These explanations are independent and both match the observed evidence.
+
+A third possibility is that the Deployment controller failed to create enough Pods. The ReplicaSet desired count and four existing Pods argue against that explanation. The team also confirms the Deployment's selector matches the Pod labels and that the observed generation is current. The controller has created the requested objects. Reconciliation has advanced the system as far as current scheduling and application constraints allow. Repeatedly applying the same manifest would not create capacity or repair the endpoint.
+
+The operator assigns the platform owner to restore eligible node capacity through the normal change path. The application owner compares the cache endpoint in the current revision with the last healthy revision and corrects the incorrect setting. The team watches events and conditions: the Pending Pod should schedule after capacity is available, and the unready Pod should pass its probe after configuration correction. Each expected outcome is explicit. If either does not occur, the relevant owner returns with new evidence instead of making an unrelated edit.
+
+After both conditions clear, all four replicas are ready and a service-level inventory request succeeds. The team records the API write time, observed generation, Pod events, probe result, and final request outcome. This sequence distinguishes accepted intent from converged behavior. It also shows why status should be read alongside child resources and events. A controller loop responds to current state; its progress may be blocked by dependencies that it does not own. Good troubleshooting follows ownership boundaries and verifies the user-visible function after resource-level recovery.
+
+:::predict The ReplicaSet already has four Pods. One is Pending with an insufficient CPU event, and another is Running but failing its cache readiness check. Which single change should be made first to fix both?
+No single change is justified by this evidence. Route the scheduling constraint to the capacity owner and the readiness failure to the application configuration owner. Verify each expected transition independently, then check the service request. Scaling the Deployment or restarting its controller does not address either demonstrated blocker.
+:::
+
+:::warning Common pitfalls
 - Treating an accepted API request as proof that the workload is ready. Check status and the dependent objects because reconciliation is asynchronous.
 - Creating a Pod manually to fill a replica gap. It may not be owned by the expected ReplicaSet and will not correct the Deployment's control loop.
 - Reading only the event stream. Events are useful clues, but compare them with current specifications, status, and object ownership.
 - Repeatedly restarting a controller when a resource request cannot fit. Resolve the constraint or adjust the intended request after review.
 - Assuming every controller owns every related field. Identify which controller or team is authoritative before editing a field that another reconciler manages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that controllers repeatedly compare observed state with declared desired state and act toward convergence.
 - Distinguish an API object being accepted from its dependent workload becoming ready.
 - Trace a workload through the responsible controllers and related resource kinds.
 - Use status, events, and dependent objects to locate a blocked stage in reconciliation.
+:::
 
 ## Summary
 

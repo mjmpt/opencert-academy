@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services platform team has introduced a reusable deployment workflow for several product teams. A director asks whether the workflow improved delivery, pointing to more weekly deployments. The operations lead notes that emergency fixes increased, and one service had a regional dependency failure unrelated to a release. The group needs a shared way to examine delivery speed and instability without treating unlike services or every outage as the same event.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,74 @@ Suppose the next month has 24 deployments and two require intervention. The chan
 
 This method separates measurement from judgment. The arithmetic makes the rate reproducible. The service context and incident review make it meaningful. A platform initiative can then be evaluated by whether it changed the service's delivery process and outcomes, rather than by portal adoption or the volume of platform tickets alone.
 
-## Common pitfalls
+The service review now has an event-level ledger. In the 26-deployment period, five deployments required immediate rollback or hotfix. The separate regional outage has an incident timestamp but no corresponding deployment, and its timeline names an upstream dependency. Two unplanned deployments addressed that outage's follow-up work. The tempting explanation is that the reusable workflow caused every incident in the window; the event links do not support that. Classify each deployment and intervention against the service boundary before comparing rates. Then decide how to report the unrelated outage and its follow-up work.
 
+```oca-lab
+{
+  "id": "cnpa-028-dora-event-classification",
+  "type": "branch",
+  "title": "Classify a delivery metrics incident",
+  "start": "events",
+  "nodes": {
+    "events": {
+      "prompt": "Five of 26 deployments needed immediate intervention. A regional outage has no deployment correlation and is attributed to an upstream dependency. What belongs in change fail rate?",
+      "choices": [
+        {
+          "label": "Count every outage during the reporting window as a failed deployment",
+          "outcome": "The metric numerator mixes deployment outcomes with unrelated service impairment.",
+          "verdict": "avoid",
+          "explain": "The incident timeline identifies an upstream trigger and no associated deployment."
+        },
+        {
+          "label": "Count the five deployments requiring immediate intervention and retain the outage as separate service context",
+          "next": "rework",
+          "outcome": "The deployment-based numerator remains tied to deployment events while the external outage is still visible to reviewers.",
+          "verdict": "best",
+          "explain": "Change fail rate concerns deployments that require immediate intervention. Coincidence in time does not establish deployment causation."
+        }
+      ]
+    },
+    "rework": {
+      "prompt": "Two later deployments were unplanned fixes responding to the incident. How should the team represent them?",
+      "choices": [
+        {
+          "label": "Exclude them because the original outage was not caused by a deployment",
+          "outcome": "The incident-driven work disappears from the delivery record despite producing two unplanned deployments.",
+          "verdict": "avoid",
+          "explain": "Distinguish the trigger of the outage from the classification of subsequent unplanned deployment work."
+        },
+        {
+          "label": "Classify the two incident-response deployments as rework under the documented event rule, and document the external trigger",
+          "outcome": "The team records unplanned delivery work without claiming the original outage was caused by a release.",
+          "verdict": "best",
+          "explain": "Rework captures unplanned deployments resulting from incidents; causal context remains part of interpretation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The deployment count rose from 18 to 26, but immediate interventions rose from 2 to 5. One outage occurred during the same period, and its incident record attributes the trigger to an upstream regional dependency with no deployment. Which evidence separates delivery instability from an unrelated service outage?
+Match each intervention to its deployment and confirm that it required immediate remediation because of that change. If all qualify, the share rose from about 11% to 19%. Record the regional incident separately in the reliability review because the incident record identifies no triggering deployment.
+:::
+
+:::warning Common pitfalls
 - **Using only deployment frequency.** Read throughput alongside instability and operational outcomes.
 - **Applying the older four-metric model without checking definitions.** Use current five-metric terminology and document historical comparisons.
 - **Counting unrelated outages as failed deployment recovery.** Attribute recovery events to production changes that caused impairment.
 - **Combining unlike applications into one score.** Establish service-level context and consistent event rules.
 - **Treating a metric as a performance target for individuals.** Use it to identify system constraints and support shared improvement.
 - **Claiming causation from a short period.** Check data quality, comparable windows, incidents, and customer impact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the five current DORA metrics and group them into throughput and instability.
 - Distinguish change lead time from deployment frequency and recovery time.
 - Distinguish change fail rate from deployment rework rate by their event definitions.
 - Recognize why current recovery terminology focuses on failed deployments.
 - Explain why service context and trends matter more than broad team rankings.
+:::
 
 ## Summary
 

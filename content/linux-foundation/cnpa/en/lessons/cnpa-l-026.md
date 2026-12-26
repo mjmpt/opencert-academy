@@ -39,9 +39,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company uses a developer portal to create preview environments and inspect service health. The platform team is evaluating an AI assistant that can summarize alerts and prepare environment requests. A pilot assistant also proposes changes to production configuration, so the security lead asks how the team will limit its authority and make every action reviewable.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,26 @@ Finally, the team records the request ID, authenticated caller, workload identit
 
 During the pilot, the team measures successful preview creation, corrections to recommendations, and actions that exceed scope. It reviews denied requests as well as successful ones. Denials can reveal missing workflow choices or attempted boundary crossings.
 
-## Common pitfalls
+:::predict An assistant proposes a namespace quota change after summarizing a queue alert. Its service identity can read metrics and submit environment requests, but policy denies quota updates. Should the team expand its permissions or keep the proposal as a human-reviewed recommendation?
+Keep the policy boundary. The alert supports an investigation, but it does not establish that quota is the limiting factor. Ask the platform owner to compare demand, actual usage and quota denials before submitting any approved change through the usual review process.
+:::
 
+:::warning Common pitfalls
 - **Letting a model decide authorization.** Enforce access through the platform's identity and policy layers.
 - **Sharing a human administrator token.** Give the integration a dedicated identity with narrow permissions.
 - **Treating generated text as validated configuration.** Send proposals through schema validation, tests, and review.
 - **Giving an assistant every portal action.** Expose only the tools needed for the defined task.
 - **Ignoring machine-speed repetition.** Add request limits, quotas, monitoring, and a way to disable the integration.
 - **Logging secrets for traceability.** Record identities and action metadata while redacting sensitive inputs and outputs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish AI assistance from deterministic platform automation.
 - Explain why an AI-enabled workflow still needs identity, authorization, and policy controls.
 - Describe how a Kubernetes controller acts toward a declared desired state.
 - Recognize least privilege and disabled token automounting as useful workload safeguards.
 - Identify auditability, bounded actions, and human review as controls for consequential changes.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software group is moving internal services into a multi-tenant Kubernetes cluster. A security review finds broad service account permissions, containers requesting host access, and inconsistent namespace defaults. The platform operator must reduce workload privilege without interrupting an approved node-monitoring agent.
+:::
 
 ## What you need to know
 
@@ -67,21 +67,35 @@ For API access, the team lists permissions required by each controller. A deploy
 
 During review, the operator traces an identity path from Pod to service account, binding, role, and resource. It also examines human operator access separately. Namespace isolation does not protect against a principal with broad cluster permissions. After the change, the team observes rollout status, admission warnings, and application health. It preserves a rollback path and verifies that reverting a policy change does not also restore obsolete broad permissions.
 
-## Common pitfalls
 
+### Worked case: a workload passes admission but exceeds its authority
+
+A team reports that a newly deployed worker can list Secret objects in its namespace. The Pod passes the organization’s admission checks and runs with a non-root security context. The deployment owner points to both facts as evidence that the worker is safe. The audit record, however, shows a successful API request made with the Pod’s service account. A developer proposes removing the service account from the Pod, while the platform operator proposes blocking all Pods that mount projected tokens.
+
+Admission policy and runtime identity answer separate questions. Admission can enforce properties of the object at creation time. A security context can reduce process privilege. Neither proves that an identity has only the required Kubernetes API permissions. The audit record identifies the service account and the `list` action. The team inspects its RoleBindings and discovers that a broad role was attached for a different controller task. The worker does not need to list Secrets to process its queue.
+
+The service owner documents the actual API calls required by the worker. The administrator removes the unrelated binding, then verifies that the worker’s required requests still work and the Secret listing is denied. They also check whether another workload shares the same service account before changing it, since narrowing shared identity can affect other consumers. Removing a token would be appropriate only if the workload needs no Kubernetes API identity and the platform’s configuration supports that design. Blocking every projected token would hide the underlying overbroad authorization and may disrupt legitimate controllers. The resolution uses evidence from the audit trail, the effective binding, and a post-change request. Passing an admission rule remains useful, but it is one layer in a layered review of workload configuration and authority.
+
+:::predict What should be changed first when the audit trail identifies an unnecessary Secret list by a service account?
+
+Review and remove the specific overbroad RoleBinding after checking its consumers, then verify required calls and confirm the list is denied. Admission success does not establish least privilege.
+:::
+
+:::warning Common pitfalls
 - Selecting Privileged for ordinary workloads to avoid fixing manifests. Use the least permissive compatible profile.
 - Assuming a namespace label changes RBAC. Admission and authorization are distinct controls.
 - Granting `*` for convenience. Enumerate required resources and verbs.
 - Giving every Pod a powerful service account. Separate runtime identities by responsibility.
 - Treating a Role as safe without reviewing its bindings. Effective access depends on both.
 - Moving an exception workload without rechecking its admission and API access requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare Privileged, Baseline, and Restricted profiles.
 - Explain namespace-level enforcement and staged migration.
 - Identify the difference between Pod configuration policy and RBAC authorization.
 - Apply least privilege to service accounts and bindings.
+:::
 
 ## Summary
 

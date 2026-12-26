@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has separate development, staging, and production clusters for its order service. Engineers currently copy YAML files between folders before each release, and staging has drifted from production in ways nobody intended. The platform team needs a repeatable promotion path that lets each environment use the same application configuration pattern while retaining explicit, reviewed differences.
+:::
 
 ## What you need to know
 
@@ -122,22 +122,38 @@ Suppose a developer manually changes production replicas from four to two during
 
 The right layout depends on team boundaries and control requirements. Whatever layout is chosen, a reviewer should be able to identify the exact configuration and artifact version reconciled by each environment.
 
-## Common pitfalls
+### Worked case: promote one tested order service
 
+A release proposes order service version `2.8.4`. Development is already running it, staging reports version `2.8.3`, and production reports `2.8.2`. The repository has a shared base and three overlays. A developer says the staging controller is broken because the release commit merged yesterday. The platform engineer checks each controller's source, configured path, observed revision, rendered image, and readiness before changing any files.
+
+Development points to the shared base plus its own overlay and has reconciled the release commit. Staging points to `clusters/stage/orders`, but the release change updated `apps/orders/overlays/stage`. Production points to the correct production path and remains on its previously approved version. The staging controller is healthy and has no reconciliation error. Its source revision is current relative to the configured path; the version change simply lives outside that path. This evidence makes controller failure less likely than a repository path mismatch.
+
+The team considers a second explanation: perhaps staging has the correct manifest but the registry returned an older image for a mutable tag. It compares the desired image reference and the running digest. Both correspond to `2.8.3`, so this is not a tag resolution issue. The promotion change is corrected in the directory actually reconciled by staging. It references the same immutable digest that development tested. A review checks the patch and confirms that staging-specific hostname and replica settings remain intact.
+
+After merge, staging reports the new source revision and the expected digest. The team waits for readiness, then runs the service's representative order flow and checks error and latency signals. Only after these pass does the release owner propose production promotion. Production receives a separate reviewed overlay change to the same digest. The production overlay retains its own replica count and hostname. The team does not copy an entire staging file into production, because that would carry staging-specific values and erase intentional differences.
+
+The case illustrates why a repository layout is an operational interface. A controller watches a configured path, not a developer's mental model of where a file ought to live. Promotion evidence should show the source revision, path, rendered configuration, artifact identity, and environment check. Differences between environments are deliberate when they are explicit and reviewed. Shared configuration reduces accidental divergence, while overlays preserve required environment-specific settings. A healthy controller can faithfully reconcile the wrong path, so controller health alone does not prove that the intended change is selected.
+
+:::predict Staging is healthy and reconciled the latest source revision, but its configured path still renders version 2.8.3. The new digest appears only in a sibling directory. What is the next diagnostic action?
+Compare the controller's configured path with the repository change and rendered staging output. Correct the promotion in the watched path, preserve staging-specific settings, and verify the resulting digest and order flow before proposing production. Restarting a healthy controller cannot make it consume a directory it does not watch.
+:::
+
+:::warning Common pitfalls
 - **Promoting by rebuilding instead of changing a version reference.** Environments may receive different artifacts. Promote a known, immutable build when the release process supports it.
 - **Copying complete manifests between environments.** Shared settings drift. Keep common resources in a base and make intentional differences explicit.
 - **Assuming separate directories isolate permissions.** They do not. Scope cluster identities and controller permissions independently.
 - **Treating a reconciliation interval as rollout duration.** The controller interval is not a readiness guarantee. Monitor the workload and service health separately.
 - **Keeping secrets in overlay files.** Private repositories still preserve history. Use the approved secret handling mechanism.
 - **Ignoring a manual production change.** The controller can overwrite it. Record the incident, update desired state if appropriate, and verify convergence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a GitOps source and selected path connect repository configuration to a specific environment.
 - Describe promotion as a reviewed desired-state change that identifies a known application version.
 - Compare shared base and environment overlays with copied manifests and separate repositories.
 - Distinguish source reconciliation from workload rollout and application readiness.
 - Recognize that paths do not replace identity, permission, and secret boundaries.
+:::
 
 ## Summary
 

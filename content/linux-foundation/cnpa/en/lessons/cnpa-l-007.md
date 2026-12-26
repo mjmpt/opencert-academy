@@ -38,9 +38,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company has twelve product teams. Each team requests a Kubernetes namespace, a database, and a deployment pipeline through separate tickets. The platform group proposes a self-service path, but the first design copies every infrastructure option into a large portal form. The change window is in three weeks, and the engineering manager asks the group to prove which repeated task it is solving before expanding the form.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,35 @@ In Backstage, a software template can define parameters and steps for a scaffold
 
 After the pilot, compare the result with the original workflow. If request-to-environment time falls but teams still ask for help with unclear ownership, update the catalog metadata and instructions. If the template is used but teams delete a default because it blocks a legitimate workload, investigate whether the default is too restrictive or whether an explicit variant is needed. Avoid adding every requested checkbox immediately. Group requests by recurring need, validate the need with users, and make the scope decision visible.
 
-## Common pitfalls
+### Decide whether the pilot solved the user problem
 
+The healthcare pilot produces evidence that separates competing explanations. Before the template, the ten sampled services took a median of three business days from repository creation to a successful test deployment, with a median of two platform-team handoffs. In the two-team pilot, both services reach a test deployment the same day. One team completes without a platform edit; the other pauses because its service owner is not listed in the generated catalog entry. The two teams finished setup faster than the earlier median. Test whether more teams can find the service owner before expanding the pilot.
+
+The group resists declaring a universal success from two services. The pilot teams may be unusually familiar with the platform, and the sample is small. A competing explanation is that the improvement came from hands-on help during the pilot rather than from the template itself. The team repeats the task with another pair of developers using only the published instructions, records assistance separately, and checks whether required access policy and owner metadata are correct. It also asks users what they removed or rewrote after generation. High adoption with extensive deletion would be a warning that the template encodes defaults users do not trust.
+
+The next release addresses the observed ownership gap by making the responsible team field visible at creation and linking it to the service support record. It does not add database provisioning to the same form because ticket evidence shows that database requests differ by data class and owner. That scope boundary keeps the first capability supportable. The database request remains a separately documented path until the team has enough evidence to define a safe common case.
+
+The product owner reviews task completion, handoffs, policy failures, user comments, and maintenance effort together. If the template needs frequent platform edits, the team may need a clearer contract or a better-supported variant. If users complete the task but cannot find help, improve discovery and ownership metadata. Product thinking means changing the service in response to specific evidence, communicating what it does, and maintaining it through version and deprecation decisions. It does not mean maximizing a catalog's feature count.
+:::predict Two pilot teams reached test deployment the same day, but one could not find the service owner and both teams received hands-on help. What should be verified before claiming that the template solved onboarding?
+Repeat the task with developers using only the published instructions, record assistance and handoffs, and check owner metadata and access policy. The first result is promising but cannot distinguish a useful template from extra pilot support. Keep the scope focused on the repeated task while addressing the observed ownership gap.
+:::
+
+:::warning Common pitfalls
 - **Starting with a portal purchase or build.** Identify the repeated task first, then choose the interface that fits it.
 - **Treating internal users as captive.** A mandatory tool that adds friction will encourage shadow workflows. Test the path with real teams.
 - **Making the first release universal.** Start with a high-volume common case and document a route for justified exceptions.
 - **Measuring feature count.** Track task completion, handoffs, safety, and user feedback instead.
 - **Publishing an unowned template.** Assign maintenance, support, and deprecation responsibilities before adoption grows.
 - **Equating standardization with identical workloads.** Standardize supported interfaces and safeguards while allowing reviewed differences where needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a platform team treats developers as users and the platform as a product.
 - Connect platform goals to developer experience and organizational outcomes.
 - Select a focused capability from evidence about repeated user problems.
 - Distinguish an enabling golden path from an inflexible mandate.
 - Identify measures that pair delivery improvements with safety and reliability.
+:::
 
 ## Summary
 

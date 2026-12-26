@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider has six product teams, each creating services through separate tickets to the platform group. Requests for a repository, deployment pipeline, and service ownership record take days and often omit the on-call team. The platform lead wants a self-service entry point that shortens the request while keeping production access, network changes, and approval decisions under the right owners.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ The review page is a useful control, but it does not replace policy enforcement.
 
 After launch, compare request time and intervention rate with the old ticket path. If most runs fail because teams choose an unavailable owner, improve the catalog choices and validation. If teams routinely need an unapproved network exception, treat that as a product or governance issue rather than adding a broad bypass. If metadata goes stale, make repository ownership and update responsibility part of onboarding and service review.
 
-## Common pitfalls
+:::predict A portal request says a repository was created, but the service team cannot find it in the catalog. The workflow log records repository creation as successful and catalog registration as skipped because the owner field was empty. Which control should the platform team fix first?
+Validate the owner before creating the repository. Supply a valid owner for this request and resume the registration step, using the existing repository. Verify that the catalog entry resolves to the intended owner. Creating a second repository would leave the skipped registration unresolved.
+:::
 
+:::warning Common pitfalls
 - **Treating a portal as the platform.** A portal presents workflows and information. The APIs, infrastructure, and operational teams still implement and own the capability.
 - **Offering every control as a user input.** Expose only choices the user is authorized to make. Keep environment and security boundaries under platform policy.
 - **Using templates without ownership.** Require a valid owner and ensure generated catalog metadata points to that team.
 - **Assuming a hidden UI control enforces permission.** Check authorization in the backend and in every privileged action.
 - **Logging secrets for easier debugging.** Record task outcomes and safe identifiers, then redact credentials and sensitive inputs.
 - **Automating an unstable process.** Standardize and document the workflow before turning it into one-click self-service.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an IDP reduces repeated work by presenting approved platform capabilities through a consistent interface.
 - Distinguish discovery in a catalog from authorization to create or change resources.
 - Describe how templates collect inputs and automate a bounded creation workflow.
 - Identify metadata ownership as a continuing responsibility of the software-owning team.
 - Select manual review when impact, uncertainty, or risk exceeds the self-service contract.
+:::
 
 ## Summary
 

@@ -38,9 +38,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance company has three Kubernetes clusters and several application teams. Developers open tickets for new service repositories, deployment pipelines, and production access because each request has a different owner and approval path. The platform team is asked to make common tasks self-service without turning the portal into a second, inaccurate inventory.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,26 @@ Before announcing the path, the team asks two application teams to use it. It wa
 
 The rollout also needs a retirement path. If a generated workflow is replaced, the portal should label the old template, stop recommending it, and explain how existing services migrate. Simply deleting it may strand teams that still need to update an older repository. Keep template versions and generated repositories aligned through a deliberate change process.
 
-## Common pitfalls
+:::predict A self-service template reports success, yet the created repository has no production deployment path. The template log shows repository and ownership steps completed, while the pipeline publication step was disabled for this service class. Which part of the platform contract is incomplete?
+Check whether this service class promises a production pipeline. If it does, fix the publication step and require evidence of a usable pipeline before marking the request complete. Otherwise identify the supported follow-up workflow and show that limitation in the template.
+:::
 
+:::warning Common pitfalls
 - **Treating the portal as the source of every truth.** Identify authoritative systems and synchronize catalog fields from them.
 - **Publishing templates without an owner.** Assign a maintaining team and a support route before promoting a template.
 - **Making every workflow a portal wizard.** Use the portal for repeatable platform tasks; link to other systems when they remain the correct interface.
 - **Equating clicks with adoption.** Track task completion and output quality as well as visits.
 - **Allowing templates to bypass standard controls.** Generated repositories should enter the same policy and review gates as hand-created repositories.
 - **Leaving stale entries visible.** Define ingestion, validation, and cleanup rules so users can distinguish current services from abandoned records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a portal improves discovery and access to supported platform capabilities.
 - Describe how catalog entities and relationships help developers find ownership and context.
 - Recognize that catalog ingestion and authoritative source ownership affect data quality.
 - Explain how a maintained software template can automate a repeatable developer workflow.
 - Connect portal adoption to completed developer tasks and operational outcomes.
+:::
 
 ## Summary
 

@@ -43,9 +43,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives reports that checkout sometimes takes several seconds, while the platform dashboard shows normal CPU use. The on-call engineer needs to determine whether delay begins at the checkout service, a payment dependency, or a queue consumer. The platform team has OpenTelemetry instrumentation, but each signal answers a different part of the incident.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,36 @@ When a trace is absent, do not immediately conclude that no request occurred. Ve
 
 A useful incident record captures the time window, affected service and region, relevant dashboard links, one representative trace, correlated logs, and the change history. Avoid copying personal data or credentials into the ticket. Once the service is restored, add a metric or alert only if it represents a durable failure mode. If the problem was a missing trace propagation boundary, correct instrumentation and test it across the service call. Do not paper over missing evidence with a dashboard that reports a misleading aggregate.
 
-## Common pitfalls
 
+### Worked case: one alert, two plausible causes
+
+A checkout service reports a latency increase at 14:06. The dashboard shows application latency rising from its usual range, while the infrastructure dashboard shows no matching CPU or memory increase. A deployment completed at 13:58, and a database connection warning began at 14:04. The incident channel has three proposals: roll back immediately, scale the service, or inspect a request trace.
+
+Each proposal fits part of the evidence. A recent deployment makes a regression plausible. Scaling might help if requests are queued on saturated workers, but the resource graphs do not support that explanation yet. The database warning could be a cause, a consequence of slower requests, or unrelated noise. The on-call engineer follows one affected request ID across the application log and trace. The span timeline shows most elapsed time in a database call; application processing spans remain short. The deployment diff changed a query filter, and the database log records a full scan for the affected request pattern. This connects the symptom to a specific change more strongly than timing alone.
+
+The team rolls back the query change, watches the same latency and database signals, and confirms that the long span disappears. The error rate and request volume remain stable, which argues against a traffic spike as the primary cause. They preserve the trace and deployment revision in the incident record, then add a representative query case to the integration suite. A log line without a request identifier would have made this comparison much weaker. A dashboard aggregate identifies where to look, but a trace and correlated records help test competing explanations. The resolution is supported by a reversible action and a measured result, not simply by the fact that the rollback happened near the improvement.
+
+:::predict Which evidence most strongly distinguishes a database regression from a capacity problem, and what action should follow?
+
+The affected request trace places most elapsed time in the database span, and the changed filter corresponds to a recorded full scan. Roll back that change, compare the same signals, and retain the evidence; do not scale solely because latency rose.
+:::
+
+:::warning Common pitfalls
 - **Using averages alone.** A small group of very slow requests can disappear in the mean. Inspect a distribution and representative traces.
 - **Treating a trace as a complete record by default.** Sampling, missing SDKs, and broken context propagation can create gaps. Check pipeline health and service boundaries.
 - **Putting request IDs in metric labels.** High-cardinality values can create many time series. Keep request-specific context in appropriately controlled traces or logs.
 - **Assuming JSON is automatically structured.** Validate stable field names and types before building queries on them.
 - **Using logs to estimate fleet-wide rates.** A counter or histogram is better for trends and alert thresholds; use logs for individual explanations.
 - **Capturing too much sensitive context.** Define redaction, access, and retention controls before recording request attributes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a diagnostic question to metrics, traces, logs, or event records.
 - Explain how spans and propagated context connect operations across services.
 - Distinguish an aggregated measurement from an individual request record.
 - Recognize why stable attributes and structured logs improve correlation.
 - Identify sampling and cardinality as practical limits on observability data.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software group merges application changes through pull requests, but its production deployment still depends on an operator copying a container tag into a cluster console. A recent release used an image that had passed no tests, and the team cannot tell which source revision produced it. The platform lead wants a delivery path that links verified source to a deployable artifact and gives production an explicit approval and health check.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,38 @@ If the team instead has CI push directly to the cluster, the pipeline needs cred
 
 When a release fails in staging, do not rebuild just to retry deployment unless the source or build inputs changed. Reusing the recorded digest preserves the relationship between testing and the candidate. When a release fails in production, stop promotion, compare the actual cluster state with the intended revision, and use the documented rollback or forward-fix path. Keep application and data compatibility in the decision. A pipeline should expose where the failure occurred and who can make the next safe decision.
 
-## Common pitfalls
+### Worked case: prove what reached staging
 
+A release ticket says commit `4f82c1` fixed a request validation bug. The pipeline is green, but the staging deployment reports image tag `orders:stable`. The production checklist names `orders:stable` too. A green pipeline is not enough to establish that staging tested the commit in the ticket. The release engineer collects the pipeline job record, artifact digest, staging workload image reference, and source revision before approving promotion.
+
+The build record links commit `4f82c1` to digest `sha256:abc...`. The staging workload, however, resolves `orders:stable` to a different digest, `sha256:def...`. A registry audit entry shows the stable tag was moved after the pipeline completed. One explanation is that the staging controller is still reconciling an older desired state. Another is that the mutable tag now points to a different image. The engineer checks the applied deployment revision and controller status. The revision is current, reconciliation succeeded, and the workload's resolved digest matches the registry's current stable tag. That evidence rejects a stale controller as the leading explanation.
+
+The safe response is to stop production promotion and update the staging desired state to the exact digest produced from `4f82c1`. The change is reviewed, then staging reconciles the pinned artifact. The team reruns the request validation test and a small service-level check. The image reference, source revision, and test result now agree. Production can receive the same digest after its required approval. There is no separate production rebuild, so the tested artifact remains identifiable.
+
+The pipeline owner then fixes the release contract. The build job publishes a candidate artifact and records provenance. The staging update consumes that immutable identifier. Promotion changes the production desired state to the same digest after approval. A tag may remain for human navigation, but the deployment definition no longer relies on it as the content identity. The ticket captures the digest and the test evidence, while pipeline permissions are restricted so untrusted pull request code cannot change production.
+
+This resolution separates four claims: source checks passed, an artifact was built, staging ran that artifact, and production was authorized to use it. Each claim has its own evidence. The failed assumption was that a familiar tag made artifact identity stable. A passing job cannot prove which bytes a later mutable reference selects. The practical release gate is a linked chain from source revision to digest to staging result to approval, followed by production health observation.
+
+:::predict The staging controller reports successful reconciliation, but its running image digest differs from the digest built from the ticket's commit. Should the release proceed, and what evidence resolves the mismatch?
+Pause promotion. Compare the desired image reference, resolved running digest, registry record, and build provenance. Pin staging to the build digest, then rerun the relevant test before promoting that same digest. Successful reconciliation proves the controller applied its current desired state, not that the desired state names the reviewed artifact.
+:::
+
+:::warning Common pitfalls
 - **Calling a green CI run a production release.** CI validates configured checks; CD must still promote and verify the artifact.
 - **Rebuilding separately for each environment.** Promote one immutable digest so staging evidence applies to production content.
 - **Treating a tag as immutable.** Store and deploy a digest or enforce a repository policy that prevents tag movement.
 - **Giving every pipeline job production credentials.** Scope permissions to the specific deployment stage and protect untrusted code paths.
 - **Assuming automated rollback undoes every effect.** Check data migrations and external side effects before choosing rollback behavior.
 - **Equating reconciliation with health.** A controller can report convergence while the service still fails user-level checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain CI as frequent integration with automated validation.
 - Explain CD as controlled promotion and deployment of validated artifacts.
 - Distinguish continuous delivery from automatic continuous deployment.
 - Trace artifact identity and evidence across test, staging, and production.
 - Describe how GitOps can separate build jobs from cluster reconciliation.
+:::
 
 ## Summary
 

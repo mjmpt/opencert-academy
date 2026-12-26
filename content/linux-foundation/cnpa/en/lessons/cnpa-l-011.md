@@ -30,9 +30,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has several product teams deploying Pods into shared clusters. An audit finds mutable `latest` image tags and privileged containers in ordinary application namespaces. The platform team needs a consistent admission control, while preserving a documented path for a small number of infrastructure workloads.
+:::
 
 ## What you need to know
 
@@ -69,21 +69,82 @@ For a dynamic image-verification webhook, the design review includes whether reg
 
 A review record should identify the policy, scope, enforcement mode, test manifests, owner, and rollback procedure. Rollback means changing the policy binding or enforcement setting through the approved configuration path, not deleting audit evidence. The platform team also reviews exceptions periodically. An exception should identify the workload and reason, have an owner and expiry, and avoid broad namespace exemptions that cover unrelated applications.
 
-## Common pitfalls
 
+### Worked case: a policy blocks a controller rollout
+
+A platform change enables blocking validation for application images. A deployment request is accepted, but new Pods never become ready. The service has healthy old replicas, so the incident is contained. Events show the controller’s Pod creation request was rejected because one init container uses the mutable `latest` tag. The application container uses a pinned version. The policy author initially suspects that the namespace binding is too broad; the application team suspects a registry outage.
+
+Compare the exact rejected object with the policy expression and binding. The event names the init container field and the configured image rule. The binding selects the application namespace intentionally. A registry outage would not explain an admission rejection that identifies a field before a Pod is stored. The rendered Deployment manifest confirms that a shared template inserted the mutable init image. This is stronger evidence than inspecting only the application container or source values file, because rendering can introduce defaults and inherited template values.
+
+The owner updates the shared template to use the approved explicit image reference, renders it again, and checks both containers. A test manifest that violates the rule is still rejected, while the corrected workload is admitted. They retain the narrow namespace binding and record the template owner. If a necessary exception exists, it should name the workload, reason, owner, and review point rather than exempting the entire namespace. The rollout proceeds after the corrected Pods become ready. The diagnostic sequence avoids weakening a useful control to fix a specific template defect. It also shows why admission policy testing must include indirect objects created by controllers: a successful Deployment admission does not guarantee that its later Pod requests satisfy policy.
+
+:::predict An accepted Deployment is followed by a rejected Pod event naming the init container image. What is the best next step?
+
+Inspect the rendered Pod template and correct the mutable init image. Keep the intended namespace binding. The event is direct evidence of a manifest violation, not a registry outage or proof that policy scope is wrong.
+:::
+
+```oca-lab
+{
+  "id": "cnpa-011-admission-diagnosis",
+  "type": "branch",
+  "title": "Trace the admission rejection",
+  "prompt": "Use the API event and rendered workload to select a narrow policy response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Evidence: a Deployment request was accepted. Its controller cannot create a Pod. The API event names init container image tools:latest; the application container uses a pinned reference. What should the platform team do?",
+      "choices": [
+        {
+          "label": "Inspect the rendered Pod and correct the init container reference, then retest.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The manifest defect is addressed at its source",
+          "explain": "The rejection names a specific field. Rendered output can expose inherited template values."
+        },
+        {
+          "label": "Disable blocking policy for the whole cluster and retry.",
+          "verdict": "avoid",
+          "outcome": "The control is weakened without addressing the defect",
+          "explain": "The evidence identifies a mutable image reference, not a broad policy outage."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After updating the template, both rendered images are explicit. A compliant test Pod is admitted; a test Pod using latest is rejected. What should be reviewed before rollout?",
+      "choices": [
+        {
+          "label": "Add a namespace-wide exception because one historical workload failed.",
+          "verdict": "avoid",
+          "outcome": "Unrelated applications would bypass the control",
+          "explain": "The reported failure came from a correctable template value. Exceptions should be narrow and owned."
+        },
+        {
+          "label": "Verify the intended namespace binding and retain the negative test.",
+          "verdict": "best",
+          "outcome": "Scope and enforcement behavior are demonstrated",
+          "explain": "Positive and negative tests show the correction works and the rule still catches violations."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating RBAC as content validation. Add an admission rule for object constraints.
 - Turning on blocking before measuring existing violations. Stage and observe first.
 - Using a webhook for a simple field check. Prefer a native mechanism when it meets the requirement.
 - Assuming audit mode prevents admission. It reports policy findings without enforcement.
 - Scoping a broad exception to an entire shared namespace. Narrow the scope and record an owner.
 - Forgetting webhook dependencies. Review availability and failure behavior before rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish validating from mutating admission behavior.
 - Select native policy or a dynamic webhook based on required data and complexity.
 - Explain the purpose and limit of audit, warning, and blocking modes.
 - Separate identity authorization from object governance.
+:::
 
 ## Summary
 

@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group runs three Kubernetes clusters for its appointment service. A release engineer had been applying manifests from a laptop, so the production replica count no longer matched the approved configuration. The platform team needs a workflow where changes are reviewable, traceable, and restored from a controlled source after drift.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,85 @@ For rollback, revert the image change in version control and merge the reviewed 
 
 The comparison is about the control loop, not whether CI exists. A pipeline can test artifacts and update a GitOps source while the cluster agent remains responsible for applying and reconciling workload state.
 
-## Common pitfalls
+### Worked case: restore the approved replica count
 
+The appointment service in the production cluster should run four replicas. At 09:20, the service dashboard shows two ready replicas and higher request latency than usual. The Git repository's production overlay still declares four replicas. A release engineer also reports applying a one-off manifest from a laptop the previous evening. The team must determine whether this is ordinary scheduling delay, a resource shortage, or drift from an imperative edit.
+
+The on-call checks the GitOps source revision and the live Deployment. The source revision is current and its rendered manifest requests four replicas. The Deployment specification also requests four, while status reports only two available. This rules out a simple mismatch between the tracked declaration and the Deployment's desired replica field. The ReplicaSet has four desired Pods; two are ready, one is Pending, and one is repeatedly failing its readiness probe. Events for the Pending Pod report insufficient CPU on eligible nodes. Logs from the other Pod show the health endpoint failing because its configuration references an unavailable dependency.
+
+Two competing explanations now describe different replicas. Capacity explains why one Pod cannot be scheduled, but it does not explain the readiness failure on the other. The team first checks whether the declared resource request can fit on any eligible node and confirms that none has the needed free CPU. The capacity owner identifies a node pool change that reduced available capacity. Separately, the application owner compares the failing Pod's rendered configuration with the prior healthy revision and finds that a staging-only endpoint entered the production overlay. Treating the incident as one generic GitOps failure would hide two separate causes.
+
+The commander splits work. The platform operator prepares a reviewed capacity correction. The application owner reverts the environment-specific endpoint in Git and confirms the diff changes only production configuration. The team applies one correction at a time and watches the Pod conditions. Once the endpoint is corrected, the failing Pod becomes ready. After capacity is restored, the Pending Pod schedules and becomes ready. The service dashboard returns to its normal latency range, and a synthetic appointment lookup succeeds.
+
+The laptop edit was a reasonable suspicion because it violated the intended workflow, but current evidence did not show a replica-count drift. The team still closes that process gap: production credentials are removed from routine operator laptops, and the incident review documents the approved pull-based path. The source remains the place to propose intended state, while the controller continuously reconciles the cluster. Follow-up actions address capacity visibility and overlay review separately. This avoids a broad manual patch that could be overwritten by reconciliation or conceal the real configuration error.
+
+:::predict The live Deployment requests four replicas, the source revision is current, and status shows two ready, one Pending for insufficient CPU, and one failing readiness because of a wrong endpoint. What should the team conclude before editing anything?
+There are at least two distinct blockers, not evidence that the replica declaration is being ignored. Assign capacity and configuration investigations separately, inspect the exact rendered production change, and verify each correction with Pod conditions and service behavior. A laptop edit is worth reviewing, but the current spec does not support changing the replica count as the first fix.
+:::
+
+
+```oca-lab
+{
+  "id": "cnpa-l-017-gitops-branch-v1",
+  "type": "branch",
+  "title": "Restore the appointment service from desired state",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "Evidence is visible: Git declares four replicas, the live Deployment also requests four, one Pod is Pending for insufficient CPU, and one fails readiness due to a staging endpoint. What is the best next action?",
+      "choices": [
+        {
+          "label": "Keep the two blockers separate, assign capacity and endpoint checks to their owners, and inspect the rendered production overlay before proposing scoped changes.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Each symptom has an evidence-based owner",
+          "explain": "The Deployment declaration matches Git. Scheduling evidence and the readiness failure identify separate constraints. A broad replica edit would not resolve either demonstrated cause."
+        },
+        {
+          "label": "Patch the live Deployment to six replicas from a laptop and assume reconciliation will preserve the patch.",
+          "verdict": "avoid",
+          "outcome": "The live edit conflicts with the reviewed source",
+          "explain": "The requested count is already four and the symptoms show capacity and configuration issues. An imperative patch can be overwritten and makes the source history misleading."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The production overlay endpoint is corrected in a reviewed commit and node capacity is restored. Evidence is visible: the pending Pod is scheduled, all four Pods report Ready, and a synthetic appointment lookup succeeds. What should the team do next?",
+      "choices": [
+        {
+          "label": "Remove the GitOps controller so no future reconciliation can change the recovered Pods.",
+          "verdict": "avoid",
+          "outcome": "The continuous control loop is disabled",
+          "explain": "The controller is applying the reviewed source and the service is healthy. Disabling reconciliation removes the mechanism that maintains the approved state."
+        },
+        {
+          "label": "Record the source revision, Pod conditions, and service check, then track separate capacity visibility and overlay review follow-ups.",
+          "verdict": "best",
+          "outcome": "Convergence and customer behavior are both confirmed",
+          "explain": "GitOps evidence links the reviewed desired state to observed resources. The successful lookup verifies the user path, while distinct follow-ups address the two contributing conditions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling any repository-based deployment GitOps.** Check for an agent that pulls state and continuously reconciles it. A webhook that triggers a one-time push lacks that continuing control loop.
 - **Using a moving artifact reference.** A mutable tag can point to new content without a source change. Pin releases to an immutable or otherwise controlled version.
 - **Making emergency edits without a follow-up record.** A reconciler may undo the edit. Follow the incident process and commit the accepted desired state.
 - **Giving the agent broad cluster permissions.** Limit its scope to the resources and namespaces it owns, and keep source credentials read-only where possible.
 - **Enabling deletion before ownership is clear.** Pruning can remove objects that disappear from the rendered source. Review inventory and resource boundaries before enabling it.
 - **Assuming a successful apply means a healthy service.** Check controller conditions and workload readiness. Application health and user impact require operational signals too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify declarative state, versioned history, automatic pull, and continuous reconciliation as separate but related GitOps properties.
 - Distinguish an external push deployment from an agent that pulls and reconciles state.
 - Explain why a manual change can be reverted when it conflicts with the declared source.
 - Describe a safe rollback as a change to the versioned source followed by reconciliation.
 - Recognize that controllers report reconciliation outcomes, while operators still verify application health.
+:::
 
 ## Summary
 

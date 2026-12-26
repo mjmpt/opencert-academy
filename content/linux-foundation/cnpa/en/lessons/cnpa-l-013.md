@@ -31,9 +31,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider finds that a test workflow can publish a container image using a production credential. The release manager also sees pull request code running on a self-hosted runner with access to internal systems. The security review must reduce both credential exposure and the chance that unreviewed code crosses a trust boundary.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,35 @@ For an incident where an unauthorized workflow printed a credential, treat the v
 
 The platform team should document ownership for workflow files, runner groups, action allowlists, environment approvals, and registry publishing. A team that cannot identify who can change these settings cannot reliably evaluate the pipeline's trust boundary. Keep the process usable: a developer should know how to request a permission or deployment, and the approver should see the exact commit, artifact, and target environment.
 
-## Common pitfalls
 
+### Worked case: a pull request reaches a privileged runner
+
+A repository audit finds that an external pull request ran on a self-hosted worker. The job log contains no visible credential, and the run ended successfully. The worker can reach an internal package mirror, while the release workflow has access to a production publishing credential. The repository maintainer argues that masking and a successful scan make the run acceptable. The security engineer sees a trust-boundary problem even without evidence of theft.
+
+The evidence supports several conclusions with different confidence. The workflow event and runner assignment establish that unreviewed code executed on a worker with internal reachability. A clean visible log does not prove that the process could not read or transmit data. A successful scan only reports what that scanner checked. The team reviews runner labels, workflow permissions, event conditions, and available network paths. They confirm that the pull request job has read-only repository permissions but shares a persistent worker group with trusted builds. That persistence creates a possible cross-job exposure even though the token is limited.
+
+The immediate response is to disable routing from external pull requests to that worker group and inspect recent job activity and runner state. The team separates untrusted jobs onto disposable isolated runners and checks the workflow conditions before restoring service. They rotate the publishing credential because the shared worker boundary means exposure cannot be ruled out from logs alone. The new design grants the deployment credential only to the protected release job, with approval and artifact identity checks. This response does not claim that a compromise occurred. It matches the demonstrated access path and uncertainty, then reduces both persistent-runner risk and credential scope. The audit record preserves the exact workflow revision and runner assignment so follow-up review can distinguish confirmed behavior from suspected misuse.
+
+:::predict What does the evidence justify even though no credential appears in the log?
+
+Treat the shared runner as an exposed trust boundary, stop untrusted routing, inspect runner activity, and rotate credentials whose exposure cannot be ruled out. A clean log or scan does not establish that the job lacked access.
+:::
+
+:::warning Common pitfalls
 - **Giving every job the deployment token.** Isolate deployment and grant credentials only to that job.
 - **Assuming masked values cannot leak.** Avoid passing secrets to code or actions that do not need them.
 - **Running external pull requests on a privileged self-hosted worker.** Use isolated runners and separate trust classes.
 - **Treating a successful scan as proof of safety.** Review workflow logic, identity permissions, and artifact flow as well.
 - **Rebuilding during deployment from moving tags.** Promote the tested artifact and verify its identity.
 - **Using broad cloud keys for convenience.** Prefer scoped, short-lived identity and rotate exposed credentials promptly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify pipeline components that can expose source, secrets, or artifacts.
 - Select least-privilege permissions for jobs and deployment identities.
 - Distinguish untrusted contribution workflows from protected release workflows.
 - Explain why runner isolation and artifact integrity matter together.
+:::
 
 ## Summary
 

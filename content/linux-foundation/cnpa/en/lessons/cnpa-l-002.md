@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team owns a deployment that serves appointment requests. After a node failure, the deployment has fewer available Pods than specified, and an operator has also changed the live replica count during mitigation. The platform engineer must identify which value is approved, understand how controllers respond, and restore a controlled path to a healthy service.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,61 @@ When a rollout is stuck, avoid deleting controller-managed objects as a first re
 
 Kubernetes controllers reconcile API objects. A separate delivery controller may synchronize objects from a repository. Identify the layer responsible for a changed value before deciding which workflow should restore it.
 
-## Common pitfalls
+### Separate the writers before changing a value
 
+The appointments incident contains at least three plausible explanations. Six replicas may be an intentional, approved response to a traffic increase. Six may be an undocumented console override that conflicts with the repository. Or the replica count may be correct while the node failure prevents the scheduler from placing replacement Pods. These explanations require different actions. Lowering the count could discard needed capacity; raising it could create more Pending Pods; repeatedly applying four could erase an active mitigation without restoring service.
+
+The engineer builds a small evidence table in the incident ticket. The repository revision requests four. The live Deployment spec requests six. Its status says six desired and three available. The incident log says an operator scaled to six at 10:14, but the ticket has no expiry or follow-up owner. Pod inspection shows two Pending Pods with a scheduling event referring to insufficient node resources, while the three available Pods pass readiness. That evidence supports both an emergency override and a capacity constraint. It does not support blaming image pull or readiness for the two Pending Pods.
+
+The resolution has two tracks. The incident commander and service owner first decide whether the three healthy Pods can safely carry the current traffic, using service metrics and the established response plan. The infrastructure owner handles node capacity or approved load reduction. Once stable, the service owner chooses the normal target with capacity evidence, records it in the repository, and synchronizes through the declared delivery path. The operator then verifies the Deployment, its Pods, and a representative appointment request.
+
+The controller's role is to keep acting on stored intent; it cannot invent a safe capacity decision or resolve a missing infrastructure dependency. If the live count changes back after a sync, that is evidence of another writer, not proof that Kubernetes ignored the edit. Review the delivery controller's revision and field ownership. A clear owner for each field makes future reconciliation predictable and makes emergency deviations visible.
+
+
+```oca-lab
+{
+  "id": "cnpa-002-reconcile-branch",
+  "type": "branch",
+  "title": "Resolve the replica mismatch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Ticket evidence: the repository requests 4 replicas; the live Deployment requests 6 after a 10:14 incident action; status reports 6 desired and 3 available; two Pods are Pending with insufficient node resources; three are Ready. What should the responder do next?",
+      "choices": [
+        {"label": "Confirm current traffic and the incident decision with the owner, then have the infrastructure owner investigate the reported capacity constraint.", "next": "decision", "outcome": "The live override and scheduling evidence are preserved for separate decisions.", "verdict": "best", "explain": "The evidence supports an emergency scale change and a capacity problem. Verify whether six remains needed while investigating why two Pods cannot schedule."},
+        {"label": "Immediately apply the repository value of 4 and close the incident because the manifest is authoritative.", "outcome": "An unverified live mitigation is removed while only three Pods are available.", "verdict": "avoid", "explain": "Source control identifies intended configuration, but the incident record and current service capacity must be reviewed before removing an active mitigation."}
+      ]
+    },
+    "decision": {
+      "prompt": "New evidence: traffic has returned to baseline, the owner confirms six was temporary, and the infrastructure team resolves the node capacity constraint. The service now has six Ready Pods. What closes the configuration gap safely?",
+      "choices": [
+        {"label": "Leave the repository at 4 and rely on the Deployment to remember the incident scale-up.", "outcome": "The durable source and chosen steady state remain inconsistent.", "verdict": "avoid", "explain": "A live value is not a durable record. A later apply or delivery sync can restore four without the incident context."},
+        {"label": "Record the owner-approved steady state of 4 through the managed configuration path, then verify availability and an appointment request.", "outcome": "The approved target and observed service result are recorded together.", "verdict": "best", "explain": "The temporary need has ended, capacity is restored, and the owner confirmed the steady state. A reviewed update plus service verification closes both intent and outcome."}
+      ]
+    }
+  }
+}
+```
+:::predict The live replica count is six, the repository says four, and two requested Pods are Pending with an insufficient-capacity event. What should be verified before changing either replica value?
+Confirm the incident owner's intent and current traffic, then investigate the scheduling evidence with the infrastructure owner. The live value may be a temporary mitigation, while the Pending condition is a separate capacity or placement issue. Applying four immediately could erase a needed response, and raising the count cannot create unavailable node capacity.
+:::
+
+:::warning Common pitfalls
 - **Assuming reconciliation is immediate.** Controllers may need time and dependencies. Inspect conditions and events before repeating the request.
 - **Treating a live value as approved policy.** Confirm the source configuration and incident record, especially after emergency changes.
 - **Blaming the Deployment controller for every failure.** Scheduling, kubelet, image registry, admission, and application dependencies have separate roles.
 - **Confusing Kubernetes reconciliation with GitOps synchronization.** Identify which controller or delivery tool owns the field being changed.
 - **Deleting a Pod to repair its parent resource.** The parent controller may recreate it without solving the underlying issue.
 - **Leaving an emergency override undocumented.** Set an owner and review point, then codify or revert the final value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe a controller as a control loop that moves current state toward desired state.
 - Distinguish Kubernetes object reconciliation from repository synchronization.
 - Identify common reasons a requested state may not converge.
 - Select status, event, and owner evidence before changing a managed resource.
 - Explain why unmanaged live edits can be overwritten by a declared configuration.
+:::
 
 ## Summary
 
