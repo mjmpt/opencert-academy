@@ -92,7 +92,7 @@ Le classement du conseil repose désormais sur des résultats possédés plutôt
 {
   "id": "pmp-l-prc-3-value-delivery",
   "mode": "flow",
-  "platform": "Livraison axée sur la valeur PMI",
+  "platform": "PMI Value-Based Delivery",
   "title": "Du besoin d’affaires aux bénéfices vérifiés",
   "caption": "Vérifier que les livrables du projet produisent une valeur stratégique mesurable après le lancement.",
   "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",

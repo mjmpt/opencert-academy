@@ -100,7 +100,7 @@ Le dossier donne au comité une arithmétique auditable en quelques minutes. Des
 {
   "id": "pmp-l-prc-6b-evm-control",
   "mode": "flow",
-  "platform": "Contrôle financier PMI",
+  "platform": "PMI Financial Control",
   "title": "Boucle de suivi de valeur acquise et de prévision des coûts",
   "caption": "Comparer valeurs planifiée, acquise et réelle pour prévoir le coût total du projet.",
   "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
@@ -149,7 +149,7 @@ Le dossier donne au comité une arithmétique auditable en quelques minutes. Des
       ]
     },
     {
-      "label": "4. Reprévoir",
+      "label": "4. Réviser les prévisions",
       "note": "Calculez l’estimation à l’achèvement (EAC) et lancez des mesures correctives avant l’épuisement des réserves.",
       "activeNodes": [
         "fc"

@@ -92,7 +92,7 @@ La matrice remplace le PDF hebdomadaire illu par des produits calés sur les dé
 {
   "id": "pmp-l-ppl-8-comm-planning",
   "mode": "flow",
-  "platform": "Gestion des communications PMI",
+  "platform": "PMI Communication Management",
   "title": "Boucle de retour sur les communications ciblées du projet",
   "caption": "Transformer les données du projet en messages adaptés au public et vérifier leur compréhension.",
   "trademark": "Simulation illustrative fondée sur l’ECO PMP (mise à jour de juillet 2026). PMP et PMI sont des marques déposées du Project Management Institute, Inc. OpenCert Academy n’est ni affiliée au PMI ni approuvée par celui-ci.",
