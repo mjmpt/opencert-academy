@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A batch worker runs on a set of EC2 instances. Every few nights a worker process runs out of disk space, the queue stops, and the on-call engineer wakes up to fix it by hand. The team wants the fix to run automatically when the disk alarm fires, record what it did, and still notify a person. Your change ticket covers an event rule, a remediation runbook, and a test that proves the automation works before it runs at 03:00 on a real night.
+:::
 
 ## What you need to know
 
@@ -119,21 +119,84 @@ Then check the execution status with `aws ssm describe-automation-executions`. A
 | Auto Scaling action | Capacity problems | Does not fix a full disk |
 | Manual SSH session | One-off investigation | No record, needs inbound access |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 1. **Matching every alarm.** A rule without an alarm name filter starts the runbook for unrelated alarms. Match the exact alarm.
 2. **Runbooks that are not repeatable.** An event can arrive twice. Write steps that are safe to run again.
 3. **No notification.** A fix that runs silently hides the fact that the disk fills every week. Always notify, and review the trend.
 4. **Over-broad permissions.** A role with `*` on every resource lets a bad parameter damage other instances. Scope the role to the resources the runbook needs.
 5. **Testing only the happy path.** Run the failure path too, for example a cleanup that still leaves the disk too full, so the runbook fails loudly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build an EventBridge rule that matches a CloudWatch alarm state change and routes it to a target.
 - Choose Systems Manager Automation to remediate an issue without inbound access.
 - Describe how an Automation runbook is parameterised, tested and recorded.
 - Decide when an automatic response is safe and when a human must approve it.
 - Explain why steps should be idempotent and roles should be narrow.
+:::
+
+### Establish whether the volume or instance is limiting work
+
+A claims-processing batch takes 38 minutes instead of its usual 19. During the run, the gp3 volume reports 15,500 IOPS against a provisioned 16,000, throughput of 180 MiB/s against 250 MiB/s, and a rising queue. The EC2 instance's EBS bandwidth metric is also near its documented ceiling. The storage team proposes increasing volume throughput. The application owner proposes a larger instance. A third explanation is that a recent query change doubled the number of reads. The volume data alone cannot choose among these. IOPS near the configured value suggests an IOPS constraint, while instance bandwidth saturation suggests a second ceiling. Compare the number of operations and bytes with a normal run and review the job's query and release timeline. If operation count doubled while bytes per operation stayed similar, the workload changed. If volume throughput is below its setting but the instance is saturated, raising the volume limit alone is unlikely to help.
+
+Use aligned time windows. A daily average can erase a 10-minute saturation interval, and a whole-instance metric can conceal which attached volume is busy. Compare the exact batch start and end, and inspect volume-specific queue, read and write operations, and bytes. Check whether backup, snapshot, or another scheduled workload overlapped. A prior run from a different dataset is not a fair baseline unless the input size and job phase are comparable. Record those qualifications so the team does not overstate what the graphs prove.
+
+Distinguish IOPS from throughput by looking at operation size and volume. A workload that performs many small reads can consume IOPS without reaching a high byte rate. Large sequential transfers can use substantial throughput with fewer operations. The two metrics are related through average operation size, but they are not interchangeable. Raising one parameter when the other is constrained can increase cost without shortening the job. The instance EBS limit adds another boundary: a volume may be configured above what the instance can deliver. That is why the proposal must include both the volume configuration and the instance's EBS capability.
+
+The least disruptive next step is to confirm the workload change and current ceilings, then pick one reversible intervention. If the query change explains a doubling in reads, test the query correction in a controlled environment before provisioning more storage. If the instance is demonstrably at its bandwidth limit during the relevant phase, evaluate an instance configuration with adequate EBS bandwidth and estimate cost. If the volume reaches its IOPS setting while the instance has headroom, an IOPS increase is a better matched trial. Define a success criterion such as batch duration and queue reduction, then compare the same workload after the change.
+
+Keep the original settings and observation window in the change ticket. If the first change fails, revert or reassess instead of stacking a larger instance and higher volume limits together. Multiple simultaneous changes make attribution difficult. The goal is not merely to make a chart look quieter. It is to restore the batch service level with a measured, supportable change and a clear rollback path.
+
+:::predict The batch uses 15,500 of 16,000 provisioned IOPS, 180 of 250 MiB/s throughput, and the instance is at its EBS bandwidth ceiling. What should be established before changing volume throughput?
+Establish whether the workload changed and whether the instance ceiling is the active limit. The volume is not at its throughput setting, so increasing that setting alone may not improve delivery. Compare query and operation counts with a comparable run.
+:::
+
+```oca-lab
+{
+  "id": "soa-c03-1-2b-batch-storage-limit",
+  "title": "Choose a measured batch performance change",
+  "prompt": "Use the batch measurements to select the next administrative investigation.",
+  "start": "read-evidence",
+  "nodes": {
+    "read-evidence": {
+      "prompt": "The claims batch uses 15,500 of 16,000 IOPS and 180 of 250 MiB/s; the EC2 instance EBS bandwidth is at its ceiling. Which proposal is best supported?",
+      "choices": [
+        {
+          "label": "Increase gp3 throughput immediately because the job duration doubled.",
+          "verdict": "avoid",
+          "outcome": "The proposed setting does not match the observed saturated boundary",
+          "explain": "Throughput remains below the volume setting while the instance EBS ceiling is reached. Raising volume throughput alone may not increase delivered bandwidth."
+        },
+        {
+          "label": "Compare workload operation counts and instance EBS capability with a matched run, then evaluate an instance change if the ceiling persists.",
+          "next": "verify-change",
+          "verdict": "best",
+          "outcome": "The measured instance constraint and workload change are both tested",
+          "explain": "The instance ceiling is direct evidence, but a changed query or job volume may also explain the regression. A matched comparison keeps the proposal tied to the active workload."
+        }
+      ]
+    },
+    "verify-change": {
+      "prompt": "A matched run confirms the instance EBS ceiling during the same batch phase, with no increase in operation count. What makes the next change reviewable?",
+      "choices": [
+        {
+          "label": "Change one instance capacity variable in an approved window, then compare batch duration and queue behavior and retain rollback details.",
+          "verdict": "best",
+          "outcome": "The intervention has a measurable result and recovery path",
+          "explain": "The repeated ceiling supports an instance-level trial. One change and a matched workload make its effect attributable, while rollback details limit operational risk."
+        },
+        {
+          "label": "Increase instance size and volume IOPS and throughput together so every storage limit has extra margin.",
+          "verdict": "avoid",
+          "outcome": "Cost rises and the result cannot be attributed to one limit",
+          "explain": "The evidence identifies an instance bandwidth ceiling and does not show volume throughput saturation. Simultaneous changes obscure whether any one adjustment helped."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
 ## Summary
 

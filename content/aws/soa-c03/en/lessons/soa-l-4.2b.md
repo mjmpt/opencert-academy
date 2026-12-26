@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A web team serves its shop over HTTPS from an Application Load Balancer. The certificate expires on a Friday evening, and the site shows a browser warning for ninety minutes before the on-call engineer finds the renewal email. The same week, a developer finds a database password written in a configuration file in the Git history. Your change window is the following Tuesday. You must put the certificate under managed renewal, move the database password into a managed secret, and make the application read the secret at run time.
 
 This lesson covers two parts of Domain 4.2. AWS Certificate Manager (ACM) protects data in transit with TLS certificates. AWS Secrets Manager protects credentials, which are often the weakest link when an attacker reads code or logs. The exam expects you to choose the managed option that removes manual renewal and manual rotation, and to explain what the service still needs you to do.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,72 @@ aws secretsmanager get-secret-value \
 
 Finally, check the certificate status and the rotation status on a weekly schedule, and record both in the operations log. Never paste the secret value or the private key into a ticket.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Removing the DNS validation record after issue.** Renewal fails silently until the certificate expires. Keep the record and add an expiry alarm.
 - **Treating an imported certificate as managed.** ACM does not renew imported certificates. Track their expiry dates yourself.
 - **Hard-coding the database password in code or in a container image.** Read it from Secrets Manager at run time, with a role that has the minimum access.
 - **Choosing a custom rotation function for a supported managed secret.** Managed rotation has fewer moving parts. Use the custom form only when managed rotation does not fit.
 - **Rotating the secret without updating the application.** A rotated password breaks the app if the app caches the old value. Test the read after each rotation.
 - **Printing the secret in a debug log.** A value in a log is a leak. Redirect the output in tests, as the example shows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose ACM for TLS certificates on supported AWS services, and know that ACM-issued certificates renew automatically when validation still works.
 - Recognize that imported certificates are not renewed by ACM.
 - Choose Secrets Manager for credentials that an application reads at run time, and know that Secrets Manager encrypts secrets with KMS.
 - Choose managed rotation for supported secrets, and know that a custom rotation function is a separate choice.
 - Troubleshoot an expired certificate by checking the validation record first.
+:::
+
+```oca-lab
+{
+  "id": "tls-secret-operations",
+  "title": "Separate certificate and credential work",
+  "type": "branch",
+  "start": "tls",
+  "nodes": {
+    "tls": {
+      "prompt": "The public load balancer presents an ACM certificate successfully. A deployment review finds the database password in an environment file copied to application hosts. Which finding is still unresolved?",
+      "choices": [
+        {
+          "label": "The database credential remains exposed in deployment configuration; migrate it to Secrets Manager and authorize the application role to retrieve it.",
+          "verdict": "best",
+          "outcome": "The application can retrieve the password without shipping it in a file.",
+          "explain": "ACM protects the TLS endpoint. It does not manage the database password. Secrets Manager is the relevant store and retrieval control.",
+          "next": "rotate"
+        },
+        {
+          "label": "Renew the ACM certificate and attach it to the database secret.",
+          "verdict": "avoid",
+          "outcome": "The file still contains a password.",
+          "explain": "Certificate renewal addresses the TLS certificate lifecycle, and a certificate cannot replace secret storage for this database password."
+        }
+      ]
+    },
+    "rotate": {
+      "prompt": "The app now retrieves the secret, but the database rejects connections after rotation. Logs show the app still has a cached prior value. What should the operator verify?",
+      "choices": [
+        {
+          "label": "Check the rotation workflow and application refresh behavior together, then confirm a fresh retrieval connects before declaring rotation healthy.",
+          "verdict": "best",
+          "outcome": "A new connection tests the current credential.",
+          "explain": "Rotation involves both updating the credential and ensuring consumers use the current value. The cached value explains the timing without implying ACM failure."
+        },
+        {
+          "label": "Disable rotation permanently and restore the password in the environment file.",
+          "verdict": "avoid",
+          "outcome": "The next credential change can cause the same outage.",
+          "explain": "That reintroduces the original exposure and does not diagnose the consumer refresh path. Validate rotation and retrieval behavior."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A load balancer presents a valid ACM certificate, but the application still authenticates to its database with a credential embedded in its deployment configuration. Which control protects the database credential?
+Move the credential into Secrets Manager and configure the application role to retrieve only that secret. ACM certificates protect TLS endpoints; they do not store or rotate database passwords. After migration, verify the application can retrieve the secret and complete a database connection, then remove the embedded value from deployment configuration and its maintenance process.
+:::
 
 ## Summary
 

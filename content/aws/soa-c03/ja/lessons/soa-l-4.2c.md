@@ -1,16 +1,50 @@
 ---
 id: soa-l-4.2c
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-4.2
 lang: ja
-title: "Security Hub、GuardDuty、Inspector、Config の検出結果の設定と修復"
-summary: "AWS Security Hub CSPM を使って検出サービスの結果を集め、監査の証跡を失わずに、各検出結果をトリアージ、修復、検証します。"
+title: Security Hub、GuardDuty、Inspector、Config の検出結果の設定と修復
+summary: AWS Security Hub CSPM を使って検出サービスの結果を集め、監査の証跡を失わずに、各検出結果をトリアージ、修復、検証します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM
+  checked: 2026-12-08
+  expect:
+  - Security Hub CSPM
+  - security standards
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty?
+  checked: 2026-12-08
+  expect:
+  - GuardDuty
+  - threat detection service
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: What is Amazon Inspector?
+  checked: 2026-12-08
+  expect:
+  - Inspector
+  - vulnerability management service
+- url: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html
+  title: Conformance packs for AWS Config
+  checked: 2026-12-08
+  expect:
+  - conformance pack
+  - remediation
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 月曜日の朝、セキュリティ運用のチャンネルに 40 件の新しい検出結果が表示されています。そのうち 3 件は重大です。1 件は、不明なアドレスからの異常な API 呼び出しに関する GuardDuty の検出結果です。もう 1 件は、既知の脆弱性を含むコンテナイメージに関する Inspector の検出結果です。最後の 1 件は、S3 バケットが公開読み取りを許可しているという AWS Config の検出結果です。Security Hub の概要では、同じリソースが複数の標準にまたがって表示されています。あなたの役割は、今日対応が必要な検出結果を判断し、修正し、修正が定着したことを示すことです。変更作業は火曜日の夜で、本番チームは各検出結果、その担当者、ステータスの一覧を求めています。
 
 このレッスンは、ドメイン 4.2 に情報を提供する検出サービスとレポートのサービスを扱います。各サービスは、異なる種類の問題を検出します。Security Hub は結果を 1 つのビューにまとめ、アカウントを標準に照らして評価します。あなたの作業は、トリアージ、修復、検証です。試験では、どのサービスがどの種類の問題を報告するか、そして次に取るべきステップが何かが問われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -86,22 +120,26 @@ GuardDuty の検出結果については、検出結果のリソースの詳細�
 
 最後に、担当者、ステータス、変更の参照番号を付けた検出結果の一覧を、監査人向けにエクスポートします。エクスポートにアクセスキーやアカウントのシークレットを含めないでください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **GuardDuty を設定のスキャナーとみなすこと。** GuardDuty は疑わしい動作を報告します。設定のチェックには Config と Security Hub を使ってください。
 - **検証なしで検出結果を閉じること。** 検出結果は、チケットが完了と記されたときではなく、リソースを確認した後に解決済みへ移すべきです。
 - **1 つのリージョンで Security Hub を有効にし、すべてのリージョンが表示されると期待すること。** 集約を設定しない限り、検出結果はリージョンごとに表示されます。
 - **すべてを自動修復すること。** 自動修正は本番環境を壊すことがあります。修正が安全かどうかは、ルールごとに判断してください。
 - **GuardDuty の検出結果のプリンシパルを無視すること。** 停止したアクティビティでも、アクセスを作成している可能性があります。閉じる前に CloudTrail を確認してください。
 - **シークレットを含むエクスポートを共有すること。** エクスポートには、タイトル、リソース、ステータスを含めてください。認証情報は含めないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 各サービスを検出の種類に対応付けます。疑わしい動作には GuardDuty、脆弱性には Inspector、失敗した設定には Config、標準に照らして集めた結果には Security Hub を選びます。
 - 重大度と露出の度合いでトリアージし、リスクとして受け入れたものは理由を付けて記録します。
 - 修復は元のサービスで検証してから、ワークフローのステータスを更新します。
 - 集約を設定しない限り、Security Hub の検出結果はリージョンごとに表示されることを知っておく。
 - GuardDuty の検出結果に対する封じ込めのステップを選び、閉じる前に CloudTrail を確認する。
+:::
+
+:::predict Security Hub に重大度が重大のパブリックバケット統制違反が表示され、Inspector はデプロイされていないイメージ内の脆弱なパッケージを検出しました。それぞれの修復判断では、どの証拠を基準にすべきでしょうか。
+バケットについては、Config または Security Hub の統制証拠を調べ、承認済みのブロックを適用する前に実際のバケットアクセス設定を確認します。その後、再評価を確認します。イメージについては、Inspector のパッケージとイメージの詳細を確認し、ワークロード所有者にデプロイ状況を確かめます。重大度は重要ですが、露出状況とリソースの文脈によって、直ちに封じ込めるか、計画的に再構築するかを判断します。
+:::
 
 ## まとめ
 

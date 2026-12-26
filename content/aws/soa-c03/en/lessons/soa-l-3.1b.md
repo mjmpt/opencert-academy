@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A quarterly security review finds that 31 Linux servers in the reporting fleet are three patch levels behind, and two servers still use a database password written into a configuration file. Nobody owns the patch schedule, and the password was copied into a wiki page. The change ticket asks for two things: a patch process that runs in a fixed window, approved by the operations team, and a place to store configuration values and secrets so that applications read them at start-up instead of carrying copies.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,34 @@ Configuration values and patch rules both change how production behaves, so both
 
 Patching follows the same idea. The baseline and the window are decisions, and they belong in the change record. The compliance report is the evidence that the decision was carried out. Review the report after each window, and treat a fleet that stays noncompliant across several windows as a finding, not as normal noise. A single missed window is a scheduling problem. Repeated misses usually mean the targets, the reboot option or the application owners need to change.
 
-## Common pitfalls
 
+## Reading patch compliance and secret access evidence
+
+The reporting fleet has 31 managed Linux instances. After a scheduled scan, 24 report compliant, five report missing approved security patches, and two have no recent compliance result. The application owner says all servers were patched during the weekend. That statement is plausible but does not explain the missing results, and it does not establish that the baseline approved the relevant updates. The patch compliance record and maintenance window execution history are more useful than a broad claim that “the patch ran.” Check whether the two unknown instances matched the window target tags, whether the task started, and whether the managed node was online.
+
+For the five noncompliant instances, inspect the baseline rules and patch details before repeating installation. The baseline may exclude an update by product, classification, severity, or approval delay. A successful window task can still leave a node noncompliant if a patch was not approved by the baseline or if installation required a reboot that did not occur. Separate an execution failure from a policy exclusion. Correcting a baseline without review could install updates outside the approved maintenance policy. Record the patch IDs, instance IDs, task status, and reboot decision in the ticket.
+
+The two password copies require a separate response. Moving a credential into a SecureString parameter protects the managed value at rest, but access still depends on IAM permissions and the application’s retrieval path. Rotate the exposed credential, remove the wiki and file copies, and grant the instance role only the required parameter read access. Verify application startup without printing the secret into logs. Do not treat a successful parameter read as proof that old copies were removed. The patch evidence and secret-handling evidence should have distinct acceptance checks because they address different risks.
+
+:::predict Of 31 nodes, 24 are compliant, five lack approved patches, and two have no recent result; the owner says patching completed, while both password copies remain in a wiki and a file. What should the operator verify and remediate?
+Check target membership and execution history for the two unknown nodes, inspect baseline approval and reboot evidence for the five noncompliant nodes, and rotate the exposed password before moving retrieval to a least-privilege SecureString workflow. The owner’s statement does not resolve the recorded gaps.
+:::
+
+:::warning Common pitfalls
 1. **Secrets in plain text.** A String parameter holding a password is readable by anyone with read access. Use SecureString.
 2. **Password left in old places.** A rotated value still on the wiki is still a leak. Remove copies and rotate.
 3. **Baseline without review.** An approval rule that approves too much installs changes nobody tested. Review the baseline like code.
 4. **Window without the right targets.** A window that targets no instances reports success and patches nothing. Check the target count after the first run.
 5. **Install without a reboot plan.** A kernel patch may need a reboot to take effect. Agree the reboot option before the window starts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right Parameter Store type for a value, including SecureString for sensitive data.
 - Explain how an application reads a parameter at start-up with the right IAM permission.
 - Describe what a patch baseline approves and how approval rules and exceptions work.
 - Build a maintenance window with a schedule, targets chosen by tag, and a patch task.
 - Read compliance results to decide which instances still need patches.
+:::
 
 ## Summary
 

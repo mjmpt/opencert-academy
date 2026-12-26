@@ -1,16 +1,51 @@
 ---
 id: soa-l-5.2c
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-5.2
 lang: ja
-title: "コンテンツとサービスの配信のための Amazon CloudFront と AWS Global Accelerator の設定"
-summary: "TTL とキャッシュヘッダーを使う CloudFront のエッジキャッシュ、無効化とバージョン付きファイル、固定アドレスを必要とする Web 以外のサービス向けの Global Accelerator の静的 IP アドレスを解説します。"
+title: コンテンツとサービスの配信のための Amazon CloudFront と AWS Global Accelerator の設定
+summary: TTL とキャッシュヘッダーを使う CloudFront のエッジキャッシュ、無効化とバージョン付きファイル、固定アドレスを必要とする Web 以外のサービス向けの Global Accelerator の静的 IP アドレスを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: 2026-12-08
+  expect:
+  - edge location
+  - origin
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html
+  title: Managing how long content stays in the cache (expiration)
+  checked: 2026-12-08
+  expect:
+  - Minimum TTL
+  - Cache-Control
+  - Default TTL
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html
+  title: Invalidate files to remove content
+  checked: 2026-12-08
+  expect:
+  - Pay for file invalidation
+  - versioned file names
+- url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+  title: What is AWS Global Accelerator?
+  checked: 2026-12-08
+  expect:
+  - Global Accelerator
+  - static IP
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、製品画像とダウンロード可能なカタログを S3 バケットから配信しています。アジアのユーザーから、修正したカタログファイルが、修正から 1 時間たっても古い価格を表示しているという報告がありました。同じチームはゲームサーバーも運用しており、プレイヤーは、サービスがリージョンを移動しても変わらない、固定のアドレスを求めています。変更作業は金曜日です。古いキャッシュを解消し、コンテンツの種類ごとにキャッシュの有効期間を設定し、ゲームサーバーに CloudFront と Global Accelerator のどちらを使うかを選ぶ必要があります。
 
 このレッスンは、ドメイン 5.2 のコンテンツとサービスの配信を扱います。Amazon CloudFront は、視聴者の近くのエッジロケーションでコンテンツをキャッシュするコンテンツ配信ネットワーク（CDN）です。AWS Global Accelerator は、最も近いリージョンのエンドポイントへ、AWS のグローバルネットワーク経由でトラフィックをルーティングする静的 IP アドレスを提供します。この 2 つのサービスは異なる問題を解決するため、試験では、示された要件にどちらが合うかがよく問われます。
+:::
 
 ## 押さえておくべきこと
 
@@ -79,22 +114,26 @@ aws globalaccelerator create-accelerator \
 
 最後に、CloudFront の標準ログが有効でない場合は、ディストリビューションで有効にします。アクセスログには視聴者のリクエストごとの記録が残るため、無効化が完了した後に古いファイルが配信されていなかったかを確認できます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **無効化が唯一の修正だと期待すること。** オリジンのヘッダーで、より長い有効期間が設定されていることがあります。古いコンテンツが戻ってきたときは、ヘッダーを確認してください。
 - **頻繁に変わるファイルに長い Default TTL を残すこと。** 短い TTL を使うか、バージョン付きのファイル名を使ってください。
 - **リリースのたびに無効化を使うこと。** バージョン付きのファイル名は、費用と待ち時間を避けられます。
 - **固定の IP アドレスが必要なゲームサーバーに CloudFront を選ぶこと。** CloudFront は Web コンテンツをキャッシュします。固定の IP アドレスを提供するのは Global Accelerator です。
 - **Global Accelerator がコンテンツをキャッシュすると想定すること。** トラフィックをルーティングするものであり、ファイルのコピーを保存するものではありません。
 - **変更を 1 か所だけで確認すること。** キャッシュビヘイビアー、キャッシュポリシー、オリジンのヘッダーを、まとめて確認してください。
+:::
 
-## 試験のポイント
+:::predict オリジンのファイルを置き換えた後も、CloudFront のオブジェクトが古いままです。オブジェクトのキャッシュ期間は長く、無効化は依頼されていません。この事象に適したサポート対象の修正は何ですか？
+変更したコンテンツにバージョン付きのオブジェクト名を使い、ページからその名前を参照するか、既存のパスを維持する必要がある場合は対象を絞って無効化を依頼します。オリジンのバイト列を置き換えただけでは、キャッシュ済みコピーはすぐに削除されません。
+:::
 
+:::exam-lens 試験のポイント
 - Web コンテンツのキャッシュには CloudFront、Web 以外のサービスの固定 IP アドレスには Global Accelerator を対応付ける。
 - キャッシュの有効期間の設定（Minimum、Maximum、Default TTL）と、オリジンの Cache-Control および Expires ヘッダーを説明する。
 - 一度だけの修正には無効化を、頻繁に変わるコンテンツにはバージョン付きのファイル名を選ぶ。
 - CloudFront の標準ログは視聴者のリクエストごとに記録し、利用者が受け取った内容の確認に役立つことを知っておく。
 - Global Accelerator の静的 IP アドレスは、エンドポイントがリージョンを変えても同じままであることを説明する。
+:::
 
 ## まとめ
 

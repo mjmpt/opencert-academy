@@ -29,11 +29,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security review finds that three IAM users in the finance account have no MFA device. One of them has an access key that has not been rotated in two years. A contractor also has a long-term access key for a CI job, and the team wants that job to use a role. Your change window is tonight. You must tighten the account password rules, enforce MFA for humans, and move the contractor job to a role without breaking the nightly reconciliation.
 
 This lesson covers the four controls you use for that work: the account password policy, MFA, roles with trust and permissions policies, and resource-based policies. The exam expects you to pick the right control for a symptom, and to avoid long-term credentials when a role works.
+:::
 
 ## What you need to know
 
@@ -160,22 +160,72 @@ aws iam update-access-key --user-name contractor-ci \
 
 The access key ID above is a placeholder. Never record a real key ID in a runbook or ticket. Check the result with the same role-based call from the job host, then delete the key once the job has run cleanly for a full cycle.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Adding an MFA deny without an MFA self-service allow.** Users lock themselves out and cannot register a device. Allow the MFA setup actions first.
 - **Forgetting that the password policy does not change existing passwords.** After a stronger rule, force a reset for accounts that need one.
 - **Writing a trust policy that names the wrong principal.** The error looks like a permissions problem in the caller, but the fix is in the role's trust policy.
 - **Using `Allow` with `NotAction` and then reading it as a deny.** Check the effect and the condition together.
 - **Keeping the old access key active after the role works.** The key still works until you deactivate and delete it.
 - **Expecting a condition to grant access.** A condition only narrows an existing allow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right identity control for a symptom: password policy for password rules, MFA for a second factor, roles for workloads and CI jobs.
 - Distinguish the trust policy (who can assume) from the permissions policy (what the role can do).
 - Know that cross-account resource access needs an allow on the resource policy and on the caller's identity policy.
 - Read a policy with conditions such as `aws:MultiFactorAuthPresent` and `aws:SourceIp`, and predict whether a request is allowed.
 - Remove long-term access keys once a role replaces them.
+:::
+
+```oca-lab
+{
+  "id": "iam-trust-audit",
+  "title": "Resolve the role assumption failure",
+  "type": "branch",
+  "start": "assume",
+  "nodes": {
+    "assume": {
+      "prompt": "The nightly CI run now fails at sts:AssumeRole. The caller policy allows that action, but the role trust policy was edited yesterday. Which check best isolates the failure?",
+      "choices": [
+        {
+          "label": "Expand the role permissions to administrator access and rerun the job.",
+          "verdict": "avoid",
+          "outcome": "The trust failure can persist despite broader permissions.",
+          "explain": "Permissions after assumption do not establish trust. Broadening them adds risk and cannot fix a rejected principal."
+        },
+        {
+          "label": "Compare the exact CI runner role ARN with the principal in the target role trust policy, then inspect the denial event.",
+          "verdict": "best",
+          "outcome": "The review isolates who can assume the role.",
+          "explain": "The caller already has an identity allow. A principal mismatch in trust directly explains why assumption fails. The denial event confirms which principal actually called STS.",
+          "next": "scope"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The trust principal now matches and the job assumes the role. Its reconciliation task needs only read access to two ledger tables. What evidence should close the change?",
+      "choices": [
+        {
+          "label": "Run the scheduled task with the role, verify both expected reads and a denied write, then deactivate the old key after a clean cycle.",
+          "verdict": "best",
+          "outcome": "The task runs within scope and the old credential can be retired.",
+          "explain": "This confirms both useful access and the boundary, while a complete job cycle checks operational continuity before credential retirement."
+        },
+        {
+          "label": "Leave the contractor key active for fallback and mark the role migration complete after a successful AssumeRole call.",
+          "verdict": "avoid",
+          "outcome": "The old access path remains active.",
+          "explain": "A successful session does not prove the task works, and an active key remains an alternate long-term credential. Validate the real job and retire the key."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The CI runner policy allows sts:AssumeRole and the role permissions include the required read actions, but the job receives AccessDenied on AssumeRole. What should you inspect first?
+Inspect the target role trust policy and verify that it names the actual CI runner principal. The caller policy authorizes the attempt, while the trust policy decides whether that principal may assume the role. After correcting trust, confirm the role session can perform only the expected reconciliation reads, then retire the old key after a clean cycle.
+:::
 
 ## Summary
 

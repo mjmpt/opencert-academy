@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Every quarter, the operations team spends two days by hand on the same work: they stop a set of EC2 instances, resize them, start them again, and check the application. Each run has a different person and different mistakes. A second problem is the agent on the same instances. Some have an old version of the monitoring agent because nobody updated them. The change ticket asks you to automate the resize as a runbook that the team can run with approval, and to keep the monitoring agent at the approved version on every instance without someone checking by hand.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,34 @@ The association check runs on its schedule. To see the result for each node, rea
 
 Before the first quarterly run, test the runbook on a test instance. Confirm the instance starts again, the status checks pass, and the approval step blocks the run until someone accepts it.
 
-## Common pitfalls
 
+## Distinguishing a failed run from recurring drift
+
+After a quarterly resize, the automation execution shows that the instance type changed and the instance started, but the final status-check step timed out. The application owner reports that the service is responding normally. A second dashboard shows that one instance still runs the old monitoring agent version. These observations point to two separate questions. The runbook may have completed the change but failed to observe a healthy status within its wait period. The agent version is a standing configuration problem, not a one-time resize failure.
+
+Inspect the Automation execution step output, EC2 instance state, status checks, and application health probe before deciding whether to rerun the resize. Repeating the entire runbook without checking current state may stop or alter an instance that is already at the target type. A safe runbook reads current state, skips completed actions where appropriate, and verifies the intended result. If the instance is healthy but the wait step was too short, adjust the document’s wait logic through review and test it on a nonproduction target. If EC2 status checks are actually failing, follow the instance recovery procedure instead of marking the automation successful based on the owner’s observation alone.
+
+For the monitoring agent, a State Manager association can apply the chosen document to the intended tagged nodes on a schedule. Pinning a known approved version gives a clearer desired state than an unreviewed latest version when reproducibility matters. Check association compliance per node and confirm the target tag set before widening scope. An association that repeatedly fails on one node needs investigation; retries do not prove convergence. Keep the runbook execution record and association compliance report as separate evidence in the change ticket.
+
+:::predict The resize execution changed the instance type and started it, but its final status-check step timed out; the application owner says it responds. One tagged node still has the old agent. What should the operator do?
+Inspect instance status checks, application health, and the failed step output before deciding whether the resize needs action. Manage the agent separately with a scoped State Manager association at the approved version, then verify per-node compliance. These records indicate distinct one-time and recurring-state concerns.
+:::
+
+:::warning Common pitfalls
 1. **A runbook that is not idempotent.** A second run fails on a step that already completed. Check the current state before each change.
 2. **No check at the end.** A runbook that reports success without checking the instance can hide a failed start. Wait for the status checks.
 3. **Using a one-off runbook for a standing state.** A runbook does not correct drift later. Use an association for the agent version.
 4. **Approval outside the runbook.** An approval in a chat message is not recorded with the execution. Put the approval step in the runbook.
 5. **Association targets too broad.** An association on all instances can change nodes that were not planned. Target by a specific tag.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create and run a runbook with parameters and an approval step for a change to an existing resource.
 - Explain why a runbook should check state before it changes anything and check the result afterwards.
 - Choose State Manager when the requirement is a state that must be kept over time.
 - Read an execution record to find the step that failed.
 - Target automation by tags so that only the intended resources change.
+:::
 
 ## Summary
 

@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A developer reports that an S3 bucket with customer exports became readable from the internet at 22:10 last Thursday. The change window ended at 22:00. Your ticket asks three questions: who changed the bucket, which principal can read it now, and whether any other resource in the account is shared outside the account. You have one hour for the first answer and the rest of the day for a full review.
 
 This lesson covers the three tools that answer those questions. CloudTrail records API activity and tells you who made a change. IAM Access Analyzer finds resources that grant access to principals outside your zone of trust. The policy simulator tests what a policy would allow before you change production. Each tool answers a different question, and the exam often gives you a symptom and asks which tool to start with.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,25 @@ aws iam simulate-custom-policy \
 
 The result lists each action with `EvalDecision`. You want `implicitDeny` or `explicitDeny` for the outside principal, and `allowed` for the internal reporting role. Attach the policy after both checks pass. Then resolve the finding in Access Analyzer, and keep the CloudTrail event that shows the change for the ticket.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting data events in the default trail.** Object reads are not recorded unless data events are enabled for the bucket or trail. Turn them on before the next incident, because they do not appear retroactively.
 - **Reading the console user as the actor.** For roles and federated users, the event shows the session. Use the session name and the `userIdentity` block to find the real person.
 - **Treating every Access Analyzer finding as a breach.** A finding shows a policy that grants outside access. Some grants are intended, such as a partner account. Archive those findings with a reason.
 - **Assuming the simulator covers everything.** It does not include every policy type in the decision. Check service control policies and resource policies separately.
 - **Relying on 90 days of event history for an audit.** Event history is short. Use a trail or an event data store for longer retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Pick CloudTrail for "who did it" questions and check that management events are logged. Know that object-level reads need data events.
 - Know that event history covers 90 days of management events in a Region.
 - Use IAM Access Analyzer to find external access and unused access, and know the difference between an external analyzer and an unused access analyzer.
 - Use the policy simulator before a policy change, and understand that it tests policy logic, not every live control.
 - Keep audit findings tied to the change record and the ticket.
+:::
+
+:::predict At 22:10 CloudTrail records PutBucketAcl by a named assumed role. Access Analyzer reports the bucket as accessible outside the account, while the policy simulator allows a separate analyst to call s3:GetObject. What evidence answers who changed access, and what evidence answers who can read now?
+Use the CloudTrail event to establish the principal, event time, and request context for the change. Use Access Analyzer and the effective bucket and identity policies to assess external access now. The simulator tests the selected principal and action against modeled policies; it does not replace the historical event record or prove every real-world access path.
+:::
 
 ## Summary
 

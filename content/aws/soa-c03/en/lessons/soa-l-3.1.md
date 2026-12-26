@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The payments team has a test environment that was built by hand two years ago. Nobody can say which security group rules were added by a developer during an incident, and a new engineer cannot rebuild the environment from documentation. The change ticket asks you to bring the environment under AWS CloudFormation, so that every future change is a reviewed template change, and to find out what has already drifted from the code.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,60 @@ A template is also documentation. When a new engineer asks how the test environm
 
 This is why the team should not treat a template as a one-time export. Each resource the team changes should go back into the template, and the template should be the only route for a change. If a change must be made in an emergency, the team records it, then brings it into the template through a change set before the next normal update, so the stack and the code agree again.
 
-## Common pitfalls
 
+## Investigating drift without losing the reason for it
+
+The payments test stack reports drift on a security group and a subnet route table. The stack template allows HTTPS from the test application range. The live security group also contains a temporary rule added during an outage, while the route table differs because a network engineer corrected a stale next hop. The first explanation is that both changes are unauthorized. The second is that one is emergency access and the other is a deliberate correction not yet recorded in the template. Drift detection identifies differences from expected properties; it does not establish intent or decide whether a change is safe.
+
+Review the change ticket, CloudTrail event history, resource properties, and owner confirmation for each difference. The outage ticket confirms who added the temporary rule and when, but it has no expiry or removal record. The network change record identifies the intended route and the approved destination. This evidence supports different resolutions. Remove the temporary rule through a reviewed template change or an approved controlled remediation. Update the template for the route correction, then use a change set to preview the update. A single blanket rollback would erase a valid correction. A blanket template update would preserve emergency access that has no continuing justification.
+
+Before execution, inspect whether the change set proposes replacement of a stateful or connected resource. If the preview differs from the intended update, stop and revise the template. After execution, run drift detection again and compare the affected properties. The stack is the managed collection, but not every resource property is necessarily drift-detectable. Record limitations and verify critical settings directly. That gives the next operator a clearer trail than a simple “stack green” status.
+
+:::predict Drift shows an outage security rule with no expiry and a route correction backed by an approved network ticket. What is the appropriate resolution?
+Handle each difference according to its evidence: remove or formally constrain the temporary rule, and encode the approved route correction in the template after reviewing a change set. Drift reports differences, not intent, so a blanket revert or blanket adoption would be unjustified.
+:::
+
+```oca-lab
+{
+  "id": "soa-c03-l31-drift-resolution",
+  "type": "branch",
+  "title": "Review two CloudFormation drift findings",
+  "prompt": "Use the audit trail and change set evidence to choose safe stack administration steps.",
+  "start": "classify-drift",
+  "nodes": {
+    "classify-drift": {
+      "prompt": "Drift detection finds a temporary security rule from an outage ticket with no expiry and a route correction in an approved network ticket. What should the stack owner do?",
+      "choices": [
+        {"label": "Treat both as unapproved and revert every live property to the current template immediately.", "verdict": "avoid", "outcome": "The approved route correction would be discarded", "explain": "The network ticket documents an approved route change. Drift detection reports difference, so each property needs intent review."},
+        {"label": "Resolve the temporary rule separately and encode the approved route correction in the template for a reviewed update.", "next": "preview-update", "verdict": "best", "outcome": "Each drift item follows its own evidence", "explain": "The outage rule lacks continuing approval, while the route correction has a valid record. Separate handling preserves the supported network change."}
+      ]
+    },
+    "preview-update": {
+      "prompt": "The template now contains the approved route, and the change set proposes a subnet replacement that the ticket did not request. What should happen next?",
+      "choices": [
+        {"label": "Stop execution, inspect the template and dependencies, and create a corrected change set that matches the approved route update.", "verdict": "best", "outcome": "An unexpected replacement is prevented", "explain": "The preview conflicts with the ticket and could disrupt dependent resources. Correct and review the proposed change before execution."},
+        {"label": "Execute the change set because the route itself has an approved ticket, then inspect the replacement afterward.", "verdict": "avoid", "outcome": "The preview warning is ignored", "explain": "Approval of the route does not approve an unrelated subnet replacement. The change set must be corrected before execution."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 1. **Console edits on a stack.** The next update silently reverts them, or drift grows. Make changes in the template only.
 2. **Executing without reading the change set.** A replacement can recreate a database. Read the change set before executing.
 3. **Drift check only during incidents.** Drift builds up over months. Schedule the check.
 4. **Deleting a stack with stateful resources.** Deleting the stack can delete the data. Protect stateful resources with policies before any delete.
 5. **Hard-coded values.** A template with fixed IDs works once. Use parameters for environment-specific values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create a stack from a template with parameters, and explain the stack as the unit of ownership.
 - Use a change set to preview an update, and identify a replacement before it happens.
 - Run drift detection and interpret the results for modified and deleted resources.
 - Decide whether a drifted configuration should be kept in the template or reverted.
 - Explain why production changes should go through templates and change sets.
+:::
 
 ## Summary
 

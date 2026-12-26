@@ -1,16 +1,44 @@
 ---
 id: soa-l-4.1b
 exam: soa-c03
+exam_version: exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)
+objective_ids:
+- soa-4.1
 lang: ja
-title: "CloudTrail、IAM Access Analyzer、ポリシーシミュレーターによるアクセスの監査"
-summary: "CloudTrail のイベント履歴で誰が何をしたかを確認し、Access Analyzer でアカウント外と共有されたリソースを見つけ、ポリシーに頼る前にテストします。"
+title: CloudTrail、IAM Access Analyzer、ポリシーシミュレーターによるアクセスの監査
+summary: CloudTrail のイベント履歴で誰が何をしたかを確認し、Access Analyzer でアカウント外と共有されたリソースを見つけ、ポリシーに頼る前にテストします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What is AWS CloudTrail?
+  checked: 2026-12-08
+  expect:
+  - CloudTrail
+  - past 90 days
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-getting-started.html
+  title: Getting started with IAM Access Analyzer
+  checked: 2026-12-08
+  expect:
+  - Access Analyzer
+  - unused access
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html
+  title: Reviewing IAM Access Analyzer findings
+  checked: 2026-12-08
+  expect:
+  - Archive IAM Access Analyzer findings
+  - Resolve IAM Access Analyzer findings
+review:
+  expert:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 開発者から、顧客のエクスポートを保存している S3 バケットが、先週の木曜日 22:10 からインターネット上で読めるようになっていたと報告がありました。変更作業時間は 22:00 に終わっていました。チケットでは 3 つの質問に答える必要があります。誰がバケットを変更したか、今どのプリンシパルが読めるか、アカウント内の他のリソースがアカウント外と共有されていないか、です。最初の答えには 1 時間、残りの全体レビューには 1 日を使えます。
 
 このレッスンでは、これらの質問に答える 3 つのツールを扱います。CloudTrail は API のアクティビティを記録し、誰が変更したかを示します。IAM Access Analyzer は、信頼ゾーンの外にあるプリンシパルにアクセスを付与しているリソースを見つけます。ポリシーシミュレーターは、本番環境を変更する前に、ポリシーが何を許可するかをテストします。それぞれのツールは別の質問に答えます。試験では、症状が示され、どのツールから始めるべきかを問われることがよくあります。
+:::
 
 ## 押さえておくべきこと
 
@@ -78,21 +106,25 @@ aws iam simulate-custom-policy \
 
 結果には、各アクションの `EvalDecision` が表示されます。外部のプリンシパルには `implicitDeny` または `explicitDeny` が、内部のレポート用ロールには `allowed` が必要です。両方の確認に通ったらポリシーを適用します。その後、Access Analyzer で検出結果を解決し、変更を示す CloudTrail のイベントをチケット用に保存します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **既定の証跡にデータイベントが含まれると期待すること。** バケットまたは証跡でデータイベントを有効にしないと、オブジェクトの読み取りは記録されません。後からさかのぼって表示されないため、次のインシデントの前に有効にしてください。
 - **コンソールのユーザーを実行者として読むこと。** ロールやフェデレーティッドユーザーの場合、イベントにはセッションが表示されます。実際の人を特定するには、セッション名と `userIdentity` ブロックを使ってください。
 - **Access Analyzer のすべての検出結果を侵害とみなすこと。** 検出結果は、組織外へのアクセスを付与しているポリシーを示すだけです。パートナーアカウントのように、付与が意図されている場合もあります。その検出結果は理由を付けてアーカイブします。
 - **シミュレーターがすべてを網羅すると想定すること。** 判定に含まれないポリシーの種類があります。サービスコントロールポリシーとリソースポリシーは別に確認してください。
 - **監査のために 90 日間のイベント履歴に頼ること。** イベント履歴の保持期間は短いです。より長く保持するには、証跡またはイベントデータストアを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 「誰がやったか」という質問には CloudTrail を選び、管理イベントが記録されていることを確認する。オブジェクトレベルの読み取りにはデータイベントが必要であることを知っておく。
 - イベント履歴は、リージョンの過去 90 日間の管理イベントを対象とすることを知っておく。
 - 外部からのアクセスと未使用のアクセスを見つけるには IAM Access Analyzer を使い、外部アクセスのアナライザーと未使用アクセスのアナライザーの違いを理解する。
 - ポリシーを変更する前に IAM ポリシーシミュレーターを使い、それがすべての実環境の制御ではなく、ポリシーのロジックをテストするものであることを理解する。
 - 監査の検出結果は、変更の記録とチケットに結び付けておく。
+:::
+
+:::predict 22:10 に CloudTrail が、名前付きの引き受けロールによる `PutBucketAcl` を記録しました。Access Analyzer はバケットがアカウント外からアクセス可能だと報告し、ポリシーシミュレーターは別のアナリストによる `s3:GetObject` を許可しています。誰がアクセスを変更したかを示す証拠と、現在誰が読み取れるかを示す証拠は、それぞれ何でしょうか。
+誰が変更したかは CloudTrail イベントで確認します。呼び出し元の引き受けロール、時刻、操作、対象リソースを調べます。現在の外部アクセス可能性は Access Analyzer の検出結果とバケットポリシーまたは ACL で確認します。シミュレーターの許可結果は、指定したアナリストのポリシーロジックを示すもので、実際の全アクセス経路を証明するものではありません。変更履歴と現在のアクセス状態を区別してください。
+:::
 
 ## まとめ
 

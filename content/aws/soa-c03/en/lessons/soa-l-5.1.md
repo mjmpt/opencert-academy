@@ -33,11 +33,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A team deploys a three-tier web application into a new VPC. The web tier must receive traffic from the internet. The application tier must reach the database and call an outside payment API, but it must not accept connections from the internet. The first release fails: the load balancer shows targets as unhealthy, and the application tier cannot reach the payment API. Your change window is short, and the change must be reversible. You must rebuild the routing and filtering so that each tier has only the paths it needs.
 
 This lesson covers the construction of a VPC, which is the first part of Domain 5.1. The exam expects you to know what each component does, how traffic moves between them, and which filter applies at which layer. Most networking failures in this domain come from a route table that does not point where the team thinks, or from a filter that blocks the return traffic.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,26 @@ aws ec2 authorize-security-group-ingress \
 
 Test from an application instance with a connection to the payment API and to the database. If the outbound call works but the response never arrives, check the network ACL on the subnet for the ephemeral return ports before you change the security group, because the security group is stateful and the network ACL is not.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling a subnet public because of its name.** The route table decides. A public subnet has a route to an internet gateway.
 - **Forgetting the Elastic IP on a public NAT gateway.** The NAT gateway needs one at creation.
 - **Adding a NAT gateway to a route table in the wrong subnet.** The NAT gateway must be in a public subnet, and the private subnet routes to it.
 - **Writing inbound and outbound network ACL rules as if they were stateful.** Return traffic needs its own rule.
 - **Opening a security group to 0.0.0.0/0 for a tier that only needs another tier.** Reference the source security group instead.
 - **Assuming a network ACL allows or denies traffic without reading its rules.** Evaluate the rules in number order, starting with the lowest number, and check the association of the subnet.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide public or private from the route table, not the subnet name.
 - Choose the right gateway: internet gateway for public subnets, NAT gateway for private IPv4 outbound, egress-only internet gateway for private IPv6 outbound.
 - Explain why a security group is stateful and a network ACL is stateless, and fix a connection that works in one direction only.
 - Explain that a public NAT gateway requires an Elastic IP address.
 - Troubleshoot an unhealthy target by checking the route table association, the security group, and the network ACL in that order.
+:::
+
+:::predict The application subnet has a default route to a NAT gateway and its security group permits the payment API connection. Requests leave, but replies time out. The subnet network ACL allows inbound HTTPS only and has no ephemeral return range. What is the strongest next check?
+Review the stateless network ACL return path and the relevant ephemeral destination ports, then add only the required scoped rule through change control. The security group tracks connection state, but the network ACL does not. The route and outbound security group evidence make a missing return rule a stronger explanation than changing the NAT route or opening the application to unsolicited inbound traffic.
+:::
 
 ## Summary
 

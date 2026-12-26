@@ -25,11 +25,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application in a private subnet reads objects from an S3 bucket and writes messages to an SQS queue. Every call goes through the NAT gateway, and the monthly data processing charge is higher than the compute bill. A second problem appears after a company merger: the billing service in another VPC must call the orders API, and the security team refuses to open the internet path between the two VPCs. Your change window is a Thursday night. You must keep the traffic private, reduce the NAT traffic, and connect the two VPCs with the smallest possible path.
 
 This lesson covers the private connectivity options in Domain 5.1. VPC endpoints give private access to AWS services and to services that other accounts publish. VPC peering connects two VPCs directly. The exam often offers all three options in one question, and the right answer depends on the destination: an AWS service, a service you or a partner publishes, or another VPC.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ Then add the mirror route in the orders VPC for the billing CIDR, and open the o
 
 Finally, test each path. From the application instance, call the S3 bucket and confirm the traffic does not use the NAT gateway. From the billing instance, call the orders API over its private address. Keep the output of each test in the change record.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a gateway endpoint like an interface endpoint.** A gateway endpoint is a route target for S3 and DynamoDB. It does not use PrivateLink and does not have private IP addresses in your subnet.
 - **Expecting peering to work with overlapping CIDR ranges.** Overlapping ranges make the routes ambiguous, so plan the ranges before you connect the VPCs.
 - **Creating the peering connection and forgetting the routes.** A connection with no route carries no traffic.
 - **Opening the security group to the whole internet to fix a peering test.** Open the source VPC CIDR or the security group that the traffic comes from.
 - **Ignoring the endpoint policy.** An endpoint policy can limit which buckets or actions the endpoint allows. Check it when the requirement names specific resources.
 - **Using peering to share a service with many VPCs.** PrivateLink is designed for service access. Peering is a network connection, and it does not give a single published service to many consumers.
+:::
 
-## Exam focus
+:::predict A private S3 request resolves to a public address and the endpoint policy allows the bucket. The route table has no gateway endpoint prefix-list route. What should you verify?
+Verify that the workload uses the expected VPC DNS behavior and that the S3 gateway endpoint is associated with this subnet's route table. The missing route association explains why the request does not use the gateway endpoint; an allowed endpoint policy alone does not steer traffic.
+:::
 
+:::exam-lens Exam focus
 - Choose a gateway endpoint for S3 and DynamoDB from a private subnet, and know that it does not use PrivateLink.
 - Choose an interface endpoint or PrivateLink when the destination is an AWS service or a service another account publishes.
 - Choose VPC peering to connect two VPCs directly, and remember that routes in both route tables are required.
 - Recognize that overlapping CIDR ranges prevent peering.
 - Explain how a private path reduces traffic through a NAT gateway.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing company sells seats for a concert every Thursday at 12:00 local time. Traffic jumps tenfold within five minutes, and the reactive policy on the booking tier needs about ten minutes to add enough capacity. Last Thursday the queue stalled for eight minutes. The change ticket asks you to add capacity before the sale starts, keep the reactive policy for surprises, and make sure the group returns to its normal size after the sale. The team also wants the group to learn the normal weekday pattern without someone editing it each week.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,34 @@ For the weekly pattern, the team creates a predictive scaling policy and reviews
 
 The scheduled action must finish before the sale. Thirty instances take time to boot and to pass health checks. Start the action earlier than the sale by the boot and warm-up time, not at the sale time itself. The 30-minute lead in the example covers a boot time of about ten minutes plus the health check window.
 
-## Common pitfalls
 
+## Reading the sale-day evidence
+
+At 11:52 on Thursday, the booking service has 18 healthy instances and a target tracking policy that usually adds four instances after sustained CPU demand. The calendar record says the sale opens at noon, but the scaling activity log shows the group did not begin adding capacity until 12:07 last week. Average CPU reached 86 percent at 12:03, and the queue depth peaked four minutes later. These timestamps support a capacity timing problem. They do not prove that the launch schedule was the only cause. A deployment at 11:55 could also have consumed capacity, and an unhealthy target group could have made healthy instances appear unavailable.
+
+Compare the explanations against evidence before changing the policy. The deployment record shows no release between 11:40 and 12:20. The load balancer target health log shows all registered targets healthy before the sale. The scaling activity history records the first desired-capacity increase only after the CPU threshold was crossed. That makes late reactive action the strongest explanation. The known event should have a scheduled capacity increase before noon, with a matching reduction after the sale. The reactive policy remains useful for demand above the forecast. Predictive scaling is relevant only if historical data shows a recurring pattern with enough stable observations. It should not be treated as a substitute for scheduling a one-off event whose time is already known.
+
+The operator should check minimum, maximum, and desired capacity together. Raising desired capacity above the maximum does not create the intended headroom. The schedule must use the Auto Scaling group’s configured time zone and account for daylight saving changes if local time is used. Record the expected start and end in the change ticket, then compare actual capacity and queue depth during the next sale. If the queue still grows while healthy capacity is available, investigate application throughput or downstream limits instead of increasing instances blindly.
+
+:::predict At 11:52 the group has 18 healthy instances, the sale starts at noon, and last week reactive scaling began at 12:07; the release log is clear and target health stayed green. What should the operator change first?
+Schedule the known capacity increase to complete before noon, confirm the group maximum allows it, and retain the reactive policy for demand beyond the planned level. The evidence isolates late reactive action as the immediate gap. A calendar-backed schedule addresses known demand while the existing dynamic policy still handles variation. Recheck queue depth and scaling activities during the next sale to test the diagnosis.
+:::
+
+:::warning Common pitfalls
 1. **Scheduling the scale-up at the event time.** The instances arrive after the users. Start the action early enough to cover the boot and warm-up time.
 2. **Forgetting the scale-down.** A raised minimum stays raised all week and costs money. Pair every scheduled increase with a decrease.
 3. **Wrong time zone.** A schedule in UTC fires an hour away from a local event during daylight saving changes. Set the time zone explicitly.
 4. **Turning on predictive scaling without history.** A new group has no pattern to learn. Review the forecast before you rely on it.
 5. **Treating a scheduled action as a dynamic policy.** It does not react to demand. Keep a target tracking policy as the safety net.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create a scheduled action with a recurrence and a time zone, and set the minimum, maximum and desired capacity.
 - Decide when a scheduled action is the right choice instead of a dynamic policy.
 - Explain what predictive scaling forecasts, and why it needs historical data.
 - Explain how a predictive scaling forecast is reviewed before the team relies on it.
 - Combine predictive scaling, scheduled actions and dynamic policies in one design.
+:::
 
 ## Summary
 
