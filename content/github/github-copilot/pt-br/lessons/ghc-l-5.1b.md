@@ -1,14 +1,42 @@
 ---
 id: ghc-l-5.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.1
 lang: pt-br
 title: Gerando dados de exemplo e modernizando código legado
-summary: Gere conjuntos de dados sintéticos com segurança e modernize ou traduza bases de código legadas de forma incremental com GitHub Copilot e proteções de testes.
+summary: Gere conjuntos de dados sintéticos com segurança e modernize ou traduza bases de código legadas de forma incremental com GitHub Copilot
+  e proteções de testes.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code
+  title: Rewrite a large app in a new language with AI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - rewrite_plan.md
+  - translate first, redesign later
+  - github actions tests
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code
+  title: Translating code to a different programming language (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - translate code
+  - perl
+  - typescript
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma de varejo mantém dois artefatos que geram muito atrito: um utilitário CLI em Perl de 15 anos que valida arquivos de texto de inventário e um monólito legado em Python 2/Flask que precisa migrar gradualmente para TypeScript sem interromper os lançamentos semanais de funcionalidades. Ao mesmo tempo, a equipe de QA precisa de conjuntos de dados realistas de seed em JSON e SQL, que cubram endereços internacionais, datas de casos extremos e totais de pedidos nos limites, sem nunca tocar em dados de clientes de produção. Você precisa de um fluxo de trabalho seguro para gerar dados de exemplo e modernizar sistemas legados com GitHub Copilot.
+:::
 
 ## O que você precisa saber
 
@@ -80,19 +108,91 @@ Por fim, para uma reescrita legada com vários módulos, faça commit de um `REW
 
 Ao isolar cada parte migrada atrás de um wrapper fino e executar os testes de integração existentes em cada pull request, a equipe continua lançando novas funcionalidades enquanto reduz com segurança o código legado.
 
-## Armadilhas comuns
+### Diagnóstico guiado: manter os dados de teste gerados dentro do esquema
 
+Dados de exemplo gerados só são úteis quando testam a interface pretendida. A solicitação do exemplo define uma estrutura, expectativas de moeda, categorias de pedidos e casos inválidos. Separe registros válidos dos deliberadamente malformados para que um teste não use acidentalmente uma quantidade negativa como pedido normal. Dê uma função clara a cada fixture, como um pedido válido em USD, outro válido em EUR, um campo opcional ausente ou uma string de moeda inválida. Depois, verifique quais registros devem ser aceitos e quais devem gerar um erro de validação.
+
+Para traduzir código legado, crie um pequeno conjunto sintético de referência antes de pedir uma reescrita. Inclua entrada comum e vazia, um caminho inexistente e um caso de arquivo binário se o utilitário atual processar arquivos. Compare o status de saída, a saída padrão, a saída de erro padrão e os dados resultantes, não apenas se o programa novo compila. Preserve as verificações de caminho e a ordem quando os consumidores dependerem delas. Se o formato de saída ou o comportamento de erro precisar mudar, documente a alteração e atualize deliberadamente os fixtures esperados.
+
+A modernização fica mais fácil em etapas pequenas. Primeiro, peça uma tradução que preserve o comportamento atual e execute o conjunto de referência. Só depois de confirmar a paridade a equipe deve considerar uma limpeza separada. Isso facilita atribuir regressões. Mantenha os fixtures sintéticos e evite copiar nomes de clientes, identificadores de contas ou registros de produção para os prompts.
+
+:::predict Evidência: um fixture gerado e marcado como válido contém quantity -2, mas a solicitação reserva quantidades negativas para cobertura de entradas malformadas. O teste passa porque só verifica se o JSON é analisável. O que a pessoa revisora deve fazer?
+Não confunda análise sintática com validação do esquema. Mova a quantidade negativa para um fixture explicitamente inválido, verifique o resultado de validação esperado e adicione um registro realmente válido com quantidade positiva. Confira todo o esquema obrigatório e os resultados esperados antes de usar o fixture para avaliar uma tradução ou implementação.
+:::
+
+```oca-lab
+{
+  "id": "ghc-5-1b-legacy-parity",
+  "type": "branch",
+  "title": "Preservar o comportamento legado durante a tradução",
+  "prompt": "Evidência sintética de migração: um utilitário legado retorna linhas na ordem de entrada, informa um arquivo ausente em stderr com um status de saída diferente de zero e ignora a entrada binária. A tradução compila, mas o teste verifica apenas um arquivo de texto comum. Escolha a próxima etapa de revisão e, em seguida, as evidências de paridade.",
+  "trademark": "Exercício ilustrativo de fluxo de trabalho do GitHub Copilot com evidências sintéticas da equipe.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A tradução compila, mas tem apenas um teste com arquivo comum. O que deve acontecer antes da modernização?",
+      "choices": [
+        {
+          "label": "Aprovar porque compilar prova que o comportamento é equivalente.",
+          "verdict": "avoid",
+          "outcome": "A compilação não compara os resultados observáveis nem os casos de falha.",
+          "explain": "Use evidências de paridade, não apenas a compilação."
+        },
+        {
+          "label": "Reescrever a interface e as mensagens de erro antes de registrar o comportamento antigo.",
+          "verdict": "avoid",
+          "outcome": "Alterar o contrato primeiro dificulta determinar se a tradução preservou a paridade.",
+          "explain": "Separe a tradução das alterações intencionais."
+        },
+        {
+          "label": "Criar um conjunto sintético de referência para casos comuns, vazios, de caminho inexistente e binários.",
+          "verdict": "best",
+          "outcome": "O conjunto exercita os comportamentos indicados antes de começar a limpeza.",
+          "explain": "Defina primeiro o comportamento esperado de cada caso.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O conjunto de referência está pronto. Qual comparação fornece evidências relevantes de paridade?",
+      "choices": [
+        {
+          "label": "Comparar apenas a saída bem-sucedida para o arquivo comum.",
+          "verdict": "avoid",
+          "outcome": "Isso deixa de fora a ordem da saída, os erros e os casos ausente e binário.",
+          "explain": "Um caminho feliz não comprova paridade."
+        },
+        {
+          "label": "Comparar o tamanho do código-fonte e os nomes das variáveis.",
+          "verdict": "avoid",
+          "outcome": "A semelhança textual não comprova comportamento equivalente.",
+          "explain": "Compare os resultados, não a aparência do código."
+        },
+        {
+          "label": "Comparar o status de saída, stdout, stderr e os dados resultantes de cada caso.",
+          "verdict": "best",
+          "outcome": "A comparação cobre o comportamento observável indicado nas evidências sintéticas.",
+          "explain": "Use fixtures idênticos nas duas versões."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Colar linhas reais de produção e pedir “mais dados de exemplo como estes”**: Copiar PII de produção ou registros financeiros para o chat cria exposição a riscos de privacidade e conformidade; use prompts baseados em schemas e restrições sintéticas.
 - **Tentar uma reescrita big bang em um único prompt ou pull request**: Reescritas enormes misturam mudanças de arquitetura com erros de tradução e se tornam impossíveis de revisar com segurança.
 - **Misturar o redesenho com a tradução**: Alterar a lógica de negócio ou os formatos das APIs enquanto traduz linguagens quebra os testes de paridade e oculta regressões.
 - **Esquecer verificações de segurança de casos extremos durante a tradução de código legado**: Scripts legados frequentemente contêm verificações específicas contra path traversal ou arquivos binários; confirme que cada proteção permanece na tradução.
 - **Modernizar sem testes end-to-end implementados**: Sem testes de integração automatizados bloqueando merges, desvios sutis de comportamento chegam à produção sem serem percebidos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Saiba como criar prompts para o Copilot gerar **dados de exemplo sintéticos** com schemas e restrições para casos-limite, sem expor PII real.
 - Entenda as práticas recomendadas para **tradução de código** (preservar funcionalidades exatas, semântica de erros e verificações de segurança; verificar com testes de paridade).
 - Lembre-se dos princípios do GitHub para **modernização de sistemas legados** incremental: `REWRITE_PLAN.md`, **“traduzir primeiro, redesenhar depois”**, pull requests pequenos e graduais com wrappers finos, testes de CI automatizados e regras de branch.
+:::
 
 ## Resumo
 

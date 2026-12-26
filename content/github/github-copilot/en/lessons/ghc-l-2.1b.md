@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services engineering team stores production Terraform state overrides, customer-specific compliance mappings, and legacy signing configs inside an organization-owned repository. Security requires that GitHub Copilot never read those files when generating inline completions, chat answers, or pull request code reviews. A developer asks whether creating a `.copilotignore` file in the repository is enough, and another reports that Copilot still shows type hints derived from an excluded file in VS Code. You need to configure exclusions properly and explain how they work in the IDE.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,34 @@ Wait for policy sync (or reload the IDE window / restart the Copilot session) an
 
 If sensitive credentials sit in `.env` files or keystores, combine content exclusions with `.gitignore`, GitHub push protection, and secret managers so sensitive data never enters version control at all.
 
-## Common pitfalls
+### Verify an exclusion without treating it as access control
 
+An exclusion rule is useful only when the pattern matches the intended repository path and the active Copilot surface honors the rule. Start by confirming whether the rule is repository-level or inherited from an organization, and identify the administrator who can change it. Then compare the literal file path with the configured pattern. A broad pattern can exclude more files than intended; a narrow pattern can leave a sibling secret file in scope. Review the resulting list with the security owner instead of guessing from the filename alone.
+
+After a policy change, allow the documented propagation period and refresh the IDE session if necessary. Open an excluded file and inspect the Copilot status indicator and its explanatory tooltip. Then test a harmless question in an unexcluded file that would require the excluded content. The expected behavior is that Copilot does not use the excluded file as context. Do not put an actual secret into the test prompt. A negative test should verify the boundary without copying the sensitive value into another place.
+
+Keep the limitation visible to developers. Content exclusion does not prevent an authorized user or a process from reading a file through the filesystem. It also cannot guarantee that third-party tools or every IDE semantic feature will omit indirect metadata. A person who must not see a file needs repository or operating-system permissions that deny access. Credentials should be stored in an approved secret manager and removed from source control if they were committed.
+
+For agents and scripts, use a separate sandbox or permission boundary when a local process must not read protected files. Exclusion rules are not a safe reason to grant broad shell, path, or URL permissions. Before closing the ticket, record the configured pattern, owning administrator, test file path, IDE indicator result, and any known boundary that the team must communicate. This makes the control reviewable without recording protected file contents.
+
+:::predict Evidence: organization policy excludes `/infra/secrets/**`, the IDE shows no exclusion indicator on `infra/secrets/prod.tfvars`, and the repository owner asks whether a local ignore file can replace the policy. What should be checked first?
+Answer: verify the path pattern and inherited organization or repository setting in GitHub settings, allow policy propagation and refresh the IDE, then inspect the status indicator; a local ignore file is not the configured control.
+:::
+
+:::warning Common pitfalls
 - **Creating a `.copilotignore` file expecting GitHub enforcement**: GitHub Copilot content exclusion is configured in GitHub repository, organization, or enterprise settings, not via an ad hoc `.copilotignore` file.
 - **Trying to configure repo exclusions on a personal repository**: Repository-level content exclusion only works on repositories owned by an organization with Copilot enabled.
 - **Assuming excluded files block third-party MCP servers**: Third-party MCP tools run outside GitHub's content exclusion guarantees; restrict MCP registries and servers separately.
 - **Leaving secrets in an excluded file on disk while running agents with broad shell access**: A shell command executed by an agent might inspect local directories indirectly unless sandboxed or kept out of the workspace.
 - **Forgetting that IDE language servers still parse excluded files**: Type definitions and hover metadata from an excluded file can leak indirectly when referenced by unexcluded files.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that content exclusion requires Copilot Business or Copilot Enterprise and is configured in GitHub settings using case-insensitive `fnmatch` patterns.
 - Distinguish repository-level exclusions (org-owned repos, all Copilot users in that repo) from organization-level exclusions (all org-assigned Copilot seat holders, non-overridable by repo admins).
 - Identify the four effects of exclusion (no inline completions in the file, excluded from context of other files, excluded from chat/agent tool reads, skipped by Copilot code review) and the IDE status bar slash indicator.
 - Explain why content exclusions are not an OS/filesystem security boundary (indirect IDE type/hover info, third-party MCP servers, unsupported editors like Vim/Neovim).
+:::
 
 ## Summary
 

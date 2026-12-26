@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering director at a healthcare software firm asks your platform team to evaluate GitHub Copilot before enabling it for 120 developers. During a two-week pilot, a backend engineer accepts an inline suggestion that calls a deprecated encryption helper, and another developer receives a chat answer referencing a configuration flag that does not exist in the project's HTTP client library. Leadership wants a clear policy brief explaining why a coding assistant makes plausible mistakes and which responsible AI principles govern its rollout.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,34 @@ Pair local checks with repository-level automation so unvalidated AI suggestions
 
 Because custom instructions are guidance rather than hard enforcement, treat them as steering context and rely on CI gates as the hard boundary.
 
-## Common pitfalls
+### Turn principles into review evidence
 
+A policy brief is useful only when a team can apply it to a real suggestion. For the encryption helper in the pilot, reliability and safety means checking the current library documentation and the repository's supported version before accepting the call. Accountability means that the engineer who submits the change can explain the selected primitive and identify the test that covers its use. Transparency means reviewers can see that the suggestion was examined and understand any limitation or assumption the code leaves open. The model's fluent explanation does not count as evidence that the helper is secure or current.
+
+For the nonexistent HTTP client flag, separate three possible causes rather than treating every mistake as the same failure. The symbol may be hallucinated because the model generated a plausible name. It may be outdated because familiar training examples use an earlier package version. Or it may be valid in another library but wrong for this repository's dependency. Check the installed version, the lockfile, and the vendor documentation. If the symbol is not in the supported interface, reject the suggestion and add a focused test that fails if the behavior is absent. This review directly supports reliability and avoids introducing a dependency solely to make invented code compile.
+
+Context is another source of uncertainty. A prompt that omits an internal wrapper, threat model, or compatibility rule invites a general answer. Add the relevant files or a concise, non-sensitive description of the requirement, then verify that the answer follows the local contract. Do not paste credentials or customer information to make the context more complete. If the required source cannot be shared with the tool, the engineer can inspect it independently and use the assistant only for a generic explanation.
+
+A practical pilot record should capture the feature used, the risk observed, the human review performed, and the final control. Do not use acceptance rate as a substitute for quality. A suggestion that was rejected after a nonexistent flag was found can be a successful safety outcome. Compare escaped defects, test coverage of meaningful boundaries, and reviewer findings while remembering that these measures inform the rollout rather than proving the model is safe in every context.
+
+:::predict Evidence: the pilot suggestion calls a deprecated encryption helper, and the chat answer names an HTTP client flag absent from the repository's installed library version. Which review action best addresses both risks before merge?
+Answer: verify the encryption API and flag against the pinned dependency version and current documentation, then add deterministic tests and human review rather than trusting fluent output.
+:::
+
+:::warning Common pitfalls
 - **Treating fluent code as verified code**: Syntactically clean output with convincing comments can still contain off-by-one bugs, race conditions, or invented flags. Always compile and run tests.
 - **Installing suggested packages blindly**: Accepting an unfamiliar third-party import from chat without checking the lockfile or registry metadata exposes the build to dependency confusion or malicious packages.
 - **Assuming the model knows your runtime environment**: Unless Copilot runs inside a workspace with up-to-date context or executes a check in an approved tool, it infers library versions from training priors.
 - **Ignoring language and framework skew**: Relying on zero-shot prompts for legacy or domain-specific languages without giving local examples leads to subtle syntax or semantic errors.
 - **Overlooking non-determinism in reviews**: Assuming that because Copilot passed a task yesterday with one prompt, a teammate running the same prompt today will get identical security posture.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify Microsoft and GitHub's six responsible AI principles (fairness, reliability and safety, privacy and security, inclusiveness, transparency, accountability) and match each to an operational scenario.
 - Distinguish hallucinations (fabricated APIs, flags, or packages) from training-data bias (reproducing common insecure idioms) and context-window limits (omitting relevant repository files).
 - Recognize why non-determinism and outdated training patterns require deterministic validation rather than trusting model confidence.
 - Know the role of GitHub Application Cards in delivering transparency around intended uses, capabilities, and limitations across inline suggestions, chat, and agents.
+:::
 
 ## Summary
 

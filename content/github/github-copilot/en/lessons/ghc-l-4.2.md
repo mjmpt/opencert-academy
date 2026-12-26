@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering team finds that Copilot Chat often gives slow, sprawling explanations or ignores subtle performance and error-handling requirements on database migration tasks. One developer writes prompts full of negative rules ("don't use slow loops, don't write messy code, don't omit errors") while another uses a heavy reasoning model for every minor syntax check, exhausting monthly AI credits early in the sprint. You need to apply core prompt engineering principles that improve both output accuracy and execution efficiency.
+:::
 
 ## What you need to know
 
@@ -89,19 +89,30 @@ Check why this performs well across all metrics:
 
 Finally, store recurring engineered prompts in `.github/prompts/*.prompt.md` so the entire team reuses refined templates instead of reinventing prompt wording on every ticket. Combining a clear role, positive target constraints, decomposed steps, and an explicit output format routinely cuts follow-up turns in half, improves accuracy on complex migrations, and preserves monthly AI credits for harder debugging work. When evaluating whether a prompt performed well, check whether Copilot satisfied every constraint on the first pass without inventing unrequested abstractions or violating repository conventions.
 
-## Common pitfalls
+### Verify prompt quality by checking the requested constraints
 
+After Copilot returns a migration change, inspect whether the output follows the specific instructions rather than judging it by confident prose. For the backfill, check the batch size, stable ordering, transaction boundaries, index statement placement, and pause between batches. Then review the requested verification items independently: an answer that mentions rollback in a checklist has not necessarily implemented an idempotent backfill. Ask for a focused follow-up when a required item is missing instead of accepting an attractive but incomplete summary.
+
+The selected model and effort are part of the task setup, not evidence that the result is correct. A faster model may suit a narrow syntax check; a more involved migration review may justify a more capable reasoning option if the administrator permits it. In either case, keep output constraints proportional to the work and use repository conventions as context. Measure success by whether the generated artifact satisfies the stated requirements and passes the team’s review and verification process, not by a broad claim that prompt wording guarantees first-pass accuracy.
+
+:::predict A migration prompt says “make it fast and safe,” but the task is a 40-million-row backfill and the answer lacks batching or rollback detail. What prompt changes make the requested output testable without adding unnecessary work?
+
+**Answer:** State concrete batch size, ordering, transaction or commit behavior, and required output format; divide implementation and verification into steps. Ask for the specific checks the team needs, such as lock impact, idempotency, and rollback, rather than relying on vague adjectives.
+:::
+
+:::warning Common pitfalls
 - **Using only negative instructions ("don't use X")**: Telling an LLM what to avoid without telling it what to use invites alternative anti-patterns and wastes tokens.
 - **Burning high-cost reasoning models on trivial formatting or syntax questions**: Reserve heavy reasoning models for planning, multi-file debugging, and architecture; use auto selection or faster models for routine coding.
 - **Asking for five deliverables in one huge prompt**: Compounding schema design, API code, frontend markup, and tests in one turn degrades attention on every individual piece.
 - **Leaving output format unconstrained**: Without format guidance, chat responses often include redundant boilerplate tutorials that inflate token usage and scroll past key code.
 - **Ignoring team prompt reuse**: Solving a hard prompting problem once in private chat without saving it to `.github/prompts/` forces teammates to repeat trial-and-error credits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the core **prompt engineering principles**: clarity/specificity, decomposition into smaller tasks, positive instruction framing, role/persona framing, and explicit output constraints.
 - Understand how **model selection** (low-latency vs complex reasoning vs Auto/Copilot Fusion) balances response speed, accuracy, and AI credit consumption.
 - Recognize why engineering concise, high-signal prompts reduces round-trips and improves first-pass accuracy.
+:::
 
 ## Summary
 

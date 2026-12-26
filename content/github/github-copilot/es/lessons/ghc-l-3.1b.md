@@ -1,14 +1,42 @@
 ---
 id: ghc-l-3.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.1
 lang: es
 title: Procesamiento de entrada, creación de prompts, filtrado de proxy y posprocesamiento
-summary: Sigue el pipeline de procesamiento entrante y saliente de GitHub Copilot, desde la recopilación de contexto y la creación de prompts FIM hasta el proxy de Azure y los filtros de toxicidad, seguridad y código público.
+summary: Sigue el pipeline de procesamiento entrante y saliente de GitHub Copilot, desde la recopilación de contexto y la creación de prompts
+  FIM hasta el proxy de Azure y los filtros de toxicidad, seguridad y código público.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-23
+  expect:
+  - fill-in-the-middle
+  - proxy filter
+  - post-processing
+- url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  title: Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - 150 characters
+  - suggestions matching public code
+  - near match
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una arquitecta de seguridad de aplicaciones está revisando cómo GitHub Copilot transforma unas pocas líneas de TypeScript en un editor abierto en una sugerencia de código. Quiere saber qué ocurre antes de que el prompt llegue al LLM (cómo se ensamblan el prefijo y el sufijo del código, qué detiene los ataques de extracción de prompts y si se eliminan los datos personales o el texto ofensivo) y qué ocurre después de que responde el LLM (cómo se detecta el código inseguro o los duplicados de repositorios públicos antes de que aparezcan en la pantalla de la persona desarrolladora). Debes describir con precisión ambos pipelines, el entrante y el saliente.
+:::
 
 ## Lo que necesitas saber
 
@@ -76,20 +104,25 @@ Sigue cómo el pipeline entrante y saliente gestiona esta solicitud de sugerenci
    - Si la organización aplica **Suggestions matching public code = Block**, el detector de duplicados de ~150 caracteres verifica que el fragmento no coincida con un archivo público de GitHub; si coincide, la sugerencia se descarta.
 5. **Entrega**: Solo aparece como texto fantasma, justo encima de `if (!row)`, la instrucción parametrizada que superó las comprobaciones.
 
-## Errores comunes
+:::predict Una sugerencia de TypeScript incluye el prefijo y el sufijo alrededor del cursor; el SQL generado usa un marcador de posición para parámetros y la organización tiene la coincidencia con código público configurada en Block. ¿Qué evidencia describe las comprobaciones anteriores a que el código aparezca en el editor?
 
+**Respuesta:** El flujo de entrada recopila el contexto y aplica filtros de proxy y seguridad antes de la inferencia. El procesamiento de salida comprueba el candidato en busca de contenido dañino, patrones de seguridad comunes y coincidencias con código público configuradas; solo se entrega una sugerencia que supera esas comprobaciones.
+:::
+
+:::warning Errores comunes
 - **Suponer que Copilot solo lee las líneas anteriores al cursor**: Como Copilot usa Fill-in-the-Middle (FIM), el código *debajo* del cursor influye mucho en las sugerencias; el código obsoleto o contradictorio que aparece debajo del cursor las empeora.
 - **Confiar en los filtros salientes como sustituto completo de SAST**: Las comprobaciones de seguridad salientes detectan patrones comunes como SQLi o XSS, pero no sustituyen a CodeQL, Dependabot ni a las pruebas de integración completas.
 - **Esperar que los filtros entrantes de datos personales detecten todos los secretos internos o claves de API**: Los filtros de contenido se centran en formatos comunes de datos personales, no en todos los tokens privados ni en todas las cadenas de configuración; usa exclusiones de contenido y análisis de secretos.
 - **Dejar abiertas en pestañas adyacentes del editor archivos que no guardan relación**: Como las pestañas cercanas aportan contexto, los scripts que no guardan relación contaminan el prompt, salvo que se cierren o excluyan.
 - **No entender qué sucede cuando una sugerencia no supera el filtrado saliente**: Los segmentos que no superan los filtros se truncan o descartan silenciosamente, en lugar de mostrarse con un banner de advertencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordena el pipeline **entrante**: transmisión HTTPS y recopilación de contexto (antes/después del cursor, nombre del archivo, pestañas abiertas y estructura del proyecto) con **Fill-in-the-Middle (FIM)** -> **filtro del proxy** -> **filtrado de toxicidad y datos personales** -> **generación de código del LLM**.
 - Ordena el pipeline **saliente**: **posprocesamiento** (eliminación de toxicidad, comprobaciones de calidad/seguridad del código para XSS/SQLi, filtro opcional de **coincidencias con código público** de ~150 caracteres que descarta o trunca las coincidencias) -> **entrega y ciclo de retroalimentación**.
 - Explica qué resuelve **Fill-in-the-Middle (FIM)** (incorpora tanto el prefijo como el sufijo de código alrededor del cursor).
 - Reconoce por qué los intentos de prompt hacking se bloquean en la capa del proxy de Azure antes de llegar al modelo.
+:::
 
 ## Resumen
 

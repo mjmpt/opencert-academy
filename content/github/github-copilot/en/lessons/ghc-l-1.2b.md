@@ -14,17 +14,17 @@ sources:
     expect: ["human expertise", "pull requests", "best practices"]
   - url: https://docs.github.com/en/copilot/get-started/enterprise-ai-governance
     title: "Adopting GitHub Copilot in your enterprise (GitHub Docs)"
-    checked: 2026-12-18
-    expect: ["governance controls", "audit logs", "coding"]
+    checked: 2026-12-26
+    expect: ["governance controls", "audit logs", "getting approval of GitHub Copilot"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six months after rolling out GitHub Copilot Business, a SaaS company sees pull request volume double, while code reviewers complain about massive 1,500-line AI-assisted pull requests that mix refactoring, new features, and generated tests in one commit. One engineer also asks whether Copilot code review can satisfy the repository's two-reviewer compliance rule so human reviewers do not have to look at routine changes. You need to define responsible operating practices for the engineering organization.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,93 @@ actor:Copilot
 
 Filtering by `action:copilot` surfaces policy or seat changes (such as `copilot.cfb_seat_assignment_created`), while `actor:Copilot` tracks agentic actions on GitHub.com. Streaming those events to your SIEM preserves history beyond the 180-day GitHub audit log retention window.
 
-## Common pitfalls
+### Make governance visible at each handoff
 
+The author, reviewer, repository owner, and organization administrator have different responsibilities. The author understands and explains each submitted line. Reviewers assess the design and tests. Repository owners configure branch protections and maintain repository instructions. Organization administrators decide which Copilot capabilities and feedback settings are available. A clear workflow assigns each check to one of these roles instead of assuming that an AI review or a green status check has taken ownership.
+
+A 1,500-line change that mixes refactoring, features, and generated tests should be split where practical into independently reviewable pull requests. The split helps reviewers connect each change to one requirement and makes a regression easier to locate. If the work cannot be separated safely, the author can still group related commits, provide a precise summary, and identify the riskiest files and tests. Generated tests should be inspected to confirm they assert outcomes that matter, not just the code's current output.
+
+Use repository instructions to preserve stable expectations such as supported runtime versions, approved libraries, build commands, and prohibited logging. Use path-specific instruction files where different directories need different rules. These files are context for Copilot, not a substitute for compiler checks, branch rules, or access controls. A pull request template can ask an author to confirm that they read the diff, ran relevant checks, and disclosed new dependencies. Keep the checklist short enough that it is completed rather than mechanically copied.
+
+An audit record can help an administrator review policy changes, seat events, and GitHub.com agent activity. It does not provide a transcript of every local IDE prompt. Avoid setting a monitoring objective that assumes those prompts are captured. Pair available audit events with pull request review records, CI results, defect reports, and security findings. Metrics should help the team discover weak controls, not reward more generated lines or faster merges at the expense of careful review.
+
+:::predict Evidence: a 1,500-line pull request mixes refactoring and features, and the repository requires two human approvals; Copilot review posts a `Comment` review by default. What should the team do?
+Answer: split the work into scoped changes where practical, keep the required human approvals, and require the author and reviewers to inspect the diff and relevant test evidence.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-1.2b-review-governance",
+  "type": "branch",
+  "title": "Keep AI-assisted changes reviewable",
+  "prompt": "Use the synthetic pull request and repository approval evidence to choose a reviewable path.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A 1,500-line PR mixes a refactor, a new feature, and generated tests. Reviewers cannot identify the behavior change quickly. What should the author do?",
+      "choices": [
+        {
+          "label": "Keep the full diff and ask Copilot to summarize it as the only review input.",
+          "verdict": "avoid",
+          "outcome": "The underlying logic and test assertions remain unexamined.",
+          "explain": "A summary is a navigation aid, not a substitute for reading the diff."
+        },
+        {
+          "label": "Split into scoped pull requests where safe, and explain any inseparable files and tests in the PR description.",
+          "verdict": "best",
+          "outcome": "Reviewers can connect each change to its requirement and evidence.",
+          "explain": "Smaller scope helps reviewers inspect behavior instead of skimming an unrelated diff.",
+          "next": "approval"
+        },
+        {
+          "label": "Remove generated tests so the diff is shorter without checking their purpose.",
+          "verdict": "avoid",
+          "outcome": "Useful coverage may be lost and the code remains unverified.",
+          "explain": "Inspect the assertions and retain tests that verify meaningful requirements."
+        }
+      ]
+    },
+    "approval": {
+      "prompt": "Copilot review has posted a `Comment` review, but branch rules require two human approvals. Can the PR merge on that review alone?",
+      "choices": [
+        {
+          "label": "Yes. Treat any automated review comment as one of the required human approvals.",
+          "verdict": "avoid",
+          "outcome": "The configured approval requirement is not met.",
+          "explain": "Review state and reviewer identity matter to the branch rule."
+        },
+        {
+          "label": "Yes, if CI is green, because automated checks replace review.",
+          "verdict": "avoid",
+          "outcome": "The second human review is still missing.",
+          "explain": "CI evidence and human approval serve different purposes."
+        },
+        {
+          "label": "No. Keep the two required human approvals and verify the checks and author’s explanation before merge.",
+          "verdict": "best",
+          "outcome": "The repository’s stated approval boundary is preserved.",
+          "explain": "A default Comment review does not satisfy the human approval requirement."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Measuring Copilot success solely by lines of code accepted**: High acceptance volume without tracking escaped bugs, security findings, or review latency rewards bloated, unreviewed diffs.
 - **Letting Copilot code review replace human peer review**: Automated AI reviews catch many bugs quickly, yet they do not understand organizational risk appetite or business trade-offs.
 - **Allowing agents to run unchecked across unrelated files**: Skipping `/plan` or failing to scope working sets produces sprawling diffs that exhaust reviewer attention.
 - **Assuming the enterprise audit log captures local IDE prompts**: The audit log tracks policy changes, seat events, and GitHub.com agent actions, not the individual prompts typed in a developer's local editor.
 - **Enabling preview features in regulated repositories without evaluation**: Preview capabilities can change behavior or lack full policy coverage; pilot them in non-production repos first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that human developers retain accountability for AI-assisted code, and that Copilot code review defaults to `Comment` reviews that do not bypass required human approvals.
 - Identify how teams operate Copilot safely: small scoped PRs, shared custom instructions, branch rulesets, human-in-the-loop agent approvals, and SIEM-backed audit logs.
 - Distinguish what the GitHub audit log records (policy changes, seat assignments, GitHub.com agent activity for 180 days) from what it excludes (local IDE prompt text).
 - Understand why planning before agent execution and keeping repository guardrails in version control prevent drift across a team.
+:::
 
 ## Summary
 

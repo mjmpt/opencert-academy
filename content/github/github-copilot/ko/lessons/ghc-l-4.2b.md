@@ -1,14 +1,48 @@
 ---
 id: ghc-l-4.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.2
 lang: ko
-title: "프롬프트 처리 흐름과 채팅 기록 관리"
+title: 프롬프트 처리 흐름과 채팅 기록 관리
 summary: GitHub Copilot에서 대화 스레드, 컨텍스트 창 사용량, 채팅 기록, 컨텍스트 변수를 관리하여 관련성을 높이고 AI credit 사용량을 제어합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/optimize-chat-usage
+  title: Optimize GitHub Copilot Chat context to reduce AI credit usage (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - continue a conversation
+  - start a new conversation
+  - ai credits usage
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /context
+  - context window
+  - conversation history
+- url: https://docs.github.com/en/copilot/reference/chat-cheat-sheet
+  title: GitHub Copilot Chat cheat sheet (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /clear
+  - /new
+  - '@ mentions'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 개발자가 월요일 아침에 Redis 타임아웃을 디버깅하려고 Copilot Chat 창을 하나 연 뒤, 오후에도 정확히 같은 스레드에서 Terraform IAM 정책을 작성하고, 화요일 아침에는 React 테이블 컴포넌트를 리팩터링해 달라고 요청합니다. 화요일이 되자 Copilot 응답에는 React 컴포넌트 이름에 Redis 재시도 용어가 섞여 나오고, 응답 속도가 느려지며, 동료들의 세션보다 두 배 빠르게 월간 AI credit을 소진합니다. 여러분은 프롬프트 처리 흐름이 채팅 기록을 어떻게 사용하는지, 그리고 스레드를 깔끔하게 관리하는 방법을 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -85,20 +119,92 @@ Propose the minimal IAM permissions needed for read-only S3 artifact downloads, 
 
 `/context`에서 장황한 컴파일러 로그로 창이 차고 있는 것이 보이면, Copilot에게 확인된 결과를 짧은 체크리스트로 요약해 달라고 요청한 뒤 `/new`를 실행하고 그 간결한 체크리스트를 깨끗한 시작 상태로 붙여 넣거나 참조하십시오.
 
-## 흔한 실수
+### 진단 예시: 작업을 전환한 뒤 컨텍스트 복구하기
 
+대화 스레드는 유용한 작업 컨텍스트를 제공하지만, 개발자가 프로젝트를 바꾸면 이전 기록이 오해를 일으킬 수 있다. 여기서는 가장 최근 요청이 React 구성 요소에 관한 것이고, 앞선 대화는 Redis 시간 초과와 Terraform 권한에 관한 것이다. 현재 요청에 그런 내용이 없는데도 새 답변에서 재시도 정책이나 IAM 역할을 언급한다면 이전 컨텍스트가 답변에 영향을 주고 있다는 신호로 본다. 답변이 그럴듯하다는 이유만으로 제안을 복사하지 않는다.
+
+현재 작업과 필요한 근거를 먼저 확인한다. 별개의 작업이라면 /new 또는 /clear를 사용하고 새 질문에 필요한 파일만 제공한다. 같은 React 변경 작업이라면 현재 목표를 다시 설명하고 구성 요소 또는 관련 선택 영역을 #file로 첨부한다. /context로 현재 제공되는 컨텍스트를 확인할 수 있다. 새 스레드도 답변 검토를 대신하지는 않지만, 불필요한 이전 기록을 줄여 활성 요청을 확인하기 쉽게 한다.
+
+좋은 프롬프트에는 유지해야 할 구성 요소 동작, 요청된 변경 사항, 예상 경계 사례가 명시되어 있다. 이전 Redis 대화에서 제품 요구 사항을 추론하라고 Copilot에 요청해서는 안 된다. 새 스레드에서도 답변이 관련 없는 인프라를 언급하면 멈추고 첨부 컨텍스트를 더 좁힌다. 이를 통해 요청 범위가 적절한지 확인할 수 있지만 격리가 보장되는 것은 아니다.
+
+:::predict 근거: React 구성 요소를 수정해 달라는 요청에 Redis 재시도 시간을 바꾸고 이전 대화의 Terraform 역할을 언급하는 초안이 나왔다. 개발자는 이 답변을 바탕으로 계속 편집해야 하는가? 가장 적절한 다음 단계는 무엇인가?
+아니다. Redis와 Terraform에 관한 관련 없는 언급은 활성 컨텍스트가 구성 요소 작업과 맞지 않음을 보여 준다. 별개 작업이라면 새 스레드를 시작한다. 같은 작업이라면 구성 요소의 목표를 다시 설명하고 관련 컨텍스트만 첨부한 다음 요청된 동작을 기준으로 새 제안을 검토한다.
+:::
+
+```oca-lab
+{
+  "id": "ghc-4-2b-context-triage",
+  "type": "branch",
+  "title": "작업 전환 뒤에 관련 컨텍스트 선택하기",
+  "prompt": "합성 보고서: 열린 대화에는 Redis 시간 초과와 Terraform 역할 논의가 포함되어 있다. 현재 티켓은 React 구성 요소 변경을 요청하며 첫 초안에는 IAM 권한이 언급된다. 안전한 컨텍스트 조치를 고른 다음 구성 요소 작업에 제공할 정보를 선택한다.",
+  "trademark": "합성 팀 근거를 사용한 GitHub Copilot 워크플로 예시 연습.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "이전 기록에는 Redis와 Terraform 세부 정보가 있지만 현재 티켓은 React에 관한 것이다. 먼저 무엇을 해야 하는가?",
+      "choices": [
+        {
+          "label": "별개의 React 작업을 위해 새 스레드를 시작한다.",
+          "verdict": "best",
+          "outcome": "작업이 바뀌었으므로 새 스레드는 활성 요청과 무관한 이전 기록을 제거한다.",
+          "explain": "독립된 작업에는 새 대화를 사용한다.",
+          "next": "second"
+        },
+        {
+          "label": "같은 대화를 계속하고 자세하다는 이유로 IAM 제안을 수락한다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 IAM 내용은 오래된 작업 컨텍스트가 답변에 영향을 주고 있을 수 있다는 신호다.",
+          "explain": "자세한 설명이라고 해서 제안이 관련 있는 것은 아니다."
+        },
+        {
+          "label": "Redis와 Terraform의 전체 기록을 구성 요소 프롬프트에 붙여 넣는다.",
+          "verdict": "avoid",
+          "outcome": "관련 없는 컨텍스트를 추가해 현재 요청을 평가하기 어렵게 만든다.",
+          "explain": "작업에 필요한 근거만 남기도록 컨텍스트를 좁힌다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "새 스레드가 열렸다. 개발자는 무엇을 제공해야 하는가?",
+      "choices": [
+        {
+          "label": "구성 요소를 #file로 첨부하고 원하는 동작과 제약 조건을 설명한다.",
+          "verdict": "best",
+          "outcome": "요청 범위가 현재 파일로 한정되고 변경 시 유지해야 할 동작이 명시된다.",
+          "explain": "관련 컨텍스트와 명시적 요구 사항을 제공한다."
+        },
+        {
+          "label": "이전 스레드에서 요구 사항을 추론하라고 Copilot에 요청한다.",
+          "verdict": "avoid",
+          "outcome": "새 스레드에는 이전 기록이 없으며 추론된 요구 사항도 여전히 명시되지 않았다.",
+          "explain": "현재 요청을 직접 설명한다."
+        },
+        {
+          "label": "Copilot이 필요한 파일을 고르게 모든 파일을 첨부한다.",
+          "verdict": "avoid",
+          "outcome": "컨텍스트가 지나치게 넓으면 관련 없는 파일이 포함되어 검토가 어려워질 수 있다.",
+          "explain": "유용한 최소한의 파일만 첨부한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **일주일 내내 끝없는 단일 채팅 스레드 사용하기**: 무관한 작업을 섞으면 도메인 간 주의력이 오염되어 엉뚱한 코드 제안이 나오고 턴당 AI credit 사용량이 급증합니다.
 - **500줄짜리 로그 파일을 채팅 기록에 반복해서 붙여 넣기**: 크게 붙여 넣은 로그는 이후의 모든 후속 프롬프트마다 수천 개의 토큰을 소비하므로, 실패한 관련 줄만 첨부하거나 서브에이전트에 위임하십시오.
 - **파일을 편집한 뒤에도 이전 스니펫이 기록에 남아 있음을 잊기**: 에디터에서 파일을 수동으로 리팩터링하면 업데이트된 `#file`을 참조하거나 새 스레드를 시작하지 않는 한 채팅의 이전 턴에는 여전히 구버전이 남아 있습니다.
 - **반복 디버깅 한가운데서 `/new` 실행하기**: 바로 이전 단계의 오류를 Copilot이 수정해야 하는 상황에서 스레드를 버리면 이전 컨텍스트를 처음부터 다시 설명해야 합니다.
 - **Copilot이 제약 조건을 "잊어버릴" 때까지 `/context` 지표를 무시하기**: 규칙이 사라질 때까지 기다리면 미묘한 회귀가 발생하므로, 작업 단계가 바뀔 때 선제적으로 초기화하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 시스템 지침, 사용자 지정 지침, 도구 결과와 함께 **채팅 기록**이 이후 모든 턴의 프롬프트 처리 흐름에 어떻게 포함되는지 이해하십시오.
 - 길고 여러 주제가 섞인 스레드가 컨텍스트 오염을 일으키면서 토큰 처리량과 **AI credit 사용량**을 증가시키는 이유를 설명할 수 있어야 합니다.
 - **대화 계속하기**(단일 문제에 대한 반복적 개선/디버깅)와 **새 대화 시작하기**(작업 전환 시 `/new` 또는 `/clear`)를 정확히 구분해 선택하십시오.
 - 컨텍스트를 확인하고 격리하는 도구(`/context`, IDE 컨텍스트 창 표시기, `#file`/`@` 멘션, `#runSubagent`)를 파악하십시오.
+:::
 
 ## 요약
 

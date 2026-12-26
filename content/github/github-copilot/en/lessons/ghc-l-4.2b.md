@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A developer opens a single Copilot Chat window on Monday morning to debug a Redis timeout, keeps using the exact same thread in the afternoon to write Terraform IAM policies, and then asks Copilot on Tuesday morning to refactor a React table component. By Tuesday, Copilot responses mysteriously include Redis retry terminology in React component names, feel sluggish, and burn through monthly AI credits twice as fast as teammates' sessions. You need to explain how the prompt process flow uses chat history and how to manage threads cleanly.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,92 @@ Propose the minimal IAM permissions needed for read-only S3 artifact downloads, 
 
 If `/context` shows the window filling up with verbose compiler logs, ask Copilot to summarize confirmed findings into a short checklist, start `/new`, and paste or reference that concise checklist as the clean starting state.
 
-## Common pitfalls
+### Worked diagnostic: recover context after a task switch
 
+A thread is useful working context, but its history can mislead after the developer changes projects. Here the last prompt concerns a React component, while earlier messages concern a Redis timeout and Terraform permissions. If a new answer mentions retry policy or IAM roles without those details in the current request, treat that as a clue that older context may be influencing the response. Do not copy the suggestion just because it is fluent.
+
+Identify the present task and its required evidence. For a separate task, use /new or /clear and supply only the files needed for the new question. If it is still the same React change, restate the current goal and attach the component or relevant selection with #file. /context can help inspect what is currently being supplied. A new thread does not remove the need to review the answer; it reduces irrelevant history and makes the active request easier to inspect.
+
+A useful prompt records the component behavior that must remain stable, the requested change, and expected boundary cases. It should not ask Copilot to infer product requirements from an old Redis discussion. If an answer still mentions unrelated infrastructure after a clean start, stop and narrow attached context again. This tests whether the request is well scoped; it does not establish guaranteed isolation.
+
+:::predict Evidence: a React component request receives a draft about Redis retry timing and a Terraform role from earlier messages. Should the developer continue editing from this answer, and what is the best next step?
+No. Those unrelated references show that the active context is not aligned with the component task. Start a fresh thread for a separate task, or restate the component goal and attach only relevant component context, then review the suggestion against the requested behavior.
+:::
+
+```oca-lab
+{
+  "id": "ghc-4-2b-context-triage",
+  "type": "branch",
+  "title": "Choose relevant context after a task switch",
+  "prompt": "Synthetic report: an open chat includes a Redis timeout and Terraform role discussion. The ticket now requests a React component change, and the first draft mentions IAM permissions. Choose a safe context action, then what to supply.",
+  "trademark": "Illustrative GitHub Copilot workflow exercise using synthetic team evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The history contains Redis and Terraform details, while the current ticket is about React. What should happen first?",
+      "choices": [
+        {
+          "label": "Start a fresh thread for the separate React task.",
+          "verdict": "best",
+          "outcome": "The task changed, so a fresh thread removes unrelated history from the active request.",
+          "explain": "Use a fresh conversation for an independent task.",
+          "next": "second"
+        },
+        {
+          "label": "Continue the same chat and accept the IAM suggestion because it is detailed.",
+          "verdict": "avoid",
+          "outcome": "The unrelated IAM text signals that stale task context may be influencing the answer.",
+          "explain": "Fluent detail does not make a suggestion relevant."
+        },
+        {
+          "label": "Paste all Redis and Terraform history into the component prompt.",
+          "verdict": "avoid",
+          "outcome": "This adds unrelated context and makes the request harder to assess.",
+          "explain": "Narrow context to evidence needed for the task."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The new thread is open. What should the developer provide?",
+      "choices": [
+        {
+          "label": "Attach the component with #file and state desired behavior and constraints.",
+          "verdict": "best",
+          "outcome": "The request is scoped to the current file and describes what the change must preserve.",
+          "explain": "Supply relevant context and explicit requirements."
+        },
+        {
+          "label": "Ask Copilot to infer requirements from the previous thread.",
+          "verdict": "avoid",
+          "outcome": "A fresh thread does not contain that history, and inferred requirements remain unspecified.",
+          "explain": "State the current request directly."
+        },
+        {
+          "label": "Attach every file so Copilot can decide what matters.",
+          "verdict": "avoid",
+          "outcome": "Broad context can add irrelevant files and makes review less focused.",
+          "explain": "Attach the smallest useful set of files."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using one endless chat thread for an entire week**: Mixing unrelated tasks pollutes attention across domains, triggers irrelevant code suggestions, and inflates AI credit usage per turn.
 - **Pasting 500-line log files repeatedly into chat history**: Large pasted logs consume thousands of tokens on every single follow-up prompt; attach only the relevant failing lines or delegate to a subagent.
 - **Forgetting that stale code snippets remain in history after you edit the file**: If you manually refactor a file in the editor, older turns in chat still contain the old version unless you reference the updated `#file` or start fresh.
 - **Starting `/new` right in the middle of iterative debugging**: Abandoning a thread when you actually want Copilot to fix an error from the previous step forces you to re-explain all prior context from scratch.
 - **Ignoring `/context` indicators until Copilot "forgets" constraints**: Waiting until rules vanish leads to subtle regressions; reset proactively when switching phases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Understand how **chat history** enters the prompt process flow on every subsequent turn alongside system instructions, custom instructions, and tool results.
 - Explain why long, multi-topic threads increase token processing and **AI credit usage** while introducing context pollution.
 - Decide accurately between **continuing a conversation** (iterative refinement/debugging on one problem) and **starting a new conversation** (`/new` or `/clear` on task switch).
 - Identify tools for checking and isolating context (`/context`, IDE context window indicator, `#file`/`@` mentions, `#runSubagent`).
+:::
 
 ## Summary
 

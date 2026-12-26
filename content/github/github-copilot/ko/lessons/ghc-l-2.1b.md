@@ -1,14 +1,41 @@
 ---
 id: ghc-l-2.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.1
 lang: ko
-title: "IDE 및 리포지토리 설정에서 콘텐츠 제외 구성"
-summary: "fnmatch 패턴을 사용하여 리포지토리 및 조직 콘텐츠 제외를 구성하고, IDE 상태 표시기를 확인하며, 제외 경계를 이해합니다."
+title: IDE 및 리포지토리 설정에서 콘텐츠 제외 구성
+summary: fnmatch 패턴을 사용하여 리포지토리 및 조직 콘텐츠 제외를 구성하고, IDE 상태 표시기를 확인하며, 제외 경계를 이해합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion
+  title: Content exclusion for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - inline suggestions will not be available
+  - filesystem security boundary
+  - third-party mcp servers
+- url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+  title: Excluding content from GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - fnmatch
+  - paths to exclude in this repository
+  - repositories owned by an organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 금융 서비스 엔지니어링 팀은 조직 소유의 리포지토리 내부에 프로덕션 Terraform 상태 재정의 파일, 고객별 컴플라이언스 매핑 및 레거시 서명 구성을 저장하고 있습니다. 보안 팀은 GitHub Copilot이 인라인 완성, 채팅 답변 또는 Pull Request 코드 리뷰를 생성할 때 해당 파일을 절대 읽지 않도록 요구합니다. 한 개발자는 리포지토리에 `.copilotignore` 파일을 만드는 것으로 충분한지 묻고, 다른 개발자는 VS Code에서 제외된 파일로부터 파생된 타입 힌트가 Copilot에 여전히 표시된다고 보고합니다. 제외를 올바르게 구성하고 IDE에서의 작동 방식을 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -79,20 +106,34 @@ GH-300 시험에서는 콘텐츠 제외가 *보장할 수 없는* 항목을 구�
 
 민감한 자격 증명이 `.env` 파일이나 키 저장소에 있는 경우 콘텐츠 제외를 `.gitignore`, GitHub 푸시 보호 및 비밀 관리자와 결합하여 민감한 데이터가 버전 제어에 아예 들어가지 않도록 하십시오.
 
-## 흔한 실수
+### 콘텐츠 제외를 액세스 제어로 취급하지 않고 검증하기
 
+제외 규칙은 패턴이 의도한 저장소 경로와 일치하고 활성 Copilot 표면이 규칙을 준수할 때만 유용합니다. 먼저 규칙이 저장소 수준인지 조직에서 상속되었는지 확인하고, 이를 변경할 수 있는 관리자를 식별하세요. 그런 다음 파일의 실제 경로와 구성된 패턴을 비교하세요. 패턴이 너무 광범위하면 의도보다 많은 파일이 제외될 수 있고, 너무 좁으면 인접한 시크릿 파일이 범위에 남을 수 있습니다. 파일 이름만 보고 추측하지 말고 보안 담당자와 결과 목록을 검토하세요.
+
+정책을 변경한 후에는 문서화된 전파 시간을 기다리고 필요한 경우 IDE 세션을 새로 고치세요. 제외된 파일을 열고 Copilot 상태 표시기와 설명 툴팁을 확인하세요. 그런 다음 제외된 콘텐츠가 있어야 답할 수 있는 무해한 질문을 제외되지 않은 파일에서 테스트하세요. 예상 동작은 Copilot이 제외된 파일을 컨텍스트로 사용하지 않는 것입니다. 실제 시크릿을 테스트 프롬프트에 넣지 마세요. 부정 테스트는 민감한 값을 다른 곳에 복사하지 않고 경계를 확인해야 합니다.
+
+개발자에게 이 제한을 명확히 알리세요. 콘텐츠 제외는 권한이 있는 사용자나 프로세스가 파일 시스템을 통해 파일을 읽는 것을 막지 않습니다. 또한 타사 도구나 모든 IDE 의미 분석 기능이 간접 메타데이터를 제외한다고 보장할 수도 없습니다. 파일을 보면 안 되는 사람에게는 액세스를 거부하는 저장소 또는 운영 체제 권한이 필요합니다. 자격 증명은 승인된 시크릿 관리자에 보관하고 소스 제어에 커밋되었다면 제거해야 합니다.
+
+에이전트와 스크립트가 보호된 파일을 읽으면 안 되는 경우 별도 샌드박스나 권한 경계를 사용하세요. 제외 규칙은 광범위한 셸, 경로, URL 권한을 부여할 안전한 이유가 아닙니다. 티켓을 닫기 전에 구성한 패턴, 담당 관리자, 테스트 파일 경로, IDE 표시 결과, 팀이 알려야 할 알려진 경계를 기록하세요. 이렇게 하면 보호된 파일 내용을 기록하지 않고도 통제를 검토할 수 있습니다.
+
+:::predict 근거: 조직 정책은 `/infra/secrets/**`를 제외하지만 IDE는 `infra/secrets/prod.tfvars`에서 제외 표시기를 보여 주지 않습니다. 저장소 소유자는 로컬 제외 파일로 정책을 대체할 수 있는지 묻습니다. 무엇을 먼저 확인해야 하나요?
+답변: GitHub 설정에서 경로 패턴과 상속된 조직 또는 저장소 설정을 확인하고, 정책 전파를 기다린 뒤 IDE를 새로 고친 다음 상태 표시기를 살펴보세요. 로컬 제외 파일은 구성된 통제가 아닙니다.
+:::
+
+:::warning 흔한 실수
 - **GitHub 적용을 기대하며 `.copilotignore` 파일 만들기**: GitHub Copilot 콘텐츠 제외는 임의의 `.copilotignore` 파일이 아니라 GitHub 리포지토리, 조직 또는 엔터프라이즈 설정에서 구성됩니다.
 - **개인 리포지토리에서 리포지토리 제외 구성 시도하기**: 리포지토리 수준 콘텐츠 제외는 Copilot이 활성화된 조직 소유의 리포지토리에서만 작동합니다.
 - **제외된 파일이 서드파티 MCP 서버를 차단한다고 가정하기**: 서드파티 MCP 도구는 GitHub의 콘텐츠 제외 보장 외부에서 실행되므로 MCP 레지스트리와 서버를 별도로 제한하십시오.
 - **광범위한 셸 액세스 권한으로 에이전트를 실행하면서 디스크의 제외 파일에 비밀 남겨 두기**: 에이전트가 실행하는 셸 명령은 샌드박스 처리되거나 작업 영역에서 분리되지 않으면 로컬 디렉터리를 간접적으로 검사할 수 있습니다.
 - **IDE 언어 서버가 여전히 제외된 파일을 구문 분석한다는 점 잊기**: 제외되지 않은 파일에서 참조할 때 제외된 파일의 타입 정의와 호버 메타데이터가 간접적으로 유출될 수 있습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 콘텐츠 제외에는 Copilot Business 또는 Copilot Enterprise가 필요하며 대소문자를 구분하지 않는 `fnmatch` 패턴을 사용하여 GitHub 설정에서 구성된다는 점을 숙지합니다.
 - 리포지토리 수준 제외(조직 소유 리포지토리, 해당 리포지토리의 모든 Copilot 사용자)와 조직 수준 제외(조직이 할당한 모든 Copilot 시트 보유자, 리포지토리 관리자가 재정의 불가)를 구분합니다.
 - 제외의 네 가지 효과(파일 내 인라인 완성 없음, 다른 파일의 컨텍스트에서 제외, 채팅/에이전트 도구 읽기에서 제외, Copilot code review에서 건너뜀)와 IDE 상태 표시줄 사선 표시기를 식별합니다.
 - 콘텐츠 제외가 OS/파일시스템 보안 경계가 아닌 이유(간접 IDE 타입/호버 정보, 서드파티 MCP 서버, Vim/Neovim 같은 미지원 편집기)를 설명합니다.
+:::
 
 ## 요약
 

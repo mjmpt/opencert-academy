@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a compliance audit, your security team wants weekly reports showing every time a Copilot seat was assigned or revoked, every policy toggle change, and any GitHub.com agentic activity. Meanwhile, IT operations wants an automated onboarding script that checks seat totals and assigns or removes Copilot Business licenses for engineering teams via API instead of clicking through the GitHub UI. You need to combine audit log queries with the GitHub Copilot REST API.
+:::
 
 ## What you need to know
 
@@ -122,20 +122,91 @@ curl -L -X DELETE \
 
 When automating license cleanup, cross-reference `last_activity_at` from `/billing/seats` before revoking seats so developers on temporary leave are handled according to HR policy, and retain audit events in your SIEM beyond 180 days.
 
-## Common pitfalls
+### Reconcile the records before a billing action
 
+A weekly report should distinguish what the audit log proves from what the seat endpoint describes. A `copilot` event can establish that a policy or assignment event occurred. A team-based assignment may show an automated actor, so the event is not always enough to attribute a human action. The seats response adds current assignment and activity fields, but an old activity timestamp is a signal for review rather than an automatic reclaim decision.
+
+For an onboarding or cleanup workflow, keep the read phase separate from the write phase. First collect the subscription summary, assigned seats, and relevant membership events. Apply the organization’s documented leave and reclaim rule to a synthetic or approved review set. Only then make an authorized, narrowly scoped assignment change. Preserve the request result and the resulting audit event so the report explains both the decision and the effect. Do not treat a successful API call as proof that the policy decision was appropriate.
+
+:::predict The audit log shows a seat assignment event whose actor is an automated system, while the seat endpoint lists `last_activity_at` from 92 days ago. Can you attribute the assignment to one person or revoke the seat from this evidence alone?
+
+**Answer:** No. Team-based assignment events may identify the system or automated flow rather than the person who changed membership, and inactivity alone does not establish that HR policy permits revocation. Correlate team-membership evidence and the organization’s leave and reclaim rules before acting.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-2.4b-audit-seat-review",
+  "type": "branch",
+  "title": "Review seat evidence before changing access",
+  "prompt": "Use synthetic audit and seat records to make a reviewable administration decision.",
+  "trademark": "Illustrative GitHub Copilot administration and workflow exercise using synthetic evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A team-based assignment event for `backend-platform` has `actor: github-actions[bot]`. The seats endpoint shows one member with an old `last_activity_at`, but no team-membership event or leave status is attached. What is the next defensible step?",
+      "choices": [
+        {
+          "label": "Revoke the seat immediately because the last activity is old.",
+          "verdict": "avoid",
+          "outcome": "The age of activity alone does not show whether the member is on leave or eligible for reclaim under HR policy.",
+          "explain": "Use activity as a review signal and apply the organization’s leave and reclaim rules before revoking."
+        },
+        {
+          "label": "Report `github-actions[bot]` as the individual who assigned the seat.",
+          "verdict": "avoid",
+          "outcome": "The actor field does not identify a human decision maker for this team-based assignment.",
+          "explain": "The audit event can show an automated flow; do not infer a person from that actor."
+        },
+        {
+          "label": "Correlate the assignment with the team-membership audit event and check the approved leave and reclaim policy before any change.",
+          "verdict": "best",
+          "outcome": "This keeps the system actor from being misreported as a person and establishes whether the seat is eligible for action.",
+          "explain": "Team-based assignment events may reflect an automated actor; inspect membership evidence and policy.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The user left the team. A fresh seat review confirms a separate direct assignment, no remaining team access and no pending cancellation. Policy permits reclaiming this seat. What should the administrator do and retain?",
+      "choices": [
+        {
+          "label": "Delete all seats assigned to the team, then check whether anyone complains.",
+          "verdict": "avoid",
+          "outcome": "A team-wide deletion exceeds the evidence and can remove access from active members.",
+          "explain": "Limit the write to the reviewed account and approved action."
+        },
+        {
+          "label": "Use a token with only `repo` access and assume the request succeeded if it returns no text.",
+          "verdict": "avoid",
+          "outcome": "The documented billing operation requires billing-management permission, and empty output alone is not evidence of success.",
+          "explain": "Use the required authorization and inspect the response and audit event."
+        },
+        {
+          "label": "Schedule cancellation for that username with approved write access, then retain the audit record and API result.",
+          "verdict": "best",
+          "outcome": "The action is scoped to the named seat and leaves evidence connecting the decision to the record.",
+          "explain": "Removing a selected user schedules cancellation at the end of the billing cycle. Check the pending status and record the effective date. Team membership can independently preserve access."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Searching the audit log for a developer's local IDE prompts**: Local completions and IDE chat prompts are not stored in the enterprise audit log; only plan, policy, seat, and GitHub.com agent events appear there.
 - **Using a token with only `repo` scope for Copilot billing endpoints**: Copilot user-management endpoints require `manage_billing:copilot` (or `read:org` for read-only calls) on classic tokens, or **GitHub Copilot Business** permissions on fine-grained tokens.
 - **Assuming seat billing starts on first IDE sign-in**: Billing starts when the seat is assigned, even if the user never opens Copilot.
 - **Relying on the 180-day GitHub audit log for multi-year compliance**: Without SIEM streaming configured, events older than 180 days expire from GitHub's audit log.
 - **Sending `selected_users` payload instead of `selected_usernames`**: The `selected_users` endpoint expects the JSON key `selected_usernames`, while `selected_teams` expects `selected_teams`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the audit log qualifiers (`action:copilot`, `action:copilot.cfb_seat_assignment_created`, `actor:Copilot`), the **180-day** retention period, SIEM streaming recommendation, and the fact that local prompts are not recorded.
 - Recall the core Copilot REST API endpoints under `/orgs/{org}/copilot/billing` (`/billing`, `/billing/seats`, `/billing/selected_teams`, `/billing/selected_users`) and their HTTP methods.
 - Identify the required token permissions (`manage_billing:copilot`, `read:org`, or fine-grained **GitHub Copilot Business** org permissions).
 - Understand that Copilot seat billing begins upon assignment, prorated mid-cycle.
+:::
 
 ## Summary
 

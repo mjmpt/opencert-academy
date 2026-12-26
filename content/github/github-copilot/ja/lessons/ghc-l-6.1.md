@@ -1,14 +1,47 @@
 ---
 id: ghc-l-6.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.1
 lang: ja
 title: プライバシー設定、コンテンツの除外、エディターの構成の管理
 summary: 個人アカウントと組織アカウントにわたって、GitHub Copilot のプライバシーポリシー、コンテンツの除外、IDE エディター設定を構成します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  title: Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot settings
+  - suggestions matching public code
+  - organization or enterprise
+- url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+  title: Excluding content from GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - content exclusion
+  - fnmatch
+  - organization settings
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide
+  title: Configuring GitHub Copilot in your environment (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - configure advanced settings
+  - disable completions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 エンジニアリングチームには、サイドプロジェクトで Copilot Free を使っていた個人コントリビューターと、会社の組織から Copilot Business のシートを割り当てられたエンタープライズ開発者が混在しています。セキュリティチームは、どのプライバシー設定が個人の GitHub アカウントにあり、どの設定が組織ポリシーで管理されるか、リポジトリ全体で Copilot の対象から機密ディレクトリを除外する方法、コンプライアンスを損なわずに開発者が安全に調整できるローカル IDE エディター設定を示す、文書化された共通基準を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -80,20 +113,32 @@ summary: 個人アカウントと組織アカウントにわたって、GitHub C
 
 1 つの開発者アカウントで、GitHub.com の個人 Copilot 設定に組織によってロックされたパブリックコードのフィルタリングが表示されることを確認します。また、VS Code で `.env.production` を開いたとき、Copilot のステータスバーアイコンに斜線が表示されることも確認します。さらに、JetBrains IDE または Visual Studio で Copilot を使う開発者が、対応する言語ごとの補完設定とプロキシの CA 証明書を適用し、チームの誰も安全でない SSL バイパスフラグに頼らないことを確認します。この共通基準の構成をオンボーディングチェックリストに記録しておくと、新しいワークステーションを設定したりエディターを切り替えたりする際に、個人のシート保有者が組織のプライバシー基準から逸脱するのを防げます。
 
-## よくある落とし穴
+### 実例診断: ポリシーとエディター設定を区別する
 
+予期しない結果は適用範囲から診断します。あるチームメンバーが、組織のコンテンツ除外に *.env が登録されているのに、別の開発者はMarkdownファイルで提案を依頼できると報告しています。これは除外の失敗を示していません。パターンは環境ファイルを対象としており、Markdownではありません。また、ローカルの言語別設定はそのファイル形式でインライン補完を表示するかを制御します。ポリシーを変更する前に、正確なパス、適用されるはずの規則、ライセンスとリポジトリのコンテキスト、エディターの状態表示を確認してください。
+
+プライバシー制御と操作性の設定は、別々のレビュー項目として扱います。組織の除外は、対象のライセンスとリポジトリのコンテキストに引き継がれる境界です。ローカルの言語別切り替えは、その言語の補完をエディターに表示するかを変更します。機密パスが除外されたと主張するためにユーザー設定を使ってはいけません。所有者が適用範囲を確認する前に、一致する除外を緩めてもいけません。設定と状態ツールチップを確認し、対象に一致する無害なパスと一致しないパスでテストします。
+
+2つ目のエディターを導入する場合は、設定スニペットがすべての製品で同じようにサポートされると思い込まず、実際に有効な動作を比較します。中央管理のポリシー、ローカル設定、開発者がそれぞれを確認する方法を記録します。サンプルパス、期待する一致、観測した状態表示も含めます。これにより、サポートチケットに機密ソースをコピーせず、後からポリシー変更をレビューできます。
+
+:::predict 証拠: 組織ポリシーは *.env を除外します。開発者には除外マークのないREADME.mdで補完候補が表示され、ローカルではMarkdownだけインライン補完が無効です。組織の除外が壊れていると実証されていますか。
+いいえ。README.md は *.env 規則に一致せず、Markdown切り替えは別のローカル設定です。どちらかの制御が失敗したと結論づける前に、対象となる環境ファイルでポリシーを検証し、ローカルの言語設定を別途確認してください。
+:::
+
+:::warning よくある落とし穴
 - **開発者の個人 GitHub オプトアウトが仕事用ノート PC にも適用されると思い込む**: 開発者が組織のシートではなく個人の Copilot Free/Pro アカウントにサインインすると、企業のコンテンツ除外と組織ポリシーは適用されません。
 - **IDE のプロキシ設定で TLS 証明書の検証を無効にする**: 企業プロキシのエラーを回避するために `http.proxyStrictSSL: false` を設定すると、通信のセキュリティが弱まります。代わりに企業のルート CA 証明書を正しくインストールしてください。
 - **リポジトリのコンテンツ除外が個人リポジトリも保護すると期待する**: リポジトリレベルのコンテンツ除外は、組織所有のリポジトリでのみ利用できます。
 - **大文字と小文字を区別する除外ルールを記述し、`*.ENV` は除外されないと考える**: GitHub Copilot の `fnmatch` コンテンツ除外パターンでは、大文字と小文字が区別されません。
 - **Markdown の補完が煩わしいという理由だけで IDE 全体の Copilot をオフにする**: コード言語全体を無効にするのではなく、言語ごとの設定 (`"plaintext": false`、`"markdown": false`) を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **個人の登録者**が管理するプライバシー制御と、**Copilot Business** および **Copilot Enterprise** の組織が適用してロックするポリシーを区別する。
 - **コンテンツ除外**の設定場所 (組織設定または組織所有リポジトリの設定)、大文字と小文字を区別しない `fnmatch` パターンを使用すること、組織ルールが読み取り専用でリポジトリに継承される仕組みを理解する。
 - 安全な IDE **エディター設定** (言語ごとの補完切り替え、ショートカットの割り当て、Next Edit Suggestions、プロキシ/CA 設定) を把握する。
 - シートの割り当てによって個人プランが無効になり、組織のプライバシー方針が適用される理由を理解する。
+:::
 
 ## まとめ
 

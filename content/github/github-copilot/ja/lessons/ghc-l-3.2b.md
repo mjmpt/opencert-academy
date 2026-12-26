@@ -1,14 +1,48 @@
 ---
 id: ghc-l-3.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: ja
-title: "LLM と GitHub Copilot の限界"
-summary: "コンテキストの上限、学習データのカットオフ、希少な技術スタック、非決定性など、大規模言語モデルと GitHub Copilot のアーキテクチャ上および実践上の限界を理解します。"
+title: LLM と GitHub Copilot の限界
+summary: コンテキストの上限、学習データのカットオフ、希少な技術スタック、非決定性など、大規模言語モデルと GitHub Copilot のアーキテクチャ上および実践上の限界を理解します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - context window
+  - measured in tokens
+  - accumulates
+- url: https://docs.github.com/en/copilot/responsible-use/chat
+  title: 'Application card: GitHub Copilot Chat (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - not designed to answer non-coding questions
+  - primary supported language
+  - english
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/5-github-copilot-large-language-models
+  title: GitHub Copilot Large Language Models (LLMs) (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - large language models
+  - fine-tuning
+  - training data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームが GitHub Copilot を 2 つのグループに展開しました。TypeScript と React を使う Web フロントエンドチームと、社内独自の方言 C 言語と先月リリースされたばかりの RTOS SDK を使う組み込みファームウェアチームです。フロントエンドチームからは高品質な提案が得られると報告された一方で、ファームウェアチームからは、存在しない API 関数が生成される、実行ごとに回答が一貫しない、長いデバッグスレッドの 20 メッセージ前に伝えた要件を Copilot が忘れてしまうといった報告が上がっています。LLM と Copilot の具体的な技術的限界と、チームがそれらにどう対処するかを説明する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -76,20 +110,85 @@ VS Code では、Chat 入力ボックスの近くにある小さなコンテキ�
 
 最後に、Copilot Chat はソフトウェア開発以外の汎用的なオラクルではなく、明確な英語の技術プロンプト (製品名やコード識別子を正確に保ったもの) で最も安定して動作することを踏まえて活用します。
 
-## よくある落とし穴
+:::predict 長いファームウェアのチャットで、複数のビルドログによりコンテキスト表示がほぼ上限に達し、Copilot は「割り込みハンドラー内でヒープ割り当てをしない」という初期要件を忘れています。SDKは先月公開されたばかりで、開いているファイルにもありません。どの2つの制約が現れており、チームは何を与えるべきですか。
 
+**回答:** 有限のコンテキストウィンドウにより初期の制約が外れた可能性があり、学習データのカットオフや希少なAPIの問題によって、存在しないSDK呼び出しが生成される可能性もあります。必要な証拠だけを使った新しいスレッドを始め、現在の正式なSDKシグネチャを適用対象の指示ファイルまたは開いたリファレンスで提示します。その後、テストで動作を確認します。
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-3.2b-firmware-context-recovery",
+  "type": "branch",
+  "title": "欠けたファームウェアのコンテキストを補う",
+  "prompt": "コンテキストウィンドウとSDKの証拠を使い、範囲を絞った次の手順を選びます。",
+  "trademark": "合成した証拠を使うGitHub Copilot管理・ワークフロー学習用の例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "複数の長いビルドログでコンテキスト表示が上限近くになり、Copilot は割り込みハンドラー内のヒープ割り当てを禁止する初期要件を落としました。次の依頼で制約を復元するには、どの操作が最適ですか。",
+      "choices": [
+        {
+          "label": "古い要件を会話履歴に再掲するため、同じスレッドにさらに多くのログを追加する。",
+          "verdict": "avoid",
+          "outcome": "履歴を増やすと同じ有限のコンテキスト予算を消費し、失われた制約が確実に戻るわけではありません。",
+          "explain": "蓄積したコンテキストを減らし、重要な要件を現在の依頼で改めて示します。"
+        },
+        {
+          "label": "独自SDKの名前から制約を推測するようCopilotに依頼する。",
+          "verdict": "avoid",
+          "outcome": "このレッスンで示す希少な言語やプライベートライブラリの制約により、名前だけから規則を知っているとは限りません。",
+          "explain": "正式な制約とインターフェースを明示します。"
+        },
+        {
+          "label": "失敗した関数と関連するステータスヘッダーだけを含む新しいスレッドを開始し、ヒープ割り当て禁止の制約を明記する。",
+          "verdict": "best",
+          "outcome": "新しい依頼に必要な範囲のコンテキストが含まれ、重要な規則も明確になります。",
+          "explain": "長い履歴で初期制約が外れたときは、簡潔で新しいコンテキストを使います。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しいSDKの現行シグネチャは、モデルの学習スナップショットにも開いているコンテキストにもありません。実装を依頼する前に、チームは何を追加すべきですか。",
+      "choices": [
+        {
+          "label": "APIが明らかだと説明する、より長い自然言語の依頼を書く。",
+          "verdict": "avoid",
+          "outcome": "利用できない、または独自のAPIを「明らか」と呼んでも、そのシグネチャや契約は提示されません。",
+          "explain": "断定に頼らず、実際のリファレンスや例を添付します。"
+        },
+        {
+          "label": "SDKのバージョンに触れず、自信のある回答を要求する。",
+          "verdict": "avoid",
+          "outcome": "自信を求めてもバージョンの不確実性は解決せず、推測した呼び出しが存在する証拠にもなりません。",
+          "explain": "対象SDKを指定し、現在サポートされているインターフェースを提示します。"
+        },
+        {
+          "label": "現在の正式なAPIシグネチャと適用対象のローカル指示を追加し、期待動作のテストを行う。",
+          "verdict": "best",
+          "outcome": "依頼に現在の根拠を加え、実装を決定的な確認にかけられます。",
+          "explain": "カットオフの不足を現在のリファレンスで補い、実行動作を別途検証します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **複数の機能開発をまたいで 1 つの 50 ターンのチャットスレッドを使い続ける**: 蓄積されたビルドログや古いコードスニペットが初期のルールをコンテキストウィンドウから押し出し、AI クレジットの消費も膨らみます。
 - **Copilot が別リポジトリの非公開社内ライブラリを自動的に知っていると想定する**: Spaces、MCP、または開いているタブで接続しない限り、Copilot は別リポジトリをまったく参照できません。
 - **同じプロンプトから毎回まったく同じ回答を期待する**: 非決定性があるため、プロンプトファイルと custom instructions でスタイルを導きつつ、自動テストで毎回動作を検証する必要があります。
 - **コーディング以外の業務判断や法務相談に Copilot Chat を使う**: Copilot Chat は意図的に非コーディング領域からスコープを外されており、法務、コンプライアンス、業務領域の専門家の代わりにはなりません。
 - **深い推論と高速補完でモデル選択を意識しない**: 複数ファイルにまたがる複雑なアーキテクチャの推論に小型で高速な補完モデルを選ぶと誤りが増え、逆に単純な編集に重い推論モデルを使うと遅延が増えます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **トークンコンテキストウィンドウ**内で競合する要素 (システム指示、ツールスキーマ、ユーザープロンプト、モデル応答、ツール出力) と、長いセッションで精度が低下する理由を特定できるようにします。
 - **学習データのカットオフ**、**言語/フレームワークの偏り**、**リポジトリ横断の死角**、**非決定性**を説明できるようにします。
 - Copilot Chat の意図された適用範囲 (コーディングタスク、主なサポート言語は英語) と、LLM がテストやツールを実行せずに実行時の挙動を検証できない理由を認識します。
 - 各限界に対する適切な回避策 (ウィンドウ枯渇には `/new` や `/context`、希少な SDK には few-shot 例や custom instructions、外部コンテキストには Spaces や MCP) を選択できるようにします。
+:::
 
 ## まとめ
 

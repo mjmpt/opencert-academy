@@ -1,14 +1,41 @@
 ---
 id: ghc-l-1.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-1.2
 lang: es
-title: "Validación de código y resultados generados por IA"
-summary: "Valide código, pruebas y explicaciones de GitHub Copilot mediante comprobaciones funcionales, análisis estático, auditorías de dependencias y verificación de intención."
+title: Validación de código y resultados generados por IA
+summary: Valide código, pruebas y explicaciones de GitHub Copilot mediante comprobaciones funcionales, análisis estático, auditorías de dependencias
+  y verificación de intención.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/review-ai-generated-code
+  title: Review AI-generated code (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - start with functional checks
+  - codeql
+  - verify context and intent
+- url: https://docs.github.com/en/copilot/get-started/best-practices
+  title: Best practices for using GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - check copilot's work
+  - replace your expertise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una startup de logística acelera la entrega de funcionalidades adoptando GitHub Copilot en sus servicios de Python y TypeScript. Dos sprints después, una interrupción afecta a producción: un asistente de paginación generado por Copilot compila y supera las pruebas básicas del camino feliz, pero descarta silenciosamente el último elemento cuando el límite de página coincide con un múltiplo exacto de 25 e introduce una dependencia transitiva con una vulnerabilidad conocida. El responsable de ingeniería le pide establecer un flujo de validación repetible que cada desarrollador deba ejecutar antes de abrir un pull request.
+:::
 
 ## Lo que necesita saber
 
@@ -72,20 +99,34 @@ Review the diff in #file:src/pagination.ts against our API conventions in #file:
 
 Una vez que Copilot enumere los casos límite faltantes, escriba o inspeccione usted mismo las aserciones de prueba correspondientes y confirme que la prueba falla si rompe deliberadamente el límite desplazado por uno. Eso demuestra que la prueba verifica realmente la invariante en lugar de validar ciegamente un error.
 
-## Errores comunes
+### Hacer que cada capa de validación responda a una pregunta distinta
 
+Una revisión fiable comienza con el requisito, no con el diff generado. En el incidente de paginación, escriba la invariante prevista: con un tamaño de página de 25, cada elemento del resultado aparece exactamente una vez en todas las páginas, incluso cuando el total es múltiplo exacto de 25. Después, inspeccione la aritmética de límites del helper y cómo el llamador interpreta los números de página. Así se evita que una prueba repita sin más los supuestos de la implementación. Una prueba concreta debe incluir un resultado vacío, un elemento, 24 elementos, 25 elementos, 26 elementos y una página posterior cuando el total sea divisible por 25.
+
+El compilador y el linter responden si el código es sintácticamente válido y coherente con los tipos declarados y el estilo local. No demuestran que no se pierda un elemento. Una prueba unitaria puede verificar la invariante de paginación, mientras que una prueba de integración puede comprobar que la respuesta de la API y el comportamiento de continuación coincidan con el contrato del servicio. Revise las aserciones con el mismo cuidado que la implementación: una prueba que solo comprueba el total devuelto puede pasar por alto un elemento duplicado o el último registro omitido.
+
+La revisión de dependencias es una puerta aparte. Compare el manifiesto de paquetes y el archivo de bloqueo antes y después del cambio, identifique las incorporaciones directas y transitivas, y use el analizador de dependencias configurado para evaluar avisos conocidos. Si el helper puede usar una biblioteca ya presente, evite añadir un paquete nuevo sin un requisito. Que todas las pruebas pasen no demuestra que una dependencia recién incorporada reciba mantenimiento o esté libre de vulnerabilidades conocidas.
+
+El análisis estático y la revisión humana cubren otras clases de riesgo. Use CodeQL y las comprobaciones de seguridad del repositorio cuando estén configuradas; después, rastree cómo llega la entrada no confiable a la consulta o a la respuesta. Una revisión nueva con Copilot puede sugerir casos faltantes, pero es orientativa porque podría repetir el mismo supuesto erróneo. Un revisor humano debe comparar el diff con el ticket, las notas de arquitectura y la evidencia de pruebas. Registre qué comprobaciones se ejecutaron y qué establecieron. Así se proporciona a los futuros responsables una base reproducible para aprobar, en vez de una afirmación general de que la salida de IA parecía correcta.
+
+:::predict Evidencia: el paginador generado omite el último elemento cuando el total es exactamente 25, y el diff incorpora un paquete transitivo con un aviso conocido. ¿Qué comprobaciones de validación independientes deben bloquear la solicitud de incorporación de cambios?
+Respuesta: añada pruebas de límites que verifiquen la identidad de los elementos entre páginas, inspeccione el manifiesto y el archivo de bloqueo, ejecute el análisis de dependencias y pida una revisión humana que compare el comportamiento con el contrato de la API.
+:::
+
+:::warning Errores comunes
 - **Confiar en pruebas generadas por IA sin leer las aserciones**: Si Copilot escribe tanto una función con errores como pruebas unitarias que afirman el comportamiento erróneo, la suite de pruebas pasa mientras producción falla. Verifique siempre los resultados esperados desde los principios básicos.
 - **Omitir CodeQL o la revisión de dependencias en diffs pequeños**: Incluso un ayudante de cinco líneas puede introducir un patrón de denegación de servicio por expresiones regulares, una plantilla sin escapar o un paquete npm sin revisar.
 - **Validar en el mismo hilo de chat saturado**: Preguntar a Copilot "¿cometiste algún error?" dentro del mismo hilo que acaba de generar el código fomenta el sesgo de confirmación. Abra una sesión limpia o use Copilot code review.
 - **Comprobar solo la sintaxis y la ejecución del caso ideal**: Código que se ejecuta limpiamente con tres registros de muestra puede fallar con arreglos vacíos, entrada Unicode, cambios de zona horaria o límites exactos de lote.
 - **Confundir las pistas de seguridad de Copilot Chat con un SAST completo**: Copilot Chat detecta patrones comunes como XSS por `innerHTML`, pero GitHub advierte explícitamente no depender solo del chat para un análisis de seguridad exhaustivo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique por qué la salida de IA generativa debe validarse incluso cuando compila y tiene aspecto idiomático.
 - Ordene el flujo de validación: comience por comprobaciones funcionales (compilación, pruebas, análisis estático con CodeQL y Dependabot) y luego verifique contexto, intención de negocio y alineación arquitectónica.
 - Reconozca la limitación de validar código de IA únicamente con pruebas generadas por IA o en el mismo hilo conversacional.
 - Identifique qué herramientas automatizadas de GitHub complementan la revisión humana (CodeQL, Dependabot, secret scanning, GitHub Code Quality).
+:::
 
 ## Resumen
 

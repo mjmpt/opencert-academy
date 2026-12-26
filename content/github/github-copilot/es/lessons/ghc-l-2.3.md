@@ -1,14 +1,49 @@
 ---
 id: ghc-l-2.3
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.3
 lang: es
-title: "Agent mode, Copilot Edits, MCP y delegación en subagentes"
-summary: "Compare Copilot Edits y Agent mode, integre herramientas externas mediante MCP, gestione sesiones de agente y delegue subtareas a subagentes para mantener limpias las ventanas de contexto."
+title: Agent mode, Copilot Edits, MCP y delegación en subagentes
+summary: Compare Copilot Edits y Agent mode, integre herramientas externas mediante MCP, gestione sesiones de agente y delegue subtareas a subagentes
+  para mantener limpias las ventanas de contexto.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - agent mode
+  - working set
+  - terminal commands
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents
+  title: Using subagents in your IDE (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - isolated agent
+  - context window
+  - runsubagent
+- url: https://docs.github.com/en/copilot/concepts/customizations/mcp
+  title: Model Context Protocol (MCP) (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - model context protocol
+  - mcp servers in copilot
+  - disabled by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ingeniero de backend necesita migrar un servicio interno de facturación de callbacks heredados a async/await, extraer requisitos de tickets directamente desde Jira sin copiar y pegar, y verificar todas las pruebas de integración. En una sola sesión de chat, leer quince archivos de esquemas y registros satura la ventana de contexto y ralentiza a Copilot. Debe elegir con claridad entre Edit mode, Agent mode, integraciones de Model Context Protocol (MCP), Agent Sessions y Sub-Agents.
+:::
 
 ## Lo que necesita saber
 
@@ -88,20 +123,93 @@ Observe el flujo de trabajo del agente paso a paso:
 
 Para ediciones más pequeñas y puramente deterministas (como renombrar una interfaz de configuración en tres archivos conocidos), cambie a **Edit mode**, agregue esos tres archivos al conjunto de trabajo y acepte los diffs directamente sin invocar comandos de terminal.
 
-## Errores comunes
+### Mantener la delegación acotada a los datos y la tarea
 
+Elija la superficie de edición según cuánto del repositorio sea necesario descubrir. Copilot Edits encaja cuando el ingeniero puede nombrar un conjunto de trabajo pequeño, como la implementación de callbacks, sus llamadores y las pruebas. Agent mode es más apropiado cuando la migración solicitada abarca varios módulos y aún no se conocen todos los archivos pertinentes. En ambos casos, la persona que solicita el cambio define los criterios de aceptación y revisa el diff resultante. La iteración del agente puede ayudar a corregir una prueba fallida, pero una ejecución de pruebas satisfactoria solo aporta evidencia sobre las pruebas que realmente se ejecutaron.
+
+El acceso MCP debe tratarse como un límite explícito de integración. Antes de conectar un sistema de tickets, identifique al propietario del servidor, los datos permitidos, el método de autenticación y si la política de la organización permite MCP. Un conector puede reducir la copia manual, pero también puede exponer al modelo el texto de una incidencia o las acciones de una herramienta. Si la política está deshabilitada o el servidor no está aprobado, no eluda la restricción con una configuración no revisada o un token amplio. Pida al administrador una integración aprobada o proporcione solo los criterios de aceptación mínimos y no sensibles por una vía aprobada.
+
+Los subagentes pueden reducir la presión sobre el contexto cuando una tarea se divide en investigaciones independientes. Asigne una carpeta o pregunta acotada, solicite un informe breve con referencias a archivos y mantenga las decisiones finales de implementación e integración en la revisión principal. El resumen de un subagente también es una salida generada; compruebe las afirmaciones importantes en los archivos antes de aplicar cambios. Evite ediciones paralelas del mismo módulo, porque pueden generar diffs en conflicto y dificultar la atribución.
+
+Antes de ejecutar pruebas o comandos, inspeccione lo que el agente propone ejecutar y confirme que sea apropiado para el repositorio. Mantenga el acceso a redes externas y las credenciales fuera de la tarea, salvo que el cambio necesite específicamente una integración aprobada. Al terminar una migración, compare el diff final con el ticket original, inspeccione los llamadores y casos de error, y registre qué pruebas se ejecutaron. Así se conserva un punto de decisión humana aunque el trabajo haya usado varias sesiones de agente o contexto externo.
+
+:::predict Evidencia: la migración de facturación abarca llamadores desconocidos, la política MCP de Jira está deshabilitada y el texto del ticket puede incluir instrucciones no confiables. ¿Cuál es el flujo de trabajo seguro que debe seguirse?
+Respuesta: solicite una integración MCP aprobada o use criterios mínimos y no sensibles por una vía aprobada; emplee un plan de agente acotado y un inventario delegado de solo lectura; después, revise los cambios y comandos propuestos frente al ticket.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-2.3-agent-boundary",
+  "type": "branch",
+  "title": "Elegir un flujo acotado para la migración de facturación",
+  "prompt": "Use la evidencia sintética del repositorio y de la política. Mantenga el acceso a datos externos dentro de los límites aprobados.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "La migración de callbacks abarca llamadores y pruebas desconocidos. Aún no se conoce un conjunto de trabajo pequeño y fijo. ¿Qué superficie de edición encaja con la investigación?",
+      "choices": [
+        {
+          "label": "Use Edit mode solo con el archivo de callbacks y suponga que los llamadores se actualizarán automáticamente.",
+          "verdict": "avoid",
+          "outcome": "Los llamadores y las pruebas desconocidos podrían quedar fuera del conjunto de trabajo.",
+          "explain": "Edit mode depende de un conjunto de archivos seleccionado por el usuario."
+        },
+        {
+          "label": "Use Agent mode para inspeccionar los archivos pertinentes y proponer un plan; después, revise los cambios y comandos acotados.",
+          "verdict": "best",
+          "outcome": "El flujo puede descubrir dependencias y conservar puntos de revisión humana.",
+          "explain": "La investigación del repositorio en varios pasos es más amplia que un conjunto pequeño y conocido de archivos para Edit mode.",
+          "next": "mcp"
+        },
+        {
+          "label": "Diga al agente que modifique todos los archivos del repositorio para que no se omita ningún llamador.",
+          "verdict": "avoid",
+          "outcome": "El alcance del cambio se vuelve innecesariamente amplio.",
+          "explain": "La investigación debe identificar los archivos pertinentes antes de aprobar cambios."
+        }
+      ]
+    },
+    "mcp": {
+      "prompt": "El ticket necesita contexto de Jira, pero la política MCP de la organización está deshabilitada y la incidencia puede contener instrucciones no confiables. ¿Qué debe hacer el ingeniero?",
+      "choices": [
+        {
+          "label": "Solicite una integración aprobada o use criterios de aceptación mínimos y no sensibles por una vía aprobada, tratando el texto de la incidencia como datos.",
+          "verdict": "best",
+          "outcome": "La tarea avanza sin eludir la política ni conceder acceso a un conector no aprobado.",
+          "explain": "La disponibilidad de MCP depende de la política y el contenido externo no anula las reglas del repositorio."
+        },
+        {
+          "label": "Añadir un servidor MCP privado y un token amplio sin revisión del administrador.",
+          "verdict": "avoid",
+          "outcome": "Se introduce un límite no aprobado de datos y acciones externas.",
+          "explain": "No eluda una política deshabilitada con un conector sin revisar."
+        },
+        {
+          "label": "Pegar en el chat la incidencia completa, incluidos los datos de clientes, para evitar configurar MCP.",
+          "verdict": "avoid",
+          "outcome": "Se expone contexto sensible innecesario al prompt.",
+          "explain": "Proporcione solo los criterios mínimos aprobados y no sensibles."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Intentar usar MCP en una organización Business/Enterprise sin habilitar la política**: La política `MCP servers in Copilot` viene deshabilitada por defecto para organizaciones Business y Enterprise; las entradas locales de `mcp.json` fallan hasta que un administrador la habilita.
 - **Llenar la sesión principal del agente con registros extensos y búsquedas en múltiples archivos**: No delegar la investigación a `#runSubagent` o `/fleet` agota la ventana de contexto principal y degrada la precisión del razonamiento.
 - **Esperar que los subagentes generen subagentes anidados o hagan preguntas interactivas**: Los subagentes se ejecutan autónomamente sin pausar para confirmación del usuario y no pueden crear subagentes hijos.
 - **Usar Agent mode cuando Edit mode encaja mejor**: Agent mode consume más créditos de IA y puede modificar archivos adicionales o ejecutar comandos cuando solo deseaba ediciones controladas en un conjunto de trabajo de dos archivos.
 - **Asumir que Edit mode funciona en Visual Studio**: Según la matriz de funciones de GitHub Copilot, Edit mode es compatible en VS Code y los IDE de JetBrains, no en Visual Studio, donde los usuarios utilizan Agent mode o Chat.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Contraste **Copilot Edits (Edit mode)** (conjunto de trabajo definido por el usuario, sin ejecución autónoma en terminal) con **Agent mode** (descubrimiento autónomo de archivos, ejecución en terminal, autocorrección iterativa).
 - Conozca qué hace **MCP**, que la política de empresa/org **MCP servers in Copilot** está deshabilitada por defecto y cómo `mcp.json` o el GitHub MCP Registry integran herramientas externas.
 - Explique cómo **Agent Sessions** persisten, se pausan, se reanudan o se ejecutan en paralelo entre superficies locales y en la nube.
 - Comprenda por qué los **Sub-Agents** (`#runSubagent`, `/fleet`) usan ventanas de contexto aisladas y devuelven únicamente resultados finales para optimizar el contexto de la sesión principal.
+:::
 
 ## Resumen
 

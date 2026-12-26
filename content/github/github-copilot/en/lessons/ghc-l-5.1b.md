@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team maintains two high-friction artifacts: a 15-year-old Perl CLI utility that validates inventory text files and a legacy Python 2/Flask monolith that must migrate incrementally to TypeScript without halting weekly feature releases. At the same time, QA needs realistic JSON and SQL seed datasets covering international addresses, edge-case dates, and boundary order totals without ever touching production customer data. You need a safe workflow for generating sample data and modernizing legacy systems with GitHub Copilot.
+:::
 
 ## What you need to know
 
@@ -96,19 +96,91 @@ Third, for a multi-module legacy rewrite, commit a `REWRITE_PLAN.md` at the repo
 
 By isolating each migrated piece behind a thin wrapper and running existing integration tests on every PR, the team ships new features continuously while shrinking legacy code safely.
 
-## Common pitfalls
+### Worked diagnostic: keep generated fixtures inside the schema
 
+Generated sample data is useful only when it tests the intended interface. The example request has a defined shape, currency expectations, order categories, and invalid cases. Separate valid records from deliberately malformed records so a test does not accidentally use a negative quantity as an ordinary order. Give every fixture a clear role, such as a valid USD order, a valid EUR order, a missing optional field, or an invalid currency string. Assert which records should be accepted and which should produce a validation error.
+
+For legacy translation, create a small synthetic golden set before asking for a rewrite. Include ordinary input, empty input, a missing path, and a binary-file case if the existing utility handles files. Compare exit status, standard output, standard error, and resulting data, not just whether the new program compiles. Preserve path checks and ordering where callers rely on them. If output format or error behavior should change, document the change and update expected fixtures deliberately.
+
+Modernization is easier in small steps. First ask for a translation that preserves current behavior, then run the golden set. Only after parity is established should the team consider a separate cleanup. This makes regressions attributable. Keep fixtures synthetic and avoid copying customer names, account identifiers, or production records into prompts.
+
+:::predict Evidence: a generated fixture marked valid contains quantity -2, but the request reserves negative quantities for malformed-input coverage. The test passes because it only checks that JSON parses. What should the reviewer do?
+Do not treat parsing as schema validation. Move the negative quantity into an explicitly invalid fixture, assert the intended validation result, and add a genuinely valid record with a positive quantity. Check the full required schema and expected outcomes before using the fixture to judge a translation or implementation.
+:::
+
+```oca-lab
+{
+  "id": "ghc-5-1b-legacy-parity",
+  "type": "branch",
+  "title": "Preserve legacy behavior during translation",
+  "prompt": "Synthetic migration evidence: a legacy utility returns rows in input order, reports a missing file on standard error with a nonzero exit status, and skips binary input. Its translation compiles, but its test checks one ordinary text file. Choose the next review step, then parity evidence.",
+  "trademark": "Illustrative GitHub Copilot workflow exercise using synthetic team evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The translation compiles but has one ordinary-file test. What should happen before modernization?",
+      "choices": [
+        {
+          "label": "Approve it because compilation proves equivalent behavior.",
+          "verdict": "avoid",
+          "outcome": "Compilation does not compare observable outputs or failure cases.",
+          "explain": "Use parity evidence, not compilation alone."
+        },
+        {
+          "label": "Rewrite the interface and error messages before capturing old behavior.",
+          "verdict": "avoid",
+          "outcome": "Changing the contract first makes translation parity harder to determine.",
+          "explain": "Separate translation from intentional changes."
+        },
+        {
+          "label": "Build a synthetic golden set for ordinary, empty, missing-path, and binary cases.",
+          "verdict": "best",
+          "outcome": "The set exercises the stated behaviors before cleanup begins.",
+          "explain": "Define expected behavior for each case first.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The golden set is ready. Which comparison gives meaningful parity evidence?",
+      "choices": [
+        {
+          "label": "Compare only successful exit on the ordinary file.",
+          "verdict": "avoid",
+          "outcome": "That misses output order, errors, and missing and binary cases.",
+          "explain": "A happy path cannot establish parity."
+        },
+        {
+          "label": "Compare source length and variable names.",
+          "verdict": "avoid",
+          "outcome": "Textual similarity does not establish equivalent behavior.",
+          "explain": "Compare outcomes, not code appearance."
+        },
+        {
+          "label": "Compare exit status, stdout, stderr, and resulting data for each case.",
+          "verdict": "best",
+          "outcome": "The comparison covers observable behavior listed in the synthetic evidence.",
+          "explain": "Use identical fixtures for both versions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Pasting real production rows to ask for "more sample data like this"**: Copying production PII or financial logs into chat creates privacy and compliance exposure; prompt from schemas and synthetic constraints instead.
 - **Attempting a big-bang rewrite in a single prompt or PR**: Giant rewrites mix architectural changes with translation bugs and become impossible for humans to review safely.
 - **Mixing redesign with translation**: Changing business logic or API shapes while translating languages breaks parity tests and hides regressions.
 - **Forgetting edge-case security checks during legacy translation**: Legacy scripts often contain bespoke path-traversal or binary checks; verify every defensive guard survives translation.
 - **Modernizing without end-to-end tests in place**: Without automated integration tests gating merges, subtle behavior drift reaches production unnoticed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how to prompt Copilot for **synthetic sample data** using schemas and boundary constraints without exposing real PII.
 - Understand best practices for **code translation** (preserve exact functionality, error semantics, and security checks; verify with parity tests).
 - Recall GitHub's incremental **legacy modernization** principles: `REWRITE_PLAN.md`, **"translate first, redesign later"**, small piece-by-piece PRs with thin wrappers, automated CI tests, and branch rulesets.
+:::
 
 ## Summary
 

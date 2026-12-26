@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering team wants consistent pull request reviews, faster onboarding for new hires reading legacy microservices, and standardized test-generation prompts across VS Code and GitHub.com. Currently, developers paste the same style rules into Copilot Chat every morning, write vague PR descriptions, and ask how Copilot Spaces differs from normal chat or how GitHub Spark fits into prototyping. You need to standardize the team's Copilot workflow using code review, Spaces, PR summaries, custom instructions, prompt files, and Chat commands.
+:::
 
 ## What you need to know
 
@@ -106,20 +106,34 @@ Review the selected endpoint or #file for:
 
 Finally, create an organization-owned **Copilot Space** named `Payments Architecture`, attach the core service repositories plus your incident runbook Markdown notes, and grant `viewer` access to the engineering organization so new hires ask grounded questions against live synced files instead of interrupting senior engineers.
 
-## Common pitfalls
+### Give each collaboration surface a clear job
 
+Repository custom instructions are best for stable rules that should apply repeatedly, such as the supported runtime, build command, logging restrictions, and how to add dependencies. Path-specific instruction files can tailor those rules to a subset of files. A prompt file is better for an on-demand checklist such as reviewing an API endpoint or generating a test plan. It should declare the task inputs clearly and avoid embedding sensitive examples. Neither mechanism should be treated as enforcement: branch protections, CI, permissions, and human review remain the controls that determine what can merge.
+
+A Copilot Space can collect selected repositories and notes as a shared context for a topic. For an onboarding Space, choose source repositories and runbooks that the intended audience is allowed to see, then verify that the attached sources are current and that sharing is limited to the intended viewers. The Space can make repeated questions easier to ground in team material, but it does not replace checking a claim in the source file or obtaining approval for a production change.
+
+Review comments and pull request summaries are also inputs to a human workflow. A generated summary should be checked against the actual diff before publication. Review comments should be evaluated for correctness and relevance, including whether they identify a real defect or merely restate a style preference. Authors should keep the final description accurate and reviewers should retain the approval responsibility required by the repository.
+
+Spark is mentioned in this lesson as a product lifecycle topic. When teaching a lifecycle status, use the dates and official announcement already cited in the course source rather than presenting a historical status as current without verification. For routine practice, focus on the durable distinctions covered here: a Space supplies curated context, instructions provide recurring guidance, prompt files provide reusable task templates, and code review or summaries assist a pull request workflow. Keep those roles separate so a convenience feature does not silently become the team's security boundary.
+
+:::predict Evidence: the team repeats the same SQL rules in chat, wants an on-demand endpoint checklist, and asks whether an AI pull request summary can satisfy a required approval. Which tools map to these needs?
+Answer: put recurring rules in repository or path-specific custom instructions, use a prompt file for the endpoint checklist, and keep human approval because a generated summary or review comment does not replace it.
+:::
+
+:::warning Common pitfalls
 - **Putting task-specific prompts into `.github/copilot-instructions.md`**: Packing every one-off template into always-on instructions bloats every chat prompt and dilutes guidance; move on-demand tasks to `.github/prompts/*.prompt.md`.
 - **Typing a partial PR description before clicking Copilot Summary**: Copilot ignores existing text in the PR description field during summary generation; start with an empty field or generate first, then add notes.
 - **Mixing multiple organizations' private repos into one Space**: Mixing data across different organizations or private/org boundaries in a Space can break chat compatibility in Copilot in the cloud.
 - **Assuming Copilot code review blocks merges by default**: Because Copilot posts `Comment` reviews by default, repository branch protections still require human approval rules.
 - **Using Copilot Chat for non-coding trivia or unverified facts**: Chat is scoped to coding tasks and subject to non-determinism and model limits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish **custom instructions** (always-on, automatic: personal, repo-wide `.github/copilot-instructions.md`, path-specific `.github/instructions/*.instructions.md`, `AGENTS.md`, organization) from **prompt files** (`.github/prompts/*.prompt.md`, manually invoked).
 - Know how **Copilot code review** works (severity labels, default `Comment` review status, `Fix with Copilot`, custom instruction support) and how **PR summaries** ignore existing description text.
 - Understand **Copilot Spaces** (synced multi-source context containers available on all plans including Free, org vs personal sharing roles) and **GitHub Spark** (natural-language app prototyping concept and its transition into Copilot workflows).
 - Identify Copilot Chat context mechanisms (`@` mentions, `/` slash commands, model choices, feedback collection).
+:::
 
 ## Summary
 

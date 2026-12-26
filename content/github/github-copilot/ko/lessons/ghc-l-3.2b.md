@@ -1,14 +1,48 @@
 ---
 id: ghc-l-3.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: ko
-title: "LLM과 GitHub Copilot의 한계"
+title: LLM과 GitHub Copilot의 한계
 summary: 컨텍스트 제한, 학습 데이터 기준 시점, 희소 기술 스택, 비결정성 등 대규모 언어 모델과 GitHub Copilot의 구조적 및 실무적 한계를 이해합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - context window
+  - measured in tokens
+  - accumulates
+- url: https://docs.github.com/en/copilot/responsible-use/chat
+  title: 'Application card: GitHub Copilot Chat (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - not designed to answer non-coding questions
+  - primary supported language
+  - english
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/5-github-copilot-large-language-models
+  title: GitHub Copilot Large Language Models (LLMs) (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - large language models
+  - fine-tuning
+  - training data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 플랫폼 팀이 TypeScript와 React를 사용하는 웹 프론트엔드 팀과, 내부 독점 C 방언 및 지난달에 새로 출시된 RTOS SDK를 사용하는 임베디드 펌웨어 팀에 GitHub Copilot을 도입합니다. 프론트엔드 팀은 뛰어난 제안을 받는 반면, 펌웨어 팀은 존재하지 않는 API 함수를 만들어 내거나, 실행할 때마다 다른 답변을 내놓거나, 긴 디버깅 스레드에서 20개 메시지 전에 언급한 요구사항을 잊어버린다고 보고합니다. 여러분은 LLM과 Copilot의 구체적인 기술적 한계와 팀이 이를 보완하는 방법을 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -76,20 +110,91 @@ VS Code에서는 Chat 입력 상자 근처의 작은 컨텍스트 창 원형 아
 
 셋째, Copilot Chat은 소프트웨어 개발 외의 범용 오라클이 아니며, 제품과 코드 식별자를 정확히 유지하면서 명확한 영어 기술 프롬프트를 사용할 때 가장 안정적으로 작동한다는 점을 유념하십시오.
 
-## 흔한 실수
+### 모델 한계를 검토 가능한 워크플로로 전환하기
 
+프런트엔드 팀과 펌웨어 팀이 활용할 수 있는 증거는 서로 다릅니다. 널리 사용되는 TypeScript 및 React 스택에서도 잘못된 제안이 나올 수 있으며, 독점 C 방언과 최근 RTOS SDK는 모델이 예측에 활용할 익숙한 자료가 적습니다. 어느 경우든 검토자는 유창함을 증거로 취급하지 말고 제안을 저장소 인터페이스와 테스트에 대조해야 합니다. 펌웨어 작업의 진실의 원천은 버전이 관리되는 SDK 참조 자료와 프로젝트에 문서화된 할당 및 반환 값 규칙입니다.
+
+이러한 규칙을 보존할 수 있도록 프롬프트를 간결하게 유지하세요. 실패한 함수, 관련 헤더, 간결한 컴파일러 또는 테스트 오류를 첨부합니다. 컨텍스트 표시기가 거의 가득 찼다면 관련 없는 로그를 계속 가져오지 말고 필요한 상태를 요약한 뒤 새 집중 스레드를 시작하세요. 구현 후에는 프로젝트의 결정적 테스트와 정적 검사를 실행합니다. 이 워크플로는 컨텍스트 손실과 학습 데이터 부족 문제를 다루지만, 모델이 동시성 안전성, 메모리 안전성 또는 프로덕션 장치 동작을 단독으로 인증할 수 있다고 주장하지 않습니다.
+
+:::predict 펌웨어 관련 장시간 채팅에서 여러 빌드 로그로 컨텍스트 표시기가 거의 가득 찼고 Copilot이 초기 RTOS 제약을 잊었습니다. SDK는 지난달 출시되었으며 열린 파일에도 없습니다. 어떤 두 가지 한계가 드러났고 팀은 무엇을 제공해야 합니까?
+
+**답변:** 유한한 컨텍스트 창에서 초기 제약이 빠질 수 있으며, 학습 데이터 컷오프나 희소한 API로 인해 SDK 호출을 지어낼 수 있습니다. 최소한의 증거만 포함하는 새 집중 스레드를 시작하고 현재의 권위 있는 SDK 시그니처를 적용 가능한 지침 파일이나 열린 참조 자료로 제공합니다. 그런 다음 테스트로 동작을 확인하세요.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-3.2b-firmware-context-recovery",
+  "type": "branch",
+  "title": "누락된 펌웨어 컨텍스트 복원하기",
+  "prompt": "컨텍스트 창과 SDK 증거를 사용하여 범위가 제한된 다음 단계를 선택하세요.",
+  "trademark": "합성 증거를 사용하는 GitHub Copilot 관리 및 워크플로 학습용 예시입니다.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "긴 빌드 로그가 여러 개 쌓여 컨텍스트 표시기가 거의 가득 찼습니다. Copilot은 인터럽트 핸들러에서 힙 메모리를 할당하지 말라는 초기 요구사항을 누락했습니다. 다음 요청 전에 이 제약을 복원하는 가장 좋은 방법은 무엇입니까?",
+      "choices": [
+        {
+          "label": "기존 대화에 로그를 계속 추가해 기록에서 이전 요구사항을 반복합니다.",
+          "verdict": "avoid",
+          "outcome": "대화 기록이 늘어나면 동일한 유한 컨텍스트 예산을 놓고 경쟁하므로 누락된 제약이 안정적으로 복원되지 않습니다.",
+          "explain": "누적 컨텍스트를 줄이고 활성 요청에 중요한 요구사항을 다시 명시하세요."
+        },
+        {
+          "label": "독점 SDK의 이름만 보고 Copilot이 제약을 추론하도록 요청합니다.",
+          "verdict": "avoid",
+          "outcome": "이 강의에 설명된 희소 언어와 비공개 라이브러리의 한계 때문에 이름만으로는 모델이 해당 규칙을 모를 수 있습니다.",
+          "explain": "권위 있는 제약과 인터페이스를 명시적으로 제공하세요."
+        },
+        {
+          "label": "실패한 함수와 관련 상태 헤더만 포함하는 집중 스레드를 시작하고 메모리 할당 금지 제약을 다시 명시하세요.",
+          "verdict": "best",
+          "outcome": "새 요청은 관련 컨텍스트를 적게 포함하면서 중요한 규칙을 명확히 합니다.",
+          "explain": "긴 기록 때문에 초기 제약이 밀려난 경우 새롭고 최소한의 컨텍스트가 도움이 됩니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "새 SDK의 현재 시그니처는 모델 학습 스냅샷이나 열린 컨텍스트에 없습니다. 구현을 요청하기 전에 팀이 추가할 내용은 무엇입니까?",
+      "choices": [
+        {
+          "label": "API가 자명하다고 말하는 더 긴 자연어 요청을 작성합니다.",
+          "verdict": "avoid",
+          "outcome": "사용할 수 없거나 독점적인 API가 자명하다고 말해도 시그니처나 계약이 제공되지는 않습니다.",
+          "explain": "주장에 의존하지 말고 실제 참조 자료나 예시를 첨부하세요."
+        },
+        {
+          "label": "SDK 버전을 언급하지 않고 자신 있는 답변을 요청합니다.",
+          "verdict": "avoid",
+          "outcome": "자신감만으로 버전 불확실성이 해소되거나 추정한 호출이 존재한다고 입증되지는 않습니다.",
+          "explain": "대상 SDK를 명시하고 현재 지원되는 인터페이스를 제공하세요."
+        },
+        {
+          "label": "현재의 권위 있는 API 시그니처와 적용 가능한 로컬 지침을 추가한 다음 기대 동작을 테스트합니다.",
+          "verdict": "best",
+          "outcome": "프롬프트가 최신 증거를 제공하며 구현은 여전히 결정적 검사를 통과해야 합니다.",
+          "explain": "컷오프에 따른 정보 부족을 보완할 최신 참조 자료를 제공하고 실행 동작을 독립적으로 검증하세요."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **여러 기능을 다루며 50턴짜리 단일 채팅 스레드를 유지하기**: 누적된 빌드 로그와 오래된 코드 스니펫이 초기 규칙을 컨텍스트 창 밖으로 밀어내고 AI credit 사용량을 부풀립니다.
 - **Copilot이 다른 리포지토리의 사내 비공개 라이브러리를 자동으로 안다고 가정하기**: Spaces, MCP 또는 열린 탭으로 연결하지 않으면 Copilot은 별도 리포지토리를 전혀 볼 수 없습니다.
 - **동일한 프롬프트에서 항상 완전히 같은 답변이 나오길 기대하기**: 비결정성 때문에 프롬프트 파일과 사용자 지정 지침은 스타일을 안내하고, 실제 동작은 매번 자동화된 테스트로 검증해야 합니다.
 - **코딩과 무관한 비즈니스나 법률 자문에 Copilot Chat을 사용하기**: Copilot Chat은 비코딩 주제를 다루지 않도록 범위가 제한되어 있으며 법률, 규정 준수 또는 도메인 전문가를 대체할 수 없습니다.
 - **깊은 추론과 빠른 자동 완성에서 모델 선택을 무시하기**: 복잡한 다중 파일 아키텍처 추론에 작고 빠른 자동 완성 모델을 사용하면 오류가 늘어나고, 반대로 단순 편집에 무거운 추론 모델을 쓰면 지연 시간만 늘어납니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **토큰 컨텍스트 창** 내에서 경쟁하는 구성 요소(시스템 지침, 도구 스키마, 사용자 프롬프트, 모델 응답, 도구 출력)와 긴 세션이 정확도를 떨어뜨리는 이유를 파악하십시오.
 - **학습 데이터 기준 시점**, **언어/프레임워크 편중**, **교차 리포지토리 사각지대**, **비결정성**을 설명할 수 있어야 합니다.
 - Copilot Chat의 의도된 범위(코딩 작업, 기본 지원 언어는 영어)와 테스트나 도구를 실행하지 않고는 LLM이 런타임 동작을 검증할 수 없는 이유를 이해하십시오.
 - 각 한계에 맞는 해결책을 선택하십시오(창 소진 시 `/new` 또는 `/context`, 희소 SDK에는 퓨샷 예시나 사용자 지정 지침, 외부 컨텍스트에는 Spaces 또는 MCP).
+:::
 
 ## 요약
 

@@ -1,14 +1,55 @@
 ---
 id: ghc-l-2.3b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.3
 lang: ja
 title: コードレビュー、Spaces、Spark、カスタム指示、プロンプトファイル
 summary: Copilot code review、Spaces、PR summaries、custom instructions、prompt files、Chat slash commands を活用してリポジトリの品質を標準化し、Spark のライフサイクルを理解する。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
+  title: Using GitHub Copilot code review (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot code review
+  - fix with copilot
+  - comment
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces
+  title: About GitHub Copilot Spaces (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot spaces
+  - evergreen expert
+  - copilot free
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions
+  title: Custom instructions for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - personal instructions
+  - repository custom instructions
+  - organization custom instructions
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files
+  title: Prompt files for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - .prompt.md
+  - .github/prompts/
+  - standalone markdown templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 エンジニアリングチームは、一貫したプルリクエストレビュー、レガシーマイクロサービスを読む新入社員のオンボーディングの迅速化、VS Code と GitHub.com で共通のテスト生成プロンプトの標準化を目指しています。現在、開発者は毎朝 Copilot Chat に同じスタイルルールを貼り付け、曖昧な PR の説明を書き、Copilot Spaces と通常のチャットの違いや、GitHub Spark がプロトタイピングにどう役立つのかを尋ねています。コードレビュー、Spaces、PR summaries、custom instructions、prompt files、Chat commands を使って、チームの Copilot ワークフローを標準化する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -82,20 +123,34 @@ Review the selected endpoint or #file for:
 
 最後に、組織所有の `Payments Architecture` という名前の **Copilot Space** を作成し、主要なサービスリポジトリとインシデント対応手順書の Markdown メモを追加します。エンジニアリング組織に `viewer` アクセスを付与すると、新入社員はシニアエンジニアの作業を中断することなく、同期される最新ファイルを根拠に質問できます。
 
-## よくある落とし穴
+### 共同作業の各サーフェスに役割を与える
 
+リポジトリ カスタム指示は、サポート対象ランタイム、ビルド コマンド、ログ制限、依存関係の追加方法など、繰り返し適用する安定したルールに適しています。パス固有の指示ファイルは、ファイルの一部に別のルールを適用する場合に使えます。プロンプト ファイルは、APIエンドポイントのレビューやテスト計画の生成など、必要時に使うチェックリストに適しています。入力内容を明確に指定し、機密情報を含む例を埋め込まないでください。どの仕組みも強制制御として扱ってはいけません。マージ可否を決めるのは、引き続きブランチ保護、CI、権限、人間レビューです。
+
+Copilot Spaceには、あるトピックに関する選択済みリポジトリやメモを共有コンテキストとしてまとめられます。オンボーディング用Spaceを作る場合、対象ユーザーに閲覧権限があるリポジトリとランブックを選び、添付ソースが最新で共有範囲が意図した閲覧者に限られていることを確認します。Spaceはチーム資料に基づく質問をしやすくしますが、主張をソース ファイルと照合することや、本番変更の承認に代わるものではありません。
+
+レビュー コメントやPull Request要約も、人間のワークフローへの入力です。生成された要約は、公開前に実際の差分と照合します。レビュー コメントが正しく関連性があるか、実際の不具合を示しているか、単にスタイル上の好みを言い換えているだけかを評価します。作成者は最終説明を正確に保ち、レビュー担当者はリポジトリで求められる承認責任を保持します。
+
+Sparkはこのレッスンでは製品ライフサイクルの題材として扱います。ライフサイクル状況を教える場合、コースで引用されている公式発表の日付を使い、確認せずに過去の状態を現在の情報として提示しないでください。日常の実践では、ここで扱う持続的な区別に重点を置きます。Spaceは整理されたコンテキストを提供し、指示は繰り返し適用されるガイダンスを提供し、プロンプト ファイルは再利用可能なタスク テンプレートを提供し、コードレビューや要約はPull Requestのワークフローを支援します。利便機能がチームのセキュリティ境界に変わらないよう、役割を分けてください。
+
+:::predict 根拠: チームは同じSQLルールを毎回チャットに貼り付け、必要時に使うエンドポイント チェックリストを求めています。また、AIによるPull Request要約が必須承認を満たすか尋ねています。これらの要件に合うツールは何ですか？
+回答: 繰り返し適用するルールはリポジトリまたはパス固有のカスタム指示に置き、エンドポイント チェックリストにはプロンプト ファイルを使います。生成要約やレビュー コメントは人間承認の代わりにならないため、承認を維持します。
+:::
+
+:::warning よくある落とし穴
 - **タスク固有のプロンプトを `.github/copilot-instructions.md` に入れる**: 一度限りのテンプレートを常時適用する指示に詰め込むと、すべてのチャットプロンプトが肥大化し、指針が薄まります。オンデマンドのタスクは `.github/prompts/*.prompt.md` に移してください。
 - **Copilot Summary をクリックする前に PR の説明を一部入力する**: Copilot は概要の生成時に PR の説明欄にある既存テキストを無視します。空欄から始めるか、先に概要を生成してからメモを追加してください。
 - **複数の組織の非公開リポジトリを1つの Space に混在させる**: Space 内で異なる組織や非公開／組織の境界をまたいでデータを混在させると、Copilot in the cloud でチャットが正しく動作しないことがあります。
 - **Copilot code review がデフォルトでマージをブロックすると考える**: Copilot はデフォルトで `Comment` レビューを投稿するため、リポジトリのブランチ保護では引き続き人間の承認ルールが必要です。
 - **Copilot Chat でコーディング以外の雑学や未検証の事実を尋ねる**: Chat はコーディングタスク向けに設計されており、結果は非決定的で、モデルの制限も受けます。
+:::
 
-## 試験の重点項目
-
+:::exam-lens 試験の重点項目
 - **Custom instructions**（常時適用、自動：personal、リポジトリ全体の `.github/copilot-instructions.md`、パス固有の `.github/instructions/*.instructions.md`、`AGENTS.md`、organization）と、**prompt files**（`.github/prompts/*.prompt.md`、手動で呼び出す）の違いを見分ける。
 - **Copilot code review** の仕組み（重大度ラベル、デフォルトの `Comment` レビュー状態、`Fix with Copilot`、カスタム指示への対応）と、**PR summaries** が既存の説明テキストを無視することを理解する。
 - **Copilot Spaces**（Free を含むすべてのプランで利用可能な、複数ソースの同期コンテキストコンテナ、組織と個人で異なる共有ロール）と、**GitHub Spark**（自然言語によるアプリのプロトタイピングという概念と Copilot ワークフローへの移行）を理解する。
 - Copilot Chat のコンテキスト指定方法（`@` mentions、`/` slash commands、モデル選択、フィードバック収集）を把握する。
+:::
 
 ## まとめ
 

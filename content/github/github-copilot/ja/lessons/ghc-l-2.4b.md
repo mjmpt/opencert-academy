@@ -1,14 +1,41 @@
 ---
 id: ghc-l-2.4b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.4
 lang: ja
 title: REST APIを使用したCopilotのアクティビティ監査とサブスクリプション管理
 summary: エンタープライズおよびOrganizationの監査ログでポリシーとシートの変更を追跡し、GitHub REST APIを使用してCopilotシート管理を自動化します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs
+  title: Reviewing audit logs for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - action:copilot
+  - actor:copilot
+  - 180 days
+- url: https://docs.github.com/en/rest/copilot/copilot-user-management
+  title: REST API endpoints for Copilot user management (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - get copilot seat information and settings for an organization
+  - manage_billing:copilot
+  - github copilot business
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 コンプライアンス監査の後、セキュリティチームは、Copilotシートの割り当てまたは取り消し、ポリシーの切り替え、GitHub.comでのエージェントによるアクティビティが発生するたびに記録した週次レポートを求めています。一方、IT運用チームは、GitHub UIを操作する代わりにAPIを通じてシート数を確認し、エンジニアリングチームのCopilot Businessライセンスを割り当てたり削除したりするオンボーディングスクリプトを自動化したいと考えています。監査ログのクエリとGitHub Copilot REST APIを組み合わせる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -106,20 +133,85 @@ curl -L -X DELETE \
 
 ライセンスのクリーンアップを自動化する場合、シートを取り消す前に`/billing/seats`の`last_activity_at`を照合し、一時休暇中の開発者をHRポリシーに従って扱えるようにしてください。また、監査イベントは180日を超えて保持できるよう、SIEMに保存してください。
 
-## よくある落とし穴
+:::predict 監査ログには、アクターが自動化システムであるシート割り当てイベントが記録されています。シートAPIでは、あるメンバーの `last_activity_at` が92日前です。この証拠だけで割り当てた個人を特定したり、シートを取り消したりできますか。
 
+**回答:** できません。チーム単位の割り当てイベントでは、変更した人ではなくシステムや自動処理がアクターとして表示されることがあります。また、利用が古いというだけでは、人事ポリシー上そのシートを回収してよいとは判断できません。操作の前にチーム所属の証拠と、休職および回収に関する組織の規則を照合します。
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-2.4b-audit-seat-review",
+  "type": "branch",
+  "title": "シート変更の前に証拠を確認する",
+  "prompt": "合成した監査ログとシート記録を使い、レビュー可能な管理判断を行います。",
+  "trademark": "合成した証拠を使うGitHub Copilot管理・ワークフロー学習用の例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "`backend-platform` のチーム単位の割り当てイベントでは、`actor: github-actions[bot]` となっています。シートAPIには `last_activity_at` が古いメンバーが1人いますが、チーム所属イベントや休職状況は添付されていません。次に行う、根拠に基づいた手順は何ですか。",
+      "choices": [
+        {
+          "label": "古い利用時刻を理由に、直ちにシートを取り消す。",
+          "verdict": "avoid",
+          "outcome": "利用時刻が古いだけでは、メンバーが休職中か、HRポリシー上回収の対象かは分かりません。",
+          "explain": "利用状況は確認の手掛かりとして扱い、回収前に組織の休職および回収ルールを適用します。"
+        },
+        {
+          "label": "シートを割り当てた個人として `github-actions[bot]` を報告する。",
+          "verdict": "avoid",
+          "outcome": "このアクターフィールドは、チーム単位の割り当てに関する人間の判断者を示していません。",
+          "explain": "イベントに自動処理が表示される場合があります。このアクターから個人を推測しないでください。"
+        },
+        {
+          "label": "チーム所属の監査イベントと割り当てを照合し、変更前に承認済みの休職および回収ポリシーを確認する。",
+          "verdict": "best",
+          "outcome": "これにより、システムアクターを誤って個人に帰属させず、シートに対する操作の適格性を確認できます。",
+          "explain": "チーム単位の割り当てイベントでは自動アクターが表示される場合があります。メンバーシップの証拠とポリシーを確認します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ユーザーはチームを離れました。新しいシートレビューでは、個人への直接割り当てが別にあり、チーム経由のアクセスは残っておらず、取り消し保留中でもないことを確認しました。ポリシー上このシートの回収は許可されています。管理者は何を行い、何を記録すべきですか。",
+      "choices": [
+        {
+          "label": "チームに割り当てられたシートをすべて削除し、苦情が出るか確認する。",
+          "verdict": "avoid",
+          "outcome": "この証拠ではチーム全体の削除を正当化できず、利用中メンバーのアクセスまで取り消す可能性があります。",
+          "explain": "レビュー済みのアカウントと承認済みの操作に限定します。"
+        },
+        {
+          "label": "`repo` 権限だけのトークンを使い、応答に本文がなければ成功したとみなす。",
+          "verdict": "avoid",
+          "outcome": "文書化された課金操作には課金管理権限が必要です。本文が空であることだけでは成功の証拠になりません。",
+          "explain": "必要な認可を使い、応答と監査イベントを確認します。"
+        },
+        {
+          "label": "承認済みの書き込み権限で、そのユーザー名の取り消しをスケジュールし、監査記録とAPI結果を保存する。",
+          "verdict": "best",
+          "outcome": "操作を対象アカウントに限定し、判断と結果を記録できます。",
+          "explain": "選択したユーザーの削除は、課金サイクルの終了時に取り消しをスケジュールします。保留中の状態を確認して有効日を記録します。チームメンバーシップが別途アクセスを維持する可能性があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **開発者のローカルIDEプロンプトを監査ログで検索する**: ローカルの補完候補やIDEのチャットプロンプトはエンタープライズ監査ログに保存されません。記録されるのはプラン、ポリシー、シート、GitHub.comでのエージェントイベントのみです。
 - **`repo`スコープのみのトークンをCopilot billingエンドポイントに使用する**: Copilotユーザー管理エンドポイントには、Classic tokenの場合は`manage_billing:copilot`（読み取り専用の呼び出しでは`read:org`）、Fine-grained tokenの場合は**GitHub Copilot Business**権限が必要です。
 - **シートの課金はIDEへの初回サインイン時に始まると考える**: ユーザーがCopilotを一度も開かなくても、シートを割り当てた時点で課金が始まります。
 - **複数年のコンプライアンスに180日間のGitHub監査ログだけを頼る**: SIEMストリーミングを設定していない場合、180日より前のイベントはGitHubの監査ログから失効します。
 - **`selected_usernames`ではなく`selected_users`をpayloadに指定する**: `selected_users`エンドポイントが受け付けるJSONキーは`selected_usernames`です。一方、`selected_teams`が受け付けるキーは`selected_teams`です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 監査ログの修飾子（`action:copilot`、`action:copilot.cfb_seat_assignment_created`、`actor:Copilot`）、**180日間**の保持期間、SIEMへのストリーミングの推奨、ローカルプロンプトは記録されないことを把握する。
 - `/orgs/{org}/copilot/billing`配下にある主要なCopilot REST APIエンドポイント（`/billing`、`/billing/seats`、`/billing/selected_teams`、`/billing/selected_users`）と、それぞれのHTTPメソッドを覚える。
 - 必要なトークン権限（`manage_billing:copilot`、`read:org`、またはFine-grained tokenの**GitHub Copilot Business** Organization権限）を確認する。
 - Copilotシートの課金は割り当て時に開始され、サイクル途中の追加分は日割り計算されることを理解する。
+:::
 
 ## まとめ
 

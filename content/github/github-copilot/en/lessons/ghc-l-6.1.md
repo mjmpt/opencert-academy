@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering team mixes individual contributors who used Copilot Free on side projects with enterprise developers receiving Copilot Business seats from the company organization. Security wants a single documented baseline showing which privacy settings live in personal GitHub accounts versus organization policies, how to exclude sensitive directories from Copilot across repositories, and which local IDE editor settings developers can safely tune without weakening compliance.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,32 @@ Third, distribute a recommended `.vscode/settings.json` snippet (or enterprise m
 
 Confirm with one developer account that personal Copilot settings on GitHub.com show public-code filtering locked by the organization and that opening `.env.production` inside VS Code shows the diagonal slash across the Copilot status bar icon. Also confirm that developers running Copilot in JetBrains IDEs or Visual Studio apply the matching per-language completion preferences and proxy CA certificates so no team falls back to insecure SSL bypass flags. Recording this baseline configuration in your onboarding checklist prevents individual seat-holders from drifting away from organizational privacy standards when setting up new workstations or switching editors.
 
-## Common pitfalls
+### Worked diagnostic: distinguish policy from editor preference
 
+Use scope to diagnose an unexpected result. A team member reports that *.env is listed in an organization content exclusion, but another developer can request suggestions in a Markdown file. This does not show that the exclusion failed: the pattern targets environment files, not Markdown, and local per-language settings control whether inline completions appear for that file type. Confirm the exact path, the rule that should match it, seat and repository context, and editor status indicator before changing policy.
+
+Treat privacy controls and ergonomic controls as separate review items. An organization exclusion is an inherited boundary for the covered seat and repository context. A local language toggle changes whether an editor displays completions for that language. A user preference must not be used to claim sensitive paths are excluded, and a matching exclusion should not be weakened before its owner confirms scope. Check settings and the status tooltip, then test with a harmless path that should and should not match.
+
+When onboarding a second editor, compare effective behavior rather than assuming a settings snippet has identical support in every product. Record which policy is centrally controlled, which preference is local, and how the developer verifies each one. Include the sample path, expected match, and observed status indicator. This makes a later policy change reviewable without copying sensitive source into a support ticket.
+
+:::predict Evidence: organization policy excludes *.env; a developer sees completions in README.md with no exclusion slash, and inline completions are disabled only for Markdown locally. Is the organization exclusion demonstrably broken?
+No. README.md does not match the *.env rule, and the Markdown toggle is a separate local preference. Verify the policy against an in-scope environment file and inspect the local language setting independently before concluding either control failed.
+:::
+
+:::warning Common pitfalls
 - **Assuming a developer's personal GitHub opt-out governs their work laptop**: If the developer signs into a personal Copilot Free/Pro account instead of an org seat, corporate content exclusions and org policies do not apply.
 - **Disabling TLS certificate verification in IDE proxy settings**: Setting `http.proxyStrictSSL: false` to bypass a corporate proxy error weakens transport security; install the corporate root CA certificate properly instead.
 - **Expecting repository content exclusions to protect personal repositories**: Repo-level content exclusion only exists on organization-owned repositories.
 - **Writing case-sensitive exclusions expecting `*.ENV` to remain unexcluded**: `fnmatch` content exclusion patterns in GitHub Copilot are case-insensitive.
 - **Turning off Copilot globally in the IDE just to stop noisy Markdown completions**: Use per-language settings (`"plaintext": false`, `"markdown": false`) rather than disabling code languages globally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish privacy controls managed by **individual subscribers** from policies enforced and locked by **Copilot Business** and **Copilot Enterprise** organizations.
 - Know where **content exclusions** are configured (org settings vs org-owned repo settings), that they use case-insensitive `fnmatch` patterns, and how org rules inherit read-only into repositories.
 - Recognize safe IDE **editor settings** (per-language completion toggles, shortcut bindings, Next Edit Suggestions, proxy/CA settings).
 - Understand why seat assignment cancels personal plans and enforces organizational privacy posture.
+:::
 
 ## Summary
 

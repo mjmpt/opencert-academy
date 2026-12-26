@@ -1,14 +1,49 @@
 ---
 id: ghc-l-4.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.2
 lang: es
-title: "Principios de ingeniería de prompts para precisión y rendimiento"
-summary: Aplique los principios fundamentales de ingeniería de prompts, como especificidad, descomposición, restricciones positivas, encuadre de rol y selección de modelos, para optimizar el rendimiento de Copilot.
+title: Principios de ingeniería de prompts para precisión y rendimiento
+summary: Aplique los principios fundamentales de ingeniería de prompts, como especificidad, descomposición, restricciones positivas, encuadre
+  de rol y selección de modelos, para optimizar el rendimiento de Copilot.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+  title: Prompt engineering for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - break complex tasks
+  - specific requirements
+  - positive
+- url: https://docs.github.com/en/copilot/concepts/models/overview
+  title: Models in GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - model choice
+  - low latency
+  - complex reasoning
+- url: https://docs.github.com/en/copilot/get-started/best-practices
+  title: Best practices for using GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - specific persona
+  - prompt engineering
+  - break down complex tasks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de ingeniería observa que Copilot Chat suele dar explicaciones lentas y extensas o ignora requisitos sutiles de rendimiento y manejo de errores en tareas de migración de bases de datos. Un desarrollador escribe prompts llenos de reglas negativas ("no use bucles lentos, no escriba código desordenado, no omita errores"), mientras que otro usa un modelo de razonamiento pesado para cada comprobación menor de sintaxis, agotando los créditos mensuales de IA al principio del sprint. Usted debe aplicar principios fundamentales de ingeniería de prompts que mejoren tanto la precisión de la salida como la eficiencia de ejecución.
+:::
 
 ## Lo que necesita saber
 
@@ -69,19 +104,30 @@ Compruebe por qué funciona bien en todas las métricas:
 
 Por último, guarde los prompts recurrentes diseñados en `.github/prompts/*.prompt.md` para que todo el equipo reutilice plantillas refinadas en lugar de reinventar la redacción del prompt en cada ticket. Combinar un rol claro, restricciones objetivo positivas, pasos descompuestos y un formato de salida explícito reduce habitualmente los turnos de seguimiento a la mitad, mejora la precisión en migraciones complejas y reserva los créditos mensuales de IA para tareas de depuración más difíciles. Al evaluar si un prompt funcionó bien, compruebe si Copilot cumplió todas las restricciones en la primera pasada sin inventar abstracciones no solicitadas ni infringir las convenciones del repositorio.
 
-## Errores comunes
+### Verificar la calidad del prompt comprobando las restricciones solicitadas
 
+Cuando Copilot devuelva un cambio de migración, compruebe si la salida sigue las instrucciones específicas en lugar de juzgarla por la seguridad de su redacción. Para el backfill, revise el tamaño de los lotes, el orden estable, los límites de las transacciones, la ubicación de la sentencia del índice y la pausa entre lotes. Después revise por separado los elementos de verificación solicitados: que una respuesta mencione el rollback en una lista de comprobación no significa que haya implementado un backfill idempotente. Si falta un requisito, pida una aclaración acotada en vez de aceptar un resumen atractivo pero incompleto.
+
+El modelo y el nivel de esfuerzo seleccionados forman parte de la configuración de la tarea, no son evidencia de que el resultado sea correcto. Un modelo más rápido puede servir para una comprobación sintáctica acotada; una revisión de migración más compleja puede justificar una opción de razonamiento más potente, si el administrador la permite. En ambos casos, adapte las restricciones de salida al trabajo y use las convenciones del repositorio como contexto. Mida el éxito comprobando si el artefacto generado satisface los requisitos indicados y supera la revisión y verificación del equipo, no mediante una afirmación general de que la redacción del prompt garantiza la precisión en el primer intento.
+
+:::predict Un prompt para una migración dice «hazlo rápido y seguro», pero la tarea consiste en un backfill de 40 millones de filas y la respuesta no incluye lotes ni detalles de rollback. ¿Qué cambios en el prompt permiten verificar la salida solicitada sin añadir trabajo innecesario?
+
+**Respuesta:** Indique el tamaño concreto del lote, el orden, el comportamiento de las transacciones o los commits y el formato de salida requerido; divida la implementación y la verificación en etapas. Pida las comprobaciones específicas que necesita el equipo, como el impacto en bloqueos, la idempotencia y el rollback, en lugar de depender de adjetivos vagos.
+:::
+
+:::warning Errores comunes
 - **Usar solo instrucciones negativas ("no use X")**: Indicar a un LLM qué evitar sin indicarle qué usar abre paso a antipatrones alternativos y desperdicia tokens.
 - **Gastar modelos de razonamiento costosos en preguntas triviales de formato o sintaxis**: Reserve los modelos de razonamiento pesado para planificación, depuración multiarchivo y arquitectura; use selección automática o modelos más rápidos para programación rutinaria.
 - **Pedir cinco entregables en un solo prompt enorme**: Combinar diseño de esquemas, código de API, marcado de frontend y pruebas en un único turno degrada la atención sobre cada pieza individual.
 - **Dejar el formato de salida sin restricciones**: Sin guía de formato, las respuestas de chat suelen incluir tutoriales repetitivos redundantes que inflan el uso de tokens y ocultan el código clave.
 - **Ignorar la reutilización de prompts en equipo**: Resolver una vez un problema complejo de prompting en un chat privado sin guardarlo en `.github/prompts/` obliga a los compañeros a repetir créditos de prueba y error.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Aplique los **principios fundamentales de ingeniería de prompts**: claridad y especificidad, descomposición en tareas más pequeñas, formulación positiva de instrucciones, encuadre de rol/persona y restricciones explícitas de salida.
 - Comprenda cómo la **selección de modelos** (baja latencia frente a razonamiento complejo frente a Auto/Copilot Fusion) equilibra velocidad de respuesta, precisión y consumo de créditos de IA.
 - Reconozca por qué diseñar prompts concisos y de alta señal reduce los viajes de ida y vuelta y mejora la precisión en la primera pasada.
+:::
 
 ## Resumen
 

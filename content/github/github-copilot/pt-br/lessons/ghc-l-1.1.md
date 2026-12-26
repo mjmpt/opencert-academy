@@ -1,14 +1,41 @@
 ---
 id: ghc-l-1.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-1.1
 lang: pt-br
-title: "Princípios de IA responsável, riscos e limitações da IA generativa"
-summary: "Aplique os princípios de IA responsável da Microsoft e do GitHub enquanto reconhece alucinações, viés, limites de contexto e não determinismo em ferramentas de IA generativa."
+title: Princípios de IA responsável, riscos e limitações da IA generativa
+summary: Aplique os princípios de IA responsável da Microsoft e do GitHub enquanto reconhece alucinações, viés, limites de contexto e não determinismo
+  em ferramentas de IA generativa.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+  title: 'Application card: GitHub Copilot inline suggestions (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - fairness
+  - reliability and safety
+  - hallucination
+- url: https://learn.microsoft.com/en-us/training/modules/responsible-ai-with-github-copilot/
+  title: Responsible AI with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - six principles of responsible ai
+  - mitigate ai risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um diretor de engenharia de uma empresa de software para saúde pede à sua equipe de plataforma para avaliar o GitHub Copilot antes de habilitá-lo para 120 desenvolvedores. Durante um piloto de duas semanas, um engenheiro de backend aceita uma sugestão inline que chama um auxiliar de criptografia obsoleto, e outro desenvolvedor recebe no chat uma resposta que referencia uma flag de configuração inexistente na biblioteca cliente HTTP do projeto. A liderança quer um documento claro de políticas explicando por que um assistente de codificação comete erros plausíveis e quais princípios de IA responsável governam sua implantação.
+:::
 
 ## O que você precisa saber
 
@@ -67,20 +94,34 @@ Combine verificações locais com automação no nível do repositório para que
 
 Como custom instructions funcionam como orientação e não como imposição rígida, trate-as como contexto direcionador e confie nos portões de CI como limite obrigatório.
 
-## Armadilhas comuns
+### Transformar princípios em evidências para a revisão
 
+Um resumo de políticas só é útil quando a equipe consegue aplicá-lo a uma sugestão real. Para a função auxiliar de criptografia do piloto, confiabilidade e segurança significam verificar a documentação atual da biblioteca e a versão compatível com o repositório antes de aceitar a chamada. Responsabilização significa que o engenheiro que envia a alteração consegue explicar o primitivo escolhido e identificar o teste que cobre seu uso. Transparência significa que os revisores conseguem ver que a sugestão foi examinada e entender qualquer limitação ou premissa que o código deixe em aberto. Uma explicação fluente do modelo não comprova que a função auxiliar é segura ou atual.
+
+Para a opção inexistente do cliente HTTP, separe três causas possíveis em vez de tratar todo erro como a mesma falha. O símbolo pode ser uma alucinação, porque o modelo gerou um nome plausível. Pode estar desatualizado porque exemplos de treinamento conhecidos usam uma versão anterior do pacote. Ou pode ser válido em outra biblioteca, mas incorreto para a dependência deste repositório. Verifique a versão instalada, o arquivo de bloqueio e a documentação do fornecedor. Se o símbolo não estiver na interface compatível, rejeite a sugestão e adicione um teste específico que falhe quando o comportamento estiver ausente. Essa revisão apoia diretamente a confiabilidade e evita introduzir uma dependência apenas para compilar código inventado.
+
+O contexto também é uma fonte de incerteza. Um prompt que omite um wrapper interno, um modelo de ameaças ou uma regra de compatibilidade favorece uma resposta genérica. Adicione os arquivos relevantes ou uma descrição concisa e não sensível do requisito; em seguida, verifique se a resposta segue o contrato local. Não cole credenciais nem informações de clientes para tornar o contexto mais completo. Se a fonte necessária não puder ser compartilhada com a ferramenta, o engenheiro pode examiná-la separadamente e usar o assistente apenas para obter uma explicação geral.
+
+Um registro prático do piloto deve documentar o recurso usado, o risco observado, a revisão humana realizada e o controle final. Não use a taxa de aceitação como substituto da qualidade. Uma sugestão rejeitada após a identificação de uma opção inexistente pode representar um resultado de segurança bem-sucedido. Compare defeitos que chegaram à produção, cobertura de testes de limites relevantes e achados dos revisores, lembrando que essas medidas orientam a implementação, mas não provam que o modelo seja seguro em todos os contextos.
+
+:::predict Evidência: a sugestão do piloto chama uma função auxiliar de criptografia obsoleta, e a resposta do chat cita uma opção de cliente HTTP ausente na versão instalada da biblioteca do repositório. Qual ação de revisão trata melhor os dois riscos antes da mesclagem?
+Resposta: verifique a API de criptografia e a opção em relação à versão fixada da dependência e à documentação atual; depois, adicione testes determinísticos e revisão humana em vez de confiar em uma saída fluente.
+:::
+
+:::warning Armadilhas comuns
 - **Tratar código fluente como código verificado**: Saídas sintaticamente limpas com comentários convincentes ainda podem conter erros off-by-one, condições de corrida ou flags inventadas. Sempre compile e execute os testes.
 - **Instalar pacotes sugeridos sem conferir**: Aceitar uma importação de terceiros desconhecida vinda do chat sem verificar o lockfile ou os metadados do registro expõe o build a dependency confusion ou pacotes maliciosos.
 - **Presumir que o modelo conhece seu ambiente de execução**: A menos que o Copilot opere em um workspace com contexto atualizado ou execute uma checagem em uma ferramenta aprovada, ele infere versões de bibliotecas a partir de padrões prévios de treinamento.
 - **Ignorar a assimetria entre linguagens e frameworks**: Confiar em prompts zero-shot para linguagens legadas ou específicas de domínio sem fornecer exemplos locais leva a erros sutis de sintaxe ou semântica.
 - **Desconsiderar o não determinismo nas revisões**: Presumir que, como o Copilot passou em uma tarefa ontem com um prompt, um colega executando o mesmo prompt hoje obterá postura de segurança idêntica.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar os seis princípios de IA responsável da Microsoft e do GitHub (equidade, confiabilidade e segurança, privacidade e segurança da informação, inclusividade, transparência e responsabilização) e associar cada um a um cenário operacional.
 - Distinguir alucinações (APIs, flags ou pacotes inventados) de viés dos dados de treinamento (reprodução de expressões inseguras comuns) e limites da janela de contexto (omissão de arquivos relevantes do repositório).
 - Reconhecer por que o não determinismo e padrões de treinamento desatualizados exigem validação determinística em vez de confiança na segurança aparente do modelo.
 - Conhecer o papel dos Application Cards do GitHub na entrega de transparência sobre usos pretendidos, capacidades e limitações entre inline suggestions, chat e agentes.
+:::
 
 ## Resumo
 

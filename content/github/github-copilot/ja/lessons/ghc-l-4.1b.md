@@ -1,14 +1,41 @@
 ---
 id: ghc-l-4.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.1
 lang: ja
-title: "Zero-shot および few-shot プロンプティング技法"
-summary: "GitHub Copilot で zero-shot、one-shot、few-shot プロンプティングを使い分け、独自フォーマット、ドメインルール、一貫したテストパターンを適用します。"
+title: Zero-shot および few-shot プロンプティング技法
+summary: GitHub Copilot で zero-shot、one-shot、few-shot プロンプティングを使い分け、独自フォーマット、ドメインルール、一貫したテストパターンを適用します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+  title: Prompt engineering for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - give examples
+  - example input data
+  - unit tests
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/
+  title: Introduction to prompt engineering with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - craft effective prompts
+  - prompt engineering
+  - copilot's responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 統合エンジニアが Copilot に、レガシーな通信事業者の請求文字列を厳密な社内 JSON スキーマへパースさせようとし、その後で標準的な SQL ヘルスチェックヘルパーの生成を依頼しました。標準的なヘルスチェックでは単純な 1 行プロンプトで即座にきれいなコードが生成されましたが、独自の請求パーサーでは、通常の指示文だけではオプションの割引コードや日付形式を繰り返し誤分類してしまいます。**zero-shot prompting** で十分な場面と、**one-shot** および **few-shot prompting** がフォーマットやエッジケースの曖昧さをどのように解消するかを説明する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -73,20 +100,85 @@ Throw an `InvalidBillingCodeError` if pipe count is not 3 or `amountCents` is no
 
 チーム全体でスプリントをまたいで繰り返す few-shot プロンプトを標準化する段階になったら、新しいチャットセッションのたびに例を打ち直すのではなく、`.github/prompts/` 内に `.prompt.md` テンプレートとして保存してください。これにより、個々のチャットプロンプトを短く高速に保ちつつ、エンジニア間の一貫性を維持できます。
 
-## よくある落とし穴
+:::predict 標準的な Go のヘルスチェックでは、直接の依頼で期待どおりのハンドラーが生成されます。一方、課金パーサーは末尾の任意の割引フィールドを誤解します。それぞれにどのプロンプト方式を使い、パーサーの例にはどの証拠を含めるべきですか。
 
+**回答:** 標準的なヘルスチェックの慣用パターンには zero-shot を使います。独自パーサーには few-shot の例を使い、通常ケース、任意フィールドが空のケース、負の金額のクレジットメモについて、正確な入力と出力の形を示します。その後、テストで生成された動作を検証します。
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-4.1b-billing-prompt-shots",
+  "type": "branch",
+  "title": "課金パーサーに例を選ぶ",
+  "prompt": "既知の入力の曖昧さに基づき、プロンプト方式と検証セットを選択します。",
+  "trademark": "合成した証拠を使うGitHub Copilot管理・ワークフロー学習用の例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "標準的な Go のヘルスチェックハンドラーは、期待する応答に合っています。一方、課金パーサーは任意の割引フィールドが空のケースを区切り文字欠落と取り違えます。パーサーにはどのプロンプト方式が適していますか。",
+      "choices": [
+        {
+          "label": "通常、割引欄が空、負のクレジットメモの各入力と出力を含む、簡潔なfew-shotプロンプトを使う。",
+          "verdict": "best",
+          "outcome": "例によって区切り数、nullへの対応、負の金額の動作が明確になります。",
+          "explain": "広い説明より、代表的で異なるケースを示す方が曖昧さを減らせます。",
+          "next": "second"
+        },
+        {
+          "label": "両方の作業でzero-shotを使い、「形式を丁寧に処理」と繰り返す。",
+          "verdict": "avoid",
+          "outcome": "パーサーの曖昧さは構造に関するものです。一般的な指示を繰り返しても正確な出力形式は示せません。",
+          "explain": "標準的な慣用パターンには直接の指示を使い、独自形式には例を使います。"
+        },
+        {
+          "label": "エッジケースを示さず、ほぼ同じ通常請求書の例を20個提示する。",
+          "verdict": "avoid",
+          "outcome": "重複した通常ケースはコンテキストを使い、問題の曖昧なケースを未指定のままにします。",
+          "explain": "通常ケースと境界動作を扱う、少数の異なる例を選びます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "パーサーの出力は3つの例すべてに一致しました。実装を採用する前に、チームは何をすべきですか。",
+      "choices": [
+        {
+          "label": "例を含めたのだから、生成結果は正しいとみなす。",
+          "verdict": "avoid",
+          "outcome": "プロンプトだけでは、実装が関連するすべての入力を正しく解析するとは証明できません。",
+          "explain": "生成されたコードを実行可能な確認で検証します。"
+        },
+        {
+          "label": "現実味を出すため、合成例を実際の顧客請求データに置き換える。",
+          "verdict": "avoid",
+          "outcome": "実際の顧客レコードは不要で、データ露出を増やします。",
+          "explain": "プロンプトの例は合成データのまま、代表的なケースにします。"
+        },
+        {
+          "label": "それらのケースの決定的なテストを追加または実行し、不正な区切り文字のエラー処理も確認する。",
+          "verdict": "best",
+          "outcome": "例が生成を導き、テストは動作を検証して不正形式の処理を明らかにします。",
+          "explain": "few-shotの例はコンテキストであり、実行時の証明ではありません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **矛盾した例を含む few-shot プロンプトを使う**: 例 1 では欠損フィールドに `undefined` を返し、例 2 では `null` を返していると、Copilot の出力が予測不能になります。
 - **ほぼ同じ例を 20 個もプロンプトに詰め込む**: 冗長な例はトークンを浪費し、新しいエッジケースを教えることなくモデルの注意を散漫にします。異なる境界ケースを 3 から 4 個選ぶのが適切です。
 - **2 回失敗しても zero-shot に固執する**: Copilot が独自の日付形式や CSV 形式を 2 回続けて誤解したら、形容詞を言い換えるのをやめ、具体的な入出力例を追加してください。
 - **負例やエラー例を含め忘れる**: 正常な入力だけを示すと、Copilot は検証処理を省いたり、不正データに対して黙ってフォールバックを捏造したりします。
 - **実際の顧客データを few-shot の例としてハードコードする**: プロンプトでフォーマットを示す際は、必ず匿名化したダミーのサンプル入力を作成してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **zero-shot** (例なし、事前学習パターンとコードコンテキストに依存)、**one-shot** (単一の参照例)、**few-shot** (複数の入出力例) の各プロンプティングを定義し、区別できるようにします。
 - シナリオに応じた適切な技法を選択できるようにします。標準的なイディオムには zero-shot、厳密なスキーマや複数形式のパース、独自のチーム規約には few-shot を使います。
 - **単体テスト**の提供や、お手本となる `#file` の添付が、効果的な few-shot/one-shot コンテキストとして機能することを認識します。
 - 例の網羅性 (正常系とエラー境界の両方をカバーすること) とトークンのコンテキスト予算とのバランスを理解しておきます。
+:::
 
 ## まとめ
 

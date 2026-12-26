@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A DevOps team manages Kubernetes manifests, CI pipelines, and bash deployment scripts primarily over SSH and terminal multiplexers rather than inside a graphical IDE. They ask for a standardized setup guide to roll out GitHub Copilot CLI across developer laptops (macOS, Windows PowerShell, and Ubuntu Linux), authenticate cleanly, connect custom instructions and MCP servers, and know which CLI subcommands replace manual terminal lookups.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,34 @@ copilot mcp
 
 Running `copilot instruction` lists all custom instruction sources discovered for the current working directory (user-level, `.github/copilot-instructions.md`, and path-specific rules), confirming that terminal sessions follow the exact same standards as the IDE.
 
-## Common pitfalls
+### Separate installation, authentication, and permission checks
 
+A working installation is only the first checkpoint. After installing with an approved method for the operating system, verify that the executable is on the expected command path and use `copilot version` to capture the installed version. If the command does not start, check the prerequisites listed for that platform, such as the documented Node.js requirement for npm or the OpenSSL runtime dependency on Linux. Avoid repeatedly running different installers until you have identified which prerequisite or policy blocks the first attempt.
+
+Authentication is a distinct step from installation. Use the supported login flow for the GitHub host that owns the developer's account. In an organization-managed environment, confirm that the relevant Copilot CLI policy is enabled; a separate Copilot app policy should not be assumed to enable the CLI. Do not paste an OAuth token into a troubleshooting ticket or shell history. If authentication fails, record the host, client version, and non-sensitive error text, then ask the administrator to confirm entitlement and policy.
+
+Before using the CLI against a team repository, inspect its directory trust prompt and decide whether the files and commands in that directory are within the operator's authority. Use the interactive interface for a task that benefits from questions and human review. Use a programmatic prompt only when the pipeline can provide all required context and capture a bounded result. Both approaches can produce incorrect output; automation does not turn a natural-language request into a deterministic build step.
+
+Help topics and command references are safer than guessing at an unfamiliar subcommand. `copilot help` can direct the operator to documentation for permissions, configuration, or sandboxing. Check custom instructions and MCP configuration only after the team has approved the relevant sources and integrations. A configured server may expose additional data or actions, so the owner should understand what it can access. Finish onboarding by recording the installed version, authentication host, policy state, repository instructions source, and the least-privilege permission mode used for the test.
+
+:::predict Evidence: the Ubuntu laptop has the CLI executable installed but `copilot login` fails, while the team has an organization-managed seat and an administrator-controlled Copilot CLI policy. What should the operator verify next?
+Answer: record the non-sensitive client version and error, confirm platform prerequisites and the correct GitHub host, and ask the administrator to verify entitlement and the separate CLI policy before reinstalling.
+:::
+
+:::warning Common pitfalls
 - **Installing with Node.js older than 22 or blocked npm scripts**: Using `npm install -g @github/copilot` on an older Node runtime or with `ignore-scripts=true` in `~/.npmrc` breaks installation unless corrected.
 - **Confusing the Copilot CLI policy with the GitHub Copilot app policy**: Organizations control `Copilot CLI` and `The GitHub Copilot app` with separate policies; enabling one does not automatically enable the other.
 - **Skipping Linux OpenSSL runtime dependencies**: Missing `libssl`/`libcrypto` packages on minimal Linux containers prevents the CLI binary from starting.
 - **Using Microsoft Entra sign-in on Linux**: Microsoft Entra authentication for Copilot CLI is supported only on Windows and macOS; Linux environments use GitHub OAuth or supported token/provider paths.
 - **Ignoring `copilot help permissions` before running scripts**: Failing to configure or understand tool-approval rules leads to unexpected interactive prompts or blocked automation in scripts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define GitHub Copilot CLI and distinguish its interactive mode (`copilot` with ask/execute, plan, and Autopilot modes) from its programmatic mode (`copilot -p`).
 - Know the official installation paths (`npm install -g @github/copilot` requiring Node.js 22+, `winget install GitHub.Copilot`, `brew install --cask copilot-cli`, and the `gh.io/copilot-install` script) and Linux OpenSSL prerequisite.
 - Match CLI subcommands (`copilot login`, `copilot init`, `copilot config`, `copilot mcp`, `copilot plugin`, `copilot skill`, `copilot update`) to their tasks.
 - Recognize that organization/enterprise administrators can disable Copilot CLI independently via policy.
+:::
 
 ## Summary
 

@@ -1,14 +1,47 @@
 ---
 id: ghc-l-6.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.1
 lang: ko
 title: 개인정보 보호 설정, 콘텐츠 제외 및 편집기 구성 관리
 summary: 개인 및 조직 계정 전반에서 GitHub Copilot 개인정보 보호 정책, 콘텐츠 제외 및 IDE 편집기 설정을 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  title: Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot settings
+  - suggestions matching public code
+  - organization or enterprise
+- url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+  title: Excluding content from GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - content exclusion
+  - fnmatch
+  - organization settings
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide
+  title: Configuring GitHub Copilot in your environment (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - configure advanced settings
+  - disable completions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 엔지니어링 팀에는 사이드 프로젝트에서 Copilot Free를 사용한 개인 기여자와 회사 조직에서 Copilot Business 좌석을 할당받은 엔터프라이즈 개발자가 함께 있습니다. 보안팀은 어떤 개인정보 보호 설정이 개인 GitHub 계정에 있고 어떤 설정이 조직 정책에 속하는지, 여러 저장소에서 Copilot이 민감한 디렉터리를 제외하도록 설정하는 방법, 규정 준수를 약화하지 않으면서 개발자가 안전하게 조정할 수 있는 로컬 IDE 편집기 설정을 보여 주는 단일 기준 문서를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -80,20 +113,32 @@ summary: 개인 및 조직 계정 전반에서 GitHub Copilot 개인정보 보�
 
 개발자 계정 하나로 GitHub.com의 개인 Copilot 설정에서 공개 코드 필터링이 조직에 의해 잠겨 있는지 확인하고, VS Code에서 `.env.production` 파일을 열었을 때 Copilot 상태 표시줄 아이콘에 대각선 줄이 표시되는지 확인합니다. 또한 JetBrains IDE 또는 Visual Studio에서 Copilot을 사용하는 개발자가 해당 IDE에 맞는 언어별 완성 설정과 프록시 CA 인증서를 적용해 팀 내 누구도 안전하지 않은 SSL 우회 플래그를 사용하지 않는지 확인합니다. 이 기준 구성을 온보딩 체크리스트에 기록하면 좌석을 할당받은 개인이 새 워크스테이션을 설정하거나 편집기를 바꿀 때 조직의 개인정보 보호 표준에서 벗어나는 일을 방지할 수 있습니다.
 
-## 흔히 발생하는 문제
+### 진단 예시: 정책과 편집기 설정 구분하기
 
+범위를 기준으로 예상치 못한 결과를 진단한다. 팀 구성원은 조직 콘텐츠 제외 항목에 *.env가 있지만 다른 개발자가 Markdown 파일에서 제안을 요청할 수 있다고 보고한다. 이것만으로 제외 규칙이 실패했다고 볼 수 없다. 패턴은 환경 파일을 대상으로 하지 Markdown을 대상으로 하지 않으며 로컬 언어별 설정이 해당 파일 형식의 인라인 완성을 제어한다. 정책을 바꾸기 전에 정확한 경로, 일치해야 하는 규칙, 좌석과 리포지토리 컨텍스트, 편집기 상태 표시를 확인한다.
+
+개인정보 보호 제어와 편의 설정을 별개의 검토 항목으로 다룬다. 조직 제외 규칙은 해당 좌석 및 리포지토리 컨텍스트에 상속되는 경계다. 로컬 언어 전환 설정은 편집기가 해당 언어의 완성을 표시할지 바꾼다. 사용자 설정만으로 민감한 경로가 제외됐다고 주장해서는 안 되며 규칙 소유자가 의도된 범위를 확인하기 전에 일치하는 제외 규칙을 약화해서도 안 된다. 설정과 상태 표시의 도구 설명을 확인하고 일치해야 하는 무해한 경로와 일치하지 않아야 하는 경로를 테스트한다.
+
+두 번째 편집기를 도입할 때는 설정 조각이 모든 제품에서 동일하게 지원된다고 가정하지 말고 실제 동작을 비교한다. 중앙에서 제어되는 정책, 로컬 설정, 각 항목을 개발자가 확인하는 방법을 기록한다. 샘플 경로, 예상 일치 여부, 관찰된 상태 표시를 포함한다. 이렇게 하면 민감한 소스 코드를 지원 티켓에 복사하지 않고도 이후 정책 변경을 검토할 수 있다.
+
+:::predict 근거: 조직 정책은 *.env를 제외한다. 개발자는 제외 표시 없이 README.md에서 제안을 볼 수 있고 로컬 Markdown 인라인 완성 설정만 꺼져 있다. 조직 제외 규칙이 고장 났다는 점이 입증됐는가?
+아니다. README.md는 *.env 규칙과 일치하지 않으며 Markdown 전환 설정은 별도의 로컬 설정이다. 범위 내 환경 파일로 정책을 확인하고 로컬 언어 설정을 따로 검사한 뒤 어느 제어가 실패했는지 결론 내린다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **개발자의 개인 GitHub 거부 설정이 업무용 노트북에도 적용된다고 가정**: 개발자가 조직 좌석 대신 개인 Copilot Free/Pro 계정으로 로그인하면 기업 콘텐츠 제외 및 조직 정책이 적용되지 않습니다.
 - **IDE 프록시 설정에서 TLS 인증서 검증을 비활성화**: 기업 프록시 오류를 우회하기 위해 `http.proxyStrictSSL: false`로 설정하면 전송 보안이 약화됩니다. 대신 기업 루트 CA 인증서를 올바르게 설치합니다.
 - **저장소 콘텐츠 제외가 개인 저장소도 보호한다고 기대**: 저장소 수준 콘텐츠 제외는 조직 소유 저장소에서만 사용할 수 있습니다.
 - **`*.ENV`가 제외되지 않게 대소문자를 구분하는 제외 규칙을 작성**: GitHub Copilot의 `fnmatch` 콘텐츠 제외 패턴은 대소문자를 구분하지 않습니다.
 - **시끄러운 Markdown 완성 제안을 막으려고 IDE에서 Copilot을 전역으로 끄기**: 코드 언어까지 모두 비활성화하는 대신 언어별 설정(`"plaintext": false`, `"markdown": false`)을 사용합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - **개인 구독자**가 관리하는 개인정보 보호 제어와 **Copilot Business** 및 **Copilot Enterprise** 조직이 시행하고 잠그는 정책을 구분합니다.
 - **콘텐츠 제외**를 구성하는 위치(조직 설정 또는 조직 소유 저장소 설정), 대소문자를 구분하지 않는 `fnmatch` 패턴을 사용한다는 점, 조직 규칙이 저장소에 읽기 전용으로 상속되는 방식을 알아둡니다.
 - 안전한 IDE **편집기 설정**(언어별 완성 전환, 단축키 바인딩, Next Edit Suggestions, 프록시/CA 설정)을 파악합니다.
 - 좌석 할당으로 개인 플랜이 취소되고 조직의 개인정보 보호 상태가 적용되는 이유를 이해합니다.
+:::
 
 ## 요약
 

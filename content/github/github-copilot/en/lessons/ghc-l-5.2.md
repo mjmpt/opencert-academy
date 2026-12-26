@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments team ships a new `BankAccount` and checkout service, but code coverage sits at 32% and CI lacks tests for zero amounts, overdraft boundaries, mocked database failures, and UI error rendering. When a developer runs `/tests` with no details, Copilot generates three trivial happy-path tests that miss every failure branch. You need to guide the team on generating thorough unit, integration, and end-to-end tests with Copilot, including edge cases, mocks, and meaningful assertions.
+:::
 
 ## What you need to know
 
@@ -132,20 +132,32 @@ Using Playwright and following #file:tests/e2e/cart.spec.ts, write an E2E test f
 
 Run `pytest` and `npx playwright test` in the terminal (or let Agent mode run them after your approval) and inspect coverage gaps.
 
-## Common pitfalls
+### Worked diagnostic: turn a green test file into evidence
 
+A generated test suite can be syntactically valid and still leave important branches untested. In the BankAccount example, tests for positive deposits and withdrawals below the balance do not establish behavior for zero, a negative amount, an exact-balance withdrawal, or an overdraft. Review the implementation and list each condition that changes the result. For every condition, identify a test with an assertion that would fail if behavior were reversed or removed.
+
+Keep expected results independent from Copilot's generated code. The exact exception messages shown in the lesson come from the supplied class. Assert those messages only when the text is part of the intended contract; otherwise, asserting exception type may be less brittle. For integration tests, distinguish the boundary being mocked from application logic being exercised. A mocked database failure should still verify the service response, while an integration test should leave enough real routing or serialization to catch wiring errors.
+
+For TDD, review assertions before asking Copilot to implement the function. A test that only says a result is not None gives little guidance. State exact balances, status codes, or error categories where they matter. Run new tests against the current implementation first, then inspect whether each failure points to a real missing behavior rather than an incorrect generated expectation. Test output is evidence about code and assertions together, so both need review.
+
+:::predict Evidence: the generated BankAccount suite has three passing tests, all for positive deposits and withdrawals; it has no assertions for deposit(0), withdrawing the full balance, or overdraft. Does green establish requested edge coverage?
+No. It establishes only that the happy-path assertions passed. Add the listed boundary and failure cases with assertions derived from the class contract, then inspect whether each test would catch a changed boundary.
+:::
+
+:::warning Common pitfalls
 - **Running `/tests` without naming framework or failure scenarios**: Unconstrained `/tests` prompts often default to a different test runner or test only valid inputs.
 - **Accepting weak assertions (`assert result is not None`)**: Weak assertions pass even when values are wrong; prompt for exact value, status code, and exception message assertions.
 - **Generating tests against buggy code and trusting green runs**: If Copilot derives assertions from buggy implementation lines, the tests cement the bug; verify expected outputs independently from requirements.
 - **Over-mocking inside integration tests**: Mocking every internal layer in an integration test hides real serialization, SQL, or routing bugs; reserve mocks for external boundaries.
 - **Forgetting to ask Copilot what edge cases are *missing***: After generating tests, run a follow-up prompt asking which boundary conditions or failure paths remain untested.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Copilot (`/tests`, Chat, Agent mode, inline comments) to generate **unit tests**, **mock objects**, and **integration / E2E tests** (such as Playwright).
 - Craft test prompts that specify test framework, **success and failure paths**, **boundary/edge cases** (zero, negative, exact max, null), and strict **exception/value assertions**.
 - Explain how **TDD with Copilot** works (writing and reviewing unit tests first as executable context before generating the implementation).
 - Identify why AI-generated test assertions must still be reviewed by developers against business requirements.
+:::
 
 ## Summary
 

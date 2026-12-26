@@ -1,14 +1,49 @@
 ---
 id: ghc-l-4.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.2
 lang: es
-title: "Flujo de procesamiento del prompt y gestión del historial de chat"
-summary: Gestione los hilos de conversación, el uso de la ventana de contexto, el historial de chat y las variables de contexto en GitHub Copilot para mejorar la relevancia y controlar el consumo de créditos de IA.
+title: Flujo de procesamiento del prompt y gestión del historial de chat
+summary: Gestione los hilos de conversación, el uso de la ventana de contexto, el historial de chat y las variables de contexto en GitHub Copilot
+  para mejorar la relevancia y controlar el consumo de créditos de IA.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/optimize-chat-usage
+  title: Optimize GitHub Copilot Chat context to reduce AI credit usage (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - continue a conversation
+  - start a new conversation
+  - ai credits usage
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /context
+  - context window
+  - conversation history
+- url: https://docs.github.com/en/copilot/reference/chat-cheat-sheet
+  title: GitHub Copilot Chat cheat sheet (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /clear
+  - /new
+  - '@ mentions'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un desarrollador abre una única ventana de Copilot Chat el lunes por la mañana para depurar un tiempo de espera de Redis, sigue usando exactamente el mismo hilo por la tarde para escribir políticas IAM de Terraform y luego pide a Copilot el martes por la mañana que refactorice un componente de tabla en React. Para el martes, las respuestas de Copilot incluyen misteriosamente terminología de reintentos de Redis en nombres de componentes React, se sienten lentas y consumen los créditos mensuales de IA el doble de rápido que las sesiones de sus compañeros. Usted debe explicar cómo utiliza el historial de chat el flujo de procesamiento del prompt y cómo gestionar los hilos con limpieza.
+:::
 
 ## Lo que necesita saber
 
@@ -85,20 +120,92 @@ Propose the minimal IAM permissions needed for read-only S3 artifact downloads, 
 
 Si `/context` muestra que la ventana se está llenando con registros extensos del compilador, pida a Copilot que resuma los hallazgos confirmados en una lista breve de verificación, ejecute `/new` y pegue o referencie esa lista concisa como estado inicial limpio.
 
-## Errores comunes
+### Diagnóstico guiado: recuperar el contexto tras cambiar de tarea
 
+Un hilo aporta contexto de trabajo útil, pero su historial puede inducir a error cuando el desarrollador cambia de proyecto. Aquí, el último mensaje trata de un componente React, mientras que los anteriores tratan de un tiempo de espera de Redis y permisos de Terraform. Si una respuesta nueva menciona una política de reintentos o roles de IAM que no aparecen en la solicitud actual, tómalo como indicio de que el contexto anterior puede estar influyendo. No copies la sugerencia solo porque suene convincente.
+
+Identifica la tarea actual y las pruebas necesarias. Si es una tarea distinta, usa /new o /clear y adjunta solo los archivos necesarios para la nueva pregunta. Si sigue siendo el mismo cambio de React, vuelve a indicar el objetivo actual y adjunta el componente o la selección pertinente con #file. /context puede ayudar a revisar qué contexto se está proporcionando. Un hilo nuevo no elimina la necesidad de revisar la respuesta; reduce el historial irrelevante y facilita inspeccionar la solicitud activa.
+
+Una buena solicitud indica qué comportamiento del componente debe mantenerse, qué cambio se pide y cuáles son los casos límite esperados. No debe pedirle a Copilot que deduzca los requisitos del producto de una conversación anterior sobre Redis. Si tras iniciar un hilo limpio la respuesta sigue mencionando infraestructura ajena, detente y acota más el contexto adjunto. Esto permite comprobar si la solicitud está bien delimitada; no garantiza el aislamiento.
+
+:::predict Evidencia: se solicita modificar un componente React, pero el borrador de Copilot recomienda cambiar los reintentos de Redis y menciona un rol de Terraform de mensajes anteriores. ¿Debe el desarrollador seguir editando a partir de esta respuesta y cuál es el mejor paso siguiente?
+No. Las referencias ajenas a Redis y Terraform indican que el contexto activo no coincide con la tarea del componente. Para una tarea distinta, inicia un hilo nuevo; si corresponde al mismo trabajo, vuelve a especificar el objetivo del componente y adjunta solo el contexto pertinente. Después, revisa la nueva sugerencia según el comportamiento solicitado.
+:::
+
+```oca-lab
+{
+  "id": "ghc-4-2b-context-triage",
+  "type": "branch",
+  "title": "Elige el contexto pertinente después de cambiar de tarea",
+  "prompt": "Informe sintético: un chat abierto incluye un análisis de un tiempo de espera de Redis y una conversación sobre roles de Terraform. El ticket ahora solicita un cambio en un componente React y el primer borrador menciona permisos de IAM. Elige una acción segura para el contexto y luego decide qué aportar para la tarea del componente.",
+  "trademark": "Ejercicio ilustrativo del flujo de trabajo de GitHub Copilot con evidencia sintética del equipo.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El historial contiene detalles de Redis y Terraform, pero el ticket actual trata de React. ¿Qué debe hacerse primero?",
+      "choices": [
+        {
+          "label": "Iniciar un hilo nuevo para la tarea independiente de React.",
+          "verdict": "best",
+          "outcome": "La tarea cambió, así que un hilo nuevo quita el historial ajeno de la solicitud activa.",
+          "explain": "Usa una conversación nueva para una tarea independiente.",
+          "next": "second"
+        },
+        {
+          "label": "Continuar el mismo chat y aceptar la sugerencia de IAM porque es detallada.",
+          "verdict": "avoid",
+          "outcome": "El texto ajeno sobre IAM indica que el contexto obsoleto de la tarea podría estar influyendo en la respuesta.",
+          "explain": "El nivel de detalle no hace que una sugerencia sea pertinente."
+        },
+        {
+          "label": "Pegar todo el historial de Redis y Terraform en la solicitud sobre el componente.",
+          "verdict": "avoid",
+          "outcome": "Esto agrega contexto irrelevante y dificulta evaluar la solicitud actual.",
+          "explain": "Limita el contexto a la evidencia necesaria para la tarea."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El hilo nuevo está abierto. ¿Qué debe proporcionar el desarrollador?",
+      "choices": [
+        {
+          "label": "Adjuntar el componente con #file e indicar el comportamiento y las restricciones deseados.",
+          "verdict": "best",
+          "outcome": "La solicitud se limita al archivo actual e indica qué debe conservar el cambio.",
+          "explain": "Aporta contexto pertinente y requisitos explícitos."
+        },
+        {
+          "label": "Pedirle a Copilot que deduzca los requisitos del hilo anterior.",
+          "verdict": "avoid",
+          "outcome": "Un hilo nuevo no contiene ese historial y los requisitos inferidos siguen sin especificarse.",
+          "explain": "Indica directamente la solicitud actual."
+        },
+        {
+          "label": "Adjuntar todos los archivos para que Copilot decida cuáles importan.",
+          "verdict": "avoid",
+          "outcome": "Un contexto demasiado amplio puede añadir archivos irrelevantes y dificultar la revisión.",
+          "explain": "Adjunta el conjunto más pequeño de archivos que resulte útil."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar un único hilo de chat interminable durante toda una semana**: Mezclar tareas no relacionadas contamina la atención entre dominios, provoca sugerencias de código irrelevantes e infla el uso de créditos de IA por turno.
 - **Pegar repetidamente archivos de registro de 500 líneas en el historial de chat**: Los registros grandes pegados consumen miles de tokens en cada prompt de seguimiento; adjunte solo las líneas relevantes del fallo o delegue en un subagente.
 - **Olvidar que los fragmentos de código obsoletos siguen en el historial tras editar el archivo**: Si refactoriza manualmente un archivo en el editor, los turnos anteriores del chat siguen conteniendo la versión antigua salvo que referencie el `#file` actualizado o empiece de cero.
 - **Iniciar `/new` justo en mitad de una depuración iterativa**: Abandonar un hilo cuando en realidad quiere que Copilot corrija un error del paso anterior le obliga a volver a explicar todo el contexto previo desde cero.
 - **Ignorar los indicadores de `/context` hasta que Copilot "olvida" restricciones**: Esperar a que desaparezcan las reglas provoca regresiones sutiles; reinicie de forma proactiva al cambiar de fase.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Comprenda cómo entra el **historial de chat** en el flujo de procesamiento del prompt en cada turno posterior junto con las instrucciones del sistema, las instrucciones personalizadas y los resultados de herramientas.
 - Explique por qué los hilos largos y multitema aumentan el procesamiento de tokens y el **consumo de créditos de IA** mientras introducen contaminación de contexto.
 - Decida con precisión entre **continuar una conversación** (refinamiento o depuración iterativa de un mismo problema) e **iniciar una conversación nueva** (`/new` o `/clear` al cambiar de tarea).
 - Identifique herramientas para comprobar y aislar el contexto (`/context`, indicador de ventana de contexto del IDE, menciones `#file`/`@`, `#runSubagent`).
+:::
 
 ## Resumen
 

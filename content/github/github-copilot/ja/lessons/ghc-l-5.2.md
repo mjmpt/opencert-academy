@@ -1,14 +1,48 @@
 ---
 id: ghc-l-5.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.2
 lang: ja
 title: unit tests と integration tests の生成、edge cases、assertions
 summary: GitHub Copilot を使って unit、integration、end-to-end tests を scaffold し、見落とされがちな edge cases を見つけ、dependencies を mock して、正確な assertions を記述する方法
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/write-tests
+  title: Writing tests with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - unit and integration tests
+  - edge cases
+  - bankaccount
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests
+  title: Generating unit tests (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /tests
+  - success and failure
+  - edge cases
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects
+  title: Creating mock objects (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - mock object
+  - vitest
+  - /tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある payments team が新しい `BankAccount` と checkout service をリリースしましたが、code coverage は 32% にとどまり、CI には zero amounts、overdraft の境界、mocked database failures、UI error rendering を対象にした tests がありません。開発者が詳細を指定せずに `/tests` を実行すると、Copilot は単純な happy-path tests を3つ生成し、すべての failure branch を見落としました。edge cases、mocks、意味のある assertions を含む、徹底した unit、integration、end-to-end tests を Copilot で生成する方法をチームに説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -112,20 +146,32 @@ Using Playwright and following #file:tests/e2e/cart.spec.ts, write an E2E test f
 
 terminal で `pytest` と `npx playwright test` を実行する（または Agent mode に許可した後で実行させる）と、coverage の不足を確認できます。
 
-## よくある落とし穴
+### 実例診断: 成功するテストファイルを証拠に変える
 
+生成されたテストスイートは構文的に正しくても、重要な分岐をテストしていないことがあります。BankAccountの例では、正の入金と残高未満の引き出しのテストだけでは、ゼロ、負の金額、残高ちょうどの引き出し、当座貸越の動作を確認できません。実装を見直し、結果が変わる条件をそれぞれ列挙します。条件ごとに、動作が反転または削除された場合に失敗するアサーションを持つテストを特定します。
+
+期待結果はCopilotが生成したコードから独立させます。このレッスンの例外メッセージは提示されたクラスに由来します。文面が契約の一部である場合に限り、メッセージまでアサートしてください。そうでなければ、例外の型だけを確認する方が壊れにくい場合があります。統合テストでは、モックする境界と実行するアプリケーションロジックを区別します。データベース障害をモックする場合でもサービス応答を検証し、統合テストでは配線ミスを検出できる程度の実際のルーティングやシリアライズを残します。
+
+TDDでは、Copilotに関数実装を依頼する前にアサーションを確認します。結果が None ではないとしか述べないテストでは、指針がほとんど得られません。重要な場合は正確な残高、ステータスコード、エラーカテゴリを指定します。まず新しいテストを現在の実装で実行し、各失敗が実際に未実装の動作を指すのか、生成された期待値の誤りなのかを確認します。テスト出力はコードとアサーションの両方に関する証拠なので、どちらもレビューが必要です。
+
+:::predict 証拠: 生成されたBankAccountテストスイートには成功するテストが三つありますが、すべて正の入金と引き出しです。deposit(0)、残高全額の引き出し、当座貸越のアサーションはありません。テスト成功は要求された境界カバレッジを示していますか。
+いいえ。正常系のアサーションが成功したことだけを示します。提示されたクラス契約に基づいて、境界ケースと失敗ケースを追加し、各テストが境界変更を検出できるか確認します。
+:::
+
+:::warning よくある落とし穴
 - **framework や failure scenarios を指定せずに `/tests` を実行する**: 制約のない `/tests` prompts では、別の test runner が選ばれたり、有効な inputs だけが test されたりすることがよくあります。
 - **弱い assertions（`assert result is not None`）を受け入れる**: 弱い assertions は値が間違っていても pass することがあります。正確な値、status code、exception message を assert するよう prompt で指定してください。
 - **buggy code に対して tests を生成し、green runs を信頼する**: Copilot が buggy implementation の行から assertions を導き出すと、tests が bug を固定化します。期待する outputs が requirements に基づいているか、独立して確認してください。
 - **integration tests の内部を過剰に mock する**: integration test ですべての内部 layer を mock すると、実際の serialization、SQL、routing の bugs が見えなくなります。mocks は外部との境界に限定してください。
 - **Copilot に未対応の edge cases を尋ね忘れる**: tests を生成した後、どの boundary conditions や failure paths が未検証のままかを尋ねる follow-up prompt を実行してください。
+:::
 
-## 試験での重要ポイント
-
+:::exam-lens 試験での重要ポイント
 - Copilot（`/tests`、Chat、Agent mode、inline comments）を使って **unit tests**、**mock objects**、**integration / E2E tests**（Playwright など）を生成する。
 - test prompts では test framework、**success と failure の paths**、**boundary / edge cases**（zero、negative、exact max、null）、厳密な **exception / value assertions** を指定する。
 - **Copilot を使った TDD** の進め方を説明する。実装を生成する前に unit tests を書いてレビューし、実行可能な context として使う。
 - AI が生成した test assertions も、business requirements に照らして開発者がレビューする必要がある理由を特定する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,49 @@
 ---
 id: ghc-l-2.4
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.4
 lang: pt-br
 title: Gerenciamento de políticas em toda a organização e disponibilidade de recursos
-summary: Configure as políticas do Copilot para a empresa e as organizações, habilite a revisão de código do Copilot, inclusive revisões sem licença, e gerencie a disponibilidade em IDEs e no GitHub.com.
+summary: Configure as políticas do Copilot para a empresa e as organizações, habilite a revisão de código do Copilot, inclusive revisões sem licença,
+  e gerencie a disponibilidade em IDEs e no GitHub.com.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - cannot override that setting at the organization level
+  - opt in to preview features
+  - copilot policies
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review
+  title: Enabling GitHub Copilot code review in your organization (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - allow reviews without a copilot license
+  - ai credit paid usage
+  - copilot code review
+- url: https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies
+  title: Supported surfaces for GitHub Copilot policies (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - supported surfaces
+  - copilot in github mobile
+  - mcp servers in copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um administrador empresarial gerencia três organizações do GitHub em uma conta do GitHub Enterprise Cloud: `core-payments`, `internal-tools` e `sandbox-labs`. A conformidade exige bloquear em todos os lugares as sugestões que correspondam a código público, manter os servidores MCP desabilitados em `core-payments` e permitir que `sandbox-labs` os teste, habilitar a revisão de código do Copilot mesmo para prestadores de serviços sem uma licença individual do Copilot e impedir que recursos de prévia apareçam nas IDEs das equipes de produção. Você precisa configurar corretamente as políticas da empresa e das organizações.
+:::
 
 ## O que você precisa saber
 
@@ -65,20 +100,25 @@ Em seguida, configure `core-payments` (**Organization Settings > Copilot > Polic
 
 Por fim, verifique a herança das políticas em uma conta de teste em `core-payments`: abra o VS Code e confirme que os recursos de prévia e as ferramentas MCP continuam indisponíveis, enquanto os pull requests abertos por um colega de equipe sem licença ainda acionam a revisão de código do Copilot.
 
-## Armadilhas comuns
+:::predict `core-payments` está configurado com a correspondência com código público definida como Disabled em nível empresarial; `sandbox-labs` precisa testar MCP, e as equipes de produção não devem ver prévias do editor. Quais configurações pertencem ao nível empresarial e quais continuam sendo escolhas da organização?
 
+**Resposta:** Mantenha a correspondência com código público em Disabled no nível empresarial para que as organizações não possam flexibilizá-la. Defina MCP como Let organizations decide, mantenha Disabled em `core-payments` e habilite somente em `sandbox-labs`. Mantenha as prévias do editor desabilitadas nas organizações de produção.
+:::
+
+:::warning Armadilhas comuns
 - **Definir `Copilot in GitHub Mobile` como Enabled enquanto `Copilot in the cloud` está Disabled**: Como Mobile é uma política filha de `Copilot in the cloud`, os usuários ainda perdem o acesso pelo celular, a menos que ambas as políticas estejam habilitadas.
 - **Esperar que os proprietários das organizações substituam uma escolha `Enabled` ou `Disabled` da empresa**: Somente `Let organizations decide` permite personalização no nível da organização.
 - **Supor que a política `Copilot CLI` também controla `The GitHub Copilot app`**: O GitHub gerencia essas duas superfícies com políticas separadas.
 - **Manter a cobrança da revisão de código do Copilot vinculada às licenças individuais**: Se os membros usarem créditos pessoais ou não tiverem uma licença do Copilot, as revisões param quando os créditos acabam ou ignoram os PRs de autores sem licença, a menos que a organização pague e habilite as revisões sem licença.
 - **Supor que duas organizações da mesma empresa escolhem a configuração mais restritiva**: Dentro da mesma empresa, políticas conflitantes entre organizações geralmente são resolvidas pela configuração *menos* restritiva, enquanto conflitos entre empresas são resolvidos pela configuração *mais* restritiva.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Conheça as três opções de política empresarial (**Enabled**, **Disabled**, **Let organizations decide**) e as regras de resolução de conflitos (menos restritiva entre organizações da mesma empresa e mais restritiva entre empresas distintas).
 - Saiba a sequência de etapas para habilitar a **revisão de código do Copilot** para todos os PRs, incluindo habilitar o uso pago de AI Credits, cobrar da organização e ativar **Allow reviews without a Copilot license**.
 - Reconheça as políticas específicas de cada superfície (`Copilot in GitHub.com`, `Opt in to preview features`, `Opt in to user feedback collection`, `Copilot in the cloud` e sua política filha `Copilot in GitHub Mobile`, `MCP servers in Copilot`, políticas separadas para CLI e o aplicativo).
 - Consulte a matriz de superfícies compatíveis ao decidir onde uma política se aplica (IDEs, ambiente isolado na nuvem, GitHub Actions, CLI, aplicativo Copilot, revisão de código).
+:::
 
 ## Resumo
 

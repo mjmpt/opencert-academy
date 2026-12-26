@@ -1,14 +1,49 @@
 ---
 id: ghc-l-6.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.1
 lang: pt-br
 title: Propriedade dos outputs, proteções contratuais e limitações
-summary: Entenda a propriedade das sugestões do GitHub Copilot, a responsabilidade do cliente pelo código gerado e os requisitos de elegibilidade do Copilot Copyright Commitment.
+summary: Entenda a propriedade das sugestões do GitHub Copilot, a responsabilidade do cliente pelo código gerado e os requisitos de elegibilidade
+  do Copilot Copyright Commitment.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/
+  title: Management and customization considerations with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - contractual protections in github copilot
+  - disabling matching public code
+  - github copilot plans
+- url: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+  title: GitHub Terms for Additional Products and Features (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - github generative ai services terms
+  - microsoft's product terms
+  - section j
+- url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+  title: 'Application card: GitHub Copilot inline suggestions (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - public code matching
+  - limitations
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A assessoria jurídica de um fabricante de software empresarial analisa sua implantação do Copilot Business antes de aprovar o uso em toda a empresa. Ela faz três perguntas diretas: o GitHub reivindica direitos autorais ou propriedade de licença sobre o código produzido usando sugestões do Copilot? O que acontece se um autor de software open source alegar que o código gerado pelo Copilot se parece com o repositório dele? Quais configurações técnicas devem permanecer ativadas para que a organização mantenha a proteção contratual de propriedade intelectual? Você precisa explicar com precisão a propriedade dos outputs, a responsabilidade do cliente e as proteções contratuais.
+:::
 
 ## O que você precisa saber
 
@@ -53,19 +88,31 @@ Garanta que sua organização mantenha a proteção contratual integral e regist
 
 Documente esses quatro controles no memorando de aprovação jurídica e de segurança, citando o link exato dos termos aplicáveis (`GitHub Generative AI Services Terms` ou `Microsoft Product Terms`, conforme o canal de cobrança) junto ao snapshot de auditoria da política empresarial (`action:copilot`).
 
-## Erros comuns
+### Diagnóstico guiado: separar a titularidade da saída da responsabilidade pela revisão
 
+A equipe deve fazer duas afirmações quando o Copilot contribui para uma alteração: quem é titular do código aceito segundo os termos aplicáveis e quem responde por verificá-lo antes da entrega. A titularidade da saída e a responsabilidade do desenvolvedor são princípios distintos. A afirmação de que o usuário é titular da saída não demonstra que o código está correto, seguro, compatível com a licença do projeto ou pronto para a entrega. A revisão não transfere a titularidade para a ferramenta.
+
+Em uma dúvida sobre plano comercial, verifique o plano e os termos aplicáveis antes de invocar o Copyright Commitment. Confirme se a mitigação exigida de correspondência com código público e as outras salvaguardas indicadas continuam habilitadas; encaminhe a interpretação jurídica ao consultor designado da organização. Não prometa que o compromisso cobre todas as saídas, planos, jurisdições ou disputas. Mantenha o registro operacional factual: tipo de plano, estado da política, evidências de revisão e referência aos termos. Não registre suposições como garantias contratuais.
+
+A revisão de código pode então se concentrar no artefato. Inspecione o diff, os testes gerados, as dependências, as referências a código público quando disponíveis e as descobertas de segurança. Peça à pessoa autora que explique o comportamento não coberto por testes. Se a equipe experimentar deliberadamente com Allow em um ambiente de testes de código aberto separado, mantenha essa atividade distinta do trabalho com código proprietário e siga o processo de revisão de licenças correspondente. Isso conecta os controles contratuais às verificações humanas de engenharia sem tratar uns como substitutos dos outros.
+
+:::predict Evidência: um assento comercial está com o filtro de código público bloqueado, mas o diff não tem teste para uma ramificação de autorização e a pessoa autora diz que a empresa é titular do código, então ele está pronto. Qual conclusão é sustentada?
+A evidência da política aborda uma mitigação indicada, mas não demonstra correção nem prontidão. Revise o comportamento de autorização e os testes antes de fazer o merge. A titularidade e as proteções contratuais não substituem a responsabilidade do desenvolvedor de verificar o código.
+:::
+
+:::warning Erros comuns
 - **Definir `Suggestions matching public code` como `Allow` em uma organização comercial Business/Enterprise e presumir que a indenização por propriedade intelectual continua valendo sem condições**: desativar a filtragem obrigatória de código público invalida uma condição essencial do Copilot Copyright Commitment.
 - **Usar licenças Copilot Free ou Pro pessoais para trabalho em produtos comerciais**: os planos gratuitos e de consumo não oferecem controles administrativos empresariais nem indenização contratual comercial por propriedade intelectual.
 - **Achar que o GitHub é proprietário do código gerado pelo Copilot**: o GitHub renuncia expressamente à propriedade das sugestões geradas; a responsabilidade por testar, verificar licenças e distribuir o código é do cliente.
 - **Supor que o Copilot Copyright Commitment cobre infrações intencionais**: solicitar ao Copilot que copie uma base de código específica protegida por direitos autorais ou fornecer inputs sem licença desqualifica o cliente para a proteção.
 - **Ignorar as citações de licenças em superfícies com `Allow` ativo**: aceitar correspondências sinalizadas de GPL-3.0 em um repositório proprietário de código fechado cria contaminação de licença evitável.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Saiba que **os clientes mantêm a propriedade** do código gerado pelo Copilot e a **responsabilidade integral** por validá-lo, testá-lo e distribuí-lo.
 - Entenda o **Copilot Copyright Commitment** e as proteções contratuais de propriedade intelectual: aplicam-se aos níveis comerciais pagos (**Copilot Business** e **Copilot Enterprise**), não aos planos gratuitos/de consumo, e exigem que as **mitigações de segurança integradas** permaneçam ativadas, especialmente o bloqueio de sugestões que correspondam a código público, sem uso intencional indevido.
 - Identifique quais termos regem os planos (`GitHub Generative AI Services Terms`, `Microsoft Product Terms` e a `Seção J` dos GitHub Terms of Service).
+:::
 
 ## Resumo
 

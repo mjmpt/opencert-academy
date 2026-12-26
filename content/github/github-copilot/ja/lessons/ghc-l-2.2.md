@@ -1,14 +1,48 @@
 ---
 id: ghc-l-2.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.2
 lang: ja
-title: "GitHub Copilot CLI のセットアップ、機能、およびコマンド"
-summary: "主要なサブコマンドとカスタム ワークフローを使用して、Linux、macOS、および Windows 全体で GitHub Copilot CLI をインストール、認証、および操作する方法を解説します。"
+title: GitHub Copilot CLI のセットアップ、機能、およびコマンド
+summary: 主要なサブコマンドとカスタム ワークフローを使用して、Linux、macOS、および Windows 全体で GitHub Copilot CLI をインストール、認証、および操作する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli
+  title: GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - interactive interface
+  - programmatic interface
+  - shift + tab
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+  title: Installing GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - '@github/copilot'
+  - winget install github.copilot
+  - brew install --cask copilot-cli
+- url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+  title: GitHub Copilot CLI command reference (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot init
+  - copilot mcp
+  - copilot config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある DevOps チームは、グラフィカル IDE の中ではなく、主に SSH やターミナル マルチプレクサ経由で Kubernetes マニフェスト、CI パイプライン、および bash デプロイ スクリプトを管理しています。チームは、開発者のラップトップ (macOS、Windows PowerShell、Ubuntu Linux) 全体で GitHub Copilot CLI を展開し、きれいに認証し、カスタム指示と MCP サーバーを接続し、手動のターミナル検索を置き換える CLI サブコマンドを把握するための標準化されたセットアップ ガイドを求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -94,20 +128,34 @@ copilot mcp
 
 `copilot instruction` を実行すると、現在の作業ディレクトリに対して検出されたすべてのカスタム指示ソース (ユーザー レベル、`.github/copilot-instructions.md`、パス固有ルール) が一覧表示され、ターミナル セッションが IDE とまったく同じ標準に従っていることを確認できます。
 
-## よくある落とし穴
+### インストール、認証、権限を別々に確認する
 
+インストール成功は最初の確認にすぎません。OSに承認された方法でインストールした後、実行ファイルが想定したコマンド パスにあり、`copilot version` でバージョンを取得できることを確認します。コマンドが起動しない場合、npmに必要なNode.jsやLinuxのOpenSSLランタイム依存など、そのプラットフォームに記載された前提条件を確認します。最初の試行を妨げている前提条件またはポリシーを特定せず、異なるインストーラーを何度も実行しないでください。
+
+認証はインストールとは別の手順です。開発者のアカウントを管理しているGitHubホストに対応したログイン方法を使います。組織管理環境では、該当するCopilot CLIポリシーが有効か確認します。別のCopilotアプリ ポリシーがCLIを有効にすると考えてはいけません。OAuthトークンをトラブルシューティング チケットやシェル履歴に貼り付けないでください。認証に失敗した場合、ホスト、クライアント バージョン、機密性のないエラー文を記録し、管理者に利用資格とポリシーの確認を依頼します。
+
+チーム リポジトリでCLIを使う前に、ディレクトリの信頼確認を読み、その場所のファイルやコマンドが自分の権限内か判断します。質問や人間レビューが必要なタスクには対話型インターフェースを使います。パイプラインに必要なコンテキストをすべて渡し、結果を限定して記録できる場合にのみ、プログラム モードのプロンプトを使います。どちらの方法でも誤った出力が生成される可能性があり、自動化したからといって自然言語の依頼が決定論的なビルド手順になるわけではありません。
+
+不慣れなサブコマンドを推測するより、ヘルプ トピックとコマンド リファレンスを確認します。`copilot help` から権限、構成、サンドボックスのドキュメントを参照できます。カスタム指示やMCP構成を調べるのは、チームが関連ソースや統合を承認した後にします。構成済みサーバーは追加データや操作を提供する場合があるため、担当者はアクセス範囲を理解する必要があります。オンボーディングの記録には、インストール済みバージョン、認証ホスト、ポリシー状態、リポジトリ指示の出所、テストに使用した最小権限モードを残します。
+
+:::predict 根拠: UbuntuノートPCにはCLI実行ファイルがインストールされていますが `copilot login` は失敗します。チームには組織管理のシートがあり、管理者がCopilot CLIポリシーを管理しています。再インストールの前に何を確認すべきですか？
+回答: 機密性のないクライアント バージョンとエラーを記録し、プラットフォーム前提条件と正しいGitHubホストを確認してから、管理者に利用資格と独立したCLIポリシーを確認してもらいます。
+:::
+
+:::warning よくある落とし穴
 - **22 未満の Node.js またはブロックされた npm スクリプトでインストールすること**: 古い Node ランタイムや `~/.npmrc` に `ignore-scripts=true` がある状態で `npm install -g @github/copilot` を使用すると、修正しない限りインストールが失敗します。
 - **Copilot CLI ポリシーを GitHub Copilot アプリ ポリシーと混同すること**: 組織は `Copilot CLI` と `The GitHub Copilot app` を別々のポリシーで制御しているため、一方を有効にしても他方が自動的に有効になるわけではありません。
 - **Linux の OpenSSL ランタイム依存関係をスキップすること**: 最小構成の Linux コンテナで `libssl`/`libcrypto` パッケージが欠落していると、CLI バイナリが起動できません。
 - **Linux で Microsoft Entra サインインを使用すること**: Copilot CLI 向けの Microsoft Entra 認証は Windows と macOS でのみサポートされており、Linux 環境では GitHub OAuth またはサポートされているトークン/プロバイダー パスを使用します。
 - **スクリプトを実行する前に `copilot help permissions` を確認し忘れること**: ツール承認ルールを構成または理解していないと、スクリプト内で予期しない対話型プロンプトが発生したり自動化がブロックされたりします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GitHub Copilot CLI を定義し、そのインタラクティブ モード (ask/execute、plan、Autopilot モードを備えた `copilot`) とプログラム モード (`copilot -p`) を区別します。
 - 公式のインストール方法 (Node.js 22+ が必要な `npm install -g @github/copilot`、`winget install GitHub.Copilot`、`brew install --cask copilot-cli`、および `gh.io/copilot-install` スクリプト) と Linux の OpenSSL 前提条件を把握します。
 - CLI サブコマンド (`copilot login`、`copilot init`、`copilot config`、`copilot mcp`、`copilot plugin`、`copilot skill`、`copilot update`) をそれぞれのタスクに対応付けます。
 - 組織またはエンタープライズの管理者がポリシー経由で Copilot CLI を独立して無効化できることを認識します。
+:::
 
 ## まとめ
 

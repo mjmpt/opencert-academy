@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineer uses GitHub Copilot CLI to triage failing CI builds, generate log-rotation shell scripts, and edit deployment manifests across a repository. Yesterday, Copilot modified three YAML files in the wrong direction during a complex refactor, and the engineer also wants to automate nightly release-note summaries in a shell script without granting Copilot unrestricted shell access on the build runner. You need to master interactive session trust, rollback controls, programmatic script generation, and safe permission flags.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,34 @@ printf "%s\n" "$NOTES" > RELEASE_NOTES_DRAFT.md
 
 Notice the single quotes around the prompt to prevent bash variable or backtick expansion, the `-s` flag for clean stdout capture, `--no-ask-user` so CI never hangs waiting for input, and `--allow-tool='shell(git log)'` to enforce least privilege.
 
-## Common pitfalls
+### Use trust, cancellation, and rollback as separate controls
 
+Directory trust answers whether the CLI may work with the files in and below a location. Choose session-only trust when the repository is not a durable personal workspace or when the task is a one-time review. Remembered trust is more convenient for a repository the operator controls, but it should not be used to sidestep normal filesystem permissions. Before starting an agent task, verify the current directory and the repository status so the scope is clear.
+
+Cancellation and rollback solve different problems. Cancel an operation that is still in flight when its plan or proposed command is wrong. When the CLI is idle, `/undo` or `/rewind` can reverse Copilot's own completed file changes. Inspect the resulting diff immediately. The feature is not a general version-control backup and does not restore edits made by a person or another process. A clean branch and ordinary Git history remain useful safeguards for work that needs a broader recovery path.
+
+Programmatic output should have an explicit contract. If a scheduled job expects Markdown, specify the headings and grouping and send the generated response to a draft file for review. Do not let a generated summary directly publish a release or make an operational change. `-s` reduces terminal decoration, while `--no-ask-user` avoids an unattended prompt; neither flag validates the answer. Scoped `--allow-tool` permissions should name only commands required by the task, and a write step performed by the surrounding script remains a separate action that must be reviewed.
+
+Review tool approvals after the session. A remembered approval can outlive the immediate command and apply to later prompts in that directory. Use `/permissions show` to inspect the effective rules and return to manual approval if the task changes. Never use blanket `--allow-all` merely to make a CI job stop waiting. If a job cannot operate with a narrow allowlist and an auditable output path, keep it supervised or redesign the task before automating it.
+
+:::predict Evidence: an interactive session changed three unrelated YAML files, while the nightly job needs only a Markdown summary from `git log`. Which recovery and permission choices fit these tasks?
+Answer: use `/undo` or `/rewind` for Copilot completed edits and inspect the diff; in the job, use a narrow `shell(git log)` allowlist and draft output without blanket approval.
+:::
+
+:::warning Common pitfalls
 - **Passing both piped stdin and `-p`**: When both are supplied, Copilot CLI ignores piped input and reads only `-p`.
 - **Using `--allow-all` (`--yolo`) on a shared workstation**: Blanket approval disables tool, path, and URL checks and should only be used inside isolated sandboxes.
 - **Omitting `-s` and `--no-ask-user` in CI scripts**: Without `-s`, session banners and metadata pollute stdout; without `--no-ask-user`, unattended runs can stall or fail on clarifying questions.
 - **Thinking `/undo` requires Git**: `/undo` (or `/rewind`) tracks Copilot's own file edits and restores them even in non-Git folders, though it only reverts files Copilot changed.
 - **Forgetting to check `/permissions show` after approving tools for a repo**: Persistent directory approvals remain active across future sessions in that folder until reset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the directory trust options when starting `copilot` and how tool permission prompts scope approvals (once, session, or directory/repository).
 - Distinguish canceling an active task (`Esc` twice or `Ctrl + C`) from rolling back completed file changes (`/undo`, `/rewind`, or `Esc` twice when idle).
 - Recognize programmatic flags: `-p`/`--prompt`, `-s`, `--no-ask-user`, `--allow-tool`, `--allow-url`, `--assisted-approval`, `--add-dir`, and why `--allow-all` belongs only in sandboxes.
 - Understand how Copilot CLI enforces least-privilege script generation and file management.
+:::
 
 ## Summary
 

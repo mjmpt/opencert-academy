@@ -1,14 +1,49 @@
 ---
 id: ghc-l-6.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.2
 lang: pt-br
 title: Solução de problemas com sugestões, exclusões de conteúdo e problemas de rede
-summary: Diagnostique e resolva sugestões ausentes do GitHub Copilot, exclusões de conteúdo inesperadas, clientes desatualizados, erros de proxy TLS e bloqueios de firewall.
+summary: Diagnostique e resolva sugestões ausentes do GitHub Copilot, exclusões de conteúdo inesperadas, clientes desatualizados, erros de proxy
+  TLS e bloqueios de firewall.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues
+  title: Troubleshooting common issues with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - diagonal line through it
+  - older clients cannot communicate
+  - status page
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-network-errors
+  title: Troubleshooting network errors for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot-proxy.githubusercontent.com/_ping
+  - api.githubcopilot.com/_ping
+  - --verbose
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-firewall-settings
+  title: Troubleshooting firewall settings for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - firewall
+  - allowlist
+  - urls, ports, and protocols
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Na manhã de segunda-feira, chegam três chamados urgentes ao suporte da plataforma: o Desenvolvedor A não vê conclusões inline em `config/billing.ts`, embora arquivos Python em outro repositório funcionem normalmente; o Desenvolvedor B não consegue conectar o Copilot Chat nem receber conclusões atrás da VPN corporativa; o Desenvolvedor C atualizou as exclusões de conteúdo do repositório há vinte minutos, mas uma pessoa da equipe ainda recebe conclusões em um arquivo excluído. Você precisa de um guia sistemático para solucionar problemas com sugestões, exclusões de conteúdo e conectividade de rede corporativa.
+:::
 
 ## O que você precisa saber
 
@@ -78,20 +113,32 @@ Se `curl` informar `unable to get local issuer certificate` ou uma falha de revo
 
 Para o **Desenvolvedor C** (a exclusão não está sendo aplicada): verifique se o repositório pertence à organização com o Copilot habilitado, e não a um fork pessoal; confirme que o desenvolvedor usa uma IDE compatível, e não Neovim; inspecione a sintaxe da regra `fnmatch`; e recarregue a janela da IDE.
 
-## Erros comuns
+### Diagnóstico guiado: isolar o endpoint com falha
 
+Trate os dois endpoints ping documentados como testes separados. No cenário de suporte, as sugestões em linha funcionam, mas o Chat não. Uma resposta bem-sucedida de copilot-proxy.githubusercontent.com/_ping comprova o acesso apenas a esse endpoint testado; não comprova que api.githubcopilot.com/_ping esteja acessível pelo mesmo proxy, lista de permissões ou caminho TLS. Registre separadamente o status e o erro de certificado de cada comando, com horário e contexto de rede, antes de pedir à equipe de redes que altere uma regra.
+
+Para Developer A, a barra diagonal e a dica de ferramenta são evidências mais fortes de uma exclusão do que a simples ausência de sugestões. Confirme se a regra identificada deveria se aplicar ao caminho e se o arquivo está no escopo. Para Developer C, diferencie propagação ou suporte do cliente de um padrão que não corresponde: verifique a propriedade do repositório, o suporte do editor, o padrão de caminho, a versão da extensão e recarregue antes de editar a exclusão. Essas verificações evitam remover um controle só para fazer as sugestões voltarem a aparecer para uma pessoa.
+
+Se uma solicitação detalhada falhar na validação do certificado e só funcionar quando essa verificação estiver desativada, use esse resultado para identificar um problema de cadeia de confiança e encaminhá-lo. Não deixe o modo inseguro ou strict-SSL desativado como solução. Peça ao administrador de rede responsável o certificado de CA corporativa aprovado e confirme se o sistema operacional, IDE ou componente baseado em Node correspondente confia nele; depois, repita os testes dos endpoints com a validação normal. Remova credenciais e tokens dos registros compartilhados em tickets.
+
+:::predict Evidência: Developer B recebe HTTP 200 de copilot-proxy.githubusercontent.com/_ping, mas api.githubcopilot.com/_ping informa um emissor não confiável e só funciona com a verificação insegura do certificado. O que isso demonstra e qual é a próxima etapa segura?
+Isso demonstra que o endpoint de sugestões testado está acessível e que o Chat tem um problema de confiança de certificado nesse caminho. Não demonstra que seja seguro desativar a verificação. Peça à equipe de redes que corrija a configuração aprovada de confiança da CA e depois teste novamente o endpoint do Chat com a validação de certificado habilitada.
+:::
+
+:::warning Erros comuns
 - **Desativar permanentemente a verificação SSL (`--insecure` ou `http.proxyStrictSSL: false`)**: deixar a validação TLS desativada expõe tokens OAuth e código-fonte proprietário à interceptação. Sempre instale o certificado da CA apropriado.
 - **Testar somente a conectividade com `github.com` ao solucionar problemas do Copilot**: o Copilot usa endpoints dedicados (`copilot-proxy.githubusercontent.com` e `api.githubcopilot.com`); o funcionamento de `github.com` não comprova que as listas de permissões do firewall incluam os endpoints do Copilot.
 - **Esperar que as exclusões de conteúdo funcionem em um fork pessoal de um repositório da organização**: ao fazer fork de um repositório da organização para um namespace pessoal, as exclusões de conteúdo no nível do repositório deixam de se aplicar.
 - **Esquecer de atualizar extensões antigas da IDE antes de depurar**: versões desatualizadas da extensão perdem compatibilidade com o protocolo do servidor e geram erros de conexão enganosos.
 - **Confundir a desativação de conclusões por linguagem com exclusões de conteúdo**: a desativação por linguagem desliga as conclusões para uma linguagem, por exemplo, para todos os arquivos `.md`, sem exibir a dica da barra diagonal de exclusão de conteúdo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Reconheça a **barra diagonal** no ícone de status do Copilot da IDE e a dica como indicadores de uma **exclusão de conteúdo** ativa.
 - Saiba por que as **exclusões de conteúdo** podem não se aplicar: repositório pessoal em vez de pertencente à organização, cliente sem suporte, como Vim/Neovim, padrão `fnmatch` incorreto ou extensão desatualizada.
 - Lembre-se dos endpoints de diagnóstico **`https://copilot-proxy.githubusercontent.com/_ping`** (conclusões) e **`https://api.githubcopilot.com/_ping`** (Chat), e saiba como `curl --verbose` com as opções de proxy `-x` ajuda a isolar problemas de firewall, proxy e certificado TLS.
 - Conheça as etapas iniciais de triagem para sugestões ausentes: página de Status do GitHub, atualização de extensões desatualizadas, verificação das opções por linguagem e confirmação das políticas da organização.
+:::
 
 ## Resumo
 
