@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.2
-exam: itil5f
-lang: it
+id: "itil-l-4.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.2"]
+lang: "it"
 title: "I sette principi guida"
 summary: "Spiegare i sette principi guida e come interagiscono nelle decisioni."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un servizio finanziario condiviso introduce la riconciliazione automatica delle fatture. Un team cita il principio di concentrarsi sul valore per giustificare un processo più veloce, un altro cita mantenere le cose semplici per difendere i vecchi controlli manuali, e un terzo avverte che il progresso deve essere visibile prima che i revisori accettino i risparmi. Il responsabile del servizio richiede tutti e sette i principi dichiarati semplicemente, con guida su quale principio guida in quale situazione e come i conflitti si risolvono senza trasformare i principi in slogan per progetti preferiti.
+:::brief Revisione della fatturazione fornitori
+Un centro finance vuole automatizzare l’abbinamento delle fatture. Operations invoca Focus on value per correre, gli impiegati difendono firme manuali con Keep it simple e audit chiede evidenze. Usare un principio alla volta come slogan blocca il lavoro. Applicare insieme i sette Guiding Principles consente di decidere.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,12 +66,11 @@ Applichi tutti e sette i principi alla decisione sulla riconciliazione delle fat
 6. Mantenere semplice e pratico, poi ottimizzi e automatizzi solo i passaggi stabili provati.
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+Record pilota abbinamento fatture (7 principi applicati):
+- Focus on value: obiettivo = ciclo pagamento supplier più breve e zero eccezioni di audit
+- Start where you are: 19 passaggi osservati; mantenuti 6 controlli statutari, eliminati 7 nulla osta ridondanti
+- Iterate + Visibility: pilota con 1 categoria supplier per 14 giorni; registro eccezioni giornaliero aperto all’audit
+- Holistic + Optimize: intake PDF standardizzato dei supplier prima di configurare le regole di abbinamento RPA
 ```
 
 La motivazione mostra il sequenziamento invece dello scambio di slogan. Il focus sul valore non può cancellare i bisogni di controllo, quindi il pilota corre dentro la visibilità dei revisori. L'automazione attende che il processo semplificato si provi stabile. Quell'ordine rispetta ogni principio dando all'iterazione il ruolo guida durante l'incertezza del rollout.
@@ -84,6 +99,18 @@ La motivazione mostra il sequenziamento invece dello scambio di slogan. Il focus
 - Guidi con il principio corrispondente al rischio dominante, poi applichi gli altri come controlli.
 - Sequenzi la semplificazione prima dell'automazione negli scenari di efficienza.
 - Usi visibilità e feedback per risolvere i conflitti tra principi.
+
+:::predict Quale sequenza evita di automatizzare un flusso fatture con il 35% di rilavorazione?
+Applichi Keep it simple and practical e Optimize and automate: semplifichi il flusso e stabilizzi prima le cause del 35% di rilavorazione, poi automatizzi. Automatizzare un processo guasto accelera gli errori.
+:::
+
+:::warning Errori nell’uso dei principi guida
+Non lasci che un principio cancelli gli altri sei. Semplifichi prima di automatizzare. Start where you are richiede osservazione diretta dei controlli che funzionano e del loro motivo legale. I principi orientano il Value System; non sono script di esecuzione.
+:::
+
+:::exam-lens Punti d’esame per itil-4.2
+Riconosca i sette principi e li colleghi a comportamenti concreti. Semplificazione e ottimizzazione precedono l’automazione. Preferisca risposte che combinano principi, feedback visibile e osservazione dello stato attuale.
+:::
 
 ## Riepilogo
 

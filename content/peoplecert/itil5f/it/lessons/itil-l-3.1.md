@@ -1,14 +1,30 @@
 ---
-id: itil-l-3.1
-exam: itil5f
-lang: it
+id: "itil-l-3.1"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-3.1"]
+lang: "it"
 title: "Il ciclo di vita di prodotto e servizio"
 summary: "Spiegare il ciclo di vita, le sue fasi e il suo uso iterativo nelle decisioni di gestione."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un'autorità dei trasporti gestisce un servizio di informazioni per i passeggeri nato come pilota in una singola città. Cinque anni dopo, orari, avvisi, collegamenti di biglietteria e guida all'accessibilità arrivano da fornitori diversi, e nessun team sa dire quale fase della vita del servizio viene dopo. Un importante cambiamento degli orari impone rilasci settimanali, eppure gli incidenti maggiori attendono ancora un ciclo trimestrale di pianificazione. Il responsabile del servizio deve mostrare l'intero ciclo di vita, spiegare dove avviene l'iterazione dentro di esso e smettere di trattare ogni rilascio come un riavvio o una crisi.
+:::brief Ciclo di vita della piattaforma di trasporto
+Una piattaforma di informazioni passeggeri, nata come pilota cittadino cinque anni fa, integra orari bus, avvisi, link ai biglietti e informazioni di accessibilità da quattro fornitori. Gli aggiornamenti settimanali degli orari sono reversibili; modifiche all’accessibilità o agli acquisti richiedono garanzie più profonde. Serve governare tutto con un ciclo di vita condiviso.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,121 @@ Si chieda quale fase possiede la decisione corrente e quale record prova che l'o
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per la mappa del ciclo di vita delle informazioni per i passeggeri e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Fasi iterative del ciclo di vita
+
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Fasi iterative nel ciclo di vita di prodotti e servizi",
+  "caption": "Le fasi possono sovrapporsi e ripetersi in base al feedback operativo e al rischio, invece di susseguirsi una sola volta in modo rigido.",
+  "trademark": "Schema illustrativo di gestione dei servizi. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "Fase 1",
+      "label": "Esplorare e progettare"
+    },
+    {
+      "id": "build",
+      "role": "Fase 2",
+      "label": "Acquisire e costruire"
+    },
+    {
+      "id": "trans",
+      "role": "Fase 3",
+      "label": "Transizione"
+    },
+    {
+      "id": "ops",
+      "role": "Fase 4",
+      "label": "Operare, erogare e supportare"
+    },
+    {
+      "id": "ret",
+      "role": "Fase 5",
+      "label": "Migliorare o ritirare"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "ambito convalidato"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "rilascio operativo"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "controllo di prontezza"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "evidenze dal servizio attivo"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Esplorare la domanda reale e definire i vincoli",
+      "note": "Convalidare la domanda dei passeggeri, i requisiti di accessibilità e l’ambito dei fondi prima di impegnare spesa tecnica o di approvvigionamento.",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "Domanda e progetto definiti"
+      },
+      "badge": "Misure nella fase sbagliata portano ad approvazioni errate"
+    },
+    {
+      "label": "2. Acquisire o costruire incrementi operativi",
+      "note": "Sviluppare aggiornamenti ai feed degli orari o acquisire moduli partner includendo monitoraggio, runbook e criteri di rollback fin dal primo giorno.",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "Incremento costruito"
+      },
+      "badge": "I progetti finiscono, la responsabilità sul ciclo di vita continua"
+    },
+    {
+      "label": "3. Passare in sicurezza all’uso operativo",
+      "note": "Adeguare la velocità dei controlli al rischio: verifiche automatizzate rapide per aggiornamenti settimanali reversibili degli orari, controlli di prontezza più approfonditi per grandi cambiamenti di accessibilità o contrattuali.",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "Controllo superato",
+        "ops": "Servizio operativo"
+      },
+      "badge": "La velocità d’iterazione è proporzionata a reversibilità e rischio"
+    },
+    {
+      "label": "4. Usare il feedback operativo per iterare o ritirare canali duplicati",
+      "note": "Le evidenze operative tornano a Esplorare e progettare per guidare miglioramenti, oppure avviano il ritiro pianificato dei canali di avviso legacy sovrapposti.",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "Iterare o ritirare"
+      },
+      "badge": "Ritirare i canali ridondanti riduce costi e confusione degli utenti"
+    }
+  ]
+}
+```
 ## Come funziona nella pratica
 
 Mappi il servizio di informazioni per i passeggeri attraverso il suo ciclo di vita e fissi le regole di iterazione per il cambiamento settimanale degli orari.
@@ -50,11 +181,12 @@ Mappi il servizio di informazioni per i passeggeri attraverso il suo ciclo di vi
 6. Pubblichi la mappa del ciclo di vita nel record di servizio e la revisioni a ogni riunione trimestrale di pianificazione.
 
 ```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+Record di governance del ciclo di vita piattaforma trasporti:
+- Service Owner: Passenger Information Service Owner (responsabilità trasversale ai supplier)
+- Ciclo rapido (settimanale): feed orari -> controllo automatico schema/rollback -> Transition -> operativo
+- Ciclo con gate (cambiamenti rilevanti): accessibilità/contratti supplier -> Discover/Design -> gate completo di prontezza
+- Ciclo feedback: temi di supporto e log avvisi mancati revisionati ogni due settimane nel backlog Design
+- Azione ritiro: feed SMS legacy duplicato da dismettere in Q3 dopo avviso agli utenti
 ```
 
 La mappa chiude l'abitudine del riavvio. Il cambiamento settimanale diventa un'iterazione pianificata dentro l'esercizio invece di una crisi trimestrale. Le decisioni lente mantengono il loro percorso di assicurazione. La proprietà di fase sopravvive ai cambi di fornitore perché il record, non la memoria personale, porta la storia dell'offerta.
@@ -80,6 +212,18 @@ La mappa chiude l'abitudine del riavvio. Il cambiamento settimanale diventa un'i
 - Associ la velocità di iterazione a frequenza del feedback e costo di reversione.
 - Mantenga proprietà e criteri di ritiro legati attraverso tutte le fasi.
 - Respinga le descrizioni del ciclo di vita a singolo passaggio nelle opzioni di scenario.
+
+:::predict Quali modifiche del servizio possono usare iterazioni rapide e quali richiedono assurance approfondita?
+Gli aggiornamenti settimanali degli orari sono frequenti, a basso rischio e facilmente reversibili, quindi vanno in un ciclo rapido e standardizzato. Riservi controlli approfonditi ai cambiamenti difficili da invertire, come modifiche importanti all’accessibilità o ai contratti dei fornitori.
+:::
+
+:::warning Errori nel ciclo di vita
+Non trattare il ciclo come waterfall a passaggio unico: le evidenze operative tornano a scoperta, progettazione e build. Non usare la stessa velocità per ogni modifica. La responsabilità continua dopo la chiusura del progetto e include il ritiro dei canali legacy duplicati.
+:::
+
+:::exam-lens Punti d’esame per itil-3.1
+Individui la fase precisa: Discover, Design, Acquire/Build, Transition, Operate/Deliver/Support o Improve/Retire. Le fasi si ripetono in base a rischio e reversibilità. Mantenga un owner nominato e criteri di ritiro anche dopo il progetto iniziale.
+:::
 
 ## Riepilogo
 

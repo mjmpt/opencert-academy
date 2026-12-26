@@ -1,14 +1,30 @@
 ---
-id: itil-l-3.4b
-exam: itil5f
-lang: it
+id: "itil-l-3.4b"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-3.4"]
+lang: "it"
 title: "Attività di esercizio, erogazione e supporto"
 summary: "Spiegare esercizio, erogazione e supporto dei servizi dopo la transizione."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un'azienda idrica gestisce avvisi sulle perdite, messaggi ai clienti e coordinamento delle squadre sul campo attraverso un'unica piattaforma. Durante una settimana di tempesta, il volume degli avvisi triplica, i modelli di messaggio confondono i residenti e le squadre ricevono lavori duplicati da due code. La piattaforma stessa è rimasta disponibile, eppure i clienti hanno giudicato il servizio da visite mancate e messaggi vaghi. Il responsabile di turno deve separare l'esercizio della piattaforma dall'erogazione dell'esito e dal supporto alle persone che dipendono da entrambi.
+:::brief Operatività e supporto durante la tempesta
+Una utility idrica gestisce avvisi di perdite, SMS ai residenti e dispatch delle squadre. Durante la tempesta il traffico triplica e i server restano al 99,98% di uptime, ma due code inviano riparazioni duplicate e gli SMS vaghi generano chiamate ripetute. Distinguere Operate, Deliver e Support spiega il disservizio.
+:::
 
 ## Ciò che deve sapere
 
@@ -56,11 +72,11 @@ Esegua la revisione della settimana di tempesta su esercizio, erogazione e suppo
 6. Fissi trigger per la modalità di punta così personale, modelli e regole di coda cambiano insieme prima della prossima tempesta.
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+Trigger modalità tempesta utility idrica (tasso avvisi > 2x baseline):
+- Operare: verificare capacità di auto-scaling e throughput del gateway SMS supplier
+- Erogare: imporre una coda unica di dispatch squadre con regola di deduplicazione
+- Supportare: attivare template SMS tempesta in linguaggio semplice (prossimo passo + ETA) e turnazione chiamate di picco
+- Prova: accuratezza delle riparazioni al primo intervento stabile; chiamate ripetute per stato ridotte della metà
 ```
 
 La revisione onora l'esercizio senza lasciargli rivendicare l'intero verdetto. Le evidenze di erogazione nominano il danno al consumatore, e le evidenze di supporto nominano il danno alla fiducia. Correggere code e modelli insieme mostra perché le tre attività richiedono un unico responsabile di turno durante gli eventi di punta invece di tre report separati.
@@ -85,6 +101,18 @@ La revisione onora l'esercizio senza lasciargli rivendicare l'intero verdetto. L
 - Giudichi l'erogazione da tempestività, accuratezza ed esperienza dell'esito per il consumatore.
 - Tratti la qualità della comunicazione come lavoro di supporto con bisogni di prontezza.
 - Usi trigger di punta che regolano insieme esercizio, erogazione e supporto.
+
+:::predict Con il ripristino tecnico in 20 minuti, quale responsabilità è fallita quando i residenti restano senza guida?
+Operate ha ripristinato la tecnologia in 20 minuti, ma Support non ha guidato i residenti durante il recupero. Ripristinare i componenti e assistere le persone colpite sono responsabilità diverse e devono procedere insieme.
+:::
+
+:::warning Errori nella gestione operativa
+Uptime verde non prova successo per i clienti. Conteggi di dispatch duplicati non misurano il risultato. Correggere una causa tecnica senza aggiornare le comunicazioni crea altra incertezza. I temi ricorrenti del supporto devono alimentare Problem Management e il backlog di Design/Build.
+:::
+
+:::exam-lens Punti d’esame per itil-3.4
+Operate mantiene salute e capacità; Deliver consegna al consumatore l’esito corretto e puntuale; Support ripristina e guida le persone durante incidenti e richieste. Valuti Delivery sull’esito, non sull’uptime. Riporti ricorrenze e workaround nel miglioramento.
+:::
 
 ## Riepilogo
 

@@ -1,14 +1,30 @@
 ---
-id: itil-l-3.2
-exam: itil5f
-lang: it
+id: "itil-l-3.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-3.2"]
+lang: "it"
 title: "Attività di scoperta e progettazione"
 summary: "Spiegare la scoperta della domanda e la progettazione di prodotti e servizi aderenti agli esiti."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un consiglio comunale vuole un unico portale per i permessi dopo che i residenti usano sei siti web, caselle email e una coda telefonica per licenze di routine. Gli sviluppatori quotano un prezzo di costruzione in pochi giorni, mentre i team di business avvertono che le regole legali differiscono per tipo di permesso e il personale di frontline si attende picchi di domanda dopo le elezioni. Lo sponsor chiede cosa scoperta e progettazione devono risolvere prima dell'approvvigionamento, così il consiglio non acquisti un elegante sistema di moduli che si rompe alla prima scadenza normativa che incontra.
+:::brief Scoperta e progettazione del portale permessi
+Il consiglio comunale vuole unificare sei siti, quattro caselle email e una coda telefonica in un portale permessi. Un fornitore propone un prezzo entro 48 ore, ma le scadenze legali variano per permesso e gli impiegati segnalano picchi dopo le elezioni. Prima dell’acquisto, Discover e Design devono convalidare domanda, evidenze, vincoli e confini.
+:::
 
 ## Ciò che deve sapere
 
@@ -56,11 +72,12 @@ Esegua scoperta e progettazione per il portale dei permessi come uno sprint di e
 6. Pubblichi il record di decisione di progettazione con misure, responsabili e rischi irrisolti per lo sponsor.
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+Verbale decisione Discover & Design pre-approvvigionamento:
+- Evidenze discovery: volumi permessi di 12 mesi, cause di errore, profilo di picco post-elezione
+- Affidabilità evidenze: alta sulle scadenze statutarie (verificate da Legal); media sul tasso di passaggio online
+- Confini design: permessi edilizi, eventi e parcheggi inclusi; ricorsi per patrimonio esclusi (fase 2)
+- Prova prototipo: 2 flussi di permesso più complessi testati con residenti, impiegati e screen reader
+- Gate per Acquire: responsabile nominato, modello operativo, verifica accessibilità e rischi aperti registrati
 ```
 
 Lo sprint rovescia l'abitudine della quotazione prima. L'approvvigionamento ora prezza un'offerta definita invece di un'indovinata. Le soluzioni alternative di frontline diventano input di progettazione, il che protegge la costruzione dal riscoprirle durante la transizione. Lo sponsor può finanziare i risultati della scoperta con fiducia perché ogni affermazione risale a domanda osservata o a un dovere.
@@ -85,6 +102,18 @@ Lo sprint rovescia l'abitudine della quotazione prima. L'approvvigionamento ora 
 - Giudichi la progettazione da esiti, vincoli, confini e modello operativo insieme.
 - Coinvolga presto i ruoli colpiti e preservi il dissenso nel record.
 - Usi prototipi per i percorsi difficili prima di impegnare fondi di approvvigionamento.
+
+:::predict Perché firmare l’acquisto prima di convalidare la domanda e i vincoli è un rischio?
+Firmare il build prima che Discover e Design abbiano convalidato il problema vincola il consiglio a un ambito e a un prezzo non verificati. Scadenze legali, accessibilità e capacità nei picchi emergeranno come change order o come portale non conforme al lancio.
+:::
+
+:::warning Errori in Discover e Design
+Un prezzo accurato per un ambito sbagliato spreca denaro. Design non è solo rifinitura dell’interfaccia: includa obblighi legali, ruoli e capacità operative. Non elevi un singolo aneddoto a prova di domanda. Scriva esclusioni e coinvolga gli impiegati di front line.
+:::
+
+:::exam-lens Punti d’esame per itil-3.2
+Prima di valutare prezzi, cerchi evidenze di domanda, volume, workaround e vincoli. Valuti Design su esiti, ruoli, accessibilità, misure ed esclusioni, non solo sulle schermate. Prototipi i flussi più difficili con consumatori, specialisti e personale operativo.
+:::
 
 ## Riepilogo
 

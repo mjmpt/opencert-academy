@@ -1,14 +1,30 @@
 ---
-id: itil-l-1.4b
-exam: itil5f
-lang: it
+id: "itil-l-1.4b"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-1.4"]
+lang: "it"
 title: "Co-creazione del valore nella pratica"
 summary: "Applicare la co-creazione del valore a uso del servizio, feedback e decisioni congiunte di miglioramento."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation", "Digital product and service management concepts", "value creation"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un servizio di amministrazione dei benefit gestisce iscrizioni e trattenute in busta paga per un grande datore di lavoro. Gli errori si concentrano nella prima settimana di ogni campagna, quando il personale HR incolla dati vecchi, i manager approvano in ritardo e i dipendenti non sanno distinguere quale conferma è finale. Il provider regola l'applicazione ogni mese, eppure i tassi di errore si muovono appena. Il responsabile del servizio propone invece un ritmo operativo congiunto: scadenze concordate per gli input, conferme più chiare, una breve riunione settimanale sui difetti e una misura condivisa per le iscrizioni corrette al primo tentativo.
+:::brief Crisi annuale delle iscrizioni ai benefit
+Nella prima settimana di iscrizione aumentano gli errori nelle trattenute. HR carica elenchi obsoleti, i responsabili approvano dopo la scadenza e le conferme ambigue inducono i dipendenti a inviare scelte duplicate. Due ottimizzazioni dei database IT hanno cambiato poco. Serve un ritmo comune con impegni osservabili, conferme chiare e feedback rapido.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,55 @@ Quando un'opzione migliora la velocità ma annebbia la conferma, pesi il costo i
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per il ritmo operativo della campagna di iscrizione e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Laboratorio decisionale: rendere operativa la co-creazione
+
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "Rendere operativa la co-creazione del valore durante l’iscrizione ai benefit",
+  "prompt": "Prenda due decisioni consecutive di gestione del servizio per trasformare un intervento tecnico unilaterale in una co-creazione efficace tra provider e consumer.",
+  "trademark": "Esercizio illustrativo di governance. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Passaggio 1: dopo due mesi di ottimizzazione dei server IT, gli errori nella prima settimana di iscrizione restano al 14%. I registri dei difetti mostrano che metà deriva da fogli HR non aggiornati e approvazioni tardive dei manager, mentre l’altra metà dipende da schermate di conferma poco chiare. Cosa dovrebbe proporre il service owner?",
+      "choices": [
+        {
+          "label": "Definire un ritmo operativo condiviso per la campagna: scadenze scritte per gli input HR con un responsabile nominato, conferme finali riscritte e una revisione settimanale congiunta delle iscrizioni corrette al primo tentativo",
+          "outcome": "Ritmo autentico di co-creazione congiunta",
+          "verdict": "best",
+          "explain": "La co-creazione del valore richiede contributi osservabili sia del provider sia del consumer, governati da una metrica di esito condivisa e da un ciclo di feedback rapido.",
+          "next": "s2"
+        },
+        {
+          "label": "Chiedere all’ingegneria IT di aumentare la capacità dei server e ridurre da 8 a 4 ore l’obiettivo SLA per la chiusura dei ticket IT",
+          "outcome": "Ottimizzazione locale unilaterale",
+          "verdict": "avoid",
+          "explain": "Server più veloci e chiusure più rapide dei ticket non evitano caricamenti obsoleti da parte del consumer né conferme poco chiare ai dipendenti. La precisione delle iscrizioni resterà invariata."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Passaggio 2: durante la settimana della campagna, uno sviluppatore propone di rimuovere il riepilogo di conferma finale per risparmiare 90 secondi nell’elaborazione batch di back-office, anche se i dipendenti non vedrebbero più chiaramente quale invio è definitivo. Come dovrebbe decidere il service owner?",
+      "choices": [
+        {
+          "label": "Approvare la rimozione per massimizzare la capacità di elaborazione del back-office",
+          "outcome": "Indebolisce la fiducia del consumer e genera lavoro duplicato",
+          "verdict": "avoid",
+          "explain": "La fiducia è una componente centrale del valore percepito. Conferme ambigue nelle settimane di paga, già stressanti, inducono i dipendenti a inviare duplicati e contattare il supporto."
+        },
+        {
+          "label": "Mantenere visibile ai dipendenti uno stato di conferma finale inequivocabile e misurare se diminuiscono gli invii duplicati",
+          "outcome": "Protegge la fiducia nel momento dell’utilizzo",
+          "verdict": "best",
+          "explain": "Nei momenti critici, uno stato finale chiaro e affidabile protegge il valore percepito e previene i ticket duplicati molto più di un risparmio di 90 secondi su un processo in background."
+        }
+      ]
+    }
+  }
+}
+```
 ## Come funziona nella pratica
 
 Costruisca il ritmo operativo congiunto per una campagna di iscrizione e lo verifichi contro il modello di errore noto.
@@ -50,11 +115,12 @@ Costruisca il ritmo operativo congiunto per una campagna di iscrizione e lo veri
 6. Chiuda la campagna ritirando la soluzione del foglio di calcolo che il nuovo ritmo sostituisce.
 
 ```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+Registro operativo di co-creazione delle iscrizioni (controllo settimana 1):
+- Esito condiviso: iscrizioni corrette al primo tentativo dal 86% al 97%
+- Correzione provider: unico badge di conferma finale e data effettiva disponibili prima del giorno 3
+- Correzione consumer: controllo preliminare HR T-48h ha individuato 22 righe obsolete prima dell’importazione
+- Indicatore di fiducia: reinvii duplicati dei dipendenti ridotti del 70%
+- Prossima revisione: retrospettiva post-campagna entro 5 giorni lavorativi dalla chiusura
 ```
 
 Il ritmo rende visibile la co-creazione. Ogni lato possiede azioni che l'altro lato può osservare, e la misura condivisa impedisce un'affermazione di vittoria basata su elaborazione più veloce di input errati. La riscrittura della conferma protegge la fiducia nel momento in cui i dipendenti giudicano l'intero servizio.
@@ -79,6 +145,14 @@ Il ritmo rende visibile la co-creazione. Ogni lato possiede azioni che l'altro l
 - Usi una misura di esito condivisa per forzare l'apprendimento congiunto.
 - Protegga la fiducia nel momento della conferma che i dipendenti giudicano davvero.
 - Cambi entrambi i lati dalla stessa evidenza sui difetti.
+
+:::predict Perché misurare separatamente chiusura ticket IT e precisione dati HR lascia invariati gli errori di iscrizione?
+Perché velocità di chiusura dei ticket IT e precisione dei dati HR, misurate separatamente, non riducono gli errori? Perché ogni gruppo ottimizza la propria attività e i passaggi tra caricamenti tardivi, approvazioni e conferme restano invisibili. Una misura comune, iscrizioni corrette al primo invio, porta entrambi a correggere le cause.
+:::
+
+:::exam-lens Punti pratici per itil-1.4
+Abbini impegni verificabili del consumatore, come scadenze, controlli e approvazioni, alle azioni del provider, come conferme chiare e triage rapido. Preferisca cicli di feedback brevi con una misura comune. Tratti workaround e perdita di fiducia come segnali progettuali.
+:::
 
 ## Riepilogo
 

@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.4
-exam: itil5f
-lang: it
+id: "itil-l-4.4"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.4"]
+lang: "it"
 title: "Termini e attività della value chain"
 summary: "Spiegare i termini della value chain e le attività che trasformano la domanda in valore."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Una rete di pacchi perde capacità serale perché le promesse ai clienti si espandono più velocemente di smistamento, trasporto e pianificazione delle consegne. I team commerciali promettono aggiornamenti per il giorno dopo, i depositi assorbono le eccezioni informalmente e la finanza non vede dove il margine perde. Il direttore operativo chiede un linguaggio della value chain che mappi input di domanda, attività di trasformazione, output e feedback in un unico flusso, così le decisioni sulla capacità smettano di essere argomenti tra reparti con numeri parziali.
+:::brief Metriche del supporto per il prestito
+Una banca riduce del 30% il tempo di revisione degli underwriter, ma i richiedenti aspettano quasi due settimane per documenti mancanti, code di verifica e richieste respinte. Misurare solo la velocità interna nasconde il risultato end-to-end. Servono metriche collegate alla correttezza, al costo e all’esperienza.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Mappi il flusso di domanda dei pacchi come una value chain con input, attività,
 6. Pubblichi la mappa della chain e la revisioni ogni volta che le promesse commerciali cambiano in modo sostanziale.
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+Audit handoff value chain pacchi:
+- Segnale input: upgrade prioritari serali venduti per zona postale
+- Confine debole: Engage (promessa vendita) -> Deliver (limite capacità smistamento deposito)
+- Costo nascosto: straordinari serali informali e reindirizzamento manuale corrieri
+- Correzione confine: controllo live della capacità hub come criterio obbligatorio prima di confermare l’orario limite
+- Output feedback: tasso puntuale reale e costo eccezioni riportati ogni settimana a Engage e Plan
 ```
 
 La mappa sostituisce l'argomento dipartimentale con evidenze di flusso. Le promesse commerciali ora incontrano i fatti di capacità al passaggio in cui il margine perdeva. Il lavoro informale sulle eccezioni diventa costo visibile, il che permette al direttore di finanziare la capacità di smistamento o stringere le promesse a occhi aperti. Il feedback dagli esiti consegnati ritorna alla qualità del coinvolgimento.
@@ -80,6 +97,18 @@ La mappa sostituisce l'argomento dipartimentale con evidenze di flusso. Le prome
 - Giudichi ogni attività dalla qualità del suo passaggio alla attività successiva.
 - Distingua le risposte di chain a livello di sistema dalle risposte di stream a livello di flusso.
 - Prezzi il lavoro compensativo informale come parte della chain.
+
+:::predict Perché ridurre del 30% il tempo degli underwriter non abbrevia quasi due settimane di attesa?
+Ridurre il lavoro degli underwriter del 30% non abbrevia l’attesa quando il collo di bottiglia è la raccolta documenti e i passaggi incompleti. La capacità va investita nel vincolo misurato, non in un’attività che non controlla il flusso totale.
+:::
+
+:::warning Errori nella misurazione
+Non confondere tempo di lavoro con attesa tra team. Una KPI singola può essere manipolata a scapito di qualità o fiducia. Non assumere personale prima di mappare i passaggi. Ogni metrica deve avere owner e trigger d’azione.
+:::
+
+:::exam-lens Punti d’esame sulle metriche
+Misuri flusso end-to-end, ritardi di handoff e correttezza al primo tentativo. Affianchi velocità e throughput a qualità, esito, costo per esito riuscito ed esperienza. Colleghi le KPI locali agli esiti del consumatore e nomini i responsabili.
+:::
 
 ## Riepilogo
 

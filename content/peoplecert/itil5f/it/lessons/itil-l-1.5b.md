@@ -1,14 +1,30 @@
 ---
-id: itil-l-1.5b
-exam: itil5f
-lang: it
+id: "itil-l-1.5b"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-1.5"]
+lang: "it"
 title: "Clienti, utenti, sponsor e partner"
 summary: "Distinguere cliente, utente, sponsor e partner nelle decisioni sulle relazioni di servizio."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un'università introduce un servizio di calcolo per la ricerca usato dai dottorandi, acquistato con budget di facoltà, sponsorizzato dal prorettore e gestito con un partner cloud esterno. Una modifica alla quota di storage delizia lo sponsor, irrita gli utenti intensivi e viola una clausola di supporto del partner che nessuno ha letto ad alta voce. Il responsabile del servizio deve separare chi paga, chi usa, chi decide e chi fornisce, perché la revisione dell'incidente continua a mescolare queste voci in un'unica riunione arrabbiata senza una decisione responsabile.
+:::brief Disputa sul calcolo scientifico universitario
+Il budget delle facoltà finanzia un servizio di calcolo usato dai dottorandi, sostenuto da un Deputy Vice Chancellor e gestito con un partner cloud. La dirigenza riduce le quote di storage da un giorno all’altro: i ricercatori perdono simulazioni e comprano spazio personale non autorizzato; il partner segnala la violazione di un impegno minimo. Distingua customer, user, sponsor e partner prima del compromesso.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Preparì il record di decisione degli stakeholder per la modifica della quota di
 6. Pubblichi il record così le revisioni successive vedranno quale giudizio di ruolo ha guidato la chiamata.
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+Registro dei compromessi stakeholder (modifica quota storage ricerca):
+- Utenti (ricercatori dottorali): interruzione dei job attivi, serve un percorso di migrazione archivio di 30 giorni
+- Customer (facoltà): servono fasce prevedibili di addebito storage per laboratorio
+- Sponsor (Deputy VC): richiesta riduzione trimestrale del costo storage del 12%
+- Partner (cloud provider): clausola di impegno minimo richiede preavviso di 45 giorni prima di ridurre la fascia
+- Responsabile: Research Service Owner coordina il rollout per fasi senza perdita di job
 ```
 
 Il record impedisce la fusione dei ruoli durante una revisione accesa. La soddisfazione dello sponsor resta evidenza reale, eppure non può cancellare per volume il fallimento delle attività dell'utente. I termini del partner sono letti prima che gli impegni si induriscano. Il responsabile può ora valutare apertamente il compromesso e finanziare la mitigazione mentre gli utenti si fidano ancora del servizio.
@@ -80,6 +97,18 @@ Il record impedisce la fusione dei ruoli durante una revisione accesa. La soddis
 - Associ ogni giudizio nello scenario al ruolo autorizzato a esprimerlo.
 - Faccia emergere esplicitamente i conflitti tra sponsor e utente e assegni il responsabile del compromesso.
 - Verifichi i termini di partnership o fornitore prima di promettere date di cambiamento.
+
+:::predict Quale errore di governance provoca acquisti cloud non autorizzati dopo la rimozione della chat serale?
+Un responsabile di budget approva la rimozione della chat serale senza consultare i dottorandi che eseguono job notturni. Due mesi dopo acquistano crediti cloud non autorizzati. Quale errore di governance è avvenuto? L’autorità sul budget ha prevalso sull’esperienza degli utenti senza valutare né mitigare l’impatto, creando workaround che indeboliscono controllo dei costi e governance.
+:::
+
+:::warning Confusione tra ruoli nella governance
+Chi paga non rappresenta automaticamente chi usa il servizio ogni giorno. Gli utenti forniscono evidenze sui compiti, ma non impegnano da soli il budget istituzionale. Verifichi clausole, preavvisi e capacità del partner prima di annunciare cambiamenti. Sponsor e service owner hanno responsabilità distinte.
+:::
+
+:::exam-lens Punti d’esame sui ruoli di stakeholder
+Distingua user quotidiano, customer che definisce requisiti e paga, sponsor che autorizza budget e supplier che eroga prestazioni contrattuali. Un partner collabora su pianificazione ed esiti. Quando costo ed esperienza sono in conflitto, esamini entrambe le evidenze, le clausole del partner e il piano di mitigazione del responsabile.
+:::
 
 ## Riepilogo
 

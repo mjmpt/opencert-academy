@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.2b
-exam: itil5f
-lang: it
+id: "itil-l-4.2b"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.2"]
+lang: "it"
 title: "Applicare i principi guida ai conflitti"
 summary: "Applicare i principi guida quando tirano una decisione in direzioni diverse."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
+:::brief Contesto operativo
 Un servizio sanitario territoriale deve ridurre gli errori di prenotazione degli appuntamenti senza perdere fiducia in quartieri svantaggiati dove l'accesso digitale è a macchia. Un fornitore propone automazione completa e chiusura del canale telefonico. I clinici citano partire da dove si è e mantenere le cose semplici, i manager citano valore e visibilità, e i gruppi di pazienti richiedono collaborazione prima che qualsiasi canale chiuda. Il responsabile del servizio deve risolvere la tensione tra principi in pubblico, con un pilota che prova il progresso invece di un dibattito che ripete slogan.
+:::
 
 ## Ciò che deve sapere
 
@@ -44,6 +60,55 @@ Cerchi nelle risposte corrette l'analisi dei gruppi colpiti. Le opzioni che cont
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per il pilota di prenotazione sanitaria e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+## Laboratorio decisionale: risolvere i conflitti tra principi
+
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Risolvere i conflitti tra Guiding Principles nelle prenotazioni sanitarie territoriali",
+  "prompt": "Prenda due decisioni consecutive di governance bilanciando efficienza, equità di accesso, evidenze iterative e chiusura delle decisioni.",
+  "trademark": "Esercizio illustrativo di governance. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Passaggio 1: il vendor presenta un foglio che prevede risparmi del 32% se il servizio telefonico di prenotazione chiude al lancio e tutti i pazienti passano a un modulo web automatico. I rappresentanti dei pazienti avvertono che i quartieri con poca connettività perderanno appuntamenti medici. Cosa dovrebbe decidere il service owner?",
+      "choices": [
+        {
+          "label": "Avviare un pilota circoscritto e trasparente con gruppi di pazienti e medici: semplificare prima il modulo web, mantenere aperto il canale telefonico e pubblicare errori di prenotazione, appuntamenti mancati e lacune di accesso per quartiere",
+          "outcome": "Bilancia accesso olistico, iterazione, trasparenza e semplicità",
+          "verdict": "best",
+          "explain": "Il pensiero olistico mostra chi sostiene i costi nascosti della chiusura del canale telefonico (appuntamenti mancati e afflusso alle cliniche senza prenotazione). Un pilota iterativo con dati di quartiere pubblici risolve il conflitto con evidenze, non con medie previsionali.",
+          "next": "c2"
+        },
+        {
+          "label": "Chiudere subito il canale telefonico sulla base del risparmio medio del 32% previsto dal vendor, così l’automazione raggiunge più rapidamente la piena operatività",
+          "outcome": "Ottimizza i costi locali danneggiando i pazienti esclusi",
+          "verdict": "avoid",
+          "explain": "Il risparmio medio nasconde gravi danni ai gruppi esclusi e trasferisce costi maggiori a valle, tra visite mancate e accessi non programmati, violando Focus on value e Think and work holistically."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Passaggio 2: dopo sei settimane di dati pilota, le istruzioni web semplificate riducono gli errori online del 60%, mentre due quartieri dipendono ancora molto dalle prenotazioni telefoniche. Medici e responsabili concordano di mantenere un presidio telefonico mirato insieme a promemoria online semplificati. Come dovrebbe chiudere il service owner questo conflitto tra principi?",
+      "choices": [
+        {
+          "label": "Lasciare il compromesso informale negli appunti della riunione, così i team restano flessibili senza documentazione aggiuntiva",
+          "outcome": "Gli accordi non registrati diventano nuove discussioni",
+          "verdict": "avoid",
+          "explain": "Gli accordi informali si trasformano in ricordi discordanti e vengono rimessi in discussione alla successiva revisione del budget o al prossimo incidente."
+        },
+        {
+          "label": "Registrare il bilanciamento scelto, le evidenze del pilota per quartiere, il responsabile della decisione e il trigger specifico per riaprire in seguito la scelta dei canali",
+          "outcome": "Accordo di governance verificabile",
+          "verdict": "best",
+          "explain": "Un conflitto tra principi è davvero risolto quando compromesso, evidenze di supporto, responsabile nominato e trigger di riesame sono registrati, consentendo un’esecuzione chiara e una verifica successiva tramite miglioramento continuo."
+        }
+      ]
+    }
+  }
+}
+```
 ## Come funziona nella pratica
 
 Risuelva la decisione sul canale di prenotazione attraverso un pilota visibile con salvaguardie sull'accesso.
@@ -56,11 +121,12 @@ Risuelva la decisione sul canale di prenotazione attraverso un pilota visibile c
 6. Decida il futuro dei canali solo dopo che gli esiti del pilota provano valore per ogni gruppo colpito.
 
 ```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+Record di accordo prenotazioni sanità territoriale:
+- Conflitto risolto: prenotazione web automatica rispetto all’accesso telefonico nei quartieri, in 14 distretti
+- Evidenze pilota: errori web ridotti del 60%; 2 distretti con poca banda ancora dipendenti dal telefono al 65%
+- Bilanciamento adottato: modulo web semplificato come canale principale e sportello telefonico dedicato mantenuto per 2 distretti
+- Responsabile: Community Health Access Service Owner
+- Trigger di riapertura: accesso banda larga > 85% oppure divario appuntamenti mancati < 2% per 2 trimestri
 ```
 
 Il pilota onora principi in competizione senza arrendersi a nessuno di essi. Semplicità e preoccupazioni sul punto di partenza plasmano la progettazione. Valore e visibilità plasmano le misure. L'analisi olistica protegge i residenti che le medie nasconderebbero. L'automazione guadagna il suo posto solo dopo che il percorso semplificato si è provato con prenotazioni reali.
@@ -85,6 +151,14 @@ Il pilota onora principi in competizione senza arrendersi a nessuno di essi. Sem
 - Risolva la tensione con piloti delimitati e misure visibili concordate prima.
 - Verifichi i gruppi esclusi prima di accettare affermazioni di efficienza.
 - Sequenzi semplificazione e punti di partenza provati prima dell'automazione.
+
+:::predict Come valutare la previsione di risparmio del 32% senza escludere i pazienti con poco accesso a Internet?
+Come valutare la previsione di risparmio del 32% senza escludere pazienti con poca connettività? Analizzare per quartiere gli errori, gli appuntamenti mancati e l’uso dei canali telefonici; eseguire un pilota visibile mantenendo il telefono, poi registrare evidenze, owner e trigger che riapre la decisione. Le medie nascondono danni ai gruppi esclusi e costi nelle cliniche walk-in.
+:::
+
+:::exam-lens Punti d’esame per itil-4.2b
+Colleghi ogni posizione ai principi guida e ai rischi che protegge. Risolva le previsioni con un pilota delimitato, misure pubbliche e analisi separata dei gruppi colpiti. Registri compromesso, evidenze, owner e trigger di revisione.
+:::
 
 ## Riepilogo
 

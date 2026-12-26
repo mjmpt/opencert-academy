@@ -1,14 +1,30 @@
 ---
-id: itil-l-1.3
-exam: itil5f
-lang: it
+id: "itil-l-1.3"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-1.3"]
+lang: "it"
 title: "Offerte di servizio e interazioni di servizio"
 summary: "Spiegare le offerte di servizio e le interazioni che collegano provider, consumatore e partner."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un team di strutture e IT supporta un servizio condiviso di stampa e identità per uffici regionali. I responsabili degli uffici si lamentano che i ticket rimbalzano tra i team, mentre il fornitore dice che il suo contratto copre solo i dispositivi. Gli utenti vivono accessi interrotti, account bloccati e stampanti che falliscono nella settimana delle paghe. Il responsabile del servizio deve descrivere l'offerta in un linguaggio sul quale ogni parte possa agire, mostrando chi fornisce cosa, chi consuma cosa e dove ogni passaggio può perdere tempo o responsabilità.
+:::brief Escalatione operativa negli uffici regionali
+Durante la settimana paghe, il personale non riesce ad accedere alle stampanti condivise. I ticket passano tra strutture, IT Identity e fornitore; quest’ultimo dichiara che il contratto copre solo la riparazione hardware. I team chiudono le proprie code, ma i cedolini non vengono stampati in tempo. Definisca un’offerta con confini espliciti e un percorso responsabile tra i team.
+:::
 
 ## Ciò che deve sapere
 
@@ -38,6 +54,97 @@ In uno scenario, fissi i ruoli per quella interazione prima di giudicare un'azio
 
 La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per la dichiarazione dell'offerta condivisa sul posto di lavoro e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
 
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "Eliminare i ticket rimbalzati con un percorso responsabile",
+  "caption": "Il valore scorre quando ruoli, evidenze e responsabilità verso l’utente collegano provider, team interni e fornitori.",
+  "trademark": "Schema illustrativo di gestione dei servizi. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "nodes": [
+    {
+      "id": "user",
+      "role": "Consumatore",
+      "label": "Personale regionale"
+    },
+    {
+      "id": "desk",
+      "role": "Responsabile del passaggio",
+      "label": "Service Desk"
+    },
+    {
+      "id": "idteam",
+      "role": "Provider interno",
+      "label": "Team identità"
+    },
+    {
+      "id": "vendor",
+      "role": "Fornitore",
+      "label": "Fornitore di stampa"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "desk",
+      "label": "unico ingresso"
+    },
+    {
+      "from": "desk",
+      "to": "idteam",
+      "label": "verifica autenticazione"
+    },
+    {
+      "from": "idteam",
+      "to": "vendor",
+      "label": "invio per riparazione"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Usare un’offerta con confini chiari",
+      "note": "Il personale regionale segnala problemi di accesso e stampa durante la settimana paghe tramite un’unica offerta, senza scegliere tra IT e strutture.",
+      "activeNodes": [
+        "user",
+        "desk"
+      ],
+      "activeEdge": "user->desk",
+      "states": {
+        "user": "Paghe bloccate",
+        "desk": "Responsabile del percorso utente"
+      },
+      "badge": "Il Service Desk mantiene la responsabilità del percorso end-to-end"
+    },
+    {
+      "label": "2. Far viaggiare evidenze strutturate",
+      "note": "Il Service Desk registra ID utente, ID stampante e codice errore una volta, poi inoltra il caso al team identità con un tempo di escalation definito.",
+      "activeNodes": [
+        "desk",
+        "idteam"
+      ],
+      "activeEdge": "desk->idteam",
+      "states": {
+        "idteam": "Verifica badge e SSO"
+      },
+      "badge": "Evidenze complete evitano domande ripetute al personale"
+    },
+    {
+      "label": "3. Il fornitore ripara l’hardware previsto",
+      "note": "Dopo la verifica delle credenziali, il guasto viene inviato al fornitore secondo contratto. Il Service Desk misura il tempo totale di ripristino.",
+      "activeNodes": [
+        "idteam",
+        "vendor"
+      ],
+      "activeEdge": "idteam->vendor",
+      "states": {
+        "vendor": "Ripara l’hardware"
+      },
+      "badge": "Il contratto supporta l’offerta; il provider risponde dell’esito"
+    }
+  ]
+}
+```
 ## Come funziona nella pratica
 
 Rediga la dichiarazione dell'offerta e il percorso di interazione per il servizio condiviso sul posto di lavoro, poi la verifichi contro il fallimento della settimana delle paghe.
@@ -50,11 +157,12 @@ Rediga la dichiarazione dell'offerta e il percorso di interazione per il servizi
 6. Pubblichi la dichiarazione dove richiedenti e fornitori la leggono entrambi, e la colleghi dal record di servizio.
 
 ```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+Record dell’offerta pubblicata (accesso e stampa workplace regionale):
+- Consumer: dipendenti degli uffici regionali
+- Esito: accesso e stampa dei pacchetti paghe senza ritardi
+- Incluso: troubleshooting identità, accesso alle code di stampa, dispatch dell’hardware vendor
+- Escluso: stampanti domestiche personali (fuori ambito)
+- Responsabile handoff: Service Desk gestisce comunicazione end-to-end con l’utente e timer di escalation
 ```
 
 La dichiarazione risolve la disputa con il fornitore separando la riparazione dei dispositivi dall'esito più ampio sul posto di lavoro. Il responsabile del passaggio possiede il percorso utente anche quando team specialistici svolgono il lavoro di riparazione. Gli scenari d'esame premiano questa separazione perché mostra dove siede la responsabilità senza negare che i partner svolgano lavoro reale dentro il servizio.
@@ -79,6 +187,18 @@ La dichiarazione risolve la disputa con il fornitore separando la riparazione de
 - Segua il percorso di interazione quando uno scenario descrive ticket che rimbalzano o evidenze perse.
 - Fissi i ruoli di provider e consumatore per interazione, non per organigramma di reparto.
 - Scelga il responsabile del passaggio rispetto al team specialistico più vicino.
+
+:::predict Il fornitore rispetta la riparazione SLA in 4 ore, ma il personale aspetta 2 giorni: chi corregge l’esperienza complessiva?
+Il fornitore ripara la stampante entro le 4 ore SLA, ma il personale aspetta 2 giorni perché il ticket rimbalza senza ID stampante. Chi deve correggere l’esperienza complessiva? Il provider interno e il service owner nominato: il contratto copre il guasto hardware, mentre il provider assembla capacità e passaggi e risponde dell’esito end-to-end.
+:::
+
+:::warning Errori nell’offerta e nelle interazioni
+Definire l’offerta senza esclusioni lascia ambigui i confini. Disegnare team senza passaggi fa perdere contesto nei ticket. I ruoli provider e consumer dipendono dall’interazione, non dall’organigramma. Un contratto limitato alla riparazione hardware non trasferisce al fornitore la responsabilità dell’esito sul posto di lavoro.
+:::
+
+:::exam-lens Punti d’esame per itil-1.3
+Specifichi gruppo di consumatori, esito, capacità incluse ed esclusioni dell’offerta. Riconosca i ticket rimbalzati e le evidenze perse come guasti delle interazioni che richiedono un responsabile. Assegni provider, consumer e supplier come ruoli nel singolo scambio.
+:::
 
 ## Riepilogo
 

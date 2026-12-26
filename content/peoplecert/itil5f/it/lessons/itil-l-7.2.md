@@ -1,14 +1,30 @@
 ---
-id: itil-l-7.2
-exam: itil5f
-lang: it
+id: "itil-l-7.2"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-7.2"]
+lang: "it"
 title: "ITIL con PRINCE2 e gestione dei progetti"
 summary: "Spiegare perché la gestione dei progetti conta in ITIL e come PRINCE2 completa il ciclo di vita di prodotto e servizio."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un consiglio finanzia un aggiornamento della gestione dei casi come progetto di nove mesi con ambito fisso e stage gate al go live. Tre mesi dopo il lancio, il team di servizio scopre che i nuovi flussi di lavoro si scontrano con i turni del personale, la formazione è stata saltata per bilanciare il budget e il caso dei benefici presumeva efficienze che nessuno misura. Il progetto ha consegnato i suoi output in tempo. Il servizio non ha mai guadagnato l'esito. La revisione che segue mette disciplina di progetto e gestione dei servizi in un unico ciclo di vita: i progetti creano o cambiano servizi, e la gestione dei servizi prova se il cambiamento ha fornito valore.
+:::brief Delusione dopo il lancio del sistema comunale
+Un progetto comunale di nove mesi consegna l’upgrade nei tempi e nel budget, poi si scioglie. Tre mesi dopo i flussi non si adattano ai turni, la formazione è stata tagliata e nessuno sa se i risparmi promessi si siano materializzati. Output del progetto riusciti non hanno prodotto esiti di servizio: il passaggio tra PRINCE2 e ITIL è fallito.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Colleghi un progetto in stile PRINCE2 al passaggio al servizio e alla revisione 
 6. Alimenti le lezioni operative nel prossimo brief di progetto attraverso il miglioramento continuo.
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+Punto di raccordo governance PRINCE2 + ITIL integrato (upgrade Case Management):
+- Business case: baseline del tempo e costo attuali del ciclo pratica; collegare il caso progetto agli esiti del servizio live
+- Gate di fase: formazione, runbook supporto e compatibilità turni obbligatori tra i prodotti di gate
+- Tolleranze: soglie di costo/tempo/ambito attivano escalation eccezione prima di ridurre l’operabilità
+- Chiusura progetto: passaggio formale del servizio, registro rischi aperti e Benefits Review Plan al Service Owner
+- Post-chiusura: revisioni benefici a 90 giorni e 180 giorni rispetto alla baseline; lezioni instradate a Continual Improvement
 ```
 
 Il modello d'esame è il lavoro sulla cucitura. PRINCE2 controlla lo sforzo delimitato del progetto con fasi, tolleranze e ruoli responsabili. ITIL assicura che il servizio modificato atterri in un ciclo di vita gestito con proprietà, misure e miglioramento. Le risposte che si fermano al go live mancano il punto dell'abbinamento, perché il valore appare solo quando le operazioni eseguono il cambiamento e le evidenze sui benefici confermano il caso.
@@ -79,6 +96,18 @@ Il modello d'esame è il lavoro sulla cucitura. PRINCE2 controlla lo sforzo deli
 - Descriva il controllo PRINCE2 attraverso fasi, tolleranze, ruoli e gestione delle eccezioni.
 - Completi la storia oltre la chiusura: passaggio alla proprietà del servizio e revisione dei benefici.
 - Colleghi governance di progetto a esiti di servizio e lezioni di miglioramento continuo.
+
+:::predict Il progetto in anticipo e sotto budget ha realizzato valore se training e rollback sono stati tagliati?
+No. Software consegnato due settimane prima e 5% sotto budget prova solo l’output del progetto. Senza prontezza operativa accettata dal service owner e review dei benefici rispetto alla baseline, il valore non è dimostrato. Tagliare formazione e rollback trasferisce rischio alle operations.
+:::
+
+:::warning Errori nel passaggio progetto-servizio
+Il go-live non prova i benefici. Non sacrificare formazione o runbook per rientrare nel budget: il costo ricade sugli incidenti futuri. Integrare governance del progetto e del servizio nel costo pluriennale. Senza baseline iniziale, la review post-lancio non prova il cambiamento.
+:::
+
+:::exam-lens Punti d’esame per itil-7.2
+PRINCE2 governa cambiamenti delimitati; ITIL governa il ciclo di vita continuo. Ricordi business case, stage, tolleranze e ruoli chiari. Dopo la chiusura cerchi handover a service owner nominato, prodotti di prontezza e review benefici contro baseline.
+:::
 
 ## Riepilogo
 

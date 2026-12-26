@@ -1,14 +1,30 @@
 ---
-id: itil-l-1.5
-exam: itil5f
-lang: it
+id: "itil-l-1.5"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-1.5"]
+lang: "it"
 title: "Relazioni di servizio e ruoli degli stakeholder"
 summary: "Spiegare le relazioni di servizio e i ruoli che portano responsabilità dentro di esse."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un gruppo ospedaliero fonde tre team IT delle cliniche in un'unica organizzazione di servizio. Ogni superutente di clinica telefona ancora a un tecnico favorito, il partner finanziario chiede chi ha accettato un rischioso cambiamento nel weekend e un account manager del fornitore insiste che il responsabile del contratto ha causato un ritardo che nessuno riesce a tracciare. Il nuovo direttore del servizio richiede chiarezza sui ruoli che regga alla pressione: chi fornisce, chi consuma, chi sponsorizza, chi fornisce a contratto e chi possiede l'esito quando una decisione attraversa tutti i gruppi insieme.
+:::brief Audit IT dopo la fusione delle cliniche
+Sei mesi dopo la fusione di tre cliniche, gli utenti bypassano il service desk, un cambiamento rischioso del weekend ritarda gli appuntamenti e il fornitore cita un ritardo contrattuale senza registrazioni. Prima del prossimo intervento sulla pianificazione clinica, il service director deve chiarire i ruoli responsabili nella relazione di servizio.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,14 @@ Rediga la mappa dei ruoli per il servizio clinico unificato e la verifichi contr
 6. Pubblichi la mappa nel record di servizio e colleghi ad essa la decisione contestata sul cambiamento.
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+Mappa dei ruoli del servizio di pianificazione clinica unificato:
+- Servizio: supporto workplace e pianificazione pazienti per cliniche
+- Consumer: personale delle cliniche regionali e practice manager
+- Provider: organizzazione unificata dei servizi IT ospedalieri
+- Supplier: operatore di rete e vendor delle workstation mediche
+- Sponsor: Chief Operating Officer (autorizza il finanziamento annuale)
+- Service Owner: Clinical Systems Service Owner (unica autorità ad accettare il rischio di cambiamento operativo)
+- Cadenza revisione: revisione condivisa degli esiti ogni due settimane e approvazioni dei change nel weekend registrate
 ```
 
 La mappa chiude il modello del tecnico favorito rendendo visibile il percorso responsabile. Le conversazioni laterali restano utili per consigli, eppure le decisioni viaggiano attraverso ruoli nominati. La domanda della finanza sul cambiamento del weekend ottiene una risposta tracciabile perché l'accettazione del rischio siede su un ruolo invece che su chiunque fosse nella stanza.
@@ -80,6 +99,18 @@ La mappa chiude il modello del tecnico favorito rendendo visibile il percorso re
 - Assegni l'accettazione del rischio al ruolo di service owner, non al partecipante più rumoroso.
 - Tratti i record di relazione come asset gestiti con ritmo di revisione e misure condivise.
 - Respinga le decisioni per canali laterali quando lo scenario stressa la tracciabilità.
+
+:::predict Il vendor può autorizzare la disattivazione temporanea dei log di audit per conto dell’ospedale?
+Venerdì un fornitore propone una soluzione temporanea che disattiva i log di audit fino a lunedì. Il suo account manager può autorizzarla per l’ospedale? No. Può descrivere opzioni e impatti tecnici, ma il service owner interno accetta il rischio operativo e di conformità, consultando clinica e governance quando necessario.
+:::
+
+:::warning Errori nella governance della relazione
+I contatti informali con il tecnico preferito eliminano visibilità e audit trail. Ogni workaround rischioso richiede un ruolo nominato che accetti l’impatto. Il fornitore consegna componenti, mentre il provider interno resta responsabile del servizio assemblato. Revisioni solo annuali lasciano crescere il disallineamento.
+:::
+
+:::exam-lens Punti d’esame per itil-1.5
+Identifichi i ruoli di consumer, provider, supplier, sponsor, service owner e relazione business prima di decidere. Assegni l’accettazione del rischio operativo al service owner nominato, non al fornitore o a un contatto informale. Preferisca revisioni periodiche basate su record condivisi.
+:::
 
 ## Riepilogo
 

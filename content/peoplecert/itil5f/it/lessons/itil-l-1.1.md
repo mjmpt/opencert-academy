@@ -1,85 +1,254 @@
 ---
 id: itil-l-1.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
 lang: it
 title: "Concetti di gestione di prodotto e servizio"
 summary: "Definire prodotto, servizio e gestione di prodotto e servizio in termini operativi semplici."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
+:::brief Revisione di governance: piattaforma paghe
+Il responsabile del service desk apre la revisione trimestrale dopo che tre reparti hanno descritto in modo diverso la stessa piattaforma paghe. Engineering la chiama prodotto perché crea e rilascia il codice. Il supporto la chiama servizio perché i dipendenti dipendono da essa a ogni ciclo di pagamento. Finance chiede perché le licenze software siano in un budget e i turni di reperibilità in un altro. Serve un lessico operativo condiviso che colleghi ciò che viene costruito, il valore vissuto dai consumatori e chi governa ogni fase, dalla creazione al ritiro.
+:::
 
-Un responsabile del service desk avvia una revisione dopo che tre team descrivono la stessa piattaforma in tre modi diversi. Il team applicativo la chiama prodotto perché la sviluppa e la rilascia. Il team di supporto la chiama servizio perché gli utenti ne dipendono ogni giorno. La finanza chiede perché il costo delle licenze è registrato sotto il prodotto mentre il costo del personale rientra nel servizio. Al responsabile serve un unico insieme condiviso di definizioni che separi la cosa costruita, il valore percepito e il lavoro di gestione che mantiene entrambi utili nel tempo, senza aggiungere una nuova catena di approvazioni per ogni discussione.
+## Distinguere prodotto, servizio, esito e risorse
 
-## Ciò che deve sapere
+In ITIL Foundation (Version 5), la gestione dei prodotti e servizi digitali richiede che i team condividano il modo in cui il valore viene definito ed erogato.
 
-### Prodotto, servizio ed esito
+- **Prodotto (product)**: offerta tangibile o digitale che un'organizzazione mette a disposizione, per esempio un'applicazione paghe, un tenant cloud gestito o un portatile aziendale. È una configurazione di risorse creata o acquistata per essere offerta ai consumatori. Un file software non configurato o un account cloud non predisposto resta inattivo e non produce da solo risultati quotidiani.
+- **Servizio (service)**: mezzo per fornire valore facilitando esiti che il consumatore desidera, senza obbligarlo a possedere o gestire tutti i costi operativi e i rischi sottostanti. Nel caso paghe comprende assistenza durante il ciclo, gestione degli accessi, hosting e ripristino degli incidenti. Così gli specialisti delle paghe possono concentrarsi sulla correttezza dei pagamenti e sugli obblighi normativi, invece che sulle patch del database o sul failover dei server.
+- **Esito (outcome)**: risultato concreto che interessa al consumatore, come pagare correttamente i dipendenti nel giorno previsto, inviare le dichiarazioni fiscali e recuperare i registri di audit quando richiesto. Gli esiti sono legati agli obiettivi aziendali del consumatore. Disponibilità tecnica e funzioni rilasciate sono **output** prodotti dal fornitore.
+- **Risorse (resources)**: input limitati impiegati nella gestione, tra cui persone, budget, strutture, fornitori, tecnologia e informazioni affidabili. Ogni modifica, turno di supporto e rinnovo di licenza consuma questa capacità. Limiti di capacità e finanziamento devono quindi orientare le decisioni sul ciclo di vita fin dall'inizio.
 
-Un prodotto (product) è un'offerta tangibile o digitale che un'organizzazione mette a disposizione, come un'applicazione software, un dispositivo o una piattaforma gestita. Un servizio (service) è un modo di fornire valore a un consumatore attraverso lavoro continuo, supporto e accesso a capacità che il consumatore non deve possedere né gestire da solo. La gestione di prodotto e servizio copre l'intero arco, dall'idea al ritiro, per entrambi i tipi di offerta, così un rilascio, un turno di supporto e una decisione d'uso appartengono a un'unica conversazione di gestione anche quando team diversi svolgono il lavoro.
+Molte offerte combinano beni e servizi. Il portatile è un bene fisico; imaging, patch di sicurezza, sostituzione in garanzia e help desk sono servizi che mantengono produttivo il dipendente. Allo stesso modo, la piattaforma paghe combina un prodotto software, composto da motore di calcolo, tabelle fiscali e schermate di report, con servizi continuativi, come test dei rilasci, provisioning degli accessi, monitoraggio dei pagamenti e ripristino urgente. Separare ciò che viene costruito da ciò che lo mantiene utilizzabile evita che Engineering e supporto parlino di livelli diversi.
 
-Nomini prima l'offerta, poi l'esito che consente. Un'applicazione per le paghe è il prodotto. Il pagamento puntuale e corretto ogni mese è l'esito. Il servizio include hosting, supporto, controllo degli accessi e attività di ripristino che proteggono quell'esito. Le opzioni d'esame spesso scambiano apposta questi livelli, quindi ancorì ogni termine successivo al livello che descrive.
+| Livello di governance | Esempio della piattaforma paghe | Domanda di gestione |
+|---|---|---|
+| Prodotto | Applicazione paghe, modulo report, tenant di hosting | Quale configurazione è stata costruita o acquistata? |
+| Servizio | Assistenza al ciclo paghe, accessi, ripristino incidenti | Quale capacità continuativa protegge il consumatore a ogni ciclo? |
+| Esito | Personale pagato correttamente e in tempo | Quale valore viene meno se il servizio fallisce? |
+| Risorsa | Ore di specialisti, costi del fornitore, dati HR affidabili | Quali input limitati vincolano l'erogazione e ne determinano il costo? |
 
-### Gestione lungo l'intero arco
+### Collegare le scelte di sviluppo, i costi operativi e il rischio per il consumatore
 
-La gestione non è una singola approvazione al lancio. Include decidere cosa costruire o acquistare, progettare e trasferire l'offerta, gestirla e supportarla, imparare dall'uso e ritirarla o sostituirla quando il valore cala. La creazione di valore rientra in questo lavoro di gestione, perché costo, rischio, esperienza e sostenibilità cambiano a ogni fase. Un lancio economico può creare anni di supporto costoso, e un supporto efficace può proteggere il valore molto dopo che il team di sviluppo è passato ad altro.
+Se Engineering valuta una funzione paghe soltanto come rilascio di prodotto, il lavoro di supporto nascosto può passare inosservato. Immagini che il team pubblichi una nuova schermata di esportazione fiscale senza validazione automatica né messaggi d'errore chiari. La lista di lancio è verde perché la funzione compila e supera i test unitari. Durante ogni chiusura mensile, però, gli addetti incontrano errori incomprensibili, aprono 40 ticket urgenti e dedicano 30 ore del personale a riconciliare manualmente i file CSV. Quelle ore e i ritardi nelle dichiarazioni sono parte del costo e del rischio reali dell'offerta.
 
-Il pensiero per ciclo di vita impedisce la separazione comune in cui chi sviluppa giudica il successo al go live e chi gestisce eredita ogni conseguenza. Si chieda chi possiede l'esito dopo il rilascio, quali misure provano il valore mese dopo mese e quale decisione ritirerebbe l'offerta. Queste tre domande rivelano presto una proprietà mancante.
+Considerare licenze e supporto in un'unica visione del ciclo di vita obbliga i team a confrontare le scorciatoie di sviluppo con il lavoro operativo successivo. Due giorni aggiuntivi spesi in validazione e procedure di supporto durante la realizzazione possono eliminare centinaia di ore di assistenza nei tre anni successivi. Al contrario, tenere in vita un modulo paghe personalizzato solo perché la licenza è già pagata ignora le ore tecniche crescenti, il rischio di conformità e la fatica del personale a ogni ciclo.
 
-### Beni, servizi e risorse in un'unica immagine
+## Gestione dell'intero ciclo di vita e creazione di valore misurabile
 
-Molte offerte mescolano beni e servizi. Un portatile è un bene, mentre provisioning, riparazione e distribuzione software sono servizi intorno a esso. Anche la capacità cloud si comporta così: il consumatore affitta accesso e competenza invece di possedere ogni server. Risorse come persone, denaro, strutture e informazioni vengono consumate o applicate durante la gestione, e ogni risorsa ha un costo e un limite. Registrare le risorse in modo esplicito impedisce un piano che presume tempo esperto illimitato o capacità gratuita del fornitore.
+La gestione di prodotto e servizio copre l'intero ciclo: decidere cosa costruire o acquistare, progettare e trasferire, gestire e supportare nell'uso reale, misurare e migliorare, infine ritirare o sostituire quando il valore diminuisce. Considerare il lancio come traguardo finale lascia senza risorse aggiornamenti, conformità di sicurezza e dismissione.
 
-Quando uno scenario menziona tempo del personale, addebiti del fornitore o qualità dei dati, tratti quella menzione come un fatto di gestione, non come colore di sfondo. In genere la risposta corretta protegge la risorsa scarsa, ne nomina il responsabile e dichiara il compromesso accettato.
+Ogni fase deve rispondere a una domanda concreta prima di passare alla successiva:
+1. **Concetto e finanziamento**: quale esito del consumatore giustifica l'impiego di persone e denaro limitati, e quali alternative sono state scartate?
+2. **Progettazione e sviluppo o acquisizione**: il progetto include operabilità, monitoraggio, controllo degli accessi, backup e procedure oltre alle funzioni?
+3. **Transizione ed esercizio**: i team di supporto sono formati, i flussi di dati verificati e le soglie di escalation attive prima che i consumatori dipendano dall'offerta?
+4. **Misurazione e miglioramento continuo**: puntualità degli esiti, costo per ciclo, rischio operativo ed esperienza confermano che il valore regge?
+5. **Ritiro o sostituzione**: quando fatica di manutenzione, rischio del fornitore o lacune normative superano i benefici, come si archiviano i dati storici e si migrano gli utenti?
 
-La verifica richiede un'osservazione nuova, non il ricordo della modifica appena fatta. Riapra il record del ticket per la revisione di prodotto e servizio e confronti il valore precedente, l'azione intrapresa e il valore successivo negli stessi campi. Verifichi anche la persistenza oltre al risultato immediato: un'impostazione salvata nel posto sbagliato, un ruolo concesso al gruppo sbagliato o un documento collegato al record di servizio sbagliato supereranno un controllo rapido e falliranno alla prossima verifica o al prossimo incidente. Guardi anche ai record vicini. Se è cambiato un record fornitore, confermi che il record del consumatore del servizio punti ancora al contratto attivo. Se è cambiata una mappa del value stream, confermi che responsabile e conteggi correnti dei passaggi corrispondano ancora alla board del team. Se è stata aggiornata una guida alle pratiche, confermi che la procedura locale punti alla nuova versione e non a una copia scaricata che nessuno possiede più. Registri la fonte esatta consultata, la data e il campo che ha provato il successo, così un revisore può ripetere il controllo senza chiederLe di accedere di nuovo. Questa abitudine trasforma una risposta plausibile in evidenza, e l'evidenza è ciò che le opzioni d'esame premiano quando due scelte sembrano utili ma solo una corrisponde a obiettivo, ambito e vincolo dichiarati.
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "Come la gestione collega le scelte di sviluppo al valore nel tempo",
+  "caption": "Il valore richiede esiti misurabili e responsabilità chiare dal concetto al ritiro, non solo al lancio.",
+  "trademark": "Schema illustrativo di gestione dei servizi. ITIL è un marchio registrato di PeopleCert. OpenCert Academy non è affiliata né approvata da PeopleCert.",
+  "nodes": [
+    {
+      "id": "plan",
+      "role": "Decidere",
+      "label": "Ambito e risorse"
+    },
+    {
+      "id": "build",
+      "role": "Creare",
+      "label": "Rilascio prodotto"
+    },
+    {
+      "id": "run",
+      "role": "Gestire",
+      "label": "Erogazione servizio"
+    },
+    {
+      "id": "eval",
+      "role": "Governare",
+      "label": "Misurare e ritirare"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "build",
+      "label": "budget e responsabile"
+    },
+    {
+      "from": "build",
+      "to": "run",
+      "label": "transizione"
+    },
+    {
+      "from": "run",
+      "to": "eval",
+      "label": "misure degli esiti"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Definire in anticipo esito, responsabile e risorse limitate",
+      "note": "Registrare persone, costi dei fornitori ed esiti attesi prima di sviluppare, senza presumere tempo illimitato.",
+      "activeNodes": [
+        "plan"
+      ],
+      "states": {
+        "plan": "Responsabile e budget definiti"
+      },
+      "badge": "Evita passaggi di supporto senza finanziamento"
+    },
+    {
+      "label": "2. Rilasciare il prodotto e trasferirlo al servizio operativo",
+      "note": "Uno sviluppo economico senza monitoraggio o procedure genera anni di costoso supporto dopo il lancio.",
+      "activeNodes": [
+        "build",
+        "run"
+      ],
+      "activeEdge": "build->run",
+      "states": {
+        "build": "Applicazione rilasciata",
+        "run": "Supporto attivo"
+      },
+      "badge": "Il prodotto contribuisce al valore tramite il servizio continuativo"
+    },
+    {
+      "label": "3. Misurare gli esiti e decidere se proseguire, migliorare o ritirare",
+      "note": "Usare misure verificabili di costo, rischio, esperienza ed esito per governare l'offerta nel tempo.",
+      "activeNodes": [
+        "run",
+        "eval"
+      ],
+      "activeEdge": "run->eval",
+      "states": {
+        "eval": "Revisione trimestrale"
+      },
+      "badge": "Il valore si prova con gli esiti, non con gli applausi al lancio o il volume d'uso"
+    }
+  ]
+}
+```
+## Scenario decisionale: governare la revisione paghe
 
-## Come funziona nella pratica
+Nel consiglio trimestrale scegli due azioni consecutive per collegare prodotto, servizio, risorse e responsabilità lungo il ciclo di vita.
 
-Svolga la revisione come un breve esercizio su ticket. Il responsabile deve produrre una pagina che finanza e supporto possano usare entrambi, quindi ogni frase richiede un soggetto chiaro e un'affermazione verificabile.
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "Risolvi la divisione di responsabilità tra prodotto e servizio paghe",
+  "prompt": "Prendi due decisioni di governance consecutive per stabilire valore misurabile e responsabilità chiare sul ciclo di vita.",
+  "trademark": "Scenario gestionale illustrativo. ITIL è un marchio registrato di PeopleCert.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Passaggio 1: Engineering sostiene che il lavoro sia finito perché l'app paghe è stata lanciata in orario senza difetti. Il supporto segnala 40 ticket urgenti a ogni ciclo. Cosa dovrebbe proporre il responsabile del service desk?",
+      "choices": [
+        {
+          "label": "Definire un unico record di servizio che colleghi rilasci, supporto continuo, risorse limitate ed esito del giorno di paga a un responsabile nominato",
+          "outcome": "Governance efficace dell'intero ciclo",
+          "verdict": "best",
+          "explain": "La gestione di prodotto e servizio comprende sviluppo, esercizio, miglioramento e ritiro. Collegare rilasci, costi di supporto ed esiti del consumatore elimina la separazione tra sviluppo ed esercizio.",
+          "next": "n2"
+        },
+        {
+          "label": "Approvare budget separati per Engineering e supporto, misurando da soli lancio e conteggio dei ticket",
+          "outcome": "Rafforza i silos organizzativi",
+          "verdict": "avoid",
+          "explain": "Separare le misure di sviluppo dagli esiti operativi nasconde il costo reale dei lanci economici che producono molto supporto ricorrente."
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "Passaggio 2: Sei mesi dopo, molti accessi dipendono dalle buste paga, ma le soluzioni manuali costano 30 ore al mese e rischiano ritardi fiscali. Finance chiede se la piattaforma crea valore. Come dovrebbe rispondere il responsabile?",
+      "choices": [
+        {
+          "label": "Dire che il volume elevato degli accessi prova il valore e rinviare ogni modifica all'anno prossimo",
+          "outcome": "Confondere uso obbligatorio e valore",
+          "verdict": "avoid",
+          "explain": "Popolarità e uso obbligatorio non provano il valore. Costi operativi, lavoro manuale e rischio normativo in aumento indicano un valore in calo."
+        },
+        {
+          "label": "Presentare prove misurabili su esito, costo, rischio e ore del personale per decidere un miglioramento o una sostituzione",
+          "outcome": "Decisione sul ciclo basata su evidenze",
+          "verdict": "best",
+          "explain": "ITIL Version 5 promuove misure di prestazione e decisioni informate su costo, rischio, esperienza e sostenibilità, per decidere se continuare, migliorare o ritirare."
+        }
+      ]
+    }
+  }
+}
+```
+## Registrare insieme le responsabilità di gestione
 
-1. Apra il record di servizio e scriva il nome dell'offerta, il gruppo di consumatori e l'esito in una riga ciascuno.
-2. Elenchi gli elementi di prodotto separatamente dagli elementi di servizio continui che gli utenti percepiscono.
-3. Registri le risorse principali consumate ogni mese, con un responsabile per persone, denaro, fornitore e informazioni.
-4. Dichiari i segnali di valore correnti: esito raggiunto, costo sostenuto, rischio portato, esperienza segnalata.
-5. Nomini il responsabile della decisione di continuare, modificare o ritirare e scriva la data della prossima revisione nel record.
-6. Chiuda collegando la pagina al ticket attivo, così il revisore successivo legge evidenze e non opinioni.
+Per allineare Engineering, supporto e Finance basta un record conciso e verificabile, non una presentazione infinita:
 
 ```text
-offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+offerta: piattaforma paghe
+prodotto: applicazione paghe, modulo report, tenant hosting
+servizio: supporto al ciclo paghe, amministrazione accessi, ripristino incidenti
+esito: dipendenti pagati correttamente il giorno di paga
+risorse: turnazione supporto 0.5 FTE, costo licenza vendor, qualità del feed HR
+responsabile decisione: service owner paghe
+prossima revisione del ciclo di vita: fine trimestre
 ```
 
-La nota separa i livelli che la revisione aveva confuso. La finanza può vedere costo di prodotto e costo di servizio in righe diverse. Il supporto può vedere quale esito protegge il suo turno. La riga del responsabile chiude l'abitudine di trattare un prodotto popolare come se la popolarità da sola provasse il valore. Un revisore ora può chiedere se costo o rischio si sono mossi abbastanza da cambiare la decisione.
+Questo record permette a Finance di considerare insieme licenze e personale, al supporto di sapere quale esito protegge il turno e all'organizzazione di identificare chi può finanziare correzioni o ritirare l'offerta quando il rischio supera il valore.
 
-| Livello | Esempio | Domanda di gestione |
-|---|---|---|
-| Prodotto | Applicazione paghe e report | Cosa esattamente è stato costruito o acquistato? |
-| Servizio | Supporto, ripristino, aiuto sugli accessi | Quale esito è protetto ogni settimana? |
-| Esito | Pagamento corretto il giorno di paga | Quale valore noterebbero gli utenti se fallisse? |
-| Risorsa | Tempo specialistico, costi del fornitore | Quale input scarso limita l'erogazione? |
+### Verificare la revisione trimestrale con prove
 
-## Errori comuni
+Il responsabile del servizio paghe verifica il record con quattro controlli concreti:
+1. **Esito**: ogni ciclo si è chiuso con pagamenti corretti e dichiarazioni puntuali, senza correzioni urgenti manuali?
+2. **Risorse e costi**: includere licenze, hosting, turni pari a 0,5 FTE e le 30 ore mensili di lavoro manuale per calcolare il costo vero per ciclo.
+3. **Rischio e resilienza**: controllare incidenti mancati, dipendenze senza patch e conoscenze concentrate in una sola persona.
+4. **Esperienza e soluzioni alternative**: parlare con gli addetti paghe per trovare fogli paralleli o reclami ricorrenti nascosti dalle metriche di disponibilità.
 
-- **Chiamare il prodotto servizio.** L'applicazione può esistere mentre il servizio fallisce, quindi giudichi ogni livello con la sua evidenza.
-- **Giudicare il valore solo al lancio.** Costo, rischio ed esperienza continuano a muoversi dopo il rilascio e possono ribaltare la decisione iniziale.
-- **Ignorare le risorse.** Un piano senza persone, denaro e capacità del fornitore nominati è un desiderio, non un record di gestione.
-- **Trattare la popolarità come valore.** Un uso intenso può segnalare dipendenza, abitudine o assenza di alternative invece di un buon esito.
-- **Lasciare vaga la proprietà.** L'interesse condiviso va bene, ma un responsabile nominato deve portare la decisione di continuare o ritirare.
+Se le soluzioni manuali restano sopra soglia per due trimestri o il rischio di conformità cresce, il responsabile finanzia automazione mirata o pianifica la sostituzione ordinata. Nel record annota decisione, impatto sul budget e data della revisione successiva.
 
-## Focus d'esame
+### Distinguere opzioni d'esame simili su itil-1.1
 
-- Separi prodotto, servizio, esito e risorsa in ogni domanda di definizione prima di scegliere un'opzione.
-- Cerchi l'intero arco dalla creazione al ritiro quando un'opzione descrive lavoro di gestione.
-- Respinga le risposte che si fermano al lancio, all'acquisto o alla popolarità quando lo scenario chiede del valore nel tempo.
-- Scelga l'opzione che nomina un responsabile e una risorsa scarsa quando un piano sembra senza costi.
+Gli scenari verificano spesso se sai distinguere **output** ed **esito**, e un progetto di lancio isolato dalla **gestione dell'intero ciclo di vita**:
+- Se un'opzione finisce il codice in orario e l'altra collega le scelte di sviluppo alla capacità di supporto e ai pagamenti puntuali, scegli quella che copre il ciclo.
+- Se una usa accessi, velocità delle funzioni o disponibilità server come prova di valore e l'altra pesa esiti, costi, rischi ed esperienza, scegli la misurazione del valore.
+- Se una considera gratuite le ore tecniche perché gli stipendi sono già pagati e l'altra tratta il tempo come risorsa limitata, scegli la seconda.
 
-## Riepilogo
+:::predict Un'applicazione ha disponibilità del 99,95% e 10.000 accessi al giorno, ma richiede continue soluzioni manuali per evitare errori di fatturazione. L'alta disponibilità prova che il servizio genera valore?
+No. La disponibilità misura un output tecnico del prodotto. Gli accessi possono dipendere dall'uso obbligatorio. Il valore dipende dal raggiungimento dell'esito desiderato con costi, rischi ed esperienza accettabili.
+:::
 
-- la revisione di prodotto e servizio Parti dall'esito dichiarato, nomini il responsabile e verifichi il record che prova il risultato.
-- **Prodotto, servizio ed esito**: Un prodotto è un'offerta tangibile o digitale che un'organizzazione mette a disposizione, come un'applicazione software, un dispositivo o una piattaforma gestita.
-- **Gestione lungo l'intero arco**: La gestione non è una singola approvazione al lancio.
-- **Beni, servizi e risorse in un'unica immagine**: Molte offerte mescolano beni e servizi.
-- Chiuda il ticket solo quando un controllo nuovo corrisponde all'obiettivo e l'evidenza è scritta nel record.
+:::warning Errori di governance da riconoscere all'esame
+- **Confondere prodotto e servizio**: un'applicazione può funzionare mentre il servizio fallisce per problemi di supporto, accessi o ripristino.
+- **Fermare la responsabilità al go-live**: la gestione continua con esercizio, miglioramento e ritiro.
+- **Omettere risorse limitate**: un piano che ignora capacità del personale, costi dei fornitori o qualità delle informazioni fallisce sotto carico.
+- **Scambiare volume d'uso per valore**: utenti vincolati possono generare molto traffico anche con un'offerta costosa e piena di errori.
+- **Lasciare vaga la responsabilità decisionale**: la collaborazione è utile, ma una persona nominata deve decidere se continuare, cambiare o ritirare.
+:::
+
+:::exam-lens Punti decisionali dell'obiettivo itil-1.1 di ITIL Foundation (Version 5)
+- Classifica gli esempi come prodotto, servizio, esito o risorsa prima di scegliere.
+- Preferisci la gestione end-to-end, dal concetto al ritiro, a un singolo traguardo di lancio.
+- Cerca misure di esito, costo, rischio ed esperienza, non la sola popolarità.
+- Scegli opzioni che considerano risorse finite e responsabilità decisionali nominate.
+:::

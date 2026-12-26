@@ -1,14 +1,30 @@
 ---
-id: itil-l-6.1
-exam: itil5f
-lang: it
+id: "itil-l-6.1"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-6.1"]
+lang: "it"
 title: "AI e il ciclo di vita di prodotto e servizio"
 summary: "Definire AI, maturità AI, GenAI e AI agentica, e spiegare come l'AI assiste il lavoro del ciclo di vita e l'automazione."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI-enabled environments", "manage digital products and services"]
+  - url: "https://www.peoplecert.org/help-and-support/faq-itil"
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un dettagliante pilota un copilota di supporto che riassume incidenti, redige articoli di conoscenza e suggerisce cause probabili dai record passati. I risultati precoci migliorano la qualità della prima risposta, ma lo stesso strumento scrive anche risposte sbagliate sicure nei ticket quando i record sottostanti sono sottili. Il responsabile del servizio crea regole su dove l'AI può redigere, dove può agire e dove una persona deve decidere. La lezione è pratica: l'AI assiste le attività del ciclo di vita in luoghi specifici, e il valore dipende da qualità dei dati, progettazione della supervisione e maturità d'uso, non dal solo modello.
+:::brief Revisione del copilota AI del service desk
+Un service desk retail prova un copilota che riassume incidenti e scrive bozze di conoscenza. La lettura dei ticket è più rapida, ma con pochi dati storici il copilota inventa risoluzioni sicure e le scrive nei record live. Per renderlo affidabile servono definizioni chiare di AI, GenAI, Agentic AI e maturità, oltre a controlli operativi.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Fissi i guardrail per un copilota di supporto attraverso le attività del ciclo 
 6. Dia al copilota un responsabile, una rotta per incidenti e un interruttore di arresto posseduto da una persona nominata.
 
 ```text
-assist: ticket summary draft (source linked)
-auto-accept: low risk, high confidence, reversible
-review queue: low confidence or consumer affecting
-measure: accuracy sample, minutes saved, error causes
-guardrail: owner, audit log, kill switch
+Scheda guardrail copilot retail:
+- Ambito: riepilogo ticket interno e bozza KB (link alle fonti obbligatori)
+- Esecuzione automatica: solo anteprima bozza in sola lettura; zero scritture dirette nei campi di ticket chiusi
+- Gate revisione: agente umano verifica ogni risposta visibile al cliente e aggiornamento del record ufficiale
+- KPI qualità: tasso accuratezza campionato settimanale, minuti risparmiati, cause lacune dati
+- Controllo: Service Owner nominato, log completo di prompt/azioni, kill switch documentato
 ```
 
 Il modello da ricordare è assistenza, soglia, evidenza. L'AI guadagna ambito più ampio con prestazioni misurate dentro i guardrail, attività per attività. Quel modello protegge anche la value chain: esercizio e supporto guadagnano velocità da riassunto e triage, mentre la responsabilità resta a persone nominate per le decisioni che cambiano record, impegni o esiti dei consumatori.
@@ -79,6 +96,18 @@ Il modello da ricordare è assistenza, soglia, evidenza. L'AI guadagna ambito pi
 - Collochi un'assistenza AI nell'attività giusta del ciclo di vita e nomini la decisione umana restante.
 - Selezioni i guardrail: soglie, code di revisione, collegamenti alle fonti e tracce di audit.
 - Giudichi la maturità dall'uso di routine governato e dai risultati misurati, non dagli acquisti di strumenti.
+
+:::predict L’acquisto di licenze per un modello AI avanzato prova maturità organizzativa?
+Comprare licenze per un modello AI avanzato non rende l’organizzazione matura. La maturità è capacità organizzativa: uso governato nei flussi, standard sui dati, personale formato, campionamento qualità, responsabilità umana e gestione dei fallimenti.
+:::
+
+:::warning Errori nell’uso dell’AI
+Non lasciare che una bozza generata aggiorni record ufficiali senza verifica umana. GenAI che redige testo non è la stessa cosa di Agentic AI che concatena strumenti e richiede confini più severi. Senza link alle fonti, ownership e test di accuratezza, un pilota non è esercizio maturo.
+:::
+
+:::exam-lens Punti d’esame per itil-6.1
+Distingua AI, GenAI, Agentic AI e maturità. Colleghi gli assistenti alle fasi del ciclo di vita mantenendo responsabilità umana per decisioni e record. Prima di ampliare l’automazione richieda soglie di confidenza, revisione, fonti, log e un owner con kill switch.
+:::
 
 ## Riepilogo
 

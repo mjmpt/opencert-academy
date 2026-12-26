@@ -1,14 +1,30 @@
 ---
-id: itil-l-4.5
-exam: itil5f
-lang: it
+id: "itil-l-4.5"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-4.5"]
+lang: "it"
 title: "Pratiche di gestione e guide alle pratiche"
 summary: "Spiegare le pratiche di gestione, le guide alle pratiche e la loro adozione locale."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un gruppo facilities gestisce gestione degli incidenti, revisione dei problemi e approvazione dei cambiamenti con abitudini locali rispettate che nessuno ha scritto. Quando un coordinatore senior va via, la qualità della risposta varia per deposito, i nuovi arrivati inventano passaggi e i revisori chiedono quale pratica provata segue ogni team. Il responsabile operativo vuole pratiche di gestione adottate attraverso guide ufficiali, adattate al contesto locale e misurate dagli esiti invece che dal possesso dei documenti.
+:::brief Audit delle pratiche di gestione
+Un’organizzazione facilities gestisce incidenti, cause e manutenzione tramite abitudini tramandate dai coordinatori. Quando uno va in pensione, la qualità cala, i nuovi assunti inventano procedure e gli auditor non trovano prove coerenti. Servono ITIL Management Practices e Practice Guides ufficiali adattate al contesto.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Adotti tre pratiche centrali per il gruppo facilities usando guide, procedure lo
 6. Revisioni gli esiti mensilmente e revisioni le procedure locali dove i passaggi della guida falliscono nella realtà dei depositi.
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Piano adozione pratiche per fasi facilities:
+- Onda 1 (guidata dai problemi): Incident Management, Problem Management, Change Enablement
+- Responsabilità: un Practice Owner nominato per pratica, collegato alle Practice Guides ufficiali
+- Procedura locale: passaggi essenziali di 1 pagina per deposito e campi prova obbligatori nel ticket
+- Metriche esito: tempo ripristino servizio | rimozione incidenti ripetuti | tasso successo change
+- Cadenza revisione: revisione mensile esiti e aggiornamento delle procedure locali quando cambia la realtà dei depositi
 ```
 
 L'adozione converte il mestiere personale in capacità organizzativa. I depositi mantengono adattamento locale dove conta, mentre evidenze e misure diventano confrontabili. La partenza di un esperto smette di essere un rischio di servizio perché procedure, formazione e misure portano la pratica. I revisori guadagnano una traccia da guida a procedura locale a record di esito.
@@ -80,6 +97,18 @@ L'adozione converte il mestiere personale in capacità organizzativa. I depositi
 - Usi le guide ufficiali come base di adozione, poi adatti le procedure locali.
 - Assegni un responsabile e misure di esito a ogni pratica adottata.
 - Mappi le pratiche nel flusso della value chain per chiudere le lacune di proprietà.
+
+:::predict Perché adottare tutte le pratiche ITIL e contare i documenti non prova che funzionino?
+Adottare tutte le pratiche con un progetto unico crea burocrazia. Anche possedere documenti non prova adozione. Parta dai problemi più dolorosi, misuri ripristini più rapidi o incidenti ricorrenti in meno e ampli solo quando le evidenze mostrano valore.
+:::
+
+:::warning Errori nell’adozione delle pratiche
+Le abilità individuali non sostituiscono una pratica ripetibile. Non adottare tutto insieme né copiare le guide senza adattarle. Numero di documenti e raccoglitori non è prova: contano esiti operativi e record verificabili.
+:::
+
+:::exam-lens Punti d’esame sulle Management Practices
+Una pratica combina persone, procedure, strumenti, partner e misure per un esito ricorrente. Preferire adozione graduale guidata dal dolore operativo, Practice Owner nominato e misure di risultato. Più pratiche collaborano lungo le attività della Value Chain.
+:::
 
 ## Riepilogo
 

@@ -1,14 +1,30 @@
 ---
-id: itil-l-5.1
-exam: itil5f
-lang: it
+id: "itil-l-5.1"
+exam: "itil5f"
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: ["itil-5.1"]
+lang: "it"
 title: "Value stream: centrali, abilitanti e complessità"
 summary: "Definire i value stream, separare stream centrali da abilitanti e applicare il pensiero sulla complessità alla progettazione dei flussi."
+origin: ai-draft
+sources:
+  - url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154"
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: "https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5"
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenario
-
-Un creditore corregge i tempi di approvazione dicendo al team credito di lavorare più velocemente. I tempi di approvazione si muovono appena, perché i ritardi siedono nel sollecito dei documenti, nelle code di sistema e nei passaggi fuori dal team. Il responsabile del miglioramento ridisegna il lavoro come un value stream: i passaggi che una richiesta segue dal primo contatto alla decisione, più gli stream di supporto che forniscono dati, accesso e controlli specialistici. Solo allora i passaggi di vincolo diventano visibili, e solo allora il creditore può migliorare il flusso invece di esortare le persone.
+:::brief Ritardo nelle approvazioni dei prestiti
+Gli underwriter riducono del 30% il tempo di revisione, ma chi chiede un prestito aspetta quasi due settimane per documenti mancanti, code di identità e moduli respinti. Ridisegnare il lavoro come value stream core ed enabling mostra dove si trova il vero collo di bottiglia.
+:::
 
 ## Ciò che deve sapere
 
@@ -50,11 +66,12 @@ Mappi lo stream di approvazione del prestito e contrassegni passaggi centrali, p
 6. Rimiduri il tempo di flusso end to end dopo il cambiamento e mantenga la mappa sotto revisione settimanale.
 
 ```text
-stream: loan application to decision
-core steps: intake, assessment, decision, offer
-Enabling steps: identity data, document service, credit bureau feed
-largest delay block: document chase between intake and assessment
-first change: completeness checklist at entry
+Scomposizione value stream approvazione prestito:
+- Percorso principale: intake -> valutazione credito -> decisione -> offerta
+- Feed abilitanti: controllo identità KYC, servizio verifica documenti, API credit bureau
+- Collo di bottiglia misurato: sollecito documenti tra Intake e Assessment (qualità input abilitante)
+- Primo intervento: controllo obbligatorio completezza dati prima del passaggio ad Assessment
+- Risultato atteso: diminuiscono i ritorni; attesa totale del mutuatario ridotta senza accelerare gli underwriter
 ```
 
 L'esempio funziona perché il primo cambiamento siede in un passaggio abilitante che affamava lo stream centrale. Il pensiero sui value stream trova quel tipo di causa seguendo la domanda, non l'organigramma. Spiega anche perché il pensiero sulla complessità appartiene qui: il feedback sui tempi di flusso arriva dopo lotti di casi, quindi i team richiedono cicli brevi di misurazione e la disciplina di cambiare un vincolo alla volta.
@@ -79,6 +96,18 @@ L'esempio funziona perché il primo cambiamento siede in un passaggio abilitante
 - Usi il pensiero sulla complessità per giustificare cicli brevi di feedback e piccoli lotti.
 - Risalga a un ritardo fino al passaggio dello stream che lo causa, inclusi i passaggi abilitanti.
 - Separi le evidenze di mappatura dall'azione di gestione quando uno scenario le mescola.
+
+:::predict Perché underwriter più veloci del 30% non abbreviano l’attesa del prestito?
+Il vincolo è fuori dall’underwriting, nel passaggio abilitante dei documenti incompleti che genera ritorni ripetuti. Accelerare un’attività non vincolante sposta il lavoro alla coda successiva senza ridurre il tempo end-to-end.
+:::
+
+:::warning Errori nella progettazione dei value stream
+Dire ai team di lavorare di più non elimina attese e rilavorazioni. Non ignorare identità, qualità dei dati o fornitori abilitanti. In flussi complessi usa esperimenti brevi e code visibili. Aumenta capacità prima nel vincolo misurato.
+:::
+
+:::exam-lens Punti d’esame per itil-5.1
+Un value stream attraversa team e fornitori per trasformare una domanda in valore. Core consegna direttamente l’esito; enabling fornisce capacità e controlli necessari. Preferire feedback breve e ottimizzazione del vincolo alle accelerazioni locali.
+:::
 
 ## Riepilogo
 
