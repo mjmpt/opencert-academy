@@ -1,14 +1,47 @@
 ---
 id: pmle-l-3.1b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-3.1
 lang: ja
-title: "モデル設計におけるコスト、複雑さ、レイテンシのトレードオフ"
-summary: "量での単位コストは時間価格比較を上回り、最小レプリカがコスト床を設定し、レイテンシ予算は呼び出し元形状から来て、より大きなマシンが成果あたりコストを下げ、複雑さは測定された品質を買わなければならないことを扱います。"
+title: モデル設計におけるコスト、複雑さ、レイテンシのトレードオフ
+summary: 量での単位コストは時間価格比較を上回り、最小レプリカがコスト床を設定し、レイテンシ予算は呼び出し元形状から来て、より大きなマシンが成果あたりコストを下げ、複雑さは測定された品質を買わなければならないことを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+  title: Configure compute resources for inference (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Configure compute resources for inference
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling
+  title: Scale inference nodes by using autoscaling (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Scale inference nodes by using autoscaling
+- url: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+  title: Estimate and control costs in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Estimate and control costs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 推薦チームはベンチマーク研究の最大モデルを提案します。財務責任者はピークトラフィックで推薦1000件あたりいくらかかるか尋ね、製品担当はユーザーがその答えを待つかどうか尋ねます。ML エンジニアは小さなコストとレイテンシモデルを作ります。リクエスト量、レプリカサイジング、アクセラレータ選択、バッチ対オンライン提供です。目標は、答え期限を余裕を持って満たす正当化できる構成であり、チームが説明できる最大モデルではありません。
+:::
+
+
+:::predict オンラインスコアリングサービスの応答目標は150 msで、トラフィックが突然10倍に増えます。特徴量は低レイテンシのストアから取得できますが、オフラインのバッチ出力は判断後に届きます。チームはどの提供形状と容量の証拠を検証すべきですか？
+Answer: ピーク時のリクエスト量と応答目標に対して、容量とフォールバック動作を含むオンラインエンドポイントを検証します。バッチ経路では対話型の判断に間に合いません。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,21 +96,21 @@ print(f"headroom: {1 - utilisation:.2f}")
 
 無料のレバーはありません。設計課題は、最も低く正当化できる単位コストと運用負担でレイテンシ予算を満たすことです。利用率前提を選択のそばに記録してください。同じ構成は、トラフィックが余裕に入り成長すれば正しくなくなるからです。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 量での予測あたりコストではなく時間あたりマシン価格を比較すること。
 - 総コストで常時オン最小レプリカ床を無視すること。
 - ピーク負荷下ではなく待機エンドポイントでレイテンシをテストすること。
 - 測定された品質必要なしにモデル複雑さを加えること。
 - バッチ提供がオンライン・レイテンシ制約を除去することを忘れること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 予測量で設計コストを予測あたりで表す。
 - 総コストに最小キャパシティ床を含める。
 - 呼び出し元期限からレイテンシを予算化し、モデルを合わせる。
 - 単位コストが下がる場所でより大きなマシンやアクセラレータを使う。
 - 述べられた制約を満たす単純な設計を優先する。
+:::
 
 ## まとめ
 

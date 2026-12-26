@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A vision model training run now takes two days on one accelerator and the dataset has outgrown a single machine. The team lead proposes distributed training with data parallel workers, checkpointing and a shared staging location. The platform engineer must explain what parallelism buys, what it costs in communication and complexity, and which bottleneck evidence justifies the move instead of simply renting a larger machine.
+:::
+
+
+:::predict A single accelerator reports 91% device use and 6% input wait, while a two-worker trial cuts step time but changes effective batch size and worsens held out quality; what is the next defensible action?
+Answer: Keep the single-worker result as the quality baseline, treat the distributed run as a changed training experiment, and test a justified batch or learning-rate configuration with checkpoints before comparing total cost and held out quality again.
+:::
 
 ## What you need to know
 
@@ -82,21 +87,67 @@ Checkpoint economics illustrate why distributed design needs numbers rather than
 
 Profile first, parallelise second. The bottleneck evidence chooses between a bigger machine, a fixed data path and true distributed training, and each choice carries a different cost shape. Distributed training earns its complexity when compute bound scaling is measured, checkpointed and compared.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pmle-3-2c-scaling-decision-branch",
+  "type": "branch",
+  "title": "Decide whether worker scaling is justified",
+  "start": "single_worker_profile",
+  "nodes": {
+    "single_worker_profile": {
+      "prompt": "A single-device profile shows 92% utilisation and 7% input wait. The model fits in memory. Which trial is best justified?",
+      "choices": [
+        {
+          "label": "Trial data parallel workers with a measured cost and quality comparison",
+          "next": "distributed_result",
+          "outcome": "The profile supports testing compute scaling while keeping promotion evidence.",
+          "verdict": "best",
+          "explain": "High device use and low input wait indicate compute pressure. A bounded data-parallel trial can test throughput, but must record worker count, effective batch, cost, and held out quality."
+        },
+        {
+          "label": "Add workers without changing the run record or evaluation",
+          "outcome": "A faster job would be difficult to compare and might change training behavior.",
+          "verdict": "avoid",
+          "explain": "Worker count can alter effective batch and optimisation behavior. Without tracked configuration and comparable quality evaluation, speed alone cannot justify promotion."
+        }
+      ]
+    },
+    "distributed_result": {
+      "prompt": "The trial is faster, but held out quality falls and checkpoint writes add noticeable overhead. What is the next decision?",
+      "choices": [
+        {
+          "label": "Keep the baseline and test batch and checkpoint settings as a new experiment",
+          "outcome": "The next trial isolates changed training behavior and recovery overhead.",
+          "verdict": "best",
+          "explain": "The distributed configuration changed more than runtime. Retain the single-device result, test justified settings with checkpoint recovery, and compare total cost and held out quality before choosing."
+        },
+        {
+          "label": "Promote because wall clock time improved",
+          "outcome": "The decision ignores a quality regression and added run cost.",
+          "verdict": "avoid",
+          "explain": "A deadline gain does not erase the quality loss. Keep the baseline and investigate effective batch settings and checkpoint interval in a measured follow-up."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Adding workers to a run whose input path already starves one device.
 - Assuming effective batch size changes have no quality effect.
 - No checkpoints on multi day runs, so one failure restarts everything.
 - Comparing distributed cost per hour instead of cost per finished run.
 - Scaling without logging worker count and hardware in the run record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish data parallelism from model parallelism.
 - Profile compute versus input bottlenecks before scaling.
 - Account for communication tax and effective batch size.
 - Checkpoint long runs with a stated resume path.
 - Compare quality, time and total cost against baseline.
+:::
 
 ## Summary
 

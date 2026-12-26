@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A pricing model candidate beats the incumbent offline, but finance fears a silent revenue leak if the candidate misprices a segment. Product agrees to a staged rollout: a small traffic slice, monitored decision quality, then a ramp or a rollback. The ML engineer must define the slice mechanics, the signals that pause the ramp, and the exact rollback step, rehearsed before the candidate sees a single live quote.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,77 @@ Slice dashboards need version aware alerting to be useful during ramps. Error bu
 
 The pattern follows risk and evidence needs. Slices buy live evidence with bounded blast radius. Rolling replacement commits after strong offline proof. Both depend on registered versions and a rehearsed rollback written before traffic moves.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+During a 10 percent rollout, aggregate latency remains within its limit while one region shows a sharp increase in timeouts. The candidate also receives more requests from that region because a routing change happened during the rollout. A global average can therefore conceal a localized regression, while a raw comparison can falsely blame the model for a population shift. Freeze the next ramp step. Compare candidate and incumbent on the same region, request class and time window, then inspect version-labelled latency tails, errors and quality. Verify the routing change and endpoint capacity before attributing cause. If the candidate remains worse on matched traffic, return traffic to the known good version and preserve the evidence. If both versions degrade in the region, investigate shared capacity or dependency changes. A rollback is not complete when a control plane accepts the command: verify actual traffic allocation, error recovery and endpoint health. Record who made the decision, the trigger observed and the version restored. Rehearsal should include the time needed for propagation and the exact signal that confirms recovery.
+
+:::predict Aggregate latency is stable, but a region’s timeout rate rises during a rollout and routing changed at the same time. What is the next action?
+Pause the ramp and compare both versions on matched regional traffic while checking routing and capacity evidence. Do not expand exposure until the signal is attributed. Roll back if the candidate is worse under comparable conditions; investigate shared dependencies if both versions are affected.
+:::
+
+```oca-lab
+{
+  "id": "gcp-pmle-regional-ramp-check",
+  "type": "branch",
+  "title": "Regional ramp decision",
+  "prompt": "A rollout has mixed regional signals. Pause exposure and use comparable evidence.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "One region has worse candidate p99 latency, but candidate traffic is concentrated there after a routing change. What next?",
+      "choices": [
+        {
+          "label": "Continue the ramp because global average latency is stable.",
+          "verdict": "avoid",
+          "outcome": "The aggregate hides regional risk",
+          "explain": "A stable global average cannot clear a region-specific regression when populations differ."
+        },
+        {
+          "label": "Hold the ramp and compare both versions on matched regional request classes while checking routing and capacity.",
+          "verdict": "best",
+          "outcome": "The next decision uses comparable evidence",
+          "explain": "Matching region and request class reduces population bias. Routing checks can expose a shared cause.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "Matched traffic shows candidate latency is worse while incumbent latency remains within limits. What is safe?",
+      "choices": [
+        {
+          "label": "Raise the regional timeout so the candidate can stay deployed.",
+          "verdict": "avoid",
+          "outcome": "A symptom threshold is hidden",
+          "explain": "A longer timeout can increase waiting and conceal the regression. Restore the known-good version."
+        },
+        {
+          "label": "Restore traffic to the incumbent, verify allocation and recovery, then record the trigger and evidence.",
+          "verdict": "best",
+          "outcome": "Rollback is confirmed operationally",
+          "explain": "Candidate-specific degradation on comparable traffic supports rollback. Checking actual allocation confirms the action took effect."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - Ramping on overall averages while one segment degrades badly.
 - Splitting traffic by a segment variable that confounds the comparison.
 - Removing the incumbent version before the candidate evaluation window closes.
 - Unrehearsed rollback steps discovered during the incident.
 - Dashboards that aggregate versions so slice evidence stays invisible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use traffic splits to bound rollout blast radius.
 - Predeclare ramp signals, windows and abort conditions.
 - Distinguish rolling replacement from dual version slices.
 - Register versions before any rollout pattern.
 - Rehearse rollback and verify with a golden request.
+:::
 
 ## Summary
 

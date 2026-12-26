@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two data scientists prototype in different places. One uses a shared notebook instance with company data mounted, the other uses a hosted notebook from a personal account and pastes results into chat. The engineering lead needs one standard: managed notebooks inside the project boundary, reproducible environments, and a clean path from exploratory cells to a training job the team can rerun. She must also explain when a lightweight hosted notebook is the right tool and when the managed environment is required.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,21 @@ Environment discipline deserves a concrete example because it decides whether re
 
 Pick the environment from control and collaboration requirements, then enforce the same data access rules inside it. The notebook choice enables prototyping quality, but the promotion path into scripts and tracked runs is what makes the result production worthy.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Prototyping on production data from personal accounts outside project controls.
 - Letting notebook environments drift until results cannot be reproduced.
 - Hard coding credentials into cells that are shared or saved.
 - Leaving accelerator instances running idle while billing accumulates.
 - Promoting a notebook session with hidden state instead of a rerunnable script.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Workbench and Colab Enterprise to control needs.
 - Run notebooks under project identity and access control.
 - Manage environments and record package versions.
 - Extract a script or pipeline for production training.
 - Log baseline runs so promotion comparisons exist.
+:::
 
 ## Summary
 
@@ -104,3 +104,11 @@ Pick the environment from control and collaboration requirements, then enforce t
 - Colab Enterprise suits collaborative managed sessions.
 - Environment and identity checks belong in starter cells.
 - Promotion means a rerunnable script, not a session.
+
+### Case evidence and decision
+
+A prototype notebook produces a useful baseline, but a teammate cannot reproduce it a week later. The notebook records package names without versions, reads a manually uploaded CSV, and depends on a variable created in a cell that was run out of order. One explanation is that the source data changed. Another is hidden session state and environment drift. Re-run the notebook from a fresh managed session, capture package versions, identify the exact source table or object generation, and execute cells from top to bottom. If the result still differs, compare the input snapshot and query parameters; if the fresh run fails before reading data, repair environment and state dependencies. The promotion artifact should be a reviewed script or pipeline with explicit inputs, outputs, and logged parameters. Experiments provide a record of runs, but they do not make an irreproducible notebook reproducible by themselves. Keep notebooks under project identity when they access controlled data, and shut down idle resources after the work is complete.
+
+:::predict A notebook result changes after a teammate opens it because a variable was set in an earlier interactive session and package versions were not recorded. What should be done before trusting the baseline?
+Restart a managed session, execute top to bottom with recorded versions and a pinned input snapshot, then extract the reproducible steps into a script or pipeline.
+:::

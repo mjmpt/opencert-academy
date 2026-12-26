@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A subscription retailer stores orders, payments and support contacts in BigQuery. The retention team wants a churn model that an analyst can rebuild every month without moving data into a notebook service. The data lead asks for the smallest reliable path: train inside BigQuery with SQL, report a quality metric the business can read, and score a table of current customers for a save offer campaign. The model must use only information known before the campaign date, and the team must be able to explain which columns the model used.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,21 @@ Run the statements in order and keep the outputs with the change ticket. The tra
 
 The table is the decision the analyst repeats each month. Pick the model family from the label type, prove quality on later rows, and only then score the campaign table. Reversing that order produces a fluent report attached to a model nobody has tested on future data.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Training and evaluating on the same rows, then reporting the training fit as expected campaign quality.
 - Including a column that is recorded only after churn, such as a cancellation reason, as a training feature.
 - Replacing the production model with CREATE OR REPLACE MODEL before anyone evaluates the replacement.
 - Treating the predicted label as final and ignoring the probability that ranks save offer priority.
 - Letting customer_id or another identifier dominate the feature list when it carries no generalisable signal.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a BigQuery ML model type from the label type in the stem.
 - Use ML.EVALUATE on held out rows and read metrics for the model family.
 - Spot leakage when a feature would not exist at prediction time.
 - Score many rows with ML.PREDICT and rank by predicted probability.
 - Recognise when data already in BigQuery makes BigQuery ML the low code path.
+:::
 
 ## Summary
 
@@ -114,3 +114,11 @@ The table is the decision the analyst repeats each month. Pick the model family 
 - ML.EVALUATE tests the model on held out rows.
 - ML.PREDICT scores tables and returns probabilities.
 - Later period evaluation gives a more honest estimate.
+
+### Case evidence and decision
+
+The platform team’s review packet adds useful evidence: feature tables refresh nightly, training jobs run weekly, and the same customer identifier appears in both batch scoring and an online endpoint. The team initially blames model drift because the newest evaluation score is lower. That explanation is plausible, but the timeline shows a schema migration began two days before the score fell. A field called `monthly_spend` changed from dollars to cents in one producer while retaining its name. The model now sees values roughly one hundred times larger for that source. This is a data contract failure, not evidence that the model suddenly forgot the task. Compare distributions by producer and date, then restore a canonical unit and record the transformation. A second possibility is a genuine change in customer behavior. Resolve the competition by checking unaffected features and a stable, independently measured cohort. If only the migrated field shifts abruptly, repair the contract and rerun evaluation before retraining. Preserve the old model and data snapshot so the comparison remains reproducible.
+
+:::predict Which evidence best separates model drift from a changed input contract when the score falls immediately after the spend field migration?
+The producer and date stratified feature distribution shows a hundredfold shift isolated to the migrated producer, indicating a unit contract break. Retraining first would hide the defect.
+:::

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support triage endpoint handles weekday peaks calmly and collapses every Monday morning when tickets surge. The team runs fixed replicas sized for the peak and pays for idle capacity all week, yet still sees latency spikes at the surge. The platform engineer redesigns the deployment: a sensible minimum, a maximum tied to quota, autoscaling metrics matched to queueing behaviour, and a load test that proves the shape before the next Monday.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,29 @@ Load test design determines whether autoscaling settings mean anything. A useful
 
 Autoscaling works inside explicit bounds chosen from load evidence and quota. Minimum, maximum and targets each answer a different question, and confusing them produces endpoints that are simultaneously expensive and fragile. The load test is what turns those settings from guesses into engineering.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A seasonal traffic increase causes queueing before the autoscaler adds replicas. The service owner proposes raising the maximum, but quota for the selected machine shape is nearly exhausted. Another team observes that the latency spike happens only during cold starts, while steady-state latency is healthy. These explanations require different remedies. Review request rate, queue depth, replica count, scale events, startup duration and quota together. A higher maximum helps only if additional replicas can be provisioned and the bottleneck is parallel capacity. A higher minimum may protect predictable peaks but increases idle cost. If model loading dominates startup, prewarming or a deployment schedule may matter more than the maximum. Set targets from measured latency under representative load, then test ramp-up and recovery without exceeding approved limits. Include the regional quota and shape in capacity planning. A configured maximum is not a promise of available capacity. Keep a buffer for existing workloads and verify that the autoscaler can reach the needed replica count under quota. Compare cost per served request as well as peak latency so a change does not merely shift the incident into an unplanned bill.
+
+:::predict Latency spikes during cold starts, then stabilizes, while quota is nearly full. Is raising the maximum sufficient?
+No. First determine whether quota permits added replicas and whether startup time is the limiting factor. Adjust minimum warm capacity or startup handling if evidence supports it, then load-test within quota and review cost.
+:::
+
+:::warning Common pitfalls
 - Sizing fixed replicas for peak and paying for them through quiet weeks.
 - Maximum replicas beyond regional quota for the machine type.
 - Targets copied from examples instead of a measured latency knee.
 - Ignoring replica warmup time during predictable surges.
 - Load testing with toy traffic that hides the real bottleneck.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Set min and max replica bounds from cost and quota.
 - Respect the minimum of one for dedicated resources by default.
 - Tune autoscaling targets from load test evidence.
 - Plan capacity ahead of predictable surges.
 - Revisit settings after real surge observations.
+:::
 
 ## Summary
 

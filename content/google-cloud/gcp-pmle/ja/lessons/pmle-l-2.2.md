@@ -1,14 +1,42 @@
 ---
 id: pmle-l-2.2
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-2.2
 lang: ja
-title: "プロトタイピング向けノートブック環境: Workbench と Colab Enterprise"
-summary: "プロジェクト統制内にプロトタイピングを保つ管理型ノートブック、プロジェクトインスタンスとカスタム環境に合う Workbench、協調型管理セッションに合う Colab Enterprise、昇格はセッションではなく再実行可能スクリプトであることを扱います。"
+title: 'プロトタイピング向けノートブック環境: Workbench と Colab Enterprise'
+summary: プロジェクト統制内にプロトタイピングを保つ管理型ノートブック、プロジェクトインスタンスとカスタム環境に合う Workbench、協調型管理セッションに合う Colab Enterprise、昇格はセッションではなく再実行可能スクリプトであることを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction
+  title: Introduction to Agent Platform Workbench (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Agent Platform Workbench
+- url: https://docs.cloud.google.com/colab/docs/introduction
+  title: Introduction to Colab Enterprise (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Colab Enterprise
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+  title: Introduction to Gemini platform Experiments (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini platform Experiments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 2人のデータサイエンティストが別の場所でプロトタイピングをしています。1人は会社データがマウントされた共有ノートブックインスタンスを使い、もう1人は個人アカウントのホスト型ノートブックを使い、結果をチャットに貼ります。エンジニアリング責任者は1つの標準を必要としています。プロジェクト境界内の管理型ノートブック、再現可能な環境、探索セルからチームが再実行できる学習ジョブへの明確な経路です。彼女は、軽量ホスト型ノートブックが正しい道具である場合と、管理型環境が必要な場合も説明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,21 +90,21 @@ print(table.full_table_id, table.num_rows)
 
 統制と協調要件から環境を選び、その中で同じデータアクセス規則を強制してください。ノートブック選択がプロトタイピング品質を可能にしますが、スクリプトや追跡実行への昇格経路が結果を本番に値するものにします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - プロジェクト統制外の個人アカウントから本番データでプロトタイピングすること。
 - 結果が再現できなくなるまでノートブック環境をドリフトさせること。
 - 共有や保存されるセルに資格情報をハードコードすること。
 - 課金が積み上がる間、アクセラレータインスタンスを待機状態で放置すること。
 - 再実行可能スクリプトではなく、隠れた状態を持つノートブックセッションを昇格すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Workbench と Colab Enterprise を統制ニーズに対応付ける。
 - プロジェクト識別子とアクセス制御の下でノートブックを実行する。
 - 環境を管理し、パッケージバージョンを記録する。
 - 本番学習向けにスクリプトやパイプラインを抽出する。
 - 昇格比較が存在するようベースライン実行を記録する。
+:::
 
 ## まとめ
 
@@ -85,3 +113,11 @@ print(table.full_table_id, table.num_rows)
 - Colab Enterprise は協調型管理セッションに合います。
 - 環境と識別子チェックはスターターセルに属します。
 - 昇格はセッションではなく再実行可能スクリプトを意味します。
+
+### ケースの証拠と判断
+
+プロトタイプのノートブックは有用なベースラインを出しましたが、1週間後にチームメイトが再現できません。ノートブックにはパッケージ名だけでバージョンがなく、手動アップロードしたCSVを読み、順番どおりでないセルで作成された変数に依存しています。ソースデータの変更が原因かもしれませんし、隠れたセッション状態と環境差かもしれません。新しい管理型セッションで再実行し、パッケージ版を記録し、ソーステーブルまたはオブジェクト世代を特定して、セルを上から順に実行します。それでも結果が異なる場合は入力スナップショットとクエリパラメーターを比較します。データ読み込み前に新規実行が失敗するなら、環境と状態依存を修正します。昇格する成果物は、入力、出力、記録済みパラメーターを明示したレビュー済みスクリプトまたはパイプラインです。Experiments は実行記録を提供しますが、再現不能なノートブックをそれだけで再現可能にはしません。管理対象データにアクセスするノートブックはプロジェクトIDで実行し、作業後はアイドルリソースを停止します。
+
+:::predict 以前の対話セッションで変数が設定され、パッケージ版も記録されていなかったため、チームメイトが開くとノートブック結果が変わります。ベースラインを信頼する前に何をしますか？
+管理型セッションを再起動し、版を記録して固定した入力スナップショットを使い、上から順に実行します。その後、再現可能な手順をスクリプトまたはパイプラインにします。
+:::

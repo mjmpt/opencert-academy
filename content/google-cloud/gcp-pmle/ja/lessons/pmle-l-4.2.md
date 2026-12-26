@@ -1,14 +1,42 @@
 ---
 id: pmle-l-4.2
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-4.2
 lang: ja
-title: "自動スケーリングとレプリカ境界によるオンライン提供のスケール"
-summary: "最小と最大レプリカの間で動作する自動スケーリング、デフォルトで最小1を保つ専用リソース、形状とリージョンのクォータに合う最大値、測定されたレイテンシ膝から来るターゲット、サージ計画を必要とするウォームアップ時間を扱います。"
+title: 自動スケーリングとレプリカ境界によるオンライン提供のスケール
+summary: 最小と最大レプリカの間で動作する自動スケーリング、デフォルトで最小1を保つ専用リソース、形状とリージョンのクォータに合う最大値、測定されたレイテンシ膝から来るターゲット、サージ計画を必要とするウォームアップ時間を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling
+  title: Scale inference nodes by using autoscaling (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Scale inference nodes by using autoscaling
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute
+  title: Configure compute resources for inference (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Configure compute resources for inference
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+  title: Deploy a model by using the gcloud CLI (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - Deploy a model by using the gcloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サポートトリアージエンドポイントは平日ピークを静かに扱い、チケットがサージする毎週月曜日に崩壊します。チームはピーク向け固定レプリカを走らせ週を通して待機キャパシティの代金を払いますが、依然サージ時にレイテンシスパイクを見ます。プラットフォームエンジニアはデプロイを再設計します。妥当な最小値、クォータに結ばれた最大値、キューイング動作に合わせた自動スケーリング指標、次の月曜日に形状を証明する負荷テストです。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,21 +89,29 @@ gcloud ai endpoints deploy-model ENDPOINT_ID \
 
 自動スケーリングは負荷証拠とクォータから選ばれた明示的境界内で働きます。最小、最大、ターゲットはそれぞれ異なる質問に答え、それらを混同すると、同時に高価で脆弱なエンドポイントが生まれます。負荷テストがそれら設定を推測から工学に変えます。
 
-## よくある落とし穴
+### インシデントレビュー：競合する説明を解決する
 
+季節的なトラフィック増加で、オートスケーラーがレプリカを追加する前にキューが発生しています。サービス担当者は最大レプリカ数の引き上げを提案しますが、選択したマシン形状のクォータはほぼ上限です。別のチームは、レイテンシの急増はコールドスタート時だけで、定常状態では正常だと報告しています。これらの仮説では対策が異なります。リクエスト率、キュー深度、レプリカ数、スケーリングイベント、起動時間、クォータを合わせて確認します。最大数を増やして効果があるのは、追加レプリカを確保でき、ボトルネックが並列処理容量である場合だけです。最小数を増やすと予測可能なピークに備えられますが、アイドル時のコストも増えます。モデル読み込みが起動時間の大半を占めるなら、事前ウォームアップやデプロイのスケジュールが最大数より有効かもしれません。代表的な負荷で測定したレイテンシを基に目標値を設定し、承認済み上限を超えずにスケールアップと回復をテストします。容量計画にはリージョンと形状ごとのクォータを含めます。設定した最大数は、容量が確保されている保証ではありません。既存ワークロード用の余裕を確保し、クォータ内でオートスケーラーが必要数まで到達できることを確認します。変更によってインシデントが予算外の請求に変わるだけにならないよう、ピークレイテンシとともにリクエストあたりコストを比較します。
+
+:::predict コールドスタート中にレイテンシが急増し、その後安定します。クォータもほぼ上限です。最大数を増やせば十分ですか？
+いいえ。まずクォータ上、レプリカを追加できるか、起動時間が制約になっているかを確認します。証拠に基づいて最小ウォーム容量または起動処理を調整し、その後クォータ内で負荷テストを行ってコストを確認します。
+:::
+
+:::warning よくある落とし穴
 - ピーク向けに固定レプリカをサイジングし、静かな週を通してその代金を払うこと。
 - マシンタイプ向けリージョンクォータを超える最大レプリカ。
 - 測定されたレイテンシ膝ではなく例からコピーしたターゲット。
 - 予測可能サージ中にレプリカウォームアップ時間を無視すること。
 - 本物のボトルネックを隠す玩具トラフィックで負荷テストすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コストとクォータから最小と最大レプリカ境界を設定する。
 - デフォルトで専用リソースの最小1を尊重する。
 - 負荷テスト証拠から自動スケーリングターゲットをチューニングする。
 - 予測可能サージ前にキャパシティを計画する。
 - 本物のサージ観察後に設定を見直す。
+:::
 
 ## まとめ
 

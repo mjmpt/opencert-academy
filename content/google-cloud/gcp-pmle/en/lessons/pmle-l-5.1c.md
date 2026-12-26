@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retraining pipeline promotes a candidate whose evaluation passed on a stale test period, while the incumbent was judged on current data. Finance also finds duplicate registry versions from overlapping runs. The platform lead redesigns artefact handling: versioned datasets and models, conditionals driven by evaluation reports, and promotion steps that reference registry versions rather than files. The pipeline must prove comparability before it may promote.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,29 @@ Artefact naming conventions quietly prevent promotion mistakes. Dataset artefact
 
 Pipeline control is policy encoded in artefact handling and conditions. Versioned identities prove which bytes flowed, comparability rules prevent unfair promotion, and idempotency absorbs trigger accidents. The design converts pipeline incidents into tested branches before production promotion depends on them.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A candidate exceeds the recall floor, but its report references a different evaluation set from the incumbent report. One reviewer argues that the higher score is enough; another points out that the candidate was measured on a newer period with a changed label policy. The scores are not comparable evidence. Read both report identities, data windows, label policy and threshold parameters before evaluating the numerical difference. If the evaluation set IDs differ, stop promotion and produce comparable reports under the approved policy. Do not repair the discrepancy by lowering the threshold or copying a metric into a new report. Once comparability is established, evaluate the candidate against the floor and inspect segment metrics required by policy. Promotion should reference the registered model version and retained report artefacts, not a mutable file path. If the run is retriggered, idempotency should prevent a second promotion for the same data window while allowing a genuinely new evaluation snapshot. Retain the decision record and block reason so an operator can distinguish quality failure from incomparable evidence. This turns the gate into an auditable policy boundary.
+
+:::predict A candidate clears the recall floor, but the candidate and incumbent reports use different evaluation IDs. Should the pipeline promote?
+No. Block as incomparable, regenerate both reports against the same approved evaluation set and policy, then assess the candidate’s quality result.
+:::
+
+:::warning Common pitfalls
 - Mutable artefact paths with no version identity in downstream steps.
 - Comparing candidate and incumbent metrics from different evaluation sets.
 - Gate conditions that parse logs instead of structured reports.
 - Overlapping triggers promoting the same window twice.
 - Human approval on every routine run until approvers stop reading.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Consume versioned artefacts across pipeline stages.
 - Require identical evaluation sets for gate comparisons.
 - Branch on structured evaluation metrics.
 - Make promotion idempotent per data window.
 - Reserve human approval for high impact steps.
+:::
 
 ## Summary
 

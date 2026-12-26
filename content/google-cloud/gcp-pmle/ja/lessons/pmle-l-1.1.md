@@ -1,14 +1,42 @@
 ---
 id: pmle-l-1.1
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-1.1
 lang: ja
-title: "BigQuery ML と SQL: CREATE MODEL、評価、予測"
-summary: "BigQuery ML で SQL からモデルを学習し、保持した行で評価して、テーブルをスコアリングする方法を扱います。"
+title: 'BigQuery ML と SQL: CREATE MODEL、評価、予測'
+summary: BigQuery ML で SQL からモデルを学習し、保持した行で評価して、テーブルをスコアリングする方法を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/create-machine-learning-model
+  title: Create a machine learning model in BigQuery ML by using SQL (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Create a machine learning model in BigQuery ML by using SQL
+- url: https://docs.cloud.google.com/bigquery/docs/bqml-introduction
+  title: Introduction to ML in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to ML in BigQuery
+- url: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create
+  title: The CREATE MODEL statement (BigQuery)
+  checked: 2026-12-10
+  expect:
+  - The CREATE MODEL statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプション型小売業者は、注文、支払い、サポート連絡を BigQuery に保存しています。顧客維持チームは、データをノートブックサービスに移さずに毎月再構築できる解約モデルを求めています。データ責任者は最小の信頼できる手順を求めています。BigQuery 内で SQL により学習し、事業側が読める品質指標を報告し、現在の顧客のテーブルをスコアリングして維持オファーキャンペーンに使うことです。モデルはキャンペーン日より前に知られていた情報だけを使わなければならず、チームはモデルがどの列を使ったかを説明できなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -72,21 +100,21 @@ FROM ML.PREDICT(MODEL `retail_ml.churn_model`,
 
 この表はアナリストが毎月繰り返す判断です。ラベルタイプからモデルファミリーを選び、後続行で品質を証明し、その後にキャンペーンテーブルをスコアリングしてください。この順序を逆にすると、将来データでテストされていないモデルに付けられた流暢な報告書が出来上がります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 学習と評価に同じ行を使い、学習適合を期待キャンペーン品質として報告すること。
 - 解約理由のように解約後にだけ記録される列を学習特徴量に含めること。
 - 誰も置き換えモデルを評価する前に CREATE OR REPLACE MODEL で本番モデルを置き換えること。
 - 予測ラベルを最終とし、維持オファーの優先順位を付ける確率を無視すること。
 - customer_id や別の識別子が一般化できる信号を持たないのに特徴量リストを支配させること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 問題文のラベルタイプから BigQuery ML のモデルタイプを選ぶ。
 - 保持した行に対して ML.EVALUATE を使い、モデルファミリーの指標を読む。
 - 特徴量が予測時に存在しない場合に漏洩を見つける。
 - ML.PREDICT で多くの行をスコアリングし、予測確率で並べ替える。
 - BigQuery にすでにデータがあることで BigQuery ML がローコード手順になる場面を見分ける。
+:::
 
 ## まとめ
 
@@ -95,3 +123,10 @@ FROM ML.PREDICT(MODEL `retail_ml.churn_model`,
 - ML.EVALUATE は保持した行でモデルをテストします。
 - ML.PREDICT はテーブルをスコアリングし、確率を返します。
 - 後続期間での評価はより正直な推定を与えます。
+### ケースの証拠と判断
+
+レビュー資料によると、特徴量テーブルは毎晩更新され、学習ジョブは毎週実行されます。同じ顧客IDはバッチスコアリングとオンラインエンドポイントの両方に現れます。最新の評価スコアが下がったため、チームは当初モデルドリフトを疑いました。もっともらしい説明ですが、スコア低下の2日前にスキーマ移行が始まっています。あるデータ生成元で `monthly_spend` がドルからセントに変わったのに、列名は同じままでした。その生成元の値は約100倍になっています。これはデータ契約の不備であり、モデルが突然タスクを学べなくなった証拠ではありません。生成元と日付ごとの分布を比較し、単位を正規化して変換を記録します。顧客行動そのものの変化も考えられます。影響を受けていない特徴量と、独立して測定された安定コホートを確認して切り分けます。移行した列だけが急変していれば、再学習の前に契約を修正し、評価を再実行します。比較を再現できるよう、旧モデルとデータスナップショットを保持します。
+
+:::predict 支出フィールドの移行直後にスコアが下がったとき、モデルドリフトと入力契約の変更を最もよく区別する証拠は何ですか？
+生成元と日付で層別した特徴量分布で、移行した生成元だけに100倍の変化が見られれば、単位契約の破損を示します。先に再学習すると不備が隠れます。
+:::

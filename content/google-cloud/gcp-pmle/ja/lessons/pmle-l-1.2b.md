@@ -1,14 +1,42 @@
 ---
 id: pmle-l-1.2b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-1.2
 lang: ja
-title: "Model Garden の基盤モデルと Gemini API"
-summary: "Model Garden のカテゴリ、Gemini API によるコンテンツ生成、接地、評価を通過する最安のカスタマイズ段階から始める考え方とコスト、レイテンシとの比較を扱います。"
+title: Model Garden の基盤モデルと Gemini API
+summary: Model Garden のカテゴリ、Gemini API によるコンテンツ生成、接地、評価を通過する最安のカスタマイズ段階から始める考え方とコスト、レイテンシとの比較を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/models/model-garden
+  title: Model garden overview (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Model garden overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference
+  title: Generate content with the Gemini API (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Generate content with the Gemini API
+- url: https://docs.cloud.google.com/gemini/platform
+  title: Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Gemini platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 法務運用チームは、契約を要約し、条項ライブラリに対する質問に答える起草アシスタントを求めています。言語モデルをゼロから作ることは範囲外であり、タスク特化型 API は社内スタイルで要約できません。ML エンジニアは、取得した条項テキストをプロンプトに入れ、既知の答えを持つ評価セットを用意して、Gemini API 経由で Model Garden の基盤モデルを使うことを提案します。チーム責任者は、Model Garden が実際に何を提供し、モデルに本番でどうアクセスし、品質のどの部分が依然アプリケーションチームに属するかを尋ねます。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,21 +93,21 @@ print(response.text)
 
 カスタマイズのはしごは、評価結果が必要とする範囲までだけ上ってください。多くの事業アシスタントは、ホスト型基盤モデル、良好な取得、スコア付き評価セットから始まります。チューニングは測定した失敗への対応であり、出発儀式ではありません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 基盤モデルを取得テキストへの接地ではなく真実の源と呼ぶこと。
 - 取得を修正する前にチューニングし、不足コンテキストをモデルのせいにすること。
 - 設定に保たずに多くの場所でモデル名をハードコードすること。
 - より小さいモデルと大きいモデルを比較するときにトークン量を無視すること。
 - 回帰を捕捉する既知答え評価セットなしにデプロイすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Model Garden のカテゴリと各用途を名付ける。
 - アプリケーションコードから Gemini API のコンテンツ生成パターンを使う。
 - 答えを取得テキストに接地し、引用を必須にする。
 - チューニングの前にプロンプトと取得の修正から始める。
 - コストとレイテンシあたりの品質でモデルを比較する。
+:::
 
 ## まとめ
 
@@ -88,3 +116,11 @@ print(response.text)
 - 取得品質が接地品質を決めます。
 - 評価を通過する最安の段階からカスタマイズを始めてください。
 - モデル選択は品質とコスト、レイテンシをトレードオフします。
+
+### ケースの証拠と判断
+
+データ管理者は、ある製品カテゴリで値の18%が欠損し、他カテゴリでは2%未満だと発見しました。ある分析担当者は不完全な行をすべて削除しようと言い、別の担当者は欠損をすべて中央値で補完しようと言います。どちらも意味を消す可能性があります。欠損は最近の製品フローで項目を収集していない印かもしれませんし、ソースフィードの障害かもしれません。製品、日付、ソースシステム別に欠損を確認し、上流イベントログと行数を比較します。フィード停止なら取り込みを修正し、該当期間を学習から除外します。製品仕様として収集しない項目なら、その状態を明示的に表現し、補完値を観測済みの真実として扱わないようにします。特徴量定義とともに判断を記録します。学習と提供の整合性チェックでも、入力に同じ規則を適用します。この証拠に基づく区別によって、都合のよい前処理が運用障害を顧客セグメントとして学習するのを防ぎます。
+
+:::predict 上流イベント数は正常で、ある製品では項目を収集しないため、特徴量が18%欠損しています。不完全な行として削除すべきですか？
+提供時にも一致する、文書化済みの欠損表現を使って行を保持します。証拠が示すのはフィード障害ではなく、構造上の欠損です。
+:::

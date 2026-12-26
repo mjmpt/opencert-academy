@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 During a promotion, a recommendation endpoint returns errors and slow responses while replica graphs look healthy. The caller retries aggressively, multiplying load, and support tickets blame the model. The on call engineer separates three problems: a downstream feature service that slowed down, retry storms from callers, and one bad model version deployed that morning. The incident review must produce serving reliability rules that prevent the next promotion from becoming a cascade.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,77 @@ Incident separation between request path and decision quality deserves rehearsal
 
 Serving reliability separates path latency, caller discipline and version quality. Percentile signals, bounded retries and version labelled dashboards turn a promotion incident into three distinct fixes. Teams that log only averages and total errors spend the incident arguing about which failure they are having.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A service alert fires because p99 latency doubled, but average latency moved only slightly. The first suspicion is a slower model version. Logs show retries rose after a downstream feature lookup began timing out, and each retry adds work to an already busy service. Another hypothesis is that a recent traffic mix change created inherently slower requests. Segment by version, request class and dependency outcome, and compare queue depth with retry counts. If both model versions experience the same tail increase when the lookup fails, the dependency is a stronger cause than the candidate model. Bound retries, use a caller deadline and ensure retry attempts cannot outlive the request budget. Avoid increasing timeouts without checking the end-to-end deadline, because callers may accumulate waiting work. Alert on tail latency, error rate and saturation together. A version-labelled dashboard supports rollback decisions, while dependency labels expose common-mode failures. After recovery, inspect the error budget and document whether the incident consumed reliability capacity. Do not mask a dependency outage by returning stale or default features unless that fallback is explicitly validated for the product decision.
+
+:::predict P99 latency rises while retries and feature lookup timeouts rise; both model versions are affected. What is the strongest next step?
+Contain retry amplification and investigate the shared lookup dependency under the caller deadline. The evidence spans versions and aligns with dependency failures, so a model rollback alone is unlikely to resolve the cause.
+:::
+
+```oca-lab
+{
+  "id": "gcp-pmle-tail-latency-dependency",
+  "type": "branch",
+  "title": "Trace the tail latency incident",
+  "prompt": "P99 latency rose during a feature lookup outage. Control load and identify the failing dependency.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Retries increased as lookup timeouts began. Both model versions show the same tail increase. First response?",
+      "choices": [
+        {
+          "label": "Roll back only the candidate and leave retries unchanged.",
+          "verdict": "avoid",
+          "outcome": "The correlated cause remains active",
+          "explain": "Both versions are affected and retries continue to amplify load. Candidate rollback will not address this evidence."
+        },
+        {
+          "label": "Bound retries by the caller deadline and investigate the shared lookup dependency using version and dependency metrics.",
+          "verdict": "best",
+          "outcome": "Retry amplification is contained",
+          "explain": "Cross-version impact and correlated lookup failures point to a shared dependency. Bounded retries reduce additional load.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The dependency recovers, but retries continue beyond caller deadlines. What should change?",
+      "choices": [
+        {
+          "label": "Increase all caller deadlines until retries finish.",
+          "verdict": "avoid",
+          "outcome": "Waiting work can accumulate",
+          "explain": "Longer deadlines can increase queued work. Retry attempts must fit the end-to-end budget."
+        },
+        {
+          "label": "Stop retries when the remaining caller budget cannot accommodate another attempt, then confirm tail recovery in telemetry.",
+          "verdict": "best",
+          "outcome": "The retry policy respects the request budget",
+          "explain": "A bounded policy prevents work from outliving its caller. Telemetry verifies recovery."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - Judging latency by averages while tail percentiles breach the target.
 - Unbounded caller retries that storm a struggling endpoint.
 - A model timeout budget larger than the user facing deadline.
 - Dashboards without model version labels during rollout.
 - Treating fallback decisions as errors instead of a designed degraded mode.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Measure latency percentiles across the full call path.
 - Bound retries with backoff, deadlines and jitter.
 - Budget timeouts inside the caller deadline.
 - Label serving signals by model version.
 - Keep fallback tested and inside the latency budget.
+:::
 
 ## Summary
 

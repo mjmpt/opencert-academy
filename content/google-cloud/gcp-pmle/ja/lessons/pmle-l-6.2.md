@@ -1,14 +1,42 @@
 ---
 id: pmle-l-6.2
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-6.2
 lang: ja
-title: "モデル監視: スキュー、ドリフト、アラートしきい値"
-summary: "学習に対して比較するスキューと過去の本番に対して比較するドリフト、特徴量分布を数値で比較する距離スコア、反応速度とノイズのバランスを取る期間、本物のインシデントからの再生証拠を必要とするしきい値、所有された決定へルーティングしなければならないアラートを扱います。"
+title: 'モデル監視: スキュー、ドリフト、アラートしきい値'
+summary: 学習に対して比較するスキューと過去の本番に対して比較するドリフト、特徴量分布を数値で比較する距離スコア、反応速度とノイズのバランスを取る期間、本物のインシデントからの再生証拠を必要とするしきい値、所有された決定へルーティングしなければならないアラートを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview
+  title: Introduction to Model Monitoring (Gemini Enterprise Agent Platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Monitoring
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/monitor-explainable-ai
+  title: Monitor feature attribution skew and drift (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Monitor feature attribution skew and drift
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+  title: Model evaluation in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model evaluation in Gemini platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済移行前に学習された不正検出モデルはゆっくり精度を失いますが、トラフィック量が正常なためダッシュボードは緑を示します。ML 責任者は、学習ベースライン、本番期間、モデルが最も重く重みを置く特徴量へのアラートしきい値を持つモデル監視を有効にします。最初の アラートは無害なキャンペーン・スパイクで発火します。彼女は目的としきい値を証拠からチューニングし、再学習を必要とする本物のドリフトと、運用が吸収できるノイズを分離します。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,23 +88,29 @@ Runbook: data health, deployments, business events, segments
 | 帰属ドリフト | 学習または過去の帰属 | モデル動作がずれた、評価する |
 | アラート疲れパターン | 繰り返し良性発火 | 再生証拠からしきい値を再チューニングする |
 
+:::predict パートナーのスキーマ更新後、リクエストの 11% で特徴量ドリフトアラートが発生しました。エンドポイントのレイテンシとエラー率は安定しています。ラベルに基づく品質指標は4日後まで得られません。モデル障害として提供担当のオンコールにページすべきですか？
+いいえ。提供の健全性が安定し、品質もまだ測定されていないため、まず特徴量またはソースの変更を疑う証拠です。アラートをデータ担当者に回し、変更された特徴量を調べて、影響スライスをベースラインと比較します。再生または健全性の証拠が該当する障害ファミリーを支持した場合に、モデル担当または提供担当へエスカレーションします。
+
+しきい値には、見逃した場合の損失、通常の変動幅、アラートを受けて実行できる対応を反映します。曜日によって傾向が変わる特徴量では、月曜の分布と日曜の分布を比較すると正常でも誤報が発生します。重要な変化を十分早く検出できる範囲で、業務周期に合わせた移動期間を使います。入力元のスキーマ変更でも分布は変わります。母集団のドリフトと判断する前に変換後の値と鮮度を調べます。入力が正しく、後で確定したラベルでも誤りが増えていれば、証拠を添えてモデル担当者に対応を依頼します。エンドポイントの遅延とエラーが正常なら、配信担当者が初動を担うとは限りません。基準期間、集団、サンプル数、しきい値の根拠を文書化します。対応者と次の検査が決まっていない数値だけのしきい値は不要な通知を増やします。
+:::
+
 監視はしきい値、ベースライン、ランブックを持つ測定システムです。距離手法と期間が測定を定義し、再生証拠がしきい値を設定し、ランブックがアラートをルーティングされた決定に変換します。ドリフト検出は次に、ダッシュボードを装飾するのではなく再学習とインシデントプロセスに供給します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 重み付け駆動者が見張られない間、すべての特徴量を同等に監視すること。
 - 再生証拠なしに例からコピーしたしきい値。
 - アラートが無視されるまですべてのキャンペーンでアラームする短い期間。
 - 偶然行われ、定義により本物のドリフトを隠すベースライン更新。
 - ランブック所有者や最初のチェック一覧なきアラート。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 学習分布からスキュー・ベースラインを定義する。
 - 過去本番期間からドリフト・ベースラインを定義する。
 - 距離測定を特徴量タイプに合わせる。
 - 再生されたインシデント証拠からしきい値を設定する。
 - ランブックを通してアラートを再学習決定へルーティングする。
+:::
 
 ## まとめ
 

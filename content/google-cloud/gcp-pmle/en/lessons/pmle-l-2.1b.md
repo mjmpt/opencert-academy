@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A churn model stalls at mediocre quality. The notebook shows raw columns fed straight into training: country codes as text, income in mixed currencies, a free text field no one reads, and a feature that counts support tickets in the month after the churn date. The lead engineer stops the modelling discussion and orders a preprocessing pass: encode categories properly, fix units, build window features as of the prediction date, and prove no feature uses future information.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,21 @@ Feature definition reviews benefit from a naming convention that carries timing 
 
 Every feature needs three answers: how it is computed, as of when, and which version served it. Preprocessing reviewed that way removes a whole class of production failures before training begins, and the review artefacts double as model documentation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Encoding categories as integers that imply an order the labels do not have.
 - Computing target encodings over all rows including the evaluation rows.
 - Building window features that end at the dataset end instead of the prediction moment.
 - Feeding sentinel values such as 999 into training as if they were measurements.
 - Changing a serving transform without retraining or reevaluating the model.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Encode categories according to their structure.
 - Build window features as of the prediction moment.
 - Audit every source column for future information.
 - Use out of fold methods for target encoding.
 - Keep training and serving feature definitions consistent.
+:::
 
 ## Summary
 
@@ -109,3 +109,11 @@ Every feature needs three answers: how it is computed, as of when, and which ver
 - Target encoding needs out of fold care.
 - Feature stores keep training and serving consistent.
 - Version feature definitions with the model.
+
+### Case evidence and decision
+
+A churn feature called `tickets_30d` has a strong relationship with churn, and a reviewer notices that its source query includes events through month end. The prediction is made on the first day of each month. One explanation is that customers who are already unhappy open more tickets before prediction. Another is that the aggregation includes tickets after the prediction date, making the apparent relationship partly future information. Inspect the event timestamp filter and build a small hand-check using one customer with ticket dates on both sides of the boundary. The query must include only events at or before the prediction timestamp, with a precise window definition. Compare temporal evaluation after correcting the feature. If the relationship remains, it may represent a legitimate historical signal; if it collapses, the earlier score was leakage. Apply the same feature logic in training and serving, and version the definition so the next query edit cannot silently alter its meaning. Target encoding and normalization must also be fit within training folds, never using held-out labels.
+
+:::predict A monthly churn score is generated on day one, but `tickets_30d` includes events through month end. Which change resolves the leakage?
+Bound the event aggregation at each prediction timestamp and apply that identical definition in training and serving.
+:::

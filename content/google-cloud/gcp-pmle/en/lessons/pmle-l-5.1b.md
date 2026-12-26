@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The churn pipeline sketch is approved and the team starts implementation. One engineer writes a monolithic script that builds features, trains, evaluates and deploys in a single component. A failed evaluation forces a full rerun. The lead splits the definition into components with typed inputs and outputs, cached stage results where safe, and experiment linkage, so stages rerun independently and artefacts stay inspectable.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,77 @@ Pipeline definition reviews benefit from a stage cost table. Each component run 
 
 Good pipeline definitions are mostly good component contracts. Declared inputs make reuse safe, stage boundaries make reruns cheap, and experiment linkage makes runs auditable. The framework supplies orchestration. The team supplies contracts, tests and gates.
 
-## Common pitfalls
+### Incident review: resolve the competing explanations
 
+A feature component reports success, but the downstream evaluator reads an older output after a pipeline rerun. The operator suspects caching. A second plausible cause is that the component writes to a mutable path while its declared input omits the source snapshot version. Inspect task inputs, component definition version, output URI, cache decision and run record. If the source identifier changed but is absent from declared inputs, reuse can be incorrect even when the framework followed its cache rules. If inputs and code are identical but a downstream path points to an earlier run, the wiring or output identity is the likely fault. Reproduce with two miniature runs whose source version changes, and assert that the second output cannot reuse the first result. Keep stage outputs run-scoped or versioned and pass their declared identities downstream. Cache only when all influences are represented, including configuration and data references. A cache hit is an optimisation record, not proof of semantic equivalence. Preserve the run metadata needed to determine which component produced each artefact and why reuse was allowed.
+
+:::predict A component reuses output after the source table changes, and the source version was not declared as an input. Is the cache itself defective?
+No. The component contract omitted an output-affecting input. Declare the source version and verify that changing it invalidates reuse with a focused two-run test.
+:::
+
+```oca-lab
+{
+  "id": "gcp-pmle-pipeline-cache-contract",
+  "type": "branch",
+  "title": "Pipeline cache contract review",
+  "prompt": "A rerun reused an old feature output. Inspect declared inputs and downstream artefact identity.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "The source snapshot changed, but its version is absent from component inputs. What correction fits?",
+      "choices": [
+        {
+          "label": "Declare the source snapshot version as an input and test that changing it invalidates reuse.",
+          "verdict": "best",
+          "outcome": "The cache key reflects the source",
+          "explain": "Reuse is safe only when output-affecting inputs are declared. A two-run test verifies invalidation.",
+          "next": "step2"
+        },
+        {
+          "label": "Disable caching for every component in the pipeline.",
+          "verdict": "avoid",
+          "outcome": "The missing dependency remains undocumented",
+          "explain": "Global cache removal hides this defect while sacrificing safe reuse. The component contract still needs the source version."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "A downstream task still reads the previous run URI after the input contract is fixed. What inspect?",
+      "choices": [
+        {
+          "label": "Inspect the new run output identity and downstream parameter wiring, then assert the consumed URI matches the current run.",
+          "verdict": "best",
+          "outcome": "The artefact handoff is verified",
+          "explain": "A current output paired with an old downstream URI points to wiring or identity propagation."
+        },
+        {
+          "label": "Increase cache retention time.",
+          "verdict": "avoid",
+          "outcome": "Retention does not repair wiring",
+          "explain": "The symptom is a stale downstream reference after recomputation. Longer retention cannot correct pipeline wiring."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - Monolithic components that force full reruns after late stage failures.
 - Live data reads with no version parameter, breaking safe reuse.
 - Untested gate branches that never demonstrably block a promotion.
 - Pipeline definitions changed without version discipline.
 - Skipping component tests because the framework feels like the product.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define components with declared inputs and outputs.
 - Compile definitions and submit runs with recorded parameters.
 - Test components and gate branches locally.
 - Make caching safe through declared data identifiers.
 - Link pipeline runs to experiment records.
+:::
 
 ## Summary
 

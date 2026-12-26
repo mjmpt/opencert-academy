@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics company has three requests in one sprint. Dispatch wants to forecast daily order volume per depot, operations wants to group delivery addresses into service zones, and the finance team wants a price model from historical quotes. The data lead can satisfy all three inside BigQuery, but picks the wrong tool when every request becomes a logistic regression. She needs a short rule for matching label type and data shape to a BigQuery ML model family, plus a tuning habit that stays cheap enough for a monthly rerun.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,21 @@ The FORECAST call asks for a 30 day horizon at a stated confidence level, so dis
 
 Use the output shape as the sorting test. A numeric label points to regression or forecasting, a category points to classification, and an unlabeled grouping request points to clustering. The family choice comes before any tuning discussion in a sound design.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Using classification syntax for a numeric target, or regression syntax for a segment request with no label.
 - Random splits that put the same customer or depot on both sides and inflate the estimate.
 - Tuning many options at once, so nobody can tell which change helped or hurt.
 - Scanning a full feature table for every retrain when a filtered window would train the same model.
 - Keeping a complex forecast that cannot beat a recent average baseline on later data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match label type to the BigQuery ML model family.
 - Prefer time based splits for forecasting and churn style tasks.
 - Control query cost before large CREATE MODEL statements.
 - Judge tuning on held out rows with one change at a time.
 - Recognise remote and imported models as SQL inference options.
+:::
 
 ## Summary
 
@@ -110,3 +110,59 @@ Use the output shape as the sorting test. A numeric label points to regression o
 - Time based splits suit forecasting and churn tasks.
 - Query cost control applies to training statements.
 - Keep a model that beats a simple baseline.
+
+### Case evidence and decision
+
+In the change review, the platform owner reports that endpoint latency rose after a new model version, while request volume and machine type stayed stable. The first explanation is insufficient capacity. That can be true during a traffic increase, but the traffic graph is flat and the new version has a larger serialized artifact. The second explanation is a slow dependency or changed preprocessing path. Compare the same representative request against both versions, inspect preprocessing duration separately from prediction duration, and check whether the endpoint serves the intended model and machine configuration. Do not scale blindly: added replicas can raise cost while leaving a slow feature lookup untouched. The controlled resolution is to retain a known-good version, run a small measured comparison, and identify which stage accounts for the added time. If preprocessing is responsible, restore the compatible feature path; if prediction time dominates and the load test reproduces it, select a suitable serving configuration and verify latency and resource use again. Record the version, request shape, and measured stages in the change ticket.
+
+:::predict A release review shows flat request volume but longer p95 latency after a model update. What should the administrator compare before scaling?
+Compare preprocessing and prediction duration for the same representative request across the old and new versions. This distinguishes a feature path regression from capacity pressure.
+:::
+
+```oca-lab
+{
+  "id": "pmle-11b-endpoint-review",
+  "title": "Endpoint latency change review",
+  "type": "branch",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "id": "traffic",
+      "prompt": "The model release increased p95 latency. Request volume is flat, but preprocessing time was not recorded. What is the next diagnostic step?",
+      "choices": [
+        {
+          "label": "Add replicas immediately because any latency rise proves saturation.",
+          "verdict": "avoid",
+          "outcome": "The change adds cost without identifying the slow stage.",
+          "explain": "Traffic is unchanged and no utilization evidence indicates saturation. Measure the request path before changing capacity."
+        },
+        {
+          "label": "Measure preprocessing and prediction separately on the same request for both versions.",
+          "verdict": "best",
+          "outcome": "Stage-level timings are now available.",
+          "explain": "The flat traffic evidence weakens a capacity-only explanation. Separating stages tests whether the new feature path or prediction call accounts for the added latency.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "id": "config",
+      "prompt": "The comparison shows prediction duration is stable, while the new version spends most added time on a bureau lookup. What should the change owner do?",
+      "choices": [
+        {
+          "label": "Inspect the lookup contract and restore the approved bounded feature path, then remeasure.",
+          "verdict": "best",
+          "outcome": "The identified regression is addressed and verified against the same request.",
+          "explain": "The stage comparison localized the delay to feature retrieval. Fixing and remeasuring that dependency directly tests the evidence."
+        },
+        {
+          "label": "Increase accelerator size and keep the lookup unchanged.",
+          "verdict": "avoid",
+          "outcome": "The slow lookup remains in the request path.",
+          "explain": "The model prediction stage is stable, so larger prediction hardware does not target the measured bottleneck."
+        }
+      ]
+    }
+  }
+}
+```

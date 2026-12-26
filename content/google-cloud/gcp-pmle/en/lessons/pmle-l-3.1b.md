@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A recommendation team proposes the largest model from a benchmark study. The finance lead asks what it costs per thousand recommendations at peak traffic, and product asks whether users will wait for its answers. The ML engineer builds a small cost and latency model: request volume, replica sizing, accelerator choice and batch versus online serving. The goal is a defensible configuration that meets the response deadline with margin, not the biggest model the team can describe.
+:::
+
+
+:::predict An online scoring service has a 150 ms response target, a sudden tenfold traffic peak, and features available from a low-latency store; offline batch output arrives after the decision is made, what serving shape and capacity evidence should the team validate?
+Answer: Validate an online endpoint against peak request volume and the response target, including capacity and fallback behavior; a batch path cannot answer the interactive decision in time.
+:::
 
 ## What you need to know
 
@@ -82,21 +87,21 @@ A sensitivity pass protects the design from single point estimates. The engineer
 
 No lever is free. The design task is to meet the latency budget at the lowest defensible unit cost and operating burden. Record utilisation assumptions beside the choice, because the same configuration stops being right when traffic grows into the headroom.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Comparing hourly machine prices instead of cost per prediction at volume.
 - Ignoring the always on minimum replica floor in total cost.
 - Testing latency on an idle endpoint instead of under peak load.
 - Adding model complexity without a measured quality need.
 - Forgetting that batch serving removes the online latency constraint.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Express design cost per prediction at forecast volume.
 - Include minimum capacity floors in total cost.
 - Budget latency from the caller deadline, then fit the model.
 - Use larger machines or accelerators where unit cost falls.
 - Prefer the simpler design that meets stated constraints.
+:::
 
 ## Summary
 

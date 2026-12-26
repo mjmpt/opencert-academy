@@ -1,14 +1,42 @@
 ---
 id: pmle-l-5.1c
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-5.1
 lang: ja
-title: "パイプライン成果物、条件、昇格統制"
-summary: "パイプラインフローを監査可能にする成果物識別子、評価と比較可能性ポリシーを強制する条件、レジストリバージョンを明示消費する昇格、重複トリガーを吸収する冪等性、日常ではなく帰結を狙う人間ゲートを扱います。"
+title: パイプライン成果物、条件、昇格統制
+summary: パイプラインフローを監査可能にする成果物識別子、評価と比較可能性ポリシーを強制する条件、レジストリバージョンを明示消費する昇格、重複トリガーを吸収する冪等性、日常ではなく帰結を狙う人間ゲートを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction
+  title: Introduction to Gemini Enterprise Agent Platform Pipelines (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini Enterprise Agent Platform Pipelines
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+  title: Introduction to Model Registry (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+  title: Model evaluation in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model evaluation in Gemini platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 再学習パイプラインは、陳腐化したテスト期間で評価を通過した候補を昇格させますが、現行モデルは現在のデータで判断されました。財務はまた、重なる実行からの重複レジストリバージョンを見つけます。プラットフォーム責任者は成果物処理を再設計します。バージョン管理データセットとモデル、評価報告書駆動の条件、ファイルではなくレジストリバージョンを参照する昇格手順です。パイプラインは昇格できる前に比較可能性を証明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,21 +92,29 @@ def gate_decision(candidate: dict, incumbent: dict,
 
 パイプライン統制は、成果物処理と条件にエンコードされたポリシーです。バージョン管理識別子がどのバイトが流れたかを証明し、比較可能性規則が不公正昇格を防ぎ、冪等性がトリガー事故を吸収します。設計はパイプラインインシデントを、本番昇格がそれらに依存する前にテスト済み分岐に変換します。
 
-## よくある落とし穴
+### インシデントレビュー：競合する説明を解決する
 
+候補モデルは再現率の下限を超えていますが、そのレポートは現行モデルのレポートとは異なる評価セットを参照しています。あるレビュー担当者はスコアが高ければ十分だと主張します。別の担当者は、候補がラベルポリシーの変わった新しい期間で測定されたと指摘します。これらのスコアは比較可能な証拠ではありません。数値差を評価する前に、両方のレポート識別子、データ期間、ラベルポリシー、しきい値パラメータを確認します。評価セット ID が異なる場合は昇格を止め、承認済みポリシーの下で比較可能なレポートを作成します。しきい値を下げたり、指標を新しいレポートにコピーしたりして不一致を修正してはいけません。比較可能性を確認した後、候補を下限と照合し、ポリシーで必要なセグメント指標を調べます。昇格では変更可能なファイルパスではなく、登録済みモデルバージョンと保持されたレポート成果物を参照します。実行を再トリガーした場合、冪等性によって同じデータ期間の 2 回目の昇格を防ぎつつ、実際に新しい評価スナップショットは許可します。判断記録とブロック理由を保持し、オペレーターが品質不合格と比較不能な証拠を区別できるようにします。これによりゲートは監査可能なポリシー境界になります。
+
+:::predict 候補は再現率の下限を超えていますが、候補と現行モデルのレポートは異なる評価 ID を使っています。パイプラインは昇格すべきですか？
+いいえ。比較不能としてブロックし、同じ承認済み評価セットとポリシーで両方のレポートを再生成してから、候補の品質結果を評価します。
+:::
+
+:::warning よくある落とし穴
 - 下流手順にバージョン識別なき可変成果物パス。
 - 異なる評価セットからの候補と現行モデル指標の比較。
 - 構造化報告書ではなくログをパースするゲート条件。
 - 同じ期間を2回昇格する重なるトリガー。
 - 承認者が読むのを止めるまで、すべての日常実行への人間承認。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パイプライン段階をまたいでバージョン管理成果物を消費する。
 - ゲート比較向け同一評価セットを要求する。
 - 構造化評価指標で分岐する。
 - データ期間ごとに昇格を冪等にする。
 - 人間承認を高影響手順向けに確保する。
+:::
 
 ## まとめ
 

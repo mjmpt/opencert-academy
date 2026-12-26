@@ -1,14 +1,52 @@
 ---
 id: pmle-l-1.2
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-1.2
 lang: ja
-title: "タスク特化型 AI API: Vision、Speech to Text、Translation、Natural Language、Document AI"
-summary: "リクエストで使える管理型タスク API、Vision、Speech to Text、Translation、Natural Language、Document AI、Dialogflow の使い分けと、カスタム学習への移行条件を扱います。"
+title: 'タスク特化型 AI API: Vision、Speech to Text、Translation、Natural Language、Document AI'
+summary: リクエストで使える管理型タスク API、Vision、Speech to Text、Translation、Natural Language、Document AI、Dialogflow の使い分けと、カスタム学習への移行条件を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/vision/docs/drag-and-drop
+  title: Try the Cloud Vision API (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Vision API
+- url: https://docs.cloud.google.com/speech-to-text/docs/overview
+  title: Cloud Speech-to-Text overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Speech-to-Text overview
+- url: https://docs.cloud.google.com/translate/docs/overview
+  title: Google translation offerings (Cloud Translation)
+  checked: 2026-12-10
+  expect:
+  - Google translation offerings
+- url: https://docs.cloud.google.com/natural-language/docs/basics
+  title: Natural Language API Basics (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Natural Language API Basics
+- url: https://docs.cloud.google.com/document-ai/docs/overview
+  title: Document AI overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Document AI overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サポートセンターは、入居者メッセージ、ダメージ写真、録音通話、スキャン済みフォームを受け取っています。製品責任者は1四半期にカスタムモデル3つを学習することを提案します。ML エンジニアはまず管理型 AI API を主張します。写真ラベルをすでに解くサービスを呼び、文字起こしを呼び、返信を翻訳し、感情を分析し、Document AI でフォーム項目を抽出します。責任者は、どの依頼が本番での API 呼び出しを正当化し、どれがカスタムデータ、プライバシーレビュー、全く異なるモデルを必要とするかを決めなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,21 +103,68 @@ def label_photo(image_bytes: bytes) -> list:
 
 相互作用の形をサービスに対応付けてください。独立した項目は分析 API を、文書は抽出サービスを、複数ターンの会話はエージェントプラットフォームを好みます。エラーパターンが API では閉じられないドメイン固有のギャップを示すときに、カスタム学習が計画に入ります。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "pmle-l-1.2-managed-api-branch",
+  "type": "branch",
+  "title": "サポートセンターが次に取る AI 対応を選ぶ",
+  "prompt": "観測された API の動作と製品要件に基づいて、次に行う管理上の対応を選んでください。",
+  "start": "photo-review",
+  "nodes": {
+    "photo-review": {
+      "prompt": "運用担当者から、Vision が繰り返し発生する損傷タイプに曖昧なラベルを返すと報告されました。ML エンジニアが最初に行うべきことは何ですか？",
+      "choices": [
+        {
+          "label": "カスタム学習を提案する前に、代表的な写真を運用担当者と確認し、繰り返し発生するラベルの差を測定する。",
+          "next": "compare-results",
+          "verdict": "best",
+          "outcome": "管理型 API がドメイン固有のニーズを満たせていないかどうかを判断する根拠が得られます。",
+          "explain": "このレッスンの手順では、運用担当者と API の結果を検証し、繰り返すエラーパターンを根拠にカスタム分類器を検討します。"
+        },
+        {
+          "label": "最初の曖昧なラベルの例をもとに、カスタム分類器の学習を始める。",
+          "verdict": "avoid",
+          "outcome": "差の大きさや一貫性を確認しないまま、チームは四半期を学習に費やすことになります。",
+          "explain": "単一の例では、代表的なトラフィックで API が失敗するとは判断できません。カスタム学習に投資する前に、エラーの傾向を測定してください。"
+        }
+      ]
+    },
+    "compare-results": {
+      "prompt": "代表的な写真で差が確認されました。カスタム分類器の候補と管理型 API をどのように比較すべきですか？",
+      "choices": [
+        {
+          "label": "両方を同じ代表的な写真で評価し、確認済みの欠陥ラベルとレイテンシ、運用コストを比較する。",
+          "verdict": "best",
+          "outcome": "測定した品質と本番環境の制約に基づいて判断できます。",
+          "explain": "公平な比較には、同一の入力と検証済みラベルを使います。このレッスンでは、リクエストごとの動作、レイテンシ、運用上の要件も考慮します。"
+        },
+        {
+          "label": "学習スコアを根拠に候補を選び、サービス制約はロールアウト後に確認する。",
+          "verdict": "avoid",
+          "outcome": "検証されていない学習指標が本番環境での選択を左右します。",
+          "explain": "学習スコアだけでは、本番品質や適合性を確認できません。選択前に代表的な例とサービス制約を使って検証してください。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 管理型 API がすでにタスクを解くかテストする前にカスタムモデルを学習すること。
 - 最終ラベルだけを保存し、レビューに必要なスコアと生レスポンスを失うこと。
 - 誤った言語設定を送り、文字起こしや感情の悪さをモデルのせいにすること。
 - 対話状態を必要としない1回スコアリングジョブのために会話エージェントを作ること。
 - API エラーを空結果にさせ、人手レビューへ項目を回さないこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 入力と出力の形からタスク特化型 API を選ぶ。
 - 後続レビューのために信頼スコアと生レスポンスを保つ。
 - 複数ターン会話設計には Dialogflow を使う。
 - エラーがドメインギャップを示すときにカスタム学習へ移る。
 - 失敗を診断できるようリクエスト設定を記録する。
+:::
 
 ## まとめ
 
@@ -88,3 +173,11 @@ def label_photo(image_bytes: bytes) -> list:
 - Document AI は文書から構造化項目を抽出します。
 - Dialogflow は複数ターンの会話製品に合います。
 - カスタム学習は測定した API エラーパターンに従います。
+
+### ケースの証拠と判断
+
+承認会議では、既存サービスの時間枠内に新規申請をスコアリングする必要があり、新商品のラベル付き結果は限られると確認されました。オフライン実験で再現率がわずかに上がったため、より大きなアーキテクチャが提案されています。しかし、その実験では後日得られる信用情報フィールドが学習テーブルに混入しており、公平な比較ではありません。現行の提供経路がレイテンシとコスト制約を満たせるかという懸念もあります。これらを分けて検証します。時点に整合するデータセットを固定し、業務指標とレイテンシ上限を定め、同じスプリットと特徴量契約でベースラインと候補を試します。候補の優位性が消えるなら、単純なモデルを維持し、複雑化の前に証拠を集めます。優位性が残るなら、段階的なデプロイでリソース使用量と運用時の障害挙動を計測します。モデル選択は目立つ単独指標ではなく、サービス要件と妥当な証拠に従います。会議資料にはコホート定義、特徴量の利用可能時点、しきい値の根拠、レイテンシ、ロールバック担当者を含めます。
+
+:::predict サポートセンターの損傷写真に同じ欠陥の曖昧なラベルが繰り返し返りますが、管理型Vision APIは一般的な写真を処理できています。直ちにカスタム画像モデルを学習すべきですか？
+いいえ。まず運用担当者とラベルを確認し、代表的な写真で誤りの傾向を測定します。センター固有の欠陥定義との継続的な差が確認されて初めて、カスタム学習を検討できます。単発の曖昧なラベルだけでは根拠になりません。
+:::

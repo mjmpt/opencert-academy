@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A speech analytics team needs a model architecture BigQuery ML and AutoML do not offer. Their training script expects files in Cloud Storage, writes checkpoints to a staging bucket and logs metrics to experiments. The platform engineer must run it as a custom training job with the right identity, staging location and experiment linkage, then hand the trained model to the registry team without a manual file shuffle.
+:::
+
+
+:::predict A custom job can read its training table but fails writing checkpoints, while the same script succeeds under an engineer's broad personal credentials; what is the safe administrative fix and what evidence should the run retain?
+Answer: Correct the job service account's narrowly scoped write access to the configured checkpoint location, then rerun under that identity and record the script or image, data identifier, service account, staging paths, parameters, and metrics with the experiment.
+:::
 
 ## What you need to know
 
@@ -90,21 +95,67 @@ Failure evidence from custom jobs deserves the same design attention as success 
 
 A custom job is a managed production run with identity, staging and tracking attached. The architecture inside the script can be bespoke. The frame around it should be standard, reviewed and identical across teams so operators learn one pattern well.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pmle-3-2-custom-job-branch",
+  "type": "branch",
+  "title": "Repair a managed training job safely",
+  "start": "checkpoint_failure",
+  "nodes": {
+    "checkpoint_failure": {
+      "prompt": "A managed custom job reads input successfully but cannot write checkpoints. The engineer's account can write there. Which action is appropriate?",
+      "choices": [
+        {
+          "label": "Put the engineer's credentials into the script environment",
+          "outcome": "The job now depends on a personal secret and broader access.",
+          "verdict": "avoid",
+          "explain": "Embedding personal credentials expands exposure and makes the run depend on an employee account. Use the job identity and resource-level access controls."
+        },
+        {
+          "label": "Grant the job service account only the needed checkpoint write access",
+          "next": "artifact_handoff",
+          "outcome": "The run uses its declared identity and required storage path.",
+          "verdict": "best",
+          "explain": "The job executes under its configured service account. Repair that identity's narrowly scoped permission and test the path under the job instead of borrowing a person's credentials."
+        }
+      ]
+    },
+    "artifact_handoff": {
+      "prompt": "Training completes and writes a model artifact. How should the platform team hand it to deployment?",
+      "choices": [
+        {
+          "label": "Register the exact output with its run and data identifiers",
+          "outcome": "Reviewers can trace the registered version back to its managed training run.",
+          "verdict": "best",
+          "explain": "The output is an artifact, not an automatic deployment. Register the exact version, preserve its experiment and data links, and evaluate it through the promotion gate."
+        },
+        {
+          "label": "Download it to a workstation and upload it under a new name",
+          "outcome": "The handoff loses a reliable link to the producing run.",
+          "verdict": "avoid",
+          "explain": "Manual copying creates opportunities for version confusion and breaks the documented lineage. Keep the configured output location tied to the job and registration record."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Granting broad project roles to the training service account.
 - Burying bucket names and data paths inside training code only.
 - Unpinned container images and dependencies between reruns.
 - Downloading artefacts to a laptop and losing lineage to the job.
 - No failure alerts or log retention for long training runs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use custom jobs when architecture or features must be bespoke.
 - Configure staging bucket, entry point and service account explicitly.
 - Link jobs to experiment tracking records.
 - Register job outputs before deployment.
 - Apply least privilege to training identities.
+:::
 
 ## Summary
 

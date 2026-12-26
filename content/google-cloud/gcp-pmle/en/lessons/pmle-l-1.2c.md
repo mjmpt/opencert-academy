@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer launches a shopping assistant that answers product questions from catalogue pages and policy documents. Early demos impress the team, but two answers invent a delivery promise and one answer repeats text from a neighbouring product. The ML lead freezes the launch and asks for a production design: grounded prompts, a scored evaluation set, safety controls, logging and a rollback path. The question is no longer whether a foundational model can answer. It is whether the surrounding system can prove each answer came from the right source.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,21 @@ Index freshness is a grounding control teams often forget. The retrieval corpus 
 
 Diagnose by link in the chain. Retrieval faults, prompt faults and generation faults need different fixes, and the citation verification gate tells you which link failed before a user does. That gate plus an evaluation set is the minimum production design.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Blaming the model for facts that retrieval never supplied.
 - Showing answers with citations that do not exist in the retrieved set.
 - Averaging evaluation scores so a failing question type stays hidden.
 - Letting retrieved content act as instructions for the assistant.
 - No fallback path when retrieval finds nothing relevant to answer from.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate grounding failures in retrieval, prompt or generation.
 - Require and verify citations against retrieved passages.
 - Evaluate generative answers on business dimensions by type.
 - Apply safety filters and human review for high impact answers.
 - Log prompt, model and retrieval identifiers for incidents.
+:::
 
 ## Summary
 
@@ -107,3 +107,11 @@ Diagnose by link in the chain. Retrieval faults, prompt faults and generation fa
 - Evaluation sets guard every promotion and change.
 - Safety and refusal paths protect high impact answers.
 - Logs connect incidents to retrieval and model versions.
+
+### Case evidence and decision
+
+A launch team reports strong aggregate performance, but the review sheet shows that a small language group has twice the false negative rate of the largest group. The first explanation is random variation because that group has fewer examples. The second is a genuine coverage problem caused by underrepresented phrasing. Neither should be accepted from the aggregate score. Check the sample count, confidence interval, label agreement, and error examples for each group. Confirm that the group definition was available lawfully and consistently for evaluation. If labels are noisy, adjudicate a sample before changing the model. If the examples are valid and errors cluster around a product-specific vocabulary, add representative data and test a targeted change against a held-out set. A threshold adjustment may help only if the workflow permits group-aware thresholds and governance approves them. Until evidence supports a change, route uncertain cases to review and state the measured limitation. This is a decision about service quality and evidence, not a cosmetic metric improvement.
+
+:::predict Aggregate performance is stable, but a small language cohort has twice the false negative rate. What evidence should determine whether to collect data or alter the threshold?
+Validate cohort sample size, labels, and error patterns first. Repeated vocabulary-linked errors support targeted data collection, while noisy labels require adjudication before model changes.
+:::

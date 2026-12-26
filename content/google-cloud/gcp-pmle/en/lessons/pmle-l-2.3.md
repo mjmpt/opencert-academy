@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A lending team runs dozens of notebook experiments a month and promotes models by memory. Nobody can say which feature set produced the model now scoring applications, or which run the champion metrics came from. The lead adopts Agent Platform Experiments: every serious run logs parameters, metrics and artefacts under a named experiment. The team needs the logging pattern for notebooks and training jobs, plus rules for naming runs so comparisons stay meaningful.
+:::
+
+
+:::predict Run `trial-17` has the best validation score, but its record omits the feature table version while `trial-12` has a slightly lower score and complete data, parameter, metric, and model artifact links; which run is promotion-ready and what must happen next?
+Answer: Neither score alone makes a run ready. Re-run the candidate using an identified feature table and comparable held out evaluation, then register that exact reproducible artifact and connect its experiment run to the promotion ticket.
+:::
 
 ## What you need to know
 
@@ -93,21 +98,67 @@ Run naming and parameter completeness decide whether the experiment service rema
 
 A useful experiment record answers four questions without asking the author: what data, what settings, what held out result, and which exact artefact. Teams that log those four can promote, rollback and explain. Teams that log only a final score can do none of the three reliably.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pmle-2-3-run-review-branch",
+  "type": "branch",
+  "title": "Review the candidate run record",
+  "start": "run_record",
+  "nodes": {
+    "run_record": {
+      "prompt": "The leading run has the highest metric, but its feature table version is blank. What should the reviewer do first?",
+      "choices": [
+        {
+          "label": "Promote the top metric and add the data version later",
+          "outcome": "The promotion decision cannot be reproduced from the run record.",
+          "verdict": "avoid",
+          "explain": "A later note cannot prove which data produced the model already selected. Keep the candidate out of promotion until the run context is complete."
+        },
+        {
+          "label": "Identify the data version and rerun comparable evaluation",
+          "next": "promotion_check",
+          "outcome": "The candidate record becomes auditable before its score is compared.",
+          "verdict": "best",
+          "explain": "A metric without a data identifier cannot establish what was trained or whether the comparison used equivalent rows. Resolve lineage and run the fixed evaluation before relying on rank."
+        }
+      ]
+    },
+    "promotion_check": {
+      "prompt": "The rerun is reproducible and ties the baseline on the agreed held out metric. What should the lead do?",
+      "choices": [
+        {
+          "label": "Start a much wider search immediately",
+          "outcome": "The team spends more without evidence that extra tuning matters.",
+          "verdict": "avoid",
+          "explain": "A tie on the agreed gate does not justify an unbounded search. Preserve both records and review data or feature gaps before setting a new, budgeted study."
+        },
+        {
+          "label": "Keep the incumbent and record the stopping decision",
+          "outcome": "The current production choice remains supported and the next step is explicit.",
+          "verdict": "best",
+          "explain": "When the candidate does not clear the promotion criterion, retain the incumbent and document the evidence and stop rule. A new experiment needs a specific hypothesis and budget."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Promoting models from memory with no run record linking data and artefact.
 - Logging training metrics while omitting the held out business metric.
 - Run names that conceal the change under test.
 - Logging secrets or raw sensitive rows as run parameters.
 - Deleting losing runs and repeating experiments the team already ruled out.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Log data identifiers, parameters, held out metrics and artefacts.
 - Use autologging where supported and manual logging for business metrics.
 - Name runs by the change under test.
 - Promote the exact artefact from the winning run.
 - Keep losing run records as institutional memory.
+:::
 
 ## Summary
 

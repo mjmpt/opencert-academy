@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 By quarter end the insurance pricing team has forty experiment runs and three registry versions with similar names. A reviewer asks which run produced the deployed model, why it beat the runner up, and whether the runner up was ever evaluated on the same later period. The team lead uses the incident to set rules: comparisons on identical evaluation data, registry versions promoted from named runs, and lineage from dataset to endpoint recorded in one place.
+:::
+
+
+:::predict A candidate model version beats the incumbent on one random split, but the endpoint ticket names only a display label and the registry has no source run link; what evidence must be fixed before traffic changes?
+Answer: Establish an identical evaluation against the incumbent, link the candidate registry version to its dataset and experiment run, and make the deployment ticket name that exact version and intended traffic change before proceeding.
+:::
 
 ## What you need to know
 
@@ -79,21 +84,21 @@ Comparison rounds need a freeze discipline that teams can feel in weekly practic
 
 Lineage is a chain of identifiers, each recorded once at the step that creates it. Break any link and incident response slows down exactly when speed matters. The checklist keeps the chain intact with minutes of discipline at promotion time.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Comparing runs scored on different evaluation periods or label definitions.
 - Deploying from a movable output path instead of a registered version.
 - Recording the winning score without per segment evidence.
 - Transcribing identifiers by hand between systems and mistyping versions.
 - Letting the champion go unevaluated on a new period, then comparing unfairly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Freeze evaluation data before comparing candidate runs.
 - Judge promotion on segment errors and operating cost.
 - Register versions as frozen promotion artefacts.
 - Record lineage identifiers from dataset to endpoint.
 - Keep rollback as selection of a previous registered version.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An insurer wants an AutoML image model for damage photos, but the photo bucket contains mislabelled examples, duplicate shots of the same vehicle and a rare damage type with only a handful of images. The data owner asks how to turn the bucket into a managed dataset worth training on: label definitions, duplicate handling, class balance checks, a test split from later claims, and a loading path from Cloud Storage or BigQuery that the team can rebuild next quarter.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,21 @@ A worked check makes the abstract rules concrete. Suppose the manifest counts sh
 
 Dataset preparation is finished when a reviewer can rebuild the same dataset from the manifest, guide and split rule. That reproducibility is what separates a training asset from a folder of photos, and it is the standard the exam case studies implicitly demand.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Training on labels collected under two different definitions without noticing.
 - Placing duplicate photos of one vehicle in both train and test.
 - Judging rare defect quality from an overall score dominated by common classes.
 - Importing files with no manifest, counts or label guide version.
 - Appending new data to a dataset without reevaluating the trained model.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define labels with a versioned guide and review disagreement.
 - Deduplicate and split by group to avoid inflated estimates.
 - Check class balance and evaluate per class.
 - Record split rules and import manifests with the dataset.
 - Load from storage or BigQuery through a checked path.
+:::
 
 ## Summary
 
@@ -102,3 +102,59 @@ Dataset preparation is finished when a reviewer can rebuild the same dataset fro
 - Rare classes need collection and per class review.
 - Splits should reflect future deployment data.
 - Imports must be reproducible from a manifest.
+
+### Case evidence and decision
+
+The image review contains 900 files labelled “crack,” but hashes and claim identifiers show that many are repeated angles from 74 vehicles. Annotators also disagree on whether hairline paint marks count as cracks. One proposal is to random-split images and train to see whether the model can resolve the disagreement. That would place views of the same vehicle on both sides and reward memorization. First clarify the label guide with positive, negative, and ambiguous examples, then adjudicate the disputed sample. Deduplicate exact copies and group related views by vehicle or claim for splitting. Reserve later claims for a time-relevant test, while checking that the rare class has enough distinct vehicles to support interpretation. If it does not, collect more examples and report the limitation instead of overselling a metric. The manifest should retain source object, claim group, label guide version, and split assignment. Import checks should reconcile source row counts and label counts before dataset creation, so a bucket refresh cannot silently change the experiment.
+
+:::predict The crack class has 900 files but only 74 distinct vehicles, and related views would cross a random split. What split rule is defensible?
+Group all views by vehicle or claim, reserve later claims for test, and resolve label guide disagreements before interpreting class metrics.
+:::
+
+```oca-lab
+{
+  "id": "pmle-21c-image-dataset",
+  "title": "Damage image dataset readiness",
+  "type": "branch",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "id": "labels",
+      "prompt": "The crack label includes disputed hairline marks, and 900 files represent only 74 vehicles. What should happen before training?",
+      "choices": [
+        {
+          "label": "Randomly split all files and use the highest aggregate score.",
+          "verdict": "avoid",
+          "outcome": "Related vehicle views can cross splits and exaggerate generalization.",
+          "explain": "The file count hides the much smaller number of independent vehicles, and the guide disagreement remains unresolved."
+        },
+        {
+          "label": "Clarify and adjudicate the label guide, then group repeated vehicle views.",
+          "verdict": "best",
+          "outcome": "Labels and split groups become reviewable dataset inputs.",
+          "explain": "Ambiguous definitions create target noise, while related views can inflate evaluation. Both are visible in the supplied evidence.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "id": "evaluation",
+      "prompt": "After group splitting, only a small number of distinct vehicles remain in the rare class. What should the owner report?",
+      "choices": [
+        {
+          "label": "Collect more distinct claims and state the current metric limitation.",
+          "verdict": "best",
+          "outcome": "The evaluation claim remains proportional to its evidence.",
+          "explain": "More files from the same few vehicles do not provide equivalent independent coverage. The limitation should be explicit until collection improves."
+        },
+        {
+          "label": "Duplicate rare-class images across partitions to balance the test set.",
+          "verdict": "avoid",
+          "outcome": "The test result would no longer represent independent examples.",
+          "explain": "Copying examples across partitions contaminates evaluation and cannot create new evidence."
+        }
+      ]
+    }
+  }
+}
+```

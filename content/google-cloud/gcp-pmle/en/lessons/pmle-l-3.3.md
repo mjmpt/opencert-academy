@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three teams request accelerators for next month. The tabular team wants GPUs for a gradient boosting run that finishes on CPU in an hour. The vision team needs GPU workers for image training that misses its deadline. A language team asks whether TPU machine types fit its training framework. The platform lead must allocate scarce accelerator capacity by workload evidence rather than by request order, and explain quota and region limits to the teams that lose out.
+:::
+
+
+:::predict Three requests compete for one GPU window: a tabular job already finishes on CPU in 50 minutes, a vision run is compute-bound at 93% utilisation and misses its deadline, and a TPU request has no framework compatibility trial; who has the strongest evidence for allocation?
+Answer: The vision team has the strongest case, subject to shape memory fit and regional quota, because its trial demonstrates a compute-bound deadline problem. The tabular and TPU requests need workload-specific evidence before consuming scarce capacity.
+:::
 
 ## What you need to know
 
@@ -83,21 +88,21 @@ Quota planning deserves calendar discipline because accelerator scarcity rarely 
 
 Hardware allocation is an evidence exercise. Utilisation trials, memory fit, framework support and quota checks decide who gets scarce accelerators. The largest shape is rarely the right answer to an unprofiled request.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Requesting GPUs for jobs that already finish efficiently on CPU.
 - Ignoring host memory and input workers while choosing an accelerator shape.
 - Promising deadlines before checking regional quota for the shape.
 - Forcing a framework onto hardware its preferred path does not support.
 - Comparing hourly rates instead of cost per finished run.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match CPU, GPU and TPU shapes to workload evidence.
 - Demand utilisation and memory fit from trial runs.
 - Check quota and region availability before promising dates.
 - Balance host resources for the data path.
 - Judge hardware by cost per finished run.
+:::
 
 ## Summary
 

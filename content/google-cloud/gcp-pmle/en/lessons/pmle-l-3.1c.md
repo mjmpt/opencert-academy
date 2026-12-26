@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A prototype scores well in a notebook on last month data with a single flat file. The product team wants it live for every customer next week. The ML lead blocks the launch and asks for a scaling design: data refresh, training cadence, serving shape, evaluation gates and ownership. The prototype proved signal. The design task is to prove the system around the model can carry that signal at production volume without silent decay.
+:::
+
+
+:::predict A retraining pipeline passes offline metrics, but the latest production week shows feature freshness lag and a rising timeout count; should the team promote the candidate based on its score, and what competing cause should it investigate?
+Answer: Hold promotion until the serving path is understood. Investigate stale feature delivery and endpoint capacity or timeout behavior separately from model quality, then verify the candidate through the relevant operational gates.
+:::
 
 ## What you need to know
 
@@ -82,21 +87,21 @@ Ownership details decide whether the operating plan survives its first incident.
 
 Scaling a prototype is mostly adding the production obligations around a proven signal. Data governance, serving shape, promotion gates and ownership are the four additions that matter, and each can be specified before the first production run.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Launching from a notebook extract with no governed refresh path.
 - Training on batch extracts while serving from different live transforms.
 - No fallback when the endpoint or fresh features are unavailable.
 - Promotion by file copy with no evaluation gate or registered version.
 - No named owners or retraining triggers for the live model.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Replace extracts with governed data paths at scale.
 - Match training and serving feature definitions.
 - Choose serving shape from the caller deadline.
 - Gate promotion through evaluation and registry versions.
 - Specify owners, cadence, triggers and rollback.
+:::
 
 ## Summary
 

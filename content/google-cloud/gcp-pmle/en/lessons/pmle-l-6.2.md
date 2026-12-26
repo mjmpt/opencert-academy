@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A fraud model trained before a payments migration slowly loses precision, while dashboards show green because traffic volume is normal. The ML lead enables model monitoring with a training baseline, production windows and alert thresholds on the features the model weights most. The first alerts fire on a harmless campaign spike. She tunes objectives and thresholds from evidence, separating real drift that needs retraining from noise operations can absorb.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,27 @@ Alert ownership needs a rota reality check. Thresholds tuned in a project room f
 
 Monitoring is a measurement system with thresholds, baselines and runbooks. Distance methods and windows define the measurement, replay evidence sets thresholds, and runbooks convert alerts into routed decisions. Drift detection then feeds retraining and incident processes instead of decorating dashboards.
 
-## Common pitfalls
+:::predict A feature drift alert fired for 11% of requests after a partner schema update. Endpoint latency and error rates remain steady, and label-based quality will not be available for four days. Should the team page the serving on-call as a model outage?
+No. The evidence points first to a feature or source change, while serving health is stable and quality is not yet measured. Route the alert to the data owner, inspect the changed feature and compare the affected slice with its baseline. Escalate to model or serving owners only if replay or health evidence supports those fault families.
 
+Thresholds should reflect the cost of a miss, the expected baseline variation and the action an alert can cause. For a feature with daily seasonality, comparing a Monday distribution with Sunday may produce a false alarm even when the system is healthy. A rolling window aligned to the business cycle is a better comparison, provided it still detects meaningful change quickly enough. A source schema update is a competing explanation for a shift: inspect transformed values and freshness before calling it population drift. If the source is correct and later labels show rising error, escalate the model response with that evidence. If endpoint latency and errors remain normal, the serving team may not own the first action. Document the baseline period, segment, sample size and threshold rationale. A numeric threshold without a named responder and a defined next check creates dashboard noise rather than operational monitoring.
+:::
+
+:::warning Common pitfalls
 - Monitoring every feature equally while weighted drivers go unwatched.
 - Thresholds copied from examples with no replay evidence.
 - Short windows alarming on every campaign until alerts are ignored.
 - Baseline updates made casually, hiding real drift by definition.
 - Alerts with no runbook owner or first checks listed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define skew baselines from training distributions.
 - Define drift baselines from past production windows.
 - Match distance measures to feature types.
 - Set thresholds from replayed incident evidence.
 - Route alerts through runbooks to retraining decisions.
+:::
 
 ## Summary
 

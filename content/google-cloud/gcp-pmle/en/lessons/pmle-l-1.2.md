@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support centre receives tenant messages, photos of damage, recorded calls and scanned forms. The product lead proposes training three custom models in one quarter. The ML engineer argues for managed AI APIs first: call the service that already solves photo labels, call transcription, translate replies, analyse sentiment, and extract form fields with Document AI. The lead must decide which requests justify an API call in production and which ones need custom data, privacy review or a different model entirely.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,21 @@ Run the adapter on a sample of real damage photos and review the returned labels
 
 Match the interaction shape to the service. Independent items favour analysis APIs, documents favour extraction services, and multi turn conversations favour an agent platform. Custom training enters the plan when error patterns show domain specific gaps that an API cannot close.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Training custom models before testing whether a managed API already solves the task.
 - Saving only the final label and losing the scores and raw response needed for review.
 - Sending the wrong language setting and blaming the model for poor transcription or sentiment.
 - Building a conversational agent for a one shot scoring job that needs no dialogue state.
 - Letting API errors become empty results instead of routing items to human review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a task specific API from the input and output shape.
 - Keep confidence scores and raw responses for later review.
 - Use Dialogflow for multi turn conversation design.
 - Move to custom training when errors show domain gaps.
 - Log request settings so failures can be diagnosed.
+:::
 
 ## Summary
 
@@ -115,3 +115,58 @@ Match the interaction shape to the service. Independent items favour analysis AP
 - Document AI extracts structured fields from documents.
 - Dialogflow fits multi turn conversational products.
 - Custom training follows measured API error patterns.
+
+### Case evidence and decision
+
+The approval board supplies a concrete constraint: the model must score new applications within the existing service window, and the team has limited labelled outcomes for the newest product. A larger architecture is proposed because an offline experiment gained a small amount of recall. That gain may be real, but the experiment mixed a later bureau field into the training table, so its score is not a fair comparison. A second concern is whether the current serving path can meet latency and cost limits. Separate these questions. Freeze a time-correct dataset, define the business metric and latency ceiling, and run a baseline plus candidate under the same split and feature contract. If the candidate advantage disappears, keep the simpler model and collect evidence before adding complexity. If it persists, measure resource use and operational failure behavior in a staged deployment. The model choice follows the service requirement and valid evidence, not the most impressive isolated metric. The board packet should include cohort definition, feature availability, threshold rationale, latency, and rollback owner.
+
+:::predict The support centre's sample of damage photos returns vague labels for the same recurring defect, while the managed Vision API is otherwise handling standard photos. Should the team train a custom image model immediately?
+No. Confirm the labels with operations staff and measure the error pattern on representative photos first. A persistent gap against the centre's private defect definitions is evidence for custom training; isolated vague labels are not enough.
+:::
+
+```oca-lab
+{
+  "id": "pmle-l-1.2-managed-api-branch",
+  "type": "branch",
+  "title": "Choose the support centre's next AI step",
+  "prompt": "Use observed API behavior and the product requirement to choose the next administrative action.",
+  "start": "photo-review",
+  "nodes": {
+    "photo-review": {
+      "prompt": "Operations reports that Vision returns vague labels for a recurring damage type. What should the ML engineer do first?",
+      "choices": [
+        {
+          "label": "Review representative photos with operations and measure the recurring label gap before proposing custom training.",
+          "next": "compare-results",
+          "verdict": "best",
+          "outcome": "The team gets evidence about whether the managed API misses a domain-specific need.",
+          "explain": "The lesson's workflow validates API results with operations staff and uses repeated error patterns to justify a custom classifier."
+        },
+        {
+          "label": "Start training a custom classifier from the first vague-label example.",
+          "verdict": "avoid",
+          "outcome": "The team commits a quarter to training without establishing the size or consistency of the gap.",
+          "explain": "A single example does not show that the API fails on representative traffic. Measure the error pattern before investing in custom training."
+        }
+      ]
+    },
+    "compare-results": {
+      "prompt": "The team confirms the gap across representative photos. How should it compare a candidate custom classifier with the managed API?",
+      "choices": [
+        {
+          "label": "Evaluate both on the same representative photos, compare the confirmed defect labels, and include latency and operating cost.",
+          "verdict": "best",
+          "outcome": "The decision reflects measured quality and production constraints.",
+          "explain": "A fair comparison uses identical inputs and validated labels. The lesson also calls for considering per-request behavior, latency, and operational needs."
+        },
+        {
+          "label": "Select the candidate from its training score and plan to review service constraints after rollout.",
+          "verdict": "avoid",
+          "outcome": "An unverified training metric drives a production choice.",
+          "explain": "Training scores alone do not establish production quality or suitability. Validate against representative examples and service constraints before choosing."
+        }
+      ]
+    }
+  }
+}
+```

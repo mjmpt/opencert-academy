@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A hiring screening model passes overall accuracy review, then an internal audit finds lower pass rates for one demographic group and recruiters cannot explain rejections to candidates. Leadership asks for a responsible AI assessment: where bias can enter, what explainability can and cannot prove, how privacy is protected in features and logs, and which safety controls apply before wider rollout. The ML lead must separate measured findings from reassuring language.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,27 @@ Threshold fairness analysis deserves a worked method because aggregate metrics h
 
 Responsible AI assessment follows mechanisms, not slogans. Each bias entry point has a check, each explanation has stated limits, and privacy controls cover the artefacts the audit itself creates. Findings land in the risk register with owners, which is what makes the assessment operational rather than ceremonial.
 
-## Common pitfalls
+:::predict A loan model shows similar overall approval rates across two groups, yet the false-negative rate is 14% for one group and 6% for the other on a reviewed sample of 500 cases per group. Can equal approval rates establish that the model is fair?
+No. Equal aggregate approval rates can conceal different error burdens. Validate label quality and compare error rates by relevant segment, then review features and process context with domain owners. Explainability may help locate drivers, but it does not prove that the disparity is justified or harmless.
 
+Explainability outputs can help the review team identify which inputs influenced a prediction, but they do not establish that the input is appropriate or that the outcome is fair. In the reviewed loan sample, compare false-negative rates within relevant applicant and product segments, then inspect whether missing income records, geography proxies or a label collection practice could explain the gap. A composition difference between groups is a competing explanation for a raw rate comparison, so use a documented evaluation design and disclose uncertainty. If the disparity remains after validation, pause the affected decision path or route more cases to qualified manual review while the owner investigates. Do not remove a feature solely because it appears in an explanation chart; test the effect, legal basis and service impact with accountable reviewers. Keep the decision, sample definition and follow-up date so a future team can tell whether a control worked.
+:::
+
+:::warning Common pitfalls
 - Declaring a model fair from overall accuracy and one attribution chart.
 - Searching for bias only in the algorithm while labels carry the distortion.
 - Reporting group metrics on tiny samples with false precision.
 - Explanations that disclose other individuals records.
 - Fairness audits creating sensitive datasets with no access controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate bias in labels, samples, proxies, thresholds or feedback.
 - Choose fairness criteria with policy owners and report uncertainty.
 - Use attributions within their stated limits.
 - Minimise and protect personal data across artefacts.
 - Record secondary risks created by the controls themselves.
+:::
 
 ## Summary
 

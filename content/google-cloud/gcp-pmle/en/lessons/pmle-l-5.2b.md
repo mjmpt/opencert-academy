@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A churn retrain finishes overnight and the offline metrics look excellent. A week later live quality collapses because the training window used a support ticket feature that only became available after a system migration, and labels for the newest cohort had not matured. The ML lead orders a freshness review: training windows aligned to label maturity, backfills that respect feature availability dates, and validation that new data paths match serving paths.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,27 @@ Availability dates need owners per feature because migrations arrive unannounced
 
 Freshness validation converts retraining surprises into gate decisions. Maturity, availability dates and landing times are checkable properties of the training window, and checking them before training costs a query while skipping them costs a production incident.
 
-## Common pitfalls
+:::predict The 2026-10-05 training window has 97% of expected rows, but a delayed label feed has only 62% of its records and the missing records are mostly recent high-value cases. Should the pipeline treat the window as complete because its total row count is near target?
+No. Total volume hides a material gap in a decision-relevant stratum. Apply the label maturity rule and either wait for the late records or use an explicitly approved cutoff that excludes the immature period. Preserve the availability date so backfills do not leak future labels into historical training.
 
+A practical cutoff decision uses availability time rather than the date a row claims to describe. In a chargeback pipeline, a transaction can belong to Monday while its verified outcome arrives on Thursday. Joining Thursday’s outcome into a Tuesday training snapshot creates look-ahead leakage, even when the event date is Monday. Record both event time and the time the label became available, then build each historical window using only values available at that cutoff. A late batch may explain an apparent shortage, while a failed extraction may produce the same count pattern. Compare source manifests and freshness records to resolve those alternatives. If the feed is merely late, wait within the defined maturity window. If records are missing beyond it, stop training and page the feed owner. The row count alone cannot distinguish those cases or establish trustworthy labels.
+:::
+
+:::warning Common pitfalls
 - Training on immature labels that teach recent cohorts never churn.
 - Backfilling features into periods before they existed.
 - Recoded categories in migrated history served differently live.
 - No validation gate between data build and training stages.
 - Window changes with no comparability record for the gate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Align training windows to label maturity dates.
 - Respect per feature availability dates in backfills.
 - Validate schema, completeness and distributions pre training.
 - Record source landing times and freshness SLAs.
 - Block training on failed freshness validation.
+:::
 
 ## Summary
 

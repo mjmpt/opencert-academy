@@ -1,14 +1,47 @@
 ---
 id: pmle-l-2.3
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-2.3
 lang: ja
-title: "Agent Platform Experiments による実験追跡"
-summary: "パラメータ、指標、成果物を持つ実行をまとめる実験、セッションへの実験名付け、自動記録と手動記録、監査可能な指標にするデータ識別子、勝利実行記録を引用する昇格を扱います。"
+title: Agent Platform Experiments による実験追跡
+summary: パラメータ、指標、成果物を持つ実行をまとめる実験、セッションへの実験名付け、自動記録と手動記録、監査可能な指標にするデータ識別子、勝利実行記録を引用する昇格を扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+  title: Introduction to Gemini platform Experiments (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini platform Experiments
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments
+  title: Run training job with experiment tracking (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Run training job with experiment tracking
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+  title: Introduction to Model Registry (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 融資チームは月に数十件のノートブック実験を実行し、記憶でモデルを昇格させています。今申込をスコアリングしているモデルをどの特徴量セットが作ったか、チャンピオン指標がどの実行から来たかを誰も言えません。責任者は Agent Platform Experiments を採用します。すべての真剣な実行が、名前付き実験の下にパラメータ、指標、成果物を記録します。チームはノートブックと学習ジョブ向けの記録パターンと、比較を意味あるものに保つ実行命名規則を必要としています。
+:::
+
+
+:::predict `trial-17` は検証スコアが最良ですが、記録に特徴量テーブルのバージョンがありません。一方、`trial-12` はスコアが少し低いものの、データ、パラメータ、指標、モデル成果物へのリンクが揃っています。どちらが昇格可能で、次に何をすべきですか？
+Answer: スコアだけでは、どちらの実行も昇格可能とは判断できません。識別可能な特徴量テーブルと比較可能なホールドアウト評価を使って候補を再実行し、その再現可能な成果物を登録して、実験実行を昇格チケットに関連付けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -74,21 +107,67 @@ aiplatform.log_params({
 
 有用な実験記録は、作者に尋ねずに4つの質問に答えます。何がデータか、何が設定か、保持結果は何か、正確な成果物はどれかです。それら4つを記録するチームは昇格、ロールバック、説明ができます。最終スコアだけを記録するチームはその3つを信頼して行えません。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "pmle-2-3-run-review-branch",
+  "type": "branch",
+  "title": "候補実行の記録を確認する",
+  "start": "run_record",
+  "nodes": {
+    "run_record": {
+      "prompt": "最有力の実行は指標が最も高いものの、特徴量テーブルのバージョンが空欄です。レビュー担当者が最初に行うべきことは何ですか？",
+      "choices": [
+        {
+          "label": "最高指標のモデルを昇格し、後からデータのバージョンを追記する",
+          "outcome": "実行記録から昇格の判断を再現できません。",
+          "verdict": "avoid",
+          "explain": "後からの注記では、すでに選んだモデルをどのデータが生み出したか証明できません。実行の状況がそろうまで、候補を昇格対象にしないでください。"
+        },
+        {
+          "label": "データのバージョンを特定し、同等条件の評価を再実行する",
+          "next": "promotion_check",
+          "outcome": "スコアを比較する前に、候補の記録を監査できる状態にします。",
+          "verdict": "best",
+          "explain": "データ識別子がない指標では、何を使って学習したか、比較対象の行が同等かを確認できません。順位を判断材料にする前に、系統情報を解決し、固定した評価を実行します。"
+        }
+      ]
+    },
+    "promotion_check": {
+      "prompt": "再実行は再現可能で、合意済みのホールドアウト指標ではベースラインと同点でした。責任者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "直ちに探索範囲を大幅に広げる",
+          "outcome": "追加の調整に意味がある証拠がないまま、チームがさらに費用をかけます。",
+          "verdict": "avoid",
+          "explain": "合意した判定基準で同点でも、上限のない探索を正当化できません。両方の記録を保持し、新たな予算付き検証を設定する前にデータや特徴量の不足を確認します。"
+        },
+        {
+          "label": "現行モデルを維持し、停止の判断を記録する",
+          "outcome": "現在の本番モデルを裏付ける根拠が保たれ、次の手順も明確になります。",
+          "verdict": "best",
+          "explain": "候補が昇格基準を満たさない場合は、現行モデルを維持し、根拠と停止ルールを記録します。新しい実験には具体的な仮説と予算が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - データと成果物を結ぶ実行記録なしに記憶でモデルを昇格すること。
 - 学習指標を記録しながら保持事業指標を省くこと。
 - テスト中変更を隠す実行名。
 - シークレットや生の機密行を実行パラメータとして記録すること。
 - 敗北実行を削除し、チームがすでに除外した実験を繰り返すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - データ識別子、パラメータ、保持指標、成果物を記録する。
 - 対応場所では自動記録を、事業指標には手動記録を使う。
 - 実行をテスト中変更で名付ける。
 - 勝利実行の正確な成果物を昇格する。
 - 敗北実行記録を組織記憶として保つ。
+:::
 
 ## まとめ
 

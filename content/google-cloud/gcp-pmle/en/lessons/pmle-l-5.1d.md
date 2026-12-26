@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Features arrive from three systems on different rhythms: orders stream all day, payments land hourly and a partner file arrives once a day. The ML platform lead must trigger pipeline stages from the right signals without stale features, duplicate runs or midnight surprises. She combines event driven notifications, scheduled refreshes and a workflow coordinator, with idempotency rules for every trigger.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,27 @@ Coordinator workflows earn their place at the seams between systems. Validation 
 
 Trigger choice follows data rhythm. Events prove readiness, schedules prove cadence, and workflows coordinate the operational edges. Idempotency keys and routed alerts make the combination safe under redelivery, which is the normal behaviour of distributed triggers rather than an anomaly.
 
-## Common pitfalls
+:::predict A daily partner file for business date 2026-10-14 arrived at 02:10 UTC, but its manifest lists 8 of 9 expected partitions; the monthly scheduler also fired at 03:00 UTC and would use the same date key. What should the coordinator do before starting training?
+Hold the run until the missing partition arrives or an approved completeness exception is recorded. Keep the date and source version as the idempotency key, so the scheduler and file event resolve to one run record. Starting from the scheduler alone would make an incomplete window look ready.
 
+For the partner feed, keep three timestamps in the run record: object arrival, manifest confirmation, and the business window represented. An arrival notification at 02:10 is not proof that all expected partitions exist. The scheduler at 03:00 is a cadence signal, not a second source of readiness. If the manifest is short, the coordinator should mark the window waiting, publish the missing partition count to the data owner, and leave the idempotency record available for a later event. A competing explanation is that the partner intentionally reduced its partition count. Resolve that by comparing the manifest against the agreed feed contract for that date, not by accepting a familiar-looking object count. Once the contract confirms completeness, the waiting run can proceed exactly once. This record also explains why an apparently late model run was a deliberate data quality control rather than an orchestration failure.
+:::
+
+:::warning Common pitfalls
 - Clock based triggers training on partial days before files land.
 - File arrival triggers firing per object instead of per complete business date.
 - Duplicate runs from redelivered events promoting the same window twice.
 - Workflow coordinators reimplementing pipeline stages and splitting ownership.
 - One generic failure channel that trains owners to ignore alerts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use events for readiness and schedules for cadence.
 - Define completeness for every data trigger.
 - Keep workflow coordinators thin and operational.
 - Key runs by business window for idempotency.
 - Route alerts by failure owner with identifiers.
+:::
 
 ## Summary
 

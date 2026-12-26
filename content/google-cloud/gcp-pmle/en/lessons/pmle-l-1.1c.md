@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A facilities company wants three predictive models without hiring a modelling team. Work orders need a priority classifier from tabular history, inspection photos need defect labels, and tenant messages need topic classification. The platform team proposes managed datasets and AutoML training on the Gemini Enterprise Agent Platform, formerly called Vertex AI, so operations staff can supply labelled data and review evaluation metrics. The lead engineer must explain what AutoML automates, what the data owner still controls, and how a trained model reaches the registry for controlled deployment.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,21 @@ Dataset growth operations deserve staffing realism. AutoML quality rises with la
 
 The annotation shape selects the objective before any training budget discussion. Category labels, boxes, numeric targets and text topics each produce a different evaluation artefact, and the review meeting should ask for the artefact that matches the annotation the business actually supplied.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Deploying the first trained model without reviewing per class errors.
 - Using an overall score that hides a rare but costly defect category.
 - Splitting rows from the same inspection across train and test without recording the choice.
 - Assuming registration in Model Registry also deploys the model to an endpoint.
 - Training on labels whose definitions changed mid collection without fixing the label guide.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the AutoML workflow from dataset to evaluation.
 - Match annotation shape to image, text or tabular objectives.
 - Require managed datasets for AutoML training runs.
 - Review per class errors before registering a version.
 - Separate registry versioning from endpoint deployment.
+:::
 
 ## Summary
 
@@ -104,3 +104,11 @@ The annotation shape selects the objective before any training budget discussion
 - Annotation shape selects the training objective.
 - Evaluation review precedes registration and deployment.
 - Registry versions make rollback a deliberate choice.
+
+### Case evidence and decision
+
+The weekly operations record contains three signals: prediction volume is unchanged, the latest evaluation cohort has a lower recall, and the feature freshness dashboard shows delayed bureau updates in one region. A stakeholder suggests changing the decision threshold because the model appears less sensitive. That may improve a chosen metric, but it does not explain why the regional cohort alone changed. Another engineer proposes retraining immediately. New training data could help if behavior changed, yet it may encode the same delayed inputs and make the defect permanent. First compare outcomes by region, event date, and feature freshness. Then inspect the input snapshot used for the affected examples and establish whether the bureau value existed at scoring time. If the delay is confirmed, correct the ingestion service level and define a freshness exclusion or fallback that operations can support. Recompute evaluation on a cohort whose input availability matches production. Only if the drop remains after data quality is restored should the team investigate population shift or threshold suitability. A durable alert should track both freshness and quality so the next incident is diagnosable.
+
+:::predict Recall dropped only in one region while bureau feature freshness is delayed there. What is the first resolution?
+Verify scoring snapshots and restore the documented freshness path, then reevaluate on production-available inputs. A threshold change or retraining cannot repair stale regional inputs.
+:::

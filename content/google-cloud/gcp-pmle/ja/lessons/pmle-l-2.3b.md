@@ -1,14 +1,47 @@
 ---
 id: pmle-l-2.3b
 exam: gcp-pmle
+exam_version: Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform
+objective_ids:
+- pmle-2.3
 lang: ja
-title: "実行の比較、バージョン登録、来歴をまっすぐに保つ"
-summary: "同一評価データを必要とする公正な比較、昇格決定におけるセグメント証拠、昇格成果物を凍結するレジストリバージョン、データセットからエンドポイントを結ぶ来歴、識別子を壊さないチェックリストを扱います。"
+title: 実行の比較、バージョン登録、来歴をまっすぐに保つ
+summary: 同一評価データを必要とする公正な比較、昇格決定におけるセグメント証拠、昇格成果物を凍結するレジストリバージョン、データセットからエンドポイントを結ぶ来歴、識別子を壊さないチェックリストを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction
+  title: Introduction to Model Registry (Gemini platform)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Model Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/intro-vertex-ai-experiments
+  title: Introduction to Gemini platform Experiments (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Introduction to Gemini platform Experiments
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/evaluation/introduction
+  title: Model evaluation in Gemini platform (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Model evaluation in Gemini platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 四半期末までに保険価格チームには実験実行40件と、名前が似たレジストリバージョン3件があります。レビュー担当者は、どの実行がデプロイモデルを作ったのか、次点にどう勝ったのか、次点が同じ後続期間で評価されたことがあったかを尋ねます。チーム責任者はそのインシデントを使って規則を設定します。同一評価データでの比較、名前付き実行から昇格したレジストリバージョン、データセットからエンドポイントまでの来歴を1か所で記録することです。
+:::
+
+
+:::predict 候補モデルのバージョンは1つのランダム分割で現行モデルを上回りましたが、エンドポイントのチケットには表示ラベルしかなく、レジストリに元の実行へのリンクがありません。トラフィックを切り替える前に、どの証拠を整える必要がありますか？
+Answer: 現行モデルと同一条件の評価を行い、候補のレジストリバージョンをデータセットと実験実行に関連付けます。続行前に、デプロイチケットでその正確なバージョンと予定するトラフィック変更を指定します。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,21 +93,21 @@ Promotion checklist for pricing model
 
 来歴は識別子のチェーンであり、各識別子はそれを作る手順で一度記録されます。リンクを1つでも壊せば、速度が最も重要なときにインシデント対応が遅くなります。チェックリストが昇格時の数分の規律でチェーンを保ちます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 異なる評価期間やラベル定義でスコアリングされた実行を比較すること。
 - 登録バージョンではなく移動可能出力パスからデプロイすること。
 - セグメント別証拠なしに勝利スコアを記録すること。
 - 識別子をシステム間で手で転記し、バージョンをタイプミスすること。
 - チャンピオンを新しい期間で未評価のままにし、不公平に比較すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 候補実行を比較する前に評価データを凍結する。
 - セグメントエラーと運用コストで昇格を判断する。
 - バージョンを凍結した昇格成果物として登録する。
 - データセットからエンドポイントまで来歴識別子を記録する。
 - ロールバックを前登録バージョンの選択として保つ。
+:::
 
 ## まとめ
 

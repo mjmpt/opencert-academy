@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Support tickets report wrong risk decisions after a quiet weekend. The model version did not change, traffic volume looks normal and the endpoint health checks pass. The on call engineer works the fault tree: feature freshness, input distributions, serving errors by version, recent pipeline changes and label feedback. Within an hour she finds a partition change that silently starved one feature source. The review produces a troubleshooting sequence the team uses for every AI incident.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,27 @@ Runbook evidence quality decides incident speed more than tooling breadth. The s
 
 Troubleshooting AI solutions means localising across data, model, serving and caller layers with evidence per step. Recent change lists, instance replay and feature drill downs identify the layer before remedies start. Recovery and prevention then update gates and monitoring so the same fault class gets cheaper next time.
 
-## Common pitfalls
+:::predict At 09:20 UTC, prediction errors rose only for endpoint revision r7; its input schema checks pass, r6 remains healthy, and request volume is unchanged. What is the safest immediate recovery while the team investigates?
+Shift traffic from r7 to the known healthy r6 according to the rollback procedure, then verify the affected request path and preserve logs for r7. Passing schema checks and stable volume weaken the data and caller explanations, while revision-specific errors support a serving or model-version fault. Diagnose before considering retraining.
 
+A healthy endpoint check proves availability, not correctness. In an incident, collect one representative request with its timestamp, caller identity, feature values, endpoint revision and response, while protecting customer identifiers in the record. Replay the request against the healthy revision using the same inputs. If r6 returns the expected decision and r7 does not, the revision boundary is stronger evidence than a general dashboard average. A caller threshold change remains a competing explanation, so inspect the request payload and caller version as well. If the payload is identical and only r7 differs, route recovery through the version rollback procedure and preserve r7 logs for controlled investigation. If both revisions produce the same wrong answer, investigate data quality or the problem definition instead. Verify recovery with the affected slice and request path, then add a test that would have detected the specific failure before promotion.
+:::
+
+:::warning Common pitfalls
 - Retraining reflexes applied to deployment and data faults.
 - Debating dashboards without replaying a concrete bad instance.
 - No recent change list across model, features and traffic layers.
 - Emergency manual deployments that bypass registry and gates.
 - Incident reviews ending with vigilance instead of new checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bound impact and list recent changes first.
 - Replay logged instances against incumbent versions.
 - Localise by feature freshness, distributions and recoding.
 - Separate serving health from decision quality signals.
 - Convert root causes into gates, metrics or runbook steps.
+:::
 
 ## Summary
 
