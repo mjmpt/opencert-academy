@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utility company scores smart-meter readings as they arrive. The analytics team needs a continuous stream of predictions for operational dashboards. A separate customer application needs an immediate response to an individual request. Both paths use the same trained model, but the team must avoid running a Spark job for each customer click.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,26 @@ The team verifies the output schema, prediction row count, checkpoint behavior, 
 
 The customer application uses a Model Serving endpoint instead. It sends a request payload that matches the model’s input signature. It receives a prediction from the endpoint without waiting for the streaming query to process a new batch. The online path has its own endpoint health monitoring and release check. The streaming job remains responsible for durable event predictions and analytics.
 
-## Common pitfalls
+:::predict Meter events arrive continuously for a dashboard, while a customer application needs an individual response. The streaming job writes durable Delta predictions with a checkpoint; the app must not wait for a new micro-batch. Which path should serve the app?
+Use a Model Serving endpoint for the request-response path and retain the streaming query for durable event predictions. Validate the endpoint payload signature, health, and latency separately. Do not start a Spark job for each customer request.
+:::
 
+:::warning Common pitfalls
 - **Starting a Spark job for each online request.** Use a request-response serving endpoint for synchronous decisions.
 - **Treating `foreachBatch` as exactly-once by default.** It provides at-least-once writes unless the application makes its sink operations idempotent.
 - **Moving a checkpoint without considering progress.** Checkpoint changes can alter restart and batch-ID behavior.
 - **Collecting each micro-batch to the driver.** Keep scoring and writes distributed.
 - **Assuming the model solves late events or duplicates.** Define those policies in the streaming pipeline.
 - **Confusing endpoint errors with model drift.** Diagnose serving health and prediction quality with their respective signals.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish batch, streaming, and real-time request-response scoring.
 - Use a fitted model pipeline while respecting its input contract.
 - Recognize `foreachBatch` retry and idempotency requirements.
 - Place checkpoint and output responsibilities in the streaming pipeline.
 - Monitor model quality separately from query and endpoint health.
+:::
 
 ## Summary
 

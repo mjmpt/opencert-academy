@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health analytics group has unit tests for its model function, but a production scoring job fails after an upstream team renames a column. The model still passes a notebook test because that test uses a cached DataFrame. The ML engineer adds boundary tests that verify incoming schema, feature construction, prediction output, and failure behavior with the same interfaces used by the scheduled pipeline.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,80 @@ The test code is illustrative and should match the project's framework and model
 
 The workflow records test results with the candidate version. If a failure occurs, the output points to the boundary and fixture that failed. The release pipeline stops before deployment. After deployment, monitoring checks data freshness, schema changes, serving errors, and delayed model quality. When an incident reveals an untested boundary, the engineer adds a regression test that reproduces that class of failure.
 
-## Common pitfalls
+### Worked example: Locate a scoring contract failure
 
+A nightly scoring run begins returning fewer rows than it received. The model loads successfully, the cluster reports no resource error, and the job's final task is green because it wrote the rows that remained. Those facts do not establish a valid batch. The operator compares the source key count with the feature output and scoring output at each boundary, then checks the exact artifact and feature code versions. The investigation finds that one producer began sending an optional field as an empty string. A transformation treated the value as present, while a later numeric conversion rejected the row. The failure is therefore at a data contract boundary, not in the model's prediction function.
+
+The team preserves the raw source value, entity key, event timestamp, and rejection reason in an approved quarantine path. It checks whether the contract defines the field as optional, whether empty string and null should mean the same thing, and whether the conversion can be made explicit without changing valid values. A small unit test covers the normal number, null, empty string, malformed text, and a boundary value. An integration test then runs the exact logged model with representative transformed rows and checks output schema, finite scores, and one result per accepted key. The team does not replace rejected scores with a default, because that would make an incomplete result look complete.
+
+Before retry, the owner verifies whether the writer is idempotent and whether any partial output already exists. The repair is tested against a fixed input snapshot, then the affected keys are replayed under the approved procedure. Reconciliation checks accepted plus rejected counts against source count, confirms no key was written twice, and compares the repaired values with expected fixtures. The deployment record links the code revision, model version, input snapshot, test evidence, and output location. This sequence distinguishes a correct model from a correct end-to-end batch and gives the next reviewer enough information to reproduce the decision.
+
+:::predict The scoring job reports a green final task but wrote 7,842 rows from 8,000 input keys; the missing rows all have an empty-string `income` value after the latest producer change. Which boundary evidence should the release owner inspect before accepting the batch?
+Compare source, feature, accepted, and rejected key counts; preserve the raw values and rejection reasons; then verify the declared null and empty-string contract with tests against the exact candidate artifact. A green writer task proves only that the retained rows were written.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-2c-score-contract",
+  "type": "branch",
+  "title": "Triage a scoring contract mismatch",
+  "start": "boundary",
+  "nodes": {
+    "boundary": {
+      "prompt": "A scoring run writes 7,842 rows from 8,000 source keys. The missing rows have empty-string income values, and the model artifact loads successfully. What should the operator check first?",
+      "choices": [
+        {
+          "label": "Fill each missing score with zero and mark the batch complete",
+          "verdict": "avoid",
+          "outcome": "The output would contain invented predictions and hide the failed rows.",
+          "explain": "An empty input value has not been shown to mean a zero risk score. Preserve the rejects and investigate the contract before producing replacements."
+        },
+        {
+          "label": "Compare key counts and rejection records at the source, feature, and scoring boundaries; preserve raw values and the candidate version",
+          "verdict": "best",
+          "outcome": "The failure is localized without disguising incomplete output.",
+          "explain": "The green write task and successful model load do not account for 158 missing keys. Boundary counts and rejection details test the data contract directly.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The contract says income may be null, but the latest producer sends an empty string. A partial write may already exist. How should the repair be validated?",
+      "choices": [
+        {
+          "label": "Test explicit empty-string handling on a fixed snapshot, confirm writer idempotency, then replay affected keys and reconcile counts and values",
+          "verdict": "best",
+          "outcome": "The targeted repair is checked for completeness, correctness, and duplicate writes.",
+          "explain": "The test preserves the distinction between null and empty string, while a scoped replay and key reconciliation show whether the corrected path behaves as intended."
+        },
+        {
+          "label": "Retry the full batch immediately and check only the final row count",
+          "verdict": "avoid",
+          "outcome": "A retry could duplicate prior rows or retain invalid conversions.",
+          "explain": "The partial write and idempotency behavior are unknown. Row count alone does not establish key uniqueness or correct scores."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing only the model estimator.** Test preprocessing, feature handoffs, and output writing.
 - **Using stale notebook data.** Build fixtures from the current input contract and schema.
 - **Ignoring nulls and unseen values.** Define and test their intended handling.
 - **Treating a successful endpoint validation as quality evidence.** It checks deployment readiness, not outcomes.
 - **Testing a different artifact from the release candidate.** Load the registered version and its dependencies.
 - **Returning placeholder outputs after errors.** Fail clearly when required inputs or dependencies are missing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish unit, integration, end-to-end, and deployment validation.
 - Select assertions for schemas, keys, timestamps, and model outputs.
 - Test invalid inputs and failure handling, not only happy paths.
 - Use the exact saved model artifact in release tests.
 - Explain why production monitoring is still required after tests pass.
+:::
 
 ## Summary
 

@@ -1,12 +1,39 @@
 ---
 id: dbmlp-l-2.6
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.6
 lang: ko
-title: "통계적 방법으로 데이터 drift 평가"
-summary: "Feature 유형에 맞는 검정을 선택하고 통계적 유의성, 변화 크기, 기준 기간을 함께 해석합니다."
+title: 통계적 방법으로 데이터 drift 평가
+summary: Feature 유형에 맞는 검정을 선택하고 통계적 유의성, 변화 크기, 기준 기간을 함께 해석합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - ks_test
+  - chi_squared_test
+  - tv_distance
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - data drift
+  - performance issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 지역 병원은 재입원 모델을 모니터링합니다. 새 진료소가 데이터를 보내기 시작한 뒤 환자 연령 분포가 조금 바뀌고, 범주형 보험 값 하나는 크게 늘었습니다. 통계 검정은 변화의 근거가 강하다고 보고하지만 전체 모델 품질 metric은 안정적입니다. ML 운영자는 각 feature에 맞는 검정을 고르고 그 차이가 조사나 모델 대응을 요구하는지 판단해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Drift는 정의된 모집단을 비교
@@ -61,20 +88,34 @@ WHERE column_name IN ('age', 'insurance_type');
 
 새 범주값이 발견되면 새 보험 상품인지 source encoding 결함인지 조사합니다. 데이터 pipeline이 고령 환자 기록을 제외하기 시작해 연령 분포가 바뀌었다면 필요한 대응은 모델 재학습이 아니라 source 복구입니다. 유효한 학습 구간을 확인하고 성능 근거가 재학습을 뒷받침할 때에만 새 후보를 학습합니다.
 
-## 흔한 실수
+### 사례: 감지된 변화와 원인 분리하기
+
+일일 모니터에서 연령의 `ks_test` p-value가 낮게 나왔지만 KS 통계량은 작고 행 수는 안정적이며 모니터링 중인 재입원 지표는 변하지 않았습니다. 동시에 범주형 보험 특성의 `tv_distance`가 더 크게 나타났고 한 진료소에 집중됐습니다. 분석가는 p-value 하나만으로 신호를 순위화하지 않습니다. 양쪽 구간에 완전한 레코드가 있는지 확인하고 표본 수와 null 비율을 비교하며 범주별 빈도를 살핍니다. 대규모 표본에서는 연령 결과가 통계적으로 감지될 수 있지만, 진료소별 보험 변화는 더 큰 분포 변화이므로 원본과 모델을 검토해야 합니다.
+
+팀은 진료소 매핑과 특성 파이프라인에서 새 값 또는 인코딩 변경이 있었는지 확인합니다. 동일한 기간과 모집단 정의를 사용해 진료소별 모델 예측과 레이블 기반 성능도 비교합니다. 진료소 피드가 정당하게 변경됐다면 새로운 모집단 변화일 수 있고, 매핑 결함으로 값이 생겼다면 데이터를 수정해야 합니다. 어느 경우도 통계량만으로 결론 낼 수 없습니다. 모니터링 기록에는 결과, 구간 날짜, 표본 크기, 특성 유형, 통계량, 거리, null 비율, 관련 성능 근거를 남깁니다.
+
+재학습은 입력 데이터가 유효하고 품질 근거에서 모델 문제가 나타난 뒤에만 고려합니다. 낮은 p-value는 실제 영향의 크기를 말해주지 않고 큰 거리가 예측이 악화됐음을 보여주지도 않습니다. 소유자는 운영 위험을 기준으로 후속 확인 기간과 에스컬레이션 조건을 정합니다. 이렇게 해야 대응을 비례적으로 유지하고 경보가 자동 학습 트리거가 되는 것을 막을 수 있습니다.
+
+:::predict 연령의 `ks_test` p-value는 낮지만 통계량은 작고 성능은 안정적입니다. 보험 특성 `tv_distance`는 더 크고 새 진료소에 집중됐습니다. 재학습 필요 여부를 결정하기 전에 분석가가 확인할 것은 무엇인가요?
+기간 완전성, 건수, null 비율, 특성 유형, 범주 값, 진료소 매핑, 진료소별 모델 성능을 확인합니다. 통계량과 변화 크기를 별도로 기록한 다음 재학습을 제안하기 전에 유효한 모집단 변화, 데이터 결함, 품질 영향을 구분합니다.
+:::
+
+:::warning 흔한 실수
 - **범주에 수치형 검정을 쓰거나 그 반대로 합니다.** Monitor 출력에서 해당 유형에 지원되는 검정을 선택합니다.
 - **낮은 p-value가 업무 영향의 증명이라고 봅니다.** 통계량, 거리, 표본 크기, 업무 결과를 함께 검토합니다.
 - **Drift 경보마다 모델 실패라고 결론냅니다.** 데이터 품질과 label 기반 성능을 따로 확인합니다.
 - **계절 또는 불완전 기간을 동등하게 비교합니다.** 데이터 주기와 운영 맥락에 맞는 window를 고릅니다.
 - **집계 metric 안의 범주와 중요 slice를 보지 않습니다.** 결정에 필요한 값과 cohort를 조사합니다.
 - **검증되지 않은 source 변경으로 재학습합니다.** 후보를 만들기 전 데이터 window와 lineage를 확인합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 수치형 drift에는 KS, 범주형 drift에는 chi-squared 검정을 연결합니다.
 - Total variation 및 L-infinity distance가 범주 분포 측정값임을 식별합니다.
 - p-value를 업무 영향 또는 인과 설명이 아닌 통계적 근거로 해석합니다.
 - 질문에 맞는 baseline과 시간 창을 선택합니다.
 - Drift 결과를 데이터 품질 및 모델 성능과 함께 보고 조치를 결정합니다.
+:::
 
 ## 요약
 - Drift는 정의된 현재 및 기준 모집단의 분포 비교입니다.

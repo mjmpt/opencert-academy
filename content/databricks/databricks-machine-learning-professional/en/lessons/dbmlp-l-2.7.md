@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A parcel company monitors a delivery-time model. Its standard data profile reports broad column statistics, but operations needs a business-specific late-delivery rate and wants to compare performance across shipping regions and carrier types. The team creates many slices and gets hundreds of noisy metric rows without clear ownership. The monitoring lead must add measures that answer operational questions, select a manageable set of slices, and build alerts that cause a defined response.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,72 @@ The table and custom metric names are examples. The operator confirms the genera
 
 For every alert type, the runbook names the metric owner, data source owner, response target, and next diagnostic step. A monitoring review removes slices that no longer lead to action. That keeps the dashboard readable and the alert route useful as the model and business process evolve.
 
-## Common pitfalls
+:::predict Overall error falls from 8% to 7%. On overnight deliveries it rises from 9% to 16%, while their share of orders halves. Which result belongs in the operational review?
+Report both rates and the order counts for each window. A smaller share of difficult orders can improve the aggregate while the overnight service deteriorates. Compare the same slice with its baseline before assigning a cause.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-2.7-review",
+  "type": "branch",
+  "title": "Investigate overnight delivery estimates",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Of 80 overnight orders, only 20 have final delivery times. How should the analyst report error?",
+      "choices": [
+        {
+          "label": "Count all 60 pending orders as accurate.",
+          "verdict": "avoid",
+          "outcome": "The measured error rate is diluted.",
+          "explain": "An estimate cannot be judged against a missing delivery time."
+        },
+        {
+          "label": "Report error on the 20 matched orders alongside coverage.",
+          "verdict": "best",
+          "outcome": "The report shows 25% coverage.",
+          "explain": "The other 60 outcomes are unknown. Readers can see how much of the slice contributed.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The matched orders all came from one depot. What should the analyst check next?",
+      "choices": [
+        {
+          "label": "Compare label arrival by depot and repeat on a mature window.",
+          "verdict": "best",
+          "outcome": "The comparison includes slower reporting depots.",
+          "explain": "A depot that reports earlier may also have different routes and error rates."
+        },
+        {
+          "label": "Apply the measured rate to all depots immediately.",
+          "verdict": "avoid",
+          "outcome": "The report assumes that one depot represents the network.",
+          "explain": "The missing depots had no opportunity to contribute an error to this estimate."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Creating a metric without a precise definition.** Document the formula, denominator, window, null policy, and owner.
 - **Slicing every column.** Use a limited set of segments with a clear operational decision and adequate sample size.
 - **Alerting on a null or stale metric as if it were normal.** Check refresh status, data volume, and metric availability.
 - **Choosing arbitrary thresholds.** Derive limits from service requirements or a documented baseline.
 - **Sending every metric movement to every stakeholder.** Route by severity and the role that can act.
 - **Treating a drift alert as an automatic redeployment instruction.** Diagnose the cause and review model performance first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose aggregate, derived, or drift custom metrics according to the measure.
 - Explain why feature slices support diagnosis and why excessive slicing creates noise.
 - Design alert conditions with a metric, threshold, time window, data sufficiency, and owner.
 - Relate monitoring outputs to dashboards and SQL alerts.
 - Separate investigation of input drift from the decision to retrain or deploy a model.
+:::
 
 ## Summary
 

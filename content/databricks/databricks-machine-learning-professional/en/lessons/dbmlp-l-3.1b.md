@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A lending company needs to replace a model that assigns application risk. A full endpoint replacement would affect every request at once, and offline validation cannot reveal every production issue. The release owner proposes a small canary, but the team has not defined what to measure or who can stop the rollout. This lesson turns the proposal into a staged release with an explicit rollback decision.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,26 @@ At the end of the observation window, the team checks whether both entities rece
 
 If the candidate triggers a stop condition, the operator moves traffic back to the existing entity and confirms the routing change with a test request. They preserve logs and inference records needed to investigate. The candidate is not deleted until its issue is understood and the release decision is documented. If the issue is only a serving capacity problem, the team can assess capacity separately from model quality.
 
-## Common pitfalls
+:::predict A canary plan calls for 200 successful requests from each client type. After an hour there are 900 web successes and 12 mobile successes. Can the operator increase exposure?
+Keep the current allocation within its approved time limit or follow the documented fallback when that limit expires. Web traffic cannot satisfy the mobile evidence requirement. Check routing and mobile demand before extending the window.
+:::
 
+:::warning Common pitfalls
 - **Increasing traffic on a schedule without checking evidence.** Each increase should follow a review of the defined signals.
 - **Treating a small sample as proof of equal performance.** Wait for the minimum volume or record that the result is inconclusive.
 - **Watching only endpoint health.** Healthy infrastructure can serve a model with poor predictions.
 - **Changing the model interface during the rollout.** Test contract changes before mixing them with candidate evaluation.
 - **Deleting the old entity immediately.** Retain a known-good route until the release window closes.
 - **Using an alert with no responder.** Assign the operator and the action before exposing traffic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a traffic split enables gradual exposure to a candidate entity.
 - Distinguish canary, blue-green, and shadow evaluation by their traffic behavior.
 - Combine serving health evidence with model quality evidence.
 - Define minimum evidence and stop conditions before increasing allocation.
 - Keep rollback as an available and tested routing action.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-1.6
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
 lang: ja
 title: 特徴量パイプラインでポイントインタイムの正確性を保つ
 summary: 各予測時点で利用可能だった情報だけを使い、特徴量計算と学習時Lookupを構築します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views-api-reference
+  title: Feature Views API reference
+  checked: '2026-12-19'
+  expect:
+  - point-in-time correct feature values
+  - FeatureEngineeringClient
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/train-models-with-feature-store
+  title: Train models and perform batch inference with feature tables
+  checked: '2026-12-19'
+  expect:
+  - log_model method
+  - feature lookup at inference time
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views
+  title: Feature Views
+  checked: '2026-12-19'
+  expect:
+  - create_training_set
+  - point-in-time aggregated features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプション会社は、顧客の活動履歴から解約モデルを学習します。特徴量には過去30日間の購入と、予測時点での顧客プランが含まれます。バックフィル処理で学習行すべてに最新特徴量値を結合したため、予測日より後の活動まで含まれてしまいました。検証スコアは改善しましたが、現行顧客ではモデル性能が落ちています。データチームは、各学習行がその時点で存在した値だけを見る特徴量パイプラインを再構築する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +105,32 @@ train_df = training_set.load_df()
 
 自動ジョブはソーステーブルバージョンまたは期間境界、特徴量コードのリビジョン、出力Runを記録します。ソースフィードに遅延があれば、特徴量セットが不完全であると報告し、部分的な学習セットを黙って作りません。特徴量定義を変える場合、コードをバージョン管理し、新しい特徴量セットを候補として評価します。本番モデルの背後で特徴量を黙って書き換えません。
 
-## よくある落とし穴
+:::predict 学習行の日付は 3 月 15 日です。特徴量結合では 3 月 16 日に書き込まれたアカウント値が選ばれ、検証スコアは向上しました。データチームはまず何を確認すべきですか？
+特徴量検索のエンティティキーと観測時刻を確認し、選ばれた値が 3 月 15 日以前または同日に利用可能だったかを検証します。時点整合性のある検索動作で学習セットを再構築し、影響行を既知のソース記録と比較します。
+:::
 
+### ケースレビュー: 予測時点で利用可能だった値を追跡する
+
+最新値結合は学習行をすべて埋められるため魅力的ですが、予測時点で存在しなかった情報が漏れる可能性があります。影響を受けたエンティティを 1 つ選び、観測時刻、ソースイベント時刻、特徴量値が利用可能になった時刻を記録します。これらの時刻はそれぞれ異なる問いに答えます。遅延到着イベントは過去の業務事象を示しながら、予測時点ではシステムが利用できない場合があります。
+
+最終モデルスコアだけでなく、特徴量定義と学習セット検索契約を調べます。境界付近の記録を選び、各観測時刻に利用可能だったソース履歴と選択値を比較します。学習行より後に新しいソース値が現れるケースを残し、未来値が選ばれたらテストが失敗するようにします。特徴量計算を変えた場合は、影響する学習データを再構築し、承認済み分割で評価を再実行します。スコアが高くてもリークを残す理由にはなりません。別のレビュー担当者が結合を再現できるよう、ソース系譜と検索時刻を保持します。同じ契約は推論にも必要です。呼び出し側とサービング処理は、エンティティキー、時刻、値がない場合の動作で一致していなければなりません。
+
+:::warning よくある落とし穴
 - **履歴例に最新特徴量行を結合する。** 時刻依存Lookupには予測時刻を含め、履歴値を検証します。
 - **ポリシーなしにイベント時刻と取り込み時刻を混同する。** 本番予測で値を利用できた時刻の定義を決めます。
 - **学習NotebookとサービングNotebookで特徴量ロジックを複製する。** 登録済み定義と対応Client経路を使ってリネージを保ちます。
 - **オンラインコピーが自動的にオフライン定義と一致すると考える。** 両経路でキー、時刻、更新、遅延データをテストします。
 - **1対多結合を無視する。** 行数とキー一意性を確認し、結合による学習例の重複を防ぎます。
 - **ソース期間が未完了のまま学習する。** 実体化と再学習の前提条件に完全性検査を含めます。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 時間依存特徴量Lookupにエンティティキーだけでは不十分な理由を説明します。
 - `create_training_set`がポイントインタイム特徴量計算にどう役立つか特定します。
 - モデル記録と後続Feature Lookupにおける`FeatureEngineeringClient`の役割を認識します。
 - オフライン実体化、オンライン実体化、リクエスト時計算を区別します。
 - 将来情報の漏えい、遅延イベント、重複キーを明らかにする検証ケースを選びます。
+:::
 
 ## まとめ
 

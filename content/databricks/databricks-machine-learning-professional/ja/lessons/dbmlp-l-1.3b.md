@@ -1,14 +1,41 @@
 ---
 id: dbmlp-l-1.3b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
 lang: ja
 title: 分散OptunaとRay探索を実行し追跡する
 summary: OptunaまたはRay Tuneの実行方式を選び、共有探索状態を用意し、各Trialの測定値を追跡できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/optuna
+  title: Hyperparameter tuning with Optuna
+  checked: '2026-12-19'
+  expect:
+  - MlflowStorage
+  - MlflowSparkStudy
+  - parallel Optuna studies
+- url: https://docs.databricks.com/aws/en/machine-learning/ray/ray-mlflow
+  title: Integrate MLflow and Ray
+  checked: '2026-12-19'
+  expect:
+  - parent run
+  - child runs
+  - Ray Tune
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプション会社は季節キャンペーン前に解約モデルを調整する必要があります。各Trialでは単一ノードのscikit-learn Estimatorを学習しますが、探索空間が大きく、逐次実行ではリリース期限に間に合いません。プラットフォームエンジニアは対応する並列探索方式を選び、Worker間で結果を比較可能にする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +102,72 @@ study.optimize(objective, n_trials=40, n_jobs=4)
 
 Study完了後、最良Trialを自動デプロイしません。選択候補を本番学習経路で再学習またはパッケージ化し、予約済みHoldoutで評価してモデルバージョンを記録します。探索順位は追加検証候補を選びますが、リリース検証の代わりではありません。
 
-## よくある落とし穴
+:::predict 単一ノードの scikit-learn 試行 40 件を季節リリース前に完了させる必要があります。選定した Optuna 連携機能は MLflow に記録しますが、ワーカー認証と子実行の追跡は未検証です。安全な次の手順は何ですか？
+まず少数の並列バッチを実行し、ワーカー認証と各試行のパラメーター、指標、状態が意図した MLflow experiment に記録されるか確認します。追跡とリソースの動作が正しいと分かってから、並列度を段階的に上げます。未検証の構成で全探索を開始しないでください。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-3b-distributed-search-branch",
+  "type": "branch",
+  "title": "並列試行探索を検証する",
+  "start": "trial",
+  "nodes": {
+    "trial": {
+      "prompt": "キャンペーン探索では単一ノードの scikit-learn 試行を使います。Optuna は 4 試行を並列実行できますが、ワーカー認証と MLflow 追跡は未確認です。エンジニアが最初にすべきことは何ですか？",
+      "choices": [
+        {
+          "label": "実負荷で追跡の問題が見えるよう、40 試行すべてを開始する。",
+          "verdict": "avoid",
+          "outcome": "追跡または認証の失敗で探索予算全体が無駄になる可能性があります。",
+          "explain": "ワーカー構成は未検証です。少数の並列バッチで連携機能とリソース動作を確かめてから、大規模で期限の厳しい探索に進めます。"
+        },
+        {
+          "label": "少数の並列バッチを実行し、ワーカーのアクセスと試行のパラメーター、指標、状態が意図した experiment に記録されることを確認する。",
+          "verdict": "best",
+          "outcome": "並列度を上げる前に探索経路をテストできます。",
+          "explain": "選んだ連携機能では、ワーカーが認証し、比較可能な試行証拠を MLflow に書き込める必要があります。試行数を増やす前に確認します。",
+          "next": "failure"
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "テストバッチで、1 試行はワーカー再起動で失敗し、別の試行は同じ無効なパラメーター組み合わせで再試行しても失敗しました。どちらの失敗を再試行すべきですか？",
+      "choices": [
+        {
+          "label": "連携機能の文書で安全な再試行が定められている場合はワーカー中断を再試行し、決定論的なパラメーター失敗は失敗記録として保持する。",
+          "verdict": "best",
+          "outcome": "一時的なインフラ障害と無効な構成を区別できます。",
+          "explain": "ワーカー中断は一時的な可能性があります。決定論的な無効構成を繰り返しても原因は変わらず、リソースを浪費します。"
+        },
+        {
+          "label": "すべての試行にスコアが付くまで両方を繰り返し再試行する。",
+          "verdict": "avoid",
+          "outcome": "無効な試行で予算が消費され、探索記録が不明瞭になります。",
+          "explain": "スコアの完了を目標にしても、無効なパラメーター組み合わせは有効になりません。失敗試行を分けて記録し、根拠のある一時障害だけを再試行します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **並列Trial実行と分散モデルfitを混同する。** SparkまたはRayがTrial、モデルfit、または両方を分散するか決めます。
 - **同時Trialを増やし過ぎる。** データ準備用容量を確保し、クラスター利用率を上限内に保ちます。
 - **Trial間でデータ分割を不一致にする。** 指標比較がノイズを含み解釈しづらくなります。
 - **共有Study StorageやWorker資格情報を忘れる。** Workerの調整またはRun記録に失敗します。
 - **目的方向を反転させる。** Studyが損失を最小化するかスコアを最大化するか確認します。
 - **最上位Trialを最終検証なしで昇格する。** 本番検証Pipelineで候補を評価します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - ワークロード、実行モデルに基づいてOptunaまたはRay Tuneを選択します。
 - MLflow StorageとSpark Executorによる共有Optuna状態を説明します。
 - Ray Task結果を親配下Nested MLflow Child Runで構成します。
 - Trial並列とモデル内部の学習並列を区別します。
 - 同時実行、指標方向、最終検証が候補品質に影響する理由を特定します。
+:::
 
 ## まとめ
 

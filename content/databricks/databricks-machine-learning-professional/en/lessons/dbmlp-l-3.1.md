@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company has a high-traffic fraud endpoint. A newly trained model is ready, but a full cutover could decline legitimate transactions if the new version has a defect. The serving team needs a rollout that keeps the current model available, increases exposure only after checks pass, and makes rollback a controlled configuration change.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ The configuration is an example of the shape, not a complete command. The team r
 
 For a blue-green design, the team would prepare a separate endpoint and its compatible feature path, validate it in the target environment, and change the application or gateway route at the agreed cutover. The prior endpoint remains available for rollback during the release window. The choice depends on whether the extra path and routing control are operationally justified.
 
-## Common pitfalls
+:::predict A new version receives 5% of traffic. It recorded 12 failures in 600 requests. The prior version recorded 57 failures in 11,400 requests. Which version has the larger failure rate?
+The new version fails on 2% of requests versus 0.5% for the prior version. Compare those rates with the agreed rollout limits before increasing traffic. The raw counts conceal the smaller exposure.
+:::
 
+:::warning Common pitfalls
 - **Increasing traffic before the candidate is ready.** Verify the model, dependencies, endpoint state, and request contract first.
 - **Comparing metrics without version attribution.** Tag inference records and dashboards with the served entity or model version.
 - **Using a tiny traffic share without enough requests to evaluate it.** Define minimum samples and an observation period.
 - **Using unlabeled predictions as proof of quality.** Treat distribution changes as early signals and wait for appropriate outcomes.
 - **Updating only traffic routes and dropping endpoint settings.** Start from the current full configuration when using programmatic updates.
 - **Removing the old version before rollback is no longer needed.** Keep the fallback available through the defined acceptance window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare blue-green cutover with a gradual canary rollout.
 - Use multiple served entities and traffic percentages for a controlled Model Serving rollout.
 - Identify when endpoint readiness, model quality, latency, and error signals should stop a rollout.
 - Preserve the current model as a rollback path until candidate acceptance.
 - Attribute inference and monitoring results to the correct served model version.
+:::
 
 ## Summary
 

@@ -1,12 +1,37 @@
 ---
 id: dbmlp-l-1.1
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ko
-title: "점수 산출 경로에 맞는 Spark ML 파이프라인 선택과 구성"
-summary: "분산 데이터 처리에 적합한 워크로드를 식별하고 Spark ML의 학습, 변환, 평가, 점수 산출 단계를 연결합니다."
+title: 점수 산출 경로에 맞는 Spark ML 파이프라인 선택과 구성
+summary: 분산 데이터 처리에 적합한 워크로드를 식별하고 Spark ML의 학습, 변환, 평가, 점수 산출 단계를 연결합니다.
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - pyspark.ml.connect
+  - Pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 지역 보험사는 매일 밤 청구를 점수화하고 업무 시간에는 일부 청구를 신속히 판정합니다. 학습 데이터가 한 워커에서 처리하기 어려워졌고, 학습과 점수 산출 노트북이 전처리를 중복 구현합니다. 엔지니어는 Spark ML을 선택할지 판단하고 두 경로의 변환을 일치시켜야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 워크로드로 실행 모델 선택
@@ -94,20 +119,26 @@ pipeline = Pipeline(stages=[region_indexer, encoder, assembler, classifier])
 
 새 범주가 나타나면 인덱서 정책이 의도대로 처리하는지 확인합니다. 누락 특징은 승인된 대체 규칙이 없는 한 계약 오류로 처리합니다. 예측과 변환 버전을 함께 기록하면 어떤 전처리와 모델이 사용되었는지 조사할 수 있습니다.
 
-## 흔한 실수
+:::predict 보험사의 학습 행은 워커 하나의 처리량을 넘지만, 일부 영업시간 청구 건에는 즉시 응답해야 합니다. 야간 배치에서는 학습된 `PipelineModel`을 로드할 수 있지만, 온라인 요청은 Spark 작업이 끝날 때까지 기다릴 수 없습니다. 두 경로 모두 Spark 실행을 사용해야 할까요?
+추정기와 데이터 계약이 적합하다면 분산 학습과 야간 배치 경로에 Spark ML을 사용합니다. 개별 요청에 맞는 서빙 런타임에서 온라인 점수를 계산하고, 기능 값의 일치 여부, 모델 형식, 스키마, 지연 시간을 각각 검증합니다.
+:::
+
+:::warning 흔한 실수
 - 데이터가 크다는 이유만으로 Spark를 택합니다. 데이터 이동과 클러스터 시작을 포함해 측정합니다.
 - 숫자 범주 인덱스를 순위로 해석합니다. 의미에 맞는 인코딩을 선택합니다.
 - 검증 전에 모든 행으로 전처리를 적합합니다. 학습 부분에만 적합합니다.
 - 시간 의존 데이터를 무작위 분할합니다. 미래 예측 방식에 맞춰 분할합니다.
 - 학습 파이프라인을 온라인 서빙 구조로 간주합니다. 특징 가용성과 지연을 따로 검증합니다.
 - 새 범주와 스키마 변화를 무시합니다. 정책을 명시하고 잘못된 값을 감시합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 데이터, 알고리즘, 추론 요구사항에 따라 Spark ML 적합성을 판단합니다.
 - Estimator와 Transformer 및 Pipeline 적합 결과를 구별합니다.
 - 안정적인 특징 벡터를 만드는 전처리 순서를 정합니다.
 - 배치, 스트리밍, 실시간 점수 산출의 실행 조건을 비교합니다.
 - 실제 결정과 오류 비용에 맞는 평가 데이터와 지표를 선택합니다.
+:::
 
 ## 요약
 - Spark ML은 분산 DataFrame 처리와 알고리즘이 전체 작업에 맞을 때 유용합니다.

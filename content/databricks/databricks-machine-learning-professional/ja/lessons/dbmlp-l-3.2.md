@@ -1,14 +1,46 @@
 ---
 id: dbmlp-l-3.2
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
 lang: ja
 title: カスタムPyFuncモデルをパッケージ化しQueryする
 summary: 独自推論ロジックとArtifactsをMLflow PyFuncモデルにまとめ、Unity Catalogに登録してServing EndpointにQueryします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving
+  checked: '2026-12-19'
+  expect:
+  - custom Python model
+  - load_context
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/glossary
+  title: Model Serving overview
+  checked: '2026-12-19'
+  expect:
+  - REST API endpoints
+  - MLflow Deployments SDK
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-function-serving
+  title: Feature Serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - predict() API
+  - machine-to-machine OAuth tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 不正対策チームは、必要な前処理を含む形ではMLflowがパッケージ化できないフレームワークの分類器を使用しています。各要求で対数変換を行い、キャリブレーションArtifactを読み込み、確率とレビューラベルを返します。エンジニアは、推論に必要なコードとファイルを保持し、Unity Catalogに登録でき、対応ServingインターフェースからQuery可能なデプロイモデルを1つ作る必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -94,22 +126,26 @@ response = client.predict(
 
 Endpointでは少数の有効要求、必須列欠落要求、代表的境界値をテストします。デプロイ後にEndpoint指標とInferenceログを確認します。Artifactや前処理規則の更新が必要なら、現在のバージョンの背後のファイルを変更するのではなく、新バージョンを記録、登録し、リリースワークフローでデプロイします。
 
-## よくある落とし穴
+:::predict カスタムモデルはノートブックでは確率を返しますが、パッケージ化された prediction メソッドではクラス名を返します。統合テストではどの出力を確認すべきですか？
+パッケージ済みモデルを PyFunc インターフェースで読み込み、代表的入力で prediction メソッドを呼び出します。返された名前、形状、型をクライアント契約と比較します。ノートブック内の確率計算は別経路です。
+:::
 
+:::warning よくある落とし穴
 - **十分なNative Flavorがあるのに独自コードを書く。** 独自挙動またはフレームワーク制約が必要な場合だけCustom PyFuncを使います。
 - **予測呼び出しごとにArtifactを読む。** 再利用ファイルは`load_context`で読み、モデルと一緒にパッケージ化します。
 - **Notebook内ファイルや未宣言パッケージに依存する。** コードとArtifactを含めServing環境で検証します。
 - **明確な入力契約なしで登録する。** 入力例とモデル署名を用意しテストします。
 - **準備完了前からEndpointをQueryできると思う。** 状態を確認しデプロイ後に代表リクエストを送ります。
 - **ソースまたは要求データに資格情報を入れる。** 承認済みMachine認証を使い保護Runtime構成に保持します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 前処理、後処理、未対応Framework、要求ロジックに必要な場合Custom PyFuncを選びます。
 - 要求ごとに実行する`predict`と初期化時に一度実行する`load_context`を区別します。
 - パッケージArtifactとUnity Catalog登録がデプロイ、ガバナンスを支える方法を説明します。
 - UI、REST API、対応SDKを通じてModel Serving EndpointをQueryします。
 - モデルスキーマ、Endpoint準備、認証、レスポンス挙動を検証します。
+:::
 
 ## まとめ
 

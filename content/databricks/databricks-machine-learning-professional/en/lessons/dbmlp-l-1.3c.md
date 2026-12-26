@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs distributed hyperparameter searches for a ranking model. One study reports an unusually high validation score, but that trial used a different data snapshot and metric definition from the other trials. Some parallel trials failed after worker restarts, and a second engineer cannot tell whether a trial resumed or restarted. The team must make the search reproducible, preserve useful trial evidence, and compare only candidates that share a valid evaluation basis.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,26 @@ After the study completes, the owner filters out failed or noncomparable trials,
 
 If the study is interrupted, the team checks the documented persistence and resume behavior of the selected tuning integration. They inspect completed trial records before launching additional work. They do not assume that rerunning the same notebook will resume the same study. The study identifier, tracking storage, and worker configuration determine whether previous trial evidence remains available.
 
-## Common pitfalls
+:::predict A ranking study has one unusually high trial on a different data snapshot and metric definition; other trials share the common basis, and some failed after worker restarts. Which records may be compared, and what should happen to the failures?
+Exclude or separately label the noncomparable trial, then compare candidates sharing the same snapshot, split, and metric. Inspect persisted trial records and documented resume behavior before adding work. Retry only transient infrastructure failures, and evaluate a finalist on the untouched holdout.
+:::
 
+:::warning Common pitfalls
 - **Ranking scores from different data snapshots.** Compare trials under a common split and snapshot.
 - **Using the test set during tuning.** Reserve it for final candidate evaluation.
 - **Treating a failed trial as a low score.** Preserve status and distinguish execution failure from model quality.
 - **Assuming parallel execution is deterministic.** Record configuration and understand search behavior.
 - **Selecting only by the best validation metric.** Check uncertainty, operational constraints, and subgroup behavior.
 - **Logging sensitive data in artifacts.** Store governed references and protect restricted outputs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify what must be recorded to compare distributed trials fairly.
 - Explain how MLflow can organize study and trial evidence.
 - Distinguish trial failure from a valid low-performing candidate.
 - Describe how concurrency can affect reproducibility and search order.
 - Select a final model using held-out evaluation and production constraints.
+:::
 
 ## Summary
 

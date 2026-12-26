@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data science team has a training job, an MLflow experiment, a registered model, and a serving endpoint in one development workspace. Operators manually recreate each resource in staging and production. The configurations have drifted, and a model update changed the endpoint in one environment but not the other. The platform engineer must define the project once and control environment-specific values during deployment.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,59 @@ databricks bundle deploy --target prod --var model_version=12
 
 The release log records the commit, target, resolved model version, and endpoint status. The team queries the endpoint with a synthetic request after staging deployment. Before production, it checks that the target resolves to the production catalog and that the deployment identity can read the model and required feature tables.
 
-## Common pitfalls
+### Worked example: Keep the tested model version attached to the release
 
+A staging endpoint is healthy on model version 12, and the release ticket approves version 12 for production. Before promotion, a notebook run registers version 13 and a mutable alias is moved to the new version. The bundle target still resolves the alias rather than an immutable version. A successful validation therefore cannot show which artifact production will load. The operator checks the resolved model identity in the target configuration, the registered model history, the approval record, and the endpoint resource. If the release requires version 12, the bundle or approved release parameter must resolve explicitly to version 12, and the production target must be validated again.
+
+The team promotes the same reviewed source revision and model version that passed staging acceptance. It verifies the production workspace, catalog and schema, deployment identity, endpoint name, and resolved served model before applying changes. After deployment, it checks endpoint state and served version, then submits a synthetic request and verifies response shape. The record includes the commit, target, resolved version, validation result, deployment result, and test request outcome. If an emergency UI edit changes the endpoint, the team records the change and updates the bundle definition before the next release so source and runtime do not become competing authorities.
+
+This evidence separates resource configuration from artifact approval. The endpoint may be healthy while serving an unapproved version, and a registered version may exist without having passed the relevant acceptance checks. A target name or alias is not enough to establish artifact identity. The deployment decision is defensible only when the exact source revision and resolved model version match the reviewed release evidence.
+
+:::predict Staging passed acceptance on model version 12, but a mutable alias moved to version 13 before production and the bundle still references that alias; what must be verified before promotion?
+Resolve and record the exact model identity for the production target, confirm it matches the approved version 12 and staging-tested bundle revision, then validate the target and verify the served version after deployment. An alias name does not prove which artifact will be loaded.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-3b-version-promotion",
+  "type": "branch",
+  "title": "Promote a reviewed bundle version",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "Staging passed on model version 12, but the production bundle uses a mutable alias that now points to version 13. What is the release manager's first action?",
+      "choices": [
+        {"label": "Deploy the alias because the endpoint already passed validation", "verdict": "avoid", "outcome": "Production may receive an artifact that was not approved or tested.", "explain": "Validation of a target does not freeze a mutable alias. The resolved artifact must match the release ticket before deployment."},
+        {"label": "Stop promotion and resolve the production target to the approved model version and reviewed source revision", "verdict": "best", "outcome": "The release candidate is tied to explicit, reviewable artifact evidence.", "explain": "The approval covers version 12 and the staging-tested revision. Confirming both prevents an alias change from silently changing the candidate.", "next": "verify"}
+      ]
+    },
+    "verify": {
+      "prompt": "The target now explicitly resolves to version 12 and the approved commit. What evidence should complete the promotion check?",
+      "choices": [
+        {"label": "Deploy the explicit target, then verify workspace, endpoint state, served version, and a synthetic response", "verdict": "best", "outcome": "The deployed resource and artifact are checked against the approved release.", "explain": "Post-deployment evidence confirms what the endpoint actually serves and whether its request path responds as expected."},
+        {"label": "Record only that the CLI command exited successfully", "verdict": "avoid", "outcome": "The record does not show the effective destination or served artifact.", "explain": "A command status alone cannot confirm the workspace, endpoint state, model version, or request behavior."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Editing a bundle-managed endpoint only in the UI.** The next deploy can restore the source configuration.
 - **Deploying without reviewing the target.** A wrong target can change production resources unexpectedly.
 - **Sharing one catalog across all targets.** Staging tests can contaminate production data or models.
 - **Relying on a mutable alias without recording its resolved version.** Later deploys may use a different artifact.
 - **Treating validation as an access test.** Check actual model and feature permissions in each workspace.
 - **Using a developer identity for production automation.** Use a controlled service identity with scoped grants.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which Databricks resources belong in bundle configuration.
 - Separate shared project definitions from target-specific values.
 - Use target and variable selection to control environment and model version.
 - Explain why out-of-band changes can drift from bundle source.
 - Include staging integration and production identity checks in release validation.
+:::
 
 ## Summary
 

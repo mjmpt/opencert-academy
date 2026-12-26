@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-2.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
 lang: ja
 title: 特徴量、モデル、Servingインターフェースをまとめてテストする
 summary: Schema、Feature Lookup、Model Signature、Prediction Endpointの契約テストとステージング統合検査を追加します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - Integration tests run all pipelines
+  - temporary endpoint
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-pre-deployment-validation
+  title: Validate a model before deploying it to Model Serving
+  checked: '2026-12-19'
+  expect:
+  - clean environment
+  - sample request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは1つのPull Requestで特徴量変換とCustom Model Wrapperを変更しました。変換の単体テストは合格しますが、列名と型がModel Signatureと違うためステージングEndpointは要求を拒否します。Releaseエンジニアは、本番トラフィックに影響する前に契約違反を検出するテストを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -67,22 +92,78 @@ def test_normalization_handles_null():
 
 EndpointテストはModel Version、要求Schema、Response Status、Response列を記録します。予測型と行数を確認します。Model StateとRuntimeを固定しない限り、非決定モデルの予測完全一致は要求しません。ただしテスト対象ArtifactがEndpointで稼働し、互換性のある応答を返すことは確認します。
 
-## よくある落とし穴
+:::predict パッケージテストはローカルフィクスチャで合格しましたが、ステージングでは null 特徴量を含む要求への応答から prediction フィールドが欠落しました。モデルを変更する前にチームはどの証拠を取得すべきですか？
+テスト済みモデルバージョン、要求と応答のスキーマ、特徴量検索結果、エンドポイント状態、実行時パッケージ詳細を取得します。null ケースを合成入力でステージング再現し、入力契約、検索、デシリアライズ、応答形状の失敗を区別します。
+:::
 
+### ケースレビュー: テスト証拠をサービング契約に結び付ける
+
+ローカルパッケージテストで、モデルが読み込まれフィクスチャから結果を生成することは確認できます。しかし、エンドポイントが同じスキーマを受け取り、同じ特徴量キーを検索し、利用側の期待どおりに結果をシリアライズすることまでは示しません。エンドポイントが使うバージョンとモデル URI、要求フィールドと型、応答フィールドと型を記録します。null 特徴量を試す合成要求と、比較用の通常要求を 1 つずつ使います。個人データを露出せず、観測可能な境界をレビュー担当者に示せます。
+
+応答フィールドが欠けたときは、すぐモデルを変更せず全経路を調べます。特徴量検索とフォールバック動作を確認し、入力検証に合格したか、モデルパッケージが期待依存関係を読み込んだかを確認します。最後に生の予測オブジェクトをエンドポイント応答形状と比較します。統合テストでは、非決定的推論の完全一致出力を避けながら、キーの存在、型、行数を検査できます。レポートをテスト対象バージョンと環境とともに保存します。確認後に一時ステージングリソースを片付けます。この証拠で失敗を対応可能にし、ノートブックまたはローカルテストの合格をエンドポイント準備完了の証明と取り違えないようにします。
+
+```oca-lab
+{
+  "id": "dbmlp-22b-serving-test-boundary",
+  "type": "branch",
+  "title": "合成証拠でサービング境界全体をテストする",
+  "start": "load",
+  "nodes": {
+    "load": {
+      "prompt": "パッケージテストではローカルフィクスチャでモデルを読み込みました。ステージングでは null 特徴量を含む合成要求に prediction フィールドがありません。まずどのテストを追加すべきですか？",
+      "choices": [
+        {
+          "label": "要求スキーマ、検索結果、応答スキーマ、モデルバージョンを記録する分離エンドポイントテストを追加する。",
+          "verdict": "best",
+          "outcome": "テスト済み成果物に証拠を結び付け、サービング境界全体で失敗を実行できます。",
+          "explain": "ローカルパッケージテストではエンドポイント検索やシリアライズを検証できません。",
+          "next": "request"
+        },
+        {
+          "label": "より大きなローカルフィクスチャでパッケージ読み込みテストを繰り返す。",
+          "verdict": "avoid",
+          "outcome": "ステージング障害が未解明のまま、同じローカル境界を再度テストします。",
+          "explain": "大きなフィクスチャでも特徴量検索やエンドポイント応答経路は実行されません。"
+        }
+      ]
+    },
+    "request": {
+      "prompt": "エンドポイントテストでは、モデルパッケージは正常に読み込まれましたが、指定キーの特徴量検索が行なしで返りました。チームが次に調べるべきことは何ですか？",
+      "choices": [
+        {
+          "label": "検索失敗を記録せず、モデル出力フィールドを既定値に変える。",
+          "verdict": "avoid",
+          "outcome": "応答がキーや鮮度の障害を監視から隠すおそれがあります。",
+          "explain": "フォールバックには明示的な契約と観測可能な利用記録が必要です。"
+        },
+        {
+          "label": "合成データを使い、キー正規化、ステージング特徴量行の有無、サービング ID の読み取り権限を確認する。",
+          "verdict": "best",
+          "outcome": "不正なキー、テスト行の欠落、認可問題を区別できます。",
+          "explain": "これらの確認は観測された検索欠落を対象にし、本番データをテストから除外します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **単体テスト合格がEnd-to-endを保証すると考える。** Feature、Serving境界に統合検査を加えます。
 - **成功経路だけをテストする。** Null、Schema変更、欠落Key、境界値を含めます。
 - **順序なし分散出力を行番号で比較する。** 安定KeyでJoinするかSort結果を比べます。
 - **学習Notebook環境だけでServingをテストする。** Clean Model Environmentで検証します。
 - **要求Fixtureに実個人情報を送る。** 合成または承認済みテストデータを使います。
 - **本番TableまたはEndpointをテスト間で共有する。** 隔離ステージング資産とCleanupを使います。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 単体、契約、統合、Endpointテストを区別します。
 - Feature、推論の境界ケースに代表Fixtureを選びます。
 - Schema、Feature Lookup Key、Model Signature、Response Shapeを検証します。
 - Clean EnvironmentでPackage、Deserialization問題を検出します。
 - 本番リソースへ触れず統合失敗を検出するステージングテストを設計します。
+:::
 
 ## まとめ
 

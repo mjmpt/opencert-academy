@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company trains a cancellation model from customer activity. Its features include purchases in the previous 30 days and the customer's plan at the prediction timestamp. A backfill accidentally joins every training row to the latest feature values, including activity that happened after the prediction date. Validation scores improve, but the model fails on current customers. The data team must rebuild the feature pipeline so each training row sees only the values that existed at that point in time.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,32 @@ After model fitting, the team logs the model through the Feature Engineering cli
 
 The automated job records the source table versions or window boundaries, the feature code revision, and the output run. If a source feed is delayed, the job reports that the feature set is incomplete and does not quietly produce a partial training set. When a feature definition changes, the team versions the code and evaluates the new feature set as a candidate. It does not silently rewrite the features behind a model that is already in production.
 
-## Common pitfalls
+:::predict A training row is dated March 15. Its feature join selects an account value written March 16, and validation improves. What should the data team verify first?
+Check the feature lookup's entity key and observation timestamp, then confirm the selected value was available at or before March 15. Rebuild the training set with point-in-time-correct lookup behavior and compare affected rows against known source records.
+:::
 
+### Case review: trace the value available at prediction time
+
+The team's latest-value join is attractive because it fills every training row, but it can leak information that would not have existed when a prediction was made. Start with one affected entity and record the observation timestamp, the source event time, and the time the feature value became available. These timestamps answer different questions. A late-arriving event can describe an earlier business event while still being unavailable to the system at the prediction point.
+
+Inspect the feature definition and the training-set lookup contract, not just the final model score. Select records around the boundary and compare the selected value with source history available at each observation time. Keep a case where a newer source value occurs later than the training row. That fixture should fail if a future value is selected. If feature computation changes, rebuild affected training data and rerun evaluation with the approved split. A higher score is not a reason to keep the leak. Preserve source lineage and lookup timestamp so another reviewer can reproduce the join. The same contract matters for inference: callers and serving logic need to agree on entity keys, timestamps, and behavior for absent values.
+
+:::warning Common pitfalls
 - **Joining historical examples to the latest feature row.** Include the prediction time for time-dependent lookups and verify historical values.
 - **Mixing event time and ingestion time without a policy.** Define which time means the value was available to the production predictor.
 - **Duplicating feature logic in training and serving notebooks.** Use registered feature definitions and the supported client path to preserve lineage.
 - **Assuming an online copy automatically matches the offline definition.** Test keys, timestamps, refresh behavior, and late data in both paths.
 - **Ignoring one-to-many joins.** Check row counts and key uniqueness so feature joins do not duplicate training examples.
 - **Training while a source window is incomplete.** Make completeness checks an explicit prerequisite to materialization and retraining.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why entity keys alone are insufficient for a time-dependent feature lookup.
 - Identify how `create_training_set` supports point-in-time feature computation.
 - Recognize the role of `FeatureEngineeringClient` in model logging and later feature lookup.
 - Distinguish offline materialization, online materialization, and request-time computation.
 - Choose validation cases that expose future leakage, late events, and duplicate keys.
+:::
 
 ## Summary
 

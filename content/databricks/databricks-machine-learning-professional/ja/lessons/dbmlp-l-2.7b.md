@@ -2,29 +2,38 @@
 id: dbmlp-l-2.7b
 exam: databricks-machine-learning-professional
 exam_version: Exam published September 30, 2025; guide updated September 30, 2025
-objective_ids: [dbmlp-2.7]
+objective_ids:
+- dbmlp-2.7
 lang: ja
 title: 監視結果を対応可能な alert にする
 summary: Data profiling metric に threshold、owner、対応手順を設定し、alert を調査につなげて noise を抑えます。
 origin: ai-draft
 sources:
-  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-alerts
-    title: Data profiling alerts
-    checked: '2026-12-19'
-    expect: [alerts, SQL alert]
-  - url: https://docs.databricks.com/aws/en/lakehouse-architecture/operational-excellence/best-practices
-    title: Operational excellence best practices
-    checked: '2026-12-19'
-    expect: [Databricks SQL alert, monitor metrics table]
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-alerts
+  title: Data profiling alerts
+  checked: '2026-12-19'
+  expect:
+  - alerts
+  - SQL alert
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/operational-excellence/best-practices
+  title: Operational excellence best practices
+  checked: '2026-12-19'
+  expect:
+  - Databricks SQL alert
+  - monitor metrics table
 review:
-  expert: { by: '', date: '' }
-  second: { by: '', date: '' }
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
 status: draft
 ---
 
-## Scenario
-
+:::brief シナリオ
 retail forecasting team が各 metric に data profile と SQL alert を作成しました。低volume category の小さな変化で analyst に頻繁に通知が届く一方、freshness metric に担当者がいないため source feed の停止は見逃されます。チームは重要な運用 signal を絞り、threshold を定め、各条件に対応できる担当者を割り当てます。
+:::
 
 ## What you need to know
 
@@ -48,7 +57,7 @@ baseline との比較には、季節性や業務周期が反映されるよう�
 
 Drift alert だけで自動 retraining や promotion を始めないでください。drift は入力の変化を示しますが、model quality の悪化を証明しません。owner は source の変化、sample 数、label の成熟、model version を確認します。automated action は別の validation gate を通し、rollback 条件を定義します。
 
-| Alert element | Example | Why it matters |
+| アラートの要素 | 例 | 必要な理由 |
 |---|---|---|
 | Metric | 必須 feature の null rate | 状態を測る |
 | Window | source cadence に合う完全な1日 | 不完全な期間による誤報を避ける |
@@ -79,22 +88,26 @@ team は development profile で条件を試し、SQL result、通知先、対�
 
 Drift condition の runbook では data type、source 変更、window volume、baseline の妥当性を確認します。Quality condition では model owner が label 完全性を確かめ、model version 別に比較します。Feed freshness alert では platform owner が source job state と ingestion lag を調べます。これにより、alert を context 抜きで解釈せずに済みます。
 
-## Common pitfalls
+:::predict 週次品質アラートが毎時サービングチームを呼び出します。スコアに使うラベルは月曜にしか取り込まれません。アラートのどこを変えるべきですか？
+想定ラベル到着後に品質を評価し、バッチが新しいことを確認します。ラベル欠落はデータ所有者に通知します。サービング担当者がただちに修正できる障害には、別の迅速なシグナルを維持します。
+:::
 
+:::warning よくある落とし穴
 - **対応 owner なしで alert を出す。** 調査可能な team に通知します。
 - **metric 欠落を健康なゼロとみなす。** 出力なしと測定値ゼロを分けます。
 - **volume を考慮せず threshold を決める。** window の完全性と sample size を含めます。
 - **すべての column に alert を作る。** 判断につながるものに絞り、残りは診断に使います。
 - **drift から直接 retraining を起動する。** 先に data と候補 model の quality を検証します。
 - **通知 delivery を試さない。** 信頼する前に経路全体を確認します。
+:::
 
-## Exam focus
-
+:::exam-lens 試験のポイント
 - metric、threshold、window、対応 action から alert を設計する。
 - volume と window size が alert の信頼性に与える影響を説明する。
 - metric output の欠落と低い測定値を区別する。
 - 関連する診断情報とともに担当 owner に通知する。
 - 自動 retraining と promotion を別の validation gate の後に行う。
+:::
 
 ## Summary
 

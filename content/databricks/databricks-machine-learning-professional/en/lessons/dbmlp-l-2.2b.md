@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health analytics team changed a feature transformation and the custom model wrapper in the same pull request. Unit tests for the transformation pass, but the staging endpoint rejects requests because a column name and type differ from the model signature. The release engineer needs tests that detect this contract failure before production traffic is affected.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,78 @@ def test_normalization_handles_null():
 
 The endpoint test records the model version, request schema, response status, and response fields. It compares prediction types and checks the expected number of rows. The team does not require the exact prediction of a nondeterministic model unless it fixes model state and runtime. It does require the endpoint to serve the tested artifact and return a compatible response.
 
-## Common pitfalls
+:::predict The package test passes with a local fixture, but staging returns a response whose prediction field is absent for a request with a null feature. Which evidence should the team capture before changing the model?
+Capture the tested model version, request and response schemas, feature lookup result, endpoint status, and runtime package details. Reproduce the null case with synthetic input in staging to distinguish input-contract, lookup, deserialization, and response-shape failures.
+:::
 
+### Case review: keep test evidence tied to the served contract
+
+A local package test can show that a model loads and produces a result for a fixture. It does not show that the endpoint receives the same schema, resolves the same feature keys, or serializes the result as the consumer expects. Record the version and model URI used by the endpoint, the request fields and types, and the response fields and types. Use one synthetic request that exercises the null feature and one ordinary request as a comparison. This gives the reviewer an observable boundary without exposing personal data.
+
+When a response field is missing, inspect the complete path rather than making an immediate model change. Confirm the feature lookup and fallback behavior, then check whether the input passed validation and whether the model package loaded the expected dependencies. Finally, compare the raw prediction object with the endpoint response shape. An integration test can assert key presence, type, and row count while avoiding exact output assertions for nondeterministic inference. Store the report with the tested version and environment. Clean up temporary staging resources after the check. This evidence makes failures actionable and prevents a passing notebook or local test from being mistaken for proof of endpoint readiness.
+
+```oca-lab
+{
+  "id": "dbmlp-22b-serving-test-boundary",
+  "type": "branch",
+  "title": "Test the full serving boundary with synthetic evidence",
+  "start": "load",
+  "nodes": {
+    "load": {
+      "prompt": "A package test loads the model with a local fixture. In staging, a synthetic request with a null feature returns no prediction field. Which test should be added first?",
+      "choices": [
+        {
+          "label": "Add an isolated endpoint test that records request schema, lookup result, response schema, and model version.",
+          "verdict": "best",
+          "outcome": "The failure is exercised across the serving boundary with evidence tied to the tested artifact.",
+          "explain": "The local package test cannot cover endpoint lookup or serialization.",
+          "next": "request"
+        },
+        {
+          "label": "Repeat the package load test with a larger local fixture.",
+          "verdict": "avoid",
+          "outcome": "The same local boundary is tested again while the staging failure remains unexplained.",
+          "explain": "A larger fixture does not exercise feature lookup or the endpoint response path."
+        }
+      ]
+    },
+    "request": {
+      "prompt": "The endpoint test shows the feature lookup returned no row for the supplied key, while the model package loaded successfully. What should the team check next?",
+      "choices": [
+        {
+          "label": "Change the model output field to a default value without recording a lookup miss.",
+          "verdict": "avoid",
+          "outcome": "The response could hide a key or freshness failure from monitoring.",
+          "explain": "A fallback needs an explicit contract and observable use."
+        },
+        {
+          "label": "Verify key normalization, staging feature-row presence, and the serving identity’s read access using synthetic data.",
+          "verdict": "best",
+          "outcome": "The team can distinguish a malformed key, absent test row, and authorization issue.",
+          "explain": "These checks target the observed missing lookup and keep production data out of the test."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating passing unit tests as an end-to-end guarantee.** Add integration checks at feature and serving boundaries.
 - **Testing only the happy path.** Include nulls, schema changes, missing keys, and boundary values.
 - **Comparing unordered distributed output by row position.** Join by stable keys or compare sorted results.
 - **Using the training notebook environment as the serving test.** Validate in a clean model environment.
 - **Sending real personal data in request fixtures.** Use synthetic or approved test data.
 - **Letting tests share production tables or endpoints.** Use isolated staging resources and cleanup.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish unit, contract, integration, and endpoint tests.
 - Choose representative fixtures for feature and inference edge cases.
 - Validate schemas, feature lookup keys, model signatures, and response shape.
 - Use a clean environment to detect package and deserialization issues.
 - Design staging tests that catch integration failures without exposing production resources.
+:::
 
 ## Summary
 

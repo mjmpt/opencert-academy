@@ -1,14 +1,46 @@
 ---
 id: dbmlp-l-2.5
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
 lang: ja
 title: テーブルに適したLakehouse Monitoringプロファイルを選ぶ
 summary: Snapshot、時系列、Inferenceプロファイルを、データとチームが答えるべき監視上の問いに合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/sap/en/create-lakehouse-monitor
+  title: Create a monitor using the Databricks UI
+  checked: '2026-12-19'
+  expect:
+  - Time series profile
+  - Inference profile
+  - Snapshot profile
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - profile metrics table
+  - drift metrics table
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/observability
+  title: Design observability strategy
+  checked: '2026-12-19'
+  expect:
+  - Inference tables
+  - Endpoint health
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 電力会社は需要予測モデルとリアルタイム停電分類器を運用しています。分析チームはデータ品質、日ごとの需要比較、ラベル到着後の分類器挙動、Servingリクエストの遅延を監視したいと考えています。最初は汎用テーブルに1つのMonitorを作ろうとしましたが、分析ごとに必要なタイムスタンプ、予測値、モデルIDがありません。ML運用担当者は各テーブルに適切なプロファイルを選び、Endpoint健全性と統計的なモデル監視を分離する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -68,22 +100,34 @@ ORDER BY window_start DESC;
 
 デプロイ健全性は運用チームがEndpoint可用性、リクエスト数、レイテンシー、エラー率を別途監視します。データ分布が安定していてもEndpointが遅ければサービス障害になることがあります。Endpointが正常でもDriftアラームがモデル上の問題を示す場合があります。Alertごとの障害原因を診断できる責任者へインシデント手順で通知します。
 
-## よくある落とし穴
+### ケース例: グラフを解釈する前にプロファイルを検証する
 
+リスクチームは推論テーブルの品質グラフが空なので監視が止まったと考えます。最新プロファイル実行は成功していますが、選択時刻列は要求イベント時刻ではなく取り込み時刻で、最新期間のラベル列も未完了です。アナリストはプロファイル種別、ソーステーブル粒度、選択時刻、予測列とラベル列、最新完了実行、指標テーブルの時刻を確認します。これで表示遅延、プロファイル構成の問題、評価可能ラベルの実際の不足を区別できます。
+
+各行がモデル要求を表し、テーブルに予測と遅延到着する結果フィールドがあるため、チームは推論プロファイルを維持します。レビュー済み構成で時刻選択を修正し、想定ラベル遅延を記録し、文書化された参照期間が必要履歴を含むか確認します。精度を解釈する前にチャネル別行数とラベル完全性も比較します。成熟ラベルが少ない小規模チャネルスライスは、急なモデル失敗の証拠ではなく不確実な結果と報告します。ダッシュボードは生成指標から更新しますが、照会可能な証拠は指標テーブルに残します。
+
+レビュー記録にはプロファイル種別、ソース粒度、ベースライン参照、期間、スライス定義、最終成功実行、件数、ラベル利用可否を含めます。成功実行後もグラフが空なら、モデルを変える前に生成済みプロファイルとドリフト指標行、選択列を確認します。表示指標がないことはドリフトゼロや誤差ゼロを意味しません。監視設定と業務性能は別に評価します。
+
+:::predict 推論プロファイル実行は成功しましたが品質グラフは空です。選択時刻は取り込み時刻で、今週のラベルは 31% しか成熟していません。監視停止と判断する前にアナリストは何を検証すべきですか？
+プロファイル種別とソース粒度、イベント時刻列、予測とラベルの選択、最新指標テーブル時刻、参照期間、ラベル網羅率を確認します。遅延ラベルまたは誤った時刻選択で品質ビューが未完成でも、監視停止を証明することにはなりません。
+:::
+
+:::warning よくある落とし穴
 - **時間ウィンドウの問いにSnapshot Profileを使う。** 時刻の意味に合うタイムスタンプを持つTime-series Profileを選びます。
 - **モデルIDなしでInference Profileを作る。** 指標をデプロイバージョンに関連付けられるようモデルIDを保持します。
 - **ラベル欠落をモデル誤りとみなす。** ラベル遅延を考慮し、未確定結果と誤予測を区別します。
 - **Endpoint健全性をモデル品質の代替にする。** インフラ指標と予測品質を別のシグナルとして監視します。
 - **考えられるSliceをすべて追加する。** 運用や公平性の問いに必要なSliceから始め、結果を解釈可能にします。
 - **Monitor出力スキーマを確認せず仮定する。** AlertやDashboard作成前に指標テーブルを検査します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Snapshot、Time-series、Inference Profileをソーステーブルと分析上の問いに対応付けます。
 - Inference Profileに必要なタイムスタンプ、モデルID、予測、ラベル列を特定します。
 - ProfileとDrift指標テーブルがDashboardやAlertをどう支援するか説明します。
 - モデル挙動指標とEndpointインフラ指標を分けます。
 - データ周期とユースケースに合う時間粒度、更新周期、特徴量Sliceを選びます。
+:::
 
 ## まとめ
 

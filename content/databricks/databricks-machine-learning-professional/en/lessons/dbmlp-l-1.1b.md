@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer has two candidate claim classifiers. The first has higher accuracy, but misses more costly claims. The second catches more claims but sends too many cases to manual review. The team must compare them on data that was not used to fit either model and record why one proceeds to staging.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,72 @@ For a parameter comparison, the team can use `CrossValidator` with the pipeline 
 
 After evaluation, the run stores the model artifact, parameters, metric, cutoff date, and slice results. A candidate is not promoted solely because its aggregate score is larger. The reviewer checks required recall, false-positive volume, and critical claim slices. If a candidate fails an agreed condition, it stays out of staging even if another metric improved.
 
-## Common pitfalls
+:::predict On the same time-based holdout, Candidate A has higher accuracy but misses more costly claims; Candidate B has higher recall but exceeds manual-review capacity. Which evidence should decide staging?
+Compare the agreed recall requirement and false-positive ceiling on that same holdout, including critical claim slices. Select only a candidate meeting the operating constraints; accuracy alone does not resolve missed-claim cost or review capacity. Record the threshold and validation basis.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-1b-holdout-branch",
+  "type": "branch",
+  "title": "Choose a claim model for staging",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "On the same time-based holdout, Candidate A has higher accuracy but misses more costly claims. Candidate B catches more claims but creates more manual reviews. What should the reviewer compare?",
+      "choices": [
+        {
+          "label": "Compare recall, false-positive volume, and critical claim slices against the agreed constraints on the shared holdout.",
+          "verdict": "best",
+          "outcome": "The candidates are assessed against the actual operating decision",
+          "explain": "Both candidates use the same time-based observations. The agreed recall and review-capacity limits determine eligibility before a secondary metric ranks candidates.",
+          "next": "threshold"
+        },
+        {
+          "label": "Choose Candidate A because accuracy is the highest aggregate score.",
+          "verdict": "avoid",
+          "outcome": "The decision ignores costly misses and operational review capacity",
+          "explain": "Accuracy can conceal low recall for rare costly claims. The team's stated decision also includes review volume, so one aggregate metric cannot settle staging."
+        }
+      ]
+    },
+    "threshold": {
+      "prompt": "Candidate B meets minimum recall but is slightly over the review ceiling at the current cutoff. What is the defensible next step?",
+      "choices": [
+        {
+          "label": "Promote the candidate because its recall is better and let operations absorb the extra reviews.",
+          "verdict": "avoid",
+          "outcome": "The agreed review-capacity condition is bypassed",
+          "explain": "The release rule includes a review ceiling. A stronger recall value does not remove that requirement or justify an undocumented operating change."
+        },
+        {
+          "label": "Evaluate an operating threshold on validation data against the review ceiling, then retain the threshold and evidence with the candidate.",
+          "verdict": "best",
+          "outcome": "The staging decision has a documented threshold and constraint check",
+          "explain": "A ranking score does not set an operational cutoff. Test the cutoff against error costs and review capacity without changing the held-out evidence after selection."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Fitting preprocessing before splitting.** Fit all learned transformations on training rows only.
 - **Using accuracy for rare events without inspecting class metrics.** Compare precision, recall, and the operational cost of each error.
 - **Randomly splitting related or time-ordered records.** Choose group-aware or temporal validation when the production question requires it.
 - **Treating a ranking metric as a deployment threshold.** Select and record the operating threshold separately.
 - **Comparing candidates on different populations.** Use the same holdout rows, labels, and evaluator where possible.
 - **Searching a large parameter grid without a hypothesis.** Limit the grid and record why each setting is included.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate model fitting from transformation and evaluation.
 - Select a split that matches entity dependence and the production time horizon.
 - Match the Spark evaluator to the task and output columns.
 - Recognize the cost and leakage risks of cross-validation.
 - Compare a candidate with a production model using aligned holdout evidence and relevant slices.
+:::
 
 ## Summary
 

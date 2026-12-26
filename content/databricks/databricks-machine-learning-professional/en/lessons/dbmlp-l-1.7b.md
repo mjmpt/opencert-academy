@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail personalization model needs a customer’s recent activity during each page request. The source table is updated throughout the day, and the application needs low latency. The current endpoint queries a large historical table for every request. The team must choose how to publish online features and define what “fresh enough” means.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,32 @@ request = {
 
 Before launch, the team verifies that the feature view is registered, materialization succeeds after a source update, and the online endpoint can resolve an existing customer key. It checks a new customer with no feature row and confirms the agreed fallback behavior. It also checks feature age when the source has stopped committing data. An endpoint request that returns a prediction is not enough evidence if the feature value is stale.
 
-## Common pitfalls
+:::predict A feature-serving endpoint returns a value for `customer_id=C-1042`, while model serving returns a prediction with an empty segment field. The source refresh completed after the training snapshot. What evidence should the owner compare first?
+Compare the model's captured feature metadata and request contract with the feature-serving lookup, including key normalization, feature age, missing-value handling, and response schema. A successful lookup alone does not establish that the model received the expected value.
+:::
 
+### Case review: distinguish lookup success from usable inference
+
+A support team sees successful HTTP responses from both a feature-serving endpoint and a model endpoint, yet a downstream report has blank segment values. Treat transport success as one signal. Inspect a synthetic request with the exact entity key, then trace the feature lookup result into the model input and the model output into the response contract. This separates a key mismatch from a missing feature and from a response serialization problem.
+
+The review should name the feature definition, expected type, source timestamp meaning, and the behavior for an entity with no stored row. If the lookup uses a different key format from the training set, normalize it at a documented boundary and test both forms. If the value is stale, investigate source activity and materialization timing before changing model code. A fallback can keep a request running while hiding a data-quality failure, so record fallback frequency and define when a request should be rejected. Finally, compare the response schema with the consumer's required fields. Keep these checks separate so a passing endpoint health check cannot mask an invalid feature value or incomplete response.
+
+:::warning Common pitfalls
 - **Using a model endpoint when the consumer needs features only.** Expose online features through feature serving where appropriate.
 - **Assuming elapsed time refreshes a materialized feature.** Check the configured trigger and source commits.
 - **Confusing event time with availability time.** Align training and online freshness semantics.
 - **Leaving entity key normalization implicit.** Validate names, types, and formatting at the request boundary.
 - **Silently defaulting missing values.** Measure fallback use and define when to reject a request.
 - **Checking only endpoint latency.** Monitor feature age, lookup misses, and source refresh completion too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose feature serving or model serving according to the consumer.
 - Explain automatic lookups for models logged with Feature Engineering metadata.
 - Reason about materialization triggers, stale values, and feature expiry.
 - Identify entity keys and request-source values required by the endpoint.
 - Monitor data freshness separately from endpoint health and model quality.
+:::
 
 ## Summary
 

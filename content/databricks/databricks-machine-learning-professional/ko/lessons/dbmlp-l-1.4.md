@@ -1,12 +1,43 @@
 ---
 id: dbmlp-l-1.4
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
 lang: ko
-title: "컴퓨팅 확장과 학습 병렬화 선택"
-summary: "수직·수평 확장을 비교하고 데이터 병렬과 모델 병렬의 차이 및 통신 비용을 구별합니다."
+title: 컴퓨팅 확장과 학습 병렬화 선택
+summary: 수직·수평 확장을 비교하고 데이터 병렬과 모델 병렬의 차이 및 통신 비용을 구별합니다.
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training
+  title: Distributed training
+  checked: '2026-12-19'
+  expect:
+  - Distributed training
+  - Ray
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - pyspark.ml.connect
+  - distributed training
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 미디어 회사는 입력 파이프라인은 빠르지만 GPU를 계속 바쁘게 사용하는 이미지 분류기를 학습합니다. 다른 언어 모델 작업의 가중치는 가속기 하나에 들어가지 않습니다. 플랫폼 팀은 워커를 키울지, 워커를 늘릴지, 예제를 나눌지, 모델 계산을 장치별로 나눌지 판단해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 워커 하나가 한계면 수직 확장
@@ -81,20 +112,26 @@ Trial:
 
 그룹별 작업은 각 그룹 데이터가 워커 메모리에 들어가면 독립 작업으로 배포할 수 있습니다. 하이퍼파라미터 탐색은 독립 trial을 동시에 실행할 수 있습니다. 이것들은 모델 계층을 장치에 나누는 방식과 다릅니다. 운영 계획에는 분산 단위와 워커 간 공유 상태를 명시합니다.
 
-## 흔한 실수
+:::predict 이미지 분류기는 워커 하나에서 학습되고 가속기가 계속 바쁘며, 워커를 두 배로 늘리자 초당 예제 수는 증가했지만 동기화 대기 시간도 늘었습니다. 더 확장하기 전에 무엇을 측정해야 할까요?
+워커 수별 처리량, 동기화, 입력 대기, 리소스 사용량, 검증 품질을 비교하고 유효 배치 동작은 통제합니다. 측정된 이득이 통신 비용과 전체 리소스 비용을 정당화할 때만 수평 확장을 계속합니다. 선형 속도 향상을 가정하지 않습니다.
+:::
+
+:::warning 흔한 실수
 - 병목 측정 전 워커를 늘립니다. CPU, 메모리, 저장소, 가속기, 통신을 프로파일링합니다.
 - 선형 속도 향상을 기대합니다. 동기화, 셔플, 시작, 데이터 접근 비용을 포함합니다.
 - 데이터 워커 추가와 대형 모델을 혼동합니다. 데이터 병렬은 모델 상태를 복제하고 모델 병렬은 나눕니다.
 - 모든 프레임워크가 모델 샤딩을 지원한다고 가정합니다. 프레임워크 문서에서 지원 및 버전을 확인합니다.
 - 학습 동작을 고려하지 않고 배치 크기를 바꿉니다. 최적화 일정과 검증 성능을 재평가합니다.
 - 분산 데이터를 드라이버로 이동합니다. 프레임워크 경계의 데이터 전송과 메모리 한계를 명시합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 워커별 자원이 제한 요인이면 수직 확장을 선택합니다.
 - 독립 작업과 허용 가능한 조정 비용이 있으면 수평 확장을 선택합니다.
 - 무엇을 나누는지에 따라 데이터 병렬과 모델 병렬을 구별합니다.
 - 워크로드 구성요소별 실행 역할로 Spark와 Ray를 비교합니다.
 - 처리량 및 자원 신호를 측정해 확장 효과를 판단합니다.
+:::
 
 ## 요약
 - 수직 확장은 워커 자원을 늘리고 수평 확장은 워커 수를 늘립니다.

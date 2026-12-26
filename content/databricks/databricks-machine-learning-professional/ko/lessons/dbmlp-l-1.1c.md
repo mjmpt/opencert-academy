@@ -1,12 +1,39 @@
 ---
 id: dbmlp-l-1.1c
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ko
-title: "Streaming 및 online 경로에서 Spark ML 모델 점수화"
-summary: "Batch, streaming, request-response 추론을 구별하고 checkpoint, 멱등성, 모델 계약을 각 경로에 맞춥니다."
+title: Streaming 및 online 경로에서 Spark ML 모델 점수화
+summary: Batch, streaming, request-response 추론을 구별하고 checkpoint, 멱등성, 모델 계약을 각 경로에 맞춥니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/structured-streaming/foreach
+  title: Use foreachBatch to write to arbitrary data sinks
+  checked: '2026-12-19'
+  expect:
+  - foreachBatch
+  - micro-batch
+  - at-least-once
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - Real-time serving
+  - Batch inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 전력 회사는 스마트 meter 측정값이 도착하는 대로 점수화합니다. Analytics 팀에는 운영 dashboard용 연속 prediction이 필요하고 별도 고객 앱은 개별 요청에 즉시 응답해야 합니다. 두 경로가 같은 학습 모델을 사용하더라도 고객이 클릭할 때마다 Spark job을 실행하지 않아야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Streaming scoring도 Spark data pipeline
@@ -64,20 +91,26 @@ query = (stream.writeStream
 
 고객 application은 대신 Model Serving endpoint를 호출합니다. Model input signature에 맞는 request payload를 보내고 streaming query의 다음 batch가 처리되기를 기다리지 않습니다. Online 경로는 별도 endpoint health monitoring과 release 검사를 갖습니다. Streaming job은 event prediction을 durable하게 기록하고 분석에 제공합니다.
 
-## 흔한 실수
+:::predict 대시보드에는 미터링 이벤트가 계속 들어오지만, 고객 애플리케이션에는 개별 응답이 필요합니다. 스트리밍 작업은 체크포인트를 사용해 내구성 있는 Delta 예측을 기록하고, 앱은 새 마이크로배치가 실행될 때까지 기다릴 수 없습니다. 앱에는 어떤 경로로 응답해야 할까요?
+요청과 응답 경로에는 Model Serving 엔드포인트를 사용하고, 이벤트 예측을 내구성 있게 기록하는 용도로는 스트리밍 쿼리를 유지합니다. 엔드포인트 페이로드 시그니처, 상태, 지연 시간을 각각 검증합니다. 고객 요청마다 Spark 작업을 시작하지 않습니다.
+:::
+
+:::warning 흔한 실수
 - **각 online 요청에 Spark job을 시작합니다.** 동기 결정에는 request-response serving endpoint를 사용합니다.
 - **`foreachBatch`가 기본적으로 exactly-once라고 생각합니다.** Application에서 sink 작업을 멱등적으로 만들어 at-least-once 처리를 고려합니다.
 - **진행 상태를 고려하지 않고 checkpoint를 옮깁니다.** Restart 및 batch ID 동작을 확인합니다.
 - **각 micro-batch를 driver로 수집합니다.** Scoring과 write를 분산 상태로 유지합니다.
 - **Model이 늦은 event와 중복을 해결한다고 가정합니다.** Stream pipeline에서 해당 정책을 정의합니다.
 - **Endpoint 오류를 model drift로 혼동합니다.** Serving 상태와 prediction 품질을 각 신호로 진단합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Batch, streaming, real-time request-response scoring을 구별합니다.
 - 적합된 model pipeline을 입력 계약에 맞춰 사용합니다.
 - `foreachBatch`의 retry 및 멱등성 요구를 파악합니다.
 - Checkpoint와 output 책임을 streaming pipeline에 둡니다.
 - Model 품질을 query 및 endpoint 상태와 별도로 감시합니다.
+:::
 
 ## 요약
 - Batch는 한정 입력, streaming은 계속되는 event, serving은 동기 요청에 맞습니다.

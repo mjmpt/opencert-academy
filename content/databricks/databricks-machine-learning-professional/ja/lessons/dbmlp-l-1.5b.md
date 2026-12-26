@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-1.5b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
 lang: ja
 title: モデルレビューに役立つExperiment記録を作る
 summary: Nested Run、独自指標、Parameter、Artifact、モデルLineageを整理し、候補を比較、再現できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/runs
+  title: View training results with MLflow runs
+  checked: '2026-12-19'
+  expect:
+  - MLflow run
+  - parameters and metrics
+- url: https://docs.databricks.com/aws/en/mlflow/tracking
+  title: MLflow tracking
+  checked: '2026-12-19'
+  expect:
+  - parameters, metrics, tags, and artifacts
+  - tracking server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 消費者融資チームはNotebookで候補モデルを学習し、現行モデルより検証スコアが高いと報告しました。レビュー時に、どの特徴量Snapshot、しきい値、Library構成でそのスコアが出たか誰も特定できません。ArtifactはWorkspace Folderにありますが、学習データやコードに確実に関連付けられていません。MLエンジニアは次の実験を独立レビュー担当者が評価できる記録にする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -69,19 +94,75 @@ with mlflow.start_run(run_name="rolling-window-90d"):
 
 複数TrialのExperimentでは親またはオーケストレーションコードが候補ごとにNested Runを作り、安定したRun名を記録します。レビュー担当者はFeature Windowで絞り、RecallとFalse Positive Rateを比較し、図を調べてModel Artifactを開けます。Notebook変更後も結果が理解できるよう、コードリビジョンと評価期間を記録します。
 
-## よくある落とし穴
+:::predict 特徴量期間の候補 2 つは `validation_recall=0.84` と報告しましたが、一方の実行は異なる母集団を評価し、サンプル数がありません。公平な比較に不十分なのはどちらの証拠ですか？
+評価母集団とサンプル数が一致しない実行は比較可能ではありません。候補を順位付けする前に指標定義、スライス、サンプル数、しきい値、データ期間を確認します。候補ごとに実行を記録し、指標の説明に役立つレポートはアーティファクトとして保存します。
+:::
 
+### ケースレビュー: カスタム指標をレビュー可能にする
+
+融資チームは、レビュー担当者が全体の再現率だけでなく偽陰性も理解できるよう、特徴量期間を比較します。一方の候補は `validation_recall`、`validation_false_positive_rate`、`validation_rows` を記録し、もう一方は `score` というカスタム値だけを記録します。式、母集団、しきい値、単位、改善方向を文書化しなければ、2 つ目の数値ではレビューの問いに答えられません。両候補で同じ検証データ、陽性クラス、しきい値を使ったか確認します。
+
+特別なスライスから得た指標なら、スライス定義とサンプル数を実行とともに残します。母集団が小さいと数件の変化で指標が大きく動くため、件数は結果を支えるデータ量の証拠になります。判断が学習過程の挙動に依存する場合は指標履歴を保ち、比較可能な step の意味を使います。混同行列や簡潔なレポートは実行アーティファクトとして保存し、数値記録の唯一の代用にしません。ノートブック変更後でも、レビュー担当者が指標を候補、入力設定、コードリビジョン、評価文脈に追跡できるようにします。明確な実行記録は判断を支えますが、その指標が正しい業務目的だと単独で証明するものではありません。
+
+```oca-lab
+{
+  "id": "dbmlp-15b-metric-review",
+  "type": "branch",
+  "title": "指標の証拠で候補を比較する",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "2 つの候補実行はどちらも `validation_recall=0.84` と報告します。実行 A はさらに `validation_false_positive_rate=0.07` と `validation_rows=25000` を記録していますが、実行 B は異なる母集団を使い、サンプル数がありません。レビュー担当者はまず何をすべきですか？",
+      "choices": [
+        {
+          "label": "指標名が一致するので、2 つの再現率を比較する。",
+          "verdict": "avoid",
+          "outcome": "異なる評価母集団を同一のものとして順位付けしてしまいます。",
+          "explain": "ラベル名が一致しても、スライス、しきい値、サンプル基準が一致するとは限りません。"
+        },
+        {
+          "label": "順位付けする前に、実行 B の指標定義、母集団、しきい値、行数を確認する。",
+          "verdict": "best",
+          "outcome": "候補の測定値を比較できるか判断できます。",
+          "explain": "指標の文脈とサンプルの裏付けは証拠の一部であり、飾りではありません。",
+          "next": "select"
+        }
+      ]
+    },
+    "select": {
+      "prompt": "両方の候補で同じ検証期間としきい値を使うようになりました。実行 A は再現率が高く、実行 B は偽陽性率が低いです。リリース要件は再現率を優先しますが、偽陽性率の上限は 0.08 です。次のレビュー手順は何ですか？",
+      "choices": [
+        {
+          "label": "各候補が再現率の目標と偽陽性上限の両方を満たすか確認し、選んだ実行に指標レポートを添付して保持する。",
+          "verdict": "best",
+          "outcome": "選定では指定されたトレードオフを使い、レビュー可能な証拠を候補に付けて残します。",
+          "explain": "単一スコアでは制約違反が隠れますが、記録された指標なら両方の条件を確認できます。"
+        },
+        {
+          "label": "再現率だけで実行 A を選び、リリースノートから偽陽性結果を省く。",
+          "verdict": "avoid",
+          "outcome": "指定された上限に違反する候補を通すおそれがあります。",
+          "explain": "リリース要件には 2 つ目の指標も含まれるため、確認して報告する必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **無関係な候補を1 Runに記録する。** 各候補に固有Runを割り当て、ParameterとMetricを関連付けます。
 - **曖昧なCustom Metric名を使う。** 式、母集団、しきい値、単位、改善方向を文書化します。
 - **数値結果をTagや文字列だけに保存する。** 比較値はMetricとして記録します。
 - **一時Driver Pathだけに図を保存する。** レビュー資料はRun Artifactとして記録します。
 - **登録モデルがExperiment全体だと思う。** 作成Runと評価証拠も保持します。
 - **Artifactに機微データを記録する。** 承認済みレビュー資料だけをデータ制御に従って保存します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Experiment、親Run、子Runを有意義な調査階層に割り当てます。
 - Parameter、Metric、Tag、Artifact、Model Artifactの違いを説明します。
+:::
 
 ## まとめ
 

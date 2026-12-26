@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel company has a seasonal demand model that serves booking recommendations. The candidate passed offline evaluation, but the next deployment overlaps a major holiday traffic peak. The team must choose between switching all traffic at once or gradually moving a measured share. They also need to know which tests can run before release and which risks only appear under real load.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,72 @@ Release gates
 
 The release owner documents why the strategy fits the incident risk and operating capacity. A low-risk internal recommender may tolerate a faster switch. A high-impact decision system may need a longer canary, delayed-label analysis, and approval from a model risk owner. The strategy is a control for exposure, not a substitute for domain governance.
 
-## Common pitfalls
+:::predict The team has two complete environments and can switch the production route in one operation. It proposes sending all requests to the new environment after a smoke test. What risk would a staged canary address?
+A staged canary limits how many live requests encounter a defect before operators can react. The proposed blue-green switch keeps the previous environment available for reversal, but every request after the switch can encounter the defect until traffic moves back. For example, at 1,000 requests per minute, a two-minute detection interval exposes about 2,000 requests after a full switch. At a steady 5% allocation, about 100 reach the candidate in that interval. The smaller sample may take longer to reveal rare problems, so choose an observation rule as well as a traffic fraction.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-3.1c-review",
+  "type": "branch",
+  "title": "Rehearse a traffic reversal",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Both environments pass health checks. What should the operator verify before switching the route?",
+      "choices": [
+        {
+          "label": "Send a representative request to each and identify its serving version.",
+          "verdict": "best",
+          "outcome": "The team has a tested destination in each direction.",
+          "explain": "A health response alone does not demonstrate that either model accepts the client payload.",
+          "next": "second"
+        },
+        {
+          "label": "Retire the old environment to save capacity before switching.",
+          "verdict": "avoid",
+          "outcome": "The immediate return route disappears.",
+          "explain": "Rebuilding the old environment would add recovery time during a failed cutover."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After cutover the agreed error limit is breached. The runbook calls for reversal. How should the operator confirm recovery?",
+      "choices": [
+        {
+          "label": "Save the old routing configuration without applying it.",
+          "verdict": "avoid",
+          "outcome": "Traffic continues to reach the failing version.",
+          "explain": "A saved configuration supports recovery only when it is applied and verified."
+        },
+        {
+          "label": "Restore the prior route and verify response versions and client error rates.",
+          "verdict": "best",
+          "outcome": "The recovery record includes the client outcome.",
+          "explain": "Route configuration and actual responses together show which version handled requests after reversal."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling any two-version deployment a canary.** A canary includes controlled candidate exposure to live traffic.
 - **Assuming blue-green limits exposure.** A complete traffic switch may expose every request at once.
 - **Treating a successful validation as proof of model quality.** It does not establish business performance.
 - **Comparing unmatched periods.** Control for traffic volume, seasonality, and request mix.
 - **Removing the old path before rollback is tested.** Keep it available until release risk is accepted.
 - **Expanding traffic when the sample is inconclusive.** Wait for the agreed evidence threshold or record uncertainty.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare blue-green and canary by routing behavior and exposure.
 - Select a rollout based on risk, traffic, and operational capability.
 - Explain what pre-deployment validation can and cannot establish.
 - Combine offline evaluation, interface testing, endpoint checks, and live evidence.
 - Retain a documented rollback action and prior model path.
+:::
 
 ## Summary
 

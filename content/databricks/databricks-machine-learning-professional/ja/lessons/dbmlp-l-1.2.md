@@ -1,14 +1,38 @@
 ---
 id: dbmlp-l-1.2
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
 lang: ja
 title: 行とグループに分散して学習を拡張する
 summary: Spark MLまたはpandas Function APIを使った分散学習を選び、グループ別モデルでメモリと偏りを管理します。
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - pandas function APIs
+  - Grouped map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売業者は店舗と商品ファミリーごとに需要モデルを学習します。単一のpandasプロセスではメモリが不足し、全体モデルでは地域固有の傾向を捉えられません。データチームは、大きなグループを処理できないワーカーに送らずにグループ処理を並列化する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -77,22 +101,26 @@ group_results = weekly.groupBy("store_id", "family").applyInPandas(
 
 全体モデルを作る場合は、分散特徴量DataFrameを組み立て、対応するSpark ML Estimatorをfitします。代表的なデータを使い、学習時間、指標の品質、スコアリング制約を比較します。Python専用アルゴリズムが必要な場合は、分散実行に対応するか、各ワーカーで学習データを安全に扱えるかを確認します。APIの選択はNotebookで使う言語だけでなく、アルゴリズムの実行方式に従います。
 
-## よくある落とし穴
+:::predict 店舗と商品ファミリーのグループの大半は 20 行未満ですが、1 グループだけが他よりはるかに大きく、単一の pandas プロセスではメモリ不足になります。グループ化 Python 学習を使う前に、チームは何を確認すべきですか？
+グループサイズの分布を測定し、ワーカーメモリの上限を定めます。承認済みデータルールに従って、大きすぎるグループを処理、分割、または除外し、学習済み、スキップ、失敗したグループを照合します。Spark アクションが完了しても、すべてのグループでモデルが作られたとは限りません。
+:::
 
+:::warning よくある落とし穴
 - **全体モデルにgrouped mapを使う。** グループ化すると別々のローカル入力になります。全体モデルが目的ならデータを1つのまま扱います。
 - **Arrowバッチ設定がグループメモリも制限すると考える。** グループ全体がメモリに展開されるため最大サイズを測定します。
 - **グループごとの平均行数しか見ない。** パーセンタイルと最大キーを調べ、偏りを確認します。
 - **小さなグループを無視する。** 最小データ基準と、可視化されたフォールバックまたは例外処理を定めます。
 - **再試行されるタスクコードから副作用を起こす。** 結果を返し、管理された出力段階で永続化します。
 - **スキーマと異なる列を返す。** 列名、必要に応じた順序、Null許容性、型を検証します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 分散EstimatorとDataFrameパイプラインが合う場合にSpark MLを選びます。
 - Python関数を有界パーティションまたは独立グループで実行できる場合にpandas Function APIを選びます。
 - グループ別学習でデータのShuffleが起こり、1グループがメモリに収まる必要がある理由を説明します。
 - グループ別学習で偏りとサンプル不足がリスクとなることを特定します。
 - 全体の分散モデルと多数の独立ローカルモデルを、実行時間だけでなく統計的な目的でも比較します。
+:::
 
 ## まとめ
 

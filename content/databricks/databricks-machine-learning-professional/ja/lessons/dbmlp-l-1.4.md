@@ -1,14 +1,44 @@
 ---
 id: dbmlp-l-1.4
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
 lang: ja
 title: コンピュートの拡張方法と学習並列化を選ぶ
 summary: 垂直、水平スケーリングを比較し、データ並列学習とモデル並列学習、および通信コストを区別します。
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training
+  title: Distributed training
+  checked: '2026-12-19'
+  expect:
+  - Distributed training
+  - Ray
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - pyspark.ml.connect
+  - distributed training
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 メディア企業は画像分類器を学習しています。入力パイプラインは高速ですが、GPUは継続的に高負荷です。別の言語モデルジョブでは、重みが1つのアクセラレーターに収まりません。プラットフォームチームは、ワーカーを増強するか、ワーカーを追加するか、サンプルを複数ワーカーに分配するか、モデル計算を複数デバイスに分割するかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -69,22 +99,26 @@ Trial:
 
 グループ別ジョブでは、各グループのデータがワーカーメモリに収まる場合、独立タスクとしてグループを分散できます。ハイパーパラメーター探索では独立Trialを同時実行できます。これらの並列化は、1つのモデルのレイヤーを複数デバイスに分割する方式とは異なります。運用計画には、分散する作業単位とワーカー間で共有する状態を明記します。
 
-## よくある落とし穴
+:::predict 画像分類器は 1 GPU に収まり、アクセラレーターは高稼働です。ワーカーを 2 倍にすると毎秒の処理例数は増えますが、同期待ちも増えます。さらにスケールする前に何を測定すべきですか？
+各ワーカー数でスループット、同期、入力待ち、リソース使用量、検証品質を比較し、実効バッチの挙動も一定条件で測定します。通信コストと総リソースコストに見合う測定済みの利得がある場合だけ水平スケールを続けます。線形高速化を仮定しないでください。
+:::
 
+:::warning よくある落とし穴
 - **ボトルネックを測定せずにワーカーを追加する。** CPU、メモリ、ストレージ、アクセラレーター、通信をプロファイルします。
 - **線形の高速化を期待する。** 測定に同期、Shuffle、起動、データアクセスのコストを含めます。
 - **データワーカー増加とモデル大型化を混同する。** データ並列ではモデル状態を複製し、モデル並列では状態を分割します。
 - **すべてのフレームワークがモデルシャーディングに対応すると考える。** 選択したフレームワークの文書で対応状況とバージョン要件を確認します。
 - **学習動作を考慮せずバッチサイズを変える。** Optimizerのスケジュールと検証品質を再評価します。
 - **分散データをDriver経由で移動する。** フレームワーク境界での転送とメモリ制約を明確にします。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - ワーカー当たりのリソース上限が主な制約なら垂直スケーリングを選びます。
 - 独立作業を分配でき、調整コストが許容できるなら水平スケーリングを選びます。
 - 分割対象を特定してデータ並列とモデル並列を区別します。
 - 各フレームワークが実行するワークロード要素に基づいてSparkとRayを比較します。
 - スループットとリソース指標を測定し、追加コンピュートの効果を判断します。
+:::
 
 ## まとめ
 

@@ -1,12 +1,44 @@
 ---
 id: dbmlp-l-1.7
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
 lang: ko
-title: "온라인 및 요청 시점 특징 계산 설계"
-summary: "최신성과 지연 요구에 맞춰 온라인 특징 조회, 스트리밍 계산, 요청 시 계산을 선택합니다."
+title: 온라인 및 요청 시점 특징 계산 설계
+summary: 최신성과 지연 요구에 맞춰 온라인 특징 조회, 스트리밍 계산, 요청 시 계산을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Databricks Feature Serving
+  - on-demand features
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/automatic-feature-lookup
+  title: Model Serving with automatic feature lookup
+  checked: '2026-12-19'
+  expect:
+  - automatic feature lookup
+  - Online Feature Store
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/on-demand-features
+  title: On-demand feature computation
+  checked: '2026-12-19'
+  expect:
+  - computed at inference time
+  - request-time inputs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 음식 배달 서비스는 사용자별 식당 순위를 정합니다. 최근 주문액은 하루 동안 바뀌고, 사용자와 식당 간 거리는 현재 요청 위치에 따라 달라집니다. 온라인 팀은 응답 시간 목표가 엄격해 요청마다 Spark 작업을 기다릴 수 없습니다. ML 엔지니어는 온라인 저장소, 스트리밍 계산, 요청 시 계산 중 어떤 특징이 맞는지 정해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 사전 계산값과 요청 시 값 구분
@@ -73,29 +105,41 @@ Databricks 외부의 모델이나 규칙 엔진이 관리된 특징을 직접 �
 음식 배달 요청은 사용자 ID, 현재 위치, 식당 후보를 포함합니다. 최근 주문 총액은 온라인 저장소에서 사용자 키로 조회하고 거리 계산은 현재 위치와 식당 좌표로 요청 시 수행합니다. 이벤트에서 갱신되는 값은 스트리밍 작업이 특징 테이블에 반영합니다. 요청 경로는 작업이 아닌 게시 완료된 값만 읽습니다.
 
 ```text
-Order events -> streaming aggregation -> governed feature definition
-             -> online feature materialization -> Model Serving lookup
+주문 이벤트 -> 스트리밍 집계 -> 관리 대상 특성 정의
+            -> 온라인 특성 구체화 -> Model Serving 조회
 
-Current request location + restaurant key -> on-demand distance function
-                                           -> model input -> ranking response
+현재 요청 위치 + 음식점 키 -> 필요한 시점에 거리 계산
+                         -> 모델 입력 -> 순위 응답
 ```
 
 팀은 특징 나이, 스트리밍 지연, 조회 실패, 요청 계산 시간, 전체 응답 시간을 감시합니다. 필수 특징이 오래됐을 때 안전하게 실패할지, 승인된 대체값을 쓸지 업무 정책으로 정합니다. 누락 입력과 좌표 범위 오류를 포함한 endpoint 계약 테스트를 수행합니다. 민감 필드가 로그에 남지 않는지도 확인합니다.
 
-## 흔한 실수
+:::predict 사기 탐지 엔드포인트가 요청 키를 받지만 최신 프로필 특성은 학습 스냅샷 이후에 새로 고쳐졌고 응답에서 필수 필드 하나가 빠졌습니다. 모델을 변경하기 전에 소유자가 확인해야 할 것은 무엇인가요?
+서빙 계약을 확인합니다. 어떤 값이 요청 시 입력이고 어떤 값을 조회하는지, 프로필의 기대 최신도와 필수 응답 스키마를 살핍니다. 결과를 모델 품질 문제로 단정하기 전에 배포된 특성 및 모델 정의를 학습 경로와 비교합니다.
+:::
+
+### 사례 검토: 모델 출력과 특성 준비 상태 분리하기
+
+서빙 사고는 모델, 특성 경로, 둘 사이의 계약에서 발생할 수 있습니다. 대표 요청, 해당 엔터티에서 조회된 특성 값, 응답 스키마를 수집합니다. 그런 다음 학습 시 정의와 이 값을 비교합니다. 모델이 로드되어 예측을 반환하더라도 오래되었거나 누락된 입력을 받았을 수 있습니다. 반대로 특성 조회 실패만으로 모델 아티팩트 자체가 잘못됐다고 볼 수는 없습니다.
+
+각 입력에 대해 호출자가 제공하는지, 서빙 계층에서 조회하는지, 모델이 요청 시 계산하는지 분류합니다. 조회에 의도한 키를 사용하고 최신도가 애플리케이션 요구와 일치하는지 확인합니다. 대체 로직을 넓히기 전에 누락 키와 null 동작을 검사합니다. 허용적인 기본값은 불완전한 근거를 정상처럼 보이는 응답으로 만들 수 있습니다. 엔드포인트 계약에서 필드를 요구한다면 시험 요청에서 필드와 자료형을 명시적으로 유지합니다. 응답을 기대 스키마와 비교하고 오류 및 지연 근거는 따로 확인합니다. 관찰된 불일치가 상위 경로에 있다면 모델을 교체하는 것보다 특성이나 계약을 좁게 수정하는 편이 안전합니다. 사고를 재현할 수 있도록 응답을 만든 모델 버전과 특성 정의를 기록합니다.
+
+:::warning 흔한 실수
 - 모든 값을 요청마다 계산합니다. 안정된 재사용 특징은 온라인에 구체화할 수 있습니다.
 - 스트리밍 작업이 각 요청의 전체 이벤트를 검색한다고 가정합니다. 유지된 결과를 읽는 구조를 만듭니다.
 - 값이 새로 게시됐다는 이유만으로 정확하다고 봅니다. 키와 시간 창, 규칙을 검사합니다.
 - online store를 직접 임의 접근합니다. 소비자에 적합한 지원 endpoint를 사용합니다.
 - 모델 시간만 측정합니다. 조회, 네트워크, 계산을 포함한 전체 지연을 측정합니다.
 - stale 또는 누락 특징 동작을 정하지 않습니다. 대체와 실패 정책을 문서화합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 온라인 조회, 스트리밍 계산, 요청 시 계산의 차이를 설명합니다.
 - 입력과 신선도 요구에 적합한 특징 패턴을 선택합니다.
 - Feature Serving endpoint와 Model Serving 자동 조회의 소비자 차이를 식별합니다.
 - 최신성, 지연, 누락값에 대한 운영 정책을 설명합니다.
 - 학습과 serving에서 특징 계약을 맞춥니다.
+:::
 
 ## 요약
 - 온라인 조회는 사전 계산한 키 기반 특징을 빠르게 가져옵니다.

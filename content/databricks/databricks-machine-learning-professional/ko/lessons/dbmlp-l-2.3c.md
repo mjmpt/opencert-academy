@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.3c
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
 lang: ko
-title: "Bundle 구성과 환경 인증 정보 분리"
-summary: "비밀을 commit하지 않고 bundle target과 변수로 일관된 ML resource를 환경별 배포합니다."
+title: Bundle 구성과 환경 인증 정보 분리
+summary: 비밀을 commit하지 않고 bundle target과 변수로 일관된 ML resource를 환경별 배포합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/variables
+  title: Bundle variables
+  checked: '2026-12-19'
+  expect:
+  - variables
+  - targets
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/deployment-modes
+  title: Bundle deployment modes
+  checked: '2026-12-19'
+  expect:
+  - development mode
+  - production mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 Machine learning platform 팀은 같은 scoring workflow를 development, staging, production에 배포합니다. 개발자가 편의를 위해 production workspace URL과 endpoint 이름을 local 구성 파일에 복사한 뒤 실수로 commit했습니다. 팀은 중복 구성을 Declarative Automation Bundle target으로 바꾸고 승인된 credential 시스템에 secret을 보관하며 각 환경의 배포 계획을 검토 가능하게 만들어야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Bundle은 resource를 code로 설명
@@ -69,20 +95,34 @@ Production 배포 전에 reviewer는 target, 해석 resource 이름, workspace i
 
 배포가 실패하면 운영자는 재시도하기 전에 선택 target과 실패 단계를 기록합니다. Configuration validation 오류는 source를 수정하고 다시 review해야 합니다. Authentication 오류는 구성 identity와 workspace 접근을 확인해야 합니다. Runtime access 오류는 release identity 권한을 넓히는 대신 job identity의 grant를 조사합니다. 원인별로 실패한 단계에만 수정을 적용합니다. 환경별 비밀이 아닌 해석값도 release 기록에 남깁니다. 어느 catalog, schema, endpoint 이름에 모델이 배포되었는지 확인하고 해당 구성을 목표로 rollback하는 데 도움이 됩니다.
 
-## 흔한 실수
+### 사례: 설정과 자격 증명 분리
+
+CI 실행은 bundle을 구문 분석해도 워크스페이스 접속 시 실패할 수 있습니다. 검토된 변경에서 대상 호스트는 맞지만 보호된 CI 정체성에 필요한 워크스페이스 접근 권한이 없어 인증하지 못합니다. 대응자는 명령, 선택 대상, 인증 방식, 주체 정체성, 실패 단계를 확인합니다. 토큰을 출력하거나 개인 자격 증명을 저장소에 추가하지 않습니다. 설정은 의도한 워크스페이스와 리소스를 설명해야 하고 인증은 지원되는 보호 방식으로 제공해야 합니다.
+
+정체성을 확인한 뒤 팀은 선언된 리소스 검증 및 배포에 필요한 최소 권한만 있는지 확인합니다. 광범위한 관리자 정체성은 리소스 권한 누락을 가릴 수 있고 워크플로 오류의 영향을 키웁니다. 운영자는 먼저 비프로덕션 대상을 검증하고 의도한 실험, 모델, 엔드포인트 참조가 해석되는지 확인한 다음 계획을 검토합니다. 배포에서 상태 차이를 보고하면 선언된 bundle과 현재 워크스페이스 리소스를 비교해 워크스페이스 외부 수정인지 원본 변경인지 확인합니다. 지름길로 상태를 삭제하거나 배포 모드를 바꾸지 않습니다.
+
+안전한 복구에서는 bundle 개정, 대상, 주체, 검증 출력을 함께 관리합니다. 자격 증명이 교체되면 승인 절차로 보호된 CI 설정을 업데이트하고 검증을 다시 실행합니다. 리소스 속성이 지원되지 않거나 워크스페이스 상태와 다르면 원본 정의를 수정하고 차이를 검토합니다. 이후 의도한 대상에 배포하고 결과 리소스 상태를 확인합니다. 이렇게 하면 비밀을 노출하거나 수동 드리프트를 감추지 않고 선언형 설정, 정체성, 적용 리소스 사이의 명확한 연결을 유지할 수 있습니다.
+
+:::predict CI는 bundle을 구문 분석하고 의도한 스테이징 호스트를 해석했지만 설정된 자동화 주체의 워크스페이스 인증은 실패합니다. bundle을 바꾸기 전에 대응자가 확인할 것은 무엇인가요?
+선택 대상, 지원되는 인증 방식, 실제 주체, 보호된 CI 자격 증명 설정, 범위가 제한된 필수 워크스페이스 권한을 확인합니다. 자격 증명을 소스에 넣지 말고 인증 또는 권한 실패와 리소스 설정 결함을 구분합니다.
+:::
+
+:::warning 흔한 실수
 - **Token을 bundle에 commit합니다.** Credential은 지원 identity 및 secret 시스템에 보관합니다.
 - **Production 값을 기본값으로 둡니다.** Production target은 명시적으로 선택하게 합니다.
 - **Workspace마다 bundle 전체를 복제합니다.** Resource 정의는 공유하고 필요한 차이만 분리합니다.
 - **Deployer 권한과 runtime 권한을 혼동합니다.** 각 identity가 실제 사용하는 resource로 시험합니다.
 - **Production plan에서 resource 변경을 보지 않습니다.** 적용 전 해석 plan을 검토합니다.
 - **Validation을 배포로 취급합니다.** Validation은 구성을 확인하고 deployment는 workspace resource를 변경합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Bundle target과 variable이 환경별 배포를 지원하는 방식을 설명합니다.
 - Resource 구성과 인증 credential을 분리합니다.
 - Development 및 production mode의 배포 동작을 구별합니다.
 - 배포 시점과 runtime의 권한 요구를 각각 식별합니다.
 - Production 변경 전에 target 해석과 deployment plan을 검토합니다.
+:::
 
 ## 요약
 - Bundle target은 같은 project resource를 환경별 구성으로 배포합니다.

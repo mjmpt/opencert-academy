@@ -2,29 +2,38 @@
 id: dbmlp-l-2.8b
 exam: databricks-machine-learning-professional
 exam_version: Exam published September 30, 2025; guide updated September 30, 2025
-objective_ids: [dbmlp-2.8]
+objective_ids:
+- dbmlp-2.8
 lang: ja
 title: inference record と遅延する model quality を結び付ける
 summary: logged request、prediction、後から判明する label を使い、遅延 outcome と model error を混同せず本番 quality を測定します。
 origin: ai-draft
 sources:
-  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
-    title: Inference tables for model serving
-    checked: '2026-12-19'
-    expect: [request and response, inference tables]
-  - url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
-    title: Data profiling
-    checked: '2026-12-19'
-    expect: [inference tables, model quality]
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
+  title: Inference tables for model serving
+  checked: '2026-12-19'
+  expect:
+  - request and response
+  - inference tables
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
+  title: Data profiling
+  checked: '2026-12-19'
+  expect:
+  - inference tables
+  - model quality
 review:
-  expert: { by: '', date: '' }
-  second: { by: '', date: '' }
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
 status: draft
 ---
 
-## Scenario
-
+:::brief シナリオ
 subscription company は churn model を使って顧客に継続割引を提示しています。model はすぐ score を返しますが、顧客の結果は数週間後まで判明しません。運用 dashboard では最近の prediction が記録されているのに、quality chart は空です。ML lead は inference record を確定済み outcome と結び付け、未成熟 label を model failure と誤解しないようにします。
+:::
 
 ## What you need to know
 
@@ -52,7 +61,7 @@ Data profiling は時系列 window の metric を計算し、分布や model out
 
 Input drift を測定済み model quality とみなさないでください。label より早く drift を検出できることはありますが、prediction が正しいかは分かりません。逆に、input distribution が安定していても、label process の変更や decision policy の更新で quality が変わる場合があります。両方を監視し、各 metric が測る内容を明記します。
 
-| Data field or measure | Meaning | Operational question |
+| データ項目または指標 | 意味 | 運用上の確認事項 |
 |---|---|---|
 | Request timestamp | model が入力を受け取った時刻 | どの serving cohort でこの prediction が生成されたか |
 | Model version | response を生成した model | release により quality や latency が変わったか |
@@ -85,22 +94,72 @@ Monitoring job は成熟 cohort を model version と segment 別に比較しま
 
 Quality regression の alert は、影響 cohort、model version、件数、label maturity、owner への link を示します。最初の担当者は label feed の遅延、segment の件数不足、deployment や policy の変更を確認します。空の chart だけを見て retraining を決めず、診断後に検討します。
 
-## Common pitfalls
+:::predict 荷物には配送前に 2 つの予測がありました。荷物 ID で結合すると、同じ最終配送イベントが 2 回返ります。1 行を削除してよいですか？
+まず評価単位を定義します。予測ごとのスコアなら両行が有効かもしれません。発送時点の見積もりを評価するなら、その時点で実際に表示した予測を選び、バージョンと時刻を保持します。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-2.8b-review",
+  "type": "branch",
+  "title": "遅延結果を追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "発送画面には最初の予測が表示されました。1 時間後に改訂予測が届きました。発送時の約束を測るにはどちらを使うべきですか？",
+      "choices": [
+        {
+          "label": "配送により近い方の予測を選ぶ。",
+          "verdict": "avoid",
+          "outcome": "後から分かった情報でスコアが有利になります。",
+          "explain": "観測済み誤差で選ぶと、結果を使って評価対象予測を決めることになります。"
+        },
+        {
+          "label": "記録された画面イベントを使って最初の予測を選ぶ。",
+          "verdict": "best",
+          "outcome": "元の約束を評価できます。",
+          "explain": "後の予測は顧客が見積もりを見た時点では得られない情報を使っています。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "配送済み荷物の一部では、再試行後に最終イベントの完全一致コピーが 2 件あります。スコア計算前に何をすべきですか？",
+      "choices": [
+        {
+          "label": "イベント ID を確認し、重複と確認できたコピーを 1 件にする。",
+          "verdict": "best",
+          "outcome": "各発送が 1 回ずつ寄与します。",
+          "explain": "重複結果を残すと再試行された配送が過大に重み付けされます。"
+        },
+        {
+          "label": "イベントが 2 回届いたので両方保持する。",
+          "verdict": "avoid",
+          "outcome": "再試行された荷物が 2 回数えられます。",
+          "explain": "再試行記録は 1 回の配送の再送を表します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **最近の label 欠損を悪い prediction と数える。** 未成熟 outcome を除外するか、その状態を明示します。
 - **緩い timestamp 条件で join する。** 安定 key を使い、重複を検証します。
 - **現在の model version だけで quality を集計する。** 各 prediction を生成した version を保持します。
 - **input drift を outcome quality の代用にする。** それぞれ異なる問いに答えます。
 - **機密 request data を無視する。** access、retention、data minimization を適用します。
 - **cohort 件数なしで metric を報告する。** 分母と label maturity を示します。
+:::
 
-## Exam focus
-
+:::exam-lens 試験のポイント
 - Inference table が request と response の分析にどう役立つか説明する。
 - scoring 時刻と label 利用可能時刻を区別する。
 - quality 計算から未成熟 label を除外する。
 - 十分な sample のある model version と意味のある slice で quality を分析する。
 - feature drift と測定された prediction quality を分ける。
+:::
 
 ## Summary
 

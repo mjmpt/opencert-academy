@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A lending team sees a rise in missing income features and a drop in approval-model precision. A data quality monitor and an inference dashboard produce alerts, but the team currently responds by opening a notebook and retraining by hand. The lead wants the alerts to start a controlled training workflow while preventing a weak candidate from replacing the production model automatically.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,34 @@ For a candidate that passes offline checks, the deployment workflow starts with 
 
 If the alert was caused by a broken upstream source, the source validation stage stops retraining and opens an operational incident. This is preferable to training on incomplete data and producing a new candidate that appears to be a model problem. After the source is repaired, the team can rerun the workflow against a complete window and preserve both run records.
 
-## Common pitfalls
+### Worked example: Treat a trigger as the start of evaluation
 
+A model registry update starts a workflow after a candidate version is created. The trigger proves that the event was observed; it does not prove that the candidate passed acceptance or should receive production traffic. The workflow first reads the candidate identity and compares it with a stable reference on the same evaluation data and defined metrics. It checks that the evaluation dataset is complete, the model signature matches the expected input, and the comparison includes the relevant segments. If required labels are delayed, the workflow uses only metrics that can be supported at that point and keeps a later quality check scheduled.
+
+A validation gate records the candidate, reference, data snapshot, metric results, thresholds, and evaluation time. A failure leaves the candidate available for investigation but blocks promotion. Passing the gate produces a release decision for an authorized owner; the trigger does not grant deployment permission. Before any deployment, the workflow verifies its target, identity, endpoint configuration, and artifact version. Post-deployment checks confirm endpoint readiness and a synthetic request. Monitoring then tracks serving errors and later outcome quality, which answer different questions than pre-deployment evaluation.
+
+The operational design also accounts for duplicate or delayed events. A retried trigger should not create repeated promotion actions, and a later event should not silently replace the candidate under review. The workflow stores a run identifier and resolved artifact version, uses bounded retries for transient failures, and sends unresolved cases to an owner. If a data or configuration check fails, the team records the failed condition and does not convert it into an automatic pass. These controls keep event automation repeatable while leaving release authority with the documented approval process.
+
+:::predict A registry event starts evaluation for candidate version 24, but its label coverage is only 62% against a required 90% gate; what should happen before any deployment?
+Record the candidate, evaluation window, label coverage, and failed gate; keep the candidate from promotion and route the evidence to its owner. The trigger starts validation but does not override the acceptance threshold or grant deployment approval.
+:::
+
+:::warning Common pitfalls
 - **Promoting every retrained model immediately.** Separate candidate creation, validation, comparison, and deployment.
 - **Triggering on a stale or incomplete monitor result.** Validate metric timestamps and source completeness before training.
 - **Selecting on accuracy alone for an imbalanced task.** Choose measures that reflect the decision costs and probability use.
 - **Comparing against a moving latest model version.** Record the intended production alias or pin the reference version.
 - **Allowing duplicate alerts to race.** Make runs identifiable and control concurrent triggers and promotion.
 - **Confusing registry presence with live deployment.** Verify aliases, endpoint configuration, traffic, and a real request after promotion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish scheduled retraining from alert-triggered retraining.
 - Design workflow stages that validate data and the candidate before deployment.
 - Select model candidates with agreed metrics and comparable evaluation data.
 - Use a stable production reference when evaluating a candidate over time.
 - Explain why registration and deployment are separate lifecycle steps.
+:::
 
 ## Summary
 

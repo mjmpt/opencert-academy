@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fraud team uses a classifier from a framework that MLflow does not package with the preprocessing it needs. Each request must apply a log transform, load a calibration artifact, and return a probability with a review label. The engineer needs one deployable model object that preserves the code and files required at inference, can be registered in Unity Catalog, and can be queried through a supported serving interface.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,26 @@ response = client.predict(
 
 The endpoint should be tested with a small valid request, a missing-column request, and representative boundary values. The engineer checks endpoint metrics and inference logs after deployment. If the model requires an updated artifact or preprocessing rule, the team logs and registers a new model version and deploys it through the release workflow rather than modifying files behind the current version.
 
-## Common pitfalls
+:::predict A custom model returns probabilities in a notebook and class names through its packaged prediction method. Which output should an integration test inspect?
+Load the packaged model through its PyFunc interface and call the prediction method with representative input. Compare the returned names, shape and types with the client contract. Notebook probabilities exercise a different path.
+:::
 
+:::warning Common pitfalls
 - **Writing custom code for a framework that already has an adequate native flavor.** Use custom PyFunc only when custom behavior or framework support requires it.
 - **Loading artifacts inside every prediction call.** Load reusable files in `load_context` and package them with the model.
 - **Depending on notebook-local files or undeclared packages.** Package code and artifacts and validate the serving environment.
 - **Registering without a clear input contract.** Include and test an input example and model signature.
 - **Assuming the endpoint is queryable before it is ready.** Check readiness and send a representative request after deployment.
 - **Putting credentials in source or request data.** Use approved machine authentication and keep credentials in protected runtime configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a custom PyFunc when preprocessing, postprocessing, unsupported frameworks, or request logic require it.
 - Distinguish per-request work in `predict` from one-time artifact loading in `load_context`.
 - Explain how packaged artifacts and Unity Catalog registration support deployment and governance.
 - Query a Model Serving endpoint through the UI, REST API, or supported SDK.
 - Verify model schema, endpoint readiness, authentication, and response behavior.
+:::
 
 ## Summary
 

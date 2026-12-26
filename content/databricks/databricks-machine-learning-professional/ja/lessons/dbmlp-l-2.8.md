@@ -1,14 +1,46 @@
 ---
 id: dbmlp-l-2.8
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
 lang: ja
 title: 推論品質とサービング健全性を監視する
 summary: Inferenceテーブルでモデル挙動を追跡し、Endpoint Telemetryで可用性、遅延、処理量、エラーを診断します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/observability
+  title: Design observability strategy
+  checked: '2026-12-19'
+  expect:
+  - Endpoint health
+  - Inference tables
+  - latency, and throughput
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
+  title: Log requests and responses on custom model serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - request and response
+  - inference tables
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - ground truth
+  - prediction quality metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売会社の推薦Endpointは稼働していますが、新製品の順位が低いという顧客苦情が増えています。同じ時期、別のDashboardは販促中にリクエストレイテンシーが高いと報告しています。モデル責任者は予測品質傾向とServingインフラ問題を区別し、各事象に適切な証拠を使う必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -73,22 +105,26 @@ ORDER BY scoring_day DESC;
 
 インシデントレビューではEndpointのデプロイバージョン、遅延傾向、要求負荷、モデル品質変化を別々に記録します。対応はコンピュート構成変更、Endpoint Rollback、特徴量データ修復、新規学習候補などです。観測症状に基づいて判断すると、サービス信頼性とモデル性能を混同せずに済みます。
 
-## よくある落とし穴
+:::predict デプロイ後に要求レイテンシが 2 倍になりました。完了した予測のうち正解と判定された割合は変わりませんが、クライアントタイムアウトは 3 倍です。スコア不変だけでトラフィック拡大を続けてよいですか？
+拡大を止め、バージョンごとのレイテンシとタイムアウトを調べます。品質計算ではタイムアウトした要求が除外されているため、利用者に適時予測が届いている証拠にはなりません。
+:::
 
+:::warning よくある落とし穴
 - **Endpointが正常ならモデルも正常と思う。** 予測品質とラベル付き結果を別途確認します。
 - **指標不良をEndpoint障害と思う。** Endpoint Telemetryとモデル品質証拠を独立して確認します。
 - **予測をGround Truthとして使う。** 実結果を結合しラベル成熟度とカバレッジを示します。
 - **複数Servingバージョンをまとめて集計する。** モデルバージョンを記録に保持し個別比較します。
 - **小規模または古いラベル付き標本でAlertする。** 品質Alertにデータ十分性と更新確認を含めます。
 - **不要な機微リクエスト列を記録する。** 入力を最小化し、Inferenceテーブルのアクセスと保持を管理します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - モデル品質傾向をServing健全性やインフラ指標から区別します。
 - Inferenceテーブルで予測分析と結果入手後の評価を行います。
 - レイテンシー、要求数、エラー率、CPU、メモリをEndpointシグナルとして解釈します。
 - 時間、モデルバージョン、関連特徴量Sliceで監視を分けます。
 - ラベルカバレッジ、データ量、しきい値、責任者を含むAlertを設計します。
+:::
 
 ## まとめ
 

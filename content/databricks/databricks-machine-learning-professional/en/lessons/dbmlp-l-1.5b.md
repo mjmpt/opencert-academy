@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consumer lending team trained a candidate model in a notebook and reported a higher validation score than the current version. During review, nobody can determine which feature snapshot, threshold, or library configuration produced that score. The artifact is present in a workspace folder, but the team cannot connect it reliably to the training data or code. The ML engineer must make the next experiment useful to an independent reviewer.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,78 @@ with mlflow.start_run(run_name="rolling-window-90d"):
 
 For an experiment with several trials, the parent or orchestration code creates a nested run for each candidate and records a stable run name. The reviewer can then filter by feature window, compare recall and false-positive rate, inspect the chart, and open the model artifact. The team includes the code revision and evaluation period so the result remains understandable after the notebook changes.
 
-## Common pitfalls
+:::predict Two feature-window candidates report `validation_recall=0.84`, but one run evaluated a different population and omitted its sample count. Which candidate evidence is insufficient for a fair comparison?
+The run without the matching evaluation population and sample count is not comparable. Confirm the metric definition, slice, sample count, threshold, and data window before ranking candidates; record each candidate in its own run and preserve a report as an artifact when it helps explain the metric.
+:::
 
+### Case review: make a custom metric reviewable
+
+A lending team compares feature windows because reviewers need to understand false negatives as well as overall recall. One candidate logs `validation_recall`, `validation_false_positive_rate`, and `validation_rows`; another logs only a custom value called `score`. The second number cannot answer the review question until its formula, population, threshold, units, and direction of improvement are documented. Ask whether both candidates used the same validation data and whether the same positive class and threshold were applied.
+
+If a metric comes from a special slice, retain the slice definition and sample count with the run. A small population can make a measure move sharply when only a few records change, so the count is evidence about how much support the result has. Keep metric history when the decision depends on training behavior across steps, and use comparable step meanings. Store a confusion matrix or concise report as a run artifact, not as the only numeric record. The reviewer should be able to trace the metric to its candidate, input settings, code revision, and evaluation context after the notebook has changed. A clear run record supports a decision; it does not by itself establish that the chosen metric is the correct business objective.
+
+```oca-lab
+{
+  "id": "dbmlp-15b-metric-review",
+  "type": "branch",
+  "title": "Compare candidates with metric evidence",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "Two candidate runs both report `validation_recall=0.84`. Run A also logs `validation_false_positive_rate=0.07` and `validation_rows=25000`; Run B used a different population and has no sample count. What should the reviewer do first?",
+      "choices": [
+        {
+          "label": "Compare the two recall values because the metric names match.",
+          "verdict": "avoid",
+          "outcome": "The ranking treats different evaluation populations as equivalent.",
+          "explain": "A matching label does not establish a matching slice, threshold, or sample basis."
+        },
+        {
+          "label": "Request Run B’s metric definition, population, threshold, and row count before ranking it.",
+          "verdict": "best",
+          "outcome": "The reviewer can determine whether the candidate measurements are comparable.",
+          "explain": "Metric context and sample support are part of the evidence, not optional decoration.",
+          "next": "select"
+        }
+      ]
+    },
+    "select": {
+      "prompt": "Both candidates now use the same validation window and threshold. Run A has higher recall, while Run B has lower false-positive rate. The release requirement prioritizes recall but caps false positives at 0.08. What is the next review step?",
+      "choices": [
+        {
+          "label": "Check whether each candidate meets both the recall objective and the false-positive cap, then retain the metric report with the selected run.",
+          "verdict": "best",
+          "outcome": "Selection uses the stated tradeoff and leaves reviewable evidence attached to the candidate.",
+          "explain": "A single score could hide a constraint violation; the logged measures expose both conditions."
+        },
+        {
+          "label": "Choose Run A from recall alone and omit the false-positive result from the release note.",
+          "verdict": "avoid",
+          "outcome": "The decision may pass a candidate that violates the stated cap.",
+          "explain": "The release requirement includes a second metric, so it must be checked and reported."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using one run for many unrelated candidates.** Give each candidate a run whose parameters and metrics stay attached.
 - **Logging an ambiguous custom metric.** Document its formula, population, threshold, units, and direction.
 - **Storing numeric results only as tags or text.** Log comparable measures as metrics.
 - **Saving charts to a temporary driver path only.** Log review files as run artifacts.
 - **Treating a registered model as the full experiment record.** Keep its producing run and evaluation evidence.
 - **Logging sensitive data in artifacts.** Store only approved review material and follow data controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign experiments, parent runs, and child runs to a meaningful investigation hierarchy.
 - Distinguish parameters, metrics, tags, artifacts, and model artifacts.
 - Add custom metrics with stable definitions for candidate comparison.
 - Preserve the link between an execution, its model, its code, and its evaluation.
 - Use review evidence to select a candidate rather than relying on a notebook output.
+:::
 
 ## Summary
 

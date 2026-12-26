@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-1.4b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
 lang: ko
-title: "분산 학습에서 병렬화 방법 선택"
-summary: "GPU 학습의 병목을 측정하고 DDP, 모델 상태 샤딩, 수직 및 수평 확장 중 알맞은 접근을 고릅니다."
+title: 분산 학습에서 병렬화 방법 선택
+summary: GPU 학습의 병목을 측정하고 DDP, 모델 상태 샤딩, 수직 및 수평 확장 중 알맞은 접근을 고릅니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ai-runtime/examples/gpu-ddp
+  title: Distributed Data Parallel training
+  checked: '2026-12-19'
+  expect:
+  - full model is replicated
+  - data batches are split
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Best practices for performance efficiency
+  checked: '2026-12-19'
+  expect:
+  - Vertical scaling
+  - Horizontal scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 미디어팀은 GPU compute에서 image classifier를 학습합니다. 모델은 GPU 하나에 들어가지만 학습 epoch가 릴리스 일정보다 오래 걸립니다. 다른 팀에는 accelerator 메모리 하나에 들어가지 않는 더 큰 network가 있습니다. 두 팀 모두 GPU 추가를 요청하지만 제약이 다릅니다. Platform engineer는 각 workload에 알맞은 병렬화 방식을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 확장 전에 병목 진단
@@ -58,20 +84,72 @@ training_config = {
 
 두 번째 팀은 memory profile로 완전한 모델 복사본 하나가 GPU에 들어가지 않음을 확인합니다. DDP 복제본을 늘리는 대신 framework가 지원하는 샤딩 방법을 평가합니다. Model 크기, peak accelerator memory, throughput, 통신 시간, validation score를 기록합니다. 샤딩 뒤 input pipeline이 병목이 되면 data loading을 별도로 개선합니다.
 
-## 흔한 실수
+:::predict 두 번째 팀의 전체 모델 복제본은 GPU 하나의 메모리를 초과하지만, 이미지 분류기는 각 GPU에 들어가고 예제 처리량이 병목입니다. 두 팀 모두 DDP 워커를 추가해야 할까요?
+프레임워크와 입력 경로가 지원한다면 분류기에 DDP를 사용하고 동기화와 배치 영향을 측정합니다. 메모리를 초과하는 모델에는 지원되는 FSDP 또는 DeepSpeed 같은 상태 샤딩을 검토합니다. DDP 복제본만으로는 GPU 하나에 들어가지 않는 모델을 해결할 수 없습니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-1-4b-parallelism-branch",
+  "type": "branch",
+  "title": "병목 리소스에 맞는 병렬화 선택",
+  "start": "classifier",
+  "nodes": {
+    "classifier": {
+      "prompt": "이미지 분류기는 GPU 하나에 들어가고 대부분의 시간을 계산에 씁니다. 두 워커 시험에서 초당 예제 수는 늘었지만 동기화 대기가 추가됩니다. 다음으로 무엇을 평가해야 할까요?",
+      "choices": [
+        {
+          "label": "워커 네 개면 워커 하나보다 처리량이 정확히 네 배가 된다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "통신과 입력 비용을 고려하지 않았습니다",
+          "explain": "워커는 업데이트를 동기화하고 데이터를 공급받아야 합니다. 워커 수를 직접적인 속도 배수로 보지 말고 확장 곡선을 측정합니다."
+        },
+        {
+          "label": "워커를 더 추가하기 전에 처리량, 동기화, 입력 대기, 유효 배치 동작, 검증 품질을 비교합니다.",
+          "verdict": "best",
+          "outcome": "측정한 속도와 모델 동작으로 확장 여부를 결정합니다",
+          "explain": "전체 복제본이 GPU마다 들어가므로 데이터 병렬화가 도움이 될 수 있습니다. 하지만 이득은 선형이 아니며 전역 배치 동작을 바꾸면 수렴에 영향을 줄 수 있습니다.",
+          "next": "large-model"
+        }
+      ]
+    },
+    "large-model": {
+      "prompt": "두 번째 모델의 전체 복제본은 GPU 하나의 메모리를 초과합니다. 첫 대응으로 DDP 복제본을 늘려야 할까요?",
+      "choices": [
+        {
+          "label": "GPU를 추가하면 모델 상태가 자동으로 나뉘므로 DDP 복제본을 사용합니다.",
+          "verdict": "avoid",
+          "outcome": "전체 모델이 여전히 각 GPU에 들어가지 않을 수 있습니다",
+          "explain": "DDP는 전체 모델을 복제하고 데이터 배치를 나눕니다. 메모리를 초과하는 모델 복제본을 샤딩하지는 않습니다."
+        },
+        {
+          "label": "프레임워크의 모델 상태 샤딩 지원을 확인한 다음 대표 실행에서 최대 메모리, 통신, 수렴을 측정합니다.",
+          "verdict": "best",
+          "outcome": "모델 메모리 제약에 맞는 해결책을 선택합니다",
+          "explain": "지원되는 샤딩 방식은 복제본 하나가 들어가지 않을 때 모델 상태를 분산할 수 있습니다. 그래도 메모리와 통신 비용을 측정해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **단일 process code에 worker만 추가합니다.** Training framework가 각 worker를 시작하고 사용하는지 확인합니다.
 - **완전한 모델이 GPU 하나에 들어가지 않는데 DDP를 사용합니다.** 지원되는 model state 샤딩을 평가합니다.
 - **수평 확장이 선형이라고 가정합니다.** 동기화, 입력 대기, 처리량을 측정합니다.
 - **전체 batch 크기 변화를 무시합니다.** Worker별 batch와 worker 수가 달라지면 학습 동작을 재검증합니다.
 - **Model weight만 확인합니다.** Gradient, optimizer state, activation, 임시 tensor도 메모리를 씁니다.
 - **Profile 전에 compute를 늘립니다.** Accelerator가 놀고 있다면 입력 또는 preprocessing 병목부터 개선합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 수직 확장과 수평 확장을 구별합니다.
 - 전체 모델 복사본이 각 worker에 들어가고 batch 분할의 이점을 얻을 때 DDP를 선택합니다.
 - 모델 상태가 accelerator 하나에 들어가지 않으면 지원되는 샤딩을 선택합니다.
 - 동기화, 입력 처리량, batch 의미, weight 외 메모리도 고려합니다.
 - Worker 사용과 validation 결과를 측정해 분산 실행을 확인합니다.
+:::
 
 ## 요약
 - 확장 전에 모델, 입력, 메모리, 동기화 중 실제 병목을 찾습니다.

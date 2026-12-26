@@ -1,12 +1,44 @@
 ---
 id: dbmlp-l-2.7
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.7
 lang: ko
-title: "사용자 정의 지표와 특징 slice로 모니터링 확장"
-summary: "업무별 측정값과 유용한 slice를 모니터링 결과에 추가하고, 명확한 기준과 대응을 갖춘 경보를 담당자에게 전달합니다."
+title: 사용자 정의 지표와 특징 slice로 모니터링 확장
+summary: 업무별 측정값과 유용한 slice를 모니터링 결과에 추가하고, 명확한 기준과 대응을 갖춘 경보를 담당자에게 전달합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/sap/en/create-lakehouse-monitor
+  title: Create a monitor using the Databricks UI
+  checked: '2026-12-19'
+  expect:
+  - Custom metrics
+  - slicing expressions
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - metric tables
+  - column_name
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/operational-excellence/best-practices
+  title: Best practices for operational excellence
+  checked: '2026-12-19'
+  expect:
+  - Databricks SQL alert
+  - monitor metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 택배 회사는 배송 시간 예측 모델을 모니터링합니다. 기본 데이터 profile은 일반적인 열 통계를 보여주지만, 운영팀은 계약 시간보다 늦은 배송 비율을 알고 배송 지역 및 운송사 유형에 따른 성능도 비교하려 합니다. 팀은 많은 slice를 추가해 수백 개의 잡음 섞인 metric 행을 만들었지만 담당자는 명확하지 않습니다. 모니터링 담당자는 운영 질문에 답하는 지표와 관리 가능한 slice를 정하고, 정해진 대응을 일으키는 경보를 만들어야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 사용자 정의 metric은 업무 측정을 표현
@@ -64,20 +96,72 @@ WHERE window.start >= current_timestamp() - INTERVAL 2 DAYS
 
 각 alert 유형에 대해 runbook은 metric 담당자, 데이터 source 담당자, 대응 목표, 다음 진단 단계를 지정합니다. 정기 모니터링 검토에서 더 이상 조치로 이어지지 않는 slice를 제거합니다. 그러면 모델과 업무 과정이 바뀌어도 dashboard를 읽기 쉽고 경보 전달도 유용하게 유지할 수 있습니다.
 
-## 흔한 실수
+:::predict 전체 오류율은 8%에서 7%로 낮아졌습니다. 야간 배송에서는 주문 점유율이 절반으로 줄었지만 오류율이 9%에서 16%로 올랐습니다. 운영 검토에 어떤 결과를 포함해야 할까요?
+각 기간의 오류율과 주문 수를 모두 보고합니다. 어려운 주문의 비중이 작아지면 야간 서비스가 악화되어도 종합 결과는 좋아질 수 있습니다. 원인을 단정하기 전에 동일한 슬라이스를 기준선과 비교합니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2.7-review",
+  "type": "branch",
+  "title": "야간 배송 예상치 조사",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "야간 주문 80건 중 최종 배송 시각이 있는 건은 20건뿐입니다. 분석가는 오류를 어떻게 보고해야 할까요?",
+      "choices": [
+        {
+          "label": "대기 중인 주문 60건을 모두 정확한 것으로 계산합니다.",
+          "verdict": "avoid",
+          "outcome": "측정된 오류율이 희석됩니다.",
+          "explain": "실제 배송 시각이 없으면 예상치를 평가할 수 없습니다."
+        },
+        {
+          "label": "일치하는 주문 20건의 오류를 범위와 함께 보고합니다.",
+          "verdict": "best",
+          "outcome": "보고서에 범위가 25%라고 표시됩니다.",
+          "explain": "나머지 60건의 결과는 알 수 없습니다. 독자는 슬라이스 중 얼마나 많은 데이터가 기여했는지 확인할 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "일치한 주문은 모두 한 물류 거점에서 왔습니다. 분석가는 다음으로 무엇을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "물류 거점별 레이블 도착 시점을 비교하고 레이블이 충분히 성숙한 기간으로 다시 분석합니다.",
+          "verdict": "best",
+          "outcome": "비교에 보고가 느린 물류 거점도 포함됩니다.",
+          "explain": "더 일찍 보고하는 거점은 경로와 오류율도 다를 수 있습니다."
+        },
+        {
+          "label": "측정된 비율을 즉시 모든 물류 거점에 적용합니다.",
+          "verdict": "avoid",
+          "outcome": "보고서가 한 거점을 전체 네트워크의 대표로 가정합니다.",
+          "explain": "누락된 거점에서는 이 추정치의 오류에 기여할 기회가 없었습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **정의가 불명확한 metric을 만듭니다.** 수식, 분모, 기간, null 정책, 담당자를 문서화합니다.
 - **모든 열을 slice로 만듭니다.** 업무 조치와 표본 기준이 명확한 소수의 segment만 사용합니다.
 - **null 또는 오래된 metric을 정상값처럼 경보 처리합니다.** 갱신 상태, 데이터량, metric 유효성을 확인합니다.
 - **근거 없이 threshold를 정합니다.** 서비스 요구나 문서화된 기준선에서 한도를 정합니다.
 - **모든 지표 변화를 모든 사람에게 보냅니다.** 심각도와 실제 조치 역할에 맞게 전달합니다.
 - **Drift 경보를 자동 재배포 지시로 취급합니다.** 원인과 모델 성능을 먼저 조사합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 측정 방식에 따라 aggregate, derived, drift 사용자 정의 metric을 선택합니다.
 - Feature slice가 진단에 주는 이점과 과도한 slice가 만드는 잡음을 설명합니다.
 - Metric, threshold, 기간, 데이터 충분성, 담당자를 포함한 경보 조건을 설계합니다.
 - 모니터링 출력을 dashboard와 SQL alert에 연결합니다.
 - 입력 drift 조사와 재학습 또는 배포 결정을 구별합니다.
+:::
 
 ## 요약
 - 사용자 정의 metric은 기본 profile 통계에 없는 업무 측정값을 추가합니다.

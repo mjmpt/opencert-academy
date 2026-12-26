@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company needs to tune a churn model before a seasonal campaign. Each trial trains a single-node scikit-learn estimator, but the search space is large enough that sequential execution misses the release window. The platform engineer must choose a supported parallel search pattern and make results comparable across workers.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,72 @@ The team checks that parameter values and metrics appear in the intended MLflow 
 
 After the study completes, the team does not automatically deploy the best trial. It retrains or packages the selected candidate using the production training path, evaluates it on the reserved holdout, and records the model version. Search ranking chooses a candidate for further validation; it does not replace release validation.
 
-## Common pitfalls
+:::predict Forty single-node scikit-learn trials must finish before a seasonal release. The selected Optuna integration writes to MLflow, but worker authentication and child-run tracking have not been tested. What is the safe next step?
+Run a small parallel batch first, verify worker authentication and that each trial’s parameters, metrics, and status reach the intended MLflow experiment. Increase concurrency gradually only after the tracking and resource behavior are correct; do not launch the full search on an unverified setup.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-3b-distributed-search-branch",
+  "type": "branch",
+  "title": "Validate a parallel trial search",
+  "start": "trial",
+  "nodes": {
+    "trial": {
+      "prompt": "The campaign search uses single-node scikit-learn trials. Optuna can run four trials in parallel, but worker authentication and MLflow tracking have not been checked. What should the engineer do first?",
+      "choices": [
+        {
+          "label": "Launch all forty trials so the cluster can reveal any tracking problems under real load.",
+          "verdict": "avoid",
+          "outcome": "A tracking or authentication failure can waste the full search budget",
+          "explain": "The worker setup is unverified. A small parallel batch can validate the integration and resource behavior before a large time-sensitive search."
+        },
+        {
+          "label": "Run a small parallel batch and verify worker access plus trial parameters, metrics, and statuses in the intended experiment.",
+          "verdict": "best",
+          "outcome": "The search boundary is tested before concurrency grows",
+          "explain": "The chosen integration must let workers authenticate and write comparable trial evidence to MLflow. Check that evidence before increasing the trial count.",
+          "next": "failure"
+        }
+      ]
+    },
+    "failure": {
+      "prompt": "In the test batch, one trial fails because a worker restarts; another fails with the same invalid parameter combination on retry. Which failure should be retried?",
+      "choices": [
+        {
+          "label": "Retry the worker interruption if the integration documents safe retry behavior; preserve the deterministic parameter failure as failed evidence.",
+          "verdict": "best",
+          "outcome": "Transient infrastructure failure is separated from invalid configuration",
+          "explain": "The worker interruption may be transient. Repeating a deterministic invalid configuration wastes resources and does not change its cause."
+        },
+        {
+          "label": "Retry both trials repeatedly until every trial has a score.",
+          "verdict": "avoid",
+          "outcome": "Invalid trials consume budget and obscure the search record",
+          "explain": "A completed score is not a suitable goal when a parameter combination is invalid. Track failed trials separately and retry only failures with a justified transient cause."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing parallel trial execution with distributed model fitting.** Decide whether Spark or Ray distributes trials, the model fit, or both.
 - **Launching too many concurrent trials.** Reserve capacity for data preparation and keep cluster utilization within limits.
 - **Using inconsistent data splits across trials.** That makes the metric comparison noisy and hard to interpret.
 - **Forgetting shared study storage or worker credentials.** Workers then lose coordination or fail to log results.
 - **Reversing the objective direction.** Verify whether the study minimizes loss or maximizes a score.
 - **Promoting the top trial without final validation.** Evaluate the candidate through the production validation pipeline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Optuna or Ray Tune based on the workload and execution model.
 - Describe shared Optuna state using MLflow storage and Spark executors.
 - Structure Ray task results as nested MLflow child runs under a parent.
 - Distinguish trial parallelism from parallel training inside a model.
 - Identify why concurrency, metric direction, and final validation affect candidate quality.
+:::
 
 ## Summary
 

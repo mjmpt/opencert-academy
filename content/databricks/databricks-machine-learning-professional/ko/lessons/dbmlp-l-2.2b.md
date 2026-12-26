@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
 lang: ko
-title: "Feature, model, serving interface 함께 시험"
-summary: "Schema, feature lookup, model signature, prediction endpoint를 위한 계약 test와 staging integration 검사를 추가합니다."
+title: Feature, model, serving interface 함께 시험
+summary: Schema, feature lookup, model signature, prediction endpoint를 위한 계약 test와 staging integration 검사를 추가합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - Integration tests run all pipelines
+  - temporary endpoint
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-pre-deployment-validation
+  title: Validate a model before deploying it to Model Serving
+  checked: '2026-12-19'
+  expect:
+  - clean environment
+  - sample request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 Health analytics 팀이 하나의 pull request에서 feature 변환과 custom model wrapper를 함께 변경했습니다. 변환 unit test는 통과했지만 staging endpoint가 model signature와 다른 열 이름 및 유형 때문에 요청을 거부합니다. Release engineer는 production traffic이 영향을 받기 전에 이런 계약 오류를 감지할 test를 추가해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Test를 경계에 맞추기
@@ -59,20 +85,78 @@ def test_normalization_handles_null():
 
 Endpoint test는 model version, request schema, response 상태 및 field를 기록합니다. Prediction type과 행 수를 확인합니다. Model state와 runtime이 고정되지 않는 한 비결정 모델의 정확한 prediction을 요구하지 않습니다. 대신 시험한 artifact가 endpoint에서 제공되고 호환되는 response를 반환하는지 확인합니다.
 
-## 흔한 실수
+:::predict 로컬 고정 데이터로 패키지 테스트는 통과했지만, 스테이징에서는 null 특성이 있는 요청의 응답에 prediction 필드가 없습니다. 모델을 바꾸기 전에 어떤 근거를 수집해야 할까요?
+시험한 모델 버전, 요청 및 응답 스키마, 특성 조회 결과, 엔드포인트 상태, 런타임 패키지 정보를 수집합니다. null 사례를 합성 입력으로 스테이징에서 재현해 입력 계약, 조회, 역직렬화, 응답 형태 문제를 구분합니다.
+:::
+
+### 사례 검토: 서빙 계약에 테스트 근거 연결하기
+
+로컬 패키지 테스트는 고정 데이터에서 모델이 로드되고 결과를 만드는 것을 보여줄 수 있습니다. 하지만 엔드포인트가 동일한 스키마를 받는지, 동일한 특성 키를 조회하는지, 소비자가 기대한 대로 결과를 직렬화하는지는 보여주지 않습니다. 엔드포인트의 버전과 모델 URI, 요청 필드와 자료형, 응답 필드와 자료형을 기록합니다. null 특성을 시험하는 합성 요청 하나와 비교용 일반 요청 하나를 사용합니다. 이를 통해 개인 데이터를 노출하지 않고 검토 가능한 경계를 만들 수 있습니다.
+
+응답 필드가 없다면 즉시 모델을 변경하지 말고 전체 경로를 검사합니다. 특성 조회와 대체 동작을 확인한 다음 입력 검증 통과 여부와 모델 패키지가 기대 의존성을 로드했는지 확인합니다. 마지막으로 원시 예측 객체와 엔드포인트 응답 형태를 비교합니다. 통합 테스트는 비결정론적 추론의 정확한 출력값을 단정하지 않으면서 키 존재, 자료형, 행 수를 확인할 수 있습니다. 시험 버전과 환경을 보고서에 기록합니다. 검사 후 임시 스테이징 리소스를 정리합니다. 이렇게 하면 실패를 조치 가능하게 만들고 노트북이나 로컬 테스트 통과를 엔드포인트 준비 증거로 오해하지 않게 합니다.
+
+```oca-lab
+{
+  "id": "dbmlp-22b-serving-test-boundary",
+  "type": "branch",
+  "title": "합성 근거로 전체 서빙 경계 시험",
+  "start": "load",
+  "nodes": {
+    "load": {
+      "prompt": "로컬 고정 데이터로 패키지를 로드하는 테스트는 통과했습니다. 스테이징에서 null 특성이 있는 합성 요청은 prediction 필드 없이 반환됩니다. 먼저 어떤 테스트를 추가해야 할까요?",
+      "choices": [
+        {
+          "label": "요청 스키마, 조회 결과, 응답 스키마, 모델 버전을 기록하는 격리된 엔드포인트 테스트를 추가합니다.",
+          "verdict": "best",
+          "outcome": "시험한 아티팩트에 연결된 근거로 서빙 경계 전반에서 실패를 재현합니다.",
+          "explain": "로컬 패키지 테스트로는 엔드포인트 조회나 직렬화를 확인할 수 없습니다.",
+          "next": "request"
+        },
+        {
+          "label": "더 큰 로컬 고정 데이터로 패키지 로드 테스트를 반복합니다.",
+          "verdict": "avoid",
+          "outcome": "스테이징 실패는 설명되지 않은 채 같은 로컬 경계만 다시 시험합니다.",
+          "explain": "고정 데이터를 키워도 특성 조회나 엔드포인트 응답 경로는 시험하지 않습니다."
+        }
+      ]
+    },
+    "request": {
+      "prompt": "엔드포인트 테스트에서 모델 패키지는 정상 로드됐지만 제공된 키의 특성 조회 결과는 없었습니다. 다음으로 무엇을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "조회 실패를 기록하지 않고 모델 출력 필드에 기본값을 넣습니다.",
+          "verdict": "avoid",
+          "outcome": "모니터링에서 키 또는 최신도 실패를 숨길 수 있습니다.",
+          "explain": "대체 동작에는 명시적 계약과 관찰 가능한 사용 기록이 필요합니다."
+        },
+        {
+          "label": "합성 데이터를 사용해 키 정규화, 스테이징 특성 행 존재 여부, 서빙 정체성의 읽기 권한을 확인합니다.",
+          "verdict": "best",
+          "outcome": "잘못된 키, 테스트 행 누락, 권한 문제를 구분할 수 있습니다.",
+          "explain": "이 검사는 관찰된 조회 누락을 겨냥하고 테스트에서 프로덕션 데이터를 배제합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Unit test 통과를 end-to-end 보증으로 봅니다.** Feature 및 serving 경계에 integration 검사를 둡니다.
 - **정상 경로만 시험합니다.** Null, schema 변경, 누락 key, 경계값을 포함합니다.
 - **정렬되지 않은 분산 출력을 행 위치로 비교합니다.** 안정된 key 또는 정렬 결과로 대조합니다.
 - **Training notebook 환경만 serving test에 사용합니다.** 깨끗한 model 환경에서 검증합니다.
 - **실제 개인 정보를 request fixture로 보냅니다.** Synthetic 또는 승인된 test 데이터를 사용합니다.
 - **운영 table이나 endpoint를 test에서 공유합니다.** 격리 staging resource와 정리 절차를 사용합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Unit, contract, integration, endpoint test를 구별합니다.
 - Feature 및 inference 경계에 적합한 대표 fixture를 선택합니다.
 - Schema, feature lookup key, model signature, response 구조를 검증합니다.
 - 깨끗한 환경에서 package 및 serialization 문제를 찾습니다.
 - Production resource를 노출하지 않는 staging test를 설계합니다.
+:::
 
 ## 요약
 - Unit test는 분리 함수, integration test는 연결된 pipeline 구성요소를 검사합니다.

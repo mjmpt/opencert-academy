@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-2.3b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
 lang: ja
 title: Bundle TargetとRelease変数を構成する
 summary: Bundle Targetと変数で、隔離ML Workspace間のJobs、Experiment、Model、Endpointを一貫してデプロイします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles
+  title: What are Declarative Automation Bundles?
+  checked: '2026-12-19'
+  expect:
+  - Databricks resources
+  - jobs and pipelines as source files
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-bundles
+  title: Deploy a serving endpoint with Declarative Automation Bundles
+  checked: '2026-12-19'
+  expect:
+  - bundle deploy
+  - --target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データサイエンスチームは開発Workspaceに学習Job、MLflow Experiment、登録モデル、Serving Endpointを持っています。運用担当者は各リソースをステージング、本番に手動で再作成します。構成がずれ、ある環境だけモデル更新でEndpointが変更されました。プラットフォームエンジニアはプロジェクトを一度定義し、デプロイ時に環境固有値を制御する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +90,80 @@ databricks bundle deploy --target prod --var model_version=12
 
 Release LogにはCommit、Target、解決済みModel Version、Endpoint状態を記録します。ステージングDeploy後、合成要求でEndpointをQueryします。本番前にTargetが本番Catalogを参照することとDeploy IDがModel、必須Feature Tableを読めることを確認します。
 
-## よくある落とし穴
+### ケース例: テスト済みモデルバージョンをリリースに結び付ける
 
+ステージングエンドポイントはモデルバージョン 12 で正常で、リリースチケットも本番向けにバージョン 12 を承認しています。昇格前にノートブック実行がバージョン 13 を登録し、変更可能なエイリアスが新バージョンへ移りました。bundle ターゲットは不変バージョンではなくエイリアスを解決します。そのため検証成功だけでは本番がどの成果物を読み込むか分かりません。運用担当者はターゲット設定、登録済みモデル履歴、承認記録、エンドポイントリソースで解決済みモデル ID を確認します。リリースにバージョン 12 が必要なら、bundle または承認済みリリースパラメーターで明示的に解決し、本番ターゲットを再検証します。
+
+チームはステージング受け入れに合格したものと同じレビュー済みソースリビジョンとモデルバージョンを昇格します。変更適用前に本番ワークスペース、カタログとスキーマ、デプロイ ID、エンドポイント名、解決済みのサービングモデルを確認します。デプロイ後はエンドポイント状態とサービングバージョンを検査し、合成要求を送って応答形状を確認します。記録にはコミット、ターゲット、解決バージョン、検証結果、デプロイ結果、テスト要求の結果を含めます。緊急 UI 編集でエンドポイントが変わった場合は変更を記録し、次のリリース前に bundle 定義を更新して、ソースと実行時状態が競合する基準にならないようにします。
+
+この証拠でリソース設定と成果物承認を分けられます。エンドポイントが正常でも未承認バージョンを提供していることがあり、登録済みバージョンも必要な受け入れ検査に合格したとは限りません。ターゲット名やエイリアスだけでは成果物 ID を確定できません。正確なソースリビジョンと解決済みモデルバージョンがレビュー済みリリース証拠と一致するときだけ、デプロイ判断を正当化できます。
+
+:::predict ステージングはモデルバージョン 12 で受け入れに合格しましたが、本番前に変更可能なエイリアスがバージョン 13 に移り、bundle はそのエイリアスを参照しています。昇格前に何を検証すべきですか？
+本番ターゲットの正確なモデル ID を解決して記録し、承認済みバージョン 12 とステージングでテストした bundle リビジョンに一致することを確認します。その後ターゲットを検証し、デプロイ後にサービングバージョンを確認します。エイリアス名だけでは読み込まれる成果物は特定できません。
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-3b-version-promotion",
+  "type": "branch",
+  "title": "レビュー済み bundle バージョンを昇格する",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "ステージングはモデルバージョン 12 で合格しましたが、本番 bundle の変更可能なエイリアスは現在バージョン 13 を指します。リリース責任者が最初にすべきことは何ですか？",
+      "choices": [
+        {
+          "label": "エンドポイントは検証済みなのでエイリアスをデプロイする。",
+          "verdict": "avoid",
+          "outcome": "未承認または未テストの成果物が本番に入る可能性があります。",
+          "explain": "ターゲット検証で変更可能エイリアスは固定されません。デプロイ前に解決成果物をリリースチケットと一致させる必要があります。"
+        },
+        {
+          "label": "昇格を止め、本番ターゲットを承認済みモデルバージョンとレビュー済みソースリビジョンに解決する。",
+          "verdict": "best",
+          "outcome": "リリース候補を明示的かつレビュー可能な成果物証拠に結び付けられます。",
+          "explain": "承認ではバージョン 12 とステージングでテストしたリビジョンが対象です。両方を確認すれば、エイリアス変更による候補のすり替えを防げます。",
+          "next": "verify"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "ターゲットは明示的にバージョン 12 と承認済みコミットへ解決されます。昇格確認を完了するにはどの証拠が必要ですか？",
+      "choices": [
+        {
+          "label": "明示ターゲットをデプロイし、ワークスペース、エンドポイント状態、サービングバージョン、合成応答を検証する。",
+          "verdict": "best",
+          "outcome": "デプロイ済みリソースと成果物を承認済みリリースに照合できます。",
+          "explain": "デプロイ後証拠で、エンドポイントが実際に提供するモデルと要求経路の応答を確認できます。"
+        },
+        {
+          "label": "CLI コマンドが成功終了したことだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "実効宛先やサービング成果物が記録に残りません。",
+          "explain": "コマンド状態だけでは、ワークスペース、エンドポイント状態、モデルバージョン、要求動作を確認できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Bundle管理EndpointをUIのみで編集する。** 次のDeployでソース構成に戻る場合があります。
 - **TargetをレビューせずDeployする。** 誤Targetで本番Resourceを予期せず変更する可能性があります。
 - **全Targetで同じCatalogを共有する。** ステージングテストが本番Data、Modelを汚染することがあります。
 - **解決Versionを記録せず変更可能Aliasに依存する。** 後日のDeployで別Artifactになる場合があります。
 - **ValidationをAccess Testとして扱う。** 各Workspaceで実Model、Feature権限を確認します。
 - **本番自動化に開発者IDを使う。** Scopeを絞った制御Service IDを利用します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Bundle構成に含めるDatabricks Resourceを特定します。
 - 共有プロジェクト定義とTarget固有値を分けます。
 - Target、Variableで環境とModel Versionを制御します。
 - Bundle外の変更がソースとの差異になる理由を説明します。
 - Release検証にステージング統合と本番ID確認を含めます。
+:::
 
 ## まとめ
 

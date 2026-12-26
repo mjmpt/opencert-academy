@@ -1,14 +1,40 @@
 ---
 id: dbmlp-l-2.1b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
 lang: ja
 title: ガバナンスされたライフサイクル段階でモデルコードを昇格する
 summary: 開発、ステージング、本番の責任を分け、モデルバージョンと検証ゲートで昇格を制御します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - development
+  - staging
+  - production
+- url: https://docs.databricks.com/aws/en/machine-learning/manage-model-lifecycle/
+  title: Manage model lifecycle in Unity Catalog
+  checked: '2026-12-19'
+  expect:
+  - model version
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済会社で新しい不正モデルがOffline評価に合格しました。エンジニアは、承認されたコード、特徴量、モデルバージョンを特定できる状態で本番へ移行したいと考えています。現在はNotebookをコピーし、本番Endpointを手動編集しています。ML責任者は監査可能で再現できるライフサイクル段階と昇格経路を定義する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,32 +81,88 @@ Deploymentでは検証済み候補の昇格、現行モデルとの比較、Serv
 不正対策チームは開発Catalogで候補を作りVersion URIを生成します。ステージングPipelineはそのURIを正確にLoadし、入力Signature、代表Holdout Score、Serving IDのFeature依存読取権限を確認します。Release段階では検査合格後に候補を昇格します。本番デプロイは選択VersionとEndpoint構成を記録します。
 
 ```text
-development training
-  -> candidate model URI
-  -> staging validation of that URI
-  -> approval and production registration or promotion
-  -> deployment of the recorded model version
-  -> monitoring of inference and endpoint behavior
+開発環境で学習
+  -> 候補モデルの URI を記録
+  -> ステージング環境でその URI を検証
+  -> 承認後、本番環境に登録または昇格
+  -> 記録したバージョンをデプロイ
+  -> 推論とエンドポイントの動作を監視
 ```
 
 コード昇格を選ぶ場合も、比較、検証用にステージング候補を記録し、本番学習コードを承認済み本番入力で実行します。本番Artifact Versionを別に記録します。Release記録に本番で再学習したことを記し、監査担当者がデプロイByteをステージングと完全同一と誤解しないようにします。
 
-## よくある落とし穴
+:::predict 開発とステージングはどちらも成功しましたが、ステージングジョブで検証したモデル URI は `models:/risk/42` です。別の実行でエイリアスが変更された後、本番タスクは `Champion` を解決します。誤った置き換えを防ぐ制御は何ですか？
+テスト済みモデル URI または明示的なバージョンをリリースワークフローに渡し、本番操作が同じ承認済み候補に解決されることを確認します。意図的な再学習は、独自の系譜と検証証拠を持つ別個の本番成果物として記録します。
+:::
 
+### ステージをまたいで候補 ID を保持する
+
+リリース記録では、レビュー済みコードとそのコードが生成したモデル成果物を区別します。エイリアスだけを渡すパイプラインでは、ステージングと本番の間で別バージョンに入れ替わることがあります。正確な URI、カタログとモデル名、バージョン、生成実行、コミットを昇格判断の入力として記録します。各段階で解決済み ID を報告し、レビュー担当者が検証に合格した候補と登録またはデプロイされる候補を比較できるようにします。
+
+成果物を昇格する方針なら、ステージング検証は後にデプロイするものと同じ成果物に適用します。コードを昇格する方針では、本番で新しい成果物を学習することがありますが、新バージョンとして明示し、サービング前に本番ポリシーに従って評価します。どちらの方式でも環境設定と権限を明示します。ステージングでは、幅広い本番書き込み権限を付与せずに関連統合動作を試します。ステージングエンドポイントの成功は任意の本番バージョンを許可するものではなく、記録された候補と契約に対する証拠です。証拠が一致しなければ移行を止め、ID 不一致を解消してゲートを再実行します。都合のよいエイリアスを同一性の証明として扱いません。
+
+```oca-lab
+{
+  "id": "dbmlp-21b-promotion-identity",
+  "type": "branch",
+  "title": "昇格後も承認済みモデル ID を維持する",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "ステージングでは `models:/risk/42` を検証しましたが、本番タスクが受け付けるのは `Champion` エイリアスだけです。デプロイを許可する前に、リリース責任者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "テスト済み URI または明示的バージョンをワークフローに渡し、本番候補の解決結果を確認する。",
+          "verdict": "best",
+          "outcome": "リリースゲートで、デプロイ対象とステージング合格候補を比較できます。",
+          "explain": "明示的な ID により、検証証拠をデプロイ対象に適用できます。",
+          "next": "gate"
+        },
+        {
+          "label": "ステージング中に一度エイリアスを解決し、本番前に変更されないとみなす。",
+          "verdict": "avoid",
+          "outcome": "後からエイリアスが更新され、未テストのモデルが本番に指定される可能性があります。",
+          "explain": "エイリアスは変更可能な参照であり、それだけでは候補 ID を保てません。"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "正確なバージョンは一致しますが、ステージングレポートに特徴量スキーマの検証がありません。変更で特徴量列の型が変わりました。適切な次の手順は何ですか？",
+      "choices": [
+        {
+          "label": "昇格を止め、変更された特徴量の契約チェックを追加して、関連するステージングゲートを再実行する。",
+          "verdict": "best",
+          "outcome": "本番変更前に不足していたリスク証拠をテストできます。",
+          "explain": "列の型変更は検索とモデル署名の互換性の両方に影響することがあります。"
+        },
+        {
+          "label": "候補バージョンは不変なので、そのまま進める。",
+          "verdict": "avoid",
+          "outcome": "ID は確定していますが、変更された契約は未テストです。",
+          "explain": "正確な成果物参照があっても、挙動変更のゲート検証は必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **本番Catalogを試験場所にする。** 一時ステージング資産を隔離し、本番書込みを制限します。
 - **Versionなしに「latest」を昇格する。** Task間で候補URIまたはVersionを明示します。
 - **Model Aliasを検証済み状態とみなす。** Metric、形式、ポリシー検査後にAliasを変更します。
 - **コード昇格とArtifact昇格を混同する。** 本番で再学習するかテスト済みArtifactをデプロイするか記録します。
 - **開発者Workspaceだけでテストする。** ステージング、本番IDで権限と動作を確認します。
 - **BatchとEndpointのVersionが違う可能性を忘れる。** 各Inference経路を記録、監視します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 開発、ステージング、検証、デプロイ、監視の責任を対応付けます。
 - コード昇格とモデルArtifact昇格を比較します。
 - Unity CatalogのModel VersionとAliasが表すものを特定します。
 - 不適格候補を停止する検証ゲートを設計します。
 - Pipeline段階間で明示的Model Versionを渡し、本番挙動を記録します。
+:::
 
 ## まとめ
 

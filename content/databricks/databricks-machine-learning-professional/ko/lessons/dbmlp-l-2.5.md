@@ -1,12 +1,45 @@
 ---
 id: dbmlp-l-2.5
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
 lang: ko
-title: "데이터 및 모델 모니터링에 적합한 profile 선택"
-summary: "테이블의 시간 및 예측 정보에 맞는 profile을 고르고 모델 품질 모니터링과 endpoint 상태 관리를 구분합니다."
+title: 데이터 및 모델 모니터링에 적합한 profile 선택
+summary: 테이블의 시간 및 예측 정보에 맞는 profile을 고르고 모델 품질 모니터링과 endpoint 상태 관리를 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/sap/en/create-lakehouse-monitor
+  title: Create a monitor using the Databricks UI
+  checked: '2026-12-19'
+  expect:
+  - Time series profile
+  - Inference profile
+  - Snapshot profile
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - profile metrics table
+  - drift metrics table
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/observability
+  title: Design observability strategy
+  checked: '2026-12-19'
+  expect:
+  - Inference tables
+  - Endpoint health
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 전력 회사는 수요 예측 모델과 실시간 정전 분류기를 운영합니다. 분석팀은 데이터 품질을 감시하고, 일별 고객 수요를 비교하며, 결과 label이 도착한 뒤 분류 동작을 측정하고, serving 요청이 느려지는지도 확인하려 합니다. 처음에는 일반 테이블 하나에 monitor를 만들려 하지만 모든 분석에 필요한 timestamp, prediction, model 식별자를 그 테이블에서 찾을 수 없습니다. ML 운영자는 테이블별 profile을 선택하고 endpoint 상태와 통계적 모델 모니터링을 분리해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Snapshot profile은 특정 시점의 테이블을 설명
@@ -60,20 +93,34 @@ ORDER BY window_start DESC;
 
 배포 상태에 대해서는 운영팀이 endpoint 가용성, 요청량, latency, error rate를 따로 감시합니다. 데이터 분포가 안정적이어도 느린 endpoint는 서비스 문제를 일으킬 수 있습니다. Endpoint는 정상이어도 drift 경보가 모델 문제를 나타낼 수 있습니다. Incident 절차는 각 alert를 해당 유형을 진단할 담당자에게 전달합니다.
 
-## 흔한 실수
+### 사례: 차트를 해석하기 전에 프로필 검증
+
+위험 팀은 추론 테이블의 품질 차트가 비어 있어 모니터링이 중단됐다고 생각합니다. 최신 프로필 실행은 성공했지만 선택한 타임스탬프 열은 요청 이벤트 시각이 아니라 수집 시각이고 최신 기간의 레이블도 불완전합니다. 분석가는 프로필 유형, 원본 테이블의 행 단위, 선택된 타임스탬프, 예측 및 레이블 열, 가장 최근 완료 실행, 지표 테이블 타임스탬프를 확인합니다. 이로써 표시 지연, 프로필 설정 문제, 적격 레이블의 실제 부재를 구분합니다.
+
+각 행이 모델 요청 하나를 나타내고 테이블에 예측 및 지연 결과 필드가 있으므로 팀은 추론 프로필을 유지합니다. 검토된 설정에서 타임스탬프 선택을 수정하고 예상 레이블 지연을 기록하며 문서화된 조회 기간에 원하는 이력이 들어가는지 확인합니다. 그런 다음 정확도를 해석하기 전에 채널별 행 수와 레이블 완전성을 비교합니다. 성숙한 레이블이 적은 작은 채널 구간은 갑작스러운 모델 실패 근거가 아니라 불확실한 결과로 보고합니다. 대시보드는 결과 지표에서 갱신하지만 지표 테이블은 계속 조회 가능한 근거로 유지합니다.
+
+검토 기록에는 프로필 유형, 원본 행 단위, 기준 참조, 시간 구간, 구간 정의, 마지막 성공 실행, 건수, 레이블 이용 가능 여부를 포함합니다. 성공 실행 뒤에도 차트가 비어 있으면 모델을 바꾸기 전에 소유자가 생성된 프로필 및 드리프트 지표 행과 선택 열을 확인합니다. 지표가 표시되지 않는 것은 드리프트 없음 또는 오류 없음과 같지 않습니다. 모니터링 설정과 비즈니스 성능은 따로 평가해야 합니다.
+
+:::predict 추론 프로필 실행은 성공했지만 품질 차트는 비어 있습니다. 선택한 타임스탬프는 수집 시각이고 이번 주 레이블 중 성숙한 것은 31%뿐입니다. 모니터링이 멈췄다고 결론 내리기 전에 분석가가 확인해야 할 것은 무엇인가요?
+프로필 유형과 원본 행 단위, 이벤트 시각 열, 예측 및 레이블 선택, 최신 지표 테이블 시각, 조회 기간, 레이블 범위를 확인합니다. 레이블 지연이나 잘못된 타임스탬프를 사용하는 성공 실행은 모니터링 중단을 증명하지 않은 채 품질 보기를 불완전하게 만들 수 있습니다.
+:::
+
+:::warning 흔한 실수
 - **시간 창 질문에 Snapshot profile을 사용합니다.** 관측 의미에 맞는 timestamp로 Time-series profile을 선택합니다.
 - **Model identity 없이 Inference profile을 만듭니다.** 배포 버전별 metric 귀속을 위해 model ID를 보존합니다.
 - **Label 누락을 모델 오류로 간주합니다.** Label 지연과 아직 관측되지 않은 결과를 구별합니다.
 - **Endpoint 상태를 모델 품질의 대리값으로 사용합니다.** 인프라와 예측 품질을 별도 신호로 감시합니다.
 - **가능한 모든 slice를 추가합니다.** 운영 또는 공정성 질문에 필요한 slice부터 시작합니다.
 - **출력 schema를 확인하지 않고 가정합니다.** Alert와 dashboard 생성 전에 metric table을 조사합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Snapshot, Time-series, Inference profile을 소스 테이블과 분석 질문에 맞춥니다.
 - Inference profile에서 필요한 timestamp, model ID, prediction, label 열을 식별합니다.
 - Profile 및 drift metric table이 dashboard와 alert를 지원하는 방식을 설명합니다.
 - 모델 동작 metric과 endpoint 인프라 metric을 구별합니다.
 - 데이터 주기 및 사용 사례에 맞는 시간 granularity, 갱신 주기, feature slice를 선택합니다.
+:::
 
 ## 요약
 - Snapshot은 한 시점의 테이블 특성, Time-series는 시간별 변화, Inference는 prediction과 결과를 분석합니다.
