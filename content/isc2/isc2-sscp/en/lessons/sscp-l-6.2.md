@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Users report that a busy ordering portal loads slowly at peak times, security logs show repeated connection attempts from many addresses, and one manager insists the slowdown is a distributed attack while developers blame a database query. The duty analyst must separate capacity pain from hostile traffic using packet and flow evidence before anyone buys emergency mitigation. This lesson explains major network attack families, their observable footprints, and the defensive responses matched to each footprint.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ Evidence split the incident into two problems with different owners. Customers l
 
 Footprints name the family, and layer matching names the defence. Flow and packet evidence separate capacity faults from hostile traffic before spending.
 
-## Common pitfalls
+:::predict A monitoring alert reports a sudden increase in traffic to the public portal. The marketing team launched a campaign at the same time. What would help distinguish legitimate demand from a service availability incident?
+Compare completed transactions, failure rates, response times and traffic patterns with earlier campaigns. Ask the service owner for the expected audience and timing. A higher request count alone cannot identify intent. If users are losing service, invoke the availability response procedure while the team evaluates the cause. Preserve the relevant monitoring interval so responders can correlate changes across the provider and application layers.
+:::
 
+:::warning Common pitfalls
 - Buying volumetric mitigation for slowdowns actually caused by database locks or queries.
 - Blocking one source address against distributed attacks with rotating infrastructure.
 - Encrypting traffic to an unauthenticated endpoint while interception redirects sessions.
 - Celebrating firewall logs of scans while exposed management services stay open.
 - Ignoring rogue DHCP, ARP poisoning or switch flooding as mere network oddities.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognise reconnaissance footprints and close exposed services they reveal.
 - Identify spoofing, man in the middle and interception from trust failures.
 - Classify denial of service by exhausted layer and match mitigation there.
 - Use flow and packet evidence to separate attacks from capacity faults.
 - Harden switch and name infrastructure against redirection and rogue services.
+:::
 
 ## Summary
 

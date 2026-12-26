@@ -1,14 +1,47 @@
 ---
 id: sscp-l-3.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.4
 lang: ja
-title: "セキュリティ監視プラットフォームの継続運用"
-summary: "継続的監視で集めるもの、検知コンテンツの調整、ログの完全性、監視サービスの日常運用を解説します。"
+title: セキュリティ監視プラットフォームの継続運用
+summary: 継続的監視で集めるもの、検知コンテンツの調整、ログの完全性、監視サービスの日常運用を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  title: OWASP Logging Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Logging
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: RFC 5905, Network Time Protocol Version 4 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Network Time Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売店は監視プラットフォームを購入し、ファイアウォール、サーバー、エンドポイントのログを転送しましたが、アナリストは規則がすべてのソフトウェア更新で発火し、誰も調整を所有していないため、ほとんどのアラートを無視します。本当の侵入は 2 日間ノイズの中に隠れます。運用マネージャは、プラットフォームが失敗したのか、運用モデルが失敗したのかを尋ねます。このレッスンでは、継続的監視（continuous monitoring）を人員配置されたサービスとして扱います。何を集めるか、検知を書き調整するか、ログ完全性を保護するか、プラットフォーム自体を健全に保つかなどです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,21 +66,21 @@ summary: "継続的監視で集めるもの、検知コンテンツの調整、�
 小売店は所有権と調整を中心に監視運用を再構築します。以下の抜粋は採用されたキュー規律と健全性チェックを示しています。
 
 ```text
-Monitoring operations extract, retailer security platform
-Feed health reviewed daily:
-  Endpoint agents reporting 98.6 percent, 4 hosts investigated this week
-  Firewall log forwarding lag under 2 minutes, no drops recorded
-Detection ownership:
-  Rule for password spraying owned by identity lead, threshold tuned monthly
-  Patch window suppression added to update alerts, expires each window
-  Two noisy rules retired after false positive review, reasons recorded
-Triage queue discipline:
-  Severity 1 triage within 15 minutes, duty analyst rota published
-  Each alert carries asset owner, user history and first step guidance
-  Incident lessons reviewed weekly feed new or tuned detections
-Time and integrity:
-  All sources synchronise to internal NTP, drift alert at 2 seconds
-  Logs forwarded off host within 1 minute to protected storage
+監視運用記録、小売業者のセキュリティプラットフォーム
+フィードの健全性を毎日確認:
+  エンドポイントエージェントの報告率98.6パーセント、今週4台のホストを調査
+  ファイアウォールログの転送遅延は2分未満、欠落の記録なし
+検出の担当:
+  パスワードスプレーのルールはID責任者が担当し、しきい値を毎月調整
+  更新アラートにパッチ適用時間中の抑制を設定し、各時間枠の終了時に期限切れ
+  誤検知レビュー後にノイズの多いルール二件を廃止し、理由を記録
+優先度判定キューの運用:
+  重大度1は15分以内に優先度判定し、当番アナリストの勤務表を公開
+  各アラートに資産オーナー、ユーザー履歴、最初の対応手順を記載
+  インシデントの教訓を毎週レビューし、新規または調整済みの検出ルールに反映
+時刻と完全性:
+  すべてのソースを内部NTPに同期し、ずれが2秒でアラート
+  ログを1分以内にホスト外の保護されたストレージへ転送
 ```
 
 この再構築は監視を製品インストールではなく、職員、キュー、保守を持つサービスとして扱います。フィード健全性は黙ったエージェントを捉え、規則所有権と退役はキューに意味を持たせ、パッチ抑止は有効期限を持ち、時刻規律は相関を可能にします。オペレーターモデルも容量に合います。迅速なトリアージを伴うより少ない調整済み検知は、より大きなノイズライブラリに勝ちます。試験では、監視の設問に 4 つの質問をしてください。何を集め、カバレッジは既知か。誰が検知を所有し調整するか。証拠は信頼でき相関できるか。誰がそれをトリアージし、どれほど速く、エスカレーションで何が起きるか。プラットフォームは最初の質問にだけ自発的に答えます。
@@ -64,21 +97,71 @@ Time and integrity:
 
 継続的監視はプラットフォームの周囲にある人員配置、調整、証拠規律です。カバレッジ、所有権、完全性、トリアージのすべてが揃っていなければなりません。
 
-## よくある落とし穴
+:::predict 運用ダッシュボードでは40分間、認証失敗がゼロです。IDサービス以外のすべてのソースから最近のイベントが届いています。静穏な時間帯として報告する前に、担当者は何を検証すべきですか？
+IDフィードの最後のソースイベント、転送状態、取り込み時刻を確認します。配信が復旧し、滞留分が照合されるまでは、その時間帯を未完了として扱います。
+:::
 
+```oca-lab
+{
+  "id": "sscp-3.4-review",
+  "type": "branch",
+  "title": "監視の空白を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ソースには最新イベントがあり、コレクターのキューが増えています。担当者はどこに注目すべきですか？",
+      "choices": [
+        {
+          "label": "ログイン失敗のアラートしきい値を下げる。",
+          "verdict": "avoid",
+          "outcome": "ダッシュボードには依然としてイベントが届きません。",
+          "explain": "しきい値を変えても、届いていないレコードは評価できません。"
+        },
+        {
+          "label": "キューの滞留時間と配信確認応答を受信サービスと照合する。",
+          "verdict": "best",
+          "outcome": "レビューで配信遅延を切り分けられます。",
+          "explain": "ソースは引き続きイベントを生成しているため、欠落は経路のさらに先にあります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "配信が再開され、最新イベントも現在時刻になりました。欠落期間が補完されたことを何で証明できますか？",
+      "choices": [
+        {
+          "label": "最新のタイムスタンプを根拠にインシデントを終了する。",
+          "verdict": "avoid",
+          "outcome": "過去の期間が網羅されたかは不明です。",
+          "explain": "新しい到着分だけでは、キューに残ったイベントを説明できません。"
+        },
+        {
+          "label": "その期間のソース件数と宛先件数を照合し、欠落や重複を確認する。",
+          "verdict": "best",
+          "outcome": "復旧確認で滞留分を検証できます。",
+          "explain": "最新時刻が表示されていても、古いレコードが欠落していることがあります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - プラットフォームを購入し、誰かが検知を調整する前にログ収集を監視と呼ぶこと。
 - ノイズの多い規則を永遠に保ち続け、アナリストがノイズ内の本当のアラートを無視するようになること。
 - インシデントタイムラインを再構築できないよう、時計を同期されていないままにすること。
 - 侵入中に攻撃者が最初に制御するホスト上にだけログを保管すること。
 - インシデントが黙ったエージェントと落とされた事象を明らかにするまでプラットフォーム健全性を無視すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 既知のカバレッジと信頼できる輸送を伴い、検知ニーズを中心に収集を設計すること。
 - 地元ベースラインと有効期限付き抑止で検知規則を所有、テスト、調整、退役すること。
 - 時刻規律、ホスト外転送、保持層でログ完全性を保護すること。
 - 運用手順書、サービスレベル、インシデント対応へのエスカレーションを伴いトリアージキューに人員を配置すること。
 - 監視プラットフォーム自体の健全性、カバレッジ、誤検知負担を監視すること。
+:::
 
 ## まとめ
 

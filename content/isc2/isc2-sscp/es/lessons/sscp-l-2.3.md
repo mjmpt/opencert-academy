@@ -1,14 +1,45 @@
 ---
 id: sscp-l-2.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.3
 lang: es
-title: "Ciclo de vida de gestión de identidad desde la incorporación hasta la salida"
-summary: "El ciclo de vida de identidad cubre petición, aprobación, provisión, cambios, revisión y retirada. Los eventos de incorporación, movimiento y salida impulsan cambios de cuenta y acceso dentro de tiempos definidos. Los registros de recursos humanos y contratos son fuentes autorizadas para cambios de identidad. Las revisiones de acceso retiran derechos que los roles ya no necesitan, incluidos derechos dormidos. Las cuentas de servicio y compartidas necesitan responsables, custodia y rotación como las identidades humanas."
+title: Ciclo de vida de gestión de identidad desde la incorporación hasta la salida
+summary: El ciclo de vida de identidad cubre petición, aprobación, provisión, cambios, revisión y retirada. Los eventos de incorporación, movimiento
+  y salida impulsan cambios de cuenta y acceso dentro de tiempos definidos. Los registros de recursos humanos y contratos son fuentes autorizadas
+  para cambios de identidad. Las revisiones de acceso retiran derechos que los roles ya no necesitan, incluidos derechos dormidos. Las cuentas
+  de servicio y compartidas necesitan responsables, custodia y rotación como las identidades humanas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una persona empleada pasa de ventas a finanzas, conserva los antiguos recursos compartidos de archivos de ventas y las herramientas de informes, gana derechos de aprobación de pagos y nunca se recertifica en ninguno de los dos roles. Un mes después, una auditoría muestrea la cuenta y encuentra acceso dormido del trabajo anterior más una cuenta de servicio propiedad de la misma persona para un script de informes. Nadie cometió un solo error dramático. El ciclo de vida de identidad simplemente carecía de responsable para movimientos, revisiones o cuentas de servicio. Esta lección expone el ciclo de vida completo para que el acceso siga a la persona con exactitud en cada cambio.
+:::
 
 ## Lo que necesita saber
 
@@ -33,19 +64,19 @@ Las aplicaciones, los planificadores y las integraciones se ejecutan como cuenta
 La empresa corrige el caso de movimiento con una lista de comprobación y un extracto de revisión. Las acciones sobre cuentas siguientes se registraron contra el registro de la persona empleada.
 
 ```text
-Mover record, sales to finance, effective date agreed with both managers
-Granted for new role:
-  Finance applications group, payment approval step 1 (limit recorded)
-  Finance file shares for current duties only
-Removed for old role:
-  Sales reporting tools and sales shares, removal date set 5 working days after move
-  Sales distribution lists changed to finance lists
-Transferred ownership:
-  Reporting script service account owner changed to finance systems lead
-  Script secret rotated, old value retired, job tested after rotation
-Review scheduled:
-  Access recertification in 30 days with new manager, dormant check included
-  Leaver feed confirmed active from human resources record, no manual ticket needed
+Registro de traslado: de ventas a finanzas; fecha efectiva acordada por ambos gerentes
+Concedido para el nuevo rol:
+  Grupo de aplicaciones financieras, paso 1 de aprobación de pagos (límite registrado)
+  Recursos compartidos de finanzas solo para las funciones actuales
+Retirado del rol anterior:
+  Herramientas de informes y recursos compartidos de ventas; fecha de retirada fijada para 5 días laborables después del traslado
+  Las listas de distribución de ventas se cambiaron por las de finanzas
+Propiedad transferida:
+  La propiedad de la cuenta de servicio del script de informes pasó al responsable de sistemas financieros
+  Se rotó el secreto del script, se retiró el valor anterior y se probó el trabajo después de la rotación
+Revisión programada:
+  Recertificación de acceso en 30 días con el nuevo gerente; incluye comprobación de cuentas inactivas
+  El flujo de bajas confirmó que la persona sigue activa según el registro de recursos humanos; no hace falta un ticket manual
 ```
 
 La lista de comprobación de movimiento ataca directamente la acumulación: los derechos nuevos llegan con fechas de retirada de los viejos, las cuentas de servicio en propiedad cambian de custodio y una recertificación a los treinta días atrapa lo que el movimiento perdió. La alimentación autorizada de recursos humanos retira la memoria del manejo de salidas, mientras la rotación de secretos cierra la vía por la que un custodio ya salido conserva acceso al script. Observe el límite de aprobación de pagos registrado junto a la concesión. Los derechos necesitan límites, no solo nombres de grupo. En los enunciados de examen, siga a la persona a través de los eventos. Incorporación sin plantillas, movimiento sin retirada, salida sin desactivación y cuentas de servicio sin responsables son cuatro formas de la misma brecha del ciclo de vida.
@@ -62,21 +93,25 @@ La lista de comprobación de movimiento ataca directamente la acumulación: los 
 
 El acceso debe seguir eventos autorizados con fechas y responsables. La memoria manual no es un paso del ciclo de vida, y los movimientos necesitan fechas de retirada tan firmes como las de concesión.
 
-## Errores comunes
+:::predict Un ticket de traslado agrega acceso a nóminas el lunes. El antiguo gerente confirma que las funciones de compras terminaron el viernes, pero el grupo de aprobación anterior aún incluye al usuario. ¿Qué acción del ciclo de vida falta?
+Complete la parte de eliminación del traslado. Concilie el grupo de compras y las asignaciones directas con la nueva función aprobada. Verifique el acceso efectivo después del cambio y documente cualquier superposición autorizada por separado.
+:::
 
+:::warning Errores comunes
 - Copiar una cuenta predecesora para una incorporación e heredar años de derechos acumulados.
 - Conceder acceso al rol nuevo a personas que se mueven mientras los derechos del rol viejo permanecen abiertos sin límite.
 - Depender de correos reenviados para eventos de salida en lugar de una alimentación autorizada.
 - Firmar revisiones de acceso con listas largas y sin comprobaciones de cuentas dormidas.
 - Ignorar cuentas de servicio propiedad de personas que se marchan y sus secretos sin rotar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Impulse las acciones de incorporación, movimiento y salida desde registros autorizados con tiempos definidos.
 - Realice la provisión desde plantillas de rol con aprobaciones acordes con la sensibilidad de los derechos.
 - Retire derechos viejos a personas que se mueven y recertifique el acceso incluidas cuentas dormidas.
 - Inventarie identidades de servicio y compartidas con responsables, custodia y rotación.
 - Revoque sesiones y tokens a la salida, no solo al eliminar la cuenta.
+:::
 
 ## Resumen
 

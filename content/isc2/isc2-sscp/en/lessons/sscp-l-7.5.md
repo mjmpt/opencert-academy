@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A design studio runs client projects in virtual machines on one host, keeps years of snapshots on a shared folder, and lets container builds pull public images without review. A client asks whether project data is isolated from other clients, and the studio lead cannot explain snapshot access or image origins. This lesson covers virtualisation security from hypervisor isolation to container supply chains, so shared infrastructure earns trust through controls rather than diagrams.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,71 @@ Each layer gained an owner and a rule. Host management isolation protects every 
 
 Isolation claims need layer by layer evidence. Manage hosts, guests, snapshots, images and runtime authority as separate owned assets.
 
-## Common pitfalls
+:::predict A container image passed review when it was built. The running deployment now uses a different image digest under the same tag. Which artifact should the release owner verify?
+Compare the deployed digest with the approved artifact and its validation record. A reusable tag may identify different builds over time. Pause promotion until the specific running image has been accounted for, then verify the approved deployment configuration as a separate check.
+:::
 
+```oca-lab
+{
+  "id": "sscp-7.5-review",
+  "type": "branch",
+  "title": "Verify a deployment record",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The release record names digest A. The runtime reports digest B with the same tag. What is the next review step?",
+      "choices": [
+        {
+          "label": "Carry the approval for A forward automatically.",
+          "verdict": "avoid",
+          "outcome": "Build B has no confirmed review.",
+          "explain": "The recorded result applies to a different digest."
+        },
+        {
+          "label": "Reconcile the deployed digest with the build and approval records.",
+          "verdict": "best",
+          "outcome": "The team can identify the actual build.",
+          "explain": "A shared tag does not establish artifact identity.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The approved digest is restored, but the workload now has an unexpected host mount. What remains?",
+      "choices": [
+        {
+          "label": "Close the review because the image now matches.",
+          "verdict": "avoid",
+          "outcome": "The additional access remains unexplained.",
+          "explain": "Image identity cannot establish the complete runtime configuration."
+        },
+        {
+          "label": "Review the runtime specification and correct the unapproved mount through change control.",
+          "verdict": "best",
+          "outcome": "The review covers runtime access as well as image identity.",
+          "explain": "A mount can be supplied when a workload is launched."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Exposing hypervisor management to general user or guest networks.
 - Keeping unowned powered off virtual machines and ancient snapshots indefinitely.
 - Pulling public container images into production without scanning or approval.
 - Running containers as root with broad host mounts by default.
 - Baking secrets into images and cloning them through registries and snapshots.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Harden and patch hypervisors with management planes isolated and strongly authenticated.
 - Govern guest templates, ownership, networks and sprawl through inventory records.
 - Protect snapshots and clones as encrypted data copies with retention and deletion.
 - Curate container images through trusted registries, scanning and provenance.
 - Limit container runtime privilege, mounts, secrets handling and resources.
+:::
 
 ## Summary
 

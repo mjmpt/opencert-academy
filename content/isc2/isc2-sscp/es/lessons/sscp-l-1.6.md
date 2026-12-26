@@ -1,14 +1,45 @@
 ---
 id: sscp-l-1.6
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.6
 lang: es
-title: "Ciclo de vida de gestión de cambios para sistemas y controles"
-summary: "El control de cambios garantiza que las modificaciones se soliciten, evalúen, aprueben, prueben y registren. Los cambios estándar son repeticiones de bajo riesgo preaprobadas, mientras los cambios de emergencia usan una vía rápida documentada. La evaluación pondera impacto, reversión, momento y efecto en seguridad antes de la aprobación. Las pruebas y los planes de reversión convierten cambios arriesgados en pasos recuperables. Todo cambio se cierra con verificación y un registro actualizado del nuevo estado."
+title: Ciclo de vida de gestión de cambios para sistemas y controles
+summary: El control de cambios garantiza que las modificaciones se soliciten, evalúen, aprueben, prueben y registren. Los cambios estándar son
+  repeticiones de bajo riesgo preaprobadas, mientras los cambios de emergencia usan una vía rápida documentada. La evaluación pondera impacto,
+  reversión, momento y efecto en seguridad antes de la aprobación. Las pruebas y los planes de reversión convierten cambios arriesgados en pasos
+  recuperables. Todo cambio se cierra con verificación y un registro actualizado del nuevo estado.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/70/r5/final
+  title: NIST SP 800-70 Rev. 5, National Checklist Program for IT Products (NIST)
+  checked: 2026-12-10
+  expect:
+  - National Checklist Program for IT Products
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un viernes por la tarde, una persona desarrolladora pide a la administración de guardia que abra a Internet un puerto de base de datos para que un socio pruebe un feed nuevo durante el fin de semana. La petición probablemente sea inofensiva, el socio está esperando y la administración podría terminarla en cinco minutos sin papeleo. Dos cambios informales anteriores de firewall causaron después una interrupción y una auditoría fallida, y la política de cambios ahora exige evaluación y aprobación para las aperturas de red. Esta lección recorre el ciclo de vida que convierte un favor de cinco minutos en un cambio controlado con una vía de reversión.
+:::
 
 ## Lo que necesita saber
 
@@ -33,17 +64,17 @@ La implementación sigue los pasos aprobados en orden, con la persona verificado
 La administración convierte el favor del viernes en un cambio normal. El registro siguiente muestra la evaluación, las condiciones de aprobación y el paso de reversión que hizo segura la apertura.
 
 ```text
-Change record CHG-2615, partner database feed
-Request: open database port to partner address for weekend testing
-Assessment: partner address fixed single host, read accounts only, logs reviewed
-Conditions approved by network lead:
-  Rule allows partner source address only, expires Monday 09:00
-  Test account created for the weekend, removed at expiry
-  Implementer is on call admin, verifier is duty lead by phone
-Testing: rule tested in lab first, partner connection succeeded in 4 minutes
-Rollback: remove rule and test account, trigger is any failed check or partner delay
-Verification after step: feed query returned expected rows, other ports still closed
-Closure: diagrams updated, expiry task created, evidence filed on ticket
+Registro de cambio CHG-2615: flujo de base de datos del socio
+Solicitud: abrir el puerto de la base de datos a la dirección del socio para pruebas durante el fin de semana
+Evaluación: dirección fija de un solo host del socio, solo cuentas de lectura y registros revisados
+Condiciones aprobadas por el responsable de red:
+  La regla solo permite la dirección de origen del socio y vence el lunes a las 09:00
+  Se creó una cuenta de prueba para el fin de semana y se eliminó al vencer el permiso
+  Implementador: administrador de guardia; verificador: líder de turno por teléfono
+Pruebas: primero se probó la regla en el laboratorio; la conexión del socio se estableció en 4 minutos
+Reversión: eliminar la regla y la cuenta de prueba; activador: cualquier comprobación fallida o retraso del socio
+Verificación posterior al paso: la consulta del flujo devolvió las filas esperadas y los demás puertos siguieron cerrados
+Cierre: diagramas actualizados, tarea de vencimiento creada y evidencia archivada en el ticket
 ```
 
 Nada en el registro frena materialmente al socio, pero todo control que importa está presente. Limitar a una sola dirección de origen, hacer vencer la regla, probar en laboratorio y nombrar el disparador de reversión convierten un favor abierto en un experimento acotado. El rol de verificador importa también, porque la persona que hizo el cambio es la peor jueza de si rompió en silencio otra cosa. Cuando se encuentre con un enunciado de cambio, recorra el ciclo de vida en orden y encuentre el paso ausente antes de juzgar las opciones. La respuesta ganadora suele reparar ese paso: evaluación, aprobación adecuada al riesgo, prueba, ventana planificada, verificación, registros actualizados y vencimiento forzado para aperturas temporales.
@@ -60,21 +91,25 @@ Nada en el registro frena materialmente al socio, pero todo control que importa 
 
 Clasifique por riesgo y urgencia, no por quién pidió ni por cuán ocupada se siente la persona solicitante. Las aperturas temporales aún necesitan forzar el vencimiento en el cierre.
 
-## Errores comunes
+:::predict Un ticket de mantenimiento aprobado permite actualizar la configuración en dos hosts piloto. Un tercer host presenta el mismo síntoma. ¿El síntoma coincidente amplía el alcance aprobado?
+Mantenga el tercer host fuera del piloto. Registre sus síntomas y solicite el cambio de alcance adecuado. La decisión del piloto abarca sistemas identificados, y el tercer host podría tener dependencias o restricciones de recuperación diferentes.
+:::
 
+:::warning Errores comunes
 - Tratar a una persona solicitante senior o un plazo de fin de semana como sustituto de evaluación y aprobación.
 - Etiquetar trabajo rutinario como emergencia para saltar pruebas, o forzar emergencias reales por vías lentas.
 - Abrir acceso sin vencimiento, sin origen limitado ni disparador de reversión nombrado.
 - Verificar un cambio por sensación en lugar de comprobaciones acordadas observadas por una segunda persona.
 - Cerrar el ticket en la implementación mientras registros y diagramas aún describen el estado viejo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Recorra el ciclo de vida en orden: solicitar, evaluar, aprobar, probar, implementar, verificar y registrar.
 - Clasifique cambios estándar, normales y de emergencia por riesgo y urgencia a la vez.
 - Exija limitación de alcance, vencimiento y disparadores de reversión para aperturas temporales de red.
 - Separe los roles de implementador y verificador en cambios con consecuencias.
 - Cierre los cambios actualizando registros de controles y forzando fechas de retirada.
+:::
 
 ## Resumen
 

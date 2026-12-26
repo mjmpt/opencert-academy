@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A new branch office has forty desks, printers that vanish from the network list, and laptops that can reach the internet but not the file server in the next room. The cabling contractor insists everything is patched correctly, and the manager asks whether the fault is wireless, addressing or the new switch. This lesson gives the layered method that locates the fault: physical link first, then switching and addressing, then routing and services, with each layer proven before the next is blamed.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,25 @@ Two faults hid behind one complaint. The printer sat in the wrong VLAN at layer 
 
 Diagnose from the lowest layer upward. MAC forwarding stays inside a broadcast domain, IP forwarding crosses networks through routers and gateways.
 
-## Common pitfalls
+:::predict A workstation can reach a printer on its own subnet but cannot reach a server on another subnet. Another workstation on the same switch reaches both. Which host settings should be compared first?
+Compare the address, prefix length and default gateway with the approved settings. Local delivery can succeed without using the gateway. A working peer gives a useful comparison when checking how the affected device selects a route.
+:::
 
+:::warning Common pitfalls
 - Blaming applications before link, VLAN, addressing and gateway checks are proven.
 - Confusing switch forwarding by MAC address with router forwarding by IP address.
 - Miscalculating subnet boundaries so gateways sit on the wrong network.
 - Treating DNS or DHCP failures as server outages without testing the services.
 - Placing endpoints on the wrong VLAN and hunting routed faults that do not exist.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use layered models to locate faults from physical signals to application services.
 - Calculate IPv4 subnets, gateways, private ranges and routed versus local paths.
 - Distinguish switching, VLANs and routing by MAC and IP forwarding behaviour.
 - Compare TCP and UDP guarantees and well known service ports.
 - Test DNS, DHCP, ARP or neighbour discovery and NTP as separate services.
+:::
 
 ## Summary
 

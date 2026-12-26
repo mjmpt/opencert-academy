@@ -1,14 +1,45 @@
 ---
 id: sscp-l-3.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.2
 lang: es
-title: "Deberes legales y regulatorios, privacidad y jurisdicción"
-summary: "Las leyes y regulaciones fijan deberes que los contratos y las políticas deben después implementar. Los datos personales necesitan una base jurídica, límites de finalidad, exactitud y manejo protegido. La jurisdicción decide qué leyes se aplican a datos, dispositivos y personas en cada lugar. Los deberes de retención, notificación de brechas y evidencia continúan tras terminar un incidente. El asesoramiento jurídico es dueño de la interpretación, mientras los profesionales implementan y evidencian controles."
+title: Deberes legales y regulatorios, privacidad y jurisdicción
+summary: Las leyes y regulaciones fijan deberes que los contratos y las políticas deben después implementar. Los datos personales necesitan una
+  base jurídica, límites de finalidad, exactitud y manejo protegido. La jurisdicción decide qué leyes se aplican a datos, dispositivos y personas
+  en cada lugar. Los deberes de retención, notificación de brechas y evidencia continúan tras terminar un incidente. El asesoramiento jurídico
+  es dueño de la interpretación, mientras los profesionales implementan y evidencian controles.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un comercio minorista con servidores web en un país, personal de soporte en un segundo y clientes en varios otros recibe una petición regulatoria sobre una lista de marketing conservada más tiempo que su finalidad declarada. El equipo de marketing argumenta que una ley de otro país permite el almacenamiento, mientras el aviso de privacidad promete la eliminación tras un año. El profesional debe explicar qué deberes se aplican, qué evidencia debe producir y por qué un hábito local no puede anular una base jurídica declarada. Esta lección cubre el panorama jurídico que los profesionales encuentran a diario, en términos operativos claros.
+:::
 
 ## Lo que necesita saber
 
@@ -33,18 +64,18 @@ Los deberes legales continúan tras lograrse la prevención. Los calendarios de 
 El comercio responde a la petición regulatoria con un extracto de mapa de datos y acciones correctivas. El extracto siguiente muestra los deberes aplicados a la lista de marketing.
 
 ```text
-Data map extract, marketing list
-Purpose stated to customers: delivery updates and offers for one year from signup
-Lawful basis recorded: consent, withdrawable through account settings
-Locations: web server country A, support access country B, customers in several countries
-Issues found and actions:
-  List held 26 months, beyond stated one year purpose
-  Deletion job created, old exports deleted with log entry
-  Transfers to support staff limited to masked addresses by default
-  Privacy notice and retention schedule aligned, review date set
-Breach readiness:
-  Notification owner named, regulator clock starts at awareness of qualifying breach
-  Logs for the list system preserved 13 months under legal advice
+Extracto del mapa de datos, lista de marketing
+Finalidad comunicada a los clientes: actualizaciones de entrega y ofertas durante un año desde el registro
+Base legal registrada: consentimiento, revocable desde la configuración de la cuenta
+Ubicaciones: servidor Web en el país A, acceso de soporte en el país B y clientes en varios países
+Problemas detectados y acciones:
+  La lista se conservó durante 26 meses, más allá del año declarado para la finalidad
+  Se creó un trabajo de eliminación; las exportaciones antiguas se borraron con una entrada en el registro
+  Las transferencias al personal de soporte se limitan de forma predeterminada a direcciones enmascaradas
+  El aviso de privacidad y el calendario de retención se alinearon y se fijó una fecha de revisión
+Preparación ante filtraciones:
+  Se identificó al responsable de notificación; el plazo del regulador comienza al conocerse una filtración sujeta a notificación
+  Los registros del sistema de listas se conservaron durante 13 meses siguiendo el asesoramiento legal
 ```
 
 La respuesta separa tres preguntas que los profesionales suelen fusionar. Qué deber se aplica, qué control técnico lo implementa y qué evidencia prueba la operación. Eliminar la lista conservada en exceso satisface la minimización, mientras el acceso enmascarado de soporte reduce la exposición entre jurisdicciones. Alinear el aviso con el calendario evita la próxima brecha entre promesa y práctica. Observe también la contención: la retención de registros se fijó bajo asesoramiento jurídico, reconociendo que los deberes de evidencia y la minimización deben equilibrarlos personas juristas. Para el examen, traduzca todo enunciado legal a base, finalidad, retención, salvaguardas de transferencia, relojes de notificación y evidencia. Cuando la interpretación se dispute entre fronteras, escale. Los profesionales implementan y preservan; las personas juristas interpretan.
@@ -61,21 +92,25 @@ La respuesta separa tres preguntas que los profesionales suelen fusionar. Qué d
 
 Los enunciados legales premian la traducción operativa: base, finalidad, retención, salvaguardas de transferencia, roles de notificación y evidencia. Las disputas de interpretación pertenecen al asesoramiento jurídico.
 
-## Errores comunes
+:::predict Un equipo de soporte solicita una exportación completa de clientes para diagnosticar un registro. El destino está en otra jurisdicción y el procedimiento de soporte aprobado permite usar muestras enmascaradas. ¿Qué debe ocurrir primero?
+Use la muestra mínima aprobada si permite reproducir el problema. Antes de divulgar datos, remita cualquier transferencia más amplia propuesta a revisión de privacidad y legal. El ticket establece una necesidad de soporte, pero no determina la autorización para transferir todos los registros.
+:::
 
+:::warning Errores comunes
 - Actuar como asesora jurídica en el ticket en lugar de implementar controles y escalar la interpretación.
 - Reutilizar datos personales para una finalidad nueva sin una evaluación nueva de base jurídica.
 - Conservar datos indefinidamente por cautela mientras los deberes de retención exigen eliminación.
 - Exportar datos entre fronteras sin salvaguardas de transferencia ni diseño de acceso enmascarado.
 - Perder relojes de notificación porque nadie es dueño de las decisiones de brecha en el manual.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca los deberes de ley, regulación, contrato y política y su efecto acumulativo.
 - Aplique base jurídica, limitación de finalidad, minimización y retención a los datos personales.
 - Evalúe la jurisdicción para alojamiento, acceso del personal, clientes y movimiento de evidencia.
 - Prepare con antelación roles, relojes y preservación de evidencia de notificación de brechas.
 - Produzca evidencia de responsabilidad mediante registros, acuerdos y pruebas de controles.
+:::
 
 ## Resumen
 

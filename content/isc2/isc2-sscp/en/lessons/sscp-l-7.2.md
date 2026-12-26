@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A field engineer laptop misses patching for four months, runs a local administrator account for convenience, and stores client exports without encryption. When the laptop is stolen from a vehicle, the firm cannot say whether data was encrypted, which accounts must rotate, or whether remote wipe will reach a powered off device. This lesson builds endpoint security as a managed lifecycle: baseline hardening at issue, continuous protection and detection during use, compliant checks throughout, and decisive loss procedures.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,71 @@ Compliance turned anecdotes about one laptop into fleet facts with owners and ac
 
 Endpoints are trusted through maintained baselines, layered protection, usable privilege paths and rehearsed loss response with revocation evidence.
 
-## Common pitfalls
+:::predict A console reports a successful policy deployment to 400 laptops. Only 371 devices have checked in since the update. How many devices have confirmed the new settings?
+At most 371 could have reported their effective settings since deployment. Inspect the actual values and policy revision in those reports. Treat the other 29 as unverified, assign follow-up and compare again after they reconnect. A successful distribution task is distinct from verified enforcement.
+:::
 
+```oca-lab
+{
+  "id": "sscp-7.2-review",
+  "type": "branch",
+  "title": "Review endpoint compliance",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A laptop reports yesterday’s policy version after its latest check-in. What should the administrator verify?",
+      "choices": [
+        {
+          "label": "Compare its assigned group and effective policy with the approved rollout.",
+          "verdict": "best",
+          "outcome": "The review distinguishes targeting from delivery.",
+          "explain": "A device can check in while receiving a different profile.",
+          "next": "second"
+        },
+        {
+          "label": "Mark the laptop compliant because it contacted the console.",
+          "verdict": "avoid",
+          "outcome": "The old policy remains in effect.",
+          "explain": "Recent contact does not prove that the correct version applied."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The assignment is corrected. Which evidence supports closure?",
+      "choices": [
+        {
+          "label": "Use the assignment ticket alone.",
+          "verdict": "avoid",
+          "outcome": "The actual settings remain unknown.",
+          "explain": "The ticket describes intent without verifying the result."
+        },
+        {
+          "label": "Request a fresh report showing the approved revision and required settings.",
+          "verdict": "best",
+          "outcome": "The device confirms enforcement.",
+          "explain": "The result comes from the endpoint after the change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Issuing laptops with standing local administrator rights for convenience.
 - Trusting encryption state from purchase records without continuous compliance checks.
 - Letting silent endpoint agents stay uninvestigated across the fleet.
 - Promising remote wipe as the whole loss response without revocation steps.
 - Retiring devices without sanitisation, certificate removal and inventory closure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Issue endpoints from hardened encrypted images registered to custodians.
 - Layer patching, anti malware, detection response, application control and host firewall.
 - Replace standing administrator rights with approved temporary elevation paths.
 - Monitor fleet compliance for encryption, patch age, agent health and drift.
 - Rehearse loss response through notification, revocation, lock, wipe and assessment.
+:::
 
 ## Summary
 

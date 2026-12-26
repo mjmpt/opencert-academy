@@ -1,14 +1,47 @@
 ---
 id: sscp-l-6.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.2
 lang: ja
-title: "ネットワーク攻撃: 偵察、スプーフィング、サービス拒否、傍受"
-summary: "偵察、スプーフィングと中間者攻撃、サービス拒否、傍受と注入とポート悪用、そして層に合った防御を解説します。"
+title: 'ネットワーク攻撃: 偵察、スプーフィング、サービス拒否、傍受'
+summary: 偵察、スプーフィングと中間者攻撃、サービス拒否、傍受と注入とポート悪用、そして層に合った防御を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Intrusion Detection and Prevention Systems
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: RFC 1035, Domain Names (IETF)
+  checked: 2026-12-10
+  expect:
+  - Domain names
+- url: https://www.rfc-editor.org/rfc/rfc793.txt
+  title: RFC 793, Transmission Control Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Transmission Control Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ユーザーは、繁忙な発注ポータルがピーク時に遅く読み込まれると報告し、セキュリティログは多数アドレスからの繰り返し接続試行を示し、あるマネージャはその低下を分散攻撃だと主張しますが、開発者はデータベースクエリを非難しています。当番アナリストは、緊急緩和を誰も購入する前にパケットとフロー証拠を用いて容量の痛みと敵対的トラフィックを分けなければなりません。このレッスンでは、主要なネットワーク攻撃系統、その観察可能な足跡、そして各足跡に合った防御対応を説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +66,18 @@ summary: "偵察、スプーフィングと中間者攻撃、サービス拒否�
 アナリストはフロー記録で遅い正当トラフィックと敵対的パターンを分けます。以下の抜粋はポータル決定に使われた証拠を示しています。
 
 ```text
-Flow review extract, ordering portal at peak time
-Legitimate peak pattern:
-  Many short HTTPS sessions from customer address ranges
-  Response times tracked database lock waits, worst at checkout queries
-Hostile pattern also present:
-  Repeated connection attempts to 22, 23 and 3389 from rotating addresses
-  No successful sign in, attempts stopped at filtering rules
-Packet sample notes from capture at portal edge:
-  09:41:02 source varied dest portal:443 flags SYN packets large volume
-  09:41:03 source varied dest portal:443 flags ACK packets matching replies
-  Conclusion: portal slowness tracked database waits, scan noise was separate
-Actions: database query fixed, management ports confirmed closed externally, alerts kept
+ピーク時の注文ポータルに関する通信フロー確認抜粋
+正規のピーク時パターン:
+  顧客アドレス範囲からの短時間のHTTPSセッションが多数
+  応答時間はデータベースのロック待ちに連動し、チェックアウトクエリで最悪
+悪意あるパターンも確認:
+  複数のアドレスから22、23、3389への接続試行を繰り返す
+  サインイン成功はなく、試行はフィルタリングルールで停止
+ポータル境界でのキャプチャから得たパケットのサンプルメモ:
+  09:41:02 送信元は変動、宛先はportal:443、フラグはSYN、大量のパケット
+  09:41:03 送信元は変動、宛先はportal:443、フラグはACK、応答と一致するパケット
+  結論: ポータルの遅延はデータベース待ちに連動し、スキャンのノイズは別件
+対応: データベースクエリを修正し、管理ポートが外部から閉じていることを確認、アラートは継続
 ```
 
 証拠はインシデントを所有者の異なる 2 つの問題に分けました。顧客は正当にチェックアウトクエリを叩いていましたが、スキャナーはローテーションアドレスから閉じられた管理ポートを探っていました。ポータル向け洪水緩和を購入してもデータベース不具合はそのまま残りますし、データベースだけを調整しても露出の質問は尋ねられないままです。防御を層に合わせることで両方の誤りが防げました。試験では、その足跡から攻撃系統を名指し、フローまたはパケット証拠で検証し、枯渇または欺かれる層で緩和を選んでください。容量の痛みと敵対的トラフィックは共存でき、通常は別々の修正が必要です。
@@ -61,21 +94,25 @@ Actions: database query fixed, management ports confirmed closed externally, ale
 
 足跡が系統を名指し、層一致が防御を名指します。フローとパケット証拠は、支出前に容量障害と敵対的トラフィックを分けます。
 
-## よくある落とし穴
+:::predict 監視アラートにより、公開ポータルへのトラフィックが急増したと報告されました。同時にマーケティングチームがキャンペーンを開始しています。正当な需要とサービス可用性インシデントを見分けるには、何を確認すべきですか？
+完了したトランザクション、失敗率、応答時間、トラフィックのパターンを以前のキャンペーンと比較します。サービスオーナーに想定する利用者数と時期を確認します。リクエスト数の増加だけでは意図を特定できません。ユーザーがサービスを利用できない場合は、チームが原因を調査する間に可用性対応手順を開始します。対応者がプロバイダー層とアプリケーション層の変更を関連付けられるよう、該当する監視期間を保存します。
+:::
 
+:::warning よくある落とし穴
 - データベースロックやクエリが実際に原因の低下に量的緩和を購入すること。
 - ローテーションインフラを持つ分散攻撃に対して 1 送信元アドレスを遮断すること。
 - 傍受がセッションを向け直す間、未認証エンドポイントへトラフィックを暗号化すること。
 - 露出の管理サービスが開いたままであるのに、スキャンのファイアウォールログを祝うこと。
 - ローグ DHCP、ARP ポイズニング、スイッチ洪水を、単なるネットワークの奇行として無視すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 偵察足跡を認識し、それらが明らかにする露出サービスを閉じること。
 - 信頼失敗からスプーフィング、中間者、傍受を特定すること。
 - 枯渇した層でサービス拒否を分類し、そこに緩和を合わせること。
 - 攻撃と容量障害を分けるためフローとパケット証拠を使うこと。
 - リダイレクトとローグサービスに対してスイッチと名前インフラを強化すること。
+:::
 
 ## まとめ
 

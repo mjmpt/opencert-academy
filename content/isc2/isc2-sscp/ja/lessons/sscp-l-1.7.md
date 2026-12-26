@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.7
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.7
 lang: ja
-title: "セキュリティ意識向上と研修プログラム"
-summary: "意識向上と研修の違い、役割に合わせた設計、行動を測る指標、ライフサイクルの契機を解説します。"
+title: セキュリティ意識向上と研修プログラム
+summary: 意識向上と研修の違い、役割に合わせた設計、行動を測る指標、ライフサイクルの契機を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  title: NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Computer Security Incident Handling Guide
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地方自治体の事務所では、現実的な支払い変更メールを受け取った職員が、報告する代わりに建物内で転送したため、1 か月に 2 回請求書詐欺が成功しました。研修記録は全職員が年次オンラインコースを完了したことを示していますが、報告手順を覚えている者はおらず、財務チームには役割固有の演習が一度も与えられていませんでした。管理者は、完了した研修がなぜ損失を防げなかったのかを尋ねます。このレッスンでは意識向上とスキル研修を分け、コース完了数ではなく報告行動で測定するプログラムの構築方法を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,20 +61,20 @@ summary: "意識向上と研修の違い、役割に合わせた設計、行動�
 自治体は財務リスクを中心にプログラムを再構築します。以下の抜粋は新しい報告経路と毎月見直す指標を示しています。
 
 ```text
-Programme extract after invoice fraud incidents
-All staff, monthly 5 minute reminder:
-  Stop on unexpected payment or credential requests.
-  Verify through a known second channel, never reply with data.
-  Report with the mailbox button or forward to report@office.example
-Finance team, role training each quarter:
-  Call back vendor on previously recorded number before bank changes.
-  Two person approval for new suppliers and payment detail changes.
-  Practice set includes anonymised copies of the two fraud emails.
-Metrics reviewed monthly:
-  Reports received and median time to report
-  Repeat clicks after coaching, handled privately by team leads
-  Completion for finance role training, target 100 percent before duties
-Trigger: any successful fraud attempt creates a refresher within 5 days
+請求書詐欺インシデント後のプログラム抜粋
+全職員向け、毎月5分の注意喚起:
+  予期しない支払い依頼や認証情報の要求があれば、対応を止める。
+  既知の別経路で確認し、データを返信しない。
+  メールボックスのボタンで報告するか、report@office.example に転送する
+財務チーム向け、四半期ごとの職務別研修:
+  銀行情報を変更する前に、記録済みの電話番号でベンダーに折り返し電話する。
+  新規仕入先と支払い情報の変更には2人の承認を必須とする。
+  演習セットには、詐欺メール2通の匿名化コピーを含める。
+毎月レビューする指標:
+  受け付けた報告数と報告までの時間の中央値
+  指導後の再クリック数。チーム責任者が個別に対応
+  財務職務別研修の完了率。業務開始前に100パーセントを目標
+発動条件: 詐欺が1件でも成功した場合、5日以内に再研修を実施
 ```
 
 再構築されたプログラムはインシデントの両方のギャップを修正します。一般的な意識向上は、記憶に残る報告習慣を全員に教えるようになりました。一方、財務職員は詐欺メールが攻撃した正確な検証手順を練習します。指標はコース完了から報告速度と繰り返し行動へ移り、個別指導は非公開に保たれるため報告が魅力的なままです。5 日以内の復習契機は、学習を年次講義ではなく新しい地元の実例に結び付けます。試験では、統制策を選ぶ前に水準を分けてください。意識の回答は広範な職員向けメッセージに、研修の回答は役割業務に適し、測定の回答は現実的な圧力下で人々が何をするかを追跡すべきです。クリックした者を恥さらしにしたり、出席だけを数えたりするプログラムはそのテストに失敗します。
@@ -63,21 +91,25 @@ Trigger: any successful fraud attempt creates a refresher within 5 days
 
 水準は対象者に合わせます。広範なメッセージには意識向上が、お金とデータを扱う者には練習済み研修が必要であり、両者には行動指標が必要です。
 
-## よくある落とし穴
+:::predict コースの修了率は99%ですが、職員は疑わしいメッセージを、誰も監視していない共有メールボックスに送り続けています。次の研修評価では何を測るべきですか？
+監視されている窓口を使った正しい報告と、報告が対応チームに届くまでの時間を測ります。案内されている窓口が実際に機能することを確認します。出席だけでは、職員が報告を適切に届けられるとは証明できません。
+:::
 
+:::warning よくある落とし穴
 - 年次コース完了を、職員が詐欺を正しく報告することの証明として数えること。
 - シミュレーションをクリックした職員を恥さらしにし、報告ではなく隠蔽を教えること。
 - 各役割が直面する支払い、リセット、データのリスクではなく、一般的な話題を教えること。
 - 所有者、スケジュール契機、フォローアップ測定なしに研修を開始すること。
 - 成功したインシデントを人員の失敗として扱い、手順のギャップを見逃すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 全職員向け意識向上と役割ベースのスキル研修、より深い教育を区別すること。
 - 間違いの後にもシンプルで、迅速で、安全に使える報告経路を設計すること。
 - 出席ではなく報告率、報告までの時間、繰り返し行動を測ること。
 - 参加時、役割変更時、インシデント時、脅威変化時に研修を契機とすること。
 - コンテンツ所有権はセキュリティに、完了所有権はライン管理者に割り当てること。
+:::
 
 ## まとめ
 

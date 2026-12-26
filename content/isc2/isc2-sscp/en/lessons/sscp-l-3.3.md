@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A vulnerability scan reports 400 findings across a school network two days before a holidays change window. A few are critical on internet facing systems, many are medium on classroom computers, and some appear to be scanner mistakes on a printer. The principal wants everything fixed by Monday, which staffing cannot deliver. This lesson shows how to triage findings into a credible plan, patch in rings, isolate what cannot wait, and prove fixes with retests.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,25 @@ Triage turns an impossible everything by Monday demand into a defensible sequenc
 
 Priority follows exploitability, exposure and value together. A lone severity number never outranks an exploited path to a critical asset.
 
-## Common pitfalls
+:::predict A scanner flags an old component on a production server. The owner shows an installation ticket for the corrected build, but the latest inventory still lists the prior version. Which evidence should settle the finding?
+Confirm that both records refer to the same asset and compare the scan time with the installation and restart times. Verify the active component through the approved inventory process and run the authorized verification check. A completed ticket alone does not establish what is running.
+:::
 
+:::warning Common pitfalls
 - Patching by score alone while an exploited flaw on a critical system waits.
 - Closing findings on vendor assurance without rescan or targeted test evidence.
 - Deploying patches to the whole estate at once with no pilot ring or rollback.
 - Leaving unpatchable systems exposed instead of isolating them with an exception record.
 - Reporting ticket counts while coverage gaps and repeat root causes stay hidden.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match scan type, configuration review and penetration test to the assessment goal.
 - Prioritise by exploitability, exposure, asset value and existing controls.
 - Use patch rings, change control and isolation to sequence remediation safely.
 - Validate closures with rescans and evidenced false positive handling.
 - Record exceptions with compensating controls, owners and review dates.
+:::
 
 ## Summary
 

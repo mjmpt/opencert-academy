@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Attackers try thousands of common passwords against staff email accounts during one night, and the help desk sees a spike of lockouts the next morning. Management asks whether longer passwords alone would have stopped the attempt, and whether the firm should buy fingerprint readers for every desk. This lesson explains what each authentication factor proves, why combining independent factors changes the maths, and which supporting controls such as throttling, breach screening and logging must sit beside password rules.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,71 @@ The response layers independent defences instead of arguing about password lengt
 
 Count independent factor types, not the number of prompts. Two knowledge questions are one factor, and a weak recovery path can reduce any method to one factor.
 
-## Common pitfalls
+:::predict A portal asks for a password and a second memorized PIN. How many different factor categories are represented?
+Both secrets are knowledge factors. To satisfy a requirement for distinct factor categories, verify that another category, such as possession of a registered authenticator, is actually required.
+:::
 
+```oca-lab
+{
+  "id": "sscp-2.1-review",
+  "type": "branch",
+  "title": "Check the recovery path",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Normal login requires a registered authenticator. The recovery desk accepts only a memorized answer. Which path needs review?",
+      "choices": [
+        {
+          "label": "Test only whether normal login prompts for the authenticator.",
+          "verdict": "avoid",
+          "outcome": "Recovery remains outside the test.",
+          "explain": "A prompt on normal login cannot establish how replacements are authorized."
+        },
+        {
+          "label": "Assess how the desk verifies identity before replacing the authenticator.",
+          "verdict": "best",
+          "outcome": "The review covers the enrollment decision.",
+          "explain": "Recovery can determine who receives the next trusted factor.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "An approved replacement has been enrolled. Which evidence should close the case?",
+      "choices": [
+        {
+          "label": "Close when the shipment tracking page says delivered.",
+          "verdict": "avoid",
+          "outcome": "The account binding is unknown.",
+          "explain": "Delivery does not demonstrate enrollment or revocation."
+        },
+        {
+          "label": "Confirm the old device is revoked and the replacement works for the verified user.",
+          "verdict": "best",
+          "outcome": "Only the intended device remains usable.",
+          "explain": "Both removal and enrollment must be verified."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Counting a password plus a security question as two factors.
 - Imposing complex composition rules while ignoring breached password screening and reuse.
 - Storing passwords with a fast hash or in plain text after a database incident.
 - Buying biometrics while the fall back reset path accepts a single weak question.
 - Enforcing MFA everywhere except dormant, shared and help desk reset accounts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify methods as knowledge, possession, inherence or context correctly.
 - Require independent factor types and phishing resistant options for sensitive access.
 - Apply length, breach screening, safe salted storage and throttling to passwords.
 - Secure enrolment, recovery and help desk resets to the main authentication standard.
 - Use authentication logs to detect spraying, fatigue approvals and impossible travel.
+:::
 
 ## Summary
 

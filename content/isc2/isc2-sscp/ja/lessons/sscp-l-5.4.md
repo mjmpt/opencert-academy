@@ -1,14 +1,47 @@
 ---
 id: sscp-l-5.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.4
 lang: ja
-title: "公開鍵基盤: 証明書、認証局、信頼"
-summary: "証明書とその結合、認証局と登録と発行、検証と失効と更新、秘密鍵と PKI 運用を解説します。"
+title: '公開鍵基盤: 証明書、認証局、信頼'
+summary: 証明書とその結合、認証局と登録と発行、検証と失効と更新、秘密鍵と PKI 運用を解説します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5280.txt
+  title: RFC 5280, Internet X.509 PKI Certificate Profile (IETF)
+  checked: 2026-12-10
+  expect:
+  - Public Key Infrastructure Certificate
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Recommendation for Key Management
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://www.isc2.org/certifications/sscp
+  title: SSCP certification (ISC2)
+  checked: 2026-12-10
+  expect:
+  - Systems Security Certified Practitioner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 職員は、供給業者ポータル証明書が失効し別名で発行されているというブラウザ警告を受け、発注が急ぐためクリックスルーして、価格文書をアップロードしました。供給業者は自公開ウェブサイト証明書は問題ないと言いますが、アップロードポータルは別の名前で動作し、所有者のいない自証明書を持っています。このレッスンでは、認証局、チェーン、有効期限、取り消しがどう名前と鍵を結び付けるべきかと、そのシステムをどう運用し警告が再び意味を持つようにするかを説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,16 +66,16 @@ summary: "証明書とその結合、認証局と登録と発行、検証と失�
 供給業者ポータルは所有者と検証テスト付き証明書インベントリ項目を得ます。以下の抜粋は標準ツールを使った検査手順を示しています。
 
 ```text
-Certificate inspection pattern, supplier portal
-View the certificate presented by the portal:
+サプライヤーポータルの証明書確認パターン
+ポータルが提示する証明書を表示します:
 openssl x509 -in portal_cert.pem -noout -subject -issuer -dates -fingerprint -sha256
-Checks recorded on the ticket:
-  Subject name matches portal host name exactly
-  Issuer chain reaches a trusted root through the intermediate presented
-  Validity dates cover today, renewal owner and alert date recorded
-  Revocation endpoint reachable from user networks, validation test passed
-Private key custody: key file restricted to the portal service account, backup encrypted
-Inventory entry created with owner, system, expiry month and renewal procedure
+チケットに記録した確認事項:
+  Subject名がポータルのホスト名と完全に一致する
+  提示された中間証明書を経由して、発行者チェーンが信頼されたルートに到達する
+  有効期間が今日を含む。更新担当者とアラート日を記録済み
+  失効確認エンドポイントにユーザーネットワークから到達でき、検証テストに合格
+秘密鍵の管理: key fileへのアクセスをポータルのサービスアカウントに制限し、バックアップを暗号化
+担当者、システム、有効期限の月、更新手順を記載したインベントリー項目を作成
 ```
 
 検査は警告を 4 つの検証可能なリンクに変えます。名前、チェーン、日付、取り消しです。所有権と更新カレンダーは次の黙った失効を防ぎ、鍵保管は証明書が保証する対応者を守ります。テストがブラウザ動作だけから想定ではなく記録されたことにも注目してください。試験では、検証順序で葉名からチェーン、日付、用途、取り消しへたどり、次に誰が更新を所有し、秘密鍵がどこに住むかを尋ねてください。PKI 信頼は署名が添付された維持されるインベントリと発行規律であり、錠前アイコンではありません。警告が出たときは、ブラウザの動作を想定で済ませるのではなく、手順を一方向にたどることが重要です。まずリーフ証明書の名前が意図したホスト名と一致するかを確認し、次に中間証明書を通じて信頼されたルートまでチェーンが完成するかを確認し、日付が今日をカバーしているか、許容用途がサーバー認証として合っているか、取り消し状態を確認できるかへ進みます。いずれかのリンクが切れていれば、鍵を長くするといった無関係な処置では直りません。所有者と更新日をインベントリに登録し、秘密鍵の保管場所を記録しておくことで、警告はその都度の混乱ではなく、次に起きる前に是正できる点検項目になります。
@@ -59,21 +92,71 @@ Inventory entry created with owner, system, expiry month and renewal procedure
 
 すべての警告について、その順序で名前、チェーン、日付、用途、取り消しを検証してください。更新所有権と鍵保管が経時的に結合を真実に保ちます。
 
-## よくある落とし穴
+:::predict 更新した証明書はさらに1年間有効です。しかし、新しい公開ホスト名が証明書に含まれていないため、クライアントは引き続きサービスを拒否します。展開のどの部分を修正する必要がありますか？
+クライアントが実際に使用するホスト名を含む承認済み証明書を取得して展開します。変更後、クライアントから提示されたIDと証明書チェーンを検証します。有効期間を延長しても、名前の不一致は修正できません。
+:::
 
+```oca-lab
+{
+  "id": "sscp-5.4-review",
+  "type": "branch",
+  "title": "証明書の展開を検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "内部テストは成功しますが、外部ユーザーには以前の証明書が表示されます。最初に確認すべきインベントリー項目は何ですか？",
+      "choices": [
+        {
+          "label": "外部TLSセッションがどこで終端するかを特定し、その場所で提示される証明書を確認する。",
+          "verdict": "best",
+          "outcome": "外部経路を直接テストする。",
+          "explain": "公開エンドポイントが、アプリケーションサーバーに到達する前にセッションを終端している可能性がある。",
+          "next": "second"
+        },
+        {
+          "label": "内部アプリケーション証明書をもう一度更新する。",
+          "verdict": "avoid",
+          "outcome": "外部向け証明書は変更されない可能性がある。",
+          "explain": "内部テストの成功だけでは公開側の終端点は特定できない。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "2つの公開リスナーが異なるバージョンの証明書を提示しています。変更責任者は何を検証すべきですか？",
+      "choices": [
+        {
+          "label": "1回のリクエストで更新済み証明書が表示されたらクローズする。",
+          "verdict": "avoid",
+          "outcome": "一部のクライアントには以前のバージョンが表示され続ける可能性がある。",
+          "explain": "2つ目のリスナーが検証対象から漏れたままである。"
+        },
+        {
+          "label": "両方のリスナーで承認済みのバインドを確認し、各クライアント経路を再テストする。",
+          "verdict": "best",
+          "outcome": "展開が両方の入口を対象にする。",
+          "explain": "成功した1回のリクエストが到達するのは更新済みリスナーだけかもしれない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 発注が切迫しているように感じるため、失効または誤名の警告をクリックスルーすること。
 - ユーザーが必要とする中間チェーンなしにリーフ証明書だけを提示すること。
 - インベントリがサブドメインとポータルを見逃すため、証明書を所有なしに失効させること。
 - 広いサービスアカウントに読める形で、または公開ウェブ根の横に秘密鍵を保管すること。
 - 不正証明書が有効なままである間、鍵侵害後の取り消しを遅らせること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 証明書を、名前、公開鍵、許容用途間の署名付き結合として説明すること。
 - 名前、日付、用途、取り消しチェックを伴い、信頼されたルートへチェーンを検証すること。
 - 証明書タイプと特権水準により発行検証を統治すること。
 - 保管、ローテーション、侵害取り消し手続で秘密鍵を守ること。
 - 所有者、有効期限アラート、更新自動化を伴い証明書を棚卸しすること。
+:::
 
 ## まとめ
 

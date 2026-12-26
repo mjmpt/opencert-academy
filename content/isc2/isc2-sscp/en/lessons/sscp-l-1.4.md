@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An auditor asks how the help desk enforces account lockout after repeated sign in failures. The lead technician says the setting was applied two years ago, but nobody can produce the standard, the screenshots, or the last test result, and a spot check finds three servers with different thresholds. The auditor records a finding about control documentation while the technician argues that the control works in practice. This lesson shows how to write control records that survive staff changes, prove intent, and catch drift before an auditor or an attacker does.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ The rewritten entry would have answered the auditor in minutes. Requirement, set
 
 Judge a control record by whether a successor can reproduce and test the setting from the record alone. Anything less is memory, not documentation.
 
-## Common pitfalls
+:::predict The control register requires a weekly review. The analyst shows 12 completed reports for a quarter covering 13 scheduled reviews. What should the reviewer request before recording a failure?
+Identify the missing week and request its dated review evidence or an approved exception. Report generation and review are separate events. Check the reviewer decision and follow-up for each sampled week.
+:::
 
+:::warning Common pitfalls
 - Recording that a control is enabled without the approved values, scope or evidence.
 - Keeping the requirement, the settings screenshots and the test results in separate unlinked tickets.
 - Letting emergency changes stay undocumented after the incident ends.
 - Granting exceptions verbally with no owner, compensating measure or expiry date.
 - Reviewing only on the audit calendar while platforms and teams change around the control.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the six elements of a complete control record and spot the missing one in a stem.
 - Link requirement, approved setting and verification evidence into one traceable chain.
 - Detect configuration drift with baseline comparisons and change records.
 - Manage exceptions with owners, compensating measures and expiry dates.
 - Trigger reviews from risk and change events as well as the scheduled calendar.
+:::
 
 ## Summary
 

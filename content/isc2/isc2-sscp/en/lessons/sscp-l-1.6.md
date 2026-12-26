@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 On a Friday afternoon a developer asks the on call administrator to open a database port to the internet so a partner can test a new feed over the weekend. The request is probably harmless, the partner is waiting, and the administrator could finish it in five minutes without paperwork. Two previous informal firewall changes later caused an outage and a failed audit, and the change policy now requires assessment and approval for network openings. This lesson walks through the lifecycle that turns a five minute favour into a controlled change with a rollback path.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,25 @@ Nothing in the record slows the partner down materially, yet every control that 
 
 Classify by risk and urgency, not by who asked or how busy the requester feels. Temporary openings still need expiry enforcement at closure.
 
-## Common pitfalls
+:::predict An approved maintenance ticket allows a configuration update on two pilot hosts. A third host shows the same symptom. Does its matching symptom extend the approved scope?
+Keep the third host out of the pilot. Record its symptoms and request the appropriate scope change. The pilot decision covers named systems, and the third host may carry different dependencies or recovery constraints.
+:::
 
+:::warning Common pitfalls
 - Treating a senior requester or a weekend deadline as a substitute for assessment and approval.
 - Labelling routine work an emergency to skip testing, or forcing real emergencies through slow paths.
 - Opening access without an expiry, a scoped source or a named rollback trigger.
 - Verifying a change by feel instead of agreed checks watched by a second person.
 - Closing the ticket at implementation while records and diagrams still describe the old state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Walk the lifecycle in order: request, assess, approve, test, implement, verify, record.
 - Classify standard, normal and emergency changes by risk and urgency together.
 - Require scoping, expiry and rollback triggers for temporary network openings.
 - Separate implementer and verifier roles for consequential changes.
 - Close changes by updating control records and enforcing removal dates.
+:::
 
 ## Summary
 

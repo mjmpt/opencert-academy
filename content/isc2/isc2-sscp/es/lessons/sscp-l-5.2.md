@@ -1,14 +1,50 @@
 ---
 id: sscp-l-5.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.2
 lang: es
-title: "Aplicación de criptografía: simétrica, asimétrica, hashing y firmas"
-summary: "La criptografía simétrica usa un secreto compartido y conviene a datos masivos a gran velocidad. La criptografía asimétrica usa pares de claves para intercambio, firmas e identidad. El hashing da huella a los datos sin secreto, y el hash de contraseñas necesita diseños lentos con sal. Las firmas digitales prueban origen e integridad a la vez usando claves privadas. Los sistemas híbridos combinan intercambio asimétrico con cifrado simétrico masivo, como hace TLS."
+title: 'Aplicación de criptografía: simétrica, asimétrica, hashing y firmas'
+summary: La criptografía simétrica usa un secreto compartido y conviene a datos masivos a gran velocidad. La criptografía asimétrica usa pares
+  de claves para intercambio, firmas e identidad. El hashing da huella a los datos sin secreto, y el hash de contraseñas necesita diseños lentos
+  con sal. Las firmas digitales prueban origen e integridad a la vez usando claves privadas. Los sistemas híbridos combinan intercambio asimétrico
+  con cifrado simétrico masivo, como hace TLS.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  title: NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)
+  checked: 2026-12-10
+  expect:
+  - Transitioning the Use of Cryptographic Algorithms and Key Lengths
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Recommendation for Key Management
+- url: https://csrc.nist.gov/pubs/sp/800/38/d/final
+  title: NIST SP 800-38D, Block Cipher Modes, Galois/Counter Mode (NIST)
+  checked: 2026-12-10
+  expect:
+  - Galois/Counter Mode (GCM)
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: RFC 8446, TLS 1.3 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Transport Layer Security (TLS) Protocol Version 1.3
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de nómina debe proteger archivos salariales enviados a una oficina externa, probar que las instrucciones de pago no fueron editadas en tránsito y guardar las contraseñas de usuario con seguridad tras un susto con la base de datos. Una persona de ingeniería propone cifrar todo con la clave pública de nómina, otra aplica hash a las contraseñas con una función rápida de suma de comprobación y una tercera firma archivos con un secreto compartido. La persona gerente de nómina necesita un método que use cada primitiva para el trabajo que realmente hace. Esta lección separa el cifrado simétrico, las operaciones asimétricas, el hashing y las firmas con ejemplos trabajados de archivos.
+:::
 
 ## Lo que necesita saber
 
@@ -33,18 +69,18 @@ Las firmas digitales combinan hashing con operaciones asimétricas de clave priv
 El intercambio de nómina usa cada primitiva en su asiento apropiado. Los comandos siguientes muestran aplicar hash a un archivo para integridad y cifrarlo para la clave pública de la oficina externa, en un patrón de laboratorio que el alumnado puede verificar.
 
 ```text
-Lab pattern, payroll file handling on Linux
-Create an integrity fingerprint for the transfer record:
+Patrón de laboratorio, manejo de archivos de nómina en Linux
+Cree una huella de integridad para el registro de transferencia:
 sha256sum salaries.csv
-Encrypt the file for the bureau public key (hybrid tool handles session keys):
+Cifre el archivo para la clave pública de la oficina (la herramienta híbrida gestiona las claves de sesión):
 gpg --encrypt --recipient bureau@example.org salaries.csv
-Verify a received signed payment instruction:
+Verifique una instrucción de pago firmada recibida:
 gpg --verify instruction.asc instruction.txt
-Record the fingerprint and signature result on the transfer ticket.
-Password storage check on a service database, expected properties:
-  Each row has a unique salt and a slow password hash value.
-  No fast general hash values and no plain text passwords are present.
-  Changing the password changes only that row hash and salt.
+Registre la huella y el resultado de la firma en el ticket de transferencia.
+Comprobación de almacenamiento de contraseñas en una base de datos de servicio; propiedades esperadas:
+  Cada fila tiene una sal única y un valor hash lento de contraseña.
+  No hay valores hash rápidos de uso general ni contraseñas en texto sin cifrar.
+  Al cambiar la contraseña, solo cambian el hash y la sal de esa fila.
 ```
 
 Cada comando demuestra un servicio distinto. La suma de comprobación da huella al archivo para integridad sin ocultarlo. Cifrar para la clave pública de la oficina externa protege la confidencialidad mediante una herramienta híbrida que deriva claves de sesión internamente. La verificación de firma prueba origen e integridad a la vez. Las filas de contraseñas añaden sal y lentitud deliberada porque el adivinaje sin conexión es el modelo de amenaza ahí. Para el examen, nombre primero el servicio, después la primitiva y luego el manejo de claves. Los datos masivos se mueven simétricamente, el intercambio de claves y las firmas usan pares, los hashes dan huella y las contraseñas reciben almacenamiento lento dedicado. Toda propuesta que colapse esos roles merece rechazo.
@@ -61,21 +97,25 @@ Cada comando demuestra un servicio distinto. La suma de comprobación da huella 
 
 El diseño híbrido es normal, no indecisión. Cada primitiva cubre la debilidad de las demás cuando las claves se generan bien y se guardan separadas de los datos.
 
-## Errores comunes
+:::predict El equipo de lanzamientos publica un paquete y una suma de comprobación común en la misma carpeta. El equipo receptor necesita garantías de que un publicador identificado aprobó el paquete. ¿Es suficiente que coincida la suma de comprobación?
+Una suma de comprobación coincidente demuestra concordancia con ese valor de referencia. Verifique la firma del publicador mediante la fuente de confianza aprobada para establecer la asociación requerida con dicho publicador.
+:::
 
+:::warning Errores comunes
 - Cifrar archivos grandes directamente con operaciones de clave pública en lugar de una herramienta híbrida.
 - Guardar contraseñas con hashes rápidos sin sal que los atacantes adivinan rápido sin conexión.
 - Usar un código de secreto compartido para probar origen, que cualquier titular podría falsificar.
 - Reutilizar valores de inicialización o claves entre cifrados no relacionados.
 - Tratar una huella de hash como secreto porque el contenido parece revuelto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use cifrado simétrico para datos masivos con modos autenticados y valores únicos.
 - Use pares de claves para intercambio, entrega y firmas con claves privadas protegidas.
 - Dé huella de integridad con hashes y guarde contraseñas con funciones lentas con sal.
 - Sitúe las primitivas correctamente dentro de sistemas híbridos como TLS y correo firmado.
 - Verifique la autenticidad de la clave pública antes de confiar en resultados de cifrado o firma.
+:::
 
 ## Resumen
 

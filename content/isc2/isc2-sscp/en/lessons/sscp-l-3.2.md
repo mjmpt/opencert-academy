@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer with web servers in one country, support staff in a second and customers across several others receives a regulator request about a marketing list held longer than its stated purpose. The marketing team argues another country law permits the storage, while the privacy notice promises deletion after one year. The practitioner must explain which duties apply, what evidence to produce and why a local habit cannot override a stated lawful basis. This lesson covers the legal landscape practitioners meet daily, in plain operational terms.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ The response separates three questions practitioners often merge. Which duty app
 
 Legal stems reward operational translation: basis, purpose, retention, transfer safeguards, notification roles and evidence. Interpretation disputes belong to counsel.
 
-## Common pitfalls
+:::predict A support team requests a complete customer export to diagnose one record. The destination is a different jurisdiction and the approved support procedure permits masked samples. What should happen first?
+Use the approved minimum sample if it can reproduce the issue. Escalate any proposed broader transfer for privacy and legal review before releasing data. The ticket establishes a support need without determining the authority to transfer every record.
+:::
 
+:::warning Common pitfalls
 - Acting as legal adviser in the ticket instead of implementing controls and escalating interpretation.
 - Reusing personal data for a new purpose without a fresh lawful basis assessment.
 - Keeping data indefinitely out of caution while retention duties require deletion.
 - Exporting data across borders without transfer safeguards or masked access design.
 - Missing notification clocks because nobody owns breach decisions in the playbook.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognise statute, regulation, contract and policy duties and their stacking effect.
 - Apply lawful basis, purpose limitation, minimisation and retention to personal data.
 - Assess jurisdiction for hosting, staff access, customers and evidence movement.
 - Prepare breach notification roles, clocks and evidence preservation in advance.
 - Produce accountability evidence through registers, agreements and control tests.
+:::
 
 ## Summary
 

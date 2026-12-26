@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.4
 lang: ja
-title: "セキュリティ統制の文書化と維持"
-summary: "統制記録に必要な要素、要件と設定とテストの追跡可能性、設定ドリフト、例外管理、見直しサイクルを解説します。"
+title: セキュリティ統制の文書化と維持
+summary: 統制記録に必要な要素、要件と設定とテストの追跡可能性、設定ドリフト、例外管理、見直しサイクルを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  title: OWASP Logging Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 監査人が、サインイン失敗を繰り返した後のアカウントロックアウトをヘルプデスクがどう強制しているかを尋ねます。リード技術者は 2 年前に設定を適用したと言いますが、標準もスクリーンショットも直近のテスト結果も誰も示せません。抜き打ち確認では、しきい値の異なる 3 台のサーバーが見つかります。監査人は統制の文書化に関する指摘を記録しますが、技術者は統制が実際には機能していると主張します。このレッスンでは、職員の交代後も残り、意図を証明し、監査人や攻撃者より前にドリフトを捉える統制記録の書き方を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,20 +61,20 @@ summary: "統制記録に必要な要素、要件と設定とテストの追跡�
 ヘルプデスクリードはロックアウト記録を 6 つの質問基準に書き直し、証拠を添付します。以下の抜粋が完成した台帳項目です。
 
 ```text
-Control record: account lockout after failed sign in
-Requirement: identity standard section 3.2, limit online guessing attacks
-Approved setting: 5 failures in 10 minutes locks account for 15 minutes
-Scope: all domain joined servers and workstations, no local overrides
-Owner: identity lead, operator: help desk lead
-Evidence: policy export plus test on account testlock dated this month
-Review: quarterly export comparison, and after any identity platform change
-Exceptions: none current, last exception for legacy scanner expired in March
-Change link: ticket CHG-2291 applied the setting, ticket CHG-2410 removed override
+管理策記録: サインイン失敗後のアカウントロックアウト
+要件: ID標準第3.2節。オンラインの推測攻撃を制限する
+承認済み設定: 10分以内に5回失敗すると、アカウントを15分間ロック
+適用範囲: ドメイン参加済みの全サーバーとワークステーション。ローカルでの上書きは禁止
+所有者: ID管理責任者。運用担当者: ヘルプデスク責任者
+証拠: ポリシーのエクスポートと、今月の日付でアカウント testlock に対して行ったテスト
+レビュー: 四半期ごとのエクスポート比較、およびIDプラットフォーム変更後
+例外: 現在なし。レガシースキャナーの最後の例外は3月に期限切れ
+変更との関連: チケット CHG-2291 で設定を適用し、チケット CHG-2410 で上書きを削除
 
-Spot check method each quarter:
-  Export the effective setting from a sample of servers in each group.
-  Compare values with the approved setting above, record differences.
-  Re-test with the dummy account and file the result with the export.
+四半期ごとの抜き取り確認方法:
+  各グループからサーバーを抽出し、有効な設定をエクスポートします。
+  値を上記の承認済み設定と比較し、差異を記録します。
+  ダミーアカウントで再テストし、結果をエクスポートとともに保管します。
 ```
 
 書き直された項目は数分で監査人に答えられたはずです。要件、設定、スコープ、所有者、証拠、見直し日がすべて揃い、抜き打ち確認の方法がドリフトの捉え方を示しています。ローカルな上書きについての言い回しに注目してください。以前の失敗は悪意ではなく、静かに乖離した 3 台のサーバーの問題でした。文書化基準は、承認値を見つけやすくし、比較を日常化することでその乖離を防ぎます。試験の設問では、文書化に関するあらゆる質問を 6 つの質問に変換してください。選択肢が所有者、証拠、見直しの契機を名指しできない場合、それは維持された統制策ではなく口伝を述べているのです。
@@ -64,21 +92,25 @@ Spot check method each quarter:
 
 統制記録は、記録だけで後任者が設定を再現しテストできるかどうかで判断します。それ未満は文書化ではなく記憶です。
 
-## よくある落とし穴
+:::predict 管理台帳では毎週のレビューが必要です。アナリストは、13回の予定レビューのうち12回分について、四半期の完了レポートを提示しました。不備として記録する前に、審査担当者は何を求めるべきですか？
+不足している週を特定し、その日付入りレビュー証拠または承認済みの例外を求めます。レポートの生成とレビューは別の事象です。抽出した各週について、審査担当者の判断とフォローアップを確認します。
+:::
 
+:::warning よくある落とし穴
 - 統制策が有効であるとだけ記録し、承認値、スコープ、証拠を欠くこと。
 - 要件、設定のスクリーンショット、テスト結果を、結び付いていない別々のチケットに保管すること。
 - 緊急変更をインシデント終了後も文書化しないままにすること。
 - 所有者、補償措置、有効期限なしに例外を口頭で与えること。
 - プラットフォームとチームが統制策の周囲で変化する中、監査カレンダーでのみ見直すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 完全な統制記録の 6 要素を述べ、設問中の欠けている要素を特定すること。
 - 要件、承認設定、検証証拠を 1 つの追跡可能な連鎖に結び付けること。
 - ベースライン比較と変更記録で設定ドリフトを検知すること。
 - 所有者、補償措置、有効期限で例外を管理すること。
 - スケジュールされたカレンダーだけでなく、リスクと変更事象からも見直しを契機とすること。
+:::
 
 ## まとめ
 

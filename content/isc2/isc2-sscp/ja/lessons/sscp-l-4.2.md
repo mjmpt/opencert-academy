@@ -1,14 +1,42 @@
 ---
 id: sscp-l-4.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-4.2
 lang: ja
-title: "フォレンジック調査と証拠の取り扱い"
-summary: "フォレンジックの目的と権限、揮発性順序、保管連鎖、ハッシュ検証、分析と報告を解説します。"
+title: フォレンジック調査と証拠の取り扱い
+summary: フォレンジックの目的と権限、揮発性順序、保管連鎖、ハッシュ検証、分析と報告を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Integrating Forensic Techniques into Incident Response
+- url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  title: NIST SP 800-61 Rev. 2, Computer Security Incident Handling Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Computer Security Incident Handling Guide
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 解雇された請負業者が使っていたワークステーションは、財務が不正な支払い変更を見つけた後に調査しなければなりません。マネージャは金曜日までにマシンを拭いて再発行したいと考えますが、人事と法務は請負業者が何にアクセスしたか、顧客データが持ち出されたかどうかを知る必要があります。調査担当者は証拠を保護し、権限内で事実の質問に答え、双方が依拠できる報告を出す必要があります。このレッスンでは、内部調査の信頼性を保つフォレンジック原則を扱います。揮発性順序、保管記録、検証ハッシュ、慎重な報告などです。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +61,18 @@ summary: "フォレンジックの目的と権限、揮発性順序、保管連�
 調査担当者は請負業者ワークステーションを保管記録の下に保全します。以下の抜粋は取得手順とハッシュ検証を示しています。
 
 ```text
-Acquisition log extract, workstation WS-4471
-Authority: HR and legal request INV-88, scope company workstation and accounts only
-Volatility capture first:
-  Screen photographed, system time offset noted as +42 seconds against NTP
-  Running processes and network connections listed from live memory capture
-  Memory image captured to evidence drive, sha256 recorded in custody log
-Disk acquisition:
-  Drive removed after shutdown by examiner, write blocker connected
-  Disk image created on analysis copy, sha256 matched at start and finish
-  Original drive sealed, labelled and stored in locked evidence cabinet
-Custody entries: examiner, digital evidence lead, storage location, dates and reasons
-Analysis on copies only, originals untouched, unrelated personal files not opened
+取得ログの抜粋、ワークステーションWS-4471
+権限: 人事部と法務部の依頼INV-88、対象は会社のワークステーションとアカウントのみ
+揮発性情報を先に取得:
+  画面を撮影、システム時刻がNTPより+42秒ずれていると記録
+  稼働中メモリの取得から実行中プロセスとネットワーク接続を一覧化
+  メモリイメージを証拠ドライブに取得し、sha256を保管記録に記載
+ディスク取得:
+  検査担当者がシャットダウン後にドライブを取り外し、書き込み防止装置を接続
+  分析用コピーにディスクイメージを作成し、開始時と終了時のsha256が一致
+  元のドライブを封印してラベルを付け、施錠された証拠保管庫に保管
+保管記録: 検査担当者、デジタル証拠責任者、保管場所、日付、理由
+分析はコピーのみで実施し、原本には触れず、無関係な個人ファイルは開かない
 ```
 
 揮発性順序が順序を駆動しました。シャットダウン前のメモリとライブ状態、書込みブロックを通じたディスクイメージ、各段階でのハッシュ、そのコピーに限定した分析です。保管ログは収集時に始まり、範囲除外により調査に開く権限のない資料が守られました。時刻ずれの注記は後の虚偽タイムライン矛盾を防ぎます。試験では、フォレンジック設問に 4 つの質問をしてください。権限と範囲は定義されたか。揮発性証拠は順序通りに捕獲されたか。保管とハッシュは完全性を証明できるか。報告は限界内で事実と推論を分けているか。いずれか 1 つでも欠けると調査全体が弱まります。
@@ -61,21 +89,25 @@ Analysis on copies only, originals untouched, unrelated personal files not opene
 
 揮発性順序で捕獲し、ハッシュで検証し、コピーを分析します。素早い再起動は最も脆い証拠を最初に破壊します。
 
-## よくある落とし穴
+:::predict 証拠の受け渡しには署名済み受領書があり、ファイルサイズも一致していますが、受領側の管理担当者が異なる完全性ダイジェストを記録しました。分析の前に何をすべきですか？
+受け取ったコピーを分離して保管し、不一致を記録します。送信者とアルゴリズム、ファイルの識別情報、記録値を確認します。証拠手順に従い、検証済みの差し替えコピーを入手するか、受け取ったコピーを検証します。ファイルサイズと受領書だけでは内容が同一だと確認できません。
+:::
 
+:::warning よくある落とし穴
 - メモリとネットワーク状態を捕獲する前に、ライブの被疑マシンを再起動すること。
 - 検証済み作業コピーではなく原証拠を分析すること。
 - 保管項目、日付、理由なしにドライブを手から手へ渡すこと。
 - 権限範囲を超えて無関係な個人資料へ検索すること。
 - 1 行のログから得た人物に関する推論を、証明された事実として報告すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 証拠収集前に権限、範囲、中立な調査担当者の義務を定義すること。
 - ライブ状態からディスクイメージへ、揮発性順序で証拠を捕獲すること。
 - 担当者、理由、保管、ハッシュ値を伴う保管連鎖を維持すること。
 - コピーを原証拠で検証し、作業コピーだけを分析すること。
 - 範囲内で観察、推論、代替説明、限界を報告すること。
+:::
 
 ## まとめ
 

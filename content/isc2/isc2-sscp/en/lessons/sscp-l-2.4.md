@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A library restricts some records by branch, some by staff role, and some by legal sensitivity, while managers keep adding exceptions through shared folders because the request process takes a week. Patrons complain about slow service, auditors complain about broad shares, and staff complain that the rules change with every supervisor. This lesson explains the main access control models, how administrators express them in permissions and policy, and how to keep the system usable enough that staff stop routing around it.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,71 @@ The design keeps role based access for stable duties and adds attribute conditio
 
 Read the stem for who decides and what conditions matter. Owner sharing signals discretionary control, job bundles signal roles, and context conditions signal attributes.
 
-## Common pitfalls
+:::predict A user gains access through the analyst role only when the device is managed and the request comes from an approved location. Which condition would a role-membership review miss?
+The device and location attributes are evaluated in addition to the role. Test the same authorized identity under permitted and excluded conditions to verify that the contextual restrictions take effect.
+:::
 
+```oca-lab
+{
+  "id": "sscp-2.4-review",
+  "type": "branch",
+  "title": "Trace a report permission",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A former analyst still reads reports after removal from the role. Which record should the owner inspect?",
+      "choices": [
+        {
+          "label": "Trace the effective permission through groups and direct grants.",
+          "verdict": "best",
+          "outcome": "The review can identify another path to the report.",
+          "explain": "Removing one membership does not revoke a separate assignment.",
+          "next": "second"
+        },
+        {
+          "label": "Delete the analyst role for every user.",
+          "verdict": "avoid",
+          "outcome": "Other analysts lose their role.",
+          "explain": "The action affects colleagues without testing the former analyst’s remaining grants."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A direct exception expired yesterday. Its owner approves removal. How should the operator verify the result?",
+      "choices": [
+        {
+          "label": "Remove the exception and test both the former analyst and an authorized control user.",
+          "verdict": "best",
+          "outcome": "The test checks denial and continued service.",
+          "explain": "A control user distinguishes a corrected permission from a general outage."
+        },
+        {
+          "label": "Consider a failed page load sufficient evidence.",
+          "verdict": "avoid",
+          "outcome": "The cause of the failure is unknown.",
+          "explain": "The service could be unavailable to everyone."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Granting all staff write access to shared drives for administrative convenience.
 - Reading permission screens without testing effective access as representative users.
 - Letting discretionary owners grant broadly with no review of their shares.
 - Making legitimate requests so slow that staff share accounts and folders instead.
 - Keeping exceptions permanently with no owner, reason or expiry date.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish discretionary, mandatory, role based and attribute based models by decision clues.
 - Apply least privilege through roles, groups and scoped permission entries.
 - Test effective access for allowed and denied cases after every change.
 - Add attribute conditions only where context genuinely changes the right.
 - Control exceptions with owners and expiry plus a usable legitimate request path.
+:::
 
 ## Summary
 

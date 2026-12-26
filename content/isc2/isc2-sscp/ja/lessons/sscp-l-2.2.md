@@ -1,14 +1,42 @@
 ---
 id: sscp-l-2.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.2
 lang: ja
-title: "組織間信頼アーキテクチャとフェデレーション"
-summary: "信頼モデル、フェデレーションの仕組み、スコープと取り消し、シングルサインオンのリスクと統制策を解説します。"
+title: 組織間信頼アーキテクチャとフェデレーション
+summary: 信頼モデル、フェデレーションの仕組み、スコープと取り消し、シングルサインオンのリスクと統制策を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://www.rfc-editor.org/rfc/rfc6749.txt
+  title: RFC 6749, OAuth 2.0 Authorization Framework (IETF)
+  checked: 2026-12-10
+  expect:
+  - The OAuth 2.0 Authorization Framework
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 製造業者は、保守請負業者が請負会社のアカウントで工場ポータルにサインインできるようにしており、工場技術者は共有パスワードの発行を止めました。6 か月後、ポータル管理者は、請負業者の従業員が請負会社に解雇されたときに何が起きるのか、誰がポータルアクセスを取り消すのか、請負業者のユーザーが同じ信頼を通じて財務システムに到達できるのかを尋ねます。このレッスンでは、信頼が付与される前にそれらの質問に答える信頼アーキテクチャを説明します。フェデレーション、シングルサインオン、スコープ付き信頼、取り消し義務です。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "信頼モデル、フェデレーションの仕組み、スコープ�
 製造業者は請負業者信頼を広げる前に文書化します。以下の抜粋はスコープ付き主張対応付けと、契約見直しで使った取り消しテストを示しています。
 
 ```text
-Federation trust record, plant portal
-Home provider: contractor identity provider, signed assertions via federation metadata
-Accepted claims: user id, employer group contractor_tech, authentication time
-Local mapping:
-  contractor_tech -> portal role maintenance_view_and_ticket only
-  Any other group -> no portal role, access denied and logged
-  Finance systems are not federated to this provider
-Session rules:
-  Assertion accepted for 8 hours maximum, recent sign in required for exports
-  Provider must disable leavers within 4 working hours of leaving
-Revocation test result:
-  Test contractor account disabled at provider, portal access failed within 1 hour
-  Existing portal session ended at next token check, event logged
+フェデレーション信頼記録、工場ポータル
+ホームプロバイダー: 委託業者のIDプロバイダー、フェデレーションメタデータ経由で署名済みアサーション
+受け入れるクレーム: ユーザーID、雇用者グループcontractor_tech、認証時刻
+ローカルマッピング:
+  contractor_tech -> ポータルロールmaintenance_view_and_ticketのみ
+  その他のグループ -> ポータルロールなし、アクセス拒否、ログに記録
+  財務システムはこのプロバイダーとフェデレーションしていない
+セッション規則:
+  アサーションの有効期間は最大8時間、エクスポートには最近のサインインが必要
+  プロバイダーは退職後4営業時間以内に退職者を無効化する必要がある
+失効テストの結果:
+  プロバイダーでテスト用委託業者アカウントを無効化し、1時間以内にポータルアクセスが失敗
+  既存のポータルセッションは次のトークン確認時に終了し、イベントを記録
 ```
 
 この記録は管理者の 3 つの質問に直接答えます。請負業者職員は自社で認証し、ポータルだけが権限を与え、取り消しは想定ではなくテストされていました。スコープは第 2 の防御を示しています。本物の請負業者アサーションでも保守ロールにのみ到達し、財務はこの信頼に接続されたことはありません。セッション制限はプロバイダ無効化とポータル確認の間で陳腐化した権限に上限を付けます。試験では、すべてのフェデレーション設問を 3 つの役割に分けます。ホームプロバイダが認証し、依拠サービスが認可し、メタデータの信頼アンカーがどのアサーションを数えるかを決めます。その役割を併合したり、アサーションだけで広い権限を与えたり、取り消しが即時だと想定したりする回答は負けるべきです。
@@ -62,21 +90,25 @@ Revocation test result:
 
 健全なモデルでは常に認証と認可が分離されています。ホーム側は ID を証明し、依拠側はスコープ付きで取り消し可能な信頼の範囲内で権限を決めます。
 
-## よくある落とし穴
+:::predict IDプロバイダーはサインイン成功を記録しましたが、サービスプロバイダーは対象 audience が staging と記されたアサーションを拒否しました。次の記録を確認すべきチームはどこですか？
+federation の担当者に、本番で意図する audience とアサーション、サービス設定を比較してもらいます。利用者の認証自体は完了しています。パスワードをリセットしても audience の不一致は解消しません。
+:::
 
+:::warning よくある落とし穴
 - 有効なフェデレーションサインインを、依拠サービス内部での自動的な権限と混同すること。
 - サービスごと最小権限の対応付けなしに、グループ主張から広いロールを与えること。
 - パートナーの退職者無効化がポータルセッションを即時取り消すと想定すること。
 - プロバイダ鍵がローテーションしたときに、未署名または古いメタデータを信頼すること。
 - 狭い保守アクセス向けに構築されたパートナー信頼に、財務や管理システムをフェデレーションすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 誰が誰を認証するかから、ローカル、シングルサインオン、フェデレーションのモデルを特定すること。
 - ホームプロバイダ認証と依拠サービス認可を分けること。
 - アサーションをサービス、主張、オーディエンス、寿命、機密手順の新鮮さでスコープすること。
 - プロバイダ無効化と既存セッションの取り消し速度をテストすること。
 - 監視、緊急制御、フォールバック設計で中央プロバイダを強化すること。
+:::
 
 ## まとめ
 

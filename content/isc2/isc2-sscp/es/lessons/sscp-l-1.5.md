@@ -1,14 +1,46 @@
 ---
 id: sscp-l-1.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.5
 lang: es
-title: "Ciclo de vida de gestión de activos para hardware, software y datos"
-summary: "Los registros de activos conectan cada elemento con una persona responsable, una ubicación, un valor y un estado de ciclo de vida. El descubrimiento encuentra dispositivos desconocidos, mientras la clasificación marca qué datos deben protegerse. Las etapas del ciclo de vida van desde la adquisición y la entrega, pasando por el mantenimiento, hasta la eliminación verificada. Los activos de software necesitan el estado de licencia y parches, no solo un nombre en una hoja de cálculo. La eliminación debe retirar datos y derechos de acceso, con un certificado o registro como evidencia."
+title: Ciclo de vida de gestión de activos para hardware, software y datos
+summary: Los registros de activos conectan cada elemento con una persona responsable, una ubicación, un valor y un estado de ciclo de vida. El
+  descubrimiento encuentra dispositivos desconocidos, mientras la clasificación marca qué datos deben protegerse. Las etapas del ciclo de vida
+  van desde la adquisición y la entrega, pasando por el mantenimiento, hasta la eliminación verificada. Los activos de software necesitan el estado
+  de licencia y parches, no solo un nombre en una hoja de cálculo. La eliminación debe retirar datos y derechos de acceso, con un certificado
+  o registro como evidencia.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines for Media Sanitization
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Durante una revisión de seguros, una empresa de logística no puede decir cuántos portátiles existen, qué versiones de software se ejecutan en ellos ni adónde fueron a parar tres servidores retirados tras su sustitución. Finanzas tiene registros de compra, TI tiene una hoja de cálculo parcial y el almacén tiene una jaula de discos viejos sin etiquetas. La aseguradora pide un único inventario fiable antes de la renovación. Esta lección cubre la disciplina de ciclo de vida que produce ese inventario: registre lo que existe, clasifique los datos que contiene, manténgalo durante su uso y elimínelo con evidencia.
+:::
 
 ## Lo que necesita saber
 
@@ -33,17 +65,17 @@ El inventario de software responde a preguntas distintas que el de hardware. Qu�
 La empresa concilia tres fuentes en un solo registro. El extracto siguiente muestra la unión que encontró los servidores perdidos y la evidencia de eliminación que los cerró.
 
 ```text
-Reconciliation extract, logistics firm
-Sources compared: finance purchases 2024 to 2026, network discovery scan, cage count
-Found by discovery only: 6 laptops with no register row, added with owners assigned
-Found by finance only: 3 servers written off in 2025, no disposal evidence on file
-Found by cage count: 11 drives awaiting sanitisation, 4 labelled client data
+Extracto de conciliación: empresa de logística
+Fuentes comparadas: compras financieras de 2024 a 2026, análisis de descubrimiento de red y recuento de jaulas
+Detectados solo por descubrimiento: 6 portátiles sin fila en el registro; se añadieron con responsables asignados
+Detectados solo por finanzas: 3 servidores dados de baja en 2025, sin evidencia de eliminación archivada
+Detectados en el recuento de jaulas: 11 unidades de almacenamiento pendientes de saneamiento, 4 etiquetadas con datos de clientes
 
-Disposal record for the 3 servers, created this week:
-  Drives removed, serial numbers logged against register rows
-  Sanitisation method matched to classification, certificates filed
-  Accounts and monitoring entries disabled, licences reclaimed
-  Finance notified, register state changed to disposed with date
+Registro de eliminación de los 3 servidores, creado esta semana:
+  Se retiraron las unidades y se registraron los números de serie en las filas del registro correspondientes.
+  El método de saneamiento coincidió con la clasificación y se archivaron los certificados.
+  Se deshabilitaron las cuentas y entradas de supervisión y se recuperaron las licencias.
+  Se notificó a finanzas y se cambió el estado del registro a eliminado con la fecha correspondiente.
 ```
 
 La conciliación encontró activos en ambas direcciones: dispositivos en la red sin responsable y dispositivos comprados sin final. El registro de eliminación cerró después el ciclo que la telemetría sola no puede cerrar, porque un servidor apagado no deja rastro de red. Observe cómo la clasificación orienta el deber de sanitización de los discos etiquetados en la jaula. Los discos sin etiquetar habrían necesitado investigación previa, y por eso etiquetar al recibir ahorra decisiones dolorosas al retirar. En los enunciados de examen, haga a toda historia de activos tres preguntas: qué fuente encontró el elemento, quién es responsable ahora y qué evidencia cierra su ciclo de vida. Las respuestas que omiten la responsabilidad o la evidencia de eliminación son incompletas aunque el conteo de inventario parezca ordenado.
@@ -60,21 +92,71 @@ La conciliación encontró activos en ambas direcciones: dispositivos en la red 
 
 Los activos escapan en los traspasos entre etapas. Las puertas en recepción, recogida de salidas, reasignación y eliminación cierran las rutas que los inventarios suelen pasar por alto.
 
-## Errores comunes
+:::predict Una computadora portátil devuelta tiene un certificado de eliminación, pero su número de serie difiere en un dígito del registro de activos. ¿Puede el custodio cerrar la baja?
+Mantenga abierto el registro y concilie la etiqueta física, el comprobante de transferencia y el certificado con el proveedor de eliminación. El certificado podría corresponder a otro dispositivo. Conserve el historial de correcciones una vez resuelta la discrepancia.
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.5-review",
+  "type": "branch",
+  "title": "Siga un activo hasta su eliminación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El recibo del reciclador enumera 24 dispositivos. El manifiesto enumera 25. ¿Qué debe comprobar primero el custodio?",
+      "choices": [
+        {
+          "label": "Compare los números de serie individuales con el registro firmado de recogida.",
+          "verdict": "best",
+          "outcome": "Se puede identificar el dispositivo faltante.",
+          "explain": "Un total por sí solo no permite identificar dónde cambió la custodia.",
+          "next": "second"
+        },
+        {
+          "label": "Reduzca el recuento del inventario para que coincida con el recibo.",
+          "verdict": "avoid",
+          "outcome": "La discrepancia desaparece del recuento.",
+          "explain": "Editar el recuento elimina la señal sin localizar el activo."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El último dispositivo aparece en un armario cerrado, a la espera de recogida. ¿Cómo debe cambiar el registro?",
+      "choices": [
+        {
+          "label": "Aplique el certificado de los otros 24 dispositivos.",
+          "verdict": "avoid",
+          "outcome": "El registro exagera la cobertura de eliminación.",
+          "explain": "Un certificado de otro número de serie no puede establecer el destino de este dispositivo."
+        },
+        {
+          "label": "Registre su ubicación real y mantenga el estado de eliminación pendiente.",
+          "verdict": "best",
+          "outcome": "La custodia sigue en manos de la organización.",
+          "explain": "El dispositivo todavía no ha llegado al reciclador."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Confiar en una sola fuente como las compras de finanzas como si fuera un inventario completo.
 - Clasificar datos y dejar sin etiquetar los dispositivos y cuentas que los guardan.
 - Permitir que personas que se marchan y préstamos conserven dispositivos porque la recogida no es de nadie.
 - Eliminar hardware por venta o rutina de vertedero sin evidencia de sanitización.
 - Seguir nombres de software e ignorar versiones, licencias y componentes sin soporte.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Concilie finanzas, descubrimiento y conteos físicos en un registro de activos con responsable.
 - Aplique la clasificación a datos, hardware y software con reglas de manejo coincidentes.
 - Cierre los traspasos del ciclo de vida en recepción, entrega, reasignación, recogida y eliminación.
 - Verifique la eliminación con evidencia de sanitización, licencias y cierre de cuentas.
 - Use los inventarios para priorizar parcheo, monitorización y alcance del incidente.
+:::
 
 ## Resumen
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A workstation starts encrypting documents while a second office reports the same popup after opening invoice attachments. Antivirus flags one machine, misses another, and the help desk wants to delete files and move on. The incident lead instead isolates both hosts, preserves samples through approved channels, and asks what each program does, how it arrived, and where else its footprint appears. This lesson covers malware identification and analysis discipline that turns cleanup into eradication.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ Analysis changed the scope. Hash matching alone would have missed the second hos
 
 Propagation and payload clues name the family. Eradication must remove persistence and entry paths and hunt beyond the first infected host.
 
-## Common pitfalls
+:::predict A workstation has been isolated after an endpoint warning. The help desk wants to reimage immediately, while the response lead has requested evidence preservation. What should the technician do?
+Maintain the approved containment state and coordinate preservation with the response lead before rebuilding. Record the device identity, timestamps and actions already taken. A rebuild can remove information needed to establish scope and decide whether other endpoints need attention. Follow the authorized recovery plan once the evidence owner confirms the required material is secured. Before returning the workstation, verify that monitoring is active and the expected configuration has been restored.
+:::
 
+:::warning Common pitfalls
 - Deleting visible files while scheduled tasks and persistence entries survive.
 - Opening suspicious samples on production analyst machines to see what happens.
 - Trusting one clean signature verdict against new or mutated code.
 - Treating initial hosts as total scope without email and behaviour hunts.
 - Rebuilding hosts while leaving the macro, patch or credential entry path open.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify malware by propagation, persistence and payload behaviour.
 - Identify samples through hashes, telemetry, reputation and corroboration.
 - Analyse statically and dynamically only inside isolated environments.
 - Hunt estate wide by indicators and behaviour patterns, with confidence labels.
 - Eradicate persistence and entry paths, rotate exposed secrets, then validate recovery.
+:::
 
 ## Summary
 

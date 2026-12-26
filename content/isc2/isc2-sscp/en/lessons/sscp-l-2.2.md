@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturer lets a maintenance contractor sign in to a plant portal using the contractor company accounts, so plant engineers stop issuing shared passwords. Six months later the portal administrator asks what happens when a contractor employee is fired by the contractor, who revokes portal access, and whether a contractor user could reach the finance system through the same trust. This lesson explains trust architectures that answer those questions before trust is granted: federation, single sign on, scoped trust and revocation duties.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ The record answers the administrator three questions directly. Contractor staff 
 
 Authentication and authorisation stay separate in every sound model. The home side proves identity and the relying side decides rights within scoped, revocable trust.
 
-## Common pitfalls
+:::predict The identity provider logs a successful sign-in, but the service provider rejects the assertion because it names the staging audience. Which team should review the next record?
+Ask the federation owners to compare the intended production audience with the assertion and service configuration. The user already authenticated. Resetting the password would leave the audience mismatch unchanged.
+:::
 
+:::warning Common pitfalls
 - Confusing a valid federated sign in with automatic rights inside the relying service.
 - Granting broad roles from group claims without least privilege mapping per service.
 - Assuming partner leaver disablement revokes portal sessions instantly.
 - Trusting unsigned or stale metadata when provider keys rotate.
 - Federating finance or admin systems to a partner trust built for narrow maintenance access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify local, single sign on and federated models from who authenticates whom.
 - Separate home provider authentication from relying service authorisation.
 - Scope assertions by service, claim, audience, lifetime and sensitive step freshness.
 - Test revocation speed for provider disablement and existing sessions.
 - Harden the central provider with monitoring, break glass control and fallback design.
+:::
 
 ## Summary
 

@@ -1,14 +1,47 @@
 ---
 id: sscp-l-5.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.2
 lang: ja
-title: "暗号の適用: 対称、非対称、ハッシュ、署名"
-summary: "対称暗号、非対称暗号と鍵ペア、ハッシュとパスワード保管、デジタル署名、ハイブリッドシステムを解説します。"
+title: '暗号の適用: 対称、非対称、ハッシュ、署名'
+summary: 対称暗号、非対称暗号と鍵ペア、ハッシュとパスワード保管、デジタル署名、ハイブリッドシステムを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  title: NIST SP 800-131A Rev. 2, Transitioning Cryptographic Algorithms (NIST)
+  checked: 2026-12-10
+  expect:
+  - Transitioning the Use of Cryptographic Algorithms and Key Lengths
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Recommendation for Key Management
+- url: https://csrc.nist.gov/pubs/sp/800/38/d/final
+  title: NIST SP 800-38D, Block Cipher Modes, Galois/Counter Mode (NIST)
+  checked: 2026-12-10
+  expect:
+  - Galois/Counter Mode (GCM)
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: RFC 8446, TLS 1.3 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Transport Layer Security (TLS) Protocol Version 1.3
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 給与チームは、事務局へ送る給与ファイルを保護し、輸送中に支払い指示が編集されていないことを証明し、データベースの危機後にユーザーパスワードを安全に保管しなければなりません。1 人の技術者はすべてを給与の公開鍵で暗号化することを提案し、別の 1 人は高速チェックサム関数でパスワードをハッシュし、3 人目は共有秘密でファイルに署名します。給与マネージャには、各プリミティブを実際に果たす仕事に使う方法が必要です。このレッスンでは、対称暗号化、非対称操作、ハッシュ、署名を作業済みファイル例で分けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,18 +66,18 @@ summary: "対称暗号、非対称暗号と鍵ペア、ハッシュとパスワ�
 給与交換は各プリミティブを適切な席で使います。以下のコマンドは、学生が検証できるラボパターンで、完全性向けファイルのハッシュと事務局鍵向け暗号化を示しています。
 
 ```text
-Lab pattern, payroll file handling on Linux
-Create an integrity fingerprint for the transfer record:
+Linuxでの給与ファイル取り扱い演習パターン
+転送記録の完全性フィンガープリントを作成します:
 sha256sum salaries.csv
-Encrypt the file for the bureau public key (hybrid tool handles session keys):
+事務代行会社の公開鍵でファイルを暗号化します（ハイブリッドツールがセッションキーを処理します）:
 gpg --encrypt --recipient bureau@example.org salaries.csv
-Verify a received signed payment instruction:
+受信した署名付き支払指示を検証します:
 gpg --verify instruction.asc instruction.txt
-Record the fingerprint and signature result on the transfer ticket.
-Password storage check on a service database, expected properties:
-  Each row has a unique salt and a slow password hash value.
-  No fast general hash values and no plain text passwords are present.
-  Changing the password changes only that row hash and salt.
+フィンガープリントと署名の結果を転送チケットに記録します。
+サービスデータベースのパスワード保存確認で期待される特性:
+  各行に固有のsaltと低速なパスワードハッシュ値がある。
+  高速な汎用ハッシュ値も平文パスワードも存在しない。
+  パスワードを変更すると、その行のハッシュとsaltだけが変わる。
 ```
 
 各コマンドは別個のサービスを示します。チェックサムはファイルを隠さずに完全性向けに指紋化します。事務局公開鍵向け暗号化は、内部でセッション鍵を導出するハイブリッドツールを通じて機密性を守ります。署名検証は起源と完全性をともに証明します。パスワード行はオフライン推測が脅威モデルであるため、ソルトと意図的な遅さを加えます。試験では、まずサービスを名指し、次にプリミティブ、次に鍵取り扱いを名指してください。大量データは対称に動き、鍵交換と署名はペアを使い、ハッシュは指紋化し、パスワードには専用の遅い保管を受けさせます。その役割を崩す提案はすべて拒否に値します。実務では、設問やチケットの動詞を読むことが最も速い分類方法です。隠す、届けるといった言葉は暗号化と鍵ペアを指し、変わっていないことを示す言葉はハッシュや署名を指し、承認したことを後で否認できないようにする言葉は秘密鍵による署名を指します。次に鍵がどこで生成され、どこに保管されるかを尋ねてください。公開鍵の真正性が証明書や信頼された配布で確立されていなければ、暗号化の宛先も署名の検証も成り立ちません。大量データを対称暗号に渡す前に、鍵交換の相手とセッション鍵の新しさを確認し、パスワードについては摘要の遅さとソルトの一意性を確認する。この確認の順序により、数学的にもっともらしく聞こえる提案でも、運用上の役割を取り違えているものを早い段階で排除できます。
@@ -61,21 +94,25 @@ Password storage check on a service database, expected properties:
 
 ハイブリッド設計は正常であり、優柔不断ではありません。各プリミティブは、鍵が適切に生成されデータから分離保管されるとき、他の弱点をカバーします。
 
-## よくある落とし穴
+:::predict リリースチームはパッケージと通常のチェックサムを同じフォルダーに公開しています。受信チームは、指定された発行者がパッケージを承認したという保証を必要としています。チェックサムの一致で十分ですか？
+チェックサムの一致は参照値との一致を示します。発行者との必要な結び付きを確立するため、承認済みの信頼情報源を使って発行者の署名を検証します。
+:::
 
+:::warning よくある落とし穴
 - ハイブリッドツールではなく公開鍵操作で大きなファイルを直接暗号化すること。
 - 攻撃者がオフラインで迅速に推測できる高速未ソルトハッシュでパスワードを保管すること。
 - すべての保持者が偽造できる共有秘密コードで起源を証明しようとすること。
 - 無関係な暗号化間で初期化値や鍵を再利用すること。
 - 内容がスクランブルして見えるため、ハッシュ指紋を秘匿だと扱うこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 認証モードと一意値を持つ、大量データ向け対称暗号化を使うこと。
 - 保護された秘密鍵を伴い、交換、配送、署名に鍵ペアを使うこと。
 - 完全性はハッシュで指紋化し、パスワードは遅いソルト付き関数で保管すること。
 - TLS や署名付きメールのようなハイブリッドシステム内でプリミティブを正しく配置すること。
 - 暗号化や署名結果を信頼する前に公開鍵真正性を検証すること。
+:::
 
 ## まとめ
 

@@ -1,14 +1,50 @@
 ---
 id: sscp-l-2.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.1
 lang: es
-title: "Métodos de autenticación y sus fortalezas"
-summary: "La autenticación prueba una afirmación de identidad mediante conocimiento, posesión, inherencia o contexto. La autenticación multifactor combina factores independientes para que un solo robo no baste. La política de contraseñas y la limitación de ritmo frenan el adivinaje, mientras los gestores de contraseñas apoyan secretos únicos. La biometría y los tokens necesitan un diseño de respaldo que no debilite en silencio todo el sistema. Los registros de autenticación y el comportamiento de bloqueo revelan ataques contra cuentas."
+title: Métodos de autenticación y sus fortalezas
+summary: La autenticación prueba una afirmación de identidad mediante conocimiento, posesión, inherencia o contexto. La autenticación multifactor
+  combina factores independientes para que un solo robo no baste. La política de contraseñas y la limitación de ritmo frenan el adivinaje, mientras
+  los gestores de contraseñas apoyan secretos únicos. La biometría y los tokens necesitan un diseño de respaldo que no debilite en silencio todo
+  el sistema. Los registros de autenticación y el comportamiento de bloqueo revelan ataques contra cuentas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+  title: OWASP Authentication Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Authentication
+- url: https://csrc.nist.gov/glossary/term/authentication
+  title: NIST glossary, authentication (NIST)
+  checked: 2026-12-10
+  expect:
+  - authentication
+- url: https://www.rfc-editor.org/rfc/rfc6238.txt
+  title: RFC 6238, TOTP One Time Password Algorithm (IETF)
+  checked: 2026-12-10
+  expect:
+  - Time-Based One-Time Password Algorithm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Atacantes prueban miles de contraseñas comunes contra cuentas de correo del personal durante una noche, y la mesa de ayuda ve a la mañana siguiente un pico de bloqueos. La dirección pregunta si contraseñas más largas por sí solas habrían detenido el intento y si la empresa debería comprar lectores de huellas para cada escritorio. Esta lección explica qué prueba cada factor de autenticación, por qué combinar factores independientes cambia las cuentas y qué controles de apoyo como la limitación de ritmo, la comprobación frente a brechas y el registro deben acompañar a las reglas de contraseñas.
+:::
 
 ## Lo que necesita saber
 
@@ -33,17 +69,17 @@ La operación diaria decide si los métodos buenos permanecen buenos. La provisi
 La empresa responde a la noche de pulverización de contraseñas con cambios por capas en autenticación. El extracto siguiente muestra los ajustes y registros que usa la administración de guardia.
 
 ```text
-Authentication hardening extract, staff email service
-Sign in protections now active:
-  Breached password screening on signup and password change
-  Progressive delay after 5 failures, alert after 50 failures per minute estate wide
-  MFA required for email, VPN and finance systems, authenticator app or hardware key
-  Number matching prompt on push approvals to reduce approval fatigue
-Logs reviewed each morning:
+Extracto de refuerzo de autenticación, servicio de correo del personal
+Protecciones de inicio de sesión ahora activas:
+  Comprobación de contraseñas comprometidas al registrarse y cambiar la contraseña
+  Retraso progresivo después de 5 fallos; alerta después de 50 fallos por minuto en todo el entorno
+  MFA obligatorio para correo, VPN y sistemas financieros; aplicación de autenticación o llave de hardware
+  La solicitud de aprobación push exige coincidir un número para reducir la fatiga de aprobación
+Registros revisados cada mañana:
 2026-12-09 02:14:10  user=a.smith svc=imap src=203.0.113.44 result=fail reason=bad_password
 2026-12-09 02:14:31  user=b.jones  svc=imap src=203.0.113.44 result=fail reason=bad_password
 2026-12-09 02:21:05  user=a.smith svc=webmail src=198.51.100.9 result=success factor=mfa_push
-Help desk reset rule: verify with manager call back plus government ID check for finance staff
+Regla de restablecimiento del servicio de asistencia: verificar mediante devolución de llamada del gerente y comprobación de identificación oficial para el personal de finanzas
 ```
 
 La respuesta superpone defensas independientes en lugar de discutir solo sobre la longitud de contraseña. La comprobación frente a brechas elimina secretos conocidos, los retrasos frenan la pulverización, la MFA derrota las contraseñas que aún aciertan y la coincidencia numérica reduce la fatiga de aprobación. La revisión de registros se centra en patrones entre cuentas desde un origen, que es como se diferencia la pulverización de una persona usuaria olvidadiza. Observe la regla de restablecimiento: la prueba de identidad de mesa de ayuda se reforzó para finanzas porque los atacantes prefieren la puerta de recuperación. Para el examen, cuente los tipos de factor antes de aceptar una afirmación de MFA y después inspeccione almacenamiento, limitación de ritmo, recuperación y registro. Una inscripción sólida con una vía débil de restablecimiento es un sistema débil con una etiqueta sólida.
@@ -60,21 +96,71 @@ La respuesta superpone defensas independientes en lugar de discutir solo sobre l
 
 Cuente tipos de factor independientes, no el número de peticiones. Dos preguntas de conocimiento son un factor, y una vía débil de recuperación puede reducir cualquier método a un factor.
 
-## Errores comunes
+:::predict Un portal solicita una contraseña y un segundo PIN memorizado. ¿Cuántas categorías de factores distintas están representadas?
+Ambos secretos son factores de conocimiento. Para cumplir un requisito de categorías de factores distintas, verifique que también se exija otra categoría, como la posesión de un autenticador registrado.
+:::
 
+```oca-lab
+{
+  "id": "sscp-2.1-review",
+  "type": "branch",
+  "title": "Compruebe el proceso de recuperación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El inicio de sesión normal requiere un autenticador registrado. El servicio de recuperación solo acepta una respuesta memorizada. ¿Qué proceso necesita revisión?",
+      "choices": [
+        {
+          "label": "Compruebe únicamente si el inicio de sesión normal solicita el autenticador.",
+          "verdict": "avoid",
+          "outcome": "La recuperación queda fuera de la prueba.",
+          "explain": "Una solicitud en el inicio de sesión normal no permite establecer cómo se autorizan los reemplazos."
+        },
+        {
+          "label": "Evalúe cómo el servicio verifica la identidad antes de reemplazar el autenticador.",
+          "verdict": "best",
+          "outcome": "La revisión abarca la decisión de inscripción.",
+          "explain": "La recuperación puede determinar quién recibe el siguiente factor de confianza.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se inscribió un reemplazo aprobado. ¿Qué evidencia debe cerrar el caso?",
+      "choices": [
+        {
+          "label": "Cierre el caso cuando la página de seguimiento del envío indique que fue entregado.",
+          "verdict": "avoid",
+          "outcome": "Se desconoce la vinculación con la cuenta.",
+          "explain": "La entrega no demuestra la inscripción ni la revocación."
+        },
+        {
+          "label": "Confirme que se revocó el dispositivo anterior y que el reemplazo funciona para el usuario verificado.",
+          "verdict": "best",
+          "outcome": "Solo el dispositivo previsto sigue siendo utilizable.",
+          "explain": "Se deben verificar tanto la eliminación como la inscripción."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Contar una contraseña más una pregunta de seguridad como dos factores.
 - Imponer reglas complejas de composición e ignorar la comprobación frente a brechas y la reutilización.
 - Guardar contraseñas con un hash rápido o en texto plano tras un incidente de base de datos.
 - Comprar biometría mientras la vía de respaldo de restablecimiento acepta una sola pregunta débil.
 - Forzar MFA en todas partes excepto en cuentas dormidas, compartidas y de restablecimiento de mesa de ayuda.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Clasifique correctamente los métodos como conocimiento, posesión, inherencia o contexto.
 - Exija tipos de factor independientes y opciones resistentes al phishing para accesos sensibles.
 - Aplique longitud, comprobación frente a brechas, almacenamiento seguro con sal y limitación de ritmo a las contraseñas.
 - Asegure inscripción, recuperación y restablecimientos de mesa de ayuda al estándar principal de autenticación.
 - Use registros de autenticación para detectar pulverización, aprobaciones por fatiga y viajes imposibles.
+:::
 
 ## Resumen
 

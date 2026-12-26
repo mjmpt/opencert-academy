@@ -1,14 +1,47 @@
 ---
 id: sscp-l-1.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.2
 lang: ja
-title: "中核となるセキュリティ概念: CIA、脅威、多層防御"
-summary: "機密性、完全性、可用性、脅威、脆弱性、リスク、多層防御、最小権限の原則、職務分離を解説します。"
+title: '中核となるセキュリティ概念: CIA、脅威、多層防御'
+summary: 機密性、完全性、可用性、脅威、脆弱性、リスク、多層防御、最小権限の原則、職務分離を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/confidentiality
+  title: NIST glossary, confidentiality (NIST)
+  checked: 2026-12-10
+  expect:
+  - confidentiality
+- url: https://csrc.nist.gov/glossary/term/integrity
+  title: NIST glossary, integrity (NIST)
+  checked: 2026-12-10
+  expect:
+  - integrity
+- url: https://csrc.nist.gov/glossary/term/availability
+  title: NIST glossary, availability (NIST)
+  checked: 2026-12-10
+  expect:
+  - availability
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある学区の学校で、ファイルサーバーに保存された成績が学生アカウントによって変更されていることが判明しました。一方で同じサーバーには給与ファイルも保存されており、インシデント対応中は職員がアクセスできませんでした。校長は、これが 1 つの問題なのか 3 つの問題なのかを尋ね、技術担当者は、なぜ 1 つのインシデントが機密性、完全性、可用性を同時に損ない得るのかを説明しなければなりません。保護者はプライバシーについて尋ね、教師は成績をいつ再び信頼できるかを知りたがり、給与担当者は単にアクセス回復を必要としています。このレッスンでは、3 つの集団すべてに、1 つの目標と別の目標を混同せずに答えるために必要な用語と層を重ねる考え方を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,15 +66,15 @@ summary: "機密性、完全性、可用性、脅威、脆弱性、リスク、�
 技術担当者はインシデントチケットに、セキュリティ目標ごとに 1 行ずつ短い影響の行を書き、それぞれの行に対応する層を重ねた統制策を列挙します。以下の抜粋は作業メモを示しています。
 
 ```text
-Incident notes, grade server
-Confidentiality impact: grades readable by staff roles only, no evidence of outside disclosure
-Integrity impact: 14 grade records altered by a student level account (high concern)
-Availability impact: payroll share locked during response, restored from backup at 15:40
-Control layers added after review:
-  1. File permissions: students read own records only, no write to grade store
-  2. Separate duties: grade changes need teacher role plus change log entry
-  3. Detection: alert on bulk writes to grade store outside school hours
-  4. Recovery: nightly backup tested by restore to isolated folder weekly
+インシデント記録、成績サーバー
+機密性への影響: 成績を読めるのは職員ロールのみ。外部への開示を示す証拠はない
+完全性への影響: 学生レベルのアカウントにより成績記録14件が改変された（重大な懸念）
+可用性への影響: 対応中に給与共有領域がロックされ、15:40にバックアップから復元
+レビュー後に追加した管理策:
+  1. ファイルアクセス許可: 学生は自分の記録のみ読み取り可能。成績保管領域への書き込みは禁止
+  2. 職務分離: 成績変更には教員ロールと変更ログへの記録が必要
+  3. 検知: 学校時間外に成績保管領域への一括書き込みがあればアラートを出す
+  4. 復旧: 夜間バックアップを毎週、隔離フォルダーへの復元でテスト
 ```
 
 3 行の影響記述は、機密性と可用性のどちらが重要かという一般的な議論を止めます。各目標には独自の証拠と独自の対策が与えられます。権限変更は完全性を守り、リストア手順は可用性を守り、アクセス見直しは機密性を守ります。使いやすさのバランスにも注目してください。教師はログ項目という摩擦を伴いながら成績入力の通常経路を保ちますが、危害を引き起こした学生の経路は完全に取り除かれます。このパターンがこのコース全体で繰り返されます。危険な能力を制限し、正当なワークフローを利用可能に保ち、残る経路に検知を追加し、必要になる前に復旧をテストします。試験の設問では、多段階の攻撃経路に対して 1 つの層しか述べない選択肢は、予防、検知、復旧を層状に重ねた選択肢に負けるべきです。
@@ -58,21 +91,71 @@ Control layers added after review:
 
 読むことに関する手がかりは機密性を、書き換えることは完全性を、到達することは可用性を指します。複数の目標に及ぶインシデントには単一製品の主張ではなく層を重ねた統制策が必要です。
 
-## よくある落とし穴
+:::predict 請求ポータルは稼働しており、チーム外の誰もアクセスしていません。インポートの失敗により、各調整が気付かれないまま2倍になりました。インシデントリードが最初に対応すべきセキュリティ目標はどれですか？
+完全性に対応します。誤った調整がこれ以上行われないようにし、入力を保持して、影響を受けた残高を信頼できる記録と照合します。アクセス確認に成功しても、残高が正しいかどうかは分かりません。
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.2-review",
+  "type": "branch",
+  "title": "請求データのインポートを照合する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "インポートログは成功を示していますが、管理合計は署名済みバッチ合計の2倍です。担当者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "すべての行が形式検証に合格したため、バッチを公開する。",
+          "verdict": "avoid",
+          "outcome": "顧客の残高が誤る可能性があります。",
+          "explain": "形式が正しい2行でも、同じ調整を表す場合があります。"
+        },
+        {
+          "label": "計上を保留し、バッチIDと行合計をソースと照合する。",
+          "verdict": "best",
+          "outcome": "疑義のあるバッチは隔離されています。",
+          "explain": "ジョブは正常終了しても、同じ入力を2回適用する場合があります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "重複バッチが確認されました。承認済みの取り消し処理で合計は復元されています。何を確認すれば修正を検証できますか？",
+      "choices": [
+        {
+          "label": "各アカウントと調整IDをソースと照合する。",
+          "verdict": "best",
+          "outcome": "この確認は個々の残高を検証します。",
+          "explain": "相殺する誤りがあっても、合計値は変わらないことがあります。"
+        },
+        {
+          "label": "ポータルがヘルスチェックに応答したらチケットを終了する。",
+          "verdict": "avoid",
+          "outcome": "残高は未検証のままです。",
+          "explain": "応答で確認できるのは稼働状況であり、個々の金額ではありません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 機密性、完全性、可用性を、一般的な安全の互換可能な言葉として使うこと。
 - 露出や影響を重み付けせず、脆弱性リストをリスク順位として扱うこと。
 - 同じ統制策を 2 回繰り返し、それを多層防御と呼ぶこと。
 - 最小権限をあまりに厳しく適用し、業務遂行のために職員がアカウントを共有する事態を招くこと。
 - 攻撃経路に予防、検知、復旧がまとめて必要なのに、強力な統制策を 1 つだけ選ぶこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 読む、書き換える、到達する症状を、それぞれ機密性、完全性、可用性に対応付けること。
 - 脅威、脆弱性、可能性、影響を組み合わせて相対リスクを判断すること。
 - 予防、検知、復旧にわたって種類の異なる層を重ねた統制策を選ぶこと。
 - 正当なワークフローを壊さずに、最小権限と職務分離を適用すること。
 - 1 つのインシデントが複数のセキュリティ目標を同時に損ない得る理由を説明できること。
+:::
 
 ## まとめ
 

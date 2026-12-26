@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clinic connects three sites over the internet, lets administrators manage servers remotely, and publishes a patient portal over HTTPS. A review finds one VPN using obsolete settings, SSH open to password guessing, and a portal certificate whose name visitors must click past warnings to accept. The manager asks which secure protocol belongs where and what configuration proves each one. This lesson maps TLS, IPsec and SSH to their proper jobs and the settings that keep them honest.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,25 @@ Layer choice and configuration discipline appear together. The portal uses TLS w
 
 Match protocol to layer and parties, then prove configuration. Identity verification decides whether encrypted traffic reaches the intended endpoint.
 
-## Common pitfalls
+:::predict A scheduled transfer uses an encrypted connection. After a server replacement the client reports an unfamiliar host identity. Should the operator accept the new identity based on the maintenance window alone?
+Pause the transfer and verify the replacement identity against the approved record through an independent channel. The window explains why a change might occur. It does not establish which server answered.
+:::
 
+:::warning Common pitfalls
 - Choosing TLS for site traffic or IPsec for browser sessions by ignoring layers.
 - Accepting certificate warnings that destroy server authentication while traffic stays encrypted.
 - Leaving obsolete versions and weak suites enabled for forgotten compatibility.
 - Exposing SSH password sign in to unlimited guessing from public networks.
 - Negotiating encryption without integrity, replay resistance or endpoint identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place TLS, IPsec and SSH at their correct layers for the traffic in a stem.
 - Require authenticated key exchange with forward secrecy and integrity protection.
 - Enforce version and cipher floors and monitor downgrade attempts.
 - Verify certificates, host keys and both endpoints where mutual authentication applies.
 - Track certificate expiry, protocol scans and retirement of obsolete settings.
+:::
 
 ## Summary
 

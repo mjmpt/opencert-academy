@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payroll team must protect salary files sent to a bureau, prove that payment instructions were not edited in transit, and store user passwords safely after a database scare. One engineer proposes encrypting everything with the payroll public key, another hashes passwords with a fast checksum function, and a third signs files with a shared secret. The payroll manager needs a method that uses each primitive for the job it actually does. This lesson separates symmetric encryption, asymmetric operations, hashing and signatures with worked file examples.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ Each command demonstrates a distinct service. The checksum fingerprints the file
 
 Hybrid design is normal, not indecision. Each primitive covers the weakness of the others when keys are generated well and stored separately from data.
 
-## Common pitfalls
+:::predict The release team publishes a package and an ordinary checksum in the same folder. The receiving team needs assurance that the package was approved by a named publisher. Is matching the checksum sufficient?
+A matching checksum shows agreement with that reference value. Verify a publisher signature using the approved trust source to establish the required association with the publisher.
+:::
 
+:::warning Common pitfalls
 - Encrypting large files directly with public key operations instead of a hybrid tool.
 - Storing passwords with fast unsalted hashes that attackers guess offline quickly.
 - Using a shared secret code to prove origin, which every holder could forge.
 - Reusing initialisation values or keys across unrelated encryptions.
 - Treating a hash fingerprint as secrecy because contents look scrambled.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use symmetric encryption for bulk data with authenticated modes and unique values.
 - Use key pairs for exchange, delivery and signatures with protected private keys.
 - Fingerprint integrity with hashes and store passwords with slow salted functions.
 - Place primitives correctly inside hybrid systems such as TLS and signed email.
 - Verify public key authenticity before trusting encryption or signature results.
+:::
 
 ## Summary
 

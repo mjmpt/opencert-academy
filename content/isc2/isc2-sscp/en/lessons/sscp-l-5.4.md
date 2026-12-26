@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A staff member receives a browser warning that a supplier portal certificate is expired and issued for a different name, clicks through because ordering is urgent, and uploads pricing documents. The supplier says its public website certificate is fine, while the upload portal runs under a different name with its own certificate nobody owns. This lesson explains how certificate authorities, chains, expiry and revocation are supposed to bind names to keys, and how to run that system so warnings mean something again.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,71 @@ Inspection turns a warning into four checkable links: name, chain, dates and rev
 
 Validate name, chain, dates, uses and revocation in that order for every warning. Renewal ownership and key custody keep the binding true over time.
 
-## Common pitfalls
+:::predict A renewed certificate is valid for another year. Clients still reject the service because its new public hostname is absent from the certificate. Which part of the rollout needs correction?
+Obtain and deploy the approved certificate covering the hostname clients actually use. Verify the served identity and chain from a client after the change. Extending the validity period cannot correct a name mismatch.
+:::
 
+```oca-lab
+{
+  "id": "sscp-5.4-review",
+  "type": "branch",
+  "title": "Verify a certificate rollout",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Internal tests pass, but external users see the previous certificate. Which inventory entry matters first?",
+      "choices": [
+        {
+          "label": "Identify where external TLS sessions terminate and inspect the certificate presented there.",
+          "verdict": "best",
+          "outcome": "The external path is tested directly.",
+          "explain": "The public endpoint may terminate sessions before they reach the application server.",
+          "next": "second"
+        },
+        {
+          "label": "Renew the internal application certificate again.",
+          "verdict": "avoid",
+          "outcome": "The external certificate may remain unchanged.",
+          "explain": "Internal success does not identify the public termination point."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Two public listeners present different certificate versions. What should the change owner verify?",
+      "choices": [
+        {
+          "label": "Close when one request shows the renewed certificate.",
+          "verdict": "avoid",
+          "outcome": "Some clients may still see the previous version.",
+          "explain": "The second listener remains outside the verification sample."
+        },
+        {
+          "label": "Check the approved binding on both listeners and retest each client path.",
+          "verdict": "best",
+          "outcome": "The rollout covers both entry points.",
+          "explain": "A single successful request can reach only the updated listener."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Clicking through expired or wrong name warnings because ordering feels urgent.
 - Presenting a leaf certificate without the intermediate chain users need.
 - Letting certificates expire unowned because the inventory misses subdomains and portals.
 - Storing private keys readable by broad service accounts or beside public web roots.
 - Delaying revocation after key compromise while fraudulent certificates stay valid.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain certificates as signed bindings between names, public keys and permitted uses.
 - Validate chains to trusted roots with name, date, use and revocation checks.
 - Govern issuance verification by certificate type and privilege level.
 - Protect private keys with custody, rotation and compromise revocation procedures.
 - Inventory certificates with owners, expiry alerts and renewal automation.
+:::
 
 ## Summary
 

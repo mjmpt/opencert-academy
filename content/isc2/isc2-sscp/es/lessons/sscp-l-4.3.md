@@ -1,14 +1,46 @@
 ---
 id: sscp-l-4.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-4.3
 lang: es
-title: "Planificación de continuidad del negocio y recuperación ante desastres"
-summary: "La continuidad del negocio mantiene en marcha las funciones esenciales, mientras la recuperación ante desastres restaura los sistemas tras el daño. Los objetivos de tiempo de recuperación y de punto de recuperación cuantifican qué rapidez y qué actualidad debe tener la recuperación. Las copias de seguridad, la replicación y los sitios alternativos deben probarse con restauraciones reales, no suponerse. Los planes asignan responsables, dependencias, deberes de comunicación y soluciones manuales provisionales. Los ejercicios antes de los desastres revelan dependencias ausentes y listas de contactos obsoletas."
+title: Planificación de continuidad del negocio y recuperación ante desastres
+summary: La continuidad del negocio mantiene en marcha las funciones esenciales, mientras la recuperación ante desastres restaura los sistemas
+  tras el daño. Los objetivos de tiempo de recuperación y de punto de recuperación cuantifican qué rapidez y qué actualidad debe tener la recuperación.
+  Las copias de seguridad, la replicación y los sitios alternativos deben probarse con restauraciones reales, no suponerse. Los planes asignan
+  responsables, dependencias, deberes de comunicación y soluciones manuales provisionales. Los ejercicios antes de los desastres revelan dependencias
+  ausentes y listas de contactos obsoletas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Contingency Planning Guide for Federal Information Systems
+- url: https://csrc.nist.gov/pubs/sp/800/184/final
+  title: NIST SP 800-184, Guide for Cybersecurity Event Recovery (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide for Cybersecurity Event Recovery
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una inundación cierra la oficina local de una empresa de reclamaciones durante una semana mientras el sistema telefónico y el servidor de archivos permanecen inalcanzables. El personal puede trabajar desde casa si los sistemas vuelven en un día laborable y no se pierden más de cuatro horas de transacciones, pero nadie registró esos objetivos antes de la inundación. La gerencia pregunta cuánto tiempo muerto es tolerable y qué tan recientes deben ser las copias, y la persona líder de TI solo puede ofrecer folletos de proveedores. Esta lección define objetivos de recuperación, estrategias de copia y contenidos de planes para que la próxima interrupción sea un procedimiento ensayado en lugar de una improvisación.
+:::
 
 ## Lo que necesita saber
 
@@ -33,19 +65,19 @@ Un plan utilizable nombra la autoridad de activación, roles de incidente, árbo
 La empresa de reclamaciones fija objetivos por servicio y prueba una restauración contra ellos. El extracto siguiente muestra las cifras de plan adoptadas tras la inundación.
 
 ```text
-Continuity objectives extract, claims firm
-Claims intake service:
-  RTO 1 business day, RPO 4 hours, manual phone intake bridges the gap
-  Restore order: identity, network, claims database, intake application
-Customer records database:
-  RTO 2 business days, RPO 1 hour by replication to alternate site
-  Immutable nightly copy kept offline separate from replication
-Payroll system:
-  RTO 3 days outside payment run, same day procedure during payment week
-Test result this quarter:
-  Intake restored to alternate site in 6 hours, data age 2 hours, test passed
-  Contact tree reached every required role within 30 minutes
-Plan owner declares disaster, next exercise is a full weekend failover test
+Extracto de objetivos de continuidad, empresa de siniestros
+Servicio de recepción de siniestros:
+  RTO 1 día laborable, RPO 4 horas; la recepción manual por teléfono cubre la interrupción
+  Orden de restauración: identidad, red, base de datos de siniestros y aplicación de recepción
+Base de datos de registros de clientes:
+  RTO 2 días laborables, RPO 1 hora mediante replicación a un sitio alternativo
+  Copia nocturna inmutable mantenida sin conexión y separada de la replicación
+Sistema de nómina:
+  RTO 3 días fuera del ciclo de pago; procedimiento para el mismo día durante la semana de pagos
+Resultado de la prueba de este trimestre:
+  Recepción restaurada en el sitio alternativo en 6 horas; antigüedad de los datos: 2 horas; prueba aprobada
+  La cadena de contactos llegó a todas las funciones requeridas en 30 minutos
+El responsable del plan declara el desastre; el próximo ejercicio será una prueba completa de conmutación por error durante el fin de semana
 ```
 
 Los objetivos impulsan ahora el gasto en lugar de los folletos. La admisión equilibra rapidez y frescura de datos con un puente manual, la replicación de registros protege el RPO más estricto y los objetivos de nómina cambian con el calendario comercial. La restauración probada importa más: seis horas y dos horas de antigüedad de datos son evidencia, mientras la promesa original del proveedor era marketing. El orden de restauración y una persona responsable nombrada para declarar retiran la improvisación de la próxima inundación. Para el examen, traduzca las historias de interrupción a RTO para el tiempo muerto y RPO para la antigüedad de datos, haga corresponder la estrategia de copia y sitio con esas cifras, proteja una copia del propio desastre y exija evidencia de ejercicio.
@@ -62,21 +94,71 @@ Los objetivos impulsan ahora el gasto en lugar de los folletos. La admisión equ
 
 El RTO gobierna el tiempo muerto, el RPO gobierna la antigüedad de datos. Las estrategias deben corresponder a ambas cifras y sobrevivir al desastre que planifican, probado mediante restauraciones cronometradas.
 
-## Errores comunes
+:::predict Un ejercicio de recuperación termina en 80 minutos frente a un objetivo de tiempo de 90 minutos. Los datos utilizables más recientes tienen 45 minutos de antigüedad, frente a un objetivo de punto de recuperación de 15 minutos. ¿El servicio cumplió ambos objetivos?
+El tiempo transcurrido de recuperación cumple el objetivo. La brecha de datos supera en 30 minutos la pérdida permitida. Revise por separado el intervalo de copias de seguridad o replicación y la disponibilidad de puntos de recuperación utilizables, sin confundirlos con la velocidad de reinicio.
+:::
 
+```oca-lab
+{
+  "id": "sscp-4.3-review",
+  "type": "branch",
+  "title": "Revise un ejercicio de recuperación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La base de datos se abre en el minuto 40. Los usuarios solo pueden completar transacciones en el minuto 95. El objetivo del servicio es de 90 minutos. ¿Qué resultado debe informarse?",
+      "choices": [
+        {
+          "label": "Informe un retraso de cinco minutos respecto del objetivo del servicio.",
+          "verdict": "best",
+          "outcome": "El resultado refleja la disponibilidad real para el uso.",
+          "explain": "El ejercicio mide la recuperación del servicio hasta completar una transacción.",
+          "next": "second"
+        },
+        {
+          "label": "Informe un margen de 50 minutos basándose en el inicio de la base de datos.",
+          "verdict": "avoid",
+          "outcome": "El informe excluye el retraso de la aplicación.",
+          "explain": "Una base de datos operativa es una dependencia del servicio."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El registro del ejercicio muestra 35 minutos de espera por una aprobación de red. ¿Qué seguimiento sería más útil?",
+      "choices": [
+        {
+          "label": "Asigne a una persona responsable que ensaye el proceso aprobado de recuperación de red.",
+          "verdict": "best",
+          "outcome": "La repetición de la prueba puede medir el retraso identificado.",
+          "explain": "La cronología señala una dependencia de coordinación específica."
+        },
+        {
+          "label": "Aumente la frecuencia de las copias de seguridad para reducir la espera de aprobación.",
+          "verdict": "avoid",
+          "outcome": "El retraso de aprobación continúa.",
+          "explain": "Más puntos de recuperación atienden la pérdida de datos, pero no cambian el proceso de aprobación."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Confundir la tolerancia al tiempo muerto del RTO con la tolerancia a la antigüedad de datos del RPO al fijar objetivos.
 - Comprar replicación sin una copia inmutable, de modo que la corrupción se replica fielmente.
 - Confiar en copias no probadas que fallan por dependencias ausentes durante la recuperación real.
 - Escribir planes con objetivos pero sin persona responsable de declarar, orden de restauración ni contactos.
 - Imponer un objetivo uniforme a cada servicio sin importar el impacto comercial.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Separe las soluciones de continuidad para funciones esenciales de la restauración de sistemas.
 - Fije el RTO para el tiempo muerto y el RPO para la antigüedad de datos por servicio a partir del análisis de impacto.
 - Haga corresponder las estrategias de copia, replicación y sitio con los objetivos y el costo.
 - Proteja al menos una copia de recuperación del desastre que se sobrevive.
 - Demuestre los planes con ejercicios cronometrados de restauración, responsables y dependencias actualizadas.
+:::
 
 ## Resumen
 

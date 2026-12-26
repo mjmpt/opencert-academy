@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A district school finds that report card grades stored on a file server were changed by a student account, while the same server also holds payroll files that staff cannot reach during the incident response. The principal asks whether this is one problem or three, and the technician must explain why a single incident can harm confidentiality, integrity and availability at the same time. Parents ask about privacy, teachers ask when grades can be trusted again, and payroll staff simply need access restored. This lesson gives the vocabulary and the layered thinking needed to answer all three groups without confusing one goal with another.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,71 @@ The three impact lines stop the common argument about whether confidentiality or
 
 A stem clue about reading points to confidentiality, altering points to integrity, and reaching points to availability. Multi goal incidents need layered controls, not a single product claim.
 
-## Common pitfalls
+:::predict A billing portal stays online and nobody outside the team has accessed it. A failed import silently doubles every adjustment. Which security objective should the incident lead address first?
+Address integrity. Stop further incorrect adjustments, retain the input and reconcile affected balances against an authoritative record. Successful access tests say nothing about whether the balances are correct.
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.2-review",
+  "type": "branch",
+  "title": "Reconcile a billing import",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The import log reports success, but the control total is twice the signed batch total. What should the operator do?",
+      "choices": [
+        {
+          "label": "Publish the batch because every row passed format validation.",
+          "verdict": "avoid",
+          "outcome": "Customers may receive incorrect balances.",
+          "explain": "Two valid rows can represent the same adjustment."
+        },
+        {
+          "label": "Hold posting and compare batch IDs and line totals with the source.",
+          "verdict": "best",
+          "outcome": "The disputed batch is isolated.",
+          "explain": "A job can complete successfully while applying the same input twice.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A duplicate batch is confirmed. An approved reversal restores the total. What verifies the correction?",
+      "choices": [
+        {
+          "label": "Match each account and adjustment ID against the source.",
+          "verdict": "best",
+          "outcome": "The check tests individual balances.",
+          "explain": "Offsetting errors can leave the aggregate unchanged."
+        },
+        {
+          "label": "Close the ticket when the portal responds to a health check.",
+          "verdict": "avoid",
+          "outcome": "The balances remain unverified.",
+          "explain": "A response confirms availability without checking individual amounts."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Using confidentiality, integrity and availability as interchangeable words for general safety.
 - Treating a vulnerability list as a risk ranking without weighing exposure or impact.
 - Repeating the same control twice and calling it defense in depth.
 - Applying least privilege so harshly that staff share accounts to get work done.
 - Choosing one powerful control when the attack path needs prevention, detection and recovery together.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match read, alter and reach symptoms to confidentiality, integrity and availability.
 - Combine threat, vulnerability, likelihood and impact to judge relative risk.
 - Select layered controls that differ in kind across prevention, detection and recovery.
 - Apply least privilege and separation of duties without breaking legitimate workflows.
 - Explain why one incident can harm several security goals at once.
+:::
 
 ## Summary
 

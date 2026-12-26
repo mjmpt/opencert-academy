@@ -1,14 +1,52 @@
 ---
 id: sscp-l-5.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.3
 lang: ja
-title: "セキュアプロトコル: TLS、IPsec、SSH、認証済みチャネル"
-summary: "セキュアプロトコルの構成要素、TLS と IPsec と SSH の役割、設定の下限、証明書検証、監視を解説します。"
+title: 'セキュアプロトコル: TLS、IPsec、SSH、認証済みチャネル'
+summary: セキュアプロトコルの構成要素、TLS と IPsec と SSH の役割、設定の下限、証明書検証、監視を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: NIST SP 800-52 Rev. 2, TLS Implementation Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: RFC 8446, TLS 1.3 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Transport Layer Security (TLS) Protocol Version 1.3
+- url: https://www.rfc-editor.org/rfc/rfc9325.txt
+  title: RFC 9325, Recommendations for Secure Use of TLS and DTLS (IETF)
+  checked: 2026-12-10
+  expect:
+  - Recommendations for Secure Use of Transport Layer Security (TLS)
+- url: https://www.rfc-editor.org/rfc/rfc4301.txt
+  title: RFC 4301, Security Architecture for IP (IETF)
+  checked: 2026-12-10
+  expect:
+  - Security Architecture for the Internet Protocol
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: RFC 4251, Secure Shell Protocol Architecture (IETF)
+  checked: 2026-12-10
+  expect:
+  - Secure Shell
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 クリニックはインターネット経由で 3 拠点を結び、管理者にサーバーの遠隔管理を許し、HTTPS で患者ポータルを公開しています。レビューでは 1 件の VPN が陳腐化設定を使い、SSH がパスワード推測に開かれ、訪問者が警告をクリックして通らなければならない名前のポータル証明書が見つかります。マネージャは、どのセキュアプロトコルがどこに属するかと、どの設定がそれを証明するかを尋ねます。このレッスンでは TLS、IPsec、SSH を適切な仕事に対応付け、それらを正直に保つ設定を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,15 +71,15 @@ IPsec はネットワーク層で動作し、ホスト、ゲートウェイ、�
 クリニックは各チャネルを外から監査し、修正を記録します。以下の抜粋は TLS チェックパターンとその結果の設定決定を示しています。
 
 ```text
-Outside protocol check pattern, clinic portal
-Inspect the negotiated parameters presented to a client:
+診療所ポータルでの外部プロトコル確認パターン
+クライアントに提示されたネゴシエーション済みパラメーターを調べます:
 openssl s_client -connect portal.clinic.example:443 -servername portal.clinic.example
-Record from the output: protocol version, cipher suite, certificate dates and issuer.
-Decisions recorded after the audit:
-  Portal: TLS 1.2 minimum with forward secret suites, certificate name corrected
-  Partner API: mutual TLS for clinic systems, plain partner calls refused
-Site links: IPsec tunnels between gateways only, IKE and ESP paths limited by rule
-Administration: SSH key sign in only, password sign in disabled, host keys pinned in docs
+出力から、プロトコルバージョン、暗号スイート、証明書の有効期間、発行者を記録します。
+監査後に記録した決定:
+  ポータル: TLS 1.2を最小バージョンとし、forward secret対応スイートを使用、証明書名を修正
+  パートナーAPI: 診療所システムにはmutual TLSを使用し、平文のパートナー接続は拒否
+拠点間リンク: ゲートウェイ間のみIPsecトンネルを使用し、IKEとESPの経路をルールで制限
+管理: SSH keyによるサインインのみ許可し、パスワードサインインを無効化、host keyをドキュメントに固定
 ```
 
 層選択と設定規律がともに現れます。ポータルは検証済み ID 付き TLS を使い、拠点リンクはゲートウェイ間 IPsec を使い、全体トラフィック保護が必要な場所で使われ、管理はパスワード露出なしに SSH を使います。外部チェックが重要です。プロトコル姿勢は管理者の希望する設定としてではなく、クライアントと攻撃者が見るように判断すべきだからです。証明書訂正は、暗号化だけでは提供できなかった認証を回復します。試験では、プロトコルを正しい層に置き、エンドポイントを認証し、バージョンとスイートの下限を強制し、支援される場所では前方秘匿性で鍵を守り、失効とダウングレード試行を監視してください。クリックスルー警告を伴う現代プロトコルの名指しは、セキュアな通信ではありません。
@@ -58,21 +96,25 @@ Administration: SSH key sign in only, password sign in disabled, host keys pinne
 
 プロトコルを層と当事者に合わせ、次に設定を証明してください。ID 検証が、暗号化トラフィックが意図したエンドポイントに到達するかどうかを決めます。
 
-## よくある落とし穴
+:::predict 定期転送では暗号化接続を使用しています。サーバー交換後、クライアントに見慣れないホストIDが表示されました。メンテナンス時間帯であることだけを根拠に、新しいIDを受け入れるべきですか？
+転送を一時停止し、独立した経路を通じて、承認済み記録と交換後のIDを照合します。メンテナンス時間帯であることは変更が起こり得る理由にはなりますが、応答したサーバーを特定する根拠にはなりません。
+:::
 
+:::warning よくある落とし穴
 - 層を無視し、拠点トラフィックに TLS やブラウザセッションに IPsec を選ぶこと。
 - トラフィックが暗号化されたままであるのに、サーバー認証を破壊する証明書警告を受け入れること。
 - 忘れられた互換性のために陳腐化バージョンと弱いスイートを有効なままにすること。
 - 公開ネットワークから無制限の推測に SSH パスワードサインインを露出させること。
 - 完全性、リプレイ抵抗、エンドポイント ID なしに暗号化を交渉すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 設問中のトラフィックについて、TLS、IPsec、SSH を正しい層に置くこと。
 - 前方秘匿性と完全性保護を伴う認証済み鍵交換を要求すること。
 - バージョンと暗号の下限を強制し、ダウングレード試行を監視すること。
 - 相互認証が適用される場所では、証明書、ホスト鍵、両エンドポイントを検証すること。
 - 証明書有効期限、プロトコルスキャン、陳腐化設定の退役を追跡すること。
+:::
 
 ## まとめ
 

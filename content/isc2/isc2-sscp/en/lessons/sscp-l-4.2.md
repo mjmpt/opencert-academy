@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A workstation used by a dismissed contractor must be examined after finance finds unauthorised payment changes. The manager wants the machine wiped and reissued by Friday, while HR and legal need to know what the contractor accessed and whether customer data was taken. The examiner must protect evidence, answer factual questions within authority, and produce a report both sides can rely on. This lesson covers forensic principles that keep an internal investigation credible: volatility order, custody records, verification hashes and careful reporting.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ Volatility order drove the sequence: memory and live state before shutdown, disk
 
 Capture in volatility order, verify with hashes, and analyse copies. A fast reboot destroys the most fragile evidence first.
 
-## Common pitfalls
+:::predict An evidence transfer has a signed receipt and matching file size, but the receiving custodian records a different integrity digest. What should the custodian do before analysis?
+Keep the received copy separate and document the discrepancy. Confirm the algorithm, file identity and recorded values with the sender. Follow the evidence procedure to verify or obtain a documented replacement copy. File size and a receipt cannot establish that the contents are identical.
+:::
 
+:::warning Common pitfalls
 - Rebooting a live suspect machine before memory and network state are captured.
 - Analysing original evidence instead of verified working copies.
 - Passing drives hand to hand with no custody entries, dates or reasons.
 - Searching beyond the authorised scope into unrelated personal material.
 - Reporting inference about a person as proven fact from a single log line.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define authority, scope and neutral examiner duties before collecting evidence.
 - Capture evidence in order of volatility from live state to disk images.
 - Maintain chain of custody with handlers, reasons, storage and hash values.
 - Verify copies against originals and analyse only working copies.
 - Report observations, inferences, alternatives and limits within scope.
+:::
 
 ## Summary
 

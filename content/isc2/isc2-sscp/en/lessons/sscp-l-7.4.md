@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A training company moves its booking system to a cloud service and assumes the provider now handles backups, password policy and monitoring. The first audit finds public storage buckets, administrator keys in spreadsheets, and no alerting on new firewall rules. The provider support desk correctly says the platform is sound and the configuration belongs to the customer. This lesson explains shared responsibility by service model and the customer configuration duties that determine real cloud security.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The fixes sit squarely in the customer share. Provider platform soundness never 
 
 Responsibility follows the service model row by row. Customers always own data, identities and configuration consequences in the services they deploy.
 
-## Common pitfalls
+:::predict A managed database provider confirms that infrastructure patches are current. An audit still finds a customer-managed reporting role with write access. Who should address the finding?
+The customer team responsible for access policy should review and correct the role under the service agreement. Verify effective permissions with an approved test identity and preserve evidence that reporting still works. Provider patch records cover another part of the shared responsibility model.
+:::
 
+:::warning Common pitfalls
 - Assuming provider security includes tenant buckets, passwords and firewall rules.
 - Storing long lived administrator keys in code, spreadsheets or shared drives.
 - Leaving storage public by default settings nobody verified after creation.
 - Keeping logs and backups in the same account workload administrators control.
 - Skipping export, restore and root account recovery drills until lockout strikes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign cloud duties by infrastructure, platform and software service models.
 - Scope cloud identities with least privilege roles and protected root recovery.
 - Configure private networks, controlled entry and egress for workloads.
 - Encrypt and classify data with explicit key custody and retention duties.
 - Forward control plane logs off account and prove backup and exit recovery.
+:::
 
 ## Summary
 

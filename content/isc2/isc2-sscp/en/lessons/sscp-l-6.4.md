@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A charity lets staff work from home, keeps donor records on a server reachable from the office network, and discovers that a compromised laptop at home can reach the donor database through the same remote access used for email. The board asks for a design where home working stays convenient for email and documents but cannot wander into sensitive systems. This lesson covers secure path architecture: zone crossings, authenticated remote access, protected management planes and controlled outbound routes.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ Home working convenience survived by scoping remote access to applications inste
 
 Design crossings from data flows with default deny. Remote presence, management reachability and server egress each need scoped, authenticated paths.
 
-## Common pitfalls
+:::predict Remote employees need a single ticketing service. A proposed design would give each employee network access to the whole administrative zone. What should the architecture review request?
+Map the required application flow, identity checks and necessary dependencies. Define a boundary that permits the approved service and preserves separation from unrelated administrative systems. Document how the support team will verify access, review logs and revoke a connection. A protected remote connection can secure traffic in transit while still granting a wider destination range than the work requires.
+:::
 
+:::warning Common pitfalls
 - Granting remote tunnels full network reach when staff need two applications.
 - Exposing management consoles to user zones or the public internet.
 - Allowing sensitive servers unrestricted outbound internet paths for malware use.
 - Publishing origin servers directly while proxies and limits sit unused.
 - Treating network presence from a VPN as authorisation for every internal service.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Draw trust zones and allowed flows with default deny at every crossing.
 - Scope remote access by user, device and application instead of network presence.
 - Isolate management planes behind jump hosts with recorded privileged sessions.
 - Filter egress through inspected paths and control DNS resolution routes.
 - Inventory public listeners with owners and hide origins behind controlled entry points.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A housing association reviews risks before buying cyber insurance. One risk is ransomware encrypting tenant records, another is a flooded ground floor office destroying paper archives, and a third is a popular but unsupported accounting package. The board asks which risks to fix, which to insure, and which to accept, and wants reasons it can minute. This lesson gives the risk vocabulary and decision patterns behind those answers, from assessment through treatment to formal acceptance with an owner.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,71 @@ The register shows blended thinking. Ransomware is mitigated and partly transfer
 
 Insurance transfers money consequences, not accountability for protecting people. Acceptance needs authority and appetite, while avoidance removes the activity itself.
 
-## Common pitfalls
+:::predict A manager signs an exception for an unsupported application. The register now marks the risk as resolved, although the replacement is six months away. What should the register show?
+Record the authorized acceptance of residual risk, its review date, owner and interim safeguards. The condition still exists. Keep the migration milestone visible so continuing exposure is reconsidered if the replacement slips.
+:::
 
+```oca-lab
+{
+  "id": "sscp-3.1-review",
+  "type": "branch",
+  "title": "Review an exception request",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The risk assessment assumes a daily backup. The service owner finds no successful backup for nine days. What changes first?",
+      "choices": [
+        {
+          "label": "Update the exposure estimate using the actual recovery evidence.",
+          "verdict": "best",
+          "outcome": "The decision reflects the current recovery gap.",
+          "explain": "An assumed safeguard cannot justify the same residual rating when its operation is unverified.",
+          "next": "second"
+        },
+        {
+          "label": "Preserve the old rating until the next annual assessment.",
+          "verdict": "avoid",
+          "outcome": "The decision depends on an outdated assumption.",
+          "explain": "The failed backups materially affect the expected impact."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A restore now succeeds. Who should decide whether the remaining exposure is acceptable?",
+      "choices": [
+        {
+          "label": "Submit the revised assessment to the designated risk owner.",
+          "verdict": "best",
+          "outcome": "The decision reaches the accountable authority.",
+          "explain": "Technical verification supports the decision without transferring acceptance authority."
+        },
+        {
+          "label": "Treat the restore operator’s test result as formal acceptance.",
+          "verdict": "avoid",
+          "outcome": "No authorized acceptance is recorded.",
+          "explain": "A successful restore covers recoverability only."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Buying controls before assessing likelihood, impact and existing controls.
 - Treating insurance purchase as risk elimination rather than financial transfer.
 - Accepting risks silently with no owner, appetite test or review date.
 - Presenting guessed quantitative estimates as precise facts without assumptions.
 - Forgetting that treatment leaves residual risk needing reassessment and ownership.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess assets, threats, vulnerabilities, likelihood and impact before treating risks.
 - Choose qualitative ranking or quantitative expected loss for the decision at hand.
 - Distinguish mitigation, transfer, avoidance and acceptance by their verbs.
 - Record residual risk with an owner, appetite basis and review trigger.
 - Monitor registers as threats, vulnerabilities and controls change.
+:::
 
 ## Summary
 

@@ -1,14 +1,50 @@
 ---
 id: sscp-l-1.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.2
 lang: es
-title: "Conceptos centrales de seguridad: CIA, amenazas y defensa en profundidad"
-summary: "La confidencialidad, la integridad y la disponibilidad describen qué debe proteger un control. Las amenazas explotan vulnerabilidades, y el riesgo combina probabilidad con impacto. La defensa en profundidad superpone controles independientes para que un solo fallo no abra la ruta. El privilegio mínimo y la separación de funciones limitan lo que puede hacer cualquier identidad. Las decisiones de seguridad equilibran la protección frente a la usabilidad, el costo y el trabajo legítimo."
+title: 'Conceptos centrales de seguridad: CIA, amenazas y defensa en profundidad'
+summary: La confidencialidad, la integridad y la disponibilidad describen qué debe proteger un control. Las amenazas explotan vulnerabilidades,
+  y el riesgo combina probabilidad con impacto. La defensa en profundidad superpone controles independientes para que un solo fallo no abra la
+  ruta. El privilegio mínimo y la separación de funciones limitan lo que puede hacer cualquier identidad. Las decisiones de seguridad equilibran
+  la protección frente a la usabilidad, el costo y el trabajo legítimo.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/confidentiality
+  title: NIST glossary, confidentiality (NIST)
+  checked: 2026-12-10
+  expect:
+  - confidentiality
+- url: https://csrc.nist.gov/glossary/term/integrity
+  title: NIST glossary, integrity (NIST)
+  checked: 2026-12-10
+  expect:
+  - integrity
+- url: https://csrc.nist.gov/glossary/term/availability
+  title: NIST glossary, availability (NIST)
+  checked: 2026-12-10
+  expect:
+  - availability
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una escuela distrital descubre que unas notas de boletines guardadas en un servidor de archivos fueron cambiadas mediante una cuenta de estudiante, mientras el mismo servidor guarda también archivos de nómina que el personal no puede alcanzar durante la respuesta al incidente. La dirección pregunta si se trata de un problema o de tres, y el técnico debe explicar por qué un solo incidente puede dañar a la vez la confidencialidad, la integridad y la disponibilidad. Las familias preguntan por la privacidad, el profesorado pregunta cuándo se podrá volver a confiar en las notas y el personal de nómina solo necesita recuperar el acceso. Esta lección ofrece el vocabulario y el pensamiento por capas necesarios para responder a los tres grupos sin confundir un objetivo con otro.
+:::
 
 ## Lo que necesita saber
 
@@ -33,15 +69,15 @@ El privilegio mínimo concede a cada identidad solo el acceso necesario para sus
 El técnico escribe tres líneas breves de impacto en el ticket del incidente, una por objetivo de seguridad, y luego enumera los controles por capas que corresponden a cada línea. El extracto siguiente muestra las notas de trabajo.
 
 ```text
-Incident notes, grade server
-Confidentiality impact: grades readable by staff roles only, no evidence of outside disclosure
-Integrity impact: 14 grade records altered by a student level account (high concern)
-Availability impact: payroll share locked during response, restored from backup at 15:40
-Control layers added after review:
-  1. File permissions: students read own records only, no write to grade store
-  2. Separate duties: grade changes need teacher role plus change log entry
-  3. Detection: alert on bulk writes to grade store outside school hours
-  4. Recovery: nightly backup tested by restore to isolated folder weekly
+Notas del incidente: servidor de calificaciones
+Impacto en la confidencialidad: solo el personal con roles autorizados podía leer las calificaciones; no hay evidencia de divulgación externa
+Impacto en la integridad: una cuenta de nivel estudiante alteró 14 registros de calificaciones (preocupación alta)
+Impacto en la disponibilidad: se bloqueó el recurso compartido de nómina durante la respuesta y se restauró desde una copia de seguridad a las 15:40
+Capas de control añadidas después de la revisión:
+  1. Permisos de archivo: cada estudiante solo puede leer sus propios registros y no puede escribir en el almacén de calificaciones
+  2. Separación de funciones: los cambios de calificación requieren el rol de docente y una entrada en el registro de cambios
+  3. Detección: alerta ante escrituras masivas en el almacén de calificaciones fuera del horario escolar
+  4. Recuperación: se prueba semanalmente una copia de seguridad nocturna restaurándola en una carpeta aislada
 ```
 
 Las tres líneas de impacto detienen el argumento habitual sobre si importa más la confidencialidad o la disponibilidad. Cada objetivo recibe su propia evidencia y su propio remedio. Los cambios de permisos protegen la integridad, el proceso de restauración protege la disponibilidad y la revisión de accesos protege la confidencialidad. Observe también el equilibrio de usabilidad: el profesorado conserva una vía normal para registrar notas, con una entrada de registro como fricción, mientras la ruta de estudiante que causó el daño se elimina por completo. Ese patrón se repite en todo el curso. Restrinja la capacidad peligrosa, mantenga usable el flujo legítimo, añada detección para la ruta que permanece y pruebe la recuperación antes de necesitarla. En los enunciados de examen, las opciones que mencionan una sola capa para una ruta de ataque de varios pasos deben perder frente a las opciones que superponen prevención, detección y recuperación.
@@ -58,21 +94,71 @@ Las tres líneas de impacto detienen el argumento habitual sobre si importa más
 
 Una pista en el enunciado sobre leer apunta a confidencialidad, alterar apunta a integridad y alcanzar apunta a disponibilidad. Los incidentes con varios objetivos necesitan controles por capas, no la afirmación de un solo producto.
 
-## Errores comunes
+:::predict Un portal de facturación sigue en línea y nadie ajeno al equipo ha accedido a él. Una importación fallida duplica silenciosamente cada ajuste. ¿Qué objetivo de seguridad debe abordar primero la persona que dirige el incidente?
+Aborde la integridad. Detenga los ajustes incorrectos adicionales, conserve la entrada y concilie los saldos afectados con un registro autorizado. Las pruebas de acceso satisfactorias no dicen nada sobre la exactitud de los saldos.
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.2-review",
+  "type": "branch",
+  "title": "Concilie una importación de facturación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El registro de importación indica que se completó correctamente, pero el total de control es el doble del total del lote firmado. ¿Qué debe hacer el operador?",
+      "choices": [
+        {
+          "label": "Publique el lote porque todas las filas pasaron la validación de formato.",
+          "verdict": "avoid",
+          "outcome": "Los clientes podrían recibir saldos incorrectos.",
+          "explain": "Dos filas válidas pueden representar el mismo ajuste."
+        },
+        {
+          "label": "Detenga la contabilización y compare los ID de lote y los totales por línea con la fuente.",
+          "verdict": "best",
+          "outcome": "El lote cuestionado queda aislado.",
+          "explain": "Un trabajo puede completarse correctamente y aun así aplicar dos veces la misma entrada.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se confirma un lote duplicado. Una reversión aprobada restablece el total. ¿Qué verifica la corrección?",
+      "choices": [
+        {
+          "label": "Compare cada cuenta y cada ID de ajuste con la fuente.",
+          "verdict": "best",
+          "outcome": "La comprobación evalúa los saldos individuales.",
+          "explain": "Los errores que se compensan pueden dejar intacto el total agregado."
+        },
+        {
+          "label": "Cierre el ticket cuando el portal responda a una comprobación de estado.",
+          "verdict": "avoid",
+          "outcome": "Los saldos siguen sin verificarse.",
+          "explain": "Una respuesta confirma la disponibilidad, pero no comprueba los importes individuales."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Usar confidencialidad, integridad y disponibilidad como palabras intercambiables para la seguridad general.
 - Tratar una lista de vulnerabilidades como clasificación de riesgo sin ponderar exposición ni impacto.
 - Repetir el mismo control dos veces y llamarlo defensa en profundidad.
 - Aplicar el privilegio mínimo con tanta dureza que el personal comparte cuentas para poder trabajar.
 - Elegir un solo control potente cuando la ruta de ataque necesita prevención, detección y recuperación juntas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los síntomas de leer, alterar y alcanzar con confidencialidad, integridad y disponibilidad.
 - Combine amenaza, vulnerabilidad, probabilidad e impacto para juzgar el riesgo relativo.
 - Seleccione controles por capas que difieran en clase en prevención, detección y recuperación.
 - Aplique el privilegio mínimo y la separación de funciones sin romper los flujos legítimos.
 - Explique por qué un solo incidente puede dañar varios objetivos de seguridad a la vez.
+:::
 
 ## Resumen
 

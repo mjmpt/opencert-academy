@@ -1,14 +1,50 @@
 ---
 id: sscp-l-6.5
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.5
 lang: es
-title: "Dispositivos y servicios de seguridad de redes: firewall, IDS, IPS y proxies"
-summary: "Los firewalls imponen la política de rutas; los sistemas de intrusión detectan o bloquean patrones hostiles. Los proxies terminan e inspeccionan el tráfico de aplicación en puntos controlados. Los dispositivos solo fallan con seguridad cuando la colocación, el comportamiento ante derivación y las actualizaciones están diseñados. Los conjuntos de reglas necesitan pruebas, ajuste y responsabilidad como el software bajo control de cambios. El registro de dispositivos alimenta la monitorización pero nunca sustituye la segmentación y el parcheo."
+title: 'Dispositivos y servicios de seguridad de redes: firewall, IDS, IPS y proxies'
+summary: Los firewalls imponen la política de rutas; los sistemas de intrusión detectan o bloquean patrones hostiles. Los proxies terminan e inspeccionan
+  el tráfico de aplicación en puntos controlados. Los dispositivos solo fallan con seguridad cuando la colocación, el comportamiento ante derivación
+  y las actualizaciones están diseñados. Los conjuntos de reglas necesitan pruebas, ajuste y responsabilidad como el software bajo control de
+  cambios. El registro de dispositivos alimenta la monitorización pero nunca sustituye la segmentación y el parcheo.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guidelines on Firewalls and Firewall Policy
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Intrusion Detection and Prevention Systems
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-12-10
+  expect:
+  - OWASP Top 10
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un comercio minorista instala un dispositivo de prevención de intrusiones en el borde de Internet, descubre que descarta tráfico válido de pagos cada vez que se actualizan las firmas y lo deriva durante una semana mientras el proveedor promete una corrección. Durante esa semana la pasarela funciona sin inspección y nadie registra la excepción. Esta lección explica qué hace realmente cada dispositivo de red, dónde pertenece y cómo operar dispositivos para que el valor protector sobreviva a actualizaciones, fallos y al entusiasmo del personal por los conmutadores de derivación.
+:::
 
 ## Lo que necesita saber
 
@@ -33,18 +69,18 @@ Los dispositivos son sistemas de producción con modos de fallo. Los diseños de
 El comercio corrige las operaciones de dispositivos tras la semana de derivación. El extracto siguiente muestra las decisiones de colocación y un patrón de regla de detección de muestra revisado por el equipo de guardia.
 
 ```text
-Appliance placement record, retailer gateway
-Edge stateful firewall: default deny inbound, allow published shop services only
-Web application firewall in front of shop application: HTTP rules in blocking mode for known attacks
-Intrusion prevention sensor inline at zone crossing: signatures updated in staged windows
-Forward proxy for office egress: approved categories only, uploads logged by user
-Failure behaviour recorded:
-  Shop path fails closed for uninspected traffic, bypass requires duty lead approval
-  Bypass ticket expires in 24 hours with automatic review alert
-Signature update pattern:
-  Test update on standby unit first, payment traffic checks, then promote to active
-Sample detection intent reviewed weekly:
-  Alert on repeated authentication failures from one source to shop admin paths
+Registro de ubicación de dispositivos, puerta de enlace del minorista
+Cortafuegos perimetral con estado: denegación predeterminada de entrada; solo se permiten los servicios de tienda publicados
+Cortafuegos de aplicaciones Web delante de la aplicación de tienda: reglas HTTP en modo de bloqueo para ataques conocidos
+Sensor de prevención de intrusiones en línea en el cruce de zonas: firmas actualizadas en ventanas escalonadas
+Proxy de reenvío para la salida de oficina: solo categorías aprobadas; cargas registradas por usuario
+Comportamiento ante fallos registrado:
+  La ruta de la tienda falla de forma cerrada ante tráfico no inspeccionado; eludir el control requiere aprobación del líder de guardia
+  El ticket de elusión vence en 24 horas y genera una alerta automática de revisión
+Patrón de actualización de firmas:
+  Probar primero la actualización en la unidad en espera, comprobar el tráfico de pagos y luego promoverla a la unidad activa
+Intención de detección de muestra revisada semanalmente:
+  Alerta ante fallos de autenticación repetidos desde un origen hacia rutas de administración de la tienda
 ```
 
 La colocación hace corresponder ahora las amenazas con puntos de inspección en lugar de apilar productos en un solo borde. La capa web recibe reglas de aplicación, los cruces de zonas reciben prevención de intrusiones, y la salida de oficina recibe política de proxy. El comportamiento ante fallos y el vencimiento de la derivación impiden que un atajo de mantenimiento se convierta en exposición permanente sin inspección. Las actualizaciones de firmas por etapas protegen el tráfico de pagos de que la cura cause la interrupción. Para el examen, nombre el trabajo del dispositivo, sitúelo en la ruta donde ese trabajo importa, declare el comportamiento de fallo abierto o cerrado y envuelva actualizaciones y derivaciones en control de cambios. El registro por sí solo nunca compensa un control derivado.
@@ -61,21 +97,25 @@ La colocación hace corresponder ahora las amenazas con puntos de inspección en
 
 Haga corresponder la profundidad de inspección con la ruta y la amenaza. El comportamiento ante fallos, las actualizaciones por etapas y el vencimiento de derivaciones forman parte de la configuración del dispositivo, no son ocurrencias tardías.
 
-## Errores comunes
+:::predict Un sensor genera una alerta y el registro de la aplicación indica que la solicitud se completó. El responsable del servicio esperaba que el dispositivo bloqueara la solicitud. ¿Qué registro debe inspeccionar primero el analista?
+Compruebe la ubicación aprobada y la política activa para esa ruta de tráfico. Un sensor pasivo puede informar de actividad mientras la aplicación sigue recibiendo tráfico. Incluso un dispositivo en línea puede estar configurado para alertar ante una regla concreta. Correlacione la acción de la regla con el registro del dispositivo y el evento del servicio antes de declarar que falló la aplicación del control. Si se requiere prevención, revise el cambio de política propuesto y su impacto en el tráfico legítimo antes del despliegue.
+:::
 
+:::warning Errores comunes
 - Derivar la prevención de intrusiones durante una semana sin ticket, responsable ni revisión de vencimiento.
 - Esperar que un filtro de paquetes detenga ataques de entrada de aplicación que no puede inspeccionar.
 - Dejar servidores de origen directamente alcanzables rodeando proxies inversos destinados a ocultarlos.
 - Aplicar actualizaciones de firmas a producción sin prueba en espera ni reversión.
 - Tratar los registros de dispositivos como sustituto de parchear defectos informados repetidamente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sitúe firewalls y filtros de aplicaciones web por límite, capa y amenaza inspeccionada.
 - Distinga alertas de detección del bloqueo en línea de prevención, y ajuste ambos.
 - Use proxies directos para la política de salida y proxies inversos para el control de publicación.
 - Decida y registre el comportamiento de fallo abierto o cerrado por cruce.
 - Controle actualizaciones, derivaciones y capacidad mediante cambios y monitorización de salud.
+:::
 
 ## Resumen
 

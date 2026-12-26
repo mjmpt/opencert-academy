@@ -1,14 +1,42 @@
 ---
 id: sscp-l-1.6
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.6
 lang: ja
-title: "システムと統制策の変更管理ライフサイクル"
-summary: "変更管理の目的、変更の種類と承認経路、評価とテストとロールバック、検証と閉鎖を解説します。"
+title: システムと統制策の変更管理ライフサイクル
+summary: 変更管理の目的、変更の種類と承認経路、評価とテストとロールバック、検証と閉鎖を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/70/r5/final
+  title: NIST SP 800-70 Rev. 5, National Checklist Program for IT Products (NIST)
+  checked: 2026-12-10
+  expect:
+  - National Checklist Program for IT Products
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 金曜日の午後、開発者が当番の管理者にデータベースポートをインターネットへ開けるよう求めます。パートナーが週末に新しいフィードをテストできるようにするためです。この依頼はおそらく無害であり、パートナーは待っており、管理者は紙の手続きなしに 5 分で終わらせることができます。しかし過去の非公式なファイアウォール変更 2 件が後に停止と監査失敗を引き起こし、変更ポリシーは現在、ネットワーク開放に評価と承認を要求しています。このレッスンでは、5 分の便宜を、ロールバック経路を持つ統制済み変更に変えるライフサイクルを順に説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,17 +61,17 @@ summary: "変更管理の目的、変更の種類と承認経路、評価とテ�
 管理者は金曜日の便宜を通常変更に変換します。以下の記録は、評価、承認条件、そして開放を安全に与えたロールバック手順を示しています。
 
 ```text
-Change record CHG-2615, partner database feed
-Request: open database port to partner address for weekend testing
-Assessment: partner address fixed single host, read accounts only, logs reviewed
-Conditions approved by network lead:
-  Rule allows partner source address only, expires Monday 09:00
-  Test account created for the weekend, removed at expiry
-  Implementer is on call admin, verifier is duty lead by phone
-Testing: rule tested in lab first, partner connection succeeded in 4 minutes
-Rollback: remove rule and test account, trigger is any failed check or partner delay
-Verification after step: feed query returned expected rows, other ports still closed
-Closure: diagrams updated, expiry task created, evidence filed on ticket
+変更記録 CHG-2615、パートナーデータベースフィード
+依頼: 週末のテスト用に、パートナーアドレスへのデータベースポートを開放
+評価: パートナーアドレスは固定の単一ホスト。読み取り専用アカウントのみ使用し、ログをレビュー
+ネットワーク責任者が承認した条件:
+  ルールはパートナーの送信元アドレスのみを許可し、月曜日 09:00 に期限切れ
+  週末用のテストアカウントを作成し、期限切れ時に削除
+  実装担当者はオンコール管理者。検証担当者は電話で確認する当番責任者
+テスト: 先にラボでルールをテスト。パートナー接続は4分で成功
+ロールバック: ルールとテストアカウントを削除。確認失敗またはパートナー側の遅延があれば実行
+手順後の検証: フィードクエリが想定行を返し、他のポートは引き続き閉じている
+完了処理: 図を更新し、期限切れタスクを作成。証拠をチケットに保管
 ```
 
 記録の何もパートナーを大きく遅らせませんが、それでも重要な統制策はすべて揃っています。単一送信元アドレスへのスコープ、規則の失効、ラボでのテスト、ロールバック契機の名指しにより、開かれた便宜は境界のある実験に変わります。検証者の役割も重要です。変更を作った人は、それが別のものを静かに壊したかどうかを判断する最悪の判定者だからです。変更の設問に出会ったら、選択肢を判断する前にライフサイクルを順にたどり、欠けた手順を見つけてください。正解の回答は通常その手順を修復します。評価、リスクに合った承認、テスト、計画ウィンドウ、検証、更新された記録、一時的な開放への強制失効です。
@@ -60,21 +88,25 @@ Closure: diagrams updated, expiry task created, evidence filed on ticket
 
 誰が依頼したかや依頼者がどれほど忙しく感じるかではなく、リスクと緊急性で分類します。一時的な開放にも閉鎖時の失効強制が必要です。
 
-## よくある落とし穴
+:::predict 承認済みの保守チケットでは、2台のパイロットホストに設定更新を行うことが認められています。3台目のホストにも同じ症状があります。同じ症状なら承認範囲に追加できますか？
+3台目のホストはパイロット対象から外します。症状を記録し、適切な範囲変更を申請します。パイロットの判断対象は指定されたシステムであり、3台目には異なる依存関係や復旧上の制約があるかもしれません。
+:::
 
+:::warning よくある落とし穴
 - 上級の依頼者や週末の締切を、評価と承認の代わりとして扱うこと。
 - 定例業務を緊急とラベルしてテストを飛ばすこと、あるいは本当の緊急事態を遅い経路に強制すること。
 - 失効、スコープされた送信元、名前のあるロールバック契機なしにアクセスを開くこと。
 - 第 2 の人が見守る合意チェックではなく、感覚で変更を検証すること。
 - 記録と図面が依然として旧状態を述べているのに、実装でチケットを閉じること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 依頼、評価、承認、テスト、実装、検証、記録という順序でライフサイクルをたどること。
 - 標準、通常、緊急変更をリスクと緊急性の両方で分類すること。
 - 一時的なネットワーク開放にスコープ、失効、ロールバック契機を求めること。
 - 影響の大きい変更では実施者と検証者の役割を分けること。
 - 統制記録を更新し、除去日を強制して変更を閉じること。
+:::
 
 ## まとめ
 

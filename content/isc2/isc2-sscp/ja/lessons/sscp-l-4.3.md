@@ -1,14 +1,42 @@
 ---
 id: sscp-l-4.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-4.3
 lang: ja
-title: "事業継続と災害復旧の計画"
-summary: "事業継続と災害復旧の違い、RTO と RPO、バックアップとレプリケーションとサイト戦略、計画と演習を解説します。"
+title: 事業継続と災害復旧の計画
+summary: 事業継続と災害復旧の違い、RTO と RPO、バックアップとレプリケーションとサイト戦略、計画と演習を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide (NIST)
+  checked: 2026-12-10
+  expect:
+  - Contingency Planning Guide for Federal Information Systems
+- url: https://csrc.nist.gov/pubs/sp/800/184/final
+  title: NIST SP 800-184, Guide for Cybersecurity Event Recovery (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide for Cybersecurity Event Recovery
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 洪水により保険請求会社の地元事務所が 1 週間閉鎖され、電話システムとファイルサーバーに到達できません。職員は、システムが 1 営業日以内に戻り、最大 4 時間の取引だけが失われれば自宅で働けますが、洪水前に誰もその目標を記録していませんでした。マネージャは停止がどれほど許容でき、バックアップがどれほど新鮮でなければならないかを尋ねますが、IT リードには業者のパンフレットしか提供できません。このレッスンでは復旧目標、バックアップ戦略、計画内容を定義します。そのため次の混乱は即興ではなく練習済み手順になります。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "事業継続と災害復旧の違い、RTO と RPO、バックアッ�
 保険請求会社はサービスごとに目標を設定し、それに対してリストアをテストします。以下の抜粋は洪水後に採用された計画数値を示しています。
 
 ```text
-Continuity objectives extract, claims firm
-Claims intake service:
-  RTO 1 business day, RPO 4 hours, manual phone intake bridges the gap
-  Restore order: identity, network, claims database, intake application
-Customer records database:
-  RTO 2 business days, RPO 1 hour by replication to alternate site
-  Immutable nightly copy kept offline separate from replication
-Payroll system:
-  RTO 3 days outside payment run, same day procedure during payment week
-Test result this quarter:
-  Intake restored to alternate site in 6 hours, data age 2 hours, test passed
-  Contact tree reached every required role within 30 minutes
-Plan owner declares disaster, next exercise is a full weekend failover test
+継続目標の抜粋、保険金請求会社
+保険金請求受付サービス:
+  RTO 1営業日、RPO 4時間、手動の電話受付で空白時間を補う
+  復旧順序: ID、ネットワーク、請求データベース、受付アプリケーション
+顧客記録データベース:
+  代替サイトへの複製によりRTO 2営業日、RPO 1時間
+  変更不能な夜間コピーをオフラインで保管し、複製とは分離
+給与システム:
+  支払処理期間外はRTO 3日、支払週は同日対応の手順
+今四半期のテスト結果:
+  受付サービスを6時間で代替サイトに復旧、データの経過時間2時間、テスト合格
+  連絡網で必要な全役割に30分以内に連絡
+計画オーナーが災害を宣言、次回演習は週末を通した全面フェイルオーバーテスト
 ```
 
 パンフレットの代わりに目標が支出を駆動するようになりました。受付は手作業ブリッジで速度とデータ新鮮さのバランスを保ち、記録レプリケーションはより厳格な RPO を守り、給与目標は事業カレンダーで変わります。テスト済みリストアが最も重要です。6 時間とデータ年齢 2 時間は証拠であり、当初の業者の約束はマーケティングでした。復旧順序と名前のある宣言所有者が、次の洪水から即興を取り除きます。試験では、混乱の物語を、停止向け RTO とデータ年齢向け RPO に翻訳し、その数値にバックアップとサイト戦略を合わせ、災害そのものからコピー 1 件を守り、演習証拠を求めてください。
@@ -62,21 +90,71 @@ Plan owner declares disaster, next exercise is a full weekend failover test
 
 RTO は停止時間を、RPO はデータ年齢を統治します。戦略は両数値に合い、計画する災害を生き延びなければならず、時間付きリストアで証明されます。
 
-## よくある落とし穴
+:::predict 復旧演習は90分の時間目標に対して80分で完了しました。利用可能な最新データは45分前のもので、目標復旧時点は15分です。サービスは両方の目標を達成しましたか？
+復旧にかかった時間は目標を満たしています。データの欠損幅は許容損失を30分超えています。再起動速度とは分けて、バックアップまたはレプリケーションの間隔と、利用可能な復旧時点を確認します。
+:::
 
+```oca-lab
+{
+  "id": "sscp-4.3-review",
+  "type": "branch",
+  "title": "復旧演習をレビューする",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "データベースは40分時点で開きます。ユーザーがトランザクションを実行できるのは95分時点です。サービス目標は90分です。どの結果を報告すべきですか？",
+      "choices": [
+        {
+          "label": "サービス目標に対して5分の未達と報告する。",
+          "verdict": "best",
+          "outcome": "結果が実際の利用可能性を反映する。",
+          "explain": "演習ではトランザクションの完了をもってサービス復旧を測定する。",
+          "next": "second"
+        },
+        {
+          "label": "データベースの起動を基準に50分の余裕があると報告する。",
+          "verdict": "avoid",
+          "outcome": "報告からアプリケーションの遅延が抜け落ちる。",
+          "explain": "稼働するデータベースはサービスの依存要素の1つである。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "演習ログにはネットワークの承認待ちに35分かかったとあります。最も有用なフォローアップは何ですか？",
+      "choices": [
+        {
+          "label": "承認済みネットワーク復旧手順の訓練を担当する所有者を割り当てる。",
+          "verdict": "best",
+          "outcome": "再テストで特定した遅延を測定できる。",
+          "explain": "タイムラインから特定の調整上の依存関係が分かる。"
+        },
+        {
+          "label": "承認待ちを減らすためにバックアップ頻度を上げる。",
+          "verdict": "avoid",
+          "outcome": "承認の遅延は解消されない。",
+          "explain": "復旧時点を増やしても、承認経路は変わらず、データ損失への対処にとどまる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 目標設定時に RTO の停止許容量と RPO のデータ年齢許容量を混同すること。
 - 不変コピーなしにレプリケーションを購入し、破損が忠実に複製されてしまうこと。
 - 本当の復旧時に欠けた依存関係で失敗する未テストのバックアップを信頼すること。
 - 宣言所有者、復旧順序、連絡先を持たず、目標だけを持つ計画を書くこと。
 - 事業影響にかかわらず、すべてのサービスに単一の一律目標を課すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - システム復旧から必須機能向け事業継続の回避策を分けること。
 - 影響分析からサービスごとに、停止向け RTO とデータ年齢向け RPO を設定すること。
 - 目標とコストに、バックアップ、レプリケーション、サイト戦略を合わせること。
 - 生き延びる災害から復旧コピーを少なくとも 1 件守ること。
 - 時間付きリストア演習、所有者、更新された依存関係で計画を証明すること。
+:::
 
 ## まとめ
 

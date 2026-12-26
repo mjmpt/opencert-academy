@@ -1,14 +1,42 @@
 ---
 id: sscp-l-3.1
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-3.1
 lang: ja
-title: "リスクマネジメント: 評価、対応、受容"
-summary: "リスク評価の手順、定性的分析と定量的分析、対応選択肢、台帳、許容度、見直しを解説します。"
+title: 'リスクマネジメント: 評価、対応、受容'
+summary: リスク評価の手順、定性的分析と定量的分析、対応選択肢、台帳、許容度、見直しを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Risk Management Framework for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide for Conducting Risk Assessments
+- url: https://csrc.nist.gov/glossary/term/risk
+  title: NIST glossary, risk (NIST)
+  checked: 2026-12-10
+  expect:
+  - risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 住宅協会はサイバー保険の購入前にリスクを見直します。1 つのリスクは入居者記録を暗号化するランサムウェアであり、別のリスクは紙アーカイブを破壊する地上階事務所の洪水であり、3 つ目は人気だがサポートされていない会計パッケージです。理事会は、どのリスクを修正し、どれを保険に付け、どれを受容するかを尋ね、議事録に残せる理由を求めます。このレッスンでは、それらの回答の背後にあるリスク用語と意思決定パターンを、評価から対応を経て、所有者付きの正式な受容まで示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,23 +61,23 @@ summary: "リスク評価の手順、定性的分析と定量的分析、対応�
 協会は計算を示しながら理事会リスク 3 件を記録します。以下の抜粋は理事会が議事録として採用した台帳節です。
 
 ```text
-Risk register extract, housing association board review
-R1 Ransomware encrypts tenant records
-  Likelihood possible, impact severe (legal duties, housing service halt)
-  Single event cost estimate 180000, yearly rate estimate 0.25, expected yearly loss 45000
-  Treatment: mitigate with patching, segmented backups tested monthly, staff training
-  Transfer part of residual financial risk through cyber insurance
-  Residual owner: operations director, review in 6 months
+リスク台帳の抜粋、住宅協会の理事会レビュー
+R1 ランサムウェアが入居者記録を暗号化
+  可能性はあり、影響は深刻（法的義務、住宅サービスの停止）
+  単一事象の損失見積もり180000、年間発生率の見積もり0.25、年間予想損失45000
+  対応: パッチ適用、月次テスト済みの分離バックアップ、職員研修で軽減
+  残留する金銭的リスクの一部をサイバー保険に移転
+  残留リスクのオーナー: 運用責任者、6か月後にレビュー
 
-R2 Flood destroys ground floor paper archive
-  Likelihood rare, impact moderate (digital copies exist for most records)
-  Treatment: mitigate by moving archive upstairs, accept remaining risk
-  Owner: facilities manager, review yearly
+R2 洪水で一階の紙の記録保管庫が損壊
+  可能性はまれ、影響は中程度（大半の記録にはデジタルコピーが存在）
+  対応: 保管庫を上階へ移して軽減し、残るリスクを受容
+  オーナー: 施設管理者、年次レビュー
 
-R3 Unsupported accounting package with known flaws
-  Likelihood likely if exposed, impact serious
-  Treatment: avoid by retiring package and migrating accounts this quarter
-  Owner: finance lead, migration date is the review trigger
+R3 既知の脆弱性があるサポート終了済み会計パッケージ
+  公開されている場合は可能性が高く、影響は重大
+  対応: 今四半期にパッケージを廃止し、会計データを移行して回避
+  オーナー: 財務責任者、移行日をレビューの契機とする
 ```
 
 台帳は混合思考を示しています。ランサムウェアは緩和され、一部移転されます。保険はお金を支払い、一方バックアップはサービスを復旧するからです。洪水リスクは移転により安く緩和され、次にデジタル化が既に低減した水準で受容されます。サポートされていないパッケージは完全に回避されます。放棄されたソフトウェアを永遠に守ることが移行より高くつくからです。数値はランサムウェアの意思決定を支援しますが、精度を装いません。期待損失の見積もりが資金付き統制策を正当化する一方、定性的ラベルが理事会へリスク順位を運びます。試験では、数値が与えられたときに単純な期待損失を計算し、対応の動詞を正しく名指し、受容した残留リスクには常に所有者と見直し日を付け加えてください。
@@ -66,21 +94,71 @@ R3 Unsupported accounting package with known flaws
 
 保険は、人を守る説明責任ではなく金銭的帰結を移転します。受容には権限と許容度が必要であり、回避は活動そのものを取り除きます。
 
-## よくある落とし穴
+:::predict マネージャーはサポート対象外のアプリケーションについて例外に署名しました。置き換えは6か月先なのに、台帳ではリスクが解決済みになっています。台帳には何を示すべきですか？
+残余リスクの承認済み受容、レビュー日、所有者、暫定的な保護策を記録します。問題の状態は続いています。置き換えが遅れた場合に継続中のリスクを再検討できるよう、移行の節目を明示します。
+:::
 
+```oca-lab
+{
+  "id": "sscp-3.1-review",
+  "type": "branch",
+  "title": "例外申請をレビューする",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "リスク評価では毎日のバックアップを前提としています。サービス所有者は9日間、成功したバックアップがないことを確認しました。最初に何を変更しますか？",
+      "choices": [
+        {
+          "label": "実際の復旧証拠に基づいてリスクへの曝露見積もりを更新する。",
+          "verdict": "best",
+          "outcome": "判断に現在の復旧上の不足が反映されます。",
+          "explain": "運用が未確認の保護策を前提に、同じ残余リスク評価を正当化できません。",
+          "next": "second"
+        },
+        {
+          "label": "次回の年次評価まで以前の評価を維持する。",
+          "verdict": "avoid",
+          "outcome": "判断が古い前提に依存します。",
+          "explain": "バックアップ失敗は予想される影響に大きく関わります。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "復元に成功しました。残るリスクを受容できるか、誰が判断すべきですか？",
+      "choices": [
+        {
+          "label": "更新した評価を指定されたリスク所有者に提出する。",
+          "verdict": "best",
+          "outcome": "説明責任を持つ権限者に判断が届きます。",
+          "explain": "技術的な検証は判断を支えますが、受容権限を移すものではありません。"
+        },
+        {
+          "label": "復元を実施した担当者のテスト結果を正式な受容とみなす。",
+          "verdict": "avoid",
+          "outcome": "承認された受容の記録がありません。",
+          "explain": "復元の成功で確認できるのは復旧可能性だけです。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 可能性、影響、既存統制策を評価する前に統制策を購入すること。
 - 保険購入を、財務的移転ではなくリスク除去として扱うこと。
 - 所有者、許容度テスト、見直し日なしに、黙ってリスクを受容すること。
 - 前提なしに、推測した定量的見積もりを正確な事実として提示すること。
 - 対応後に再評価と所有権が必要な残留リスクが残ることを忘れること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リスク対応前に資産、脅威、脆弱性、可能性、影響を評価すること。
 - その時々の決定に定性的順位付けか定量的期待損失かを選ぶこと。
 - 緩和、移転、回避、受容をその動詞で区別すること。
 - 所有者、許容度の根拠、見直しの契機を伴って残留リスクを記録すること。
 - 脅威、脆弱性、統制策が変わる中で台帳を監視すること。
+:::
 
 ## まとめ
 

@@ -1,14 +1,42 @@
 ---
 id: sscp-l-6.6
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-6.6
 lang: ja
-title: "無線通信の保護"
-summary: "無線認証モデル、電波とカバレッジの現実、ローグアクセスポイントと悪魔の双子、ゲストとデバイスのセグメンテーションを解説します。"
+title: 無線通信の保護
+summary: 無線認証モデル、電波とカバレッジの現実、ローグアクセスポイントと悪魔の双子、ゲストとデバイスのセグメンテーションを解説します。
+origin: ai-draft
+sources:
+- url: https://standards.ieee.org/ieee/802.11/7028/
+  title: IEEE 802.11, Wireless LAN (IEEE)
+  checked: 2026-12-10
+  expect:
+  - '802.11'
+- url: https://www.rfc-editor.org/rfc/rfc3748.txt
+  title: RFC 3748, Extensible Authentication Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Extensible Authentication Protocol (EAP)
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 クリニックの待合室ゲストネットワークは、両方とも受付に印刷された同じ無線パスフレーズを使うため、予約システムに到達できます。請負業者は駐車場でより強い信号を持つ 2 つ目のクリニックネットワーク名も報告しますが、職員誰もそれを運用していません。マネージャは、無線暗号化だけで両問題が解決するかどうかを尋ねます。このレッスンでは、ゲストの利便性が決して臨床システムへの経路にならないよう、無線認証、電波の現実、ローグ検知、セグメンテーションを扱います。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ summary: "無線認証モデル、電波とカバレッジの現実、ローグ�
 クリニックはゲストアクセスを分け、謎のネットワークをハントします。以下の抜粋はサイト調査後に記録された新しい無線設計を示しています。
 
 ```text
-Wireless design extract, clinic
-Networks after redesign:
-  ClinicGuest: internet only, client isolation on, no path to staff systems
-  ClinicStaff: enterprise authentication with certificates, staff VLAN only
-  ClinicDevices: certificate devices for approved medical equipment segment
-Radio findings:
-  Car park survey found rogue network Clinic with stronger signal
-  Rogue tracer found switch port in waiting area wall, device removed, port disabled
-  Staff access point power reduced near windows, coverage inside retained
-Client policy:
-  Staff devices refuse open networks and unknown Clinic lookalikes
-  Guest passphrase rotates daily and grants no internal reachability
-Monitoring: new radio and new device alerts reviewed each week by IT duty lead
+無線設計の抜粋、clinic
+再設計後のネットワーク:
+  ClinicGuest: インターネットのみ、クライアント分離を有効化、職員システムへの経路なし
+  ClinicStaff: 証明書によるエンタープライズ認証、職員用VLANのみ
+  ClinicDevices: 承認済み医療機器セグメント向けの証明書デバイス
+無線の調査結果:
+  駐車場の調査で、より強い電波の不正ネットワーク Clinic を検出
+  不正アクセスポイントの追跡で待合室の壁面スイッチポートを特定し、機器を撤去してポートを無効化
+  窓際の職員用アクセスポイントの出力を下げ、屋内の通信範囲は維持
+クライアントポリシー:
+  職員デバイスはオープンネットワークと、Clinic に似せた不明なネットワークへの接続を拒否
+  ゲスト用パスフレーズは毎日変更し、内部ネットワークへの到達性を付与しない
+監視: 新しい無線機器と新しいデバイスのアラートを、IT当番責任者が毎週レビュー
 ```
 
 分離は暗号化だけではできなかったことを修正しました。客は内部経路なしに便利なインターネットアクセスを保ち、職員は制限されたゾーンへ個別認証し、デバイスはスコープされたセグメントに参加しました。ローグ調査は有線上流をたどりました。便利さに使われる無線は通常何かに接続されているからです。電力削減は臨床カバレッジを壊さずに外部足跡を縮小しました。試験では、組織アクセス向けに ID ごとに認証し、電波カバレッジを境界として扱い、ローグ上流をハントし、ゲストとデバイスを到達可能性でセグメントしてください。信頼水準を越える共有パスフレーズは、秘密が印刷された時点で毎回失敗します。受付手順は、コントローラ設定と同じ監査の注意に値します。印刷された日次ゲストコードは職員交代用に再利用されるべきでなく、歓迎シートが変われば旧コードは動作を止めなければなりません。来訪者の助けを要する職員は、自らの証明書を渡さずに客をゲストネットワーク名で案内できます。定期チェックでは、ゲストクライアントが依然として内部ホスト名を解決できないことや職員セグメントに到達できないことを確認すべきです。そうした小さい受付習慣が、技術的再設計だけでは開いたままになるギャップを閉じます。
@@ -62,21 +90,25 @@ Monitoring: new radio and new device alerts reviewed each week by IT duty lead
 
 電波到達範囲は壁を越えるため、壁ができない仕事を認証とセグメンテーションがしなければなりません。ゲストアクセスは職員システムと信頼を共有すべきではありません。
 
-## よくある落とし穴
+:::predict 従業員は社内無線ネットワークへの認証に成功していますが、あるフロアではゲストセグメントに配置されています。無線チームはフロア間で何を比較すべきですか？
+影響を受けたアクセスポイントに割り当てられたプロファイルと、認証後に返されるロールまたはネットワーク割り当てを比較します。許可された既知の端末を使い、割り当てられたアドレスと許可されたサービスを比較します。サインインの成功は、正しいネットワーク配置を保証しません。
+:::
 
+:::warning よくある落とし穴
 - 職員無線アクセスも開く受付パスフレーズ 1 つを印刷すること。
 - 壁が駐車場の攻撃者が使える電波カバレッジを含んでいると想定すること。
 - 便利さのためにライブ壁ポートに接続されたローグアクセスポイントを無視すること。
 - 職員デバイスが似た悪魔の双子ネットワーク名に自動参加させること。
 - 到達可能性を変えずにフラットな客と職員ネットワークを暗号化すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 組織無線ネットワーク向け企業 ID ごと認証を使うこと。
 - 電波カバレッジと電力を調査し、外部漏れを露出として扱うこと。
 - ローグ無線を検知し、有線上流をポートと所有者までたどること。
 - 未認証の似たネットワークへのクライアント自動参加を止めること。
 - 認証の強さと到達可能ゾーンで、客、職員、デバイスをセグメントすること。
+:::
 
 ## まとめ
 

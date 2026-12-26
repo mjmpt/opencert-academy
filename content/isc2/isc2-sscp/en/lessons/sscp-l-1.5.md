@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 During an insurance review, a logistics firm cannot say how many laptops exist, which software versions run on them, or where three retired servers were sent after replacement. Finance has purchase records, IT has a partial spreadsheet, and the warehouse has a cage of old drives with no labels. The insurer asks for a single trustworthy inventory before renewal. This lesson covers the lifecycle discipline that produces that inventory: register what exists, classify the data on it, maintain it through use, and dispose of it with evidence.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,71 @@ Reconciliation found assets in both directions: devices on the network with no o
 
 Assets escape at hand offs between stages. Gates at receipt, leaver recall, reassignment and disposal close the paths that inventories usually miss.
 
-## Common pitfalls
+:::predict A returned laptop has a disposal certificate, but its serial number differs by one digit from the asset register. Can the custodian close the retirement?
+Keep the record open and reconcile the physical label, transfer receipt and certificate with the disposal provider. The certificate could belong to another device. Preserve the correction history when the discrepancy is resolved.
+:::
 
+```oca-lab
+{
+  "id": "sscp-1.5-review",
+  "type": "branch",
+  "title": "Follow an asset through disposal",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The recycler receipt lists 24 devices. The manifest lists 25. What should the custodian check first?",
+      "choices": [
+        {
+          "label": "Match individual serial numbers against the signed pickup record.",
+          "verdict": "best",
+          "outcome": "The missing device can be identified.",
+          "explain": "A total alone cannot identify where custody changed.",
+          "next": "second"
+        },
+        {
+          "label": "Reduce the inventory count to match the receipt.",
+          "verdict": "avoid",
+          "outcome": "The discrepancy disappears from the count.",
+          "explain": "Editing the count removes the signal without locating the asset."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The last device is found in a locked cabinet awaiting pickup. How should the register change?",
+      "choices": [
+        {
+          "label": "Apply the certificate from the other 24 devices.",
+          "verdict": "avoid",
+          "outcome": "The register overstates disposal coverage.",
+          "explain": "A certificate for a different serial number cannot establish the fate of this device."
+        },
+        {
+          "label": "Record its actual location and retain the pending disposal status.",
+          "verdict": "best",
+          "outcome": "Custody remains with the organization.",
+          "explain": "The device has yet to reach the recycler."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Trusting one source such as finance purchases as if it were a complete inventory.
 - Classifying data while leaving the devices and accounts that hold it unlabelled.
 - Letting leavers and loans keep devices because recall belongs to nobody.
 - Disposing of hardware by sale or landfill routine without sanitisation evidence.
 - Tracking software names while ignoring versions, licences and unsupported components.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Reconcile finance, discovery and physical counts into one owned asset register.
 - Apply classification to data, hardware and software with matching handling rules.
 - Close lifecycle hand offs at receipt, issue, reassignment, recall and disposal.
 - Verify disposal with sanitisation, licence and account closure evidence.
 - Use inventories to prioritise patching, monitoring and incident scope.
+:::
 
 ## Summary
 

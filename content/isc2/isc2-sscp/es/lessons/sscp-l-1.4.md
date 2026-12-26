@@ -1,14 +1,45 @@
 ---
 id: sscp-l-1.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-1.4
 lang: es
-title: "Documentación y mantenimiento de controles de seguridad"
-summary: "Los controles documentados declaran propósito, responsable, ajustes, evidencia y fecha de revisión. Los ajustes no documentados derivan, y la deriva convierte controles aprobados en riesgo desconocido. Los registros de controles enlazan cada requisito con el ajuste y la prueba que demuestra su funcionamiento. Las revisiones se programan por riesgo y cambio, no solo por el calendario de auditoría. Los registros deben poder leerlos una persona administradora nueva sin tradición oral."
+title: Documentación y mantenimiento de controles de seguridad
+summary: Los controles documentados declaran propósito, responsable, ajustes, evidencia y fecha de revisión. Los ajustes no documentados derivan,
+  y la deriva convierte controles aprobados en riesgo desconocido. Los registros de controles enlazan cada requisito con el ajuste y la prueba
+  que demuestra su funcionamiento. Las revisiones se programan por riesgo y cambio, no solo por el calendario de auditoría. Los registros deben
+  poder leerlos una persona administradora nueva sin tradición oral.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://csrc.nist.gov/pubs/sp/800/92/final
+  title: NIST SP 800-92, Guide to Computer Security Log Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Computer Security Log Management
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  title: OWASP Logging Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una auditoría pregunta cómo aplica la mesa de ayuda el bloqueo de cuenta tras intentos repetidos de inicio de sesión. La persona técnica responsable dice que el ajuste se aplicó hace dos años, pero nadie puede producir el estándar, las capturas de pantalla ni el último resultado de prueba, y una comprobación puntual encuentra tres servidores con umbrales distintos. La auditoría registra un hallazgo sobre la documentación de controles mientras la persona técnica argumenta que el control funciona en la práctica. Esta lección muestra cómo escribir registros de controles que sobrevivan a los cambios de personal, prueben la intención y atrapen la deriva antes de que lo haga una auditoría o un atacante.
+:::
 
 ## Lo que necesita saber
 
@@ -33,20 +64,20 @@ Las revisiones deben programarse por riesgo y ritmo de cambio, con el calendario
 La persona responsable de la mesa de ayuda reescribe el registro de bloqueo según el estándar de las seis preguntas y adjunta evidencia. El extracto siguiente es la entrada terminada del registro.
 
 ```text
-Control record: account lockout after failed sign in
-Requirement: identity standard section 3.2, limit online guessing attacks
-Approved setting: 5 failures in 10 minutes locks account for 15 minutes
-Scope: all domain joined servers and workstations, no local overrides
-Owner: identity lead, operator: help desk lead
-Evidence: policy export plus test on account testlock dated this month
-Review: quarterly export comparison, and after any identity platform change
-Exceptions: none current, last exception for legacy scanner expired in March
-Change link: ticket CHG-2291 applied the setting, ticket CHG-2410 removed override
+Registro de control: bloqueo de cuenta tras inicios de sesión fallidos
+Requisito: sección 3.2 de la norma de identidad, limitar los intentos de adivinación en línea
+Configuración aprobada: 5 fallos en 10 minutos bloquean la cuenta durante 15 minutos
+Alcance: todos los servidores y estaciones de trabajo unidos al dominio, sin anulaciones locales
+Responsable: líder de identidad; operador: líder del servicio de asistencia
+Evidencia: exportación de la política más una prueba en la cuenta testlock fechada este mes
+Revisión: comparación trimestral de exportaciones y después de cualquier cambio en la plataforma de identidad
+Excepciones: ninguna vigente; la última excepción para el escáner heredado venció en marzo
+Vínculo de cambio: el ticket CHG-2291 aplicó la configuración y el ticket CHG-2410 eliminó la anulación
 
-Spot check method each quarter:
-  Export the effective setting from a sample of servers in each group.
-  Compare values with the approved setting above, record differences.
-  Re-test with the dummy account and file the result with the export.
+Método de comprobación trimestral:
+  Exporte la configuración efectiva de una muestra de servidores en cada grupo.
+  Compare los valores con la configuración aprobada anterior y registre las diferencias.
+  Vuelva a probar con la cuenta ficticia y archive el resultado junto con la exportación.
 ```
 
 La entrada reescrita habría respondido a la auditoría en minutos. Requisito, ajuste, alcance, responsable, evidencia y fecha de revisión están todos presentes, y el método de comprobación puntual muestra cómo se atrapará la deriva. Observe el lenguaje sobre anulaciones locales: el fallo anterior no fue mala intención, sino tres servidores que divergieron en silencio. Los estándares de documentación evitan esa divergencia al hacer el valor aprobado localizable y rutinaria la comparación. Para los enunciados de examen, traduzca toda pregunta de documentación a las seis preguntas. Si una opción no puede nombrar a la persona responsable, la evidencia o el disparador de revisión, describe tradición oral, no un control mantenido.
@@ -64,21 +95,25 @@ La entrada reescrita habría respondido a la auditoría en minutos. Requisito, a
 
 Juzgue un registro de control según si una persona sucesora puede reproducir y probar el ajuste solo con el registro. Todo lo inferior es memoria, no documentación.
 
-## Errores comunes
+:::predict El registro de controles exige una revisión semanal. El analista muestra 12 informes completados para un trimestre con 13 revisiones programadas. ¿Qué debe solicitar el revisor antes de registrar un incumplimiento?
+Identifique la semana faltante y solicite la evidencia fechada de la revisión o una excepción aprobada. La generación del informe y su revisión son eventos distintos. Compruebe la decisión del revisor y el seguimiento de cada semana muestreada.
+:::
 
+:::warning Errores comunes
 - Registrar que un control está activado sin los valores aprobados, el alcance ni la evidencia.
 - Guardar el requisito, las capturas de los ajustes y los resultados de pruebas en tickets separados sin enlace.
 - Permitir que los cambios de emergencia permanezcan indocumentados tras terminar el incidente.
 - Conceder excepciones verbalmente sin responsable, medida compensatoria ni fecha de vencimiento.
 - Revisar solo según el calendario de auditoría mientras plataformas y equipos cambian alrededor del control.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa los seis elementos de un registro completo de control y detecte el ausente en un enunciado.
 - Enlace requisito, ajuste aprobado y evidencia de verificación en una cadena trazable.
 - Detecte la deriva de configuración con comparaciones de línea base y registros de cambio.
 - Gestione excepciones con responsables, medidas compensatorias y fechas de vencimiento.
 - Active revisiones a partir del riesgo y los eventos de cambio además del calendario programado.
+:::
 
 ## Resumen
 

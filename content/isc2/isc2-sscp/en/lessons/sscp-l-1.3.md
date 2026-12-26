@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A small retailer must protect card payment data on a computer that also runs the shop inventory system. The payment software vendor forbids changes to that computer, so the usual patching and monitoring tools cannot be installed on it. The owner asks the practitioner to choose controls that still reduce risk, document why each control was chosen, and tell the assessor which gaps remain open. This lesson covers the vocabulary assessors use, preventive, detective, corrective, deterrent, recovery and compensating controls, across technical, administrative and physical types, so the retailer can build a defensible set rather than buying a single product.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ The matrix shows why category and type both matter. Firewall rules prevent, reco
 
 Sort by verb first, then by implementation. A policy that reveals misuse is detective and administrative, while a camera that discourages theft is deterrent and physical.
 
-## Common pitfalls
+:::predict A door sensor sends an alert after entry. The assessor asks for a control that stops admission without a valid badge. Does the existing sensor meet that requirement?
+The sensor detects entry. The requirement concerns prevention at the door, so verify how the badge reader and lock enforce admission. Retain the alert as a separate means of detecting unexpected entry.
+:::
 
+:::warning Common pitfalls
 - Calling every control preventive when logging and monitoring are detective by purpose.
 - Offering a technical product for a training or staffing problem, or the reverse.
 - Claiming compensating controls remove risk entirely instead of reducing a named residual.
 - Accepting residual risk by silence, with no authority, owner or review date.
 - Funding the most visible control while the highest ranked attack path stays open.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify controls by purpose using the verbs stop, reveal, repair, discourage and restore.
 - Classify controls as technical, administrative or physical implementation types.
 - Select controls from asset value, threat and weakness, weighing cost and usability.
 - Judge compensating controls by whether they cover the same risk path.
 - Distinguish formal risk acceptance with an owner from ignoring a finding.
+:::
 
 ## Summary
 

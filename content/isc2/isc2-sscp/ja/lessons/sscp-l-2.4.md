@@ -1,14 +1,47 @@
 ---
 id: sscp-l-2.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.4
 lang: ja
-title: "アクセス制御モデルと管理"
-summary: "裁量型、強制型、ロールベース型、属性ベース型モデル、権限とグループ、例外とレビューを解説します。"
+title: アクセス制御モデルと管理
+summary: 裁量型、強制型、ロールベース型、属性ベース型モデル、権限とグループ、例外とレビューを解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/162/final
+  title: NIST SP 800-162, Guide to Attribute Based Access Control (NIST)
+  checked: 2026-12-10
+  expect:
+  - Guide to Attribute Based Access Control
+- url: https://csrc.nist.gov/glossary/term/access_control
+  title: NIST glossary, access control (NIST)
+  checked: 2026-12-10
+  expect:
+  - access control
+- url: https://csrc.nist.gov/glossary/term/authorization
+  title: NIST glossary, authorization (NIST)
+  checked: 2026-12-10
+  expect:
+  - authorization
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+  title: OWASP Authorization Cheat Sheet (OWASP)
+  checked: 2026-12-10
+  expect:
+  - Authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 図書館では、支館で制限される記録、職員役割で制限される記録、法的機密性で制限される記録があり、管理者は依頼プロセスに 1 週間かかるため、共有フォルダを通じて例外を追加し続けます。利用者は遅いサービスを不平し、監査人は広い共有を不平し、職員は規則が上司ごとに変わると不平します。このレッスンでは主なアクセス制御モデル、権限とポリシーでそれらを表現する方法、そして職員が制度を迂回するのを止めるのに十分に使い続けられるシステムの保ち方を説明します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,20 +66,20 @@ summary: "裁量型、強制型、ロールベース型、属性ベース型モ�
 図書館は各記録タイプをモデルに対応付け、代表アカウントで有効アクセスをテストします。以下の抜粋はその結果の権限チェックを示しています。
 
 ```text
-Access test extract, library records system
-Role based core:
-  librarian -> read and edit catalogue records for home branch
-  branch_manager -> librarian rights plus approve purchases under limit
-  auditor -> read all branches, no edit rights, audit window dates required
-Attribute conditions applied:
-  Export of patron lists requires role auditor or manager AND audit window active
-  Records marked restricted deny all roles except security officer
-  Access from unmanaged device allows catalogue search only
-Effective access tests with dummy accounts:
-  Librarian from branch A editing branch B record: denied, reason logged
-  Auditor inside audit window exporting patron list: allowed, event logged
-  Auditor outside audit window exporting patron list: denied, reason logged
-Exception register: one read only share for supplier delivery notes, owner named, expires in 30 days
+アクセス試験の抜粋、図書館記録システム
+ロールベースの基本設定:
+  librarian -> 担当支店の目録記録を読み取り、編集
+  branch_manager -> librarianの権限に加え、上限内の購入を承認
+  auditor -> 全支店の読み取り、編集権限なし、監査期間の日付が必要
+属性条件を適用:
+  利用者一覧のエクスポートにはロールがauditorまたはmanagerで、かつ監査期間が有効であることが必要
+  restrictedとマークされた記録はsecurity officer以外のすべてのロールで拒否
+  管理対象外デバイスからのアクセスでは目録検索のみ許可
+ダミーアカウントによる実効アクセス試験:
+  支店Aのlibrarianが支店Bの記録を編集: 拒否、理由を記録
+  監査期間中にauditorが利用者一覧をエクスポート: 許可、イベントを記録
+  監査期間外にauditorが利用者一覧をエクスポート: 拒否、理由を記録
+例外台帳: 納入業者の納品書に対する読み取り専用共有が一件、オーナーを指定、有効期限は30日後
 ```
 
 この設計は安定した業務にロールベースアクセスを保ち、監査ウィンドウやデバイス管理のように文脈が権限を変える場所には属性条件を加えます。有効アクセステストは組み合わせが意図通り振る舞うことを、職員が対処できるログ済み理由を伴う拒否事例も含め証明します。例外台帳の項目は、供給業者共有 1 件が恒久的な民俗学になるのを防ぐ規律を示しています。試験では、統治の手がかりからモデルを特定してから、最小権限設定、有効アクセステスト、例外の失効、そして職員が実際に使う依頼経路を求めてください。モデルラベルだけでは何も保護されません。
@@ -63,21 +96,71 @@ Exception register: one read only share for supplier delivery notes, owner named
 
 誰が決めるか、何の条件が重要かを設問から読み取ってください。所有者共有は裁量統制を示し、職務の束はロールを示し、文脈条件は属性を示します。
 
-## よくある落とし穴
+:::predict デバイスが管理対象で、リクエストが承認済みの場所から来た場合に限り、利用者は analyst ロール経由でアクセスできます。ロールメンバーシップのレビューでは見落とす条件はどれですか？
+ロールに加えてデバイス属性と場所属性も評価されます。許可される条件と除外される条件で同じ認可済みIDをテストし、状況に応じた制限が有効か検証します。
+:::
 
+```oca-lab
+{
+  "id": "sscp-2.4-review",
+  "type": "branch",
+  "title": "レポート権限を追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "analyst ロールから削除された元アナリストが、まだレポートを閲覧できます。所有者はどの記録を調べるべきですか？",
+      "choices": [
+        {
+          "label": "グループと直接付与された権限をたどり、実効権限を確認する。",
+          "verdict": "best",
+          "outcome": "レビューでレポートへの別経路を特定できます。",
+          "explain": "メンバーシップを1つ削除しても、別の割り当ては取り消されません。",
+          "next": "second"
+        },
+        {
+          "label": "すべての利用者について analyst ロールを削除する。",
+          "verdict": "avoid",
+          "outcome": "ほかのアナリストもロールを失います。",
+          "explain": "この操作では、元アナリストに残る権限を確認せず、同僚にも影響します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "直接付与された例外は昨日期限切れになりました。所有者は削除を承認しています。担当者は結果をどう検証すべきですか？",
+      "choices": [
+        {
+          "label": "例外を削除し、元アナリストと認可済みの対照ユーザーの両方でテストする。",
+          "verdict": "best",
+          "outcome": "テストで拒否とサービス継続を確認します。",
+          "explain": "対照ユーザーを使えば、権限修正と全体的な障害を区別できます。"
+        },
+        {
+          "label": "ページの読み込み失敗を十分な証拠とみなす。",
+          "verdict": "avoid",
+          "outcome": "失敗の原因は不明です。",
+          "explain": "サービスが全員に対して停止している可能性があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 管理上の利便性のために全職員に共有ドライブへの書込みアクセスを与えること。
 - 代表ユーザーとしての有効アクセスをテストせず、権限画面を読むこと。
 - 裁量所有者に共有の見直しなしに広く与えさせること。
 - 正当な依頼をあまりにも遅くし、代わりに職員にアカウントとフォルダを共有させること。
 - 所有者、理由、有効期限なしに例外を恒久的に保つこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 決定の手がかりにより、裁量型、強制型、ロールベース型、属性ベース型を区別すること。
 - ロール、グループ、スコープされた権限項目を通じて最小権限を適用すること。
 - 変更のたびに許可と拒否事例の有効アクセスをテストすること。
 - 文脈が本当に権利を変える場所でのみ属性条件を加えること。
 - 使える正当な依頼経路に加え、所有者と失効で例外を統制すること。
+:::
 
 ## まとめ
 

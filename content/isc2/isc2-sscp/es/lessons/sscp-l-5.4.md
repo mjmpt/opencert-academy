@@ -1,14 +1,50 @@
 ---
 id: sscp-l-5.4
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-5.4
 lang: es
-title: "Infraestructura de clave pública: certificados, autoridades y confianza"
-summary: "La infraestructura de clave pública vincula identidades con claves públicas mediante certificados emitidos por autoridades. Las cadenas de confianza validan desde el certificado hoja a través de intermedios hasta una raíz confiable. La revocación, el vencimiento y la renovación mantienen exactos los certificados en organizaciones cambiantes. La protección de la clave privada y las operaciones de la autoridad deciden si todo el sistema merece confianza. Los fallos de PKI suelen implicar errores de validación, claves comprometidas o inventarios no gestionados."
+title: 'Infraestructura de clave pública: certificados, autoridades y confianza'
+summary: La infraestructura de clave pública vincula identidades con claves públicas mediante certificados emitidos por autoridades. Las cadenas
+  de confianza validan desde el certificado hoja a través de intermedios hasta una raíz confiable. La revocación, el vencimiento y la renovación
+  mantienen exactos los certificados en organizaciones cambiantes. La protección de la clave privada y las operaciones de la autoridad deciden
+  si todo el sistema merece confianza. Los fallos de PKI suelen implicar errores de validación, claves comprometidas o inventarios no gestionados.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc5280.txt
+  title: RFC 5280, Internet X.509 PKI Certificate Profile (IETF)
+  checked: 2026-12-10
+  expect:
+  - Public Key Infrastructure Certificate
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-12-10
+  expect:
+  - Recommendation for Key Management
+- url: https://csrc.nist.gov/projects/cybersecurity-framework
+  title: NIST Cybersecurity Framework (NIST)
+  checked: 2026-12-10
+  expect:
+  - Cybersecurity Framework
+- url: https://www.isc2.org/certifications/sscp
+  title: SSCP certification (ISC2)
+  checked: 2026-12-10
+  expect:
+  - Systems Security Certified Practitioner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una persona del personal recibe una advertencia del navegador de que un certificado del portal de un proveedor está vencido y emitido para un nombre distinto, hace clic para continuar porque el pedido es urgente y sube documentos de precios. El proveedor dice que el certificado de su sitio web público está bien, mientras el portal de subida funciona bajo un nombre distinto con su propio certificado del que nadie es responsable. Esta lección explica cómo se supone que las autoridades de certificación, las cadenas, el vencimiento y la revocación vinculan nombres con claves, y cómo operar ese sistema para que las advertencias vuelvan a significar algo.
+:::
 
 ## Lo que necesita saber
 
@@ -33,16 +69,16 @@ La contrapartida de clave privada es la joya de la corona. Las claves de servido
 El portal del proveedor recibe una entrada de inventario de certificados con responsable y prueba de validación. El extracto siguiente muestra los pasos de inspección usando una herramienta estándar.
 
 ```text
-Certificate inspection pattern, supplier portal
-View the certificate presented by the portal:
+Patrón de inspección de certificados, portal del proveedor
+Consulte el certificado que presenta el portal:
 openssl x509 -in portal_cert.pem -noout -subject -issuer -dates -fingerprint -sha256
-Checks recorded on the ticket:
-  Subject name matches portal host name exactly
-  Issuer chain reaches a trusted root through the intermediate presented
-  Validity dates cover today, renewal owner and alert date recorded
-  Revocation endpoint reachable from user networks, validation test passed
-Private key custody: key file restricted to the portal service account, backup encrypted
-Inventory entry created with owner, system, expiry month and renewal procedure
+Comprobaciones registradas en el ticket:
+  El nombre del sujeto coincide exactamente con el nombre de host del portal
+  La cadena del emisor llega a una raíz de confianza mediante el certificado intermedio presentado
+  Las fechas de validez incluyen la fecha actual; se registraron el responsable de renovación y la fecha de alerta
+  El endpoint de revocación es accesible desde las redes de usuarios; prueba de validación aprobada
+Custodia de clave privada: archivo de clave restringido a la cuenta de servicio del portal; copia de seguridad cifrada
+Entrada de inventario creada con responsable, sistema, mes de vencimiento y procedimiento de renovación
 ```
 
 La inspección convierte una advertencia en cuatro enlaces comprobables: nombre, cadena, fechas y revocación. La propiedad y el calendario de renovación evitan el próximo vencimiento silencioso, mientras la custodia de claves protege la contrapartida que el certificado avala. Observe que la prueba se registró en lugar de suponerse solo por el comportamiento del navegador. Para el examen, recorra la validación en orden desde el nombre hoja a través de cadena, fechas, usos y revocación, y después pregunte quién es responsable de la renovación y dónde viven las claves privadas. La confianza de PKI es un inventario mantenido y una disciplina de emisión con firmas adjuntas, no un icono de candado.
@@ -59,21 +95,71 @@ La inspección convierte una advertencia en cuatro enlaces comprobables: nombre,
 
 Valide nombre, cadena, fechas, usos y revocación en ese orden ante toda advertencia. La propiedad de la renovación y la custodia de claves mantienen verdadero el vínculo en el tiempo.
 
-## Errores comunes
+:::predict Un certificado renovado es válido por un año más. Los clientes siguen rechazando el servicio porque el nuevo nombre de host público no figura en el certificado. ¿Qué parte del despliegue debe corregirse?
+Obtenga e implemente el certificado aprobado que cubra el nombre de host que realmente usan los clientes. Después del cambio, verifique la identidad y la cadena que presenta un cliente. Ampliar el período de validez no corrige una discrepancia de nombre.
+:::
 
+```oca-lab
+{
+  "id": "sscp-5.4-review",
+  "type": "branch",
+  "title": "Verifique el despliegue del certificado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Las pruebas internas funcionan, pero los usuarios externos ven el certificado anterior. ¿Qué entrada del inventario importa primero?",
+      "choices": [
+        {
+          "label": "Identifique dónde terminan las sesiones TLS externas e inspeccione el certificado que se presenta allí.",
+          "verdict": "best",
+          "outcome": "La ruta externa se prueba directamente.",
+          "explain": "El endpoint público podría terminar las sesiones antes de que lleguen al servidor de aplicaciones.",
+          "next": "second"
+        },
+        {
+          "label": "Renueve otra vez el certificado interno de la aplicación.",
+          "verdict": "avoid",
+          "outcome": "El certificado externo podría seguir sin cambios.",
+          "explain": "El éxito interno no identifica el punto público de terminación."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Dos receptores públicos presentan versiones diferentes del certificado. ¿Qué debe verificar el responsable del cambio?",
+      "choices": [
+        {
+          "label": "Cierre el caso cuando una solicitud muestre el certificado renovado.",
+          "verdict": "avoid",
+          "outcome": "Algunos clientes todavía podrían ver la versión anterior.",
+          "explain": "El segundo receptor queda fuera de la muestra de verificación."
+        },
+        {
+          "label": "Compruebe la vinculación aprobada en ambos receptores y vuelva a probar cada ruta del cliente.",
+          "verdict": "best",
+          "outcome": "El despliegue cubre ambos puntos de entrada.",
+          "explain": "Una sola solicitud correcta podría llegar únicamente al receptor actualizado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Hacer clic superando advertencias de vencido o nombre erróneo porque el pedido parece urgente.
 - Presentar un certificado hoja sin la cadena intermedia que los usuarios necesitan.
 - Permitir que los certificados venzan sin responsable porque el inventario pierde subdominios y portales.
 - Guardar claves privadas legibles por cuentas de servicio amplias o junto a raíces web públicas.
 - Retrasar la revocación tras el compromiso de una clave mientras certificados fraudulentos permanecen válidos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique los certificados como vínculos firmados entre nombres, claves públicas y usos permitidos.
 - Valide cadenas hasta raíces confiables con comprobaciones de nombre, fecha, uso y revocación.
 - Gobierne la verificación de emisión por tipo de certificado y nivel de privilegio.
 - Proteja las claves privadas con procedimientos de custodia, rotación y revocación ante compromiso.
 - Inventaríe certificados con responsables, alertas de vencimiento y automatización de renovación.
+:::
 
 ## Resumen
 

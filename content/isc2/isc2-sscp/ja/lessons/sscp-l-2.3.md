@@ -1,14 +1,42 @@
 ---
 id: sscp-l-2.3
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.3
 lang: ja
-title: "入社から退職までの ID 管理ライフサイクル"
-summary: "ID ライフサイクルの段階と権威源、プロビジョニング、見直し、サービスアカウント管理を解説します。"
+title: 入社から退職までの ID 管理ライフサイクル
+summary: ID ライフサイクルの段階と権威源、プロビジョニング、見直し、サービスアカウント管理を解説します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+- url: https://www.cisecurity.org/controls/v8
+  title: CIS Critical Security Controls Version 8 (CIS)
+  checked: 2026-12-10
+  expect:
+  - CIS Critical Security Controls Version 8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 1 人の従業員が営業から財務へ異動し、旧営業ファイル共有とレポートツールを保持し、支払い承認権を取得し、どちらの役割でも再認証を受けませんでした。1 か月後、監査人がアカウントを抜き取り確認したところ、前職からの休眠アクセスと、同じ従業員が所有するレポートスクリプト用サービスアカウントが見つかりました。劇的な単一の誤りを作った者はいませんでした。ID ライフサイクルに異動、レビュー、サービスアカウントの所有者がいなかっただけです。このレッスンでは、アクセスがあらゆる変化を通じて人を正確にたどるよう、完全なライフサイクルを示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -33,19 +61,19 @@ ID 管理（identity management）は、入社、異動、退職を通じて人�
 企業はチェックリストとレビュー抜粋で異動事例を修正します。以下のアカウント行動は従業員記録に対して記録されました。
 
 ```text
-Mover record, sales to finance, effective date agreed with both managers
-Granted for new role:
-  Finance applications group, payment approval step 1 (limit recorded)
-  Finance file shares for current duties only
-Removed for old role:
-  Sales reporting tools and sales shares, removal date set 5 working days after move
-  Sales distribution lists changed to finance lists
-Transferred ownership:
-  Reporting script service account owner changed to finance systems lead
-  Script secret rotated, old value retired, job tested after rotation
-Review scheduled:
-  Access recertification in 30 days with new manager, dormant check included
-  Leaver feed confirmed active from human resources record, no manual ticket needed
+異動記録、営業から財務へ、発効日を両方の管理者と合意
+新しい役割に付与:
+  財務アプリケーショングループ、支払い承認ステップ1（上限を記録）
+  現在の職務に必要な財務共有フォルダーのみ
+以前の役割から削除:
+  営業レポートツールと営業共有フォルダーを削除、異動から5営業日後を削除日に設定
+  営業配布リストを財務のリストに変更
+所有権を移管:
+  レポートスクリプトのサービスアカウントオーナーを財務システム責任者に変更
+  スクリプトのシークレットをローテーションし、旧値を無効化、ローテーション後にジョブをテスト
+レビューを予定:
+  新しい管理者と30日後にアクセス再認定を実施し、休眠状態も確認
+  人事記録からの退職者フィードが有効と確認、手動チケットは不要
 ```
 
 異動者チェックリストは蓄積に直接攻撃します。新しい権限は古い権限の除去日とともに届き、所有サービスアカウントは管理者が変わり、30 日後の再認証が異動が見逃したものを捉えます。権威ある人事供給により退職者処理から記憶が取り除かれ、秘密ローテーションは、離脱した管理者がスクリプトアクセスを保持する経路を閉じます。付与の横に記録された支払い承認の上限に注目してください。権限にはグループ名だけでなく境界が必要です。試験の設問では、事象を越えて人をたどってください。テンプレートなしの参加者、除去なしの異動者、無効化なしの退職者、所有者なしのサービスアカウントは、同じライフサイクルギャップの 4 つの形です。
@@ -62,21 +90,25 @@ Review scheduled:
 
 アクセスは権威事象に従い、日付と所有者を持つべきです。手作業の記憶はライフサイクル手順ではなく、異動者には付与日と同じくらい固い除去日が必要です。
 
-## よくある落とし穴
+:::predict 異動チケットでは月曜日に給与アクセスを追加します。前任マネージャーは購買業務が金曜日に終了したと確認しましたが、旧承認グループにはまだ利用者がいます。不足しているライフサイクル処理は何ですか？
+異動に伴う削除側の処理を完了します。購買グループと直接付与された権限を、承認済みの新しい役割と照合します。変更後の実効アクセスを検証し、別途承認された重複期間があれば記録します。
+:::
 
+:::warning よくある落とし穴
 - 参加者に前任者アカウントをコピーし、何年も蓄積された権限を継承すること。
 - 異動者に新しい役割アクセスを与えながら古い役割権限を無期限に開いておくこと。
 - 権威供給の代わりに転送メールで退職者事象を処理すること。
 - 休眠アカウント確認なしに長いリストでアクセスレビューにゴム印を押すこと。
 - 退職者が所有するサービスアカウントと、そのローテーションされていない秘密を無視すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 定義された時刻を持つ権威記録から、参加者、異動者、退職者行動を駆動すること。
 - 権限の機密性に合った承認を持つ役割テンプレートからプロビジョニングすること。
 - 異動者の古い権限を取り除き、休眠アカウントを含めアクセスを再認証すること。
 - 所有者、保管庫保管、ローテーションを持つサービス ID と共有 ID を棚卸しすること。
 - アカウント削除時だけでなく、退職時にセッションとトークンを取り消すこと。
+:::
 
 ## まとめ
 

@@ -1,14 +1,45 @@
 ---
 id: sscp-l-2.2
 exam: isc2-sscp
+exam_version: exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)
+objective_ids:
+- sscp-2.2
 lang: es
-title: "Arquitecturas de confianza entre redes y federación"
-summary: "Las arquitecturas de confianza deciden qué identidades externas aceptará un sistema y en qué condiciones. El inicio de sesión único concentra comodidad y riesgo en una sesión autenticada. La federación permite que un socio afirme la identidad mientras el servicio dependiente aplica su propia autorización. La confianza debe estar limitada en alcance, limitada en tiempo y revocable, con señales acordadas para incidentes. La sincronización de directorios y el acceso de invitados necesitan control de ciclo de vida como cualquier otra vía de identidad."
+title: Arquitecturas de confianza entre redes y federación
+summary: Las arquitecturas de confianza deciden qué identidades externas aceptará un sistema y en qué condiciones. El inicio de sesión único concentra
+  comodidad y riesgo en una sesión autenticada. La federación permite que un socio afirme la identidad mientras el servicio dependiente aplica
+  su propia autorización. La confianza debe estar limitada en alcance, limitada en tiempo y revocable, con señales acordadas para incidentes.
+  La sincronización de directorios y el acceso de invitados necesitan control de ciclo de vida como cualquier otra vía de identidad.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/final
+  title: NIST SP 800-63B, Digital Identity Guidelines (NIST)
+  checked: 2026-12-10
+  expect:
+  - Digital Identity Guidelines
+- url: https://www.rfc-editor.org/rfc/rfc6749.txt
+  title: RFC 6749, OAuth 2.0 Authorization Framework (IETF)
+  checked: 2026-12-10
+  expect:
+  - The OAuth 2.0 Authorization Framework
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-12-10
+  expect:
+  - Security and Privacy Controls for Information Systems and Organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un fabricante permite que una empresa contratista de mantenimiento inicie sesión en un portal de planta con las cuentas de la empresa contratista, para que el personal de ingeniería de planta deje de emitir contraseñas compartidas. Seis meses después, la persona administradora del portal pregunta qué ocurre cuando la contratista despide a una persona empleada, quién revoca el acceso al portal y si una persona usuaria contratista podría alcanzar el sistema de finanzas mediante la misma confianza. Esta lección explica las arquitecturas de confianza que responden a esas preguntas antes de conceder la confianza: federación, inicio de sesión único, confianza limitada en alcance y deberes de revocación.
+:::
 
 ## Lo que necesita saber
 
@@ -33,19 +64,19 @@ El inicio de sesión único mejora la seguridad cuando sustituye la reutilizaci�
 El fabricante documenta la confianza contratista antes de extenderla. El extracto siguiente muestra el mapeo limitado de reclamaciones y la prueba de revocación usada en la revisión del contrato.
 
 ```text
-Federation trust record, plant portal
-Home provider: contractor identity provider, signed assertions via federation metadata
-Accepted claims: user id, employer group contractor_tech, authentication time
-Local mapping:
+Registro de confianza de federación, portal de planta
+Proveedor de origen: proveedor de identidad del contratista; aserciones firmadas mediante metadatos de federación
+Afirmaciones aceptadas: ID de usuario, grupo de empleador contractor_tech y hora de autenticación
+Asignación local:
   contractor_tech -> portal role maintenance_view_and_ticket only
-  Any other group -> no portal role, access denied and logged
-  Finance systems are not federated to this provider
-Session rules:
-  Assertion accepted for 8 hours maximum, recent sign in required for exports
-  Provider must disable leavers within 4 working hours of leaving
-Revocation test result:
-  Test contractor account disabled at provider, portal access failed within 1 hour
-  Existing portal session ended at next token check, event logged
+  Cualquier otro grupo -> sin rol en el portal; acceso denegado y registrado
+  Los sistemas financieros no están federados con este proveedor
+Reglas de sesión:
+  Aserción aceptada durante un máximo de 8 horas; se requiere un inicio de sesión reciente para las exportaciones
+  El proveedor debe desactivar a quienes se marchen dentro de las 4 horas laborales posteriores a su salida
+Resultado de la prueba de revocación:
+  Se desactivó una cuenta de contratista de prueba en el proveedor; el acceso al portal falló dentro de 1 hora
+  La sesión existente del portal terminó en la siguiente comprobación de token; se registró el evento
 ```
 
 El registro responde directamente a las tres preguntas de la administración. El personal contratista se autentica en origen, el portal solo concede derechos y la revocación se probó en lugar de suponerse. La limitación de alcance muestra la segunda defensa: incluso una afirmación genuina de contratista alcanza solo el rol de mantenimiento, y finanzas nunca se conectó a esta confianza. Los límites de sesión acotan los derechos obsoletos entre la desactivación del proveedor y las comprobaciones del portal. Para el examen, divida todo enunciado de federación en tres roles: el proveedor de origen autentica, el servicio dependiente autoriza, y las anclas de confianza de metadatos deciden qué afirmaciones cuentan. Las respuestas que fusionan esos roles, conceden derechos amplios solo por una afirmación o suponen que la revocación es instantánea deben perder.
@@ -62,21 +93,25 @@ El registro responde directamente a las tres preguntas de la administración. El
 
 La autenticación y la autorización permanecen separadas en todo modelo sólido. El lado de origen prueba la identidad y el lado dependiente decide los derechos dentro de una confianza limitada y revocable.
 
-## Errores comunes
+:::predict El proveedor de identidad registra un inicio de sesión correcto, pero el proveedor de servicios rechaza la aserción porque indica la audiencia de preparación. ¿Qué equipo debe revisar el siguiente registro?
+Pida a los responsables de la federación que comparen la audiencia de producción prevista con la aserción y la configuración del servicio. El usuario ya se autenticó. Restablecer la contraseña dejaría intacta la discrepancia de audiencia.
+:::
 
+:::warning Errores comunes
 - Confundir un inicio federado válido con derechos automáticos dentro del servicio dependiente.
 - Conceder roles amplios desde reclamaciones de grupo sin mapeo de privilegio mínimo por servicio.
 - Suponer que la desactivación de una persona que se marcha en el socio revoca al instante las sesiones del portal.
 - Confiar en metadatos sin firma u obsoletos cuando rotan las claves del proveedor.
 - Federar sistemas de finanzas o administración a una confianza socia construida para acceso estrecho de mantenimiento.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique modelos locales, de inicio de sesión único y federados a partir de quién autentica a quién.
 - Separe la autenticación del proveedor de origen de la autorización del servicio dependiente.
 - Limite las afirmaciones por servicio, reclamación, audiencia, vida útil y frescura para pasos sensibles.
 - Pruebe la rapidez de revocación para la desactivación del proveedor y las sesiones existentes.
 - Refuerce el proveedor central con monitorización, control de rotura de cristal y diseño de respaldo.
+:::
 
 ## Resumen
 
