@@ -101,20 +101,20 @@ AI 系统需要针对新型风险开展专门测试。**OWASP 大语言模型应
 安全工程师设计的测试体系如下：
 
 ```text
-Vulnerability management
-  - Authenticated scans of all servers weekly; external scans of public IPs weekly
-  - Web app DAST before each major release; SAST in the build pipeline
-  - SLA: critical 7 days, high 30 days; metrics reported monthly
-Penetration testing
-  - External firm, yearly and after major changes; gray box, with a test account
-  - Rules of engagement signed by CTO: scope, dates, no DoS, emergency contacts
-Audit
-  - SOC 2 Type II readiness assessment this year; audit next year
-AI chatbot red teaming (before launch)
-  - Prompt injection attempts to read other customers' data
-  - Check chatbot only queries the signed-in customer's records (server-side)
-  - Output filtering; logging of prompts; rate limits
-Purple team exercise twice a year with the SOC
+漏洞管理
+  - 每周对所有服务器进行身份验证扫描；每周扫描公共 IP 地址
+  - 每次重大版本发布前进行 Web 应用 DAST；在构建流水线中运行 SAST
+  - SLA：严重漏洞 7 天内、高危漏洞 30 天内修复；每月汇报指标
+渗透测试
+  - 每年及重大变更后由外部机构测试；采用灰盒方式并使用测试账户
+  - 由 CTO 签署交战规则：范围、日期、禁止 DoS、紧急联系人
+审计
+  - 今年进行 SOC 2 Type II 就绪评估；明年开展审计
+AI 聊天机器人红队测试（上线前）
+  - 尝试通过提示词注入读取其他客户的数据
+  - 检查聊天机器人是否仅查询当前登录客户的记录（由服务端执行）
+  - 过滤输出、记录提示词并设置速率限制
+每年与 SOC 开展两次紫队演练
 ```
 
 ### 首轮测试的发现

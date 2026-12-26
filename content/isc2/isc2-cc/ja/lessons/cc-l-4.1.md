@@ -69,7 +69,7 @@ status: draft
 ポート番号はトランスポート層でサービスを識別します。ウェルノウンポートは 0 から 1023 です。
 
 ```text
-Insecure / plain text            Secure alternative
+安全でない / 平文                  安全な代替手段
 FTP      20/21                   SFTP 22 (over SSH) or FTPS 990
 Telnet   23                      SSH 22
 HTTP     80                      HTTPS 443
@@ -116,16 +116,16 @@ RDP      3389                    RDP behind VPN or gateway, with MFA
 
 ```text
 Alert: outbound TCP 23 from 10.20.4.17 -> 203.0.113.50
-Layer 3: 10.20.4.17 is private (10.0.0.0/8), internal workstation
-         203.0.113.50 is public, external
-Layer 4: TCP port 23 = Telnet, plain text remote login
-Assessment: workstations should never Telnet to the internet;
-            possible malware or misuse
-Actions:
-  1. Check firewall logs: was it allowed? (stateful rule set)
-  2. Isolate 10.20.4.17 if unexplained; ask the endpoint team
-  3. Rule change: deny outbound 23 by default; allow SSH 22 only
-     from the admin jump host
+レイヤー3: 10.20.4.17 はプライベート（10.0.0.0/8）の内部ワークステーション
+         203.0.113.50 はパブリックな外部アドレス
+レイヤー4: TCP ポート23 = Telnet、平文のリモートログイン
+評価: ワークステーションからインターネットへ Telnet 接続してはならない。
+      マルウェア感染または不正利用の可能性
+対応:
+  1. ファイアウォールログを確認: 接続は許可されたか（ステートフルルールセット）
+  2. 理由が不明なら 10.20.4.17 を隔離し、エンドポイントチームに確認
+  3. ルールを変更: アウトバウンド23をデフォルト拒否し、SSH 22は
+     管理用踏み台ホストからのみ許可
 ```
 
 ### ファイアウォールルールの見直し結果

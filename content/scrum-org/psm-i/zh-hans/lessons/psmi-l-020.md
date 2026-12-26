@@ -70,10 +70,10 @@ Sprint 评审旨在检视 Sprint 的成果并确定未来的调整。Scrum 团�
 示例待办事项可以这样表述：
 
 ```text
-Outcome: Applicants can tell whether they need to act next.
-Evidence: In moderated checks, 4 of 6 applicants chose the wrong next step.
-Question: Can the page distinguish agency review from missing documents?
-Constraint: Do not expose case details to an unauthenticated visitor.
+结果：申请人能够判断自己接下来是否需要采取行动。
+证据：在主持人引导的检查中，6名申请人有4名选错了下一步。
+问题：页面能否区分机构审核与材料缺失？
+约束：不得向未认证访客披露案件详情。
 ```
 
 期望结果和问题旨在促进学习，而不是规定设计。安全约束是重要背景，但此示例不能替代团队的完成定义或适用政策。团队可以在后续增量中测试其他措辞，并检视申请人是否能识别正确的下一步操作。如果新证据改变了事项顺序，产品负责人会让这一变化清晰可见。

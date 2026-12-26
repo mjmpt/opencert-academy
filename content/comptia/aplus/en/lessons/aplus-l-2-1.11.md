@@ -24,15 +24,19 @@ sources:
     title: "grep(1) Linux manual page"
     checked: 2026-11-24
     expect: ["grep"]
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl(1) Linux manual page"
+    checked: 2026-12-26
+    expect: ["--disk-usage", "--vacuum-size"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A web agency's developer laptop runs Ubuntu. The developer is on holiday, and the help desk must fix three things on it for a colleague: a shared script will not run ("Permission denied"), the disk is almost full, and a local web server service needs restarting after a configuration change. The help desk has never used Linux. A small set of commands covers all of this.
+:::
 
 ## What you need to know
 
@@ -110,10 +114,10 @@ Linux desktops use environments such as GNOME or KDE Plasma, each with its own s
 
 ```text
 $ ls -l /srv/scripts/build.sh
--rw-r--r-- 1 dev webteam 3120 Nov 20 build.sh
+-rw-r--r-- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 $ sudo chmod 750 /srv/scripts/build.sh
 $ ls -l /srv/scripts/build.sh
--rwxr-x--- 1 dev webteam 3120 Nov 20 build.sh
+-rwxr-x--- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 ```
 
 The colleague is in the `webteam` group, so group read and execute let her run it.
@@ -124,12 +128,53 @@ The colleague is in the `webteam` group, so group read and execute let her run i
 $ df -h /
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/nvme0n1p2  468G  455G   13G  98% /
-$ sudo du -sh /var/log/* | sort -h | tail -3
- 22G /var/log/journal
-$ sudo journalctl --vacuum-size=2G
+$ journalctl --disk-usage
+Archived and active journals take up 22.0G in the file system.
 ```
 
-Old logs were the cause. Also clean package caches with `sudo apt clean` and remove unused packages with `sudo apt autoremove`.
+```oca-lab
+{
+  "id": "aplus-l-2-1-11-journal",
+  "type": "terminal",
+  "cwd": "/home/tech",
+  "title": "Check the disk alert before changing retention",
+  "prompt": "Read the space used by the root filesystem and the journal. This session uses simulated output and cannot delete files.",
+  "promptText": "tech@studio:~$",
+  "hostTitle": "tech@studio:~",
+  "envBadge": "Simulation",
+  "welcome": "Read the space used by the root filesystem and the journal. This session uses simulated output and cannot delete files.",
+  "tasks": [
+    {
+      "id": "root",
+      "prompt": "Check the root filesystem in human-readable units.",
+      "hint": "df -h /",
+      "accept": [
+        "^df\\s+\\-h\\s+/$"
+      ]
+    },
+    {
+      "id": "logs",
+      "prompt": "Read the combined size of active and archived journal files.",
+      "hint": "journalctl --disk-usage",
+      "accept": [
+        "^journalctl\\s+\\-\\-disk\\-usage$"
+      ]
+    }
+  ],
+  "commands": {
+    "df -h /": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G  455G   13G  98% /",
+    "journalctl --disk-usage": "Archived and active journals take up 22.0G in the file system."
+  }
+}
+```
+
+:::predict A colleague subtracts 2 GB from the reported 22 GB and promises to recover 20 GB immediately. What is missing from that calculation?
+The journal total includes active and archived files. The size limit in `journalctl --vacuum-size=2G` applies to archived files. Active files still consume space. You need to know how much can be removed under the retention policy before promising a particular result.
+:::
+
+The filesystem holds 455 GB of data. Even if every journal file disappeared, most of that usage would remain. Compare usage with the previous monitoring sample. If the journal stayed at 22 GB while the disk filled overnight, look for a different source of growth. A recent build output directory or a large local copy of a project is worth checking with its owner.
+
+Preserve records needed for incident review. If the owner approves a shorter retention period, record the starting measurements and the approved action. Repeat both read-only checks after the change. Verify the developer can save a new build and check free space again after the next job. If it falls rapidly, capture the growth rate and investigate the writing process. Removing packages without reviewing their dependencies can create another incident.
 
 **Restart the web server after a config change.**
 
@@ -149,20 +194,20 @@ Linux has one tree starting at `/`. Key folders: `/home` (user files), `/etc` (c
 
 Note each change in the ticket, with the exact commands used.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using `rm -rf` carelessly.** There is no recycle bin; check the path first.
 - **`chmod 777` to fix permission problems.** It gives everyone full access; set only the needed bits.
 - **Working as root all the time.** Use sudo for individual commands.
 - **Editing config files without testing.** Use the service's test option where available.
 - **Forgetting `apt update`** before installing, so the package list is stale.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use common commands: ls, pwd, cd, cp, mv, rm, mkdir, cat, grep, find, nano, man, ps, top, kill, df, du, ip, ping, curl, dig, ssh.
 - Manage permissions and ownership with chmod and chown; use sudo and su appropriately.
 - Install and update software with apt and dnf.
 - Manage services with systemctl and read logs with journalctl.
+:::
 
 ## Summary
 

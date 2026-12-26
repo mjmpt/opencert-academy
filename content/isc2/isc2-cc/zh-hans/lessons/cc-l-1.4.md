@@ -152,7 +152,7 @@ AI 系统同样需要三类控制：技术控制（聊天机器人的输入过�
 
 ## 组合预防、检测与纠正层
 
-The security officer turns the audit gaps into a table:
+安全负责人将审计发现的差距整理成表格：
 
 ```text
 缺口                           控制措施                       类别           功能

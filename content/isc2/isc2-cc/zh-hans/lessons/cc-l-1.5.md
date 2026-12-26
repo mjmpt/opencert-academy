@@ -84,18 +84,18 @@ ISC2 道德规范包含**四项准则（Canons）**。当准则之间发生冲�
 分析师逐一梳理了这两个困境：
 
 ```text
-Situation 1: colleague browsing salary records
-  Canon 2 (honest, legal) and canon 3 (protect principal's confidential data)
-  Action: do not investigate alone or confront publicly; report to manager or
-          security lead with facts (what was seen, when, which system)
-  Do not: read the records yourself "to confirm"; share gossip
+情形 1：同事查阅薪资记录
+  准则 2（诚实、合法）与准则 3（保护委托方的机密数据）
+  处理：不要独自调查或当众质问；向经理或安全负责人报告事实
+        （看到了什么、何时看到、涉及哪个系统）
+  不要：为了“确认”而自行查阅记录；传播闲话
 
-Situation 2: manager asks to sign off scan as "clean"
-  Canon 2 (honesty) outranks canon 3 (service to employer)
-  Canon 1 may apply if the flaws expose customer payroll data
-  Action: refuse to sign a false report; offer an honest one:
-          "two critical findings open, remediation plan, risk accepted by X"
-  Escalate to security leadership if pressure continues
+情形 2：经理要求将扫描结果签为“无问题”
+  准则 2（诚实）优先于准则 3（服务雇主）
+  如果漏洞会暴露客户薪资数据，准则 1 也可能适用
+  处理：拒绝在虚假报告上签字；提出如实报告：
+        “两项严重发现尚未关闭，附整改计划，风险由 X 接受”
+  如果压力持续，向安全管理层升级报告
 ```
 
 ### 提出诚实的替代方案

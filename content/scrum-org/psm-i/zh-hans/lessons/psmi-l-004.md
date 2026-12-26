@@ -68,10 +68,10 @@ Sprint 结束时，团队与利益相关者一起评审结果。团队会分享�
 以下简短的引导结构有助于保持分歧讨论富有成效：
 
 ```text
-Goal: What outcome are we trying to improve?
-Evidence: What have we observed, and what remains uncertain?
-Options: What small, safe choices could move us toward the goal?
-Accountability: Who owns the decision and the next inspection?
+目标：我们要改善什么结果？
+证据：我们观察到了什么，还有什么不确定？
+选项：哪些小而安全的选择可以帮助我们接近目标？
+责任：谁负责决策和下一次检查？
 ```
 
 这一结构是一种实用辅助工具，并非规定的 Scrum 事件或必需模板。它提醒参与者将观点与结果和证据联系起来，也能明确何时需要产品负责人就价值和排序作出决定，或需要开发人员就其计划和实施作出决定。Scrum Master 可以引导讨论，但不取代这些责任归属方作出决定。

@@ -152,7 +152,7 @@ AI システムにも統制が必要です。技術的統制（チャットボ�
 
 ## 予防、検知、是正の層を組み合わせる
 
-The security officer turns the audit gaps into a table:
+セキュリティ責任者は、監査で見つかった不足を表にまとめます。
 
 ```text
 ギャップ                               統制策                         カテゴリ         機能

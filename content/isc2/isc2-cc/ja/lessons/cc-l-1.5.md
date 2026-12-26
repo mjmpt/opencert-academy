@@ -84,18 +84,18 @@ ISC2 に正式に申し立てる際は、該当する規範と、自分がどの
 アナリストは両方の状況を整理して対応します。
 
 ```text
-Situation 1: colleague browsing salary records
-  Canon 2 (honest, legal) and canon 3 (protect principal's confidential data)
-  Action: do not investigate alone or confront publicly; report to manager or
-          security lead with facts (what was seen, when, which system)
-  Do not: read the records yourself "to confirm"; share gossip
+状況 1: 同僚が給与記録を閲覧している
+  規範 2（誠実かつ合法）および規範 3（依頼主の機密情報を保護）
+  対応: 独自に調査したり人前で問い詰めたりせず、確認した事実（何を、いつ、どのシステムで見たか）を添えて上司または
+        セキュリティ責任者に報告する
+  禁止事項: 「確認するため」に自分で記録を読むこと、噂を広めること
 
-Situation 2: manager asks to sign off scan as "clean"
-  Canon 2 (honesty) outranks canon 3 (service to employer)
-  Canon 1 may apply if the flaws expose customer payroll data
-  Action: refuse to sign a false report; offer an honest one:
-          "two critical findings open, remediation plan, risk accepted by X"
-  Escalate to security leadership if pressure continues
+状況 2: 上司からスキャン結果を「問題なし」として承認するよう求められる
+  規範 2（誠実さ）は規範 3（雇用主への奉仕）より優先される
+  欠陥によって顧客の給与データが漏えいするおそれがあれば、規範 1 も適用される
+  対応: 虚偽の報告書への署名を断り、事実に即した報告書を提案する:
+        「重大な指摘が二件未解決、是正計画あり、X がリスクを受容」
+  圧力が続く場合はセキュリティ部門の責任者にエスカレーションする
 ```
 
 ### 誠実な代替案

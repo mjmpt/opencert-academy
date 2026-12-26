@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A remote user's PC shows odd errors after a failed update: some settings windows will not open, a new mapped-drive policy has not arrived, and the user needs a folder of project files copied to a USB drive with all subfolders and timestamps preserved. You are connected through a remote support session with only a command prompt available because the Settings app keeps crashing. The command line is often the fastest and most reliable way to fix this kind of ticket.
+:::
 
 ## What you need to know
 
@@ -124,20 +124,55 @@ After the restart, the Settings app opens and the mapped drive appears. The robo
 
 Commands do exactly what you type, with no recycle bin. Before running anything destructive (`del`, `rd /s`, `format`, `diskpart clean`, `robocopy /mir`), check the current path with `cd`, list what will be affected with `dir`, and double-check drive letters, which can differ between Windows and recovery environments. Test copies with a small folder first, and keep logs. In PowerShell, many cmdlets accept `-WhatIf` to show what would happen without doing it, which is a good habit before bulk changes.
 
-## Common pitfalls
+### Worked example: repair the remote workstation safely
 
+The ticket combines a failed settings app, a missing drive mapping policy and a project-folder copy. Separate those outcomes so one successful command does not close the whole request. First confirm the remote computer and support account with `whoami`; the output identifies the account in use, but it does not prove that the account has administrator rights. If the repair needs them, use the approved administrator session and confirm the title bar or session context before running repair commands. Record the ticket number and affected device before changing anything.
+
+The existing example runs DISM before SFC. That sequence is useful when Windows component repair is part of the task: the displayed DISM result says the restore completed, and SFC then reports that protected files were repaired. Capture the exact result instead of writing only “commands ran.” If either command returns an error, record it and stop to review the error and the approved repair procedure. Do not infer success from the command launching. After the repair, run `gpupdate /force` and check its result for both Computer Policy and User Policy. Then use `gpresult /r` to confirm that the expected project drive-mapping policy appears in the applied objects. If it is absent, gather the user/computer scope and policy result for the administrator rather than manually creating a drive mapping that could conceal the policy issue.
+
+Before copying, confirm the source and destination from the ticket with the user. The example uses a quoted source path and destination, `/e` to include subfolders, `/copy:DAT` to preserve the specified data, attributes and timestamps, `/r:2 /w:5` for bounded retries and waits, and `/log:` for an audit trail. The command does not use `/mir`, so the example does not request mirror deletion of destination extras. Check the `robocopy` summary for total, copied, skipped, mismatch, failed and extra counts. Here the totals show 618 files copied, 0 failed and 0 mismatches. Attach the log and confirm the destination folder with the user before restart.
+
+The final command schedules a restart after 60 seconds with a reason. Give the user a chance to save work and confirm that the restart is approved. After the machine returns, verify the settings app, the applied drive mapping and the copied folder. Close the ticket only when each requirement has its own result. If the copy is incomplete, preserve the log and source/destination paths and investigate the reported counts; do not rerun with `/mir` as a shortcut.
+
+:::predict DISM and SFC report successful repair, but `gpresult /r` does not list the project drive-mapping policy. Which requirement remains unverified, and what should the technician collect next?
+The policy-based drive mapping remains unverified. Capture the `gpupdate /force` result and `gpresult /r` output, then have the administrator review the user/computer scope and policy application. Do not substitute a manual mapping for the expected policy without approval.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-1-2-command-evidence",
+  "type": "branch",
+  "title": "Choose the next command from the evidence",
+  "prompt": "Use the ticket results to select a safe next step.",
+  "trademark": "Windows and PowerShell are trademarks of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "policy",
+  "nodes": {
+    "policy": {
+      "prompt": "DISM and SFC report successful repair. `gpupdate /force` completes, but `gpresult /r` does not show the expected drive-mapping policy. What should happen next?",
+      "choices": [
+        {"label": "Save both outputs and ask the administrator to review policy scope and application.", "verdict": "best", "outcome": "The unresolved policy result is preserved for diagnosis.", "explain": "A successful repair command does not confirm policy application. The evidence needed next is the update result and applied-policy report for the correct user and computer."},
+        {"label": "Create a manual drive mapping and close the policy ticket.", "verdict": "avoid", "outcome": "A workaround would hide the unverified policy requirement.", "explain": "The ticket asks for a policy-based mapping. Do not replace it with a manual mapping unless the owner approves that change."},
+        {"label": "Run `robocopy /mir` to refresh the policy.", "verdict": "avoid", "outcome": "The command does not address the missing policy and may delete destination extras.", "explain": "Robocopy handles file copies, not Group Policy. The lesson warns that `/mir` deletes files at the destination that are absent from the source."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Running repair commands without elevation.** They fail with "access denied" or "must be an administrator".
 - **Using `robocopy /mir` the wrong way round.** It deletes files from the destination; swap source and destination and you lose data.
 - **Formatting or cleaning the wrong disk** in diskpart. Always confirm with `list disk` and `detail disk`.
 - **Running sfc only.** If the component store is damaged, run DISM first.
 - **Forgetting quotes** around paths with spaces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right command for a task: navigation, copying, disk checks, repair, policy, network and shutdown.
 - Know key switches: `chkdsk /f /r`, `sfc /scannow`, `gpupdate /force`, `gpresult /r`, `shutdown /r /s /t /a`, `robocopy /e /mir`, `xcopy /e`.
 - Know which commands need an administrator prompt.
 - Use help (`/?`) to find syntax.
+:::
 
 ## Summary
 

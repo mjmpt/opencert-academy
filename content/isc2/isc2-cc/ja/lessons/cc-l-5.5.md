@@ -101,20 +101,20 @@ AI システムは新しい種類の弱点に対するテストが必要です�
 セキュリティエンジニアのプログラムは次のとおりです。
 
 ```text
-Vulnerability management
-  - Authenticated scans of all servers weekly; external scans of public IPs weekly
-  - Web app DAST before each major release; SAST in the build pipeline
-  - SLA: critical 7 days, high 30 days; metrics reported monthly
-Penetration testing
-  - External firm, yearly and after major changes; gray box, with a test account
-  - Rules of engagement signed by CTO: scope, dates, no DoS, emergency contacts
-Audit
-  - SOC 2 Type II readiness assessment this year; audit next year
-AI chatbot red teaming (before launch)
-  - Prompt injection attempts to read other customers' data
-  - Check chatbot only queries the signed-in customer's records (server-side)
-  - Output filtering; logging of prompts; rate limits
-Purple team exercise twice a year with the SOC
+脆弱性管理
+  - 全サーバーを認証付きで毎週スキャンし、公開 IP も外部から毎週スキャン
+  - 主要リリース前に Web アプリを DAST で検査し、ビルドパイプラインで SAST を実施
+  - SLA：重大は 7 日、高は 30 日以内に対応し、指標を毎月報告
+ペネトレーションテスト
+  - 外部企業が年次および大きな変更後に実施。テストアカウントを使うグレーボックス方式
+  - CTO が交戦規定に署名：範囲、日程、DoS 禁止、緊急連絡先を明記
+監査
+  - 今年 SOC 2 Type II の準備状況評価を行い、来年監査を受ける
+AI チャットボットのレッドチーミング（公開前）
+  - プロンプトインジェクションで他の顧客データを読み取ろうとする
+  - チャットボットがログイン中の顧客の記録だけを（サーバー側で）照会することを確認
+  - 出力フィルタリング、プロンプトの記録、レート制限を実施
+SOC と年に二回パープルチーム演習を実施
 ```
 
 ### 最初のテストで見つかった課題

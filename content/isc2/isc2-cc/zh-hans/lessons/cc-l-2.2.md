@@ -142,9 +142,9 @@ NIST 将这些统称为**应急规划（Contingency planning）**。
 }
 ```
 
-## Match recovery sites and backups to RTO and RPO
+## 根据 RTO 和 RPO 选择恢复站点与备份
 
-The team's plan for dispatch:
+团队为调度业务制定的计划：
 
 ```text
 BIA：呼叫路由       MTD 15 分钟  RTO 5 分钟   RPO 0（不允许丢失通话）

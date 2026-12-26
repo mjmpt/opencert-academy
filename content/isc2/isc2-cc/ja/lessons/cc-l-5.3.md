@@ -141,24 +141,24 @@ NIST の指針（SP 800-61）では現在、インシデント対応をサイバ
 }
 ```
 
-## Contain spread without destroying volatile forensic evidence
+## 揮発性のフォレンジック証拠を損なわずに拡大を封じ込める
 
-The security lead's new setup:
+セキュリティ責任者が新たに整えた体制：
 
 ```text
-IR plan approved by CEO; incident manager on call 24/7 (rota)
-Severity levels: 1 (critical, business stopped) to 4 (low)
-Playbook: ransomware
-  Detect: EDR alert or user report -> SOC triage within 15 min
-  Contain: isolate affected endpoints via EDR (do not power off);
-           disable compromised accounts; block known C2 addresses
-  Evidence: memory capture from 2 hosts; disk images; chain of custody form
-  Notify: incident manager -> CEO, legal, insurer hotline within 1 h
-  Eradicate: remove malware, reset credentials, patch entry point
-  Recover: restore from immutable backups; monitor 14 days
-  Lessons learned: meeting within 5 working days; report to board
-Exercises: tabletop every quarter; one technical drill per year
-Out-of-band: phone tree and a separate messaging workspace
+CEO が承認した IR 計画。インシデントマネージャーが交代制で 24/7 待機
+深刻度：1（重大、業務停止）から 4（低）まで
+プレイブック：ランサムウェア
+  検知：EDR アラートまたは利用者の報告を受け、SOC が 15 分以内にトリアージ
+  封じ込め：EDR で影響を受けたエンドポイントを隔離（電源は切らない）。
+           侵害されたアカウントを無効化し、既知の C2 アドレスを遮断
+  証拠：2 台のホストからメモリを取得し、ディスクイメージと証拠保全記録を作成
+  通知：インシデントマネージャーが 1 時間以内に CEO、法務、保険会社の窓口へ連絡
+  根絶：マルウェアを除去し、認証情報をリセットして侵入経路にパッチを適用
+  復旧：変更不能なバックアップから復元し、14 日間監視
+  教訓：5 営業日以内に会議を開き、取締役会に報告
+演習：四半期ごとに机上演習を行い、技術訓練を年に一度実施
+帯域外連絡：電話連絡網と独立したメッセージング環境
 ```
 
 ### 次のインシデントでの対応

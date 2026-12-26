@@ -160,21 +160,21 @@ status: draft
 }
 ```
 
-## Tune detection and blocking rules at the network edge
+## ネットワーク境界で検知とブロックのルールを調整する
 
-The team's explanation to management:
+チームが経営陣に説明した内容:
 
 ```text
-Black Friday slowdown: application-layer DDoS from a botnet
-  Would have helped: cloud DDoS protection + CDN, rate limits on search,
-                     WAF rules, prearranged plan with ISP
-Hotel Wi-Fi: evil twin MITM; rep logged in to a fake webmail page
-  Would have helped: always-on VPN on laptops, MFA on email, training
-Warehouse PC: ransomware (trojan from a fake invoice attachment)
-  Detected by: EDR (encryption behaviour), contained by isolating the PC
-  Would have helped more: email attachment filtering, no admin rights,
-                          segmented file shares, offline backups
-Monitoring: IDS on the internet edge, IPS mode after tuning; SIEM rules
+ブラックフライデーの速度低下: ボットネットによるアプリケーション層DDoS
+  有効だった対策: クラウドDDoS対策 + CDN、検索へのレート制限、
+                     WAFルール、ISPとの事前対応計画
+ホテルのWi-Fi: Evil TwinによるMITM。営業担当者が偽のWebメールページにログイン
+  有効だった対策: ノートPCで常時VPNを使用、メールにMFAを適用、利用者教育
+倉庫のPC: ランサムウェア（偽の請求書添付ファイルから侵入したトロイの木馬）
+  検知: EDR（暗号化の挙動）。PCを隔離して封じ込め
+  さらに有効な対策: メール添付ファイルのフィルタリング、管理者権限を付与しない、
+                          ファイル共有のセグメンテーション、オフラインバックアップ
+監視: インターネット境界にIDSを配置し、調整後にIPSモードを有効化。SIEMルールを設定
 ```
 
 ### IPS のチューニング

@@ -104,17 +104,16 @@ NIST は段階的な学習の枠組みを示しています。
 セキュリティ責任者が構築したプログラムは次のとおりです。
 
 ```text
-All staff (quarterly): 10-minute module on social engineering levers;
-  monthly 1-page tip; posters near printers and doors
-Finance (role training):
-  - Payment change procedure: call back on known number, second approver
-    for any new payee or amount > 5,000 EUR
-  - Session on BEC and AI voice and video fakes, with demo
-Reception: visitor sign-in, no tailgating, challenge unknown people politely
-Simulations: monthly phishing tests, varied difficulty; one vishing test
-  per quarter for finance
-Reporting: "Report phishing" button in email client; hotline; no blame
-Metrics to partners each quarter: click rate, report rate, time to report
+全スタッフ（四半期ごと）: ソーシャルエンジニアリングの心理的圧力に関する 10 分間のモジュール。
+  毎月 1 ページのヒントを配布し、プリンターやドアの近くにポスターを掲示
+経理（役割別トレーニング）:
+  - 支払い先変更の手順: 既知の電話番号へ折り返し、
+    新規支払先または 5,000 EUR 超の金額には二人目の承認者を付ける
+  - BEC と AI による音声・映像の偽造について、実演を交えて学ぶ
+受付: 来訪者の受付記録を取り、共連れを許さず、知らない人には丁寧に声をかけて確認する
+シミュレーション: 難易度を変えたフィッシング訓練を毎月実施し、経理には四半期ごとに一回ビッシング訓練を行う
+報告: メールクライアントの「フィッシングを報告」ボタン、窓口電話、非難しない対応
+四半期ごとにパートナーへ指標を報告: クリック率、報告率、報告までの時間
 ```
 
 ### 最初の数か月

@@ -142,9 +142,9 @@ NIST はこれらをまとめて**コンティンジェンシープランニン�
 }
 ```
 
-## Match recovery sites and backups to RTO and RPO
+## 復旧サイトとバックアップをRTOおよびRPOに合わせる
 
-The team's plan for dispatch:
+チームの出動業務向け計画:
 
 ```text
 BIA: 通話ルーティング  MTD 15 分   RTO 5 分    RPO 0（通話の取りこぼしゼロ）

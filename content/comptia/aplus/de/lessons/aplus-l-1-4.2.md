@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-4.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-4.2]
 lang: de
 title: "Clientseitige Virtualisierung: Hypervisoren, VM-Anforderungen und Sandboxen"
 summary: "Warum Techniker virtuelle Maschinen auf Desktop-PCs ausführen, wie sich Typ-1- und Typ-2-Hypervisoren unterscheiden, welche Hardware und Firmware ein VM-Host benötigt, wie sich Container und Sandboxen vergleichen lassen und wie Sie VMs absichern."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/
+    title: "Introduction to Hyper-V on Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hyper-v"]
+  - url: https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-overview
+    title: "Windows Sandbox (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows sandbox"]
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125 Guide to Security for Full Virtualization Technologies"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Helpdesk-Team möchte eine neue Anwendung vor dem Rollout unter Windows 10, Windows 11 und Ubuntu testen, ohne drei physische PCs aufzustellen. Ein Entwickler benötigt eine alte Version eines Datenbank-Tools, die nur auf einem veralteten Betriebssystem läuft. Und das Sicherheitsteam fragt nach einer sicheren Methode, um verdächtige E-Mail-Anhänge zu öffnen. Alle drei Anforderungen lassen sich mit clientseitiger Virtualisierung erfüllen, wenn Host-Hardware und Einstellungen stimmen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -70,7 +90,7 @@ Hyper-V auf einem Test-PC mit Windows 11 Pro aktivieren:
 4. Neu starten, Hyper-V-Manager öffnen
 5. Virtuellen Switch erstellen: Extern, an den Ethernet-Adapter gebunden
 6. Neue VM: Generation 2, 4 GB RAM (dynamisch), 60 GB virtuelle Festplatte, ISO einbinden
-7. Gastbetriebssystem installieren; Prüfpunkt namens „clean install“ erstellen
+7. Gastbetriebssystem installieren; Prüfpunkt namens „saubere Installation“ erstellen
 ```
 
 Für verdächtige Anhänge Windows Sandbox aktivieren:
@@ -91,20 +111,32 @@ Führen Sie für jede VM eine kurze Übersicht: Zweck, Verantwortlicher, Gastbet
 
 Speichern Sie ISO-Dateien und VM-Vorlagen in einem festen Ordner, damit das Team neue VMs stets aus denselben freigegebenen Quellen erstellt.
 
-## Häufige Fehler
+### Prüfen Sie den Host, bevor Sie die VM ändern
 
+Wenn eine VM nicht startet, unterscheiden Sie ein Hostproblem von einem Problem im Gastbetriebssystem. Meldet der Task-Manager deaktivierte Virtualisierung, prüfen Sie im Firmware-Setup des Geräts Intel VT-x oder AMD-V, bevor Sie das Gastbetriebssystem neu installieren. Ist Hyper-V nicht verfügbar, bestätigen Sie die Windows-Edition und die erforderliche Firmware-Unterstützung. Ein Gastbetriebssystem kann eine Hosteinstellung nicht korrigieren, die den Start des Hypervisors verhindert.
+
+Startet die VM, reagiert aber langsam, prüfen Sie die Speicherauslastung des Hosts, die Laufwerksaktivität, den Speichertyp und die zugewiesenen virtuellen CPUs. Host und laufende VMs teilen sich die physischen Ressourcen. Mehr virtuelle CPUs garantieren keine bessere Leistung. Eine zu große Zuweisung kann die Planung erschweren. Lagert der Host auf das Laufwerk aus, reduzieren Sie gleichzeitige Arbeitslasten oder prüfen Sie die VM-Zuweisung, statt sofort einen Fehler der Gastanwendung anzunehmen. Kontrollieren Sie bei Anzeige-, Netzwerk- oder Zeitproblemen, ob Integrationsdienste oder Gasttools installiert sind.
+
+Wählen Sie den Netzwerkmodus passend zur Aufgabe. Ein externer oder gebrückter Switch bindet die VM in das physische Netzwerk ein. Das kann für einen erforderlichen Netzwerktest passend sein, setzt den Gast aber diesem Netzwerk aus. Ein interner oder Host-only-Switch beschränkt die Kommunikation auf Host und andere VMs. Nutzen Sie diese Isolation für Legacy-Software, wenn kein externer Zugriff benötigt wird. Ein Prüfpunkt hilft, eine VM auf einen früheren Zustand zurückzusetzen, bleibt aber von den VM-Datenträgern abhängig und ist keine unabhängige Wiederherstellungskopie. Sichern Sie Daten separat, wenn sie wiederherstellbar sein müssen.
+
+:::warning Häufige Fehler
 - **Virtualisierung in der Firmware deaktiviert.** Der Hypervisor startet nicht oder VMs brechen mit einem Fehler ab.
 - **Zu wenig RAM auf dem Host.** Host und VMs lagern auf das Laufwerk aus und werden langsam.
 - **Snapshots als Sicherungen behandeln.** Sie hängen von der ursprünglichen Festplatte ab und sind keine unabhängige Kopie.
 - **Eine alte, ungepatchte VM per Bridge ins Netzwerk hängen.** Nutzen Sie einen internen Switch.
 - **Lizenzierung und Updates der Gastsysteme vergessen.**
+:::
 
-## Prüfungsschwerpunkt
+:::predict Auf einem Windows-11-Pro-Test-PC startet eine zuvor funktionierende Hyper-V-VM nicht mehr. Nach dem Zurücksetzen der Firmware zeigt der Task-Manager „Virtualisierung: Deaktiviert“. Sollten Sie zuerst das Gastbetriebssystem neu installieren?
+Nein. Die Befunde weisen auf die Firmwareeinstellung des Hosts hin. Prüfen Sie die unterstützte Virtualisierungsoption des Geräts, aktivieren Sie Intel VT-x oder AMD-V in UEFI, speichern Sie die Änderung und starten Sie neu. Bestätigen Sie anschließend im Task-Manager, dass die Virtualisierung aktiviert ist, und versuchen Sie erneut, die VM zu starten. Eine Neuinstallation des Gasts behebt keine Hosteinstellung, die den Hypervisor blockiert.
+:::
 
+:::exam-lens Prüfungsschwerpunkt
 - Erklären Sie den Zweck clientseitiger Virtualisierung: Testen, Legacy-Software, Schulungsumgebungen, Sandboxing und plattformübergreifende Nutzung.
 - Vergleichen Sie Typ-1- und Typ-2-Hypervisoren.
 - Nennen Sie die Host-Anforderungen: CPU-Virtualisierungsunterstützung, RAM, Speicherplatz, Netzwerk und Betriebssystem-Edition.
 - Vergleichen Sie VMs, Container und Sandboxen sowie deren jeweilige Sicherheitsanforderungen.
+:::
 
 ## Zusammenfassung
 

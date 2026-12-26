@@ -1,14 +1,42 @@
 ---
 id: aplus-l-2-1.11
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.11]
 lang: ja
 title: "Linuxクライアントの基本：シェルコマンド、パーミッション、パッケージ管理、サービス管理"
 summary: "コマンドラインからLinuxデスクトップやサーバーを操作する方法（ディレクトリ移動とファイル操作、パーミッションと所有権、sudo、パッケージマネージャー、プロセス、サービス、ネットワークコマンド、ディスクおよびファイルシステムツール）を学びます。"
+origin: ai-draft
+sources:
+  - url: https://www.man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["chmod"]
+  - url: https://www.man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["sudo"]
+  - url: https://documentation.ubuntu.com/server/how-to/software/package-management/
+    title: "Package management (Ubuntu Server documentation)"
+    checked: 2026-11-24
+    expect: ["apt"]
+  - url: https://www.man7.org/linux/man-pages/man1/grep.1.html
+    title: "grep(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["grep"]
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl(1) Linux manual page"
+    checked: 2026-12-26
+    expect: ["--disk-usage", "--vacuum-size"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Web制作会社のエンジニア用ノートPCはUbuntuで稼働しています。担当エンジニアが休暇中のため、ヘルプデスクが同僚のために3つの問題を解決しなければなりません。共有スクリプトが実行できない（「Permission denied」エラー）、ディスクの空き容量がほぼない、設定変更後にローカルのWebサーバーサービスを再起動する必要がある、という状況です。ヘルプデスク担当者はLinuxを使ったことがありませんが、少数の基本コマンドを押さえればすべて対処できます。
+:::
 
 ## 押さえておくべきこと
 
@@ -86,10 +114,10 @@ LinuxデスクトップにはGNOMEやKDE Plasmaなどの環境があり、それ
 
 ```text
 $ ls -l /srv/scripts/build.sh
--rw-r--r-- 1 dev webteam 3120 Nov 20 build.sh
+-rw-r--r-- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 $ sudo chmod 750 /srv/scripts/build.sh
 $ ls -l /srv/scripts/build.sh
--rwxr-x--- 1 dev webteam 3120 Nov 20 build.sh
+-rwxr-x--- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 ```
 
 同僚は`webteam`グループに所属しているため、グループに対する読み取り権限と実行権限を付与することでスクリプトを実行できるようになります。
@@ -100,12 +128,53 @@ $ ls -l /srv/scripts/build.sh
 $ df -h /
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/nvme0n1p2  468G  455G   13G  98% /
-$ sudo du -sh /var/log/* | sort -h | tail -3
- 22G /var/log/journal
-$ sudo journalctl --vacuum-size=2G
+$ journalctl --disk-usage
+Archived and active journals take up 22.0G in the file system.
 ```
 
-原因は古いジャーナルログの蓄積でした。さらに、`sudo apt clean`でパッケージキャッシュを削除し、`sudo apt autoremove`で不要になったパッケージを整理します。
+```oca-lab
+{
+  "id": "aplus-l-2-1-11-journal",
+  "type": "terminal",
+  "cwd": "/home/tech",
+  "title": "保存期間を変更する前にディスクの警告を調べる",
+  "prompt": "ルートファイルシステムとジャーナルの使用量を調べます。この演習では模擬出力を使います。ファイルは削除されません。",
+  "promptText": "tech@studio:~$",
+  "hostTitle": "tech@studio:~",
+  "envBadge": "シミュレーション",
+  "welcome": "ルートファイルシステムとジャーナルの使用量を調べます。この演習では模擬出力を使います。ファイルは削除されません。",
+  "tasks": [
+    {
+      "id": "root",
+      "prompt": "ルートファイルシステムの使用量を読みやすい単位で表示します。",
+      "hint": "df -h /",
+      "accept": [
+        "^df\\s+\\-h\\s+/$"
+      ]
+    },
+    {
+      "id": "logs",
+      "prompt": "使用中とアーカイブ済みのジャーナルファイルの合計容量を確認します。",
+      "hint": "journalctl --disk-usage",
+      "accept": [
+        "^journalctl\\s+\\-\\-disk\\-usage$"
+      ]
+    }
+  ],
+  "commands": {
+    "df -h /": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G  455G   13G  98% /",
+    "journalctl --disk-usage": "Archived and active journals take up 22.0G in the file system."
+  }
+}
+```
+
+:::predict 同僚は表示された 22 GB から 2 GB を引き、すぐに 20 GB 空けられると説明しました。この計算で何を見落としていますか？
+合計には使用中とアーカイブ済みのファイルが含まれます。`journalctl --vacuum-size=2G` の容量制限はアーカイブ済みのファイルに適用されます。使用中のファイルは残ります。保存方針に従って削除できる容量を確認してから見込みを伝えます。
+:::
+
+ファイルシステムには 455 GB のデータがあります。ジャーナルをすべて除いても大部分が残ります。前回の監視結果と比較してください。一晩でディスクの空きがなくなったのにジャーナルが 22 GB のままなら、別の増加要因を探します。新しいビルドの出力先やプロジェクトの大きなローカルコピーなどを所有者と確認します。
+
+障害調査に必要な記録は保存します。管理者が保存期間の短縮を承認した場合は、変更前の値と承認した処置を記録します。変更後に両方の読み取り専用コマンドを再実行します。開発者が新しいビルドを保存できることを確認し、次のジョブの後にもう一度空き容量を測定します。急速に減る場合は増加率と書き込み元のプロセスを調査します。依存関係を確認せずにパッケージを削除すると、別の障害につながります。
 
 **設定変更後のWebサーバーサービス再起動**
 
@@ -125,20 +194,20 @@ Linuxでは`/`を頂点とする単一のディレクトリツリーで構成さ
 
 実施した変更内容と使用した正確なコマンドは、すべてチケットに記録しておきます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **`rm -rf`を不用意に使用すること。** ごみ箱はないため、実行前に必ずパスを確認してください。
 - **権限問題を直すために`chmod 777`を設定すること。** 全員にフルアクセスを与えてしまうため、必要なビットだけを設定してください。
 - **常時rootユーザーで作業すること。** 個別の管理コマンドには`sudo`を使用してください。
 - **設定テストを行わずに設定ファイルを編集して再起動すること。** 利用可能な場合はサービスの構文テストオプションを使用してください。
 - **インストール前に`apt update`を忘れること。** パッケージ一覧が古いままになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 基本コマンドの使い分け（`ls`、`pwd`、`cd`、`cp`、`mv`、`rm`、`mkdir`、`cat`、`grep`、`find`、`nano`、`man`、`ps`、`top`、`kill`、`df`、`du`、`ip`、`ping`、`curl`、`dig`、`ssh`）。
 - `chmod`と`chown`によるパーミッションおよび所有権の管理と、`sudo`および`su`の適切な使い分け。
 - `apt`や`dnf`を使ったソフトウェアのインストールと更新。
 - `systemctl`によるサービス管理と`journalctl`によるログ確認。
+:::
 
 ## まとめ
 

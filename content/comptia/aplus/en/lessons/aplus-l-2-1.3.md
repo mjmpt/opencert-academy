@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance analyst says her PC "gets slower every afternoon" and that a scanner stopped working after a Windows update. The PC also beeps at 3 p.m. with a pop-up from an old backup tool nobody uses. You have 30 minutes on site. Windows includes built-in tools that show what is running, what failed, which device has a driver problem and what is scheduled to run, so you can find the cause without installing anything.
+:::
 
 ## What you need to know
 
@@ -108,19 +108,36 @@ Some problems come from services that crash or start in the wrong order. In `ser
 
 Before you leave, confirm with the user that the PC feels normal during the time of day the problem usually appears, and set a follow-up reminder to check the ticket the next afternoon.
 
-## Common pitfalls
+### Worked example: build a repeatable afternoon investigation
 
+The complaint is time-specific, so do not close the ticket after a quick look at the process list. Record the user's local time and ask whether the slowdown is happening now. In Task Manager, compare the live CPU, memory, disk and network columns, then check Performance for the memory graph and uptime. The case already gives a strong lead: at 15:00, memory is 92%, and `SyncAgentOld.exe` uses 2.1 GB. This is a measurement at one time, not proof that the process is the only cause. Note the process name, resource, time and user impact before changing startup behavior.
+
+The startup list shows `SyncAgentOld` enabled with high impact. The scheduled task is named “OldBackup-Daily 15:00.” Confirm with the manager that the old backup utility is no longer needed. Disable the startup entry and task as the ticket describes; do not delete the task or uninstall the application until the manager confirms. If policy permits removal, record that approval and the change. Observe the device through the usual afternoon period or use a Performance Monitor data collector set to capture the relevant counters for a day. Compare the next 15:00 period with the original memory and user report. The purpose is to test whether the change addresses the recurring symptom, not to assume that a disabled startup entry resolves all causes.
+
+For the scanner, Device Manager shows a warning after Windows Update and the Driver tab gives today's update date. The reported sequence aligns with the symptom, but preserve evidence before changing the driver. Confirm the scanner model and current driver details, then use Roll Back Driver if available and allowed by policy. Test a scan with the user and record the result. Event Viewer > System can show the driver-install event, while Reliability Monitor can provide a timeline of the update and scanner failure. These views support the timeline; they do not replace testing the actual scanner workflow.
+
+The final ticket should include timestamps, tool names, relevant process and driver details, exact actions, approvals, and post-change results. Avoid exporting unrelated user data or making a registry change when the built-in tools already answer the question. If the afternoon slowdown continues, compare the new Performance Monitor capture and Task Manager readings rather than repeating the same change. If the scanner still fails after rollback, keep the current evidence and contact the vendor for an updated driver as the example recommends.
+
+
+A short handover can also make the next investigation safer. State which readings are snapshots and which are historical, note the user's normal problem window, and name the tool that produced each result. If the machine is managed remotely, confirm the user understands any restart or scan interruption before proceeding. The ticket should distinguish an observed fact from a suspected cause so the next technician can continue from evidence instead of repeating an assumption.
+
+:::predict The old startup entry is disabled, but the user reports another slowdown the next afternoon. Which evidence should you compare first, and why is “startup disabled” not enough to close the recurring-performance issue?
+Compare the new 15:00 Task Manager or Performance Monitor readings and user impact with the original 92% memory and 2.1 GB process observation. Disabling startup is a change, not proof that the time-specific symptom stopped; the result must be observed in the normal problem window.
+:::
+
+:::warning Common pitfalls
 - **Ending system processes in Task Manager.** It can crash Windows; end only user apps you recognize.
 - **Editing the registry without a backup.** Export the key first.
 - **Disabling all startup apps blindly.** Security and driver tools may be needed.
 - **Ignoring Reliability Monitor.** It gives a quick timeline of what changed.
 - **Leaving msconfig in diagnostic or Safe Mode boot.** Set it back to Normal startup.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Task Manager tabs to find and stop resource-heavy apps and manage startup items.
 - Choose the right MMC snap-in for a task: Event Viewer, Disk Management, Task Scheduler, Device Manager, Certificate Manager, Local Users and Groups, Performance Monitor, Group Policy Editor.
 - Use System Information, Resource Monitor, System Configuration, Disk Cleanup, Optimize Drives and Registry Editor appropriately.
+:::
 
 ## Summary
 

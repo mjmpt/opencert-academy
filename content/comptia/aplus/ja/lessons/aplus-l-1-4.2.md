@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-4.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-4.2]
 lang: ja
 title: "クライアント側仮想化: ハイパーバイザ、VM 要件、サンドボックス"
 summary: "デスクトップ上で仮想マシンを実行する理由、タイプ 1 とタイプ 2 ハイパーバイザの違い、VM ホストに必要なハードウェアとファームウェア、コンテナとサンドボックスの比較、および VM を安全に保つ方法を解説します。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/
+    title: "Introduction to Hyper-V on Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hyper-v"]
+  - url: https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-overview
+    title: "Windows Sandbox (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows sandbox"]
+  - url: https://csrc.nist.gov/pubs/sp/800/125/final
+    title: "NIST SP 800-125 Guide to Security for Full Virtualization Technologies"
+    checked: 2026-11-24
+    expect: ["virtualization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ヘルプデスクチームは、新しいアプリケーションを展開する前に、物理 PC を 3 台用意することなく Windows 10、Windows 11、Ubuntu 上でテストしたいと考えています。また、開発者は古い OS 上でしか動作しない旧バージョンのデータベースツールを必要としています。さらに、セキュリティチームからは不審なメールの添付ファイルを安全に開く方法を求められています。これら 3 つのニーズはすべて、ホストのハードウェアと設定が適切であれば、クライアント側の仮想化で満たすことができます。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,14 +83,14 @@ VM も 1 台の完全なコンピュータです。物理マシンと同様に�
 Windows 11 Pro のテスト PC で Hyper-V を有効化する手順は次のとおりです。
 
 ```text
-1. Firmware setup: enable Intel VT-x (or AMD SVM); save and reboot
-2. Check: Task Manager > Performance > CPU shows "Virtualization: Enabled"
-3. PowerShell (admin):
+1. ファームウェア設定: Intel VT-x（または AMD SVM）を有効にして保存し、再起動
+2. 確認: タスクマネージャー > パフォーマンス > CPU に「仮想化: 有効」と表示される
+3. PowerShell（管理者）で実行:
    PS> Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V -All
-4. Reboot, open Hyper-V Manager
-5. Create a virtual switch: External, bound to the Ethernet adapter
-6. New VM: Generation 2, 4 GB RAM (dynamic), 60 GB virtual disk, attach ISO
-7. Install the guest OS; take a checkpoint named "clean install"
+4. 再起動し、Hyper-V マネージャーを開く
+5. Ethernet アダプターに接続する外部（External）仮想スイッチを作成
+6. 新しい VM を作成: Generation 2、RAM 4 GB（動的）、仮想ディスク 60 GB、ISO を接続
+7. ゲスト OS をインストールし、「クリーンインストール」という名前のチェックポイントを作成
 ```
 
 不審な添付ファイルを開くには、Windows サンドボックスを有効化します。
@@ -91,20 +111,32 @@ VM の動作が遅い場合は、ホストの RAM（VM がディスクへペー�
 
 ISO ファイルと VM テンプレートは決まった 1 つのフォルダに保管し、チーム全員が同じ承認済みソースから新しい VM を構築できるようにします。
 
-## よくある落とし穴
+### VM を変更する前にホストを診断する
 
+VM が起動しない場合は、ホスト側の問題とゲスト OS の問題を切り分けます。タスクマネージャーで仮想化が無効と表示される場合は、ゲストを再インストールする前に、デバイスのファームウェア設定で Intel VT-x または AMD-V を確認します。Hyper-V を利用できない場合は、Windows のエディションと必要なファームウェア機能を確認してください。ハイパーバイザの起動を妨げるホスト設定は、ゲスト OS を変更しても直りません。
+
+VM は起動するものの応答が遅い場合は、ホストのメモリ使用量、ディスク動作、ストレージの種類、割り当てた仮想 CPU 数を調べます。ホストと起動中の VM は物理リソースを共有します。仮想 CPU を増やせば必ず速くなるわけではなく、過剰な割り当てはスケジューリングを難しくします。ホストがディスクへページングしている場合は、ゲストアプリの故障と決めつけず、同時に動かす作業を減らすか VM の割り当てを見直します。画面、ネットワーク、時刻に問題がある場合は、統合サービスまたはゲストツールが導入されているかも確認してください。
+
+用途に合ったネットワークモードを選びます。外部またはブリッジスイッチは VM を物理ネットワークに接続します。ネットワークテストに必要な場合がありますが、ゲストをそのネットワークに接続することになります。内部またはホストオンリースイッチでは、ホストと他の VM との通信に限定されます。外部接続が不要なレガシーソフトウェアには、この分離を使用してください。チェックポイントは以前の状態に戻すのに役立ちますが、VM のディスクに依存しており、独立した復旧用コピーではありません。復旧が必要なデータには別途バックアップを用意します。
+
+:::warning よくある落とし穴
 - **ファームウェアで仮想化が無効になっていること。** ハイパーバイザが起動しないか、VM がエラーで失敗します。
 - **ホストの RAM が少なすぎること。** ホストと VM の双方がディスクへページングし、動作が極端に遅くなります。
 - **スナップショットをバックアップとして扱うこと。** 元の仮想ディスクに依存しており、独立した複製ではありません。
 - **パッチ未適用のレガシー VM をネットワークへブリッジ接続すること。** 内部スイッチを使用してください。
 - **ゲスト OS のライセンス管理とパッチ適用を忘れること。**
+:::
 
-## 試験のポイント
+:::predict Windows 11 Pro のテスト PC で、以前は動作していた Hyper-V VM が起動しなくなりました。ファームウェアをリセットした後、タスクマネージャーに「仮想化: 無効」と表示されています。最初にゲスト OS を再インストールすべきでしょうか。
+いいえ。証拠はホストのファームウェア設定を示しています。デバイスがサポートする仮想化機能を確認し、UEFI で Intel VT-x または AMD-V を有効にして保存し、再起動します。その後、タスクマネージャーで仮想化が有効と表示されることを確認し、VM を再度起動します。ハイパーバイザを妨げているホスト設定は、ゲストを再インストールしても修復できません。
+:::
 
+:::exam-lens 試験のポイント
 - テスト、レガシーソフトウェア、ラボ、サンドボックス化、クロスプラットフォーム利用など、クライアント側仮想化の目的を説明できるようにする。
 - タイプ 1 とタイプ 2 のハイパーバイザを比較する。
 - CPU 仮想化サポート、RAM、ストレージ、ネットワーク、OS エディションといったホスト要件を挙げる。
 - VM、コンテナ、サンドボックスを比較し、それぞれのセキュリティ要件を理解する。
+:::
 
 ## まとめ
 

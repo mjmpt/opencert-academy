@@ -107,19 +107,19 @@ NIST は測定指標を次のように分類しています。
 セキュリティマネージャーが作成した新しい 1 ページの報告書は次のとおりです。
 
 ```text
-Board security report, October
-KRIs (risk exposure)
-  Internet-facing criticals > 30 days old     3   (target 0)   trend down
-  Admin accounts without MFA                   0   (target 0)   steady
-  Approved risk exceptions past review date    2   (target 0)   new
-KPIs (control performance)
-  Critical patches installed within 15 days   91% (target 95%) trend up
-  Laptops with full-disk encryption           99% (target 100%)
-  Phishing report rate                         52% (target 50%) trend up
-  Mean time to detect incidents               3.2 h (target < 4 h)
-Incidents: 1 medium (phished account, contained in 40 min)
-Decisions needed: approve budget for second vulnerability engineer
-Detailed metrics: appendix for managers
+取締役会向けセキュリティ報告書、十月
+KRI（リスクの顕在化）
+  インターネット公開の重大な脆弱性が30日超未修正  3（目標 0）  減少傾向
+  MFA 未設定の管理者アカウント                  0（目標 0）  横ばい
+  レビュー期限を過ぎた承認済みリスク例外          2（目標 0）  新規
+KPI（統制の実績）
+  重大パッチを15日以内に適用                 91%（目標 95%）増加傾向
+  ディスク全体を暗号化したノート PC           99%（目標 100%）
+  フィッシング報告率                         52%（目標 50%）増加傾向
+  インシデント検知までの平均時間               3.2 h（目標 < 4 h）
+インシデント: 中程度が1件（アカウントのフィッシング、40分で封じ込め）
+要決定: 脆弱性担当者の増員予算を承認する
+詳細な指標: 管理者向け付録
 ```
 
 ### 取締役会に見えるようになったこと

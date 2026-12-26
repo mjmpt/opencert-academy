@@ -173,22 +173,22 @@ status: draft
 }
 ```
 
-## Evaluate role permissions before approving access changes
+## アクセス変更を承認する前にロール権限を評価する
 
-The security officer's redesign:
+セキュリティ担当者による再設計:
 
 ```text
-Finance (RBAC + SoD):
-  Roles: Supplier Maintainer, AP Clerk, Payment Approver, Treasury Releaser
-  SoD rule: no user may hold two of these roles
-  Payments > 10,000 EUR: dual approval (two Payment Approvers)
-  Mandatory 2-week vacation per year for finance staff; duties covered by others
-Engineering files (from DAC to RBAC/ABAC):
-  Remove "Everyone" permissions; shares only through groups
-  Group per project, owner approves membership
-  Files labelled Confidential readable only from managed devices (ABAC rule)
-Admins: separate admin accounts, just-in-time elevation, MFA, quarterly review
-Quarterly access review: managers confirm role membership
+財務（RBAC + SoD）:
+  ロール: 取引先管理者、買掛金担当者、支払承認者、資金移動実行者
+  SoD ルール: 単一ユーザーがこれらのロールを複数兼任してはならない
+  10,000 EUR 超の支払い: 二人の支払承認者による二重承認
+  財務担当者は毎年、2週間の休暇を必須とし、他の担当者が業務を引き継ぐ
+エンジニアリングファイル（DAC から RBAC/ABAC へ）:
+  "Everyone" のアクセス許可を削除し、グループ経由でのみ共有
+  プロジェクトごとにグループを作成し、所有者がメンバー登録を承認
+  Confidential とラベル付けしたファイルは、管理対象デバイスからのみ読み取り可能（ABAC ルール）
+管理者: 管理者用アカウントを分離し、必要時のみ権限昇格、MFA、四半期レビューを実施
+四半期アクセスレビュー: 管理者がロールのメンバーを確認
 ```
 
 ### 不正はどのように阻止されるか

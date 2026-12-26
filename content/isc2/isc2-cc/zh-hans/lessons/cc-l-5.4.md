@@ -138,25 +138,25 @@ status: draft
 }
 ```
 
-## Match sanitization method to media sensitivity and reuse
+## 根据介质敏感度和复用需求选择清理方法
 
-The security officer's plan:
+安全官的计划：
 
 ```text
-Inventory
-  - Single asset register; endpoint management feeds laptops automatically
-  - Asset tags on all hardware; monthly reconciliation: purchases vs register
-    vs devices seen on network
-  - Cloud resources listed via provider APIs; owner tag required
-Ownership: every asset has owner + user; project data classification noted
-Physical
-  - Server room: badge access for 4 named people, entry log, camera,
-    door alarm if held open > 30 s (extinguisher removed)
-  - Reception sign-in, visitor badges, escorts; clean desk checks monthly
-Devices
-  - MDM on laptops and phones: encryption, PIN, remote wipe, locate
-  - Lost device: report to IT within 1 hour; remote wipe; incident ticket
-Retirement: certified wipe or shredding; certificate linked to asset record
+资产清单
+  - 使用统一资产登记表；通过终端管理自动登记笔记本电脑
+  - 所有硬件贴上资产标签；每月核对采购记录、资产登记表
+    与网络中发现的设备
+  - 通过服务商 API 登记云资源；必须标注所有者
+所有权：每项资产均注明所有者和使用人；记录项目数据分类
+物理安全
+  - 服务器机房：仅限 4 名指定人员刷卡进入，记录出入并安装摄像头，
+    门打开超过 30 秒时触发告警（已移走灭火器）
+  - 前台登记、访客证和陪同；每月检查桌面清理情况
+设备
+  - 笔记本电脑和手机使用 MDM：加密、PIN、远程擦除和定位
+  - 设备遗失：1 小时内报告 IT；远程擦除；创建事件工单
+退役：经认证的数据擦除或粉碎；将证明关联到资产记录
 ```
 
 ### 回应客户审计问询

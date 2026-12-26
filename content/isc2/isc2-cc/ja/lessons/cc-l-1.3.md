@@ -88,20 +88,20 @@ status: draft
 アナリストは無駄のない文書セットを起案します。
 
 ```text
-Information Security Policy (4 pages, signed by CEO)
-  - Purpose, scope, roles, risk approach, consequences of violations
-Standards
-  - Password and MFA standard: 14+ characters, MFA on all remote and admin access
-  - Encryption standard: TLS 1.2+ in transit, full-disk encryption on laptops
-  - Acceptable use of AI standard: approved tools list; no customer data in public tools
-Procedures
-  - Account onboarding and offboarding
-  - Incident response procedure
-  - Patch management procedure
-Guidelines
-  - Choosing a passphrase; spotting phishing
-Framework mapping
-  - NIST CSF 2.0 profile: current vs target for each function
+情報セキュリティポリシー（4ページ、CEO署名済み）
+  - 目的、適用範囲、役割、リスク対応方針、違反時の措置
+標準
+  - パスワードおよびMFA標準: 14文字以上、すべてのリモートアクセスと管理者アクセスでMFAを使用
+  - 暗号化標準: 通信中はTLS 1.2以上、ノートPCではフルディスク暗号化
+  - AI利用標準: 承認済みツール一覧、公開ツールに顧客データを入力しない
+手順
+  - アカウントの登録と削除
+  - インシデント対応手順
+  - パッチ管理手順
+ガイドライン
+  - パスフレーズの選び方、フィッシングの見分け方
+フレームワークとの対応付け
+  - NIST CSF 2.0プロファイル: 各機能の現状と目標
 ```
 
 ### 質問票への回答

@@ -70,10 +70,10 @@ sources:
 アイテムの例を次に示します。
 
 ```text
-Outcome: Applicants can tell whether they need to act next.
-Evidence: In moderated checks, 4 of 6 applicants chose the wrong next step.
-Question: Can the page distinguish agency review from missing documents?
-Constraint: Do not expose case details to an unauthenticated visitor.
+成果：申請者が次に自分の対応が必要か判断できる。
+証拠：進行役付きの確認で、申請者6人中4人が次の手順を誤って選んだ。
+問い：ページ上で機関による審査と書類不足を区別できるか。
+制約：認証されていない訪問者に案件の詳細を見せない。
 ```
 
 成果と問いは、設計を指示するのではなく、学びを促します。セキュリティ上の制約は重要な背景情報ですが、この例はチームの完成の定義や適用されるポリシーの代わりにはなりません。チームは後のインクリメントで別の表現を試し、申請者が正しい次のアクションを判断できるか検査できます。新しいエビデンスによって順序が変わった場合は、プロダクトオーナーがその変更を明らかにします。

@@ -66,19 +66,19 @@ sources:
 一个简短示例可能如下：
 
 ```text
-Product Goal: Riders can understand and correct a fare charge without a call.
+产品目标：乘客无需致电即可理解并更正票价扣费。
 
-1. Show fare calculation details on a receipt
-   Evidence: 31% of fare-related calls ask how a transfer was priced.
-   Unknown: Which transfer cases cause the most confusion?
+1. 在收据上显示票价计算详情
+   证据：31% 的票价相关来电询问换乘票价的计算方式。
+   未知：哪些换乘情况最容易引起困惑？
 
-2. Provide an auditable correction path for duplicate charges
-   Evidence: Operations found duplicate settlement records in two depots.
-   Unknown: Which corrections require supervisor review?
+2. 为重复扣费提供可审计的更正流程
+   证据：运营部门在两个车库发现了重复结算记录。
+   未知：哪些更正需要主管审核？
 
-3. Build an operations dashboard for fare adjustments
-   Evidence: Requested by operations leadership.
-   Unknown: Which decision would the dashboard change?
+3. 构建票价调整运营仪表板
+   证据：运营部门负责人提出了此需求。
+   未知：仪表板会改变哪项决策？
 ```
 
 这并不意味着第一项必须始终优先。产品负责人会比较证据、风险和目标，然后明确排序。如果监管机构的截止日期表明更正路径十分紧迫，顺序就可能改变。更改应清晰可见，其理由也应可供检查。保留请求来源和相关证据，但不要暗示事项在待办列表中的位置能保证它会在某个特定 Sprint 中交付。

@@ -116,22 +116,22 @@ status: draft
 運用責任者が導入したプログラムは次のとおりです。
 
 ```text
-Inventory: CMDB of all servers, network devices, appliances, firmware versions
-Hardening: baseline per type (Windows server, Linux, network appliance)
-  - Defaults changed, unused services off, admin access from jump host only
-  - Drift check weekly; alerts to the owner
-Patching SLAs
-  - These deadlines are this organization’s risk-based targets, not universal NIST deadlines
-  - Critical + internet-facing or actively exploited: 72 hours (emergency change)
-  - Critical internal: 14 days; High: 30 days; others: next monthly cycle
-  - Verification scan after each cycle; exceptions need compensating control
-Change management
-  - All config changes through tickets; CAB weekly; standard changes pre-approved
-  - Unauthorized change detected by drift tool = security incident
-Logging
-  - All appliances, servers and identity systems send logs to the SIEM
-  - NTP on every device; 13 months retention; admins cannot delete logs
-  - SIEM alerts: VPN logins from new countries, admin changes outside windows
+インベントリ: すべてのサーバー、ネットワーク機器、アプライアンス、ファームウェア版をCMDBに登録
+ハードニング: 種類ごとにベースラインを設定（Windowsサーバー、Linux、ネットワークアプライアンス）
+  - 初期設定を変更し、未使用サービスを無効化。管理アクセスはジャンプホスト経由のみ
+  - 毎週ドリフトを確認し、所有者へアラート
+パッチ適用のSLA
+  - 以下の期限はこの組織がリスクに基づいて定めた目標であり、NIST共通の期限ではありません
+  - 重大かつインターネット公開、または悪用中: 72時間以内（緊急変更）
+  - 内部の重大: 14日以内。高: 30日以内。その他: 次回の月次サイクル
+  - 各サイクル後に検証スキャンを実施。例外には補完的コントロールが必要
+変更管理
+  - すべての構成変更をチケットで管理。CABは毎週開催。標準変更は事前承認
+  - ドリフト検知ツールが検知した無許可変更はセキュリティインシデントとして扱う
+ロギング
+  - すべてのアプライアンス、サーバー、IDシステムからSIEMへログを送信
+  - すべてのデバイスでNTPを使用。13か月保持し、管理者もログを削除できない設定にする
+  - SIEMアラート: 新しい国からのVPNログイン、メンテナンス時間外の管理者変更
 ```
 
 ### 何が変わっていたか

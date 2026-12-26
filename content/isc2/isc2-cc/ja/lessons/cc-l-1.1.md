@@ -161,7 +161,7 @@ EU の一般データ保護規則（GDPR）や多くの国・地域の法律は�
 
 ## インシデントレビューで保証特性を適用する
 
-The contractor writes a one-page plan for the clinic, grouping fixes by goal:
+委託業者は、目標ごとに対策をまとめた診療所向け1ページ計画を作成します。
 
 ```text
 機密性（月曜日のメール誤送信）

@@ -1,14 +1,38 @@
 ---
 id: aplus-l-2-1.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.2]
 lang: de
 title: "Windows-Befehlszeilentools für den Technikeralltag"
 summary: "So navigieren Sie im Dateisystem, verwalten Dateien, prüfen Datenträger, reparieren Systemdateien, verwalten Gruppenrichtlinien, fragen Netzwerke ab und fahren Rechner über Eingabeaufforderung und PowerShell herunter, inklusive passender Parameter und Sicherheitsprüfungen."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+    title: "Windows commands (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["commands"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy
+    title: "robocopy (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["robocopy"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc
+    title: "sfc (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["sfc"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpupdate
+    title: "gpupdate (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["gpupdate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der PC einer extern arbeitenden Person zeigt nach einem fehlgeschlagenen Update merkwürdige Fehler: Einige Einstellungsfenster öffnen sich nicht, eine neue Richtlinie für verbundene Netzlaufwerke ist nicht angekommen, und die Person muss einen Ordner mit Projektdateien inklusive aller Unterordner und Zeitstempel auf ein USB-Laufwerk kopieren. Sie sind über eine Fernwartungssitzung verbunden, in der nur eine Eingabeaufforderung zur Verfügung steht, weil die Einstellungen-App ständig abstürzt. Die Befehlszeile ist bei solchen Tickets oft der schnellste und zuverlässigste Weg zur Lösung.
+:::
 
 ## Was Sie wissen müssen
 
@@ -100,20 +124,55 @@ Nach dem Neustart öffnet sich die Einstellungen-App und das verbundene Netzlauf
 
 Befehle führen genau das aus, was Sie eingeben, ohne Papierkorb. Bevor Sie etwas Destruktives ausführen (`del`, `rd /s`, `format`, `diskpart clean`, `robocopy /mir`), prüfen Sie den aktuellen Pfad mit `cd`, listen Sie die betroffenen Dateien mit `dir` auf und überprüfen Sie die Laufwerksbuchstaben doppelt, da diese sich zwischen Windows und Wiederherstellungsumgebungen unterscheiden können. Testen Sie Kopiervorgänge zuerst mit einem kleinen Ordner und bewahren Sie Protokolle auf. In PowerShell akzeptieren viele Cmdlets `-WhatIf`, um zu zeigen, was passieren würde, ohne es auszuführen, was vor umfangreichen Änderungen eine gute Gewohnheit ist.
 
-## Häufige Fehler
+### Durchgearbeitetes Beispiel: Den Remote-Arbeitsplatz sicher reparieren
 
+Das Ticket vereint eine ausgefallene Einstellungen-App, eine fehlende Laufwerkszuordnungsrichtlinie und das Kopieren eines Projektordners. Prüfen Sie diese Ergebnisse getrennt, damit ein erfolgreicher Befehl nicht zum Schließen des gesamten Tickets führt. Bestätigen Sie zuerst mit `whoami` den Remotecomputer und das verwendete Supportkonto. Die Ausgabe nennt das Konto, belegt aber nicht, dass es erhöht ausgeführt wird. Erfordert die Reparatur Administratorrechte, verwenden Sie die genehmigte erhöhte Sitzung und prüfen Sie Titelleiste oder Sitzungskontext, bevor Sie Reparaturbefehle starten. Erfassen Sie Ticketnummer und betroffenes Gerät vor jeder Änderung.
+
+Das Beispiel führt DISM vor SFC aus. Diese Reihenfolge ist sinnvoll, wenn die Windows-Komponentenreparatur Teil der Aufgabe ist: DISM meldet den erfolgreichen Wiederherstellungsvorgang, danach meldet SFC reparierte geschützte Dateien. Erfassen Sie das genaue Ergebnis, statt nur „Befehle ausgeführt“ zu notieren. Meldet einer der Befehle einen Fehler, dokumentieren Sie ihn und prüfen Sie die genehmigte Reparaturprozedur, bevor Sie fortfahren. Der Start eines Befehls beweist keinen Erfolg. Führen Sie danach `gpupdate /force` aus und prüfen Sie die Ergebnisse für Computer Policy und User Policy. Verwenden Sie anschließend `gpresult /r`, um zu bestätigen, dass die erwartete Richtlinie für Projektlaufwerke unter den angewendeten Objekten steht. Fehlt es, erfassen Sie Benutzer- und Computerbereich sowie Richtlinienausgabe für die Administration. Erstellen Sie nicht manuell eine Zuordnung, die das Richtlinienproblem verdeckt.
+
+Bestätigen Sie vor dem Kopieren Quelle und Ziel anhand des Tickets mit dem Benutzer. Im Beispiel enthält der Quellpfad Anführungszeichen. `/e` nimmt Unterordner auf, `/copy:DAT` bewahrt Daten, Attribute und Zeitstempel, `/r:2 /w:5` begrenzt Wiederholungen und Wartezeiten, und `/log:` schreibt ein Protokoll. Der Befehl verwendet kein `/mir` und fordert somit kein Löschen zusätzlicher Dateien im Ziel an. Prüfen Sie in der Zusammenfassung die Werte für Gesamt, kopiert, übersprungen, Abweichungen, Fehler und Extras. Hier wurden 618 Dateien kopiert, mit 0 Fehlern und 0 Abweichungen. Hängen Sie das Protokoll an und bestätigen Sie den Zielordner, bevor Sie den Neustart ausführen.
+
+Der letzte Befehl plant mit einer Begründung einen Neustart in 60 Sekunden. Geben Sie dem Benutzer Zeit, Arbeit zu speichern, und bestätigen Sie die Freigabe. Prüfen Sie nach dem Neustart die Einstellungen-App, die angewendete Laufwerkszuordnung und den kopierten Ordner. Schließen Sie das Ticket erst, wenn jede Anforderung ein eigenes Ergebnis hat. Ist die Kopie unvollständig, bewahren Sie Protokoll sowie Quell- und Zielpfad und prüfen Sie die gemeldeten Zahlen. Verwenden Sie `/mir` nicht als Abkürzung.
+
+:::predict DISM und SFC melden eine erfolgreiche Reparatur, aber `gpresult /r` führt die Richtlinie für Projektlaufwerke nicht auf. Welche Anforderung ist noch ungeprüft, und welche Nachweise sollte der Techniker als Nächstes sammeln?
+Die richtlinienbasierte Laufwerkszuordnung ist noch nicht bestätigt. Sichern Sie das Ergebnis von `gpupdate /force` und die Ausgabe von `gpresult /r`. Lassen Sie die Administration Benutzer-/Computerbereich und Richtlinienanwendung prüfen. Ersetzen Sie die erwartete Richtlinie nicht ohne Freigabe durch eine manuelle Zuordnung.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-1-2-command-evidence",
+  "type": "branch",
+  "title": "Den nächsten Befehl anhand der Nachweise wählen",
+  "prompt": "Wählen Sie anhand der Ticketergebnisse den sicheren nächsten Schritt.",
+  "trademark": "Windows und PowerShell sind Marken der Microsoft Corporation. OpenCert Academy ist unabhängig von Microsoft.",
+  "start": "policy",
+  "nodes": {
+    "policy": {
+      "prompt": "DISM und SFC melden eine erfolgreiche Reparatur. `gpupdate /force` wird abgeschlossen, aber `gpresult /r` zeigt die erwartete Laufwerkszuordnungsrichtlinie nicht. Was sollte als Nächstes geschehen?",
+      "choices": [
+        {"label": "Beide Ausgaben sichern und die Administration Richtlinienbereich und -anwendung prüfen lassen.", "verdict": "best", "outcome": "Das ungeklärte Richtlinienergebnis bleibt für die Diagnose erhalten.", "explain": "Ein erfolgreicher Reparaturbefehl bestätigt keine Richtlinienanwendung. Als Nächstes werden Update-Ergebnis und Bericht der angewendeten Richtlinien für den richtigen Benutzer und Computer benötigt."},
+        {"label": "Eine manuelle Laufwerkszuordnung erstellen und das Richtlinienticket schließen.", "verdict": "avoid", "outcome": "Ein Workaround würde die ungeprüfte Richtlinienanforderung verdecken.", "explain": "Das Ticket verlangt eine richtlinienbasierte Zuordnung. Ersetzen Sie sie nur dann durch eine manuelle Zuordnung, wenn der Eigentümer dies genehmigt."},
+        {"label": "`robocopy /mir` ausführen, um die Richtlinie zu aktualisieren.", "verdict": "avoid", "outcome": "Der Befehl behebt die fehlende Richtlinie nicht und könnte zusätzliche Zieldateien löschen.", "explain": "Robocopy kopiert Dateien, verwaltet aber keine Gruppenrichtlinien. Laut Lektion löscht `/mir` Dateien im Ziel, die in der Quelle fehlen."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Reparaturbefehle ohne erhöhte Rechte ausführen.** Sie schlagen mit „Zugriff verweigert“ oder dem Hinweis auf fehlende Administratorrechte fehl.
 - **`robocopy /mir` in falscher Richtung einsetzen.** Es löscht Dateien am Ziel; vertauschen Sie Quelle und Ziel, verlieren Sie Daten.
 - **In diskpart den falschen Datenträger formatieren oder bereinigen.** Bestätigen Sie immer mit `list disk` und `detail disk`.
 - **Nur `sfc` ausführen.** Wenn der Komponentenspeicher beschädigt ist, führen Sie zuerst DISM aus.
 - **Anführungszeichen vergessen**, wenn Pfade Leerzeichen enthalten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie den richtigen Befehl für eine Aufgabe: Navigation, Kopieren, Datenträgerprüfung, Reparatur, Richtlinien, Netzwerk und Herunterfahren.
 - Kennen Sie zentrale Schalter: `chkdsk /f /r`, `sfc /scannow`, `gpupdate /force`, `gpresult /r`, `shutdown /r /s /t /a`, `robocopy /e /mir`, `xcopy /e`.
 - Wissen Sie, welche Befehle eine Administrator-Eingabeaufforderung erfordern.
 - Nutzen Sie die Hilfe (`/?`), um die Syntax nachzuschlagen.
+:::
 
 ## Zusammenfassung
 

@@ -100,20 +100,20 @@ GRC 計画はまず次の事項を定義することから始めます。
 GRC アナリストの計画は次のとおりです。
 
 ```text
-Scope (year 1): online store, prescription DB, payment flow, support desk
-Roles: CEO accountable; CISO runs program; system owners own controls;
-       internal audit tests twice a year; risk committee meets monthly
-Obligations register:
-  - Health data rules (regulator)      -> 18 requirements
-  - Card industry standard (processor) -> 40 requirements
-  - Data protection law                -> 12 requirements
-  - Client contract clauses            -> 9 requirements
-Common control set: 65 controls mapped to NIST CSF 2.0
-  Example: C-12 "MFA on all remote and admin access"
-           satisfies 6 requirements across 3 obligations
-Gap assessment: 41 in place, 15 partial, 9 missing
-Remediation: 24 items, owners and dates, tracked monthly
-Evidence: shared repository per control, refreshed each quarter
+適用範囲（1 年目）: オンラインストア、処方箋 DB、決済フロー、サポート窓口
+役割: CEO が説明責任を負う。CISO がプログラムを運営する。システム所有者が統制を管理する。
+      内部監査が年二回テストし、リスク委員会が毎月会合を開く
+義務一覧:
+  - 医療データ規則（規制当局）      -> 要件 18 件
+  - カード業界標準（処理事業者）    -> 要件 40 件
+  - データ保護法                    -> 要件 12 件
+  - 顧客契約条項                    -> 要件 9 件
+共通統制セット: 統制 65 件を NIST CSF 2.0 に対応付け
+  例: C-12「すべてのリモートアクセスと管理者アクセスに MFA を適用」
+      6 件の要件を満たし、3 つの義務に対応する
+ギャップ評価: 実装済み 41 件、一部実装 15 件、未実装 9 件
+是正: 担当者と期限を設定した 24 件を毎月追跡
+証拠：統制ごとの共有リポジトリを四半期ごとに更新
 ```
 
 ### 3 つの要求への回答
