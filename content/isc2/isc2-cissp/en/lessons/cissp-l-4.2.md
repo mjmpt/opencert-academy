@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A visitor waiting for a meeting plugs a laptop into a network port in the conference room. The laptop gets an address on the finance VLAN at once and can browse the accounting file share. Nobody notices until a penetration tester, hired for the annual test, does the same thing on purpose and puts it in the report as a high finding. The report also notes that core switches are managed over Telnet from user PCs, one firewall has had no firmware update in four years, and the copper cabling between two buildings runs through a shared public duct. The network manager must address all of it in the next quarter. This lesson covers the components involved and how to secure each one.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,31 @@ Copper between buildings in public duct    Replace with fiber on a protected rou
 
 The team starts in **monitor mode**: ports authenticate but still allow access, while logs show which devices would fail. After two weeks, they fix certificates and profile the devices that cannot authenticate, then switch building by building to enforcement. A fallback guest VLAN avoids locking out real users during the change.
 
-## Common pitfalls
+:::predict Evidence: any conference-room port assigns a visitor laptop to finance, management uses Telnet from user PCs, and the interbuilding copper route is exposed in a shared duct. What should the network manager do first?
+First stop visitor ports from placing unknown devices on finance: move them to restricted access and roll out 802.1X with a monitored remediation path. Then restrict management to a protected network and disable Telnet. Plan protected fiber for the exposed interbuilding route. Verify each boundary change and keep a rollback path for legitimate devices.
+:::
 
+### Evidence for component controls
+
+Close each remediation item with evidence from the component and the boundary it protects. A switch configuration export can show that 802.1X is enabled, but a test device should also demonstrate the expected guest or remediation placement. A management network diagram should be paired with a test that a user workstation cannot reach administrative services. Firmware records should identify the device model, approved version, change window, and post-change health check. For transmission routes, retain the survey or installation record showing the protected path and any diversity claim. These checks turn configuration intent into observable behavior. Schedule periodic review because port profiles, firewall rules, and hardware support status can drift after the initial project closes.
+
+
+
+:::warning Common pitfalls
 - **Trusting the port because it is inside the building.** Physical access is not authentication; use NAC.
 - **Relying on MAC addresses alone.** They are easy to spoof; combine with profiling and restricted segments.
 - **Managing devices from the user network.** Management traffic needs its own protected path.
 - **Letting device firmware age.** Network devices are frequent targets of published exploits.
 - **Choosing copper for long or exposed runs.** Fiber resists tapping and interference.
 - **Placing an IDS where it cannot see the traffic.** Plan taps and span ports at the right boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how NAC uses 802.1X authentication and posture checks to place devices.
 - Compare transmission media and their security properties.
 - Describe secure operation of network hardware: power, support, updates, management.
 - Match firewall types, IDS, IPS, WAF and proxies to their purpose and placement.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.4
 lang: es
-title: "Aplicar los conceptos fundamentales de las operaciones de seguridad"
-summary: "Necesidad de conocer, mínimo privilegio, separación de funciones y responsabilidades, gestión de cuentas privilegiadas, rotación de puestos, vacaciones obligatorias y acuerdos de nivel de servicio, aplicados a las operaciones diarias."
+title: Aplicar los conceptos fundamentales de las operaciones de seguridad
+summary: Necesidad de conocer, mínimo privilegio, separación de funciones y responsabilidades, gestión de cuentas privilegiadas, rotación de puestos,
+  vacaciones obligatorias y acuerdos de nivel de servicio, aplicados a las operaciones diarias.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/need_to_know
+  title: Need-to-know (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - need-to-know
+- url: https://csrc.nist.gov/glossary/term/separation_of_duty
+  title: Separation of duty (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - separation
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - service level agreement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco regional descubre que un administrador de TI con muchos años de servicio llevaba años leyendo en silencio el correo de los directivos. Era la única persona que administraba el sistema de correo, nunca se tomó más de dos días de permiso, aprobaba sus propios cambios y tenía derechos de administrador de dominio "porque era más fácil". Cuando por fin se tomó dos semanas de vacaciones por una boda familiar, su sustituto detectó una regla de reenvío que copiaba la bandeja de entrada del CEO a un buzón oculto. El consejo pregunta qué controles operativos básicos faltaban. La respuesta incluye la mayoría de los conceptos fundamentales de las operaciones de seguridad.
+:::
 
 ## Lo que necesita saber
 ### Necesidad de conocer
@@ -76,22 +105,26 @@ Las organizaciones pequeñas suelen decir que la separación de funciones es imp
 
 La auditoría interna toma una muestra de cambios para confirmar que el solicitante y el aprobador son distintos, revisa los registros de vacaciones para comprobar el cumplimiento de las vacaciones obligatorias y verifica que las alertas de reglas de reenvío llegan al SOC.
 
-## Errores comunes
+:::predict Un equipo pequeño de TI tiene un único administrador de correo con amplios privilegios permanentes, y ese mismo administrador puede solicitar y aprobar cambios. ¿Qué control debería implementar primero la dirección para reducir la exposición inmediata?
+La dirección debe retirar los privilegios permanentes innecesarios y exigir una persona aprobadora distinta para los cambios sensibles. El administrador de correo puede usar un rol limitado para el trabajo rutinario y solicitar una elevación temporal de privilegios para una tarea que requiera más autoridad. Un gerente puede aprobar el cambio aunque no tenga conocimientos técnicos profundos, comprobando su propósito, alcance, horario y plan de reversión. Las acciones privilegiadas deben registrarse en un lugar que el administrador no pueda modificar y luego una persona independiente debe revisarlas. La rotación de puestos y las vacaciones obligatorias ayudan a revelar dependencias ocultas con el tiempo, pero hoy no sustituyen el mínimo privilegio ni la aprobación independiente. El equipo debe documentar una vía de emergencia con una segunda persona revisora después del evento, para que la urgencia no se convierta en una excepción rutinaria. Para una solicitud de mantenimiento de fin de semana, nombre a otro gerente que pueda aprobar el cambio y a una persona revisora que compare el registro de actividad con la solicitud. Documente cuándo vence el acceso temporal y confírmelo al cerrar la ventana.
+:::
 
+:::warning Errores comunes
 - **Conceder derechos de administración amplios por comodidad.** Acote los roles y eleve los derechos solo cuando hacen falta.
 - **Una persona que lo sabe y lo controla todo.** Crea un riesgo de fraude y un riesgo de disponibilidad a la vez.
 - **Vacaciones obligatorias sin suspender el acceso.** Si la persona sigue entrando cada día, el encubrimiento continúa.
 - **Separación de funciones que las herramientas no hacen cumplir.** La política por sí sola se evita con facilidad.
 - **Administradores que revisan su propia actividad.** La revisión debe ser independiente.
 - **SLA sin cláusulas de seguridad.** Incluya obligaciones de notificación, respuesta y aportación de evidencias.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue la necesidad de conocer del mínimo privilegio.
 - Aplique la separación de funciones y el control dual a un proceso.
 - Explique cómo la rotación de puestos y las vacaciones obligatorias detectan el fraude.
 - Describa los controles de gestión de cuentas privilegiadas.
 - Explique los SLA, los OLA y las cláusulas de seguridad que deben incluir.
+:::
 
 ## Resumen
 

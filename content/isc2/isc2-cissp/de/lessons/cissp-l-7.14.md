@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.14
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.14
 lang: de
-title: "Physische Sicherheit implementieren und verwalten"
-summary: "Täglicher Betrieb der physischen Perimeter- und Innensicherheit: Barrieren, Beleuchtung, Überwachung, Zutrittskontrollsysteme, Wachpersonal, Schlösser, Einbruchserkennung, Besuchermanagement, Überwachung und Tests."
+title: Physische Sicherheit implementieren und verwalten
+summary: 'Täglicher Betrieb der physischen Perimeter- und Innensicherheit: Barrieren, Beleuchtung, Überwachung, Zutrittskontrollsysteme, Wachpersonal,
+  Schlösser, Einbruchserkennung, Besuchermanagement, Überwachung und Tests.'
+origin: ai-draft
+sources:
+- url: https://www.cisa.gov/topics/physical-security
+  title: Physical Security (CISA)
+  checked: 2026-11-25
+  expect:
+  - physical security
+- url: https://csrc.nist.gov/glossary/term/physical_access_control
+  title: Physical access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - physical access
+- url: https://csrc.nist.gov/glossary/term/fail_secure
+  title: Fail secure (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - fail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein von einem Pharmaunternehmen beauftragtes Red Team gelangt in weniger als 20 Minuten in das Forschungsgebäude. Ein Tester folgt Mitarbeitenden mit zwei Kaffeebechern in der Hand durch den Personaleingang. Ein weiterer findet nahe der Laderampe eine Brandschutztür, die mit einem Keil offengehalten wird. Im Inneren verfügt ein Labor mit sensiblen Forschungsdaten zwar über einen Ausweisleser, doch der Türalarm wurde abgeschaltet, weil er „ständig ausgelöst hat“. Die Kameras zeichneten alles auf, aber niemand sah sich das Videomaterial an, bis der Bericht eintraf. Der Sicherheitsleiter des Standorts hat Kontrollen auf dem Papier; das Problem ist die tägliche Umsetzung. Diese Lektion behandelt die Implementierung und Verwaltung physischer Sicherheit als tägliche Praxis.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,21 +110,71 @@ Zutrittskontrolle:   vierteljährliche Überprüfung der Laborzutritte durch Lab
 
 Nach drei Monaten gelingen Tailgating-Tests nur noch 2 von 20 Mal statt 17 von 20 Mal, Alarme wegen offen stehender Türen sinken nach den Türreparaturen um 60 Prozent, und jeder Laboralarm wird innerhalb von vier Minuten beantwortet.
 
-## Häufige Fehler
+:::predict Das Zutrittslesegerät eines Forschungslabors erfasst Zutritte. Der Alarm für eine offengehaltene Tür wurde nach wiederholten Meldungen deaktiviert, und während der Schicht prüft niemand die Kameraaufnahmen. Was sollte die Standortleitung zuerst wiederherstellen?
+Die Leitung sollte einen aussagekräftigen Türalarm wiederherstellen und für jede Schicht eine namentlich benannte Reaktionsrolle festlegen. Die Gebäudetechnik sollte Tür und Sensor prüfen, um die Ursache der wiederholten Meldungen zu finden. Während die Reparatur läuft, bleibt der Alarm aktiviert und der Sicherheitsdienst dokumentiert vorübergehende Ersatzkontrollen durch Rundgänge. Kameraaufzeichnungen können eine spätere Untersuchung unterstützen, ersetzen aber keine rechtzeitige Erkennung und Reaktion. Die Leitung sollte den gesamten Ereignisweg vom Sensor über die Benachrichtigung bis zur reagierenden Person überprüfen, die Reaktionszeit erfassen und bestätigen, dass die Tür schließt und verriegelt. Bei der Überprüfung ist außerdem festzustellen, wer Alarmeinstellungen ändern darf und ob jede Änderung protokolliert wird. Nach der Reparatur kann ein kontrollierter Test während einer besetzten Schicht bestätigen, dass die Meldung die richtige Person erreicht und das Personal angemessen reagiert, ohne einen sicheren Fluchtweg zu verzögern. Wiederholte Tests und Trendaufzeichnungen zeigen, ob die Fehlerbehebung dauerhaft wirkt.
+:::
 
+```oca-lab
+{
+  "id": "cissp-714-door",
+  "type": "branch",
+  "title": "Alarm an der Labortür überprüfen",
+  "start": "shift",
+  "nodes": {
+    "shift": {
+      "prompt": "Die Gebäudetechnik hat den Türschließer repariert. Der Alarm erreicht jetzt ein Postfach, das nur an Werktagen geprüft wird. Was muss sich vor dem Wochenende ändern?",
+      "choices": [
+        {
+          "label": "Meldungen an die diensthabende Person weiterleiten und die Zuständigkeit bei der Schichtübergabe bestätigen.",
+          "outcome": "In jeder Schicht ist jemand dafür verantwortlich, den Alarm zu bestätigen.",
+          "explain": "Auch ein funktionierender Sensor braucht während des Wochenendzugangs einen überwachten Benachrichtigungsweg.",
+          "verdict": "best",
+          "next": "check"
+        },
+        {
+          "label": "Die Wochenendaufnahmen am Montag von der Aufsicht unter der Woche prüfen lassen.",
+          "outcome": "Eine am Samstag offengelassene Tür könnte zwei Tage lang unbeaufsichtigt bleiben.",
+          "explain": "Videoaufnahmen können später helfen, Ereignisse nachzuvollziehen. Das Labor braucht eine rechtzeitige Reaktion auf den Alarm.",
+          "verdict": "avoid"
+        }
+      ]
+    },
+    "check": {
+      "prompt": "Bei einem genehmigten Wochenendtest protokolliert die Alarmzentrale den Alarm, aber niemand erscheint. Was sollte die Leitung überprüfen?",
+      "choices": [
+        {
+          "label": "Den Eintrag in der Alarmzentrale als Nachweis akzeptieren, dass die Reparatur abgeschlossen ist.",
+          "outcome": "Der Test endet, ohne eine Reaktion zu bestätigen.",
+          "explain": "Der Eintrag belegt, dass die Alarmzentrale den Zustand erkannt hat. Übermittlung oder Bestätigung weist er nicht nach.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Mit der diensthabenden Person Übermittlung, Bestätigung und Entsendung nachverfolgen und den Test wiederholen.",
+          "outcome": "Die Leitung kann die versäumte Übergabe erkennen und die Reaktionszeit nach der Korrektur messen.",
+          "explain": "Der Abgleich des Zeitpunkts in der Alarmzentrale mit den Übermittlungs- und Entsendungsprotokollen zeigt, ob ein Weiterleitungsproblem oder eine unbesetzte Reaktionsrolle vorlag.",
+          "verdict": "best"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Alarme wegen Fehlalarmen abschalten.** Beheben Sie die Ursache; ein stummgeschalteter Alarm schützt nichts.
 - **Kameras, die niemand ansieht.** Aufzeichnungen helfen bei Untersuchungen; Erkennung erfordert Live-Überwachung oder Analytik.
 - **Sich an belebten Türen allein auf Ausweise verlassen.** Tailgating umgeht sie; ergänzen Sie Drehkreuze, Personenschleusen und Sensibilisierung.
 - **Fluchttüren als Fail-Secure auslegen.** Die Lebenssicherheit erfordert freien Ausgang.
 - **Vergessen, dass physische Sicherheitssysteme IT-Systeme sind.** Controller und Kameras benötigen Patching und Segmentierung.
 - **Zutrittsstufen nicht überprüfen.** Ausweisberechtigungen häufen sich wie IT-Berechtigungen an.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Perimeter- und interne Kontrollen für einen Standort auswählen und ihre Rollen bei Abschreckung, Erkennung, Verzögerung und Reaktion erklären.
 - Tailgating und Piggybacking sowie die Gegenmaßnahmen erläutern.
 - Fail-Safe oder Fail-Secure für eine Tür auswählen und begründen.
 - Den täglichen Betrieb, Tests und Kennzahlen eines Programms für physische Sicherheit beschreiben.
+:::
 
 ## Zusammenfassung
 

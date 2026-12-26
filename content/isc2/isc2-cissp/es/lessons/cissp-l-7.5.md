@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.5
 lang: es
-title: "Aplicar la protección de recursos"
-summary: "Proteger los soportes y otros recursos durante toda su vida: inventario, etiquetado, manejo, transporte, almacenamiento y sanitización mediante borrado lógico, purga o destrucción, incluido el borrado criptográfico."
+title: Aplicar la protección de recursos
+summary: 'Proteger los soportes y otros recursos durante toda su vida: inventario, etiquetado, manejo, transporte, almacenamiento y sanitización
+  mediante borrado lógico, purga o destrucción, incluido el borrado criptográfico.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-25
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+  title: Cryptographic erase (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - cryptographic erase
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un hospital sustituye 1.200 equipos de sobremesa y 80 cabinas de almacenamiento. La empresa de reciclaje ofrece la recogida gratuita. Más tarde, un periodista compra en internet tres discos usados y encuentra historiales de pacientes en uno de ellos, que se remonta a un equipo que había sido "borrado" eliminando archivos y reinstalando el sistema operativo. El hospital descubre además que las cintas de copia de seguridad se envían a un almacén externo con un mensajero corriente, en una caja sin cerradura. El delegado de protección de datos ordena una revisión de cómo se gestionan los soportes desde la compra hasta la eliminación. La protección de recursos trata precisamente de eso: saber dónde están los soportes que contienen datos, protegerlos mientras se usan y mientras se transportan, y hacer que los datos sean irrecuperables cuando el soporte sale de la organización.
+:::
 
 ## Lo que necesita saber
 ### Qué se considera soporte
@@ -89,21 +113,71 @@ Fotocopiadoras e impresoras: unidades internas purgadas antes de la devolución 
 ¿Los datos son muy sensibles o el dispositivo está averiado?   sí -> Destrucción
 ```
 
-## Errores comunes
+:::predict Un hospital está retirando SSD cifrados, pero el registro de activos no permite confirmar si todos los volúmenes usaron la misma clave de cifrado administrada desde la instalación inicial. La empresa de reciclaje ofrece un certificado de borrado. ¿Qué método de disposición puede justificarse?
+El hospital no debe confiar en el borrado criptográfico hasta poder establecer que todos los datos pertinentes se cifraron con la clave que se destruirá y que la clave puede eliminarse por completo. Debe mantener los dispositivos en almacenamiento controlado mientras verifica los registros de cifrado y claves. Si no dispone de esa evidencia, debe elegir un método de purga validado y compatible con el dispositivo, o destruir el medio según el proceso aprobado por el hospital. El certificado de la empresa de reciclaje debe identificar los dispositivos, el método, la fecha y el resultado de la verificación; una declaración genérica de que se borraron los dispositivos no demuestra que se aplicara un método adecuado. El hospital debe conciliar los números de serie con el inventario y conservar la evidencia junto con el registro de disposición. Esta decisión considera la sensibilidad de los datos, el tipo de dispositivo y la evidencia, en vez de tratar la promesa de un proveedor como prueba. Compare el certificado de la empresa de reciclaje con el número de serie y el método aprobado para ese dispositivo. Mantenga en almacenamiento controlado cualquier unidad de la que falte evidencia hasta resolver la discrepancia.
+:::
 
+```oca-lab
+{
+  "id": "cissp-75-media-disposition",
+  "type": "branch",
+  "title": "Elija una disposición justificable para el SSD",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Se retiró un SSD hospitalario cifrado, pero los registros no indican si todos los datos usaron la clave administrada. ¿Qué debe hacer el equipo?",
+      "choices": [
+        {
+          "label": "Apruebe el borrado criptográfico porque el cifrado está activado en este momento.",
+          "verdict": "avoid",
+          "outcome": "Es posible que los datos anteriores o residuales queden fuera de la protección de esa clave.",
+          "explain": "El estado actual no demuestra el historial completo de los datos."
+        },
+        {
+          "label": "Manténgalo bajo control y verifique la cobertura del cifrado y de la clave antes de elegir la sanitización.",
+          "verdict": "best",
+          "outcome": "La decisión se basa en evidencia sobre los datos y la clave.",
+          "explain": "El borrado criptográfico depende del cifrado completo y de la eliminación de la clave.",
+          "next": "release"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "El hospital elige la destrucción porque no puede demostrar la cobertura de la clave. ¿Qué evidencia debe exigirle al proveedor?",
+      "choices": [
+        {
+          "label": "Una factura general que indique que se procesó un lote.",
+          "verdict": "avoid",
+          "outcome": "No es posible confirmar los dispositivos individuales ni el método.",
+          "explain": "Una declaración por lote no contiene la evidencia necesaria para la trazabilidad."
+        },
+        {
+          "label": "Un registro por dispositivo con identificadores, método de destrucción, fecha y verificación.",
+          "verdict": "best",
+          "outcome": "El hospital puede conciliar cada activo con su disposición.",
+          "explain": "Los registros específicos respaldan la rendición de cuentas y la auditoría."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar el borrado o el formateo como sanitización.** Los datos siguen siendo recuperables.
 - **Desmagnetizar SSD.** No afecta al almacenamiento flash.
 - **Sobrescribir SSD y darlos por limpios.** Las áreas de reserva conservan los datos; use métodos de purga.
 - **Borrado criptográfico sobre datos que no estaban cifrados por completo.** Quedan restos sin cifrar.
 - **No pedir certificado a los proveedores de eliminación.** No puede demostrar qué pasó con el soporte.
 - **Olvidar fotocopiadoras, teléfonos y dispositivos de red.** También almacenan datos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa la gestión de soportes: inventario, etiquetado, manejo, almacenamiento y transporte.
 - Distingue el borrado lógico, la purga y la destrucción, y elige uno para un escenario.
 - Sabe qué métodos funcionan en soportes magnéticos y cuáles en SSD y memorias flash.
 - Explique el borrado criptográfico, la remanencia de datos y la necesidad de registros de verificación.
+:::
 
 ## Resumen
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail bank sets three goals for next year. Customers should be able to sign in without passwords. Staff should use one sign-in for all internal applications, with stronger checks for payment approvals. And the 300 service accounts that run batch jobs, many with passwords stored in scripts, must stop using shared static secrets. The CISO asks the identity architect for one strategy that covers people, devices and services. The architect starts with the NIST Digital Identity Guidelines and builds the strategy around assurance levels, authenticator choice and lifecycle management.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ Services and devices
 | Push with number matching | Partly | Low | Reduces push fatigue attacks |
 | FIDO2 key or passkey | Yes | Low | Preferred for staff and admins |
 
-## Common pitfalls
+:::predict A payroll clerk receives an unexpected approval prompt while entering no transaction, then a manager reports the same prompt on a second device. What should the identity team advise?
+Tell the clerk to deny the request and report it through the approved channel. The manager should do the same, and the identity team should review the sign-in and approval records before resetting credentials or changing access. Repeated prompts are evidence of an authentication event that the users did not initiate, not a reason to approve one for convenience. If logs show a successful sign-in, revoke relevant sessions and investigate the account under the incident process. Check whether the account has privileged or payment approval rights, because impact depends on authorization as well as authentication. For staff and administrators, prefer phishing-resistant authenticators such as security keys or passkeys. Configure recovery paths with comparable scrutiny, since a strong primary method can be undermined by a weak fallback. The team should also explain how users report prompts and ensure the help desk does not ask them to disclose one-time codes. Record the outcome and tune alert handling so that repeated unrequested prompts reach an analyst promptly.
+:::
 
+:::warning Common pitfalls
 - **Calling two knowledge factors MFA.** A password and a security question are the same factor type.
 - **Forcing frequent password changes.** NIST guidance prefers long passphrases, breach checks and change on evidence of compromise.
 - **Treating SSO as a weakness instead of protecting the IdP.** SSO is strong when the identity provider has phishing-resistant MFA and monitoring.
 - **Ignoring non-human identities.** Service accounts and API keys often outnumber people and carry high privileges.
 - **Skipping proofing.** A strong authenticator issued to the wrong person protects nothing.
 - **Setting biometrics for convenience in high-security areas.** Tune for low FAR where the asset demands it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish identification, authentication and identity proofing.
 - Classify authenticators by factor type and judge phishing resistance.
 - Interpret FRR, FAR and CER and choose a biometric setting.
 - Design session management and step-up authentication.
 - Recommend credential management for people, devices and services, including SSO and JIT access.
+:::
 
 ## Summary
 

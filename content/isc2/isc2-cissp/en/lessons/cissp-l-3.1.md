@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is designing a new customer portal and a partner API. The first architecture sketch has a single flat network, a database that the web tier reaches with a shared administrator account, secrets stored in a configuration file, and a design note that says "we will add security before go-live". The security architect is brought in at the design review. Her task is not to bolt on products but to make the design itself resistant: fewer privileges, fewer exposed parts, more independent layers and safe behavior when something breaks. She needs principles that the whole team accepts and a repeatable way to check designs against them.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,78 @@ If the web application firewall and the application both rely on the same input 
 
 For the data center door lock, fail secure (stay locked) protects data but could trap people, so an emergency release is required by safety codes. Life safety wins. Document the decision, because the exam often asks which takes priority.
 
-## Common pitfalls
+:::predict Evidence: A service owner proposes a new identity check after design review, but the change may lock out field staff during an outage. What should engineering resolve before implementation?
+Before implementation, resolve how staff can authenticate and recover access when the identity service is unavailable. Define a narrow, approved emergency path with attribution, expiry, and review, then test normal denial and outage recovery with field users. Do not deploy a check that has an untested lockout path or relies on a permanent bypass.
+:::
 
+### Worked example: Applying the decision
+
+Translate the service need into measurable security and availability requirements, then examine the effect on users and recovery. The design review should identify who authenticates, what evidence is accepted, how decisions are enforced, and what happens when the identity service is unavailable. Field staff may have intermittent connectivity, so the design needs an approved recovery route that preserves accountability. A fallback should not silently grant broad access. Define a narrow emergency role, require an accountable approver, record use, and review each event promptly. Map the requirement to components and interfaces, including endpoint, network, identity provider, and service. Assign a test to each claim: normal sign-in, denied access, expired credentials, and controlled recovery. Include performance and usability measures because a control that staff cannot use may lead to unsafe workarounds. The owner should accept documented residual risk before deployment. During the change window, verify the expected behavior with a small pilot group and a known recovery contact. If the test reveals an unsafe lockout path, roll back and revise the design. This makes security a property of the system lifecycle rather than a late configuration task.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-3-1-md",
+  "type": "branch",
+  "title": "Test the outage recovery path",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The identity service may be unavailable to field staff during an outage. What should design review require?",
+      "choices": [
+        {
+          "label": "Define a narrow, logged recovery path and test its access limits.",
+          "verdict": "best",
+          "outcome": "Field staff have a narrow recovery route, and use remains attributable.",
+          "explain": "An outage fallback should restore necessary work without granting permanent broad access.",
+          "next": "second"
+        },
+        {
+          "label": "Allow all field staff a permanent bypass role.",
+          "verdict": "avoid",
+          "outcome": "The permanent bypass remains available after the outage and weakens the design.",
+          "explain": "Convenience does not limit the role or show who used it."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The pilot reports lockouts. What should the engineer do before rollout?",
+      "choices": [
+        {
+          "label": "Deploy broadly and ask users to report problems.",
+          "verdict": "avoid",
+          "outcome": "Unresolved lockouts can disrupt field work and encourage unsafe workarounds.",
+          "explain": "The pilot has evidence of a failure path that must be understood before rollout."
+        },
+        {
+          "label": "Review the failed cases, revise the design, and rerun recovery tests.",
+          "verdict": "best",
+          "outcome": "The design is revised against observed failures and recovery is retested.",
+          "explain": "A repeatable pilot check confirms access remains available and constrained."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Security as a late add-on.** Costs rise, and some flaws cannot be fixed without redesign.
 - **Counting similar layers as depth.** Layers must fail independently.
 - **Confusing fail safe and fail secure.** Fail safe protects people, fail secure protects assets. Safety of people comes first.
 - **Relying on obscurity.** Hidden designs are not a control.
 - **Over-trusting the internal network.** Insiders and compromised hosts exist inside the perimeter.
 - **Ignoring usability.** Controls that block work get bypassed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the principles by name to a described design flaw and choose the fix.
 - Distinguish fail secure from fail safe and know that human life safety takes priority.
 - Describe zero trust in terms of explicit verification, least privilege and assume breach.
 - Recognize shared responsibility in cloud and that you stay accountable for data.
 - Choose designs that put security in requirements and early reviews.
+:::
 
 ## Summary
 

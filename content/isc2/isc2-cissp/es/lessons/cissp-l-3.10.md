@@ -1,14 +1,39 @@
 ---
 id: cissp-l-3.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.10
 lang: es
-title: "Gestionar el ciclo de vida de los sistemas de información"
-summary: "Trabajo de seguridad en cada etapa del ciclo de vida, desde las necesidades de las partes interesadas y los requisitos hasta el diseño, la construcción, la verificación, la transición, la operación y la retirada, vinculado a la ingeniería de sistemas del NIST y al Marco de Gestión de Riesgos."
+title: Gestionar el ciclo de vida de los sistemas de información
+summary: Trabajo de seguridad en cada etapa del ciclo de vida, desde las necesidades de las partes interesadas y los requisitos hasta el diseño,
+  la construcción, la verificación, la transición, la operación y la retirada, vinculado a la ingeniería de sistemas del NIST y al Marco de Gestión
+  de Riesgos.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - systems security engineering
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-11-25
+  expect:
+  - risk management framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un sistema de tramitación de siniestros construido hace diez años sigue funcionando en el centro de datos de una aseguradora regional. Nadie encuentra sus requisitos de seguridad originales. Cuatro de sus cuentas de administrador pertenecen a personas que se marcharon hace años. Su sistema operativo está fuera de soporte, y el negocio quiere trasladar los datos a una nueva plataforma en la nube en el plazo de un año. El nuevo CISO hace una pregunta sencilla en la reunión de dirección: "¿En qué momento de la vida de este sistema decidimos qué significaba 'suficientemente seguro', y quién lo comprobó?" La respuesta honesta es "nunca". Esta lección recorre el ciclo de vida del sistema de información y muestra el trabajo de seguridad que corresponde a cada etapa, para que el próximo sistema no acabe igual.
+:::
 
 ## Lo que necesita saber
 ### Por qué una visión del ciclo de vida
@@ -111,21 +136,29 @@ Verificación: una prueba automatizada cambia un siniestro y comprueba la entrad
 Validación: los auditores de siniestros confirman que el registro responde a sus necesidades de investigación.
 ```
 
-## Errores comunes
+:::predict Evidencia: Una versión supera sus pruebas funcionales, pero el registro de auditoría no identifica al administrador que modificó un registro regulado. ¿Está listo el sistema para su aprobación?
+Retener la aprobación hasta que el cambio del registro regulado pueda atribuirse en el registro de auditoría o hasta que un propietario de riesgo autorizado acepte una excepción documentada. Probar con un registro sintético y una cuenta de prueba identificada, y confirmar que el evento registra actor, hora, registro, acción y resultado en almacenamiento central protegido. Superar las pruebas funcionales no cierra esta brecha de control.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+No. La evidencia muestra que no se cumple un requisito de seguridad, por lo que el equipo debe retener la aprobación hasta corregir el registro o hasta que un propietario de riesgo autorizado acepte una excepción documentada. Seguir el requisito hasta el diseño, la implementación y el caso de prueba. Confirmar que el evento contiene una identidad atribuible, la hora, el registro afectado, la acción y el resultado, y que el acceso al registro está controlado. Una prueba útil usa una cuenta de prueba designada y un registro sintético, y luego comprueba el evento en el repositorio central. La prueba también debe confirmar que los administradores habituales de la aplicación no pueden reescribir la evidencia conservada. La validación pregunta si el registro resultante sirve para la tarea de investigación concreta del auditor. La verificación pregunta si la implementación cumple el requisito declarado. Mantener diferenciadas ambas afirmaciones. Si un servicio de identidad compartido proporciona el nombre del actor, documentar esa dependencia y probar qué ocurre si falla. La decisión de versión debe indicar los hallazgos abiertos, los activos afectados, las medidas compensatorias, el aprobador responsable y la fecha de vencimiento. Después de corregirlo, repetir la prueba y adjuntar el resultado al registro del cambio. Superar pruebas funcionales generales no sustituye la evidencia de que funciona un control específico.
+
+:::warning Errores comunes
 - **Añadir seguridad al final.** Los requisitos fijados después del diseño obligan a rehacer trabajo caro o a aplicar controles compensatorios débiles.
 - **Escribir requisitos no comprobables.** "Seguro" o "robusto" no pueden verificarse; escriba enunciados medibles.
 - **Confundir verificación y validación.** La verificación comprueba la construcción frente a la especificación; la validación comprueba la idoneidad para el propósito.
 - **Tratar el paso a producción como la meta.** La operación es la etapa más larga y necesita trabajo de seguridad continuo.
 - **Retirar el hardware, pero no las cuentas ni los certificados.** Las credenciales y las reglas sobrantes sobreviven al sistema.
 - **Perder la propiedad.** Cada sistema necesita un responsable nombrado durante toda su vida.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sitúa las actividades de seguridad en la etapa correcta del ciclo de vida.
 - Distingue la verificación de la validación.
 - Relacione los pasos del RMF con las etapas del ciclo de vida, incluida la autorización antes de la operación.
 - Describa lo que deben cubrir la retirada y la eliminación seguras.
+:::
 
 ## Resumen
 

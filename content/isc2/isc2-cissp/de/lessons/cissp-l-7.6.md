@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.6
 lang: de
-title: "Vorfallmanagement durchführen"
-summary: "Einen Sicherheitsvorfall von der Erkennung bis zu den Lessons Learned steuern: Vorbereitung, Erkennung und Analyse, Reaktion und Eindämmung, Meldung, Wiederherstellung, Behebung und Verbesserung, mit Rollen, Schweregraden und Kommunikation."
+title: Vorfallmanagement durchführen
+summary: 'Einen Sicherheitsvorfall von der Erkennung bis zu den Lessons Learned steuern: Vorbereitung, Erkennung und Analyse, Reaktion und Eindämmung,
+  Meldung, Wiederherstellung, Behebung und Verbesserung, mit Rollen, Schweregraden und Kommunikation.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)
+  checked: 2026-11-25
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-11-25
+  expect:
+  - malware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 An einem Sonntag um 02:40 Uhr meldet die EDR-Konsole eines Ingenieurbüros den Beginn einer Dateiverschlüsselung auf drei Dateiservern. Die Bereitschaftsanalystin ist neu. Sie ist unsicher, ob sie Server ohne Rückfrage trennen darf, wen sie fragen müsste und ob sie den CEO anrufen soll. Bis der Incident Manager auf ihren dritten Anruf reagiert, sind 40 Prozent der Netzlaufwerke verschlüsselt. Die Nachbetrachtung ergibt keinen Mangel an Werkzeugen, sondern nur einen Mangel an Vorbereitung: keine Schweregrade, keine Befugnis zur Eindämmung, keine Kontaktliste und kein geübtes Playbook. Diese Lektion zeigt, wie Vorfallmanagement Schritt für Schritt ablaufen sollte.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,22 +111,26 @@ T+60    Management-Briefing: Auswirkung, Maßnahmen, Zeitpunkt des nächsten Upd
 
 Die Wiederherstellung stellt Dateifreigaben aus unveränderlichen Backups wieder her, baut Server aus Images neu auf und setzt alle Admin-Passwörter zurück. Die Behebung patcht die vom Angreifer genutzte VPN-Appliance und erzwingt phishingsichere MFA beim Fernzugriff. Die Nachbetrachtung führt zu klareren Schweregraddefinitionen, einer schriftlichen Befugnismatrix und einer vierteljährlichen Ransomware-Planübung.
 
-## Häufige Fehler
+:::predict Eine Analystin entdeckt Verschlüsselungsaktivitäten auf mehreren Dateiservern. Im Reaktionsplan ist jedoch nicht festgelegt, wer einen Server isolieren darf, und die Vorfallleitung antwortet nicht. Was sollte die Organisation vor diesem Ereignis festgelegt haben?
+Der Vorfallplan sollte eine entscheidungsbefugte Person im Bereitschaftsdienst benennen, Schweregrade und Eskalationswege festlegen und der Analystin vorab genehmigte Befugnisse für angemessene Eindämmungsmaßnahmen erteilen, etwa das Isolieren eines nachweislich betroffenen Hosts. Außerdem sollte darin stehen, wie Belege gesichert und Entscheidungen dokumentiert werden und wie der Betrieb benachrichtigt wird, damit die Eindämmung vermeidbare geschäftliche Schäden verhindert. Im aktuellen Vorfall sollte die Analystin dem dokumentierten Notfallweg folgen, Alarm und zeitlichen Ablauf sichern und nur Befugnisse nutzen, die ihr bereits durch Richtlinie erteilt wurden. Das Team sollte nicht auf eine nicht erreichbare Führungskraft warten, wenn eine genehmigte dringende Maßnahme nötig ist. Danach sollte die Überprüfung die Lücke bei den Befugnissen feststellen, eine verantwortliche Person und einen Fälligkeitstermin zuweisen und den überarbeiteten Ablauf erproben. Klare Befugnisse ermöglichen eine rechtzeitige und nachvollziehbare Reaktion auf einen Werkzeugalarm.
+:::
 
+:::warning Häufige Fehler
 - **Keine vorab vereinbarte Befugnis zur Eindämmung.** Verzögerungen beim Warten auf Freigaben lassen den Schaden wachsen.
 - **Systeme vor der Beweissicherung bereinigen.** Sichern Sie zuerst, was Sie benötigen.
 - **Wiederherstellen, bevor der Angreifer entfernt wurde.** Angreifer kehren über denselben Zugang zurück.
 - **Gesetzliche Fristen vergessen.** Behördliche Meldefristen beginnen oft ab Kenntnisnahme.
 - **Wiederherstellung als Abschluss betrachten.** Ohne Behebung und Lessons Learned wiederholt sich der Vorfall.
 - **Einzelpersonen in Reviews beschuldigen.** Schuldzuweisungen verdecken die Prozessfehler, die Sie beheben müssen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ereignisse, Alarme und Vorfälle unterscheiden.
 - Die Schritte des Vorfallmanagements in Reihenfolge bringen und jeden beschreiben.
 - Eindämmungsmaßnahmen auswählen und gegen geschäftliche Auswirkungen sowie Beweissicherung abwägen.
 - Interne und externe Meldepflichten erklären.
 - Wiederherstellung von Behebung unterscheiden und Lessons Learned erläutern.
+:::
 
 ## Zusammenfassung
 

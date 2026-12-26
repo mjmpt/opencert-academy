@@ -1,14 +1,37 @@
 ---
 id: cissp-l-2.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.5
 lang: es
-title: "Garantizar la retención adecuada de activos, el fin de vida y el fin de soporte"
-summary: "Calendarios de retención y qué hacer cuando el hardware y el software llegan al fin de vida o al fin de soporte."
+title: Garantizar la retención adecuada de activos, el fin de vida y el fin de soporte
+summary: Calendarios de retención y qué hacer cuando el hardware y el software llegan al fin de vida o al fin de soporte.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un gobierno municipal gestiona un sistema de licencias en un sistema operativo de servidor cuyo fabricante dejó de dar soporte hace dos años. El proveedor de la aplicación dice que actualizar costaría más que el presupuesto anual del departamento, así que el equipo de TI mantiene el servidor en una VLAN aislada y confía en que todo salga bien. Por otro lado, un responsable de archivo quiere triturar los expedientes de licencias en papel de más de cinco años para ahorrar espacio, pero la ley de archivos del estado dice que algunas licencias deben conservarse treinta años y las auditorías fiscales pueden remontarse siete. Al responsable de seguridad se le pide una política de retención y ciclo de vida que cubra los registros de datos y el hardware y el software que llegan al final de su vida útil.
+:::
 
 ## Lo que necesita saber
 ### Dos significados de retención y uno de vida útil
@@ -109,22 +132,78 @@ El registro tiene un propietario, un plazo y controles compensatorios, lo que co
 
 Un campo de fecha de fin de soporte en el inventario permite un informe de los activos que caducan en los próximos 12, 24 y 36 meses. Finanzas recibe este informe para presupuestar.
 
-## Errores comunes
+:::predict Evidencia: El soporte del proveedor para un servidor termina el próximo trimestre, su reemplazo está demorado y hay un parche crítico disponible. ¿Qué debería hacer ahora el propietario del activo?
+Verificar y probar el parche crítico en un sistema representativo y luego programar su implementación con un plan de reversión. Mientras se demora el reemplazo, el propietario del activo debe documentar la fecha límite de soporte, el aprobador responsable, los controles compensatorios y un plan de retiro con fecha. El aislamiento por sí solo no restablece el soporte del proveedor ni vuelve aceptable una excepción sin documentar.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+Registrar la fecha de fin de soporte y la exposición al parche, identificar al propietario del servicio y establecer una decisión de riesgo con plazo definido. El propietario debe verificar el parche en un sistema representativo, programar su implementación y conservar una vía de reversión probada. Si el reemplazo no puede llegar antes de que termine el soporte, documentar la necesidad empresarial, los controles compensatorios, el aprobador responsable y una fecha firme de retiro. Limitar la conectividad de red a los pares necesarios, quitar servicios innecesarios, revisar el acceso administrativo y aumentar la supervisión durante la excepción. Estos controles reducen la exposición, pero no restablecen el soporte del proveedor. El área de compras debe recibir la fecha de reemplazo con tiempo suficiente para organizar el presupuesto y la capacidad de migración. El inventario debe vincular la excepción con el identificador del dispositivo, la versión del software, el estado del parche, la fecha límite de soporte y el registro del cambio. Después de la implementación, operaciones comprueba el estado del servicio y confirma la versión informada. Al retirar el activo, el equipo verifica la migración de datos, lo elimina de los sistemas de supervisión e identidad y sanea sus medios según el proceso aprobado por la organización. Una excepción sin propietario ni fecha de vencimiento no es un plan de ciclo de vida.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-2-5-md",
+  "type": "branch",
+  "title": "Limitar la excepción del servidor sin soporte",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El reemplazo del servidor se demora y el soporte del sistema actual termina el próximo trimestre. ¿Qué debe incluir la excepción?",
+      "choices": [
+        {
+          "label": "Mantenerlo en funcionamiento sin registrar la fecha límite de soporte.",
+          "verdict": "avoid",
+          "outcome": "El servicio continúa en una versión sin soporte, sin propietario aprobado ni vencimiento.",
+          "explain": "Una VLAN desconectada no proporciona parches del proveedor ni una decisión de riesgo auditable."
+        },
+        {
+          "label": "Indicar un propietario, una fecha límite, la exposición, los controles compensatorios y la fecha de retiro.",
+          "verdict": "best",
+          "outcome": "La excepción identifica a un propietario, evidencia, controles y una fecha límite de retiro.",
+          "explain": "Una excepción acotada permite auditar la exposición y la salida prevista.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se programó un parche. ¿Qué permite cerrar el cambio?",
+      "choices": [
+        {
+          "label": "Dar por hecho que la implementación tuvo éxito porque nadie informó un problema.",
+          "verdict": "avoid",
+          "outcome": "La versión sin soporte puede seguir activa y el inventario podría ser incorrecto.",
+          "explain": "Cerrar el cambio solo después de comprobar la evidencia de implementación y el estado del servicio."
+        },
+        {
+          "label": "Verificar la versión implementada y el estado del servicio, y luego actualizar el inventario.",
+          "verdict": "best",
+          "outcome": "Se verificaron la versión implementada, el estado del servicio y el inventario.",
+          "explain": "Una comprobación posterior al cambio demuestra que el parche llegó al activo previsto y que el servicio sigue funcionando."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Un único periodo de retención para todo.** Distintos registros tienen distintos motivos legales.
 - **Ignorar la retención máxima de la ley de privacidad.** Conservar datos indefinidamente puede ser una infracción.
 - **Operar sistemas sin soporte sin un plan.** Una excepción no documentada es un riesgo sin gestionar.
 - **Dejar que las copias de seguridad sobrevivan al calendario.** Las copias antiguas pueden reintroducir datos borrados.
 - **No tener un proceso de retención legal.** El borrado rutinario puede destruir pruebas.
 - **Olvidar que los datos de larga duración necesitan formatos legibles y claves.**
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Construya una decisión de retención a partir de la ley, el contrato, los límites de privacidad y la necesidad del negocio.
 - Conoce la diferencia entre EOL y EOS y por qué los sistemas sin soporte son arriesgados.
 - Elija controles compensatorios cuando la sustitución no es posible de inmediato.
 - Incluya las copias de seguridad, los archivos y las retenciones legales en el razonamiento sobre la retención.
 - Elija respuestas que registren la aceptación del riesgo con propietario y fecha de caducidad.
+:::
 
 ## Resumen
 

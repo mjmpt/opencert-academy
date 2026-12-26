@@ -1,14 +1,42 @@
 ---
 id: cissp-l-5.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.6
 lang: zh-hans
-title: "实施身份验证系统"
-summary: "Kerberos、RADIUS、TACACS+、LDAP 以及 Web 联合身份协议如何验证用户和设备，各自保护什么，存在哪些弱点，以及它们在企业中适用于哪些场景。"
+title: 实施身份验证系统
+summary: Kerberos、RADIUS、TACACS+、LDAP 以及 Web 联合身份协议如何验证用户和设备，各自保护什么，存在哪些弱点，以及它们在企业中适用于哪些场景。
+origin: ai-draft
+sources:
+- url: https://datatracker.ietf.org/doc/html/rfc4120
+  title: RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)
+  checked: 2026-11-25
+  expect:
+  - kerberos
+- url: https://datatracker.ietf.org/doc/html/rfc2865
+  title: RFC 2865, Remote Authentication Dial In User Service (RADIUS) (IETF)
+  checked: 2026-11-25
+  expect:
+  - radius
+- url: https://csrc.nist.gov/glossary/term/single_sign_on
+  title: Single sign-on (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - single sign-on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某大学的身份团队在安全评审之前梳理其身份验证系统。学生和教职员工登录 Windows 实验室电脑和文件服务器。每天早晨，数千台笔记本电脑和手机接入校园无线网络。网络工程师登录 600 台交换机和路由器。所有人还使用数十个云应用。评审人员询问为什么会同时使用四种不同的协议，以及每种协议是否都已安全配置。身份负责人需要说明每项工作由哪个系统负责、其工作原理，以及它的薄弱环节在哪里。
+:::
 
 ## 核心知识
 
@@ -94,21 +122,71 @@ summary: "Kerberos、RADIUS、TACACS+、LDAP 以及 Web 联合身份协议如何
 4. RADIUS 服务器验证证书，并返回接受结果以及 VLAN 分配。
 5. 计费记录会话的开始和结束，以供审计。
 
-## 常见误区
+:::predict 校园笔记本电脑使用证书进行 Wi-Fi 身份验证，但用户反映电脑反复提示是否信任一个陌生的 RADIUS 服务器证书。服务台应让用户继续操作吗？
+不应继续。请用户停止操作，并通过经批准的支持渠道报告提示。网络团队应确认预期的服务器身份和证书链，然后查明设备配置是否过期，或当前连接是否并非经批准的校园服务。不要为了恢复便利而让用户绕过证书验证。检查 RADIUS 日志和接入点配置，并将受影响设备与已知配置正常的受管笔记本电脑进行比较。如果服务器证书确实因合法续期而变更，应通过受控的设备管理流程更新受管配置文件，并告知用户已核实的变更。记录受影响的网络、时间、设备标识符和处理结果。EAP-TLS 可以验证客户端证书，但客户端也必须验证服务器，确保只向预期服务发送凭证。服务台应为此类证书提示设置简明的升级处理路径，因为错误应对可能让用户养成接受不可信基础设施的习惯。检查事件是否由配置漂移引起，并确认所有受管客户端的配置文件都强制执行验证。
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-6-radius-branch-v1",
+  "type": "branch",
+  "title": "处理 Wi-Fi 证书提示",
+  "start": "prompt",
+  "nodes": {
+    "prompt": {
+      "prompt": "受管笔记本电脑提示是否信任一个陌生的校园 RADIUS 服务器证书。用户应怎么做？",
+      "choices": [
+        {
+          "label": "停止操作，并通过经批准的支持渠道报告提示。",
+          "verdict": "best",
+          "outcome": "连接暂缓，等待核验。",
+          "explain": "用户应先验证预期的身份验证服务器，再继续操作。",
+          "next": "verify"
+        },
+        {
+          "label": "接受证书，尽快联网。",
+          "verdict": "avoid",
+          "outcome": "笔记本电脑可能在未验证预期服务器的情况下连接。",
+          "explain": "绕过验证会削弱身份验证过程中客户端一侧的安全性。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "网络团队确认证书续期合法。受管笔记本电脑应如何接收此变更？",
+      "choices": [
+        {
+          "label": "让用户在每台设备上手动接受提示。",
+          "verdict": "avoid",
+          "outcome": "用户会逐渐习惯接受证书提示，却没有可靠的核验方法。",
+          "explain": "手动信任判断无法确保受管配置一致。"
+        },
+        {
+          "label": "通过设备管理下发已核实的服务器身份，并确认强制执行验证。",
+          "verdict": "best",
+          "outcome": "受管客户端会一致地验证预期的 RADIUS 服务。",
+          "explain": "受控的配置文件更新可确保继续验证服务器证书。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **忽视 Kerberos 的时钟同步。** 时钟偏差会导致身份验证失败。
 - **Kerberos 域中的服务账户密码较弱。** 服务票据可被离线破解。
 - **误以为 RADIUS 会加密全部内容。** 只有密码属性受到保护；应依靠 EAP 方法和安全传输。
 - **在需要逐条命令控制的设备管理中使用 RADIUS。** TACACS+ 更为适合。
 - **使用明文 LDAP 绑定。** 凭证会以明文传输；应使用 LDAPS 或 StartTLS。
 - **未在 Wi-Fi 客户端上验证服务器证书。** 用户随后可能连接到伪造的接入点。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述 Kerberos 的组件、票据流程及其主要弱点。
 - 从传输层、加密和 AAA 分离方面比较 RADIUS 与 TACACS+。
 - 为网络接入、设备管理、目录查询和云 SSO 选择合适的身份验证系统。
 - 解释 SSO 如何将风险集中到 KDC 或身份提供者上。
+:::
 
 ## 总结
 

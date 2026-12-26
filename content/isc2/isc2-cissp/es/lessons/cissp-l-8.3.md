@@ -1,14 +1,38 @@
 ---
 id: cissp-l-8.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.3
 lang: es
-title: "Evaluar la eficacia de la seguridad del software"
-summary: "Cómo juzgar si funciona la seguridad del software: verificación frente a estándares como OWASP ASVS, auditoría y registro de cambios, análisis de riesgos y tratamiento, y métricas que muestran la mejora a lo largo del tiempo."
+title: Evaluar la eficacia de la seguridad del software
+summary: 'Cómo juzgar si funciona la seguridad del software: verificación frente a estándares como OWASP ASVS, auditoría y registro de cambios,
+  análisis de riesgos y tratamiento, y métricas que muestran la mejora a lo largo del tiempo.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: Application Security Verification Standard (OWASP ASVS)
+  checked: 2026-11-25
+  expect:
+  - verification standard
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: SP 800-218, Secure Software Development Framework (SSDF) (NIST)
+  checked: 2026-11-25
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una agencia pública externaliza el desarrollo de un portal de prestaciones ciudadanas. El proveedor afirma que la aplicación es "segura desde el diseño" y que supera sus propios escaneos. Se pide al CISO de la agencia que dé su aprobación antes del lanzamiento. Ella no quiere confiar en garantías. Necesita pruebas: qué requisitos de seguridad cumple el portal, cómo se controlan y registran los cambios en el código, qué riesgos siguen abiertos y quién los ha aceptado. Además, quiere medidas que muestren, tras el lanzamiento, si la seguridad del software mejora o empeora. Esta lección explica cómo evaluar la eficacia de la seguridad del software.
+:::
 
 ## Lo que necesita saber
 ### Eficacia, no actividad
@@ -95,22 +119,28 @@ Métricas tras el lanzamiento: informe mensual de hallazgos abiertos, tiempo de 
 
 El equipo del CISO toma una muestra de 25 fusiones en la rama principal y confirma que cada una tuvo un revisor distinto al autor, las comprobaciones superadas y un ticket vinculado. Una fusión se saltó la revisión durante una caída; queda registrada como cambio de emergencia y se revisa después.
 
-## Errores comunes
+:::predict El portal de beneficios informa que se ejecutaron todos los análisis de seguridad, pero la muestra de evaluación encuentra hallazgos graves sin resolver, sin persona responsable ni evidencia de nuevas pruebas. ¿Qué conclusión está respaldada?
+La evidencia respalda que se realizaron análisis, pero no que los hallazgos se hayan gestionado eficazmente. Registre las brechas, asigne responsables y fechas límite, evalúe el riesgo residual y exija evidencia de nuevas pruebas después de las correcciones. Informe por separado la actividad de análisis, la corrección y los resultados verificados.
+:::
 
+Una evaluación debe distinguir la evidencia del diseño de los controles de la evidencia de su eficacia operativa. Una regla escrita puede exigir una revisión independiente, pero los registros de fusiones muestreados muestran si las revisiones realmente ocurrieron y si se gestionaron las excepciones. Del mismo modo, un informe del escáner puede mostrar hallazgos en un momento determinado, mientras que los tickets de corrección y los resultados de nuevas pruebas muestran cómo respondió la organización. Defina la población y el método de muestreo para que otra persona revisora pueda reproducir la evaluación. Registre las fechas de la evidencia, porque un informe anterior a una publicación importante quizá ya no describa el servicio actual. Los hallazgos deben indicar la situación, la evidencia que la respalda, el impacto y la persona responsable. Las recomendaciones deben ser prácticas y estar vinculadas con una decisión de tratamiento del riesgo. Un requisito cumplido parcialmente puede necesitar más evidencia, una acción correctiva o la aceptación formal del riesgo residual. Las métricas ayudan a comparar períodos, pero el equipo debe interpretar los cambios de alcance y gravedad antes de sacar conclusiones. Un aumento puede reflejar una mejor detección, mientras que una disminución puede deberse a falta de cobertura. El informe de evaluación debe explicar la base de sus conclusiones.
+
+:::warning Errores comunes
 - **Aceptar las afirmaciones del proveedor sin pruebas.** Pida trazabilidad, resultados de pruebas y registros.
 - **Contar escaneos en lugar de resultados.** Mida las correcciones, el tiempo y la recurrencia.
 - **No tener un estándar definido.** Sin requisitos comprobables, "seguro" no puede verificarse.
 - **Ignorar las pruebas del control de cambios.** Los cambios no controlados deshacen la seguridad probada.
 - **Registrar secretos o demasiados datos personales.** Los registros se convierten entonces en un riesgo en sí mismos.
 - **Aceptación del riesgo por la persona equivocada.** El responsable que da cuenta debe aceptar el riesgo residual.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo un estándar de verificación como ASVS apoya la evaluación.
 - Identifique las evidencias que demuestran que la seguridad del software es eficaz.
 - Describa la auditoría y el registro de los cambios en el código y en la configuración.
 - Aplique el análisis de riesgos y su tratamiento a los hallazgos de software.
 - Elija métricas que muestren las tendencias de seguridad del software.
+:::
 
 ## Resumen
 

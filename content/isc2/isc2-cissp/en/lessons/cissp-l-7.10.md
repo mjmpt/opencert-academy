@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-size online pharmacy completes a business impact analysis. The order system may be down for at most two hours and may lose at most five minutes of orders. The finance system may be down for three days and lose a day of data. The company's current setup does not match either: nightly backups to a NAS in the same server room, and no second site. When the CFO sees the numbers, she asks the IT director for a recovery strategy for each system, with costs, before the next budget meeting. This lesson covers the building blocks: backups, sites, resilience, high availability and fault tolerance.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,30 @@ All systems
 
 The IT director confirms with a test: failing over the order system takes 47 minutes, and data loss in the test is under one minute. The finance restore takes 9 hours. Both meet their targets, and the results go into the BC report.
 
-## Common pitfalls
+### Reconcile the order system's recovery evidence
 
+The pharmacy's order database reports a healthy replica in the alternate region, but the quarterly restore exercise finds that the application image there uses an older configuration. The business target is two hours for service restoration and five minutes of order loss. Replication status alone does not demonstrate that the complete service can meet the RTO, and it does not protect against every form of corruption. The recovery owner records the observed replication point, measures the time to start the application with the current configuration, and asks the order manager to verify a sample of recovered orders. The team also confirms that an immutable backup remains available if replicated data is unusable. It records the measured restore time and data point against the targets, then assigns an image update and a repeat exercise. This evidence can justify the strategy more clearly than a green backup status. It also distinguishes a fast copy from a recoverable business service, while preserving a separate recovery path for damaged or deleted data.
+
+:::predict The order database replica is current, but the alternate region has an older application configuration. The business targets are a two-hour RTO and five-minute RPO. Is the replica status enough to claim recovery readiness?
+No. Measure full service restoration with the correct application configuration, verify recovered orders with the business owner, and compare elapsed time and data loss with both targets. Keep the immutable backup as a separate recovery option because replication can also copy corruption or deletion.
+:::
+
+:::warning Common pitfalls
 - **Treating RAID or replication as backup.** Both copy deletions and corruption.
 - **Backups in the same room as the servers.** One fire or ransomware attack takes both.
 - **Never testing restores.** Untested backups often fail when needed.
 - **Choosing a cold site for a system with a two-hour RTO.** Match the site to the RTO.
 - **Reciprocal agreements without capacity checks.** The partner may be hit by the same event.
 - **Forgetting backup security.** Attackers target backup consoles and accounts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate RTO, RPO and MTD to recovery choices.
 - Compare full, incremental and differential backups and their restore needs.
 - Choose among hot, warm, cold, mobile, reciprocal and cloud recovery sites.
 - Distinguish fault tolerance, high availability and resilience; know RAID levels.
 - Explain why offline or immutable backups and test restores matter.
+:::
 
 ## Summary
 

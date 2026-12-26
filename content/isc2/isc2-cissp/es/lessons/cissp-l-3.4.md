@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.4
 lang: es
-title: "Capacidades de seguridad de los sistemas de información"
-summary: "Protección de memoria, TPM, HSM, cifrado, arranque seguro y la base de computación de confianza."
+title: Capacidades de seguridad de los sistemas de información
+summary: Protección de memoria, TPM, HSM, cifrado, arranque seguro y la base de computación de confianza.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/trusted_platform_module
+  title: Trusted Platform Module (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted platform module
+- url: https://csrc.nist.gov/pubs/sp/800/193/final
+  title: SP 800-193, Platform Firmware Resiliency Guidelines (NIST)
+  checked: 2026-11-23
+  expect:
+  - firmware
+- url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+  title: Trusted computing base (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted computing base
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de ingeniería entrega portátiles nuevos al personal que maneja archivos de diseño para un cliente de defensa. El cliente exige que los equipos puedan demostrar que arrancaron con software de confianza, que los discos están cifrados con claves que no pueden copiarse fuera de la máquina y que un programa malicioso no puede leer la memoria de otros programas. La arquitecta de seguridad debe explicar al equipo de puntos finales qué características del hardware y del sistema operativo ofrecen estas propiedades y cómo trabajan juntas. Al mismo tiempo, el equipo de servidores pregunta si las máquinas virtuales en hosts compartidos están lo bastante separadas para las cargas de trabajo de clientes distintos.
+:::
 
 ## Lo que necesita saber
 ### La base de hardware y firmware
@@ -103,22 +131,30 @@ Para las cargas de trabajo de clientes distintos, el equipo decide: aislamiento 
 
 Mantenga la red de gestión separada, use MFA y acceso basado en roles para los administradores, aplique los parches con prontitud, elimine los servicios no utilizados, active el registro en un sistema central y restrinja las rutas de escape de la VM, como los dispositivos compartidos innecesarios.
 
-## Errores comunes
+:::predict Evidencia: la clave de disco de una laptop está vinculada a mediciones de arranque esperadas, pero una actualización de firmware cambia esas mediciones y el usuario no puede iniciar el dispositivo. ¿Qué debe verificar el equipo de operaciones de endpoints?
+Verifique que la actualización de firmware esté aprobada y compare el estado de arranque medido del dispositivo con la línea base esperada. Use el proceso autorizado de recuperación de claves para restablecer el acceso y luego confirme la cadena de arranque y el estado del cifrado. Mantenga habilitado el arranque seguro; si no se puede establecer la confianza, aísle la laptop del trabajo sensible y escale el caso al soporte de endpoints.
+:::
 
+### Ejemplo resuelto: aplicar la decisión
+
+Revise el registro de aprobación de la actualización y el procedimiento de recuperación del dispositivo antes de cambiar la configuración de arranque. El TPM protege la liberación de claves según el estado configurado de la plataforma; no determina si una actualización está autorizada. Confirme la identidad del dispositivo, la versión actual del firmware, el estado de arranque medido esperado y si la actualización está firmada y aprobada. Use el proceso de recuperación custodiado por la organización para restablecer el acceso y luego verifique la cadena de arranque y el estado del cifrado del dispositivo. No deshabilite el arranque seguro como atajo habitual. Si la recuperación funciona, compare las mediciones con la línea base aprobada y recopile evidencia de atestación. Si falla, aísle la laptop del trabajo sensible hasta que el soporte pueda establecer un estado de confianza. El registro del incidente debe relacionar la actualización, el dispositivo afectado, la acción de recuperación y la verificación final. Una prueba de servicio independiente debe confirmar que el personal de soporte autorizado puede obtener la clave de recuperación y que el acceso queda registrado. Este escenario distingue tres responsabilidades: integridad del firmware, protección de claves y continuidad del negocio. Cada una requiere evidencia propia. Un TPM puede ayudar a imponer el estado esperado, mientras que la administración de endpoints y los procedimientos de recuperación documentados aportan el control operativo correspondiente.
+
+:::warning Errores comunes
 - **Suponer que un TPM por sí solo cifra los datos.** Protege las claves. El software de cifrado lo usa.
 - **Tratar los contenedores como equivalentes a las VM.** Comparten núcleo.
 - **Ignorar el firmware.** El firmware comprometido sobrevive a las reinstalaciones del sistema operativo.
 - **Confiar en las características del hardware sin parchear.** El microcódigo y el firmware necesitan actualizaciones.
 - **Olvidar las claves de recuperación.** Perder las claves de recuperación puede eliminar el acceso a los datos.
 - **Creer que el hardware acaba con los canales laterales.** Requieren mitigación por capas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa lo que aportan un TPM, un HSM, el arranque seguro, el arranque medido y la atestación.
 - Explique técnicas de protección de memoria como DEP, ASLR y el aislamiento de procesos.
 - Compare el aislamiento de las VM con el de los contenedores.
 - Comprende el papel de un entorno de ejecución de confianza.
 - Elija la característica de hardware que se ajusta a un requisito, como la protección de claves o la integridad del arranque.
+:::
 
 ## Resumen
 

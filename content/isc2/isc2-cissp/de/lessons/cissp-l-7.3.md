@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.3
 lang: de
-title: "Konfigurationsmanagement durchführen"
-summary: "Sicherheitsorientiertes Konfigurationsmanagement: Inventare, Bereitstellung aus freigegebenen Images, sichere Baselines, Erkennung von Konfigurationsabweichungen, Automatisierung mit Infrastructure as Code sowie die Verknüpfung mit dem Änderungsmanagement."
+title: Konfigurationsmanagement durchführen
+summary: 'Sicherheitsorientiertes Konfigurationsmanagement: Inventare, Bereitstellung aus freigegebenen Images, sichere Baselines, Erkennung von
+  Konfigurationsabweichungen, Automatisierung mit Infrastructure as Code sowie die Verknüpfung mit dem Änderungsmanagement.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: SP 800-128, Guide for Security-Focused Configuration Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - configuration management
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - baseline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Ransomware-Vorfall bei einer Einzelhandelskette breitet sich am schnellsten über 60 Filialserver aus, die über acht Jahre hinweg jeweils manuell aufgebaut wurden. Bei einigen ist Remote Desktop zum Internet geöffnet, einige nutzen alte lokale Administratorkennwörter, und keine zwei sind gleich konfiguriert. Während der Wiederherstellung stellt das Team fest, dass es nicht einmal auflisten kann, welche Software auf den einzelnen Servern lief. Der CIO fordert einen Plan, damit der nächste Neuaufbau Stunden statt Wochen dauert und eine gefährliche Einstellung nicht unbemerkt wieder auftauchen kann. Die Antwort lautet sicherheitsorientiertes Konfigurationsmanagement.
+:::
 
 ## Was Sie wissen müssen
 
@@ -101,22 +125,26 @@ Konfigurationsmanagement braucht klare Rollen. Ein Configuration Control Board o
 | Zeit zum Neuaufbau eines Filialservers | Tage | 3 Stunden |
 | Drift-Ereignisse pro Monat | Nicht gemessen | 14, meist automatisch zurückgesetzt |
 
-## Häufige Fehler
+:::predict Ein Server weicht nach einer Notfalländerung von der genehmigten Baseline ab. Die Serviceverantwortliche sagt, die Einstellung sei nötig, findet aber keinen Genehmigungsnachweis. Was sollte das Konfigurationsmanagement als Nächstes dokumentieren?
+Die Verantwortliche sollte die festgestellte Einstellung, den betroffenen Service, die geschäftliche Begründung, das Risiko, kompensierende Kontrollen, die genehmigende Person sowie ein Ablauf- oder Überprüfungsdatum dokumentieren. Das Team sollte die Einstellung weder stillschweigend überschreiben noch das Fehlen eines Tickets als Beweis für böswillige Aktivität ansehen. Das Änderungsmanagement stellt fest, ob die Ausnahme genehmigt ist. Das Konfigurationsmanagement hält den laufenden Zustand fest und vergleicht ihn mit dem genehmigten Zustand. Ist die Einstellung unsicher, sollten Serviceverantwortliche und Änderungsstelle ein sicheres Zeitfenster für die Korrektur planen. Die Überwachung sollte den Nachweis der Abweichung aufbewahren und melden, falls sich die Ausnahme erneut ändert. Eine Befristung verhindert, dass eine Notfalllösung zu einer dauerhaften, undokumentierten Baseline wird. Nach Genehmigung der Änderung ist die Baseline zu aktualisieren und der resultierende Systemzustand damit abzugleichen.
+:::
 
+:::warning Häufige Fehler
 - **Kein Inventar.** Sie können nicht absichern oder wiederherstellen, was Sie nicht auflisten können.
 - **Baselines, die niemand pflegt.** Eine fünf Jahre alte Baseline erzwingt alte Risiken.
 - **Manuell aufgebaute Systeme.** Jedes ist ein Unikat und schwer wiederherzustellen.
 - **Drift ignorieren.** Kleine manuelle Änderungen summieren sich zu unbekannten Zuständen und versteckten Hintertüren.
 - **IaC-Pipelines als geringes Risiko einstufen.** Sie steuern alles; schützen Sie sie wie die Produktion.
 - **CM mit Änderungsmanagement verwechseln.** Das eine erfasst und erzwingt Konfigurationen; das andere genehmigt Änderungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Inventar, Configuration Items und die CMDB erklären.
 - Baseline-Konfigurationen sowie deren Erstellung und Pflege beschreiben.
 - Bereitstellung aus Images und Automatisierung mit Infrastructure as Code erläutern.
 - Konfigurationsdrift und deren Erkennung beschreiben.
 - Den Zusammenhang zwischen Konfigurationsmanagement und Änderungsmanagement herstellen.
+:::
 
 ## Zusammenfassung
 

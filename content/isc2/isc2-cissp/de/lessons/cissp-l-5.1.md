@@ -1,14 +1,38 @@
 ---
 id: cissp-l-5.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.1
 lang: de
-title: "Physischen und logischen Zugriff auf Assets steuern"
-summary: "Zugriffskontrolle für Informationen, Systeme, Geräte, Einrichtungen und Anwendungen auf Basis von Subjekten und Objekten, der Kette von Identifikation bis Nachvollziehbarkeit, Least Privilege und einem einheitlichen Identitätslebenszyklus für physischen und logischen Zugriff."
+title: Physischen und logischen Zugriff auf Assets steuern
+summary: Zugriffskontrolle für Informationen, Systeme, Geräte, Einrichtungen und Anwendungen auf Basis von Subjekten und Objekten, der Kette von
+  Identifikation bis Nachvollziehbarkeit, Least Privilege und einem einheitlichen Identitätslebenszyklus für physischen und logischen Zugriff.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/access_control
+  title: Access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - access control
+- url: https://csrc.nist.gov/glossary/term/physical_access_control
+  title: Physical access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - physical access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein internes Audit bei einem Logistikunternehmen prüft den Austrittsprozess für Mitarbeitende. Es wählt zehn externe Fachkräfte aus, die das Unternehmen im letzten Quartal verlassen haben. Bei sieben von ihnen wurde das VPN-Konto rechtzeitig deaktiviert. Vier der zehn haben jedoch noch funktionierende Ausweise für das Rechenzentrum, und zwei können sich weiterhin in der Lagerverwaltungsanwendung anmelden, die eigene lokale Konten verwendet. Das Ausweissystem gehört zum Gebäudemanagement, das VPN zur IT und die Anwendung zum Lagerteam. Keines dieser Teams gleicht seine Listen ab. Der Maßnahmenplan des CISO muss den Zugriff auf jede Art von Asset abdecken und an einen einzigen Identitätslebenszyklus koppeln, sodass „Austritt“ in jedem System dasselbe bedeutet.
+:::
 
 ## Was Sie wissen müssen
 
@@ -84,22 +108,72 @@ Das Auditszenario zeigt das Risiko dezentraler Verwaltung: drei Teams, drei List
 | Einrichtungen | Rechenzentrum | Ausweis plus PIN, Zutrittsschleuse | Gebäudesicherheit |
 | Anwendungen | Lagerverwaltung | SSO-Rollen, keine lokalen Benutzer | Anwendungsverantwortlicher |
 
-## Häufige Fehler
+:::predict Laut HR-Unterlagen hat eine Lageraufsichtskraft gestern das Unternehmen verlassen. Im Ausweissystem und in der Lageranwendung ist der Zugriff jedoch noch aktiv. Was sollte das Identitätsteam zuerst tun?
+Behandeln Sie die HR-Meldung als maßgebliches Austrittsereignis und deaktivieren Sie sofort die zentrale Identität der Person. Widerrufen Sie aktive Sitzungen und deaktivieren Sie verknüpfte Konten, darunter das Konto in der Lageranwendung und den Ausweis. Bewahren Sie die für Prüfungen benötigten Unterlagen gemäß dem Aufbewahrungsverfahren für Nachweise der Organisation auf. Gleichen Sie anschließend die angebundenen Systeme ab, um festzustellen, warum der übliche Ablauf nicht abgeschlossen wurde. Im Vorfallsdatensatz müssen Ereigniszeit, geprüfte Systeme, ergriffene Maßnahmen, zuständige Mitarbeitende und jeder nach dem Austritt festgestellte Zugriff stehen. Beheben Sie die Abweichung weder durch das Löschen aller Unterlagen noch durch die Annahme, der Ausweisleser zeige den aktuellen Stand. Die Identitätsplattform kann den Widerruf koordinieren, doch für jedes Zielsystem muss das Ergebnis bestätigt werden, da Verbindungen fehlschlagen oder Konten lokal vorhanden sein können. Weisen Sie der Behebung der fehlgeschlagenen Verbindung eine verantwortliche Person und einen Fälligkeitstermin zu. Prüfen Sie dann den Austrittsablauf mit einer genehmigten Testidentität. Ein erfolgreicher Test muss sowohl die zeitnahe Deaktivierung als auch ein nachvollziehbares Ergebnis in jedem angebundenen System zeigen.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-1-lifecycle-branch-v1",
+  "type": "branch",
+  "title": "Eine Lücke im Berechtigungslebenszyklus beheben",
+  "start": "disable",
+  "nodes": {
+    "disable": {
+      "prompt": "HR bestätigt den Austritt einer beschäftigten Person, doch in der Lageranwendung ist ihr Konto noch aktiv. Was sollte das Identitätsteam tun?",
+      "choices": [
+        {
+          "label": "Zentrale Identität deaktivieren, Sitzungen widerrufen und die Deaktivierung des Anwendungskontos überprüfen.",
+          "verdict": "best",
+          "outcome": "Der Zugriff ist eingedämmt und der Verbindungsfehler nachvollziehbar dokumentiert.",
+          "explain": "Das maßgebliche Austrittsereignis sollte den Widerruf in allen angebundenen Zielsystemen auslösen.",
+          "next": "repair"
+        },
+        {
+          "label": "Die nächste monatliche Berechtigungsprüfung abwarten.",
+          "verdict": "avoid",
+          "outcome": "Die ehemalige beschäftigte Person behält den Zugriff, solange die Prüfung aussteht.",
+          "explain": "Eine regelmäßige Prüfung ersetzt nicht die zeitnahe Bearbeitung eines Austritts."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "Der Anwendungsanschluss hat das Konto nicht deaktiviert. Was sollte das Team nach der manuellen Eindämmung tun?",
+      "choices": [
+        {
+          "label": "Ticket schließen, weil die zentrale Identität deaktiviert ist.",
+          "verdict": "avoid",
+          "outcome": "Ein lokales Anwendungskonto kann ohne verantwortliche Person aktiv bleiben.",
+          "explain": "Der zentrale Status beweist nicht, dass jedes Zielsystem den Widerruf abgeschlossen hat."
+        },
+        {
+          "label": "Eine verantwortliche Person zuweisen, den Anschluss korrigieren und den Austrittsablauf testen.",
+          "verdict": "best",
+          "outcome": "Der zugrunde liegende Fehler wird behoben und anhand von Nachweisen geprüft.",
+          "explain": "Ein kontrollierter Test bestätigt den Lebenszyklus in den angebundenen Systemen."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Physischen und logischen Zugriff in getrennten Silos verwalten.** Ausscheidende Personen behalten Ausweise oder Konten; binden Sie beides an eine einzige Identitätsquelle an.
 - **Gemeinsame Konten oder Ausweise erlauben.** Sie zerstören die Nachvollziehbarkeit.
 - **Anwendungslokale Konten vergessen.** In Anwendungen außerhalb von SSO verstecken sich verwaiste Konten.
 - **Zugriff „für alle Fälle“ gewähren.** Übermäßige Rechte verletzen Least Privilege und wachsen mit der Zeit an.
 - **Enddaten externer Kräfte ignorieren.** Externe Kräfte benötigen Enddaten im Identitätssystem, damit der Zugriff automatisch abläuft.
 - **Protokollieren ohne Überprüfung.** Nachvollziehbarkeit erfordert jemanden, der die Protokolle sichtet und handelt.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Subjekte, Objekte sowie die Kette aus Identifikation, Authentifizierung, Autorisierung und Nachvollziehbarkeit erklären.
 - Zugriffskontrollen für Informationen, Systeme, Geräte, Einrichtungen und Anwendungen auswählen.
 - Least Privilege und Need to know auf physischen und logischen Zugriff anwenden.
 - Den Nutzen der Zusammenführung von physischem und logischem Zugriff in einem Identitätslebenszyklus erläutern.
 - Zentrale und dezentrale Zugriffsverwaltung vergleichen.
+:::
 
 ## Zusammenfassung
 

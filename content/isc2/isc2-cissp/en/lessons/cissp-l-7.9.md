@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A Friday evening outage takes down an online retailer's checkout for three hours. The cause: a network engineer changed a firewall rule to help a developer test a new payment provider. The change was not recorded, nobody else reviewed it, it was made directly in production, and the old rule that protected the database was removed by mistake. When the engineer tried to undo it, he could not remember the exact previous setting. On Monday, the CIO asks the security and operations leads to explain how changes should be handled and how security takes part. The answer is a change management process that is fast enough to use and strict enough to matter.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,28 @@ Rollback:  saved configuration from before the change; restore command documente
 
 The retailer adds automated detection: any firewall change without a matching ticket raises an alert to the SOC within minutes. Standard changes are expanded so routine work is fast, which removes the main excuse for bypassing the process.
 
-## Common pitfalls
+:::predict A firewall update restored service during an outage, but its emergency ticket lacks the final rule set and the normal reviewer was unavailable. What should happen next?
+The implementer should attach the actual configuration and outage evidence, identify the affected services, and request prompt retrospective review by the authorized owner. The team should compare the live rule with the minimum required access, remove any excess, and document follow-up actions and approval.
+:::
 
+A change record is useful only when it describes the real scope and gives reviewers enough information to make a decision. For the firewall change, the request should identify the business need, source and destination, service, owner, duration and systems that depend on the rule. The security impact review checks whether the proposed access is broader than required and whether logging can show its use. A test plan should name the expected result and the person who will verify it. A rollback plan must be practical under the same change window, with a known configuration version and authority to restore it. After implementation, compare the live configuration with the approved request and attach evidence. If an outage forces emergency action, record the reason and the actual change as soon as possible. A later review should check both service recovery and policy compliance. These steps make change governance a way to control risk while still allowing necessary work to proceed.
+
+:::warning Common pitfalls
 - **Unrecorded changes.** They cause outages and hide attacks.
 - **No rollback plan.** Without the previous state, recovery takes hours.
 - **CAB for everything.** Slow, bureaucratic processes get bypassed; use standard changes.
 - **Emergency as an excuse.** Emergency changes still need records and review.
 - **Ignoring security impact.** Changes to controls, access and data flows need a security look.
 - **Not updating baselines and documentation.** Drift detection then flags approved changes or misses real ones.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put the change management steps in order and explain each.
 - Distinguish standard, normal and emergency changes.
 - Describe the CAB's role and security's role in change management.
 - Explain security impact analysis and rollback planning.
 - Relate change management to configuration management and detection of unauthorized change.
+:::
 
 ## Summary
 

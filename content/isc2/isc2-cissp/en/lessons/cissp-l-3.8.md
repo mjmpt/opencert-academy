@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer plans a new data center and operations building. The facilities team shortlists three plots. The cheapest sits on a river flood plain, next to a chemical plant, with a public car park running right up to the building wall. The second is on an industrial estate with one access road. The third costs more but sits on higher ground, near two power substations and two fiber routes. The CFO asks the security architect for a one-page recommendation by Friday: "Which plot, and what must the design include so that we do not pay for security twice?" The answer starts long before locks and cameras. Site selection and facility design are the cheapest physical security decisions an organization ever makes, because everything added later costs more and works less well.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ The recommendation lists design rules the architects must follow:
 | Core data hall | Interior | Delay |
 | Alarmed fail-safe exits | Building | Life safety, detect misuse |
 
-## Common pitfalls
+:::predict Evidence: the least expensive plot is flood-prone, beside a chemical plant, and exposed to public parking; another has one access road. Which site should lead the recommendation?
+Lead with the higher-ground site, subject to confirming hazard exposure, access, emergency response, and utility resilience. The cheaper flood-prone plot beside a chemical plant adds avoidable external dependencies. The one-road site needs a documented access and continuity assessment. Compare residual risks and lifecycle costs, then design layered barriers and response delays around the selected site.
+:::
 
+:::warning Common pitfalls
 - **Choosing a site on price alone.** Hazards and missing utility diversity cost more over the life of the building than the land saving.
 - **Adding security after construction.** Retrofitting walls, setbacks and room layout is slow and expensive; design it in.
 - **Putting the server room against an outside wall or under a roof.** Water, vehicles and intruders all reach it more easily.
 - **Making exits fail-secure.** Egress doors must let people out when power fails; life safety wins.
 - **Advertising the facility.** Large signs and visible equipment tell attackers what is inside.
 - **Ignoring the response time.** Barriers that delay less than the response needs only slow the intruder down a little.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how site selection reduces risk from natural, human and utility threats.
 - Describe the CPTED principles and give examples of each.
 - Apply layered zones with the most sensitive assets at the core.
 - Relate deter, detect, delay and respond to design choices.
 - Choose fail-safe or fail-secure locking and explain why life safety comes first.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-8.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.1
 lang: de
-title: "Sicherheit in den Software Development Life Cycle integrieren"
-summary: "Sicherheit in jede SDLC-Phase und Methodik (Wasserfall, Spiral, Agil, DevOps und DevSecOps) einbauen, mithilfe von Reifegradmodellen wie CMMI und OWASP SAMM, dem NIST SSDF sowie sicherem Betrieb, Change Management und integrierten Produktteams."
+title: Sicherheit in den Software Development Life Cycle integrieren
+summary: Sicherheit in jede SDLC-Phase und Methodik (Wasserfall, Spiral, Agil, DevOps und DevSecOps) einbauen, mithilfe von Reifegradmodellen
+  wie CMMI und OWASP SAMM, dem NIST SSDF sowie sicherem Betrieb, Change Management und integrierten Produktteams.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: SP 800-218, Secure Software Development Framework (SSDF) (NIST)
+  checked: 2026-11-25
+  expect:
+  - secure software development framework
+- url: https://owasp.org/www-project-samm/
+  title: Software Assurance Maturity Model (OWASP SAMM)
+  checked: 2026-11-25
+  expect:
+  - samm
+- url: https://csrc.nist.gov/glossary/term/devsecops
+  title: DevSecOps (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - devsecops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Fintech-Unternehmen liefert jede Woche neue Funktionen über eine automatisierte Pipeline aus. Die Sicherheit ist ein separates Team, das zweimal im Jahr einen Penetrationstest durchführt. Der letzte Test fand eine Autorisierungslücke, durch die jeder angemeldete Kunde die Kontoauszüge anderer Kunden einsehen konnte. Sie befand sich seit fünf Monaten in der Produktion, eingeführt in einem Sprint, in dem das Team eine Neugestaltung überstürzt hat. CTO und CISO sind sich einig, dass halbjährliche Tests mit wöchentlichen Releases nicht mithalten können. Sie beschließen, Sicherheit direkt in den Entwicklungslebenszyklus einzubauen, ihren Reifegrad zu messen und jedem Produktteam die Fähigkeiten und Werkzeuge zu geben, Probleme vor der Veröffentlichung zu erkennen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -84,22 +113,73 @@ Messung:       jährliche SAMM-Selbstbewertung; Ziel eine Stufe höher bei Verif
 
 Die Autorisierungslücke wäre an den Autorisierungs-Akzeptanzkriterien, den automatisierten benutzerübergreifenden Tests und wahrscheinlich am Threat Model für die Neugestaltung gescheitert. Drei unabhängige Prüfungen, alle vor der Veröffentlichung.
 
-## Häufige Fehler
+:::predict Die Veröffentlichung des Fintech-Produkts liegt im Zeitplan, aber für einen vorgeschriebenen Test der Kontoberechtigungen ist kein Ergebnis dokumentiert. Sollte die Veröffentlichung freigegeben werden?
+Nein. Das Team sollte die Sicherheitsfreigabe zurückstellen, den festgelegten Test mit dem Freigabekandidaten ausführen und das Ergebnis dokumentieren. Schlägt der Test fehl, ist der Fehler zu beheben und erneut zu testen. Kann der Test nicht abgeschlossen werden, muss die zuständige Risikoverantwortung die Lücke bewerten und vor der Veröffentlichung eine genehmigte Entscheidung dokumentieren.
+:::
+```oca-lab
+{
+  "id": "cissp-8-1-sdlc-gate",
+  "type": "branch",
+  "title": "Eine Lücke im SDLC-Freigabeprozess beheben",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "Ein Fintech-Team entwickelt den Zugriff auf Kundenkonten. Laut Anforderung dürfen Nutzende nur ihre eigenen Konten sehen. Was sollte die Entwurfsprüfung verlangen?",
+      "choices": [
+        {
+          "label": "Autorisierung auf dem Server und einen Abnahmetest für kontoübergreifenden Zugriff festlegen",
+          "verdict": "best",
+          "outcome": "Der Entwurf enthält eine prüfbare Maßnahme, die an die genannte Anforderung gebunden ist.",
+          "explain": "Eine Einschränkung der Benutzeroberfläche allein belegt nicht, dass der Dienst Zugriffsentscheidungen durchsetzt.",
+          "next": "release"
+        },
+        {
+          "label": "Andere Kontoverknüpfungen in der Oberfläche ausblenden",
+          "verdict": "avoid",
+          "outcome": "Die Sicherheitsanforderung wird nicht nachweislich serverseitig durchgesetzt.",
+          "explain": "Der Server muss jede Anfrage zu einem Konto autorisieren."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "Der Freigabekandidat ist bereit, aber der Beleg zum Test für kontoübergreifenden Zugriff fehlt. Was sollte die freigabeverantwortliche Person tun?",
+      "choices": [
+        {
+          "label": "Den Test ausführen und das Ergebnis dokumentieren, bevor die Sicherheitsfreigabe entschieden wird",
+          "verdict": "best",
+          "outcome": "Die Freigabeentscheidung stützt sich auf Belege zum tatsächlichen Kandidaten.",
+          "explain": "Abnahmekriterien brauchen dokumentierte Ergebnisse mit Bezug zur Freigabeversion."
+        },
+        {
+          "label": "Das fehlende Ergebnis als bestanden werten, weil die Codeprüfung keine Probleme ergab",
+          "verdict": "avoid",
+          "outcome": "Eine vorgeschriebene Abnahmebedingung ist weiterhin ungeprüft.",
+          "explain": "Die Codeprüfung ersetzt nicht den vorgeschriebenen Testbeleg."
+        }
+      ]
+    }
+  }
+}
+```
 
+Sicherheitsarbeit im SDLC ist besonders wirksam, wenn das Ergebnis einer Phase als Eingabe für die nächste dient. Eine Anforderung, nach der Kundinnen und Kunden nur ihre eigenen Datensätze sehen dürfen, sollte zu einer Entwurfsentscheidung, einer serverseitigen Autorisierung und einem Testfall führen. Das Team sollte für jede Sicherheitsanforderung eine verantwortliche Person benennen und vor Beginn der Umsetzung festlegen, welche Belege zur Abnahme nötig sind. Bei der Entwurfsprüfung können Vertrauensgrenzen, Datenflüsse und Fehlerverhalten untersucht werden, solange Änderungen noch wenig kosten. Während der Entwicklung decken Codeprüfungen und automatisierte Kontrollen Abweichungen vom vereinbarten Entwurf auf. Vor der Veröffentlichung prüft die Produktverantwortung offene Befunde und bestätigt, dass jedes verbleibende Risiko korrekt genehmigt ist. Nach der Bereitstellung können Überwachung und Vorfallberichte Annahmen sichtbar machen, die angepasst werden müssen. Ein Reifegradmodell kann einem Programm helfen, Prozesslücken zu finden. Ein Reifegradwert beweist jedoch nicht, dass eine bestimmte Veröffentlichung sicher ist. Freigabebelege müssen dem tatsächlichen Produkt, der Version und den Betriebsbedingungen zugeordnet bleiben.
+
+:::warning Häufige Fehler
 - **Sicherheit erst am Ende testen.** Späte Befunde sind teuer und verzögern Releases.
 - **Agil einführen, ohne Sicherheit anzupassen.** Sicherheit muss durch Stories, Kriterien und Automatisierung zu Sprints passen.
 - **DevSecOps als Tool-Kauf behandeln.** Es ist eine Arbeitsweise, unterstützt durch Werkzeuge.
 - **Reifegrad einmal messen und das Ergebnis abheften.** Nutzen Sie Modelle, um Verbesserungen zu planen und zu verfolgen.
 - **Arbeit nach der Veröffentlichung vergessen.** Schwachstellenreaktion und Komponenten-Updates gehören zum SDLC.
 - **Sicherheit nur als externes Gate.** Integrierte Teams und Champions erkennen Probleme früher.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Sicherheitsaktivitäten jeder SDLC-Phase zuordnen.
 - Wasserfall, Spiralmodell, Agil, DevOps und DevSecOps aus Sicherheitssicht vergleichen.
 - CMMI-Stufen, OWASP SAMM und den Zweck von Reifegradmodellen beschreiben.
 - Die Praxisbereiche des NIST SSDF beschreiben.
 - Die Rolle von Change Management und integrierten Produktteams bei der sicheren Entwicklung erklären.
+:::
 
 ## Zusammenfassung
 

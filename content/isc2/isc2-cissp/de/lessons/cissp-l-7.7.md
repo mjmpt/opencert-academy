@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.7
 lang: de
-title: "Erkennungs- und Präventivmaßnahmen betreiben und warten"
-summary: "Betrieb von Firewalls, IDS und IPS, Allow- und Deny-Listen, Sicherheitsdiensten Dritter, Sandboxing, Honeypots, Anti-Malware sowie auf Machine Learning basierenden Werkzeugen, damit sie funktionsfähig bleiben, abgestimmt sind und geprüft werden."
+title: Erkennungs- und Präventivmaßnahmen betreiben und warten
+summary: Betrieb von Firewalls, IDS und IPS, Allow- und Deny-Listen, Sicherheitsdiensten Dritter, Sandboxing, Honeypots, Anti-Malware sowie auf
+  Machine Learning basierenden Werkzeugen, damit sie funktionsfähig bleiben, abgestimmt sind und geprüft werden.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-11-25
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/glossary/term/honeypot
+  title: Honeypot (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - honeypot
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-11-25
+  expect:
+  - malware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Logistikunternehmen verfügte auf dem Papier über einen guten Sicherheits-Stack: Next-Generation-Firewalls, ein IPS, eine E-Mail-Sandbox und EDR auf jedem Laptop. Eine Überprüfung nach einem durch Phishing ausgelösten Einbruch zeigt, wie er in der Praxis verfallen war. Die Firewall enthielt 3.800 Regeln, darunter 900 „any any“-Regeln aus alten Projekten. Das IPS lief im reinen Erkennungsmodus, weil eine Regel einmal eine Geschäftsanwendung blockiert hatte. Die E-Mail-Sandbox wurde für eine Liste „vertrauenswürdiger“ Partner-Domains umgangen, von denen eine kompromittiert war. Und EDR war auf 11 Prozent der Laptops von Benutzern mit lokalen Admin-Rechten deaktiviert worden. Die Botschaft des CISO an das Betriebsteam ist kurz: „Kontrollen zu kaufen ist nicht dasselbe, wie sie zu betreiben.“
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,22 +122,28 @@ MDR:         Anbietervertrag aktualisiert mit 15-Minuten-Eskalation bei kritisch
 | IPS-Signaturen im Blockiermodus (hohe Zuverlässigkeit) | 100% |
 | Sandbox-Ausnahmeeinträge | 0 ohne dokumentierte Ausnahme |
 
-## Häufige Fehler
+:::predict Der Agent auf einem Lagerendgerät meldet einen einwandfreien Zustand, doch seine letzte zentrale Rückmeldung liegt vier Tage zurück. Welche Schlussfolgerung sollte die Analystin ziehen?
+Der Schutzstatus des Endgeräts ist nicht verifiziert. Prüfen Sie den Verwaltungsdienst und die Verbindung des Endgeräts. Bestätigen Sie den lokalen Richtlinien- und Signaturstatus anhand genehmigter Zustandsaufzeichnungen und erstellen Sie ein Vorfall- oder Wartungsticket, falls die Meldelücke bestehen bleibt. Zählen Sie das Gerät erst dann als überwacht, wenn aktuelle Belege den Zustand bestätigen.
+:::
 
+Eine Kontrollprüfung sollte jedes Werkzeug mit einem festgelegten Sicherheitszweck und einer verantwortlichen Person verknüpfen. In einem Logistikunternehmen kann eine Firewallregel einen Lagerdienst schützen, während der Endgeräteschutz die Arbeitsplätze der Beschäftigten absichert. Das Team sollte für jede Kontrolle System, erwartetes Verhalten, Ziel der Meldungen und Überprüfungsdatum festhalten. Ein Dashboard, das die Installation eines Agenten zeigt, beweist nicht, dass dieser wie vorgesehen meldet oder blockiert. Eine sichere Validierung verwendet genehmigte Testereignisse, den Zustandsstatus des Anbieters und dokumentierte Konfigurationsprüfungen. Die Analystin hält das Ergebnis fest und eröffnet ein Änderungsticket, wenn eine Kontrolle veraltet oder falsch konfiguriert ist. Diese Belege helfen außerdem, eine Abdeckungslücke von einer Überwachungslücke zu unterscheiden. Bei einem Ausfall sollte die Reaktion den vorgesehenen Schutz wiederherstellen, den Zeitraum der möglichen Gefährdung bewerten und die verantwortliche Person informieren. Eine erneute Prüfung nach der Behebung bestätigt, dass die Korrektur funktioniert hat. Die Aufzeichnung unterstützt betriebliche Entscheidungen, ohne die Anzahl der Werkzeuge mit dem erreichten Schutz gleichzusetzen.
+
+:::warning Häufige Fehler
 - **Regelwucher.** Firewalls sammeln breite, ungenutzte Regeln an; prüfen Sie sie und setzen Sie Ablaufdaten.
 - **IPS dauerhaft im reinen Erkennungsmodus lassen.** Stimmen Sie Regeln ab und wechseln Sie schrittweise in den Präventionsmodus.
 - **Ausnahmelisten für „vertrauenswürdige“ Partner.** Auch vertrauenswürdige Partner werden kompromittiert.
 - **Benutzern erlauben, den Endpunktschutz zu deaktivieren.** Nutzen Sie Tamper Protection und entfernen Sie lokale Admin-Rechte.
 - **Honeypots einsetzen, von denen aus andere angegriffen werden können.** Isolieren Sie sie sorgfältig.
 - **Ausgaben von Machine Learning blind vertrauen.** Messen und überprüfen Sie die Ergebnisse.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben, wie Firewalls, IDS und IPS wirksam betrieben werden.
 - Allow-Listen und Deny-Listen vergleichen.
 - Sandboxing, Honeypots und Honeytokens sowie deren Grenzen erklären.
 - Die erforderliche Aufsicht über Sicherheitsdienste Dritter beschreiben.
 - Rolle und Grenzen von Anti-Malware- und Machine-Learning-Werkzeugen erläutern.
+:::
 
 ## Zusammenfassung
 

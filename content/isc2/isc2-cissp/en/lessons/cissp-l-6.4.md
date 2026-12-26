@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce company receives its annual penetration test report: 180 pages, 214 findings, most of them rated "medium" by the scanner the testers used. The CIO forwards it to the infrastructure team with one line: "Fix all of this." Three months later, 30 findings are closed, mostly the easy ones, while the one finding that allowed the testers to take over a payment administrator account is still open because it needs a code change. The CISO decides that the problem was not the test but what happened after it. Test output must be analyzed, prioritized by real risk, reported to the right people and tracked to closure, with exceptions handled formally.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,30 @@ Compensating controls: isolated VLAN, inbound only from print queue server, EDR,
 Residual risk: medium. Accepted by: VP Operations. Expires: 2027-06-30 (vendor upgrade due)
 ```
 
-## Common pitfalls
+### Decide whether an exception is defensible
 
+The payment team cannot complete a planned code change before the stated remediation date because the payment gateway vendor must certify the release. The finding remains open: the affected administrator function is internet-facing and its business impact is high. The service owner proposes an exception. The security analyst documents the dependency, the affected version, and the proposed temporary controls, including limiting the administrative route to an approved management path and reviewing its access logs. The authorized business risk owner evaluates the remaining exposure and records the decision with an expiry date tied to the vendor release window. The analyst does not close the original finding merely because the exception is approved. The record distinguishes remediation from temporary risk acceptance, and the follow-up date prompts review if the release slips. When the code change is installed, the team retests the original condition and closes the finding only after evidence shows the weakness is corrected. This keeps the report honest about both residual exposure and verified repair.
+
+:::predict The payment administrator finding remains open because the vendor must certify the code change. The service owner proposes temporary access restrictions and log review. What makes this an acceptable exception record?
+Record the reason, affected finding, compensating controls and residual risk. Obtain acceptance from a manager authorized for that risk, set an expiry date, and keep the finding open until a retest verifies the eventual fix. Approval documents a time-limited decision; it does not prove remediation. The report should show the exception owner and next review date beside its status. That lets management distinguish accepted residual risk from findings already retested and closed.
+:::
+
+:::warning Common pitfalls
 - **Forwarding raw reports.** Unvalidated, ungrouped findings overwhelm teams and hide what matters.
 - **Prioritizing by scanner score alone.** Context changes risk.
 - **Fixing the easy items first.** Visible progress can hide critical open risks.
 - **Closing findings without retest.** A fix that did not work is still a finding.
 - **Exceptions without expiry or proper approval.** They turn into permanent, unowned risk.
 - **Publishing a third-party flaw before the vendor can respond.** Use coordinated disclosure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how to validate, group, root-cause and prioritize test results.
 - Write findings and summaries suitable for executives, managers and technical staff.
 - Explain remediation tracking, retesting and service levels.
 - Describe exception handling: compensating controls, accountable approval and expiry.
 - Explain ethical, coordinated disclosure of vulnerabilities in third-party products.
+:::
 
 ## Summary
 

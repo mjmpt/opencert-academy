@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.3
 lang: de
-title: "Kontrollen auf Basis der Systemsicherheitsanforderungen auswählen"
-summary: "Von Anforderungen zu Kontrollen: Baselines, Evaluationskriterien, Zertifizierung und Autorisierung."
+title: Kontrollen auf Basis der Systemsicherheitsanforderungen auswählen
+summary: 'Von Anforderungen zu Kontrollen: Baselines, Evaluationskriterien, Zertifizierung und Autorisierung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final
+  title: SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)
+  checked: 2026-11-23
+  expect:
+  - control baselines
+- url: https://csrc.nist.gov/glossary/term/common_criteria
+  title: Common Criteria (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - common criteria
+- url: https://csrc.nist.gov/glossary/term/authorization_to_operate
+  title: Authorization to operate (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Krankenhausgruppe beschafft eine neue Plattform für Patientenakten sowie eine Reihe von Gateways für Medizingeräte. Dem Einkauf liegen zwei Angebote vor. Ein Anbieter offeriert ein Produkt mit Zertifikat aus einer unabhängigen Evaluation. Der andere bezeichnet sein Produkt als „Bankenniveau“ und verweist auf interne Tests. Das Krankenhaus muss das Gesundheitsdatenschutzrecht einhalten, und seine Risikobewertung stuft den Schaden bei Vertraulichkeit und Verfügbarkeit als hoch ein. Die Sicherheitsarchitektin muss Kontrollen auf Grundlage der Systemanforderungen auswählen, festlegen, wie viel Assurance erforderlich ist, und verstehen, wie die interne Betriebsgenehmigung (Autorisierung) mit der externen Produktevaluation zusammenhängt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -98,22 +126,78 @@ Entscheidung: A bevorzugt; prüfen, ob evaluierte Konfiguration einsetzbar ist;
 
 Nach der Implementierung prüft ein unabhängiger Assessor die Kontrollen, und ein Bericht listet Feststellungen auf. Der Authorizing Official (eine leitende Führungskraft) prüft das Restrisiko und unterzeichnet eine ATO zusammen mit einem Plan of Action and Milestones (POA&M) zur Behebung offener Punkte. Kontinuierliches Monitoring hält das Bild aktuell.
 
-## Häufige Fehler
+:::predict Nachweis: Ein Anbieterzertifikat deckt den Kerndienst einer Plattform ab. Das Krankenhaus plant jedoch eine andere Identitätsintegration und Speicherkonfiguration. Welche Nachweise muss das Team vor der Auswahl von Kontrollen vergleichen?
+Den Bewertungsumfang und die Annahmen des Zertifikats mit der geplanten Identitätsintegration, Speicherung und Betriebsumgebung des Krankenhauses vergleichen. Nachweise zu diesen Komponenten anfordern und anschließend anwendbare Basismaßnahmen der tatsächlichen Bereitstellung zuordnen sowie Rollenzuordnung, Entfernung von Konten und Protokollzuordnung zu Personen testen. Das Plattformzertifikat belegt nicht, dass lokale Integrationen die Anforderungen des Krankenhauses erfüllen.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Zertifikatsumfang und Sicherheitsziel lesen und dann die bewertete Konfiguration mit der geplanten Bereitstellung vergleichen. Feststellen, welche Komponenten, Schnittstellen, Annahmen und Betriebsbedingungen einbezogen waren. Ein Zertifikat stützt eine klar umrissene Aussage zur Bewertung. Es belegt nicht, dass die Identitätsintegration, Speicherung oder übernommenen Kontrollen des Krankenhauses wirksam sind. Das Krankenhaussystem nach Auswirkung einstufen, eine passende Kontrollbasis auswählen und mit dokumentierten Gründen anpassen. Jede Anforderung einer Umsetzung zuordnen und festhalten, ob der Anbieter oder das Krankenhaus dafür verantwortlich ist. Für die Identitätsintegration Konfigurationsnachweise anfordern und Rollenzuordnung, Kontenentfernung und Protokollzuordnung zu Personen testen. Für die Speicherung genehmigte Verschlüsselungs- und Wiederherstellungsverfahren prüfen. Umgesetzte Kontrollen bewerten und Feststellungen dokumentieren, bevor die genehmigende Stelle das Restrisiko prüft. Fehlt eine erforderliche Kontrolle, entscheiden, ob der Entwurf geändert, eine kompensierende Kontrolle ergänzt oder der Vorschlag abgelehnt wird. Der Entscheidungsdatensatz sollte Umfang, Nachweise, Verantwortliche, offene Feststellungen und Überwachungsaufgaben nennen. Werden beide Anbieter anhand derselben Anforderungen verglichen, kann weder eine Werbeaussage noch eine Bewertungsstufe eine systemspezifische Risikentscheidung ersetzen.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-3-3-md",
+  "type": "branch",
+  "title": "Bewertungsumfang an die Bereitstellung anpassen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein Produktzertifikat deckt die Kernplattform ab, nicht jedoch die Identitätsintegration des Krankenhauses. Welche Nachweise sollte der Einkauf anfordern?",
+      "choices": [
+        {
+          "label": "Das Zertifikat als Nachweis behandeln, dass die gesamte Bereitstellung die Anforderungen erfüllt.",
+          "verdict": "avoid",
+          "outcome": "Die Integrations- und Speicherkontrollen des Krankenhauses sind durch die Zertifikatsnachweise nicht abgedeckt.",
+          "explain": "Ein Zertifikat belegt nur den angegebenen Bewertungsumfang und die dazugehörigen Annahmen."
+        },
+        {
+          "label": "Den bewerteten Umfang mit der geplanten Konfiguration vergleichen und Nachweise zur Integration einholen.",
+          "verdict": "best",
+          "outcome": "Der Einkauf beschafft Nachweise zur geplanten Identitäts- und Speicherkonfiguration.",
+          "explain": "Lokale Komponenten mit den Anforderungen vergleichen, statt die Plattformaussage auf sie auszuweiten.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ein Kontrolltest stellt eine fehlende Zuordnung im Prüfprotokoll fest. Was ist als Nächstes zu entscheiden?",
+      "choices": [
+        {
+          "label": "Die Feststellung schließen, weil andere Funktionstests bestanden wurden.",
+          "verdict": "avoid",
+          "outcome": "Die regulierte Änderung bleibt trotz bestandener allgemeiner Funktionen keiner Person zugeordnet.",
+          "explain": "Erfolgreiche Funktionen erfüllen die fehlende Protokollierungsanforderung nicht."
+        },
+        {
+          "label": "Die Feststellung dokumentieren und vor der Genehmigung beheben oder eine dokumentierte Risikentscheidung einholen.",
+          "verdict": "best",
+          "outcome": "Die Genehmigung erfolgt erst nach korrigierter Zuordnung oder dokumentierter, befugter Risikentscheidung.",
+          "explain": "Die Feststellung bleibt offen, bis ein konkretes Kontrollergebnis oder eine genehmigte Ausnahme dokumentiert ist."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Kontrollen aus einem Produktkatalog wählen.** Beginnen Sie bei Anforderungen und Risiko.
 - **Ein Common-Criteria-Zertifikat als Sicherheitsgarantie in der eigenen Umgebung lesen.** Es gilt nur für eine bestimmte Konfiguration und ein bestimmtes Target.
 - **EAL mit Stärke verwechseln.** Er misst die Gründlichkeit der Evaluation.
 - **Eine Baseline ohne Tailoring übernehmen.** Sie zahlen für irrelevante Kontrollen und übersehen spezifische Anforderungen.
 - **Autorisierung überspringen.** Ein Betrieb ohne formale Risikoentscheidung lässt keinen verantwortlichen Eigentümer.
 - **Geerbte Kontrollen ignorieren.** Vererbung spart Aufwand, muss aber dokumentiert und überprüft werden.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Folgen Sie der Abfolge Categorize, Select, Tailor, Implement, Assess, Authorize, Monitor.
 - Erklären Sie Common-Criteria-Begriffe: TOE, Protection Profile, Security Target, EAL.
 - Unterscheiden Sie Zertifizierung (technische Evaluation) von Akkreditierung oder Autorisierung (Risikoakzeptanz durch das Management).
 - Wählen Sie Kontrollen anhand von Schadensstufen, Kosten-Nutzen-Verhältnis und betrieblichen Rahmenbedingungen aus.
 - Erkennen Sie die FIPS-140-Validierung als Assurance für kryptografische Module, nicht für ein Gesamtsystem.
+:::
 
 ## Zusammenfassung
 

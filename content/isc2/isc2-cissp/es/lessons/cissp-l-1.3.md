@@ -1,14 +1,38 @@
 ---
 id: cissp-l-1.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.3
 lang: es
-title: "Gobierno de la seguridad: alineación, roles, diligencia debida y cuidado debido, marcos"
-summary: "Cómo el gobierno de la seguridad se vincula con los objetivos del negocio, quién rinde cuentas, la diferencia entre cuidado debido y diligencia debida, y dónde encajan los marcos de control."
+title: 'Gobierno de la seguridad: alineación, roles, diligencia debida y cuidado debido, marcos'
+summary: Cómo el gobierno de la seguridad se vincula con los objetivos del negocio, quién rinde cuentas, la diferencia entre cuidado debido y
+  diligencia debida, y dónde encajan los marcos de control.
+origin: ai-draft
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - cybersecurity framework
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: SP 800-39, Managing Information Security Risk (NIST)
+  checked: 2026-11-23
+  expect:
+  - managing information security risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística de tamaño mediano es comprada por un grupo más grande. Los nuevos propietarios piden una declaración de una página que indique quién responde de la seguridad, cómo se vincula el programa con los objetivos del negocio y qué marco sigue la empresa. La situación actual es informal: el responsable de TI es el "dueño" de la seguridad, nadie informa a la junta, los presupuestos se fijan una vez al año sin relación con el riesgo, y tres unidades de negocio usan herramientas distintas. El nuevo responsable de seguridad tiene 90 días para proponer una estructura de gobierno que la junta pueda entender, financiar y auditar.
+:::
 
 ## Lo que necesita saber
 ### Gobierno frente a gestión
@@ -93,22 +117,26 @@ Un resumen del gobierno para la junta puede caber en una tabla.
 
 Tras una brecha causada por un servidor sin parchear, los reguladores preguntan: ¿ejerció la empresa diligencia debida y cuidado debido? La evidencia: un análisis de vulnerabilidades (diligencia) detectó la falla 40 días antes, el ticket seguía abierto y nadie aplicó el parche (falta de cuidado). Una solución de gobierno es una regla según la cual los fallos críticos tienen un plazo definido, un responsable y una escalada si se incumple.
 
-## Errores comunes
+:::predict Evidencia: después de una adquisición, las unidades de negocio usan herramientas de seguridad distintas, los presupuestos no guardan relación con el riesgo y ningún informe de seguridad llega al consejo de administración. ¿Quién debe marcar el rumbo y qué debe presentar la dirección de Seguridad?
+El consejo de administración y la alta dirección deben fijar los objetivos, la tolerancia al riesgo y las responsabilidades. La dirección de Seguridad debe proponer un programa alineado con los objetivos de negocio, asignar las responsabilidades operativas e informar medidas significativas de riesgo y garantía para la supervisión de la dirección. Un marco puede organizar el trabajo, pero elegir uno no establece por sí mismo la gobernanza. La dirección debe mostrar cómo las prioridades respaldan la misión logística, dónde corresponden las decisiones y cómo sabrán los líderes si funcionan los controles acordados. Así, el consejo dispone de una base para financiar y revisar el programa sin trasladar su responsabilidad de gobernanza al equipo de TI.
+:::
 
+:::warning Errores comunes
 - **Situar la seguridad solo dentro de TI.** El programa necesita autoridad y visibilidad en todas las unidades de negocio, y a menudo una línea de informe a una función de riesgos o de auditoría independiente de las operaciones.
 - **Confundir rendición de cuentas con responsabilidad.** El CISO puede dirigir el programa, pero el equipo directivo sigue siendo responsable.
 - **Escribir la estrategia sin aportaciones del negocio.** Una estrategia que ignora los objetivos de ingresos no obtendrá financiación.
 - **Mezclar cuidado debido y diligencia debida.** Una es investigación y la otra es acción.
 - **Adoptar un marco por completo.** Adapte los controles al riesgo y al contexto, y documente las razones de las exclusiones.
 - **Medir solo la actividad técnica.** Las juntas quieren medidas de riesgo y de resultados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija la respuesta que vincula la seguridad con los objetivos del negocio y que sitúa la rendición de cuentas en la alta dirección.
 - Distingue el cuidado debido de la diligencia debida y reconoce el estándar de la persona prudente.
 - Asocie los roles (propietario, custodio, comité directivo, auditor) con sus deberes.
 - Conoce para qué sirven los principales marcos, y que los marcos se adaptan, no se copian.
 - Reconoce que el gobierno fija la dirección, la supervisión y el apetito, mientras que la gestión implanta.
+:::
 
 ## Resumen
 

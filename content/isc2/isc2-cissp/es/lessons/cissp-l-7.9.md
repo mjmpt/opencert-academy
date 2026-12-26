@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.9
 lang: es
-title: "Comprender y participar en los procesos de gestión de cambios"
-summary: "Cómo se solicitan, evalúan, aprueban, prueban, implementan, documentan y revisan los cambios, los tipos de cambio, el papel del comité asesor de cambios y el lugar de la seguridad en cada paso."
+title: Comprender y participar en los procesos de gestión de cambios
+summary: Cómo se solicitan, evalúan, aprueban, prueban, implementan, documentan y revisan los cambios, los tipos de cambio, el papel del comité
+  asesor de cambios y el lugar de la seguridad en cada paso.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_control
+  title: Configuration control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - configuration control
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: SP 800-128, Guide for Security-Focused Configuration Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - configuration management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un viernes por la tarde, una caída deja sin funcionar durante tres horas el proceso de pago de un comercio en línea. La causa: un ingeniero de red cambió una regla del cortafuegos para ayudar a un desarrollador a probar un nuevo proveedor de pagos. El cambio no quedó registrado, nadie más lo revisó, se hizo directamente en producción y, por error, se eliminó la regla antigua que protegía la base de datos. Cuando el ingeniero intentó deshacerlo, no recordaba el ajuste anterior exacto. El lunes, el CIO pide a los responsables de seguridad y de operaciones que expliquen cómo deben gestionarse los cambios y cómo participa la seguridad. La respuesta es un proceso de gestión de cambios lo bastante rápido para usarlo y lo bastante riguroso para que importe.
+:::
 
 ## Lo que necesita saber
 ### Por qué la gestión de cambios
@@ -81,22 +105,28 @@ Marcha atrás:   configuración guardada de antes del cambio; comando de restaur
 
 El comercio añade detección automática: cualquier cambio en el cortafuegos sin ticket correspondiente genera una alerta al SOC en minutos. Se amplían los cambios estándar para que el trabajo rutinario sea rápido, lo que elimina la principal excusa para saltarse el proceso.
 
-## Errores comunes
+:::predict Una actualización del cortafuegos restableció el servicio durante una interrupción, pero el ticket de emergencia no incluye el conjunto final de reglas y la persona revisora habitual no estaba disponible. ¿Qué debe ocurrir ahora?
+Quien implementó el cambio debe adjuntar la configuración real y la evidencia de la interrupción, identificar los servicios afectados y solicitar cuanto antes una revisión retrospectiva de la persona autorizada responsable. El equipo debe comparar la regla activa con el acceso mínimo necesario, eliminar cualquier exceso y documentar las acciones posteriores y la aprobación.
+:::
 
+Un registro de cambios es útil solo si describe el alcance real y ofrece a quienes lo revisan información suficiente para decidir. En el cambio del cortafuegos, la solicitud debe identificar la necesidad empresarial, el origen y el destino, el servicio, la persona responsable, la duración y los sistemas que dependen de la regla. La revisión del impacto de seguridad comprueba si el acceso propuesto es más amplio de lo necesario y si los registros permiten observar su uso. El plan de pruebas debe indicar el resultado esperado y quién lo verificará. El plan de reversión debe ser viable durante la misma ventana de cambio, con una versión de configuración conocida y autoridad para restaurarla. Después de implementar, compare la configuración activa con la solicitud aprobada y adjunte evidencia. Si una interrupción obliga a actuar de emergencia, registre cuanto antes el motivo y el cambio realizado. Una revisión posterior debe comprobar tanto el restablecimiento del servicio como el cumplimiento de las políticas. Estos pasos permiten que la gestión de cambios controle el riesgo y, a la vez, facilite el trabajo necesario.
+
+:::warning Errores comunes
 - **Cambios no registrados.** Provocan caídas y ocultan ataques.
 - **No tener plan de marcha atrás.** Sin el estado anterior, la recuperación tarda horas.
 - **Un CAB para todo.** Los procesos lentos y burocráticos se saltan; use cambios estándar.
 - **La emergencia como excusa.** Los cambios de emergencia siguen necesitando registro y revisión.
 - **Ignorar el impacto en seguridad.** Los cambios en controles, accesos y flujos de datos necesitan una mirada de seguridad.
 - **No actualizar las líneas base ni la documentación.** La detección de desviaciones marca entonces cambios aprobados o no detecta los reales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene los pasos de la gestión de cambios y explique cada uno.
 - Distingue los cambios estándar, normales y de emergencia.
 - Describa el papel del CAB y el papel de la seguridad en la gestión de cambios.
 - Explique el análisis de impacto en seguridad y la planificación de la marcha atrás.
 - Relacione la gestión de cambios con la gestión de configuración y la detección de cambios no autorizados.
+:::
 
 ## Resumen
 

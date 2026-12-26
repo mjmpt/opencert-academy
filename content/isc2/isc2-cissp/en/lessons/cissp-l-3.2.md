@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A defense contractor builds a document management system for a program with several classification levels, and a bank builds a trading platform where advisers must not see conflicting clients. In each project, someone asks for a formal reason why the access rules are correct, not just a list of permissions. A junior engineer proposes "let senior staff read everything and write anywhere". The architect explains that formal security models exist to describe, in precise rules, which flows of information are allowed, and that each one protects a different property. The task is to pick the model that matches the requirement, and to know which rule would stop the proposal.
+:::
 
 ## What you need to know
 
@@ -146,22 +146,32 @@ The last line shows why confidentiality models alone are not enough for integrit
 
 An adviser first opens Client A (a bank). The system records that she touched bank A. A later request for Client B, a direct competitor, is refused because it would create a conflict. A request for an unrelated retailer is allowed.
 
-## Common pitfalls
+:::predict Evidence: A records clerk can view confidential files outside her assigned unit, while a supervisor needs temporary access to one case. Which policy and enforcement checks should be reviewed?
+Remove the clerk’s access beyond her assigned unit and scope the supervisor’s temporary grant to the named case, purpose, and time window. Verify both allowed and denied requests, confirm expiry or revocation, and inspect the effective permissions after the change. A ticket alone does not prove that the authorization boundary is enforced.
+:::
 
+### Worked example: Applying the decision
+
+Start with the organization’s access policy and the relevant model, then inspect the actual authorization decision. The clerk’s broad access suggests that permissions may not reflect job need. The supervisor’s temporary request needs a case, purpose, duration, and accountable approval. Under role based access control, the assigned role should grant only routine duties. An attribute or relationship check can further restrict a record to the supervisor’s unit or named case. A reference monitor should mediate each request, use current identity and resource attributes, and create an audit event. The test should cover both allowed and denied cases: the supervisor can open the approved case during the window, cannot open unrelated cases, and loses the temporary grant at expiry. A security administrator should verify the effective permission after the change rather than relying only on a ticket saying it was completed. If the application caches authorization data, test how quickly revocation takes effect. Record the request, approver, scope, start and end time, and review outcome. This connects policy, implementation, and evidence without granting a standing exception.
+
+
+
+:::warning Common pitfalls
 - **Mixing up BLP and Biba directions.** BLP protects secrecy (no read up, no write down). Biba protects integrity (no read down, no write up).
 - **Thinking models are products.** They are rule sets to guide design and evaluation.
 - **Using DAC where mandatory rules are required.** Owners can share and leak data.
 - **Forgetting covert channels.** Formal models do not remove all of them.
 - **Assuming one model covers everything.** Real systems combine several.
 - **Confusing the reference monitor concept with the security kernel.** The kernel implements the monitor.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the rules of Bell-LaPadula, Biba and Clark-Wilson and match each to its property.
 - Recognize Brewer-Nash for conflict of interest and Graham-Denning or Take-Grant for rights management.
 - Describe the reference monitor, security kernel and TCB.
 - Distinguish DAC, MAC, RBAC and ABAC.
 - Identify violations of a model in a short scenario.
+:::
 
 ## Summary
 

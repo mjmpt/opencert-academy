@@ -1,14 +1,38 @@
 ---
 id: cissp-l-8.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.4
 lang: es
-title: "Evaluar el impacto de seguridad del software adquirido"
-summary: "Evaluar el software que compras o adopta: producto comercial listo para usar (COTS), código abierto, desarrollo de terceros, servicios gestionados y servicios en la nube en IaaS, PaaS y SaaS, usando la gestión de riesgos de la cadena de suministro, las SBOM y los contratos."
+title: Evaluar el impacto de seguridad del software adquirido
+summary: 'Evaluar el software que compras o adopta: producto comercial listo para usar (COTS), código abierto, desarrollo de terceros, servicios
+  gestionados y servicios en la nube en IaaS, PaaS y SaaS, usando la gestión de riesgos de la cadena de suministro, las SBOM y los contratos.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (NIST)
+  checked: 2026-11-25
+  expect:
+  - supply chain
+- url: https://www.cisa.gov/sbom
+  title: Software Bill of Materials (CISA)
+  checked: 2026-11-25
+  expect:
+  - software bill of materials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo hospitalario planea tres compras de software en un mismo trimestre: un sistema comercial de imagen radiológica instalado en el propio centro, una biblioteca de análisis de código abierto que quiere usar su equipo de datos y una plataforma SaaS de programación de citas para 20.000 pacientes. El año pasado, una vulnerabilidad en una biblioteca de registro muy extendida afectó a decenas de productos que el hospital tenía, y tardaron semanas en averiguar cuáles estaban afectados. El CISO quiere una forma repetible de evaluar el impacto de seguridad del software adquirido, tanto antes de la compra como durante su uso, y saber qué contiene cada producto.
+:::
 
 ## Lo que necesita saber
 ### Por qué el software adquirido necesita evaluación
@@ -84,22 +108,73 @@ Plataforma de citas (SaaS)
 
 Cuando se anuncia una nueva falla en un componente común, el equipo de seguridad busca en el inventario de SBOM y encuentra los productos afectados en minutos, y después consulta los avisos de los proveedores para saber el estado de la corrección.
 
-## Errores comunes
+:::predict El proveedor de programación ofrece un informe de auditoría actual, pero su alcance excluye el servicio de inquilino que almacenará datos de pacientes. ¿Es suficiente el informe para aprobarlo?
+No. Solicite evidencia que cubra el servicio de inquilino y sus controles pertinentes, como un informe independiente de alcance adecuado o documentación específica de los controles. Verifique las responsabilidades del cliente y los compromisos contractuales sobre acceso, notificación de incidentes, devolución y eliminación de datos. Mantenga abierta la brecha de alcance hasta que la evidencia o una decisión de riesgo autorizada la resuelva.
+:::
+```oca-lab
+{
+  "id": "cissp-8-4-supplier-scope",
+  "type": "branch",
+  "title": "Evaluar la evidencia del proveedor",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Un hospital considera un servicio SaaS de programación para registros de pacientes. El informe de auditoría del proveedor excluye el servicio de inquilino. ¿Qué debe solicitar el área de compras?",
+      "choices": [
+        {
+          "label": "Evidencia que cubra el servicio de inquilino y sus controles pertinentes",
+          "verdict": "best",
+          "outcome": "La evaluación abarca el servicio y los datos del uso propuesto.",
+          "explain": "El alcance de auditoría debe coincidir con el servicio evaluado.",
+          "next": "terms"
+        },
+        {
+          "label": "Aprobar basándose en el nombre del proveedor y el resumen general del informe",
+          "verdict": "avoid",
+          "outcome": "Sigue habiendo una brecha importante de evidencia sobre el servicio de inquilino.",
+          "explain": "Un informe no puede respaldar conclusiones sobre un servicio que excluye."
+        }
+      ]
+    },
+    "terms": {
+      "prompt": "El proveedor entrega un informe de alcance adecuado, pero el borrador del contrato no menciona la notificación de brechas ni la devolución de datos de pacientes. ¿Qué debe hacer el hospital?",
+      "choices": [
+        {
+          "label": "Continuar y negociar el manejo de datos solo si termina el servicio",
+          "verdict": "avoid",
+          "outcome": "El hospital podría carecer de obligaciones exigibles sobre incidentes y salida del servicio.",
+          "explain": "Es más difícil asegurar las condiciones de salida y de incidentes después de firmar."
+        },
+        {
+          "label": "Resolver antes de la aprobación las condiciones de notificación, devolución y eliminación de datos",
+          "verdict": "best",
+          "outcome": "El contrato define obligaciones clave para incidentes y la salida del servicio.",
+          "explain": "Las condiciones contractuales explicitan las expectativas y responsabilidades del proveedor."
+        }
+      ]
+    }
+  }
+}
+```
 
+El hospital debe evaluar al proveedor según el servicio que realmente utilizará y los datos que manejará. Un informe de auditoría solo es útil después de verificar su período, alcance, excepciones y controles complementarios que correspondan al cliente. Un cuestionario de seguridad puede identificar brechas, pero las respuestas deben estar respaldadas por evidencia, como políticas, resúmenes de pruebas o condiciones contractuales. Para la plataforma de programación, el hospital debe verificar qué ajustes de identidad controla, cómo se exportan los registros de pacientes y qué ocurre con las copias de seguridad al finalizar el contrato. Para el producto de imágenes, los compromisos de aplicar parches son importantes junto con la capacidad del proveedor de ofrecer un proceso seguro de actualización para el entorno instalado. Una SBOM permite conocer los componentes, pero el comprador también necesita recibir actualizaciones y relacionar los hallazgos de componentes con las versiones afectadas del producto. Estas comprobaciones deben ser proporcionales al impacto empresarial y repetirse cuando cambien el proveedor, el producto o el uso. Compras, seguridad, el área jurídica y las personas responsables del servicio aportan evidencia distinta. El registro de la decisión debe indicar las brechas sin resolver y quién responde por aceptarlas.
+
+:::warning Errores comunes
 - **Suponer que el proveedor se encarga de toda la seguridad.** La responsabilidad compartida deja trabajo real para el cliente.
 - **Usar código abierto sin comprobar la salud del proyecto.** Los componentes sin mantenimiento siguen siendo vulnerables.
 - **Comprar sin cláusulas de seguridad en el contrato.** Después de la firma, la capacidad de presión desaparece.
 - **Leer informes de auditoría sin revisar el alcance.** El servicio que usa puede estar excluido.
 - **No tener inventario de componentes.** Sin SBOM, el análisis de impacto tarda semanas.
 - **Olvidar el fin de soporte y la salida.** Planifique el final antes de empezar.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Compare los riesgos del software COTS, de código abierto, a medida, gestionado y en la nube.
 - Explique la responsabilidad compartida en IaaS, PaaS y SaaS.
 - Describa las SBOM y cómo apoyan la respuesta a vulnerabilidades.
 - Enumere los métodos de evaluación y las cláusulas contractuales para el software adquirido.
 - Explique el seguimiento continuo de los proveedores en la gestión de riesgos de la cadena de suministro.
+:::
 
 ## Resumen
 

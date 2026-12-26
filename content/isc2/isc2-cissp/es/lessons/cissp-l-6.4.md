@@ -1,14 +1,38 @@
 ---
 id: cissp-l-6.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.4
 lang: es
-title: "Analizar los resultados de las pruebas y generar informes"
-summary: "Convertir los resultados brutos de las pruebas en decisiones: validación de hallazgos, priorización según el riesgo, informes claros para cada público, seguimiento de la corrección, gestión de excepciones y divulgación ética."
+title: Analizar los resultados de las pruebas y generar informes
+summary: 'Convertir los resultados brutos de las pruebas en decisiones: validación de hallazgos, priorización según el riesgo, informes claros
+  para cada público, seguimiento de la corrección, gestión de excepciones y divulgación ética.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+  title: Vulnerability assessment (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - vulnerability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de comercio electrónico recibe su informe anual de prueba de penetración: 180 páginas, 214 hallazgos, la mayoría calificados como "medios" por el escáner que usaron los evaluadores. El CIO lo reenvía al equipo de infraestructura con una sola frase: "Corrijan todo esto". Tres meses después, se han cerrado 30 hallazgos, sobre todo los fáciles, mientras que el único hallazgo que permitió a los evaluadores apoderarse de una cuenta de administrador de pagos sigue abierto porque requiere un cambio de código. El CISO decide que el problema no fue la prueba, sino lo que ocurrió después. Los resultados de las pruebas deben analizarse, priorizarse según el riesgo real, comunicarse a las personas adecuadas y seguirse hasta su cierre, y las excepciones deben gestionarse de forma formal.
+:::
 
 ## Lo que necesita saber
 ### De los resultados brutos a los hallazgos
@@ -95,22 +119,30 @@ Riesgo residual: medio. Aceptado por: vicepresidente de Operaciones. Caduca: 202
                  (actualización del proveedor prevista)
 ```
 
-## Errores comunes
+### Decidir si una excepción se puede justificar
 
+El equipo de pagos no puede completar un cambio de código previsto antes de la fecha de corrección indicada porque el proveedor de la pasarela de pago debe certificar la versión. El hallazgo sigue abierto: la función administrativa afectada está expuesta a Internet y su impacto en el negocio es alto. La persona responsable del servicio propone una excepción. La persona analista de seguridad documenta la dependencia, la versión afectada y los controles temporales propuestos, entre ellos limitar la ruta administrativa a una vía de gestión aprobada y revisar sus registros de acceso. La persona autorizada para aceptar el riesgo del negocio evalúa la exposición restante y registra la decisión con una fecha de vencimiento vinculada al período de publicación del proveedor. La persona analista no cierra el hallazgo original solo porque se aprobó la excepción. El registro distingue la corrección de la aceptación temporal del riesgo, y la fecha de seguimiento activa una revisión si se retrasa la versión. Cuando se instala el cambio de código, el equipo vuelve a probar la condición original y cierra el hallazgo solo cuando la evidencia demuestra que se corrigió la debilidad. Así, el informe refleja con precisión tanto la exposición residual como la reparación verificada.
+
+:::predict El hallazgo sobre la administración de pagos sigue abierto porque el proveedor debe certificar el cambio de código. La persona responsable del servicio propone restricciones temporales de acceso y una revisión de registros. ¿Qué hace que el registro de excepción sea aceptable?
+Registre el motivo, el hallazgo afectado, los controles compensatorios y el riesgo residual. Obtenga la aceptación de un gerente autorizado para ese riesgo, fije una fecha de vencimiento y mantenga abierto el hallazgo hasta que una nueva prueba verifique la corrección final. La aprobación documenta una decisión con plazo limitado, pero no demuestra que se haya corregido el problema. El informe debe mostrar junto al estado la persona responsable de la excepción y la fecha de la próxima revisión. Esto permite a la gerencia distinguir el riesgo residual aceptado de los hallazgos que ya se volvieron a probar y se cerraron.
+:::
+
+:::warning Errores comunes
 - **Reenviar los informes en bruto.** Los hallazgos sin validar ni agrupar abruman a los equipos y ocultan lo que importa.
 - **Priorizar solo por la puntuación del escáner.** El contexto cambia el riesgo.
 - **Corregir primero los elementos fáciles.** El progreso visible puede ocultar riesgos críticos abiertos.
 - **Cerrar hallazgos sin nueva prueba.** Una corrección que no funcionó sigue siendo un hallazgo.
 - **Excepciones sin caducidad ni aprobación adecuada.** Se convierten en riesgo permanente y sin responsable.
 - **Publicar un fallo de terceros antes de que el proveedor pueda responder.** Use la divulgación coordinada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa cómo validar, agrupar, buscar la causa raíz y priorizar los resultados de las pruebas.
 - Redacte hallazgos y resúmenes adecuados para directivos, responsables y personal técnico.
 - Explique el seguimiento de la corrección, la nueva prueba y los niveles de servicio.
 - Describa la gestión de excepciones: controles compensatorios, aprobación responsable y caducidad.
 - Explique la divulgación ética y coordinada de vulnerabilidades en productos de terceros.
+:::
 
 ## Resumen
 

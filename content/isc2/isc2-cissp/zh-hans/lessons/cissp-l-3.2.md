@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.2
 lang: zh-hans
-title: "安全模型：Bell-LaPadula、Biba、Clark-Wilson、Brewer-Nash 及其他"
-summary: "机密性和完整性规则背后的形式化模型，用通俗的语言加以解释。"
+title: 安全模型：Bell-LaPadula、Biba、Clark-Wilson、Brewer-Nash 及其他
+summary: 机密性和完整性规则背后的形式化模型，用通俗的语言加以解释。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/reference_monitor
+  title: Reference monitor (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - reference monitor
+- url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+  title: Trusted computing base (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted computing base
+- url: https://csrc.nist.gov/glossary/term/security_label
+  title: Security label (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家国防承包商为某个包含多个密级的项目开发文档管理系统，一家银行则在开发交易平台，要求投资顾问不得接触存在利益冲突的客户。在每个项目中，都有人要求给出访问规则正确的正式理由，而不只是一份权限清单。一名初级工程师提出：“让资深员工可以读取所有内容，并且可以随意写入。”架构师解释说，形式化安全模型的存在，就是用精确的规则描述哪些信息流动是允许的，而且每个模型保护的是不同的属性。任务是选择与需求相匹配的模型，并知道哪条规则会否决这一提议。
+:::
 
 ## 核心知识
 
@@ -125,22 +153,30 @@ Bob 写入 plan.doc         在基本 BLP 中允许（向上写入），但可�
 
 一名顾问首先打开客户 A（一家银行）。系统会记录她接触过银行 A。随后，一个针对客户 B（一家直接竞争对手）的请求被拒绝，因为这会产生利益冲突。而针对一家无关零售商的请求则被允许。
 
-## 常见误区
+:::predict 证据：一名档案员可以查看其所属部门之外的机密文件，而主管需要临时访问一个案件。应审查哪些策略和执行检查？
+移除档案员超出所属部门范围的访问权限，并将主管的临时授权限定到具名案件、用途和时间范围。核实允许和拒绝的请求，确认授权会到期或被撤销，并在变更后检查实际生效的权限。只有工单不能证明授权边界已得到执行。
+:::
 
+### 示例解析：应用决策
+
+先查看组织的访问策略和相关模型，再检查实际的授权决策。档案员权限过广，说明权限可能未依据岗位需求设置。主管的临时请求需要说明案件、用途、时长并由负责人批准。采用基于角色的访问控制时，分配的角色应只授予日常职责所需权限。还可以通过属性或关系检查，将记录访问进一步限制到主管所属部门或具名案件。每项请求都应由引用监控器进行调解，使用最新的身份和资源属性，并生成审计事件。测试应涵盖允许和拒绝的情况：主管可在授权时间内打开获批案件，无法打开无关案件，并在授权到期后失去临时权限。安全管理员应在变更后核实实际生效的权限，不能只依赖说明已完成的工单。如果应用会缓存授权数据，应测试撤销多久生效。记录请求、审批人、范围、开始和结束时间以及审查结果。这样可以将策略、实现和证据关联起来，而无需授予长期例外。
+
+:::warning 常见误区
 - **混淆 BLP 与 Biba 的方向。** BLP 保护保密性（不能向上读、不能向下写）。Biba 保护完整性（不能向下读、不能向上写）。
 - **把模型当作产品。** 模型是指导设计和评估的规则集。
 - **在需要强制规则的地方使用 DAC。** 所有者可以共享数据，也可能导致数据泄漏。
 - **忘记隐蔽信道。** 形式化模型并不能消除全部隐蔽信道。
 - **认为一个模型可以涵盖一切。** 实际系统通常会组合多个模型。
 - **把引用监视器概念与安全内核混为一谈。** 安全内核负责实现监视器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 Bell-LaPadula、Biba 和 Clark-Wilson 的规则，并将每个模型与其所保护的属性对应起来。
 - 识别用于利益冲突的 Brewer-Nash，以及用于权限管理的 Graham-Denning 或 Take-Grant。
 - 描述引用监视器、安全内核和 TCB。
 - 区分 DAC、MAC、RBAC 和 ABAC。
 - 在简短的场景中识别违反模型的行为。
+:::
 
 ## 总结
 

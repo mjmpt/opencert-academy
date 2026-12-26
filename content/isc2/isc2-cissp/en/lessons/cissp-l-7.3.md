@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ransomware incident at a retail chain spreads fastest through 60 store servers that were each built by hand over eight years. Some have remote desktop open to the internet, some have old local admin passwords, and no two are configured alike. During recovery the team discovers it cannot even list what software ran on each server. The CIO asks for a plan so that the next rebuild takes hours, not weeks, and so that a dangerous setting cannot quietly reappear. The answer is security-focused configuration management.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,26 @@ Configuration management needs clear roles. A configuration control board or the
 | Time to rebuild a store server | Days | 3 hours |
 | Drift events per month | Not measured | 14, mostly auto-reverted |
 
-## Common pitfalls
+:::predict A server differs from its approved baseline after an emergency change, and the service owner says the setting is needed but cannot find an approval record. What should configuration management record next?
+The owner should document the observed setting, affected service, business reason, risk, compensating controls, approver, and expiration or review date. The team should not silently overwrite the setting or treat the absence of a ticket as proof of malicious activity. Change management determines whether the exception is authorized; configuration management preserves what is running and compares it with the approved state. If the setting is unsafe, the service owner and change authority should plan a safe correction window. Monitoring should retain the evidence that showed the drift and alert if the exception changes again. A time limit prevents an emergency accommodation from becoming a permanent undocumented baseline. When the approved change is made, update the baseline and verify the resulting system state against it.
+:::
 
+:::warning Common pitfalls
 - **No inventory.** You cannot secure or rebuild what you cannot list.
 - **Baselines that nobody maintains.** A five-year-old baseline enforces old risks.
 - **Hand-built systems.** Each is unique and hard to recover.
 - **Ignoring drift.** Small manual changes add up to unknown states and hidden backdoors.
 - **Treating IaC pipelines as low risk.** They control everything; protect them like production.
 - **Confusing CM with change management.** One records and enforces configuration; the other approves changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain inventory, configuration items and the CMDB.
 - Describe baseline configurations and how they are created and maintained.
 - Explain provisioning from images and automation with infrastructure as code.
 - Describe configuration drift and its detection.
 - Relate configuration management to change management.
+:::
 
 ## Summary
 

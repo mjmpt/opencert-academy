@@ -1,14 +1,58 @@
 ---
 id: cissp-l-4.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.3
 lang: es
-title: "Implementar canales de comunicación seguros"
-summary: "Proteger la voz, el vídeo y la colaboración, el acceso remoto con VPN, ZTNA y bastiones, las comunicaciones de datos con TLS e IPsec, la conectividad con terceros, y las redes virtualizadas y en la nube."
+title: Implementar canales de comunicación seguros
+summary: Proteger la voz, el vídeo y la colaboración, el acceso remoto con VPN, ZTNA y bastiones, las comunicaciones de datos con TLS e IPsec,
+  la conectividad con terceros, y las redes virtualizadas y en la nube.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4303.html
+  title: RFC 4303, IP Encapsulating Security Payload (IETF)
+  checked: 2026-12-12
+  expect:
+  - inner IP header
+- url: https://www.rfc-editor.org/rfc/rfc4302.html
+  title: RFC 4302, IP Authentication Header (IETF)
+  checked: 2026-12-12
+  expect:
+  - origin authentication
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: SP 800-52 Rev. 2, Guidelines for TLS Implementations (NIST)
+  checked: 2026-11-25
+  expect:
+  - transport layer security
+- url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+  title: SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)
+  checked: 2026-11-25
+  expect:
+  - ipsec
+- url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  title: SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - telework
+- url: https://csrc.nist.gov/pubs/sp/800/58/final
+  title: SP 800-58, Security Considerations for Voice Over IP Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - voice over ip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística revisa sus canales de comunicación tras un casi-incidente. Un proveedor de mantenimiento llega a los controladores de las cintas transportadoras del almacén a través de una VPN permanente entre sedes que le da acceso a toda la red interna. El personal remoto usa un antiguo dispositivo VPN SSL con una vulnerabilidad conocida. Las reuniones del consejo se realizan en un servicio de vídeo que nadie de seguridad ha revisado, y el tráfico VoIP del centro de llamadas comparte una red plana con los PC de los usuarios. El CISO pide a la arquitecta de seguridad un documento de diseño único que cubra cada canal: quién lo usa, qué protege y qué controles necesita.
+:::
 
 ## Lo que necesita saber
 ### Los canales se diseñan según su uso
@@ -99,22 +143,26 @@ Canal: VoIP del centro de llamadas
 
 El equipo analiza sus endpoints públicos y corrige los que ofrecen TLS 1.0 o 1.1, cifrados débiles o certificados a punto de caducar, y añade la caducidad de los certificados a la monitorización. Los servicios internos también se revisan, porque los atacantes que entran en la red suelen encontrar protocolos antiguos en las interfaces de gestión y en las API internas que nadie había escaneado. Cada hallazgo recibe un responsable y una fecha en el registro de correcciones, y el escaneo se repite cada trimestre para que los servicios nuevos no vuelvan a configuraciones débiles.
 
-## Errores comunes
+:::predict Un proveedor solicita mediante un ticket de mantenimiento acceso a un controlador de una cinta transportadora durante una ventana de cuatro horas, pero la VPN actual también le da una ruta a los sistemas de oficina. ¿Qué canal debería aprobar el arquitecto?
+Apruebe una ruta de aplicación con límite de tiempo a través de un bastión o una puerta de enlace ZTNA en la OT-DMZ. Identifique a cada ingeniero del proveedor, exija MFA, permita solo el servicio de administración del controlador y registre la sesión administrativa. El ticket debe indicar quién es el responsable del sistema, la ventana de mantenimiento, la tarea permitida y el contacto que puede detener el acceso. Al finalizar la ventana, la puerta de enlace debe retirar el permiso automáticamente. Una sola tarea de mantenimiento no justifica una ruta VPN amplia y permanente. Si el controlador no admite un proxy de aplicación, conserve la VPN, pero ubíquela en una zona dedicada y filtre los destinos y puertos. Revise la ruta y los registros después del trabajo. Este diseño aplica el mínimo privilegio en el límite de conexión y deja evidencia de que el acceso coincidió con el trabajo aprobado.
+:::
 
+:::warning Errores comunes
 - **Dar a los proveedores un acceso VPN permanente a toda la red.** Límitelo a sistemas concretos y ventanas de tiempo.
 - **Suponer que AH cifra.** AH verifica la integridad y el origen. Para obtener confidencialidad, configure ESP con cifrado.
 - **Exponer el escritorio remoto directamente a internet.** Use una pasarela con MFA.
 - **Dejar sin parchear los dispositivos VPN.** Están expuestos a internet y son objetivos habituales.
 - **Ignorar la configuración de las herramientas de colaboración.** Los valores por defecto de grabación, retención y compartición externa filtran datos.
 - **Olvidar las redes virtuales.** El tráfico entre máquinas virtuales también necesita segmentación y registro.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija controles para los canales de VoIP, vídeo y colaboración.
 - Compare los métodos de acceso remoto: VPN, ZTNA, pasarelas de escritorio remoto y bastiones.
 - Conoce los componentes y modos de IPsec, y los principios de configuración de TLS.
 - Diseñe un acceso de terceros con mínimo privilegio, con caducidad y monitorizado.
 - Aplique segmentación y cifrado a las redes virtualizadas y en la nube.
+:::
 
 ## Resumen
 

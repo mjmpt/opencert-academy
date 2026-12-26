@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.2
 lang: de
-title: "Sicherheitsmodelle: Bell-LaPadula, Biba, Clark-Wilson, Brewer-Nash und weitere"
-summary: "Die formalen Modelle hinter Vertraulichkeits- und Integritätsregeln, verständlich erklärt."
+title: 'Sicherheitsmodelle: Bell-LaPadula, Biba, Clark-Wilson, Brewer-Nash und weitere'
+summary: Die formalen Modelle hinter Vertraulichkeits- und Integritätsregeln, verständlich erklärt.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/reference_monitor
+  title: Reference monitor (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - reference monitor
+- url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+  title: Trusted computing base (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted computing base
+- url: https://csrc.nist.gov/glossary/term/security_label
+  title: Security label (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Rüstungsunternehmen entwickelt ein Dokumentenmanagementsystem für ein Programm mit mehreren Geheimhaltungsstufen, und eine Bank baut eine Handelsplattform, auf der Berater keine konkurrierenden Kunden einsehen dürfen. In beiden Projekten verlangt jemand eine formale Begründung dafür, warum die Zugriffsregeln korrekt sind, und nicht nur eine Liste von Berechtigungen. Ein Junior-Ingenieur schlägt vor: „Lassen wir Führungskräfte einfach alles lesen und überallhin schreiben.“ Die Architektin erklärt, dass formale Sicherheitsmodelle dazu dienen, mit präzisen Regeln zu beschreiben, welche Informationsflüsse zulässig sind, und dass jedes Modell eine andere Eigenschaft schützt. Die Aufgabe besteht darin, das passende Modell für die jeweilige Anforderung auszuwählen und zu erkennen, welche Regel diesen Vorschlag stoppen würde.
+:::
 
 ## Was Sie wissen müssen
 
@@ -126,22 +154,30 @@ Die letzte Zeile zeigt, warum Vertraulichkeitsmodelle allein für die Integritä
 
 Ein Berater öffnet zuerst Kunde A (eine Bank). Das System vermerkt, dass er auf Bank A zugegriffen hat. Eine spätere Anfrage für Kunde B, einen direkten Wettbewerber, wird abgelehnt, da dies einen Interessenkonflikt erzeugen würde. Eine Anfrage für einen branchenfremden Einzelhändler wird erlaubt.
 
-## Häufige Fehler
+:::predict Nachweis: Eine Registraturkraft kann vertrauliche Dateien außerhalb ihrer zugewiesenen Abteilung einsehen. Eine Führungskraft benötigt vorübergehend Zugriff auf einen einzelnen Fall. Welche Richtlinien- und Durchsetzungsprüfungen sollten erfolgen?
+Der Registraturkraft den Zugriff außerhalb ihrer zugewiesenen Abteilung entziehen und die vorübergehende Freigabe für die Führungskraft auf den benannten Fall, Zweck und Zeitraum beschränken. Zulässige und abgelehnte Anfragen prüfen, Ablauf oder Widerruf bestätigen und die tatsächlich wirksamen Berechtigungen nach der Änderung einsehen. Ein Ticket allein belegt nicht, dass die Zugriffsgrenze durchgesetzt wird.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Mit der Zugriffsrichtlinie der Organisation und dem passenden Modell beginnen und dann die tatsächlich getroffene Zugriffsentscheidung prüfen. Der weitreichende Zugriff der Registraturkraft deutet darauf hin, dass Berechtigungen möglicherweise nicht dem Arbeitsbedarf entsprechen. Für die vorübergehende Anfrage der Führungskraft müssen Fall, Zweck, Dauer und zuständige Genehmigung feststehen. Bei rollenbasierter Zugriffskontrolle sollte die zugewiesene Rolle nur die üblichen Aufgaben erlauben. Eine Prüfung anhand von Attributen oder Beziehungen kann den Zugriff auf einen Datensatz zusätzlich auf die Abteilung oder den benannten Fall der Führungskraft begrenzen. Ein Referenzmonitor sollte jede Anfrage vermitteln, aktuelle Identitäts- und Ressourcenattribute verwenden und ein Prüfereignis erzeugen. Der Test sollte zulässige und abgelehnte Fälle abdecken: Die Führungskraft kann den genehmigten Fall während des Zeitfensters öffnen, nicht jedoch andere Fälle, und verliert die vorübergehende Berechtigung nach Ablauf. Eine Sicherheitsadministration sollte die tatsächlich wirksame Berechtigung nach der Änderung prüfen, statt sich nur auf ein Ticket zu verlassen, das die Erledigung meldet. Zwischenspeichert die Anwendung Zugriffsentscheidungen, ist zu testen, wie schnell ein Widerruf wirksam wird. Anfrage, Genehmiger, Umfang, Anfangs- und Endzeit sowie Prüfergebnis dokumentieren. So werden Richtlinie, Umsetzung und Nachweise verknüpft, ohne eine dauerhaft geltende Ausnahme zu erteilen.
+
+:::warning Häufige Fehler
 - **Richtungen von BLP und Biba verwechseln.** BLP schützt Geheimhaltung (no read up, no write down). Biba schützt Integrität (no read down, no write up).
 - **Modelle für Produkte halten.** Sie sind Regelwerke zur Anleitung von Design und Evaluation.
 - **DAC einsetzen, wo verbindliche Regeln nötig sind.** Eigentümer können Daten teilen und abfließen lassen.
 - **Verdeckte Kanäle vergessen.** Formale Modelle beseitigen nicht alle davon.
 - **Annehmen, ein Modell decke alles ab.** Reale Systeme kombinieren mehrere Modelle.
 - **Reference Monitor und Security Kernel verwechseln.** Der Kernel implementiert den Monitor.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Nennen Sie die Regeln von Bell-LaPadula, Biba und Clark-Wilson und ordnen Sie jedes Modell seiner Schutzeigenschaft zu.
 - Erkennen Sie Brewer-Nash für Interessenkonflikte sowie Graham-Denning oder Take-Grant für Rechteverwaltung.
 - Beschreiben Sie Reference Monitor, Security Kernel und TCB.
 - Unterscheiden Sie DAC, MAC, RBAC und ABAC.
 - Identifizieren Sie Verstöße gegen ein Modell in einem kurzen Szenario.
+:::
 
 ## Zusammenfassung
 

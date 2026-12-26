@@ -1,14 +1,48 @@
 ---
 id: cissp-l-1.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.2
 lang: de
-title: "Sicherheitskonzepte: Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität und Nichtabstreitbarkeit"
-summary: "Die CIA-Triade und ihre Erweiterungen, die Kontrollen zum Schutz jeder Eigenschaft und wie Sie erkennen, welche Eigenschaft ein Vorfall verletzt hat."
+title: 'Sicherheitskonzepte: Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität und Nichtabstreitbarkeit'
+summary: Die CIA-Triade und ihre Erweiterungen, die Kontrollen zum Schutz jeder Eigenschaft und wie Sie erkennen, welche Eigenschaft ein Vorfall
+  verletzt hat.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+  title: SP 800-12 Rev. 1, An Introduction to Information Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - information security
+- url: https://csrc.nist.gov/glossary/term/non_repudiation
+  title: Non-repudiation, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - non-repudiation
+- url: https://csrc.nist.gov/glossary/term/confidentiality
+  title: Confidentiality (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - confidentiality
+- url: https://csrc.nist.gov/glossary/term/availability
+  title: Availability (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - availability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine regionale Krankenhausgruppe erlebt innerhalb eines Quartals drei getrennte Vorfälle. Eine Pflegekraft schaut aus Neugier die Patientenakte eines Nachbarn nach. Ein Abrechnungsskript rundet stillschweigend Dosierungseinheiten in einem Bericht, den die Apotheke nutzt. Ein Ransomware-Angriff legt das System zur Patiententerminplanung für neun Stunden lahm. Der Vorstand stellt dem neuen Sicherheitsmanager eine Frage: „Was genau haben wir jedes Mal verloren?“ Die Antwort erfordert präzise Begriffe. Der erste Vorfall verletzte die Vertraulichkeit, der zweite die Integrität, der dritte die Verfügbarkeit, und der Prüfpfad, der belegt, wer was angesehen hat, betrifft Nachvollziehbarkeit und Nichtabstreitbarkeit.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,22 +116,26 @@ Die hohe Bewertung bei Verfügbarkeit rechtfertigt einen Failover-Knoten, getest
 
 Angenommen, ein Forschungslabor wünscht uneingeschränkte Dateifreigabe für mehr Tempo (Verfügbarkeit, Nutzbarkeit), während die Rechtsabteilung strenge Zugriffskontrolle verlangt (Vertraulichkeit). Die Sicherheitsmanagerin entscheidet nicht aus dem Bauch heraus. Sie fragt, um welche Daten es geht, was das Gesetz vorschreibt und was ein Verlust kosten würde, und schlägt ein Design vor: offene Freigabe für öffentliche Datensätze sowie eine kontrollierte Enklave mit Protokollierung für regulierte Daten. Die Prüfung belohnt Antworten, die die Kontrolle an den Wert des Assets und an die genannte Anforderung knüpfen.
 
-## Häufige Fehler
+:::predict Nachweis: Eine Pflegekraft im Krankenhaus hat ohne Bezug zur Behandlung die Akte eines Nachbarn geöffnet, ein Apothekenbericht enthält unbemerkt gerundete Dosierungseinheiten, und die Terminplanung war neun Stunden lang nicht verfügbar. Welches Sicherheitsziel wurde bei jedem Ereignis verletzt?
+Der Zugriff auf die Akte ist eine Verletzung der Vertraulichkeit, weil Informationen eine Person ohne dienstlichen Bedarf erreicht haben. Die Dosisänderung ist eine Verletzung der Integrität, weil die für die Behandlung verwendeten Werte nicht mehr verlässlich sind. Der Ausfall ist eine Verletzung der Verfügbarkeit, weil berechtigte Mitarbeitende die Terminplanung bei Bedarf nicht nutzen konnten. Das Team sollte relevante Aufzeichnungen sichern und die Auswirkungen jedes Ereignisses einzeln bewerten. Ein Vorfall kann mehrere Ziele betreffen. Bei der ersten Einordnung sollte der deutlichste Schaden benannt werden, statt alle Folgen in eine einzige Kategorie zu zwingen. Unbefugter Zugriff wirft zum Beispiel auch Fragen zur Nachvollziehbarkeit auf, während ein Ausfall bei unvollständig gebliebenen Transaktionen die Integrität gefährden kann.
+:::
 
+:::warning Häufige Fehler
 - **Jedes Datenproblem als Vertraulichkeitsproblem bezeichnen.** Beschädigte oder veränderte Daten betreffen die Integrität. Ein Dienstausfall betrifft die Verfügbarkeit.
 - **Annehmen, Verschlüsselung liefere Integrität.** Reine Verschlüsselung verbirgt Inhalte. Ohne MAC oder authentifizierten Modus kann ein Angreifer Chiffretext unbemerkt verändern.
 - **Denken, ein Hash biete Nichtabstreitbarkeit.** Ein Hash zeigt Veränderungen, nicht die Herkunft. Der Nachweis des Urhebers erfordert eine Signatur mit einem kontrollierten Schlüssel.
 - **Die Kosten von Verfügbarkeit ignorieren.** Redundanz, Tests und Personal kosten Geld. Das richtige Maß hängt von der geschäftlichen Auswirkung ab.
 - **Die Triade als starre Checkliste für jedes Asset behandeln.** Gewichten Sie die drei Ziele je Asset. Eine öffentliche Marketingseite braucht Integrität und Verfügbarkeit weit dringender als Vertraulichkeit.
 - **Safety vergessen.** In der Betriebstechnik (OT) steht die Sicherheit von Menschenleben über jedem anderen Schutzziel.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie einen beschriebenen Vorfall oder eine Kontrolle Vertraulichkeit, Integrität, Verfügbarkeit, Authentizität, Nichtabstreitbarkeit oder Nachvollziehbarkeit zu.
 - Erklären Sie, warum Nichtabstreitbarkeit digitale Signaturen oder gleichwertige Nachweise benötigt, keine geteilten Zugangsdaten.
 - Wägen Sie Zielkonflikte zwischen Schutzzielen ab und wählen Sie die Kontrolle passend zur geschäftlichen Auswirkung, nicht die abstrakt stärkste Kontrolle.
 - Erkennen Sie, dass der Schutz von Menschenleben bei Konflikten höchste Priorität hat.
 - Nutzen Sie das CIA- und DAD-Vokabular, um die Wirkung eines Angriffs präzise zu beschreiben.
+:::
 
 ## Zusammenfassung
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A water utility connects its control network to the corporate network so managers can see production dashboards. A cloud migration project moves the billing app to containers and a managed database. A product group embeds a camera with a web interface in a consumer product. During a design review, an assessor says that all three share a theme: each architecture introduces weaknesses that do not come from coding errors but from the shape of the design. The security architect has to find and reduce those weaknesses by architecture type and decide what to fix, what to compensate for and what to accept.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,30 @@ Data flows from control to DMZ historian only. Business users see dashboards fro
 
 For the billing app: scan images in the pipeline, sign them, deploy with a non-root user and a read-only root file system, apply network policies so the web pods reach the app pods only, store secrets in the platform vault and restrict who can change cluster settings. Managed database access uses private endpoints and identity-based authentication, not shared passwords.
 
-## Common pitfalls
+### Comparing architecture findings
 
+A design review should record the affected asset, the boundary crossed, the condition that makes the weakness possible, and the business consequence. “Cloud storage is risky” is too broad to guide a change. “The billing export bucket is reachable by an identity used by unrelated services” identifies an access path and an owner can test it. Separate inherent constraints from configuration defects. A legacy controller may have no safe patch path, while an exposed management console may simply need a restricted route and stronger authentication. The treatment can differ, but both findings need an accountable owner, a due date, and evidence that the compensating control works. Reassess after material changes because new integrations can reopen a boundary that an earlier review closed.
+
+:::predict Evidence: the utility dashboard crosses from corporate IT into a control environment, while the billing service adds containers and a managed database. What should the assessor verify first?
+Map both architectures’ data flows and trust boundaries before accepting component settings as assurance. For the utility, verify the historian path, OT boundary, and independence of safety functions. For billing, check container identity, image provenance, runtime privilege, database access, and audit coverage. Rate each finding by operational impact and test the relevant control at the boundary.
+:::
+
+:::warning Common pitfalls
 - **Assuming good code removes architectural risk.** Flaws in design persist.
 - **Treating OT like IT.** Patching and scanning can break processes. Safety comes first.
 - **Trusting the cloud provider for everything.** Customer configuration remains your duty.
 - **Ignoring aggregation and inference.** Individual items look harmless.
 - **Shipping IoT with shared default passwords.** Attackers build botnets from them.
 - **Overlooking management planes.** Consoles and orchestrators carry great power.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify architectural weaknesses in an IT, OT, cloud, container or IoT scenario.
 - Choose mitigations such as segmentation, DMZ, strong remote access, signed updates and image scanning.
 - Explain aggregation, inference and covert channels.
 - Know the cloud service and deployment models and the shared responsibility model.
 - Select compensating controls for systems that cannot be patched.
+:::
 
 ## Summary
 

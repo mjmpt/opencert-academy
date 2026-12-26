@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.1
 lang: de
-title: "Informationen und Assets identifizieren und klassifizieren"
-summary: "Inventare, Datenklassifizierungsschemata, Sicherheitskategorisierung und wer über die Einstufung entscheidet."
+title: Informationen und Assets identifizieren und klassifizieren
+summary: Inventare, Datenklassifizierungsschemata, Sicherheitskategorisierung und wer über die Einstufung entscheidet.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/fips/199/final
+  title: FIPS 199, Standards for Security Categorization (NIST)
+  checked: 2026-11-23
+  expect:
+  - security categorization
+- url: https://csrc.nist.gov/pubs/sp/800/60/v1/r1/final
+  title: SP 800-60 Vol. 1 Rev. 1, Mapping Types of Information to Security Categories (NIST)
+  checked: 2026-11-23
+  expect:
+  - information types
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Beratungsunternehmen fusioniert mit einem kleineren Wettbewerber. Innerhalb eines Monats teilen Mitarbeitende beider Seiten Dokumente über vier verschiedene Werkzeuge. Ein Partner sendet eine Kundenliste per E-Mail an eine private Adresse, „weil das Werkzeug langsam ist“. Ein Junior-Analyst kann nicht erkennen, ob eine Tabelle mit Gehaltsbändern öffentlich, intern oder streng vertraulich ist, da beide Unternehmen unterschiedliche Bezeichnungen verwendet haben. Der neue Sicherheitsmanager wird beauftragt, ein einheitliches Schema zu schaffen, das Mitarbeitende in Sekunden anwenden können, das alle Informationen und jedes speichernde Asset abdeckt und den Eigentümern zeigt, welchen Schutz jede Stufe erfordert.
+:::
 
 ## Was Sie wissen müssen
 
@@ -110,22 +138,30 @@ Mit dem eingeführten Schema öffnet der Analyst die Tabelle, sieht die Kennzeic
 
 Verfolgen Sie den Anteil der gescannten Ablagen, der Assets mit benanntem Eigentümer, der gekennzeichneten Dokumente und der Vorfälle durch falsch gekennzeichnete Daten. Beheben Sie Lücken bei Schulungen oder Werkzeugen.
 
-## Häufige Fehler
+### Den Bestandseintrag für die Tabellenmappe vervollständigen
 
+Sobald die Personalabteilung die Verantwortung übernimmt, nennt der Datensatz die Tabellenmappe, den Pfad auf dem gemeinsamen Laufwerk, den geschäftlichen Zweck, die verwahrende Person, Systeme und Kopien sowie das Prüfdatum. Die verantwortliche Person bewertet die Auswirkungen auf Vertraulichkeit, Integrität und Verfügbarkeit, einschließlich der Frage, ob die aufgeführten Gehaltsdaten gesetzlichen Vorgaben oder vertraglichen Einschränkungen unterliegen. Anschließend ordnet das Unternehmen diese Entscheidung seinem eigenen Klassifizierungsschema und den Handhabungsregeln zu. Wurde die Tabellenmappe in Werkzeuge für die Zusammenarbeit kopiert, werden diese Speicherorte ebenfalls in den Bestand aufgenommen und für die Kopien gilt dieselbe Klassifizierung. Regelmäßige Abgleiche helfen dann, veraltete Versionen zu erkennen und die Angemessenheit der Zugriffe zu bestätigen.
+
+:::predict Das zusammengeführte Unternehmen findet auf einem gemeinsamen Laufwerk eine Gehaltsmappe. Sie enthält namentlich genannte Beschäftigte und Gehaltsstufen, aber es ist keine geschäftlich verantwortliche Person eingetragen. Was ist die nächstliegende sinnvolle Maßnahme?
+Den Zugriff einschränken, bis die zuständige geschäftlich verantwortliche Person aus der Personalabteilung ermittelt ist. Diese Person bewertet dann die Auswirkungen und legt die Klassifizierung fest. Die Tabellenmappe, den Speicherort, die verantwortliche Person und die verwahrende Person im Bestand erfassen. Die IT kann die festgelegten Kontrollen umsetzen, sollte aber die geschäftliche Sensibilität nicht selbst festlegen.
+:::
+
+:::warning Häufige Fehler
 - **Zu viele Stufen.** Mitarbeitende hören auf, sie anzuwenden.
 - **Die IT über die Klassifizierung entscheiden lassen.** Der Geschäftsverantwortliche trifft diese Entscheidung.
 - **Einmal klassifizieren und vergessen.** Der Wert von Daten ändert sich.
 - **Aggregationen ignorieren.** Die Kombination harmloser Felder kann sensible Profile ergeben.
 - **Keine Handhabungsregeln je Stufe.** Eine Kennzeichnung ohne Folgen ist reine Dekoration.
 - **Kopien und Backups vergessen.** Sie tragen dieselbe Sensibilität.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Identifizieren Sie den Dateneigentümer als die Person, die die Klassifizierung festlegt, und den Verwalter als diejenige, die Kontrollen umsetzt.
 - Ordnen Sie Assets anhand gesetzlicher Pflichten, ihres Werts und der Auswirkungen einer sinnvollen Stufe zu.
 - Wissen Sie, dass Systeme die höchste Klassifizierung der auf ihnen gespeicherten Daten erben.
 - Erkennen Sie die Auswirkungsstufen von FIPS 199 und die Rolle des Inventars als ersten Schritt.
 - Wählen Sie Kennzeichnungs- und Überprüfungspraktiken, die Klassifizierungen dauerhaft aktuell halten.
+:::
 
 ## Zusammenfassung
 

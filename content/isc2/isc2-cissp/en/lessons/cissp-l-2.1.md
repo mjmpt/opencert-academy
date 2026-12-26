@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consulting firm merges with a smaller competitor. Within a month, staff on both sides are sharing documents in four different tools. A partner emails a client list to a personal address "because the tool is slow". A junior analyst cannot tell whether a spreadsheet of salary bands is public, internal or restricted, because the two firms used different labels. The new security manager is asked to create one scheme that people can apply in seconds, that covers all information and every asset that holds it, and that tells owners what protection each label demands.
+:::
 
 ## What you need to know
 
@@ -130,22 +130,30 @@ With the scheme in place, the analyst opens the spreadsheet, sees the Confidenti
 
 Track the percentage of repositories scanned, of assets with owners, of documents labeled and of incidents caused by mislabeled data. Correct gaps in training or tooling.
 
-## Common pitfalls
+### Completing the workbook inventory entry
 
+Once HR accepts ownership, the record identifies the workbook, shared-drive path, business purpose, custodian, systems and copies, and review date. The owner evaluates disclosure, alteration and availability impacts, including whether the named salary data is regulated or contractually restricted. The firm then maps that decision to its own classification scheme and handling rules. If the workbook has been copied into collaboration tools, those locations are added to the inventory and the same classification follows the copies. Periodic reconciliation can then identify stale versions and confirm that access remains appropriate.
+
+:::predict The merged firm finds a salary workbook in a shared drive. It contains named employees and compensation bands, and no business owner is listed. What is the next sound action?
+Restrict access while the appropriate HR business owner is identified, then have that owner assess impact and assign the classification. Record the workbook, location, owner and custodian in the inventory. IT can apply the chosen controls, but should not invent the business sensitivity.
+:::
+
+:::warning Common pitfalls
 - **Too many levels.** People stop applying them.
 - **Letting IT decide the classification.** The business owner makes that decision.
 - **Classifying once and forgetting.** Data value changes.
 - **Ignoring aggregates.** Combining harmless fields can create sensitive profiles.
 - **No handling rules per level.** A label without consequences is decoration.
 - **Forgetting copies and backups.** They carry the same sensitivity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the data owner as the person who sets classification, and the custodian as the one who applies controls.
 - Place assets in a sensible level based on legal duty, value and impact.
 - Know that systems take the highest classification of the data they hold.
 - Recognize FIPS 199 impact levels and the role of inventory as a first step.
 - Choose labeling and review practices that keep classification accurate over time.
+:::
 
 ## Summary
 

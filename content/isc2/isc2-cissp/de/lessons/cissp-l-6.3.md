@@ -1,14 +1,43 @@
 ---
 id: cissp-l-6.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.3
 lang: de
-title: "Sicherheitsprozessdaten erfassen"
-summary: "Welche technischen und administrativen Daten zeigen, ob Sicherheitsprozesse funktionieren: Kontoverwaltung, Managementprüfungen und -freigaben, KPIs und KRIs, Backup-Verifizierung, Schulung und Awareness sowie Daten zu Disaster Recovery und Business Continuity."
+title: Sicherheitsprozessdaten erfassen
+summary: 'Welche technischen und administrativen Daten zeigen, ob Sicherheitsprozesse funktionieren: Kontoverwaltung, Managementprüfungen und
+  -freigaben, KPIs und KRIs, Backup-Verifizierung, Schulung und Awareness sowie Daten zu Disaster Recovery und Business Continuity.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+  title: SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - measurement
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: Key risk indicator (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - risk indicator
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: SP 800-137, Information Security Continuous Monitoring (NIST)
+  checked: 2026-11-25
+  expect:
+  - continuous monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein neuer CISO bei einem Logistikkonzern übernimmt einen monatlichen Sicherheitsbericht mit 40 Seiten. Darin stehen die Anzahl blockierter E-Mails, die Anzahl der Firewall-Regeln und die Anzahl der Antivirus-Updates. Der Vorsitzende des Prüfungsausschusses stellt drei Fragen, die der Bericht nicht beantworten kann: "Werden ausscheidende Mitarbeitende rechtzeitig entfernt? Könnten wir unsere Systeme wiederherstellen, wenn heute Nacht Ransomware zuschlagen würde? Fallen Mitarbeitende seltener auf Phishing herein als im Vorjahr?" Der CISO beschließt, das Berichtswesen rund um **Prozessdaten** der Sicherheit neu aufzubauen: Nachweise dafür, dass Kontrollen funktionieren, die planmäßig erhoben und in Kennzahlen umgewandelt werden, auf deren Basis Führungskräfte handeln können.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,21 +122,75 @@ Jeder rote Eintrag hat einen Verantwortlichen und ein Datum. Der 40-seitige Beri
 - Die Awareness-Plattform liefert Schulungs- und Phishing-Daten.
 - Der DR-Koordinator erfasst Übungsergebnisse und Maßnahmen im GRC-Tool.
 
-## Häufige Fehler
+### Eine Dashboard-Zeile in eine Entscheidung umwandeln
 
+Der Identitätsexport führt für das Quartal 44 ausgeschiedene Beschäftigte auf. Laut Kontenplattform wurden 39 innerhalb eines Arbeitstags deaktiviert, fünf weitere erst später. Bevor die Analystin einen Prozentwert meldet, bestätigt sie, dass beide Systeme dasselbe Austrittsdatum verwenden, Dienstkonten einheitlich ausgeschlossen sind und der Bericht dasselbe Quartal abdeckt. Das Ergebnis lautet: 39 von 44 innerhalb des Zielzeitraums, also etwa 89 Prozent. Dieser Wert liegt unter dem angegebenen Ziel von 98 Prozent. Deshalb prüft die verantwortliche Person die fünf verspäteten Fälle auf eine gemeinsame Ursache. Bei drei Tickets fehlte nach der HR-Meldung noch die Genehmigung einer Führungskraft, zwei enthielten veraltete Identitätsdaten. Das Dashboard sollte die Zielverfehlung und eine Korrekturmaßnahme mit verantwortlicher Person und Fälligkeit zeigen. Es sollte den Ablauf nicht als erfolgreich kennzeichnen, nur weil die meisten Konten rechtzeitig bearbeitet wurden. Im nächsten Quartal kann der Ausschuss anhand derselben Definition und Quellsysteme erkennen, ob sich das Ergebnis durch die Anpassung des Genehmigungswegs und die Datenkorrektur verändert hat.
+
+:::predict Der vierteljährliche Identitätsexport zeigt, dass 39 von 44 ausgeschiedenen Beschäftigten innerhalb eines Arbeitstags deaktiviert wurden. Das Ziel beträgt 98 Prozent. Was sollte der CISO berichten und anfordern?
+Das nach der festgelegten Definition ermittelte Ergebnis von etwa 89 Prozent als Unterschreitung des Ziels melden. Die fünf verspäteten Fälle prüfen, ihre Ursachen feststellen und Korrekturmaßnahmen samt verantwortlicher Person zuweisen. Nenner, Zeitfenster und Quelldefinition sichtbar lassen, damit spätere Berichte vergleichbar sind.
+:::
+
+```oca-lab
+{
+  "id": "cissp-63-process-measures-branch",
+  "type": "branch",
+  "title": "Eine Kennzahl für einen Sicherheitsprozess auswerten",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "Der vierteljährliche Identitätsbericht weist 39 von 44 innerhalb eines Arbeitstags deaktivierte ausgeschiedene Beschäftigte aus. Das Ziel beträgt 98 Prozent. Der Quellenauszug und die Austrittsdaten beziehen sich auf dasselbe Quartal. Was sollte der CISO darstellen?",
+      "choices": [
+        {
+          "label": "Das gemessene Ergebnis als Unterschreitung des Ziels melden, anschließend die fünf verspäteten Fälle prüfen und einer verantwortlichen Person die Korrekturarbeiten zuweisen.",
+          "verdict": "best",
+          "outcome": "Das Dashboard zeigt die Kontrolllücke und eine nachverfolgbare Reaktion.",
+          "explain": "Die gemessene Quote beträgt etwa 89 Prozent und liegt damit unter dem festgelegten Schwellenwert. Die Prüfung der verspäteten Fälle kann Prozessursachen aufdecken. Eine verantwortliche Person macht die Nachverfolgung umsetzbar.",
+          "next": "followup"
+        },
+        {
+          "label": "Die Kennzahl als erfüllt markieren, weil die meisten Konten rechtzeitig deaktiviert wurden, und den Nenner weglassen.",
+          "verdict": "avoid",
+          "outcome": "Zielverfehlung und Geltungsbereich der Messung bleiben verborgen.",
+          "explain": "Ein Ergebnis unter dem veröffentlichten Ziel bleibt eine Zielverfehlung. Ohne Nenner können Lesende außerdem weder die Grundgesamtheit beurteilen noch Zeiträume vergleichen."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "Die Prüfung ergibt drei Verzögerungen wegen ausstehender Genehmigung durch Führungskräfte und zwei veraltete HR-Datensätze. Was sollte als nächster Schritt im Bericht stehen?",
+      "choices": [
+        {
+          "label": "Die Kennzahl durch abgeschlossene Schulungen ersetzen, weil die Identitätsquote ungünstig aussieht.",
+          "verdict": "avoid",
+          "outcome": "Das ursprüngliche Risiko im Berechtigungslebenszyklus wird nicht mehr sichtbar.",
+          "explain": "Ein Themenwechsel behebt die festgestellten Verzögerungen nicht. Die Kennzahl einheitlich definiert lassen und die Genehmigungs- und Datenprobleme bis zu ihrer Behebung nachverfolgen."
+        },
+        {
+          "label": "Verantwortliche Personen und Fälligkeiten für den Genehmigungsweg und die Datenkorrektur festlegen. Im nächsten Quartal mit derselben Definition neu berechnen.",
+          "verdict": "best",
+          "outcome": "Der Ausschuss kann beurteilen, ob die Korrekturarbeiten das Ergebnis verändern.",
+          "explain": "Konkrete Maßnahmen gehen beide Ursachen an. Dieselben Quellen, derselbe Zeitraum und dieselbe Nennerdefinition erhalten einen aussagekräftigen Trend."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Aktivitätszahlen berichten.** Blockierte E-Mails und die Anzahl von Regeln sagen wenig über die Wirksamkeit von Kontrollen aus.
 - **Backups ohne Wiederherstellungen zählen.** Nur Testwiederherstellungen zeigen die Wiederherstellbarkeit.
 - **Sich allein auf Schulungsabschlüsse verlassen.** Messen Sie Verhalten, etwa Melderaten.
 - **Indikatoren ohne Zielwerte oder Verantwortliche.** Zahlen, für die niemand verantwortlich ist, ändern nichts.
 - **Die Datenerhebung jedes Quartal ändern.** Trends werden dadurch bedeutungslos.
 - **Nur einmal im Jahr erheben.** Kontinuierliche Überwachung erkennt Abweichungen frühzeitig.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Prozessdaten für Kontoverwaltung, Freigaben, Backups, Schulung und DR/BC identifizieren.
 - KPIs von KRIs unterscheiden und jeweils Beispiele nennen.
 - Erklären, warum die Backup-Verifizierung Testwiederherstellungen erfordert.
 - Prozessdaten mit kontinuierlicher Überwachung und Managemententscheidungen verknüpfen.
+:::
 
 ## Zusammenfassung
 

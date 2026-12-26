@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A county government runs a permit system on a server operating system whose vendor ended support two years ago. The application vendor says upgrading would cost more than the annual budget for the department, so the IT team keeps the server on an isolated VLAN and hopes. Separately, a records officer wants to shred paper permit files older than five years to save space, but the state archives law says some permits must be kept for thirty years and tax audits can reach back seven. The security manager is asked for a retention and lifecycle policy that handles data records and hardware and software that reach the end of their life.
+:::
 
 ## What you need to know
 
@@ -126,22 +126,78 @@ The record has an owner, a deadline and compensating controls, which turns an un
 
 An inventory field for support end date allows a report of assets that expire in the next 12, 24 and 36 months. Finance gets this report for budgeting.
 
-## Common pitfalls
+:::predict Evidence: A server is out of vendor support next quarter, while its replacement is delayed and a critical patch is available. What should the asset owner do now?
+Verify and test the critical patch on a representative system, then schedule deployment with a rollback plan. The asset owner should document the support deadline, accountable approver, compensating controls, and a dated retirement plan while the replacement is delayed. Isolation alone does not restore vendor support or make an undocumented exception acceptable.
+:::
 
+### Worked example: Applying the decision
+
+Record the support end date and patch exposure, identify the service owner, and set a time bound risk decision. The owner should verify the patch against a representative system, schedule deployment, and retain a tested rollback path. If the replacement cannot arrive before support ends, document the business need, compensating controls, accountable approver, and a firm retirement date. Restrict network reachability to required peers, remove unnecessary services, review administrative access, and increase monitoring during the exception. These controls reduce exposure but do not restore vendor support. Procurement should receive the replacement date early enough to arrange budget and migration capacity. The inventory should link the exception to the device identifier, software version, patch status, support deadline, and change record. After deployment, operations checks service health and confirms the reported version. At retirement, the team verifies data migration, removes the asset from monitoring and identity systems, and sanitizes its media under the organization’s approved process. An exception without an owner or expiry date is not a lifecycle plan.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-2-5-md",
+  "type": "branch",
+  "title": "Bound the unsupported-server exception",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The replacement server is delayed and the current system reaches end of support next quarter. What belongs in the exception?",
+      "choices": [
+        {
+          "label": "Keep it running without recording the support deadline.",
+          "verdict": "avoid",
+          "outcome": "The service continues on an unsupported version without an approved owner or expiry.",
+          "explain": "A disconnected VLAN does not provide vendor patches or a reviewable risk decision."
+        },
+        {
+          "label": "Name an owner, deadline, exposure, compensating controls, and retirement date.",
+          "verdict": "best",
+          "outcome": "The exception names an owner, evidence, controls, and a retirement deadline.",
+          "explain": "A bounded exception makes the exposure and planned exit auditable.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A patch was scheduled. What closes the change?",
+      "choices": [
+        {
+          "label": "Assume the deployment succeeded because no one reported an issue.",
+          "verdict": "avoid",
+          "outcome": "The unsupported version may remain active and the inventory can be wrong.",
+          "explain": "Close the change only after checking deployment evidence and service health."
+        },
+        {
+          "label": "Verify the deployed version and service health, then update the inventory.",
+          "verdict": "best",
+          "outcome": "The deployed version, service health, and inventory are verified.",
+          "explain": "A post-change check proves the patch reached the intended asset and the service remains usable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **One retention period for everything.** Different records have different legal drivers.
 - **Ignoring maximum retention in privacy law.** Keeping data indefinitely can be a violation.
 - **Running unsupported systems without a plan.** An undocumented exception is an unmanaged risk.
 - **Letting backups outlive the schedule.** Old backups can reintroduce deleted data.
 - **No legal hold process.** Routine deletion can destroy evidence.
 - **Forgetting that long-lived data needs readable formats and keys.**
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Construct a retention decision from law, contract, privacy limits and business need.
 - Know the difference between EOL and EOS and why unsupported systems are risky.
 - Choose compensating controls when replacement is not immediately possible.
 - Include backups, archives and legal holds in retention thinking.
 - Pick answers that record risk acceptance with owner and expiry.
+:::
 
 ## Summary
 

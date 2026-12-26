@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law firm sends a courier with an encrypted laptop to a client site. The courier leaves it on a train. In a different incident, a paralegal prints settlement documents and leaves them on a shared printer overnight, and a facilities contractor throws a box of old case files into general waste. All three events involve information that was labeled correctly but handled wrongly. The firm's classification scheme exists, yet nobody wrote down what each label means for storage, transport, sharing, printing and disposal. The security manager is asked to define those handling requirements and make them easy to follow.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,74 @@ If the drive were failed and could not run commands, the method would be destruc
 
 Test with a sample: pick ten Confidential documents and trace their lifecycle. Where were they stored, who had access, how were they shared and what happened to old copies? Record gaps and fix process or tooling.
 
-## Common pitfalls
+:::predict A retired SSD held client files and is leaving the firm's control. The asset record says encryption was enabled, but the key history is missing. Which sanitization decision is defensible?
+Do not rely on cryptographic erase without evidence that encryption and key handling were effective. Hold the SSD for an approved method suitable to its media and sensitivity, use a qualified provider if needed, and retain verification and destruction records. A successful command alone is not proof when the prerequisite is unknown.
+:::
+```oca-lab
+{
+  "id": "cissp-2-2-media-exit",
+  "type": "branch",
+  "title": "Choose a defensible media exit process",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A client-data SSD is leaving the firm, but the asset record cannot confirm encryption or key control. Which action is supportable?",
+      "choices": [
+        {
+          "label": "Select an approved sanitization method for the media and sensitivity, then verify and record it.",
+          "verdict": "best",
+          "outcome": "The exit decision does not depend on an unverified encryption assumption.",
+          "explain": "Cryptographic erase requires confidence in encryption and key management.",
+          "next": "second"
+        },
+        {
+          "label": "Delete the files and return the SSD to the supplier.",
+          "verdict": "avoid",
+          "outcome": "Recoverable data may remain on the device.",
+          "explain": "File deletion is not verified media sanitization."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The selected sanitization service returns a completion certificate but no device serial number. What should the custodian do?",
+      "choices": [
+        {
+          "label": "Reconcile the certificate to the asset and obtain evidence identifying the processed device.",
+          "verdict": "best",
+          "outcome": "The record can show which media was sanitized and when.",
+          "explain": "Evidence must connect the approved method to the specific asset."
+        },
+        {
+          "label": "Close the asset record because a certificate was issued.",
+          "verdict": "avoid",
+          "outcome": "The certificate cannot establish that this SSD was processed.",
+          "explain": "A record without asset linkage does not verify the disposition."
+        }
+      ]
+    }
+  }
+}
+```
+### Making the disposal record complete
 
+The custodian links the work order to the SSD asset identifier, serial number, data classification, approved method, operator and date. The provider returns a certificate that identifies the same device and method. The custodian checks the result against the firm's verification requirement, records any exception, and closes the asset only after the evidence is complete. If the media cannot be processed or verified, it remains controlled until an approved alternative is arranged. This gives the firm a traceable disposition record rather than a disposal claim based only on a vendor invoice.
+
+:::warning Common pitfalls
 - **Labels without rules.** People need to know what to do differently.
 - **Rules nobody can follow.** If the secure path is slow, staff take shortcuts.
 - **Trusting delete or format.** Use approved sanitization and verify.
 - **Forgetting copiers, printers and phones.** They store data too.
 - **Using the same method for every medium.** SSDs, tapes and paper need different methods.
 - **No evidence.** Keep certificates and logs of destruction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select handling requirements appropriate to a classification level and a lifecycle stage.
 - Choose between clear, purge and destroy based on sensitivity and whether media leaves your control.
 - Recognize data remanence and why deletion is not sanitization.
 - Know that cryptographic erase depends on proper encryption and key destruction.
 - Pick controls that make secure handling the easy choice.
+:::
 
 ## Summary
 

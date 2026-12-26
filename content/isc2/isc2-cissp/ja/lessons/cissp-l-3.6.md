@@ -1,14 +1,47 @@
 ---
 id: cissp-l-3.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: ja
-title: "暗号ソリューションの選択と決定"
-summary: "共通鍵、公開鍵、楕円曲線、耐量子アルゴリズム、ハッシュ、デジタル署名、PKI、および鍵管理ライフサイクル。"
+title: 暗号ソリューションの選択と決定
+summary: 共通鍵、公開鍵、楕円曲線、耐量子アルゴリズム、ハッシュ、デジタル署名、PKI、および鍵管理ライフサイクル。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/197/final
+  title: FIPS 197, Advanced Encryption Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - advanced encryption standard
+- url: https://csrc.nist.gov/pubs/fips/203/final
+  title: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - module-lattice
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業が、顧客データの保護方法を見直しています。バックアップは、繰り返されるパスワードとデータの XOR を取る独自方式で暗号化されています。モバイルアプリは、メッセージにソルトなしのハッシュを付けただけの「署名」を付けて API リクエストを送信しています。新任の開発者は、なぜすべてに同じ共有シークレットを使ってはいけないのかと尋ねます。セキュリティアーキテクトは、保存データの機密性、メッセージの完全性と真正性、発信元証明、安全な鍵交換といった各目的に適した暗号構成要素を選択する必要があります。その選択は、独自考案ではなく、公開され十分に検証されたアルゴリズムと適切な鍵長に基づくものでなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -112,8 +145,11 @@ ECC ははるかに短い鍵で同等の強度を実現します。NIST SP 800-5
 
 この見積もりには将来の量子リスクの影響が含まれており、長期間の機密保持が必要なデータ（「今収集し、後で復号する」攻撃）において重要となります。
 
-## よくある落とし穴
+:::predict 証拠: APIの「署名」はソルトなしハッシュであり、バックアップ設計ではパスワードを繰り返し使うXORを採用している。アーキテクトは何を最初に置き換えるべきか。
+ソルトなしハッシュを、APIの信頼モデルに適した鍵付きMACまたはデジタル署名に置き換え、パスワードを繰り返し使うXORを認証付き暗号化に置き換える。鍵、nonce、ローテーション、復旧を設計の一部として管理する。これらの仕組みが対処する目的は異なる。リクエストの真正性に加え、バックアップの機密性と完全性を確保する。
+:::
 
+:::warning よくある落とし穴
 - **アルゴリズムやモードを独自考案すること。** 十分に検証された標準を使用してください。
 - **ECB モード。** データの構造が露呈します。
 - **暗号化を完全性と同一視すること。** 認証付きモードを使用するか、MAC を追加してください。
@@ -121,14 +157,15 @@ ECC ははるかに短い鍵で同等の強度を実現します。NIST SP 800-5
 - **ノンスや鍵を用途間で再利用すること。** 安全性証明が成り立たなくなります。
 - **弱い乱数性。** 予測可能な鍵はアルゴリズムの強度を無意味にします。
 - **短い鍵や廃止されたアルゴリズム。** 最新の NIST ガイダンスに従ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 目的（機密性、完全性、真正性、否認防止）と、共通鍵、公開鍵、ハッシュ、MAC、署名の各ツールを対応付ける。
 - AES、RSA、ECC、DH、SHA ファミリーと、それらの代表的な用途および鍵サイズを認識する。
 - ハイブリッド暗号と、それが使用される理由を説明する。
 - MAC には否認防止がなく、署名がそれを提供することを理解する。
 - DES、MD5、SHA-1 のような旧式化した選択肢と、耐量子暗号の方向性を識別する。
+:::
 
 ## まとめ
 

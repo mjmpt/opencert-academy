@@ -1,14 +1,38 @@
 ---
 id: cissp-l-3.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.9
 lang: de
-title: "Sicherheitskontrollen für Standorte und Einrichtungen entwerfen"
-summary: "Kontrollen für Verteilerschränke, Serverräume, Medien- und Beweismittellagerung, Sperrbereiche, Versorgung und Strom, Klima und Umgebung sowie Brandschutz, Branderkennung und Brandbekämpfung."
+title: Sicherheitskontrollen für Standorte und Einrichtungen entwerfen
+summary: Kontrollen für Verteilerschränke, Serverräume, Medien- und Beweismittellagerung, Sperrbereiche, Versorgung und Strom, Klima und Umgebung
+  sowie Brandschutz, Branderkennung und Brandbekämpfung.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/physical_access_control
+  title: Physical access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - physical access
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-11-25
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Bei einem jährlichen Audit geht der Prüfer durch die Zentrale eines mittelständischen Unternehmens und notiert noch vor dem Mittagessen drei Feststellungen. Der Netzwerk-Verteilerschrank im zweiten Stock steht mit einem Keil offen und dient als Lager für Reinigungsmittel. Der Serverraum wird von einem einzigen Büro-Split-Klimagerät gekühlt, das im letzten Sommer zweimal ausgefallen ist. Und im Sicherheitsbüro hängt der Schlüssel zum Beweismittelschrank an einem Haken direkt daneben, ohne Protokoll darüber, wer ihn geöffnet hat. Der CISO muss auf jede Feststellung mit einem Entwurf, einem Verantwortlichen und einem Termin antworten. Jede Feststellung ist das Versagen einer bestimmten Gebäudekontrolle, und für jede gibt es eine Standardantwort.
+:::
 
 ## Was Sie wissen müssen
 
@@ -99,22 +123,26 @@ Feststellung 3: Schlüssel zum Beweismittelschrank neben dem Schrank, kein Proto
 
 Das Gebäudemanagement schlägt vor, die Nass-Sprinkleranlage der Büros in den Serverraum zu verlängern. Der CISO widerspricht: Ein beschädigter Sprinklerkopf oder ein versehentlicher Stoß würde die Racks fluten. Der vereinbarte Entwurf umfasst Frühsterkennung für Rauch, eine Clean-Agent-Gaslöschanlage für den Raum sowie eine vorgesteuerte Pre-Action-Sprinkleranlage als bauaufsichtliche Rückfallebene, sodass Wasser erst fließt, wenn sowohl Meldung als auch Hitze eintreten.
 
-## Häufige Fehler
+:::predict Nachweis: Der Verkabelungsraum ist unverschlossen, die Kühlung ist zweimal ausgefallen, und der Schlüssel zum Beweisraum liegt neben dem Schließfach, ohne protokolliert zu werden. Welche Korrekturmaßnahme sollte zuerst eingeplant werden?
+Sichern Sie sofort den offenen Verkabelungsraum: Beschränken und protokollieren Sie den Zutritt und entfernen Sie dort gelagerte, sachfremde Gegenstände. Benennen Sie parallel verantwortliche Personen für die wiederholten Kühlungsausfälle und den nicht protokollierten Schlüssel zum Beweisraum. Richten Sie überwachte Ausfallsicherung und kontrollierte Schlüsselverwahrung ein. Jedes getrennte Ticket sollte Fehlerart, Prüfnachweis, verantwortliche Person und Fälligkeitstermin enthalten.
+:::
 
+:::warning Häufige Fehler
 - **Verteilerschränke als Abstellraum nutzen.** Sie tragen den Datenverkehr ganzer Etagen und brauchen dieselbe Sorgfalt wie kleine Serverräume.
 - **Sich allein auf Ausweiszutritt verlassen.** Ohne Schleuse oder Überwachung lässt ein Ausweis mehrere Personen hinein.
 - **Eine USV für Stunden dimensionieren.** Die USV überbrückt bis zum Generator; der Generator bewältigt lange Ausfälle.
 - **Standardmäßig Nass-Sprinkler in Computerräumen einsetzen.** Pre-Action verringert versehentliche Wasserschäden.
 - **Menschen in gasgeschützten Räumen vergessen.** Die Auslösung erfordert Vorwarnung und Evakuierungszeit.
 - **Beweismittelkette durch schwache Schlüsselkontrolle brechen.** Ein einziger unprotokollierter Zugriff kann Beweise unverwertbar machen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie Kontrollen für Verteilerschränke, Serverräume, Medien- und Beweismittellagerung.
 - Benennen Sie Stromstörungen nach ihrer Dauer und wählen Sie USV, Generator oder Überspannungsschutz.
 - Erklären Sie Klima- und Umgebungsanforderungen: Temperatur, Luftfeuchtigkeit, Überdruck, Redundanz.
 - Ordnen Sie Brandklassen, Meldertypen und Löschsysteme den passenden Situationen zu.
 - Bevorzugen Sie Pre-Action-Sprinkler und Clean-Agent-Systeme für Computerräume.
+:::
 
 ## Zusammenfassung
 

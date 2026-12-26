@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.2
 lang: es
-title: "Modelos de seguridad: Bell-LaPadula, Biba, Clark-Wilson, Brewer-Nash y otros"
-summary: "Los modelos formales que sustentan las reglas de confidencialidad e integridad, explicados con palabras sencillas."
+title: 'Modelos de seguridad: Bell-LaPadula, Biba, Clark-Wilson, Brewer-Nash y otros'
+summary: Los modelos formales que sustentan las reglas de confidencialidad e integridad, explicados con palabras sencillas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/reference_monitor
+  title: Reference monitor (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - reference monitor
+- url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+  title: Trusted computing base (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted computing base
+- url: https://csrc.nist.gov/glossary/term/security_label
+  title: Security label (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un contratista de defensa construye un sistema de gestión documental para un programa con varios niveles de clasificación, y un banco construye una plataforma de negociación donde los asesores no deben ver a clientes en conflicto. En cada proyecto, alguien pide una razón formal de por qué las reglas de acceso son correctas, y no solo una lista de permisos. Un ingeniero junior propone "que el personal sénior pueda leerlo todo y escribir en cualquier sitio". La arquitecta explica que los modelos formales de seguridad existen para describir, con reglas precisas, qué flujos de información están permitidos, y que cada uno protege una propiedad distinta. La tarea es elegir el modelo que coincida con el requisito y saber qué regla frenaría la propuesta.
+:::
 
 ## Lo que necesita saber
 ### Por qué modelos
@@ -125,22 +153,30 @@ La última línea muestra por qué los modelos de confidencialidad por sí solos
 
 Un asesor abre primero el Cliente A (un banco). El sistema registra que ha accedido al banco A. Una solicitud posterior para el Cliente B, competidor directo, se rechaza porque crearía un conflicto. Una solicitud para un minorista sin relación se permite.
 
-## Errores comunes
+:::predict Evidencia: Una persona encargada de registros puede ver archivos confidenciales fuera de su unidad asignada, mientras que un supervisor necesita acceso temporal a un caso. ¿Qué comprobaciones de política y aplicación de controles deben revisarse?
+Quitar a la persona encargada el acceso que excede su unidad asignada y limitar el permiso temporal del supervisor al caso identificado, al propósito y al período autorizado. Verificar tanto las solicitudes permitidas como las denegadas, confirmar el vencimiento o la revocación e inspeccionar los permisos efectivos después del cambio. Un ticket por sí solo no demuestra que se haga cumplir el límite de autorización.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+Comenzar con la política de acceso de la organización y el modelo pertinente, y luego inspeccionar la decisión de autorización real. El acceso amplio de la persona encargada sugiere que los permisos quizá no reflejen las necesidades del puesto. La solicitud temporal del supervisor debe indicar un caso, un propósito, una duración y una aprobación responsable. Con el control de acceso basado en roles, el rol asignado debe conceder solo las tareas habituales. Una comprobación de atributos o relaciones puede limitar aún más un registro a la unidad del supervisor o al caso identificado. Un monitor de referencia debe mediar cada solicitud, usar atributos vigentes de identidad y recursos, y generar un evento de auditoría. La prueba debe abarcar casos permitidos y denegados: el supervisor puede abrir el caso aprobado durante el período autorizado, no puede abrir casos ajenos y pierde el permiso temporal al vencer el plazo. Un administrador de seguridad debe verificar el permiso efectivo después del cambio, en lugar de confiar solo en que un ticket indique que se completó. Si la aplicación almacena en caché los datos de autorización, probar cuánto tarda en surtir efecto una revocación. Registrar la solicitud, el aprobador, el alcance, la hora de inicio y fin, y el resultado de la revisión. Esto vincula la política, la implementación y la evidencia sin conceder una excepción permanente.
+
+:::warning Errores comunes
 - **Confundir las direcciones de BLP y de Biba.** BLP protege el secreto (no leer hacia arriba, no escribir hacia abajo). Biba protege la integridad (no leer hacia abajo, no escribir hacia arriba).
 - **Pensar que los modelos son productos.** Son conjuntos de reglas que guían el diseño y la evaluación.
 - **Usar DAC donde se exigen reglas obligatorias.** Los propietarios pueden compartir y filtrar datos.
 - **Olvidar los canales encubiertos.** Los modelos formales no eliminan todos.
 - **Suponer que un modelo lo cubre todo.** Los sistemas reales combinan varios.
 - **Confundir el concepto de monitor de referencia con el núcleo de seguridad.** El núcleo implementa el monitor.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Enuncie las reglas de Bell-LaPadula, Biba y Clark-Wilson, y relacione cada una con su propiedad.
 - Reconoce Brewer-Nash para el conflicto de intereses, y Graham-Denning o Take-Grant para la gestión de derechos.
 - Describa el monitor de referencia, el núcleo de seguridad y la TCB.
 - Distingue DAC, MAC, RBAC y ABAC.
 - Identifique las violaciones de un modelo en un escenario corto.
+:::
 
 ## Resumen
 

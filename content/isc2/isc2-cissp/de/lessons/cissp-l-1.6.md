@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.6
 lang: de
-title: "Richtlinien, Standards, Verfahren, Leitlinien und Baselines"
-summary: "Die Dokumentenhierarchie, wer welche Ebene genehmigt, wie sie zusammenhängen und wie Sie sie aktuell halten."
+title: Richtlinien, Standards, Verfahren, Leitlinien und Baselines
+summary: Die Dokumentenhierarchie, wer welche Ebene genehmigt, wie sie zusammenhängen und wie Sie sie aktuell halten.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+  title: SP 800-12 Rev. 1, An Introduction to Information Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - information security
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - baseline configuration
+- url: https://csrc.nist.gov/glossary/term/security_policy
+  title: Security policy (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - security policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Startup im Bereich Gesundheitstechnologie ist innerhalb von zwei Jahren von 20 auf 300 Mitarbeitende gewachsen. Bei einem Kundenaudit verlangt der Prüfer Einsicht in die „Informationssicherheitsrichtlinie“, den „Passwortstandard“ und das „Verfahren zum Entzug von Zugriffsrechten“. Das Startup legt ein einziges 40-seitiges Dokument vor, das übergeordnete Absichten, konkrete Einstellungen, Schritt-für-Schritt-Screenshots und persönliche Ratschläge vermischt. Niemand weiß, welche Teile verpflichtend sind, wer sie genehmigt hat oder wann sie zuletzt überprüft wurden. Der Prüfer verfasst eine Feststellung. Der neue Sicherheitsmanager wird beauftragt, die Dokumentation neu aufzubauen, sodass Geschäftsleitung, Administratoren und reguläre Mitarbeitende jeweils genau das erhalten, was sie benötigen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -101,22 +129,74 @@ Ablaufdatum:         2027-03-31 (Austausch der Steuerung, Projekt PRJ-88)
 
 Ein Kalender führt jedes Dokument mit Verantwortlichem, Genehmigungsdatum und nächster Prüfung auf. Außerplanmäßige Auslöser sind ein schwerwiegender Vorfall, eine Fusion, eine neue Vorschrift oder eine neue Technologie. Eine Versionshistorie hält fest, was geändert wurde und wer die Änderung genehmigt hat. Außer Kraft gesetzte Dokumente werden für Audits archiviert.
 
-## Häufige Fehler
+:::predict Einem Administrator fällt auf, dass das schriftliche Verfahren die Deaktivierung von Konten innerhalb eines Tages verlangt, während die genehmigte Richtlinie eine unverzügliche Entfernung vorschreibt und der Identitätsstandard eine Frist von vier Stunden festlegt. Welche Vorgabe gilt für die Arbeit?
+Der Vier-Stunden-Standard ist die konkrete verbindliche Kontrolle, und das Verfahren sollte daran angepasst werden. Der Administrator befolgt die strengere genehmigte Vorgabe, dokumentiert die Abweichung und leitet die Korrektur des Dokuments an dessen Verantwortlichen weiter. Ein Verfahren darf eine Richtlinie oder einen Standard nicht stillschweigend abschwächen.
+:::
+```oca-lab
+{
+  "id": "cissp-1-6-doc-control",
+  "type": "branch",
+  "title": "Einen widersprüchlichen Zugriffsprozess lösen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein Verfahren erlaubt die Entfernung eines Kontos bis zum nächsten Arbeitstag, doch der genehmigte Zugriffsstandard verlangt die Entfernung innerhalb von vier Stunden. Was sollte der diensthabende Administrator tun?",
+      "choices": [
+        {
+          "label": "Den Vier-Stunden-Standard anwenden und den Widerspruch im Verfahren dessen Verantwortlichem melden.",
+          "verdict": "best",
+          "outcome": "Der Zugriff wird innerhalb der verbindlichen Frist entfernt und die Dokumentenlücke nachverfolgt.",
+          "explain": "Ein Verfahren darf die von einem genehmigten Standard verlangte Kontrolle nicht abschwächen.",
+          "next": "second"
+        },
+        {
+          "label": "Das Verfahren befolgen, weil es die operativen Schritte vorgibt.",
+          "verdict": "avoid",
+          "outcome": "Das Konto könnte über die genehmigte Frist hinaus aktiv bleiben.",
+          "explain": "Operative Einzelheiten erlauben keine schwächere Vorgabe."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der Verfahrensverantwortliche fragt, wie die Abweichung behoben werden soll. Wie ist dabei angemessen vorzugehen?",
+      "choices": [
+        {
+          "label": "Jedem Administrator überlassen, je nach Arbeitsaufkommen eine Frist zu wählen.",
+          "verdict": "avoid",
+          "outcome": "Die Konten würden in den Teams uneinheitlich entfernt.",
+          "explain": "Der Ermessensspielraum der Beschäftigten kann eine genehmigte verbindliche Frist nicht ersetzen."
+        },
+        {
+          "label": "Den Dokumentenverantwortlichen das Verfahren überarbeiten und genehmigen lassen und anschließend die Änderung kommunizieren.",
+          "verdict": "best",
+          "outcome": "Die schriftlichen Schritte entsprechen der maßgeblichen Vorgabe.",
+          "explain": "Eine kontrollierte Prüfung wahrt Zuständigkeit, Genehmigung und eine brauchbare operative Dokumentation."
+        }
+      ]
+    }
+  }
+}
+```
+### Die Dokumentenlücke schließen
 
+Der Administrator dokumentiert den Widerspruch im Änderungssystem und verknüpft den genehmigten Standard mit dem veralteten Verfahren. Die sofortige Kontomaßnahme richtet sich nach der Vier-Stunden-Frist. Der Dokumentenverantwortliche prüft, ob weitere Teams dasselbe Verfahren verwenden, aktualisiert die Schritte und den Genehmigungsverlauf und teilt den Beschäftigten mit, ab wann die Überarbeitung gilt. Ein Prüftermin und eine namentlich benannte zuständige Person verhindern, dass die Korrektur als verwaiste Datei zurückbleibt. Beschäftigte können weiterhin eine Leitlinie als hilfreiche Empfehlung nutzen, doch sie darf nicht als verbindliche Regel dargestellt oder dazu verwendet werden, den genehmigten Standard außer Kraft zu setzen.
+
+:::warning Häufige Fehler
 - **Ebenen vermischen.** Eine Richtlinie voller technischer Befehle veraltet schnell und verwirrt die Geschäftsleitung.
 - **Richtlinien ohne Genehmigung oder Lesebestätigung.** Ein nicht genehmigtes Dokument hat keine Autorität, und ein ungelesenes wird nicht befolgt.
 - **Fehlende Durchsetzung.** Regeln ohne Konsequenzen oder Überwachung sind bloße Wünsche.
 - **Dauerhafte Ausnahmen.** Legen Sie stets ein Ablaufdatum und Ausgleichsmaßnahmen fest.
 - **Leitlinien als verpflichtend behandeln.** Leitlinien sind Empfehlungen, und in der Prüfung wird erwartet, dass Sie den Unterschied kennen.
 - **Vorlagen unverändert übernehmen.** Richtlinien müssen zu Risiko, Kultur und Rechtsrahmen der Organisation passen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie eine vorgegebene Aussage als Richtlinie, Standard, Baseline, Verfahren oder Leitlinie ein.
 - Wissen Sie, dass die Geschäftsleitung Richtlinien genehmigt und dafür rechenschaftspflichtig ist.
 - Erkennen Sie den Nutzen der Anpassung (Tailoring) einer Baseline und der Dokumentation von Abweichungen.
 - Verstehen Sie den Lebenszyklus einer Richtlinie: Bedarf, Entwurf, Genehmigung, Kommunikation, Durchsetzung, Überprüfung.
 - Wählen Sie Antworten, die Dokumente an Geschäftszielen und gesetzlichen Pflichten ausrichten.
+:::
 
 ## Zusammenfassung
 

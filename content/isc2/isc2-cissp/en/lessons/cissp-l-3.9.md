@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During an annual audit, the auditor walks through a mid-size company's headquarters and writes three findings before lunch. The network wiring closet on the second floor is propped open and used to store cleaning supplies. The server room is cooled by a single office split unit that failed twice last summer. And in the security office, the key to the evidence locker hangs on a hook beside it, with no log of who opened it. The CISO must answer each finding with a design, an owner and a date. Each finding is a failure of a specific facility control, and each has a standard answer.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ Finding 3: evidence locker key beside the locker, no log
 
 The facilities team proposes extending the office wet-pipe system into the server room. The CISO pushes back: a damaged head or an accidental knock would flood the racks. The agreed design is very early smoke detection, a clean agent gas system for the room, and a pre-action sprinkler system as the building-code backup, so water flows only after detection and heat both occur.
 
-## Common pitfalls
+:::predict Evidence: the wiring closet is open, cooling has failed twice, and the evidence-room key is unlogged beside the locker. Which corrective action should be scheduled first?
+Secure the open wiring closet immediately: restrict and log access, and remove unrelated stored materials. In parallel, assign owners to the repeated cooling failures and the unlogged evidence-room key, with monitored failover and controlled key custody. Separate tickets should each state the failure mode, verification evidence, owner, and due date.
+:::
 
+:::warning Common pitfalls
 - **Treating wiring closets as storage.** They carry traffic for whole floors and need the same care as small server rooms.
 - **Relying on badge access alone.** Without a vestibule or monitoring, one badge lets several people in.
 - **Sizing a UPS for hours.** The UPS bridges to the generator; the generator handles long outages.
 - **Using wet pipe in computer rooms by default.** Pre-action reduces accidental water damage.
 - **Forgetting people in gas-protected rooms.** Discharge needs warning and evacuation time.
 - **Breaking chain of custody with weak key control.** One unlogged access can make evidence unusable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose controls for wiring closets, server rooms, media and evidence storage.
 - Name power problems by duration and choose UPS, generator or surge protection.
 - Explain HVAC needs: temperature, humidity, positive pressure, redundancy.
 - Match fire classes, detector types and suppression systems to situations.
 - Prefer pre-action sprinklers and clean agent systems for computer rooms.
+:::
 
 ## Summary
 

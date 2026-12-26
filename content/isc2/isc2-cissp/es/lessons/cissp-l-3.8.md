@@ -1,14 +1,38 @@
 ---
 id: cissp-l-3.8
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.8
 lang: es
-title: "Aplicar principios de seguridad al diseño de sitios e instalaciones"
-summary: "Elegir y distribuir un emplazamiento con análisis de peligros, CPTED, zonas de seguridad, barreras por capas y la seguridad de las personas como prioridad, antes de construir un solo muro."
+title: Aplicar principios de seguridad al diseño de sitios e instalaciones
+summary: Elegir y distribuir un emplazamiento con análisis de peligros, CPTED, zonas de seguridad, barreras por capas y la seguridad de las personas
+  como prioridad, antes de construir un solo muro.
+origin: ai-draft
+sources:
+- url: https://www.cisa.gov/topics/physical-security
+  title: Physical Security (CISA)
+  checked: 2026-11-25
+  expect:
+  - physical security
+- url: https://csrc.nist.gov/glossary/term/defense_in_depth
+  title: Defense-in-depth (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - defense-in-depth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una aseguradora regional planea un nuevo centro de datos y un edificio de operaciones. El equipo de instalaciones preselecciona tres parcelas. La más barata está en una llanura de inundación, junto a una planta química, con un aparcamiento público que llega hasta el muro del edificio. La segunda está en un polígono industrial con una única carretera de acceso. La tercera cuesta más, pero está en un terreno más alto, cerca de dos subestaciones eléctricas y de dos rutas de fibra. El director financiero pide a la arquitecta de seguridad una recomendación de una página para el viernes: "¿Qué parcela, y qué debe incluir el diseño para que no paguemos dos veces por la seguridad?" La respuesta empieza mucho antes de las cerraduras y las cámaras. La elección del emplazamiento y el diseño de las instalaciones son las decisiones de seguridad física más baratas que toma una organización, porque todo lo que se añade después cuesta más y funciona peor.
+:::
 
 ## Lo que necesita saber
 ### Por qué el diseño va primero
@@ -98,22 +122,26 @@ La recomendación enumera las reglas de diseño que deben seguir los arquitectos
 | Sala de datos en el núcleo | Interior | Retrasar |
 | Salidas de fallo a salvo con alarma | Edificio | Seguridad de las personas, detectar el uso indebido |
 
-## Errores comunes
+:::predict Evidencia: el terreno menos costoso está expuesto a inundaciones, junto a una planta química y cerca de un estacionamiento público; otro terreno tiene una sola vía de acceso. ¿Qué ubicación debe encabezar la recomendación?
+Recomiende primero el terreno en una zona más elevada, sujeto a confirmar la exposición a peligros, el acceso, la respuesta ante emergencias y la resiliencia de los servicios públicos. El terreno más barato, expuesto a inundaciones y junto a una planta química, añade dependencias externas evitables. El terreno con una sola vía requiere una evaluación documentada del acceso y la continuidad. Compare los riesgos residuales y los costos del ciclo de vida; luego diseñe barreras por capas y demoras de respuesta alrededor del terreno elegido.
+:::
 
+:::warning Errores comunes
 - **Elegir el emplazamiento solo por el precio.** Los peligros y la falta de diversidad de suministros cuestan más durante la vida del edificio que lo que ahorra el terreno.
 - **Añadir seguridad después de construir.** Adaptar muros, retranqueos y la distribución de las salas es lento y caro; inclúyalo en el diseño.
 - **Poner la sala de servidores contra un muro exterior o bajo una cubierta.** El agua, los vehículos y los intrusos la alcanzan con más facilidad.
 - **Hacer que las salidas sean de fallo seguro.** Las puertas de salida deben dejar salir a las personas cuando se corta la energía; la seguridad de las personas gana.
 - **Anunciar la instalación.** Los grandes carteles y los equipos visibles le dicen al atacante qué hay dentro.
 - **Ignorar el tiempo de respuesta.** Las barreras que retrasan menos de lo que necesita la respuesta solo frenan un poco al intruso.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo la elección del emplazamiento reduce el riesgo de las amenazas naturales, humanas y de suministros.
 - Describa los principios de CPTED y da un ejemplo de cada uno.
 - Aplique zonas por capas con los activos más sensibles en el núcleo.
 - Relacione disuadir, detectar, retrasar y responder con las decisiones de diseño.
 - Elija el cierre de fallo a salvo o de fallo seguro y explique por qué la seguridad de las personas va primero.
+:::
 
 ## Resumen
 

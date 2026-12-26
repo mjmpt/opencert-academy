@@ -1,14 +1,43 @@
 ---
 id: cissp-l-4.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.2
 lang: es
-title: "Componentes de red seguros"
-summary: "Operar el hardware de red de forma segura, elegir y proteger los medios de transmisión, control de acceso a la red con 802.1X y postura, seguridad de los endpoints, y el papel y la ubicación de los dispositivos de seguridad de red."
+title: Componentes de red seguros
+summary: Operar el hardware de red de forma segura, elegir y proteger los medios de transmisión, control de acceso a la red con 802.1X y postura,
+  seguridad de los endpoints, y el papel y la ubicación de los dispositivos de seguridad de red.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/network_access_control
+  title: Network access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - network access control
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-11-25
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - intrusion detection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una visitante que espera una reunión conecta un portátil a una toma de red de la sala de conferencias. El portátil obtiene de inmediato una dirección de la VLAN de finanzas y puede navegar por la carpeta compartida de contabilidad. Nadie se da cuenta hasta que un pentester, contratado para la prueba anual, hace lo mismo a propósito y lo incluye en el informe como hallazgo de alto riesgo. El informe también señala que los conmutadores principales se gestionan por Telnet desde los PC de usuarios, que un cortafuegos no ha recibido una actualización de firmware en cuatro años y que el cableado de cobre entre dos edificios pasa por un conducto público compartido. El responsable de red debe abordar todo ello en el próximo trimestre. Esta lección cubre los componentes implicados y cómo proteger cada uno.
+:::
 
 ## Lo que necesita saber
 ### Operar el hardware de forma segura
@@ -86,21 +115,29 @@ Cobre entre edificios por conducto público   Sustituir por fibra en una ruta pr
 
 El equipo empieza en **modo monitor**: los puertos se autentican pero siguen permitiendo el acceso, mientras los registros muestran qué dispositivos fallarían. Tras dos semanas, corrigen los certificados y perfilan los dispositivos que no pueden autenticarse, y después pasan edificio por edificio al modo de aplicación. Una VLAN de invitados de respaldo evita bloquear a usuarios reales durante el cambio.
 
-## Errores comunes
+:::predict Evidencia: cualquier puerto de una sala de conferencias asigna una laptop de visitante a finanzas, la administración usa Telnet desde PC de usuarios y la ruta de cobre entre edificios está expuesta en un conducto compartido. ¿Qué debe hacer primero la persona responsable de la red?
+Primero impida que los puertos para visitantes coloquen dispositivos desconocidos en la red de finanzas: páselos a un acceso restringido e implemente 802.1X con una ruta de corrección supervisada. Después, limite la administración a una red protegida y deshabilite Telnet. Planifique instalar fibra protegida para la ruta expuesta entre edificios. Verifique cada cambio de límite y mantenga una opción para revertirlo destinada a los dispositivos legítimos.
+:::
 
+### Evidencia de controles de componentes
+
+Cierre cada elemento de corrección con evidencia del componente y del límite que protege. Una exportación de la configuración del switch puede demostrar que 802.1X está habilitado, pero también se debe comprobar con un dispositivo de prueba que este quede en la red de invitados o en la ubicación de corrección esperada. Acompañe el diagrama de la red de administración con una prueba que demuestre que una estación de trabajo de usuario no puede acceder a los servicios administrativos. Los registros de firmware deben identificar el modelo del dispositivo, la versión aprobada, la ventana de cambio y la comprobación de estado posterior al cambio. Para las rutas de transmisión, conserve el estudio o el registro de instalación que muestre la ruta protegida y cualquier afirmación de diversidad. Estas comprobaciones convierten la intención de configuración en un comportamiento observable. Programe revisiones periódicas, porque los perfiles de puertos, las reglas de firewall y el estado de soporte del hardware pueden cambiar después del cierre inicial del proyecto.
+
+:::warning Errores comunes
 - **Confiar en el puerto porque está dentro del edificio.** El acceso físico no es autenticación; use NAC.
 - **Confiar solo en las direcciones MAC.** Son fáciles de suplantar; combínelas con perfilado y segmentos restringidos.
 - **Gestionar los dispositivos desde la red de usuarios.** El tráfico de gestión necesita su propia ruta protegida.
 - **Dejar envejecer el firmware de los dispositivos.** Los dispositivos de red son objetivos frecuentes de los exploits publicados.
 - **Elegir cobre para tramos largos o expuestos.** La fibra resiste la intercepción y las interferencias.
 - **Colocar un IDS donde no puede ver el tráfico.** Planifique las derivaciones y los puertos espejo en los límites correctos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo el NAC usa la autenticación 802.1X y las comprobaciones de postura para ubicar los dispositivos.
 - Compare los medios de transmisión y sus propiedades de seguridad.
 - Describa el funcionamiento seguro del hardware de red: energía, soporte, actualizaciones, gestión.
 - Relacione los tipos de cortafuegos, IDS, IPS, WAF y proxies con su finalidad y su ubicación.
+:::
 
 ## Resumen
 

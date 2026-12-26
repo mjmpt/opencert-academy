@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company headquartered in Canada runs its customer support platform in Ireland, stores backups in the United States and sells to retail clients in Germany and Brazil. A former engineer leaves for a competitor and takes source code. At the same time a misconfigured storage bucket exposes customer contact details. The general counsel asks the security manager three questions in one meeting: which laws apply, whom must the company notify and by when, and how do we protect our own intellectual property. The manager's job is not to give legal advice but to map obligations, involve counsel and make sure the controls and procedures satisfy them.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,72 @@ T+48h  Decision: notify Irish authority; individual notice drafted
 T+70h  Notification submitted (inside 72h clock)
 ```
 
-## Common pitfalls
+:::predict Evidence: customer support operates in Ireland, backups sit in the United States, customers live in Germany and Brazil, and a storage exposure contains contact details. Who should determine notification duties and what should security do first?
+The security manager should preserve the facts, identify the affected data and locations, contain the exposure, and promptly involve privacy counsel and the organization’s incident process. Counsel should determine applicable law, reporting thresholds, recipients, and deadlines from verified facts. The manager should not assume that the company’s headquarters alone decides which rules apply, or promise a notification time before the relevant obligations are checked. The same disciplined process helps distinguish a suspected exposure from confirmed access and supports accurate communications. Keep a timeline, record decisions, and coordinate notices through authorized owners so that affected people receive consistent and supportable information.
+:::
 
+```oca-lab
+{
+  "id": "cissp-104-privacy-branch",
+  "type": "branch",
+  "title": "Coordinate a cross-border exposure response",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A support bucket exposed customer contact details. The storage region and affected records are still being confirmed. What should the security manager do first?",
+      "choices": [
+        {
+          "label": "Announce a fixed notification deadline based only on headquarters location.",
+          "verdict": "avoid",
+          "outcome": "The statement may be incomplete or inaccurate.",
+          "explain": "Data, people, and service locations can affect applicable rules."
+        },
+        {
+          "label": "Preserve the timeline, contain access, and involve privacy counsel with the confirmed facts.",
+          "verdict": "best",
+          "outcome": "Containment and legal assessment proceed from a reliable record.",
+          "explain": "Facts and affected locations inform applicable duties.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Counsel confirms more than one jurisdiction may apply. How should the response team prepare notices?",
+      "choices": [
+        {
+          "label": "Send the same unreviewed message to every customer and regulator immediately.",
+          "verdict": "avoid",
+          "outcome": "Recipients may receive unsupported or conflicting claims.",
+          "explain": "Notification must match verified facts and legal requirements."
+        },
+        {
+          "label": "Use counsel-approved obligations and verified incident facts to coordinate notices through authorized owners.",
+          "verdict": "best",
+          "outcome": "Communications can be accurate and consistent.",
+          "explain": "Recipients and timing should follow the applicable requirements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Giving legal advice.** Describe facts and obligations, route interpretation to counsel.
 - **Assuming one country's law applies.** Data subject location, service location and contracts can bring several laws into play.
 - **Overlooking contracts.** A customer clause can be stricter than the law.
 - **Forgetting intellectual property controls.** Departing staff and contractors take trade secrets unless access ends promptly and agreements exist.
 - **Missing the breach clock.** Start timing when you become aware, and prepare the notice template in advance.
 - **Ignoring backups and vendors in data maps.** Data copies in other countries create transfer duties.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which type of law or legal system a scenario involves and who enforces it.
 - Match intellectual property types to what they protect and the controls needed.
 - Recognize privacy principles, cross-border transfer restrictions and breach notification duties.
 - Distinguish laws from industry standards and contract obligations such as PCI DSS.
 - Choose the answer that involves legal counsel, preserves evidence and documents decisions.
+:::
 
 ## Summary
 

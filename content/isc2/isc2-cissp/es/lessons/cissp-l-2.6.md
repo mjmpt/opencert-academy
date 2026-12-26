@@ -1,14 +1,47 @@
 ---
 id: cissp-l-2.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.6
 lang: es
-title: "Determinar los controles de seguridad de datos y los requisitos de cumplimiento"
-summary: "Estados de los datos, alcance y adaptación, selección de estándares y métodos de protección como DRM, DLP y CASB."
+title: Determinar los controles de seguridad de datos y los requisitos de cumplimiento
+summary: Estados de los datos, alcance y adaptación, selección de estándares y métodos de protección como DRM, DLP y CASB.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/tailoring
+  title: Tailoring (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - tailoring
+- url: https://csrc.nist.gov/glossary/term/data_loss_prevention
+  title: Data loss prevention (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - data loss
+- url: https://csrc.nist.gov/glossary/term/digital_rights_management
+  title: Digital rights management (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - rights
+- url: https://www.pcisecuritystandards.org/
+  title: PCI Security Standards Council
+  checked: 2026-11-23
+  expect:
+  - pci
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de telemedicina gestiona videoconsultas con pacientes, recetas, facturación y analítica. Opera en tres países, acepta pagos con tarjeta, usa una plataforma de análisis en la nube y comparte datos anonimizados con un socio investigador. Llegan auditores, y el equipo de producto quiere lanzar una nueva función que guarda las notas de la consulta en un campo de texto libre. El responsable de seguridad debe decidir qué controles se aplican a qué datos, comprobar que las decisiones cumplen las necesidades de cumplimiento y explicar a los ingenieros por qué algunos datos reciben una protección más fuerte que otros.
+:::
 
 ## Lo que necesita saber
 ### Los controles siguen a los datos y a las obligaciones
@@ -102,22 +135,30 @@ Aprobado por:  CISO y responsable clínico; revisión 2027-06
 
 Cree un calendario de evidencias recurrentes: revisiones de accesos trimestrales, escaneos de vulnerabilidades mensuales, prueba de penetración anual y certificaciones de formación. Guarde los registros en un repositorio controlado, etiquetados con el ID del control.
 
-## Errores comunes
+:::predict Evidencia: Un equipo de finanzas quiere enviar archivos de nómina a un nuevo servicio alojado, pero la evaluación del proveedor está incompleta y el destino no figura en la lista aprobada. ¿Qué decisión de control corresponde?
+Bloquear la transferencia de nómina hasta que el destino supere la evaluación del proveedor y el propietario de los datos apruebe su propósito y tratamiento. Comprobar el acceso, la conservación, la eliminación, las responsabilidades de cifrado y las condiciones para incidentes. Si finanzas debe avanzar entretanto, usar un servicio ya aprobado y registrar esa decisión temporal. La urgencia no autoriza un destino que no está en la lista.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+Pausar la transferencia e identificar al propietario de los datos, la clasificación, el destino y el propósito empresarial. El equipo de seguridad debe evaluar el servicio según los requisitos de la organización antes de aprobar el movimiento de datos. Una declaración de política por sí sola no basta: el flujo de trabajo necesita una regla de destino aplicable, un propietario y una vía de revisión para excepciones legítimas. Un control de prevención de pérdida de datos puede alertar o bloquear una transferencia, pero la alerta debe llegar al personal que puede decidir a tiempo. El equipo debe verificar qué almacena el servicio, quién puede acceder, cómo gestiona el proveedor la eliminación y qué evidencia respalda sus compromisos. Si se aprueba el servicio, documentar los campos permitidos, los roles de acceso, la conservación, las responsabilidades de cifrado y los contactos para incidentes. Probar la regla con una muestra inocua que no contenga información de nómina. Confirmar que el destino aprobado funciona y que el destino no aprobado se bloquea o se deriva para revisión según lo previsto. Guardar el resultado de la prueba junto con el registro del control. Si la necesidad empresarial es urgente, usar un canal ya aprobado y registrar la decisión operativa temporal. No tratar la urgencia como autorización para eludir al propietario de los datos.
+
+:::warning Errores comunes
 - **Aplicar todos los controles en todas partes.** El alcance y la adaptación ahorran dinero y concentran la atención.
 - **Tratar el cumplimiento como seguridad.** Cumplir un estándar fija un mínimo, no una protección completa.
 - **Gestión débil de claves.** Los datos cifrados con claves expuestas no están protegidos.
 - **Olvidar la responsabilidad compartida.** Los proveedores de nube protegen su parte, y el cliente protege la configuración y los datos.
 - **Sin evidencias.** Un control no demostrado cuenta como ausente en una auditoría.
 - **Compartir datos sin condiciones contractuales.** La responsabilidad y los deberes legales siguen siendo suyos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija controles según el tipo de dato, su estado y la obligación, no según un producto preferido.
 - Comprende el alcance, la adaptación, los controles compensatorios y la herencia.
 - Relacione DLP, DRM, tokenización y cifrado con los escenarios.
 - Reconoce qué estándares se aplican a qué tipos de datos.
 - Elija respuestas que aporten evidencias y que usen bien la gestión de claves.
+:::
 
 ## Resumen
 

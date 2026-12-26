@@ -1,14 +1,47 @@
 ---
 id: cissp-l-3.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: zh-hans
-title: "选择并确定密码学解决方案"
-summary: "对称算法、非对称算法、椭圆曲线与抗量子算法、哈希、签名、PKI 以及密钥管理生命周期。"
+title: 选择并确定密码学解决方案
+summary: 对称算法、非对称算法、椭圆曲线与抗量子算法、哈希、签名、PKI 以及密钥管理生命周期。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/197/final
+  title: FIPS 197, Advanced Encryption Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - advanced encryption standard
+- url: https://csrc.nist.gov/pubs/fips/203/final
+  title: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - module-lattice
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司正在检查它如何保护客户数据。备份文件使用一种自制方案加密，即用一个重复使用的口令对数据做异或运算。一款移动应用发送 API 请求时附带一个“签名”，而这个签名其实只是消息的未加盐哈希。一位新开发人员问，为什么团队不能对所有用途都使用同一个共享密钥。安全架构师需要为每个目的选择合适的密码学构件：存储数据的机密性、消息的完整性和真实性、来源证明，以及安全的密钥交换。选择必须依赖公开且经过审查的算法和足够的密钥长度，而不是自创方案。
+:::
 
 ## 核心知识
 
@@ -112,8 +145,11 @@ ECC 在密钥更短的情况下可以提供相近的强度。NIST SP 800-57 给�
 
 该评估已考虑未来量子风险的影响，这对机密性有效期很长的数据尤为重要（即“先截获、后解密”）。
 
-## 常见误区
+:::predict 证据：API 的“签名”是未加盐的哈希，备份设计使用重复密码 XOR。架构师首先必须替换什么？
+根据 API 的信任模型，用带密钥的 MAC 或数字签名替换未加盐的哈希，并用认证加密替换重复密码 XOR。将密钥管理、随机数、轮换和恢复纳入设计。这些机制解决的目标各不相同：请求真实性，以及备份的机密性和完整性。
+:::
 
+:::warning 常见误区
 - **自创算法或工作模式。** 请使用经过审查的标准。
 - **使用 ECB 模式。** 它会暴露数据的结构。
 - **把加密当作完整性保护。** 请使用认证模式，或额外添加 MAC。
@@ -121,14 +157,15 @@ ECC 在密钥更短的情况下可以提供相近的强度。NIST SP 800-57 给�
 - **在不同用途之间重复使用随机数或密钥。** 这会破坏安全性证明。
 - **随机性不足。** 可预测的密钥会使再好的算法失效。
 - **密钥过短或使用已淘汰的算法。** 请遵循 NIST 的现行指南。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将机密性、完整性、真实性和不可否认性这些目标与对称加密、非对称加密、哈希、MAC 和签名这些工具对应起来。
 - 识别 AES、RSA、ECC、DH 和 SHA 系列算法，以及它们的典型用途和密钥长度。
 - 解释混合加密及其使用原因。
 - 知道 MAC 不具备不可否认性，而签名具备。
 - 识别 DES、MD5 和 SHA-1 等已淘汰的选择，并了解后量子迁移方向。
+:::
 
 ## 总结
 

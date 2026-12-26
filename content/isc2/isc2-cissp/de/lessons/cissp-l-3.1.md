@@ -1,14 +1,43 @@
 ---
 id: cissp-l-3.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.1
 lang: de
-title: "Sichere Designprinzipien in Engineering-Prozessen"
-summary: "Threat Modeling, Least Privilege, Defense in Depth, Secure Defaults, Fail Securely, Separation of Duties, Einfachheit, Zero Trust, Privacy by Design, Trust but Verify und Shared Responsibility."
+title: Sichere Designprinzipien in Engineering-Prozessen
+summary: Threat Modeling, Least Privilege, Defense in Depth, Secure Defaults, Fail Securely, Separation of Duties, Einfachheit, Zero Trust, Privacy
+  by Design, Trust but Verify und Shared Responsibility.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (NIST)
+  checked: 2026-11-23
+  expect:
+  - systems security engineering
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-11-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/glossary/term/fail_safe
+  title: Fail safe (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - fail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Logistikunternehmen entwirft ein neues Kundenportal und eine Partner-API. Der erste Architekturentwurf sieht ein einziges flaches Netzwerk vor, eine Datenbank, auf die das Web-Tier mit einem gemeinsamen Administratorkonto zugreift, Geheimnisse in einer Konfigurationsdatei sowie eine Entwurfsnotiz mit dem Inhalt „Sicherheit fügen wir vor dem Go-live hinzu“. Die Sicherheitsarchitektin wird zum Design Review hinzugezogen. Ihre Aufgabe besteht nicht darin, nachträglich Produkte anzuflanschen, sondern das Design selbst widerstandsfähig zu machen: weniger Berechtigungen, weniger exponierte Komponenten, mehr unabhängige Schutzschichten und sicheres Verhalten im Fehlerfall. Sie benötigt Prinzipien, die das gesamte Team akzeptiert, und eine wiederholbare Methode, um Entwürfe dagegen zu prüfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -100,22 +129,78 @@ Wenn die Web Application Firewall und die Anwendung beide auf dieselbe Bibliothe
 
 Beim Türschloss des Rechenzentrums schützt Fail Secure (verschlossen bleiben) die Daten, könnte aber Personen einschließen. Daher verlangen Sicherheitsvorschriften eine Notentriegelung. Der Schutz von Menschenleben hat Vorrang. Dokumentieren Sie diese Entscheidung, da in der Prüfung häufig nach der Priorität gefragt wird.
 
-## Häufige Fehler
+:::predict Nachweis: Ein Dienstverantwortlicher schlägt nach einer Entwurfsprüfung eine neue Identitätsprüfung vor. Bei einem Ausfall könnte sie jedoch Außendienstmitarbeitende aussperren. Was muss die Entwicklung vor der Umsetzung klären?
+Vor der Umsetzung klären, wie sich Mitarbeitende anmelden und ihren Zugriff wiederherstellen können, wenn der Identitätsdienst nicht verfügbar ist. Einen eng begrenzten, genehmigten Notfallweg mit Zuordnung zur Person, Ablauf und Prüfung festlegen und anschließend normale Ablehnung und Wiederherstellung bei einem Ausfall mit Außendienstmitarbeitenden testen. Keine Prüfung einführen, deren Aussperrungsweg ungetestet ist oder die auf einer dauerhaften Umgehung beruht.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Den Dienstbedarf in messbare Sicherheits- und Verfügbarkeitsanforderungen übertragen und die Auswirkungen auf Nutzende und Wiederherstellung untersuchen. Bei der Entwurfsprüfung ist festzustellen, wer sich anmeldet, welche Nachweise akzeptiert werden, wie Entscheidungen durchgesetzt werden und was bei Ausfall des Identitätsdienstes geschieht. Außendienstmitarbeitende haben möglicherweise nur zeitweise Verbindung. Deshalb braucht der Entwurf einen genehmigten Wiederherstellungsweg, der die Verantwortlichkeit wahrt. Ein Ausweichweg darf nicht unbemerkt weitreichenden Zugriff gewähren. Eine eng begrenzte Notfallrolle festlegen, einen zuständigen Genehmiger verlangen, jede Nutzung protokollieren und zeitnah prüfen. Anforderungen den Komponenten und Schnittstellen zuordnen, darunter Endgerät, Netzwerk, Identitätsanbieter und Dienst. Für jede Aussage einen Test festlegen: normale Anmeldung, verweigerter Zugriff, abgelaufene Anmeldedaten und kontrollierte Wiederherstellung. Leistungs- und Nutzbarkeitskennzahlen einbeziehen, denn eine für Mitarbeitende unbrauchbare Kontrolle kann unsichere Umgehungen fördern. Der Verantwortliche sollte das dokumentierte Restrisiko vor der Bereitstellung akzeptieren. Während des Änderungsfensters das erwartete Verhalten mit einer kleinen Pilotgruppe und einem bekannten Wiederherstellungskontakt prüfen. Zeigt der Test einen unsicheren Aussperrungsweg, zurücksetzen und den Entwurf überarbeiten. So wird Sicherheit zu einer Eigenschaft des Systemlebenszyklus und nicht zu einer späten Konfigurationsaufgabe.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-3-1-md",
+  "type": "branch",
+  "title": "Den Wiederherstellungsweg bei einem Ausfall testen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Bei einem Ausfall könnte der Identitätsdienst für Außendienstmitarbeitende nicht verfügbar sein. Was muss die Entwurfsprüfung verlangen?",
+      "choices": [
+        {
+          "label": "Einen eng begrenzten, protokollierten Wiederherstellungsweg festlegen und seine Zugriffsgrenzen testen.",
+          "verdict": "best",
+          "outcome": "Außendienstmitarbeitende haben einen eng begrenzten Wiederherstellungsweg, dessen Nutzung einer Person zugeordnet werden kann.",
+          "explain": "Ein Ausweichweg bei einem Ausfall sollte notwendige Arbeit ermöglichen, ohne dauerhaft weitreichenden Zugriff zu gewähren.",
+          "next": "second"
+        },
+        {
+          "label": "Allen Außendienstmitarbeitenden dauerhaft eine Umgehungsrolle zuweisen.",
+          "verdict": "avoid",
+          "outcome": "Die dauerhafte Umgehung bleibt nach dem Ausfall verfügbar und schwächt den Entwurf.",
+          "explain": "Bequemlichkeit begrenzt die Rolle nicht und zeigt nicht, wer sie genutzt hat."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die Pilotgruppe meldet Aussperrungen. Was sollte die Entwicklerin vor der Einführung tun?",
+      "choices": [
+        {
+          "label": "Die Lösung breit einführen und die Nutzenden bitten, Probleme zu melden.",
+          "verdict": "avoid",
+          "outcome": "Ungeklärte Aussperrungen können die Außendienstarbeit stören und unsichere Umgehungen fördern.",
+          "explain": "Der Pilot hat einen Fehlerpfad nachgewiesen, der vor der Einführung verstanden werden muss."
+        },
+        {
+          "label": "Fehlgeschlagene Fälle prüfen, den Entwurf überarbeiten und Wiederherstellungstests erneut durchführen.",
+          "verdict": "best",
+          "outcome": "Der Entwurf wird anhand beobachteter Fehler überarbeitet und die Wiederherstellung erneut getestet.",
+          "explain": "Eine wiederholbare Pilotprüfung bestätigt, dass der Zugriff verfügbar und begrenzt bleibt."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Sicherheit als späte Ergänzung.** Die Kosten steigen, und manche Fehler lassen sich ohne Neuentwurf nicht beheben.
 - **Ähnliche Schichten als Tiefe zählen.** Schichten müssen unabhängig voneinander ausfallen können.
 - **Fail Safe und Fail Secure verwechseln.** Fail Safe schützt Menschen, Fail Secure schützt Assets. Die Sicherheit von Menschen hat Vorrang.
 - **Sich auf Obskurität verlassen.** Versteckte Entwürfe sind keine Kontrolle.
 - **Dem internen Netzwerk übermäßig vertrauen.** Insider und kompromittierte Hosts existieren auch innerhalb des Perimeters.
 - **Benutzbarkeit ignorieren.** Kontrollen, die die Arbeit blockieren, werden umgangen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wenden Sie die Prinzipien namentlich auf einen beschriebenen Designfehler an und wählen Sie die passende Behebung.
 - Unterscheiden Sie Fail Secure von Fail Safe und wissen Sie, dass der Schutz von Menschenleben Vorrang hat.
 - Beschreiben Sie Zero Trust anhand von expliziter Verifizierung, Least Privilege und Assume Breach.
 - Erkennen Sie Shared Responsibility in der Cloud und dass Sie für Ihre Daten verantwortlich bleiben.
 - Wählen Sie Entwürfe, die Sicherheit in Anforderungen und frühe Reviews einbetten.
+:::
 
 ## Zusammenfassung
 

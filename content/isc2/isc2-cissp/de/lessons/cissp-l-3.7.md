@@ -1,14 +1,43 @@
 ---
 id: cissp-l-3.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.7
 lang: de
-title: "Methoden kryptoanalytischer Angriffe"
-summary: "Brute Force, Ciphertext- und Plaintext-Angriffe, Häufigkeitsanalyse, Implementierungs- und Seitenkanalangriffe, Fault Injection, Timing, MITM, Pass the Hash, Kerberos-Ausnutzung und Ransomware."
+title: Methoden kryptoanalytischer Angriffe
+summary: Brute Force, Ciphertext- und Plaintext-Angriffe, Häufigkeitsanalyse, Implementierungs- und Seitenkanalangriffe, Fault Injection, Timing,
+  MITM, Pass the Hash, Kerberos-Ausnutzung und Ransomware.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/side_channel_attack
+  title: Side-channel attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - side-channel
+- url: https://csrc.nist.gov/glossary/term/replay_attack
+  title: Replay attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - replay
+- url: https://datatracker.ietf.org/doc/html/rfc4120
+  title: RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)
+  checked: 2026-11-23
+  expect:
+  - kerberos
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Sicherheitsteam eines mittelständischen Unternehmens erhält innerhalb einer Woche drei Berichte. Ein Penetrationstester hat ein Klartext-Passwort aus Timing-Unterschieden einer Anmeldefunktion rekonstruiert. Ein Forscher zeigt, dass zwei verschiedene Dokumente unter einem veralteten Signaturverfahren, das das Unternehmen noch für Verträge akzeptiert, denselben Hash erzeugen können. Ein Threat-Intelligence-Feed meldet, dass Kriminelle heute verschlüsselten Datenverkehr sammeln, in der Hoffnung, ihn später mit Quantencomputern zu entschlüsseln. Der Architekt muss erklären, wie jeder Angriff funktioniert, welchen Teil des kryptografischen Systems er angreift und was das Unternehmen ändern sollte.
+:::
 
 ## Was Sie wissen müssen
 
@@ -117,22 +146,71 @@ Deshalb sind 128-Bit-Hashes für Signaturen nicht mehr akzeptabel, während 256-
 - Wiederholte Nachrichten mit Nonces oder Zählern abweisen.
 - Aushandlungsfehler protokollieren und bei Downgrade-Mustern alarmieren.
 
-## Häufige Fehler
+:::predict Nachweis: Ein Anmeldevergleich verrät Zeitunterschiede, eine ältere Signatur akzeptiert einen kollisionsanfälligen Hash, und vertraulicher Datenverkehr muss möglicherweise jahrelang geschützt werden. Was ist die zuerst vertretbare Reaktion?
+Ersetzen Sie zuerst den zeitabhängigen Anmeldevergleich durch eine geprüfte Operation mit konstanter Laufzeit und testen Sie den Authentifizierungspfad erneut. Planen Sie davon getrennt die Abkehr vom kollisionsanfälligen Hash. Erfassen Sie dazu Abhängigkeiten und legen Sie ein getestetes Kompatibilitätsfenster fest. Ordnen Sie vertraulichen Datenverkehr mit langer Schutzdauer ein und verfolgen Sie die genehmigte Migration zu Post-Quanten-Verfahren. Keiner dieser Schritte ersetzt die Behebung des unmittelbaren Implementierungsfehlers.
+:::
+```oca-lab
+{
+  "id": "cissp-3-7-crypto-review-v1",
+  "type": "branch",
+  "title": "Kryptografische Befunde priorisieren",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "Bei einer Prüfung zeigt sich, dass die Antwortzeit der Anmeldung davon abhängt, wie viele Zeichen eines eingegebenen Geheimnisses übereinstimmen. Was sollte das Team ändern?",
+      "choices": [
+        {
+          "label": "Nur die vorgeschriebene Passwortlänge erhöhen.",
+          "verdict": "avoid",
+          "outcome": "Das Signal in der Antwortzeit bleibt im Programm bestehen.",
+          "explain": "Ein stärkeres Passwort der nutzenden Person behebt keinen zeitabhängigen Vergleich."
+        },
+        {
+          "label": "Einen geprüften Vergleich mit konstanter Laufzeit verwenden und den Anmeldepfad erneut testen.",
+          "verdict": "best",
+          "outcome": "Der Vergleich des Geheimnisses verrät durch die Laufzeit nicht länger, wie viele Zeichen übereinstimmen.",
+          "explain": "Der Befund betrifft das Verhalten der Implementierung. Beheben Sie deshalb den Vergleich und prüfen Sie seine Verwendung.",
+          "next": "legacy"
+        }
+      ]
+    },
+    "legacy": {
+      "prompt": "Ein Vertragsdienst akzeptiert weiterhin Signaturen, die mit einem kollisionsanfälligen älteren Hash erstellt wurden. Welche Migrationsmaßnahme ist sinnvoll?",
+      "choices": [
+        {
+          "label": "Den älteren Hash ohne Endtermin weiter akzeptieren.",
+          "verdict": "avoid",
+          "outcome": "Die bekannte Schwachstelle bleibt ein akzeptierter Vertrauenspfad.",
+          "explain": "Kompatibilität braucht eine kontrollierte Frist und eine für das Risiko verantwortliche Person."
+        },
+        {
+          "label": "Abhängigkeiten erfassen und die Signaturprüfung mit einer getesteten Umstellung auf einen genehmigten, stärkeren Hash migrieren.",
+          "verdict": "best",
+          "outcome": "Der Dienst stellt die schwache Option ein und hält zugleich den Übergang unter Kontrolle.",
+          "explain": "Ein schrittweiser Kompatibilitätsplan begrenzt Unterbrechungen und beseitigt den schwachen Akzeptanzpfad."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Häufige Fehler
 - **Fokus auf Algorithmusstärke bei Vernachlässigung der Schlüsselhandhabung.** Schlüssel sind das übliche Ziel.
 - **Glaube, proprietäre Algorithmen seien sicherer.** Geheimhaltung des Entwurfs ist kein Schutz.
 - **Detaillierte Fehlermeldungen.** Sie liefern Angreifern Orakel.
 - **Akzeptieren veralteter Algorithmen aus Kompatibilitätsgründen.** Downgrade-Angriffe nutzen dies aus.
 - **Kein Algorithmen-Inventar.** Man kann nicht abschalten, was man nicht findet.
 - **Ignorieren physischen Zugriffs.** Seitenkanäle erfordern Nähe oder gemeinsam genutzte Hardware.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Benennen Sie den Angriff anhand seiner Beschreibung: Geburtstag, Meet-in-the-Middle, Replay, Man-in-the-Middle, Seitenkanal, Downgrade.
 - Wählen Sie die passende Abwehr, etwa Nonces gegen Replay, lange Hashes gegen Kollisionen, gegenseitige Authentifizierung gegen Man-in-the-Middle.
 - Kennen Sie die Angriffsmodelle: Ciphertext-only, Known Plaintext, Chosen Plaintext, Chosen Ciphertext.
 - Verstehen Sie Salting und Key Stretching gegen Wörterbuch- und Rainbow-Angriffe.
 - Erkennen Sie das Quantenrisiko und das Problem „harvest now, decrypt later“.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.2
 lang: es
-title: "Diseñar una estrategia de identificación y autenticación"
-summary: "Grupos y roles, factores de autenticación y errores biométricos, MFA, niveles de garantía de NIST, gestión de sesiones, registro y verificación, gestión de credenciales, SSO, acceso JIT e identidades para dispositivos y servicios."
+title: Diseñar una estrategia de identificación y autenticación
+summary: Grupos y roles, factores de autenticación y errores biométricos, MFA, niveles de garantía de NIST, gestión de sesiones, registro y verificación,
+  gestión de credenciales, SSO, acceso JIT e identidades para dispositivos y servicios.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: SP 800-63-4, Digital Identity Guidelines (NIST)
+  checked: 2026-11-25
+  expect:
+  - digital identity
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+  title: SP 800-63B-4, Authentication and Authenticator Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - authenticator
+- url: https://csrc.nist.gov/glossary/term/biometrics
+  title: Biometrics (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - biometric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco minorista fija tres objetivos para el año que viene. Los clientes deben poder iniciar sesión sin contraseñas. El personal debe usar un único inicio de sesión para todas las aplicaciones internas, con comprobaciones más estrictas para aprobar pagos. Y las 300 cuentas de servicio que ejecutan trabajos por lotes, muchas con contraseñas guardadas en scripts, deben dejar de usar secretos estáticos compartidos. El CISO pide al arquitecto de identidad una única estrategia que cubra a las personas, los dispositivos y los servicios. El arquitecto parte de las Digital Identity Guidelines de NIST y construye la estrategia en torno a los niveles de garantía, la elección de autenticadores y la gestión del ciclo de vida.
+:::
 
 ## Lo que necesita saber
 ### Identificación frente a autenticación
@@ -99,22 +128,26 @@ Servicios y dispositivos
 | Notificación push con coincidencia de número | Parcialmente | Bajo | Reduce los ataques por fatiga de notificaciones |
 | Llave FIDO2 o passkey | Sí | Bajo | Preferido para el personal y los administradores |
 
-## Errores comunes
+:::predict Una persona encargada de nómina recibe una solicitud inesperada de aprobación cuando no está registrando ninguna operación. Luego, su gerente informa que recibió la misma solicitud en un segundo dispositivo. ¿Qué debería aconsejar el equipo de identidad?
+Indique a la persona que rechace la solicitud y la informe por el canal aprobado. El gerente debe hacer lo mismo, y el equipo de identidad debe revisar los registros de inicio de sesión y aprobación antes de restablecer credenciales o cambiar accesos. Las solicitudes repetidas son evidencia de un evento de autenticación que las personas no iniciaron, no un motivo para aprobar una por comodidad. Si los registros muestran un inicio de sesión correcto, revoque las sesiones pertinentes e investigue la cuenta conforme al proceso de incidentes. Compruebe si la cuenta tiene privilegios elevados o permisos para aprobar pagos, porque el impacto depende tanto de la autorización como de la autenticación. Para el personal y los administradores, dé preferencia a autenticadores resistentes al phishing, como llaves de seguridad o claves de acceso. Configure las vías de recuperación con un nivel de control comparable, ya que un método principal robusto puede quedar debilitado por una alternativa débil. El equipo también debe explicar cómo informar estas solicitudes y asegurarse de que la mesa de ayuda no pida revelar códigos de un solo uso. Registre el resultado y ajuste el tratamiento de alertas para que las solicitudes repetidas y no iniciadas por el usuario lleguen pronto a una persona analista.
+:::
 
+:::warning Errores comunes
 - **Llamar MFA a dos factores de conocimiento.** Una contraseña y una pregunta de seguridad son del mismo tipo de factor.
 - **Forzar cambios frecuentes de contraseña.** La guía de NIST prefiere frases de contraseña largas, comprobaciones de filtraciones y cambios solo cuando hay pruebas de compromiso.
 - **Tratar el SSO como una debilidad en lugar de proteger el IdP.** El SSO es sólido cuando el proveedor de identidad tiene MFA resistente al phishing y monitorización.
 - **Ignorar las identidades no humanas.** Las cuentas de servicio y las claves de API a menudo superan en número a las personas y tienen privilegios altos.
 - **Saltarse la verificación de identidad.** Un autenticador sólido emitido a la persona equivocada no protege nada.
 - **Configurar la biometría por comodidad en áreas de alta seguridad.** Ajuste la FAR a un valor bajo cuando el activo lo exija.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue la identificación, la autenticación y la verificación de identidad.
 - Clasifique los autenticadores por tipo de factor y juzgue su resistencia al phishing.
 - Interprete la FRR, la FAR y la CER y elija una configuración biométrica.
 - Diseñe la gestión de sesiones y la autenticación de paso adicional.
 - Recomienda la gestión de credenciales para personas, dispositivos y servicios, incluidos el SSO y el acceso JIT.
+:::
 
 ## Resumen
 

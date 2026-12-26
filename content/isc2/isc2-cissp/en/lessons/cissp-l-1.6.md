@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health-technology startup has grown from 20 to 300 staff in two years. During a customer audit, the assessor asks to see the "information security policy", the "password standard" and the "procedure for revoking access". The startup produces a single 40-page document that mixes high-level intent, specific settings, step-by-step screenshots and personal advice. Nobody knows which parts are mandatory, who approved them or when they were last reviewed. The auditor writes a finding. The new security manager is asked to rebuild the documentation set so that executives, administrators and ordinary staff each get what they need.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,74 @@ Expires:        2027-03-31 (replace controller, project PRJ-88)
 
 A calendar lists every document, owner, approval date and next review. Triggers outside the calendar include a major incident, a merger, a new regulation or a new technology. Version history records what changed and who approved it. Retired documents are archived for audit.
 
-## Common pitfalls
+:::predict An administrator finds that the written procedure says to disable accounts within one day, while the approved policy requires prompt removal and the identity standard sets a four-hour limit. Which instruction governs the work?
+The four-hour standard is the specific mandatory control, and the procedure should be corrected to match it. The administrator follows the stricter approved requirement, records the discrepancy, and routes the document correction to its owner. A procedure cannot silently weaken a policy or standard.
+:::
+```oca-lab
+{
+  "id": "cissp-1-6-doc-control",
+  "type": "branch",
+  "title": "Resolve a conflicting access procedure",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A procedure allows account removal by the next business day, but the approved access standard requires removal within four hours. What should the on-call administrator do?",
+      "choices": [
+        {
+          "label": "Apply the four-hour standard and report the procedure conflict to its owner.",
+          "verdict": "best",
+          "outcome": "Access is removed within the mandatory limit and the document gap is tracked.",
+          "explain": "A procedure cannot reduce the control required by an approved standard.",
+          "next": "second"
+        },
+        {
+          "label": "Follow the procedure because it gives the operational steps.",
+          "verdict": "avoid",
+          "outcome": "The account may remain active beyond the approved limit.",
+          "explain": "Operational detail does not authorize a weaker requirement."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The procedure owner asks how to resolve the mismatch. What is the appropriate update path?",
+      "choices": [
+        {
+          "label": "Let each administrator choose a deadline based on workload.",
+          "verdict": "avoid",
+          "outcome": "Account removal becomes inconsistent across teams.",
+          "explain": "Staff discretion cannot replace an approved mandatory limit."
+        },
+        {
+          "label": "Have the document owner revise and approve the procedure, then communicate the change.",
+          "verdict": "best",
+          "outcome": "The written steps align with the controlling requirement.",
+          "explain": "Controlled review preserves ownership, approval and a usable operational record."
+        }
+      ]
+    }
+  }
+}
+```
+### Closing the document gap
 
+The administrator records the conflict in the change system with links to the approved standard and outdated procedure. The immediate account action follows the four-hour limit. The document owner checks whether the same procedure is reused by other teams, updates the steps and approval history, and tells operators when the revision takes effect. A review date and named owner prevent the correction from becoming an orphaned file. Staff can still use a guideline for helpful advice, but the guideline must not be presented as a mandatory rule or used to override the approved standard.
+
+:::warning Common pitfalls
 - **Mixing layers.** A policy full of commands becomes outdated quickly and confuses executives.
 - **Policies nobody approved or read.** An unapproved document has no authority, and an unread one will not be followed.
 - **No enforcement.** Rules without consequences or monitoring are wishes.
 - **Permanent exceptions.** Set an expiry and compensating controls.
 - **Treating guidelines as mandatory.** Guidelines are advice, and the exam expects you to know the difference.
 - **Copying a template unchanged.** Policy must fit the organization's risk, culture and legal setting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Sort a given statement into policy, standard, baseline, procedure or guideline.
 - Know that senior management approves policy and is accountable for it.
 - Recognize the value of tailoring a baseline and documenting deviations.
 - Understand the policy lifecycle: need, draft, approve, communicate, enforce, review.
 - Choose answers that tie documents to business goals and legal duties.
+:::
 
 ## Summary
 

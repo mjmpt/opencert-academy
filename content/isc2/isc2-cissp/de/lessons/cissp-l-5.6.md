@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.6
 lang: de
-title: "Authentifizierungssysteme implementieren"
-summary: "Wie Kerberos, RADIUS, TACACS+, LDAP und die Web-Föderationsprotokolle Benutzer und Geräte authentifizieren, was jedes System schützt, welche Schwächen sie haben und wo jedes im Unternehmen eingesetzt wird."
+title: Authentifizierungssysteme implementieren
+summary: Wie Kerberos, RADIUS, TACACS+, LDAP und die Web-Föderationsprotokolle Benutzer und Geräte authentifizieren, was jedes System schützt,
+  welche Schwächen sie haben und wo jedes im Unternehmen eingesetzt wird.
+origin: ai-draft
+sources:
+- url: https://datatracker.ietf.org/doc/html/rfc4120
+  title: RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)
+  checked: 2026-11-25
+  expect:
+  - kerberos
+- url: https://datatracker.ietf.org/doc/html/rfc2865
+  title: RFC 2865, Remote Authentication Dial In User Service (RADIUS) (IETF)
+  checked: 2026-11-25
+  expect:
+  - radius
+- url: https://csrc.nist.gov/glossary/term/single_sign_on
+  title: Single sign-on (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - single sign-on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Das Identitätsteam einer Universität kartiert seine Authentifizierungssysteme vor einer Sicherheitsprüfung. Studierende und Mitarbeitende melden sich an Windows-Labor-PCs und Dateiservern an. Tausende Laptops und Smartphones verbinden sich jeden Morgen mit dem Campus-WLAN. Netzwerktechniker melden sich an 600 Switches und Routern an. Und alle nutzen Dutzende Cloud-Anwendungen. Der Prüfer fragt, warum vier verschiedene Protokolle im Einsatz sind und ob jedes sicher konfiguriert ist. Die Leitung für Identity Management muss erklären, welches System welche Aufgabe übernimmt, wie es funktioniert und wo seine Schwachstellen liegen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,21 +124,71 @@ Cloud-Anwendungen                    SAML / OIDC   SSO über den Cloud-IdP mit M
 4. Der RADIUS-Server prüft das Zertifikat und gibt ein Accept mit einer VLAN-Zuweisung zurück.
 5. Accounting protokolliert Start und Ende der Sitzung für das Audit.
 
-## Häufige Fehler
+:::predict Ein Campus-Laptop legt für die WLAN-Authentifizierung ein Zertifikat vor. Die nutzende Person berichtet jedoch, dass der Laptop wiederholt fragt, ob sie dem Zertifikat eines unbekannten RADIUS-Servers vertrauen möchte. Sollte der Helpdesk zum Fortfahren raten?
+Nein. Bitten Sie die Person, anzuhalten und die Aufforderung über den genehmigten Supportweg zu melden. Das Netzwerkteam sollte die erwartete Serveridentität und Zertifikatskette bestätigen und dann feststellen, ob die Gerätekonfiguration veraltet ist oder die Verbindung nicht zum genehmigten Campusdienst gehört. Weisen Sie Nutzende nicht an, die Zertifikatsprüfung aus Bequemlichkeit zu umgehen. Prüfen Sie die RADIUS-Protokolle und die Konfiguration der Zugangspunkte und vergleichen Sie das betroffene Gerät mit einem bekannten, korrekt verwalteten Laptop. Wurde das Serverzertifikat rechtmäßig geändert, aktualisieren Sie das verwaltete Profil über den kontrollierten Geräteverwaltungsprozess und teilen Sie die bestätigte Änderung mit. Dokumentieren Sie betroffenes Netz, Zeitpunkt, Gerätekennung und Lösung. EAP-TLS kann ein Clientzertifikat authentifizieren. Clients müssen jedoch auch den Server prüfen, damit sie Zugangsdaten nur an den vorgesehenen Dienst senden. Für Zertifikatsaufforderungen braucht der Helpdesk einen kurzen Eskalationsweg, denn eine falsche Reaktion kann Nutzende daran gewöhnen, nicht vertrauenswürdige Infrastruktur anzunehmen. Untersuchen Sie den Vorfall auf Konfigurationsabweichungen und bestätigen Sie, dass das Profil die Prüfung auf allen verwalteten Clients erzwingt.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-6-radius-branch-v1",
+  "type": "branch",
+  "title": "Eine WLAN-Zertifikatsaufforderung bearbeiten",
+  "start": "prompt",
+  "nodes": {
+    "prompt": {
+      "prompt": "Ein verwalteter Laptop fragt, ob dem Zertifikat eines unbekannten Campus-RADIUS-Servers vertraut werden soll. Was sollte die nutzende Person tun?",
+      "choices": [
+        {
+          "label": "Anhalten und die Aufforderung über den genehmigten Supportweg melden.",
+          "verdict": "best",
+          "outcome": "Die Verbindung bleibt bis zur Prüfung gesperrt.",
+          "explain": "Vor dem Fortfahren muss der vorgesehene Authentifizierungsserver geprüft werden.",
+          "next": "verify"
+        },
+        {
+          "label": "Das Zertifikat annehmen, um schnell online zu gehen.",
+          "verdict": "avoid",
+          "outcome": "Der Laptop könnte sich verbinden, ohne den erwarteten Server zu prüfen.",
+          "explain": "Das Umgehen der Prüfung schwächt die Clientseite des Authentifizierungsaustauschs."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Das Netzwerkteam bestätigt eine rechtmäßige Zertifikatserneuerung. Wie sollten verwaltete Laptops die Änderung erhalten?",
+      "choices": [
+        {
+          "label": "Nutzende bitten, die Aufforderung auf jedem Gerät manuell anzunehmen.",
+          "verdict": "avoid",
+          "outcome": "Nutzende werden dazu angeleitet, Zertifikatsaufforderungen ohne verlässliche Prüfung anzunehmen.",
+          "explain": "Manuelle Vertrauensentscheidungen ergeben keine einheitliche verwaltete Konfiguration."
+        },
+        {
+          "label": "Die bestätigte Serveridentität über die Geräteverwaltung bereitstellen und die Durchsetzung überprüfen.",
+          "verdict": "best",
+          "outcome": "Verwaltete Clients prüfen durchgängig den vorgesehenen RADIUS-Dienst.",
+          "explain": "Eine kontrollierte Profilaktualisierung erhält die Prüfung des Serverzertifikats aufrecht."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Zeitsynchronisation bei Kerberos ignorieren.** Abweichende Uhren führen zu Authentifizierungsfehlern.
 - **Schwache Servicekonto-Passwörter in einer Kerberos-Domäne.** Service-Tickets lassen sich offline knacken.
 - **Annehmen, RADIUS verschlüssele alles.** Nur das Passwortattribut ist geschützt; setzen Sie auf EAP-Methoden und sicheren Transport.
 - **RADIUS für Geräteadministration nutzen, wenn Befehlssteuerung nötig ist.** Hier passt TACACS+ besser.
 - **Unverschlüsselte LDAP-Binds.** Zugangsdaten laufen im Klartext; nutzen Sie LDAPS oder StartTLS.
 - **Serverzertifikate auf WLAN-Clients nicht prüfen.** Benutzer verbinden sich sonst mit gefälschten Access Points.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Kerberos-Komponenten, den Ticket-Ablauf und die wichtigsten Schwachstellen beschreiben.
 - RADIUS und TACACS+ anhand von Transport, Verschlüsselung und AAA-Trennung vergleichen.
 - Ein Authentifizierungssystem für Netzwerkzugriff, Geräteadministration, Verzeichnisabfragen und Cloud-SSO auswählen.
 - Erklären, wie SSO das Risiko auf dem KDC oder Identity Provider konzentriert.
+:::
 
 ## Zusammenfassung
 

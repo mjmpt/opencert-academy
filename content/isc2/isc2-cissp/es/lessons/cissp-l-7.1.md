@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.1
 lang: es
-title: "Comprender y cumplir las investigaciones"
-summary: "Cómo recopilar y manejar las evidencias para que sigan siendo utilizables, el proceso forense desde la recogida hasta el informe, el orden de volatilidad, la cadena de custodia, las técnicas de investigación, las herramientas forenses y los artefactos digitales habituales."
+title: Comprender y cumplir las investigaciones
+summary: Cómo recopilar y manejar las evidencias para que sigan siendo utilizables, el proceso forense desde la recogida hasta el informe, el
+  orden de volatilidad, la cadena de custodia, las técnicas de investigación, las herramientas forenses y los artefactos digitales habituales.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-25
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - chain of custody
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un viernes por la tarde, el director financiero informa de que un contable senior podría haber copiado datos bancarios de clientes a una cuenta personal en la nube antes de presentar su dimisión. RR. HH. quiere despedir al empleado de inmediato, el departamento jurídico dice que el caso podría acabar en los tribunales y un técnico de TI entusiasta ya ha iniciado sesión en el portátil del empleado "para echar un vistazo". El CISO detiene cualquier acceso adicional y llama al responsable de la investigación. La investigación debe establecer qué ocurrió y, al mismo tiempo, mantener cada pieza de evidencia utilizable, tanto si el caso termina como un asunto disciplinario interno, como una reclamación civil o una denuncia penal.
+:::
 
 ## Lo que necesita saber
 ### Tipos de investigación y niveles de prueba
@@ -94,22 +118,30 @@ Las investigaciones deben implicar pronto al asesor jurídico, sobre todo cuando
 
 Su inicio de sesión cambió las marcas de tiempo y pudo haber sobrescrito datos borrados. No destruye el caso, pero debe documentarse con honestidad para que la defensa no pueda alegar una manipulación oculta.
 
-## Errores comunes
+### Resolver un conflicto de evidencia sin hacer conjeturas
 
+La imagen de la laptop del contador tiene un hash de adquisición verificado. La exportación de auditoría de la nube muestra una descarga grande a las 16:42, mientras que el registro del proxy muestra una conexión del navegador a un dominio de almacenamiento personal a las 16:47. La persona empleada dice que movió los archivos para un trabajo aprobado. Una persona testigo recuerda haber visto una unidad extraíble, pero no puede identificar a su dueño. La persona investigadora registra cada fuente y sus limitaciones, y luego crea una cronología con las marcas de tiempo originales y las zonas horarias documentadas. La secuencia de cinco minutos justifica seguir investigando, pero por sí sola no demuestra quién inició la transferencia ni qué contenían los archivos. El equipo revisa la solicitud de trabajo aprobada, los registros pertinentes de acceso a archivos y el historial del dispositivo en copias forenses. Documenta el inicio de sesión anterior del técnico porque esa acción puede afectar las marcas de tiempo del equipo. El área legal y RR. HH. revisan el alcance autorizado antes de las entrevistas o de recopilar más datos. El informe separa los hechos observados directamente de las interpretaciones y señala los registros que faltan. Este enfoque proporciona a quienes toman decisiones un relato rastreable sin presentar una explicación plausible como un hecho comprobado.
+
+:::predict El registro de auditoría de la nube muestra una descarga grande a las 16:42, y el registro del proxy muestra una conexión a un almacenamiento personal cinco minutos después. Una persona testigo solo recuerda haber visto una unidad extraíble. ¿Qué puede concluir ahora la persona investigadora?
+Los registros respaldan una secuencia de hechos que merece examinarse, pero no demuestran quién movió qué archivos ni por qué. Preserve y correlacione los registros autorizados, examine copias forenses, documente la declaración de la persona testigo y sus límites, e informe por separado las observaciones y las conclusiones.
+:::
+
+:::warning Errores comunes
 - **Investigar sobre el dispositivo original.** Cada acción cambia la evidencia; trabaja con copias verificadas.
 - **Desenchufar por reflejo.** Se pierde la evidencia de la memoria; decida según el caso.
 - **Huecos en la cadena de custodia.** Un manejo no documentado debilita o destruye el valor de la evidencia.
 - **Olvidar los registros de la nube y de SaaS.** Los periodos de retención son cortos; consérvelos cuanto antes.
 - **Especular en los informes.** Expón hechos, métodos y límites.
 - **Dejar fuera al departamento jurídico.** La privacidad, el derecho laboral y el derecho penal determinan qué puede recopilarse y cómo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa las fases de recogida, examen, análisis e informe.
 - Aplique el orden de volatilidad, los bloqueadores de escritura y los hashes a la recogida de evidencias.
 - Explique la cadena de custodia y qué la rompe.
 - Distingue los tipos de evidencia y los niveles de prueba de las distintas investigaciones.
 - Identifique los artefactos forenses en equipos finales, redes y servicios en la nube.
+:::
 
 ## Resumen
 

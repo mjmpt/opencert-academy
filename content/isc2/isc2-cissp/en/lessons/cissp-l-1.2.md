@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group suffers three separate events in one quarter. A nurse looks up the records of a neighbor out of curiosity. A billing script silently rounds dosage units in a report used by the pharmacy. A ransomware attack takes the patient scheduling system offline for nine hours. The board asks the new security manager one question: "What exactly did we lose each time?" Answering requires clean vocabulary. The first event hurt confidentiality, the second integrity, the third availability, and the audit trail that proves who looked at what is a question of accountability and nonrepudiation.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,26 @@ The high availability rating justifies a failover node, tested restores and a fo
 
 Suppose a research lab wants unrestricted file sharing for speed (availability, usability) and the legal team wants strict access control (confidentiality). The manager does not pick one by instinct. She asks what the data is, what the law requires, what the loss would cost, and proposes a design: open sharing for public datasets, a controlled enclave with logging for regulated data. The exam rewards answers that tie the control to the value of the asset and the stated requirement.
 
-## Common pitfalls
+:::predict Evidence: a hospital nurse opened a neighbor’s chart without a care relationship, a pharmacy report contains silently rounded dosage units, and scheduling was unavailable for nine hours. Which security objective failed in each event?
+The chart access is a confidentiality failure because information reached someone without a work need. The dosage change is an integrity failure because values used for care are no longer dependable. The outage is an availability failure because authorized staff could not use scheduling when needed. The team should preserve relevant records and assess each event against its own impact. One incident can affect more than one objective, so the first classification should identify the clearest harm rather than force every consequence into a single category. For example, unauthorized access also raises accountability questions, while an outage may create integrity concerns if transactions were left incomplete.
+:::
 
+:::warning Common pitfalls
 - **Calling every data problem a confidentiality problem.** Corrupted or altered data is integrity. A service outage is availability.
 - **Assuming encryption gives integrity.** Plain encryption hides content. Without a MAC or authenticated mode, an attacker may still change ciphertext in ways that go unnoticed.
 - **Thinking a hash gives nonrepudiation.** It shows change, not origin. Proof of who needs a signature tied to a controlled key.
 - **Ignoring the cost of availability.** Redundancy, testing and staffing cost money. The right level depends on business impact.
 - **Treating the triad as a checklist for every asset.** Weight the three objectives per asset. A public marketing page needs integrity and availability far more than confidentiality.
 - **Forgetting safety.** In operational technology, human safety outranks every other objective.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a described incident or control to confidentiality, integrity, availability, authenticity, nonrepudiation or accountability.
 - Explain why nonrepudiation needs digital signatures or equivalent proof, not shared credentials.
 - Weigh the trade-offs between objectives and pick the control that matches business impact, not the strongest control in the abstract.
 - Recognize that human life safety is the first priority in conflicts.
 - Use CIA and DAD vocabulary to describe the effect of an attack accurately.
+:::
 
 ## Summary
 

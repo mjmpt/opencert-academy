@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company suffered a payment fraud after an accountant followed a convincing email that appeared to come from the CEO. The company already runs an annual 45-minute online course that everyone clicks through. Completion is 98 percent and the click rate on phishing tests is still 22 percent. Finance leaders want to know why training failed and what to change. The security manager has to propose a program that treats awareness, education and training differently, targets roles, uses measurement and changes behavior, not just completion records.
+:::
 
 ## What you need to know
 
@@ -136,22 +136,72 @@ A rising number of reports is good news, because it means people notice and spea
 
 When a new fraud type appears (for example an AI voice clone call), add a short alert and update the modules. Link training to real incidents, with names removed.
 
-## Common pitfalls
+:::predict Evidence: the annual course has 98 percent completion, but finance staff still follow convincing payment change messages and the simulated click rate remains 22 percent. What should the security manager change and measure?
+The manager should keep baseline data, target finance with short role-specific practice, and reinforce a payment verification process such as calling a previously known number. The program should measure reporting behavior, time to report, verified payment changes, and real incident trends alongside completion. A high completion rate shows that people finished the course; it does not show that they can apply a safe process under pressure. Coaching should make reporting easy and should avoid publicly shaming individuals. If the process itself allows one message to change payment details, training alone cannot reliably prevent fraud. Pairing behavior support with an operational check creates a measurable barrier even when a person is deceived. The manager should review results with finance leaders each quarter and adjust examples when payment workflows or reporting routes change.
+:::
 
+```oca-lab
+{
+  "id": "cissp-112-training-branch",
+  "type": "branch",
+  "title": "Improve payment safety",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Finance completed the annual course, but staff still act on payment change messages. What should the next program change prioritize?",
+      "choices": [
+        {
+          "label": "Teach finance a known-number callback process and measure verified changes and reporting time.",
+          "verdict": "best",
+          "outcome": "The intervention pairs role training with a measurable workflow control.",
+          "explain": "A callback to a number already on file gives staff an independent way to verify a payment change. The team can measure whether staff actually use it.",
+          "next": "second"
+        },
+        {
+          "label": "Send the same longer course to every employee and track completion only.",
+          "verdict": "avoid",
+          "outcome": "The design leaves an important check unverified.",
+          "explain": "High attendance already shows that staff took the course. Repeating the same material does not address the payment approval decision."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The next exercise has fewer clicks, but three payment changes lack a documented callback. What should the program owner report?",
+      "choices": [
+        {
+          "label": "Report the click rate and callback exceptions separately, then review the missed checks with finance.",
+          "verdict": "best",
+          "outcome": "The review measures both recognition and payment controls.",
+          "explain": "A lower click rate cannot demonstrate that staff verified changes. The exception records identify where further practice is needed."
+        },
+        {
+          "label": "Declare the program successful based only on the lower click rate.",
+          "verdict": "avoid",
+          "outcome": "Three unverified payment changes would be left unaddressed.",
+          "explain": "The click rate measures one response to a message. The finance process also requires independent confirmation before payment details change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Counting completions as success.** Measure behavior change.
 - **One course for everyone.** Role-specific content lands better.
 - **Punitive culture.** Fear leads to hiding mistakes. Reward reporting.
 - **Annual-only training.** Frequent, short reinforcement beats a yearly marathon.
 - **Training instead of fixing the process.** Controls such as call-back verification and email filtering support people.
 - **Stale material.** Threats change, so content must be updated.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish awareness, training and education by purpose and audience.
 - Pick the method that fits a given audience and goal.
 - Identify metrics that show behavior change, not only participation.
 - Recognize management support, role-based content and ongoing reinforcement as success factors.
 - Choose answers that combine training with process and technical controls.
+:::
 
 ## Summary
 

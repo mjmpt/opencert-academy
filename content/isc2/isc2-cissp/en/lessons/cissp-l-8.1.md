@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fintech company ships features every week through an automated pipeline. Security is a separate team that runs a penetration test twice a year. The last test found an authorization flaw that let any logged-in customer view other customers' statements. It had been in production for five months, introduced in a sprint where the team rushed a redesign. The CTO and CISO agree that twice-yearly testing cannot keep up with weekly releases. They decide to build security into the development life cycle itself, measure their maturity, and give each product team the skills and tools to catch problems before release.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ Measure:      SAMM self-assessment yearly; target one level up in verification
 
 The authorization flaw would fail the authorization acceptance criteria, the automated cross-user tests and, likely, the threat model for the redesign. Three independent checks, all before release.
 
-## Common pitfalls
+:::predict The fintech release meets its schedule, but a required account-authorization test has no recorded result. Should the release be accepted?
+No. The team should hold the security acceptance decision, run the defined test against the release candidate, and record the result. If the test fails, fix and retest. If it cannot be completed, the accountable risk owner must evaluate the gap and document an authorized decision before release.
+:::
+```oca-lab
+{
+  "id": "cissp-8-1-sdlc-gate",
+  "type": "branch",
+  "title": "Resolve an SDLC release gap",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "A fintech team is implementing customer account access. The requirement says users may see only their own accounts. What should the design review require?",
+      "choices": [
+        {
+          "label": "Specify server-side authorization and a cross-account acceptance test",
+          "verdict": "best",
+          "outcome": "The design has a testable control tied to the stated requirement.",
+          "explain": "A UI restriction alone cannot establish that the service enforces access decisions.",
+          "next": "release"
+        },
+        {
+          "label": "Rely on hiding other account links in the interface",
+          "verdict": "avoid",
+          "outcome": "The security requirement has no verified server-side enforcement.",
+          "explain": "The server must authorize each account request."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "The release candidate is ready, but the cross-account test result is missing from the evidence. What should the release owner do?",
+      "choices": [
+        {
+          "label": "Run the test and record the result before making the security acceptance decision",
+          "verdict": "best",
+          "outcome": "The release decision is based on evidence for the actual candidate.",
+          "explain": "Acceptance criteria need recorded results linked to the release version."
+        },
+        {
+          "label": "Treat the missing result as a pass because the code review was clean",
+          "verdict": "avoid",
+          "outcome": "A required acceptance condition remains unverified.",
+          "explain": "Code review does not replace the specified test evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
+Security work in the SDLC is most effective when the output of one phase becomes an input to the next. A requirement such as restricting a customer to their own records should lead to a design decision, a server-side authorization control and a test case. The team should name the owner for each security requirement and define evidence for acceptance before implementation begins. During design review, the team can examine trust boundaries, data flows and failure behavior while changes are still inexpensive. During development, code review and automated checks identify deviations from the agreed design. Before release, the product owner reviews unresolved findings and confirms that any residual risk has the correct approval. After deployment, monitoring and incident reports can reveal assumptions that need revision. A maturity model can help a program find process gaps, but a maturity score does not prove that a particular release is secure. Release evidence must remain tied to the actual product, version and operating conditions.
+
+:::warning Common pitfalls
 - **Testing security only at the end.** Late findings are expensive and delay releases.
 - **Adopting agile without adapting security.** Security must fit sprints through stories, criteria and automation.
 - **Treating DevSecOps as a tool purchase.** It is a way of working, supported by tools.
 - **Measuring maturity once and filing the result.** Use models to plan and track improvement.
 - **Forgetting post-release work.** Vulnerability response and component updates are part of the SDLC.
 - **Security as an external gate only.** Integrated teams and champions catch issues earlier.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place security activities in each SDLC phase.
 - Compare waterfall, spiral, agile, DevOps and DevSecOps from a security view.
 - Describe CMMI levels, OWASP SAMM and the purpose of maturity models.
 - Describe the NIST SSDF practice areas.
 - Explain the role of change management and integrated product teams in secure development.
+:::
 
 ## Summary
 

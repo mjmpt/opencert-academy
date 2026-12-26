@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company sells a cloud HR platform to large employers. Every enterprise customer sends a security questionnaire of 300 questions, and two of them want to send their own auditors on site. The sales director estimates the company spends one full-time person per year answering questionnaires. At the same time, the company itself relies on a cloud hosting provider and a payroll processor and has never looked at their audit reports. The CISO proposes two changes: commission an independent SOC 2 Type II examination to give customers one trusted report, and start reviewing the SOC reports of the company's own critical suppliers.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,76 @@ Complementary user entity controls: customer manages its own console users and M
 Subservice: data center colocation carved out -> request that provider's report
 ```
 
-## Common pitfalls
+### Check whether a supplier report covers the service
 
+A payroll processor sends the HR platform company a SOC 2 Type II report. The title looks relevant, but the procurement reviewer checks the service description and learns that the report covers the processor's domestic payroll platform, not the separate identity service used by the company's employees. The period ends two months before the current review. One sampled access review also has an exception, and the report lists customer-managed MFA as a complementary user entity control. The reviewer records the scope gap, period gap, exception and customer responsibility in the supplier assessment. The procurement owner asks the processor for the identity service's assurance evidence and a status for the access review exception. Internally, the HR platform company verifies its own MFA process. This review does not treat the auditor's opinion as a blanket guarantee for every supplier service. It connects the assurance evidence to the exact service in use and to the controls the customer still has to operate. The reviewer keeps the report and assessment notes with the supplier record so a later renewal can compare the same service boundary and unresolved items.
+
+:::predict The payroll processor's Type II report covers its domestic payroll platform, but the HR platform also depends on a separate identity service omitted from scope. Can procurement treat the report as assurance for both services?
+No. Record the report's stated scope and request suitable evidence for the identity service. Also review the period, exceptions and complementary user controls, then verify the customer-owned MFA control internally. An independent report supports conclusions only for the services and controls it actually covers.
+:::
+
+```oca-lab
+{
+  "id": "cissp-65-supplier-report-branch",
+  "type": "branch",
+  "title": "Review supplier assurance scope",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A payroll processor provides a SOC 2 Type II report covering its domestic payroll platform. Your HR platform also uses a separate identity service that the report omits. What is the appropriate assessment?",
+      "choices": [
+        {
+          "label": "Treat the report as coverage for every service sold by the processor because both services share one supplier.",
+          "verdict": "avoid",
+          "outcome": "The assessment claims assurance beyond the report scope.",
+          "explain": "A supplier relationship does not establish that an omitted service was examined. The scope statement must guide the conclusion."
+        },
+        {
+          "label": "Record the scope gap and request assurance evidence for the identity service before extending the conclusion.",
+          "verdict": "best",
+          "outcome": "The supplier review matches evidence to the services actually used.",
+          "explain": "The report's scope limits what its opinion supports. Evidence for the separate identity service is needed to assess that dependency.",
+          "next": "controls"
+        }
+      ]
+    },
+    "controls": {
+      "prompt": "The report lists customer-managed MFA as a complementary user entity control and includes one access review exception. What should the customer do next?",
+      "choices": [
+        {
+          "label": "Assume the auditor tested the customer's MFA and close the exception because the overall opinion is unqualified.",
+          "verdict": "avoid",
+          "outcome": "A customer-owned control and a reported exception go unexamined.",
+          "explain": "Complementary user controls remain the customer's responsibility. An overall opinion does not erase individual testing exceptions."
+        },
+        {
+          "label": "Verify its own MFA process and ask the supplier for the exception's remediation status.",
+          "verdict": "best",
+          "outcome": "Both customer and supplier responsibilities receive follow-up.",
+          "explain": "The customer must operate complementary controls, while the exception needs a status and impact review before the supplier assessment is complete."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a Type I report as proof of operation.** It covers design at one moment only.
 - **Filing supplier SOC reports without reading them.** Exceptions and user entity controls matter.
 - **Ignoring carved-out subservice organizations.** Part of the service may be outside the report.
 - **Auditors who audit their own work.** Independence gives the audit its value.
 - **Providing statements instead of system evidence.** Auditors need reliable, dated evidence.
 - **Not tracking audit findings to closure.** Follow-up is part of the audit cycle.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish internal, external and third-party audits and who relies on each.
 - Describe the audit process, evidence quality and sampling.
 - Compare SOC 1, SOC 2 and SOC 3, and Type I and Type II.
 - Explain how to review a supplier's SOC report, including user entity controls and subservice organizations.
 - Describe how to facilitate an audit effectively.
+:::
 
 ## Summary
 

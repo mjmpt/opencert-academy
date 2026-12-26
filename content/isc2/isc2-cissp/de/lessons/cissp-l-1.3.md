@@ -1,14 +1,38 @@
 ---
 id: cissp-l-1.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.3
 lang: de
-title: "Security Governance: Ausrichtung, Rollen, Due Care und Due Diligence, Frameworks"
-summary: "Wie Security Governance an Geschäftszielen ausgerichtet wird, wer Rechenschaft trägt, der Unterschied zwischen Due Care und Due Diligence und wo Kontroll-Frameworks ansetzen."
+title: 'Security Governance: Ausrichtung, Rollen, Due Care und Due Diligence, Frameworks'
+summary: Wie Security Governance an Geschäftszielen ausgerichtet wird, wer Rechenschaft trägt, der Unterschied zwischen Due Care und Due Diligence
+  und wo Kontroll-Frameworks ansetzen.
+origin: ai-draft
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - cybersecurity framework
+- url: https://csrc.nist.gov/pubs/sp/800/39/final
+  title: SP 800-39, Managing Information Security Risk (NIST)
+  checked: 2026-11-23
+  expect:
+  - managing information security risk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein mittelständisches Logistikunternehmen wird von einer größeren Unternehmensgruppe übernommen. Die neuen Eigentümer verlangen eine einseitige Darstellung darüber, wer für Sicherheit rechenschaftspflichtig ist, wie das Programm mit den Geschäftszielen verknüpft ist und welchem Framework das Unternehmen folgt. Die bisherige Regelung ist informell: Der IT-Leiter „besitzt“ das Thema Sicherheit, niemand berichtet an den Vorstand, Budgets werden einmal jährlich ohne Risikobezug festgelegt und drei Geschäftseinheiten betreiben unterschiedliche Werkzeuge. Der neue Sicherheitsmanager hat 90 Tage Zeit, eine Governance-Struktur vorzuschlagen, die der Vorstand verstehen, finanzieren und prüfen kann.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,22 +118,26 @@ Eine Governance-Zusammenfassung für den Vorstand passt in eine Tabelle.
 
 Nach einem Vorfall durch einen ungepatchten Server fragen Aufsichtsbehörden: Hat das Unternehmen Due Diligence und Due Care ausgeübt? Der Befund: Ein Schwachstellenscan (Diligence) fand den Fehler 40 Tage zuvor, das Ticket war offen, doch niemand spielte den Patch ein (kein Care). Eine Governance-Lösung ist die verbindliche Regel, dass kritische Fehler eine feste Frist, einen Verantwortlichen und eine Eskalation bei Überschreitung erhalten.
 
-## Häufige Fehler
+:::predict Nachweis: Nach einer Übernahme verwenden Geschäftsbereiche unterschiedliche Sicherheitstools, Budgets sind nicht mit Risiken verknüpft, und dem Vorstand liegt kein Sicherheitsbericht vor. Wer sollte die Richtung vorgeben, und was sollte die Sicherheitsleitung vorlegen?
+Vorstand und Geschäftsleitung sollten Ziele, Risikobereitschaft und Verantwortlichkeit festlegen. Der Sicherheitsmanager sollte ein an den Geschäftszielen ausgerichtetes Programm vorschlagen, operative Zuständigkeiten zuweisen und aussagekräftige Risiko- und Sicherheitskennzahlen zur Aufsicht durch die Führungsebene vorlegen. Ein Rahmenwerk kann die Arbeit strukturieren, doch seine Auswahl schafft für sich genommen noch keine Governance. Der Manager sollte darlegen, wie die Prioritäten den Auftrag im Logistikbereich unterstützen, wo Entscheidungen getroffen werden und woran die Führungskräfte erkennen, ob die vereinbarten Kontrollen funktionieren. So erhält der Vorstand eine Grundlage, um das Programm zu finanzieren und zu überprüfen, ohne seine Governance-Verantwortung auf das IT-Team zu übertragen.
+:::
 
+:::warning Häufige Fehler
 - **Sicherheit ausschließlich unter der IT ansiedeln.** Das Programm braucht Befugnisse und Sichtbarkeit über alle Geschäftseinheiten hinweg sowie häufig eine Berichtslinie zu einer vom Betrieb unabhängigen Risiko- oder Revisionsfunktion.
 - **Rechenschaftspflicht mit Verantwortung verwechseln.** Der CISO mag das Programm leiten, doch die Geschäftsleitung bleibt rechenschaftspflichtig.
 - **Strategie ohne Einbindung des Geschäfts schreiben.** Eine Strategie, die Umsatzziele ignoriert, erhält keine Finanzierung.
 - **Due Care und Due Diligence vertauschen.** Das eine ist Untersuchung, das andere ist umsichtiges Handeln.
 - **Ein Framework unbesehen komplett übernehmen.** Passen Sie Kontrollen an Risiko und Kontext an und dokumentieren Sie Gründe für Ausnahmen.
 - **Nur technische Aktivitäten messen.** Vorstände erwarten Risiko- und Ergebniskennzahlen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie die Antwort, die Sicherheit mit Geschäftszielen verknüpft und die Rechenschaftspflicht bei der oberen Führungsebene belässt.
 - Unterscheiden Sie Due Care von Due Diligence und erkennen Sie den Prudent-Person-Maßstab.
 - Ordnen Sie Rollen (Owner, Custodian, Lenkungsausschuss, Prüfer) ihren Pflichten zu.
 - Wissen Sie, wofür die wichtigsten Frameworks dienen und dass Frameworks angepasst statt kopiert werden.
 - Erkennen Sie, dass Governance Richtung, Aufsicht und Risikoappetit vorgibt, während Management umsetzt.
+:::
 
 ## Zusammenfassung
 

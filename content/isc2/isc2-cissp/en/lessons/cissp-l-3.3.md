@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital group is buying a new patient records platform and a set of medical device gateways. The procurement team has two proposals. One vendor offers a product with a certificate from an independent evaluation. The other says its product is "bank-grade" and cites internal tests. The hospital has to meet health privacy law, and its risk assessment sets high impact for confidentiality and availability. The security architect must select controls based on the system's requirements, decide how much assurance is needed, and know how internal approval to operate (authorization) relates to external product evaluation.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,78 @@ Decision: A preferred; confirm evaluated configuration is deployable;
 
 After implementation, an independent assessor tests controls, and a report lists findings. The authorizing official (a senior business executive) reviews residual risk and signs an ATO, with a plan of action and milestones (POA&M) to fix open items. Continuous monitoring keeps the picture current.
 
-## Common pitfalls
+:::predict Evidence: A vendor certificate covers a platform’s core service, but the hospital plans a different identity integration and storage configuration. What evidence must the team compare before selecting controls?
+Compare the certificate’s evaluation scope and assumptions with the hospital’s planned identity integration, storage, and operating conditions. Request evidence for those components, then map applicable baseline controls to the actual deployment and test role mapping, removal, and audit attribution. The platform certificate does not establish that local integrations meet the hospital’s requirements.
+:::
 
+### Worked example: Applying the decision
+
+Read the certificate scope and security target, then compare the evaluated configuration with the proposed deployment. Identify which components, interfaces, assumptions, and operational conditions were included. A certificate supports a defined evaluation claim. It does not show that the hospital’s identity integration, storage, or inherited controls are effective. Categorize the hospital system by impact, select a suitable control baseline, and tailor it with documented reasons. Map each requirement to an implementation and name whether the vendor or hospital provides it. For the identity integration, request configuration evidence and test role mapping, account removal, and audit attribution. For storage, verify the approved encryption and recovery arrangements. Assess the implemented controls and document findings before the authorizing official reviews residual risk. If a required control is absent, decide whether to change the design, add a compensating control, or reject the proposal. The decision record should state scope, evidence, owners, unresolved findings, and monitoring duties. Comparing both vendors against the same requirements prevents a marketing claim or evaluation level from replacing a system specific risk decision.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-3-3-md",
+  "type": "branch",
+  "title": "Match assurance scope to deployment",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A product certificate covers the core platform, but not the hospital identity integration. What should procurement request?",
+      "choices": [
+        {
+          "label": "Treat the certificate as proof that the whole deployment meets requirements.",
+          "verdict": "avoid",
+          "outcome": "The hospital integration and storage controls remain outside the certificate evidence.",
+          "explain": "A certificate supports only its stated evaluation scope and assumptions."
+        },
+        {
+          "label": "Compare the evaluated scope with the planned configuration and gather integration evidence.",
+          "verdict": "best",
+          "outcome": "Procurement obtains evidence for the planned identity and storage configuration.",
+          "explain": "Compare local components with requirements instead of extending the platform claim.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A control test finds missing audit attribution. What is the next decision?",
+      "choices": [
+        {
+          "label": "Close the finding because other functional tests passed.",
+          "verdict": "avoid",
+          "outcome": "The regulated change remains unattributed even though general functions pass.",
+          "explain": "Functional success does not satisfy the missing audit requirement."
+        },
+        {
+          "label": "Record the finding and resolve it or obtain a documented risk decision before approval.",
+          "verdict": "best",
+          "outcome": "Approval waits for corrected attribution or a documented authorized risk decision.",
+          "explain": "The finding stays open until a specific control result or approved exception is recorded."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Choosing controls from a product catalog.** Start from requirements and risk.
 - **Reading a Common Criteria certificate as a guarantee of security in your setup.** It applies to a specific configuration and target.
 - **Confusing EAL with strength.** It measures rigor of evaluation.
 - **Copying a baseline without tailoring.** You pay for irrelevant controls and miss specific ones.
 - **Skipping authorization.** Operation without a formal risk decision leaves no accountable owner.
 - **Ignoring inherited controls.** Inheritance saves effort but must be documented and verified.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Follow the sequence categorize, select, tailor, implement, assess, authorize, monitor.
 - Explain Common Criteria terms: TOE, protection profile, security target, EAL.
 - Differentiate certification (technical evaluation) from accreditation or authorization (management acceptance).
 - Select controls using impact levels, cost-benefit and operational constraints.
 - Recognize FIPS 140 validation as a cryptographic module assurance, not a system assurance.
+:::
 
 ## Summary
 

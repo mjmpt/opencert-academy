@@ -1,14 +1,43 @@
 ---
 id: cissp-l-2.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.4
 lang: es
-title: "Gestionar el ciclo de vida de los datos y los roles de datos"
-summary: "Roles de datos (propietario, controlador, custodio, encargado, usuario, interesado), recogida, ubicación, mantenimiento, retención, remanencia y destrucción."
+title: Gestionar el ciclo de vida de los datos y los roles de datos
+summary: Roles de datos (propietario, controlador, custodio, encargado, usuario, interesado), recogida, ubicación, mantenimiento, retención, remanencia
+  y destrucción.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/data_steward
+  title: Data steward (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - steward
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/object_reuse
+  title: Object reuse (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - object reuse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una aseguradora guarda los expedientes de siniestros de clientes en un sistema central, copias en un almacén de datos, extracciones en los portátiles de los analistas y adjuntos en el correo electrónico. Un cliente pide, amparado por la ley de privacidad, que se borren sus datos. Nadie sabe decir dónde están todas las copias, quién es propietario de cada una ni cuánto tiempo debe conservarse cada una. Mientras tanto, un equipo de aprendizaje automático quiere entrenar un modelo con los siniestros históricos. Al responsable de seguridad se le pide mapear el ciclo de vida de los datos, nombrar los roles que toman decisiones en cada etapa y establecer controles para que los datos estén protegidos desde su creación hasta su destrucción.
+:::
 
 ## Lo que necesita saber
 ### El ciclo de vida de los datos
@@ -124,22 +153,30 @@ Documentar la decisión demuestra diligencia debida y da una base para la audito
 | Retención | ¿Está fijado y monitorizado el reloj de retención? |
 | Destrucción | ¿Está aprobado el método y registrado el resultado? |
 
-## Errores comunes
+:::predict Evidencia: Un empleado pide copiar una exportación de datos de clientes a un dispositivo personal antes de irse. El registro contiene datos regulados, tiene una fecha de conservación aprobada y el dispositivo no está administrado. ¿Qué debería decidir primero el propietario de los datos?
+Denegar primero la copia al dispositivo personal. El registro está regulado y el dispositivo no está administrado, por lo que el propietario debe confirmar el propósito lícito y el destinatario antes de aprobar cualquier transferencia. Si existe una necesidad válida, canalizar los campos mínimos necesarios mediante un espacio de trabajo administrado y aprobado, con acceso nominal y registro de actividad. Registrar la decisión y el tratamiento de la conservación en el ticket.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+El propietario de los datos debe denegar la copia al dispositivo no administrado, confirmar el propósito empresarial y el destinatario autorizado, y luego indicar una vía de transferencia aprobada. Las decisiones sobre clasificación, uso lícito, conservación, acceso y eliminación corresponden a la responsabilidad del propietario de los datos. El propietario del sistema opera la plataforma y puede implementar controles, pero no puede autorizar por su cuenta un nuevo propósito para los datos. El ticket debe identificar el conjunto de datos, el solicitante, el propósito, el destinatario y la fecha requerida. El propietario comprueba si la solicitud se ajusta a la clasificación registrada y a la regla de conservación. Si el propósito es válido, el equipo puede usar un espacio de trabajo administrado con acceso limitado a personal identificado y registro de auditoría activado. Si la solicitud no tiene un propósito válido, denegarla y registrar el motivo. Cuando llegue la fecha de conservación, el custodio aplica el método de disposición aprobado y guarda evidencia de que se completó. Este breve historial de decisiones permite al auditor vincular la autoridad empresarial con el tratamiento técnico. También evita considerar una transferencia de archivos exitosa como prueba de que era apropiada.
+
+:::warning Errores comunes
 - **Tratar al propietario del sistema como propietario de los datos.** El negocio decide sobre los datos, TI opera el sistema.
 - **Olvidar las copias.** Las extracciones, las copias de seguridad y los adjuntos de correo viven fuera del sistema principal.
 - **Creer que los datos seudonimizados son anónimos.** Si existe una clave, en la mayoría de las leyes siguen siendo datos personales.
 - **Retención excesiva.** Conservar los datos para siempre aumenta el impacto de una brecha y la exposición legal.
 - **Saltarse el estado en uso.** Los datos en memoria y en las herramientas de análisis quedan expuestos de otras formas.
 - **Sin evidencia de destrucción.** Los auditores pedirán pruebas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Nombre las etapas del ciclo de vida y asigne controles a cada una.
 - Distingue propietario, gestor, custodio, controlador, encargado e interesado.
 - Reconoce los métodos de protección para los datos en reposo, en tránsito y en uso.
 - Elija enmascaramiento, tokenización, seudonimización o anonimización según la necesidad.
 - Aplique las reglas de minimización, mapeo y retención a un escenario.
+:::
 
 ## Resumen
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national food distributor's continuity plan was written by the facilities team and covers fires and floods at the head office. A pandemic-style scenario hits instead: 40 percent of warehouse staff are ill or isolating for three weeks, a key packaging supplier shuts down, and office staff work from home on personal devices because there are not enough laptops. Orders slip, and an attacker exploits the confusion with fake supplier invoices. The board asks the CISO to join the business continuity program and make sure that the next plan covers people, suppliers and technology, and keeps security working during the disruption.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ CEO asking to pay an urgent invoice to a new bank account to keep supply flowing
 Expected response: follow the call-back procedure; do not pay; report to security.
 ```
 
-## Common pitfalls
+:::predict The distributor has only two weeks of managed laptop stock, while staff shortages and a supplier closure may last three weeks. Which continuity action should the program prioritize before activation?
+The program should identify which warehouse and order functions must continue, allocate managed devices to those roles, and agree on a safe fallback for the remaining staff. It should confirm the fallback with operations, security, and the supplier owner. Personal devices should not become an improvised default because they may lack approved identity, monitoring, and data controls. The BIA should record the staffing and device dependencies, the business impact of losing each function, and the time available before that impact becomes unacceptable. Recovery targets should reflect those business decisions, not the capacity of whichever system is easiest to restore. The next exercise should test the device shortage and supplier outage together, including who can approve alternate sourcing and how staff receive verified instructions. A successful exercise produces owners and deadlines for gaps, then checks them at the next review. For example, the service owner can reserve the remaining devices for dispatch staff and arrange an approved loan pool for the third week. Record who will collect each loaner and confirm that it can run the dispatch application before the stock runs out. If a supplier cannot meet that date, escalate the shortfall while another option is still available.
+:::
 
+:::warning Common pitfalls
 - **Treating BC as an IT or facilities project only.** It needs every business function.
 - **Skipping the BIA.** Without it, priorities and RTOs are guesses.
 - **Planning only for site loss.** Staff, supplier and cyber scenarios are just as likely.
 - **Dropping security controls in a crisis.** Attackers exploit exactly those gaps.
 - **Plans nobody exercises.** Exercises find the gaps before a real event does.
 - **Outdated plans.** Review after changes and at least annually.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish business continuity from disaster recovery.
 - Describe the steps and outputs of a BIA, including MTD, RTO and RPO.
 - Recommend recovery strategies for loss of sites, people, IT and suppliers.
 - Explain how security supports BC and which controls must continue during a disruption.
 - Describe BC exercises and plan maintenance.
+:::
 
 ## Summary
 

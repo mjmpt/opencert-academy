@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.6
 lang: es
-title: "Gestionar incidentes de seguridad"
-summary: "Cómo dirigir un incidente desde la detección hasta las lecciones aprendidas: preparación, detección y análisis, respuesta y mitigación, notificación, recuperación, remediación y mejora, con roles, niveles de gravedad y comunicación."
+title: Gestionar incidentes de seguridad
+summary: 'Cómo dirigir un incidente desde la detección hasta las lecciones aprendidas: preparación, detección y análisis, respuesta y mitigación,
+  notificación, recuperación, remediación y mejora, con roles, niveles de gravedad y comunicación.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations (NIST)
+  checked: 2026-11-25
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-11-25
+  expect:
+  - malware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 A las 02:40 de un domingo, la consola EDR de una empresa de ingeniería muestra que el cifrado de archivos empieza en tres servidores de archivos. La analista de guardia es nueva. No sabe si puede desconectar servidores sin preguntar a alguien, a quién debe preguntar ni si debe llamar al CEO. Cuando el responsable del incidente contesta a su tercera llamada, el 40 por ciento de las unidades compartidas ya están cifradas. La revisión posterior al incidente no encuentra falta de herramientas, sino falta de preparación: no hay niveles de gravedad, no hay autoridad para contener, no hay lista de contactos y no hay un playbook probado. Esta lección explica cómo debe funcionar la gestión de incidentes, paso a paso.
+:::
 
 ## Lo que necesita saber
 ### Eventos, alertas e incidentes
@@ -87,22 +111,26 @@ T+60    Informe ejecutivo: impacto, acciones y hora de la próxima actualizació
 
 La recuperación restaura las carpetas compartidas desde copias inmutables, reconstruye los servidores a partir de imágenes y restablece todas las contraseñas de administrador. La remediación parchea el dispositivo VPN que usó el atacante y exige MFA resistente al phishing en el acceso remoto. La revisión lleva a definiciones de gravedad más claras, a una matriz de autoridad por escrito y a un ejercicio de mesa trimestral sobre ransomware.
 
-## Errores comunes
+:::predict Un analista observa actividad de cifrado en varios servidores de archivos, pero el plan de respuesta no indica quién puede aislar un servidor y el responsable del incidente no contesta. ¿Qué debería haber establecido la organización antes de este evento?
+El plan de incidentes debe nombrar a una persona decisora de guardia, definir la gravedad y la escalación, y otorgar al analista autoridad preaprobada para tomar medidas de contención proporcionales, como aislar un equipo afectado confirmado. También debe indicar cómo conservar la evidencia, registrar la decisión y avisar a operaciones para que la contención no cause perjuicios evitables a la empresa. En el incidente actual, el analista debe seguir la vía de emergencia documentada, conservar la alerta y la cronología, y ejercer únicamente la autoridad que la política ya le concedió. El equipo no debe esperar a que esté disponible un directivo si se requiere una medida urgente aprobada. Después, la revisión debe identificar la brecha de autoridad, asignar una persona responsable y una fecha límite, y poner a prueba el procedimiento actualizado. Una autoridad clara convierte una alerta de herramienta en una respuesta oportuna y con responsables identificados.
+:::
 
+:::warning Errores comunes
 - **No tener autoridad previamente acordada para contener.** Las demoras mientras se espera un permiso permiten que el daño crezca.
 - **Borrar sistemas antes de recoger las evidencias.** Conserve primero lo que necesita.
 - **Restaurar antes de expulsar al atacante.** Los atacantes vuelven por el mismo punto de apoyo.
 - **Olvidar los plazos legales.** Los plazos de notificación regulatoria pueden empezar en el momento del descubrimiento.
 - **Tratar la recuperación como el final.** Sin remediación y lecciones aprendidas, el incidente se repite.
 - **Culpar a personas en las revisiones.** La culpa oculta los fallos de proceso que hay que corregir.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue eventos, alertas e incidentes.
 - Ordene los pasos de la gestión de incidentes y describa cada uno.
 - Elija acciones de contención y equilibre su efecto con el impacto en el negocio y con las evidencias.
 - Explique las obligaciones de notificación internas y externas.
 - Distingue la recuperación de la remediación y explica las lecciones aprendidas.
+:::
 
 ## Resumen
 

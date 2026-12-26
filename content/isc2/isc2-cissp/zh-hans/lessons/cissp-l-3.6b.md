@@ -1,14 +1,43 @@
 ---
 id: cissp-l-3.6b
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: zh-hans
-title: "公钥基础设施、证书与密钥管理"
-summary: "证书如何把身份与密钥绑定，证书颁发机构和信任链如何运作，以及如何在密钥的整个生命周期中进行管理。"
+title: 公钥基础设施、证书与密钥管理
+summary: 证书如何把身份与密钥绑定，证书颁发机构和信任链如何运作，以及如何在密钥的整个生命周期中进行管理。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://datatracker.ietf.org/doc/html/rfc5280
+  title: RFC 5280 X.509 Certificate and CRL Profile (IETF)
+  checked: 2026-11-23
+  expect:
+  - certificate
+  - revocation
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 周一早上，一家在线零售商的结账页面出现证书警告，原因是一份通配符证书在周末到期。没有人负责续期，该证书是手动安装在十二台负载均衡器上的，而私钥保存在一个八名工程师都能读取的共享文件夹中。一周前，一位合作伙伴曾问，如果私钥泄露，公司将如何吊销证书，当时没有人能够回答。安全架构师受命建立一套证书与密钥管理机制，以防止服务中断、限制暴露范围，并在人员变动后依然有效。
+:::
 
 ## 核心知识
 
@@ -119,22 +148,26 @@ NIST SP 800-57 描述了密钥生命周期的各个阶段，以及决定密钥�
 
 根 CA 保持离线，意味着即使某个签发 CA 遭到入侵，也可以通过吊销它来修复问题，而无需在所有地方更换信任锚。
 
-## 常见误区
+:::predict 证据：一个通配符证书在十二台负载均衡器上过期，八名工程师都能读取其私钥。负责人应优先处理什么？
+优先更换过期证书并限制其私钥的访问权限。指定服务负责人，清点全部十二台负载均衡器，部署并验证续期后的证书链，然后通过受保护的密钥存储或服务身份移除工程师的广泛读取权限。保留端点和客户端检查，以便负责人确认旧凭据不再被接受。
+:::
 
+:::warning 常见误区
 - **续期没有负责人。** 证书到期导致的中断属于管理失误。
 - **私钥存放在共享位置。** 密钥必须对不需要它的人不可读。
 - **忽略吊销检查。** 如果客户端不检查状态，吊销就不起任何作用。
 - **有效期很长且不轮换。** 泄露的密钥会在多年内持续有效。
 - **运行无保护的私有 CA。** 它一旦被入侵，攻击者就能签发受信任的证书。
 - **忘记归档密钥。** 需要保存多年的数据，可能需要旧密钥才能读取。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述 PKI：根 CA 与中间 CA、RA、CRL、OCSP 以及信任链。
 - 了解证书包含哪些内容，以及客户端如何验证证书。
 - 遵循密钥生命周期，并应用秘密分割、双人控制和职责分离。
 - 选择将根 CA 保持离线，并通过中间 CA 签发证书。
 - 规划吊销和轮换，并说明自动化的作用。
+:::
 
 ## 总结
 

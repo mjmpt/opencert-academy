@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.10
 lang: de
-title: "Wiederherstellungsstrategien umsetzen"
-summary: "Backup-Typen und Speicherstrategien, Optionen für Ausweichstandorte, mehrere Verarbeitungsstandorte, Systemresilienz, Hochverfügbarkeit, Quality of Service und Fehlertoleranz, ausgewählt zur Erfüllung von RTO- und RPO-Zielen."
+title: Wiederherstellungsstrategien umsetzen
+summary: Backup-Typen und Speicherstrategien, Optionen für Ausweichstandorte, mehrere Verarbeitungsstandorte, Systemresilienz, Hochverfügbarkeit,
+  Quality of Service und Fehlertoleranz, ausgewählt zur Erfüllung von RTO- und RPO-Zielen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/hot_site
+  title: Hot site (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - hot site
+- url: https://csrc.nist.gov/glossary/term/redundant_array_of_independent_disks
+  title: Redundant array of independent disks (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - redundant array
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine mittelgroße Online-Apotheke schließt eine Business Impact Analysis ab. Das Bestellsystem darf höchstens zwei Stunden ausfallen und höchstens fünf Minuten an Bestellungen verlieren. Das Finanzsystem darf drei Tage ausfallen und einen Tag an Daten verlieren. Die aktuelle Einrichtung des Unternehmens erfüllt keines von beiden: nächtliche Backups auf ein NAS im selben Serverraum und kein zweiter Standort. Als die CFO die Zahlen sieht, verlangt sie vom IT-Leiter vor der nächsten Budgetsitzung eine Wiederherstellungsstrategie für jedes System samt Kosten. Diese Lektion behandelt die Bausteine: Backups, Standorte, Resilienz, Hochverfügbarkeit und Fehlertoleranz.
+:::
 
 ## Was Sie wissen müssen
 
@@ -91,22 +120,30 @@ Alle Systeme
 
 Der IT-Leiter bestätigt mit einem Test: Das Failover des Bestellsystems dauert 47 Minuten, und der Datenverlust im Test liegt unter einer Minute. Die Wiederherstellung des Finanzsystems dauert 9 Stunden. Beide erfüllen ihre Ziele, und die Ergebnisse fließen in den BC-Bericht ein.
 
-## Häufige Fehler
+### Wiederherstellungsnachweise des Bestellsystems abgleichen
 
+Die Bestelldatenbank der Apotheke meldet eine fehlerfreie Replik im Ausweichgebiet. Bei der vierteljährlichen Wiederherstellungsübung stellt sich jedoch heraus, dass das Anwendungsabbild dort eine ältere Konfiguration verwendet. Das geschäftliche Ziel lautet: Dienstwiederherstellung innerhalb von zwei Stunden und höchstens fünf Minuten Bestellverlust. Der Replikationsstatus allein belegt nicht, dass der vollständige Dienst das RTO einhalten kann. Außerdem schützt er nicht vor jeder Art von Beschädigung. Die für die Wiederherstellung verantwortliche Person dokumentiert den beobachteten Replikationsstand, misst die Startzeit der Anwendung mit aktueller Konfiguration und bittet die Bestellverantwortung, eine Stichprobe wiederhergestellter Bestellungen zu prüfen. Das Team bestätigt auch, dass eine unveränderliche Sicherung verfügbar ist, falls die replizierten Daten unbrauchbar sind. Es erfasst gemessene Wiederherstellungszeit und Datenstand im Vergleich zu den Zielen und weist anschließend eine Aktualisierung des Abbilds sowie eine erneute Übung zu. Diese Nachweise begründen die Strategie besser als ein grüner Sicherungsstatus. Sie unterscheiden außerdem eine schnelle Kopie von einem wiederherstellbaren Geschäftsdienst und erhalten einen separaten Wiederherstellungsweg für beschädigte oder gelöschte Daten.
+
+:::predict Die Replik der Bestelldatenbank ist aktuell, im Ausweichgebiet liegt jedoch eine ältere Anwendungskonfiguration. Die geschäftlichen Ziele sind ein RTO von zwei Stunden und ein RPO von fünf Minuten. Reicht der Replikationsstatus aus, um die Wiederherstellungsbereitschaft zu bestätigen?
+Nein. Die vollständige Wiederherstellung des Dienstes mit der richtigen Anwendungskonfiguration messen, wiederhergestellte Bestellungen mit der geschäftlich verantwortlichen Person prüfen und verstrichene Zeit sowie Datenverlust mit beiden Zielen vergleichen. Die unveränderliche Sicherung als separate Wiederherstellungsoption beibehalten, da Replikation auch Beschädigungen oder Löschungen übertragen kann.
+:::
+
+:::warning Häufige Fehler
 - **RAID oder Replikation als Backup behandeln.** Beide kopieren auch Löschungen und Beschädigungen.
 - **Backups im selben Raum wie die Server lagern.** Ein Feuer oder ein Ransomware-Angriff vernichtet beides.
 - **Wiederherstellungen nie testen.** Ungetestete Backups scheitern oft genau dann, wenn sie gebraucht werden.
 - **Eine Cold Site für ein System mit zwei Stunden RTO wählen.** Wählen Sie den Standort passend zur RTO.
 - **Gegenseitige Vereinbarungen ohne Kapazitätsprüfung.** Der Partner kann vom selben Ereignis betroffen sein.
 - **Die Backup-Sicherheit vergessen.** Angreifer zielen auf Backup-Konsolen und -Konten ab.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - RTO, RPO und MTD mit Wiederherstellungsentscheidungen verknüpfen.
 - Vollständige, inkrementelle und differenzielle Backups sowie ihre Wiederherstellungsanforderungen vergleichen.
 - Zwischen Hot Site, Warm Site, Cold Site, Mobile Site, gegenseitiger Vereinbarung und Cloud-Wiederherstellung wählen.
 - Fehlertoleranz, Hochverfügbarkeit und Resilienz unterscheiden; RAID-Level kennen.
 - Erklären, warum Offline- oder unveränderliche Backups sowie Testwiederherstellungen wichtig sind.
+:::
 
 ## Zusammenfassung
 

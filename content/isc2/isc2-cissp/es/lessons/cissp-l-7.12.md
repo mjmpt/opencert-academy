@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.12
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.12
 lang: es
-title: "Probar los planes de recuperación ante desastres"
-summary: "Por qué y cómo probar los planes de DR: revisión de lectura, recorrido guiado o mesa de discusión, simulación, pruebas paralelas y de interrupción completa, cómo elegir entre ellas y cómo medir y mejorar los resultados."
+title: Probar los planes de recuperación ante desastres
+summary: 'Por qué y cómo probar los planes de DR: revisión de lectura, recorrido guiado o mesa de discusión, simulación, pruebas paralelas y de
+  interrupción completa, cómo elegir entre ellas y cómo medir y mejorar los resultados.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (NIST)
+  checked: 2026-11-25
+  expect:
+  - exercise
+- url: https://csrc.nist.gov/glossary/term/tabletop_exercise
+  title: Tabletop exercise (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - tabletop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una agencia de viajes en línea afirma en su plan de DR que su plataforma de reservas puede conmutar a una segunda región de la nube en dos horas. El plan lleva tres años escrito y nunca se ha probado más allá de una revisión del documento. Un nuevo CTO pide pruebas antes de la temporada alta. El responsable de operaciones propone apagar la región principal un sábado para ver qué pasa. El CISO y el responsable de continuidad del negocio se oponen: un traspaso completo sin ninguna prueba previa podría convertir una prueba en una caída real en el peor momento. Proponen un programa de pruebas que genere confianza paso a paso, desde la revisión del documento hasta una conmutación completa. Esta lección cubre esos tipos de prueba y cómo elegir entre ellos.
+:::
 
 ## Lo que necesita saber
 ### Por qué probar
@@ -83,21 +107,29 @@ Objetivo 3: clientes avisados en un plazo de 30 min con la plantilla aprobada
 Objetivo 4: todos los controles de seguridad (WAF, registro, MFA) activos en la región de DR
 ```
 
-## Errores comunes
+### Seleccione una prueba que demuestre la afirmación que aún no se ha verificado
 
+El plan de la agencia de viajes indica que la conmutación regional por error tarda menos de dos horas. Una revisión documental confirma que los nombres de contacto y los datos de las cuentas en la nube están actualizados, pero no mide la recuperación. A continuación, el equipo realiza una simulación en una copia de preparación y registra que la aplicación se inicia en 70 minutos, mientras que la restauración de la base de datos tarda tres horas. El resultado no alcanza el objetivo, así que el equipo asigna una modificación del método de recuperación y programa una segunda simulación. Cuando la simulación cumple los criterios de tiempo, una prueba en paralelo puede verificar que el entorno alternativo acepte los datos replicados mientras producción sigue activa. Antes de cualquier interrupción completa, la dirección revisa el alcance, el impacto en los clientes, los criterios de éxito y los pasos para revertir los cambios. Los observadores registran la hora de declaración, la disponibilidad del servicio, el punto de datos y la validación del negocio. El informe posterior al ejercicio identifica cada brecha, responsable y fecha límite. Una prueba posterior comprueba si el cambio funcionó. Cada paso responde a una pregunta distinta, por lo que el equipo no considera que un procedimiento operativo actualizado o un inicio correcto en preparación demuestren que un cambio de operación en producción sea seguro. El observador también registra las decisiones y las demoras de comunicación, ya que el ejercicio evalúa a las personas y la coordinación, además de la recuperación técnica. El informe debe distinguir entre un objetivo incumplido durante el ejercicio y una prueba detenida antes de tiempo por seguridad. Esta distinción orienta la corrección y determina qué debe demostrar el próximo ejercicio.
+
+:::predict La simulación de preparación de la agencia de viajes inicia la aplicación en 70 minutos, pero la restauración de la base de datos tarda tres horas, frente a un objetivo de dos horas. ¿Qué debería recomendar a continuación la persona responsable de la prueba?
+Registre el objetivo incumplido, asigne a una persona responsable de modificar el método de recuperación y repita la simulación con los mismos criterios. Cuando el procedimiento sea estable, utilice una prueba en paralelo para demostrar que el entorno alternativo funciona. Considere una interrupción completa solo con aprobación, un plan de reversión definido y medidas claras de éxito.
+:::
+
+:::warning Errores comunes
 - **Empezar con una prueba de interrupción completa.** Genera confianza primero con pruebas de menor riesgo.
 - **Probar solo sobre el papel.** Los ejercicios de mesa no demuestran que los sistemas puedan restaurarse.
 - **No tener criterios de éxito.** Sin objetivos, cualquier prueba puede darse por buena.
 - **Probar sin aprobación de la dirección.** Las pruebas arriesgadas necesitan aprobación explícita y marcha atrás.
 - **No corregir los hallazgos.** El valor de una prueba está en las mejoras que siguen.
 - **Probar una sola vez.** Los sistemas y las personas cambian; pruebe con regularidad y después de cambios importantes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene los tipos de prueba de DR de menos a más disruptivos.
 - Elija un tipo de prueba según la madurez del plan y la tolerancia al riesgo del negocio.
 - Distingue la mesa de discusión (basada en la conversación) de las pruebas funcionales o paralelas.
 - Describa la planificación de pruebas, los criterios de éxito y el informe posterior a la acción.
+:::
 
 ## Resumen
 

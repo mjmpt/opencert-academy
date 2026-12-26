@@ -1,14 +1,43 @@
 ---
 id: cissp-l-6.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.2
 lang: de
-title: "Tests von Sicherheitskontrollen durchführen"
-summary: "Die wichtigsten Techniken für Kontrolltests: Schwachstellenbewertung, Penetrationstests, Protokollprüfungen, synthetische Transaktionen, Code-Reviews, Missbrauchsfälle, Abdeckungsanalyse, Schnittstellentests, Breach and Attack Simulation und Compliance-Prüfungen."
+title: Tests von Sicherheitskontrollen durchführen
+summary: 'Die wichtigsten Techniken für Kontrolltests: Schwachstellenbewertung, Penetrationstests, Protokollprüfungen, synthetische Transaktionen,
+  Code-Reviews, Missbrauchsfälle, Abdeckungsanalyse, Schnittstellentests, Breach and Attack Simulation und Compliance-Prüfungen.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: Penetration testing (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - penetration
+- url: https://owasp.org/www-project-web-security-testing-guide/
+  title: Web Security Testing Guide (OWASP)
+  checked: 2026-11-25
+  expect:
+  - testing guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Gesundheitsdienstleister startet nächsten Monat ein Patientenportal. Der Projektleiter bittet das Sicherheitsteam vor dem Produktivstart um „einen Pen-Test“. Die Sicherheitsleiterin erklärt, dass ein einzelner Test nicht jede Frage beantworten kann. Ein Penetrationstest zeigt, was ein Angreifer in wenigen Tagen erreichen könnte, beweist aber nicht, dass Protokolle gesichtet werden, das Portal nachts erreichbar bleibt, der Code frei von Injection-Fehlern ist oder die Konfiguration dem Härtungsstandard entspricht. Sie schlägt ein Bündel von Techniken vor, die jeweils danach ausgewählt sind, was sie nachweisen können, sowie einen Plan für die verbleibenden vier Wochen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,21 +122,29 @@ Woche 4  Protokollprüfung: Welche Testaktionen haben Alarme ausgelöst? Lücken
 | Haben wir genug getestet? | Abdeckungsanalyse |
 | Erfüllen wir den Standard? | Compliance-Prüfungen |
 
-## Häufige Fehler
+### Ein gemischtes Testergebnis auswerten
 
+Das Portalteam erhält drei Ergebnisse zum selben Freigabekandidaten. Ein authentifizierter Scan meldet eine veraltete Komponente in der Webebene. Eine synthetische Anmeldung gelingt alle fünf Minuten. Bei der Codeprüfung stellt sich heraus, dass für einen API-Handler kein Test seiner Berechtigungsentscheidung vorhanden ist. Diese Ergebnisse beantworten unterschiedliche Fragen. Der Scan weist auf eine bekannte Schwachstelle hin, die geprüft und priorisiert werden muss. Die synthetische Transaktion belegt, dass der überwachte Pfad derzeit verfügbar ist. Sie belegt jedoch nicht, dass jeder API-Vorgang geschützt ist. Wegen der Abdeckungslücke kann das Team das saubere Prüfergebnis nicht als Nachweis für diesen Handler verwenden. Die Leitung erfasst den Komponentenbefund zur Prüfung, ergänzt einen genehmigten Test der API-Entscheidung und behält die Anmeldeüberwachung bei. Kein einzelnes Ergebnis ersetzt die anderen. So kann die Freigabeentscheidung auf getrennten Nachweisen zu Angriffsfläche, Dienstzustand und Testabdeckung beruhen, statt auf der pauschalen Behauptung, das Portal sei getestet worden.
+
+:::predict Die planmäßige Anmeldung am Portal gelingt, doch der Bericht zur Codeabdeckung zeigt, dass der Berechtigungszweig der API für Patientenakten nicht ausgeführt wurde. Kann das Team daraus schließen, dass die API geschützt ist?
+Nein. Die synthetische Transaktion belegt, dass der überwachte Anmeldepfad zu diesem Zeitpunkt funktionierte. Sie belegt nicht, dass jeder API-Berechtigungspfad eine unzulässige Anfrage abweist. Ergänzen Sie für diesen Zweig einen gezielten Schnittstellen- oder Missbrauchsfalltest, prüfen Sie das Ergebnis und behalten Sie die Transaktionsüberwachung als Verfügbarkeitsnachweis bei.
+:::
+
+:::warning Häufige Fehler
 - **Einen Scan als Penetrationstest behandeln.** Scans finden bekannte Probleme; Pen-Tests zeigen die Auswirkung.
 - **Nur die Benutzeroberfläche testen.** Den dahinterliegenden APIs fehlen oft Prüfungen.
 - **Erkennung ignorieren.** Ein Test, den niemand bemerkt hat, ist selbst eine Feststellung.
 - **„Keine Feststellungen“ ohne Abdeckungsdaten melden.** Geringe Abdeckung verbirgt Probleme.
 - **Intrusive Tests ohne Genehmigung in der Produktion ausführen.** Halten Sie die Rules of Engagement ein.
 - **Compliance mit Sicherheit gleichsetzen.** Eine Checkliste zu bestehen bedeutet noch nicht, Angreifern standzuhalten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Schwachstellenbewertung von Penetrationstests unterscheiden.
 - Phasen eines Penetrationstests sowie Black-, Gray- und White-Box-Ansätze kennen.
 - Synthetische Transaktionen, Protokollprüfung, Code-Review, Missbrauchsfälle oder Schnittstellentests passend zu einem Bedarf auswählen.
 - Abdeckungsanalyse, Breach and Attack Simulation und Compliance-Prüfungen erklären.
+:::
 
 ## Zusammenfassung
 

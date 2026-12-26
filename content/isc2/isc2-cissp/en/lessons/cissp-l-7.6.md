@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 02:40 on a Sunday, the EDR console of an engineering firm shows file encryption starting on three file servers. The on-call analyst is new. She is unsure whether she may disconnect servers without asking someone, who that someone is, and whether to call the CEO. By the time the incident manager answers her third call, 40 percent of the shared drives are encrypted. The post-incident review finds no shortage of tools, only a shortage of preparation: no severity levels, no authority to contain, no contact list and no tested playbook. This lesson covers how incident management should run, step by step.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,26 @@ T+60    Executive brief: impact, actions, next update time
 
 Recovery restores file shares from immutable backups, rebuilds servers from images and resets all admin passwords. Remediation patches the VPN appliance the attacker used and enforces phishing-resistant MFA on remote access. The review leads to clearer severity definitions, a written authority matrix and a quarterly ransomware tabletop exercise.
 
-## Common pitfalls
+:::predict An analyst sees encryption activity on several file servers, but the response plan does not say who may isolate a server and the incident manager is not answering. What should the organization have established before this event?
+The incident plan should name an on-call decision maker, define severity and escalation, and grant the analyst pre-approved authority to take proportionate containment action such as isolating a confirmed affected host. It should also state how to preserve evidence, record the decision, and notify operations so containment does not create avoidable business harm. In the current event, the analyst should follow the documented emergency route, preserve the alert and timeline, and use only authority already granted by policy. The team should not wait for an unavailable executive when an approved urgent action is necessary. Afterward, the review should identify the authority gap, assign an owner and due date, and exercise the revised playbook. Clear authority turns a tool alert into timely, accountable response.
+:::
 
+:::warning Common pitfalls
 - **No pre-agreed authority to contain.** Delays while people wait for permission let damage grow.
 - **Wiping systems before collecting evidence.** Preserve what you need first.
 - **Restoring before removing the attacker.** Attackers return through the same foothold.
 - **Forgetting legal deadlines.** Regulatory notification clocks can start at discovery.
 - **Treating recovery as the end.** Without remediation and lessons learned, the incident repeats.
 - **Blaming individuals in reviews.** Blame hides the process failures you need to fix.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish events, alerts and incidents.
 - Put incident management steps in order and describe each.
 - Choose containment actions and balance them against business impact and evidence.
 - Explain internal and external reporting duties.
 - Distinguish recovery from remediation and explain lessons learned.
+:::
 
 ## Summary
 

@@ -1,14 +1,44 @@
 ---
 id: cissp-l-3.6b
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: es
-title: "Infraestructura de clave pública, certificados y gestión de claves"
-summary: "Cómo los certificados vinculan identidades con claves, cómo funcionan las autoridades de certificación y las cadenas de confianza, y cómo gestionar las claves durante todo su ciclo de vida."
+title: Infraestructura de clave pública, certificados y gestión de claves
+summary: Cómo los certificados vinculan identidades con claves, cómo funcionan las autoridades de certificación y las cadenas de confianza, y
+  cómo gestionar las claves durante todo su ciclo de vida.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://datatracker.ietf.org/doc/html/rfc5280
+  title: RFC 5280 X.509 Certificate and CRL Profile (IETF)
+  checked: 2026-11-23
+  expect:
+  - certificate
+  - revocation
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 La página de pago de una tienda en línea muestra advertencias de certificado un lunes por la mañana, porque un certificado comodín caducó durante el fin de semana. Nadie era responsable de la renovación, el certificado se instaló a mano en doce balanceadores de carga y la clave privada está en una carpeta compartida que pueden leer ocho ingenieros. Una semana antes, un socio había preguntado cómo revocaría la empresa un certificado si se filtrara su clave privada, y nadie supo responder. Se le pide a la arquitecta de seguridad que construya una práctica de gestión de certificados y claves que evite las caídas, limite la exposición y sobreviva a los cambios de personal.
+:::
 
 ## Lo que necesita saber
 ### Qué hace un certificado
@@ -119,22 +149,26 @@ Auditoría:         todos los eventos de firma registrados y revisados
 
 Mantener la raíz fuera de línea significa que, si se compromete una CA emisora, se puede reparar revocándola sin reemplazar la confianza en todas partes.
 
-## Errores comunes
+:::predict Evidencia: venció un certificado comodín en doce balanceadores de carga y ocho ingenieros pueden leer su clave privada. ¿Qué debe priorizar la persona responsable?
+Priorice reemplazar el certificado vencido y restringir el acceso a su clave privada. Asigne una persona responsable del servicio, inventaríe los doce balanceadores de carga, implemente y valide la cadena renovada y luego elimine el acceso de lectura amplio de los ingenieros mediante un almacén de claves protegido o una identidad de servicio. Mantenga las comprobaciones en los endpoints y clientes para que la persona responsable pueda verificar que ya no se aceptan las credenciales antiguas.
+:::
 
+:::warning Errores comunes
 - **Ningún propietario de la renovación.** Las caídas por caducidad son fallos de gestión.
 - **Claves privadas en ubicaciones compartidas.** Las claves deben ser ilegibles para quien no las necesita.
 - **Ignorar la comprobación de revocación.** Si los clientes no comprueban el estado, la revocación no protege nada.
 - **Vidas largas sin rotación.** Una filtración sigue siendo útil durante años.
 - **Tener una CA privada sin protección.** Su compromiso permite a un atacante emitir certificados de confianza.
 - **Olvidar las claves de archivo.** Los datos conservados durante años pueden necesitar claves antiguas para leerse.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa una PKI: CA raíz e intermedias, RA, CRL, OCSP, cadena de confianza.
 - Sabe qué contiene un certificado y cómo lo valida un cliente.
 - Siga el ciclo de vida de las claves y aplique el conocimiento dividido, el doble control y la separación de funciones.
 - Elija mantener las CA raíz fuera de línea y emitir a través de las intermedias.
 - Planifique la revocación y la rotación, y explique el papel de la automatización.
+:::
 
 ## Resumen
 

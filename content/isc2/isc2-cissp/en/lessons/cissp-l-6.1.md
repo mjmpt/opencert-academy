@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company runs a lot of security testing, but nobody can say what it adds up to. The IT team runs a weekly vulnerability scan. A penetration test is bought every year from whichever firm is cheapest, with a scope chosen the week before. Internal audit reviews access controls when it has time. A large bank customer now demands evidence that the company's controls work, and the board asks the CISO: "What do we test, why, how often, and who checks the checkers?" The CISO must design an assessment, test and audit strategy that covers internal, external and third-party views, and that can itself be validated.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,26 @@ Authorization: signed by CIO and system owner before start
 
 The CISO reports coverage (which high-risk systems were tested), trends (findings by severity over time) and remediation performance (percentage fixed within target), not raw scanner counts.
 
-## Common pitfalls
+:::predict An external assessor asks to include a production payment processor in a scheduled test, but the signed rules of engagement exclude that connection. What should the test lead do?
+Keep the processor out of scope and stop any activity that could reach it. The signed rules define the authorized boundary, and a request from an assessor does not amend that authorization. The test lead should contact the named company sponsor and system owner, document the requested scope change, and obtain written approval from the required authorities before any revised work begins. The approval should state the systems, permitted methods, window, contacts, data handling, and stop conditions. If approval cannot be obtained before the scheduled window, continue only with the approved in-scope systems or reschedule the affected work. Notify the processor owner through the agreed channel if there is any uncertainty about observed traffic. Preserve test notes so that the report distinguishes a planned exclusion from a tested control. This protects service availability and makes the evidence defensible. After the assessment, compare actual activity with the authorized scope and record any deviation for management review.
+:::
 
+:::warning Common pitfalls
 - **Testing without goals.** Tools and vendors chosen first produce results nobody needs.
 - **Starting a test without written authorization.** It risks legal trouble and outages.
 - **Letting people audit their own work.** Independence is what gives audit results weight.
 - **Repeating the same scope every year.** Attackers do not respect last year's scope.
 - **Ignoring cloud and suppliers.** Shared responsibility and vendor reports must be part of the plan.
 - **Measuring activity instead of results.** Number of scans says little; time to fix says more.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish tests, assessments and audits.
 - Choose internal, external or third-party assessment for a need.
 - Describe the examine, interview and test methods.
 - List the contents of rules of engagement and why written authorization matters.
 - Explain how to validate that an assessment strategy works.
+:::
 
 ## Summary
 

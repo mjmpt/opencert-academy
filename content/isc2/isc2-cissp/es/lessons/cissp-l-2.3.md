@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.3
 lang: es
-title: "Aprovisionar información y activos de forma segura"
-summary: "Propiedad, inventario y configuración segura cuando la información y los activos se entregan y se usan."
+title: Aprovisionar información y activos de forma segura
+summary: Propiedad, inventario y configuración segura cuando la información y los activos se entregan y se usan.
+origin: ai-draft
+sources:
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - baseline
+- url: https://csrc.nist.gov/glossary/term/hardening
+  title: Hardening (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - hardening
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una cadena minorista abre 40 tiendas en un año. Cada tienda nueva recibe terminales de punto de venta, un router, un punto de acceso inalámbrico y una tableta para los encargados. Las tiendas las configura quien esté disponible: algunas con contraseñas por defecto, otras con el acceso remoto abierto para el instalador y otras que no aparecen en la lista de activos. Una auditoría de la marca de tarjetas encuentra un terminal con la contraseña por defecto del fabricante y un router que nadie conocía. Al mismo tiempo, el equipo de nube levanta entornos de desarrollo en varias cuentas sin etiquetas ni propietarios. Al responsable de seguridad se le pide definir cómo se aprovisiona de forma segura cualquier activo nuevo, físico, virtual, de datos o de servicio, desde el principio.
+:::
 
 ## Lo que necesita saber
 ### Qué significa "aprovisionar de forma segura"
@@ -102,22 +130,30 @@ Política (conceptual):
 
 El descubrimiento de red encuentra el router no reconocido. El equipo identifica la tienda, confirma que lo instaló un contratista, cambia las credenciales, aplica la línea base, lo añade al inventario y registra una acción correctiva en el contrato con el instalador.
 
-## Errores comunes
+### Registro de aceptación del router de la tienda
 
+La persona responsable de la tienda confirma la solicitud aprobada y el número de serie físico. El equipo de sistemas asigna a la persona propietaria de operaciones minoristas, registra el dispositivo y su ubicación, aplica la línea base versionada del router y guarda la credencial administrativa única en la bóveda aprobada. Antes de habilitar la conectividad de producción, el equipo verifica el acceso de gestión, el registro de eventos, la ubicación de red y el estado de la línea base. Después, la supervisión informa sobre el dispositivo usando el mismo identificador de inventario. Cualquier comprobación fallida se convierte en una excepción con una persona responsable y una fecha límite, no en una promesa informal de corregirla más adelante.
+
+:::predict Aparece un router nuevo de una tienda en la detección, pero no tiene registro de inventario, persona propietaria identificada ni línea base aprobada. ¿Debe operaciones conectarlo a la red de producción?
+No. Manténgalo aislado, identifique a quien lo solicitó y a la persona propietaria, confirme la aprobación y el modelo, registre su número de serie, aplique la línea base de seguridad aprobada y verifique la configuración antes de aceptarlo. Después, documente su ubicación de red y supervisión. La detección es una señal para investigar, no una autorización para usar un dispositivo desconocido.
+:::
+
+:::warning Errores comunes
 - **Saltarse el inventario.** Los activos desconocidos no se pueden parchear ni monitorizar.
 - **Credenciales por defecto.** Son lo primero que prueban los atacantes.
 - **Sin propietario nombrado.** Nadie se siente responsable, así que nadie mantiene.
 - **Copiar datos de producción a pruebas.** Los datos sensibles en entornos más débiles generan brechas.
 - **Aprovisionar sin verificar.** Una línea base que nunca se comprueba es solo una intención.
 - **Tratar la nube como algo aparte.** Se aplican las mismas reglas con otras herramientas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los pasos que hacen seguro el aprovisionamiento: aprobación, inventario, propiedad, línea base, acceso, verificación.
 - Conoce los papeles de propietario y custodio para activos y datos.
 - Seleccione acciones de endurecimiento y reconozca que los ajustes por defecto son arriesgados.
 - Aplique los controles de aprovisionamiento a la nube y a SaaS, además de al hardware.
 - Elija respuestas que automaticen y verifiquen, en lugar de depender de la memoria manual.
+:::
 
 ## Resumen
 

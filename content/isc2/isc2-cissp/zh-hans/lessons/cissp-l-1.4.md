@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.4
 lang: zh-hans
-title: "法律、法规与合规问题：隐私、数据泄露、知识产权、跨境数据"
-summary: "CISSP 必须认识的法律问题：GDPR 等隐私法律、数据泄露通报、知识产权、许可，以及进出口规则和跨境数据。"
+title: 法律、法规与合规问题：隐私、数据泄露、知识产权、跨境数据
+summary: CISSP 必须认识的法律问题：GDPR 等隐私法律、数据泄露通报、知识产权、许可，以及进出口规则和跨境数据。
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-23
+  expect:
+  - data protection
+- url: https://www.nist.gov/privacy-framework
+  title: Privacy Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - privacy framework
+- url: https://csrc.nist.gov/glossary/term/personally_identifiable_information
+  title: Personally identifiable information (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家总部位于加拿大的软件公司，把客户支持平台部署在爱尔兰，把备份存储在美国，并向德国和巴西的零售客户销售产品。一名前工程师跳槽到竞争对手那里，并带走了源代码。与此同时，一个配置错误的存储桶暴露了客户的联系信息。总法律顾问在一次会议上向安全经理提出三个问题：哪些法律适用，公司必须通知谁以及何时通知，以及我们应如何保护自己的知识产权。安全经理的工作不是提供法律意见，而是梳理各项义务，让法律顾问参与进来，并确保控制措施和程序能够满足这些义务。
+:::
 
 ## 核心知识
 
@@ -95,22 +123,72 @@ T+48 小时  决定：通知爱尔兰监管机构；起草个人通知
 T+70 小时  提交通知（在 72 小时时限之内）
 ```
 
-## 常见误区
+:::predict 证据：客户支持团队在爱尔兰运营，备份存放在美国，客户居住在德国和巴西，一次存储暴露包含联系信息。谁应确定通知义务，安全团队首先应做什么？
+安全经理应保全事实，识别受影响的数据和地点，控制暴露，并立即让隐私法律顾问和组织的事件响应流程参与。法律顾问应根据已核实的事实确定适用法律、报告门槛、接收方和截止期限。经理不应假定只有公司总部所在地的规则适用，也不应在核实相关义务前承诺通知时间。同样严谨的流程有助于区分疑似暴露和已确认的访问，并支持准确沟通。应维护时间线、记录决策，并通过获授权的负责人协调通知，确保受影响人员收到一致且有依据的信息。
+:::
 
+```oca-lab
+{
+  "id": "cissp-104-privacy-branch",
+  "type": "branch",
+  "title": "协调跨境暴露事件响应",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一个客户支持存储桶暴露了客户联系信息。存储区域和受影响记录仍在确认中。安全经理首先应怎么做？",
+      "choices": [
+        {
+          "label": "仅根据总部所在地宣布固定的通知期限。",
+          "verdict": "avoid",
+          "outcome": "此说法可能不完整或不准确。",
+          "explain": "数据、人员和服务所在地都可能影响适用规则。"
+        },
+        {
+          "label": "保全时间线、控制访问，并向隐私法律顾问提供已确认的事实。",
+          "verdict": "best",
+          "outcome": "应以可靠记录为基础开展控制措施和法律评估。",
+          "explain": "事实和受影响地点有助于确定适用义务。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "法律顾问确认可能有多个司法辖区适用。响应团队应如何准备通知？",
+      "choices": [
+        {
+          "label": "立即向每位客户和监管机构发送同一份未经审查的消息。",
+          "verdict": "avoid",
+          "outcome": "接收方可能收到缺乏依据或相互矛盾的说法。",
+          "explain": "通知内容必须符合已核实的事实和法律要求。"
+        },
+        {
+          "label": "依据法律顾问确认的义务和已核实的事件事实，通过获授权的负责人协调通知。",
+          "verdict": "best",
+          "outcome": "沟通内容可以做到准确且一致。",
+          "explain": "接收方和通知时间应遵循适用要求。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **提供法律意见。** 应描述事实和义务，并将法律解释交由法律顾问负责。
 - **假定只有一个国家的法律适用。** 数据主体所在地、服务所在地和合同都可能使多部法律同时适用。
 - **忽视合同。** 客户条款的要求可能比法律更为严格。
 - **忘记知识产权控制。** 离职员工和承包商会带走商业秘密，除非访问权限被及时终止且存在相应协议。
 - **错过泄露通报时限。** 时限应从您知悉事件时开始计算，并应提前准备通知模板。
 - **在数据地图中忽略备份和供应商。** 境外的数据副本会产生转移义务。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别某一场景涉及哪种法律或法律体系，以及由谁执行。
 - 将知识产权类型与其保护对象及所需控制措施对应起来。
 - 识别隐私原则、跨境转移限制和数据泄露通报义务。
 - 区分法律、行业标准（如 PCI DSS）和合同义务。
 - 选择那些让法律顾问参与、保全证据并记录决定的答案。
+:::
 
 ## 总结
 

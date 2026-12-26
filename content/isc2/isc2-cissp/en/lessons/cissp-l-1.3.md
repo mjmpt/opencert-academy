@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-sized logistics company is bought by a larger group. The new owners ask for a one-page statement of who is accountable for security, how the program ties to business goals, and which framework the company follows. The existing arrangement is informal: the IT manager owns "security", nobody reports to the board, budgets are set once a year with no link to risk, and three business units run different tools. The new security manager has 90 days to propose a governance structure that the board can understand, fund and audit.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,26 @@ A governance summary for the board can fit in a table.
 
 After a breach caused by an unpatched server, regulators ask: did the company exercise due diligence and due care? The evidence: a vulnerability scan (diligence) found the flaw 40 days earlier, the ticket was open, and nobody applied the patch (no care). A governance fix is a rule that critical flaws have a defined deadline, an owner and an escalation if missed.
 
-## Common pitfalls
+:::predict Evidence: after an acquisition, business units use different security tools, budgets have no link to risk, and no security report reaches the board. Who should set direction and what should the security manager present?
+The board and senior executives should set objectives, risk appetite, and accountability. The security manager should propose a program aligned to business goals, assign operational responsibilities, and report meaningful risk and assurance measures for leadership oversight. A framework can organize the work, but selecting one does not itself establish governance. The manager should show how priorities address the logistics mission, where decisions belong, and how leaders will know whether agreed controls are working. That gives the board a basis to fund and review the program without shifting its governance responsibility to the IT team.
+:::
 
+:::warning Common pitfalls
 - **Placing security under IT only.** The program needs authority and visibility across business units, and often a reporting line to a risk or audit function that is independent of operations.
 - **Confusing accountability with responsibility.** The CISO may run the program, but the executive team stays accountable.
 - **Writing strategy without business input.** A strategy that ignores revenue goals will not get funding.
 - **Mixing up due care and due diligence.** One is research, the other is action.
 - **Adopting a framework wholesale.** Tailor controls to risk and context and document the reasons for exclusions.
 - **Measuring only technical activity.** Boards want risk and outcome measures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the answer that ties security to business objectives and puts accountability with senior management.
 - Distinguish due care from due diligence and recognize the prudent person standard.
 - Match roles (owner, custodian, steering committee, auditor) to their duties.
 - Know what the major frameworks are for, and that frameworks are tailored, not copied.
 - Recognize that governance sets direction, oversight and appetite, while management implements.
+:::
 
 ## Summary
 

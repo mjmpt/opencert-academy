@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.3
 lang: de
-title: "Informationen und Assets sicher bereitstellen"
-summary: "Eigentümerschaft, Inventar und sichere Konfiguration bei der Ausgabe und Nutzung von Informationen und Assets."
+title: Informationen und Assets sicher bereitstellen
+summary: Eigentümerschaft, Inventar und sichere Konfiguration bei der Ausgabe und Nutzung von Informationen und Assets.
+origin: ai-draft
+sources:
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - baseline
+- url: https://csrc.nist.gov/glossary/term/hardening
+  title: Hardening (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - hardening
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Einzelhändler eröffnet innerhalb eines Jahres 40 Filialen. Jede neue Filiale erhält Kassenterminals, einen Router, einen WLAN-Access-Point und ein Tablet für die Filialleitung. Die Filialen werden eingerichtet, von wem immer gerade Zeit hat: manche mit Standardpasswörtern, manche mit offen gelassenem Fernzugriff für den Techniker, manche ohne Eintrag in der Asset-Liste. Ein Kreditkarten-Audit findet ein Terminal mit herstellerseitigem Standardpasswort und einen Router, den niemand kennt. Gleichzeitig startet das Cloud-Team Entwicklungsumgebungen in mehreren Konten ohne Tags oder Eigentümer. Der Sicherheitsmanager wird beauftragt festzulegen, wie jedes neue Asset, ob physisch, virtuell, Daten oder Dienst, von Anfang an sicher bereitgestellt wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -103,22 +131,30 @@ Richtlinie (konzeptionell):
 
 Die Netzwerkerkennung findet den unbekannten Router. Das Team identifiziert die Filiale, bestätigt die Installation durch einen Auftragnehmer, ändert die Zugangsdaten, wendet die Baseline an, trägt ihn ins Inventar ein und erfasst eine Korrekturmaßnahme für den Vertrag des Dienstleisters.
 
-## Häufige Fehler
+### Abnahmeprotokoll für den Router der Filiale
 
+Die Filialleitung bestätigt den genehmigten Antrag und die physische Seriennummer. Das Systemteam weist eine verantwortliche Person für den Filialbetrieb zu, erfasst Gerät und Standort, spielt die versionierte Router-Grundkonfiguration ein und hinterlegt das eindeutige Administratorkennwort im genehmigten Kennworttresor. Vor der Freigabe der Produktionsverbindung prüft das Team den Verwaltungszugriff, die Protokollierung, die Netzwerkeinbindung und den Status der Grundkonfiguration. Anschließend meldet die Überwachung das Gerät anhand derselben Bestandskennung. Jeder fehlgeschlagene Prüfschritt wird mit einer verantwortlichen Person und einem Fälligkeitsdatum als Ausnahme dokumentiert und nicht als unverbindliches Versprechen, ihn später zu beheben.
+
+:::predict Ein neuer Filialrouter wird bei der Erkennung sichtbar, hat aber weder einen Bestandseintrag noch eine benannte verantwortliche Person oder eine genehmigte Grundkonfiguration. Sollte der Betrieb ihn mit dem Produktionsnetz verbinden?
+Nein. Isoliert lassen, antragstellende und verantwortliche Person ermitteln, Genehmigung und Modell bestätigen, Seriennummer erfassen, die genehmigte gehärtete Grundkonfiguration anwenden und die Konfiguration vor der Abnahme verifizieren. Danach Netzwerkeinbindung und Überwachung dokumentieren. Die Erkennung ist ein Anlass zur Prüfung und keine Genehmigung, ein unbekanntes Gerät zu verwenden.
+:::
+
+:::warning Häufige Fehler
 - **Das Inventar überspringen.** Unbekannte Assets können weder gepatcht noch überwacht werden.
 - **Standardzugangsdaten.** Sie sind das Erste, was Angreifer ausprobieren.
 - **Kein benannter Eigentümer.** Niemand fühlt sich zuständig, also pflegt niemand das Asset.
 - **Produktionsdaten in Testumgebungen kopieren.** Sensible Daten in schwächer geschützten Umgebungen verursachen Datenschutzverletzungen.
 - **Bereitstellung ohne Verifizierung.** Eine Baseline, die nie geprüft wird, bleibt eine bloße Absicht.
 - **Die Cloud als Sonderfall behandeln.** Es gelten dieselben Regeln, nur mit anderen Werkzeugen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Benennen Sie die Schritte für eine sichere Bereitstellung: Genehmigung, Inventar, Eigentümerschaft, Baseline, Zugriff, Verifizierung.
 - Kennen Sie die Rollen von Eigentümer und Verwalter für Assets und Daten.
 - Wählen Sie Härtungsmaßnahmen und erkennen Sie, dass Standardeinstellungen riskant sind.
 - Wenden Sie Bereitstellungskontrollen auf Cloud und SaaS ebenso an wie auf Hardware.
 - Bevorzugen Sie Antworten mit Automatisierung und Verifizierung statt manueller Erinnerung.
+:::
 
 ## Zusammenfassung
 

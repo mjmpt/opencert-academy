@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.3
 lang: de
-title: "Föderierte Identitäten mit einem Drittanbieterdienst"
-summary: "Wie Föderation zwischen einem Identity Provider und einer Relying Party funktioniert, wie sich SAML, OAuth 2.0 und OpenID Connect unterscheiden, On-Premises-, Cloud- und Hybrid-Bereitstellung, Provisionierung mit SCIM sowie die zu steuernden Risiken."
+title: Föderierte Identitäten mit einem Drittanbieterdienst
+summary: Wie Föderation zwischen einem Identity Provider und einer Relying Party funktioniert, wie sich SAML, OAuth 2.0 und OpenID Connect unterscheiden,
+  On-Premises-, Cloud- und Hybrid-Bereitstellung, Provisionierung mit SCIM sowie die zu steuernden Risiken.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/c/4/final
+  title: SP 800-63C-4, Federation and Assertions (NIST)
+  checked: 2026-11-25
+  expect:
+  - federation
+- url: https://csrc.nist.gov/glossary/term/security_assertion_markup_language
+  title: Security Assertion Markup Language (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - assertion
+- url: https://datatracker.ietf.org/doc/html/rfc6749
+  title: RFC 6749, The OAuth 2.0 Authorization Framework (IETF)
+  checked: 2026-11-25
+  expect:
+  - oauth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Fertigungsunternehmen verlagert sein HR-System zu einem SaaS-Anbieter. Der Anbieter stellt standardmäßig lokale Benutzernamen und Passwörter bereit. Der Personalleitung gefällt die Idee, weil es „ab dem ersten Tag funktioniert“. Dem CISO nicht: 4.000 Mitarbeitende würden ein weiteres Passwort erhalten, der SaaS-Dienst würde keine MFA des Unternehmens-Identity-Providers nutzen, und wenn jemand das Unternehmen verlässt, bliebe das HR-SaaS-Konto aktiv, bis jemand daran denkt, es zu löschen. Das Entscheidungspapier muss Föderation erläutern, das passende Protokoll auswählen und beschreiben, wie Konten automatisch erstellt und entfernt werden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -83,22 +112,72 @@ Notfall:        ein lokaler Break-Glass-Admin im SaaS, Passwort im Tresor, Alarm
 4. Der IdP sendet eine signierte Assertion für die Audience des HR-SaaS zurück.
 5. Das SaaS prüft Signatur, Audience und Gültigkeitszeitraum und startet dann eine Sitzung.
 
-## Häufige Fehler
+:::predict Ein SaaS-Anbieter ändert nach einer Produktaktualisierung seine SAML-Anbindung. Bei der ersten Testanmeldung wird eine signierte Assertion für eine andere Anwendungszielgruppe vorgelegt. Darf der Dienst diese Assertion annehmen?
+Nein. Der Dienst muss sie zurückweisen, weil die Zielgruppe nicht diese SaaS-Anwendung bezeichnet, auch wenn die Assertion eine gültige Signatur hat. Die für die Anwendung verantwortliche Person sollte die Einführung anhalten, die konfigurierten Entitätskennungen mit den dokumentierten Integrationswerten des Anbieters vergleichen und mit einem Konto ohne Verwaltungsrechte testen. Prüfen Sie vor der Freigabe für die Belegschaft die Signaturprüfung, den Aussteller, die Zielgruppe, das Ziel, die Zeitstempel und die vorgesehene Kennung des Subjekts. Bestätigen Sie, dass die Assertion nur benötigte Attribute enthält. Ein Test, der lediglich eine Einstiegsseite erreicht, reicht nicht aus, wenn dabei Identität und Zugriffsergebnis ungeprüft bleiben. Halten Sie die vorherige Konfiguration für einen kontrollierten Rückweg bereit und dokumentieren Sie, wer die Änderung genehmigt hat. Prüfen Sie nach der Einführung fehlgeschlagene Anmeldungen und unerwartete Kontoerstellungen. Bei einer Föderation übernimmt der Identitätsanbieter die Authentifizierung. Die vertrauende Anwendung muss die Assertion dennoch korrekt prüfen und ihre eigenen Berechtigungsregeln anwenden.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-3-fed-branch-v1",
+  "type": "branch",
+  "title": "Eine Föderationsänderung prüfen",
+  "start": "audience",
+  "nodes": {
+    "audience": {
+      "prompt": "Nach einer Aktualisierung nennt eine signierte SAML-Assertion eine andere SaaS-Zielgruppe. Was sollte die für die Anwendung verantwortliche Person tun?",
+      "choices": [
+        {
+          "label": "Assertion zurückweisen und die konfigurierte Zielgruppe vor der Einführung überprüfen.",
+          "verdict": "best",
+          "outcome": "Die Anmeldung mit abweichender Zielgruppe wird bis zur Prüfung blockiert.",
+          "explain": "Eine gültige Signatur macht eine für einen anderen Dienst bestimmte Assertion nicht zulässig.",
+          "next": "attributes"
+        },
+        {
+          "label": "Annehmen, weil die Signatur gültig ist.",
+          "verdict": "avoid",
+          "outcome": "Der Dienst könnte eine für eine andere Zielgruppe bestimmte Assertion annehmen.",
+          "explain": "Signatur- und Zielgruppenprüfung erfüllen unterschiedliche Aufgaben."
+        }
+      ]
+    },
+    "attributes": {
+      "prompt": "Die Zielgruppe ist korrigiert. Die Assertion enthält außerdem Felder für Lohnabrechnung und Wohnanschrift, die das SaaS nicht verwendet. Was ist der nächste Prüfschritt?",
+      "choices": [
+        {
+          "label": "Nicht benötigte Attribute entfernen und die Anmeldung mit einem Konto mit geringen Rechten testen.",
+          "verdict": "best",
+          "outcome": "Die Anbindung übermittelt weniger Daten und bestätigt das vorgesehene Zugriffsergebnis.",
+          "explain": "Ein kontrollierter Test prüft sowohl die Identitätszuordnung als auch die Datenminimierung."
+        },
+        {
+          "label": "Zusätzliche Felder für mögliche künftige Funktionen beibehalten.",
+          "verdict": "avoid",
+          "outcome": "Nicht benötigte personenbezogene Daten überschreiten weiterhin die Vertrauensgrenze.",
+          "explain": "Die Attribute müssen auf den dokumentierten Bedarf der Anwendung begrenzt sein."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **OAuth allein als Authentifizierung verwenden.** OAuth dient der Autorisierung; nutzen Sie OIDC für die Anmeldung.
 - **Anmeldung föderieren, aber Deprovisionierung weglassen.** Ohne SCIM oder einen anderen Prozess bleiben Konten im SaaS bestehen.
 - **Lokale Passwörter nach der Föderation aktiviert lassen.** Benutzer und Angreifer umgehen damit den IdP.
 - **Zu viele Attribute senden.** Teilen Sie nur das, was der Dienst benötigt.
 - **Zertifikatsrotation vergessen.** Abgelaufene Signaturzertifikate blockieren die Anmeldung für alle.
 - **Den IdP unzureichend schützen.** Er wird zum Schlüssel für jeden verbundenen Dienst.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Die Rollen von Identity Provider und Relying Party in der Föderation erklären.
 - SAML, OAuth 2.0 und OpenID Connect vergleichen und ein Protokoll für ein Szenario auswählen.
 - On-Premises-, Cloud- und Hybrid-Föderationsmodelle beschreiben.
 - Erläutern, wie SCIM-Provisionierung die föderierte Anmeldung ergänzt.
 - Risiken der Föderation und ihre Kontrollen benennen.
+:::
 
 ## Zusammenfassung
 

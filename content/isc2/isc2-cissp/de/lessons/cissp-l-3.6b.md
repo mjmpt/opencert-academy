@@ -1,14 +1,44 @@
 ---
 id: cissp-l-3.6b
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: de
-title: "Public Key Infrastructure, Zertifikate und Schlüsselmanagement"
-summary: "Wie Zertifikate Identitäten an Schlüssel binden, wie Zertifizierungsstellen und Vertrauensketten funktionieren und wie Schlüssel über ihren gesamten Lebenszyklus verwaltet werden."
+title: Public Key Infrastructure, Zertifikate und Schlüsselmanagement
+summary: Wie Zertifikate Identitäten an Schlüssel binden, wie Zertifizierungsstellen und Vertrauensketten funktionieren und wie Schlüssel über
+  ihren gesamten Lebenszyklus verwaltet werden.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://datatracker.ietf.org/doc/html/rfc5280
+  title: RFC 5280 X.509 Certificate and CRL Profile (IETF)
+  checked: 2026-11-23
+  expect:
+  - certificate
+  - revocation
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die Checkout-Seite eines Online-Händlers zeigt an einem Montagmorgen Zertifikatswarnungen, weil ein Wildcard-Zertifikat am Wochenende abgelaufen ist. Niemand war für die Verlängerung verantwortlich, das Zertifikat war manuell auf zwölf Load Balancern installiert worden, und der private Schlüssel liegt in einem freigegebenen Ordner, den acht Techniker lesen können. Eine Woche zuvor fragte ein Partner, wie das Unternehmen ein Zertifikat widerrufen würde, falls dessen privater Schlüssel abfließt, und niemand konnte antworten. Der Sicherheitsarchitekt wird beauftragt, eine Zertifikats- und Schlüsselmanagementpraxis aufzubauen, die Ausfälle verhindert, Risiken begrenzt und Personalwechsel übersteht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -120,22 +150,26 @@ Audit:            alle Signaturereignisse protokolliert und überprüft
 
 Bleibt die Root offline, lässt sich die Kompromittierung einer Issuing CA durch deren Widerruf beheben, ohne das Vertrauen überall neu aufbauen zu müssen.
 
-## Häufige Fehler
+:::predict Nachweis: Ein abgelaufenes Platzhalterzertifikat betrifft zwölf Load Balancer, und acht Ingenieurinnen und Ingenieure können den privaten Schlüssel lesen. Was sollte die verantwortliche Person vorrangig angehen?
+Ersetzen Sie vorrangig das abgelaufene Zertifikat und beschränken Sie den Zugriff auf dessen privaten Schlüssel. Benennen Sie eine für den Dienst verantwortliche Person, erfassen Sie alle zwölf Load Balancer, spielen Sie die erneuerte Zertifikatskette ein und prüfen Sie sie. Entziehen Sie anschließend den weitreichenden Lesezugriff der Ingenieurinnen und Ingenieure über einen geschützten Schlüsselspeicher oder eine Dienstidentität. Behalten Sie Prüfungen an Endpunkten und Clients bei, damit die verantwortliche Person bestätigen kann, dass alte Anmeldedaten nicht mehr akzeptiert werden.
+:::
 
+:::warning Häufige Fehler
 - **Kein Verantwortlicher für die Verlängerung.** Ausfälle durch abgelaufene Zertifikate sind Managementfehler.
 - **Private Schlüssel an freigegebenen Orten.** Schlüssel dürfen für Personen, die sie nicht benötigen, nicht lesbar sein.
 - **Widerrufsprüfung ignorieren.** Prüfen Clients den Status nicht, schützt ein Widerruf nichts.
 - **Lange Laufzeiten ohne Rotation.** Ein Leck bleibt über Jahre hinweg nutzbar.
 - **Betrieb einer ungeschützten privaten CA.** Deren Kompromittierung ermöglicht es Angreifern, vertrauenswürdige Zertifikate auszustellen.
 - **Archivschlüssel vergessen.** Langfristig aufbewahrte Daten benötigen möglicherweise alte Schlüssel zum Entschlüsseln.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben Sie eine PKI: Root- und Intermediate-CAs, RA, CRL, OCSP, Vertrauenskette.
 - Wissen Sie, was ein Zertifikat enthält und wie ein Client es validiert.
 - Verfolgen Sie den Schlüssellebenszyklus und wenden Sie Split Knowledge, Dual Control sowie Funktionstrennung an.
 - Halten Sie Root-CAs offline und stellen Sie über Intermediates aus.
 - Planen Sie Widerruf und Rotation und erklären Sie die Rolle der Automatisierung.
+:::
 
 ## Zusammenfassung
 

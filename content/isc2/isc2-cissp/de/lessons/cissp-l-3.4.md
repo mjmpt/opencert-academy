@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.4
 lang: de
-title: "Sicherheitsfunktionen von Informationssystemen"
-summary: "Speicherschutz, TPM, HSM, Verschlüsselung, Secure Boot und die Trusted Computing Base."
+title: Sicherheitsfunktionen von Informationssystemen
+summary: Speicherschutz, TPM, HSM, Verschlüsselung, Secure Boot und die Trusted Computing Base.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/trusted_platform_module
+  title: Trusted Platform Module (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted platform module
+- url: https://csrc.nist.gov/pubs/sp/800/193/final
+  title: SP 800-193, Platform Firmware Resiliency Guidelines (NIST)
+  checked: 2026-11-23
+  expect:
+  - firmware
+- url: https://csrc.nist.gov/glossary/term/trusted_computing_base
+  title: Trusted computing base (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - trusted computing base
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Ingenieurbüro gibt neue Laptops an Mitarbeiter aus, die Konstruktionsdateien für einen Rüstungskunden bearbeiten. Der Kunde verlangt, dass die Geräte nachweisen können, dass sie vertrauenswürdige Software gebootet haben, dass Festplatten mit Schlüsseln verschlüsselt sind, die sich nicht vom Gerät kopieren lassen, und dass ein Schadprogramm nicht den Arbeitsspeicher anderer Programme auslesen kann. Die Sicherheitsarchitektin muss dem Endpoint-Team erklären, welche Hardware- und Betriebssystemfunktionen diese Eigenschaften bereitstellen und wie sie zusammenwirken. Gleichzeitig fragt ein Serverteam, ob virtuelle Maschinen auf gemeinsam genutzten Hosts ausreichend für Workloads verschiedener Kunden getrennt sind.
+:::
 
 ## Was Sie wissen müssen
 
@@ -104,22 +132,30 @@ Für Workloads verschiedener Kunden entscheidet das Team: Isolation auf VM-Ebene
 
 Halten Sie das Verwaltungsnetzwerk getrennt, nutzen Sie MFA und rollenbasierten Zugriff für Administratoren, patchen Sie zeitnah, entfernen Sie ungenutzte Dienste, aktivieren Sie die Protokollierung an ein zentrales System und schränken Sie VM-Escape-Pfade wie unnötige gemeinsam genutzte Geräte ein.
 
-## Häufige Fehler
+:::predict Nachweis: Der Festplattenschlüssel eines Laptops ist an erwartete Startmesswerte gebunden. Ein Firmwareupdate ändert diese Messwerte, sodass die nutzende Person das Gerät nicht starten kann. Was sollte der Endgerätebetrieb überprüfen?
+Überprüfen Sie, ob das Firmwareupdate genehmigt wurde, und vergleichen Sie den gemessenen Startzustand des Geräts mit der erwarteten Ausgangskonfiguration. Stellen Sie den Zugriff mit dem autorisierten Verfahren für Wiederherstellungsschlüssel wieder her und bestätigen Sie anschließend die Startkette und den Verschlüsselungsstatus. Lassen Sie Secure Boot aktiviert. Lässt sich kein vertrauenswürdiger Zustand herstellen, trennen Sie den Laptop von Arbeiten mit vertraulichen Daten und wenden Sie sich an den Endgerätesupport.
+:::
 
+### Durchgespieltes Beispiel: die Entscheidung umsetzen
+
+Prüfen Sie vor Änderungen an den Starteinstellungen den genehmigten Updateeintrag und das Wiederherstellungsverfahren für das Gerät. Das TPM gibt Schlüssel entsprechend dem konfigurierten Plattformzustand frei. Es entscheidet nicht, ob ein Update genehmigt ist. Bestätigen Sie die Geräteidentität, die aktuelle Firmwareversion, den erwarteten gemessenen Startzustand sowie, ob das Update signiert und genehmigt wurde. Stellen Sie den Zugriff mit dem hinterlegten Wiederherstellungsverfahren der Organisation wieder her und prüfen Sie anschließend die Startkette und den Verschlüsselungsstatus des Geräts. Deaktivieren Sie Secure Boot nicht als übliche Abkürzung. Gelingt die Wiederherstellung, vergleichen Sie die Messwerte mit der genehmigten Ausgangskonfiguration und erfassen Sie Nachweise für die Integritätsbestätigung. Schlägt sie fehl, trennen Sie den Laptop von Arbeiten mit vertraulichen Daten, bis der Support einen vertrauenswürdigen Zustand herstellen kann. Der Vorfallseintrag sollte Update, betroffenes Gerät, Wiederherstellungsmaßnahme und abschließende Prüfung verknüpfen. Ein gesonderter Servicetest sollte bestätigen, dass der Wiederherstellungsschlüssel für autorisierte Supportmitarbeitende verfügbar ist und jeder Zugriff protokolliert wird. Dieses Szenario unterscheidet drei Aufgaben: Firmwareintegrität, Schlüsselschutz und Geschäftskontinuität. Für jede Aufgabe sind eigene Nachweise erforderlich. Ein TPM kann helfen, den erwarteten Zustand durchzusetzen. Endgeräteverwaltung und dokumentierte Wiederherstellungsverfahren schaffen die nötige betriebliche Kontrolle.
+
+:::warning Häufige Fehler
 - **Annehmen, ein TPM allein verschlüssele Daten.** Es schützt Schlüssel. Die Verschlüsselungssoftware nutzt es.
 - **Container als gleichwertig mit VMs behandeln.** Sie teilen sich einen Kernel.
 - **Firmware ignorieren.** Kompromittierte Firmware überlebt Neuinstallationen des Betriebssystems.
 - **Hardwarefunktionen ohne Patchen vertrauen.** Microcode und Firmware benötigen Updates.
 - **Wiederherstellungsschlüssel vergessen.** Verlorene Wiederherstellungsschlüssel können den Datenzugriff unmöglich machen.
 - **Glauben, Hardware beende Seitenkanäle.** Diese erfordern mehrschichtige Gegenmaßnahmen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben Sie, was TPM, HSM, Secure Boot, Measured Boot und Attestation leisten.
 - Erklären Sie Speicherschutztechniken wie DEP, ASLR und Prozessisolation.
 - Vergleichen Sie die Isolation von VMs und Containern.
 - Verstehen Sie die Rolle eines Trusted Execution Environment.
 - Wählen Sie die Hardwarefunktion, die zu einer Anforderung wie Schlüsselschutz oder Boot-Integrität passt.
+:::
 
 ## Zusammenfassung
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A telehealth company handles patient video visits, prescriptions, billing and analytics. It operates in three countries, accepts card payments, uses a cloud analytics platform and shares anonymized data with a research partner. Auditors are coming, and the product team wants to launch a new feature that stores consultation notes in a free-text field. The security manager must decide which controls apply to which data, check that the choices meet compliance needs, and explain to engineers why some data gets stronger protection than other data.
+:::
 
 ## What you need to know
 
@@ -127,22 +127,32 @@ Approved by:   CISO and clinical lead; review 2027-06
 
 Create a calendar of recurring evidence: quarterly access reviews, monthly vulnerability scans, yearly penetration test, and training attestations. Store records in a controlled repository labeled by control ID.
 
-## Common pitfalls
+:::predict Evidence: A finance team wants to send payroll files to a new hosted service, but the vendor review is incomplete and the destination is not on the approved list. What control decision is appropriate?
+Block the payroll transfer until the destination passes vendor review and the data owner approves its purpose and handling. Check access, retention, deletion, encryption responsibilities, and incident terms. If finance must proceed meanwhile, use an already approved service and record that temporary choice; an unlisted destination is not authorized by urgency.
+:::
 
+### Worked example: Applying the decision
+
+Pause the transfer and identify the data owner, classification, destination, and business purpose. The security team should assess the service against the organization’s requirements before approving data movement. A policy statement alone is insufficient: the workflow needs an enforceable destination rule, an owner, and a review path for legitimate exceptions. A data loss prevention control can alert or block a transfer, but the alert must route to staff who can make a timely decision. The team should verify what the service stores, who can access it, how the provider handles deletion, and what evidence supports its commitments. If the service is approved, document permitted fields, access roles, retention, encryption responsibilities, and incident contacts. Test the rule with a harmless sample that contains no payroll information. Confirm that an approved destination succeeds and an unapproved destination is stopped or escalated as designed. Keep the test result with the control record. If the business need is urgent, use an already approved channel and record the temporary operational choice. Do not treat urgency as approval to bypass the data owner.
+
+
+
+:::warning Common pitfalls
 - **Applying all controls everywhere.** Scoping and tailoring save money and focus attention.
 - **Treating compliance as security.** Meeting a standard sets a floor, not full protection.
 - **Weak key management.** Encrypted data with exposed keys is not protected.
 - **Forgetting shared responsibility.** Cloud providers secure their part, the customer secures configuration and data.
 - **No evidence.** An unproven control counts as missing in an audit.
 - **Sharing data without contract terms.** Liability and legal duties stay with you.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose controls based on data type, state and obligation, not on a preferred product.
 - Understand scoping, tailoring, compensating controls and inheritance.
 - Match DLP, DRM, tokenization and encryption to scenarios.
 - Recognize which standards attach to which data types.
 - Select answers that provide evidence and use key management properly.
+:::
 
 ## Summary
 

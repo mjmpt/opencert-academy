@@ -1,14 +1,42 @@
 ---
 id: cissp-l-8.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.2
 lang: zh-hans
-title: "软件开发生态系统中的安全控制"
-summary: "保护整个开发生态系统：编程语言和库、工具集和 IDE、运行时环境、CI/CD 流水线、源代码管理和代码仓库、SOAR 集成，以及 SAST、DAST、SCA 和 IAST 等应用安全测试。"
+title: 软件开发生态系统中的安全控制
+summary: 保护整个开发生态系统：编程语言和库、工具集和 IDE、运行时环境、CI/CD 流水线、源代码管理和代码仓库、SOAR 集成，以及 SAST、DAST、SCA 和 IAST 等应用安全测试。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/204/d/final
+  title: SP 800-204D, Software Supply Chain Security in DevSecOps CI/CD Pipelines (NIST)
+  checked: 2026-11-25
+  expect:
+  - software supply chain
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: Source Code Analysis Tools (OWASP)
+  checked: 2026-11-25
+  expect:
+  - source code analysis
+- url: https://csrc.nist.gov/glossary/term/software_composition_analysis
+  title: Software composition analysis (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - composition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司得知，攻击者通过一个被遗忘的测试账户进入了其构建服务器，在构建脚本中插入了几行代码，并将带有后门的更新发布给客户。应用程序代码本身是干净的，但流水线并不干净。一个月后，一名开发人员的笔记本电脑被盗，上面保存着克隆的代码仓库和已存储的云密钥。首席信息安全官得出结论：仅保护应用程序是不够的。生产该应用程序的整个生态系统，从开发人员笔记本上的编辑器到生产环境的部署，都必须加以保护，因为攻击者总是瞄准最薄弱的环节。
+:::
 
 ## 核心知识
 
@@ -88,22 +116,28 @@ OWASP 源代码分析工具页面列出了许多 SAST 工具以及如何评估�
 
 被遗忘的测试账户已不复存在，构建服务器经常重新构建，而且对构建脚本的任何修改都需要经过审查的拉取请求。即使攻击者篡改了构建，生产环境也会拒绝没有有效签名和溯源信息的制品。
 
-## 常见误区
+:::predict 流水线失败后，构建日志中出现了凭据值。应立即如何响应？
+限制对暴露日志的访问，按照获准的机密信息处理流程撤销或轮换凭据，并调查其使用位置。在策略允许的情况下，从留存日志中删除该值，修正流水线以防止再次泄露，并记录事件。仅在屏幕上遮挡凭据并不能保证它安全。
+:::
 
+开发生态系统应让可信路径更容易遵循，并让高风险路径清晰可见。公司可以规定哪些代码库、构建代理和制品存储库获得批准，再指定负责人维护这些边界。代码库权限应符合岗位职责；流水线定义的变更应经过审查，因为这些文件控制软件的构建和发布。构建日志应提供足够细节以支持故障排除和调查，同时机密值必须避免写入日志。发布制品应能追溯到源代码版本和构建流程，以便运维人员识别正在运行的内容。安全测试应放在流水线中有用的环节，并明确处理阻止发布的问题或需要获授权例外的问题。由于静态检查通过不能说明应用在生产环境中的表现，运行时监控仍不可少。团队、工具或部署模式发生变化后，应重新审查生态系统。这样可以让开发效率与可重复的控制措施相结合，并为响应人员提供可靠的软件供应路径记录。
+
+:::warning 常见误区
 - **只保护应用程序，而不保护流水线。** 攻击者以构建系统为目标，以便影响每一位客户。
 - **代码和流水线中存在长期有效的密钥。** 应使用密钥管理器和短期凭据。
 - **未经审查的依赖项更新。** 恶意或存在漏洞的软件包会悄无声息地进入系统。
 - **只依赖一种测试工具。** SAST、DAST、SCA 和 IAST 发现的问题各不相同。
 - **直接推送到主分支。** 分支保护和审查能阻止单人的变更。
 - **忽视开发人员的终端和 IDE 插件。** 它们保存着代码和凭据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别开发生态系统的各组成部分及其主要风险。
 - 为代码仓库、CI/CD 流水线、库和运行时选择相应的控制措施。
 - 比较 SAST、DAST、IAST 和 SCA。
 - 解释制品签名、溯源以及软件供应链安全。
 - 描述安全自动化和 SOAR 如何支持开发工作。
+:::
 
 ## 总结
 

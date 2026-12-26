@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.2
 lang: es
-title: "Realizar actividades de registro y monitorización"
-summary: "Cómo trabajan juntos la gestión de registros, SIEM, SOAR, IDPS, la monitorización continua, la monitorización de salida, la inteligencia sobre amenazas y UEBA para detectar ataques, y cómo planificar qué registrar, conservar y revisar."
+title: Realizar actividades de registro y monitorización
+summary: Cómo trabajan juntos la gestión de registros, SIEM, SOAR, IDPS, la monitorización continua, la monitorización de salida, la inteligencia
+  sobre amenazas y UEBA para detectar ataques, y cómo planificar qué registrar, conservar y revisar.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-25
+  expect:
+  - log management
+- url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+  title: Security information and event management (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - event management
+- url: https://csrc.nist.gov/glossary/term/user_and_entity_behavior_analytics
+  title: User and entity behavior analytics (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una aseguradora se entera por un socio de que los datos de sus clientes se venden en un foro criminal. La investigación demuestra que los atacantes estuvieron dentro durante 74 días. Entraron con una contraseña de VPN robada, crearon una cuenta de administrador nueva, comprimieron datos en un servidor de archivos y los enviaron por HTTPS por la noche. Cada uno de esos pasos quedó registrado en algún sitio. Nadie lo miró: los registros de la VPN se quedaron en el equipo, los registros del controlador de dominio se sobrescribían a los tres días y el SIEM solo recibía registros del cortafuegos. El consejo pregunta cómo se puede prevenir esto. La respuesta es un programa de registro y monitorización, no otra herramienta.
+:::
 
 ## Lo que necesita saber
 ### Primero, la gestión de registros
@@ -90,21 +119,71 @@ Playbook SOAR para el caso de uso 2: enriquecer con la consulta de tickets; si n
 
 Cada trimestre, el equipo ejecuta pasos simulados de un atacante y comprueba qué casos de uso se dispararon, con qué rapidez y si un analista actuó.
 
-## Errores comunes
+:::predict El SIEM recibe eventos del cortafuegos, pero los registros de auditoría del directorio dejan de llegar cada tarde y la alerta de nuevas cuentas privilegiadas depende de ambas fuentes. ¿Qué debe hacer el responsable de supervisión antes de ajustar la alerta?
+El responsable debe restablecer y verificar la recopilación de registros del directorio, comprobar la sincronización horaria y la retención, y generar una alerta si alguna fuente deja de informar en el futuro. La regla no puede correlacionar un cambio de privilegios con un evento perimetral cuando falta una fuente. Los analistas deben probar el recorrido completo mediante un cambio de cuenta aprobado en una ventana controlada, confirmar que el evento aparece con la marca de tiempo correcta y documentar quién recibe la alerta. El equipo debe proteger el acceso a los registros centralizados para que un administrador del sistema supervisado no pueda borrar discretamente la única evidencia. Solo después de comprobar la calidad de los datos deben los analistas ajustar los umbrales y revisar los falsos positivos. Una medida útil del servicio es el porcentaje de fuentes requeridas que informan según el calendario, junto con el tiempo de respuesta a las alertas. Así se hace visible el estado de la supervisión, en vez de dar por hecho que un conector instalado funciona. Compare el último evento del directorio en el origen con el último recibido por el SIEM. Guarde ambas marcas de tiempo en el registro del incidente para que el siguiente turno pueda confirmar que se cerró la brecha.
+:::
 
+```oca-lab
+{
+  "id": "cissp-72-log-triage",
+  "type": "branch",
+  "title": "Restablezca la evidencia útil para la supervisión",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "La alerta de cuentas privilegiadas necesita eventos del directorio y del cortafuegos, pero los registros del directorio dejan de llegar a las 18:00. ¿Cuál es la primera medida?",
+      "choices": [
+        {
+          "label": "Baje el umbral de la alerta para compensar los eventos que faltan.",
+          "verdict": "avoid",
+          "outcome": "La evidencia que falta sigue sin estar disponible.",
+          "explain": "Cambiar los umbrales no sustituye una fuente que dejó de informar."
+        },
+        {
+          "label": "Revise el recopilador del directorio y restablezca la entrega verificada.",
+          "verdict": "best",
+          "outcome": "La regla podrá usar las dos fuentes de eventos requeridas.",
+          "explain": "La correlación depende de datos completos y oportunos.",
+          "next": "alert"
+        }
+      ]
+    },
+    "alert": {
+      "prompt": "Se restableció la recopilación. ¿Cómo debe confirmar el equipo que la alerta funciona?",
+      "choices": [
+        {
+          "label": "Dé por hecho que el estado del conector demuestra que la alerta es eficaz.",
+          "verdict": "avoid",
+          "outcome": "El equipo no tiene evidencia de que la correlación o el enrutamiento funcionen.",
+          "explain": "Un conector en buen estado no basta para probar el caso de uso."
+        },
+        {
+          "label": "Realice un cambio de prueba aprobado y verifique el evento, la marca de tiempo, la alerta y el enrutamiento al analista.",
+          "verdict": "best",
+          "outcome": "Queda demostrado el recorrido completo de detección.",
+          "explain": "Una prueba controlada verifica conjuntamente los datos y la respuesta."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Comprar un SIEM antes de decidir qué registrar.** Sin las fuentes adecuadas, la correlación no encuentra nada.
 - **Retención corta.** Los atacantes suelen quedarse semanas; los registros deben sobrevivirles.
 - **Relojes sin sincronizar.** Las cronologías se vuelven imposibles de construir.
 - **Avalanchas de alertas sin ajustar.** Los analistas ignoran las reglas ruidosas; ajústelas y priorícelas.
 - **Ignorar el tráfico de salida.** La exfiltración suele ser el paso más visible.
 - **No monitorizar el propio sistema de monitorización.** Las fuentes de registros silenciosas deben generar alertas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa las necesidades de gestión de registros: fuentes, centralización, sincronización horaria, integridad y retención.
 - Explique la correlación de un SIEM, la automatización de SOAR y los métodos de detección de IDS/IPS.
 - Explique la monitorización de salida, DLP y UEBA para detectar el robo de datos y a personas internas.
 - Describa los tipos de inteligencia sobre amenazas y su uso en la detección y la caza.
+:::
 
 ## Resumen
 

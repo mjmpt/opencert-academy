@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.5
 lang: es
-title: "Gestionar el ciclo de vida del aprovisionamiento de identidades y accesos"
-summary: "Altas, cambios y bajas impulsados por fuentes autorizadas, revisiones de acceso de las cuentas, acumulación de privilegios, control de la escalada de privilegios con PAM y JIT, cuentas de servicio y definición de roles."
+title: Gestionar el ciclo de vida del aprovisionamiento de identidades y accesos
+summary: Altas, cambios y bajas impulsados por fuentes autorizadas, revisiones de acceso de las cuentas, acumulación de privilegios, control de
+  la escalada de privilegios con PAM y JIT, cuentas de servicio y definición de roles.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/privileged_account
+  title: Privileged account (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - privileged
+- url: https://csrc.nist.gov/glossary/term/least_privilege
+  title: Least privilege (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - least privilege
+- url: https://csrc.nist.gov/glossary/term/just_in_time
+  title: Just-in-time (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - just
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un auditor externo comprueba la separación de funciones en una empresa de distribución. Descubre a un empleado que pasó de cuentas por pagar a tesorería hace dos años. Esa persona sigue teniendo el rol de cuentas por pagar, que permite crear y editar proveedores, y ahora también tiene el rol de tesorería, que permite autorizar pagos. Una sola persona puede crear un proveedor falso y pagarle. Nadie hizo nada malo a propósito: el proceso de cambio de puesto añadió el acceso nuevo y nunca eliminó el antiguo. El auditor también encuentra 40 cuentas de servicio sin propietario y una cuenta de administrador de dominio compartida por tres personas. El CIO pide un rediseño del ciclo de vida que resuelva los tres hallazgos.
+:::
 
 ## Lo que necesita saber
 ### El ciclo de vida de la identidad
@@ -97,22 +126,26 @@ Servicio: a las 40 cuentas de servicio huérfanas se les asignan propietarios o 
 | Cuentas de servicio con propietario nominal | 0 de 40 | 100 % |
 | Conflictos de SoD abiertos | 12 | 0, o excepción documentada con control compensatorio |
 
-## Errores comunes
+:::predict Una persona cambia de cuentas por pagar a tesorería y el nuevo rol le concede la liberación de pagos antes de que se retire el rol anterior. ¿Qué debería exigir la persona responsable del acceso?
+Ejecute la comprobación de separación de funciones antes de que entre en vigor el nuevo permiso y retire los permisos de cuentas por pagar como parte del mismo traslado controlado. La persona no debe conservar ambas capacidades durante un traspaso habitual solo porque los sistemas se actualicen en momentos distintos. Si la operación necesita una transición breve, el gerente y la persona responsable del control deben aprobar una excepción con fecha, una persona revisora identificada y supervisión compensatoria. El flujo de identidad debe seguir la finalización en cada sistema de destino, no solo el cambio en el directorio central. Mantenga juntos la solicitud, las aprobaciones, la comprobación de conflictos, los resultados de aprovisionamiento y la evidencia de retirada. Una revisión periódica de accesos puede detectar derechos obsoletos, pero no sustituye al procesamiento oportuno de los cambios de puesto. Si el nuevo rol se retrasa por un conflicto, remita el caso a la persona responsable que pueda decidir si conviene rediseñar las funciones o aprobar una excepción limitada. En la fecha de vencimiento, retire automáticamente la excepción y verifique que el permiso anterior ya no exista. Así se conserva la rendición de cuentas y se evita acumular privilegios al cambiar de puesto.
+:::
 
+:::warning Errores comunes
 - **Añadir accesos al cambiar de puesto sin retirar los antiguos.** Es la principal fuente de acumulación de privilegios.
 - **Eliminar las cuentas de inmediato al causar baja.** Desactive primero para que sean posibles las pistas de auditoría y la transferencia de datos.
 - **Revisiones con aprobación automática.** Haga que las revisiones sean legibles, centradas y de cumplimiento obligatorio.
 - **Cuentas de administrador compartidas.** Eliminan la rendición de cuentas; use cuentas nominales y PAM.
 - **Cuentas de servicio huérfanas.** Toda cuenta de servicio necesita un propietario.
 - **Ignorar las identidades que no vienen de RR. HH.** Los contratistas, los proveedores y los bots también necesitan reglas de ciclo de vida.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa los procesos de alta, cambio y baja y sus controles.
 - Explique la acumulación de privilegios y cómo los procesos de cambio y las revisiones la previenen.
 - Diseñe revisiones de acceso para las cuentas de usuario, privilegiadas y de servicio.
 - Aplique PAM, la elevación JIT y la separación de funciones a los accesos privilegiados.
 - Gestione las cuentas de servicio de forma segura.
+:::
 
 ## Resumen
 

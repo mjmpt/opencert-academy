@@ -1,14 +1,47 @@
 ---
 id: cissp-l-1.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.9
 lang: zh-hans
-title: "风险管理：识别、评估、应对、控制与监控"
-summary: "定性和定量风险分析、ALE、风险应对、控制类型与成熟度，以及考试要求掌握的风险框架。"
+title: 风险管理：识别、评估、应对、控制与监控
+summary: 定性和定量风险分析、ALE、风险应对、控制类型与成熟度，以及考试要求掌握的风险框架。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessment
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk management framework
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: Residual risk, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - residual risk
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: Risk register, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - risk register
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性能源供应商即将把其客户账单平台迁移到云服务提供商。项目发起人希望确定上线日期，财务总监想了解财务风险敞口，合规团队担心个人数据问题，运营负责人则担心停机。董事会风险委员会要求安全经理提供一页纸的概览：可能出现什么问题，问题有多严重、发生的可能性有多大，有哪些方案，每种方案的成本是多少，以及最终将留下多少风险。经理必须执行一套结构化的风险流程，而不是仅仅交出一份担忧清单。
+:::
 
 ## 核心知识
 
@@ -126,22 +159,30 @@ ALE = 1,500,000 x 0.2 = 每年 300,000
 | 退出困难 | 中 | 缓解（每年测试导出） | 低 | CFO | 已批准 |
 | 农村用户的延迟 | 低 | 接受 | 低 | COO | 已接受 |
 
-## 常见误区
+### 记录迁移决策
 
+风险登记项应注明计费服务、停机情景、受影响的客户以及运营后果。评估应区分固有风险和剩余风险，后者是在回滚测试、恢复人员安排和监控措施落实后的风险。证据包括测试结果、服务依赖关系以及每项风险处置措施的负责人。如果剩余风险超过已批准的容忍度，发布决策应暂缓，直至进一步处置风险，或由获授权的风险负责人作出正式决定。项目进度表不能证明风险可以接受。
+
+:::predict 计费系统迁移的停机影响很高，但经过测试的回滚方案和已安排人员的恢复计划降低了长时间中断的可能性。风险决策中应记录什么？
+记录停机情景、固有风险、管控措施及其证据，然后重新评估剩余风险。将剩余风险与已批准的容忍度比较，并指定承担责任的负责人。项目发起人可以提出风险处置方案，但风险接受权属于指定的风险授权人。
+:::
+
+:::warning 常见误区
 - **混淆威胁与风险。** 威胁是伤害的来源。风险包括对特定资产的可能性和影响。
 - **没有资产价值就做计算。** 评级必须与业务影响挂钩。
 - **为控制措施支付的费用超过其所能防范的损失。** 应将 ALE 的降低幅度与成本进行比较。
 - **把接受风险当作不作为。** 接受风险需要明确的风险负责人并留有记录。
 - **认为保险能消除风险。** 保险只转移财务影响。
 - **只评估一次。** 风险会随技术、供应商和威胁环境而变化。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据简短的场景计算 SLE、ALE 和成本效益。
 - 在缓解、转移、规避和接受之间进行选择，并知道谁有权接受风险。
 - 区分固有风险、剩余风险、风险偏好和风险容忍度。
 - 识别控制的类型与功能，包括补偿性控制。
 - 遵循框定、识别、评估、应对和监控的循环，并知道剩余风险的决定由高级管理层负责。
+:::
 
 ## 总结
 

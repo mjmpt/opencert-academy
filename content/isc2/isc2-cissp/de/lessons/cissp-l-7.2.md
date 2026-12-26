@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.2
 lang: de
-title: "Protokollierungs- und Überwachungsaktivitäten durchführen"
-summary: "Wie Log-Management, SIEM, SOAR, IDPS, kontinuierliche Überwachung, Egress-Monitoring, Threat Intelligence und UEBA zusammenwirken, um Angriffe zu erkennen, und wie Sie planen, was protokolliert, aufbewahrt und geprüft wird."
+title: Protokollierungs- und Überwachungsaktivitäten durchführen
+summary: Wie Log-Management, SIEM, SOAR, IDPS, kontinuierliche Überwachung, Egress-Monitoring, Threat Intelligence und UEBA zusammenwirken, um
+  Angriffe zu erkennen, und wie Sie planen, was protokolliert, aufbewahrt und geprüft wird.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-25
+  expect:
+  - log management
+- url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+  title: Security information and event management (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - event management
+- url: https://csrc.nist.gov/glossary/term/user_and_entity_behavior_analytics
+  title: User and entity behavior analytics (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Versicherungsunternehmen erfährt von einem Partner, dass seine Kundendaten in einem kriminellen Forum zum Verkauf stehen. Die Untersuchung zeigt, dass die Angreifer 74 Tage lang im Netz waren. Sie meldeten sich mit einem gestohlenen VPN-Passwort an, legten ein neues Administratorkonto an, komprimierten Daten auf einem Dateiserver und sendeten sie nachts über HTTPS nach außen. Jeder dieser Schritte wurde irgendwo protokolliert. Niemand sah hin: Die VPN-Protokolle blieben auf der Appliance, die Protokolle des Domänencontrollers wurden nach drei Tagen überschrieben, und das SIEM erhielt nur Firewall-Protokolle. Der Vorstand fragt, wie sich das verhindern lässt. Die Antwort ist ein Protokollierungs- und Überwachungsprogramm, kein weiteres Einzelwerkzeug.
+:::
 
 ## Was Sie wissen müssen
 
@@ -91,21 +120,71 @@ SOAR-Playbook für Anwendungsfall 2: mit Ticketabfrage anreichern; falls kein Ti
 
 Das Team simuliert jedes Quartal Angriffsschritte und prüft, welche Anwendungsfälle ausgelöst haben, wie schnell dies geschah und ob ein Analyst reagiert hat.
 
-## Häufige Fehler
+:::predict Das SIEM empfängt Firewall-Ereignisse, doch Verzeichnis-Auditprotokolle treffen jeden Abend nicht mehr ein. Der Alarm für neue privilegierte Konten benötigt beide Quellen. Was sollte die für die Überwachung verantwortliche Person vor einer Anpassung des Alarms tun?
+Die verantwortliche Person sollte die Erfassung der Verzeichnisprotokolle wiederherstellen und überprüfen, Zeitsynchronisierung und Aufbewahrung kontrollieren und künftig Alarm auslösen lassen, wenn eine Quelle verstummt. Die Regel kann eine Privilegienänderung nicht mit einem Ereignis an der Netzwerkgrenze abgleichen, wenn eine Quelle fehlt. Die Analysten sollten den vollständigen Ablauf mit einer genehmigten Kontoänderung in einem kontrollierten Zeitfenster testen, den Eingang des Ereignisses mit korrektem Zeitstempel bestätigen und dokumentieren, wer den Alarm erhält. Das Team sollte die Zugriffsrechte auf die zentral gespeicherten Protokolle so schützen, dass eine überwachte Systemadministration die einzigen Belege nicht unbemerkt entfernen kann. Erst wenn die Datenqualität gesichert ist, sollten die Analysten Schwellenwerte anpassen und Fehlalarme prüfen. Eine nützliche Betriebskennzahl ist der Anteil der erforderlichen Quellen, die planmäßig melden, zusammen mit der Reaktionszeit auf Alarme. So wird der Zustand der Überwachung sichtbar, statt davon auszugehen, dass ein installierter Konnektor funktioniert. Vergleichen Sie das letzte Verzeichnisereignis an der Quelle mit dem zuletzt beim SIEM eingegangenen Ereignis. Bewahren Sie beide Zeitstempel zusammen mit dem Vorfall auf, damit die nächste Schicht bestätigen kann, dass die Lücke geschlossen ist.
+:::
 
+```oca-lab
+{
+  "id": "cissp-72-log-triage",
+  "type": "branch",
+  "title": "Aussagekräftige Überwachungsbelege wiederherstellen",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "Der Alarm für privilegierte Konten benötigt Verzeichnis- und Firewall-Ereignisse. Verzeichnisprotokolle treffen jedoch seit 18:00 Uhr nicht mehr ein. Was ist die erste Maßnahme?",
+      "choices": [
+        {
+          "label": "Den Alarmschwellenwert senken, um die fehlenden Ereignisse auszugleichen.",
+          "verdict": "avoid",
+          "outcome": "Die fehlenden Belege bleiben weiterhin nicht verfügbar.",
+          "explain": "Änderungen an Schwellenwerten können eine verstummte Quelle nicht ersetzen."
+        },
+        {
+          "label": "Den Verzeichnissammler prüfen und die verifizierte Übermittlung wiederherstellen.",
+          "verdict": "best",
+          "outcome": "Die Regel kann beide erforderlichen Ereignisquellen verwenden.",
+          "explain": "Der Abgleich erfordert vollständige und rechtzeitig eingehende Daten.",
+          "next": "alert"
+        }
+      ]
+    },
+    "alert": {
+      "prompt": "Die Erfassung ist wiederhergestellt. Wie sollte das Team bestätigen, dass der Alarm funktioniert?",
+      "choices": [
+        {
+          "label": "Davon ausgehen, dass der Konnektorstatus die Wirksamkeit des Alarms belegt.",
+          "verdict": "avoid",
+          "outcome": "Dem Team fehlen Belege dafür, dass Abgleich oder Weiterleitung funktionieren.",
+          "explain": "Ein funktionierender Konnektor allein prüft den Anwendungsfall nicht."
+        },
+        {
+          "label": "Eine genehmigte Teständerung durchführen und Ereignis, Zeitstempel, Alarm und Weiterleitung an die Analysten überprüfen.",
+          "verdict": "best",
+          "outcome": "Der vollständige Erkennungspfad ist nachgewiesen.",
+          "explain": "Ein kontrollierter Test prüft Daten und Reaktion gemeinsam."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Ein SIEM kaufen, bevor feststeht, was protokolliert werden soll.** Ohne die richtigen Quellen findet die Korrelation nichts.
 - **Zu kurze Aufbewahrungsfristen.** Angreifer bleiben oft wochenlang; Protokolle müssen länger vorgehalten werden.
 - **Nicht synchronisierte Uhren.** Zeitachsen lassen sich dann nicht mehr rekonstruieren.
 - **Alarmfluten ohne Feintuning.** Analysten ignorieren verrauschte Regeln; Regeln müssen abgestimmt und priorisiert werden.
 - **Ausgehenden Verkehr ignorieren.** Die Exfiltration ist häufig der sichtbarste Schritt.
 - **Keine Überwachung der Überwachung.** Stumme Protokollquellen müssen Alarme auslösen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Anforderungen an das Log-Management beschreiben: Quellen, Zentralisierung, Zeitsynchronisation, Integrität und Aufbewahrung.
 - SIEM-Korrelation, SOAR-Automatisierung sowie IDS/IPS-Erkennungsmethoden erklären.
 - Egress-Monitoring, DLP und UEBA zur Erkennung von Datendiebstahl und Insidern erläutern.
 - Arten von Threat Intelligence und deren Einsatz in Erkennung und Hunting beschreiben.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.4
 lang: de
-title: "Recht, Regulierung und Compliance: Datenschutz, Sicherheitsvorfälle, geistiges Eigentum, grenzüberschreitende Daten"
-summary: "Die rechtlichen Themen, die ein CISSP kennen muss: Datenschutzgesetze wie die DSGVO, Meldepflichten bei Vorfällen, geistiges Eigentum, Lizenzierung, Import- und Exportregeln sowie grenzüberschreitender Datenverkehr."
+title: 'Recht, Regulierung und Compliance: Datenschutz, Sicherheitsvorfälle, geistiges Eigentum, grenzüberschreitende Daten'
+summary: 'Die rechtlichen Themen, die ein CISSP kennen muss: Datenschutzgesetze wie die DSGVO, Meldepflichten bei Vorfällen, geistiges Eigentum,
+  Lizenzierung, Import- und Exportregeln sowie grenzüberschreitender Datenverkehr.'
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-23
+  expect:
+  - data protection
+- url: https://www.nist.gov/privacy-framework
+  title: Privacy Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - privacy framework
+- url: https://csrc.nist.gov/glossary/term/personally_identifiable_information
+  title: Personally identifiable information (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Softwareunternehmen mit Hauptsitz in Kanada betreibt seine Kundensupport-Plattform in Irland, speichert Backups in den Vereinigten Staaten und verkauft an Einzelhandelskunden in Deutschland und Brasilien. Ein ehemaliger Entwickler wechselt zu einem Wettbewerber und nimmt Quellcode mit. Gleichzeitig legt ein fehlkonfigurierter Speicher-Bucket Kontaktdaten von Kunden offen. Der Chefjustiziar stellt dem Sicherheitsmanager in einer Sitzung drei Fragen: Welche Gesetze gelten, wen muss das Unternehmen bis wann benachrichtigen und wie schützen wir unser eigenes geistiges Eigentum? Aufgabe des Managers ist es nicht, Rechtsberatung zu leisten, sondern Pflichten zu erfassen, die Rechtsabteilung einzubinden und sicherzustellen, dass Kontrollen und Verfahren diese erfüllen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,22 +124,72 @@ T+48h  Entscheidung: irische Behörde benachrichtigen; Mitteilung an Betroffene 
 T+70h  Meldung eingereicht (innerhalb der 72h-Frist)
 ```
 
-## Häufige Fehler
+:::predict Belege: Der Kundensupport arbeitet in Irland, Sicherungskopien liegen in den Vereinigten Staaten, Kunden leben in Deutschland und Brasilien, und bei einer Speicherexposition wurden Kontaktdaten offengelegt. Wer sollte die Meldepflichten bestimmen, und was sollte die Sicherheit zuerst tun?
+Der Sicherheitsmanager sollte die Fakten sichern, die betroffenen Daten und Standorte ermitteln, die Exposition eindämmen und unverzüglich die Datenschutzberatung sowie den Vorfallprozess der Organisation einbeziehen. Die Rechtsberatung sollte anhand bestätigter Fakten das anwendbare Recht, Meldeschwellen, Empfänger und Fristen bestimmen. Der Manager sollte nicht annehmen, dass allein der Hauptsitz des Unternehmens darüber entscheidet, welche Vorschriften gelten, und keine Meldefrist zusagen, bevor die maßgeblichen Pflichten geprüft wurden. Mit demselben sorgfältigen Vorgehen lässt sich ein vermuteter Vorfall von einem bestätigten Zugriff unterscheiden und eine korrekte Kommunikation unterstützen. Halten Sie einen Zeitablauf fest, dokumentieren Sie Entscheidungen und stimmen Sie Meldungen über zuständige Verantwortliche ab, damit betroffene Personen einheitliche und belegbare Informationen erhalten.
+:::
 
+```oca-lab
+{
+  "id": "cissp-104-privacy-branch",
+  "type": "branch",
+  "title": "Eine grenzüberschreitende Reaktion auf eine Datenexposition koordinieren",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "In einem Support-Speicher wurden Kontaktdaten von Kunden offengelegt. Speicherregion und betroffene Datensätze werden noch bestätigt. Was sollte der Sicherheitsmanager zuerst tun?",
+      "choices": [
+        {
+          "label": "Eine feste Meldefrist allein anhand des Standorts des Hauptsitzes bekannt geben.",
+          "verdict": "avoid",
+          "outcome": "Die Aussage kann unvollständig oder falsch sein.",
+          "explain": "Daten, betroffene Personen und Dienststandorte können beeinflussen, welche Vorschriften gelten."
+        },
+        {
+          "label": "Den Zeitablauf sichern, den Zugriff eindämmen und die Datenschutzberatung mit den bestätigten Fakten einbeziehen.",
+          "verdict": "best",
+          "outcome": "Eindämmung und rechtliche Bewertung stützen sich auf eine verlässliche Dokumentation.",
+          "explain": "Fakten und betroffene Standorte geben Aufschluss über die geltenden Pflichten.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die Rechtsberatung bestätigt, dass mehr als eine Gerichtsbarkeit gelten kann. Wie sollte das Reaktionsteam Meldungen vorbereiten?",
+      "choices": [
+        {
+          "label": "Dieselbe ungeprüfte Mitteilung sofort an alle Kunden und Aufsichtsbehörden senden.",
+          "verdict": "avoid",
+          "outcome": "Empfänger könnten unbelegte oder widersprüchliche Angaben erhalten.",
+          "explain": "Meldungen müssen mit bestätigten Fakten und rechtlichen Anforderungen übereinstimmen."
+        },
+        {
+          "label": "Die von der Rechtsberatung bestätigten Pflichten und die belegten Vorfallfakten nutzen, um Meldungen über zuständige Verantwortliche abzustimmen.",
+          "verdict": "best",
+          "outcome": "Die Kommunikation kann korrekt und einheitlich sein.",
+          "explain": "Empfänger und Zeitpunkt sollten den geltenden Anforderungen entsprechen."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Rechtsberatung erteilen.** Beschreiben Sie Fakten und Pflichten und übergeben Sie die rechtliche Auslegung an Juristen.
 - **Annehmen, es gelte nur das Recht eines Landes.** Standort der betroffenen Person, Standort des Dienstes und Verträge können mehrere Rechtsordnungen gleichzeitig auslösen.
 - **Verträge übersehen.** Eine Kundenklausel kann strenger sein als das Gesetz.
 - **Kontrollen für geistiges Eigentum vergessen.** Ausscheidende Mitarbeitende und Auftragnehmer nehmen Geschäftsgeheimnisse mit, wenn Zugriffe nicht rasch enden und Vereinbarungen fehlen.
 - **Die Meldefrist verpassen.** Die Frist beginnt mit dem Bekanntwerden, daher sollten Meldevorlagen im Voraus bereitstehen.
 - **Backups und Anbieter in Datenkarten ignorieren.** Datenkopien in anderen Ländern begründen Übermittlungspflichten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erkennen Sie, welche Rechtsart oder welches Rechtssystem ein Szenario berührt und wer es durchsetzt.
 - Ordnen Sie Arten geistigen Eigentums dem jeweiligen Schutzgegenstand und den nötigen Kontrollen zu.
 - Erkennen Sie Datenschutzgrundsätze, Beschränkungen grenzüberschreitender Übermittlungen und Meldepflichten bei Vorfällen.
 - Unterscheiden Sie Gesetze von Industriestandards und vertraglichen Pflichten wie PCI DSS.
 - Wählen Sie die Antwort, die die Rechtsabteilung einbindet, Beweise sichert und Entscheidungen dokumentiert.
+:::
 
 ## Zusammenfassung
 

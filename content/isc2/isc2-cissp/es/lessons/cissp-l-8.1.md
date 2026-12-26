@@ -1,14 +1,43 @@
 ---
 id: cissp-l-8.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.1
 lang: es
-title: "Integrar la seguridad en el ciclo de vida del desarrollo de software"
-summary: "Cómo incorporar la seguridad en cada fase y en cada metodología del SDLC (cascada, espiral, ágil, DevOps y DevSecOps), usando modelos de madurez como CMMI y OWASP SAMM, el SSDF de NIST, y la seguridad en las operaciones, la gestión de cambios y los equipos de producto integrados."
+title: Integrar la seguridad en el ciclo de vida del desarrollo de software
+summary: Cómo incorporar la seguridad en cada fase y en cada metodología del SDLC (cascada, espiral, ágil, DevOps y DevSecOps), usando modelos
+  de madurez como CMMI y OWASP SAMM, el SSDF de NIST, y la seguridad en las operaciones, la gestión de cambios y los equipos de producto integrados.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: SP 800-218, Secure Software Development Framework (SSDF) (NIST)
+  checked: 2026-11-25
+  expect:
+  - secure software development framework
+- url: https://owasp.org/www-project-samm/
+  title: Software Assurance Maturity Model (OWASP SAMM)
+  checked: 2026-11-25
+  expect:
+  - samm
+- url: https://csrc.nist.gov/glossary/term/devsecops
+  title: DevSecOps (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - devsecops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa fintech publica funciones nuevas cada semana mediante un pipeline automatizado. La seguridad es un equipo aparte que ejecuta una prueba de penetración dos veces al año. La última prueba encontró un fallo de autorización que permitía a cualquier cliente con sesión iniciada ver los extractos de otros clientes. El fallo llevaba cinco meses en producción, introducido en un sprint en el que el equipo se apresuró con un rediseño. El CTO y el CISO coinciden en que las pruebas dos veces al año no pueden seguir el ritmo de las publicaciones semanales. Deciden incorporar la seguridad en el propio ciclo de vida del desarrollo, medir su madurez y dar a cada equipo de producto las habilidades y las herramientas para detectar los problemas antes de la publicación.
+:::
 
 ## Lo que necesita saber
 ### Por qué integrar la seguridad en el SDLC
@@ -85,22 +114,73 @@ Medición:     autoevaluación con SAMM cada año; objetivo: subir un nivel en v
 
 El fallo de autorización no superaría los criterios de aceptación de autorización, las pruebas automáticas entre usuarios y, probablemente, el modelo de amenazas del rediseño. Tres comprobaciones independientes, todas antes de la publicación.
 
-## Errores comunes
+:::predict La publicación de la empresa fintech cumple el calendario, pero no hay un resultado registrado para una prueba obligatoria de autorización de cuentas. ¿Debe aceptarse la publicación?
+No. El equipo debe aplazar la decisión de aceptación de seguridad, ejecutar la prueba definida con la versión candidata y registrar el resultado. Si falla, debe corregir y volver a probar. Si no puede completarse, la persona responsable del riesgo debe evaluar la brecha y documentar una decisión autorizada antes de la publicación.
+:::
+```oca-lab
+{
+  "id": "cissp-8-1-sdlc-gate",
+  "type": "branch",
+  "title": "Resolver una brecha de publicación del SDLC",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "Un equipo fintech está implementando el acceso de clientes a sus cuentas. El requisito indica que cada usuario solo puede ver sus propias cuentas. ¿Qué debe exigir la revisión del diseño?",
+      "choices": [
+        {
+          "label": "Especificar la autorización en el servidor y una prueba de aceptación entre cuentas",
+          "verdict": "best",
+          "outcome": "El diseño incluye un control comprobable vinculado con el requisito indicado.",
+          "explain": "Una restricción en la interfaz por sí sola no demuestra que el servicio aplique las decisiones de acceso.",
+          "next": "release"
+        },
+        {
+          "label": "Confiar en ocultar en la interfaz los enlaces a otras cuentas",
+          "verdict": "avoid",
+          "outcome": "No se ha verificado la aplicación del requisito de seguridad en el servidor.",
+          "explain": "El servidor debe autorizar cada solicitud de cuenta."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "La versión candidata está lista, pero falta la evidencia del resultado de la prueba entre cuentas. ¿Qué debe hacer la persona responsable de la publicación?",
+      "choices": [
+        {
+          "label": "Ejecutar la prueba y registrar el resultado antes de decidir la aceptación de seguridad",
+          "verdict": "best",
+          "outcome": "La decisión de publicación se basa en evidencia de la versión candidata real.",
+          "explain": "Los criterios de aceptación necesitan resultados registrados y vinculados con la versión publicada."
+        },
+        {
+          "label": "Dar por aprobada la prueba faltante porque la revisión del código no encontró problemas",
+          "verdict": "avoid",
+          "outcome": "Una condición obligatoria de aceptación sigue sin verificarse.",
+          "explain": "La revisión del código no reemplaza la evidencia de la prueba especificada."
+        }
+      ]
+    }
+  }
+}
+```
 
+El trabajo de seguridad en el SDLC es más eficaz cuando el resultado de una fase se convierte en un insumo para la siguiente. Un requisito como limitar a cada cliente a sus propios registros debe traducirse en una decisión de diseño, un control de autorización en el servidor y un caso de prueba. Antes de iniciar la implementación, el equipo debe asignar una persona responsable a cada requisito de seguridad y definir la evidencia necesaria para aceptarlo. Durante la revisión del diseño, el equipo puede examinar los límites de confianza, los flujos de datos y el comportamiento ante fallos mientras los cambios aún son económicos. Durante el desarrollo, la revisión del código y las comprobaciones automatizadas detectan desviaciones del diseño acordado. Antes de la publicación, la persona responsable del producto revisa los hallazgos sin resolver y confirma que cualquier riesgo residual cuente con la aprobación adecuada. Después del despliegue, la supervisión y los informes de incidentes pueden revelar supuestos que deban revisarse. Un modelo de madurez puede ayudar a encontrar brechas en los procesos, pero una puntuación de madurez no demuestra que una publicación concreta sea segura. La evidencia de publicación debe seguir vinculada al producto, la versión y las condiciones operativas reales.
+
+:::warning Errores comunes
 - **Probar la seguridad solo al final.** Los hallazgos tardíos son caros y retrasan las publicaciones.
 - **Adoptar lo ágil sin adaptar la seguridad.** La seguridad debe encajar en los sprints mediante historias, criterios y automatización.
 - **Tratar DevSecOps como una compra de herramientas.** Es una forma de trabajar, apoyada por herramientas.
 - **Medir la madurez una vez y archivar el resultado.** Use los modelos para planificar y siga la mejora.
 - **Olvidar el trabajo posterior a la publicación.** La respuesta a vulnerabilidades y la actualización de componentes forman parte del SDLC.
 - **Seguridad solo como barrera externa.** Los equipos integrados y los campeones detectan los problemas antes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sitúa las actividades de seguridad en cada fase del SDLC.
 - Compare cascada, espiral, ágil, DevOps y DevSecOps desde la perspectiva de la seguridad.
 - Describa los niveles de CMMI, OWASP SAMM y la finalidad de los modelos de madurez.
 - Describa las áreas de práctica del SSDF de NIST.
 - Explique el papel de la gestión de cambios y de los equipos de producto integrados en el desarrollo seguro.
+:::
 
 ## Resumen
 

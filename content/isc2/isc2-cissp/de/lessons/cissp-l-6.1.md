@@ -1,14 +1,38 @@
 ---
 id: cissp-l-6.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.1
 lang: de
-title: "Bewertungs-, Test- und Auditstrategien entwerfen und validieren"
-summary: "Wie interne, externe und Drittanbieter-Bewertungen und -Audits geplant werden: Ziele, Umfang, Methoden, Unabhängigkeit, Häufigkeit und Rules of Engagement, damit Tests verlässliche Nachweise für Führungskräfte liefern."
+title: Bewertungs-, Test- und Auditstrategien entwerfen und validieren
+summary: 'Wie interne, externe und Drittanbieter-Bewertungen und -Audits geplant werden: Ziele, Umfang, Methoden, Unabhängigkeit, Häufigkeit und
+  Rules of Engagement, damit Tests verlässliche Nachweise für Führungskräfte liefern.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)
+  checked: 2026-11-25
+  expect:
+  - assessing security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Zahlungsdienstleister führt viele Sicherheitstests durch, aber niemand kann sagen, was sie im Gesamtbild ergeben. Das IT-Team führt wöchentlich einen Schwachstellen-Scan aus. Ein Penetrationstest wird jedes Jahr beim günstigsten Anbieter eingekauft, wobei der Umfang in der Woche zuvor festgelegt wird. Die interne Revision prüft Zugriffskontrollen, wenn Zeit dafür bleibt. Eine große Bankkundin verlangt nun Nachweise dafür, dass die Kontrollen des Unternehmens funktionieren, und der Vorstand fragt den CISO: „Was testen wir, warum, wie oft und wer prüft die Prüfer?“ Der CISO muss eine Bewertungs-, Test- und Auditstrategie entwerfen, die interne, externe und Drittanbieter-Sichten abdeckt und sich selbst validieren lässt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -92,22 +116,26 @@ Autorisierung: vor Start von CIO und Systemverantwortlichem unterzeichnet
 
 Der CISO berichtet über Abdeckung (welche Hochrisikosysteme getestet wurden), Trends (Feststellungen nach Schweregrad im Zeitverlauf) und Behebungsquote (Prozentsatz innerhalb der Zielvorgabe behoben), nicht über rohe Scanner-Zahlen.
 
-## Häufige Fehler
+:::predict Eine externe prüfende Person bittet darum, einen produktiven Zahlungsdienstleister in einen geplanten Test aufzunehmen. Die unterzeichneten Testregeln schließen diese Verbindung jedoch aus. Was sollte die Testleitung tun?
+Lassen Sie den Dienstleister außerhalb des Prüfungsumfangs und unterbinden Sie jede Aktivität, die ihn erreichen könnte. Die unterzeichneten Regeln legen die genehmigte Grenze fest. Eine Bitte der prüfenden Person ändert diese Genehmigung nicht. Die Testleitung sollte die benannte Unternehmensvertretung und die für das System verantwortliche Person kontaktieren, die beantragte Umfangsänderung dokumentieren und vor Beginn geänderter Arbeiten die schriftliche Genehmigung der erforderlichen Stellen einholen. Die Genehmigung muss Systeme, erlaubte Methoden, Zeitfenster, Kontaktpersonen, Datenverarbeitung und Abbruchbedingungen nennen. Kann die Genehmigung vor dem geplanten Zeitfenster nicht eingeholt werden, arbeiten Sie nur an den genehmigten Systemen innerhalb des Umfangs weiter oder verschieben Sie die betroffenen Arbeiten. Bei Unsicherheit über beobachteten Datenverkehr informieren Sie die für den Dienstleister verantwortliche Person über den vereinbarten Weg. Bewahren Sie Testnotizen auf, damit der Bericht zwischen einem geplanten Ausschluss und einer geprüften Kontrolle unterscheidet. Das schützt die Verfügbarkeit des Dienstes und macht die Nachweise belastbar. Vergleichen Sie nach der Prüfung die tatsächlichen Aktivitäten mit dem genehmigten Umfang und halten Sie jede Abweichung zur Prüfung durch die Leitung fest.
+:::
 
+:::warning Häufige Fehler
 - **Ohne Ziele testen.** Zuerst ausgewählte Tools und Dienstleister liefern Ergebnisse, die niemand braucht.
 - **Einen Test ohne schriftliche Genehmigung starten.** Das riskiert rechtliche Probleme und Ausfälle.
 - **Personen ihre eigene Arbeit auditieren lassen.** Unabhängigkeit verleiht Auditergebnissen erst Gewicht.
 - **Jedes Jahr denselben Umfang wiederholen.** Angreifer halten sich nicht an den Umfang des Vorjahres.
 - **Cloud und Lieferanten ignorieren.** Geteilte Verantwortung und Anbieterberichte gehören in den Plan.
 - **Aktivität statt Ergebnisse messen.** Die Anzahl der Scans sagt wenig; die Zeit bis zur Behebung sagt mehr.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Tests, Bewertungen und Audits unterscheiden.
 - Interne, externe oder Drittanbieter-Bewertungen für einen Bedarf auswählen.
 - Die Methoden Untersuchen (Examine), Befragen (Interview) und Testen (Test) beschreiben.
 - Den Inhalt von Rules of Engagement nennen und erklären, warum schriftliche Genehmigung wichtig ist.
 - Erläutern, wie sich die Wirksamkeit einer Bewertungsstrategie validieren lässt.
+:::
 
 ## Zusammenfassung
 

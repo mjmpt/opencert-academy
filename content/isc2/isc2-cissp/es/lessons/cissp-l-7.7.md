@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.7
 lang: es
-title: "Operar y mantener las medidas de detección y prevención"
-summary: "Cómo gestionar cortafuegos, IDS e IPS, listas de permitidos y de denegados, servicios de seguridad de terceros, sandboxing, honeypots, antimalware y herramientas basadas en aprendizaje automático, para que sigan funcionando, bien ajustadas y comprobadas."
+title: Operar y mantener las medidas de detección y prevención
+summary: Cómo gestionar cortafuegos, IDS e IPS, listas de permitidos y de denegados, servicios de seguridad de terceros, sandboxing, honeypots,
+  antimalware y herramientas basadas en aprendizaje automático, para que sigan funcionando, bien ajustadas y comprobadas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-11-25
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/glossary/term/honeypot
+  title: Honeypot (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - honeypot
+- url: https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  title: SP 800-83 Rev. 1, Guide to Malware Incident Prevention and Handling (NIST)
+  checked: 2026-11-25
+  expect:
+  - malware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística tenía sobre el papel una buena pila de seguridad: cortafuegos de nueva generación, un IPS, un sandbox para el correo y EDR en cada portátil. Una revisión tras una intrusión iniciada por phishing muestra cómo se degradó en la práctica. El cortafuegos tenía 3.800 reglas, 900 de ellas de tipo "cualquiera a cualquiera" de proyectos antiguos. El IPS funcionaba solo en modo de detección porque una regla bloqueó en su día una aplicación de negocio. El sandbox del correo se saltaba para una lista de dominios de socios "de confianza", y uno de ellos estaba comprometido. Y el EDR estaba desactivado en el 11 por ciento de los portátiles, por usuarios con derechos de administrador local. El mensaje del CISO al equipo de operaciones es breve: "Comprar controles no es lo mismo que operarlos".
+:::
 
 ## Lo que necesita saber
 ### Cortafuegos
@@ -95,22 +124,28 @@ MDR:         contrato del proveedor actualizado con escalado en 15 minutos para 
 | Firmas del IPS en modo bloqueo (alta confianza) | 100 % |
 | Entradas en la lista de excepciones del sandbox | 0 sin excepción documentada |
 
-## Errores comunes
+:::predict El agente de un equipo de almacén informa que está en buen estado, pero su última comunicación con el sistema central fue hace cuatro días. ¿Qué debe concluir el analista?
+El estado de protección del equipo no está verificado. Compruebe el servicio de administración y la conectividad del equipo, confirme el estado de la directiva local y de las firmas mediante registros de estado aprobados, y abra un incidente o una solicitud de mantenimiento si persiste la falta de informes. No cuente el dispositivo como supervisado hasta que la evidencia reciente lo confirme.
+:::
 
+Una revisión de controles debe vincular cada herramienta con un propósito de seguridad definido y una persona responsable. En la empresa de logística, una regla del cortafuegos puede proteger un servicio de almacén, mientras que la protección de dispositivos cubre los equipos de trabajo del personal. El equipo debe registrar para cada control el sistema, el comportamiento esperado, el destino de las alertas y la fecha de revisión. Un panel que indique que un agente está instalado no demuestra que informe ni bloquee como se espera. Una validación segura utiliza eventos de prueba aprobados, el estado de salud del proveedor y comprobaciones de configuración documentadas. El analista registra el resultado y abre una solicitud de cambio cuando un control está desactualizado o mal configurado. Esta evidencia también ayuda a distinguir una brecha de cobertura de una brecha de supervisión. Cuando falla un control, la respuesta debe restablecer la protección prevista, evaluar el período de exposición e informar a la persona responsable. Repetir la comprobación después de corregirlo confirma que el cambio correctivo funcionó. El registro resultante respalda las decisiones operativas sin tratar la cantidad de herramientas como medida de protección.
+
+:::warning Errores comunes
 - **Proliferación de reglas.** Los cortafuegos acumulan reglas amplias y sin uso; revíselas y hágalas caducar.
 - **Dejar el IPS en modo solo detección para siempre.** Ajuste y pase a prevención paso a paso.
 - **Listas de excepciones para socios "de confianza".** Las partes de confianza también se comprometen.
 - **Permitir que los usuarios desactiven la protección de los endpoints.** Use protección contra manipulación y quite los derechos de administrador local.
 - **Desplegar honeypots que puedan atacar a otros.** Aíslelos con cuidado.
 - **Confiar a ciegas en los resultados del aprendizaje automático.** Mídalos y revíselos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa cómo operar cortafuegos, IDS e IPS de forma eficaz.
 - Compare las listas de permitidos y las listas de denegados.
 - Explique el sandboxing, los honeypots y los honeytokens y sus límites.
 - Describa la supervisión necesaria para los servicios de seguridad de terceros.
 - Explique el papel y los límites de las herramientas antimalware y de aprendizaje automático.
+:::
 
 ## Resumen
 

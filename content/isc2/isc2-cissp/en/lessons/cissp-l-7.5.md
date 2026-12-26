@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital replaces 1,200 desktop PCs and 80 storage arrays. The recycling vendor offers free collection. A journalist later buys three used drives online and finds patient records on one of them, traced to a PC that was "wiped" by deleting files and reinstalling the operating system. The hospital also discovers that backup tapes are shipped to an offsite store by an ordinary courier in a box with no lock. The data protection officer orders a review of how media is handled from purchase to disposal. Resource protection is about exactly that: knowing where data-bearing media is, protecting it while it is in use and in transit, and making the data unrecoverable when the media leaves.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,71 @@ Is it SSD or flash?                        yes -> sanitize command, crypto erase
 Is the data highly sensitive or the device failed?  yes -> Destroy
 ```
 
-## Common pitfalls
+:::predict A hospital is retiring encrypted SSDs, but the asset record cannot confirm whether every volume used the same managed encryption key from initial deployment. The recycler offers a wipe certificate. Which disposition is defensible?
+The hospital should not rely on cryptographic erase until it can establish that all relevant data was encrypted under the key being destroyed and that the key can be removed completely. It should hold the devices in controlled storage while checking the encryption and key records. If that evidence is unavailable, choose a validated purge method supported by the device or destroy the media under the hospital's approved process. The recycler's certificate should identify the devices, method, date, and verification result; a generic statement that devices were wiped does not establish a suitable method. The hospital should reconcile serial numbers against the inventory and retain the evidence with the disposal record. This decision considers data sensitivity, device type, and evidence, rather than treating a vendor promise as proof. Reconcile the recycler’s certificate with the serial number and the method approved for that device. Keep any drive with missing evidence in controlled storage until the discrepancy is resolved.
+:::
 
+```oca-lab
+{
+  "id": "cissp-75-media-disposition",
+  "type": "branch",
+  "title": "Choose a defensible SSD disposition",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A retired hospital SSD is encrypted, but records do not show whether all data used the managed key. What should the team do?",
+      "choices": [
+        {
+          "label": "Approve cryptographic erase because encryption is currently enabled.",
+          "verdict": "avoid",
+          "outcome": "Earlier or residual data may remain outside that key's protection.",
+          "explain": "Current status does not establish the full data history."
+        },
+        {
+          "label": "Keep it controlled and verify encryption and key coverage before selecting sanitization.",
+          "verdict": "best",
+          "outcome": "The decision is based on evidence about the data and key.",
+          "explain": "Cryptographic erase depends on complete encryption and key removal.",
+          "next": "release"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "The hospital selects destruction because key coverage cannot be proven. What evidence should it require from the vendor?",
+      "choices": [
+        {
+          "label": "A general invoice stating that a batch was processed.",
+          "verdict": "avoid",
+          "outcome": "Individual devices and method cannot be confirmed.",
+          "explain": "A batch statement lacks the evidence needed for traceability."
+        },
+        {
+          "label": "A device-level record with identifiers, destruction method, date, and verification.",
+          "verdict": "best",
+          "outcome": "The hospital can reconcile each asset with its disposition.",
+          "explain": "Specific records support accountability and audit."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating delete or format as sanitization.** Data stays recoverable.
 - **Degaussing SSDs.** It does not affect flash storage.
 - **Overwriting SSDs and calling them clean.** Spare areas keep data; use purge methods.
 - **Crypto erase on data that was not fully encrypted.** Unencrypted remnants remain.
 - **No certificate from disposal vendors.** You cannot prove what happened to the media.
 - **Forgetting copiers, phones and network devices.** They store data too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe media management: inventory, labeling, handling, storage and transport.
 - Distinguish clear, purge and destroy and choose one for a scenario.
 - Know which methods work on magnetic media and which on SSDs and flash.
 - Explain cryptographic erase, data remanence and the need for verification records.
+:::
 
 ## Summary
 

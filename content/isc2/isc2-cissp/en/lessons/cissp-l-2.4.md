@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company keeps customer claim files in a core system, copies of them in a data warehouse, extracts on analysts' laptops and attachments in email. A customer asks under privacy law to have their data deleted. Nobody can say where all the copies are, who owns each one or how long each should be kept. Meanwhile a machine learning team wants to train a model on historical claims. The security manager is asked to map the data lifecycle, name the roles that make decisions at each stage and set controls so that data is protected from creation until it is destroyed.
+:::
 
 ## What you need to know
 
@@ -145,22 +145,32 @@ Documenting the decision shows due care and gives a basis for later audit.
 | Retention | Is the clock set and monitored? |
 | Destruction | Is the method approved and the result recorded? |
 
-## Common pitfalls
+:::predict Evidence: An employee asks to copy a customer export to a personal device before leaving. The record contains regulated data, has an approved retention date, and the device is not managed. What should the data owner decide first?
+Deny the personal-device copy first. The record is regulated, and the device is unmanaged, so the owner should confirm the lawful purpose and recipient before approving any movement. If there is a valid need, route the minimum necessary fields through an approved managed workspace with named access and logging. Record the decision and retention handling in the ticket.
+:::
 
+### Worked example: Applying the decision
+
+The data owner should deny the unmanaged copy, confirm the business purpose and authorized recipient, then direct an approved transfer path. Classification, lawful use, retention, access, and disposal decisions follow the data owner’s accountability. The system owner operates the platform and can implement controls, but cannot independently authorize a new purpose for the data. A ticket should identify the data set, requester, purpose, recipient, and required date. The owner checks whether the request fits the recorded classification and retention rule. If the purpose is valid, the team can use a managed workspace with access limited to named staff and audit logging enabled. If the request has no valid purpose, deny it and record the reason. When the retention date arrives, the custodian applies the approved disposition method and keeps evidence of completion. This small decision trail lets an auditor connect business authority to technical handling. It also avoids treating a successful file transfer as proof that the transfer was appropriate.
+
+
+
+:::warning Common pitfalls
 - **Treating the system owner as the data owner.** The business decides about the data, IT runs the system.
 - **Forgetting copies.** Extracts, backups and email attachments live outside the main system.
 - **Believing pseudonymized data is anonymous.** If a key exists, it is still personal data in most laws.
 - **Over-retention.** Keeping data forever increases breach impact and legal exposure.
 - **Skipping the in-use state.** Data in memory and in analytics tools is exposed in different ways.
 - **No evidence of destruction.** Auditors will ask for proof.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the lifecycle stages and map controls to each.
 - Distinguish owner, steward, custodian, controller, processor and data subject.
 - Recognize protection methods for data at rest, in transit and in use.
 - Select masking, tokenization, pseudonymization or anonymization for a given need.
 - Apply minimization, mapping and retention rules to a scenario.
+:::
 
 ## Summary
 

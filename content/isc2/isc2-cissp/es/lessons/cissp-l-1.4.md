@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.4
 lang: es
-title: "Aspectos legales, regulatorios y de cumplimiento: privacidad, brechas, propiedad intelectual y datos transfronterizos"
-summary: "Los temas legales que un CISSP debe reconocer: leyes de privacidad como el RGPD, la notificación de brechas, la propiedad intelectual, las licencias, las normas de importación y exportación, y los datos que cruzan fronteras."
+title: 'Aspectos legales, regulatorios y de cumplimiento: privacidad, brechas, propiedad intelectual y datos transfronterizos'
+summary: 'Los temas legales que un CISSP debe reconocer: leyes de privacidad como el RGPD, la notificación de brechas, la propiedad intelectual,
+  las licencias, las normas de importación y exportación, y los datos que cruzan fronteras.'
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-23
+  expect:
+  - data protection
+- url: https://www.nist.gov/privacy-framework
+  title: Privacy Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - privacy framework
+- url: https://csrc.nist.gov/glossary/term/personally_identifiable_information
+  title: Personally identifiable information (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software con sede en Canadá ejecuta su plataforma de atención al cliente en Irlanda, guarda copias de seguridad en Estados Unidos y vende a clientes minoristas en Alemania y Brasil. Un ingeniero que se ha ido a la competencia se lleva el código fuente. Al mismo tiempo, un bucket de almacenamiento mal configurado expone los datos de contacto de clientes. El director jurídico le hace tres preguntas al responsable de seguridad en una misma reunión: qué leyes se aplican, a quién hay que notificar y en qué plazo, y cómo proteger la propiedad intelectual de la empresa. El trabajo del responsable no es dar asesoramiento legal, sino identificar las obligaciones, involucrar a los abogados y asegurarse de que los controles y procedimientos las cumplan.
+:::
 
 ## Lo que necesita saber
 ### Por qué una visión integral
@@ -94,22 +123,72 @@ T+48h  Decisión: notificar a la autoridad irlandesa; se redacta el aviso indivi
 T+70h  Notificación presentada (dentro del plazo de 72 horas)
 ```
 
-## Errores comunes
+:::predict Evidencia: el equipo de atención al cliente trabaja en Irlanda, las copias de respaldo están en Estados Unidos, los clientes viven en Alemania y Brasil, y una exposición de almacenamiento incluye datos de contacto. ¿Quién debe determinar las obligaciones de notificación y qué debe hacer primero Seguridad?
+La dirección de Seguridad debe conservar los hechos, identificar los datos y lugares afectados, contener la exposición e involucrar rápidamente al asesor jurídico de privacidad y al proceso de respuesta a incidentes de la organización. El asesor jurídico debe determinar la ley aplicable, los umbrales de notificación, los destinatarios y los plazos a partir de hechos verificados. La dirección no debe suponer que la sede de la empresa determina por sí sola qué normas se aplican ni prometer un plazo de notificación antes de comprobar las obligaciones pertinentes. El mismo proceso disciplinado ayuda a distinguir una exposición sospechada de un acceso confirmado y permite comunicar información precisa. Mantenga una cronología, registre las decisiones y coordine los avisos mediante responsables autorizados para que las personas afectadas reciban información coherente y fundamentada.
+:::
 
+```oca-lab
+{
+  "id": "cissp-104-privacy-branch",
+  "type": "branch",
+  "title": "Coordinar la respuesta a una exposición transfronteriza",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un contenedor de almacenamiento de soporte expuso datos de contacto de clientes. Aún se están confirmando la región de almacenamiento y los registros afectados. ¿Qué debe hacer primero la dirección de Seguridad?",
+      "choices": [
+        {
+          "label": "Anunciar un plazo fijo de notificación basándose solo en la ubicación de la sede.",
+          "verdict": "avoid",
+          "outcome": "La afirmación puede ser incompleta o inexacta.",
+          "explain": "Los datos, las personas y las ubicaciones de los servicios pueden influir en las normas aplicables."
+        },
+        {
+          "label": "Conserve la cronología, restrinja el acceso e involucre al asesor jurídico de privacidad con los hechos confirmados.",
+          "verdict": "best",
+          "outcome": "La contención y la evaluación jurídica parten de un registro fiable.",
+          "explain": "Los hechos y las ubicaciones afectadas permiten determinar las obligaciones aplicables.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El asesor jurídico confirma que puede aplicarse más de una jurisdicción. ¿Cómo debe preparar los avisos el equipo de respuesta?",
+      "choices": [
+        {
+          "label": "Enviar de inmediato el mismo mensaje sin revisar a cada cliente y regulador.",
+          "verdict": "avoid",
+          "outcome": "Los destinatarios podrían recibir afirmaciones sin fundamento o contradictorias.",
+          "explain": "La notificación debe ajustarse a los hechos verificados y a los requisitos legales."
+        },
+        {
+          "label": "Coordine los avisos mediante responsables autorizados, de acuerdo con las obligaciones aprobadas por el asesor jurídico y los hechos verificados del incidente.",
+          "verdict": "best",
+          "outcome": "Las comunicaciones pueden ser precisas y coherentes.",
+          "explain": "Los destinatarios y los plazos deben ajustarse a los requisitos aplicables."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Dar asesoramiento legal.** Describe los hechos y las obligaciones, y deja la interpretación en manos del abogado.
 - **Suponer que solo se aplica la ley de un país.** La ubicación del titular de los datos, la del servicio y los contratos pueden activar varias leyes a la vez.
 - **Pasar por alto los contratos.** Una cláusula con un cliente puede ser más estricta que la ley.
 - **Olvidar los controles de propiedad intelectual.** El personal que se va y los contratistas se llevan secretos comerciales si el acceso no se corta de inmediato y no existen acuerdos.
 - **Perder de vista el plazo de la brecha.** El cómputo empieza cuando tiene conocimiento de la brecha, así que prepara la plantilla de aviso con antelación.
 - **Ignorar las copias de seguridad y los proveedores en los mapas de datos.** Las copias de datos en otros países crean obligaciones de transferencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique qué tipo de ley o sistema jurídico está en juego en un escenario y quién la hace cumplir.
 - Relacione cada tipo de propiedad intelectual con lo que protege y con los controles que necesita.
 - Reconoce los principios de privacidad, las restricciones a las transferencias transfronterizas y los deberes de notificación de brechas.
 - Distingue las leyes de los estándares del sector y de las obligaciones contractuales, como PCI DSS.
 - Elija la respuesta que incluye al asesor legal, conserve las pruebas y documente las decisiones.
+:::
 
 ## Resumen
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fintech team is about to start building a mobile app that lets customers link bank accounts and move money. The product owner asks for a security review "before launch". The security manager proposes something earlier: a one-day threat modeling workshop during design, when changing the architecture still costs little. Developers are doubtful, because they assume modeling means long documents. The manager must show how a small, structured session finds real problems, produces a short list of actions and keeps the model up to date.
+:::
 
 ## What you need to know
 
@@ -145,22 +145,72 @@ The cheapest branch for an attacker is often a flaw in the API. That points to t
 
 Record each accepted risk with an owner. Create tickets for mitigations. Add tests for each high threat. Revisit when the design changes or a new feature touches a trust boundary. Keep the session short, around two hours for a feature and one day for a system.
 
-## Common pitfalls
+:::predict Evidence: the mobile banking design has an external app, an identity service, a payment API, and a bank connection. The payment API accepts requests from the app and changes account balances. Which design boundary deserves a concrete review action first?
+The team should map the app to payment API trust boundary, identify the balance change as a high impact operation, and verify that the server enforces authenticated identity, authorization for the specific account, and a valid transaction state. The diagram should show where data crosses from the customer device into services that hold authority. A client interface can guide a user, but it cannot be the final authority for a money movement. Record the expected checks as requirements and assign owners before implementation. Then revisit the model when the flow or service responsibilities change. A threat model is useful here because it turns a specific flow into testable design decisions instead of a broad request to “make the app secure.”
+:::
 
+```oca-lab
+{
+  "id": "cissp-110-model-branch",
+  "type": "branch",
+  "title": "Review a money movement flow",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The design shows a mobile app sending a transfer request to a payment API. The client supplies an account identifier and amount. What should the team verify at this trust boundary?",
+      "choices": [
+        {
+          "label": "A client screen is enough because the user already signed in.",
+          "verdict": "avoid",
+          "outcome": "The design leaves an important check unverified.",
+          "explain": "Client supplied data and controls need server validation."
+        },
+        {
+          "label": "Require the service to authenticate the user and authorize the requested account before accepting a transfer.",
+          "verdict": "best",
+          "outcome": "The model names checks that belong on the service side.",
+          "explain": "The boundary is where the service must enforce the decision.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The service checks identity and account access. What should the team record next?",
+      "choices": [
+        {
+          "label": "Close the model because the API is behind a network boundary.",
+          "verdict": "avoid",
+          "outcome": "The business flow remains without a recorded review.",
+          "explain": "A network boundary does not replace service level authorization."
+        },
+        {
+          "label": "Document the expected authorization and transaction state checks as owned requirements.",
+          "verdict": "best",
+          "outcome": "The model becomes actionable and reviewable.",
+          "explain": "Owners can implement and verify the design decisions."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Modeling too late.** After release, changing the design is expensive.
 - **Focusing on tools and diagrams rather than threats.** The goal is findings and actions.
 - **Skipping trust boundaries.** Without them the analysis lacks structure.
 - **Excluding the developers.** They know the real flows.
 - **Never updating the model.** An outdated model gives false comfort.
 - **Treating STRIDE categories as a score.** They list threat types, not severity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a described threat to the STRIDE category and its violated property.
 - Know what PASTA, DREAD, attack trees and LINDDUN are for.
 - Place threat modeling early in design and describe its inputs and outputs.
 - Identify trust boundaries, entry points and assets on a diagram.
 - Choose the mitigation that addresses the threat in the design, not a bolt-on afterthought.
+:::
 
 ## Summary
 

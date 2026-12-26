@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.4
 lang: de
-title: "Den Datenlebenszyklus und Datenrollen verwalten"
-summary: "Datenrollen (Owner, Controller, Custodian, Processor, User, Subject), Erhebung, Speicherort, Pflege, Aufbewahrung, Remanenz und Vernichtung."
+title: Den Datenlebenszyklus und Datenrollen verwalten
+summary: Datenrollen (Owner, Controller, Custodian, Processor, User, Subject), Erhebung, Speicherort, Pflege, Aufbewahrung, Remanenz und Vernichtung.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/data_steward
+  title: Data steward (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - steward
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/object_reuse
+  title: Object reuse (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - object reuse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Versicherungsunternehmen speichert Schadensakten von Kunden in einem Kernsystem, Kopien davon in einem Data Warehouse, Auszüge auf Laptops von Analysten und Anhänge in E-Mails. Ein Kunde verlangt nach Datenschutzrecht die Löschung seiner Daten. Niemand kann sagen, wo alle Kopien liegen, wem welche Kopie gehört oder wie lange sie aufbewahrt werden darf. Gleichzeitig möchte ein Team für maschinelles Lernen ein Modell auf historischen Schadensfällen trainieren. Der Sicherheitsmanager wird beauftragt, den Datenlebenszyklus abzubilden, die Rollen zu benennen, die in jeder Phase entscheiden, und Kontrollen festzulegen, damit Daten von der Entstehung bis zur Vernichtung geschützt sind.
+:::
 
 ## Was Sie wissen müssen
 
@@ -125,22 +153,30 @@ Die Dokumentation der Entscheidung belegt die gebotene Sorgfalt und dient als Gr
 | Aufbewahrung | Läuft die Frist und wird sie überwacht? |
 | Vernichtung | Ist die Methode zugelassen und das Ergebnis dokumentiert? |
 
-## Häufige Fehler
+:::predict Nachweis: Ein Mitarbeiter möchte vor seinem Ausscheiden einen Kundendatenexport auf ein privates Gerät kopieren. Der Datensatz enthält regulierte Daten, hat ein genehmigtes Aufbewahrungsdatum und das Gerät wird nicht verwaltet. Was sollte der Dateneigentümer zuerst entscheiden?
+Die Kopie auf das private Gerät zunächst untersagen. Der Datensatz ist reguliert und das Gerät wird nicht verwaltet. Daher sollte der Eigentümer vor jeder Übertragung den rechtmäßigen Zweck und den Empfänger bestätigen. Gibt es einen berechtigten Bedarf, sollen nur die erforderlichen Felder über einen genehmigten, verwalteten Arbeitsbereich mit namentlich beschränktem Zugriff und Protokollierung übermittelt werden. Die Entscheidung und den Umgang mit der Aufbewahrung im Ticket festhalten.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Der Dateneigentümer sollte die nicht verwaltete Kopie untersagen, den Geschäftszweck und den berechtigten Empfänger bestätigen und anschließend einen genehmigten Übertragungsweg vorgeben. Entscheidungen zu Klassifizierung, rechtmäßiger Nutzung, Aufbewahrung, Zugriff und Löschung fallen in die Verantwortlichkeit des Dateneigentümers. Der Systemeigentümer betreibt die Plattform und kann Kontrollen umsetzen, darf aber keinen neuen Datenzweck eigenständig genehmigen. Im Ticket sollten Datensatz, anfragende Person, Zweck, Empfänger und benötigter Termin stehen. Der Eigentümer prüft, ob die Anfrage zur dokumentierten Klassifizierung und Aufbewahrungsregel passt. Ist der Zweck berechtigt, kann das Team einen verwalteten Arbeitsbereich verwenden, in dem nur namentlich benannte Mitarbeitende Zugriff haben und die Überwachung aktiviert ist. Fehlt ein berechtigter Zweck, wird die Anfrage abgelehnt und der Grund dokumentiert. Am Aufbewahrungsdatum wendet die zuständige Stelle das genehmigte Löschverfahren an und bewahrt den Erledigungsnachweis auf. Anhand dieser kurzen Entscheidungsspur kann ein Prüfer die geschäftliche Befugnis mit dem technischen Umgang verknüpfen. Außerdem verhindert sie, dass eine erfolgreiche Dateiübertragung als Beleg für ihre Angemessenheit gilt.
+
+:::warning Häufige Fehler
 - **Den Systemeigentümer für den Dateneigentümer halten.** Der Fachbereich entscheidet über die Daten, die IT betreibt das System.
 - **Kopien vergessen.** Extrakte, Backups und E-Mail-Anhänge existieren außerhalb des Hauptsystems.
 - **Pseudonymisierte Daten für anonym halten.** Existiert ein Schlüssel, bleiben es nach den meisten Gesetzen personenbezogene Daten.
 - **Übermäßige Aufbewahrung.** Daten endlos aufzubewahren erhöht Schaden bei Vorfällen und rechtliche Risiken.
 - **Den Zustand „In Use“ übergehen.** Daten im Arbeitsspeicher und in Analysewerkzeugen sind auf andere Weise exponiert.
 - **Keine Vernichtungsnachweise.** Prüfer werden einen Beleg verlangen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Benennen Sie die Lebenszyklusphasen und ordnen Sie jeweils Kontrollen zu.
 - Unterscheiden Sie Data Owner, Steward, Custodian, Controller, Processor und Data Subject.
 - Erkennen Sie Schutzmethoden für Daten im Ruhezustand, bei Übertragung und in Verwendung.
 - Wählen Sie Maskierung, Tokenisierung, Pseudonymisierung oder Anonymisierung passend zum Bedarf.
 - Wenden Sie Regeln zu Datenminimierung, Kartierung und Aufbewahrung auf ein Szenario an.
+:::
 
 ## Zusammenfassung
 

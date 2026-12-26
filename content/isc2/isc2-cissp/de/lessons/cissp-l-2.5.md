@@ -1,14 +1,37 @@
 ---
 id: cissp-l-2.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.5
 lang: de
-title: "Angemessene Aufbewahrung von Assets, End of Life und End of Support sicherstellen"
-summary: "Aufbewahrungspläne und Maßnahmen, wenn Hardware und Software das End of Life oder End of Support erreichen."
+title: Angemessene Aufbewahrung von Assets, End of Life und End of Support sicherstellen
+summary: Aufbewahrungspläne und Maßnahmen, wenn Hardware und Software das End of Life oder End of Support erreichen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Bezirksverwaltung betreibt ein Genehmigungssystem auf einem Serverbetriebssystem, dessen Hersteller den Support vor zwei Jahren eingestellt hat. Laut dem Anwendungsanbieter würde ein Upgrade mehr kosten als das Jahresbudget der Abteilung. Daher belässt das IT-Team den Server in einem isolierten VLAN und hofft auf das Beste. Unabhängig davon möchte ein Aktenverwalter Papierakten zu Genehmigungen, die älter als fünf Jahre sind, schreddern, um Platz zu sparen. Das Landesarchivgesetz schreibt jedoch vor, dass bestimmte Genehmigungen dreißig Jahre lang aufbewahrt werden müssen, und Steuerprüfungen können sieben Jahre zurückreichen. Der Sicherheitsmanager wird gebeten, eine Richtlinie für Aufbewahrung und Lebenszyklus zu erstellen, die sowohl Datensätze als auch Hardware und Software am Ende ihrer Lebensdauer abdeckt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -110,22 +133,78 @@ Der Nachweis enthält einen Eigentümer, eine Frist und kompensierende Kontrolle
 
 Ein Inventarfeld für das Support-Enddatum ermöglicht einen Bericht über Assets, deren Support in den nächsten 12, 24 und 36 Monaten ausläuft. Die Finanzabteilung erhält diesen Bericht für die Budgetplanung.
 
-## Häufige Fehler
+:::predict Nachweis: Der Herstellersupport für einen Server endet nächstes Quartal. Der Ersatz verzögert sich, und ein kritischer Patch ist verfügbar. Was sollte der Anlagenverantwortliche jetzt tun?
+Den kritischen Patch auf einem repräsentativen System prüfen und testen und anschließend die Bereitstellung mit einem Rücksetzplan einplanen. Während sich der Ersatz verzögert, sollte der Anlagenverantwortliche die Supportfrist, den zuständigen Genehmiger, kompensierende Kontrollen und einen mit Datum versehenen Ausmusterungsplan dokumentieren. Eine bloße Isolation stellt den Herstellersupport nicht wieder her und macht eine undokumentierte Ausnahme nicht vertretbar.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Das Supportende und die Patchgefährdung dokumentieren, den Dienstverantwortlichen benennen und eine zeitlich begrenzte Risikentscheidung festlegen. Der Verantwortliche sollte den Patch auf einem repräsentativen System prüfen, die Bereitstellung einplanen und einen getesteten Rücksetzweg vorhalten. Kann der Ersatz nicht vor Supportende eintreffen, sind Geschäftsbedarf, kompensierende Kontrollen, zuständiger Genehmiger und ein verbindlicher Ausmusterungstermin zu dokumentieren. Die Netzwerkerreichbarkeit auf erforderliche Gegenstellen beschränken, unnötige Dienste entfernen, Verwaltungszugriffe prüfen und die Überwachung während der Ausnahme verstärken. Diese Kontrollen verringern die Gefährdung, stellen aber den Herstellersupport nicht wieder her. Der Einkauf sollte den Ersatztermin früh genug erfahren, um Budget und Migrationskapazität bereitzustellen. Das Anlagenverzeichnis sollte die Ausnahme mit Gerätekennung, Softwareversion, Patchstatus, Supportfrist und Änderungsdatensatz verknüpfen. Nach der Bereitstellung prüft der Betrieb den Dienstzustand und bestätigt die gemeldete Version. Bei der Ausmusterung verifiziert das Team die Datenmigration, entfernt die Anlage aus Überwachungs- und Identitätssystemen und bereinigt die Datenträger nach dem genehmigten Verfahren der Organisation. Eine Ausnahme ohne Verantwortlichen oder Ablaufdatum ist kein Lebenszyklusplan.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-2-5-md",
+  "type": "branch",
+  "title": "Die Ausnahme für den Server ohne Support begrenzen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Der Ersatzserver verspätet sich, und der Support für das aktuelle System endet nächstes Quartal. Was gehört in die Ausnahme?",
+      "choices": [
+        {
+          "label": "Das System weiterbetreiben, ohne die Supportfrist zu dokumentieren.",
+          "verdict": "avoid",
+          "outcome": "Der Dienst läuft mit einer Version ohne Support weiter, ohne genehmigten Verantwortlichen oder Ablauf.",
+          "explain": "Ein getrenntes VLAN stellt weder Herstellerpatches noch eine überprüfbare Risikentscheidung bereit."
+        },
+        {
+          "label": "Verantwortlichen, Frist, Gefährdung, kompensierende Kontrollen und Ausmusterungstermin benennen.",
+          "verdict": "best",
+          "outcome": "Die Ausnahme benennt einen Verantwortlichen, Nachweise, Kontrollen und eine Ausmusterungsfrist.",
+          "explain": "Eine klar begrenzte Ausnahme macht die Gefährdung und den geplanten Ausstieg prüfbar.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ein Patch wurde eingeplant. Was schließt die Änderung ab?",
+      "choices": [
+        {
+          "label": "Davon ausgehen, dass die Bereitstellung erfolgreich war, weil niemand ein Problem gemeldet hat.",
+          "verdict": "avoid",
+          "outcome": "Die nicht unterstützte Version könnte weiter aktiv sein und das Anlagenverzeichnis falsch sein.",
+          "explain": "Die Änderung erst schließen, nachdem Bereitstellungsnachweise und Dienstzustand geprüft wurden."
+        },
+        {
+          "label": "Die bereitgestellte Version und den Dienstzustand prüfen und dann das Anlagenverzeichnis aktualisieren.",
+          "verdict": "best",
+          "outcome": "Bereitgestellte Version, Dienstzustand und Anlagenverzeichnis sind geprüft.",
+          "explain": "Eine Prüfung nach der Änderung belegt, dass der Patch die vorgesehene Anlage erreicht hat und der Dienst weiterhin nutzbar ist."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Eine einzige Aufbewahrungsfrist für alles.** Unterschiedliche Datensätze unterliegen unterschiedlichen rechtlichen Vorgaben.
 - **Missachtung der Höchstaufbewahrung im Datenschutzrecht.** Das unbegrenzte Speichern von Daten kann einen Rechtsverstoß darstellen.
 - **Betrieb nicht unterstützter Systeme ohne Plan.** Eine undokumentierte Ausnahme ist ein ungesteuertes Risiko.
 - **Backups überdauern den Aufbewahrungsplan.** Alte Backups können gelöschte Daten wieder einführen.
 - **Fehlender Legal-Hold-Prozess.** Routinemäßige Löschungen können Beweismittel vernichten.
 - **Vergessen, dass langlebige Daten lesbare Formate und Schlüssel benötigen.**
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Leiten Sie eine Aufbewahrungsentscheidung aus Gesetz, Vertrag, Datenschutzgrenzen und geschäftlichem Bedarf ab.
 - Kennen Sie den Unterschied zwischen EOL und EOS und wissen Sie, warum nicht unterstützte Systeme riskant sind.
 - Wählen Sie kompensierende Kontrollen, wenn ein sofortiger Austausch nicht möglich ist.
 - Berücksichtigen Sie Backups, Archive und Legal Holds bei Überlegungen zur Aufbewahrung.
 - Wählen Sie Antworten, die eine Risikoakzeptanz mit Eigentümer und Ablaufdatum dokumentieren.
+:::
 
 ## Zusammenfassung
 

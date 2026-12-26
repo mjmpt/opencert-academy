@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A government agency outsources development of a citizen benefits portal. The supplier says the application is "secure by design" and passes its own scans. The agency's CISO is asked to sign off before launch. She does not want to rely on assurances. She needs evidence: which security requirements the portal meets, how changes to the code are controlled and recorded, which risks remain and who has accepted them. She also wants measures that will show, after launch, whether software security is improving or declining. This lesson covers how to assess the effectiveness of software security.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,28 @@ Post-launch metrics: monthly report on open findings, time to fix, recurring typ
 
 The CISO's team samples 25 merges to the main branch and confirms each had a different reviewer from the author, passing checks and a linked ticket. One merge bypassed review during an outage; it is recorded as an emergency change and reviewed afterward.
 
-## Common pitfalls
+:::predict The benefits portal reports that all security scans ran, but the assessment sample finds unresolved high findings with no owner or retest evidence. What conclusion is supported?
+The evidence supports that scanning occurred, not that the findings were effectively managed. Record the gaps, assign accountable owners and due dates, assess residual risk, and require retest evidence after fixes. Report scan activity separately from remediation and verified outcomes.
+:::
 
+An assessment should distinguish evidence of control design from evidence of operating effectiveness. A written rule may require independent review, but sampled merge records show whether reviews actually occurred and whether exceptions were handled. Likewise, a scanner report can show findings at a point in time, while remediation tickets and retest results show how the organization responded. Define the population and sampling method so another reviewer can reproduce the assessment. Record evidence dates because a report from before a major release may no longer describe the current service. Findings should state the condition, supporting evidence, impact and accountable owner. Recommendations should be practical and linked to a risk treatment decision. A partially met requirement may need more evidence, a corrective action or a formally accepted residual risk. Metrics help compare periods, but the team should interpret changes in scope and severity before drawing conclusions. A rising count may reflect better detection, while a falling count may reflect missing coverage. The assessment report should explain the basis for its conclusions.
+
+:::warning Common pitfalls
 - **Accepting supplier claims without evidence.** Ask for traceability, test results and logs.
 - **Counting scans instead of results.** Measure fixes, time and recurrence.
 - **No defined standard.** Without testable requirements, "secure" cannot be verified.
 - **Ignoring change control evidence.** Uncontrolled changes undo tested security.
 - **Logging secrets or too much personal data.** Logs then become a risk themselves.
 - **Risk acceptance by the wrong person.** The accountable owner must accept residual risk.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a verification standard such as ASVS supports assessment.
 - Identify evidence that shows software security is effective.
 - Describe auditing and logging of code and configuration changes.
 - Apply risk analysis and treatment to software findings.
 - Choose metrics that show software security trends.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.8
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.8
 lang: de
-title: "Personalsicherheit: Überprüfung, Vereinbarungen, Einarbeitung, Versetzungen, Austritt und Dritte"
-summary: "Kontrollen über den gesamten Lebenszyklus von Mitarbeitenden, von der Hintergrundprüfung bis zum Austritt, sowie Vereinbarungen mit Anbietern und Auftragnehmern."
+title: 'Personalsicherheit: Überprüfung, Vereinbarungen, Einarbeitung, Versetzungen, Austritt und Dritte'
+summary: Kontrollen über den gesamten Lebenszyklus von Mitarbeitenden, von der Hintergrundprüfung bis zum Austritt, sowie Vereinbarungen mit Anbietern
+  und Auftragnehmern.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/separation_of_duty
+  title: Separation of duty, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - separation of duty
+- url: https://csrc.nist.gov/glossary/term/insider_threat
+  title: Insider threat, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - insider threat
+- url: https://csrc.nist.gov/glossary/term/personnel_security
+  title: Personnel security (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - personnel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Bank stellt über eine Personalvermittlung einen Datenbankadministrator ein. In Woche zwei wird er in ein Projekt versetzt, das ihm Produktionszugriff verschafft, und niemand prüft, ob die Sicherheitsüberprüfung der Agentur dem Bankstandard entspricht. Sechs Monate später wechselt er in ein anderes Team, behält jedoch die Rechte des alten Projekts. Ein Jahr später kündigt er an einem Freitagnachmittag im Unfrieden und darf bis zum Ende des Arbeitstages mit Administratorrechten weiterarbeiten. Am Montagmorgen fehlt ein Bestand an Kundendatensätzen. Personalabteilung, IT und Sicherheit dachten jeweils, ein anderes Team sei für die Übergabe zuständig. Der Sicherheitsmanager wird beauftragt, Kontrollen aufzubauen, die den gesamten Lebenszyklus der Zusammenarbeit mit der Organisation abdecken.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,22 +124,74 @@ T+7 Tage   Bestätigung, dass in keinem System Restzugriffe verbleiben
 
 Eine Zugriffsüberprüfung exportiert die Berechtigungen jedes Nutzers, vergleicht sie mit der Rollenvorlage und markiert Abweichungen. Beim Datenbankadministrator aus dem Szenario würden die alte Projektrolle und die neue Teamrolle sichtbar, und die Überprüfung würde die alte Rolle entfernen.
 
-## Häufige Fehler
+:::predict Eine Auftragnehmerin wechselt von der Unterstützung des Helpdesks zum Datenbankbetrieb, doch ihre alte Rolle im Ticketsystem ist weiterhin aktiv. Was sollte die Führungskraft vor Beginn der neuen Aufgaben tun?
+Die neue Rolle mit der Führungskraft prüfen, nicht mehr benötigte Zugriffe entfernen, nur die erforderlichen Datenbankberechtigungen genehmigen und die Änderung dokumentieren. Prüfen, ob die Sicherheitsüberprüfung und die Vereinbarung der Auftragnehmerin den Anforderungen der Rolle entsprechen. Ein Wechsel ist eine zugriffsrelevante Änderung, die geprüft werden muss, und nicht bloß eine zusätzliche Gruppenzuweisung.
+:::
+```oca-lab
+{
+  "id": "cissp-1-8-personnel-transfer",
+  "type": "branch",
+  "title": "Zugriffe bei einem Rollenwechsel überprüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Eine Auftragnehmerin wechselt vom Helpdesk zum Datenbankbetrieb und hat weiterhin die alten Berechtigungen für das Ticketsystem. Was sollte die Führungskraft beantragen?",
+      "choices": [
+        {
+          "label": "Den alten Zugriff beibehalten und weitreichende Datenbankadministratorrechte hinzufügen.",
+          "verdict": "avoid",
+          "outcome": "Die Auftragnehmerin sammelt Berechtigungen an, die nichts mit ihrer neuen Rolle zu tun haben.",
+          "explain": "Zugriffe hinzuzufügen, ohne veraltete Rechte zu entfernen, verstößt gegen das Prinzip der geringsten Berechtigung."
+        },
+        {
+          "label": "Die neuen Aufgaben prüfen, unnötige Zugriffe entfernen und die minimal erforderliche Datenbankrolle genehmigen.",
+          "verdict": "best",
+          "outcome": "Die Berechtigungen entsprechen den aktuellen Aufgaben der Auftragnehmerin.",
+          "explain": "Ein Wechsel erfordert eine Neubewertung der Zugriffe und eine dokumentierte Rollenänderung.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die Agentur bestätigt die Identitätsprüfung, kann aber nicht bestätigen, dass die Auftragnehmerin die aktuellen Vertraulichkeitsbedingungen unterzeichnet hat. Was muss vor der Vergabe privilegierter Zugriffe geschehen?",
+      "choices": [
+        {
+          "label": "Die vorgeschriebenen Prüfungen und Vereinbarungen mit der Personalabteilung oder dem Einkauf verifizieren und anschließend das Genehmigungsverfahren durchlaufen.",
+          "verdict": "best",
+          "outcome": "Die personellen Voraussetzungen werden vor der Vergabe erweiterter Zugriffe bestätigt.",
+          "explain": "Beschäftigte von Drittanbietern müssen die rollenbezogenen Anforderungen der Organisation erfüllen."
+        },
+        {
+          "label": "Zugriff gewähren, weil die Agentur die Arbeitskraft gestellt hat.",
+          "verdict": "avoid",
+          "outcome": "Eine vorgeschriebene Personalkontrolle ist noch nicht verifiziert.",
+          "explain": "Die Einbindung eines Lieferanten überträgt die Verantwortung der Organisation nicht auf diesen."
+        }
+      ]
+    }
+  }
+}
+```
+### Dokumentation des Rollenwechsels
 
+Die Führungskraft erstellt einen Antrag auf Rollenwechsel mit Angaben zur Auftragnehmerin, zur bisherigen und neuen Rolle, zur verantwortlichen Kontaktperson und zum Wirksamkeitsdatum. Die Helpdesk-Gruppe wird entfernt, die Datenbankaufgaben werden einem eingeschränkten Zugriffsprofil zugeordnet und die datenbankverantwortliche Person genehmigt den Antrag. Die Personalabteilung oder der Einkauf bestätigt, dass die Sicherheitsüberprüfung und die unterzeichneten Bedingungen die neue Sensibilität abdecken. Die IT setzt die Änderung um und dokumentiert den Abschluss; die Führungskraft überprüft, dass der alte Zugriff entfernt wurde. So entsteht eine klare Übergabe zwischen geschäftlicher Genehmigung, Personalprüfungen und technischer Umsetzung.
+
+:::warning Häufige Fehler
 - **Auftragnehmer anders behandeln.** Sie verfügen oft über privilegierte Zugriffe bei schwächerer Überprüfung.
 - **Kontolöschung bei Austritten verzögern.** Bei einem feindseligen Austritt können Stunden entscheidend sein.
 - **Angesammelte Berechtigungen.** Versetzungen ohne Bereinigung erzeugen mächtige Konten, die niemand im Blick hat.
 - **Einmal prüfen und nie wieder.** Sensible Rollen erfordern im gesetzlichen Rahmen regelmäßige Nachprüfungen.
 - **Geteilte Konten und Dienstkonten ignorieren, die ein Ausscheidender kannte.** Rotieren Sie diese Zugangsdaten.
 - **Die Sicherheit handelt allein.** Personal- und Rechtsabteilung müssen bei Überprüfungen, Sanktionen und Überwachung eingebunden werden.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie Kontrollen den Lebenszyklusphasen zu: Überprüfung, Einarbeitung, Versetzung, Austritt.
 - Erklären Sie Funktionstrennung, Vier-Augen-Prinzip, Job Rotation und verpflichtenden Urlaub sowie deren Schutzwirkung.
 - Wählen Sie die Antwort, die bei Kündigungen einen umgehenden Zugriffsentzug und die Abstimmung mit der Personalabteilung vorsieht.
 - Wenden Sie Regeln für externes Personal mit Sponsoren, Überprüfung und Befristung an.
 - Erkennen Sie NDAs, Vereinbarungen zur zulässigen Nutzung und Sanktionen als Teil des Kontrollrahmens.
+:::
 
 ## Zusammenfassung
 

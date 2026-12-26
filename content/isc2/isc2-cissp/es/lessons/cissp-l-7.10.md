@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.10
 lang: es
-title: "Implementar estrategias de recuperación"
-summary: "Tipos de copias de seguridad y estrategias de almacenamiento, opciones de sitio de recuperación, múltiples sitios de procesamiento, resiliencia del sistema, alta disponibilidad, calidad de servicio y tolerancia a fallos, elegidos para cumplir los objetivos de RTO y RPO."
+title: Implementar estrategias de recuperación
+summary: Tipos de copias de seguridad y estrategias de almacenamiento, opciones de sitio de recuperación, múltiples sitios de procesamiento, resiliencia
+  del sistema, alta disponibilidad, calidad de servicio y tolerancia a fallos, elegidos para cumplir los objetivos de RTO y RPO.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/hot_site
+  title: Hot site (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - hot site
+- url: https://csrc.nist.gov/glossary/term/redundant_array_of_independent_disks
+  title: Redundant array of independent disks (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - redundant array
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una farmacia en línea de tamaño medio completa un análisis de impacto en el negocio. El sistema de pedidos puede estar caído como máximo dos horas y puede perder como máximo cinco minutos de pedidos. El sistema financiero puede estar caído hasta tres días y perder como máximo un día de datos. La configuración actual de la empresa no cumple ninguno de los dos objetivos: copias de seguridad nocturnas en un NAS de la misma sala de servidores y ningún segundo sitio. Cuando la directora financiera ve las cifras, pide al director de TI una estrategia de recuperación para cada sistema, con costes, antes de la próxima reunión presupuestaria. Esta lección cubre los bloques básicos: copias de seguridad, sitios, resiliencia, alta disponibilidad y tolerancia a fallos.
+:::
 
 ## Lo que necesita saber
 ### Los objetivos de recuperación determinan la estrategia
@@ -91,22 +120,30 @@ Todos los sistemas
 
 El director de TI lo confirma con una prueba: el cambio al sitio de respaldo del sistema de pedidos tarda 47 minutos, y la pérdida de datos en la prueba es inferior a un minuto. La restauración financiera tarda 9 horas. Ambos cumplen sus objetivos, y los resultados se incluyen en el informe de continuidad del negocio.
 
-## Errores comunes
+### Conciliar la evidencia de recuperación del sistema de pedidos
 
+La base de datos de pedidos de la farmacia informa que una réplica en la región alternativa está en buen estado, pero el ejercicio trimestral de restauración descubre que la imagen de la aplicación allí usa una configuración antigua. La meta del negocio es restaurar el servicio en dos horas y perder como máximo cinco minutos de pedidos. El estado de replicación por sí solo no demuestra que el servicio completo pueda cumplir el RTO, y tampoco protege contra todas las formas de corrupción. La persona responsable de recuperación registra el punto de replicación observado, mide cuánto tarda en iniciarse la aplicación con la configuración actual y pide a la persona responsable de pedidos que verifique una muestra de los pedidos recuperados. El equipo también confirma que sigue disponible una copia de seguridad inmutable por si los datos replicados no se pueden usar. Registra el tiempo de restauración y el punto de recuperación medidos frente a las metas, y asigna la actualización de la imagen y la repetición del ejercicio. Esta evidencia justifica la estrategia con más claridad que un estado verde de las copias de seguridad. También distingue una copia rápida de un servicio de negocio recuperable y conserva una vía de recuperación independiente para datos dañados o eliminados.
+
+:::predict La réplica de la base de datos de pedidos está actualizada, pero la región alternativa tiene una configuración antigua de la aplicación. Las metas del negocio son un RTO de dos horas y un RPO de cinco minutos. ¿Basta el estado de la réplica para afirmar que se está preparado para la recuperación?
+No. Mida la restauración del servicio completo con la configuración correcta de la aplicación, haga que la persona responsable del negocio verifique los pedidos recuperados y compare el tiempo transcurrido y la pérdida de datos con ambas metas. Conserve la copia de seguridad inmutable como una opción de recuperación independiente, porque la replicación también puede copiar datos dañados o eliminados.
+:::
+
+:::warning Errores comunes
 - **Tratar RAID o la replicación como copia de seguridad.** Ambos copian los borrados y la corrupción.
 - **Copias en la misma sala que los servidores.** Un incendio o un ataque de ransomware se lleva ambas.
 - **No probar nunca las restauraciones.** Las copias sin probar suelen fallar cuando hacen falta.
 - **Elegir un sitio frío para un sistema con un RTO de dos horas.** Ajuste el sitio al RTO.
 - **Acuerdos recíprocos sin comprobar la capacidad.** El socio puede verse afectado por el mismo suceso.
 - **Olvidar la seguridad de las copias.** Los atacantes van a por las consolas y las cuentas de copia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione el RTO, el RPO y el MTD con las decisiones de recuperación.
 - Compare las copias completas, incrementales y diferenciales y lo que necesitan para restaurar.
 - Elija entre sitios caliente, templado, frío, móvil, recíproco y de recuperación en la nube.
 - Distingue la tolerancia a fallos, la alta disponibilidad y la resiliencia; conoce los niveles de RAID.
 - Explique por qué importan las copias sin conexión o inmutables y las restauraciones de prueba.
+:::
 
 ## Resumen
 

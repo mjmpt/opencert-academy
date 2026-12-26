@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.6
 lang: es
-title: "Políticas, estándares, procedimientos, directrices y líneas base"
-summary: "La jerarquía de documentos, quién aprueba cada nivel, cómo se relacionan entre sí y cómo mantenerlos actualizados."
+title: Políticas, estándares, procedimientos, directrices y líneas base
+summary: La jerarquía de documentos, quién aprueba cada nivel, cómo se relacionan entre sí y cómo mantenerlos actualizados.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+  title: SP 800-12 Rev. 1, An Introduction to Information Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - information security
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - baseline configuration
+- url: https://csrc.nist.gov/glossary/term/security_policy
+  title: Security policy (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - security policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una startup de tecnología sanitaria ha pasado de 20 a 300 empleados en dos años. Durante una auditoría de un cliente, el evaluador pide ver la "política de seguridad de la información", el "estándar de contraseñas" y el "procedimiento para revocar accesos". La startup presenta un único documento de 40 páginas que mezcla intenciones generales, configuraciones concretas, capturas de pantalla paso a paso y consejos personales. Nadie sabe qué partes son obligatorias, quién las aprobó o cuándo se revisaron por última vez. El auditor escribe un hallazgo. Al nuevo responsable de seguridad se le pide rehacer el conjunto de documentación para que directivos, administradores y personal general reciban lo que necesitan.
+:::
 
 ## Lo que necesita saber
 ### La jerarquía de la documentación
@@ -100,22 +128,74 @@ Caduca:           2027-03-31 (sustituir el controlador, proyecto PRJ-88)
 
 Un calendario enumera cada documento, su responsable, la fecha de aprobación y la siguiente revisión. Los desencadenantes fuera del calendario incluyen un incidente grave, una fusión, una nueva normativa o una nueva tecnología. El historial de versiones registra qué cambió y quién lo aprobó. Los documentos retirados se archivan para la auditoría.
 
-## Errores comunes
+:::predict Una persona administradora descubre que el procedimiento escrito indica desactivar cuentas en un día, mientras que la política aprobada exige eliminarlas sin demora y la norma de identidad establece un límite de cuatro horas. ¿Qué instrucción rige el trabajo?
+La norma de cuatro horas es el control obligatorio específico, y el procedimiento debe corregirse para que coincida. La persona administradora aplica el requisito aprobado más estricto, registra la discrepancia y remite la corrección del documento a su responsable. Un procedimiento no puede debilitar una política o norma de manera tácita.
+:::
+```oca-lab
+{
+  "id": "cissp-1-6-doc-control",
+  "type": "branch",
+  "title": "Resolver un procedimiento de acceso contradictorio",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un procedimiento permite eliminar una cuenta el siguiente día hábil, pero la norma de acceso aprobada exige hacerlo en un plazo de cuatro horas. ¿Qué debe hacer la persona administradora de guardia?",
+      "choices": [
+        {
+          "label": "Aplicar el límite de cuatro horas e informar del conflicto en el procedimiento a su responsable.",
+          "verdict": "best",
+          "outcome": "El acceso se elimina dentro del plazo obligatorio y se registra la brecha documental.",
+          "explain": "Un procedimiento no puede rebajar el control exigido por una norma aprobada.",
+          "next": "second"
+        },
+        {
+          "label": "Seguir el procedimiento porque describe los pasos operativos.",
+          "verdict": "avoid",
+          "outcome": "La cuenta podría permanecer activa más allá del límite aprobado.",
+          "explain": "El detalle operativo no autoriza un requisito menos estricto."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La persona responsable del procedimiento pregunta cómo resolver la discrepancia. ¿Cuál es la vía de actualización adecuada?",
+      "choices": [
+        {
+          "label": "Permitir que cada persona administradora elija un plazo según su carga de trabajo.",
+          "verdict": "avoid",
+          "outcome": "La eliminación de cuentas sería incoherente entre los equipos.",
+          "explain": "La discreción del personal no puede sustituir un límite obligatorio aprobado."
+        },
+        {
+          "label": "Pida a la persona responsable del documento que revise y apruebe el procedimiento y después comunique el cambio.",
+          "verdict": "best",
+          "outcome": "Los pasos escritos coinciden con el requisito que rige.",
+          "explain": "La revisión controlada conserva la responsabilidad, la aprobación y un registro operativo útil."
+        }
+      ]
+    }
+  }
+}
+```
+### Cerrar la brecha documental
 
+La persona administradora registra el conflicto en el sistema de cambios e incluye enlaces a la norma aprobada y al procedimiento obsoleto. La acción inmediata sobre la cuenta respeta el límite de cuatro horas. La persona responsable del documento comprueba si otros equipos usan el mismo procedimiento, actualiza los pasos y el historial de aprobaciones, e informa a quienes operan el sistema cuándo entra en vigor la revisión. Una fecha de revisión y una persona responsable identificada evitan que la corrección quede como un archivo sin seguimiento. El personal puede seguir usando una pauta como consejo útil, pero no debe presentarse como una regla obligatoria ni utilizarse para anular la norma aprobada.
+
+:::warning Errores comunes
 - **Mezclar las capas.** Una política llena de comandos caduca rápido y confunde a los directivos.
 - **Políticas que nadie aprobó ni leyó.** Un documento sin aprobar no tiene autoridad, y uno que nadie lee no se seguirá.
 - **Sin cumplimiento.** Las normas sin consecuencias ni monitorización son deseos.
 - **Excepciones permanentes.** Fije una caducidad y controles compensatorios.
 - **Tratar las directrices como obligatorias.** Las directrices son consejos, y el examen espera que sepa la diferencia.
 - **Copiar una plantilla sin cambios.** La política debe ajustarse al riesgo, la cultura y el entorno legal de la organización.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Clasifique un enunciado dado como política, estándar, línea base, procedimiento o directriz.
 - Sabe que la alta dirección aprueba la política y es responsable de ella.
 - Reconoce el valor de adaptar una línea base y de documentar las desviaciones.
 - Comprende el ciclo de vida de la política: necesidad, redacción, aprobación, comunicación, cumplimiento y revisión.
 - Elija respuestas que relacionen los documentos con los objetivos del negocio y las obligaciones legales.
+:::
 
 ## Resumen
 

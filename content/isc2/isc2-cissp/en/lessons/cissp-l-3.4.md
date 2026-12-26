@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering firm issues new laptops to staff who handle design files for a defense customer. The customer requires that devices can prove they booted trusted software, that disks are encrypted with keys that cannot be copied off the machine, and that a malicious program cannot read the memory of other programs. The security architect must explain to the endpoint team which hardware and operating system features deliver these properties, and how they work together. At the same time, a server team asks whether virtual machines on shared hosts are separate enough for different customers' workloads.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,32 @@ For different customers' workloads, the team decides: VM-level isolation on sepa
 
 Keep the management network separate, use MFA and role-based access for administrators, patch promptly, remove unused services, enable logging to a central system and restrict VM escape paths such as unneeded shared devices.
 
-## Common pitfalls
+:::predict Evidence: A laptop’s disk key is sealed to expected boot measurements, but a firmware update changes those measurements and the user cannot start the device. What should endpoint operations verify?
+Verify the firmware update is approved and compare the device’s measured boot state with the expected baseline. Use the authorized recovery-key process to restore access, then confirm the boot chain and encryption status. Keep secure boot enabled; if trust cannot be established, isolate the laptop from sensitive work and escalate through endpoint support.
+:::
 
+### Worked example: Applying the decision
+
+Check the approved update record and device recovery procedure before changing boot settings. The TPM protects key release according to configured platform state; it does not determine whether an update is authorized. Confirm the device identity, current firmware version, expected measured boot state, and whether the update was signed and approved. Use the organization’s escrowed recovery process to restore access, then verify the device’s boot chain and encryption status. Do not disable secure boot as a routine shortcut. If recovery succeeds, compare measurements with the approved baseline and collect attestation evidence. If it fails, isolate the laptop from sensitive work until support can establish a trusted state. The incident record should connect the update, affected device, recovery action, and final verification. A separate service test should confirm that the recovery key is available to authorized support staff and that access is logged. This scenario separates three duties: firmware integrity, key protection, and business continuity. Each needs its own evidence. A TPM can help enforce the expected state, while endpoint management and documented recovery procedures provide operational control around it.
+
+
+
+:::warning Common pitfalls
 - **Assuming a TPM alone encrypts data.** It protects keys. Encryption software uses it.
 - **Treating containers as equivalent to VMs.** They share a kernel.
 - **Ignoring firmware.** Compromised firmware survives operating system reinstalls.
 - **Trusting hardware features without patching.** Microcode and firmware need updates.
 - **Forgetting recovery keys.** Lost recovery keys can destroy access to data.
 - **Believing hardware ends side channels.** They require layered mitigation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe what a TPM, HSM, secure boot, measured boot and attestation provide.
 - Explain memory protection techniques such as DEP, ASLR and process isolation.
 - Compare VM and container isolation.
 - Understand the role of a trusted execution environment.
 - Choose the hardware feature that fits a requirement such as key protection or boot integrity.
+:::
 
 ## Summary
 

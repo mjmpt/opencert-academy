@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.11
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.11
 lang: es
-title: "Gestión del riesgo de la cadena de suministro: proveedores, hardware, software y prestadores de servicios"
-summary: "Los riesgos de terceros y de componentes, cómo evaluar a los proveedores y qué aportan los requisitos mínimos de seguridad y las SBOM."
+title: 'Gestión del riesgo de la cadena de suministro: proveedores, hardware, software y prestadores de servicios'
+summary: Los riesgos de terceros y de componentes, cómo evaluar a los proveedores y qué aportan los requisitos mínimos de seguridad y las SBOM.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - supply chain
+- url: https://csrc.nist.gov/glossary/term/supply_chain_risk_management
+  title: Supply chain risk management, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - supply chain risk management
+- url: https://www.cisa.gov/sbom
+  title: Software Bill of Materials (CISA)
+  checked: 2026-11-23
+  expect:
+  - software bill of materials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un hospital compra bombas de infusión a un fabricante que utiliza un componente de firmware de terceros. Tres meses después de la instalación se publica una vulnerabilidad en ese componente. El hospital no puede saber cuáles de sus dispositivos lo contienen, el fabricante tarda en responder y el contrato no concede ningún derecho a pedir información. Al mismo tiempo, el proveedor de facturación en la nube del hospital anuncia un cambio de subcontratista en otro país. El comité de riesgos pide al responsable de seguridad que construya un programa para que el riesgo de los proveedores se entienda antes de la compra, se gestione durante el contrato y se resuelva de forma limpia al terminar la relación.
+:::
 
 ## Lo que necesita saber
 ### Qué es el riesgo de la cadena de suministro
@@ -107,22 +135,26 @@ Con una SBOM en el sistema de activos, el equipo busca el componente vulnerable,
 
 El aviso del proveedor de nube activa una revisión: nueva ubicación y nueva legislación, flujos de datos, certificación del nuevo subcontratista, derechos contractuales para oponerse. La decisión queda documentada. Si el riesgo no es aceptable, se usa la cláusula de salida del contrato.
 
-## Errores comunes
+:::predict Evidencia: un fabricante de bombas de infusión no puede identificar qué dispositivos entregados contienen un componente de firmware de terceros sobre el que acaba de emitirse un aviso, y el contrato del hospital no concede el derecho a solicitar detalles de los componentes. ¿Qué deben exigir Compras y Seguridad para la próxima renovación?
+El hospital debe clasificar al fabricante como crítico, exigir un inventario de componentes utilizable, como una SBOM, e incluir en el contrato condiciones de notificación de vulnerabilidades, compromisos de respuesta, pruebas y soporte durante la salida. Operaciones debe registrar cada dispositivo y su versión de firmware para poder relacionar un aviso con el equipo instalado. Hasta conocer las unidades afectadas, el equipo debe pedir al proveedor una evaluación delimitada y aplicar, cuando sea necesario, medidas compensatorias aprobadas clínicamente. Un certificado por sí solo no permite determinar si ese producto y esa versión contienen el componente. La renovación debe dar al hospital un método repetible para obtener esa respuesta y coordinar actualizaciones seguras sin interrumpir la atención a pacientes.
+:::
 
+:::warning Errores comunes
 - **Evaluar solo en el momento de la compra.** Los proveedores cambian con el tiempo. Hay que vigilarlos y volver a evaluarlos.
 - **Aceptar un certificado sin comprobar su alcance.** Un informe de auditoría puede excluir el servicio que usted usa.
 - **Ignorar a las cuartas partes.** Los subcontratistas también pueden tener sus datos.
 - **No tener plan de salida.** Depender de alguien sin una vía de escape le da al proveedor todo el poder de negociación.
 - **Cuestionarios sin seguimiento.** Las respuestas necesitan revisión y evidencias en los proveedores críticos.
 - **Olvidar el código abierto.** Los componentes gratuitos también forman parte de la cadena de suministro.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los riesgos de la cadena de suministro en hardware, software y servicios, y seleccione los controles adecuados.
 - Conoce la finalidad de las SBOM, del derecho de auditoría, de los SLA y de los informes de garantía independientes.
 - Elija una diligencia debida proporcional a la criticidad del proveedor.
 - Incluya las condiciones de seguridad en los contratos y planifique el seguimiento y la salida.
 - Reconoce que sigue siendo responsable de los datos aunque los trate un proveedor.
+:::
 
 ## Resumen
 

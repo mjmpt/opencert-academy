@@ -1,14 +1,48 @@
 ---
 id: cissp-l-3.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.5
 lang: de
-title: "Schwachstellen von Sicherheitsarchitekturen und Lösungselementen"
-summary: "Schwachstellen von Client-, Server-, Datenbank-, Kryptografie-, ICS-, Cloud-, verteilten, IoT-, Microservice-, Container-, Serverless-, Embedded-, Edge- und virtualisierten Systemen."
+title: Schwachstellen von Sicherheitsarchitekturen und Lösungselementen
+summary: Schwachstellen von Client-, Server-, Datenbank-, Kryptografie-, ICS-, Cloud-, verteilten, IoT-, Microservice-, Container-, Serverless-,
+  Embedded-, Edge- und virtualisierten Systemen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  title: SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - operational technology
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: SP 800-190, Application Container Security Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - container
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: SP 800-145, The NIST Definition of Cloud Computing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cloud computing
+- url: https://csrc.nist.gov/glossary/term/aggregation
+  title: Aggregation (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - aggregation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Wasserversorger verbindet sein Steuerungsnetzwerk mit dem Unternehmensnetzwerk, damit Führungskräfte Produktions-Dashboards einsehen können. Ein Cloud-Migrationsprojekt verlagert die Abrechnungsanwendung in Container und eine verwaltete Datenbank. Eine Produktgruppe integriert eine Kamera mit Weboberfläche in ein Endkundenprodukt. Bei einem Design Review merkt ein Prüfer an, dass alle drei Projekte ein gemeinsames Muster aufweisen: Jede Architektur führt Schwachstellen ein, die nicht aus Programmierfehlern stammen, sondern aus der Struktur des Entwurfs. Die Sicherheitsarchitektin muss diese Schwachstellen je nach Architekturtyp identifizieren, reduzieren und entscheiden, was behoben, was kompensiert und was akzeptiert werden soll.
+:::
 
 ## Was Sie wissen müssen
 
@@ -96,22 +130,30 @@ Daten fließen ausschließlich vom Steuerungsnetz zum DMZ-Historian. Geschäftsb
 
 Für die Abrechnungsanwendung: Images in der Pipeline scannen, signieren, mit einem Non-Root-Benutzer und schreibgeschütztem Root-Dateisystem bereitstellen, Netzwerkrichtlinien anwenden, sodass Web-Pods nur App-Pods erreichen, Geheimnisse im Plattform-Vault speichern und einschränken, wer Cluster-Einstellungen ändern darf. Der Zugriff auf die verwaltete Datenbank nutzt private Endpunkte und identitätsbasierte Authentifizierung statt gemeinsamer Passwörter.
 
-## Häufige Fehler
+### Architekturbefunde vergleichen
 
+Bei einer Entwurfsprüfung sollten das betroffene Betriebsmittel, die überschrittene Grenze, die mögliche Schwachstellenbedingung und die geschäftlichen Folgen festgehalten werden. „Cloudspeicher ist riskant“ ist zu ungenau, um eine Änderung anzuleiten. „Der Bucket für Abrechnungsexporte ist über eine von unabhängigen Diensten verwendete Identität erreichbar“ benennt einen Zugriffsweg, den eine zuständige Person prüfen kann. Unterscheiden Sie inhärente Einschränkungen von Konfigurationsfehlern. Für einen älteren Controller gibt es möglicherweise keinen sicheren Patchpfad. Eine offengelegte Verwaltungskonsole benötigt dagegen eventuell nur einen eingeschränkten Zugangsweg und stärkere Authentifizierung. Die Maßnahmen können verschieden sein. Für beide Befunde braucht es jedoch eine verantwortliche Person, einen Fälligkeitstermin und Nachweise dafür, dass die ausgleichende Kontrolle funktioniert. Bewerten Sie nach wesentlichen Änderungen erneut, denn neue Integrationen können eine Grenze wieder öffnen, die eine frühere Prüfung geschlossen hatte.
+
+:::predict Nachweis: Das Versorgungs-Dashboard überschreitet die Grenze zwischen Unternehmens-IT und einer Steuerungsumgebung. Der Abrechnungsdienst ergänzt Container und eine verwaltete Datenbank. Was sollte die prüfende Person zuerst überprüfen?
+Erfassen Sie zuerst die Datenflüsse und Vertrauensgrenzen beider Architekturen, bevor Sie Komponenteneinstellungen als Sicherheitsnachweis akzeptieren. Prüfen Sie beim Versorgungsbetrieb den Pfad zum Historian, die OT-Grenze und die Unabhängigkeit der Sicherheitsfunktionen. Prüfen Sie bei der Abrechnung die Containeridentität, Herkunft der Images, Laufzeitberechtigungen, Datenbankzugriffe und Auditabdeckung. Bewerten Sie jeden Befund nach seinen betrieblichen Auswirkungen und testen Sie die jeweilige Kontrolle an der Grenze.
+:::
+
+:::warning Häufige Fehler
 - **Annehmen, guter Code beseitige Architekturrisiken.** Fehler im Design bleiben bestehen.
 - **OT wie IT behandeln.** Patchen und Scannen können Prozesse stören. Safety geht vor.
 - **Dem Cloud-Anbieter für alles vertrauen.** Die Konfiguration durch den Kunden bleibt Ihre Pflicht.
 - **Aggregation und Inferenz ignorieren.** Einzelne Elemente wirken harmlos.
 - **IoT mit gemeinsamen Standardpasswörtern ausliefern.** Angreifer bauen daraus Botnetze.
 - **Verwaltungsebenen übersehen.** Konsolen und Orchestratoren besitzen enorme Macht.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Identifizieren Sie architektonische Schwachstellen in einem IT-, OT-, Cloud-, Container- oder IoT-Szenario.
 - Wählen Sie Gegenmaßnahmen wie Segmentierung, DMZ, starken Fernzugriff, signierte Updates und Image-Scanning.
 - Erklären Sie Aggregation, Inferenz und verdeckte Kanäle.
 - Kennen Sie die Cloud-Dienst- und Bereitstellungsmodelle sowie das Shared Responsibility Model.
 - Wählen Sie kompensierende Kontrollen für Systeme, die nicht gepatcht werden können.
+:::
 
 ## Zusammenfassung
 

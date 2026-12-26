@@ -1,14 +1,44 @@
 ---
 id: cissp-l-6.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.2
 lang: es
-title: "Realizar pruebas de controles de seguridad"
-summary: "Las principales técnicas de prueba de controles: evaluación de vulnerabilidades, pruebas de penetración, revisión de registros, transacciones sintéticas, revisión de código, casos de uso indebido, análisis de cobertura, pruebas de interfaces, simulación de brechas y ataques y comprobaciones de cumplimiento."
+title: Realizar pruebas de controles de seguridad
+summary: 'Las principales técnicas de prueba de controles: evaluación de vulnerabilidades, pruebas de penetración, revisión de registros, transacciones
+  sintéticas, revisión de código, casos de uso indebido, análisis de cobertura, pruebas de interfaces, simulación de brechas y ataques y comprobaciones
+  de cumplimiento.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/glossary/term/penetration_testing
+  title: Penetration testing (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - penetration
+- url: https://owasp.org/www-project-web-security-testing-guide/
+  title: Web Security Testing Guide (OWASP)
+  checked: 2026-11-25
+  expect:
+  - testing guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor sanitario lanza un portal para pacientes el próximo mes. El jefe de proyecto pide al equipo de seguridad "una prueba de penetración" antes de la puesta en producción. El responsable de seguridad le explica que una sola prueba no puede responder a todas las preguntas. Una prueba de penetración muestra lo que un atacante podría hacer en unos pocos días, pero no demostrará que los registros se revisan, que el portal sigue activo por la noche, que el código está libre de fallos de inyección ni que la configuración coincide con la norma de endurecimiento. Ella propone un conjunto de técnicas, cada una elegida por lo que puede demostrar, y un plan para ejecutarlas en las cuatro semanas que quedan.
+:::
 
 ## Lo que necesita saber
 ### Evaluación de vulnerabilidades
@@ -94,21 +124,29 @@ Semana 4  Revisión de registros: ¿qué acciones de la prueba generaron alertas
 | ¿Hemos probado lo suficiente? | Análisis de cobertura |
 | ¿Cumplimos la norma? | Comprobaciones de cumplimiento |
 
-## Errores comunes
+### Interpretar resultados de prueba distintos
 
+El equipo del portal recibe tres resultados de la misma versión candidata. Un análisis autenticado detecta un componente obsoleto en el nivel web. Una transacción sintética de inicio de sesión se completa cada cinco minutos y la revisión del código detecta que un controlador de API no tiene pruebas que cubran su decisión de autorización. Estos resultados responden a preguntas distintas. El análisis identifica una debilidad conocida que debe validarse y priorizarse. La transacción sintética demuestra que la ruta supervisada está disponible en ese momento, pero no establece que todas las operaciones de API estén protegidas. La falta de cobertura significa que el equipo no puede usar el resultado limpio de la revisión como evidencia para ese controlador. La persona responsable registra el hallazgo del componente para validarlo, añade una prueba autorizada para la decisión de API y mantiene la supervisión del inicio de sesión. Ningún resultado sustituye a los demás. Así, la decisión sobre la versión puede apoyarse en evidencia diferenciada de exposición, estado del servicio y cobertura de pruebas, en lugar de una afirmación general de que se probó el portal.
+
+:::predict El inicio de sesión programado del portal se completa, pero el informe de cobertura del código muestra que no se ejercitó la rama de autorización de la API de registros de pacientes. ¿Puede el equipo concluir que la API está protegida?
+No. La transacción sintética demuestra que la ruta de inicio de sesión supervisada funcionó en ese momento, no que todas las rutas de autorización de la API rechacen solicitudes no autorizadas. Añada una prueba de interfaz o de caso de uso indebido dentro del alcance para esa rama, revise el resultado y conserve el monitor de transacciones como evidencia de disponibilidad.
+:::
+
+:::warning Errores comunes
 - **Tratar un escaneo como una prueba de penetración.** Los escaneos encuentran problemas conocidos; las pruebas de penetración muestran el impacto.
 - **Probar solo la interfaz de usuario.** Las API que hay detrás suelen carecer de comprobaciones.
 - **Ignorar la detección.** Una prueba que nadie notó es en sí misma un hallazgo.
 - **Informar de "sin hallazgos" sin datos de cobertura.** Una cobertura baja oculta problemas.
 - **Ejecutar pruebas intrusivas en producción sin aprobación.** Siga las reglas de compromiso.
 - **Equiparar cumplimiento con seguridad.** Superar una lista de comprobación no significa resistir a los atacantes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue la evaluación de vulnerabilidades de la prueba de penetración.
 - Conoce las fases de una prueba de penetración y los enfoques de caja negra, gris y blanca.
 - Elija transacciones sintéticas, revisión de registros, revisión de código, casos de uso indebido o pruebas de interfaces para una necesidad concreta.
 - Explique el análisis de cobertura, la simulación de brechas y ataques y las comprobaciones de cumplimiento.
+:::
 
 ## Resumen
 

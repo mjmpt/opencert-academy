@@ -1,14 +1,38 @@
 ---
 id: cissp-l-6.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.1
 lang: es
-title: "Diseñar y validar estrategias de evaluación, pruebas y auditoría"
-summary: "Cómo planificar evaluaciones, pruebas y auditorías internas, externas y de terceros: objetivos, alcance, métodos, independencia, frecuencia y reglas de compromiso, para que las pruebas produzcan evidencias en las que los responsables puedan confiar."
+title: Diseñar y validar estrategias de evaluación, pruebas y auditoría
+summary: 'Cómo planificar evaluaciones, pruebas y auditorías internas, externas y de terceros: objetivos, alcance, métodos, independencia, frecuencia
+  y reglas de compromiso, para que las pruebas produzcan evidencias en las que los responsables puedan confiar.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)
+  checked: 2026-11-25
+  expect:
+  - assessing security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de pagos realiza muchas pruebas de seguridad, pero nadie puede decir qué suma todo eso. El equipo de TI ejecuta un análisis de vulnerabilidades semanal. Cada año se contrata una prueba de penetración a la empresa más barata, con un alcance elegido la semana anterior. La auditoría interna revisa los controles de acceso cuando tiene tiempo. Un gran banco cliente exige ahora pruebas de que los controles de la empresa funcionan, y el consejo pregunta al CISO: "¿Qué probamos, por qué, con qué frecuencia y quién controla a los controladores?". El CISO debe diseñar una estrategia de evaluación, pruebas y auditoría que cubra las visiones interna, externa y de terceros, y que pueda validarse a su vez.
+:::
 
 ## Lo que necesita saber
 ### Evaluación, prueba y auditoría
@@ -93,22 +117,26 @@ Autorización: firmada por el CIO y el propietario del sistema antes del inicio
 
 El CISO informa de la cobertura (qué sistemas de alto riesgo se probaron), de las tendencias (hallazgos por gravedad a lo largo del tiempo) y del rendimiento de la corrección (porcentaje corregido dentro del plazo), no de recuentos brutos del escáner.
 
-## Errores comunes
+:::predict Una persona evaluadora externa pide incluir en una prueba programada un procesador de pagos de producción, pero las reglas de actuación firmadas excluyen esa conexión. ¿Qué debería hacer quien dirige la prueba?
+Mantenga el procesador fuera del alcance y detenga cualquier actividad que pudiera alcanzarlo. Las reglas firmadas definen el límite autorizado, y una solicitud de la persona evaluadora no modifica esa autorización. Quien dirige la prueba debe contactar al patrocinador de la empresa y a la persona responsable del sistema, documentar el cambio de alcance solicitado y obtener la aprobación por escrito de las autoridades requeridas antes de iniciar cualquier trabajo revisado. La aprobación debe especificar los sistemas, los métodos permitidos, la ventana, los contactos, el manejo de datos y las condiciones para detener la actividad. Si no se puede obtener la aprobación antes de la ventana programada, continúe únicamente con los sistemas aprobados que están dentro del alcance o reprograme el trabajo afectado. Si hay dudas sobre el tráfico observado, avise a la persona responsable del procesador por el canal acordado. Conserve las notas de la prueba para que el informe distinga una exclusión prevista de un control que sí se probó. Esto protege la disponibilidad del servicio y hace defendible la evidencia. Después de la evaluación, compare la actividad real con el alcance autorizado y registre cualquier desviación para que la gerencia la revise.
+:::
 
+:::warning Errores comunes
 - **Hacer pruebas sin objetivos.** Las herramientas y los proveedores elegidos primero producen resultados que nadie necesita.
 - **Empezar una prueba sin autorización por escrito.** Se arriesgan problemas legales y caídas del servicio.
 - **Permitir que las personas auditen su propio trabajo.** La independencia es lo que da peso a los resultados de la auditoría.
 - **Repetir el mismo alcance cada año.** Los atacantes no respetan el alcance del año anterior.
 - **Ignorar la nube y los proveedores.** La responsabilidad compartida y los informes de proveedores deben formar parte del plan.
 - **Medir la actividad en lugar de los resultados.** El número de escaneos dice poco; el tiempo de corrección dice más.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue pruebas, evaluaciones y auditorías.
 - Elija una evaluación interna, externa o de terceros para una necesidad concreta.
 - Describa los métodos de examinar, entrevistar y probar.
 - Enumere el contenido de las reglas de compromiso y explique por qué importa la autorización por escrito.
 - Explique cómo validar que una estrategia de evaluación funciona.
+:::
 
 ## Resumen
 
