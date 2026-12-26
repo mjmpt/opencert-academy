@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company has a new fraud model that passed offline evaluation. Engineers want to move it to production without losing the ability to identify which code, features, and model version were approved. The current process copies a notebook and edits a production endpoint by hand. The ML lead must define lifecycle stages and a promotion flow that can be audited and repeated.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,78 @@ development training
 
 If the team chooses code promotion instead, it still records the staging candidate for comparison and validation, then runs the production training code against the approved production inputs. It records the new production artifact version separately. The release record states that production retrained the model, so auditors do not assume the deployed bytes are identical to the staging artifact.
 
-## Common pitfalls
+:::predict Development and staging both pass, but the staging job validated model URI `models:/risk/42`; the production task resolves the alias `Champion` after another run changed it. Which control should block accidental substitution?
+Pass the tested model URI or explicit version through the release workflow and verify that the production action resolves to that same approved candidate. Record any intentional retraining as a separate production artifact with its own lineage and validation evidence.
+:::
 
+### Case review: preserve candidate identity across stages
+
+The release record should distinguish the reviewed code from the model artifact produced by that code. A pipeline that passes only an alias can silently substitute a different version between staging and production. Capture the exact URI, catalog and model name, version, producing run, and commit as inputs to the promotion decision. At each stage, report the resolved identity so reviewers can compare the candidate that passed validation with the candidate that is registered or deployed.
+
+If the selected strategy promotes the artifact, stage validation must apply to the exact artifact later deployed. If the strategy promotes code, production may train a new artifact, but the team should label it as a new version and evaluate it under the production policy before serving. In either pattern, keep environment configuration and permissions explicit. Staging should exercise the relevant integration behavior without granting broad production write access. A successful staging endpoint does not authorize an arbitrary production version; it demonstrates evidence for the recorded candidate and contract. When the evidence does not match, pause the transition, resolve the identity discrepancy, and rerun the gate instead of interpreting a convenient alias as proof of equivalence.
+
+```oca-lab
+{
+  "id": "dbmlp-21b-promotion-identity",
+  "type": "branch",
+  "title": "Keep the approved model identity through promotion",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Staging validated `models:/risk/42`, but the production task accepts only the alias `Champion`. What should the release owner do before allowing deployment?",
+      "choices": [
+        {
+          "label": "Pass the tested URI or explicit version through the workflow and verify the resolved production candidate.",
+          "verdict": "best",
+          "outcome": "The release gate can compare the deployed candidate with the one that passed staging.",
+          "explain": "An explicit identity makes the validation evidence applicable to the deployment.",
+          "next": "gate"
+        },
+        {
+          "label": "Resolve the alias once during staging and assume it cannot change before production.",
+          "verdict": "avoid",
+          "outcome": "A later alias update could point production at an untested model.",
+          "explain": "Aliases are mutable references and do not preserve candidate identity by themselves."
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "The exact version matches, but the staging report does not include feature-schema validation. The change modified a feature column type. What is the appropriate next step?",
+      "choices": [
+        {
+          "label": "Pause promotion and add a contract check for the changed feature, then rerun the relevant staging gate.",
+          "verdict": "best",
+          "outcome": "The missing risk evidence is tested before production changes.",
+          "explain": "The changed column type can affect both lookup and model signature compatibility."
+        },
+        {
+          "label": "Proceed because the candidate version is immutable.",
+          "verdict": "avoid",
+          "outcome": "Identity is established, but the changed contract remains untested.",
+          "explain": "A precise artifact reference does not replace a gate for changed behavior."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using production as the test catalog.** Isolate temporary staging assets and restrict production writes.
 - **Promoting “latest” without a version.** Pass the candidate URI or version explicitly between tasks.
 - **Treating a model alias as validation.** Gate alias changes on metric, format, and policy checks.
 - **Confusing code promotion with artifact promotion.** Document whether production retrains or deploys the tested artifact.
 - **Testing only in a developer workspace.** Verify permissions and behavior with staging and production identities.
 - **Forgetting batch and endpoint versions can differ.** Record and monitor each inference path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map development, staging, validation, deployment, and monitoring to lifecycle responsibilities.
 - Compare promotion of code with promotion of a model artifact.
 - Identify what Unity Catalog model versions and aliases represent.
 - Design validation gates that stop an unqualified candidate.
 - Pass an explicit model version between pipeline stages and record production behavior.
+:::
 
 ## Summary
 

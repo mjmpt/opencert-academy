@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A bank's fraud model passed notebook evaluation, but the release team cannot identify which code, data snapshot, or model version produced the candidate. A production workspace also contains experimental jobs with broad permissions. The team needs an auditable path from development to serving, with a clear approval boundary at each stage.
+:::
 
 ## What you need to know
 
@@ -75,22 +75,32 @@ Before production promotion, reviewers inspect the candidate's MLflow run, model
 
 If the endpoint produces malformed output, operations first check the deployed model version and endpoint configuration. They compare the request schema with the model signature and inspect the deployment record. If a rollback is needed, the team switches to the known good version using the controlled deployment workflow, then verifies a synthetic request and live health metrics. They preserve the failed version's logs and lineage for analysis instead of deleting it.
 
-## Common pitfalls
+:::predict The staging report names model version `17`, but the production deployment record refers to an unversioned `latest` alias and a different commit. What must be established before approval?
+Resolve the exact candidate version and its producing run, code revision, data reference, and validation report. Confirm the production workflow's documented policy for deploying that artifact or retraining reviewed code, then require a compatible, explicit version in the release record.
+:::
 
+### Case review: make the release identity explicit
+
+A release review is strongest when it can answer what changed, who approved it, and which artifact or training process reached production. In this case, a staging report for version `17` cannot validate an unversioned production alias by itself. Trace the alias resolution at deployment time, inspect the model version's lineage, and compare the commit and environment configuration. If production is intended to retrain reviewed code, the record should state that policy and identify the resulting production model separately. If the policy is to promote an artifact, the release should identify the exact tested version.
+
+The reviewer should also check that the model's feature contract, runtime dependencies, and endpoint configuration remain compatible at the destination. A change to workspace-specific catalog or endpoint settings can alter behavior even when source code is unchanged. Record the deployment identity and rollback target, and verify that the rollback target still has compatible features and configuration. Staging evidence supports a decision only when it maps to the object actually being deployed. A version label or green pipeline does not replace that mapping; the team needs a traceable chain from reviewed change through tests and model registration to endpoint state.
+
+:::warning Common pitfalls
 - **Treating development and production as labels on one shared workspace.** Establish access and deployment boundaries that match operational risk.
 - **Promoting an artifact without its lineage.** Keep the training run, code revision, data reference, and environment attached to the candidate.
 - **Assuming a model registry approves a release.** Add explicit evaluation, test, and owner gates.
 - **Letting production be changed only through a notebook.** Use reviewed, repeatable automation with an auditable identity.
 - **Rolling back only the model file.** Confirm compatible features, schema, dependencies, and endpoint configuration.
 - **Hardcoding environment-specific values in shared source.** Keep reviewed code portable and resolve environment configuration at deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map Git, MLflow, Unity Catalog, jobs, bundles, and Model Serving to lifecycle activities.
 - Distinguish development, staging, and production responsibilities and controls.
 - Explain why Databricks commonly recommends promoting code between environments.
 - Identify lineage and approval evidence needed before production deployment.
 - Select a rollback approach that restores a compatible model and serving contract.
+:::
 
 ## Summary
 

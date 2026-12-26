@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.7b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.7
 lang: ko
-title: "모니터링 결과를 조치 가능한 alert로 전환"
-summary: "Data profiling metric의 threshold, owner, 대응 절차를 정해 alert가 noise 대신 조사로 이어지게 합니다."
+title: 모니터링 결과를 조치 가능한 alert로 전환
+summary: Data profiling metric의 threshold, owner, 대응 절차를 정해 alert가 noise 대신 조사로 이어지게 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-alerts
+  title: Data profiling alerts
+  checked: '2026-12-19'
+  expect:
+  - alerts
+  - SQL alert
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/operational-excellence/best-practices
+  title: Operational excellence best practices
+  checked: '2026-12-19'
+  expect:
+  - Databricks SQL alert
+  - monitor metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 소매 예측팀은 profile의 모든 metric에 SQL alert를 만듭니다. Analyst는 건수가 적은 범주에서 작은 변화가 생길 때마다 알림을 받고, freshness metric 담당자는 없어 source feed 누락은 발견되지 않습니다. 팀은 운영상 중요한 신호를 소수로 정하고 threshold를 정의해 실제 조치할 수 있는 responder에게 전달해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Alert는 의사결정을 나타내야 함
@@ -60,20 +86,26 @@ LIMIT 20;
 
 Drift 조건의 runbook은 data type, source 변경, window 데이터량, baseline 적합성을 확인하게 합니다. 품질 조건에는 label 완전성과 version별 비교가 필요합니다. Feed freshness alert는 platform owner가 source job 상태와 ingestion 지연을 조사하도록 합니다. 이렇게 조건별 조사를 구체화하면 알림이 맥락 없이 해석되지 않습니다.
 
-## 흔한 실수
+:::predict 주간 품질 경보가 매시간 서빙 팀에 호출을 보냅니다. 점수 계산에는 월요일에만 적재되는 레이블이 사용됩니다. 경보의 어떤 부분을 변경해야 할까요?
+예상 레이블 전달 뒤에 품질을 평가하고 배치의 최신 여부를 확인합니다. 레이블 누락은 데이터 소유자에게 전달합니다. 서빙 운영자가 즉시 수정할 수 있는 실패에는 별도의 빠른 신호를 유지합니다.
+:::
+
+:::warning 흔한 실수
 - **대응 owner 없이 alert를 보냅니다.** 조사 권한이 있는 팀에 전달합니다.
 - **Metric 누락을 정상 0으로 취급합니다.** 출력 부재와 실제 측정 0을 구별합니다.
 - **Volume을 고려하지 않고 threshold를 설정합니다.** Window 완전성과 표본 수를 포함합니다.
 - **모든 열마다 alert를 만듭니다.** 결정에 필요한 조건만 alert하고 나머지는 진단용으로 둡니다.
 - **Drift에서 재학습을 바로 trigger합니다.** 데이터와 후보 품질을 먼저 검증합니다.
 - **Notification 전달을 시험하지 않습니다.** 신뢰하기 전에 전체 경로를 확인합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Metric, threshold, window, 대응 action으로 alert를 구성합니다.
 - Volume과 window 크기가 신뢰도에 미치는 영향을 설명합니다.
 - 출력 누락과 측정값 저하를 구별합니다.
 - 필요한 조사 맥락이 포함된 monitoring 조건을 owner에게 전달합니다.
 - 자동 재학습과 승격을 별도 validation gate 뒤에 둡니다.
+:::
 
 ## 요약
 - Alert는 측정 조건을 분명한 결정과 대응자에 연결해야 합니다.

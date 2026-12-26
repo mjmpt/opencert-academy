@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.4
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.4
 lang: ko
-title: "자동화된 모델 재학습 트리거와 거버넌스"
-summary: "모니터링 신호를 재학습과 연결하고 각 후보를 안정된 프로덕션 모델 및 릴리스 기준과 비교합니다."
+title: 자동화된 모델 재학습 트리거와 거버넌스
+summary: 모니터링 신호를 재학습과 연결하고 각 후보를 안정된 프로덕션 모델 및 릴리스 기준과 비교합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - automatic retraining
+  - model validation pipeline
+- url: https://docs.databricks.com/aws/en/machine-learning/manage-model-lifecycle
+  title: Manage model lifecycle in Unity Catalog
+  checked: '2026-12-19'
+  expect:
+  - Model aliases allow you to assign a mutable, named reference
+  - load model version by alias
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 대출팀은 누락된 income feature가 늘고 대출 승인 모델의 precision이 낮아진 것을 발견했습니다. 데이터 품질 monitor와 inference dashboard에 경보가 표시되지만, 현재는 담당자가 notebook을 열고 수동으로 재학습합니다. 팀 리더는 경보가 통제된 학습 workflow를 시작하되, 성능이 부족한 후보가 자동으로 production 모델을 대체하지 않도록 하려 합니다.
+:::
 
 ## 알아야 할 내용
 ### 트리거는 워크플로 시작이지 자동 승격이 아님
@@ -50,30 +76,44 @@ Workload에 맞춰 compute, retry, 동시 실행 수의 한도를 둡니다. 검
 Training job은 승인된 학습 기간을 읽고 MLflow run을 기록한 다음 Unity Catalog에 후보 모델 버전을 등록합니다. Validation job은 기록된 URI로 정확한 후보를 불러와 현재 production alias가 가리키는 버전과 비교합니다. 고정된 test window, 전체 성능, 선택한 고객 segment를 평가합니다. 검사를 통과하면 challenger alias를 부여합니다. 실패하면 production traffic은 그대로 두고 실패 상태를 기록해 모델 담당자에게 알립니다.
 
 ```text
-Monitor metric -> threshold alert -> workflow trigger
-     -> validate source window -> train candidate -> register version
-     -> compare candidate with production reference
-     -> pass: controlled rollout | fail: notify and retain current version
+모니터링 지표 -> 임계값 알림 -> 워크플로 시작
+     -> 원본 데이터 기간 검증 -> 후보 학습 -> 버전 등록
+     -> 후보와 프로덕션 기준 모델 비교
+     -> 통과 시 단계적 배포 | 실패 시 알림 전송 후 현재 버전 유지
 ```
 
 오프라인 검사를 통과한 후보에 대해서는 배포 workflow가 작은 traffic 비율로 시작하거나 승인된 다른 비교를 수행합니다. Endpoint error, latency, label이 도착한 뒤 확인할 모델 품질 근거를 관찰합니다. 릴리스 정책에 따라 traffic을 늘리거나 이전 버전으로 되돌립니다. Alias 또는 endpoint 구성은 배포 workflow만 갱신하며, 변경한 버전과 승인, 이유를 기록합니다.
 
 경보가 고장 난 upstream source에서 비롯되면 source validation 단계가 재학습을 중단하고 운영 incident를 엽니다. 불완전한 데이터로 학습해 새로운 후보를 만든 뒤 모델 문제로 오해하는 일을 막습니다. Source를 복구한 다음 완전한 구간으로 workflow를 다시 실행하고 두 run 기록을 모두 보존합니다.
 
-## 흔한 실수
+### 사례: 트리거는 평가의 시작으로 취급하기
+
+모델 레지스트리 업데이트로 후보 버전이 생성된 뒤 워크플로가 시작됩니다. 트리거는 이벤트가 관찰됐다는 뜻이지 후보가 승인 기준을 통과했거나 프로덕션 트래픽을 받아야 한다는 뜻은 아닙니다. 워크플로는 먼저 후보 정체성을 읽고 같은 평가 데이터와 정의된 지표에서 안정된 기준 버전과 비교합니다. 평가 데이터 세트가 완전한지, 모델 시그니처가 기대 입력과 일치하는지, 관련 구간이 비교에 포함됐는지 확인합니다. 필수 레이블이 늦게 도착한다면 해당 시점에 뒷받침할 수 있는 지표만 사용하고 나중에 품질 검사를 예약합니다.
+
+검증 게이트에는 후보와 기준 버전, 데이터 스냅샷, 지표 결과, 임계값, 평가 시각을 기록합니다. 실패하면 후보는 조사할 수 있도록 남기되 승격은 차단합니다. 게이트 통과는 권한 있는 소유자의 릴리스 결정으로 이어질 뿐 트리거가 배포 권한을 부여하지는 않습니다. 배포 전 워크플로는 대상, 정체성, 엔드포인트 설정, 아티팩트 버전을 확인합니다. 배포 후에는 엔드포인트 준비 상태와 합성 요청을 검사합니다. 모니터링은 배포 전 평가와 다른 질문에 답하므로 이후 서빙 오류와 실제 결과 품질을 추적합니다.
+
+운영 설계는 중복되거나 늦게 도착하는 이벤트도 고려합니다. 재시도된 트리거가 승격 동작을 반복 생성해서는 안 되며, 늦은 이벤트가 검토 중인 후보를 조용히 바꾸어서도 안 됩니다. 워크플로는 실행 식별자와 해석된 아티팩트 버전을 저장하고 일시적 실패만 제한적으로 재시도하며 해결되지 않은 사례는 소유자에게 보냅니다. 데이터나 설정 검사가 실패하면 실패 조건을 기록하고 자동 통과로 바꾸지 않습니다. 이런 제어는 이벤트 자동화의 반복성을 유지하면서 릴리스 권한을 문서화된 승인 절차에 남겨 둡니다.
+
+:::predict 레지스트리 이벤트로 후보 버전 24의 평가가 시작됐지만 레이블 범위는 62%뿐입니다. 필수 게이트는 90%입니다. 배포 전에 어떤 처리를 해야 할까요?
+후보, 평가 기간, 레이블 범위, 실패한 게이트를 기록하고 승격을 막은 뒤 근거를 소유자에게 전달합니다. 트리거는 검증을 시작할 뿐 승인 임계값을 무시하거나 배포 승인을 부여하지 않습니다.
+:::
+
+:::warning 흔한 실수
 - **재학습된 모든 모델을 즉시 승격합니다.** 후보 생성, 검증, 비교, 배포를 분리합니다.
 - **오래됐거나 불완전한 monitor 결과에 반응합니다.** 학습 전에 metric 시각과 source 완전성을 확인합니다.
 - **불균형 문제에서 accuracy만으로 선택합니다.** 업무 손실과 확률 사용에 맞는 지표를 선택합니다.
 - **변하는 최신 버전과 비교합니다.** 의도한 production alias를 기록하거나 기준 버전을 고정합니다.
 - **중복 alert가 동시에 승격을 시도합니다.** run 식별자를 사용하고 trigger와 동시 실행을 제어합니다.
 - **Registry 등록을 live 배포와 혼동합니다.** 승격 뒤 alias, endpoint 구성, traffic, 실제 요청을 확인합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 일정 기반 재학습과 alert 기반 재학습의 차이를 설명합니다.
 - 배포 전에 데이터와 후보를 검증하는 workflow 단계를 설계합니다.
 - 적절한 metric 및 비교 가능한 평가 데이터로 후보를 선택합니다.
 - 시간에 걸쳐 후보를 평가할 때 안정된 production 기준을 사용합니다.
 - 모델 등록과 배포가 생명주기의 서로 다른 단계인 이유를 설명합니다.
+:::
 
 ## 요약
 - Monitor 신호는 재학습 workflow를 시작할 수 있지만 그 자체로 승격을 정당화하지는 않습니다.

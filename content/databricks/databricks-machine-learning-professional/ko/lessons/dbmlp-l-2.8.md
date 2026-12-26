@@ -1,12 +1,45 @@
 ---
 id: dbmlp-l-2.8
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
 lang: ko
-title: "Inference 기록과 Serving 상태로 운영 문제 진단"
-summary: "Prediction 품질 추세와 serving 인프라 문제를 구별하고 각 incident에 알맞은 근거를 사용합니다."
+title: Inference 기록과 Serving 상태로 운영 문제 진단
+summary: Prediction 품질 추세와 serving 인프라 문제를 구별하고 각 incident에 알맞은 근거를 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/deployment-guide/observability
+  title: Design observability strategy
+  checked: '2026-12-19'
+  expect:
+  - Endpoint health
+  - Inference tables
+  - latency, and throughput
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
+  title: Log requests and responses on custom model serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - request and response
+  - inference tables
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - ground truth
+  - prediction quality metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 소매 회사의 추천 endpoint는 사용 가능하지만 신상품 순위가 좋지 않다는 고객 불만이 늘었습니다. 동시에 별도 dashboard에는 판촉 기간에 요청 latency가 높게 표시됩니다. 모델 담당자는 prediction 품질 추세와 serving 인프라 문제를 구별하고 각 incident에 맞는 근거를 사용해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Inference 기록은 모델이 받은 입력과 반환한 결과를 보여줌
@@ -65,20 +98,26 @@ ORDER BY scoring_day DESC;
 
 Incident 검토 기록에는 endpoint 배포 버전, latency 추세, 요청 부하, 모델 품질 변화를 서로 구분해 남깁니다. 조치는 compute 구성 변경, endpoint rollback, feature 데이터 복구, 새 학습 후보 중 하나일 수 있습니다. 관측된 증상에 맞춰 선택하면 서비스 신뢰성과 모델 성능을 혼동하지 않습니다.
 
-## 흔한 실수
+:::predict 배포 뒤 요청 지연 시간이 두 배가 됐습니다. 완료된 예측 중 정답으로 판정된 비율은 그대로지만 클라이언트 시간 초과는 세 배가 됐습니다. 트래픽 확대를 계속해도 될 만큼 점수가 그대로인가요?
+확대를 멈추고 버전별 지연 시간과 시간 초과를 조사합니다. 품질 계산은 시간 초과된 요청을 제외하므로 사용자가 여전히 제때 예측을 받는다는 근거가 될 수 없습니다.
+:::
+
+:::warning 흔한 실수
 - **Endpoint가 정상이면 모델도 정상이라고 봅니다.** Prediction 품질과 실제 결과를 따로 검토합니다.
 - **낮은 metric을 endpoint 문제로만 취급합니다.** Endpoint telemetry와 모델 품질 근거를 각각 확인합니다.
 - **Prediction을 ground truth로 사용합니다.** 실제 결과를 조인하고 label 성숙도와 coverage를 표시합니다.
 - **Serving 중인 여러 버전을 한데 집계합니다.** 기록에 model version을 보존하고 버전별 비교를 합니다.
 - **작거나 오래된 label 표본으로 경보를 보냅니다.** 품질 경보에 데이터 충분성과 refresh 검사를 포함합니다.
 - **불필요한 민감 요청 필드를 기록합니다.** Inference table의 입력을 최소화하고 접근 및 보존을 관리합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 모델 품질 추세를 serving 상태 및 인프라 metric과 구별합니다.
 - Prediction 분석과 추후 결과 평가에 inference table을 사용합니다.
 - Latency, 요청량, error rate, CPU, memory를 endpoint 신호로 해석합니다.
 - 시간, model version, 관련 feature별로 모니터링을 나눕니다.
 - Label coverage, 데이터량, threshold, 담당자를 반영해 alert 규칙을 설계합니다.
+:::
 
 ## 요약
 - Inference 기록은 예측 분석과 나중의 label 기반 평가를 지원합니다.

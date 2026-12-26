@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A food delivery service needs to rank restaurants for each user. The model uses a customer's recent order totals, which update throughout the day, and the distance from the customer to each restaurant, which depends on the location in the current request. The online team has a strict response-time target and cannot wait for a Spark job on each request. The ML engineer must decide which features belong in an online store, which can be computed continuously, and which should be calculated on demand.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,32 @@ The operations dashboard tracks online publication runs, feature age, missing lo
 
 Before a rollout, the team checks three cases: a user with sufficient order history, a new user without stored history, and a request with an invalid location. It verifies the feature lookup keys, output schema, on-demand function behavior, and the endpoint response. It also checks that monitoring records contain the model version and necessary feature data without unnecessary personal information.
 
-## Common pitfalls
+:::predict A fraud endpoint receives the request key, but its latest profile feature was refreshed after the training snapshot and the response omits a required field. What should the owner check before changing the model?
+Check the serving contract: which values are request-time inputs, which are looked up, the freshness expected for the profile, and the required response schema. Compare deployed feature and model definitions with the training path before attributing the result to model quality.
+:::
 
+### Case review: separate model output from feature readiness
+
+A serving incident can originate in the model, the feature path, or the contract between them. Capture a representative request, the feature values resolved for its entity, and the response schema. Then compare those values with definitions used during training. A model can load and return a prediction while still receiving stale or missing inputs. Conversely, an unavailable feature lookup does not prove the model artifact itself is defective.
+
+For each input, classify whether the caller supplies it, the serving layer looks it up, or the model computes it at request time. Confirm that the lookup uses the intended key and that freshness matches the application's stated need. Check behavior for a missing key or null value before broadening fallback logic. A permissive default may create a valid-looking response from incomplete evidence. If the endpoint contract requires a field, keep that field and its type explicit in a test request. Compare the response against the expected schema and inspect error and latency evidence separately. A targeted feature or contract repair is safer than replacing the model when the observed mismatch is upstream. Record the model version and feature definition that produced the response so the incident can be reproduced.
+
+:::warning Common pitfalls
 - **Starting a distributed batch job for every online request.** Use a serving path designed for low-latency requests and precompute reusable values.
 - **Calling a feature current without measuring its age.** Monitor publication cadence and define an acceptable freshness threshold.
 - **Using a precomputed value that depends on a request-only input.** Compute request-dependent values on demand with validated input bindings.
 - **Treating a streaming pipeline as a serving endpoint.** Streaming maintains features; the serving interface retrieves or computes them for inference.
 - **Changing a feature definition without coordinating its model.** Version the feature and validate compatibility with training and serving.
 - **Ignoring latency from feature lookups and custom functions.** Measure the complete request path under representative conditions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish online lookups, streaming feature computation, and on-demand feature calculation.
 - Select Model Serving automatic lookup or Feature Serving according to the consumer.
 - Identify the freshness, key, and request-schema requirements of each path.
 - Explain why feature logic should be captured and governed with the trained model.
 - Evaluate the full serving path for latency and explicit handling of missing or stale values.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-1.7
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
 lang: ja
 title: オンラインとリクエスト時の特徴量計算を設計する
 summary: 鮮度とレイテンシー要件に応じて、事前計算オンライン特徴量、ストリーミング計算、リクエスト時特徴量を選択します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Databricks Feature Serving
+  - on-demand features
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/automatic-feature-lookup
+  title: Model Serving with automatic feature lookup
+  checked: '2026-12-19'
+  expect:
+  - automatic feature lookup
+  - Online Feature Store
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/on-demand-features
+  title: On-demand feature computation
+  checked: '2026-12-19'
+  expect:
+  - computed at inference time
+  - request-time inputs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 フードデリバリーサービスはユーザーごとにレストランをランク付けします。モデルは1日を通じて更新される直近注文合計と、現在のリクエスト位置によって決まるユーザーから各レストランまでの距離を使います。オンラインチームには厳しい応答時間目標があり、リクエストのたびにSparkジョブを待てません。MLエンジニアは、オンラインストアに置く特徴量、継続計算できる特徴量、要求時に計算する特徴量を判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -59,33 +90,43 @@ Servingレイテンシーはモデル実行以外も含みます。ネットワ�
 リクエスト時の距離は、明示的な入力バインディングを持つガバナンス対象の特徴量関数で表します。モデルの学習セットには未来データではなく、履歴のリクエスト列から計算した対応値を含めます。チームは既知の位置を使ってテストし、特徴量を登録する前に距離の期待値を検証します。ServingではLookupとOn-demand計算を有効にした経路全体を測定します。
 
 ```text
-Order events -> streaming aggregation -> governed feature definition
-             -> online feature materialization -> Model Serving lookup
+注文イベント -> ストリーミング集計 -> 管理対象の特徴量定義
+             -> オンライン用の特徴量を実体化 -> Model Serving で検索
 
-Current request location + restaurant key -> on-demand distance function
-                                           -> model input -> ranking response
+リクエスト時の位置情報 + 店舗キー -> オンデマンドで距離を計算
+                                  -> モデル入力 -> 順位を返す
 ```
 
 運用Dashboardではオンライン公開Run、特徴量経過時間、Lookup欠落率、リクエストレイテンシー、Endpointエラーを追跡します。オンライン公開が止まった場合、モデル応答が成功しているから入力も最新とみなすのではなく、特徴量経過時間に基づいて警告できます。距離関数が失敗し始めたら、定義済みエラーまたは承認済みフォールバックを返します。作り上げた距離を黙って代入してはいけません。
 
 Rollout前に、十分な注文履歴があるユーザー、保存履歴がない新規ユーザー、不正な位置情報を含むリクエストの3ケースを確認します。Lookupキー、出力スキーマ、On-demand関数の挙動、Endpoint応答を検証します。監視記録にモデルバージョンと必要な特徴量データが含まれ、不要な個人情報を含まないことも確認します。
 
-## よくある落とし穴
+:::predict 不正検知エンドポイントは要求キーを受け取りますが、最新のプロファイル特徴量は学習スナップショットより後に更新され、応答には必須フィールドがありません。モデルを変更する前に所有者は何を確認すべきですか？
+サービング契約を確認します。要求時入力と検索値の区別、プロファイルに必要な鮮度、必須応答スキーマを調べます。結果をモデル品質に帰属させる前に、デプロイ済みの特徴量定義とモデル定義を学習経路と比較します。
+:::
 
+### ケースレビュー: モデル出力と特徴量準備状態を分ける
+
+サービング障害は、モデル、特徴量経路、または両者の契約から生じる可能性があります。代表的な要求、エンティティに対して解決された特徴量値、応答スキーマを取得します。次にそれらの値を学習時の定義と比較します。モデルが読み込まれ予測を返しても、入力が古い、または欠落していることがあります。一方、特徴量検索に失敗しても、モデル成果物自体の欠陥を証明するわけではありません。
+
+入力ごとに、呼び出し側から受け取るのか、サービング層で検索するのか、モデルが要求時に計算するのかを分類します。検索に意図したキーを使い、鮮度がアプリケーションの要件に一致することを確認します。欠落キーや null の挙動を確認する前に、フォールバックを広げないでください。寛容な既定値は不完全な証拠から妥当に見える応答を作る場合があります。エンドポイント契約がフィールドを要求する場合は、そのフィールドと型をテスト要求で明示します。応答を想定スキーマと比較し、エラーとレイテンシの証拠も個別に調べます。観測された不一致が上流なら、モデル交換より対象を絞った特徴量または契約修正の方が安全です。応答を再現できるよう、モデルバージョンと特徴量定義を記録します。
+
+:::warning よくある落とし穴
 - **オンラインリクエストごとに分散バッチジョブを開始する。** 低レイテンシー用Serving経路を使い、再利用可能な値を事前計算します。
 - **経過時間を測らずに特徴量を最新と呼ぶ。** 公開頻度を監視し、許容鮮度のしきい値を定義します。
 - **リクエストのみで得られる入力に事前計算値を使う。** 検証済みバインディングを使ってリクエスト依存値をOn-demand計算します。
 - **ストリーミングパイプラインをServing Endpointとして扱う。** ストリーミングは特徴量を維持し、Servingインターフェースが推論用に取得または計算します。
 - **モデルと調整せずに特徴量定義を変える。** 特徴量をバージョン管理し、学習とサービングの互換性を検証します。
 - **Lookupと独自関数による遅延を無視する。** 代表的条件でリクエスト経路全体を測定します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - オンラインLookup、ストリーミング特徴量計算、On-demand計算を区別します。
 - 利用者に応じてModel Serving自動LookupまたはFeature Servingを選択します。
 - 各経路に必要な鮮度、キー、リクエストスキーマを特定します。
 - 学習済みモデルと特徴量ロジックを一緒に記録、ガバナンスすべき理由を説明します。
 - 欠落値や古い値への明示的な対応とレイテンシーの観点でサービング経路全体を評価します。
+:::
 
 ## まとめ
 

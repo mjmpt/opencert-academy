@@ -1,12 +1,37 @@
 ---
 id: dbmlp-l-1.2
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
 lang: ko
-title: "행과 그룹에 걸친 학습 확장"
-summary: "분산 학습에 Spark ML 또는 pandas Function API를 선택하고, 그룹별 모델에서 메모리와 데이터 편향을 관리합니다."
+title: 행과 그룹에 걸친 학습 확장
+summary: 분산 학습에 Spark ML 또는 pandas Function API를 선택하고, 그룹별 모델에서 메모리와 데이터 편향을 관리합니다.
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - pandas function APIs
+  - Grouped map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 소매업체는 매장과 상품군별 수요 모델을 학습합니다. 하나의 pandas 프로세스는 메모리가 부족하고, 하나의 전역 모델은 지역별 패턴을 놓칩니다. 데이터팀은 큰 그룹을 감당할 수 없는 워커에 보내지 않으면서 그룹 학습을 병렬화해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 작업 형태에 맞는 API 선택
@@ -88,20 +113,26 @@ Python 전용 알고리즘이 필요하면 분산 실행을 지원하는지 또�
 
 노트북 언어가 아니라 알고리즘의 실행 모델에 따라 API를 선택합니다.
 
-## 흔한 실수
+:::predict 대부분의 매장·제품군 그룹은 행이 20개 미만이지만, 한 그룹은 나머지보다 훨씬 크고 pandas 프로세스 하나가 메모리 부족으로 종료됩니다. 그룹별 Python 학습을 사용하기 전에 무엇을 확인해야 할까요?
+그룹 크기 분포를 측정하고 워커 메모리 한도를 정합니다. 승인된 데이터 규칙에 따라 초과 그룹을 처리, 분할 또는 제외한 뒤 학습, 건너뜀, 실패 그룹 수를 대조합니다. Spark 동작이 완료되었다고 해서 모든 그룹에서 모델이 생성된 것은 아닙니다.
+:::
+
+:::warning 흔한 실수
 - 전역 모델에 그룹 맵을 사용합니다. 그룹마다 로컬 입력이 생기므로 전역 목적에는 전체 데이터셋을 유지합니다.
 - Arrow 배치 설정이 그룹 메모리를 제한한다고 가정합니다. 최대 그룹 크기를 측정합니다.
 - 그룹 평균 행 수만 확인합니다. 상위 백분위와 가장 큰 키를 점검합니다.
 - 작은 그룹의 위험을 무시합니다. 최소 표본과 대체 또는 예외 정책을 정합니다.
 - 재시도 가능한 작업 코드에서 외부 부작용을 만듭니다. 결과를 반환하고 통제된 출력 단계에서 저장합니다.
 - 반환 열이 스키마와 맞지 않습니다. 이름, 순서, null 허용, 타입을 검증합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 분산 추정기와 DataFrame 파이프라인에는 Spark ML을 선택합니다.
 - 제한된 파티션이나 독립 그룹에서 실행 가능한 Python 함수에는 Pandas Function API를 선택합니다.
 - 그룹별 적합에서 셔플과 그룹 전체 메모리가 필요한 이유를 설명합니다.
 - 그룹별 학습의 편향과 표본 부족 위험을 식별합니다.
 - 실행 시간뿐 아니라 통계적 목적에 따라 전역 모델과 로컬 모델을 비교합니다.
+:::
 
 ## 요약
 - Spark ML은 지원되는 변환과 알고리즘을 DataFrame 전반에 분산합니다.

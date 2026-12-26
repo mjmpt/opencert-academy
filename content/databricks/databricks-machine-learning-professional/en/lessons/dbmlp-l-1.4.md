@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company trains an image classifier whose input pipeline is fast but whose GPU is continuously busy. A separate language model job has weights too large for one accelerator. The platform team must decide whether to add capacity to a worker, add workers, divide examples across workers, or divide model computation across devices.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,26 @@ The sample shows improved throughput but not a fourfold increase. The team exami
 
 For group-specific jobs, the team may distribute groups as independent tasks, provided each group's data fits the worker memory. For hyperparameter search, it may run independent trials concurrently. Those forms of parallelism are not the same as splitting one model's layers across devices. The operational plan should name the unit that is distributed and the state shared between workers.
 
-## Common pitfalls
+:::predict An image classifier fits on one worker, its accelerator stays busy, and doubling workers raises examples per second but adds synchronization wait. What should the team measure before scaling further?
+Compare throughput, synchronization, input wait, resource use, and validation quality at each worker count while controlling the effective batch behavior. Continue horizontal scaling only if measured gains justify communication and total resource cost; do not assume linear speedup.
+:::
 
+:::warning Common pitfalls
 - **Adding workers before measuring the bottleneck.** Profile CPU, memory, storage, accelerator, and communication use.
 - **Expecting linear speedup.** Include synchronization, shuffle, startup, and data access costs in the measurement.
 - **Confusing more data workers with a larger model.** Data parallelism replicates model state; model parallelism partitions it.
 - **Assuming a model sharding option exists for every framework.** Verify support and version requirements in the selected framework's documentation.
 - **Changing batch size without considering training behavior.** Re-evaluate the optimizer schedule and validation quality.
 - **Moving distributed data through the driver.** Keep data transfer and memory limits explicit at framework boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose vertical scaling when the per-worker resource limit is the main constraint.
 - Choose horizontal scaling when independent work can be distributed and coordination costs are acceptable.
 - Distinguish data parallelism from model parallelism by identifying what is partitioned.
 - Compare Spark and Ray based on the workload component each framework executes.
 - Use measured throughput and resource signals to decide whether additional compute will help.
+:::
 
 ## Summary
 

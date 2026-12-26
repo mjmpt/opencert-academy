@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-3.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
 lang: ko
-title: "재현 가능한 dependency로 custom PyFunc 모델 패키징"
-summary: "Custom model의 code, dependency, signature, artifact를 포함해 일관되게 검증하고 serving합니다."
+title: 재현 가능한 dependency로 custom PyFunc 모델 패키징
+summary: Custom model의 code, dependency, signature, artifact를 포함해 일관되게 검증하고 serving합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-quickstart
+  title: Model Serving quickstart
+  checked: '2026-12-19'
+  expect:
+  - MLflow
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving
+  checked: '2026-12-19'
+  expect:
+  - PythonModel
+  - load_context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 물류 회사의 ranking model은 scikit-learn estimator와 직접 작성한 normalization 단계를 결합합니다. Estimator만으로는 notebook에서 잘 작동하지만 serving 팀은 notebook의 Python 환경을 재현하거나 필요한 vocabulary file을 찾지 못합니다. Model owner는 prediction code와 dependency를 MLflow로 패키징해 기록하고 Unity Catalog에 등록함으로써 배포 version의 출처를 추적할 수 있게 합니다.
+:::
 
 ## 알아야 할 내용
 ### PyFunc가 prediction 계약을 정의
@@ -61,20 +87,26 @@ class RiskModel(PythonModel):
 
 Release pipeline은 등록 model 이름과 version을 기록합니다. 별도 deployment identity에 승인 version을 읽을 권한을 주고 target serving endpoint에 배포합니다. 문서화된 endpoint 입력 형식으로 요청을 보내 응답 schema를 확인합니다. 필수 열이 누락된 경우 오해를 일으키는 score 대신 통제된 오류가 나오는지도 검증합니다.
 
-## 흔한 실수
+:::predict 패키지에는 올바른 라이브러리 버전이 명시됐습니다. 작성자 컴퓨터에서는 로드되지만 깨끗한 워커에서는 어휘 파일이 없어 실패합니다. 별도로 무엇을 포함해야 할까요?
+어휘 파일을 모델 아티팩트로 포함하고 로드한 모델 컨텍스트를 통해 접근합니다. 의존성 목록은 설치할 소프트웨어를 설명할 뿐 학습 시 결정된 정확한 토큰 순서를 복원할 수 없습니다. 이 버전에 속한 어휘를 기록하고 작성자의 홈 디렉터리가 없는 환경에서 패키지를 로드합니다. 알려진 문구를 점수화하고 결과를 기록된 값과 비교합니다. 이름은 같지만 토큰 순서가 다른 파일은 단순 존재 검사를 통과하면서 모든 특성 인덱스를 바꿀 수 있습니다.
+:::
+
+:::warning 흔한 실수
 - **Estimator만 패키징합니다.** Prediction에 영향을 주는 preprocessing 및 보조 파일을 포함합니다.
 - **Cluster에 설치된 library를 가정합니다.** Dependency 환경을 선언하고 시험합니다.
 - **Workspace 경로를 model artifact로 사용합니다.** 필요한 파일을 기록하거나 관리 service를 사용합니다.
 - **Signature가 정확성을 보장한다고 생각합니다.** 의미적 동작 및 대표 payload도 시험합니다.
 - **Unity Catalog 등록을 model 승인으로 봅니다.** Evaluation 및 release gate를 별도로 적용합니다.
 - **Training notebook에서만 시험합니다.** 배포 전에 저장 artifact를 clean process에서 load합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Custom PyFunc에 필요한 code, dependency, artifact, signature를 식별합니다.
 - Training-time preprocessing이 inference에 제공되어야 하는 이유를 설명합니다.
 - Model registration 및 governance와 평가를 구별합니다.
 - Clean environment 및 실제 serving 계약으로 logging artifact를 검증합니다.
 - Runtime 권한을 model package 파일과 분리합니다.
+:::
 
 ## 요약
 - Custom PyFunc는 MLflow 공통 interface 뒤에 custom inference 동작을 둡니다.

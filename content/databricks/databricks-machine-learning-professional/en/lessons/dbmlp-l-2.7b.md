@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail forecasting team creates a data profile and SQL alert for every metric. Analysts receive frequent messages about small changes in low-volume categories, while a missing source feed goes unnoticed because no one owns the freshness metric. The team must choose a small set of operational signals, define their thresholds, and route each condition to a responder who can take action.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,26 @@ The team tests the alert using a development profile with a deliberately selecte
 
 For a drift condition, the runbook asks the analyst to validate data type, source changes, window volume, and baseline suitability. For a quality condition, it asks the model owner to confirm label completeness and compare by model version. For a feed freshness alert, it asks the platform owner to inspect source job state and ingestion lag. Each path prevents an alert from being interpreted without context.
 
-## Common pitfalls
+:::predict A weekly quality alert pages the serving team every hour. The score uses labels loaded only on Mondays. Which part of the alert should change?
+Evaluate quality after the expected label delivery and check that the batch is fresh. Route missing labels to the data owner. Keep a separate fast signal for failures that serving operators can correct immediately.
+:::
 
+:::warning Common pitfalls
 - **Alerting without a response owner.** Route conditions to a team that can investigate.
 - **Treating missing metrics as healthy zeros.** Separate absent output from a measured zero.
 - **Using thresholds without considering volume.** Include window completeness and sample size.
 - **Creating an alert for every column.** Alert on decisions and keep the rest for diagnostics.
 - **Triggering retraining directly from drift.** Validate data and candidate quality first.
 - **Failing to test notification delivery.** Exercise the full path before relying on it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build an alert from a metric, threshold, window, and response action.
 - Explain how volume and window size affect alert reliability.
 - Distinguish missing output from a low measured value.
 - Route monitoring conditions to owners with the relevant diagnostic context.
 - Keep automated retraining and promotion behind separate validation gates.
+:::
 
 ## Summary
 

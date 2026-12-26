@@ -1,12 +1,43 @@
 ---
 id: dbmlp-l-1.3
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
 lang: ko
-title: "하이퍼파라미터 탐색 분산과 trial 추적"
-summary: "Optuna 또는 Ray Tune을 선택하고 trial 작업과 실험 추적을 분리해 각 실행을 비교 가능한 상태로 기록합니다."
+title: 하이퍼파라미터 탐색 분산과 trial 추적
+summary: Optuna 또는 Ray Tune을 선택하고 trial 작업과 실험 추적을 분리해 각 실행을 비교 가능한 상태로 기록합니다.
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/optuna
+  title: Hyperparameter tuning with Optuna
+  checked: '2026-12-19'
+  expect:
+  - Hyperparameter tuning with Optuna
+  - Optuna
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning
+  title: Hyperparameter tuning
+  checked: '2026-12-19'
+  expect:
+  - Hyperparameter tuning
+  - Ray Tune
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 대출 팀은 안정된 학습 데이터가 있지만 매개변수 조합을 하나씩 시도하느라 며칠을 소비합니다. 고정된 평가 절차로 모델을 비교하고 클러스터를 활용하며 선택한 후보의 매개변수와 지표를 추적해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 워커 확장 전에 탐색을 정의
@@ -80,20 +111,26 @@ with mlflow.start_run(run_name="search-2026-12-19"):
 
 최종 후보는 승인 절차로 재학습하고 튜닝에 쓰지 않은 데이터로 평가한 후 릴리스 정책을 만족할 때만 승격합니다.
 
-## 흔한 실수
+:::predict 대출 검색의 대부분 실험은 같은 시간 기준 분할과 데이터 스냅샷을 사용했지만, 점수가 가장 높은 실험 하나는 더 늦은 스냅샷을 사용했습니다. 릴리스 목표는 최소 재현율과 오탐 상한입니다. 이 실험을 순위 선두에 둘 수 있을까요?
+아니요. 공통 스냅샷과 분할로 다시 실행하기 전에는 비교 불가로 표시하거나 별도로 분류합니다. 합의된 재현율과 오탐 제약을 적용한 뒤 적격 후보 사이에서 보조 지표를 사용합니다. 선택한 모델은 파라미터 조정에 사용하지 않은 데이터로 검증합니다.
+:::
+
+:::warning 흔한 실수
 - 검증 절차를 정하기 전에 탐색합니다. 분할과 지표를 먼저 고정합니다.
 - 지표 방향을 반대로 최적화합니다. 최소화 또는 최대화 여부를 알려진 값으로 시험합니다.
 - 병렬성이 많으면 항상 빨라진다고 가정합니다. 자원 경합과 조정 오버헤드를 확인합니다.
 - 모든 trial 값을 구분 없이 한 run에 섞습니다. 후보별 기록을 유지합니다.
 - 런타임 호환성을 무시합니다. Databricks Runtime과 라이브러리 버전을 확인합니다.
 - 최고 튜닝 점수를 자동 배포합니다. 자격 기준과 최종 평가를 별도로 적용합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Spark 기반 Optuna study와 Ray worker 기반 Ray Tune 실행을 구분합니다.
 - Databricks Optuna 통합에서 `MlflowStorage`, `MlflowSparkStudy`의 역할을 설명합니다.
 - 목표 함수, 분할, 지표를 trial 간 고정해야 하는 이유를 설명합니다.
 - 탐색 기록과 개별 trial에 남길 정보를 구별합니다.
 - 탐색 확장 시 자원 경합, 실패, 재현성을 고려합니다.
+:::
 
 ## 요약
 - 분산 튜닝은 후보를 병렬 평가하지만 올바른 실험 설계가 전제입니다.

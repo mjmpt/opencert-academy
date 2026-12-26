@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utilities provider runs a demand-forecasting model and a real-time outage classifier. Its analytics team wants to monitor data quality, compare daily customer demand, measure classifier behavior after outcomes are labeled, and check if serving requests are slowing down. The team initially tries to create one monitor on a generic table, but it does not have the timestamp, prediction, or model identifiers required for every analysis. The ML operator must choose the appropriate profile for each table and keep endpoint health separate from statistical model monitoring.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,34 @@ This example shows the type of query a team might use after confirming the gener
 
 For deployment health, operations separately watches endpoint availability, request rate, latency, and error rate. A slow endpoint can cause a service issue even when the data distribution is stable. A drift alarm can signal a modeling concern even while the endpoint is healthy. The incident playbook routes each alert to the owner who can diagnose that failure mode.
 
-## Common pitfalls
+### Worked example: Validate the profile before interpreting its chart
 
+A risk team sees a blank quality chart for an inference table and assumes that monitoring stopped. The latest profile run is successful, but the selected timestamp column is the ingestion time, not the request event time, and the label column is still incomplete for the newest period. The analyst checks the profile type, source table grain, selected timestamp, prediction and label columns, latest completed run, and the metric table timestamps. This separates a presentation delay from a profile configuration issue and a genuine absence of eligible labels.
+
+The team keeps the inference profile because each row represents a model request and the table contains prediction and delayed outcome fields. It corrects the timestamp selection through reviewed configuration, records the expected label delay, and checks whether the documented lookback includes the desired history. It then compares row counts and label completeness by channel before interpreting accuracy. A small channel slice with few matured labels is reported as uncertain, not as evidence of sudden model failure. The dashboard is refreshed from the resulting metrics, but the metric tables remain the queryable evidence.
+
+The review record includes the profile type, source grain, baseline reference, time window, slice definition, last successful run, counts, and label availability. If the chart remains empty after a successful run, the owner checks the generated profile and drift metric rows and the selected columns before changing the model. The absence of a plotted metric is not equivalent to zero drift or zero error. Monitoring configuration and business performance must be evaluated separately.
+
+:::predict The inference profile run succeeded, but its quality chart is empty; the selected timestamp is ingestion time and only 31% of this week's labels have matured. What should the analyst verify before concluding monitoring has stopped?
+Check the profile type and source grain, event-time column, prediction and label selection, latest metric-table timestamps, lookback, and label coverage. A successful run with delayed labels or the wrong timestamp can leave the quality view incomplete without proving that monitoring stopped.
+:::
+
+:::warning Common pitfalls
 - **Using a snapshot profile for a time-window question.** Select a time-series profile and a timestamp that matches the observation semantics.
 - **Creating an inference profile without model identity.** Retain model IDs so metrics can be attributed to the deployed version.
 - **Treating missing labels as model errors.** Account for label delay and distinguish unavailable outcomes from incorrect predictions.
 - **Using endpoint health as a proxy for model quality.** Monitor infrastructure and prediction quality as separate signals.
 - **Adding every possible slice.** Start with slices that support an operational or fairness question and keep outputs interpretable.
 - **Assuming the monitor output schema without checking it.** Inspect the generated metric tables before building alerts and dashboards.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match snapshot, time-series, and inference profiles to the source table and analytic question.
 - Identify required timestamp, model ID, prediction, and label columns for an inference profile.
 - Explain how profile and drift metric tables support dashboards and alerting.
 - Keep model behavior metrics distinct from endpoint infrastructure metrics.
 - Choose time granularity, refresh cadence, and feature slices that fit the data cadence and use case.
+:::
 
 ## Summary
 

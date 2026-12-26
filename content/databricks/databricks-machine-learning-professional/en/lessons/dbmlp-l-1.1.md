@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer scores claims each night and also needs a low-latency decision for selected claims during business hours. Its training data no longer fits comfortably on one worker, and the current notebook duplicates preprocessing logic between training and scoring. The ML engineer must decide whether Spark ML fits both paths and build a pipeline whose transformations remain consistent.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ For nightly inference, load the approved fitted model and transform the validate
 
 When a new category appears, inspect whether the indexer and encoder policy represents it as intended. When a feature is missing, fail with a clear contract error instead of silently substituting a value unless the business has approved and documented an imputation rule. Record the transformation version alongside predictions so an investigation can reconstruct which preprocessing and model were used.
 
-## Common pitfalls
+:::predict The insurer’s training rows exceed one worker, but selected business-hour claims need an immediate response. The nightly batch can load a fitted `PipelineModel`; online requests cannot wait for a Spark job. Should both paths use Spark execution?
+Use Spark ML for the distributed training and nightly batch path if the estimator and data contract fit. Keep online scoring on a serving runtime suited to individual requests, and verify feature parity, model format, schema, and latency separately.
+:::
 
+:::warning Common pitfalls
 - **Choosing Spark only because the dataset sounds large.** Benchmark the end-to-end workload, including data movement and cluster startup.
 - **Treating a numeric category index as a meaningful rank.** Use an encoding appropriate to the model and category semantics.
 - **Fitting preprocessing on all rows before validation.** Fit it inside the training pipeline to avoid leaking validation information.
 - **Using a random split for time-dependent outcomes.** Match the split method to how future predictions will be made.
 - **Assuming the training pipeline is an online serving architecture.** Design and validate request-time features and latency separately.
 - **Ignoring unseen categories or schema changes.** Set an explicit policy and monitor invalid values in every scoring path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide when Spark ML is appropriate based on data, algorithm, and inference requirements.
 - Distinguish an estimator from a transformer and explain what fitting a pipeline returns.
 - Order preprocessing stages so the model receives a stable feature vector.
 - Match batch, streaming, and real-time inference to their distinct execution constraints.
 - Choose evaluation data and metrics that reflect the prediction task and its operational costs.
+:::
 
 ## Summary
 

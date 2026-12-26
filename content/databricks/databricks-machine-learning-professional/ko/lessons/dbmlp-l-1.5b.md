@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-1.5b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
 lang: ko
-title: "모델 검토에 적합한 실험 기록 구성"
-summary: "중첩 run, 사용자 정의 지표, 매개변수, 아티팩트, 모델 lineage를 구성해 후보 비교와 재현성을 확보합니다."
+title: 모델 검토에 적합한 실험 기록 구성
+summary: 중첩 run, 사용자 정의 지표, 매개변수, 아티팩트, 모델 lineage를 구성해 후보 비교와 재현성을 확보합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/runs
+  title: View training results with MLflow runs
+  checked: '2026-12-19'
+  expect:
+  - MLflow run
+  - parameters and metrics
+- url: https://docs.databricks.com/aws/en/mlflow/tracking
+  title: MLflow tracking
+  checked: '2026-12-19'
+  expect:
+  - parameters, metrics, tags, and artifacts
+  - tracking server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 소비자 대출팀은 후보 모델의 검증 점수가 현재 모델보다 높다고 보고했지만, 어떤 특징 snapshot, threshold, library 설정이 그 점수를 만들었는지 확인할 수 없습니다. 모델 파일은 workspace 폴더에 있지만 학습 데이터나 코드와 연결되지 않습니다. ML engineer는 독립 검토자가 결과를 확인하고 실험을 재현할 수 있도록 기록을 구성해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Experiment를 연관된 run 집합으로 구성
@@ -62,20 +88,78 @@ with mlflow.start_run(run_name="rolling-window-90d"):
 
 여러 실험을 수행하면 parent 또는 orchestration 코드가 후보별 nested run을 만들고 안정적인 run 이름을 붙입니다. 검토자는 feature window로 필터링하고 recall과 false positive rate를 비교하며 그래프를 살펴본 뒤 모델 artifact를 열 수 있습니다. Notebook이 바뀐 뒤에도 결과를 해석할 수 있도록 코드 revision과 평가 기간을 기록합니다.
 
-## 흔한 실수
+:::predict 특성 기간 후보 두 개가 모두 `validation_recall=0.84`를 보고했지만, 한 실행은 다른 모집단을 평가했고 표본 수를 남기지 않았습니다. 공정한 비교에 부족한 후보 근거는 무엇인가요?
+평가 모집단과 표본 수가 일치하지 않는 실행은 비교할 수 없습니다. 후보 순위를 정하기 전에 지표 정의, 구간, 표본 수, 임계값, 데이터 기간을 확인합니다. 후보마다 별도 실행에 기록하고, 지표 설명에 도움이 되는 보고서는 아티팩트로 보존합니다.
+:::
+
+### 사례 검토: 사용자 지정 지표를 검토 가능하게 만들기
+
+대출 팀은 검토자가 전체 재현율뿐 아니라 미탐도 이해할 수 있도록 특성 기간을 비교합니다. 후보 하나는 `validation_recall`, `validation_false_positive_rate`, `validation_rows`를 기록하지만 다른 후보는 `score`라는 사용자 지정 값만 기록합니다. 두 번째 숫자의 공식, 모집단, 임계값, 단위, 개선 방향을 문서화하기 전에는 검토 질문에 답할 수 없습니다. 두 후보가 같은 검증 데이터를 사용했고 양성 클래스와 임계값도 같은지 확인합니다.
+
+특정 하위 구간에서 계산한 지표라면 구간 정의와 표본 수를 실행 기록에 보존합니다. 모집단이 작으면 레코드 몇 개만 바뀌어도 측정값이 크게 움직일 수 있으므로 표본 수는 결과의 근거 규모를 보여줍니다. 학습 단계별 동작이 의사결정에 중요하면 지표 이력을 유지하고 단계의 의미를 일관되게 사용합니다. 혼동 행렬이나 간결한 보고서는 유일한 수치 기록이 아니라 실행 아티팩트로 저장합니다. 노트북이 바뀐 뒤에도 검토자가 지표를 후보, 입력 설정, 코드 개정, 평가 맥락과 연결할 수 있어야 합니다. 명확한 실행 기록은 결정을 뒷받침하지만 선택한 지표가 올바른 비즈니스 목표인 것까지 증명하지는 않습니다.
+
+```oca-lab
+{
+  "id": "dbmlp-15b-metric-review",
+  "type": "branch",
+  "title": "지표 근거로 후보 비교",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "두 후보 실행 모두 `validation_recall=0.84`를 보고합니다. 실행 A는 `validation_false_positive_rate=0.07`과 `validation_rows=25000`도 기록했지만, 실행 B는 다른 모집단을 사용했고 표본 수가 없습니다. 검토자는 먼저 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "지표 이름이 같으므로 두 재현율 값을 비교합니다.",
+          "verdict": "avoid",
+          "outcome": "평가 모집단이 다른데도 순위가 같은 조건인 것처럼 처리합니다.",
+          "explain": "레이블이 같다는 사실만으로 구간, 임계값, 표본 기준도 같다고 할 수 없습니다."
+        },
+        {
+          "label": "순위를 정하기 전에 실행 B의 지표 정의, 모집단, 임계값, 행 수를 요청합니다.",
+          "verdict": "best",
+          "outcome": "검토자가 후보 측정값을 비교할 수 있는지 판단할 수 있습니다.",
+          "explain": "지표 맥락과 표본의 뒷받침은 선택적 장식이 아니라 근거의 일부입니다.",
+          "next": "select"
+        }
+      ]
+    },
+    "select": {
+      "prompt": "이제 두 후보가 같은 검증 기간과 임계값을 사용합니다. 실행 A는 재현율이 높고 실행 B는 오탐률이 낮습니다. 릴리스 요구사항은 재현율을 우선하지만 오탐률을 0.08 이하로 제한합니다. 다음 검토 단계는 무엇인가요?",
+      "choices": [
+        {
+          "label": "각 후보가 재현율 목표와 오탐 상한을 모두 충족하는지 확인한 다음, 선택 후보의 지표 보고서를 보존합니다.",
+          "verdict": "best",
+          "outcome": "명시된 절충 기준에 따라 선택하고 검토 근거를 후보에 연결해 둡니다.",
+          "explain": "점수 하나만 보면 제약 위반을 숨길 수 있습니다. 기록된 측정값은 두 조건을 모두 드러냅니다."
+        },
+        {
+          "label": "재현율만 보고 실행 A를 선택하고 릴리스 기록에는 오탐 결과를 쓰지 않습니다.",
+          "verdict": "avoid",
+          "outcome": "명시된 상한을 위반하는 후보가 통과할 수 있습니다.",
+          "explain": "릴리스 요구사항에 두 번째 지표도 포함되므로 확인하고 보고해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **무관한 후보 여러 개를 한 run에 기록합니다.** 후보별 run을 만들어 parameter와 metric의 연결을 유지합니다.
 - **사용자 정의 metric을 모호하게 기록합니다.** 계산식, 모집단, threshold, 단위, 개선 방향을 정의합니다.
 - **숫자 결과를 tag나 텍스트로만 저장합니다.** 비교할 수치는 metric으로 기록합니다.
 - **그래프를 임시 driver 경로에만 저장합니다.** 검토 파일을 run artifact로 기록합니다.
 - **등록 모델이 전체 실험 기록이라고 생각합니다.** 생성 run과 평가 근거를 계속 보존합니다.
 - **민감한 데이터를 artifact에 기록합니다.** 승인된 검토 자료만 저장하고 데이터 통제를 따릅니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 조사 목적에 맞게 experiment, parent run, child run 계층을 구성합니다.
 - Parameter, metric, tag, artifact, model artifact의 차이를 설명합니다.
 - 후보 비교에 안정된 정의의 사용자 정의 metric을 추가합니다.
 - 실행과 모델, 코드, 평가 사이의 연결을 보존합니다.
 - Notebook 출력만 보지 않고 검토 근거에 따라 후보를 선택합니다.
+:::
 
 ## 요약
 - MLflow run은 구성, 결과, artifact를 포함하는 실행 기록입니다.

@@ -1,12 +1,44 @@
 ---
 id: dbmlp-l-3.1
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
 lang: ko
-title: "통제된 traffic으로 model version rollout"
-summary: "Blue-green과 canary를 비교하고 served entity를 이용해 Model Serving rollout의 위험을 줄입니다."
+title: 통제된 traffic으로 model version rollout
+summary: Blue-green과 canary를 비교하고 served entity를 이용해 Model Serving rollout의 위험을 줄입니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - gradually roll out a new model version
+  - traffic split
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/glossary
+  title: Model Serving overview
+  checked: '2026-12-19'
+  expect:
+  - Served entity
+  - percentage of traffic
+- url: https://www.databricks.com/blog/2021/09/01/infrastructure-design-for-real-time-machine-learning-inference.html
+  title: Infrastructure design for real-time machine learning inference
+  checked: '2026-12-19'
+  expect:
+  - Blue-green architecture
+  - switch the Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 결제 회사는 요청량이 많은 fraud endpoint를 운영합니다. 새 모델 학습이 끝났지만 결함이 있으면 전체 전환으로 정상 결제가 거절될 수 있습니다. Serving 팀은 기존 모델을 이용 가능한 상태로 두고 검사를 통과할 때만 candidate 노출을 늘리며 rollback을 통제된 구성 변경으로 수행해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Blue-green은 전체 경로를 대체
@@ -73,20 +105,26 @@ Rollout 전에 model signature 및 input data 호환성, 올바른 feature looku
 
 Blue-green 방식이라면 별도 endpoint와 호환되는 feature path를 준비해 target 환경에서 검증합니다. 합의된 cutover 때 애플리케이션 또는 gateway route를 바꾸고 release window 동안 이전 endpoint를 rollback 용도로 둡니다. 추가 path와 routing 제어를 운영할 근거가 있는지에 따라 방식을 결정합니다.
 
-## 흔한 실수
+:::predict 새 버전은 트래픽의 5%를 받습니다. 실패 12건이 요청 600건에서 기록됐습니다. 이전 버전에서는 실패 57건이 요청 11,400건에서 기록됐습니다. 어느 버전의 실패율이 더 높은가요?
+새 버전은 요청의 2%에서 실패하고 이전 버전은 0.5%에서 실패합니다. 트래픽을 늘리기 전에 합의된 롤아웃 한도와 이 비율을 비교합니다. 원시 건수만 보면 노출 규모 차이가 감춰집니다.
+:::
+
+:::warning 흔한 실수
 - **준비 전에 traffic을 늘립니다.** Model, dependency, endpoint 상태, 요청 계약을 확인합니다.
 - **Version 귀속 없이 metric을 비교합니다.** Inference 기록과 dashboard에 served entity 또는 model version을 표시합니다.
 - **평가하기에 요청이 부족한 비율을 사용합니다.** 최소 표본 수와 관찰 시간을 정의합니다.
 - **Label 없는 prediction을 품질 증거로 사용합니다.** 분포 변화는 초기 신호이며 적절한 outcome을 기다립니다.
 - **Route만 바꾸고 endpoint 설정을 빠뜨립니다.** Programmatic update에는 현재 전체 구성을 사용합니다.
 - **Rollback이 필요 없어지기 전에 이전 version을 지웁니다.** 승인 기간 동안 fallback을 유지합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Blue-green cutover와 점진적 canary rollout을 비교합니다.
 - 여러 served entity와 traffic percentage로 통제된 Model Serving rollout을 설명합니다.
 - Endpoint 준비, 품질, latency, error 신호에서 rollout 중단 조건을 찾습니다.
 - Candidate 승인까지 현재 모델을 rollback 경로로 유지합니다.
 - Inference 및 monitoring 결과를 올바른 served model version에 귀속합니다.
+:::
 
 ## 요약
 - Blue-green은 완전한 두 경로 간 routing을 전환하고 canary는 candidate 노출을 단계별로 늘립니다.

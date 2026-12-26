@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-1.7b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
 lang: ko
-title: "Serving용 online feature 게시 및 refresh"
-summary: "Online feature 경로를 선택하고 trigger, freshness, key, 누락값 동작을 운영 계약으로 관리합니다."
+title: Serving용 online feature 게시 및 refresh
+summary: Online feature 경로를 선택하고 trigger, freshness, key, 누락값 동작을 운영 계약으로 관리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Online Feature Store
+  - feature serving endpoint
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/materialized-features
+  title: Materialize Feature Views
+  checked: '2026-12-19'
+  expect:
+  - Expiry advances only on a trigger
+  - online value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 소매 개인화 모델은 각 page request 때 고객의 최근 활동을 필요로 합니다. Source table은 하루 동안 여러 번 갱신되고 application은 낮은 latency를 요구합니다. 현재 endpoint는 매 요청마다 큰 historical table을 조회합니다. 팀은 online feature를 게시하는 방법과 “충분히 최신”을 판단하는 기준을 정해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Model Serving과 Feature Serving 구별
@@ -68,20 +94,32 @@ request = {
 
 Launch 전 Feature View가 등록됐는지, source update 뒤 materialization이 성공하는지, online endpoint가 기존 customer key를 찾는지 확인합니다. Feature 행이 없는 신규 customer로 fallback을 시험합니다. Source commit이 멈췄을 때 feature age도 확인합니다. Prediction 응답이 왔다는 사실만으로 충분하지 않습니다. Feature 값이 오래됐을 수 있습니다.
 
-## 흔한 실수
+:::predict 특성 서빙 엔드포인트는 `customer_id=C-1042`에 대한 값을 반환하지만 모델 서빙은 segment 필드가 빈 예측을 반환합니다. 원본 새로 고침은 학습 스냅샷 이후에 완료되었습니다. 소유자가 먼저 비교할 근거는 무엇인가요?
+모델에 캡처된 특성 메타데이터와 요청 계약을 특성 서빙 조회와 비교합니다. 키 정규화, 특성 값의 경과 시간, 누락 값 처리, 응답 스키마를 포함합니다. 조회 성공만으로 모델이 기대한 값을 받았다고 할 수는 없습니다.
+:::
+
+### 사례 검토: 조회 성공과 사용 가능한 추론 구분하기
+
+지원 팀은 특성 서빙 엔드포인트와 모델 엔드포인트 모두 HTTP 응답에 성공했지만 후속 보고서의 segment 값은 비어 있음을 확인합니다. 전송 성공은 여러 신호 중 하나로 봅니다. 정확한 엔터티 키를 사용한 합성 요청을 검사한 뒤 특성 조회 결과가 모델 입력에 반영되고 모델 출력이 응답 계약에 실리는 과정을 추적합니다. 이렇게 하면 키 불일치, 특성 누락, 응답 직렬화 문제를 구분할 수 있습니다.
+
+검토 기록에는 특성 정의, 기대 자료형, 원본 타임스탬프의 의미, 저장된 행이 없는 엔터티의 동작을 명시합니다. 조회 키 형식이 학습 세트와 다르면 문서화된 경계에서 정규화하고 두 형식을 모두 시험합니다. 값이 오래되었다면 모델 코드를 변경하기 전에 원본 활동과 구체화 시점을 조사합니다. 대체값은 요청을 계속 처리하게 하면서 데이터 품질 실패를 숨길 수 있으므로 사용 빈도를 기록하고 요청을 거부할 조건을 정합니다. 마지막으로 응답 스키마를 소비자가 요구하는 필드와 비교합니다. 엔드포인트 상태 검사 통과가 잘못된 특성 값이나 불완전한 응답을 감추지 않도록 각 검사를 분리합니다.
+
+:::warning 흔한 실수
 - **Feature만 필요한 consumer에 model endpoint를 사용합니다.** 필요한 경우 online Feature Serving을 선택합니다.
 - **경과 시간만으로 materialized feature가 갱신된다고 가정합니다.** 설정 trigger와 source commit을 확인합니다.
 - **Event time과 feature 이용 시각을 혼동합니다.** Training 및 online freshness 의미를 정렬합니다.
 - **Entity key normalization을 암묵적으로 둡니다.** Request boundary에서 이름, type, 형식을 검증합니다.
 - **Missing value를 조용히 기본값으로 바꿉니다.** Fallback 사용량을 계측하고 거부 조건도 정의합니다.
 - **Endpoint latency만 확인합니다.** Feature age, lookup miss, source refresh도 감시합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Consumer가 원하는 기능에 따라 Feature Serving 또는 Model Serving을 선택합니다.
 - Feature Engineering metadata와 automatic lookup의 관계를 설명합니다.
 - Materialization trigger, stale value, expiry를 이해합니다.
 - Endpoint에 필요한 entity key와 request-source 값을 식별합니다.
 - Data freshness를 endpoint health 및 model quality와 따로 감시합니다.
+:::
 
 ## 요약
 - Model Serving은 prediction, Feature Serving은 다른 system에 feature 값을 제공할 수 있습니다.

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer trains one demand model for each store and product family. A single pandas process runs out of memory, while a single global model misses local patterns. The data team must parallelize the group work without sending a large group to a worker that cannot hold it.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,26 @@ This example records a simple group statistic to show the input and output contr
 
 For a single global model, the team instead assembles a distributed feature DataFrame and fits a supported Spark ML estimator. It compares training time, metric quality, and scoring constraints on representative data. If a Python-only algorithm is required, the team checks whether it supports distributed execution or whether the training data can safely fit on each worker. The API choice follows the algorithm's execution model, not just the language used in the notebook.
 
-## Common pitfalls
+:::predict Most store-family groups contain fewer than 20 rows, but one group is far larger than the rest and a single pandas process runs out of memory. What should the team verify before using grouped Python fitting?
+Measure the group-size distribution and define a bound for worker memory. Handle, split, or exclude oversized groups under an approved data rule, then reconcile eligible, trained, skipped, and failed groups. A completed Spark action does not prove every group produced a model.
+:::
 
+:::warning Common pitfalls
 - **Using grouped map for a global model.** Grouping creates separate local inputs. Keep one dataset when the intended model is global.
 - **Assuming Arrow batch settings bound group memory.** Measure maximum group size because a group is materialized together.
 - **Looking only at average rows per group.** Inspect percentiles and the largest keys for skew.
 - **Ignoring small groups.** Define a minimum-data rule and a visible fallback or exception path.
 - **Writing side effects from retriable task code.** Return results and persist them through a controlled output stage.
 - **Returning columns that disagree with the schema.** Validate names, order where relevant, nullability, and data types.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Spark ML when a distributed estimator and DataFrame pipeline match the workload.
 - Select pandas Function APIs when a Python function can run on bounded partitions or independent groups.
 - Explain why group-specific fitting shuffles data and requires one group to fit in memory.
 - Identify skew and insufficient samples as risks of per-group training.
 - Compare a global distributed model with many independent local models by their statistical goal as well as runtime.
+:::
 
 ## Summary
 

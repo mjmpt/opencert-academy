@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-1.5
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
 lang: ja
 title: MLflowで複雑なML実験を整理する
 summary: 探索、検証、最終学習Runを構成し、候補を比較して選択結果を再現できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/runs
+  title: View training results with MLflow runs
+  checked: '2026-12-19'
+  expect:
+  - MLflow runs
+  - parameters and metrics
+- url: https://docs.databricks.com/gcp/en/machine-learning/automl-hyperparam-tuning/optuna
+  title: Hyperparameter tuning with Optuna
+  checked: '2026-12-19'
+  expect:
+  - MlflowStorage
+  - MlflowSparkStudy
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/train-models-with-feature-store
+  title: Train models and perform batch inference with feature tables
+  checked: '2026-12-19'
+  expect:
+  - FeatureEngineeringClient
+  - Custom MLflow pyfunc models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地方銀行は毎月、延滞モデルを再学習します。チームは多くの特徴量セットとハイパーパラメーターの組み合わせを評価し、選択候補を現行モデルと比較します。Notebook Runを平坦に並べただけでは、どの検証結果がどの探索に属するか分かりません。探索、Trial、最終モデルの関係を保持するExperiment構造が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -88,22 +119,32 @@ with mlflow.start_run(run_name="2026-12-search") as parent:
 
 レビュー担当者は親Runを開き、子Trialの指標を確認し、最終評価Artifactを調べ、最終モデルのRunリネージをたどります。どの候補が選ばれたか、どのデータとコードを使ったか、最終モデルが合意した受入基準を満たしたかを確認できます。この構造自体は実験の妥当性を証明しません。妥当性を判断する証拠を提示します。
 
-## よくある落とし穴
+:::predict 月次延滞探索では多くの入れ子試行を行いましたが、最高スコアは候補選定にも使った同じ検証分割から得られました。そのスコアを最終結果として扱う前に、レビュー担当者はどの証拠を求めるべきですか？
+記録された分割と選定手順を確認し、選ばれた構成を、選定には使っていない承認済みの最終評価セットで評価します。最終評価の実行は探索の親実行や子試行と区別します。
+:::
 
+### ケースレビュー: 候補選定の証拠と最終評価を分ける
+
+銀行の親実行には 1 回の学習キャンペーンとそのデータスナップショットが記録されています。各子実行は候補構成を表し、選定に使ったパラメーターと検証指標を記録します。この構造からどの試行が選ばれたかは分かりますが、選定時の検証スコアが偏りのない推定値になるわけではありません。候補が同じ分割戦略と前処理を使ったか確認します。期間や陽性クラスの定義が変われば、同じタスクを測っていないのに数値比較が良く見えることがあります。
+
+次に最終評価アーティファクトを調べ、データ期間、指標定義、モデルバージョンが記載されているか確認します。最終再学習実行は選択された構成に追跡可能な形で結び付けますが、個別の探索子試行とは混同しません。アーティファクトがない、または指標名が `score` だけなら、結果の解釈に必要な文脈が不足しています。不足証拠を依頼し、必要なら承認済み評価を再実行します。最終評価用に確保したデータから新しい候補を選んではいけません。そうするとそのデータも選定用セットになってしまいます。目標はキャンペーンから試行、選定構成、選定には使わなかった評価までをレビューできる形でつなぐことです。
+
+:::warning よくある落とし穴
 - **すべてのRunを無関係なトップレベル項目として記録する。** キャンペーンには親Runを使い、Trialの意味を一貫させます。
 - **曖昧な指標名を使う。** 指標名に分割と測定方法を含め、計算詳細を記録します。
 - **異なるデータ期間で候補を比較する。** 検証手順を固定するか、制御された差異が必要な理由を記録します。
 - **探索の勝者を最終的な不偏スコアと扱う。** 選択に使っていないデータで候補を評価します。
 - **分散バックエンドなしに探索を分散実行と呼ぶ。** ライブラリのSchedulerまたはStudy実装が意図したコンピュートを使うか確認します。
 - **機微な行データや秘密情報を記録する。** ガバナンスされた参照と機微性のないメタデータを保存します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 親Runと子Runで探索とTrialの関係を表します。
 - パラメーター、指標、タグ、Artifactsごとに保存すべき証拠を対応付けます。
 - DatabricksのOptuna統合コンポーネントと分散Study実行の目的を認識します。
 - モデル選択の証拠と最終評価の証拠を分けます。
 - 特徴量リネージとリクエスト時計算が、記録されたモデルのサービング契約に含まれる場合を説明します。
+:::
 
 ## まとめ
 

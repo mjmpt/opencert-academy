@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a ranking model that combines a scikit-learn estimator with a hand-written normalization step. The estimator alone performs well in a notebook, but the serving team cannot reproduce the notebook's Python environment or locate a required vocabulary file. The model owner packages the prediction code and dependencies with MLflow, logs it, and registers the artifact in Unity Catalog so the deployed version has a traceable source.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,26 @@ Before registration, the team tests representative input through the logged mode
 
 The release pipeline records the registered model name and version. A separate deployment identity receives read permission for the approved version and deploys it to the target serving endpoint. The team sends a request using the documented endpoint input format and verifies the response schema. They also verify that a missing required field produces a controlled error rather than a misleading score.
 
-## Common pitfalls
+:::predict The package lists the correct library versions. Loading works on the author’s machine but fails on a clean worker because the vocabulary file is missing. What must be captured separately?
+Include the vocabulary as a model artifact and resolve it through the loaded model context. A dependency list describes installable software. It cannot reconstruct the exact token order learned during training. Record which vocabulary belongs to this version, then load the package in an environment without the author’s home directory. Score a known phrase and compare its output with the recorded result. A file with the same name and a different token order could pass a simple existence check while changing every feature index.
+:::
 
+:::warning Common pitfalls
 - **Packaging only the estimator.** Include preprocessing and auxiliary files that affect predictions.
 - **Relying on cluster-installed libraries.** Declare and test the dependency environment.
 - **Using workspace paths for model artifacts.** Log required artifacts with the model or use a governed service.
 - **Assuming the signature guarantees correctness.** Test semantic behavior and representative payloads too.
 - **Treating Unity Catalog registration as model approval.** Apply evaluation and release gates separately.
 - **Testing only in the training notebook.** Load the saved artifact in a clean process before deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the code, dependencies, artifacts, and signature needed by a custom PyFunc model.
 - Explain why training-time preprocessing must be available at inference.
 - Distinguish model registration and governance from model evaluation.
 - Validate a logged artifact in a clean environment and through its serving contract.
 - Keep runtime permissions separate from the model's packaged files.
+:::
 
 ## Summary
 

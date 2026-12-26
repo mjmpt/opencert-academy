@@ -1,14 +1,40 @@
 ---
 id: dbmlp-l-2.5b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
 lang: ja
 title: Profile用の基準、Slice、指標ウィンドウを選ぶ
 summary: Profile Metricを時間、モデルVersion、重要データ部分間で比較できるよう監視入力と粒度を選びます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
+  title: Data profiling
+  checked: '2026-12-19'
+  expect:
+  - baseline table
+  - time windows
+  - slices
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - profile metrics table
+  - drift metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地方銀行は予測、Timestamp、口座セグメント、後日届くLabelを含むモデルInference Tableを監視しています。全体Precisionは安定していますが、リスクチームは特定Channelの変化を疑っています。また、現行入力が承認済みValidation母集団と異なるかも知りたいと考えています。データサイエンティストは、異なる問いに答えるProfile型、基準、時間枠、Sliceを選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,22 +83,34 @@ Metric TableとDashboardは同じではありません。TableはQuery可能な�
 
 Drift Chart解釈前に分析担当者はProfile構成、Baseline Timestamp、最新完了Run、時間カバレッジを調べます。Channel Metricが変われば前期間と行数、Label完全性を比べます。Campaign開始による母集団変化なら、Baselineを黙って変更せずレビュー文脈として記録します。
 
-## よくある落とし穴
+### ケース例: チャネルレビューの参照を選ぶ
 
+モデル所有者が今週の推論データを直前の週と比較し、ある顧客獲得チャネルで大きな変化を見つけました。この変化は新規顧客構成を変えたキャンペーンと同時期です。まず監視目的が短期変化の検出か、承認済み参照からの逸脱かを確認します。連続期間ドリフトは前者、固定検証ベースラインは後者に答えます。どちらの比較も解釈する前に、所有者はプロファイルのテーブル粒度、時刻の意味、タイムゾーン、期間境界、ベースライン作成時期、スライス式を確認します。
+
+チャネルスライスにはラベル付き行が 84 件しかない一方、全体テーブルには数千件あります。そのため精度変化は、安定推定値としてではなく件数とラベル完全性とともにレビューします。チームは現在チャネルを参照母集団の同じチャネルと比較し、トラフィック割当が変わったか確認します。キャンペーンの背景を記録しながら現在のベースラインを維持します。ベースライン更新は後続ドリフト結果の意味を変えるため、現在アラートを消す目的ではなく、レビュー済み理由と旧参照保存を条件にします。
+
+運用担当者は指標期間、ベースラインバージョン、スライス、サンプル数、遅延ラベルを記録します。分布変化が実在し想定内なら、モデル品質監視を続けながら背景として注記できます。スライスまたは時刻の誤りが原因ならプロファイル構成を修正し、影響指標を再生成します。選んだプロファイルと参照が実際の監視上の問いに答えるようにします。
+
+:::predict 今週の推論プロファイルではキャンペーン後に大きなチャネル変化が見えますが、対象スライスのラベル付き行は 84 件で、比較対象は前週です。ベースラインを更新する前に所有者は何を確定すべきですか？
+スライス定義、サンプル数とラベル数、期間と時刻の意味、キャンペーン背景、短期変化か固定承認参照からの逸脱かを確認します。レビュー済み変更が正当化されるまでは現ベースラインを維持します。小さなスライスとキャンペーンによる構成変化だけではモデル劣化は確定しません。
+:::
+
+:::warning よくある落とし穴
 - **テーブル名からProfileを選ぶ。** 行粒度と利用可能列で選択します。
 - **毎週前週だけと比較する。** 固定参照が必要な判断にはBaselineを使います。
 - **古い、非代表Baselineを使う。** 参照母集団を文書化、レビューします。
 - **件数に対して短すぎるWindowを選ぶ。** Metric安定性と行数を確認します。
 - **高カーディナリティSliceを大量作成する。** 業務またはリスク上の問いに絞ります。
 - **Dashboardの空欄をデータなしの証拠とする。** Profile RunとMetric Tableを直接調べます。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Snapshot、Time-series、Inference Profileをテーブル構造に対応させます。
 - 問いに応じてBaselineまたは連続Window比較を選びます。
 - データ量と対応要件から時間粒度、Sliceを選択します。
 - モデル品質MetricにLabel、予測列が必要となる条件を特定します。
 - Metric TableとDashboardを区別しデータカバレッジを確認します。
+:::
 
 ## まとめ
 

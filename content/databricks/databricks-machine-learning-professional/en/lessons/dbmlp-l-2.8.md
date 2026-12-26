@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company's recommendation endpoint remains available, but customer complaints increase because new products receive poor rankings. At the same time, a separate dashboard reports high request latency during a promotion. The model owner needs to distinguish prediction quality trends from serving infrastructure problems and use the correct evidence for each incident.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,26 @@ The table and column names are illustrative. A production query must use the act
 
 The incident review records the endpoint's deployment version, latency trend, request load, and any model-quality change separately. The response may be a compute configuration change, an endpoint rollback, a feature data repair, or a new training candidate. Choosing based on the observed symptom avoids confusing service reliability with model performance.
 
-## Common pitfalls
+:::predict A deployment doubles request latency. The fraction of completed predictions judged correct is unchanged, but client timeouts have tripled. Is the unchanged score enough to keep expanding traffic?
+Pause expansion and examine latency and timeouts by version. The quality calculation excludes requests that timed out and therefore cannot establish that users still receive timely predictions.
+:::
 
+:::warning Common pitfalls
 - **Treating a healthy endpoint as a healthy model.** Review prediction quality and labeled outcomes separately.
 - **Treating a poor metric as an endpoint problem.** Check endpoint telemetry and model-quality evidence independently.
 - **Using predictions as ground truth.** Join actual outcomes and show label maturity and coverage.
 - **Aggregating across multiple served versions.** Preserve model version in records and compare versions separately.
 - **Alerting on small or stale labeled samples.** Include data sufficiency and refresh checks in quality alerts.
 - **Logging unnecessary sensitive request fields.** Minimize inputs and govern access and retention for inference tables.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish model quality trends from serving health and infrastructure metrics.
 - Use inference tables for prediction analysis and later outcome-based evaluation.
 - Interpret latency, request rate, error rate, CPU, and memory as endpoint signals.
 - Segment monitoring by time, model version, and relevant features.
 - Design alert rules with label coverage, data volume, thresholds, and ownership.
+:::
 
 ## Summary
 

@@ -1,14 +1,38 @@
 ---
 id: dbmlp-l-1.1
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ja
 title: スコアリング経路に合わせてSpark MLパイプラインを選び構築する
 summary: 分散データとパイプライン実行が適する場合にSpark MLを選び、Estimator、Transformer、評価、スコアリングをつなぎます。
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - pyspark.ml.connect
+  - Pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域保険会社は毎晩保険金請求をスコアリングし、営業時間中には一部の請求について低遅延の判定も必要としています。学習データは1つのワーカーで無理なく扱える量を超え、現在のNotebookでは学習時とスコアリング時に前処理ロジックが重複しています。MLエンジニアは、両方の経路にSpark MLが適するか判断し、変換処理の一貫性を保つパイプラインを構築する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -82,22 +106,26 @@ fitする前にラベル付きデータを分割します。パイプライン�
 
 新しいカテゴリが現れたら、IndexerとEncoderのポリシーが意図どおり表現するか確認します。特徴量が欠落した場合、業務側が補完ルールを承認して文書化していない限り、値を黙って代入するのではなく、明確な契約エラーで失敗させます。調査時に使われた前処理とモデルを再構成できるよう、予測とともに変換バージョンを記録します。
 
-## よくある落とし穴
+:::predict 保険会社の学習用行データは 1 ワーカーを超える量ですが、営業時間中に選ばれた保険金請求には即時応答が必要です。夜間バッチは学習済み `PipelineModel` を読み込めますが、オンライン要求は Spark ジョブを待てません。両方の経路で Spark 実行を使うべきですか？
+推定器とデータ契約が適合するなら、分散学習と夜間バッチには Spark ML を使います。個別要求の処理に適したサービング実行環境をオンライン推論に使い、特徴量の同等性、モデル形式、スキーマ、レイテンシはそれぞれ確認します。
+:::
 
+:::warning よくある落とし穴
 - **データセットが大きそうという理由だけでSparkを選ぶ。** データ移動とクラスター起動も含めて経路全体をベンチマークします。
 - **数値カテゴリインデックスを順位として扱う。** モデルとカテゴリの意味に合ったエンコードを使います。
 - **検証前に全行で前処理をfitする。** 学習パイプライン内でfitし、検証データの情報漏えいを避けます。
 - **時間依存の結果にランダム分割を使う。** 将来の予測方法に分割を合わせます。
 - **学習パイプラインがオンラインサービング構成も兼ねると思い込む。** リクエスト時の特徴量とレイテンシーを別途設計、検証します。
 - **未知カテゴリやスキーマ変更を無視する。** 明示的なポリシーを設定し、各スコアリング経路で無効値を監視します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - データ、アルゴリズム、推論要件に基づいてSpark MLが適切か判断します。
 - EstimatorとTransformerを区別し、Pipelineをfitした結果を説明します。
 - モデルに安定した特徴ベクトルが渡るよう、前処理ステージを順序付けます。
 - バッチ、ストリーミング、リアルタイムの推論を異なる実行制約に対応させます。
 - 予測タスクと運用上のコストを反映する評価データと指標を選びます。
+:::
 
 ## まとめ
 

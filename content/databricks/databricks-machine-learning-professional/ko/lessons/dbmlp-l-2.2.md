@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.2
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
 lang: ko
-title: "ML 함수와 통합 pipeline 테스트"
-summary: "단위 및 통합 테스트를 적절한 단계에 배치하고 feature 생성부터 inference까지 경계를 점검합니다."
+title: ML 함수와 통합 pipeline 테스트
+summary: 단위 및 통합 테스트를 적절한 단계에 배치하고 feature 생성부터 inference까지 경계를 점검합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - unit and integration tests
+  - feature engineering, model training, inference, and monitoring
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-stacks
+  title: 'MLOps Stacks: model development process as code'
+  checked: '2026-12-19'
+  expect:
+  - unit tests and integration tests
+  - isolated staging Databricks workspace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 물류 회사가 배송 지연 모델에서 사용하는 feature 변환을 변경했습니다. 표본으로 실행한 notebook은 성공하지만 missing value, 학습 데이터 형식, endpoint 입력 호환성, 예약 job 동작을 검사하지 않습니다. 이후 production 실행에서 하루치 전체 batch를 읽은 뒤 실패할 수 있습니다. ML engineer는 국소 로직 오류를 빠르게 찾는 test와 release 전에 시스템 경계를 확인하는 integration check를 추가해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Unit test는 함수나 작은 구성요소를 분리
@@ -65,20 +91,32 @@ Integration test는 staging catalog에만 쓰고 release workflow에 설정된 s
 
 Production 전에 release 과정은 전체 staging report를 검토하고 승인된 model artifact 또는 production training job을 실제 승격 대상으로 확인합니다. 배포 후 monitoring은 데이터 품질, 모델 동작, endpoint error, latency를 검사합니다. 신호가 합의된 범위를 벗어나면 운영팀은 rollout을 멈추거나 통제된 rollback을 실행하면서 test 및 deployment 근거를 보존합니다.
 
-## 흔한 실수
+:::predict 단위 테스트에서 `normalize_features`가 null 값을 처리한다고 확인했지만, 스테이징에서는 엔드포인트가 특성 키를 찾지 못해 요청이 거부됩니다. 빠진 테스트 경계는 무엇인가요?
+격리된 스테이징 환경에서 설정된 특성 조회와 모델 시그니처를 거쳐 요청을 실행하는 통합 또는 엔드포인트 테스트를 추가합니다. 단위 테스트는 유지하되, 정체성, 권한, 스키마, 서빙 구성요소가 함께 동작한다는 근거로 사용하지 않습니다.
+:::
+
+### 사례 검토: 실패가 발생한 경계에서 시험하기
+
+null 처리 단위 테스트는 하나의 결정론적 함수에 대한 유용한 근거입니다. 스테이징 실패는 다른 경계에 관한 것입니다. 요청 키를 받아들여야 하고, 서빙 정체성에는 조회 권한이 있어야 하며, 특성 결과는 모델 시그니처와 일치하고, 엔드포인트는 응답을 직렬화해야 합니다. 알려진 키와 기대 특성 값을 사용한 합성 고정 데이터를 만든 다음 스테이징에서 이 연결 과정을 시험합니다. 실패 위치를 좁힐 수 있도록 모델 URI, 스키마, 서빙 정체성, 응답 필드를 기록합니다.
+
+통합 테스트가 실패하면 근거를 단계별로 나눕니다. 정확히 정규화된 키의 특성 행이 있는지 확인하고, 서빙 주체의 읽기 권한을 확인한 다음, 기록된 모델 시그니처와 특성 이름 및 자료형을 비교합니다. 고정 데이터를 프로덕션 테이블과 분리하고 시험 엔드포인트나 제어된 스테이징 리소스를 사용합니다. 통합 테스트 통과가 모델 품질을 입증하지는 않으므로 별도의 평가 게이트와 프로덕션 모니터링을 유지합니다. 마찬가지로 모델 품질 결과로 배포된 엔드포인트의 특성 조회 성공을 증명할 수 없습니다. 각 테스트에는 경계, 기대 결과, 관찰 가능한 근거를 명시해 성공 상태가 무엇을 뜻하는지 분명히 합니다.
+
+:::warning 흔한 실수
 - **Notebook 수준 test만 작성합니다.** 재사용 로직을 import할 수 있는 함수로 분리해 직접 test합니다.
 - **Unit test로 서비스 연동이 된다고 주장합니다.** Staging에서 workspace 권한, table 접근, model 등록, endpoint를 확인합니다.
 - **Production table을 test 임시 공간으로 씁니다.** 산출물을 분리하고 승인된 test 데이터를 사용합니다.
 - **정상 경로만 검사합니다.** 관련된 누락, 형식 오류, 경계값, 중복, 지연 입력을 포함합니다.
 - **모든 변경마다 비용 큰 단계를 다시 실행합니다.** 변경과 영향을 받는 구성요소를 연결해 검사합니다.
 - **Test가 통과하면 production 품질도 보장된다고 봅니다.** 실제 데이터, 모델, endpoint 동작을 배포 후 계속 감시합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 빠른 단위 test와 여러 구성요소를 잇는 integration test의 차이를 구별합니다.
 - CI 및 staging 흐름에서 두 test를 적절한 위치에 둡니다.
 - Feature engineering, training, evaluation, deployment, inference 경계를 확인합니다.
 - 위험 및 시험할 동작에 따라 staging 충실도를 정합니다.
 - 명시적인 단언과 test 근거로 release 결정을 뒷받침합니다.
+:::
 
 ## 요약
 - Unit test는 알려진 입력과 기대 출력으로 작고 결정적인 함수를 검사합니다.

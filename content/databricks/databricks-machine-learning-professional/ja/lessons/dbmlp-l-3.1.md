@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-3.1
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
 lang: ja
 title: 制御したトラフィックでモデルバージョンを展開する
 summary: Blue-green切替とCanaryトラフィックを比較し、Model ServingのServed Entityを使ってRolloutリスクを下げます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - gradually roll out a new model version
+  - traffic split
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/glossary
+  title: Model Serving overview
+  checked: '2026-12-19'
+  expect:
+  - Served entity
+  - percentage of traffic
+- url: https://www.databricks.com/blog/2021/09/01/infrastructure-design-for-real-time-machine-learning-inference.html
+  title: Infrastructure design for real-time machine learning inference
+  checked: '2026-12-19'
+  expect:
+  - Blue-green architecture
+  - switch the Lambda
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 決済会社には大量トラフィックの不正検出Endpointがあります。新しいモデルを学習しましたが、全面切替後に不具合があれば正当な取引まで拒否する可能性があります。Servingチームは現行モデルを利用可能に保ち、検査合格後にだけ新バージョンへの露出を増やし、設定変更で制御してRollbackできる展開方法を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -81,22 +112,26 @@ Rollback先として必要な間は旧Entityを残します。Rollout完了後�
 
 Blue-green設計では、チームは別Endpointと互換性のある特徴量経路を準備し、対象環境で検証してから合意済み切替時刻にアプリケーションまたはGateway経路を変更します。リリース期間中、旧EndpointはRollback用に残します。追加経路とルーティング制御が運用上妥当かどうかで方式を選びます。
 
-## よくある落とし穴
+:::predict 新バージョンはトラフィックの 5% を受け取り、600 要求中 12 件が失敗しました。旧バージョンは 11,400 要求中 57 件が失敗しました。どちらの失敗率が高いですか？
+新バージョンの失敗率は 2%、旧バージョンは 0.5% です。トラフィックを増やす前に合意済みロールアウト制限と比較します。生の件数では露出量の違いが隠れます。
+:::
 
+:::warning よくある落とし穴
 - **候補準備前にトラフィックを増やす。** モデル、依存関係、Endpoint状態、要求契約を先に確認します。
 - **モデルバージョンの帰属なしに指標を比較する。** 推論記録とDashboardへServed Entityまたはバージョンを付けます。
 - **評価に必要な要求数がないまま小割合を使う。** 最小件数と観察期間を定義します。
 - **ラベルなし予測で品質を証明したとする。** 分布変化は早期シグナルとして扱い、適切な結果を待ちます。
 - **Traffic Routeだけ更新しEndpoint設定を落とす。** プログラム更新では現行の全構成を基にします。
 - **Rollback不要になる前に旧バージョンを削除する。** 受入期間が終わるまでFallbackを残します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Blue-green切替と段階的Canary Rolloutを比較します。
 - 複数Served EntityとTraffic割合を使ってModel Serving Rolloutを制御します。
 - Endpoint準備、品質、遅延、エラーのどれがRollout停止条件になるか特定します。
 - 候補受入まで現行モデルをRollback経路として保持します。
 - 推論、監視結果を正しいServed Model Versionに関連付けます。
+:::
 
 ## まとめ
 

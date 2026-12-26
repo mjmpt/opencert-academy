@@ -1,14 +1,44 @@
 ---
 id: dbmlp-l-1.3
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
 lang: ja
 title: ハイパーパラメーター探索を分散し試行を追跡する
 summary: OptunaまたはRay Tuneを使った並列探索を選び、試行単位の処理と実験追跡を分離して比較可能な記録を残します。
+origin: ai-draft
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect:
+  - Databricks Certified Machine Learning Professional
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/optuna
+  title: Hyperparameter tuning with Optuna
+  checked: '2026-12-19'
+  expect:
+  - Hyperparameter tuning with Optuna
+  - Optuna
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning
+  title: Hyperparameter tuning
+  checked: '2026-12-19'
+  expect:
+  - Hyperparameter tuning
+  - Ray Tune
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 融資チームには安定した学習データがありますが、パラメーターの組み合わせを1つずつ試すのに数日かかっています。固定した評価手順でモデルを比較し、利用可能なクラスターリソースを使い、選択した候補をパラメーターと指標まで追跡する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +100,26 @@ with mlflow.start_run(run_name="search-2026-12-19"):
 
 探索後は、別の選択ステップで合意済みの規則を適用します。最低RecallとFalse Positive上限を要求し、適格候補を副次指標で順位付けする方法があります。選択した候補は承認済みの開発手順で再学習し、ハイパーパラメーター選択に使っていないデータで評価します。証拠がリリースポリシーを満たした場合だけ昇格します。これにより、調整スコアが自動デプロイ判断になるのを防ぎます。
 
-## よくある落とし穴
+:::predict 融資検索では、大半の試行が同じ時系列分割とデータスナップショットを使っていますが、スコアが最も高い試行だけは後のスナップショットを使いました。リリース目標は最低再現率と偽陽性上限です。この試行を順位の先頭にできますか？
+いいえ。比較対象外として明示するか、共通のスナップショットと分割で再実行してから順位を付けます。合意済みの再現率と偽陽性制約を適用し、適格候補の中で二次指標を使います。選定モデルはパラメーター調整に使っていないデータで検証します。
+:::
 
+:::warning よくある落とし穴
 - **検証手順を定義せずに探索する。** 候補のスコアを比較できるよう、最初に分割と指標を固定します。
 - **指標の最大化、最小化を間違える。** 目的の向きを明記し、既知の出力でテストします。
 - **並列数を増やせば常に速くなると思う。** リソース競合とスケジューラーの負荷を確認します。
 - **Trialのパラメーターを区別せず1つのRunに混在させる。** Trial単位の記録を保ち、候補を比較できるようにします。
 - **ランタイム互換性を無視する。** 選択した統合がDatabricks Runtimeとライブラリの各バージョンで動くか確認します。
 - **調整で最高スコアの候補を自動昇格する。** 適格条件と別途の最終評価を適用します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Spark上のOptuna Study実行とRay WorkerでのRay Tune実行を区別します。
 - DatabricksのOptuna統合における`MlflowStorage`と`MlflowSparkStudy`の役割を特定します。
 - 目的関数、分割、指標をTrial間で固定する理由を説明します。
 - 探索全体と各Trialに記録する情報を判断します。
 - 探索拡張時のリソース競合、失敗Trial、再現性を考慮します。
+:::
 
 ## まとめ
 

@@ -1,12 +1,39 @@
 ---
 id: dbmlp-l-2.6b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.6
 lang: ko
-title: "Feature 유형별 drift 통계 해석"
-summary: "수치 및 범주 feature에 맞는 drift metric을 사용하고 기준 기간, 표본량, 실제 운영 영향을 검토합니다."
+title: Feature 유형별 drift 통계 해석
+summary: 수치 및 범주 feature에 맞는 drift metric을 사용하고 기준 기간, 표본량, 실제 운영 영향을 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - chi_squared_test
+  - ks_test
+  - population_stability_index
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
+  title: Data profiling
+  checked: '2026-12-19'
+  expect:
+  - baseline table
+  - successive time windows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 Marketplace에서 새 warehouse를 연 뒤 수치형 shipping-distance feature가 바뀌었습니다. 상품팀이 새 delivery method를 출시한 뒤 범주형 feature도 달라졌습니다. Model owner는 서로 다른 drift 통계 결과를 보고 두 변화가 모두 재학습을 요구하는지 묻습니다. Analyst는 유형별 검정을 선택하고 비교 window를 해석해 통계 신호와 운영 영향을 구별해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 수치 및 범주 feature에 다른 통계량 사용
@@ -48,20 +75,80 @@ Analyst는 `shipping_distance_km`을 validation baseline과 수치 drift metric�
 
 검토 기록에는 baseline 기간, 현재 window, 행 수, data type, 검정 통계량, distance metric을 포함합니다. Model owner는 prediction 비율을 비교하고 label 도착 뒤 delivery method별 품질도 평가합니다. 새 범주가 유효하지만 모델이 제대로 처리하지 못하면 후보를 학습하고 검증합니다. 잘못 mapping된 범주라면 feature engineering을 먼저 수정합니다.
 
-## 흔한 실수
+### 사례: 재학습 전에 드리프트 경보 진단
+
+주간 프로필에서 `shipping_distance_km`의 통계적으로 감지 가능한 변화와 `delivery_method`의 범주 변화가 보고됩니다. 분석가는 현재 기간과 기준 기간이 동일한 이벤트 시각 의미, 시간대, 의도한 모집단을 사용하는지 먼저 확인합니다. 행 수, null 비율, 숫자 분위수, 범주 빈도, 보고된 검정 필드를 비교합니다. 새 배송 옵션은 유효한 제품 변경, 정규화 변경, 원본 인코딩 결함일 수 있습니다. 검정 출력만으로는 원인을 구분할 수 없습니다.
+
+검토 결과 새 옵션은 정당했지만 특성 파이프라인이 이를 알 수 없는 범주 버킷에 매핑했습니다. 소유자는 대표 레코드로 매핑을 시험하고 배송 방식별 예측률을 확인합니다. 성숙한 레이블은 아직 없으므로 품질 저하를 단정하지 않고 입력 드리프트와 예측 분포를 기록합니다. 정상 검토 절차로 특성 엔지니어링을 수정하고 데이터 세트를 검증합니다. 이후 성능 근거가 뒷받침할 때만 적절한 홀드아웃에서 후보 모델을 비교합니다. 이전과 이후 근거를 해석할 수 있도록 기준선은 유지합니다.
+
+사고 기록에는 기준 및 현재 구간, 표본 수, 특성 유형, `ks_test` 또는 `chi_squared_test` 출력, 거리 지표, 데이터 품질 조사 결과, 예측 비교, 레이블 상태를 명시합니다. p-value는 검정 가정 아래에서의 근거를 나타내며 운영상 중요도를 뜻하지 않습니다. 거리는 분포 차이를 측정할 뿐 예측 피해를 보여주지는 않습니다. 팀은 임계값 하나를 넘었는지가 아니라 데이터 유효성, 모델 민감도, 하위 성능을 고려해 경보를 종결하거나 에스컬레이션합니다.
+
+:::predict 주간 드리프트 경보는 `delivery_method`의 낮은 `chi_squared_test` p-value를 보여줍니다. 새 범주는 모델 특성 매핑에 없고 레이블은 늦게 도착합니다. 재학습 전에 무엇을 확인해야 할까요?
+구간과 기준선의 비교 가능성, 범주 수와 인코딩, 원본 유효성, 예측률, 레이블 이용 가능 여부를 확인합니다. 확인된 매핑 결함부터 수정하고 적절한 품질 근거를 기다립니다. 통계 결과 하나만으로 재학습이 올바른 대응임을 증명할 수 없습니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-6b-drift-review",
+  "type": "branch",
+  "title": "범주 드리프트 경보 조사",
+  "start": "signal",
+  "nodes": {
+    "signal": {
+      "prompt": "주간 `chi_squared_test`가 `delivery_method` 경보를 냈고 범주 수 표에는 새 옵션이 있으며 p-value는 낮습니다. 레이블은 늦게 도착합니다. 분석가가 먼저 확인할 것은 무엇인가요?",
+      "choices": [
+        {
+          "label": "구간 비교 가능성, 범주 수, 원본 인코딩, 특성 매핑, 예측률을 확인하고 레이블이 대기 중임을 기록합니다",
+          "verdict": "best",
+          "outcome": "팀은 불확실성을 보존하면서 데이터 결함과 모집단 변화를 구분할 수 있습니다.",
+          "explain": "관찰된 범주는 유효하거나 잘못 인코딩된 것일 수 있습니다. 입력과 예측 근거로 문제를 좁힐 수 있지만 지연 레이블은 품질 결론을 제한합니다.",
+          "next": "response"
+        },
+        {
+          "label": "p-value가 경보 임계값을 넘었으므로 즉시 재학습합니다",
+          "verdict": "avoid",
+          "outcome": "입력 데이터가 유효한지 또는 해로운지 확인하지 않고 모델을 변경하게 됩니다.",
+          "explain": "p-value는 실제 영향이나 원인을 증명하지 않습니다. 대응을 선택하기 전에 새 범주, 구간, 건수, 매핑을 확인해야 합니다."
+        }
+      ]
+    },
+    "response": {
+      "prompt": "새 옵션은 유효하지만 특성 파이프라인이 이를 알 수 없는 버킷에 매핑합니다. 레이블은 여전히 없습니다. 적절한 다음 조치는 무엇인가요?",
+      "choices": [
+        {
+          "label": "검토된 특성 매핑을 수정하고 검증하며 기준선을 유지한 뒤 레이블이 성숙하면 품질을 평가합니다",
+          "verdict": "best",
+          "outcome": "확인된 데이터 문제를 수정하면서 근거 없는 모델 품질 주장을 하지 않습니다.",
+          "explain": "확인된 매핑 결함에는 특성 수정이 필요합니다. 이후 품질 근거를 통해 후보 모델이 필요한지 판단할 수 있습니다."
+        },
+        {
+          "label": "범주를 포함하도록 기준선을 새로 만들고 매핑 결함은 기록하지 않은 채 경보를 닫습니다",
+          "verdict": "avoid",
+          "outcome": "기준선이 결함을 흡수해 전후에 유용한 근거를 지웁니다.",
+          "explain": "기준선을 바꿔도 특성 인코딩은 수정되지 않습니다. 이전 참조를 유지하고 수정 내용을 문서화해 이후 지표를 해석 가능하게 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **범주 열에 `ks_test`를 읽거나 수치 열에 chi-squared를 사용합니다.** Data type에 맞는 검정을 선택합니다.
 - **P-value를 변화 크기로 해석합니다.** Effect size 및 분포도 함께 봅니다.
 - **표본 수를 무시합니다.** 큰 표본은 작은 차이를 감지하고 작은 표본은 실제 변화를 놓칠 수 있습니다.
 - **시간 의미가 다른 window를 비교합니다.** Time zone, granularity, 늦은 데이터 처리를 확인합니다.
 - **손상된 입력으로 재학습합니다.** 모델을 적응시키기 전에 schema 및 pipeline 변경을 진단합니다.
 - **통계 alert를 자동 승격 규칙으로 씁니다.** 후보 품질은 별도 검증합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Numeric 열에는 `ks_test`, categorical 열에는 `chi_squared_test`를 선택합니다.
 - Baseline drift와 연속 window drift를 구별합니다.
 - 검정 통계량과 p-value를 데이터량 및 변화 크기와 함께 해석합니다.
 - 재학습 전에 데이터 품질과 feature 의미를 조사합니다.
 - 모델 영향을 확인할 때 downstream prediction 및 label metric을 사용합니다.
+:::
 
 ## 요약
 - 서로 다른 feature 유형에는 적합한 검정과 거리 metric을 사용합니다.

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has separate development, test, and production workspaces. Engineers create a training job, an MLflow experiment, a registered model, and a serving endpoint by hand in each workspace. The endpoint settings drift, and a promotion sometimes targets the wrong catalog. The platform lead wants a repeatable project definition that code review can inspect and the deployment system can apply to each environment.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,34 @@ After deployment, the team checks the endpoint's served model version, sends a t
 
 When a reviewer sees a diff that changes the registered model location or increases endpoint traffic to a new version, the change is clear in source control. The platform identity performs the deployment. Analysts can read model results and endpoint status without having general production write access. This keeps resource creation repeatable and makes the human release decision auditable.
 
-## Common pitfalls
+### Worked example: Verify the resolved deployment target
 
+A release candidate passes bundle validation in a pull request, but the staging deployment reports the production workspace host. The YAML parses and the CLI exits successfully, so the operator must inspect the effective target rather than treating syntax validation as destination proof. First compare the explicit target in the command, the target definition in `databricks.yml`, any supported variable overrides, the authenticated profile, and the host shown in the validation output. Record the source revision and resolved workspace identity in the release ticket. If these disagree, stop before deployment and ask the release owner to correct the target or protected CI setting.
+
+After the host matches staging, the reviewer checks that the target's catalog, schema, run-as identity, model version, and endpoint name are also appropriate. A model version that exists in development may not exist in staging, and a valid endpoint definition does not prove that its serving identity can read feature tables. Validation is followed by staging integration checks for model loading, request schema, endpoint readiness, and a synthetic prediction. The exact reviewed bundle revision is used throughout. A manual UI edit made after deployment is recorded and reconciled into source before another deploy, because the bundle remains the declared desired state.
+
+The release record should make the operation reproducible: commit, explicit target, resolved workspace host, identity, model version, validation output, and post-deploy checks. If any value differs from approval, no production mutation occurs until the mismatch is resolved. This is especially important when development and production use similarly named catalogs or endpoints. A successful command is evidence that the CLI performed its validation, not evidence that the intended environment was selected or that the model is fit for users.
+
+:::predict A pull request passes `databricks bundle validate`, but the resolved host is the production workspace while the release ticket names staging; what should the operator verify before deployment?
+Check the explicit CLI target, resolved target configuration and overrides, authenticated profile, and reported workspace host against the ticket. Stop deployment until the intended staging identity and resource values resolve consistently; syntax success alone does not establish the correct destination.
+:::
+
+:::warning Common pitfalls
 - **Treating a bundle as only a job file.** Include the supported ML resources that must move with the project.
 - **Maintaining unrelated copies for each environment.** Use explicit targets and controlled overrides to reduce configuration drift.
 - **Embedding credentials in bundle YAML.** Use protected authentication and environment configuration for secrets.
 - **Editing an endpoint manually after deployment.** Reconcile any emergency change into source before the next bundle deployment.
 - **Assuming successful validation proves model quality.** Run model checks and integration tests after configuration validation.
 - **Deploying without an explicit target.** Select the intended workspace and inspect the target in the release log.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a bundle packages code and resource definitions for repeatable deployment.
 - Recognize experiments, registered models, and serving endpoints as deployable resources.
 - Use targets to configure the same project for distinct workspace environments.
 - Understand that bundle deployment applies declared configuration and can replace manual changes.
 - Separate bundle validation from model evaluation and serving integration tests.
+:::
 
 ## Summary
 

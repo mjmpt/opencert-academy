@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A digital marketplace recomputes a set of customer activity features in notebooks before every training run. Different analysts use slightly different aggregation windows, and the deployed model’s feature lineage is incomplete. A data scientist wants a reusable feature definition that can be refreshed and used to build a training set without copying SQL into each experiment.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,78 @@ fe.log_model(
 
 Before a full run, the team checks that the label DataFrame has unique entity and time fields, the feature definition is registered, and the serving identity can read the required online values. It compares a small sample of joined feature values to known historical snapshots. The team records the data period and source pipeline version in MLflow so a later review can explain which feature state the model saw.
 
-## Common pitfalls
+:::predict The training set uses a reusable feature definition, but an automated job writes a new feature table under a different key schema than the model lookup expects. Which contract should be checked before retraining?
+Compare the feature definition's entity keys, output columns, types, and time semantics with the training-set and lookup contract. Resolve the mismatch in the governed definition or pipeline, then validate produced records before rebuilding a candidate.
+:::
 
+### Case review: follow a feature from definition to use
+
+A feature pipeline can be healthy at the job level and still break the model contract. Trace the feature definition, upstream inputs, materialized output, and training-set lookup as one lineage. A successful task status says that the task completed; it does not prove that the output uses the key or schema expected by the consumer. Compare output columns and types with the feature definition and inspect a small set of entity records before starting a costly training run.
+
+If an upstream definition changes, determine which downstream tables and models consume it. Update the reusable definition and its tests in the same reviewed change when that is the intended contract. Then run the feature pipeline into an approved target and inspect the resulting records. A training-set build should use the supported feature client and preserve feature metadata needed for lineage. Keep permissions scoped to teams and jobs that need to read or update the feature assets. If an older model still depends on the previous definition, preserve its compatible path until its lifecycle owner approves retirement. The release record should identify the definition, pipeline run, produced table, and consuming model version. This makes a feature change traceable without treating a notebook or a successful job badge as the whole data contract.
+
+```oca-lab
+{
+  "id": "dbmlp-16b-feature-contract",
+  "type": "branch",
+  "title": "Trace the feature contract before retraining",
+  "start": "contract",
+  "nodes": {
+    "contract": {
+      "prompt": "The training-set definition uses key `customer_id` and produces a numeric `account_age_days`. The automated table now uses `account_key` and stores a string. What should the owner verify first?",
+      "choices": [
+        {
+          "label": "Compare the registered definition, table schema, entity key, and model lookup contract, then identify the intended transformation.",
+          "verdict": "best",
+          "outcome": "The incompatible fields are isolated before a new training set is created.",
+          "explain": "Key identity and type are part of the feature contract used by training and inference.",
+          "next": "lineage"
+        },
+        {
+          "label": "Retrain against the newest table so the model can infer the updated schema.",
+          "verdict": "avoid",
+          "outcome": "Retraining can encode the mismatch without resolving how serving will look up the value.",
+          "explain": "A new model does not make different keys or types equivalent."
+        }
+      ]
+    },
+    "lineage": {
+      "prompt": "The schema is corrected, but a downstream model still records the old feature definition. Which check gives the clearest evidence before publishing a new model?",
+      "choices": [
+        {
+          "label": "Check only that the new table has a recent modification time.",
+          "verdict": "avoid",
+          "outcome": "Freshness is visible, but lineage and actual model dependency remain unknown.",
+          "explain": "A recent table can still be the wrong source or contract."
+        },
+        {
+          "label": "Trace the feature definition through the training-set creation and model metadata, then test a known entity key.",
+          "verdict": "best",
+          "outcome": "The team can verify both recorded dependency and lookup behavior for the corrected contract.",
+          "explain": "Lineage and a representative lookup connect the governed definition to actual use."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Recomputing features differently in notebooks.** Put reusable definitions in governed feature assets.
 - **Omitting the label timestamp for time-varying features.** Point-in-time joins need the observation time.
 - **Logging a model without its training-set metadata.** Use the Feature Engineering model logging path where appropriate.
 - **Forgetting required entity or request-source columns.** Validate schema before creating the training set.
 - **Using a developer’s access as proof of production access.** Test pipeline and serving identities separately.
 - **Ignoring backfills and late data.** Record the source period and assess how corrections affect training rows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Feature Views define reusable features and their dependencies.
 - Use `FeatureEngineeringClient.create_training_set` for labeled data.
 - Identify required entity and time columns for point-in-time joins.
 - Preserve feature lineage when logging a model with its training set.
 - Connect automated feature refresh, training, validation, and deployment in a controlled workflow.
+:::
 
 ## Summary
 

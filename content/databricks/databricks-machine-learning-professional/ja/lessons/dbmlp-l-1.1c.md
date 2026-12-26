@@ -1,14 +1,40 @@
 ---
 id: dbmlp-l-1.1c
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ja
 title: Spark MLモデルをストリーミングとオンライン経路でスコアリングする
 summary: Micro-batch Sparkスコアリングと同期Servingを区別し、ストリーミング予測の安全な再試行境界を定義します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/structured-streaming/foreach
+  title: Use foreachBatch to write to arbitrary data sinks
+  checked: '2026-12-19'
+  expect:
+  - foreachBatch
+  - micro-batch
+  - at-least-once
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - Real-time serving
+  - Batch inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 電力会社はスマートメーターの読取値が到着するたびにスコアリングします。分析チームは運用Dashboard向けに継続予測を必要としています。別の顧客アプリケーションは個別要求に対する即時応答を必要とします。どちらも同じ学習モデルを使いますが、顧客がクリックするたびにSpark Jobを実行しない設計が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -71,22 +97,26 @@ Job有効化前に、出力Schema、予測行数、Checkpoint挙動、重複処�
 
 顧客アプリケーションは別にModel Serving Endpointを使います。モデル入力署名に合う要求ペイロードを送信し、Streaming Queryの新Batch処理を待たずに予測を受け取ります。オンライン経路には独自のEndpoint健全性監視とリリース確認が必要です。耐久イベント予測と分析はStreaming Jobが担当します。
 
-## よくある落とし穴
+:::predict ダッシュボード向けのメーターイベントは継続的に到着しますが、顧客アプリケーションには個別応答が必要です。ストリーミングジョブはチェックポイントを使って永続的な Delta 予測を記録しますが、アプリは新しいマイクロバッチを待てません。アプリにはどの経路で応答すべきですか？
+要求と応答の経路には Model Serving endpoint を使い、永続的なイベント予測にはストリーミングクエリを維持します。エンドポイントのペイロード署名、ヘルス、レイテンシを個別に検証します。顧客要求ごとに Spark ジョブを開始しないでください。
+:::
 
+:::warning よくある落とし穴
 - **オンライン要求ごとにSpark Jobを起動する。** 同期判断には要求、応答Serving Endpointを使います。
 - **`foreachBatch`は既定でExactly-onceと思う。** アプリケーションがSinkを冪等化しない限り、At-least-once書込みです。
 - **進捗を考慮せずCheckpointを移動する。** 変更で再起動やBatch IDの挙動が変わる場合があります。
 - **各Micro-batchをDriverにCollectする。** スコアリングと書込みを分散したまま処理します。
 - **モデルが遅延イベントや重複を解決すると考える。** Streaming Pipeline側にポリシーを定義します。
 - **EndpointエラーとModel Driftを混同する。** Serving健全性と予測品質を各自のシグナルで診断します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Batch、Streaming、リアルタイム要求、応答スコアリングを区別します。
 - 入力契約を守ってfit済みモデルPipelineを使います。
 - `foreachBatch`の再試行と冪等性要件を認識します。
 - Checkpointと出力責任をStreaming Pipeline内に配置します。
 - モデル品質とQuery、Endpoint健全性を別々に監視します。
+:::
 
 ## まとめ
 

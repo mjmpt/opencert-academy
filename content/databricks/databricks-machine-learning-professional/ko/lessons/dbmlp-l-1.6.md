@@ -1,12 +1,44 @@
 ---
 id: dbmlp-l-1.6
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
 lang: ko
-title: "특징 파이프라인의 시점 정확성 유지"
-summary: "각 예측 시점에 이용 가능했던 정보만 사용하는 특징 계산과 학습 조회를 구성합니다."
+title: 특징 파이프라인의 시점 정확성 유지
+summary: 각 예측 시점에 이용 가능했던 정보만 사용하는 특징 계산과 학습 조회를 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views-api-reference
+  title: Feature Views API reference
+  checked: '2026-12-19'
+  expect:
+  - point-in-time correct feature values
+  - FeatureEngineeringClient
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/train-models-with-feature-store
+  title: Train models and perform batch inference with feature tables
+  checked: '2026-12-19'
+  expect:
+  - log_model method
+  - feature lookup at inference time
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-views
+  title: Feature Views
+  checked: '2026-12-19'
+  expect:
+  - create_training_set
+  - point-in-time aggregated features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 구독 회사는 고객 활동을 이용해 해지 모델을 학습합니다. 특징은 지난 30일 구매와 예측 시점의 요금제입니다. 백필 작업이 학습 행을 최신 특징값과 결합해 예측 날짜 이후 활동까지 포함합니다. 검증 점수는 좋아졌지만 실제 모델은 현재 고객에게서 성능이 떨어집니다. 데이터팀은 각 학습 행이 해당 시점에 존재한 값만 사용하도록 특징 파이프라인을 다시 만들어야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 특징 조회에는 엔터티와 시간이 필요
@@ -86,20 +118,32 @@ train_df = training_set.load_df()
 
 특징 변경은 버전 관리하고 새 후보로 평가합니다.
 
-## 흔한 실수
+:::predict 학습 행의 날짜는 March 15입니다. 특성 조인에서 March 16에 기록된 계정 값을 선택했는데 검증 점수가 개선되었습니다. 데이터 팀이 먼저 확인해야 할 것은 무엇인가요?
+특성 조회의 엔터티 키와 관측 타임스탬프를 확인한 다음 선택된 값이 March 15 이전 또는 당일에 사용 가능했는지 검증합니다. 시점 정확성을 보장하는 조회 동작으로 학습 세트를 다시 만들고 영향을 받은 행을 알려진 원본 레코드와 비교합니다.
+:::
+
+### 사례 검토: 예측 시점에 사용할 수 있던 값 추적하기
+
+최신 값 조인은 학습 행을 빠짐없이 채우므로 매력적이지만 예측 시점에는 존재하지 않았을 정보를 누출할 수 있습니다. 영향을 받은 엔터티 하나부터 살펴보고 관측 타임스탬프, 원본 이벤트 시각, 특성 값이 사용 가능해진 시각을 기록합니다. 이 타임스탬프들은 서로 다른 질문에 답합니다. 늦게 도착한 이벤트는 과거의 업무 사건을 설명하더라도 예측 시점에는 시스템에서 사용할 수 없었을 수 있습니다.
+
+최종 모델 점수만 보지 말고 특성 정의와 학습 세트 조회 계약을 검사합니다. 경계 근처의 레코드를 선택해 각 관측 시각에 사용할 수 있었던 원본 이력과 선택값을 비교합니다. 학습 행 이후에 더 최신 원본 값이 생기는 사례를 포함합니다. 이 고정 사례는 미래 값이 선택되면 실패해야 합니다. 특성 계산이 바뀌면 영향을 받은 학습 데이터를 다시 만들고 승인된 분할로 평가를 반복합니다. 점수가 높아졌다고 누출을 유지할 수는 없습니다. 다른 검토자가 조인을 재현할 수 있도록 원본 계보와 조회 타임스탬프를 보존합니다. 추론에도 같은 계약이 중요합니다. 호출자와 서빙 로직이 엔터티 키, 타임스탬프, 값이 없을 때의 동작에 합의해야 합니다.
+
+:::warning 흔한 실수
 - 과거 예제를 최신 특징 행과 결합합니다. 시간 의존 조회에 예측 시각을 포함합니다.
 - 이벤트 시각과 수집 시각 정책이 없습니다. 운영에서 값이 이용 가능해진 시각을 정의합니다.
 - 학습과 서빙 노트북에서 특징을 중복 구현합니다. 등록된 정의와 지원 client를 사용합니다.
 - 온라인 값이 오프라인 정의와 자동으로 같다고 가정합니다. 양 경로의 키, 시각, 갱신, 늦은 데이터를 확인합니다.
 - 일대다 조인으로 예제가 복제되는 것을 놓칩니다. 행 수와 키 유일성을 점검합니다.
 - 소스 구간이 불완전한 상태에서 학습합니다. 완전성 검사를 선행 조건으로 둡니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 시간 특징 조회에 엔터티 키만으로 부족한 이유를 설명합니다.
 - `create_training_set`의 시점 특징 계산 역할을 설명합니다.
 - `FeatureEngineeringClient`가 모델 기록과 추론 조회에 제공하는 역할을 식별합니다.
 - 오프라인 및 온라인 구체화와 요청 시 계산을 구별합니다.
 - 미래 누출, 늦은 이벤트, 중복 키를 발견하는 검증 사례를 고릅니다.
+:::
 
 ## 요약
 - 예측 시점 특징은 당시 이용 가능했던 정보만 반영해야 합니다.

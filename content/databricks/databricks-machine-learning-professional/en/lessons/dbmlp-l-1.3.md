@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A lending team has a stable training dataset but spends several days trying parameter combinations one at a time. It needs to compare models under a fixed evaluation protocol, use available cluster resources, and trace every selected candidate back to its parameters and metrics.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,26 @@ Before scaling out, the team runs a few local trials to validate parameter types
 
 After the search, a separate selection step applies the agreed rule. It may require minimum recall and a false-positive ceiling, then rank eligible candidates by a secondary metric. The selected candidate is retrained using the approved development procedure, evaluated on data not used to select hyperparameters, and promoted only when its evidence meets the release policy. This prevents a tuning score from becoming an automatic deployment decision.
 
-## Common pitfalls
+:::predict A lending search uses the same time-based split and data snapshot for most trials, but one high-scoring trial used a later snapshot. The release objective is minimum recall with a false-positive ceiling. Can that trial lead the ranking?
+No. Mark it noncomparable or rerun it under the common snapshot and split before ranking. Apply the agreed recall and false-positive constraints, then use a secondary metric among eligible candidates. Validate the selected model on data not used to tune parameters.
+:::
 
+:::warning Common pitfalls
 - **Searching before defining the validation protocol.** Fix splits and metrics first so the candidate scores are comparable.
 - **Maximizing the wrong metric direction.** State whether the objective is minimized or maximized and test it with known outputs.
 - **Assuming more parallelism always means faster completion.** Check resource contention and scheduler overhead.
 - **Mixing trial parameters into one undifferentiated run.** Preserve trial-level records so candidates can be compared.
 - **Ignoring runtime compatibility.** Confirm the Databricks Runtime and library versions support the chosen integration.
 - **Promoting the highest tuning score automatically.** Apply eligibility constraints and a separate final evaluation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Optuna study execution with Spark from Ray Tune execution on Ray workers.
 - Identify `MlflowStorage` and `MlflowSparkStudy` roles in Databricks' documented Optuna integration.
 - Explain why the objective function, split, and metric must be fixed across trials.
 - Decide which information belongs to the search record and which belongs to each trial.
 - Account for resource contention, failed trials, and reproducibility when scaling a search.
+:::
 
 ## Summary
 

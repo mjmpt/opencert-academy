@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-1.1b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ko
-title: "Spark ML pipeline 검증 및 비교"
-summary: "학습에 사용하지 않은 데이터로 후보를 평가하고 업무 오류 비용을 반영하는 지표와 선택 근거를 보존합니다."
+title: Spark ML pipeline 검증 및 비교
+summary: 학습에 사용하지 않은 데이터로 후보를 평가하고 업무 오류 비용을 반영하는 지표와 선택 근거를 보존합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - Evaluator
+  - CrossValidator
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - held-out data
+  - evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 지역 보험사에는 두 개의 청구 분류 후보가 있습니다. 첫 모델은 정확도가 높지만 비용이 큰 청구를 더 많이 놓칩니다. 두 번째는 청구를 더 많이 찾지만 수동 검토 건수가 지나치게 많습니다. 팀은 두 모델의 학습에 사용하지 않은 데이터로 비교하고 어느 후보를 staging에 보낼지 근거를 기록해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 적합과 평가 분리
@@ -68,20 +94,72 @@ Parameter 비교에는 pipeline 및 evaluator를 `CrossValidator`에 전달할 �
 
 Evaluation 뒤 MLflow run에 model artifact, parameter, metric, cutoff 날짜, slice 결과를 저장합니다. Aggregate 점수가 높다는 이유만으로 승격하지 않습니다. Reviewer는 요구된 recall, false positive 수, 중요한 청구 slice를 확인합니다. 합의된 조건을 실패하면 다른 metric이 개선됐어도 후보를 staging에 보내지 않습니다.
 
-## 흔한 실수
+:::predict 동일한 시간 기준 홀드아웃에서 후보 A는 정확도가 더 높지만 비용이 큰 청구 건을 더 많이 놓칩니다. 후보 B는 재현율이 더 높지만 수동 검토 처리 용량을 초과합니다. 스테이징할 후보를 결정할 근거는 무엇인가요?
+같은 홀드아웃에서 중요 청구 구간을 포함해 합의된 재현율 요구사항과 오탐 상한을 비교합니다. 운영 제약을 충족하는 후보만 선택합니다. 정확도만으로는 미탐 비용이나 검토 처리 용량 문제를 해결할 수 없습니다. 임계값과 검증 기준을 기록합니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-1-1b-holdout-branch",
+  "type": "branch",
+  "title": "스테이징용 청구 모델 선택",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "동일한 시간 기준 홀드아웃에서 후보 A는 정확도가 더 높지만 비용이 큰 청구 건을 더 많이 놓칩니다. 후보 B는 더 많은 청구 건을 찾아내지만 수동 검토 건도 늘립니다. 검토자는 무엇을 비교해야 할까요?",
+      "choices": [
+        {
+          "label": "공유 홀드아웃에서 합의된 제약과 대조해 재현율, 오탐 건수, 중요 청구 구간을 비교합니다.",
+          "verdict": "best",
+          "outcome": "실제 운영 의사결정을 기준으로 후보를 평가합니다",
+          "explain": "두 후보는 동일한 시간 기준 관측치를 사용합니다. 보조 지표로 순위를 매기기 전에 합의된 재현율과 검토 처리 용량 한도로 적격 여부를 판단합니다.",
+          "next": "threshold"
+        },
+        {
+          "label": "정확도라는 종합 점수가 가장 높으므로 후보 A를 선택합니다.",
+          "verdict": "avoid",
+          "outcome": "비용이 큰 미탐과 운영상 검토 처리 용량을 무시한 결정입니다",
+          "explain": "정확도는 드물지만 비용이 큰 청구 건에서 낮은 재현율을 감출 수 있습니다. 팀의 결정 기준에는 검토량도 포함되므로 종합 지표 하나만으로 스테이징 여부를 정할 수 없습니다."
+        }
+      ]
+    },
+    "threshold": {
+      "prompt": "후보 B는 최소 재현율을 충족하지만 현재 컷오프에서 검토 한도를 약간 초과합니다. 근거를 갖춘 다음 단계는 무엇인가요?",
+      "choices": [
+        {
+          "label": "재현율이 더 높으니 후보를 승격하고 추가 검토 업무는 운영팀이 처리하도록 합니다.",
+          "verdict": "avoid",
+          "outcome": "합의된 검토 처리 용량 조건을 우회합니다",
+          "explain": "릴리스 규칙에는 검토 한도가 포함됩니다. 재현율이 더 높더라도 그 요구사항이 사라지거나 문서화되지 않은 운영 변경이 정당화되지는 않습니다."
+        },
+        {
+          "label": "검증 데이터에서 운영 임계값이 검토 한도를 충족하는지 평가한 다음, 임계값과 근거를 후보 기록에 보존합니다.",
+          "verdict": "best",
+          "outcome": "스테이징 결정에 임계값과 제약 검토가 문서화됩니다",
+          "explain": "순위 점수만으로 운영 컷오프를 정할 수는 없습니다. 선택 후 홀드아웃 근거를 변경하지 말고, 오류 비용과 검토 처리 용량을 기준으로 컷오프를 시험합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Split 전에 preprocessing을 fit합니다.** 학습 행에서만 학습 가능한 변환을 적합합니다.
 - **희귀 사건에 accuracy만 사용합니다.** Precision, recall, 오류 비용을 비교합니다.
 - **연관 또는 시간 순서 데이터를 무작위로 나눕니다.** 업무 질문에 맞는 group-aware 또는 시간 기반 validation을 선택합니다.
 - **Ranking metric을 배포 threshold로 취급합니다.** 운영 threshold를 별도로 선택하고 기록합니다.
 - **모집단이 다른 후보를 비교합니다.** 같은 holdout 행, label, evaluator를 적용합니다.
 - **가설 없이 큰 parameter grid를 탐색합니다.** 후보 수를 제한하고 각 설정의 이유를 기록합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Model fitting과 transform 및 evaluation을 분리합니다.
 - Entity 관계와 production 시간 범위에 맞는 split을 선택합니다.
 - Prediction task 및 output 열에 맞는 Spark evaluator를 선택합니다.
 - Cross-validation의 비용 및 leakage 위험을 설명합니다.
 - 정렬된 holdout 근거 및 관련 slice로 후보를 production model과 비교합니다.
+:::
 
 ## 요약
 - Training 자료로 estimator를 fit하고 결과 PipelineModel로 holdout을 변환합니다.

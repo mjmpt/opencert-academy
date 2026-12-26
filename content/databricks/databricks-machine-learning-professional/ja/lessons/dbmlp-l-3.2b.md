@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-3.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
 lang: ja
 title: 再現可能な依存関係とともにCustom PyFuncモデルをパッケージ化する
 summary: Custom Modelコード、依存関係、Signature、Artifactを保持し、一貫して検証、Servingします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-quickstart
+  title: Model Serving quickstart
+  checked: '2026-12-19'
+  expect:
+  - MLflow
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving
+  checked: '2026-12-19'
+  expect:
+  - PythonModel
+  - load_context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社にはscikit-learn Estimatorと手書き正規化処理を組み合わせたRanking Modelがあります。EstimatorだけならNotebookで良好に動きますが、ServingチームはNotebookのPython環境を再現できず、必要な語彙ファイルも見つけられません。モデル所有者は予測コードと依存関係をMLflowでパッケージ化、記録し、追跡可能なソースを持つArtifactとしてUnity Catalogに登録します。
+:::
 
 ## 知っておくべきこと
 
@@ -68,22 +93,26 @@ class RiskModel(PythonModel):
 
 Release Pipelineは登録Model名とVersionを記録します。別のDeployment IDには承認Versionの読取権限を与え、Target Serving Endpointにデプロイします。文書化されたEndpoint入力形式で要求を送り、Response Schemaを検証します。必須列欠落で誤ったスコアを返さず、制御されたErrorになることも確認します。
 
-## よくある落とし穴
+:::predict パッケージには正しいライブラリバージョンが記載されています。作成者のマシンでは読み込みに成功しますが、クリーンな worker では語彙ファイルがなく失敗します。別途何を含める必要がありますか？
+語彙をモデルアーティファクトに含め、読み込み済みモデルコンテキストから参照します。依存関係一覧が示すのはインストール可能ソフトウェアです。学習時に得た正確なトークン順序は再構築できません。このバージョンに対応する語彙を記録し、作成者のホームディレクトリがない環境でパッケージを読み込みます。既知の句にスコアを付け、記録済み結果と比較します。同じ名前でトークン順序が違うファイルは、単純な存在確認を通過してもすべての特徴量インデックスを変える可能性があります。
+:::
 
+:::warning よくある落とし穴
 - **Estimatorだけをパッケージ化する。** 予測に影響する前処理と補助Fileも含めます。
 - **Cluster導入Libraryに依存する。** Dependency Environmentを宣言、検証します。
 - **Model ArtifactにWorkspace Pathを使う。** 必須Artifactをモデルと記録するかガバナンスServiceを使います。
 - **Signatureだけで正しさが保証されると思う。** 意味的挙動と代表Payloadもテストします。
 - **Unity Catalog登録が承認だと思う。** 評価、Releaseゲートを別に適用します。
 - **学習Notebookだけでテストする。** デプロイ前に保存ArtifactをClean ProcessでLoadします。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Custom PyFuncに必要なコード、依存関係、Artifact、Signatureを特定します。
 - 学習前処理が推論時にも必要な理由を説明します。
 - Model Registration、Governanceと評価を区別します。
 - Clean Environment、Serving契約で記録Artifactを検証します。
 - Runtime権限とPackage内ファイルを分けます。
+:::
 
 ## まとめ
 

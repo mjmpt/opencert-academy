@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-1.1b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
 lang: ja
 title: Spark MLパイプラインを検証し比較する
 summary: Holdoutデータで候補を評価し、業務上の誤りコストを反映する指標を選び、パイプライン選定の証拠を保持します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - Evaluator
+  - CrossValidator
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - held-out data
+  - evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域保険会社には保険金請求分類器の候補が2つあります。1つ目はAccuracyが高いものの、高額請求を見逃します。2つ目はより多くの請求を検出しますが、手動レビューへ回す件数が多すぎます。どちらのモデルのfitにも使っていないデータで比較し、候補をステージングへ進める理由を記録する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,22 +101,72 @@ score = evaluator.evaluate(predictions)
 
 評価後、RunにモデルArtifact、パラメーター、指標、Cutoff日付、Slice結果を保存します。集約スコアが高いだけで候補を昇格しません。レビュー担当者は必須Recall、False Positive件数、重要な請求Sliceを確認します。合意条件に不合格なら、別指標が改善していてもステージングへ進めません。
 
-## よくある落とし穴
+:::predict 同じ時系列ホールドアウトで、候補 A は精度が高い一方、高コストの請求を多く見逃します。候補 B は再現率が高いものの、手動レビューの処理能力を超えます。どの証拠でステージング候補を決めるべきですか？
+同じホールドアウトで、重要な請求スライスも含めて、合意済みの再現率要件と偽陽性上限を比較します。運用上の制約を満たす候補だけを選びます。精度だけでは、見逃しのコストとレビュー処理能力の問題は解決できません。しきい値と検証根拠を記録します。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-1b-holdout-branch",
+  "type": "branch",
+  "title": "ステージング用の請求モデルを選ぶ",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "同じ時系列ホールドアウトで、候補 A は精度が高い一方、高コストの請求を多く見逃します。候補 B はより多くの請求を検出しますが、手動レビュー件数も増えます。レビュー担当者は何を比較すべきですか？",
+      "choices": [
+        {
+          "label": "共通ホールドアウトで、再現率、偽陽性件数、重要な請求スライスを合意済み制約に照らして比較する。",
+          "verdict": "best",
+          "outcome": "実際の運用判断に基づいて候補を評価できます。",
+          "explain": "両方の候補で同じ時系列観測を使っています。二次指標で順位を付ける前に、合意済みの再現率とレビュー処理能力の上限で適格性を判断します。",
+          "next": "threshold"
+        },
+        {
+          "label": "精度が最も高い集計スコアを理由に候補 A を選ぶ。",
+          "verdict": "avoid",
+          "outcome": "高コストの見逃しと運用レビュー処理能力が判断から抜けています。",
+          "explain": "精度だけでは、まれで高コストの請求に対する再現率の低さが隠れる場合があります。チームの判断にはレビュー件数も含まれるため、単一の集計指標だけではステージングを決められません。"
+        }
+      ]
+    },
+    "threshold": {
+      "prompt": "候補 B は最低再現率を満たしますが、現在のカットオフではレビュー上限をわずかに超えます。根拠に沿う次の手順は何ですか？",
+      "choices": [
+        {
+          "label": "再現率が高いので候補を昇格し、超過分のレビューは運用チームに任せる。",
+          "verdict": "avoid",
+          "outcome": "合意済みのレビュー処理能力条件を迂回しています。",
+          "explain": "リリースルールにはレビュー件数の上限があります。再現率が高くても、その要件はなくならず、文書化されていない運用変更も正当化されません。"
+        },
+        {
+          "label": "検証データで運用しきい値を評価し、レビュー上限と照合したうえで、しきい値と証拠を候補とともに保持する。",
+          "verdict": "best",
+          "outcome": "ステージング判断に、文書化されたしきい値と制約の確認が含まれます。",
+          "explain": "ランキングスコアだけでは運用カットオフは決まりません。選定後にホールドアウトを変更せず、誤りのコストとレビュー処理能力に対してカットオフをテストします。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **分割前に前処理をfitする。** 学習済み変換は学習行だけでfitします。
 - **希少イベントでクラス指標を確認せずAccuracyを使う。** Precision、Recall、各誤りコストを比較します。
 - **関連レコードまたは時間順レコードを無作為分割する。** 本番予測に合うGroup-awareまたは時系列検証を使います。
 - **Ranking指標をデプロイしきい値とみなす。** 運用しきい値を別途選び記録します。
 - **異なる母集団で候補を比較する。** 可能な限り同じHoldout行、ラベル、Evaluatorを使います。
 - **仮説なしに巨大Gridを探索する。** Gridを絞り各設定の根拠を記録します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - モデルfitを変換、評価から分離します。
 - Entity依存性と本番時間範囲に合うSplitを選びます。
 - タスクと出力列に適したSpark Evaluatorを使います。
 - Cross-validationのコストと情報漏えいリスクを認識します。
 - 揃ったHoldout証拠と関連Sliceで候補を本番モデルと比較します。
+:::
 
 ## まとめ
 

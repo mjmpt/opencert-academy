@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.1
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
 lang: ko
-title: "ML 모델 생명주기 환경과 승격 통제"
-summary: "개발, staging, production 환경을 구분하고 각 단계의 Databricks 기능, 승격 근거, 롤백 책임을 연결합니다."
+title: ML 모델 생명주기 환경과 승격 통제
+summary: 개발, staging, production 환경을 구분하고 각 단계의 Databricks 기능, 승격 근거, 롤백 책임을 연결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - development, staging, and production
+  - Register, stage and test models
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - Deploy code, not models
+  - development stage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 은행의 fraud 모델은 notebook 평가를 통과했지만 release 팀은 어떤 코드, 데이터 snapshot, 모델 버전으로 후보를 만들었는지 확인할 수 없습니다. Production workspace에는 광범위한 권한을 가진 실험용 job도 있습니다. 팀은 각 단계의 승인 경계를 명확히 하고 개발부터 serving까지 감사 가능한 경로를 만들어야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 생명주기 단계는 서로 다른 운영 환경
@@ -50,20 +76,32 @@ Production 승격 전 검토자는 후보의 MLflow run, model lineage, 평가 �
 
 Endpoint가 형식이 잘못된 결과를 반환하면 운영팀은 먼저 배포된 model version과 endpoint 구성을 확인합니다. 요청 schema를 model signature와 비교하고 배포 기록을 살펴봅니다. Rollback이 필요하면 통제된 deployment workflow로 알려진 정상 버전으로 전환한 뒤 synthetic request와 실시간 상태 metric을 확인합니다. 실패 버전을 삭제하지 않고 분석을 위해 해당 log와 lineage를 보존합니다.
 
-## 흔한 실수
+:::predict 스테이징 보고서에는 모델 버전 `17`이 적혀 있지만 프로덕션 배포 기록은 버전 없는 `latest` 별칭과 다른 커밋을 가리킵니다. 승인 전에 무엇을 확정해야 할까요?
+정확한 후보 버전과 생성 실행, 코드 개정, 데이터 참조, 검증 보고서를 확인합니다. 해당 아티팩트를 배포할지 검토된 코드를 다시 학습할지 프로덕션 워크플로의 문서화된 정책을 확인한 다음 릴리스 기록에 호환되는 명시적 버전을 요구합니다.
+:::
+
+### 사례 검토: 릴리스 정체성을 명확히 하기
+
+좋은 릴리스 검토는 무엇이 바뀌었는지, 누가 승인했는지, 어떤 아티팩트나 학습 과정이 프로덕션에 도달했는지 답할 수 있어야 합니다. 이 사례에서 버전 `17`의 스테이징 보고서만으로 버전 없는 프로덕션 별칭을 검증할 수는 없습니다. 배포 시 별칭이 가리킨 대상을 추적하고 모델 버전 계보를 살핀 뒤 커밋과 환경 설정을 비교합니다. 프로덕션에서 검토된 코드를 다시 학습하는 정책이라면 기록에 이를 명시하고 생성된 프로덕션 모델을 별도로 식별해야 합니다. 아티팩트를 승격하는 정책이라면 정확히 시험된 버전을 릴리스에 지정합니다.
+
+모델의 특성 계약, 런타임 의존성, 엔드포인트 구성이 대상 환경에서 호환되는지도 검토합니다. 코드가 그대로여도 워크스페이스별 카탈로그나 엔드포인트 설정이 바뀌면 동작이 달라질 수 있습니다. 배포 정체성과 롤백 대상을 기록하고 롤백 대상도 호환되는 특성 및 구성을 사용하는지 확인합니다. 스테이징 근거는 실제 배포 대상에 연결될 때만 의사결정을 뒷받침합니다. 버전 레이블이나 파이프라인 성공 표시가 그 연결을 대신하지 않습니다. 검토된 변경, 테스트, 모델 등록, 엔드포인트 상태까지 추적 가능한 연결이 필요합니다.
+
+:::warning 흔한 실수
 - **공유 workspace에 환경 이름만 붙입니다.** 운영 위험에 맞는 접근 및 배포 경계를 세웁니다.
 - **Lineage 없이 artifact를 승격합니다.** 후보에 training run, code revision, data reference, 환경을 연결합니다.
 - **Model registry가 release를 승인한다고 가정합니다.** 평가, test, 담당자 승인 게이트를 추가합니다.
 - **Notebook으로만 production을 변경합니다.** 검토되고 반복 가능한 자동화와 감사 가능한 identity를 사용합니다.
 - **Model file만 rollback합니다.** 호환 feature, schema, dependency, endpoint 구성을 확인합니다.
 - **공유 source에 환경별 값을 고정합니다.** Code를 이식 가능하게 유지하고 배포 때 환경 설정을 적용합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Git, MLflow, Unity Catalog, Jobs, Bundles, Model Serving을 생명주기 업무에 연결합니다.
 - Development, staging, production의 책임 및 통제를 구별합니다.
 - Databricks가 환경 사이에서 code 승격을 일반적으로 권장하는 이유를 설명합니다.
 - Production 배포 전에 필요한 lineage 및 승인 근거를 식별합니다.
 - 호환되는 모델과 serving 계약을 복구하는 rollback 방법을 선택합니다.
+:::
 
 ## 요약
 - 각 환경은 데이터 접근, 권한, 검토, 운영 수준에 맞게 구분합니다.

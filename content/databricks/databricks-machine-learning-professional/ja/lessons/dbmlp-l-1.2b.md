@@ -1,14 +1,40 @@
 ---
 id: dbmlp-l-1.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
 lang: ja
 title: 分散Python処理にpandas Function APIを選ぶ
 summary: mapとgrouped pandas関数を比較し、Arrowバッチとスキーマを管理してSpark Taskごとのローカル処理量を制御します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - Grouped map
+  - Map
+  - Cogrouped map
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - feature engineering pipelines
+  - integration tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流会社には需要のローリング特徴量を作る独自Python変換があります。パーティションごとに独立して実行できますが、現行Notebookはソーステーブル全体を1つのDriverに集めてpandasへ変換します。新しい地域を追加するとDriverメモリが不足します。MLエンジニアはPythonコードを維持しながら、Sparkで有界作業を分散する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +101,72 @@ features = demand.mapInPandas(center_batch, schema=schema)
 
 グループ別モデルfitでは、各グループが有界のときだけGrouped Mapを使います。起動前にグループサイズ分布を確認し、キーと状態の結果レコードを書きます。巨大グループ数個で失敗した場合、Batch上限を上げれば解決すると決めつけず、キーを記録して偏りを調査します。
 
-## よくある落とし穴
+:::predict ローリング特徴量関数は Spark パーティションごとに独立していますが、ノートブックが需要テーブル全体を driver に収集するため、driver がメモリ不足になります。説明された処理には、どの API 経路が適していますか？
+代表的な Spark データで空や null の入力、executor のシリアライズをテストしたうえで、`mapInPandas` のようなパーティション単位の pandas 関数と明示的な出力スキーマを使います。テーブル全体を driver に収集しないでください。グループ化学習はサイズ上限を設けたグループ向けであり、パーティション単位の変換には使いません。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-2b-pandas-api-branch",
+  "type": "branch",
+  "title": "ローリング特徴量変換を分散する",
+  "start": "partition",
+  "nodes": {
+    "partition": {
+      "prompt": "ローリング特徴量関数は Spark パーティションごとに処理できますが、テーブル全体を pandas に収集すると driver メモリを使い果たします。どの実装をテストすべきですか？",
+      "choices": [
+        {
+          "label": "`mapInPandas` と明示的な出力スキーマを使い、null、空データ、代表的な executor バッチをテストする。",
+          "verdict": "best",
+          "outcome": "契約を確認したパーティションバッチで Python 処理を分散実行します。",
+          "explain": "変換はパーティション単位なので、分散 pandas 関数ならテーブル全体を driver に集めずに済みます。スキーマと executor 統合チェックは、ローカルな算術テストでは見えない問題を検出します。",
+          "next": "groups"
+        },
+        {
+          "label": "関数が DataFrame 全体を処理できるよう、先に `toPandas()` を呼び出す。",
+          "verdict": "avoid",
+          "outcome": "元の driver メモリ制限は解消されません。",
+          "explain": "ソース全体を 1 プロセスに集めると、失敗条件を再現します。変換自体が正しくても、より大きなテーブルでは driver メモリを超える可能性があります。"
+        }
+      ]
+    },
+    "groups": {
+      "prompt": "別の学習工程では店舗と商品ファミリーごとに 1 モデルを学習します。グループサイズの幅が大きく、一部はワーカーメモリを超えます。工程を実行する前に何をすべきですか？",
+      "choices": [
+        {
+          "label": "グループサイズを測定し、承認済みの上限または分割戦略を定義してから、学習済み、スキップ、失敗の各グループを照合する。",
+          "verdict": "best",
+          "outcome": "グループ単位で完了状況を明示的に確認します。",
+          "explain": "グループ化学習では、完全なグループがワーカーに渡されます。メモリ要件と出力の網羅性は、パーティション単位の特徴量変換とは別に検証する必要があります。"
+        },
+        {
+          "label": "バッチ上限を上げ、すべてのグループが完了するとみなす。",
+          "verdict": "avoid",
+          "outcome": "大きすぎるグループやモデル網羅性の不足が隠れる可能性があります。",
+          "explain": "上限を上げても、各グループが収まり、想定したすべてのグループでモデルができるとは限りません。分布を調べ、承認済みの扱いを決めてください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Sparkテーブル全体をpandasへCollectする。** Sparkに分散させ、Taskバッチにローカル変換を限定します。
 - **行独立処理にGrouped Mapを使う。** グループ依存性がなければShuffleと全グループメモリ要件を避けます。
 - **`maxRecordsPerBatch`がグループ上限と思う。** Groupedデータを別途測定、管理します。
 - **列名や型が不一致の結果を返す。** 宣言Schemaと照合します。
 - **大きなオブジェクトを関数Closureへ入れる。** Task入力を明示しシリアル化可能にします。
 - **再試行Taskから無防備な外部副作用を実行する。** 書込みを冪等にし、行ごとのリモート呼び出しを避けます。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 入力関係に基づきMap、Grouped Map、Cogrouped Mapを選びます。
 - Spark Native関数、pandas UDF、pandas Function APIを比較します。
 - Arrowで転送効率は改善してもローカルメモリ上限がなくならない理由を説明します。
 - グループ偏りと出力Schema宣言要件を特定します。
 - 単体とPipeline統合レベルで独自関数を検証します。
+:::
 
 ## まとめ
 

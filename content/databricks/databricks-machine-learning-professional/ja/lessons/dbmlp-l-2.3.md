@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-2.3
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
 lang: ja
 title: Declarative Automation Bundlesで再現可能なML環境を定義する
 summary: ML Job、Experiment、登録モデル、Serving Endpointを環境間でバージョン管理したリソースとして扱います。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles
+  title: What are Declarative Automation Bundles?
+  checked: '2026-12-19'
+  expect:
+  - Declarative Automation Bundles
+  - MLflow Experiments
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-bundles
+  title: Deploy a serving endpoint with Declarative Automation Bundles
+  checked: '2026-12-19'
+  expect:
+  - databricks bundle deploy
+  - model_serving_endpoints
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-stacks
+  title: 'MLOps Stacks: model development process as code'
+  checked: '2026-12-19'
+  expect:
+  - source-controlled repository
+  - development, staging, and production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは開発、テスト、本番のWorkspaceを分けています。エンジニアは各Workspaceで学習Job、MLflow Experiment、登録モデル、Serving Endpointを手作業で作成します。Endpoint設定が環境間でずれ、昇格先のCatalogを間違えることもあります。プラットフォーム責任者は、コードレビューで確認でき、デプロイシステムが各環境に適用できる再現可能なプロジェクト定義を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -97,22 +128,34 @@ databricks bundle deploy -t dev
 
 レビュー担当者が登録モデルの場所を変更したり、新バージョンへのトラフィックを増やしたりする差分を見ると、変更内容がソース管理上で明らかになります。プラットフォームIDでデプロイします。アナリストにはモデル結果とEndpoint状態を読み取れる権限を与え、本番書き込み全般を許可しません。これによりリソース作成を再現可能にし、人間によるリリース判断も監査可能になります。
 
-## よくある落とし穴
+### ケース例: 解決されたデプロイ先を確認する
 
+リリース候補は pull request 内の bundle 検証に合格しましたが、ステージングデプロイでは本番ワークスペースのホストが報告されます。YAML は解析でき、CLI も成功終了するため、運用担当者は構文検証を宛先の証明とみなさず、実効ターゲットを調べる必要があります。コマンドの明示ターゲット、`databricks.yml` のターゲット定義、対応する変数上書き、認証済みプロファイル、検証出力のホストを照合します。ソースリビジョンと解決済みワークスペース ID をリリースチケットに記録します。不一致があればデプロイ前に停止し、リリース責任者にターゲットまたは保護された CI 設定の修正を依頼します。
+
+ホストがステージングと一致した後、レビュー担当者はターゲットのカタログ、スキーマ、run-as ID、モデルバージョン、エンドポイント名も適切か確認します。開発にあるモデルバージョンがステージングにあるとは限らず、エンドポイント定義が有効でもサービング ID に特徴量テーブルの読み取り権限があるとは限りません。検証後、ステージングでモデル読み込み、要求スキーマ、エンドポイント準備状態、合成予測を統合チェックします。全工程で正確なレビュー済み bundle リビジョンを使用します。デプロイ後の UI 手動編集は記録し、次のデプロイ前にソースと整合させます。bundle が宣言された望ましい状態だからです。
+
+リリース記録には、コミット、明示ターゲット、解決済みワークスペースホスト、ID、モデルバージョン、検証出力、デプロイ後チェックを残し、操作を再現できるようにします。承認値と異なるものがあれば不一致を解消するまで本番変更を行いません。開発と本番で似た名前のカタログやエンドポイントを使う場合は特に重要です。コマンド成功は CLI が検証を実行した証拠であり、意図した環境を選んだ証拠やモデルが利用者に適している証拠ではありません。
+
+:::predict pull request は `databricks bundle validate` に合格しましたが、解決済みホストは本番ワークスペースを指し、リリースチケットには staging とあります。デプロイ前に運用担当者は何を確認すべきですか？
+チケットと照らし、明示 CLI ターゲット、解決済みターゲット設定と上書き、認証済みプロファイル、報告されたワークスペースホストを確認します。意図したステージング ID とリソース値が一貫して解決するまでデプロイを停止します。構文成功だけでは正しい宛先を確認できません。
+:::
+
+:::warning よくある落とし穴
 - **BundleをJobファイルだけとして扱う。** プロジェクトとともに移行する対応ML Resourceを含めます。
 - **環境ごとに無関係なコピーを保守する。** 明示的Targetと制御された上書きで構成差異を減らします。
 - **Bundle YAMLに資格情報を含める。** 秘密情報には保護された認証と環境構成を使います。
 - **デプロイ後にEndpointを手動編集する。** 緊急変更を次のデプロイ前にソースへ反映します。
 - **検証成功がモデル品質の証明だと思う。** 構成検証後にモデル確認と統合テストを実施します。
 - **Targetを明示せずデプロイする。** 意図したWorkspaceを選び、リリースログ内のTargetを確認します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - BundleがコードとResource定義をパッケージ化し、再現可能なデプロイを行う方法を説明します。
 - Experiment、登録モデル、Serving Endpointがデプロイ可能なResourceであると認識します。
 - Targetで同一プロジェクトを異なるWorkspace環境向けに構成します。
 - Bundleデプロイが宣言構成を適用し、手動変更を上書きする場合があると理解します。
 - Bundle検証とモデル評価、Serving統合テストを区別します。
+:::
 
 ## まとめ
 

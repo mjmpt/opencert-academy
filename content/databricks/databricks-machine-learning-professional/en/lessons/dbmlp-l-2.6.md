@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital monitors a readmission model. The distribution of patient age shifts slightly after a new clinic begins contributing data, while one categorical insurance value grows sharply. The statistical test reports strong evidence of a change, but the model's overall quality metric remains stable. The ML operator must identify the right test for each feature and decide whether the difference requires investigation or a model response.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,34 @@ The query illustrates how an operator might inspect relevant fields after confir
 
 If the monitor detects a new categorical value, the team checks whether it represents a new legitimate insurance plan or a source encoding defect. If the age distribution changes because a data pipeline began excluding older records, the response is a source repair, not model retraining. The team retrains only after confirming that the training window is valid and that the performance evidence supports that action.
 
-## Common pitfalls
+### Worked example: Separate a detectable shift from its cause
 
+A daily monitor reports a low `ks_test` p-value for age, but the KS statistic is small, row counts are stable, and the monitored readmission measure has not moved. At the same time, a categorical insurance feature has a larger `tv_distance` concentrated in one clinic. The analyst does not rank these signals by p-value alone. They confirm that both windows contain complete records, compare sample counts and null rates, and inspect the category frequencies. The age result is statistically detectable in a large sample, while the clinic-level insurance shift is a larger distribution change that needs source and model review.
+
+The team checks the clinic mapping and feature pipeline for a new value or encoding change. It also compares model predictions and labeled performance by clinic, with the same window and population definition. If the clinic feed changed legitimately, the shift may represent a new population; if a mapping defect introduced the values, the appropriate action is data repair. Neither case is settled by a statistic alone. The result, window dates, sample sizes, feature type, statistic, distance, null percentage, and relevant performance evidence are captured in the monitoring record.
+
+Retraining is considered only after the input data is confirmed valid and quality evidence indicates a model problem. A low p-value does not specify practical magnitude, while a large distance does not show that predictions became worse. The owner defines a follow-up window and escalation condition based on operational risk. This keeps the response proportional and prevents an alert from becoming an automatic training trigger.
+
+:::predict The age `ks_test` p-value is low but its statistic is small and performance is stable; the insurance `tv_distance` is larger and concentrated in a new clinic. What should the analyst verify before deciding whether retraining is warranted?
+Confirm window completeness, counts, null rates, feature types, category values, clinic mapping, and model performance by clinic. Record statistic and magnitude separately, then determine whether the shift is valid population change, a data defect, or a quality impact before proposing retraining.
+:::
+
+:::warning Common pitfalls
 - **Using a numerical test on categories or vice versa.** Select the test supported for the data type in the monitor output.
 - **Treating a low p-value as proof of business impact.** Review the statistic, distance, sample size, and task consequences.
 - **Calling every drift alert model failure.** Check data quality and labeled performance separately.
 - **Comparing seasonal or incomplete periods as if they were equivalent.** Choose windows and baselines that fit the data cadence and operating context.
 - **Ignoring categories or important slices inside aggregate metrics.** Inspect affected values and cohorts where the business decision requires them.
 - **Retraining on an unverified source change.** Confirm the data window and lineage before creating a candidate model.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match KS tests to numerical drift and chi-squared tests to categorical drift.
 - Recognize total variation and L-infinity distance as categorical distribution measures.
 - Interpret p-values as statistical evidence rather than business impact or causal explanation.
 - Choose an appropriate baseline and time window for the monitoring question.
 - Combine drift results with data quality and model performance before triggering an action.
+:::
 
 ## Summary
 

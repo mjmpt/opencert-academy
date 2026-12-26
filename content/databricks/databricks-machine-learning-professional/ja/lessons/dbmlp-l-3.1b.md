@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-3.1b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
 lang: ja
 title: Serving EndpointのCanary露出とRollbackを計画する
 summary: トラフィック、健全性証拠、検証済みRollback経路に合わせてCanary Rolloutを設計します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - traffic split
+  - served entity
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/metrics-export-serving-endpoint
+  title: Export metrics from a serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - latency
+  - request rate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 オンライン融資会社は承認率モデルを更新しました。新モデルで全量切替を行うと、誤承認が増える可能性があります。Riskチームは本番トラフィックの一部で実データ挙動を確認したい一方、運用チームは不具合時に速く戻す方法を求めています。エンジニアはトラフィック段階、観測証拠、停止条件を定義する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,22 +80,26 @@ Canary中のCandidateへ全Trafficを移す前に評価と運用承認を要求�
 
 Rollout Runbookには現在の構成、Version別Metric、判断責任者、復元先、テスト要求を含めます。Rollback後に合成要求を送って旧VersionがServingされることを確認し、Incident Recordへ結果を記録します。
 
-## よくある落とし穴
+:::predict カナリア計画では各クライアント種別から成功要求 200 件を求めます。1 時間後、Web 成功は 900 件、モバイル成功は 12 件です。運用担当者は露出を増やせますか？
+承認済み時間制限内で現配分を維持するか、期限到達時は文書化済みフォールバックに従います。Web トラフィックではモバイル証拠要件を満たせません。時間を延長する前にルーティングとモバイル需要を確認します。
+:::
 
+:::warning よくある落とし穴
 - **割合だけ決めサンプル数を定義しない。** 最低件数と観察期間を指定します。
 - **異なるTraffic構成のMetricを比較する。** Version別の同等母集団を確認します。
 - **Endpoint健全性だけでモデル品質を証明する。** Label付き品質証拠を別に評価します。
 - **Rollback先をEndpointから削除する。** 受入期間が終わるまで旧Entityを保持します。
 - **更新時に他のEndpoint設定を失う。** 現行完全構成を読み、変更箇所以外も保ちます。
 - **緊急UI変更を記録しない。** 構成をソースへ戻し、次のDeployと一致させます。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - Canaryが露出制限と段階的証拠収集をどう行うか説明します。
 - Traffic Splitに複数Served Entityを使います。
 - Metric、Label成熟度、サンプル件数から段階移行可否を判断します。
 - 旧Version、Feature構成を含むRollback経路を維持します。
 - Endpoint健全性とモデル品質を分けます。
+:::
 
 ## まとめ
 

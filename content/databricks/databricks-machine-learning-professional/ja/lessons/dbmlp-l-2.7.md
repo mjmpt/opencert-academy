@@ -1,14 +1,45 @@
 ---
 id: dbmlp-l-2.7
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.7
 lang: ja
 title: 独自指標と特徴量Sliceで監視を拡張する
 summary: 業務固有指標と有用なSliceを監視出力に加え、明確な対応しきい値でAlertを責任者へ通知します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/sap/en/create-lakehouse-monitor
+  title: Create a monitor using the Databricks UI
+  checked: '2026-12-19'
+  expect:
+  - Custom metrics
+  - slicing expressions
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - metric tables
+  - column_name
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/operational-excellence/best-practices
+  title: Best practices for operational excellence
+  checked: '2026-12-19'
+  expect:
+  - Databricks SQL alert
+  - monitor metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 宅配会社は配送時間モデルを監視しています。標準データProfileは大まかな列統計を出しますが、運用チームは業務固有の遅延配送率を必要とし、地域と配送会社ごとの性能比較も求めています。チームが多数のSliceを作ると、責任者が不明瞭な何百ものノイズ指標が生じました。監視担当者は、運用上の問いに答える指標、管理可能なSlice、明確な対応につながるAlertを設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,22 +103,72 @@ WHERE window.start >= current_timestamp() - INTERVAL 2 DAYS
 
 Alert種別ごとのRunbookに、指標責任者、データソース責任者、応答目標、次の診断手順を記載します。監視レビューで対処につながらないSliceを削除します。モデルと業務プロセスが変化してもDashboardを読みやすく保ち、Alert経路を有用にできます。
 
-## よくある落とし穴
+:::predict 全体誤差は 8% から 7% に下がりました。夜間配送では 9% から 16% に上がりましたが、注文全体に占める割合は半減しています。運用レビューにはどの結果を含めるべきですか？
+両期間の両方の誤差率と注文数を報告します。難しい注文の割合が減れば、夜間サービスが悪化していても集計値が改善することがあります。原因を決める前に同じスライスをベースラインと比較します。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-2.7-review",
+  "type": "branch",
+  "title": "夜間配送見積もりを調査する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "夜間注文 80 件のうち、実配送時刻が確定したものは 20 件だけです。アナリストは誤差をどう報告すべきですか？",
+      "choices": [
+        {
+          "label": "未確定の 60 件をすべて正確として数える。",
+          "verdict": "avoid",
+          "outcome": "測定誤差率が実際より低くなります。",
+          "explain": "配送時刻が未確定なら見積もりの正誤を判定できません。"
+        },
+        {
+          "label": "対応済みの 20 件で誤差を報告し、網羅率も示す。",
+          "verdict": "best",
+          "outcome": "レポートに網羅率 25% が示されます。",
+          "explain": "残る 60 件の結果は不明です。読者はスライスのうちどれだけが測定に寄与したか分かります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "対応済み注文はすべて 1 つの拠点のものでした。アナリストは次に何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "拠点ごとのラベル到着状況を比較し、成熟した期間で再計算する。",
+          "verdict": "best",
+          "outcome": "報告が遅い拠点を比較に含められます。",
+          "explain": "早く報告する拠点は、ルートや誤差率も異なる可能性があります。"
+        },
+        {
+          "label": "測定した率をただちに全拠点へ適用する。",
+          "verdict": "avoid",
+          "outcome": "1 拠点がネットワーク全体を代表すると仮定します。",
+          "explain": "この推定では、未報告の拠点が誤差に寄与する機会がありませんでした。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **精密な定義なしに指標を作る。** 式、分母、期間、Nullポリシー、責任者を記録します。
 - **すべての列でSliceする。** 業務対応に結び付き、十分な件数を持つ少数セグメントを使います。
 - **Nullまたは古い指標を通常値としてAlertする。** 更新状態、件数、指標の利用可能性を確認します。
 - **任意のしきい値を選ぶ。** サービス要件または文書化済み基準から導きます。
 - **すべての関係者にあらゆる変化を送る。** 重大度と対処できる役割ごとに通知します。
 - **Drift Alertを自動再デプロイ指示として扱う。** まず原因を診断しモデル性能をレビューします。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 測定値に応じてAggregate、Derived、Drift Custom Metricを選択します。
 - Feature Sliceが診断に役立つ理由と過剰Sliceがノイズを生む理由を説明します。
 - 指標、しきい値、時間枠、データ十分性、責任者を含むAlert条件を設計します。
 - Monitor出力をDashboardとSQL Alertに関連付けます。
 - 入力Driftの調査とモデル再学習、デプロイ判断を分けます。
+:::
 
 ## まとめ
 

@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-1.4b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
 lang: ja
 title: 分散学習をモデルとアクセラレーターの制約に合わせる
 summary: メモリ、処理量の制約からデータ並列またはモデルシャーディングを選び、通信とスケーリングコストを考慮します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ai-runtime/examples/gpu-ddp
+  title: Distributed Data Parallel training
+  checked: '2026-12-19'
+  expect:
+  - full model is replicated
+  - data batches are split
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Best practices for performance efficiency
+  checked: '2026-12-19'
+  expect:
+  - Vertical scaling
+  - Horizontal scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 メディアチームはGPUコンピュートで画像分類器を学習します。モデルは1 GPUに収まりますが、学習Epochがリリース予定より長くかかります。別チームの大きなNetworkは1 Acceleratorのメモリに収まりません。両チームはGPU追加を求めていますが、制約が違います。プラットフォームエンジニアは各ワークロードの並列方式を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,22 +91,72 @@ training_config = {
 
 別チームはメモリをProfileし、モデル全体の複製が1 GPUに収まらないと確認しました。DDPの複製数を増やすのではなく、Framework対応Sharding方式を評価します。モデルサイズ、Acceleratorピークメモリ、処理量、通信時間、検証スコアを記録します。Shardingで収まっても入力Pipelineがボトルネックになったら、Data Loadingを別途改善します。
 
-## よくある落とし穴
+:::predict 第 2 チームのモデル全体を複製すると 1 GPU のメモリを超えますが、画像分類器は各 GPU に収まり、例の処理量がボトルネックです。両チームとも DDP ワーカーを増やすべきですか？
+フレームワークと入力経路が対応するなら分類器には DDP を使い、同期とバッチの影響を測定します。大きすぎるモデルでは、FSDP や DeepSpeed などのサポート対象の state sharding を評価します。DDP の複製では、1 アクセラレーターに収まらないモデルの問題は解決しません。
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-4b-parallelism-branch",
+  "type": "branch",
+  "title": "制約となるリソースに合わせて並列化する",
+  "start": "classifier",
+  "nodes": {
+    "classifier": {
+      "prompt": "画像分類器は 1 GPU に収まり、処理時間の大半を計算に使います。2 ワーカーの試行で毎秒の処理例数は増えましたが、同期待ちも増えました。次に何を評価すべきですか？",
+      "choices": [
+        {
+          "label": "ワーカーを 4 倍にすれば処理量も正確に 4 倍になると仮定する。",
+          "verdict": "avoid",
+          "outcome": "通信と入力コストを考慮していません。",
+          "explain": "ワーカーは更新を同期し、データ供給に依存します。ワーカー数を速度倍率とみなさず、スケーリング曲線を測定してください。"
+        },
+        {
+          "label": "ワーカーを増やす前に、スループット、同期、入力待ち、実効バッチの挙動、検証品質を比較する。",
+          "verdict": "best",
+          "outcome": "測定した速度とモデル挙動に基づいてスケールを決定できます。",
+          "explain": "完全な複製が各 GPU に収まるため、データ並列化は有効な可能性があります。ただし利得は線形ではなく、グローバルバッチの変更が収束に影響することがあります。",
+          "next": "large-model"
+        }
+      ]
+    },
+    "large-model": {
+      "prompt": "別のモデル全体は 1 GPU のメモリを超えます。最初の対処として DDP 複製を使うべきですか？",
+      "choices": [
+        {
+          "label": "追加 GPU ごとにモデル状態が自動分割されるため、DDP 複製を使う。",
+          "verdict": "avoid",
+          "outcome": "各 GPU に完全なモデルを載せられず、依然として失敗する可能性があります。",
+          "explain": "DDP は完全なモデルを複製し、データバッチを分割します。大きすぎるモデルの複製をシャード化するものではありません。"
+        },
+        {
+          "label": "フレームワークがモデル状態のシャーディングに対応するかを確認し、代表的な実行でピークメモリ、通信、収束を測定する。",
+          "verdict": "best",
+          "outcome": "この対処はモデルメモリの制約を対象にしています。",
+          "explain": "対応するシャーディング手法なら、1 複製が収まらないときモデル状態を分散できます。それでもメモリと通信コストの測定が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **単一ProcessコードにWorkerを追加する。** 学習Frameworkが各Workerを起動、使用することを確認します。
 - **モデル全体がGPUに収まらないのにDDPを使う。** 対応する状態Shardingを評価します。
 - **水平スケールが線形だと思う。** 同期、入力待ち、処理量を測ります。
 - **Global Batch変更を無視する。** Per-worker BatchとWorker数変更後に学習挙動を見直します。
 - **モデルWeightだけを見る。** Gradient、Optimizer State、Activation、一時Tensorもメモリを消費します。
 - **Profile前にコンピュートを拡張する。** AcceleratorがIdleなら入力または前処理のボトルネックを直します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 垂直スケーリングと水平スケーリングを区別します。
 - モデル全体が各GPUに収まり、分割データで処理量を得られる場合にDDPを選びます。
 - モデル状態が1 Acceleratorに収まらない場合、対応Sharding設計を選びます。
 - Weight以外のメモリ、同期、入力処理量、Batchセマンティクスを考慮します。
 - Worker利用測定と検証結果で分散実行を確認します。
+:::
 
 ## まとめ
 

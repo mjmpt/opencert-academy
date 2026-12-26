@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail demand model has rising error after a supplier changes its product catalog. A monitor alert triggers retraining and produces four candidates. The highest training score belongs to a model that performs poorly on a recent validation period. The ML lead must decide how the workflow selects a candidate and when it is safe to replace the current production version.
+:::
 
 ## What you need to know
 
@@ -72,22 +72,80 @@ The retail workflow starts when a drift metric crosses the agreed threshold for 
 
 The deployment task receives the challenger version URI, not a generic model name. It deploys to staging, runs an endpoint smoke test, and then uses a controlled production rollout. The monitoring job compares actual outcomes and endpoint health against the defined rollback thresholds. The run record captures the trigger reason, candidate metrics, decision, and deployed version.
 
-## Common pitfalls
+### Worked example: Bound an event-driven evaluation workflow
 
+A new registered model version emits an event and starts an evaluation workflow. The candidate is not yet a release. The workflow loads a fixed reference dataset, verifies its schema and label coverage, records the model version, and computes the agreed acceptance metrics. A workflow run can fail because the reference is unavailable, the input schema changed, or the candidate missed a threshold. Each outcome is recorded separately so that retrying an infrastructure error does not turn a quality failure into a pass.
+
+When the candidate passes, the workflow creates evidence for review: source revision, model version, dataset reference, metric values, threshold configuration, and run time. A release stage requires an authorized approval and independently confirms the target workspace and deployment identity. It does not infer approval from the event or from a successful evaluation task. After deployment, a bounded smoke check verifies endpoint readiness and a synthetic request. If that check fails, the workflow stops and alerts the owner; it does not loop through unbounded deploy and rollback attempts. The rollback policy and threshold are documented before the trigger is enabled.
+
+The alert route should contain enough context for an operator to reproduce the decision without exposing sensitive request data. It includes the run ID, candidate version, failed stage, and relevant metric summary. If a duplicate event arrives, idempotency controls avoid creating repeated state changes. Delayed labels can update a later quality evaluation, but they do not retroactively convert missing evidence into an approval. Separating trigger, validation, approval, deployment, and post-deployment checks makes the automation auditable and limits its authority.
+
+:::predict A version-created event starts a workflow, but the evaluation run has no label rows for the current period and the release stage is configured to run automatically; what must the owner verify before allowing promotion?
+Confirm the defined label-coverage requirement, candidate and reference versions, evaluation evidence, and approval boundary. Missing labels leave quality unverified; the event and successful workflow start do not authorize deployment.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-4b-event-gate",
+  "type": "branch",
+  "title": "Review an event-triggered model release",
+  "start": "event",
+  "nodes": {
+    "event": {
+      "prompt": "A model-version event starts evaluation, but the run contains no current-period labels. The release step is automatic. What should the owner do first?",
+      "choices": [
+        {
+          "label": "Allow the event to promote the candidate because the workflow started successfully",
+          "verdict": "avoid",
+          "outcome": "An unverified candidate could reach production.",
+          "explain": "Workflow start status is not a quality result or release approval. Missing labels leave the relevant evaluation incomplete."
+        },
+        {
+          "label": "Pause the promotion stage and verify label coverage, the required gate, and candidate identity",
+          "verdict": "best",
+          "outcome": "The candidate remains unpromoted while the missing quality evidence is resolved.",
+          "explain": "A trigger records that a version was created; it does not establish model quality. The configured automatic step must respect the defined acceptance evidence.",
+          "next": "stage"
+        }
+      ]
+    },
+    "stage": {
+      "prompt": "The approved label coverage later becomes available and the candidate passes the defined metric gate. What additional check belongs before deployment?",
+      "choices": [
+        {
+          "label": "Retry the promotion loop until the endpoint reports ready",
+          "verdict": "avoid",
+          "outcome": "Repeated state changes can occur without a bounded decision record.",
+          "explain": "Retries should be bounded and tied to a known failure class. Readiness does not replace target and identity verification."
+        },
+        {
+          "label": "Record the evidence and approval, verify target and deployment identity, then run bounded post-deployment checks",
+          "verdict": "best",
+          "outcome": "Promotion is auditable and deployment authority remains controlled.",
+          "explain": "A passed gate supports review; explicit target, identity, approval, and smoke evidence complete the release path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Promoting the highest training score.** Select on held-out evidence and business thresholds.
 - **Treating drift as proof of model failure.** Check data quality and availability before retraining.
 - **Comparing candidates on different data windows.** Align inputs, labels, and metric definitions.
 - **Using a mutable alias as the only deployment input.** Pass the exact candidate version through validation and deployment.
 - **Deploying before validation finishes.** Make promotion depend on explicit pass status.
 - **Removing the previous model immediately.** Preserve a tested rollback path until the new version is stable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate monitoring triggers, retraining, validation, and deployment decisions.
 - Select a candidate using predefined metrics and slice requirements.
 - Explain why training score alone cannot justify promotion.
 - Pass an exact model version through workflow tasks.
 - Plan canary or rollback behavior with measurable thresholds and retained versions.
+:::
 
 ## Summary
 

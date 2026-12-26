@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank monitors a model inference table with predictions, timestamps, account segments, and labels that arrive later. The aggregate precision metric looks stable, but the risk team suspects a change in one channel. They also need to know whether current inputs differ from the approved validation population. The data scientist must choose a profile type, baseline, time window, and slices that answer these separate questions.
+:::
 
 ## What you need to know
 
@@ -73,22 +73,34 @@ The bank creates an inference profile on its request table. It selects request t
 
 Before interpreting a drift chart, analysts inspect the profile configuration, baseline timestamp, latest completed run, and time-window coverage. If a channel’s metric changes, they compare its row count and label completeness with the prior period. If the population shifted because a campaign began, that context is attached to the review rather than silently changing the baseline.
 
-## Common pitfalls
+### Worked example: Choose the reference for a channel review
 
+A model owner compares this week's inference data with the immediately preceding week and sees a large change in one acquisition channel. The change coincides with a campaign that altered the mix of new customers. The first question is whether the monitor is intended to detect short-term change or deviation from an approved reference. Consecutive-window drift answers the first question; a fixed validation baseline answers the second. The owner checks the profile's table grain, timestamp semantics, time zone, window boundaries, baseline creation period, and slice expression before interpreting either comparison.
+
+The channel slice has only 84 labeled rows, while the overall table has several thousand. Its accuracy movement is therefore reviewed with the row count and label completeness, not presented as a stable estimate. The team compares the current channel with the same channel in the reference population and checks whether traffic assignment changed. It retains the existing baseline while documenting the campaign context. A baseline refresh would change the meaning of subsequent drift results, so it requires a reviewed reason and saved prior reference rather than being used to make the current alert disappear.
+
+The operator records the metric window, baseline version, slice, sample count, and any delayed labels. If the distribution change is real but expected, the team can annotate that context while continuing to monitor model quality. If the change reflects an incorrect slice or timestamp, the profile configuration is corrected and the affected metrics are regenerated. This ensures that the selected profile and reference answer the actual monitoring question.
+
+:::predict This week's inference profile shows a large channel shift after a campaign, but the affected slice has 84 labeled rows and the comparison uses the prior week; what should the owner establish before refreshing the baseline?
+Verify the slice definition, sample and label counts, window and timestamp meaning, campaign context, and whether the question is short-term change or deviation from a fixed approved reference. Preserve the existing baseline until a reviewed change is justified; a small slice and campaign-driven mix shift do not by themselves establish model degradation.
+:::
+
+:::warning Common pitfalls
 - **Selecting a profile from the table name.** Use the row grain and available columns.
 - **Comparing every week only to the prior week.** Use a baseline when the decision requires a fixed reference.
 - **Using a stale or unrepresentative baseline.** Document and review the reference population.
 - **Choosing a window that is too short for the sample volume.** Check metric stability and row counts.
 - **Creating too many high-cardinality slices.** Focus on subsets with a business or risk question.
 - **Treating a dashboard gap as proof of no data.** Check profile runs and metric tables directly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match snapshot, time-series, and inference profiles to table structure.
 - Choose a baseline or successive-window comparison based on the question.
 - Select time granularity and slices based on volume and response needs.
 - Identify when labels and predictions are needed for model-quality metrics.
 - Distinguish metric tables from dashboards and verify data coverage.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A marketplace observes that a numerical shipping-distance feature shifted after a new warehouse opened. A categorical delivery-method feature also changed after the product team launched a new option. The model owner sees different drift statistics and asks whether both changes require retraining. The analyst must choose the correct test for each type, interpret the comparison window, and separate statistical signal from operational impact.
+:::
 
 ## What you need to know
 
@@ -72,22 +72,80 @@ The analyst compares `shipping_distance_km` with a baseline validation period us
 
 The review records the baseline period, current window, number of rows, data types, test statistics, and distance measures. The model owner compares prediction rates and, once labels arrive, quality by delivery method. If the category is valid but the model handles it poorly, the team trains and validates a candidate. If the category was incorrectly mapped, the team repairs feature engineering first.
 
-## Common pitfalls
+### Worked example: Diagnose a drift alert before retraining
 
+A weekly profile reports a statistically detectable change in `shipping_distance_km` and a category shift in `delivery_method`. The analyst first checks that the current and baseline periods use the same event-time meaning, time zone, and intended population. They compare row counts, null percentages, numeric quantiles, category frequencies, and the reported test fields. The new delivery option may be a valid product change, a normalization change, or a source encoding defect. The test output cannot distinguish those explanations on its own.
+
+The review finds that the new option is legitimate, but the feature pipeline maps it to an unknown bucket. The owner tests the mapping with representative records and checks prediction rates by delivery method. Mature labels are not yet available, so the team records input drift and prediction distribution without claiming a quality regression. It repairs feature engineering through the normal review process, validates the corrected dataset, and compares a candidate model against a suitable holdout only if later performance evidence supports that work. The baseline is retained so the before-and-after evidence remains interpretable.
+
+The incident record names the baseline and current windows, sample counts, feature types, `ks_test` or `chi_squared_test` output, distance measures, data-quality findings, prediction comparison, and label status. A p-value indicates evidence under a test's assumptions, not operational importance. A distance measures a distribution difference, not prediction harm. The team closes or escalates the alert based on data validity, model sensitivity, and downstream performance, rather than a single threshold crossing.
+
+:::predict A weekly drift alert shows a low `chi_squared_test` p-value for `delivery_method`, while the new category is absent from the model feature mapping and labels are delayed; what must be checked before retraining?
+Verify window and baseline comparability, category counts and encoding, source validity, prediction rates, and label availability. Repair a confirmed mapping defect first and wait for appropriate quality evidence; a statistical result alone does not establish that retraining is the right response.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2-6b-drift-review",
+  "type": "branch",
+  "title": "Investigate a categorical drift alert",
+  "start": "signal",
+  "nodes": {
+    "signal": {
+      "prompt": "A weekly `chi_squared_test` flags `delivery_method`; the category count table shows a new option and the p-value is low. Labels are delayed. What should the analyst check first?",
+      "choices": [
+        {
+          "label": "Verify window comparability, category counts, source encoding, feature mapping, and prediction rates; record that labels are pending",
+          "verdict": "best",
+          "outcome": "The team can distinguish a data defect from a population change while preserving uncertainty.",
+          "explain": "The observed category may be valid or misencoded. Input and prediction evidence can narrow the issue, while delayed labels limit quality conclusions.",
+          "next": "response"
+        },
+        {
+          "label": "Retrain immediately because the p-value crossed the alert threshold",
+          "verdict": "avoid",
+          "outcome": "A model change would proceed without identifying whether the input data is valid or harmful.",
+          "explain": "The p-value does not establish practical impact or cause. The new category, window, counts, and mapping must be checked before choosing a response."
+        }
+      ]
+    },
+    "response": {
+      "prompt": "The new option is legitimate, but the feature pipeline maps it to an unknown bucket. Labels remain unavailable. What is the appropriate next action?",
+      "choices": [
+        {
+          "label": "Repair and validate the reviewed feature mapping, retain the baseline, and assess labeled quality when labels mature",
+          "verdict": "best",
+          "outcome": "The known data issue is corrected without claiming unsupported model-quality evidence.",
+          "explain": "A confirmed mapping defect calls for a feature repair. Later quality evidence can show whether a candidate model is needed."
+        },
+        {
+          "label": "Refresh the baseline to include the category and close the alert without recording the mapping defect",
+          "verdict": "avoid",
+          "outcome": "The reference would absorb a defect and erase useful before-and-after evidence.",
+          "explain": "Changing the baseline does not fix feature encoding. Keep the prior reference and document the correction so subsequent metrics remain interpretable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Reading `ks_test` for a categorical column or chi-squared for a numeric one.** Match test to data type.
 - **Treating a p-value as the size of a change.** Review effect size and distributions too.
 - **Ignoring sample count.** Large samples detect small differences; small samples may miss real ones.
 - **Comparing windows with different time semantics.** Validate time zone, granularity, and late data handling.
 - **Retraining on corrupted input.** Diagnose schema and pipeline changes before adapting the model.
 - **Using a statistical alert as an automatic promotion rule.** Validate candidate quality independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `ks_test` for numeric columns and `chi_squared_test` for categorical columns.
 - Distinguish baseline drift from consecutive-window drift.
 - Interpret test statistics and p-values with data volume and effect size.
 - Investigate data quality and feature semantics before retraining.
 - Use downstream prediction and label metrics to assess model impact.
+:::
 
 ## Summary
 

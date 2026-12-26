@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company changes the feature transformation used by its delivery-delay model. The notebook runs successfully on a sample, but the team has no checks for missing values, training data shape, endpoint input compatibility, or scheduled job behavior. A later production run could fail after reading a full daily batch. The ML engineer must add tests that catch local logic errors quickly and integration checks that cover the system boundaries before release.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,32 @@ The integration test writes only to the staging catalog and runs under the same 
 
 Before production, the release process checks the complete staging report and verifies that the approved model artifact or production training job is the one being promoted. After deployment, monitoring checks data quality, model behavior, endpoint errors, and latency. If those signals move outside agreed bounds, operations can pause rollout or trigger a controlled rollback while preserving test and deployment evidence.
 
-## Common pitfalls
+:::predict A unit test confirms that `normalize_features` handles null values, while staging rejects a request because the endpoint cannot resolve the feature key. Which test boundary is missing?
+Add an integration or endpoint test that runs the request through the configured feature lookup and model signature in an isolated staging environment. Preserve the unit test, but do not use it as evidence that identity, permissions, schema, and serving components work together.
+:::
 
+### Case review: test the failure at its boundary
+
+The null-handling unit test gives useful evidence about one deterministic function. The staging failure concerns a different boundary: a request key must be accepted, the serving identity must be authorized to perform the lookup, the feature result must match the model signature, and the endpoint must serialize the response. Build a synthetic fixture with a known key and expected feature values, then exercise that chain in staging. Capture the model URI, schema, serving identity, and response fields so the failure can be localized.
+
+If the integration test fails, split the evidence into stages. Confirm the feature row exists under the exact normalized key; then check whether the serving principal can read it; then compare feature names and types with the logged model signature. Keep the fixture isolated from production tables and use a test endpoint or controlled staging resource. A passing integration test does not establish model quality, so retain separate evaluation gates and production monitoring. Likewise, a model-quality result cannot prove that a deployed endpoint can resolve a feature. Each test should state its boundary, expected result, and observable evidence so a green status has a precise meaning.
+
+:::warning Common pitfalls
 - **Writing only notebook-level tests.** Extract reusable logic into importable functions and test those functions directly.
 - **Using unit tests to claim a service integration works.** Exercise workspace permissions, table access, model registration, and endpoints in staging.
 - **Using production tables as test scratch space.** Keep integration outputs isolated and use approved test data.
 - **Testing only the happy path.** Include missing, malformed, boundary, duplicate, and late-arriving inputs where relevant.
 - **Re-running every expensive stage for every change.** Map each change to affected components and test their dependencies.
 - **Treating a green test as proof of production quality.** Keep post-deployment monitoring for live data, model, and endpoint behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a fast isolated unit test from a multi-component integration test.
 - Place unit and integration tests in an appropriate CI and staging flow.
 - Design tests that cover feature engineering, training, evaluation, deployment, and inference boundaries.
 - Select staging fidelity based on the risk and behavior under test.
 - Use explicit assertions and test evidence to support release decisions.
+:::
 
 ## Summary
 

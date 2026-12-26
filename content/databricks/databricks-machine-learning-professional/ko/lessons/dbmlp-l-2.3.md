@@ -1,12 +1,44 @@
 ---
 id: dbmlp-l-2.3
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
 lang: ko
-title: "Declarative Automation Bundles로 ML 환경 재현"
-summary: "ML 작업, 실험, 등록 모델, 서빙 endpoint를 환경 간 버전 관리 리소스로 구성합니다."
+title: Declarative Automation Bundles로 ML 환경 재현
+summary: ML 작업, 실험, 등록 모델, 서빙 endpoint를 환경 간 버전 관리 리소스로 구성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles
+  title: What are Declarative Automation Bundles?
+  checked: '2026-12-19'
+  expect:
+  - Declarative Automation Bundles
+  - MLflow Experiments
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-bundles
+  title: Deploy a serving endpoint with Declarative Automation Bundles
+  checked: '2026-12-19'
+  expect:
+  - databricks bundle deploy
+  - model_serving_endpoints
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-stacks
+  title: 'MLOps Stacks: model development process as code'
+  checked: '2026-12-19'
+  expect:
+  - source-controlled repository
+  - development, staging, and production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 의료 분석팀은 개발, 테스트, production workspace를 따로 운영합니다. 엔지니어는 각 workspace에서 training job, MLflow experiment, 등록 모델, serving endpoint를 수동으로 만듭니다. Endpoint 설정이 서로 달라지고 승격 대상 catalog를 잘못 고르는 일이 있습니다. 플랫폼 책임자는 코드 검토에서 확인할 수 있고 각 환경에 반복 적용할 프로젝트 정의를 원합니다.
+:::
 
 ## 알아야 할 내용
 ### 환경도 프로젝트의 일부
@@ -89,20 +121,34 @@ databricks bundle deploy -t dev
 
 Reviewer가 등록 모델 위치를 바꾸거나 새 버전으로 endpoint traffic을 늘리는 diff를 보면 변경 내용을 source control에서 확인할 수 있습니다. Platform identity가 배포를 수행합니다. 분석가는 일반 production write 권한 없이 모델 결과와 endpoint 상태를 읽을 수 있습니다. 이 구조는 resource 생성을 반복 가능하게 하고 사람의 release 결정을 감사할 수 있게 합니다.
 
-## 흔한 실수
+### 사례: 해석된 배포 대상 검증
+
+릴리스 후보는 pull request에서 bundle 검증을 통과했지만 스테이징 배포 결과에는 프로덕션 워크스페이스 호스트가 표시됩니다. YAML 구문 분석과 CLI 실행이 성공했더라도 운영자는 구문 검증을 대상 증명으로 취급하지 말고 실제 적용 대상을 확인해야 합니다. 명령에 지정된 대상, `databricks.yml`의 대상 정의, 지원되는 변수 재정의, 인증된 프로필, 검증 출력에 표시된 호스트를 먼저 비교합니다. 소스 개정과 해석된 워크스페이스 정체성을 릴리스 티켓에 기록합니다. 이 값들이 일치하지 않으면 배포 전에 멈추고 릴리스 소유자에게 대상 또는 보호된 CI 설정을 수정하도록 요청합니다.
+
+호스트가 스테이징과 일치하면 검토자는 대상의 카탈로그, 스키마, run-as 정체성, 모델 버전, 엔드포인트 이름도 적절한지 확인합니다. 개발에 존재하는 모델 버전이 스테이징에는 없을 수 있고 유효한 엔드포인트 정의라도 서빙 정체성에 특성 테이블 읽기 권한이 있음을 증명하지는 않습니다. 검증 후 스테이징 통합 검사를 통해 모델 로드, 요청 스키마, 엔드포인트 준비 상태, 합성 예측을 확인합니다. 모든 단계에 정확히 검토된 bundle 개정을 사용합니다. 배포 후 수동 UI 변경이 있으면 기록하고 다음 배포 전에 원본에 반영해 bundle이 선언된 목표 상태로 남도록 합니다.
+
+릴리스 기록에는 작업 재현에 필요한 커밋, 명시적 대상, 해석된 워크스페이스 호스트, 정체성, 모델 버전, 검증 출력, 배포 후 검사를 포함합니다. 어떤 값이든 승인과 다르면 불일치가 해결될 때까지 프로덕션 변경을 수행하지 않습니다. 개발과 프로덕션에서 이름이 비슷한 카탈로그나 엔드포인트를 사용할 때 특히 중요합니다. 명령 성공은 CLI가 검증을 수행했다는 근거이지 의도한 환경을 선택했거나 모델이 사용자에게 적합하다는 근거가 아닙니다.
+
+:::predict pull request는 `databricks bundle validate`를 통과했지만 해석된 호스트는 프로덕션 워크스페이스이고 릴리스 티켓에는 스테이징이라고 적혀 있습니다. 배포 전에 운영자가 확인할 것은 무엇인가요?
+명시적인 CLI 대상, 해석된 대상 설정과 재정의, 인증된 프로필, 보고된 워크스페이스 호스트를 티켓과 대조합니다. 의도한 스테이징 정체성과 리소스 값이 일관되게 해석될 때까지 배포를 멈춥니다. 구문 성공만으로 올바른 대상임을 증명할 수 없습니다.
+:::
+
+:::warning 흔한 실수
 - **Bundle을 job file 하나로 취급합니다.** Project와 함께 배포해야 하는 지원 ML resource를 포함합니다.
 - **환경마다 독립 복사본을 관리합니다.** 명시적 target과 제한된 override로 구성 drift를 줄입니다.
 - **Bundle YAML에 credential을 넣습니다.** Secret은 보호된 인증 및 환경 설정을 사용합니다.
 - **배포 후 endpoint를 수동 편집합니다.** 긴급 변경도 다음 배포 전에 source에 반영합니다.
 - **Validation 성공이 모델 품질을 증명한다고 생각합니다.** Model check와 integration test를 이어서 실행합니다.
 - **Target을 명시하지 않고 배포합니다.** 의도한 workspace를 선택하고 release log에서 확인합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Bundle이 code와 resource 정의를 반복 배포하도록 묶는 방식을 설명합니다.
 - Experiment, 등록 모델, serving endpoint가 배포 resource임을 인식합니다.
 - Target을 이용해 동일 project를 서로 다른 workspace 환경에 구성합니다.
 - Bundle 배포가 선언 구성을 적용해 수동 변경을 덮어쓸 수 있음을 이해합니다.
 - Bundle validation과 model evaluation 및 serving integration test를 구별합니다.
+:::
 
 ## 요약
 - Declarative Automation Bundles는 code와 Databricks resource를 함께 버전 관리합니다.

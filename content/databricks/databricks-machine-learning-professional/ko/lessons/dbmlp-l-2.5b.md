@@ -1,12 +1,39 @@
 ---
 id: dbmlp-l-2.5b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
 lang: ko
-title: "Profile, baseline, window, slice 선택"
-summary: "테이블 구조와 비교 질문에 따라 profile, 기준 집단, 시간 단위, slice를 정해 모니터링 결과를 해석합니다."
+title: Profile, baseline, window, slice 선택
+summary: 테이블 구조와 비교 질문에 따라 profile, 기준 집단, 시간 단위, slice를 정해 모니터링 결과를 해석합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
+  title: Data profiling
+  checked: '2026-12-19'
+  expect:
+  - baseline table
+  - time windows
+  - slices
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-output
+  title: Data profiling metric tables
+  checked: '2026-12-19'
+  expect:
+  - profile metrics table
+  - drift metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 지역 은행은 prediction, timestamp, account segment, 나중에 도착하는 label이 있는 inference table을 모니터링합니다. 전체 precision은 안정적이지만 risk 팀은 특정 channel의 변화를 의심합니다. 현재 입력이 승인된 validation 집단과 달라졌는지도 알아야 합니다. Data scientist는 각각의 질문에 맞는 profile 유형, baseline, 시간 창, slice를 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 테이블의 의미에 맞게 profile 선택
@@ -49,20 +76,34 @@ Metric table은 dashboard와 같은 것이 아닙니다. Table은 조회할 결�
 
 Drift chart를 해석하기 전 profile 구성, baseline timestamp, 최근 완료된 run, 시간 window 범위를 확인합니다. Channel metric이 변하면 해당 그룹의 행 수와 label 완전성을 이전 기간과 비교합니다. Campaign 시작으로 모집단이 바뀌었다면 그 맥락을 검토 기록에 넣고 baseline을 몰래 바꾸지 않습니다.
 
-## 흔한 실수
+### 사례: 채널 검토에 사용할 기준 선택
+
+모델 소유자가 이번 주 추론 데이터를 직전 주와 비교해 한 유입 채널에서 큰 변화가 있음을 확인합니다. 이 변화는 신규 고객 구성을 바꾼 캠페인과 동시에 발생했습니다. 먼저 모니터가 단기 변화를 찾는지 승인된 기준과의 편차를 탐지하는지 확인해야 합니다. 연속 구간 드리프트는 첫 질문에, 고정된 검증 기준선은 두 번째 질문에 답합니다. 소유자는 둘 중 하나를 해석하기 전에 프로필의 테이블 행 단위, 타임스탬프 의미, 시간대, 구간 경계, 기준선 생성 기간, 슬라이스 표현식을 확인합니다.
+
+채널 슬라이스에는 레이블이 있는 행이 84개뿐이고 전체 테이블은 수천 행입니다. 따라서 정확도 변화는 안정된 추정치처럼 제시하지 말고 행 수와 레이블 완전성을 함께 검토합니다. 팀은 현재 채널을 기준 모집단의 동일 채널과 비교하고 트래픽 배정이 달라졌는지 확인합니다. 기존 기준선을 유지하면서 캠페인 맥락을 문서화합니다. 기준선을 새로 만들면 이후 드리프트 결과의 의미가 달라지므로, 현재 경보를 없애는 용도로 사용하지 말고 검토된 사유와 이전 참조를 보존해야 합니다.
+
+운영자는 지표 구간, 기준선 버전, 슬라이스, 표본 수, 지연 레이블을 기록합니다. 분포 변화가 실제이고 예상된 결과라면 팀은 그 맥락을 주석으로 남기면서 모델 품질 모니터링을 계속할 수 있습니다. 잘못된 슬라이스나 타임스탬프가 원인이라면 프로필 설정을 수정하고 영향을 받은 지표를 다시 생성합니다. 이 과정을 통해 선택한 프로필과 기준이 실제 모니터링 질문에 답하도록 합니다.
+
+:::predict 이번 주 추론 프로필은 캠페인 뒤 큰 채널 변화를 보여주지만, 영향받은 슬라이스에는 레이블이 84개뿐이고 비교는 직전 주와 수행됐습니다. 기준선을 새로 만들기 전에 소유자가 확인할 것은 무엇인가요?
+슬라이스 정의, 표본 및 레이블 수, 구간과 타임스탬프 의미, 캠페인 맥락을 확인하고 질문이 단기 변화인지 승인된 고정 기준 대비 편차인지 정합니다. 검토된 변경 사유가 생길 때까지 기존 기준선을 보존합니다. 작은 슬라이스와 캠페인에 따른 구성 변화만으로 모델 성능 저하가 입증되지는 않습니다.
+:::
+
+:::warning 흔한 실수
 - **Table 이름으로 profile을 선택합니다.** 행의 의미와 실제 열을 확인합니다.
 - **매주 이전 주와만 비교합니다.** 고정 reference가 필요한 결정에는 baseline을 씁니다.
 - **오래되거나 대표성 없는 baseline을 사용합니다.** 기준 모집단을 문서화하고 검토합니다.
 - **표본량에 비해 지나치게 짧은 시간 창을 고릅니다.** 행 수 및 metric 안정성을 봅니다.
 - **고 cardinality slice를 너무 많이 만듭니다.** 업무 또는 risk 질문에 연결되는 그룹만 선택합니다.
 - **Dashboard 공백을 데이터 부재로 단정합니다.** Profile 실행과 metric table을 직접 확인합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Snapshot, time-series, inference profile을 table 구조에 맞춥니다.
 - 질문에 따라 baseline과 연속 window 비교를 선택합니다.
 - 데이터량 및 대응 요구에 맞춰 granularity와 slice를 설정합니다.
 - 모델 품질 metric에 label 및 prediction이 필요한 경우를 식별합니다.
 - Metric table과 dashboard를 구별하고 데이터 coverage를 확인합니다.
+:::
 
 ## 요약
 - Profile은 table 의미에 따라 정하고 이름에 의존하지 않습니다.

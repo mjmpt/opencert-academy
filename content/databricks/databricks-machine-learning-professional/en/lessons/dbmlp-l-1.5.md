@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank retrains a delinquency model every month. The team evaluates many feature sets and hyperparameter combinations, then compares the selected candidate with the current model. A flat collection of notebook runs makes it hard to see which validation results belong to which search. The team needs an experiment structure that preserves the relationship between the search, its trials, and the final model.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,32 @@ For a request-time derived value, the team documents whether the caller supplies
 
 During review, the engineer opens the parent run, checks child trial metrics, inspects the final evaluation artifact, and follows the final model's run lineage. A reviewer can now answer which candidate won, what data and code it used, and whether the final model met the agreed acceptance criteria. The structure does not prove that the experiment is valid. It makes the evidence available for that judgment.
 
-## Common pitfalls
+:::predict A monthly delinquency search has many nested trials, but its winning score came from the same validation split used to choose the candidate. Which evidence should the reviewer request before treating that score as final?
+Inspect the recorded split and selection process, then evaluate the chosen configuration on the approved final evaluation set that was not used to select it. Keep the final evaluation run distinct from the search parent and its child trials.
+:::
 
+### Case review: separate selection evidence from final evaluation
+
+The bank's parent run identifies one training campaign and its data snapshot. Each child run represents a candidate configuration and records the parameters and validation metric used for selection. That structure answers which trial won, but it does not make the winning validation score an unbiased estimate. Confirm that candidates used the same split strategy and preprocessing. A changed window or positive-class definition can make a numeric comparison look stronger without measuring the same task.
+
+Next, inspect the final evaluation artifact and confirm that it names the data window, metric definition, and model version. The final retraining run should have a traceable relationship to the selected configuration without being confused with an individual search child. If an artifact is missing or the metric name is only `score`, the reviewer lacks the context needed to interpret the result. Request missing evidence and repeat the approved evaluation if necessary. Do not select a new candidate from the reserved final set, because doing so would turn that set into another selection set. The goal is a reviewable chain from campaign, to trials, to selected configuration, to an evaluation that was not used to make the selection.
+
+:::warning Common pitfalls
 - **Logging every run as an unrelated top-level item.** Use a parent run for a campaign and a consistent child-run meaning for its trials.
 - **Using vague metric names.** Include the split and measure in the metric name and record the calculation details.
 - **Comparing candidates on different data windows.** Keep the validation protocol fixed or record why a controlled difference is necessary.
 - **Treating a search winner as a final unbiased score.** Evaluate the selected configuration on data not used to choose it.
 - **Calling a search distributed without a distributed backend.** Confirm the library's scheduler or study implementation uses the intended compute.
 - **Logging sensitive row data or secrets.** Store governed references and non-sensitive metadata in tracking records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use parent and child runs to express the relationship between a search and its trials.
 - Match parameters, metrics, tags, and artifacts to the kind of evidence each should preserve.
 - Recognize the Databricks Optuna integration components and the purpose of distributed study execution.
 - Separate model selection evidence from final evaluation evidence.
 - Explain when feature lineage and request-time computation belong in a logged model's serving contract.
+:::
 
 ## Summary
 

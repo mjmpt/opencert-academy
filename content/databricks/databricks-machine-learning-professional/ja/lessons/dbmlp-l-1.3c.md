@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-1.3c
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
 lang: ja
 title: 信頼できるExperiment証拠で分散Trialを比較する
 summary: 比較可能なTuning Runを記録し、失敗Trialを適切に処理してValidation証拠から候補を選びます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/automl-hyperparam-tuning/optuna
+  title: Distributed hyperparameter tuning with Optuna
+  checked: '2026-12-19'
+  expect:
+  - MLflow
+  - Optuna
+- url: https://docs.databricks.com/aws/en/machine-learning/ray/ray-mlflow
+  title: Ray and MLflow
+  checked: '2026-12-19'
+  expect:
+  - Ray Tune
+  - MLflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 メディア会社はRanking Modelの分散Hyperparameter探索を行っています。1つのStudyが異常に高いValidation Scoreを報告しましたが、そのTrialは他と異なるData SnapshotとMetric定義を使いました。並列Trialの一部はWorker再起動後に失敗し、別のエンジニアはTrialがResumeしたか再起動したかを判別できません。チームは探索を再現可能にし、有用なTrial証拠を保持し、有効な評価基準を共有する候補だけ比較する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,22 +89,26 @@ Study完了後、所有者は失敗または比較不能Trialを除外しMetric�
 
 Studyが中断したら、選択統合の文書化済みPersistence、Resume挙動を確認します。追加作業開始前に完了Trial記録を確認します。同じNotebook再実行で同一StudyをResumeすると想定しません。Study ID、Tracking Storage、Worker構成で既存証拠を利用できるか決まります。
 
-## よくある落とし穴
+:::predict 順位付け探索では、データスナップショットと指標定義が異なる試行で異常に高いスコアが出ました。他の試行は共通の基準を使用し、一部はワーカー再起動後に失敗しました。どの記録を比較でき、失敗試行はどう扱うべきですか？
+比較不能な試行を除外するか別表示にしてから、同じスナップショット、分割、指標を共有する候補を比較します。作業を追加する前に、永続化された試行記録と文書化された再開動作を確認します。一時的なインフラ障害だけを再試行し、最終候補は未使用のホールドアウトで評価します。
+:::
 
+:::warning よくある落とし穴
 - **異なるData SnapshotのScoreを順位付けする。** 共通Split、SnapshotでTrialを比較します。
 - **TuningにTest Setを使う。** Finalist評価用に保持します。
 - **失敗Trialを低Scoreとみなす。** Statusを保存し実行失敗とモデル品質を分けます。
 - **並列実行が決定的と考える。** 構成を記録し探索挙動を理解します。
 - **最高Validation Metricだけで選ぶ。** 不確実性、運用制約、サブグループを確認します。
 - **Artifactに機微情報を記録する。** ガバナンス参照と権限保護出力を使います。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 分散Trialを公平に比較するため記録すべき文脈を特定します。
 - MLflowでStudy、Trial証拠を整理する方法を説明します。
 - Trial失敗と有効な低性能候補を区別します。
 - 同時実行が再現性と探索順に影響することを説明します。
 - Holdout評価とProduction制約で最終モデルを選びます。
+:::
 
 ## まとめ
 

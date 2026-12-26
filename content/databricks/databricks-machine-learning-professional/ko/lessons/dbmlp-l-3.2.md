@@ -1,12 +1,45 @@
 ---
 id: dbmlp-l-3.2
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
 lang: ko
-title: "사용자 정의 PyFunc 모델 패키징 및 조회"
-summary: "사용자 정의 추론 로직과 아티팩트를 MLflow PyFunc로 묶고 Unity Catalog에 등록해 서빙 endpoint를 호출합니다."
+title: 사용자 정의 PyFunc 모델 패키징 및 조회
+summary: 사용자 정의 추론 로직과 아티팩트를 MLflow PyFunc로 묶고 Unity Catalog에 등록해 서빙 endpoint를 호출합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving
+  checked: '2026-12-19'
+  expect:
+  - custom Python model
+  - load_context
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/glossary
+  title: Model Serving overview
+  checked: '2026-12-19'
+  expect:
+  - REST API endpoints
+  - MLflow Deployments SDK
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/feature-function-serving
+  title: Feature Serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - predict() API
+  - machine-to-machine OAuth tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 사기 탐지팀은 전처리가 포함되지 않는 프레임워크의 분류기를 사용합니다. 각 요청에서 로그 변환을 적용하고 보정 아티팩트를 불러와 확률과 검토 레이블을 반환해야 합니다. 엔지니어는 추론에 필요한 코드와 파일을 보존하고 Unity Catalog에 등록하며 지원되는 서빙 인터페이스로 조회할 수 있는 모델 객체가 필요합니다.
+:::
 
 ## 알아야 할 내용
 ### 사용자 동작이 필요하면 custom PyFunc 선택
@@ -106,20 +139,26 @@ response = client.predict(
 
 애플리케이션은 구성된 workspace 자격 증명과 승인된 OAuth 설정으로 client를 생성합니다. timeout과 서비스 오류를 처리하고 비밀이나 불필요한 고객 데이터를 기록하지 않습니다. 상관관계 ID는 기록할 수 있으며 응답은 계약에 맞는지 검사합니다.
 
-## 흔한 실수
+:::predict 사용자 지정 모델은 노트북에서 확률을 반환하고 패키지 예측 메서드에서는 클래스 이름을 반환합니다. 통합 테스트는 어떤 출력을 검사해야 할까요?
+PyFunc 인터페이스로 패키지 모델을 로드하고 대표 입력으로 예측 메서드를 호출합니다. 반환된 이름, 형태, 자료형을 클라이언트 계약과 비교합니다. 노트북 확률은 다른 경로를 시험합니다.
+:::
+
+:::warning 흔한 실수
 - 단순 모델에도 필요 없는 custom wrapper를 만듭니다. 적절한 native flavor를 우선 고려합니다.
 - 매 요청마다 아티팩트를 읽습니다. 초기화에서 한 번 로드합니다.
 - 학습 환경의 패키지가 서빙에도 있다고 가정합니다. 배포 환경에서 종속성을 검사합니다.
 - 입력 예제와 signature를 생략합니다. 계약을 명시하고 대표 요청을 시험합니다.
 - 토큰이나 고객 정보를 payload와 로그에 둡니다. 안전한 인증과 최소 데이터 원칙을 적용합니다.
 - endpoint 준비 전에 호출을 통합합니다. 상태를 확인한 후 요청을 시험합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - native flavor와 custom PyFunc의 선택 기준을 설명합니다.
 - `predict`와 `load_context`의 생명주기 역할을 구분합니다.
 - 아티팩트 패키징, signature, Unity Catalog 등록의 역할을 설명합니다.
 - 지원되는 endpoint 호출과 인증을 설계합니다.
 - 입력 검증, 출력 계약, 오류 처리를 적용합니다.
+:::
 
 ## 요약
 - PyFunc는 추론 로직과 필요한 아티팩트를 하나의 모델 인터페이스로 제공합니다.

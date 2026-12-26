@@ -1,14 +1,39 @@
 ---
 id: dbmlp-l-1.7b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
 lang: ja
 title: Serving用オンライン特徴量を公開し更新する
 summary: オンライン特徴量Serving経路を選び、同期、鮮度を考慮してリクエスト時ワークロードのLookupを検証します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Online Feature Store
+  - feature serving endpoint
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/materialized-features
+  title: Materialize Feature Views
+  checked: '2026-12-19'
+  expect:
+  - Expiry advances only on a trigger
+  - online value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売Personalizationモデルは各Page要求で顧客の最近の活動情報を必要としています。ソーステーブルは日中に更新され、アプリケーションには低レイテンシーが必要です。現行Endpointは要求ごとに大きな履歴テーブルをQueryします。オンライン特徴量の公開方法と「十分に新しい」の定義が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -76,22 +101,32 @@ request = {
 
 公開前にチームはFeature View登録、ソース更新後の実体化成功、既存顧客Keyを解決するOnline Endpointを検証します。Feature Rowがない新規顧客を調べ、合意済みFallback挙動を確認します。ソースCommitが止まった場合の特徴量年齢も確認します。予測を返したEndpoint要求だけでは値が古い場合に十分な証拠ではありません。
 
-## よくある落とし穴
+:::predict 特徴量サービングエンドポイントは `customer_id=C-1042` の値を返しますが、モデルサービングは segment フィールドが空の予測を返します。ソース更新は学習スナップショットより後に完了しました。所有者が最初に比較すべき証拠は何ですか？
+モデルが記録した特徴量メタデータと要求契約を、特徴量サービング検索と比較します。キー正規化、特徴量の経過時間、欠損値処理、応答スキーマを含めて確認します。検索成功だけでは、モデルが期待値を受け取った証拠にはなりません。
+:::
 
+### ケースレビュー: 検索成功と利用可能な推論を区別する
+
+サポートチームは特徴量サービングとモデルエンドポイントの両方から HTTP 成功応答を得ていますが、下流レポートでは segment 値が空です。通信成功を 1 つの指標として扱います。正確なエンティティキーを使った合成要求を調べ、特徴量検索結果からモデル入力へ、モデル出力から応答契約へ追跡します。これでキー不一致、特徴量欠落、応答のシリアライズ問題を切り分けられます。
+
+レビューには特徴量定義、想定型、ソース時刻の意味、保存行がないエンティティへの動作を明記します。検索キー形式が学習セットと異なる場合は、文書化した境界で正規化し、両方の形式をテストします。値が古い場合は、モデルコードを変更する前にソース活動とマテリアライズ時刻を調べます。フォールバックは要求を継続させる一方でデータ品質障害を隠すことがあるため、利用頻度を記録し、要求を拒否する条件を定めます。最後に応答スキーマを利用側の必須フィールドと比較します。ヘルスチェック成功で不正な特徴量値や不完全な応答が隠れないよう、各確認を分けます。
+
+:::warning よくある落とし穴
 - **利用者が特徴量だけ必要なのにモデルEndpointを使う。** 適切な場合はFeature Servingでオンライン特徴量を公開します。
 - **時間経過で実体化特徴量がRefreshすると仮定する。** 設定TriggerとソースCommitを確認します。
 - **Event TimeとAvailability Timeを混同する。** 学習とオンライン鮮度の意味を合わせます。
 - **Entity Key正規化を暗黙のままにする。** 要求境界で名前、型、形式を検証します。
 - **欠落値に黙って既定値を入れる。** Fallback使用を測定し要求拒否条件を定めます。
 - **Endpointレイテンシーだけを見る。** Feature Age、Lookup欠落、ソースRefreshも監視します。
+:::
 
-## 試験での着眼点
-
+:::exam-lens 試験での着眼点
 - 利用者に応じてFeature ServingまたはModel Servingを選びます。
 - Feature Engineering Metadataとともに記録したモデルの自動Lookupを説明します。
 - 実体化Trigger、古い値、有効期限を考えます。
 - Endpointで必要なEntity KeyとRequest Source値を特定します。
 - データ鮮度をEndpoint健全性、モデル品質から分けて監視します。
+:::
 
 ## まとめ
 

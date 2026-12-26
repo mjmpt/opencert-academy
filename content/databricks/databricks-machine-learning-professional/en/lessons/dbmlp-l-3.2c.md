@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A product group registers a custom ranking model and deploys it to a serving endpoint. The data science notebook sends a pandas DataFrame, while the application sends a JSON payload with a nested object. The first request returns a score, but production requests fail validation. The owner must determine whether the problem is model logic, request encoding, permissions, or endpoint availability before changing the model.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,72 @@ When a test fails, the engineer records whether the request reached the endpoint
 
 The deployment gate includes a smoke test after endpoint configuration changes. It verifies a valid request, an invalid request, output parsing, and the calling identity. It checks endpoint health separately from model output correctness. The release owner records the model version and interface version so a rollback restores a compatible application contract.
 
-## Common pitfalls
+:::predict A client sends two records. The response contains two valid numbers, but the client assigns the scores to the wrong accounts. Which test would expose the defect?
+Choose two fixtures with distinguishable expected scores. Run them individually and then together in both orders. Verify the association of each result with its input according to the agreed response contract. A count and type check alone would pass in both orders.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-3.2c-review",
+  "type": "branch",
+  "title": "Test batch response handling",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A single request for A yields 0.12 and B yields 0.91. The interface promises positional results. What should a request ordered B, A return?",
+      "choices": [
+        {
+          "label": "Check for 0.91 followed by 0.12.",
+          "verdict": "best",
+          "outcome": "The assertion checks both positions.",
+          "explain": "The first score belongs to the first submitted record under this contract.",
+          "next": "second"
+        },
+        {
+          "label": "Sort the two scores before comparing them.",
+          "verdict": "avoid",
+          "outcome": "A swapped response can pass.",
+          "explain": "Sorting discards the association that the client depends on."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The raw response is correct. The application still shows A with 0.91. Where should the next test run?",
+      "choices": [
+        {
+          "label": "Retrain the model on the two examples.",
+          "verdict": "avoid",
+          "outcome": "The assignment error remains untested.",
+          "explain": "Both predictions already match their individual references before the application processes them."
+        },
+        {
+          "label": "Replay the captured response through the client mapping code.",
+          "verdict": "best",
+          "outcome": "The test isolates the assignment step.",
+          "explain": "A known response lets the engineer reproduce the mapping without changing the model."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating all request failures as model defects.** Identify whether transport, authorization, validation, or prediction failed.
 - **Assuming notebook input equals endpoint JSON.** Test the actual wire format used by the client.
 - **Ignoring output shape.** Verify prediction count, names, types, and row association.
 - **Putting credentials in client code or logs.** Use an approved runtime identity and protect tokens.
 - **Retrying every failure without limits.** Use bounded retries and preserve application idempotency.
 - **Testing only endpoint health.** A ready endpoint can still receive invalid requests or return wrong outputs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the model signature as a contract for input and output structure.
 - Distinguish serving, authorization, serialization, and model execution failures.
 - Select a supported API or interface for the caller and its identity.
 - Test production-like requests and response parsing before rollout.
 - Monitor latency and errors while protecting credentials and request data.
+:::
 
 ## Summary
 

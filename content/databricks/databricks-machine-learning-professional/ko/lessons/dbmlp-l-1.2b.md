@@ -1,12 +1,39 @@
 ---
 id: dbmlp-l-1.2b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
 lang: ko
-title: "분산 Python 작업에 pandas Function API 선택"
-summary: "Map 및 그룹 pandas 함수, Arrow 배치와 schema를 구별하고 Spark task의 로컬 작업량을 제한합니다."
+title: 분산 Python 작업에 pandas Function API 선택
+summary: Map 및 그룹 pandas 함수, Arrow 배치와 schema를 구별하고 Spark task의 로컬 작업량을 제한합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - Grouped map
+  - Map
+  - Cogrouped map
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - feature engineering pipelines
+  - integration tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 물류 회사에는 rolling demand feature를 만드는 custom Python 변환이 있습니다. 각 partition은 독립 처리할 수 있지만 현재 notebook은 source table 전체를 하나의 driver로 모아 pandas로 변환합니다. 새 지역을 추가하자 driver 메모리가 부족해집니다. ML engineer는 Python code를 유지하면서 Spark가 제한된 작업을 분산하도록 바꿔야 합니다.
+:::
 
 ## 알아야 할 내용
 ### pandas Function API에서도 Spark가 데이터 계획 통제
@@ -67,20 +94,72 @@ features = demand.mapInPandas(center_batch, schema=schema)
 
 그룹별 model fitting에는 그룹이 제한된 경우에만 grouped map을 사용합니다. 실행 전 group size 분포를 조사하고 group key와 상태를 결과에 기록합니다. 큰 그룹 몇 개에서 실패하면 batch limit을 올리고 문제가 해결됐다고 가정하지 말고 data skew 원인을 조사합니다.
 
-## 흔한 실수
+:::predict 롤링 특성 함수는 Spark 파티션마다 독립적으로 실행되지만, 노트북이 전체 수요 테이블을 드라이버로 수집해 드라이버 메모리가 부족합니다. 설명한 작업에는 어떤 API 경로가 적합할까요?
+대표 Spark 데이터로 빈 입력, null 입력, 실행기 직렬화를 시험한 뒤 명시적 출력 스키마를 갖는 `mapInPandas` 같은 파티션 지향 pandas 함수를 사용합니다. 테이블 전체를 드라이버로 수집하지 않습니다. 그룹별 학습은 크기가 제한된 그룹에 적합하며, 이 파티션 단위 변환에는 맞지 않습니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-1-2b-pandas-api-branch",
+  "type": "branch",
+  "title": "롤링 특성 변환 분산 처리",
+  "start": "partition",
+  "nodes": {
+    "partition": {
+      "prompt": "롤링 특성 함수는 Spark 파티션별로 독립 실행되지만, 전체 테이블을 pandas로 수집하면 드라이버 메모리가 고갈됩니다. 어떤 구현을 시험해야 할까요?",
+      "choices": [
+        {
+          "label": "명시적 출력 스키마를 지정한 `mapInPandas`를 사용하고 null, 빈 입력, 대표적인 실행기 배치를 시험합니다.",
+          "verdict": "best",
+          "outcome": "검증된 계약을 갖춘 분산 파티션 배치에서 Python 작업을 실행합니다",
+          "explain": "변환은 파티션 단위이므로 분산 pandas 함수를 사용하면 전체 테이블을 드라이버에 모으지 않아도 됩니다. 스키마와 실행기 통합 검사로 로컬 산술 검사에서 드러나지 않는 문제를 찾습니다.",
+          "next": "groups"
+        },
+        {
+          "label": "함수가 전체 테이블을 하나의 DataFrame으로 처리하도록 먼저 `toPandas()`를 호출합니다.",
+          "verdict": "avoid",
+          "outcome": "기존 드라이버 메모리 한계가 그대로 남습니다",
+          "explain": "전체 원본을 단일 프로세스로 모으면 원래의 실패 조건이 다시 생깁니다. 변환이 올바르더라도 테이블이 커지면 드라이버 메모리를 초과할 수 있습니다."
+        }
+      ]
+    },
+    "groups": {
+      "prompt": "별도의 학습 단계에서 매장과 제품군별 모델 하나씩을 훈련합니다. 그룹 크기 차이가 크고 일부 그룹은 워커 메모리를 초과합니다. 이 단계가 실행되기 전에 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "그룹 크기를 측정하고 승인된 한도 또는 분할 전략을 정한 다음, 학습, 건너뜀, 실패 그룹을 대조합니다.",
+          "verdict": "best",
+          "outcome": "그룹 단위 완료 여부를 명시적으로 확인합니다",
+          "explain": "그룹별 학습은 각 워커에 전체 그룹을 전달합니다. 메모리 요구량과 결과 범위는 파티션 단위 특성 변환과 별도로 검증해야 합니다."
+        },
+        {
+          "label": "배치 한도를 높이고 모든 그룹이 완료될 것이라고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "메모리 초과 그룹과 불완전한 모델 범위가 숨겨질 수 있습니다",
+          "explain": "한도를 높여도 각 그룹이 메모리에 들어가는지, 예상한 모든 그룹에서 모델이 생성되는지 확인되지는 않습니다. 분포를 살피고 승인된 처리 규칙을 정합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **Spark table 전체를 pandas로 collect합니다.** Spark 분산 처리를 유지하고 local 변환을 task batch로 제한합니다.
 - **독립 행 작업에 grouped map을 씁니다.** 그룹 의존성이 없으면 shuffle과 전체 group 메모리 요구를 피합니다.
 - **`maxRecordsPerBatch`가 그룹 크기를 제한한다고 믿습니다.** Grouped 데이터는 별도로 측정하고 관리합니다.
 - **반환 열 이름 또는 type이 schema와 다릅니다.** 선언 schema와 결과를 검증합니다.
 - **큰 객체를 함수 closure에 넣습니다.** Task 입력을 명시적이고 직렬화 가능하게 유지합니다.
 - **재시도 작업에서 보호되지 않은 외부 side effect를 냅니다.** 멱등 write를 사용하고 행별 원격 호출을 피합니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - 입력 관계에 맞는 map, grouped map, cogrouped map을 선택합니다.
 - Spark native 함수, pandas UDF, pandas Function API를 비교합니다.
 - Arrow 전송 효율이 local memory 한계를 없애지 않음을 설명합니다.
 - Group skew와 출력 schema 선언 필요를 파악합니다.
 - Custom function을 unit 및 pipeline integration 수준에서 검증합니다.
+:::
 
 ## 요약
 - Spark는 분산 계획을 관리하지만 각 Python 함수는 배정된 입력을 local에서 처리합니다.

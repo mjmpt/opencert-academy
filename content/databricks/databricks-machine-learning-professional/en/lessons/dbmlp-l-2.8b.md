@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company uses a churn model to offer retention discounts. The model returns a score immediately, but the customer outcome is known only after several weeks. The operations dashboard shows that recent predictions are logged, yet the quality chart is empty. The ML lead must connect inference records to matured outcomes and avoid interpreting incomplete labels as model failure.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,72 @@ The monitoring job compares mature cohorts across model versions and segments. I
 
 An alert for quality regression links to the affected cohort, the model version, count, label maturity, and owner. The first responder checks whether the label feed is delayed, whether the segment has enough volume, and whether a deployment or policy change occurred. Retraining is considered after this diagnosis, not triggered by an empty chart alone.
 
-## Common pitfalls
+:::predict A parcel received two predictions before delivery. A join on parcel ID returns the same final delivery event twice. Is dropping one row safe?
+First define the evaluation unit. Both rows may be valid for a per-prediction score. For the estimate shown at dispatch, select the prediction actually shown at that point and keep its version and timestamp.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-2.8b-review",
+  "type": "branch",
+  "title": "Follow delayed outcomes",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The dispatch screen showed the first prediction. A revised prediction arrived an hour later. Which estimate should measure the dispatch promise?",
+      "choices": [
+        {
+          "label": "Keep whichever prediction is closer to delivery.",
+          "verdict": "avoid",
+          "outcome": "The score benefits from hindsight.",
+          "explain": "Selecting by observed error uses the outcome to decide which prediction counts."
+        },
+        {
+          "label": "Use the recorded screen event to select the first prediction.",
+          "verdict": "best",
+          "outcome": "The score evaluates the original promise.",
+          "explain": "The later prediction used information unavailable when the customer saw the estimate.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Some delivered parcels have two identical copies of the final event after a retry. What should happen before scoring?",
+      "choices": [
+        {
+          "label": "Check event IDs and keep one copy of each confirmed duplicate.",
+          "verdict": "best",
+          "outcome": "Each dispatch contributes once.",
+          "explain": "Duplicate outcome rows would otherwise give retried deliveries more weight."
+        },
+        {
+          "label": "Keep both copies because the event arrived twice.",
+          "verdict": "avoid",
+          "outcome": "Retried parcels count twice.",
+          "explain": "The retry records a second transmission of one delivery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating missing recent labels as bad predictions.** Exclude or mark immature outcomes.
 - **Joining on a loose timestamp.** Use a stable key and validate duplicates.
 - **Grouping quality only by current model version.** Retain the version that generated each prediction.
 - **Using input drift as a substitute for outcome quality.** They answer different questions.
 - **Ignoring sensitive request data.** Apply access, retention, and minimization controls.
 - **Reporting a metric without cohort counts.** Include denominator and label maturity evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how inference tables support request and response analysis.
 - Distinguish scoring time from label availability time.
 - Exclude immature labels from quality calculations.
 - Analyze quality by model version and meaningful slices with sufficient samples.
 - Separate feature drift from measured prediction quality.
+:::
 
 ## Summary
 

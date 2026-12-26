@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A machine learning platform team deploys the same scoring workflow to development, staging, and production. A developer copied the production workspace URL and endpoint name into a local configuration file, then committed it by mistake. The team replaces duplicated configuration with Declarative Automation Bundle targets, keeps secrets in the approved credential system, and adds a reviewable deployment plan for each environment.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,34 @@ Before a production deployment, the reviewer checks the target, resolved resourc
 
 When a deployment fails, the operator records the selected target and the point of failure before retrying. A configuration validation error calls for a source correction and another review. An authentication error calls for checking the configured identity and its workspace access. A runtime access error calls for examining the job identity's grants, not broadening the release identity. This distinction keeps fixes scoped to the stage that failed. For each environment, retain the resolved nonsecret values with the release record. That record helps explain which catalog, schema, and endpoint name received the model and supports a later rollback to the intended configuration.
 
-## Common pitfalls
+### Worked example: Separate configuration from credentials
 
+A CI run can parse the bundle and still fail when it tries to contact the workspace. In the reviewed change, the target host is correct, but the job cannot authenticate because its protected CI identity is missing the required workspace access. The responder checks the command, selected target, authentication method, principal identity, and failure stage. They do not print a token or add a personal credential to the repository. Configuration should describe the intended workspace and resources; authentication should be supplied through the supported protected mechanism.
+
+Once identity is confirmed, the team checks whether it has only the permissions needed to validate and deploy the declared resources. A broad administrator identity may hide a missing resource grant and increases the impact of a workflow error. The operator validates against a non-production target first, confirms that the intended experiment, model, and endpoint references resolve, and reviews the plan before applying it. If the deployment reports state differences, they compare the declared bundle with the current workspace resource and determine whether an out-of-band edit or source change explains the discrepancy. They avoid deleting state or switching deployment modes as a shortcut.
+
+A safe recovery keeps the bundle revision, target, principal, and validation output together. If a credential rotates, update the protected CI configuration through its approved process and rerun validation. If a resource property is unsupported or differs from workspace state, correct the source definition and review the diff. The team then deploys to the intended target and checks the resulting resource state. This preserves a clear chain between declarative configuration, identity, and applied resources without exposing secrets or concealing manual drift.
+
+:::predict CI parses the bundle and resolves the intended staging host, but workspace authentication fails for the configured automation principal; what should the responder check before changing the bundle?
+Verify the selected target, supported authentication method, effective principal, protected CI credential configuration, and required scoped workspace permissions. Keep credentials out of source, and distinguish an authentication or authorization failure from a resource-configuration defect.
+:::
+
+:::warning Common pitfalls
 - **Committing tokens in bundle configuration.** Keep credentials in supported identity and secret systems.
 - **Using production values as defaults.** Require deliberate selection of the production target.
 - **Duplicating the whole bundle for each workspace.** Share resource definitions and isolate necessary differences.
 - **Confusing deployer access with runtime access.** Test each identity against the resources it uses.
 - **Applying a production plan without reviewing resource changes.** Inspect the resolved plan before deployment.
 - **Treating validation as deployment.** Validation checks configuration; deployment changes workspace resources.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how bundle targets and variables support environment-specific deployment.
 - Separate resource configuration from authentication credentials.
 - Distinguish development and production deployment behavior.
 - Identify deploy-time and runtime permissions separately.
 - Review target resolution and deployment changes before applying production updates.
+:::
 
 ## Summary
 

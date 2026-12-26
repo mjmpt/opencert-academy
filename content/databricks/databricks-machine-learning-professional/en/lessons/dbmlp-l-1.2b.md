@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a custom Python transformation that creates rolling demand features. It can run on partitions independently, but the current notebook collects the source table to one driver and converts it to pandas. The driver runs out of memory when a new region is onboarded. The ML engineer must keep Python code while allowing Spark to distribute bounded work.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,72 @@ The team tests the function with small pandas DataFrames, including nulls and em
 
 For group-specific model fitting, the team uses a grouped map only when each group is bounded. It checks group size distribution before launch and writes a result record with the group key and status. If the function fails for a few oversized groups, it captures those keys and investigates the data skew instead of raising the batch limit and assuming the problem is solved.
 
-## Common pitfalls
+:::predict A rolling-feature function is independent across Spark partitions, but the notebook collects the full demand table to the driver and the driver runs out of memory. Which API path fits the described operation?
+Use a partition-oriented pandas function such as `mapInPandas` with an explicit output schema, after testing empty and null inputs and executor serialization on representative Spark data. Avoid collecting the table to the driver; grouped fitting is for bounded groups, not this partition-wise transformation.
+:::
 
+```oca-lab
+{
+  "id": "dbmlp-1-2b-pandas-api-branch",
+  "type": "branch",
+  "title": "Distribute the rolling feature transformation",
+  "start": "partition",
+  "nodes": {
+    "partition": {
+      "prompt": "The rolling-feature function operates independently on Spark partitions, but collecting the full table to pandas exhausts driver memory. Which implementation should be tested?",
+      "choices": [
+        {
+          "label": "Use `mapInPandas` with an explicit output schema and test null, empty, and representative executor batches.",
+          "verdict": "best",
+          "outcome": "Python work runs on distributed partition batches with a checked contract",
+          "explain": "The transformation is partition-wise, so a distributed pandas function avoids gathering the complete table on the driver. Schema and executor integration checks catch issues a local arithmetic test cannot.",
+          "next": "groups"
+        },
+        {
+          "label": "Call `toPandas()` first so the function can process the whole table in one DataFrame.",
+          "verdict": "avoid",
+          "outcome": "The original driver memory limit remains",
+          "explain": "Collecting the full source to one process recreates the failure condition. A larger table can exceed driver memory even if the transformation itself is correct."
+        }
+      ]
+    },
+    "groups": {
+      "prompt": "A separate fitting step trains one model per store and family. Group sizes vary widely and a few groups exceed worker memory. What should happen before that step runs?",
+      "choices": [
+        {
+          "label": "Measure group sizes, define an approved bound or split strategy, then reconcile trained, skipped, and failed groups.",
+          "verdict": "best",
+          "outcome": "Group-level completion is checked explicitly",
+          "explain": "Grouped fitting receives a complete group on a worker. Its memory requirement and output coverage must be verified separately from partition-wise feature transformation."
+        },
+        {
+          "label": "Raise the batch limit and assume every group will finish.",
+          "verdict": "avoid",
+          "outcome": "Oversized groups and incomplete model coverage may remain hidden",
+          "explain": "Increasing a limit does not establish that each group fits or that every expected group produced a model. Inspect the distribution and define an approved handling rule."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Collecting a full Spark table to pandas.** Let Spark distribute work and limit local conversion to task batches.
 - **Using a grouped map for independent row work.** Avoid the shuffle and full-group memory requirement when there is no group dependency.
 - **Treating `maxRecordsPerBatch` as a group-size limit.** Grouped data must be measured and controlled separately.
 - **Returning inconsistent column names or types.** Validate the output against the declared schema.
 - **Capturing large objects in a function closure.** Keep task inputs explicit and serializable.
 - **Writing unguarded external side effects from retriable tasks.** Make writes idempotent and avoid per-row remote calls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose map, grouped map, or cogrouped map based on the input relationship.
 - Compare Spark-native functions, pandas UDFs, and pandas Function APIs.
 - Explain why Arrow improves transfer efficiency but does not remove local memory limits.
 - Identify grouped-data skew and the requirement to declare an output schema.
 - Verify custom functions at unit and pipeline integration levels.
+:::
 
 ## Summary
 

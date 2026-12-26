@@ -1,12 +1,38 @@
 ---
 id: dbmlp-l-2.8b
 exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
 lang: ko
-title: "Inference 기록을 성숙한 결과 label과 연결"
-summary: "Inference record를 실제 결과에 연결하고 label maturity를 고려해 불완전한 cohort를 모델 실패로 해석하지 않습니다."
+title: Inference 기록을 성숙한 결과 label과 연결
+summary: Inference record를 실제 결과에 연결하고 label maturity를 고려해 불완전한 cohort를 모델 실패로 해석하지 않습니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
+  title: Inference tables for model serving
+  checked: '2026-12-19'
+  expect:
+  - request and response
+  - inference tables
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling
+  title: Data profiling
+  checked: '2026-12-19'
+  expect:
+  - inference tables
+  - model quality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## 시나리오
+:::brief 시나리오
 구독 회사는 유지 할인 제공에 churn 모델을 사용합니다. 모델 점수는 즉시 나오지만 고객 결과는 몇 주 뒤에야 알 수 있습니다. 운영 dashboard에는 최근 prediction이 기록되는데 품질 chart는 비어 있습니다. ML 책임자는 inference 기록을 성숙한 outcome과 연결하고 불완전한 label을 모델 실패로 오해하지 않아야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Inference table은 요청 및 응답 근거 보존
@@ -62,20 +88,72 @@ Monitoring job은 성숙 cohort를 version 및 segment별로 비교합니다. �
 
 품질 저하 alert는 영향 cohort, model version, 행 수, label maturity, owner 참조를 제공합니다. 첫 대응자는 label feed 지연, segment 표본 수, 배포 또는 정책 변경을 조사합니다. 빈 chart만으로 재학습을 trigger하지 말고 원인 진단 후 결정합니다.
 
-## 흔한 실수
+:::predict 배송 전에 소포 하나에 대해 예측 두 건이 생성됐습니다. 소포 ID로 조인하면 최종 배송 이벤트가 두 번 반환됩니다. 한 행을 삭제해도 괜찮을까요?
+먼저 평가 단위를 정의합니다. 예측 건별 점수라면 두 행 모두 유효할 수 있습니다. 출고 시 제시한 예상치를 평가한다면 해당 시점에 실제로 표시된 예측을 선택하고 버전과 타임스탬프를 보존합니다.
+:::
+
+```oca-lab
+{
+  "id": "dbmlp-2.8b-review",
+  "type": "branch",
+  "title": "지연된 결과 추적",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "출고 화면에는 첫 번째 예측이 표시됐고 한 시간 뒤 수정된 예측이 도착했습니다. 출고 시점의 약속을 평가하려면 어떤 예상치를 사용해야 할까요?",
+      "choices": [
+        {
+          "label": "배송에 더 가까운 예측을 선택합니다.",
+          "verdict": "avoid",
+          "outcome": "점수 계산에 사후 정보가 반영됩니다.",
+          "explain": "관측된 오류를 기준으로 선택하면 결과를 사용해 어떤 예측을 평가할지 정하게 됩니다."
+        },
+        {
+          "label": "기록된 화면 이벤트를 사용해 첫 번째 예측을 선택합니다.",
+          "verdict": "best",
+          "outcome": "점수가 원래 약속을 평가합니다.",
+          "explain": "나중 예측에는 고객이 예상치를 봤을 때 알 수 없던 정보가 들어갔습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "배송된 소포 중 일부는 재시도 뒤 최종 이벤트가 똑같이 두 번 기록됐습니다. 점수를 계산하기 전에 무엇을 해야 할까요?",
+      "choices": [
+        {
+          "label": "이벤트 ID를 확인하고 중복이 확실한 이벤트는 하나만 남깁니다.",
+          "verdict": "best",
+          "outcome": "출고 건마다 한 번씩 반영됩니다.",
+          "explain": "중복 결과 행을 그대로 두면 재시도된 배송의 가중치가 커집니다."
+        },
+        {
+          "label": "이벤트가 두 번 도착했으므로 두 복사본을 모두 유지합니다.",
+          "verdict": "avoid",
+          "outcome": "재시도된 소포가 두 번 계산됩니다.",
+          "explain": "재시도 기록은 배송 한 건을 두 번째로 전송한 사실을 나타냅니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **최근 누락 label을 나쁜 prediction으로 셉니다.** 미성숙 outcome을 제외하거나 상태로 표시합니다.
 - **느슨한 timestamp로 join합니다.** 안정된 key를 쓰고 중복을 검사합니다.
 - **현재 model version만 기준으로 품질을 그룹화합니다.** 각 prediction을 만든 version을 보존합니다.
 - **Input drift를 outcome 품질 대신 사용합니다.** 두 신호가 답하는 질문은 다릅니다.
 - **민감한 request 데이터를 무시합니다.** Inference table에 접근, 보존, 최소화 통제를 둡니다.
 - **Cohort count 없이 metric을 보고합니다.** 분모 및 label maturity 근거를 함께 둡니다.
+:::
 
-## 시험 초점
+:::exam-lens 시험 초점
 - Inference table이 요청 및 응답 분석을 지원하는 방식을 설명합니다.
 - Scoring 시각과 label 이용 가능 시각을 구별합니다.
 - 품질 계산에서 미성숙 label을 제외합니다.
 - 충분한 표본으로 model version 및 의미 있는 slice별 품질을 분석합니다.
 - Feature drift와 측정된 prediction 품질을 분리합니다.
+:::
 
 ## 요약
 - Inference record는 요청을 실제 outcome과 연결할 식별자 및 시각을 보존해야 합니다.
