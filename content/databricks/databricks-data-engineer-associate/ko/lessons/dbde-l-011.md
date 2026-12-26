@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-011
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-2
+lang: ko
 title: 데이터프레임의 의도한 세부 수준을 변경하지 않고 결합하기
 summary: 피드 스키마를 정렬하고, 조인 의미를 선택하며, 결합된 데이터셋을 게시하기 전에 키 카디널리티를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 의료 청구 그룹이 인수한 두 클리닉의 청구 항목을 결합합니다. 피드의 개념은 일치하지만 열 순서는 다르며, 제공자 차원에는 제공자별로 여러 과거 행이 포함되어 있습니다. 첫 번째 결합 결과에서 일부 청구 금액이 예상과 달리 두 배가 됩니다. 데이터 엔지니어는 의도한 세부 수준을 보존하고 일치하지 않는 레코드를 드러내는 유니온 전략과 조인 조건을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 유니온은 행을 추가하며 레코드를 일치시키지 않습니다
@@ -84,19 +110,25 @@ print("duplicate dimension keys", key_check.count())
 
 선택 사항인 새 속성이 있는 두 번째 피드의 경우 대상 스키마를 의도적으로 정렬하세요. `unionByName`와 누락 열 사용을 활성화하면 누락된 필드가 null로 채워질 수 있지만 출력 계약에서 그 동작을 정의해야 합니다. 새 열이 예상되지 않았다면 모델을 조용히 확장하기보다 피드를 거부하거나 격리하는 편이 안전할 수 있습니다. 스키마 진화는 테이블의 거버넌스 및 소비자 변경 절차를 따라야 합니다.
 
-## 일반적인 실수
+:::predict 클레임 하나에 세 개의 항목과 두 개의 상태 이벤트가 있습니다. 두 집합을 클레임 식별자로 조인하면 행이 여섯 개가 됩니다. 이 행들을 클레임 항목으로 합산해도 됩니까?
+이제 각 항목이 상태 이벤트마다 한 번씩 나타납니다. 적용할 상태를 선택하거나 이벤트를 클레임별 한 행으로 집계한 후 조인합니다. 항목 키와 합계를 원래 세 항목과 비교합니다.
+:::
+
+:::warning 일반적인 실수
 - **열 순서가 다른 데이터에 위치 기반 유니온 사용.** 두 소스를 프로젝션하고 이름 기준 정렬에 `unionByName`를 사용하세요.
 - **유니온이 중복을 제거한다고 기대.** 비즈니스 키와 결정론적 충돌 규칙을 정의하세요.
 - **고유하지 않은 차원과 조인.** 보강 전에 오른쪽 키의 카디널리티를 확인하세요.
 - **조인 조건을 암묵적으로 둠.** 의도한 키를 명시하고 겹치는 이름을 한정하세요.
 - **세부 수준을 확인하기 전에 집계.** 조인 전후에 행 수와 안정적인 합계를 측정하세요.
 - **검토 없이 일치하지 않는 행 삭제.** 왼쪽 모집단이 중요하다면 예외 처리 경로에서 보존하세요.
+:::
 
-## 시험 핵심
+:::exam-lens 시험 핵심
 - 유니온을 통한 행 추가와 조인을 통한 행 일치를 구분합니다.
 - 원하는 출력 대상에 따라 내부, 왼쪽, 세미 또는 안티 동작을 선택합니다.
 - 중복 키와 조인 카디널리티를 조사해 행 증가 원인을 진단합니다.
 - 예측 가능한 결과를 위해 스키마를 정렬하고 명시적 조건을 사용합니다.
+:::
 
 ## 요약
 - 관련 피드를 유니온하기 전에 열 이름과 유형을 정규화합니다.

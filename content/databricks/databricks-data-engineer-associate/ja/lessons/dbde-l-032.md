@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-032
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-3
+lang: ja
 title: フィルターとマスクで行と値を制限する
 summary: 選択したガバナンス目標に応じて、Unity Catalog のセキュリティ制御を確認します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply
+  title: Manually apply row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - Each table can have only one row filter
+  - The SQL UDF is what you apply as the row filter or column mask
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売分析グループが、顧客テーブルを地域マネージャーとサポートアナリストに共有しています。マネージャーには担当地域の行だけを表示し、サポートには顧客 ID を表示しますが、生のメールアドレスは決して表示しないようにする必要があります。テーブル所有者は、クエリ時にこれらのルールを適用し、テーブルレベルの制御と一元化されたポリシーのどちらが適切かを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -73,22 +97,26 @@ ALTER COLUMN email SET MASK governance.mask_email;
 
 インシデントが発生したら、症状が認可エラーなのか、フィルターによって行数が減ったのか、マスクによって値が変わったのかを特定します。権限付与と、関連付けられたフィルターまたはマスクの定義を調べてください。ABAC の場合は、有効なポリシーとタグの割り当てを確認します。「データが見つからない」という報告は、行レベルセキュリティの期待される結果である可能性があります。データ所有者がユーザーの適用範囲を変更すべきと確認するまでは、フィルターを削除しないでください。
 
-## よくある落とし穴
+:::predict アナリストは `SELECT` 権限を `retail.gold.customer_orders` に持っていますが、`US` の行だけが見え、メール値は `REDACTED` と表示されます。行フィルターは他地域について false を返し、列マスクはサポート担当者に適用されます。これはテーブルの許可設定に失敗した証拠ですか？
+いいえ。テーブル許可設定がクエリを許可し、行フィルターとマスクがクエリ時の結果を制限しています。アナリストの ID とグループ所属を確認し、関連付けられた関数とその種類を調べ、想定される行と値を承認済みポリシーと照合します。データ所有者が範囲変更を承認するまでは管理策を取り外さないでください。
+:::
 
+:::warning よくある落とし穴
 - **フィルターが読み取りアクセスを付与すると誤解する。** 基本の `USE` 権限と `SELECT` 権限は個別に付与してください。
 - **適用状況を管理する仕組みなしに、同じテーブルレベルの制御を繰り返し適用する。** タグと共有ルールが適切なモデルであれば、ABAC を選んでください。
 - **関数の型を無視する。** パラメーターの型とマスクの戻り値の型を対象スキーマと照合してください。
 - **テーブル所有者としてしかテストしない。** 所有者に表示される内容は、制限されたユーザーの体験を反映しないことがあります。
 - **非表示の列を保護されたデータと見なす。** サポートされているすべてのクエリ経路を確認し、ファイルへの直接アクセスを制限してください。
 - **行数の減少をパイプラインの不具合と解釈する。** まず有効なフィルターとユーザーの ID コンテキストを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 行フィルターが行を除外する仕組みと、マスクが値を変換する仕組みを説明する。
 - どちらの仕組みもオブジェクト権限に制限を追加することを理解する。
 - 特定のオブジェクトにはテーブルレベルの制御を、再利用可能なタグ駆動ルールには ABAC を選ぶ。
 - テーブルレベルの変更に必要な所有者または `MANAGE` の要件を特定する。
 - UDF の引数、出力型、ID の動作、サポートされているアクセス経路を検証する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-027
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-3
+lang: ko
 title: 스테이지 메트릭으로 데이터 편중, 셔플 및 스필 진단
 summary: 태스크 및 스테이지 메트릭을 읽고 데이터 편중, 데이터 이동, 스필 및 낮은 병렬성을 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage
+  title: Diagnosing a long job in Spark
+  checked: '2026-12-13'
+  expect:
+  - Shuffle Read
+  - number of tasks
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page
+  title: Skew and spill
+  checked: '2026-12-13'
+  expect:
+  - Summary Metrics
+  - Peak Execution Memory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 구독 분석 작업의 실행 시간이 고객 마이그레이션 이후 두 배로 늘었습니다. 가장 오래 걸리는 Spark 스테이지에서 소수의 태스크가 나머지보다 훨씬 오래 걸리고, 셔플 읽기가 많으며, 디스크 스필 값이 0이 아닌 것으로 나타납니다. 데이터 팀은 조인을 변경하거나 클러스터를 확장하기 전에 데이터 편중과 전반적인 리소스 부족을 구분해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -50,22 +75,26 @@ Spark UI에서는 작업, 스테이지 및 태스크 수준의 동작을 볼 수
 | 긴 스테이지에 태스크가 하나뿐임 | 제한된 병렬성 | 스테이지 태스크 수 및 업스트림 파티셔닝 |
 | 태스크가 균형 잡힌 상태에서 입력이 큼 | 읽기 처리량 또는 예상된 데이터 양 증가 | 입력 바이트, 파일, 필터링 및 I/O |
 
-## 흔한 함정
+:::predict Spark UI에서 가장 긴 단계에 작업 480개가 보입니다. 대부분은 약 40초 만에 끝났고 최댓값은 112초, p75는 43초이며 셔플 읽기는 1.8 TB이고 spill이 보고되었습니다. 최근 이전한 엔터프라이즈 계정 몇 개가 이벤트 대부분을 차지합니다. 전체 클러스터를 키우기 전에 어떤 가설을 시험해야 합니까?
+셔플 조인에서 키 불균형을 시험합니다. 키 분포와 파티션 크기를 확인한 뒤 기존 AQE 동작과 정확성 검사를 유지하면서 대표 실행을 비교합니다. 긴 꼬리와 일부 계정 키의 집중은 파티션 불균형을 가리킵니다. 작업자 전체를 늘려도 지나치게 큰 단일 파티션에는 도움이 되지 않을 수 있습니다. 문서화된 불균형 처리 변경을 선택하기 전에 단계 지표와 행 개수를 측정합니다.
+:::
 
+:::warning 흔한 함정
 - 스테이지가 길다는 사실만으로 데이터 편중이라고 판단합니다. 태스크 실행 시간 분포를 비교합니다.
 - 스필 값이 0이 아니면 워커를 추가해야 한다고 단정합니다. 메모리와 중간 데이터를 확인합니다.
 - 셔플 파티션을 변경하면서 변경 전후 실행을 측정하지 않습니다. 태스크 수, 바이트 및 실행 시간을 기록합니다.
 - AQE가 모든 편중된 조인을 해결한다고 가정합니다. 조인 유형, 계획 및 편중 임계값을 확인합니다.
 - 입력 변경을 무시합니다. 기준 실행과 행 수, 파일 및 키 분포를 비교합니다.
 - 행 수와 조인 의미를 검증하지 않은 채 실행 시간만 최적화합니다. 실험에 정확성 검사를 포함합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - Spark UI에서 가장 오래 걸리는 작업과 스테이지를 찾습니다.
 - 태스크 수, 태스크 실행 시간 백분위수, 입력, 출력 및 셔플 메트릭을 해석합니다.
 - 태스크 실행 시간의 작은 꼬리 분포로 데이터 편중을, 디스크 메트릭으로 스필을 파악합니다.
 - 진단 조치를 데이터 편중, 메모리 압박, 셔플 또는 제한된 병렬성에 맞춥니다.
 - 한 가지 요인만 변경하고 성능 및 출력 정확성을 다시 측정합니다.
+:::
 
 ## 요약
 

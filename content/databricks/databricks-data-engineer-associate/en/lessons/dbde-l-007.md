@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance team receives a daily settlement table from an external PostgreSQL system. Its Databricks notebook needs to land selected records in a governed Delta table, while database passwords must stay out of notebook code and notebook readers must not automatically gain access to every source credential. The data platform administrator is evaluating direct JDBC access and needs a repeatable, limited connection pattern.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,25 @@ Before approving the connection, review its owner, source identity, grants, driv
 
 Test failures at several layers. A driver-loading problem points to dependency installation or volume access. A connection timeout points to routing, DNS, firewall, or source availability. An authentication error points to credentials or source grants. A schema mapping error points to incompatible source types or assumptions in the notebook. Distinguishing these layers helps the on-call engineer act without broadening permissions as a first response. Capture the connection name, task run, source query window, and failure category, but keep secrets out of the incident ticket.
 
-## Common pitfalls
+:::predict A notebook connects successfully for its author but fails in a scheduled job. Which identity should the administrator check?
+Compare the job's run identity with the author's permissions on the governed connection and the external database. Check network reachability from the job compute separately. Keep personal credentials out of the notebook.
+:::
 
+:::warning Common pitfalls
 - **Putting credentials in notebook literals.** Use a governed connection so access review does not depend on scanning every notebook.
 - **Confusing connection direction.** Databricks JDBC and ODBC drivers serve clients connecting to Databricks; Spark JDBC can connect outward to a database.
 - **Assuming the JDBC source supports row-level updates.** Use the documented read and table-level write behavior, or a source-specific application path for transactional DML.
 - **Allowing arbitrary query options.** Restrict options through the connection allowlist and grant connection use narrowly.
 - **Extracting an entire transactional table on every run.** Use bounded predicates or watermarks, and validate source impact.
 - **Treating a successful Spark read as complete governance.** Review source grants, Unity Catalog permissions, destination grants, and notebook logging separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish notebook-to-source JDBC access from an external client connecting to Databricks.
 - Explain how a Unity Catalog connection governs driver details and credentials.
 - Recognize the Spark JDBC API's table-level write behavior and limits.
 - Select a direct ingestion design when the task requires materializing external data in Delta.
+:::
 
 ## Summary
 

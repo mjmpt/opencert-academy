@@ -1,14 +1,47 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-008
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-6
+lang: ja
 title: ワークロードの特性に応じて取り込み方式を選択する
 summary: バッチ、ストリーミング、コネクタ、JDBC、APIによる取り込みを、規模、頻度、データ形状、ガバナンスに合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion
+  title: Ingest with SQL and Spark APIs (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Databricks recommends starting with the most managed layer
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Ingest data from cloud object storage (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/file-connectors-overview
+  title: File connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Managed file connectors handle authentication for each source
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/saas-overview
+  title: Managed SaaS connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Each connector handles source-specific authentication, incremental reads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売分析グループに、3つの新しいデータフィードが追加されました。サプライヤーは毎月数千個のCSVファイルをアップロードし、POSイベントはKafka経由で継続的に届き、財務部門はSaaSアプリケーション用のサポート対象コネクタを求めています。チームには、最初の本番設計を選ぶためのスプリントが1回あります。すべてのソースに同じ取り込みツールを選ぶのではなく、鮮度、運用の責任、スキーマ変更、ガバナンスのバランスを取る必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,13 +89,13 @@ SaaSフィードについて、チームはまず、Lakeflow Connectがそのア
 レビュー用チケットには、簡潔な意思決定記録を次のように記載できます。
 
 ```text
-Source: supplier object storage
-Arrival: nightly, a few thousand files per month
-Freshness target: next business morning
-Schema: mostly stable, new optional columns reviewed
-Choice: triggered COPY INTO job
-Replay: retry the same file set, test idempotency
-Owner: data platform on-call
+入力元: 仕入先のオブジェクトストレージ
+到着: 毎晩、月に数千ファイル
+鮮度の目標: 翌営業日の朝
+スキーマ: ほぼ安定、新しい任意列は審査する
+選択: トリガーで起動する COPY INTO ジョブ
+再処理: 同じファイル群を再試行して冪等性を検証
+担当: データ基盤の当番担当者
 ```
 
 チームは小さなサンプルだけで判断せず、代表的な1か月分のデータで選択を検証します。ファイル数、行数、不正レコード数、タスク所要時間、ソースへの影響を記録します。本番展開は、1つのフィードパーティションまたは制限した期間から始めます。合意した鮮度と完全性のチェックを実行が満たした後、スケジュールを拡大できます。データ量が大きく変化した場合は、文書化したしきい値に基づいて設計レビューを行い、クラスターサイズを気づかないうちに拡大することを避けます。
@@ -73,21 +106,25 @@ Owner: data platform on-call
 
 カスタマイズ性の高さを品質の高さと同一視しないでください。特殊なAPIカーソルやソース固有の変換など、要件が求める場合にはカスタムコードが正当化されます。それ以外の場合、カスタムコンポーネントを追加するたびに、シークレットのローテーション、部分実行、再試行、アラートを処理する箇所が増えます。一方、マネージドコネクタでも、ガバナンスやレイテンシの要件を満たせなければ適切とは限りません。適切な選択とは、測定したワークロードの要件を満たし、運用責任者が明確な、最もシンプルなサポート対象の方式です。
 
-## よくある落とし穴
+:::predict 仕入先は毎晩 1 回納品し、朝のレポートに間に合えばよいとしています。終日稼働するストリーミングサービスを提案する場合、どの要件が追加稼働を正当化しますか？
+ファイルが日中にも到着し、次のバッチを待たずに処理する必要があるかを確認します。実際の鮮度要件に対して、スケジュール済み増分ロードとコストおよび復旧動作を比較します。
+:::
 
+:::warning よくある落とし穴
 - **鮮度の要件がない日次レポートに、連続ストリーミングを使用する。** サービス目標にコンピュートの動作を合わせます。
 - **ファイル検出の拡張性を評価せず、巨大で増え続けるファイル群に`COPY INTO`を使用する。** 数百万ファイルの場合はAuto Loaderを検討します。
 - **ソースとワークスペースのサポートを確認する前に、マネージドコネクタを選ぶ。** 前提条件とターゲットの仕様を確認します。
 - **どの取り込み経路でも、スキーマ推論によってDeltaテーブルが自動的に変更されると思い込む。** 各パイプラインコンポーネントのスキーマ進化の動作を設定します。
 - **ガバナンスを適用した読み取り専用フェデレーションクエリで要件を満たせるのに、データをコピーする。** 独立した保持や変換のために、ランディングコピーが必要かを判断します。
 - **取り込みの成功をデータ品質の成功とみなす。** 期待するソース網羅性、不正な行、重複、宛先の権限を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 鮮度と到着パターンに基づいて、バッチ、トリガー実行、継続的な処理を選ぶ。
 - ファイル規模と再処理の要件に基づいて、`COPY INTO`とAuto Loaderを比較する。
 - ソースの対応範囲と運用責任に基づいて、マネージド方式とカスタム方式を選ぶ。
 - 方式の選択には、スキーマ変更、データ形状、ガバナンスを含める。
+:::
 
 ## まとめ
 

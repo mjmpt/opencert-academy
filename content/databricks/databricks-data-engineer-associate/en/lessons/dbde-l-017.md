@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A food distributor receives files from several depots each morning. A temporary warehouse API timeout sometimes interrupts ingestion, while a validation task determines whether the daily batch is complete enough to publish. The operations team wants transient errors retried, invalid batches routed to a quarantine process, and each depot handled with the same transformation logic.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ For incident response, inspect the run details and identify whether the failure 
 | Run if dependency | Upstream task outcome | Run cleanup or failure handling | Notify when any parent failed |
 | For each task | Collection of parameters | Repeat one nested task | Process each depot code |
 
-## Common pitfalls
+:::predict One depot fails after other branches have written their results. Can the operator repeat the entire loop safely?
+Inspect the write boundary and completed depot keys first. Retry the failed unit when dependencies allow, or use repeatable writes that recognize completed units. Reconcile all required depots before publication.
+:::
 
+:::warning Common pitfalls
 - Retrying every failure without classification. Restrict retries to failures likely to clear and alert on persistent failure.
 - Assuming retry settings are enabled by default. Inspect and configure the task policy explicitly.
 - Ignoring duplicate side effects. Design writes to be safe when a task starts again from the beginning.
 - Using an If/else task to inspect task success. Use a Run if dependency when the decision is based on task outcomes.
 - Comparing a task value using the wrong representation. Verify the value and expression evaluation in run details.
 - Looping over inputs that write to a shared target concurrently. Partition outputs or control concurrency and ordering deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide when bounded retries help with transient errors and recognize that they do not make a task idempotent.
 - Distinguish value-based If/else conditions from outcome-based Run if dependencies.
 - Use task values or job parameters to direct a branch.
 - Apply For each to repeated work with different parameters for a nested task.
 - Trace dependencies so validation and recovery tasks run after the work they require.
+:::
 
 ## Summary
 

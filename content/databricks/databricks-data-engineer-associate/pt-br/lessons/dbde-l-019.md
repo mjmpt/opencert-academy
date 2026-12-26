@@ -1,15 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-019
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-3
+lang: pt-br
 title: Selecione um gatilho do Lakeflow Jobs para o contrato de dados
-summary: Associe os gatilhos agendados, de chegada de arquivos e de atualização de tabelas à forma como um produto de dados
-  fica pronto.
+summary: Associe os gatilhos agendados, de chegada de arquivos e de atualização de tabelas à forma como um produto de dados fica pronto.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On a time-based schedule
+  - On the update of source tables
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when source tables are updated
+  - All tables are updated
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when new files arrive
+  - best effort to check for new files every minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um varejista regional recebe exportações de estoque das lojas em horários irregulares. Atualmente, a equipe de análise inicia uma atualização a cada dez minutos, muitas vezes antes que a última loja tenha enviado seu arquivo. O proprietário dos dados quer que um job comece em resposta a um sinal significativo de prontidão, mantendo uma alternativa previsível para o relatório da manhã.
+:::
 
 ## O que você precisa saber
 
@@ -47,22 +77,26 @@ Para uma atualização downstream de dados gold, imagine que `retail.silver.inve
 
 Uma reconciliação agendada para 05:30 pode permanecer como uma rede de segurança intencional, mas deve ser projetada para funcionar mesmo sem dados novos. Se houver suporte a vários gatilhos na configuração do job em uso, deixe explícita a alternativa e monitore qual gatilho causou cada execução. Evite um agendamento frequente como solução para uma prontidão indefinida da origem. Isso cria inícios repetidos sem trabalho e oculta o atraso real na chegada. Nas três abordagens, atribua uma entidade de serviço ou proprietário do job com apenas as permissões necessárias para ler os dados monitorados e gravar no destino.
 
-## Armadilhas comuns
+:::predict A chegada de um arquivo inicia o job de inventário antes que o último depósito tenha enviado os dados. O que o acionador e o fluxo de trabalho devem fazer?
+Use a chegada para iniciar uma verificação de prontidão. Reconcilie os identificadores dos depósitos com o manifesto antes de processar o lote completo. Notificações repetidas devem ser associadas à mesma janela de entrega.
+:::
 
+:::warning Armadilhas comuns
 - Escolher um agendamento para chegadas muito irregulares e iniciar repetidamente tarefas vazias. Use um evento de chegada ou de tabela quando o evento da entrada for o verdadeiro sinal de prontidão.
 - Presumir que o gatilho de chegada de arquivos é acionado no instante em que um objeto na nuvem é gravado. Considere seu comportamento de sondagem como eventual e projete o processo para lidar com um atraso razoável.
 - Monitorar uma raiz de armazenamento ampla que inclua arquivos temporários ou sem relação com o processo. Restrinja o caminho ao contrato do produtor e valide o manifesto.
 - Selecionar que todas as tabelas sejam atualizadas quando uma delas muda raramente. Primeiro, confirme a frequência de cada entrada monitorada.
 - Selecionar que qualquer tabela seja atualizada quando o consumidor precisa de um par consistente. Use uma condição de prontidão coordenada ou valide as versões das entradas.
 - Tratar um gatilho como proteção contra duplicatas. Registre os identificadores de lote ou versão processados e torne os efeitos das tarefas repetíveis.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Associe requisitos baseados em horário a um agendamento e entregas irregulares da origem a um gatilho de evento.
 - Diferencie a chegada de arquivos a um local do Unity Catalog das atualizações em tabelas governadas.
 - Interprete as condições para qualquer tabela e todas as tabelas conforme o contrato de dados.
 - Reconheça que o atraso do gatilho e a simultaneidade do job afetam o horário de início observado.
 - Separe o sinal do gatilho das verificações de qualidade e integridade feitas no nível da tarefa.
+:::
 
 ## Resumo
 

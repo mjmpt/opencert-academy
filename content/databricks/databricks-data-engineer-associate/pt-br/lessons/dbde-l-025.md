@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-025
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-1
+lang: pt-br
 title: Compare durações de jobs com uma referência histórica útil
 summary: Separe uma regressão de mudanças no volume de entrada, na fila e na inicialização.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job runs
+- url: https://docs.databricks.com/aws/en/admin/system-tables/jobs
+  title: Jobs system table reference
+  checked: '2026-12-13'
+  expect:
+  - job_task_run_timeline
+  - full history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O pipeline noturno de pedidos de um varejista regional termina com atraso. O engenheiro de plantão observa o dobro do volume normal na origem e um atraso incomum na fila. O chamado de mudança pergunta se uma implantação causou uma regressão ou se as condições operacionais explicam a execução. A equipe precisa de uma comparação que possa ser reproduzida na próxima semana.
+:::
 
 ## O que você precisa saber
 
@@ -63,22 +87,26 @@ A equipe exporta as durações das tarefas com os parâmetros das execuções e 
 
 A referência também deve preservar o contexto operacional, como um indicador de recarga retroativa, o watermark da origem e qualquer janela de manutenção. Esses rótulos ajudam a evitar que um relatório compare um dia normal com um evento de recuperação. Se a equipe tiver poucas execuções comparáveis, mostre a lista bruta de execuções e descreva a limitação, em vez de apresentar um limite com aparência de precisão.
 
-## Erros comuns
+:::predict A duração total de um job subiu de 18 para 41 minutos em um dia em que as linhas de entrada quase dobraram. A duração das tarefas ficou perto da mediana de 14 dias, enquanto o atraso na fila aumentou de 1 para 17 minutos. A equipe deve redefinir a linha de base ou diagnosticar uma regressão do Spark?
+Nenhuma dessas conclusões decorre apenas da duração total. Separe o atraso na fila do tempo ativo das tarefas e compare execuções com volume de entrada e contexto de acionamento semelhantes. As evidências apontam para maior volume e espera na fila; a duração estável das tarefas não demonstra uma regressão do Spark. Registre o número de execuções comparáveis e a janela da origem.
+:::
 
+:::warning Erros comuns
 - Comparar uma recarga retroativa com uma execução incremental diária. Segmente-as por tipo de trabalho.
 - Selecionar a execução anterior mais rápida. Use uma distribuição e informe o tamanho da amostra.
 - Somar as durações de tarefas paralelas para estimar o tempo total de relógio. Use a duração do job para medir o tempo de ponta a ponta.
 - Tratar um campo de duração inaplicável com valor zero como evidência de que nenhum trabalho foi realizado. Verifique o formato do job e o esquema.
 - Chamar todo o tempo decorrido de tempo de execução. Inspecione as fases de fila e configuração.
 - Ignorar o tamanho da entrada. Mantenha o volume da carga de trabalho e a janela de origem em cada comparação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Compare a duração da execução atual com uma referência de execuções semelhantes.
 - Distinga a duração total de relógio do job da atividade no nível da tarefa em uma execução com várias tarefas.
 - Reconheça a fila, a configuração, a execução e a limpeza como possíveis fatores separados.
 - Selecione dados da linha do tempo das tarefas para análises históricas com várias tarefas, quando disponíveis.
 - Fundamente a identificação de uma regressão com detalhes da entrada, da revisão, da configuração e da amostra.
+:::
 
 ## Resumo
 

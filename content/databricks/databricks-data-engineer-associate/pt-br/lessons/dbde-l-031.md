@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-031
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-2
+lang: pt-br
 title: Rastreie os privilégios do Unity Catalog pela hierarquia
 summary: Revise os controles de segurança do Unity Catalog para o objetivo de governança selecionado.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts
+  title: Unity Catalog permissions model concepts
+  checked: '2026-12-13'
+  expect:
+  - Privilege inheritance is a key feature of the Unity Catalog permissions model
+  - These inheritance rules apply whether you assign a privilege manually
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/
+  title: Manage privileges in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - This page explains how to grant, revoke, and inspect privileges
+  - Privileges can be granted by any of the following
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma rede regional de saúde tem 40 tabelas do Unity Catalog com dados de operações de pacientes. A auditoria constatou que analistas podem consultar um novo esquema porque uma concessão ampla no catálogo foi adicionada meses antes. A equipe da plataforma precisa explicar quem pode conceder acesso, como os privilégios se propagam para novas tabelas e como remover uma concessão indevida sem afetar acessos não relacionados.
+:::
 
 ## O que você precisa saber
 
@@ -71,22 +96,72 @@ Mantenha o registro da alteração específico: número do tíquete, entidade pr
 
 Uma saída bem-sucedida de `SHOW GRANTS` nem sempre é uma resposta completa para quem a executa. A visibilidade depende das permissões, e o comportamento de `INFORMATION_SCHEMA` para usuários com `MANAGE` tem limitações documentadas. Use o comando SQL compatível ou o Catalog Explorer com uma identidade de auditoria apropriada quando a tarefa for inspecionar todas as concessões. Nunca amplie o acesso apenas para fazer uma consulta de inspeção funcionar.
 
-## Erros comuns
+:::predict Um usuário consegue consultar `clinical.curated`, mas não consegue ler tabelas criadas depois de uma concessão ao grupo. `SHOW GRANTS` confirma `USE SCHEMA` e `SELECT ON SCHEMA` para `analyst-readers`; um esquema restrito continua inacessível. O que deve ser verificado em seguida?
+Verifique se o usuário é membro efetivo de `analyst-readers` e teste uma tabela recém-criada com um membro representativo. Se o acesso ainda divergir, inspecione concessões diretas, concessões herdadas e propriedade. O esquema restrito é um controle negativo útil. Não amplie os privilégios do catálogo apenas para facilitar a inspeção das concessões.
+:::
 
+```oca-lab
+{
+  "id": "dbde-031-schema-grant-branch",
+  "type": "branch",
+  "title": "Verifique o acesso herdado ao esquema",
+  "start": "grant",
+  "nodes": {
+    "grant": {
+      "prompt": "`analyst-readers` tem `USE SCHEMA` e `SELECT ON SCHEMA` em `clinical.curated`, mas um membro relata que não acessa uma tabela criada recentemente. Que evidência deve ser verificada primeiro?",
+      "choices": [
+        {
+          "label": "Conceda ao grupo `SELECT ON CATALOG` para que ele alcance todas as tabelas com mais facilidade.",
+          "verdict": "avoid",
+          "outcome": "O acesso se expande para além do esquema solicitado",
+          "explain": "O problema relatado se limita a uma tabela nova em um esquema. Uma concessão para todo o catálogo é ampla demais e não diagnostica a associação ao grupo nem o acesso ao objeto específico."
+        },
+        {
+          "label": "Verifique a associação efetiva ao grupo e teste a nova tabela com um membro representativo; se necessário, inspecione as concessões diretas e herdadas.",
+          "verdict": "best",
+          "outcome": "O teste verifica o acesso herdado ao objeto afetado",
+          "explain": "As concessões existentes no esquema devem ser avaliadas com a identidade efetiva do usuário e a nova tabela. Um esquema restrito pode servir como controle negativo.",
+          "next": "control"
+        }
+      ]
+    },
+    "control": {
+      "prompt": "O mesmo membro consegue ler a tabela nova, mas não consegue ler um esquema restrito. O que deve constar no registro da alteração e qual é a próxima ação?",
+      "choices": [
+        {
+          "label": "Registre a identidade, o escopo do esquema, as concessões, o aprovador e o resultado do teste; mantenha o esquema restrito inalterado.",
+          "verdict": "best",
+          "outcome": "O acesso solicitado foi verificado sem ampliar a fronteira",
+          "explain": "O controle negativo confirma que a concessão não alcançou o esquema restrito de forma involuntária. Preserve as evidências e evite alterações de privilégios sem relação com o pedido."
+        },
+        {
+          "label": "Adicione uma concessão direta ao esquema restrito para que os dois testes tenham o mesmo resultado.",
+          "verdict": "avoid",
+          "outcome": "O controle negativo se transforma em ampliação de acesso não autorizada",
+          "explain": "Resultados diferentes são esperados quando os limites dos esquemas diferem. Não altere o esquema restrito sem um pedido separado e aprovado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar `USE CATALOG` como permissão de leitura.** Ele permite usar o contêiner. Conceda o privilégio do objeto separadamente.
 - **Presumir que uma concessão no metastore se propaga para as tabelas.** A maioria dos privilégios do metastore se aplica a operações específicas. Verifique a lista de exceções.
 - **Revogar apenas a concessão visível na tabela.** Uma concessão no objeto pai ou no grupo ainda pode fornecer acesso. Rastreie todos os caminhos.
 - **Tratar `MANAGE` como `SELECT`.** Ele administra permissões; não concede automaticamente acesso aos dados.
 - **Esperar que a propriedade seja herdada.** Os proprietários podem gerenciar objetos filhos, mas não se tornam proprietários deles.
 - **Usar `ALL PRIVILEGES` por conveniência.** Conceda as operações específicas necessárias e revise os limites dos privilégios especiais.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Rastreie os privilégios de catálogo e esquema até os objetos filhos existentes e futuros.
 - Diferencie privilégios de uso de privilégios de dados, como `SELECT`.
 - Identifique quem pode conceder ou revogar privilégios em um objeto protegível.
 - Explique por que uma revogação bem-sucedida pode deixar intacto outro caminho de acesso.
 - Diferencie concessões comuns de uma política DENY e reconheça seu status Beta.
+:::
 
 ## Resumo
 

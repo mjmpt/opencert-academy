@@ -1,15 +1,43 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-007
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-5
+lang: pt-br
 title: Conectar notebooks a bancos de dados externos com JDBC governado
-summary: Use conexões JDBC do Unity Catalog para ler e gravar dados de bancos de dados externos compatíveis a partir de cargas
-  de trabalho do Databricks.
+summary: Use conexões JDBC do Unity Catalog para ler e gravar dados de bancos de dados externos compatíveis a partir de cargas de trabalho do
+  Databricks.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/connect/jdbc-connection
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - A JDBC connection is a securable object in Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/spark-data-sources
+  title: Spark data sources (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - The Spark Data Source API lets you read from and write to external databases directly from Databricks
+- url: https://docs.databricks.com/api/workspace/
+  title: Databricks REST API reference
+  checked: '2026-12-13'
+  expect:
+  - This reference contains information about the Databricks workspace-level application programming interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe financeira recebe diariamente uma tabela de liquidações de um sistema PostgreSQL externo. O notebook do Databricks precisa gravar registros selecionados em uma tabela Delta governada, enquanto as senhas do banco de dados devem ficar fora do código do notebook e os leitores do notebook não devem obter automaticamente acesso a todas as credenciais de origem. O administrador da plataforma de dados está avaliando o acesso JDBC direto e precisa de um padrão de conexão repetível e limitado.
+:::
 
 ## O que você precisa saber
 
@@ -74,21 +102,25 @@ Antes de aprovar a conexão, revise seu proprietário, a identidade da origem, a
 
 Teste falhas em várias camadas. Um problema ao carregar o driver aponta para a instalação de dependências ou o acesso ao volume. Um tempo limite de conexão aponta para roteamento, DNS, firewall ou disponibilidade da origem. Um erro de autenticação aponta para credenciais ou concessões na origem. Um erro de mapeamento de esquema aponta para tipos incompatíveis na origem ou suposições do notebook. Distinguir essas camadas ajuda o engenheiro de plantão a agir sem ampliar permissões como primeira resposta. Registre o nome da conexão, a execução da tarefa, a janela da consulta de origem e a categoria da falha, mas mantenha os segredos fora do chamado de incidente.
 
-## Erros comuns
+:::predict Um notebook se conecta com sucesso para seu autor, mas falha em um job agendado. Qual identidade o administrador deve verificar?
+Compare a identidade de execução do job com as permissões do autor na conexão governada e no banco de dados externo. Verifique separadamente a conectividade de rede a partir da computação do job. Não coloque credenciais pessoais no notebook.
+:::
 
+:::warning Erros comuns
 - **Colocar credenciais em valores literais do notebook.** Use uma conexão governada para que a revisão de acesso não dependa da verificação de cada notebook.
 - **Confundir a direção da conexão.** Os drivers JDBC e ODBC do Databricks atendem clientes que se conectam ao Databricks; o JDBC do Spark pode se conectar a um banco de dados externo.
 - **Supor que a origem JDBC oferece suporte a atualizações em nível de linha.** Use o comportamento documentado de leitura e gravação em nível de tabela ou um caminho de aplicação específico da origem para DML transacional.
 - **Permitir opções de consulta arbitrárias.** Restrinja as opções pela lista de permissões da conexão e conceda seu uso de forma restrita.
 - **Extrair uma tabela transacional inteira em cada execução.** Use predicados ou marcadores de progresso com limites e valide o impacto na origem.
 - **Tratar uma leitura bem-sucedida do Spark como governança completa.** Revise separadamente as concessões na origem, as permissões do Unity Catalog, as concessões no destino e os logs do notebook.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie o acesso JDBC do notebook à origem da conexão de um cliente externo ao Databricks.
 - Explique como uma conexão do Unity Catalog governa os detalhes do driver e as credenciais.
 - Reconheça o comportamento e os limites de gravação em nível de tabela da API JDBC do Spark.
 - Selecione um projeto de ingestão direta quando a tarefa exigir materializar dados externos no Delta.
+:::
 
 ## Resumo
 

@@ -1,14 +1,48 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-009
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-7
+lang: ko
 title: 변화하는 JSON과 불투명 파일을 거버넌스가 적용된 Delta에 적재
 summary: 반정형 및 비정형 입력에 대해 타입 지정 파싱, VARIANT 또는 바이너리 적재를 선택하세요.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/semi-structured
+  title: Model semi-structured data (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - semi-structured data
+- url: https://docs.databricks.com/aws/en/ingestion/variant
+  title: Ingest data as semi-structured variant type (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - you can use the VARIANT type to ingest semi-structured data
+- url: https://docs.databricks.com/aws/en/ldp/from-json-schema-evolution
+  title: Infer and evolve the schema using from_json in pipelines (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - You want to enforce your data schema
+  - VARIANT is particularly well-suited to holding data that does not need to be schematized
+- url: https://docs.databricks.com/aws/en/query/formats/binary
+  title: Read binary files (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - reads binary files and converts each file into a single record
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 플랫폼이 수백 개 파트너로부터 JSON 이벤트를 받습니다. 대부분의 파트너는 동일한 배송 필드를 보내지만, 일부는 예고 없이 중첩 속성을 추가합니다. 데이터 거버넌스 팀은 조사를 위해 원본 페이로드를 보존하고 싶어 하며, 분석가는 배송 상태와 도착 시간에 대한 신뢰할 수 있는 열이 필요합니다. 별도의 워크플로에서는 JSON 레코드로 취급할 수 없는 스캔 배송 문서를 받습니다. 엔지니어링 팀은 두 피드에 사용할 적재 표현을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -80,21 +114,25 @@ WHERE payload:shipment_id IS NOT NULL;
 
 중요한 피드의 경우 파서 결과별 개수를 추적하세요. 유효한 레코드, 필수 필드 누락, 유효하지 않은 타입, 알 수 없는 스키마를 구분합니다. 해당 비율의 변화에 경고를 설정하세요. 행의 절반을 격리로 보내면서 정상 상태를 유지하는 파이프라인은 건전하지 않습니다. 분석가가 원시 페이로드나 소스 문서에 광범위하게 접근하지 않고도 선별된 데이터를 쿼리할 수 있도록 검토 시 테이블 권한을 포함하세요. 이것이 거버넌스가 적용된 적재와 유연한 입력 형식이 공존하는 방법입니다.
 
-## 흔한 문제
+:::predict JSON 필드가 숫자에서 중첩 객체로 바뀝니다. 소스에는 이미지 파일도 있습니다. 두 입력을 기존 숫자 파서에 억지로 넣어야 합니까?
+원래 페이로드를 보존하고 스키마 불일치를 검토용으로 기록합니다. 이진 콘텐츠는 JSON 파싱과 분리하고 안정적인 파일 식별자로 레코드와 연결합니다.
+:::
 
+:::warning 흔한 문제
 - **VARIANT가 스키마 유효성 검사를 뜻한다고 가정함.** 선별된 변환에 명시적인 검사를 추가하세요.
 - **PDF나 이미지에 VARIANT를 사용함.** 불투명 콘텐츠에는 파일 또는 바이너리 적재 패턴을 사용하세요.
 - **Delta 대상은 그대로 두고 파서만 진화시킴.** 각 스키마 경계를 의도적으로 구성하거나 변경하세요.
 - **추출한 열만 보존함.** 감사 및 재처리 요구에 따라 필요한 경우 소스 컨텍스트를 보존하세요.
 - **기록하지 않고 필터로 잘못된 행을 삭제함.** 실패를 통제된 격리 영역으로 보내고 측정하세요.
 - **모든 소비자에게 원시 페이로드를 공개함.** 선별된 테이블과 원시 적재 영역에 별도로 권한을 부여하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 유연한 반정형 JSON에는 VARIANT를, 안정적이고 검증된 스키마에는 타입이 지정된 필드를 선택하세요.
 - VARIANT의 형식 및 런타임 지원 요구 사항을 파악하세요.
 - 파서, 수집 및 Delta 대상 스키마가 독립적으로 진화하는 이유를 설명하세요.
 - 반정형 레코드와 불투명 비정형 파일을 구분하세요.
+:::
 
 ## 요약
 

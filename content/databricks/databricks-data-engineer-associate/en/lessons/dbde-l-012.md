@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A device manufacturer receives telemetry events with an array of sensor readings and a nested location object. Analysts need one row per reading, with selected fields renamed and out-of-scope test devices removed. A prior transformation flattened the array but multiplied event-level fields and made it hard to trace each reading back to its source. The engineer must reshape the data while keeping its grain and lineage clear.
+:::
 
 ## What you need to know
 ### Columns, rows, and schemas
@@ -94,19 +95,25 @@ Before writing, inspect the output schema and a small sample. Verify that timest
 
 The pipeline should also plan for schema drift. A newly added field in the nested struct may be safely ignored if it is outside the target contract. A changed field type or renamed array can break the transformation and should trigger a visible failure or quarantine path. Avoid broad exception handling that turns a broken schema into an empty output. A successful job status should mean that the expected records were processed according to the declared rules.
 
-## Common pitfalls
+:::predict A pivot produces one column per device type. A new sensor type is absent from the published columns even though its events are present. What should the owner inspect?
+Compare the observed categories with the approved pivot list and downstream schema. Decide how to handle new categories explicitly and reconcile counts before and after the reshape.
+:::
+
+:::warning Common pitfalls
 - **Forgetting explode changes row count.** Define and validate the output grain before comparing totals.
 - **Losing the event key.** Carry a source identifier through the transformation for lineage.
 - **Using `distinct` as key-based deduplication.** Define the key and tie-breaking policy explicitly.
 - **Filtering at the wrong level.** Separate parent-event conditions from element-level conditions.
 - **Discarding empty arrays without considering reporting needs.** Choose ordinary or outer expansion from the target contract.
 - **Confusing text cleanup with unit conversion.** Apply conversion logic only with an explicit mapping.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Predict how row filters, projections, casts, and renames affect a DataFrame.
 - Explain why exploding an array changes row count and grain.
 - Choose an outer expansion when parent rows with empty or null arrays must remain represented.
 - Preserve keys and define the target schema before writing.
+:::
 
 ## Summary
 - Column operations define names, types, and derived values.

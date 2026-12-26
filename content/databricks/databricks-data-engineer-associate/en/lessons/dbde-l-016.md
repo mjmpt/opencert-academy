@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer publishes daily sales totals from a Lakeflow pipeline. An upstream point-of-sale change has started sending negative quantities and missing transaction identifiers into Silver. Finance needs trustworthy Gold totals, while support staff need enough rejected-row evidence to resolve source defects without losing the entire daily load.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,72 @@ If the failed count rises after a source deployment, pause the Gold publication 
 | `expect_or_drop` | Excluded from target and counted | Discard records that cannot be used | Investigate and account for dropped records |
 | `expect_or_fail` | Flow fails on violation | Protect a critical publication boundary | Assign an owner and recovery procedure |
 
-## Common pitfalls
+:::predict The Gold total matches Silver overall, yet one store's sales doubled and another disappeared. Which validation is missing?
+Compare store and business-date keys, row counts and amounts at the reporting grain. Equal grand totals can conceal offsetting errors.
+:::
 
+```oca-lab
+{
+  "id": "dbde-016-review",
+  "type": "branch",
+  "title": "Find a reporting imbalance",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The amount matches company-wide. A required store key is absent. What should the publisher do?",
+      "choices": [
+        {
+          "label": "Hold publication and trace the store mapping.",
+          "verdict": "best",
+          "outcome": "The missing store is investigated before release.",
+          "explain": "The contract requires results for each store.",
+          "next": "second"
+        },
+        {
+          "label": "Approve the report because the company total agrees.",
+          "verdict": "avoid",
+          "outcome": "A store still has no report.",
+          "explain": "The top-level sum cannot validate membership."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The mapping was corrected. Which test should be repeated?",
+      "choices": [
+        {
+          "label": "Check only the final file size.",
+          "verdict": "avoid",
+          "outcome": "The store assignment is still unverified.",
+          "explain": "Similar files can contain different business keys."
+        },
+        {
+          "label": "Compare each store's sales and key coverage with Silver.",
+          "verdict": "best",
+          "outcome": "The test can detect offsetting differences.",
+          "explain": "The original defect moved sales between stores."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating a descriptive comment as a quality check. Encode a Boolean expression that the pipeline evaluates.
 - Using `expect` while assuming invalid rows disappear. The default retains them, so select a dropping policy when exclusion is required.
 - Dropping records without reviewing metrics. Monitor counts and investigate material changes in the failure rate.
 - Applying `fail` to every imperfect field. A noisy low-impact field can stop useful processing; reserve failure for critical invariants.
 - Validating only the Gold aggregate. Add checks at the earliest layer where the rule’s meaning is clear, then validate critical published outputs too.
 - Treating a passing expectation as proof of overall correctness. Checks cover only the conditions encoded and the data that the pipeline processes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match each expectation policy to the required treatment of invalid rows.
 - Recognize that the default expectation retains invalid records and emits metrics.
 - Select row-level conditions that express explicit data quality requirements.
 - Use pipeline expectation metrics and event-log records to monitor violations.
 - Distinguish validation from remediation: a rule detects or controls bad data, while an owner must address its cause.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has approved a daily claims pipeline in its development workspace. The team now needs to test the same resource definitions in a quality workspace and later promote them to production. Previous releases copied notebooks and job settings manually, which left different schedules and retry policies in each workspace. The release manager wants one declarative bundle, explicit deployment targets, and a clear separation between promoting configuration and moving data.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,72 @@ The distinction between promoting workspace assets and promoting data is importa
 | Deploy to production | Same bundle revision in production | Commit, target, identity, deploy result |
 | Verify operation | Runtime behavior and data outcomes | Job run, data checks, incident record if needed |
 
-## Common pitfalls
+:::predict Commit `a71c9d2` passed acceptance checks in the test workspace, but a follow-up edit changed the job retry policy before the production command. The release log still references `a71c9d2`. What evidence is missing, and what should happen next?
+The production source no longer matches the tested revision, so the existing acceptance result does not cover the edited retry policy. Create and review a new commit, deploy that same revision to test, repeat acceptance checks, then promote it after approval. Keep the production deployment stopped until the tested and deployed commit match.
+:::
 
+```oca-lab
+{
+  "id": "dbde-023-promotion-branch",
+  "type": "branch",
+  "title": "Promote the reviewed bundle revision",
+  "start": "test",
+  "nodes": {
+    "test": {
+      "prompt": "Commit a71c9d2 passed test acceptance, but the branch now contains an untested retry-policy edit. What should the release manager do?",
+      "choices": [
+        {
+          "label": "Deploy the edited branch to production because the bundle already passed validation.",
+          "verdict": "avoid",
+          "outcome": "Production would receive an untested revision",
+          "explain": "Validation and acceptance for a71c9d2 do not cover the later retry-policy edit. A successful configuration check is not evidence that the changed behavior passed test."
+        },
+        {
+          "label": "Create and review a new commit, deploy that same commit to test, and repeat the acceptance checks.",
+          "verdict": "best",
+          "outcome": "Test evidence can be tied to the candidate revision",
+          "explain": "Promotion is defensible when the tested source revision is the one approved for production. The changed retry policy needs its own acceptance evidence.",
+          "next": "production"
+        }
+      ]
+    },
+    "production": {
+      "prompt": "The new commit passes test. The production target reports an unexpected workspace host during validation. What is the next release action?",
+      "choices": [
+        {
+          "label": "Stop, confirm the target host and identity against the release ticket, then validate again before deploy.",
+          "verdict": "best",
+          "outcome": "The production destination is checked before mutation",
+          "explain": "A target label does not prove workspace identity. Resolve the host mismatch while no production resources have been changed."
+        },
+        {
+          "label": "Deploy anyway and confirm the workspace after resources appear.",
+          "verdict": "avoid",
+          "outcome": "A valid bundle could be applied to the wrong workspace",
+          "explain": "Post-deployment inspection is too late to prevent an unintended target write. Confirm effective identity before deployment."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Copying resources by hand between workspaces.** Deploy the reviewed bundle revision to each intended target.
 - **Assuming the target label identifies the workspace.** Verify the effective host and authenticated identity before deploying.
 - **Treating resource promotion as data promotion.** Manage datasets, schemas, and test fixtures with a separate data plan.
 - **Testing one commit and deploying another.** Promote the same reviewed source revision that passed acceptance checks.
 - **Giving the test pipeline production write access.** Use environment-specific catalogs and least-privilege deployment identities.
 - **Assuming every target override merges automatically.** Match resource keys correctly and inspect the resolved configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how bundle targets represent deployment contexts.
 - Choose an approach that promotes reviewed resources across workspaces consistently.
 - Identify why workspace identity and target selection both need verification.
 - Distinguish workspace asset deployment from data movement or data migration.
 - Describe how target-level settings affect shared resource configuration.
+:::
 
 ## Summary
 

@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-018
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-2
+lang: ko
 title: 워크로드 종속성을 기반으로 작업 그래프 구성
 summary: 일반적인 Lakeflow Jobs 작업 유형을 선택하고 읽기 쉬운 방향성 비순환 그래프로 연결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/jobs
+  title: Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - tasks in a job and their dependencies form a directed acyclic graph
+- url: https://docs.databricks.com/gcp/en/jobs/configure-task
+  title: Configure and edit tasks in Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Types of tasks
+  - The task graph appears
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 전력 회사는 계량기 이벤트, 참조 테이블, SQL 집계 결과를 바탕으로 아침 정전 보고서를 작성해야 합니다. 분석가는 모든 작업을 노트북 하나에 넣었으며, 이로 인해 어느 단계에서 실패했는지 파악하기 어렵고 서로 관련 없는 작업도 함께 실행해야 합니다. 팀은 작업 유형과 종속성에 따라 워크플로를 나누어, 독립적인 준비 작업은 병렬로 실행하고 보고서는 필요한 모든 입력이 준비될 때까지 대기하도록 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,22 +87,72 @@ refresh_area_reference ┘
 | 항목별 반복 작업 실행 | For each와 중첩 작업 | 입력 컬렉션을 제공하는 작업 이후에 배치 |
 | 별도로 관리되는 워크플로 호출 | Run Job | 상위 워크플로의 선행 작업에 종속 |
 
-## 흔히 발생하는 문제
+:::predict 아침 보고서는 미터 판독값과 정전 입력을 조인합니다. 두 업스트림 작업은 서로 독립적으로 실행됩니다. 조인을 시작하기 전에 무엇이 충족되어야 합니까?
+같은 보고 기간에 두 작업이 모두 완료되어야 하며 게시된 입력도 검증해야 합니다. 한 작업의 이전 실행이 성공했다는 사실만으로 오늘 데이터의 준비 상태가 입증되지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-018-review",
+  "type": "branch",
+  "title": "보고서 종속성 구성",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "정전 입력은 준비되었습니다. 오늘 미터 작업은 실패했습니다. 조인을 어떻게 진행해야 합니까?",
+      "choices": [
+        {
+          "label": "알림 없이 어제 판독값을 사용한다.",
+          "verdict": "avoid",
+          "outcome": "보고서에 서로 다른 날짜의 데이터가 섞입니다.",
+          "explain": "전날 데이터로 오늘의 미터 상태를 입증할 수 없습니다."
+        },
+        {
+          "label": "조인을 보류하고 미터 담당자에게 알린다.",
+          "verdict": "best",
+          "outcome": "불완전한 보고서는 게시되지 않습니다.",
+          "explain": "같은 기간의 두 입력 모두 필수입니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "미터 재시도가 성공했습니다. 어떤 증거가 조인을 승인해야 합니까?",
+      "choices": [
+        {
+          "label": "날짜가 지정된 입력 버전과 성공한 작업 기록을 확인한다.",
+          "verdict": "best",
+          "outcome": "조인에 일관된 입력 쌍을 사용할 수 있습니다.",
+          "explain": "기간이 일치하면 오래된 종속성을 막을 수 있습니다."
+        },
+        {
+          "label": "예약된 시간이 지나자마자 시작한다.",
+          "verdict": "avoid",
+          "outcome": "선택된 버전이 여전히 불확실합니다.",
+          "explain": "시계 신호만으로 준비 상태가 입증되지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 그래프 배치를 실행 순서로 간주합니다. 종속성 에지를 추가하세요. 노드 위치만으로 선행 작업이 정해지지는 않습니다.
 - 독립적인 작업을 직렬화합니다. 실제 종속성만 연결해 독립 작업이 동시에 실행될 수 있도록 하세요.
 - 팬인 지점에서 입력 생산자를 하나 빠뜨립니다. 소비자가 시작되기 전에 모든 선행 작업을 추가하세요.
 - 아티팩트와 런타임이 아니라 습관에 따라 작업 유형을 선택합니다. 노트북, SQL, 스크립트, 파이프라인, 패키징된 코드에 지원되는 작업 유형을 맞추세요.
 - 종속성이 항상 성공을 요구한다고 가정합니다. 특히 실패 처리 작업의 Run if 조건을 검토하세요.
 - 중간 작업의 성공을 Job 성공으로 간주합니다. 전체 실행과 리프 작업을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 일반적인 Lakeflow Jobs 작업 유형과 각 유형이 실행하는 작업을 식별합니다.
 - 작업 그래프를 선행 작업과 종속 작업으로 구성된 DAG로 읽습니다.
 - 어떤 작업을 병렬로 실행할 수 있고 어디에 팬인이 필요한지 판단합니다.
 - 데이터 소비자가 시작되기 전에 생산 작업이 끝나도록 종속성을 선택합니다.
 - 그래프 에지와 Run if와 같은 결과 조건을 구분합니다.
+:::
 
 ## 요약
 

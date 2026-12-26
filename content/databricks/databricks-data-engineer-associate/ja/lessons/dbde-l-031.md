@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-031
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-2
+lang: ja
 title: Unity Catalog の権限を階層に沿って追跡する
 summary: 選択したガバナンス目標に関する Unity Catalog のセキュリティ制御を確認します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts
+  title: Unity Catalog permissions model concepts
+  checked: '2026-12-13'
+  expect:
+  - Privilege inheritance is a key feature of the Unity Catalog permissions model
+  - These inheritance rules apply whether you assign a privilege manually
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/
+  title: Manage privileges in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - This page explains how to grant, revoke, and inspect privileges
+  - Privileges can be granted by any of the following
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域医療ネットワークには、患者業務データを含む Unity Catalog テーブルが 40 個あります。監査の結果、数か月前に広範なカタログ権限が付与されたため、アナリストが新しいスキーマをクエリできることが判明しました。プラットフォームチームは、誰がアクセスを許可できるのか、新しいテーブルに権限がどのように継承されるのか、無関係なアクセスに影響を与えず意図しない権限を削除する方法を説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,22 +96,72 @@ GRANT SELECT ON SCHEMA clinical.curated TO `analyst-readers`;
 
 `SHOW GRANTS` の出力が成功しても、呼び出し元にとって常に完全な回答になるとは限りません。可視性は権限によって異なり、`MANAGE` を持つユーザーに対する `INFORMATION_SCHEMA` の動作には、文書化された制限があります。すべての権限付与を確認することが目的の場合は、適切な監査用 ID を使用して、サポートされている SQL コマンドまたは Catalog Explorer を使います。確認クエリを実行するためだけにアクセスを拡大しないでください。
 
-## よくある落とし穴
+:::predict ユーザーはグループ許可設定後に作成されたテーブルを読めず、`clinical.curated` にクエリできません。`SHOW GRANTS` では `USE SCHEMA` と `SELECT ON SCHEMA` が `analyst-readers` に確認できますが、制限付きスキーマにはアクセスできません。次に何を確認すべきですか？
+ユーザーが `analyst-readers` の有効なメンバーであることを確認し、代表メンバーで新しいテーブルをテストします。それでもアクセスに差がある場合は、直接許可、親からの許可、所有権を調べます。制限付きスキーマは有用な否定対照です。許可設定の確認を簡単にする目的でカタログ権限を広げないでください。
+:::
 
+```oca-lab
+{
+  "id": "dbde-031-schema-grant-branch",
+  "type": "branch",
+  "title": "スキーマからの継承アクセスを検証する",
+  "start": "grant",
+  "nodes": {
+    "grant": {
+      "prompt": "`analyst-readers` には `USE SCHEMA` と `SELECT ON SCHEMA` が `clinical.curated` に付与されていますが、メンバーは最近作成されたテーブルにアクセスできないと言っています。最初にどの証拠を確認すべきですか？",
+      "choices": [
+        {
+          "label": "グループに `SELECT ON CATALOG` を付与し、すべてのテーブルへアクセスできるようにする。",
+          "verdict": "avoid",
+          "outcome": "要求されたスキーマを越えてアクセス範囲が広がります。",
+          "explain": "報告された問題は 1 つのスキーマ内にある新しいテーブルに限られています。カタログ全体への許可は必要以上に広く、メンバーシップやオブジェクト別アクセスの原因も特定できません。"
+        },
+        {
+          "label": "有効なグループ所属を確認し、代表メンバーで新しいテーブルをテストしてから、必要に応じて直接許可と親からの許可を調べます。",
+          "verdict": "best",
+          "outcome": "対象オブジェクトで継承アクセスを確認できます。",
+          "explain": "既存のスキーマ許可は、ユーザーの有効 ID と新しいテーブルの両方を使って評価します。制限付きスキーマを否定対照として使えます。",
+          "next": "control"
+        }
+      ]
+    },
+    "control": {
+      "prompt": "同じメンバーは新しいテーブルを読めますが、制限付きスキーマは読めません。変更記録には何を残し、次にどうすべきですか？",
+      "choices": [
+        {
+          "label": "プリンシパル、スキーマ範囲、許可設定、承認者、テスト結果を記録し、制限付きスキーマは変更しない。",
+          "verdict": "best",
+          "outcome": "境界を広げずに必要なアクセスを検証できます。",
+          "explain": "否定対照によって、許可が制限付きスキーマに誤って及んでいないことを確認できます。証拠を保存し、無関係な権限変更を避けます。"
+        },
+        {
+          "label": "両方のテスト結果を同じにするため、制限付きスキーマへ直接許可を追加する。",
+          "verdict": "avoid",
+          "outcome": "否定対照が未承認のアクセス拡大に変わります。",
+          "explain": "スキーマ境界が異なれば、結果も異なるのが想定どおりです。別途承認された依頼なしに制限付きスキーマを変更しないでください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`USE CATALOG` を読み取り権限として扱う。** これによりコンテナを使用できます。オブジェクト権限は別途付与してください。
 - **メタストアへの権限付与がテーブルに継承されると考える。** ほとんどのメタストア権限は、メタストアを対象とする操作の権限です。例外の一覧を確認してください。
 - **表示されているテーブル権限だけを取り消す。** 親またはグループの権限によって、引き続きアクセスできる場合があります。すべての経路を追跡してください。
 - **`MANAGE` を `SELECT` と同じものとして扱う。** これは権限を管理するものであり、自動的にデータアクセスを付与するものではありません。
 - **所有権が継承されると考える。** 所有者は子オブジェクトを管理できますが、子オブジェクトの所有者になるわけではありません。
 - **利便性のために `ALL PRIVILEGES` を使う。** 必要な操作を具体的に付与し、特殊な権限の境界を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - カタログとスキーマの権限が、既存および今後の子オブジェクトにどう継承されるかを追跡する。
 - 使用権限と、`SELECT` などのデータ権限を区別する。
 - 保護対象への権限を付与または取り消せるユーザーを特定する。
 - 取り消しが成功しても、別のアクセス経路が残る場合がある理由を説明する。
 - 通常の権限付与と DENY ポリシーを区別し、ベータ版であることを認識する。
+:::
 
 ## まとめ
 

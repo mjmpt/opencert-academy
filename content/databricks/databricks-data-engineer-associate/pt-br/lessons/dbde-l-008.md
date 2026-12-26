@@ -1,15 +1,47 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-008
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-6
+lang: pt-br
 title: Selecione um método de ingestão conforme o perfil da carga de trabalho
-summary: Associe a ingestão em lote, por streaming, por conector, JDBC e API à escala, à frequência, ao formato dos dados
-  e à governança.
+summary: Associe a ingestão em lote, por streaming, por conector, JDBC e API à escala, à frequência, ao formato dos dados e à governança.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion
+  title: Ingest with SQL and Spark APIs (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Databricks recommends starting with the most managed layer
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Ingest data from cloud object storage (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/file-connectors-overview
+  title: File connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Managed file connectors handle authentication for each source
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/saas-overview
+  title: Managed SaaS connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Each connector handles source-specific authentication, incremental reads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de análise de varejo tem três novas fontes de dados. Um fabricante envia alguns milhares de arquivos CSV por mês, eventos de ponto de venda chegam continuamente pelo Kafka e a equipe financeira quer um conector compatível para um aplicativo SaaS. A equipe tem um sprint para escolher o primeiro projeto de produção. Ela precisa equilibrar atualização dos dados, responsabilidade operacional, mudanças de esquema e governança, em vez de selecionar uma ferramenta de ingestão para todas as fontes.
+:::
 
 ## O que você precisa saber
 
@@ -57,13 +89,13 @@ Para a fonte SaaS, a equipe primeiro verifica se o Lakeflow Connect oferece um c
 Um registro de decisão simples pode ser incluído em um tíquete de revisão:
 
 ```text
-Source: supplier object storage
-Arrival: nightly, a few thousand files per month
-Freshness target: next business morning
-Schema: mostly stable, new optional columns reviewed
-Choice: triggered COPY INTO job
-Replay: retry the same file set, test idempotency
-Owner: data platform on-call
+Origem: armazenamento de objetos do fornecedor
+Chegada: toda noite, alguns milhares de arquivos por mês
+Prazo para atualização: manhã do próximo dia útil
+Esquema: estável na maior parte, com revisão das novas colunas opcionais
+Escolha: job de COPY INTO acionado por gatilho
+Reprocessamento: repetir a execução com os mesmos arquivos e testar a idempotência
+Responsável: plantonista da plataforma de dados
 ```
 
 A equipe valida sua escolha com dados representativos de um mês, e não apenas com uma pequena amostra. Ela registra a quantidade de arquivos, a quantidade de linhas, os registros malformados, a duração da tarefa e o efeito sobre a origem. A implantação em produção começa com uma partição da fonte ou um intervalo de tempo restrito. Depois que a execução atende às verificações acordadas de atualização e integridade, a agenda pode ser ampliada. Se o volume mudar de forma significativa, os limites documentados acionam uma revisão do projeto, em vez de um aumento silencioso do tamanho do cluster.
@@ -74,21 +106,25 @@ Uma abordagem de ingestão não é uma resposta permanente. Uma fonte de arquivo
 
 Não associe maior personalização a maior qualidade. O código personalizado se justifica quando os requisitos o exigem, como um cursor de API especial ou uma transformação específica da origem. Caso contrário, cada componente personalizado acrescenta um ponto em que é preciso tratar a alternância de segredos, execuções parciais, novas tentativas e alertas. Da mesma forma, um conector gerenciado não é automaticamente adequado se não atender aos requisitos de governança ou latência. A escolha correta é o método compatível mais simples que atende à carga de trabalho medida e tem um responsável operacional bem definido.
 
-## Armadilhas comuns
+:::predict Um fornecedor envia uma entrega noturna e aceita um relatório pela manhã. Um serviço de processamento em fluxo contínuo proposto ficaria ativo o dia todo. Que requisito justificaria esse tempo adicional de operação?
+Pergunte se os arquivos chegam ao longo do dia e precisam ser processados antes do próximo lote. Compare o custo e o comportamento de recuperação de uma carga incremental agendada com a necessidade real de atualização dos dados.
+:::
 
+:::warning Armadilhas comuns
 - **Usar streaming contínuo para um relatório diário sem necessidade de atualização frequente.** Ajuste o comportamento da computação ao objetivo de serviço.
 - **Usar `COPY INTO` para uma população enorme e continuamente crescente de arquivos sem avaliar a escala da descoberta.** Considere o Auto Loader para milhões de arquivos.
 - **Escolher um conector gerenciado antes de verificar o suporte à origem e ao workspace.** Verifique os pré-requisitos e a semântica do destino.
 - **Supor que a inferência de esquema altera automaticamente a tabela Delta em todos os métodos.** Configure o comportamento de evolução de cada componente do pipeline.
 - **Copiar dados quando uma consulta federada governada e somente leitura atende à necessidade.** Decida se a retenção independente ou a transformação exige uma cópia de aterrissagem.
 - **Tratar o sucesso da ingestão como sucesso da qualidade dos dados.** Compare a cobertura esperada da origem, as linhas malformadas, as duplicatas e as concessões no destino.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha um padrão em lote, acionado ou contínuo com base na atualização desejada e no comportamento de chegada.
 - Compare `COPY INTO` e Auto Loader considerando a escala de arquivos e as necessidades de reprodução.
 - Selecione a ingestão gerenciada ou personalizada com base na cobertura da origem e na responsabilidade operacional.
 - Inclua mudanças de esquema, formato dos dados e governança na decisão do método.
+:::
 
 ## Resumo
 

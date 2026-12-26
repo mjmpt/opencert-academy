@@ -1,14 +1,40 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-011
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-2
+lang: pt-br
 title: Combine DataFrames sem alterar a granularidade pretendida
-summary: Alinhe os esquemas dos feeds, selecione a semântica de junção e valide a cardinalidade das chaves antes de publicar
-  um conjunto de dados combinado.
+summary: Alinhe os esquemas dos feeds, selecione a semântica de junção e valide a cardinalidade das chaves antes de publicar um conjunto de dados
+  combinado.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
+:::brief Cenário
 Um grupo de faturamento de saúde combina linhas de reivindicações de duas clínicas adquiridas. Os feeds têm conceitos correspondentes, mas a ordem das colunas é diferente, e uma dimensão de prestadores contém várias linhas históricas por prestador. O primeiro resultado combinado duplica inesperadamente alguns valores de reivindicações. O engenheiro de dados precisa escolher uma estratégia de união e uma condição de junção que preservem a granularidade pretendida e revelem os registros sem correspondência.
+:::
 
 ## O que você precisa saber
 ### Union acrescenta linhas, não corresponde registros
@@ -85,19 +111,25 @@ O código usa `count()` para maior clareza, mas ações repetidas podem acionar 
 
 Para um segundo feed com um novo atributo opcional, alinhe deliberadamente o esquema de destino. Com `unionByName` e as colunas ausentes habilitadas, os campos ausentes podem ser preenchidos com valores nulos, mas o contrato de saída deve definir esse comportamento. Se uma nova coluna for inesperada, rejeitar ou colocar o feed em quarentena pode ser mais seguro do que expandir o modelo silenciosamente. A evolução do esquema deve seguir a governança da tabela e o processo de alteração para consumidores.
 
-## Erros comuns
+:::predict Uma solicitação tem três linhas e dois eventos de status. Ao juntar os conjuntos pelo identificador da solicitação, surgem seis linhas. É possível somá-las como linhas da solicitação?
+Agora cada linha aparece uma vez para cada evento de status. Selecione o status aplicável ou agregue os eventos para obter uma linha por solicitação antes da junção. Compare as chaves das linhas e o total com as três linhas originais.
+:::
+
+:::warning Erros comuns
 - **Usar união posicional com colunas reordenadas.** Projete as duas fontes e use `unionByName` para alinhamento por nome.
 - **Esperar que a união remova duplicatas.** Defina a chave de negócio e uma regra determinística para conflitos.
 - **Fazer a junção com uma dimensão não exclusiva.** Verifique a cardinalidade das chaves do lado direito antes do enriquecimento.
 - **Deixar implícita a condição de junção.** Declare explicitamente as chaves pretendidas e qualifique os nomes sobrepostos.
 - **Agregar antes de confirmar a granularidade.** Meça as contagens de linhas e os totais estáveis ao redor da junção.
 - **Descartar registros sem correspondência sem análise.** Preserve-os em um fluxo de exceção quando a população do lado esquerdo for relevante.
+:::
 
-## Foco do exame
+:::exam-lens Foco do exame
 - Diferencie o acréscimo de linhas com union da correspondência de linhas com junções.
 - Escolha o comportamento interno, à esquerda, semi ou anti de acordo com a população de saída desejada.
 - Diagnostique a multiplicação de linhas examinando chaves duplicadas e a cardinalidade da junção.
 - Alinhe esquemas e use condições explícitas para obter resultados previsíveis.
+:::
 
 ## Resumo
 - Normalize os nomes e tipos das colunas antes de unir feeds relacionados.

@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-025
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-1
+lang: ko
 title: 유용한 과거 기준선과 작업 실행 시간을 비교하기
 summary: 입력량, 대기열 지연, 시작 시간의 변화와 성능 저하를 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job runs
+- url: https://docs.databricks.com/aws/en/admin/system-tables/jobs
+  title: Jobs system table reference
+  checked: '2026-12-13'
+  expect:
+  - job_task_run_timeline
+  - full history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소매업체의 야간 주문 파이프라인이 늦게 완료됩니다. 온콜 엔지니어는 평소보다 두 배 많은 소스 데이터와 이례적인 대기열 지연을 확인합니다. 변경 티켓에는 배포가 성능 저하를 일으켰는지, 아니면 운영 조건이 실행 결과를 설명하는지 묻는 내용이 있습니다. 팀은 다음 주에도 재현할 수 있는 비교 방법이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,22 +87,26 @@ ORDER BY run_id DESC, task_key;
 
 기준선에는 백필 플래그, 소스 워터마크, 유지 관리 시간대와 같은 운영 맥락도 보존해야 합니다. 이러한 레이블은 보고서에서 정상적인 하루와 복구 작업을 비교하는 일을 방지합니다. 비교 가능한 실행이 적다면 그럴듯하게 정밀한 임계값을 제시하는 대신, 원시 실행 목록을 표시하고 한계를 설명하세요.
 
-## 흔히 발생하는 문제
+:::predict 입력 행이 거의 두 배가 된 날에 작업 총 시간이 18분에서 41분으로 늘었습니다. 작업 시간은 14일 중앙값에 가까웠지만 큐 지연은 1분에서 17분으로 증가했습니다. 팀은 런타임 기준선을 재설정해야 합니까, 아니면 Spark 회귀를 진단해야 합니까?
+총 시간만으로 어느 쪽도 결론 내릴 수 없습니다. 큐 지연과 활성 작업 시간을 분리하고 입력량 및 트리거 조건이 비슷한 실행을 비교합니다. 증거는 입력량 증가와 큐 대기 모두를 가리키며, 작업 시간이 안정적이므로 Spark 회귀가 입증된 것은 아닙니다. 사고 기록에 비교 가능한 실행 수와 소스 기간을 보존합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 백필과 일일 증분 실행을 비교합니다. 작업 유형에 따라 구간을 나누세요.
 - 이전 실행 중 가장 빠른 것을 선택합니다. 분포를 사용하고 표본 수를 밝히세요.
 - 병렬 태스크의 실행 시간을 더해 실제 경과 시간을 추정합니다. 전체 경과 시간에는 작업 실행 시간을 사용하세요.
 - 적용되지 않는 기간 필드의 0을 작업이 없었다는 근거로 봅니다. 작업 형태와 스키마를 확인하세요.
 - 모든 경과 시간을 실행 시간이라고 부릅니다. 대기열 및 설정 단계를 살펴보세요.
 - 입력 크기를 무시합니다. 각 비교에 작업량과 소스 기간을 함께 기록하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 현재 실행 시간을 유사한 실행으로 구성한 기준선과 비교합니다.
 - 여러 태스크로 이루어진 실행에서 작업 전체의 실제 경과 시간과 태스크 단위 활동을 구분합니다.
 - 대기열, 설정, 실행, 정리가 경과 시간에 영향을 주는 별개의 요인일 수 있음을 파악합니다.
 - 사용 가능한 경우 여러 태스크의 과거 분석에 태스크 타임라인 데이터를 선택합니다.
 - 입력, 리비전, 구성, 표본 세부 정보를 근거로 성능 저하를 판단합니다.
+:::
 
 ## 요약
 

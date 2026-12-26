@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription analytics job has doubled in duration after a customer migration. The longest Spark stage reports a small number of tasks taking far longer than the rest, substantial shuffle read, and nonzero disk spill. The data team needs to distinguish skew from broad resource pressure before changing the join or increasing the cluster.
+:::
 
 ## What you need to know
 
@@ -75,22 +75,26 @@ They verify that the operation is a shuffle join and inspect the query plan. The
 | One task in a long stage | Limited parallelism | Stage task count and upstream partitioning |
 | Large input with balanced tasks | Read throughput or expected volume growth | Input bytes, files, filtering and I/O |
 
-## Common pitfalls
+:::predict Spark UI shows 480 tasks in the longest stage: most finish in about 40 seconds, the maximum is 112 seconds, p75 is 43 seconds, shuffle read is 1.8 TB, and spill is reported. A few migrated enterprise accounts own most events. Which hypothesis should be tested before increasing the whole cluster?
+Test key skew in the shuffle join. Inspect key distribution and partition sizes, then compare a representative run with the existing AQE behavior and correctness checks. The long tail and concentrated account keys point to uneven partitions; a blanket worker increase may not help one oversized partition. Measure stage metrics and row counts before choosing a documented skew-handling change.
+:::
 
+:::warning Common pitfalls
 - Treating a long stage as sufficient evidence of skew. Compare task duration distribution.
 - Reading nonzero spill as an automatic instruction to add workers. Inspect memory and intermediate data.
 - Changing shuffle partitions without a measured before-and-after run. Record task count, bytes, and duration.
 - Assuming AQE repairs every skewed join. Check join type, plan, and skew thresholds.
 - Ignoring input changes. Compare rows, files, and key distribution with the baseline.
 - Optimizing runtime without validating row counts and join semantics. Keep correctness checks in the experiment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate the longest job and stage in the Spark UI.
 - Interpret task count, task duration percentiles, input, output, and shuffle metrics.
 - Recognize skew from a small task tail and spill from disk metrics.
 - Match diagnostic actions to skew, memory pressure, shuffle, or limited parallelism.
 - Change one factor and remeasure performance and output correctness.
+:::
 
 ## Summary
 

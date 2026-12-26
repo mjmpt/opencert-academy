@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail operations team publishes a dashboard over cleaned sales and returns. Store managers need current hourly summaries, analysts use intermediate calculations during development, and several downstream reports repeatedly query the same joined aggregate. The pipeline owner must select dataset types based on freshness, persistence, and update semantics rather than treating every object as the same kind of table.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,26 @@ The exact pipeline declaration and supported syntax depend on the authoring inte
 
 Measure freshness from source arrival through successful pipeline update, not merely from the dashboard query duration. Materialized view maintenance can take seconds or minutes, while a regular view reflects its sources when queried. If a business process requires immediate event visibility, a materialized aggregate may not satisfy it. If a result is consumed by many queries, recomputing a complex join on every query may be wasteful. Write these tradeoffs into the dataset contract and review them when source behavior changes.
 
-## Common pitfalls
+:::predict The dashboard reads a costly aggregation hundreds of times a day. It can tolerate results refreshed hourly. What should the owner compare with a live query?
+Evaluate a maintained aggregate at the dashboard's reporting grain. Include refresh time, storage, repeated query costs and the oldest data users may see. Check how a late correction reaches the next refresh.
+:::
 
+:::warning Common pitfalls
 - **Using a streaming table for mutable source data without a correction plan.** Match the target semantics to source updates and deletes.
 - **Assuming a materialized view is always incrementally refreshed.** Check compute requirements and update history.
 - **Publishing a pipeline view to an external consumer.** Confirm whether the output is persisted and visible outside its defining pipeline.
 - **Materializing every intermediate expression.** Persist only datasets with a consumer or lifecycle need.
 - **Expecting a materialized view to serve millisecond freshness.** Compare update cadence and latency with the consumer contract.
 - **Treating SQL read access as proof of identical maintenance behavior.** A table, view, streaming table, and materialized view have distinct write semantics.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare storage and evaluation behavior for views and persisted datasets.
 - Select a streaming table for suitable incremental sources and a materialized view for maintained query results.
 - Account for downstream consumers inside and outside a pipeline.
 - Recognize that materialized view refresh can be incremental or require recomputation.
 - Match dataset semantics to source mutations and the promised freshness interval.
+:::
 
 ## Summary
 

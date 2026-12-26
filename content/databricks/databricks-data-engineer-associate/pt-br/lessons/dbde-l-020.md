@@ -1,15 +1,46 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-020
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-4
+lang: pt-br
 title: Coordene trabalhos dependentes com sinais de tempo e de dados
-summary: Escolha entre orquestração baseada em horário e inicializações orientadas por dados quando as etapas do pipeline
-  dependem da disponibilidade dos dados de origem.
+summary: Escolha entre orquestração baseada em horário e inicializações orientadas por dados quando as etapas do pipeline dependem da disponibilidade
+  dos dados de origem.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On the update of source tables
+  - On a time-based schedule
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when all tables being monitored by the trigger are updated
+  - when new data is ready
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - useful when a scheduled job's efficiency is compromised by irregular new data arrivals
+  - Wait after last change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de saúde tem três fontes de dados de entrada para um painel diário de qualidade: registros de atendimentos, atribuições de profissionais e status das unidades. Cada fonte tem seu próprio cronograma de entrega, e o painel já foi atualizado algumas vezes após a chegada de apenas duas fontes. A pessoa responsável pelas operações precisa de uma estratégia de dependências que equilibre atualidade e um retrato coerente dos dados para os relatórios.
+:::
 
 ## O que você precisa saber
 
@@ -51,22 +82,26 @@ Para um nível de serviço matinal fixo, mantenha uma reconciliação agendada p
 
 Antes de habilitar qualquer um dos acionadores, abra as configurações de **Schedules & Triggers** do trabalho e verifique os nomes dos objetos monitorados, a condição do acionador, o intervalo mínimo e o valor de espera após a alteração. Confira a simultaneidade do trabalho e o comportamento da fila nas configurações avançadas. Em um workspace controlado, simule uma fonte atrasada e confirme que a saída não é publicada prematuramente. Revise o histórico de execuções após a simulação e registre nos logs operacionais o marcador de posição da fonte, a decisão e a versão da saída da execução.
 
-## Armadilhas comuns
+:::predict Três fluxos de origem têm agendas de atualização separadas. O fluxo mais lento perdeu o prazo, enquanto os outros dois terminaram. O que o orquestrador deve informar?
+Informe o fluxo ausente, a data do relatório e o último estado confirmado. Mantenha o relatório dependente suspenso e avise o responsável. Quando o fluxo atrasado chegar, confira as versões das três entradas.
+:::
 
+:::warning Armadilhas comuns
 - Presumir que uma inicialização agendada implica a conclusão do trabalho upstream. Valide o marcador de posição da fonte ou o estado de conclusão no trabalho.
 - Usar o comportamento para todas as tabelas quando uma entrada monitorada é atualizada em outra frequência. Reavalie se o produto de dados precisa de fluxos de trabalho separados.
 - Usar o comportamento para qualquer tabela em um relatório que exija um retrato do mesmo ciclo. Valide identificadores de lote compartilhados ou use lógica de prontidão.
 - Tratar uma tabela sem alterações como dados ausentes. Determine se a ausência de mudanças é válida para essa entrada antes de exigir um evento de atualização.
 - Adicionar um cronograma de backup sem idempotência. Garanta que ambos os caminhos de acionamento possam processar o mesmo lote com segurança.
 - Ignorar a simultaneidade do trabalho. Um evento pronto pode chegar enquanto uma execução está ativa, portanto, confirme o comportamento da fila e da recuperação.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie prazos previsíveis definidos pelo relógio da prontidão baseada em eventos.
 - Escolha entre o comportamento para qualquer tabela e para todas as tabelas monitoradas conforme as dependências das fontes.
 - Reconheça quando eventos de arquivos, eventos de tabelas ou a conclusão de um trabalho representam a dependência.
 - Leve em conta a simultaneidade e os eventos repetidos no projeto.
 - Adicione validação no nível da tarefa quando apenas o horário do evento não puder estabelecer a consistência dos dados.
+:::
 
 ## Resumo
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional delivery company has a Delta table containing several years of parcel events. Analysts now filter by depot, service class, and event date, while the original table is partitioned only by month. A weekly maintenance window is spent changing partitions and adjusting Z-order columns, yet new dashboards still scan too many files. The data platform engineer must choose a layout strategy that can adapt without rebuilding a partition scheme for every new access pattern.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,71 @@ This statement changes the setting, not a promise that an operation has just run
 
 A workload with highly skewed depot sizes needs extra care. If one depot produces most events, clustering by depot alone may not give each query balanced work. The engineer examines the query's predicates and data distribution rather than trying to solve a skewed Spark stage by blindly adding more layout keys. Liquid clustering affects storage organization and file skipping. It does not repair an inefficient join, a bad filter expression, or a compute bottleneck by itself.
 
-## Common pitfalls
+:::predict After setting `CLUSTER BY (depot_id, event_date)`, the team ran `OPTIMIZE` and saw fewer scan bytes on its fixed query set, but write latency rose and one depot still dominates event volume. Should it add more clustering keys immediately?
+No. Keep the observed scan improvement and write cost separate, then examine query predicates and depot distribution. The remaining skew may reflect workload shape rather than missing keys, and liquid clustering does not fix a Spark join bottleneck by itself. Have an authorized owner review representative query and maintenance measurements before revising the layout.
+:::
 
+```oca-lab
+{
+  "id": "dbde-028-layout-branch",
+  "type": "branch",
+  "title": "Review table layout evidence",
+  "start": "measure",
+  "nodes": {
+    "measure": {
+      "prompt": "After `CLUSTER BY (depot_id, event_date)` and `OPTIMIZE`, scan bytes fell for the fixed query set, while write latency rose and one depot dominates volume. What should the owner do next?",
+      "choices": [
+        {
+          "label": "Compare query predicates, depot distribution, scan bytes, write latency, and maintenance duration before changing keys.",
+          "verdict": "best",
+          "outcome": "The next decision uses workload and operational measurements",
+          "explain": "Liquid clustering affects file organization and skipping. Representative query and write evidence helps distinguish layout benefits from a skewed compute stage.",
+          "next": "predictive"
+        },
+        {
+          "label": "Add every frequently selected column as another clustering key immediately.",
+          "verdict": "avoid",
+          "outcome": "The layout changes without evidence that keys address the remaining cost",
+          "explain": "The measured tradeoff includes lower scan bytes and higher write latency. More keys may add maintenance cost and do not by themselves balance a skewed workload."
+        }
+      ]
+    },
+    "predictive": {
+      "prompt": "Predictive optimization is enabled for the eligible managed table. A scheduled `OPTIMIZE` job is also present. What should the operator verify?",
+      "choices": [
+        {
+          "label": "Assume enabling the setting performed an optimization and delete the job without checking history.",
+          "verdict": "avoid",
+          "outcome": "The table may lack the expected maintenance",
+          "explain": "Changing the setting is not evidence that a specific operation completed. Review effective state and operation history first."
+        },
+        {
+          "label": "Inspect the effective setting, table eligibility, commits, and operation history before deciding whether the scheduled job duplicates work.",
+          "verdict": "best",
+          "outcome": "Maintenance ownership is based on observed platform behavior",
+          "explain": "The setting does not prove an operation just ran. The operator should understand existing behavior before adding or removing scheduled maintenance."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Combining clustering with partitioning or Z-order.** Check the table's existing layout and use a supported strategy rather than layering incompatible mechanisms.
 - **Treating a key change as a completed rewrite.** Schedule or verify the maintenance operation that physically clusters eligible data.
 - **Choosing keys from intuition alone.** Confirm them against actual filter patterns and representative query measurements.
 - **Assuming predictive optimization applies to external tables.** Confirm that the table is a supported Unity Catalog managed table.
 - **Expecting immediate maintenance after enabling a setting.** Validate prerequisites and allow the documented asynchronous process to evaluate the table.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how liquid clustering differs from fixed partitioning and Z-ordering.
 - Recognize that clustering keys can evolve as access patterns change.
 - Distinguish table layout configuration from the operation that clusters files.
 - Identify predictive optimization as automated maintenance for eligible managed tables.
 - Match a table's governance type and workload evidence to the appropriate maintenance approach.
+:::
 
 ## Summary
 

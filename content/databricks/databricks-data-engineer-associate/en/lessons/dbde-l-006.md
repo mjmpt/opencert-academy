@@ -31,8 +31,9 @@ status: draft
 exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## Scenario
+:::brief Scenario
 A healthcare provider needs to bring a subset of its SaaS support cases and operational database changes into a governed analytics catalog. Security requires source credentials to stay out of notebooks, while the platform team wants incremental refreshes and clear ownership of pipeline failures. The engineer must decide what Lakeflow Connect manages and which setup remains an administrator responsibility.
+:::
 
 ## What you need to know
 
@@ -83,20 +84,70 @@ When a connector fails, identify which layer failed before changing settings. Au
 
 Finally, document the operational boundary. Record the source owner, connection owner, pipeline owner, table steward, expected refresh, and escalation route. State what happens when a source object is renamed or removed. A source schema change may require connector-specific handling; do not assume the same Auto Loader evolution modes apply to every managed connector. The contract should say whether new columns are accepted, quarantined, or require approval. This clarity lets downstream teams distinguish a valid empty result from an interrupted feed.
 
-## Common pitfalls
+:::predict The connection test succeeds but the connector cannot read one required source table. Has the ingestion account passed acceptance?
+Verify that the configured identity can read each approved object and that the pipeline can deliver a sample to the intended destination. A connection test covers only one part of that path.
+:::
 
+```oca-lab
+{
+  "id": "dbde-006-review",
+  "type": "branch",
+  "title": "Accept an ingestion connection",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Two tables load. The third returns an object permission error. Where should the owner start?",
+      "choices": [
+        {
+          "label": "Review the source grant for the named table and connector identity.",
+          "verdict": "best",
+          "outcome": "The investigation targets the denied operation.",
+          "explain": "Successful reads elsewhere narrow the failure.",
+          "next": "second"
+        },
+        {
+          "label": "Replace the destination warehouse.",
+          "verdict": "avoid",
+          "outcome": "The source denial remains.",
+          "explain": "The failed operation occurred before delivery."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The initial snapshot completes. A later source update is absent after the expected interval. What should be tested?",
+      "choices": [
+        {
+          "label": "Trace that update through synchronization history and the target key.",
+          "verdict": "best",
+          "outcome": "The test covers ongoing ingestion.",
+          "explain": "Initial loading and later changes exercise different stages."
+        },
+        {
+          "label": "Accept the initial row count.",
+          "verdict": "avoid",
+          "outcome": "The update remains unverified.",
+          "explain": "An update can leave the row count unchanged."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting source credentials in notebook or bundle text.** Use a governed Unity Catalog connection.
 - **Granting broad source access to every pipeline author.** Grant connection usage and destination privileges to named roles.
 - **Assuming all connectors have identical compute and refresh behavior.** Check the connector-specific requirements.
 - **Confusing ingestion with federation.** Decide whether the workload needs persisted destination tables or remote queries.
 - **Promising freshness without validating source limits.** Measure lag and document a realistic service expectation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the roles of a Unity Catalog connection, ingestion pipeline, and destination table.
 - Determine how connection privileges let pipeline authors work without seeing credentials.
 - Distinguish managed ingestion from Lakehouse Federation and custom code.
 - Identify source-specific availability, permissions, and operational responsibilities.
+:::
 
 ## Summary
 

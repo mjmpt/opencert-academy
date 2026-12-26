@@ -1,14 +1,42 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-007
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-5
+lang: ko
 title: 관리되는 JDBC로 노트북을 외부 데이터베이스에 연결하기
 summary: Unity Catalog JDBC 연결을 사용해 Databricks 워크로드에서 지원되는 외부 데이터베이스 데이터를 읽고 씁니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/connect/jdbc-connection
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - A JDBC connection is a securable object in Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/spark-data-sources
+  title: Spark data sources (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - The Spark Data Source API lets you read from and write to external databases directly from Databricks
+- url: https://docs.databricks.com/api/workspace/
+  title: Databricks REST API reference
+  checked: '2026-12-13'
+  expect:
+  - This reference contains information about the Databricks workspace-level application programming interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 재무팀은 외부 PostgreSQL 시스템에서 매일 정산 테이블을 받습니다. Databricks 노트북은 선택한 레코드를 관리되는 Delta 테이블에 적재해야 하지만, 데이터베이스 비밀번호는 노트북 코드에 노출되어서는 안 되며 노트북을 읽을 수 있는 사용자가 모든 소스 자격 증명에 자동으로 접근해서도 안 됩니다. 데이터 플랫폼 관리자는 직접 JDBC 액세스를 평가하고 있으며 반복 가능하고 범위가 제한된 연결 패턴이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -73,21 +101,25 @@ filtered = settlement.where("settlement_date >= '2026-12-12'")
 
 여러 계층에서 장애를 테스트하세요. 드라이버 로드 문제는 종속성 설치 또는 볼륨 액세스를 가리킵니다. 연결 시간 초과는 라우팅, DNS, 방화벽 또는 소스 가용성 문제를 가리킵니다. 인증 오류는 자격 증명 또는 소스 권한 문제를 가리킵니다. 스키마 매핑 오류는 호환되지 않는 소스 유형이나 노트북의 가정을 가리킵니다. 이러한 계층을 구분하면 온콜 엔지니어가 첫 대응으로 권한 범위를 넓히지 않고 조치할 수 있습니다. 연결 이름, 작업 실행, 소스 쿼리 구간 및 실패 유형을 기록하되 인시던트 티켓에 시크릿을 포함하지 마세요.
 
-## 흔한 실수
+:::predict 노트북은 작성자 계정으로 성공적으로 연결되지만 예약 작업에서는 실패합니다. 관리자는 어떤 ID를 확인해야 합니까?
+작업 실행 ID가 관리되는 연결과 외부 데이터베이스에서 작성자에게 부여된 권한과 같은지 비교합니다. 작업 컴퓨팅에서의 네트워크 도달성은 별도로 확인합니다. 개인 자격 증명을 노트북에 넣지 않습니다.
+:::
 
+:::warning 흔한 실수
 - **자격 증명을 노트북 리터럴에 입력하기.** 모든 노트북을 검사하는 데 액세스 검토가 의존하지 않도록 관리되는 연결을 사용하세요.
 - **연결 방향을 혼동하기.** Databricks JDBC 및 ODBC 드라이버는 Databricks에 연결하는 클라이언트용이고, Spark JDBC는 외부 데이터베이스에 연결할 수 있습니다.
 - **JDBC 소스가 행 수준 업데이트를 지원한다고 가정하기.** 문서화된 읽기 및 테이블 수준 쓰기 동작을 사용하거나 트랜잭션 DML에는 소스별 애플리케이션 경로를 사용하세요.
 - **임의의 쿼리 옵션을 허용하기.** 연결 허용 목록으로 옵션을 제한하고 연결 사용 권한을 좁게 부여하세요.
 - **매 실행마다 트랜잭션 테이블 전체를 추출하기.** 범위가 제한된 조건자나 워터마크를 사용하고 소스에 미치는 영향을 검증하세요.
 - **Spark 읽기 성공을 완전한 거버넌스로 간주하기.** 소스 권한, Unity Catalog 권한, 대상 권한 및 노트북 로그를 각각 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 노트북에서 소스로 연결하는 JDBC 액세스와 외부 클라이언트가 Databricks에 연결하는 경우를 구분합니다.
 - Unity Catalog 연결이 드라이버 정보와 자격 증명을 어떻게 관리하는지 설명합니다.
 - Spark JDBC API의 테이블 수준 쓰기 동작과 제한 사항을 파악합니다.
 - 외부 데이터를 Delta에 구체화해야 하는 작업에서 직접 수집 설계를 선택합니다.
+:::
 
 ## 요약
 

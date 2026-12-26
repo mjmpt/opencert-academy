@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription analytics team sees a 42-minute nightly customer rollup. A recent code change added a join and made the run slower, but the engineer is asked to tune Spark settings before the reporting deadline. The useful response is to locate the expensive stage, test one defensible change, and compare the same workload under controlled conditions.
+:::
 
 ## What you need to know
 
@@ -78,22 +78,26 @@ Run the same input with the baseline configuration, then test one change such as
 
 Do not disable AQE as a first response. The documented defaults enable several adaptive features, and Databricks says most workloads do not need configuration changes. If a static setting is justified, record the reason, runtime scope, and rollback value. Rerun after the change under comparable cluster load. Confirm output row counts and checksums as well as speed; a faster query with altered join semantics is a failed optimization. Where compute type, Photon, or autoscaling changes, treat those as separate experiments so results remain attributable.
 
-## Common pitfalls
+:::predict One task reads far more records than its peers and ends long after the rest. Would doubling every executor be the first experiment?
+Compare key frequencies, shuffle bytes and spill for the slow partition. Test a targeted distribution change on the same input and compare the longest task as well as total runtime.
+:::
 
+:::warning Common pitfalls
 - **Tuning from total runtime alone.** Inspect stage and task evidence to locate the bottleneck.
 - **Changing several variables together.** Keep experiments attributable by changing one setting at a time.
 - **Assuming AQE reorders joins.** Collect useful statistics and inspect the chosen plan when join order matters.
 - **Forcing a shuffle count before checking AQE.** Review the final plan and actual partition sizes first.
 - **Broadcasting an oversized relation.** Verify its size and join type before applying a hint.
 - **Calling a faster run successful without checking results.** Compare row counts and correctness alongside performance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read stage metrics to distinguish skew, excess tasks, shuffle pressure, and input volume.
 - Explain what AQE can adapt at runtime and what requires statistics or query changes.
 - Select a controlled measurement approach for a Spark configuration change.
 - Recognize the role of shuffle partitions and adaptive coalescing.
 - Recheck output correctness after optimizing runtime.
+:::
 
 ## Summary
 

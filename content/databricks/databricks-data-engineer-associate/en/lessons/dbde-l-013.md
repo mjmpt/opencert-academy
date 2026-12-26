@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor receives repeated point-of-sale events after store terminals reconnect. Finance also needs daily totals by store and product, while auditors require a reproducible explanation of how retries were handled. The data engineer must define the event identity before aggregation, preserve legitimate repeated sales, and make the output grain explicit.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,72 @@ The first operation expresses the retry identity. The aggregation then gives one
 
 For a stream, define event time and watermark explicitly. If exact duplicates include the event timestamp, `dropDuplicates(["store_id", "transaction_id", "event_time"])` can use that timestamp in the key with a watermark. If the intended duplicate key excludes event time, use the documented within-watermark operator and validate its lateness behavior for the selected runtime. A batch that is replayed should also be idempotent at the output boundary, so rerunning it does not double-count already published data.
 
-## Common pitfalls
+:::predict A distributor receives two identical copies of the same purchase order and a later revision with a new quantity. What does a distinct row count miss?
+It can remove the exact duplicate while leaving both versions. Define the order and line key, the authoritative revision sequence and a tie rule. Select the applicable version before adding quantities.
+:::
 
+```oca-lab
+{
+  "id": "dbde-013-review",
+  "type": "branch",
+  "title": "Reconcile a revised purchase order",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The older revision arrived last. Which field should determine the current order?",
+      "choices": [
+        {
+          "label": "Use the producer's verified revision sequence.",
+          "verdict": "best",
+          "outcome": "The correction remains current despite delayed delivery.",
+          "explain": "Arrival time can differ from business order.",
+          "next": "second"
+        },
+        {
+          "label": "Keep the last file received.",
+          "verdict": "avoid",
+          "outcome": "The older quantity replaces the correction.",
+          "explain": "Transport delays can reverse delivery order."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Two rows share a revision number but disagree on quantity. Which total is defensible?",
+      "choices": [
+        {
+          "label": "Use the larger quantity automatically.",
+          "verdict": "avoid",
+          "outcome": "The total includes an unsupported choice.",
+          "explain": "Quantity is not a revision indicator."
+        },
+        {
+          "label": "Hold the disputed line for source reconciliation.",
+          "verdict": "best",
+          "outcome": "The conflict remains visible before aggregation.",
+          "explain": "The revision rule gives no winner in this tie."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a transaction ID as globally unique.** Confirm whether the source scopes it by tenant or store before deduplicating.
 - **Collapsing corrections as retries.** Compare payload versions and use an ordered update rule when events can change.
 - **Adding a descriptive field to the group list casually.** Check that every grouping column belongs in the requested reporting grain.
 - **Using count when the metric means unique customers.** Choose the measure that matches the business definition.
 - **Ignoring null keys.** Route unidentifiable records through an explicit quarantine or remediation policy.
 - **Assuming the watermark preserves every late event.** Agree on lateness tolerance and reconcile events that fall outside it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define a deduplication key from the source contract.
 - Separate duplicate retries from changed records that require correction handling.
 - Infer output grain from aggregation grouping columns.
 - Distinguish batch deduplication from stateful stream deduplication with watermarks.
 - Validate that deduplication does not remove legitimate events or inflate totals.
+:::
 
 ## Summary
 

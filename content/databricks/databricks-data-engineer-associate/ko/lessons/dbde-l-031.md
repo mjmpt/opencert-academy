@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-031
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-2
+lang: ko
 title: Unity Catalog 권한 계층 추적
 summary: 선택한 거버넌스 목표에 맞춰 Unity Catalog 보안 제어를 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts
+  title: Unity Catalog permissions model concepts
+  checked: '2026-12-13'
+  expect:
+  - Privilege inheritance is a key feature of the Unity Catalog permissions model
+  - These inheritance rules apply whether you assign a privilege manually
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/
+  title: Manage privileges in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - This page explains how to grant, revoke, and inspect privileges
+  - Privileges can be granted by any of the following
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 의료 네트워크에는 환자 운영 데이터가 포함된 Unity Catalog 테이블이 40개 있습니다. 감사 결과, 몇 달 전에 광범위한 카탈로그 권한이 추가되어 분석가들이 새 스키마 하나를 쿼리할 수 있는 것으로 확인되었습니다. 플랫폼 팀은 누가 액세스 권한을 부여할 수 있는지, 권한이 새 테이블에 어떻게 상속되는지, 관련 없는 액세스에 영향을 주지 않고 의도하지 않은 권한을 제거하는 방법을 설명해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -71,22 +96,72 @@ GRANT SELECT ON SCHEMA clinical.curated TO `analyst-readers`;
 
 성공한 `SHOW GRANTS` 출력이 호출자에게 항상 완전한 답을 제공하는 것은 아닙니다. 표시 여부는 권한에 따라 달라지며, `MANAGE`이 있는 사용자의 `INFORMATION_SCHEMA` 동작에는 문서화된 제한 사항이 있습니다. 모든 권한 부여를 확인하는 작업이라면 적절한 감사 ID로 지원되는 SQL 명령이나 Catalog Explorer를 사용하세요. 검사 쿼리를 실행하기 위해 액세스 범위를 넓히지 마세요.
 
-## 흔히 발생하는 문제
+:::predict 사용자는 `clinical.curated`를 쿼리할 수 있지만 그룹 권한 부여 후 그곳에 만든 테이블은 읽지 못합니다. `SHOW GRANTS`에는 `USE SCHEMA`와 `SELECT ON SCHEMA`가 `analyst-readers`에 부여된 것으로 나옵니다. 제한된 스키마에는 계속 접근할 수 없습니다. 다음에 무엇을 확인해야 합니까?
+사용자가 `analyst-readers`의 유효 구성원인지 확인하고 대표 구성원으로 새 테이블을 테스트합니다. 접근 차이가 계속되면 직접 권한, 상위 권한, 소유권을 살펴봅니다. 제한된 스키마는 유용한 부정 대조군입니다. 권한 검사만 편하게 하려고 카탈로그 권한을 넓히지 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-031-schema-grant-branch",
+  "type": "branch",
+  "title": "상속된 스키마 접근 검증",
+  "start": "grant",
+  "nodes": {
+    "grant": {
+      "prompt": "`analyst-readers`에는 `USE SCHEMA`와 `SELECT ON SCHEMA`가 `clinical.curated`에 부여되어 있습니다. 하지만 구성원 한 명은 최근 만든 테이블에 접근할 수 없다고 합니다. 먼저 어떤 증거를 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "모든 테이블에 더 쉽게 접근하도록 그룹에 `SELECT ON CATALOG`를 부여한다.",
+          "verdict": "avoid",
+          "outcome": "요청된 스키마 범위를 넘어 접근 권한이 확장됩니다.",
+          "explain": "문제는 한 스키마의 새 테이블에 한정됩니다. 카탈로그 전체 권한은 필요 범위보다 넓으며 구성원 여부나 객체별 접근 문제를 진단하지도 않습니다."
+        },
+        {
+          "label": "유효 그룹 구성원을 확인하고 대표 구성원으로 새 테이블을 테스트한 뒤, 필요하면 직접 권한과 상위 권한을 살펴본다.",
+          "verdict": "best",
+          "outcome": "영향을 받은 객체에서 상속된 접근을 확인합니다.",
+          "explain": "기존 스키마 권한을 사용자의 유효 ID와 새 테이블에 대해 평가해야 합니다. 제한된 스키마를 부정 대조군으로 사용할 수 있습니다.",
+          "next": "control"
+        }
+      ]
+    },
+    "control": {
+      "prompt": "같은 구성원이 새 테이블은 읽을 수 있지만 제한된 스키마는 읽을 수 없습니다. 변경 기록에 무엇을 남기고 다음에 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "주체, 스키마 범위, 권한, 승인자, 테스트 결과를 기록하고 제한된 스키마는 변경하지 않는다.",
+          "verdict": "best",
+          "outcome": "요청된 접근을 경계를 넓히지 않고 검증했습니다.",
+          "explain": "부정 대조군으로 권한이 제한된 스키마까지 의도치 않게 확장되지 않았음을 확인합니다. 증거를 보존하고 관련 없는 권한 변경은 피합니다."
+        },
+        {
+          "label": "두 테스트 결과를 같게 만들기 위해 제한된 스키마에 직접 권한을 추가한다.",
+          "verdict": "avoid",
+          "outcome": "부정 대조군이 승인되지 않은 접근 확장이 됩니다.",
+          "explain": "스키마 경계가 다르면 결과가 다른 것이 정상입니다. 별도로 승인된 요청 없이는 제한된 스키마를 변경하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **`USE CATALOG`을 읽기 권한으로 취급함.** 컨테이너 사용을 허용합니다. 객체 권한은 별도로 부여하세요.
 - **메타스토어에 부여한 권한이 테이블까지 상속된다고 가정함.** 대부분의 메타스토어 권한은 범위가 메타스토어 작업으로 제한됩니다. 예외 목록을 확인하세요.
 - **표시된 테이블 권한만 취소함.** 상위 객체 또는 그룹 권한으로 계속 액세스할 수 있습니다. 모든 경로를 추적하세요.
 - **`MANAGE`을 `SELECT`로 취급함.** 권한을 관리하는 기능이며 데이터 액세스가 자동으로 부여되지는 않습니다.
 - **소유권이 상속된다고 예상함.** 소유자는 하위 객체를 관리할 수 있지만 하위 객체의 소유자가 되지는 않습니다.
 - **편의를 위해 `ALL PRIVILEGES`을 사용함.** 필요한 작업만 지정해 권한을 부여하고 특수 권한의 경계를 검토하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 카탈로그 및 스키마 권한이 기존 및 미래의 하위 객체에 어떻게 적용되는지 추적합니다.
 - 사용 권한과 `SELECT` 같은 데이터 권한을 구분합니다.
 - 누가 보안 객체의 권한을 부여하거나 취소할 수 있는지 파악합니다.
 - 권한을 성공적으로 취소해도 다른 액세스 경로가 남을 수 있는 이유를 설명합니다.
 - 일반 권한 부여와 DENY 정책을 구분하고 베타 상태를 파악합니다.
+:::
 
 ## 요약
 

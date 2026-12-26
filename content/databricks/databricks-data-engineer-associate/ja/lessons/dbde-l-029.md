@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-029
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-5
+lang: ja
 title: コンピュートの起動、ライブラリ、メモリの障害を追跡する
 summary: コンピュートの起動、ライブラリ、メモリの障害を追跡する。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/compute/troubleshooting
+  title: Troubleshoot compute issues
+  checked: '2026-12-13'
+  expect:
+  - topics in this article relate to compute start-up issues
+  - library installation errors
+  - network configuration must allow compute node instances
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues
+  title: Spark memory issues
+  checked: '2026-12-13'
+  expect:
+  - When executors run out of memory
+  - doubling the memory per core
+  - Too few shuffle partitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 金融サービスチームから、夜間の照合ジョブが3回失敗したとの報告がありました。月曜日はクラスターが起動中の状態から進まず、火曜日は新たに追加したPythonパッケージのインストールに失敗し、水曜日は大規模な集約処理中にエグゼキューターが消失しました。運用責任者は、コンピュートを変更したり本番処理を再試行したりする前に、プロビジョニングの問題、環境の問題、実行時のメモリの問題をデータエンジニアに切り分けてもらう必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -63,21 +90,25 @@ next_action: validate skew mitigation on a sampled nonproduction run
 
 チームは承認済みの代表サンプルを再実行し、タスク分布とメモリメトリクスを比較してから、管理下での本番再試行を予定します。証拠がドライバーの問題を示す場合は、ワーカーをスケールするのではなく、ドライバーログと使用状況を調べます。次のインシデントで有用な基準値を得られるよう、すべての変更を診断した原因に結び付けます。
 
-## よくある落とし穴
+:::predict 3 回のジョブ実行で異なる失敗がありました。月曜日はタスク開始前のノード確保で停止し、火曜日は Libraries タブにパッケージのインストールエラーが表示され、水曜日は開始後にシャッフルステージでタスク失敗を繰り返し、特定のキー範囲へ集中していました。3 件すべてに同じ修復を適用すべきですか？
+共通の修復を一括適用しません。月曜日はコンピュート確保、火曜日は依存関係またはリポジトリからのインストール、水曜日はワークロード実行として調べ、それぞれの実行イベント、ライブラリ、タスク、エグゼキューターの証拠を使います。疑わしい修正は承認済みのステージングまたはサンプル実行で試します。ワーカー増強でパッケージ問題や偏りを隠さないよう、実行 ID と診断を個別に保ちます。
+:::
 
+:::warning よくある落とし穴
 - **すべてのクラスターエラーをアプリケーションエラーとして扱う。** Sparkのタスク動作を調べる前に、コンピュートが実行状態に到達したか確認します。
 - **失敗したコンピュートを無条件に再起動する。** 証拠が置き換わる前に、イベントログとインストーラー出力を取得します。
 - **すべてのノードをすぐ大型化する。** メモリ圧迫を確認し、ドライバーとエグゼキューターのどちらが影響を受けているか特定します。
 - **ライブラリに必要なリポジトリやネットワークへのアクセスを無視する。** 開発者のワークステーションだけでなく、コンピュートネットワークからテストします。
 - **最後に表示される一般的な例外だけを読む。** 失敗したステージ、タスク、エグゼキューターログを詳しく調べ、最初の障害を見つけます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 起動時、環境設定時、タスク実行時のどの段階で起きたかに基づいて障害を分類する。
 - 起動障害をイベントログとインフラストラクチャの接続確認に結び付ける。
 - ライブラリのインストール詳細を使って、パッケージとリポジトリの問題を調査する。
 - エグゼキューターの消失を、失敗したタスク、ログ、イベント、ワークロードの形状と関連付ける。
 - 対処方法を選ぶ前に、ドライバーの負荷とエグゼキューターのメモリ圧迫を区別する。
+:::
 
 ## まとめ
 

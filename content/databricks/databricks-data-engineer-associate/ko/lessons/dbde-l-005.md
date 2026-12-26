@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-005
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-3
+lang: ko
 title: Auto Loader 스키마 적용 및 진화 관리
 summary: Auto Loader를 운영할 때 스키마 추론, 스키마 진화, 구조 복구된 값, 체크포인트 진행 상태를 구분합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - cloudFiles.schemaEvolutionMode
+  - schemaLocation
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/type-widening
+  title: Automatic type widening with Auto Loader
+  expect:
+  - addNewColumnsWithTypeWidening
+  - Public Preview in Databricks Runtime 16.4
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## 시나리오
+:::brief 시나리오
 물류 회사가 Auto Loader로 운송업체 이벤트 파일을 수집합니다. 한 운송업체는 JSON 레코드에 `dock_code`를 추가하고, 다른 운송업체는 합의된 스키마에서 정수로 지정한 위치에 문자열을 보냅니다. 아침 배송 시간대에 파이프라인이 중단됩니다. 엔지니어는 추론 위치를 파악하고, 진화 모드를 선택한 다음, 예상치 못한 데이터를 버리지 않고 재시작해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -61,20 +87,24 @@ source = (spark.readStream
 
 구조 복구 데이터 필드는 증거로 사용하고, 스키마 관리를 영구적으로 대체하는 수단으로 사용하지 마세요. 구조 복구된 값을 샘플링하고, 원본 파일별로 그룹화하며, 예상치 못한 키를 담당자에게 보고하는 검토 쿼리를 작성하세요. 계약을 업데이트한 후 필드를 유형이 지정된 열로 승격하고 회귀 테스트용 픽스처를 보관하세요. 그러면 다음 파이프라인 변경을 위한 구체적인 입력 예시가 마련됩니다. 픽스처는 대표성을 유지하되 고객 비밀이나 불필요한 개인 데이터는 포함하지 마세요.
 
-## 흔히 발생하는 문제
+:::predict 프로듀서가 필드를 추가하자 스트림이 변경 지점에서 멈춥니다. 동료는 체크포인트를 삭제하자고 합니다. 운영자는 먼저 어떤 정보를 확보해야 합니까?
+감지된 스키마, 구성된 진화 동작, 실제 오류를 살펴봅니다. 새 필드가 대상에 승인되었는지 판단합니다. 스키마 변경을 해결하는 동안 처리 상태를 보존합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **스키마 추론을 유형 적용으로 취급합니다.** 후속 단계에서 데이터 유형과 비즈니스 제약 조건을 검증하세요.
 - **스키마 또는 체크포인트 위치를 공유합니다.** 서로 독립적인 모든 원본 워크로드의 상태를 분리하세요.
 - **추가 모드가 기존 유형을 변경할 것으로 예상합니다.** 유형 변경을 계약 변경 사항으로 처리하세요.
 - **예상되는 재시작을 무시합니다.** 작업 복구를 구성하고 반복 실패에 알림을 설정하세요.
 - **데이터 손실 가능성을 고려하지 않고 `none`을 선택합니다.** 구조 복구를 구성하지 않으면 새 필드가 무시될 수 있습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Auto Loader가 스키마와 스트리밍 진행 상태를 저장하는 위치를 파악합니다.
 - 각 진화 모드에서 새 필드가 나타날 때의 동작을 예측합니다.
 - 추가 열 진화와 유형 변경을 구분합니다.
 - 증거를 보존하고 후속 단계의 영향을 제어하는 재시작 및 구조 복구 전략을 선택합니다.
+:::
 
 ## 요약
 

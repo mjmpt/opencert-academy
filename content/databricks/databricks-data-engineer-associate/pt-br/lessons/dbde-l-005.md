@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-005
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-3
+lang: pt-br
 title: Gerenciar a aplicação e a evolução de esquemas do Auto Loader
-summary: Separe a inferência de esquema, a evolução de esquema, os valores resgatados e o progresso do checkpoint ao operar
-  o Auto Loader.
+summary: Separe a inferência de esquema, a evolução de esquema, os valores resgatados e o progresso do checkpoint ao operar o Auto Loader.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - cloudFiles.schemaEvolutionMode
+  - schemaLocation
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/type-widening
+  title: Automatic type widening with Auto Loader
+  expect:
+  - addNewColumnsWithTypeWidening
+  - Public Preview in Databricks Runtime 16.4
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## Cenário
+:::brief Cenário
 Uma empresa de logística ingere arquivos de eventos de transportadoras com o Auto Loader. Uma transportadora adiciona `dock_code` aos registros JSON, enquanto outra envia uma string onde o esquema acordado especifica um inteiro. O pipeline para durante o período da manhã reservado às entregas. O engenheiro precisa entender onde ocorre a inferência, escolher um modo de evolução e reiniciar sem descartar dados inesperados.
+:::
 
 ## O que você precisa saber
 
@@ -62,20 +87,24 @@ A evolução do esquema deve ter um responsável. O produtor de dados é respons
 
 Use o campo de dados resgatados como evidência, não como substituto permanente do gerenciamento de esquemas. Crie uma consulta de revisão que amostre os valores resgatados, agrupe-os por arquivo de origem e informe as chaves inesperadas ao responsável. Depois que o contrato for atualizado, promova os campos para colunas tipadas e mantenha uma amostra de regressão. Isso oferece um exemplo concreto de entrada para a próxima mudança no pipeline. Mantenha a amostra representativa, mas sem segredos de clientes ou dados pessoais desnecessários.
 
-## Armadilhas comuns
+:::predict Um produtor adiciona um campo e o fluxo para nessa alteração. Um colega quer excluir o checkpoint. Que informações o operador deve obter primeiro?
+Inspecione o esquema detectado, o comportamento configurado para evolução e o erro real. Decida se o campo foi aprovado para o destino. Preserve o estado de processamento enquanto a alteração de esquema é resolvida.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar a inferência de esquema como aplicação de tipos.** Valide os tipos de dados e as restrições de negócio downstream.
 - **Compartilhar locais de esquema ou checkpoint.** Isole o estado de cada carga de trabalho de origem independente.
 - **Esperar que um modo aditivo altere tipos existentes.** Trate mudanças de tipo como eventos do contrato.
 - **Ignorar a reinicialização esperada.** Configure a recuperação do trabalho e gere alertas para falhas repetidas.
 - **Escolher `none` sem considerar a perda de dados.** Novos campos podem ser ignorados, a menos que o resgate esteja configurado.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique onde o Auto Loader persiste o esquema e o progresso do streaming.
 - Preveja o comportamento quando surgir um novo campo em cada modo de evolução.
 - Diferencie a evolução aditiva de colunas de uma mudança de tipo.
 - Selecione uma estratégia de reinicialização e resgate que preserve evidências e controle o impacto downstream.
+:::
 
 ## Resumo
 

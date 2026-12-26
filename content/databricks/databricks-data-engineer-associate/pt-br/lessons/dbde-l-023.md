@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-023
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-3
+lang: pt-br
 title: Promover recursos do bundle entre destinos de workspace
 summary: Promover recursos do bundle entre destinos de workspace.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Declarative Automation Bundles configuration
+  checked: '2026-12-13'
+  expect:
+  - databricks.yml
+  - databricks bundle deploy -t prod
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/overrides
+  title: Override with target settings
+  checked: '2026-12-13'
+  expect:
+  - takes precedence over
+  - target settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de dados da área da saúde aprovou um pipeline diário de sinistros em seu workspace de desenvolvimento. Agora, a equipe precisa testar as mesmas definições de recursos em um workspace de qualidade e, posteriormente, promovê-las para produção. Em versões anteriores, notebooks e configurações de tarefas eram copiados manualmente, o que resultava em agendamentos e políticas de novas tentativas diferentes em cada workspace. O gerente de releases quer um único bundle declarativo, destinos de implantação explícitos e uma separação clara entre promover configurações e mover dados.
+:::
 
 ## O que você precisa saber
 
@@ -76,22 +101,72 @@ Após a aprovação, a promoção para produção faz checkout do mesmo commit t
 | Implantar em produção | A mesma revisão do bundle em produção | Commit, destino, identidade, resultado da implantação |
 | Verificar a operação | Comportamento em tempo de execução e resultados dos dados | Execução da tarefa, verificações de dados, registro de incidente se necessário |
 
-## Erros comuns
+:::predict O commit `a71c9d2` passou nos testes de aceitação do workspace de teste, mas uma edição posterior alterou a política de novas tentativas do job antes do comando de produção. O registro de lançamento ainda aponta para `a71c9d2`. Que evidência falta e o que deve acontecer?
+A origem de produção já não corresponde à revisão testada; portanto, a aceitação existente não cobre a política de tentativas editada. Crie e revise um novo commit, implante essa mesma revisão no ambiente de teste, repita a aceitação e só então promova-a após aprovação. Mantenha a implantação de produção parada até que as revisões testada e implantada coincidam.
+:::
 
+```oca-lab
+{
+  "id": "dbde-023-promotion-branch",
+  "type": "branch",
+  "title": "Promova a revisão aprovada do bundle",
+  "start": "test",
+  "nodes": {
+    "test": {
+      "prompt": "O commit a71c9d2 passou na aceitação de teste, mas a ramificação agora contém uma alteração não testada na política de tentativas. O que o responsável pelo lançamento deve fazer?",
+      "choices": [
+        {
+          "label": "Implantar a ramificação editada em produção porque o bundle já passou na validação.",
+          "verdict": "avoid",
+          "outcome": "A produção receberia uma revisão não testada",
+          "explain": "A validação e a aceitação de a71c9d2 não abrangem a alteração posterior na política de tentativas. Uma verificação de configuração bem-sucedida não prova que o comportamento alterado passou nos testes."
+        },
+        {
+          "label": "Crie e revise um novo commit, implante esse mesmo commit no ambiente de teste e repita os testes de aceitação.",
+          "verdict": "best",
+          "outcome": "A evidência de teste pode ser vinculada à revisão candidata",
+          "explain": "A promoção é justificável quando a revisão testada é a mesma aprovada para produção. A política de tentativas alterada precisa de evidência própria de aceitação.",
+          "next": "production"
+        }
+      ]
+    },
+    "production": {
+      "prompt": "O novo commit passa no teste. Durante a validação, o destino de produção informa um host de workspace inesperado. Qual é a próxima ação de lançamento?",
+      "choices": [
+        {
+          "label": "Pare, confira o host e a identidade do destino com o chamado de lançamento e valide novamente antes da implantação.",
+          "verdict": "best",
+          "outcome": "O destino de produção é verificado antes de qualquer alteração",
+          "explain": "O rótulo do destino não comprova a identidade do workspace. Resolva a divergência do host enquanto nenhum recurso de produção tiver sido alterado."
+        },
+        {
+          "label": "Implante mesmo assim e confira o workspace depois que os recursos aparecerem.",
+          "verdict": "avoid",
+          "outcome": "Um bundle válido poderia ser aplicado ao workspace errado",
+          "explain": "Inspecionar depois da implantação é tarde demais para impedir uma gravação no destino incorreto. Confirme a identidade efetiva antes da implantação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Copiar recursos manualmente entre workspaces.** Implante a revisão aprovada do bundle em cada destino pretendido.
 - **Presumir que o rótulo do destino identifica o workspace.** Verifique o host efetivo e a identidade autenticada antes de implantar.
 - **Tratar a promoção de recursos como promoção de dados.** Gerencie conjuntos de dados, esquemas e dados de teste com um plano de dados separado.
 - **Testar um commit e implantar outro.** Promova a mesma revisão aprovada do código-fonte que passou nas verificações de aceitação.
 - **Dar ao pipeline de teste acesso de gravação à produção.** Use catálogos específicos para cada ambiente e identidades de implantação com privilégios mínimos.
 - **Presumir que todas as substituições de destino são combinadas automaticamente.** Faça a correspondência correta das chaves dos recursos e inspecione a configuração resolvida.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como os destinos de bundle representam contextos de implantação.
 - Escolha uma abordagem que promova recursos aprovados entre workspaces de forma consistente.
 - Identifique por que é necessário verificar tanto a identidade do workspace quanto a seleção do destino.
 - Diferencie a implantação de ativos do workspace da movimentação ou migração de dados.
 - Descreva como as configurações no nível do destino afetam a configuração compartilhada dos recursos.
+:::
 
 ## Resumo
 

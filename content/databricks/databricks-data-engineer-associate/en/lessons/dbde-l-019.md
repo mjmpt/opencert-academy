@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives inventory exports from stores at uneven times. The analytics team currently launches a refresh every ten minutes, often before the last store has uploaded its file. The data owner wants a job to start in response to a meaningful readiness signal while retaining a predictable fallback for the morning report.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,26 @@ For a downstream gold refresh, imagine that `retail.silver.inventory` and `retai
 
 A scheduled 05:30 reconciliation can remain as a deliberate safety net, but it should be designed to tolerate no new data. If multiple triggers are supported for the job configuration in use, make the fallback explicit and monitor which trigger caused each run. Avoid a tight schedule as a workaround for unclear source readiness. It creates repeated idle starts and obscures the actual arrival delay. For all three approaches, assign a service principal or job owner with only the permissions needed to read the monitored data and write the target.
 
-## Common pitfalls
+:::predict A file arrival starts the inventory job before the last warehouse has delivered. What should the trigger and the workflow each do?
+Use arrival to start a readiness check. Reconcile warehouse identifiers against the manifest before processing the complete batch. Repeated notifications should resolve to the same delivery window.
+:::
 
+:::warning Common pitfalls
 - Choosing a schedule for highly irregular arrivals, then repeatedly launching empty work. Use an arrival or table event when the input event is the real readiness signal.
 - Assuming file arrival fires at the instant a cloud object is written. Treat its polling behavior as eventual and design around a reasonable delay.
 - Watching a broad storage root that includes temporary or unrelated files. Scope the path to the producer's contract and validate the manifest.
 - Selecting all tables updated when one table changes rarely. Confirm the cadence of every monitored input first.
 - Selecting any table updated when the consumer needs a consistent pair. Use a coordinated readiness condition or validate input versions.
 - Treating a trigger as duplicate protection. Record processed batch or version identifiers and make task effects repeatable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match time-based requirements to a schedule and irregular source delivery to an event trigger.
 - Distinguish files arriving in a Unity Catalog location from updates to governed tables.
 - Interpret any-table and all-table conditions according to the data contract.
 - Recognize that trigger delay and job concurrency affect observed start time.
 - Separate the trigger signal from task-level quality and completeness checks.
+:::
 
 ## Summary
 

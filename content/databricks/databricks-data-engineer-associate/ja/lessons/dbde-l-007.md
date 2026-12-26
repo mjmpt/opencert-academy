@@ -1,14 +1,42 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-007
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-5
+lang: ja
 title: ガバナンスされたJDBCでノートブックを外部データベースに接続する
 summary: Unity CatalogのJDBC接続を使用して、Databricksワークロードからサポート対象の外部データベースのデータを読み書きします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/connect/jdbc-connection
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - A JDBC connection is a securable object in Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/spark-data-sources
+  title: Spark data sources (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - The Spark Data Source API lets you read from and write to external databases directly from Databricks
+- url: https://docs.databricks.com/api/workspace/
+  title: Databricks REST API reference
+  checked: '2026-12-13'
+  expect:
+  - This reference contains information about the Databricks workspace-level application programming interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある財務チームは、外部のPostgreSQLシステムから日次決済テーブルを受け取ります。Databricksノートブックでは、選択したレコードをガバナンスされたDeltaテーブルに取り込む必要があります。一方、データベースのパスワードはノートブックのコードに含めず、ノートブックの閲覧者がすべてのソース認証情報に自動的にアクセスできないようにする必要があります。データプラットフォーム管理者は、直接JDBCアクセスを評価し、再現可能で限定的な接続パターンを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -73,21 +101,25 @@ filtered = settlement.where("settlement_date >= '2026-12-12'")
 
 複数の層で障害をテストします。ドライバーの読み込み問題は、依存関係のインストールまたはボリュームへのアクセスを示します。接続タイムアウトは、ルーティング、DNS、ファイアウォール、またはソースの可用性を示します。認証エラーは、認証情報またはソース権限を示します。スキーママッピングエラーは、互換性のないソース型またはノートブック内の前提を示します。こうした層を見分けることで、オンコール担当者は最初の対応として権限を広げずに対処できます。接続名、タスク実行、ソースクエリーの対象期間、障害カテゴリを記録し、インシデントチケットにシークレットを含めないでください。
 
-## よくある落とし穴
+:::predict ノートブックは作成者の操作では接続できますが、スケジュールジョブでは失敗します。管理者はどの ID を確認すべきですか？
+ジョブの実行 ID と、管理対象接続および外部データベースに対する作成者の権限を比較します。ジョブ用コンピュートからのネットワーク到達性も別途確認します。個人の認証情報をノートブックに保存しないでください。
+:::
 
+:::warning よくある落とし穴
 - **ノートブックのリテラル値に認証情報を記述する。** ガバナンスされた接続を使い、すべてのノートブックを走査しなくてもアクセスをレビューできるようにします。
 - **接続の方向を混同する。** Databricks JDBCおよびODBCドライバーはDatabricksに接続するクライアント向けです。Spark JDBCは外部データベースへの接続に使えます。
 - **JDBCソースが行レベル更新をサポートすると想定する。** 文書化された読み取りおよびテーブルレベルの書き込み動作を使うか、トランザクションDMLにはソース固有のアプリケーション経路を使います。
 - **任意のクエリーオプションを許可する。** 接続の許可リストでオプションを制限し、接続の使用権限を狭く付与します。
 - **実行のたびにトランザクションテーブル全体を抽出する。** 範囲を限定した述語またはウォーターマークを使い、ソースへの影響を検証します。
 - **Spark読み取りが成功すればガバナンスも完了したとみなす。** ソース権限、Unity Catalog権限、出力先の権限、ノートブックのログ記録を個別に確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ノートブックからソースへのJDBCアクセスと、外部クライアントからDatabricksへの接続を区別する。
 - Unity Catalog接続がドライバーの詳細と認証情報をどのようにガバナンスするか説明する。
 - Spark JDBC APIのテーブルレベル書き込みの動作と制限を認識する。
 - タスクでDeltaへの外部データの実体化が必要な場合に、直接取り込み方式を選択する。
+:::
 
 ## まとめ
 

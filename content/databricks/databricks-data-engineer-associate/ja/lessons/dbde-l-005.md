@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-005
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-3
+lang: ja
 title: Auto Loaderのスキーマ適用と進化を管理する
 summary: Auto Loaderの運用時に、スキーマ推論、スキーマ進化、レスキューされた値、チェックポイントの進捗を区別します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - cloudFiles.schemaEvolutionMode
+  - schemaLocation
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/type-widening
+  title: Automatic type widening with Auto Loader
+  expect:
+  - addNewColumnsWithTypeWidening
+  - Public Preview in Databricks Runtime 16.4
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## シナリオ
+:::brief シナリオ
 ある物流会社は、Auto Loaderで運送業者のイベントファイルを取り込みます。ある運送業者はJSONレコードに`dock_code`を追加しますが、別の運送業者は合意済みスキーマで整数と定められている値を文字列として送信します。午前の配送時間帯にパイプラインが停止します。エンジニアは、推論情報の保存場所を理解し、進化モードを選択して、予期しないデータを破棄せずに再起動する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -61,20 +87,24 @@ source = (spark.readStream
 
 レスキューデータフィールドは証拠として使い、スキーマ管理の恒久的な代替にはしないでください。レスキューされた値をサンプリングし、ソースファイルごとにグループ化して、予期しないキーを責任者に報告するレビュー用クエリを作成します。契約が更新されたら、フィールドを型付き列に昇格させ、回帰テスト用のフィクスチャを保持します。これにより、次のパイプライン変更で具体的な入力例を利用できます。フィクスチャは代表的なものにしつつ、顧客の秘密情報や不要な個人データは含めないでください。
 
-## よくある落とし穴
+:::predict 生成元がフィールドを追加したため、ストリームがその変更箇所で停止しました。チームメンバーはチェックポイントを削除したいと言っています。運用担当者はまず何を確認すべきですか？
+検出されたスキーマ、設定済みのスキーマ進化動作、実際のエラーを調べます。そのフィールドがターゲットで承認されているか判断してください。スキーマ変更の解決中は処理状態を保持します。
+:::
 
+:::warning よくある落とし穴
 - **スキーマ推論を型の強制とみなす。** 下流でデータ型とビジネス上の制約を検証します。
 - **スキーマまたはチェックポイントの保存場所を共有する。** 独立した各ソースワークロードの状態を分離します。
 - **追加モードで既存の型も変わると期待する。** 型変更は契約上のイベントとして扱います。
 - **想定される再起動を無視する。** ジョブの復旧を設定し、繰り返される失敗にアラートを設定します。
 - **データ損失を考慮せずに`none`を選ぶ。** レスキューを設定しない限り、新しいフィールドは無視されることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Auto Loaderがスキーマとストリーミングの進捗をどこに保持するかを特定する。
 - 各進化モードで新しいフィールドが出現したときの動作を予測する。
 - 列の追加による進化と型変更を区別する。
 - 証拠を保持し、下流への影響を制御する再起動およびレスキュー戦略を選ぶ。
+:::
 
 ## まとめ
 

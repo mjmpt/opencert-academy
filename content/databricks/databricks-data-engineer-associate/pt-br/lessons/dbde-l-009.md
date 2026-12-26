@@ -1,15 +1,48 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-009
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-7
+lang: pt-br
 title: Armazene dados JSON em evolução e arquivos opacos em Delta com governança
-summary: Escolha entre análise sintática com tipos, VARIANT ou armazenamento binário para entradas semiestruturadas e não
-  estruturadas.
+summary: Escolha entre análise sintática com tipos, VARIANT ou armazenamento binário para entradas semiestruturadas e não estruturadas.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/semi-structured
+  title: Model semi-structured data (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - semi-structured data
+- url: https://docs.databricks.com/aws/en/ingestion/variant
+  title: Ingest data as semi-structured variant type (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - you can use the VARIANT type to ingest semi-structured data
+- url: https://docs.databricks.com/aws/en/ldp/from-json-schema-evolution
+  title: Infer and evolve the schema using from_json in pipelines (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - You want to enforce your data schema
+  - VARIANT is particularly well-suited to holding data that does not need to be schematized
+- url: https://docs.databricks.com/aws/en/query/formats/binary
+  title: Read binary files (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - reads binary files and converts each file into a single record
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de logística recebe eventos JSON de centenas de parceiros. A maioria envia os mesmos campos de remessa, mas alguns acrescentam atributos aninhados sem aviso. A equipe de governança de dados quer manter o payload original para investigação, enquanto os analistas precisam de colunas confiáveis para o status da remessa e o horário de chegada. Um fluxo de trabalho separado recebe documentos de entrega digitalizados que não podem ser tratados como registros JSON. A equipe de engenharia precisa selecionar uma representação de armazenamento para ambos os fluxos.
+:::
 
 ## O que você precisa saber
 
@@ -81,21 +114,25 @@ Uma alteração de esquema também pode ser uma renomeação ou mudança de tipo
 
 Para fluxos de alto valor, acompanhe as contagens por resultado da análise: válido, campo obrigatório ausente, tipo inválido e esquema desconhecido. Gere alertas quando essas proporções mudarem. Um pipeline que permanece em estado saudável enquanto envia metade de suas linhas para a quarentena não está saudável. Inclua as permissões das tabelas na revisão para que os analistas possam consultar dados refinados sem obter acesso amplo a payloads brutos ou documentos de origem. Assim, o armazenamento governado pode coexistir com formatos de entrada flexíveis.
 
-## Erros comuns
+:::predict Um campo JSON muda de número para objeto aninhado. A origem também fornece arquivos de imagem. A equipe deve forçar as duas entradas pelo analisador numérico antigo?
+Preserve os payloads originais e registre a incompatibilidade de esquema para revisão. Mantenha o conteúdo binário separado da análise de JSON e vincule-o ao registro por identificadores de arquivo estáveis.
+:::
 
+:::warning Erros comuns
 - **Presumir que VARIANT significa validação de esquema.** Adicione verificações explícitas às transformações refinadas.
 - **Usar VARIANT para PDFs ou imagens.** Use um padrão de armazenamento de arquivos ou binário para conteúdo opaco.
 - **Evoluir o analisador sem evoluir o destino Delta.** Configure ou altere deliberadamente cada limite de esquema.
 - **Manter somente as colunas extraídas.** Preserve o contexto de origem quando as necessidades de auditoria e reprocessamento exigirem.
 - **Descartar linhas malformadas com um filtro sem registrá-las.** Encaminhe as falhas para uma quarentena controlada e monitore-as.
 - **Expor payloads brutos a todos os consumidores.** Conceda acesso às tabelas refinadas e ao armazenamento bruto separadamente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione VARIANT para JSON semiestruturado flexível e campos tipados para esquemas estáveis e validados.
 - Reconheça os requisitos de formato e suporte do runtime para VARIANT.
 - Explique por que os esquemas do analisador, da ingestão e do destino Delta evoluem de forma independente.
 - Diferencie registros semiestruturados de arquivos opacos não estruturados.
+:::
 
 ## Resumo
 

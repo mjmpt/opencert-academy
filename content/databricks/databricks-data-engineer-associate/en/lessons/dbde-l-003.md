@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics team receives carrier delivery files in cloud object storage throughout the day. The current notebook lists the full directory and reloads every file on each run, creating duplicate records and long runtimes. The operator must select an incremental ingestion pattern, preserve restart state, and decide how new columns should be handled before the data enters a governed Bronze table.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,25 @@ FORMAT_OPTIONS ('multiLine' = 'false');
 
 The operator should confirm that the platform accepts the chosen format options for the specific data, and that the table's column structure matches the incoming records. Test repeat execution and an additional file so the team understands how the load history behaves. If a partner reissues a corrected file under a new name, the job may ingest it as a new file. That correction policy belongs in the downstream data model, not in an assumption about file tracking.
 
-## Common pitfalls
+:::predict The source publishes a corrected file under its old name. Yesterday's records already reached the target. What must a recovery plan identify before resetting ingestion state?
+Identify the corrected delivery, affected business keys and earlier writes. Decide how corrected rows replace those versions. Replaying a directory can repeat unrelated history.
+:::
 
+:::warning Common pitfalls
 - **Rereading the entire source path on every run.** Use an incremental mechanism with durable progress state.
 - **Reusing or deleting a checkpoint casually.** Treat checkpoint and schema locations as pipeline state with clear ownership.
 - **Assuming file idempotence equals business-event deduplication.** Different files can contain the same logical event.
 - **Allowing schema changes without a defined response.** Set evolution behavior and validate type changes.
 - **Choosing notifications without owning their cloud prerequisites.** Verify permissions, setup, and maintenance responsibilities.
 - **Assuming successful ingestion means valid data.** Monitor counts, malformed records, freshness, and downstream quality checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Auto Loader or `COPY INTO` based on arrival pattern and pipeline interface.
 - Explain how checkpoints or load tracking support incremental processing.
 - Identify schema inference and evolution as explicit configuration choices.
 - Distinguish file-level tracking from business-level deduplication.
+:::
 
 ## Summary
 

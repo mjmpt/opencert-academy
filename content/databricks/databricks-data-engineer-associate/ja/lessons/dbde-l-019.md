@@ -1,14 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-019
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-3
+lang: ja
 title: データ契約に適したLakeflow Jobsのトリガーを選択する
 summary: スケジュール、ファイル到着、テーブル更新のトリガーを、データプロダクトの準備が整うタイミングに合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On a time-based schedule
+  - On the update of source tables
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when source tables are updated
+  - All tables are updated
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when new files arrive
+  - best effort to check for new files every minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の小売業者は、各店舗から在庫エクスポートを不規則な時間に受け取っています。分析チームは現在、10分ごとに更新を開始していますが、最後の店舗がファイルをアップロードする前に開始されることがよくあります。データオーナーは、朝のレポート用に予測可能なフォールバックを維持しながら、意味のある準備完了シグナルに応じてジョブを開始したいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -46,22 +77,26 @@ Lakeflow Jobsでは、時刻、監視対象のストレージ場所、または1
 
 05:30のスケジュールによる照合を意図的な安全策として残すこともできますが、新しいデータがない場合にも対応できるよう設計する必要があります。使用中のジョブ構成で複数のトリガーがサポートされている場合は、フォールバックを明示し、各実行を開始したトリガーを監視します。ソースの準備完了が不明確な場合に、短い間隔のスケジュールで回避しないでください。空の実行が繰り返され、実際の到着遅延が見えにくくなります。3つすべての方法で、監視対象データの読み取りとターゲットへの書き込みに必要な権限だけを持つサービスプリンシパルまたはジョブオーナーを割り当てます。
 
-## よくある落とし穴
+:::predict ファイル到着で在庫ジョブが開始されますが、最後の倉庫からの納品はまだです。トリガーとワークフローはそれぞれ何を行うべきですか？
+到着を使って準備状況の確認を開始します。バッチ全体を処理する前に、倉庫 ID をマニフェストと照合します。重複通知は同じ納品期間として処理されるようにします。
+:::
 
+:::warning よくある落とし穴
 - 到着時刻が非常に不規則なのにスケジュールを選び、空の処理を繰り返し開始する。入力イベントが実際の準備完了シグナルなら、到着トリガーまたはテーブルイベントを使用します。
 - クラウドオブジェクトが書き込まれた瞬間にファイル到着トリガーが実行されると思い込む。ポーリング動作は遅れて反映されるものとして扱い、妥当な遅延を考慮して設計します。
 - 一時ファイルや無関係なファイルを含む広いストレージルートを監視する。パスをプロデューサーの契約に合わせて限定し、マニフェストを検証します。
 - 1つのテーブルの更新頻度が低いのに「すべてのテーブルが更新」を選択する。まず、監視対象の各入力の更新頻度を確認します。
 - コンシューマーが一貫した組み合わせを必要としているのに「いずれかのテーブルが更新」を選択する。調整された準備完了条件を使用するか、入力のバージョンを検証します。
 - トリガーを重複防止の仕組みとして扱う。処理済みバッチまたはバージョンの識別子を記録し、タスクの処理を繰り返し安全に実行できるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 時間ベースの要件にはスケジュールを、不規則なソース配信にはイベントトリガーを対応させます。
 - Unity Catalogロケーションへのファイル到着と、ガバナンス対象テーブルの更新を区別します。
 - データ契約に基づいて、「いずれかのテーブル」と「すべてのテーブル」の条件を解釈します。
 - トリガーの遅延とジョブの同時実行数が、観測される開始時刻に影響することを理解します。
 - トリガーシグナルと、タスクレベルの品質チェックおよび完全性チェックを区別します。
+:::
 
 ## まとめ
 

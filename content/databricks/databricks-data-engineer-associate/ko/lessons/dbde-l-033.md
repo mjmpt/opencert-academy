@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-033
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-4
+lang: ko
 title: 거버넌스 태그 정책을 ABAC로 적용
 summary: 선택한 거버넌스 목표에 맞는 Unity Catalog 보안 제어를 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts
+  title: Core concepts for attribute-based access control (ABAC)
+  checked: '2026-12-13'
+  expect:
+  - these attributes are represented through governed tags
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements
+  title: Requirements, quotas, and limitations for row filter and column mask policies
+  checked: '2026-12-13'
+  expect:
+  - To use ABAC policies, you must use one of the following compute configurations
+  - ABAC policies use governed tags, not ungoverned tags
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 서비스 회사가 카탈로그의 민감한 열에 태그를 지정하고, 현재와 미래의 테이블에 하나의 마스킹 규칙을 적용하려고 합니다. 데이터 관리자는 분류를 담당하고, 중앙 거버넌스 팀은 정책 로직을 담당합니다. 감사 담당자는 모든 테이블 소유자에게 정책을 제거할 권한을 주지 않고 일관된 규칙을 적용하는 방법을 묻습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,22 +99,72 @@ ON COLUMN email_column;
 
 프로덕션 테이블을 온보딩할 때는 태그 적용 범위를 정책 배포와 별도의 제어 항목으로 추적하세요. 정책 구문이 유효하더라도 태그가 누락되면 어떤 열도 보호하지 못할 수 있습니다. 반대로 조건이 지나치게 광범위하면 잘못된 열에 적용될 수 있습니다. 변경 기록에 정책 이름, 범위, 태그 키와 값, 소유자, 예외, 컴퓨팅 요구 사항, 테스트 ID 및 롤백 단계를 기록하세요. 사용자가 예상치 못한 마스킹이나 액세스 차단을 보고하면 `SHOW EFFECTIVE POLICIES`을 사용하고 결과를 거버넌스 태그 할당과 비교하세요.
 
-## 일반적인 실수
+:::predict 카탈로그 ABAC 정책은 `classification=email` 태그가 붙은 열을 마스킹합니다. 정책은 보이고 UDF도 유효하지만 새로 등록된 테이블에서 원시 이메일이 반환됩니다. 해당 열에는 같은 키와 값을 가진 비관리 태그만 있습니다. 거버넌스 팀은 무엇을 조사해야 합니까?
+관리형 태그의 정의와 할당 권한을 확인한 다음 승인된 데이터 관리 절차로 관리형 태그를 적용하고 테이블의 유효 정책 일치를 검증합니다. 비관리 태그는 ABAC 태그 조건을 충족하지 않습니다. 또한 지원되는 컴퓨팅을 확인하고, 적용 범위를 선언하기 전에 제한된 ID와 승인된 예외 ID로 테스트합니다. 정책 범위만으로 새 열이 분류되지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-033-abac-coverage-branch",
+  "type": "branch",
+  "title": "관리형 태그 정책 적용 범위 확인",
+  "start": "tag",
+  "nodes": {
+    "tag": {
+      "prompt": "카탈로그 ABAC 정책에서 새 테이블의 원시 이메일이 반환됩니다. 열에는 비관리 `classification=email` 태그가 있고 정책은 관리형 태그를 대상으로 합니다. 가장 안전한 다음 조치는 무엇입니까?",
+      "choices": [
+        {
+          "label": "화면에 보이는 텍스트가 같은 모든 태그와 일치하도록 정책 조건을 넓힌다.",
+          "verdict": "avoid",
+          "outcome": "정책 적용 범위가 모호해지고 통제되지 않습니다.",
+          "explain": "팀은 잘못된 분류를 보완하려고 정책 조건을 약화하지 말고 관리형 태그와 승인된 할당 권한을 사용해야 합니다."
+        },
+        {
+          "label": "승인된 데이터 관리 절차에 따라 관리형 태그를 적용하고 테이블의 유효 정책 일치를 확인한다.",
+          "verdict": "best",
+          "outcome": "분류와 정책 일치를 함께 검증합니다.",
+          "explain": "비관리 태그는 문서화된 ABAC 조건을 충족하지 않습니다. 태그 할당은 정책 범위와 별도의 보안 책임입니다.",
+          "next": "test"
+        }
+      ]
+    },
+    "test": {
+      "prompt": "관리형 태그가 일치하고 마스킹 UDF도 사용 가능합니다. 적용 범위 확인을 완료하려면 어떤 증거가 필요합니까?",
+      "choices": [
+        {
+          "label": "카탈로그 정책 선언만으로 모든 새 테이블이 보호된다고 간주한다.",
+          "verdict": "avoid",
+          "outcome": "누락된 태그나 지원되지 않는 컴퓨팅을 발견하지 못할 수 있습니다.",
+          "explain": "정책 범위가 모든 하위 객체를 분류하지는 않습니다. 새 객체의 유효 일치와 쿼리 결과를 검증합니다."
+        },
+        {
+          "label": "지원되는 컴퓨팅을 확인한 뒤 제한된 분석가와 승인된 예외 ID로 마스킹 결과를 테스트한다.",
+          "verdict": "best",
+          "outcome": "런타임과 ID별 결과가 검증됩니다.",
+          "explain": "정책이 보인다는 것만으로는 충분하지 않습니다. 지원되는 컴퓨팅과 대표 ID로 의도한 대로 정책이 평가되는지 확인합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **관리되지 않는 태그 사용.** 문서화된 데이터 분류 워크플로의 ABAC 조건에는 거버넌스 태그가 필요합니다.
 - **정책 범위가 데이터를 분류한다고 가정.** 범위는 평가 위치를 결정하고, 조건과 태그는 일치 여부를 결정합니다.
 - **`TO`을 데이터 액세스 권한으로 간주.** 이는 제한 적용 대상을 선택합니다. 기본 테이블 권한은 별도로 부여해야 합니다.
 - **런타임 요구 사항을 잊음.** 범위가 넓은 정책을 연결하기 전에 서버리스 또는 지원되는 런타임과 액세스 모드를 확인하세요.
 - **통제되지 않은 태그 할당 허용.** 보안 태그를 변경할 수 있는 주체는 정책 적용 범위를 바꿀 수 있습니다.
 - **서로 다른 필터나 마스크의 중복 적용.** 유효 정책을 확인하고 일치 조건을 통합하거나 조정하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - ABAC 정책에서 범위, 거버넌스 태그, 조건, 주체, 작업 및 UDF의 역할을 설명합니다.
 - 규모와 거버넌스 모델을 기준으로 ABAC와 직접 테이블 필터 및 마스크를 구분합니다.
 - 정책은 표시 범위를 제한하고 객체 권한은 기본 액세스를 제공한다는 점을 설명합니다.
 - 정책을 관리하고 평가하는 데 필요한 권한과 지원 컴퓨팅을 식별합니다.
 - 일치하지 않는 태그, 오래된 런타임 및 정책 충돌을 체계적으로 진단합니다.
+:::
 
 ## 요약
 

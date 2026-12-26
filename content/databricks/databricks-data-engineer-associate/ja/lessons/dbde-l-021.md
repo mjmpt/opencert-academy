@@ -1,14 +1,44 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-021
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-1
+lang: ja
 title: Gitフォルダーを使ってワークスペースの変更をレビューし、昇格する
 summary: フィーチャーブランチ、レビュー可能なコミット、プルリクエストを使い、チームの管理プロセスを通じてDatabricksワークスペースの作業を進めます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/repos/git-operations-with-repos
+  title: Create and manage Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - create a new branch
+  - Commit & Push
+  - create a pull request
+- url: https://docs.databricks.com/aws/en/repos/git-folders-concepts
+  title: Databricks Git folders concepts (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - visually comparing diffs when committing
+- url: https://docs.databricks.com/aws/en/repos/ci-cd
+  title: CI/CD with Databricks Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - When a PR is merged
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社には、配送業者の配達指標を計算する本番ノートブックがあります。アナリストは遅延到着のルールを更新する必要がありますが、デフォルトブランチは保護されており、本番で使用する前にレビュアーの承認が必要です。ワークスペースチームは、独立した変更から承認済みのマージまで、追跡可能な経路を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -50,22 +80,72 @@ Gitダイアログで、動作の変更内容を説明するコミットメッ�
 
 リモートブランチが先に進んでいるためにプッシュが拒否された場合は、プルするかフィーチャーブランチを更新して競合を解決し、完成した差分全体をもう一度読みます。エラーを消すためだけにブランチをリセットしないでください。Gitフォルダーを共有している場合は、ブランチ操作を所有者と調整します。通常の独立した作業では、専用のフォルダーを使用します。競合解決後に検証を再実行した場合は、その内容を記録します。マージ後のコードは、最初にテストしたコードと異なる可能性があるためです。
 
-## よくある落とし穴
+:::predict ノートブックの修正は開発者の Git フォルダーにはありますが、ジョブ実行には反映されていません。再編集の前に何を比較すべきですか？
+レビュー済みコミットをジョブのソース参照と実行詳細に照合します。コミットされていないローカル変更がないか確認します。承認済みの正確なリビジョンから実行を再現します。
+:::
 
+```oca-lab
+{
+  "id": "dbde-021-review",
+  "type": "branch",
+  "title": "ノートブック修正が見つからない原因を追う",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ジョブはリリースブランチを参照していますが、修正はフィーチャーブランチにしかありません。どうすべきですか？",
+      "choices": [
+        {
+          "label": "リリース手順に従って修正をレビューし、マージします。",
+          "verdict": "best",
+          "outcome": "意図したソースから変更を利用できるようになります。",
+          "explain": "ローカルブランチの変更はリリースブランチを更新しません。",
+          "next": "second"
+        },
+        {
+          "label": "実行中のコピーを手作業で編集する。",
+          "verdict": "avoid",
+          "outcome": "次のデプロイで修正が消える可能性があります。",
+          "explain": "レビュー済みソースにはまだ変更がありません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "次の実行は成功しました。その結果と修正を結び付ける証拠は何ですか？",
+      "choices": [
+        {
+          "label": "解決に使われたコミットを記録し、以前失敗した入力でテストします。",
+          "verdict": "best",
+          "outcome": "既知のリビジョンで実行を再現できます。",
+          "explain": "成功ステータスだけでは実行されたコード経路を特定できません。"
+        },
+        {
+          "label": "ノートブックのタイトルだけを保存する。",
+          "verdict": "avoid",
+          "outcome": "異なる複数のリビジョンでタイトルが同じ場合があります。",
+          "explain": "名前だけではソースの履歴を確認できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 保護されたデフォルトブランチを直接編集する。フィーチャーブランチを作成し、プルリクエストのプロセスを利用します。
 - Commit & Pushでプルリクエストも作成されると思い込む。Gitプロバイダーでプルリクエストを作成し、必要なチェックを待ちます。
 - マージ済みPRをデプロイの証拠とみなす。デプロイのワークフローと対象コミットを確認します。
 - ブランチを個別に切り替える複数の人が1つのGitフォルダーを共有する。各コントリビューターに専用のフォルダーとブランチを割り当てます。
 - 影響を確認せず、リセットや強制プッシュでプッシュの競合を解決する。変更を取り込み、最終的な差分を確認します。
 - 認証情報、調査用出力、無関係なファイルをコミットする。コミット前にステージ済みの変更を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Gitフォルダーがワークスペースのアセットをリモートリポジトリに接続する方法を説明する。
 - デフォルトブランチの権限でレビューが必要な場合に、フィーチャーブランチを選択する。
 - コミットとプッシュを、プルリクエストの承認およびマージと区別する。
 - 複数のユーザーが1つのフォルダーを操作する際の、ワークスペースでの共同作業のリスクを特定する。
 - デプロイを、確認が必要な別の手順として扱う。
+:::
 
 ## まとめ
 

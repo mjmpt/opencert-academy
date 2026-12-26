@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-006
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-4
+lang: pt-br
 title: Configurar o Lakeflow Connect para ingestão corporativa
-summary: Use conexões governadas e pipelines de ingestão, verificando os requisitos da origem e o modelo operacional de cada
-  conector.
+summary: Use conexões governadas e pipelines de ingestão, verificando os requisitos da origem e o modelo operacional de cada conector.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/managed-ingestion
+  title: Connect to managed ingestion sources
+  expect:
+  - USE CONNECTION privilege
+  - An admin user must create the connection
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## Cenário
+:::brief Cenário
 Um provedor de serviços de saúde precisa trazer um subconjunto dos casos de suporte de seu SaaS e das alterações em bancos de dados operacionais para um catálogo de análise governado. A segurança exige que as credenciais da origem não fiquem em notebooks, enquanto a equipe da plataforma quer atualizações incrementais e responsabilidades claras pelas falhas dos pipelines. O engenheiro precisa decidir o que o Lakeflow Connect gerencia e quais configurações continuam sob responsabilidade do administrador.
+:::
 
 ## O que você precisa saber
 
@@ -40,13 +64,13 @@ Para uma origem SaaS compatível, o administrador primeiro cria uma conexão do 
 A definição do pipeline deve ser fácil de revisar. Os campos exatos do conector variam, portanto, a lista a seguir é um checklist conceitual, não um bloco de configuração universal:
 
 ```text
-Source system: approved production tenant
-Connection: uc_conn_support_prod
-Pipeline owner: data-ingestion group
-Destination: main.bronze.support_cases
-Selected objects: cases, case_comments
-Refresh: connector-supported incremental mode
-Monitoring: failure alert and freshness check
+Sistema de origem: locatário de produção aprovado
+Conexão: uc_conn_support_prod
+Responsável pelo pipeline: grupo data-ingestion
+Destino: main.bronze.support_cases
+Objetos selecionados: cases, case_comments
+Atualização: modo incremental compatível com o conector
+Monitoramento: alerta de falha e verificação da atualidade dos dados
 ```
 
 O nome da conexão mostrado aqui é ilustrativo. Não o trate como um comando CLI válido nem suponha que todos os conectores exponham as mesmas configurações. Na prática, use a interface, a API ou a interface do Declarative Automation Bundle compatível com o conector. Alguns conectores são compatíveis com a criação de pipelines por APIs e bundles; os pontos de entrada disponíveis variam conforme o conector. Se um bundle fizer referência a uma conexão inexistente, organize uma etapa anterior à implantação ou peça a um administrador que a provisione primeiro. Mantenha a própria credencial fora do arquivo do bundle.
@@ -59,20 +83,70 @@ Quando um conector falhar, identifique a camada com falha antes de alterar as co
 
 Por fim, documente os limites operacionais. Registre o proprietário da origem, o proprietário da conexão, o proprietário do pipeline, o responsável pela tabela, a frequência de atualização esperada e o canal de escalonamento. Especifique o que acontece quando um objeto da origem é renomeado ou removido. Uma alteração no esquema da origem pode exigir tratamento específico do conector; não suponha que os mesmos modos de evolução do Auto Loader se apliquem a todos os conectores gerenciados. O contrato deve indicar se novas colunas são aceitas, colocadas em quarentena ou precisam de aprovação. Essa clareza permite que as equipes downstream diferenciem um resultado legitimamente vazio de um fluxo interrompido.
 
-## Erros comuns
+:::predict O teste da conexão funciona, mas o conector não consegue ler uma tabela de origem necessária. A conta de ingestão foi aprovada nos testes de aceitação?
+Verifique se a identidade configurada consegue ler cada objeto aprovado e se o pipeline consegue entregar uma amostra ao destino previsto. O teste de conexão cobre apenas uma parte desse caminho.
+:::
 
+```oca-lab
+{
+  "id": "dbde-006-review",
+  "type": "branch",
+  "title": "Aprove uma conexão de ingestão",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Duas tabelas são carregadas. A terceira retorna um erro de permissão no objeto. Por onde o responsável deve começar?",
+      "choices": [
+        {
+          "label": "Revise a concessão de acesso à tabela identificada e à identidade do conector.",
+          "verdict": "best",
+          "outcome": "A investigação se concentra na operação negada.",
+          "explain": "As leituras bem-sucedidas nas outras tabelas ajudam a restringir a falha.",
+          "next": "second"
+        },
+        {
+          "label": "Substitua o warehouse de destino.",
+          "verdict": "avoid",
+          "outcome": "A negação na origem continua sem solução.",
+          "explain": "A operação falhou antes da entrega."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O instantâneo inicial termina. Uma atualização posterior na origem não aparece após o intervalo esperado. O que deve ser testado?",
+      "choices": [
+        {
+          "label": "Rastreie essa atualização pelo histórico de sincronização e pela chave de destino.",
+          "verdict": "best",
+          "outcome": "O teste cobre a ingestão contínua.",
+          "explain": "A carga inicial e as alterações posteriores exercitam etapas diferentes."
+        },
+        {
+          "label": "Aceite a contagem inicial de linhas.",
+          "verdict": "avoid",
+          "outcome": "A atualização continua sem verificação.",
+          "explain": "Uma atualização pode manter a contagem de linhas inalterada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Colocar credenciais da origem no texto de um notebook ou bundle.** Use uma conexão governada do Unity Catalog.
 - **Conceder amplo acesso à origem a todos os autores de pipelines.** Conceda o uso da conexão e os privilégios de destino a funções nomeadas.
 - **Supor que todos os conectores têm o mesmo comportamento de computação e atualização.** Verifique os requisitos específicos do conector.
 - **Confundir ingestão com federação.** Decida se a carga de trabalho precisa de tabelas de destino persistidas ou de consultas remotas.
 - **Prometer atualização dos dados sem validar os limites da origem.** Meça o atraso e documente uma expectativa de serviço realista.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique as funções de uma conexão do Unity Catalog, de um pipeline de ingestão e de uma tabela de destino.
 - Determine como os privilégios da conexão permitem que autores de pipelines trabalhem sem ver credenciais.
 - Diferencie ingestão gerenciada de Lakehouse Federation e de código personalizado.
 - Identifique a disponibilidade e as permissões específicas da origem, além das responsabilidades operacionais.
+:::
 
 ## Resumo
 

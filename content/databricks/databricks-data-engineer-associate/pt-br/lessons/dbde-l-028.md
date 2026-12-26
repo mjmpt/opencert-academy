@@ -1,14 +1,40 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-028
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-4
+lang: pt-br
 title: Escolher o layout da tabela com base nos padrões de consulta em mudança
 summary: Escolher o layout da tabela com base nos padrões de consulta em mudança.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/tables/clustering
+  title: Use liquid clustering for tables
+  checked: '2026-12-13'
+  expect:
+  - Liquid clustering is a data layout optimization technique
+  - CLUSTER BY phrase
+  - not compatible with partitioning or ZORDER
+- url: https://docs.databricks.com/aws/en/optimizations/predictive-optimization
+  title: Predictive optimization for Unity Catalog managed tables
+  checked: '2026-12-13'
+  expect:
+  - Predictive optimization automatically runs
+  - Unity Catalog managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de entregas tem uma tabela Delta com vários anos de eventos de encomendas. Agora, os analistas filtram por depósito, classe de serviço e data do evento, enquanto a tabela original é particionada apenas por mês. Uma janela semanal de manutenção é usada para alterar partições e ajustar colunas de Z-order, mas os novos painéis ainda examinam arquivos demais. O engenheiro da plataforma de dados precisa escolher uma estratégia de layout que possa se adaptar sem reconstruir um esquema de particionamento para cada novo padrão de acesso.
+:::
 
 ## O que você precisa saber
 
@@ -69,21 +95,71 @@ Essa instrução altera a configuração, mas não garante que uma operação ac
 
 Uma carga de trabalho com tamanhos de depósito muito desiguais exige cuidado adicional. Se um depósito gera a maioria dos eventos, fazer clustering apenas por depósito pode não distribuir o trabalho de forma equilibrada em cada consulta. O engenheiro analisa os predicados da consulta e a distribuição dos dados, em vez de tentar resolver uma etapa do Spark com distribuição desigual adicionando mais chaves de layout às cegas. O Liquid clustering afeta a organização do armazenamento e o data skipping. Por si só, ele não corrige uma junção ineficiente, uma expressão de filtro inadequada ou um gargalo de computação.
 
-## Armadilhas comuns
+:::predict Depois de definir `CLUSTER BY (depot_id, event_date)`, a equipe executou `OPTIMIZE` e observou menos bytes lidos no conjunto fixo de consultas, mas a latência de gravação aumentou e um depósito ainda concentra o volume de eventos. Deve adicionar mais chaves de agrupamento imediatamente?
+Não. Separe a redução observada nas leituras do custo de gravação e examine os predicados das consultas e a distribuição por depósito. A assimetria restante pode refletir o formato da carga, não a falta de chaves; o agrupamento líquido não corrige sozinho um gargalo de junção do Spark. Peça a um responsável autorizado que revise medidas representativas de consulta e manutenção antes de alterar o layout.
+:::
 
+```oca-lab
+{
+  "id": "dbde-028-layout-branch",
+  "type": "branch",
+  "title": "Revise as evidências da organização da tabela",
+  "start": "measure",
+  "nodes": {
+    "measure": {
+      "prompt": "Depois de `CLUSTER BY (depot_id, event_date)` e `OPTIMIZE`, os bytes lidos diminuíram no conjunto fixo de consultas, enquanto a latência de gravação aumentou e um depósito domina o volume. O que o responsável deve fazer em seguida?",
+      "choices": [
+        {
+          "label": "Compare predicados das consultas, distribuição por depósito, bytes lidos, latência de gravação e duração da manutenção antes de alterar as chaves.",
+          "verdict": "best",
+          "outcome": "A próxima decisão usa medidas da carga e da operação",
+          "explain": "O Liquid Clustering afeta a organização dos arquivos e a redução das leituras de arquivos desnecessários. Evidências representativas de consultas e gravações ajudam a distinguir benefícios de layout de um estágio de computação assimétrico.",
+          "next": "predictive"
+        },
+        {
+          "label": "Adicione imediatamente todas as colunas consultadas com frequência como novas chaves de agrupamento.",
+          "verdict": "avoid",
+          "outcome": "A organização da tabela muda sem evidências de que as chaves reduzam o custo restante",
+          "explain": "A troca observada inclui menos bytes lidos e maior latência de gravação. Mais chaves podem aumentar o custo de manutenção e não equilibram, por si sós, uma carga assimétrica."
+        }
+      ]
+    },
+    "predictive": {
+      "prompt": "A otimização preditiva está habilitada para a tabela gerenciada elegível. Também existe um job agendado de `OPTIMIZE`. O que o operador deve verificar?",
+      "choices": [
+        {
+          "label": "Pressuponha que habilitar a configuração executou uma otimização e exclua o job sem consultar o histórico.",
+          "verdict": "avoid",
+          "outcome": "A tabela pode ficar sem a manutenção esperada",
+          "explain": "Alterar a configuração não comprova que uma operação específica foi concluída. Primeiro, revise o estado efetivo e o histórico de operações."
+        },
+        {
+          "label": "Inspecione a configuração efetiva, a elegibilidade da tabela, os commits e o histórico de operações antes de decidir se o job agendado duplica trabalho.",
+          "verdict": "best",
+          "outcome": "A responsabilidade pela manutenção se baseia no comportamento observado da plataforma",
+          "explain": "A configuração não comprova que uma operação acabou de ocorrer. Antes de adicionar ou remover manutenção agendada, o operador precisa entender o comportamento existente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Combinar clustering com particionamento ou Z-order.** Verifique o layout existente da tabela e use uma estratégia compatível, em vez de sobrepor mecanismos incompatíveis.
 - **Tratar a alteração de uma chave como uma regravação concluída.** Agende ou verifique a operação de manutenção que aplica clustering fisicamente aos dados elegíveis.
 - **Escolher chaves apenas pela intuição.** Confirme-as com base nos padrões reais de filtro e em medições de consultas representativas.
 - **Presumir que o Predictive optimization se aplica a tabelas externas.** Confirme que a tabela é uma tabela gerenciada compatível pelo Unity Catalog.
 - **Esperar manutenção imediata após habilitar uma configuração.** Valide os pré-requisitos e aguarde o processo assíncrono documentado avaliar a tabela.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique como o Liquid clustering difere do particionamento fixo e do Z-ordering.
 - Reconheça que as chaves de clustering podem evoluir conforme os padrões de acesso mudam.
 - Diferencie a configuração do layout da tabela da operação que aplica clustering aos arquivos.
 - Identifique o Predictive optimization como manutenção automatizada para tabelas gerenciadas elegíveis.
 - Relacione o tipo de governança da tabela e as evidências da carga de trabalho à abordagem de manutenção adequada.
+:::
 
 ## Resumo
 

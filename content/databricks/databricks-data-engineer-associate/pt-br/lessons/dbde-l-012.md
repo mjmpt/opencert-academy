@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-012
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-3
+lang: pt-br
 title: Reestruture linhas e colunas preservando o significado dos dados
 summary: Use projeções, filtros, conversões de tipo e expansão de arrays enquanto documenta o grão resultante das linhas.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
+:::brief Cenário
 Um fabricante de dispositivos recebe eventos de telemetria com um array de leituras de sensores e um objeto de localização aninhado. Os analistas precisam de uma linha por leitura, com campos selecionados renomeados e dispositivos de teste fora do escopo removidos. Uma transformação anterior achatou o array, mas multiplicou os campos no nível do evento e dificultou rastrear cada leitura até sua origem. O engenheiro precisa reestruturar os dados mantendo claros o grão e a linhagem.
+:::
 
 ## O que você precisa saber
 ### Colunas, linhas e esquemas
@@ -68,19 +94,25 @@ Antes de gravar, inspecione o esquema de saída e uma pequena amostra. Verifique
 
 O pipeline também deve se preparar para mudanças no esquema. Um novo campo adicionado ao struct aninhado pode ser ignorado com segurança se estiver fora do contrato de destino. Uma alteração no tipo de campo ou a renomeação do array pode interromper a transformação e deve acionar uma falha visível ou um fluxo de quarentena. Evite o tratamento amplo de exceções que transforma um esquema inválido em uma saída vazia. O status de sucesso de uma tarefa deve indicar que os registros esperados foram processados de acordo com as regras declaradas.
 
-## Erros comuns
+:::predict Uma operação de pivot gera uma coluna por tipo de dispositivo. Um novo tipo de sensor não aparece nas colunas publicadas, embora seus eventos estejam presentes. O que o responsável deve inspecionar?
+Compare as categorias observadas com a lista de pivot aprovada e o esquema dos sistemas consumidores. Defina explicitamente como tratar novas categorias e reconcilie as contagens antes e depois da transformação.
+:::
+
+:::warning Erros comuns
 - **Esquecer que explode altera a contagem de linhas.** Defina e valide o grão da saída antes de comparar os totais.
 - **Perder a chave do evento.** Mantenha um identificador de origem durante a transformação para preservar a linhagem.
 - **Usar `distinct` como deduplicação baseada em chave.** Defina explicitamente a chave e a política de desempate.
 - **Filtrar no nível errado.** Separe as condições do evento pai das condições dos elementos.
 - **Descartar arrays vazios sem considerar as necessidades dos relatórios.** Escolha uma expansão comum ou externa com base no contrato de destino.
 - **Confundir limpeza de texto com conversão de unidades.** Aplique a lógica de conversão apenas com um mapeamento explícito.
+:::
 
-## Foco no exame
+:::exam-lens Foco no exame
 - Preveja como filtros de linhas, projeções, conversões de tipo e renomeações afetam um DataFrame.
 - Explique por que explodir um array altera a contagem e o grão das linhas.
 - Escolha uma expansão externa quando for necessário manter representadas as linhas pai com arrays vazios ou nulos.
 - Preserve as chaves e defina o esquema de destino antes de gravar.
+:::
 
 ## Resumo
 - As operações de coluna definem nomes, tipos e valores derivados.

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics group is moving a shared event dataset into Unity Catalog. One source is already stored in a cloud bucket and is read by a separate compliance platform. A second dataset is created and maintained entirely by Databricks pipelines. During a proposed cleanup, an operator notices that dropping the first table may leave files behind while dropping the second can eventually remove them. The data engineer must explain the difference and choose table types that preserve ownership and lifecycle expectations.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,25 @@ cleanup_on_drop: no, metadata removal only
 
 The entry prevents a future administrator from treating the Unity Catalog object as the sole owner of the data. The same discipline applies when converting tables: verify format support, storage path, readers, writer coordination, and rollback plan before migration. Conversion changes lifecycle responsibility, not just a label in a catalog. If the external platform needs continued direct path access, assess whether the managed-table approach still satisfies that requirement through a supported integration.
 
-## Common pitfalls
+:::predict A catalog entry is an external Delta table at a path owned by Compliance Storage Operations. The data owner requests `DROP TABLE` and assumes the files will be removed. What must the administrator confirm and communicate before acting?
+Confirm the table type, governed path, external-location access, storage owner, downstream readers, and approved retention or cleanup plan. Dropping the external table removes its catalog registration, not the externally managed files. Explain that storage deletion needs a separate authorized lifecycle action, and record ownership and recovery responsibility before issuing the command.
+:::
 
+:::warning Common pitfalls
 - **Assuming external means outside governance.** Unity Catalog governs registered metadata and access for both types.
 - **Assuming managed means Databricks owns the data.** The files remain in the customer's cloud account.
 - **Expecting an external table drop to delete files.** Treat metadata cleanup and storage cleanup as separate operations.
 - **Treating a managed-table recovery window as a backup.** Maintain a separate recovery design for required data.
 - **Allowing uncontrolled direct cloud writes.** Coordinate external writers because they can undermine governance visibility and table consistency.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify who chooses storage location and controls file lifecycle for each table type.
 - Predict what happens to files when a managed or external registration is dropped.
 - Select external tables for existing paths, externally managed lifecycles, or supported non-managed formats.
 - Select managed tables when Databricks should coordinate storage lifecycle and optimization.
 - Distinguish Unity Catalog governance from the managed-table storage meaning of “managed.”
+:::
 
 ## Summary
 

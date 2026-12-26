@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-015
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-6
+lang: pt-br
 title: Escolha o tipo certo de conjunto de dados Gold
 summary: Escolha o tipo certo de conjunto de dados Gold.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/concepts
+  title: Lakeflow pipeline concepts
+  checked: '2026-12-13'
+  expect:
+  - A materialized view
+- url: https://docs.databricks.com/aws/en/ldp/concepts/materialized-views
+  title: Materialized views
+  checked: '2026-12-13'
+  expect:
+  - materialized views cache the results and refresh them on a specified interval
+  - Incremental refresh requires serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de operações de varejo publica um painel sobre vendas e devoluções limpas. Os gerentes de loja precisam de resumos horários atualizados, os analistas usam cálculos intermediários durante o desenvolvimento e vários relatórios downstream consultam repetidamente o mesmo agregado com junções. O responsável pelo pipeline deve selecionar os tipos de conjunto de dados com base na atualidade, persistência e semântica de atualização, em vez de tratar cada objeto como o mesmo tipo de tabela.
+:::
 
 ## O que você precisa saber
 
@@ -55,22 +79,26 @@ A declaração exata do pipeline e a sintaxe compatível dependem da interface d
 
 Meça a atualidade desde a chegada da fonte até a atualização bem-sucedida do pipeline, e não apenas pela duração da consulta do painel. A manutenção de uma exibição materializada pode levar segundos ou minutos, enquanto uma exibição regular reflete suas fontes quando é consultada. Se um processo de negócio exigir visibilidade imediata dos eventos, um agregado materializado pode não atender a essa necessidade. Se muitas consultas consumirem um resultado, recalcular uma junção complexa em cada consulta pode ser ineficiente. Registre essas compensações no contrato do conjunto de dados e revise-as quando o comportamento da fonte mudar.
 
-## Armadilhas comuns
+:::predict O painel lê uma agregação cara centenas de vezes por dia. Ele aceita resultados atualizados de hora em hora. O que o responsável deve comparar com uma consulta ao vivo?
+Avalie uma agregação mantida na granularidade do relatório. Inclua o tempo de atualização, o armazenamento, o custo das consultas repetidas e a idade máxima dos dados vistos pelos usuários. Verifique como uma correção tardia chega à próxima atualização.
+:::
 
+:::warning Armadilhas comuns
 - **Usar uma tabela de streaming para dados de fonte mutáveis sem um plano de correção.** Combine a semântica do destino com as atualizações e exclusões da fonte.
 - **Presumir que uma exibição materializada sempre é atualizada de forma incremental.** Verifique os requisitos de computação e o histórico de atualizações.
 - **Publicar uma exibição de pipeline para um consumidor externo.** Confirme se a saída é persistida e visível fora do pipeline que a define.
 - **Materializar todas as expressões intermediárias.** Persista apenas conjuntos de dados com necessidade de consumidor ou de ciclo de vida.
 - **Esperar que uma exibição materializada ofereça atualidade de milissegundos.** Compare a cadência e a latência de atualização com o contrato do consumidor.
 - **Tratar o acesso de leitura por SQL como prova de comportamento de manutenção idêntico.** Uma tabela, exibição, tabela de streaming e exibição materializada têm semânticas de gravação distintas.
+:::
 
-## Foco na prova
-
+:::exam-lens Foco na prova
 - Compare o comportamento de armazenamento e avaliação de exibições e conjuntos de dados persistidos.
 - Selecione uma tabela de streaming para fontes incrementais adequadas e uma exibição materializada para resultados de consulta mantidos.
 - Considere os consumidores downstream dentro e fora de um pipeline.
 - Reconheça que a atualização de exibições materializadas pode ser incremental ou exigir recálculo.
 - Associe a semântica do conjunto de dados às mutações da fonte e ao intervalo de atualidade prometido.
+:::
 
 ## Resumo
 

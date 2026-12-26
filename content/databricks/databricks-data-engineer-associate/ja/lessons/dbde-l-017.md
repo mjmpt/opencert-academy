@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-017
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-1
+lang: ja
 title: Lakeflow Jobs でリトライ、分岐、ループを調整する
 summary: 一時的な障害に対処し、リトライと業務フローを混同せずに、タスク値に応じて処理を振り分けます。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Retries specify how many times a particular task should be re-run
+  - Run if conditional tasks
+- url: https://docs.databricks.com/gcp/en/jobs/tasks/if-else
+  title: Add branching logic to a job with the If/else task
+  checked: '2026-12-13'
+  expect:
+  - Use the If/else condition task to add boolean conditional logic to task graphs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 食品卸売業者は毎朝、複数の配送拠点からファイルを受け取ります。一時的なウェアハウス API のタイムアウトによって取り込みが中断されることがあります。一方、検証タスクは、その日のバッチが公開できる状態かどうかを判定します。運用チームは、一時的なエラーをリトライし、無効なバッチを隔離プロセスに振り分け、各配送拠点を同じ変換ロジックで処理したいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -63,22 +87,26 @@ discover_depots
 | Run if 依存関係 | 上流タスクの結果 | クリーンアップや障害対応を実行する | 親タスクのいずれかが失敗した場合に通知する |
 | For each タスク | パラメーターのコレクション | 1 つのネストされたタスクを繰り返す | 各配送拠点コードを処理する |
 
-## よくある落とし穴
+:::predict 他の支店が結果を書き込んだ後で、ある拠点のタスクが失敗しました。運用担当者はループ全体を安全に再実行できますか？
+まず書き込み境界と完了済み拠点キーを調べます。依存関係が許す場合は失敗した単位だけを再試行するか、完了済み単位を識別できる再実行可能な書き込みを使います。公開前に必要な全拠点を照合します。
+:::
 
+:::warning よくある落とし穴
 - すべての障害を分類せずにリトライする。一時的な障害の可能性が高い場合にリトライを限定し、障害が続く場合はアラートを出してください。
 - リトライ設定がデフォルトで有効だと思い込む。タスクポリシーを確認し、明示的に設定してください。
 - 副作用による重複を無視する。タスクが最初から再実行されても安全な書き込み方法を設計してください。
 - If/else タスクでタスクの成功状態を調べる。判断がタスクの結果に基づく場合は、Run if 依存関係を使用してください。
 - タスク値を誤った表現で比較する。実行の詳細で値と式の評価を確認してください。
 - 共有ターゲットに同時に書き込む入力をループ処理する。出力をパーティション分割するか、並行性と順序を意図的に制御してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 上限付きリトライが一時的なエラーに役立つ状況を判断し、タスクをべき等にするものではないと理解する。
 - 値に基づく If/else 条件と、結果に基づく Run if 依存関係を区別する。
 - タスク値またはジョブパラメーターを使って分岐先を決める。
 - For each を適用し、異なるパラメーターを使ってネストされたタスクの処理を繰り返す。
 - 検証タスクとリカバリータスクが、必要な処理の完了後に実行されるよう依存関係を追跡する。
+:::
 
 ## まとめ
 

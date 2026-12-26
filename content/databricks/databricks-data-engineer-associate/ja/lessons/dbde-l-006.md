@@ -1,13 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-006
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-4
+lang: ja
 title: Lakeflow Connectを使用したエンタープライズデータ取り込みの構成
 summary: ガバナンスされた接続と取り込みパイプラインを使用し、各コネクタのソース要件と運用モデルを確認します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/managed-ingestion
+  title: Connect to managed ingestion sources
+  expect:
+  - USE CONNECTION privilege
+  - An admin user must create the connection
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## シナリオ
+:::brief シナリオ
 医療事業者は、SaaSサポートケースと運用データベースの変更の一部を、ガバナンスされた分析カタログに取り込む必要があります。セキュリティ要件では、ソースの認証情報をノートブックに保存しないことが求められています。一方、プラットフォームチームは、増分更新とパイプライン障害の明確な所有権を求めています。エンジニアは、Lakeflow Connectが管理する範囲と、管理者の責任として残る設定を判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -39,13 +64,13 @@ Unity Catalogは、接続と宛先テーブルをガバナンスします。宛�
 パイプライン定義はレビュー可能な状態に保つ必要があります。コネクタによってフィールドが異なるため、以下は汎用的な設定ブロックではなく、概念上のチェックリストです。
 
 ```text
-Source system: approved production tenant
-Connection: uc_conn_support_prod
-Pipeline owner: data-ingestion group
-Destination: main.bronze.support_cases
-Selected objects: cases, case_comments
-Refresh: connector-supported incremental mode
-Monitoring: failure alert and freshness check
+入力元: 承認済みの本番テナント
+接続: uc_conn_support_prod
+パイプライン所有者: data-ingestion グループ
+出力先: main.bronze.support_cases
+選択したオブジェクト: cases, case_comments
+更新: コネクタが対応する増分モード
+監視: 障害通知とデータの鮮度確認
 ```
 
 ここに示す接続名は例示です。有効なCLIコマンドとして扱ったり、すべてのコネクタで同じ設定項目が公開されると想定したりしないでください。実際には、コネクタがサポートするUI、API、またはDeclarative Automation Bundleインターフェイスを使用します。一部のコネクタでは、APIやバンドルを使ったパイプライン作成をサポートしています。利用可能なエントリーポイントはコネクタによって異なります。バンドルが存在しない接続を参照している場合は、デプロイ前の手順を用意するか、管理者に事前のプロビジョニングを依頼してください。認証情報そのものはバンドルファイルの外に保管してください。
@@ -58,20 +83,70 @@ Monitoring: failure alert and freshness check
 
 最後に、運用の責任範囲を文書化します。ソースの所有者、接続の所有者、パイプラインの所有者、テーブルスチュワード、想定する更新頻度、エスカレーション先を記録してください。ソースオブジェクトの名前が変更または削除された場合の対応も明記します。ソーススキーマの変更にはコネクタ固有の処理が必要な場合があります。Auto Loaderの同じスキーマ進化モードがすべての管理コネクタに適用されると想定しないでください。新しい列を受け入れるのか、隔離するのか、承認を必要とするのかを契約で定めます。これにより、下流のチームは正常な空の結果とフィードの中断を区別できます。
 
-## よくある落とし穴
+:::predict 接続テストは成功しましたが、コネクターが必要なソーステーブルの 1 つを読み取れません。この取り込みアカウントは受け入れ条件に合格していますか？
+設定された ID が承認済みの各オブジェクトを読めることと、パイプラインがサンプルを意図した宛先へ届けられることを確認します。接続テストで検証できるのは経路の一部分だけです。
+:::
 
+```oca-lab
+{
+  "id": "dbde-006-review",
+  "type": "branch",
+  "title": "取り込み接続を受け入れる",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "2 つのテーブルはロードできますが、3 つ目でオブジェクト権限エラーが返ります。所有者は何から調べるべきですか？",
+      "choices": [
+        {
+          "label": "エラーに示されたテーブルとコネクター ID のソース側許可設定を確認します。",
+          "verdict": "best",
+          "outcome": "調査対象を拒否された操作に絞れます。",
+          "explain": "他の読み取りが成功しているため、障害箇所を絞り込めます。",
+          "next": "second"
+        },
+        {
+          "label": "宛先のウェアハウスを交換する。",
+          "verdict": "avoid",
+          "outcome": "ソース側の拒否は解消されません。",
+          "explain": "配信前の操作で失敗しています。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "初回スナップショットは完了しましたが、想定時間を過ぎても後続のソース更新がありません。何をテストすべきですか？",
+      "choices": [
+        {
+          "label": "その更新を同期履歴からターゲットのキーまで追跡します。",
+          "verdict": "best",
+          "outcome": "継続的な取り込みを確認できます。",
+          "explain": "初期ロードと後続変更では異なる段階が動作します。"
+        },
+        {
+          "label": "初回の行数を承認する。",
+          "verdict": "avoid",
+          "outcome": "更新の反映は未確認のままです。",
+          "explain": "更新があっても行数が変わらない場合があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ソースの認証情報をノートブックやバンドルのテキストに記載する。** ガバナンスされたUnity Catalog接続を使用します。
 - **すべてのパイプライン作成者に広範なソースアクセスを許可する。** 名前を指定したロールに接続の使用権限と宛先権限を付与します。
 - **すべてのコネクタでコンピュートと更新の動作が同じだと想定する。** コネクタ固有の要件を確認します。
 - **取り込みとフェデレーションを混同する。** 永続化された宛先テーブルが必要か、リモートクエリが必要かを判断します。
 - **ソースの制限を検証せずに鮮度を約束する。** 遅延を測定し、現実的なサービス上の期待値を文書化します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Unity Catalogの接続、取り込みパイプライン、宛先テーブルの役割を説明する。
 - 接続権限により、認証情報を見ずにパイプライン作成者が作業できる仕組みを判断する。
 - 管理された取り込みをLakehouse Federationおよびカスタムコードと区別する。
 - ソース固有の可用性、権限、運用責任を特定する。
+:::
 
 ## まとめ
 

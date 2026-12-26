@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services company has tagged sensitive columns in a catalog and wants one masking rule to cover current and future tables. Data stewards own classification, while a central governance team owns policy logic. An audit asks how the team can apply a consistent rule without handing every table owner the ability to remove it.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,72 @@ For the first test, create one disposable table with a clearly synthetic email v
 
 When onboarding production tables, track tag coverage as a separate control from policy deployment. A policy can be syntactically valid and still protect no columns if the tags are missing. Conversely, an overly broad condition can apply to the wrong columns. Record policy name, scope, tag keys and values, owners, exceptions, compute requirements, test identities, and rollback steps in the change record. Use `SHOW EFFECTIVE POLICIES` when a user reports unexpected masking or blocked access, and compare the result with governed tag assignments.
 
-## Common pitfalls
+:::predict A catalog ABAC policy masks columns tagged `classification=email`. The policy is visible and its UDF is valid, but a newly onboarded table returns raw email; the column has only an ungoverned tag with the same key and value. What should the governance team inspect?
+Check governed-tag definition and assignment rights, then apply the governed tag through the approved stewardship process and verify the table's effective policy match. Ungoverned tags do not satisfy ABAC tag conditions. Also confirm supported compute and test as restricted and approved exception identities before declaring coverage. Policy scope alone does not classify the new column.
+:::
 
+```oca-lab
+{
+  "id": "dbde-033-abac-coverage-branch",
+  "type": "branch",
+  "title": "Verify governed-tag policy coverage",
+  "start": "tag",
+  "nodes": {
+    "tag": {
+      "prompt": "A new table returns raw email under a catalog ABAC policy. The column has an ungoverned `classification=email` tag, while the policy matches governed tags. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Broaden the policy condition to match any tag with the same visible text.",
+          "verdict": "avoid",
+          "outcome": "Policy coverage becomes ambiguous and uncontrolled",
+          "explain": "The team should use governed tags and approved assignment rights, not weaken the policy condition to compensate for an incorrect classification."
+        },
+        {
+          "label": "Apply the governed tag through the approved stewardship process and inspect the table's effective policy match.",
+          "verdict": "best",
+          "outcome": "The classification and policy match are verified together",
+          "explain": "An ungoverned tag does not satisfy the documented ABAC condition. Tag assignment is a separate security responsibility from policy scope.",
+          "next": "test"
+        }
+      ]
+    },
+    "test": {
+      "prompt": "The governed tag now matches and the masking UDF is available. What evidence should complete the coverage check?",
+      "choices": [
+        {
+          "label": "Treat the catalog policy declaration as proof that all new tables are protected.",
+          "verdict": "avoid",
+          "outcome": "Missing tags or unsupported compute may remain undetected",
+          "explain": "Policy scope does not classify every descendant. Verify effective matches and query results for the new object."
+        },
+        {
+          "label": "Check supported compute, then test masked output as a restricted analyst and approved exception identity.",
+          "verdict": "best",
+          "outcome": "Runtime and identity-specific results are verified",
+          "explain": "A visible policy is not enough. Supported compute and representative identities confirm that the matching policy evaluates as intended."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using ungoverned tags.** ABAC conditions require governed tags for the documented data classification workflow.
 - **Assuming policy scope classifies data.** Scope determines where evaluation occurs; conditions and tags determine matches.
 - **Treating `TO` as a data grant.** It selects who is subject to the restriction. Base table grants remain separate.
 - **Forgetting runtime requirements.** Verify serverless or supported runtime and access mode before attaching broad policies.
 - **Allowing uncontrolled tag assignment.** A principal able to change security tags may alter policy coverage.
 - **Overlapping distinct filters or masks.** Inspect effective policies and consolidate or refine the matching conditions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe scope, governed tags, conditions, principals, actions, and UDFs in an ABAC policy.
 - Distinguish ABAC from direct table filters and masks by scale and governance model.
 - Explain that policies restrict visibility while object privileges still provide base access.
 - Identify the permissions and supported compute required to administer and evaluate policies.
 - Diagnose non-matching tags, outdated runtime, and conflicting policies systematically.
+:::
 
 ## Summary
 

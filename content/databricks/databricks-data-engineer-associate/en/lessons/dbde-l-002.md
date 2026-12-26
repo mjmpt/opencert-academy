@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs three workloads in one workspace. Analysts issue short SQL questions throughout the day, a production job processes a fixed nightly batch, and engineers occasionally need a custom library to investigate a dependency issue. The platform team sees idle compute charges and wants each workload on an appropriate resource without weakening the controls on production data.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,71 @@ Cost check: inspect total run usage and termination after completion
 
 This record does not claim that classic is always better. If the dependencies and networking work on serverless and the job meets its service objective, serverless may reduce infrastructure administration. Conversely, if it lacks a needed capability, the operational risk outweighs the reduced setup effort. Revisit the decision when dependencies or platform support change.
 
-## Common pitfalls
+:::predict A nightly summary takes twelve minutes to compute and waits twenty minutes for capacity during an interactive peak. What should the operator measure before resizing?
+Separate startup, queue and task durations across comparable runs. Check whether a dedicated job run or a different schedule removes the wait without delaying the report.
+:::
 
+```oca-lab
+{
+  "id": "dbde-002-review",
+  "type": "branch",
+  "title": "Choose a compute trial",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The job runs once a night. An always-on test resource sits idle most of the day. What cost belongs in the comparison?",
+      "choices": [
+        {
+          "label": "Include startup, active time and idle time per completed summary.",
+          "verdict": "best",
+          "outcome": "The estimate includes unused capacity.",
+          "explain": "The nightly workload has long gaps between runs.",
+          "next": "second"
+        },
+        {
+          "label": "Count only the fastest task.",
+          "verdict": "avoid",
+          "outcome": "The estimate omits most resource time.",
+          "explain": "A short task does not describe the billing period."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A cheaper trial finishes after the morning deadline. What should the team test?",
+      "choices": [
+        {
+          "label": "Approve the cheapest run immediately.",
+          "verdict": "avoid",
+          "outcome": "The summary arrives too late.",
+          "explain": "Cost alone cannot qualify a scheduled service."
+        },
+        {
+          "label": "Move the start within the approved input window and remeasure.",
+          "verdict": "best",
+          "outcome": "The trial checks cost against delivery time.",
+          "explain": "The schedule must respect input readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Choosing by team habit.** Match compute to the interface and workload pattern.
 - **Assuming serverless has no constraints.** Check supported features, networking, and policies for the exact workload.
 - **Using all-purpose compute for unattended production.** Prefer a controlled job lifecycle where appropriate.
 - **Increasing size before checking query history.** Find whether time is spent in execution, queueing, startup, or retries.
 - **Treating warehouse access as table access.** Verify Unity Catalog privileges separately.
 - **Ignoring idle time.** Review the full resource lifecycle and termination behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select among serverless, classic, and SQL warehouse compute based on workload characteristics.
 - Recognize configuration flexibility and administrative tradeoffs.
 - Identify startup, concurrency, utilization, and idle time as different performance or cost signals.
 - Check feature and policy compatibility before migrating a workload.
+:::
 
 ## Summary
 

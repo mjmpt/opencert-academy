@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-030
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-1
+lang: ko
 title: 관리형 테이블 또는 외부 테이블을 신중하게 선택하세요
 summary: 관리형 테이블 또는 외부 테이블을 신중하게 선택하세요.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external
+  title: Managed versus external assets in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - Unity Catalog determines where within your account
+  - underlying data files remain in place
+  - drop behavior
+- url: https://docs.databricks.com/aws/en/tables/tables-concepts
+  title: Databricks tables concepts
+  checked: '2026-12-13'
+  expect:
+  - catalog.schema.table
+  - Use external tables when
+  - managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 분석 그룹이 공유 이벤트 데이터 세트를 Unity Catalog로 옮기고 있습니다. 한 원본은 이미 클라우드 버킷에 저장되어 있으며 별도의 규정 준수 플랫폼에서 읽고 있습니다. 두 번째 데이터 세트는 전적으로 Databricks 파이프라인에서 생성하고 유지 관리합니다. 제안된 정리 작업 중 운영자는 첫 번째 테이블을 삭제하면 파일이 남을 수 있지만 두 번째 테이블을 삭제하면 파일이 결국 제거될 수 있다는 점을 발견합니다. 데이터 엔지니어는 차이를 설명하고 소유권 및 수명 주기에 대한 기대를 보존하는 테이블 유형을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -72,21 +99,25 @@ cleanup_on_drop: no, metadata removal only
 
 이 항목은 향후 관리자가 Unity Catalog 객체를 데이터의 유일한 소유자로 여기지 않도록 합니다. 테이블을 변환할 때도 동일한 원칙을 적용합니다. 마이그레이션 전에 형식 지원, 스토리지 경로, 독자, 작성자 조정 및 롤백 계획을 확인하세요. 변환은 카탈로그의 레이블만 바꾸는 것이 아니라 수명 주기 책임을 변경합니다. 외부 플랫폼이 계속 경로에 직접 액세스해야 한다면 지원되는 통합을 통해 관리형 테이블 방식이 해당 요구 사항을 충족하는지 평가하세요.
 
-## 일반적인 함정
+:::predict 카탈로그 항목은 Compliance Storage Operations가 소유한 경로의 외부 Delta 테이블입니다. 데이터 소유자는 `DROP TABLE`을 요청하면서 파일도 삭제된다고 생각합니다. 실행 전에 관리자는 무엇을 확인하고 설명해야 합니까?
+테이블 유형, 관리 대상 경로, external location 접근, 스토리지 소유자, 다운스트림 독자, 승인된 보존 또는 정리 계획을 확인합니다. 외부 테이블을 삭제하면 카탈로그 등록이 제거될 뿐 외부에서 관리하는 파일은 삭제되지 않습니다. 스토리지 삭제에는 별도의 승인된 수명 주기 조치가 필요함을 설명하고, 명령을 실행하기 전에 소유권과 복구 책임을 기록합니다.
+:::
 
+:::warning 일반적인 함정
 - **외부 테이블은 거버넌스 범위 밖이라고 가정.** Unity Catalog는 두 유형 모두에 대해 등록된 메타데이터와 액세스를 관리합니다.
 - **관리형 테이블은 Databricks가 데이터를 소유한다는 뜻이라고 가정.** 파일은 고객의 클라우드 계정에 남습니다.
 - **외부 테이블을 삭제하면 파일도 삭제된다고 예상.** 메타데이터 정리와 스토리지 정리를 별도의 작업으로 취급하세요.
 - **관리형 테이블의 복구 기간을 백업이라고 취급.** 필요한 데이터를 위한 별도의 복구 설계를 유지하세요.
 - **제어되지 않는 클라우드 직접 쓰기를 허용.** 외부 작성자는 거버넌스 가시성과 테이블 일관성을 저해할 수 있으므로 조정하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 각 테이블 유형에서 스토리지 위치를 선택하고 파일 수명 주기를 제어하는 주체를 파악합니다.
 - 관리형 테이블 또는 외부 등록을 삭제했을 때 파일에 발생하는 일을 예측합니다.
 - 기존 경로, 외부에서 관리하는 수명 주기 또는 관리형 테이블에서 지원되지 않는 지원 형식에는 외부 테이블을 선택합니다.
 - Databricks가 스토리지 수명 주기와 최적화를 조정해야 할 때 관리형 테이블을 선택합니다.
 - Unity Catalog 거버넌스와 “관리형”이라는 관리형 테이블 스토리지 의미를 구분합니다.
+:::
 
 ## 요약
 

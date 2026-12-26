@@ -1,14 +1,37 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-002
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-2
+lang: ko
 title: Databricks 컴퓨팅을 작업 특성에 맞추기
 summary: 워크로드, 제어 요구사항, 시작 패턴, 비용 동작을 기준으로 컴퓨팅을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/compute/index.html
+  title: Compute
+  checked: '2026-12-13'
+  expect:
+  - serverless compute for on-demand scaling
+- url: https://docs.databricks.com/en/compute/serverless/index.html
+  title: Connect to serverless compute
+  checked: '2026-12-13'
+  expect:
+  - Connect notebooks, jobs, and Lakeflow pipelines to serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사가 하나의 워크스페이스에서 세 가지 워크로드를 실행합니다. 분석가는 하루 종일 짧은 SQL 질문을 실행하고, 프로덕션 작업은 매일 밤 정해진 배치를 처리하며, 엔지니어는 종속성 문제를 조사하기 위해 가끔 사용자 지정 라이브러리를 필요로 합니다. 플랫폼 팀은 유휴 컴퓨팅 요금이 발생하는 것을 확인하고, 프로덕션 데이터에 대한 제어를 약화하지 않으면서 각 워크로드에 적합한 리소스를 배정하려 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,32 +81,82 @@ SQL 웨어하우스는 SQL 문, 대시보드 및 관련 분석 인터페이스�
 실용적인 의사결정 기록은 간결하게 작성할 수 있습니다.
 
 ```text
-Workload: nightly customer summary
-Interface: Lakeflow Job, Python and SQL tasks
-Demand: once daily, fixed completion window
-Dependencies: approved Python package, private source endpoint
-Candidate: classic job compute if required settings are unsupported on serverless
-Validation: test with representative volume, compare startup and task duration
-Cost check: inspect total run usage and termination after completion
+작업 부하: 야간 고객별 집계
+실행 방식: Lakeflow Job의 Python 및 SQL 작업
+실행 요건: 하루 한 번, 정해진 시간 안에 완료
+종속성: 승인된 Python 패키지와 비공개 원본 엔드포인트
+후보: 서버리스에서 필수 설정을 지원하지 않으면 클래식 작업 컴퓨팅 사용
+검증: 대표 데이터 규모로 시작 시간과 작업 시간 비교
+비용 확인: 전체 실행 사용량과 완료 후 종료 여부 점검
 ```
 
 이 기록은 클래식이 항상 더 낫다고 주장하지 않습니다. 종속성과 네트워킹이 서버리스에서 작동하고 작업이 서비스 목표를 충족한다면, 서버리스는 인프라 관리 업무를 줄일 수 있습니다. 반대로 필요한 기능이 없다면, 운영 위험이 설정 작업 감소보다 더 큽니다. 종속성이나 플랫폼 지원이 바뀌면 결정을 다시 검토하세요.
 
-## 흔히 발생하는 문제
+:::predict 야간 요약 작업은 계산에 십이 분이 걸리고 대화형 사용량이 많은 시간대에는 용량을 기다리느라 이십 분을 씁니다. 크기를 조정하기 전에 운영자가 무엇을 측정해야 합니까?
+비교 가능한 실행에서 시작 시간, 큐 대기 시간, 작업 시간을 분리합니다. 전용 작업 실행이나 다른 일정으로 보고서 지연 없이 대기가 사라지는지 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-002-review",
+  "type": "branch",
+  "title": "컴퓨팅 시험 선택",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "작업은 밤에 한 번 실행됩니다. 상시 가동 테스트 리소스는 하루 대부분 유휴 상태입니다. 비교 비용에 무엇을 포함해야 합니까?",
+      "choices": [
+        {
+          "label": "완료된 요약 하나당 시작, 활성, 유휴 시간을 포함합니다.",
+          "verdict": "best",
+          "outcome": "추정치에 사용하지 않은 용량이 포함됩니다.",
+          "explain": "야간 워크로드 사이에는 긴 공백이 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "가장 빠른 작업 하나만 센다.",
+          "verdict": "avoid",
+          "outcome": "추정치에서 리소스 사용 시간 대부분이 빠집니다.",
+          "explain": "짧은 작업 하나로는 청구 기간 전체를 설명할 수 없습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "더 저렴한 시험 실행은 아침 마감 이후에 끝납니다. 팀은 무엇을 시험해야 합니까?",
+      "choices": [
+        {
+          "label": "가장 저렴한 실행을 즉시 승인한다.",
+          "verdict": "avoid",
+          "outcome": "요약이 너무 늦게 도착합니다.",
+          "explain": "비용만으로 예약된 서비스의 적격성을 판단할 수 없습니다."
+        },
+        {
+          "label": "승인된 입력 기간 안에서 시작 시간을 옮기고 다시 측정한다.",
+          "verdict": "best",
+          "outcome": "시험으로 비용과 전달 시간을 함께 확인한다.",
+          "explain": "일정은 입력 준비 상태를 따라야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **팀의 관행만 따르는 경우.** 인터페이스와 워크로드 패턴에 맞춰 컴퓨팅을 선택하세요.
 - **서버리스에 제약이 없다고 가정하는 경우.** 해당 워크로드의 지원 기능, 네트워킹, 정책을 확인하세요.
 - **무인 프로덕션 작업에 다목적 컴퓨팅을 사용하는 경우.** 적절한 경우 제어된 작업 수명 주기를 우선하세요.
 - **쿼리 기록을 확인하기 전에 크기를 늘리는 경우.** 실행, 대기열, 시작, 재시도 중 어디에 시간이 걸리는지 확인하세요.
 - **웨어하우스 액세스를 테이블 액세스와 동일하게 취급하는 경우.** Unity Catalog 권한을 별도로 확인하세요.
 - **유휴 시간을 무시하는 경우.** 전체 리소스 수명 주기와 종료 동작을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 워크로드 특성에 따라 서버리스, 클래식, SQL 웨어하우스 컴퓨팅 중에서 선택합니다.
 - 구성 유연성과 관리상 절충점을 파악합니다.
 - 시작, 동시성, 사용률, 유휴 시간이 서로 다른 성능 또는 비용 신호임을 이해합니다.
 - 워크로드를 이전하기 전에 기능 및 정책 호환성을 확인합니다.
+:::
 
 ## 요약
 

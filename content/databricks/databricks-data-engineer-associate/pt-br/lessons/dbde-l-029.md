@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-029
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-5
+lang: pt-br
 title: Rastrear falhas de inicialização do compute, bibliotecas e memória
 summary: Rastrear falhas de inicialização do compute, bibliotecas e memória.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/compute/troubleshooting
+  title: Troubleshoot compute issues
+  checked: '2026-12-13'
+  expect:
+  - topics in this article relate to compute start-up issues
+  - library installation errors
+  - network configuration must allow compute node instances
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues
+  title: Spark memory issues
+  checked: '2026-12-13'
+  expect:
+  - When executors run out of memory
+  - doubling the memory per core
+  - Too few shuffle partitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de serviços financeiros relata que seu trabalho de reconciliação noturno falhou três vezes. Na segunda-feira, o cluster permaneceu no estado de inicialização; na terça-feira, um pacote Python recém-adicionado falhou ao ser instalado; na quarta-feira, executores desapareceram durante uma agregação ampla. O líder de operações precisa que o engenheiro de dados diferencie um problema de provisionamento de um problema de ambiente e de um problema de memória durante a execução antes de alterar o compute ou tentar novamente o trabalho de produção.
+:::
 
 ## O que você precisa saber
 
@@ -63,21 +90,25 @@ next_action: validate skew mitigation on a sampled nonproduction run
 
 A equipe executa novamente uma amostra representativa e aprovada, compara a distribuição de tarefas e as métricas de memória e, em seguida, agenda uma nova tentativa controlada em produção. Se as evidências apontarem para um problema no driver, a equipe inspeciona os logs e o uso do driver em vez de dimensionar os nós de trabalho. Cada alteração é associada a uma única causa diagnosticada para que o próximo incidente tenha uma referência útil.
 
-## Armadilhas comuns
+:::predict Três execuções de job falharam de formas diferentes: na segunda-feira, durante a obtenção de nós, antes do início das tarefas; na terça-feira, a guia Libraries mostrou falha na instalação de um pacote; na quarta-feira, após iniciar, houve falhas repetidas em tarefas de um estágio de shuffle, concentradas em um intervalo de chaves. Que resposta deve ser aplicada às três falhas?
+Não aplique um único reparo a todas. Investigue a segunda-feira como provisionamento de computação, a terça-feira como instalação de dependência ou acesso ao repositório, e a quarta-feira como execução da carga, usando evidências de eventos, bibliotecas, tarefas e executores de cada execução. Teste a correção suspeita em um ambiente de teste ou amostra aprovada. Mantenha IDs e diagnósticos separados para que um redimensionamento de workers não esconda um problema de pacote ou assimetria.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar todo erro de cluster como erro de aplicação.** Determine se o compute chegou ao estado em execução antes de examinar o comportamento das tarefas do Spark.
 - **Reiniciar às cegas o compute com falha.** Capture os registros de eventos e a saída do instalador antes que as evidências sejam substituídas.
 - **Aumentar imediatamente o tamanho de todos os nós.** Confirme a pressão de memória e identifique se os executores ou o driver foram afetados.
 - **Ignorar o acesso à rede e aos repositórios para bibliotecas.** Teste pela rede do compute, não apenas pela estação de trabalho de um desenvolvedor.
 - **Ler somente a exceção genérica final.** Examine os estágios, as tarefas e os logs dos executores com falha para encontrar a falha original.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Classifique uma falha conforme ocorra durante a inicialização, a configuração do ambiente ou a execução das tarefas.
 - Relacione falhas de inicialização aos registros de eventos e às verificações de conectividade da infraestrutura.
 - Use os detalhes da instalação de bibliotecas para investigar problemas com pacotes e repositórios.
 - Correlacione a perda de executores com tarefas com falha, logs, eventos e o formato da carga de trabalho.
 - Diferencie a pressão no driver da pressão de memória nos executores antes de escolher uma correção.
+:::
 
 ## Resumo
 

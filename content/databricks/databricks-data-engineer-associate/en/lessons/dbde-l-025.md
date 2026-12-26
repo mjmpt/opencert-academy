@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer’s nightly order pipeline finishes late. The on-call engineer sees twice the normal source volume and an unusual queue delay. The change ticket asks whether a deployment caused a regression or whether operating conditions explain the run. The team needs a comparison that can be reproduced next week.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ The team exports the task durations with run parameters and input counts. It cal
 
 The baseline should also preserve operational context such as a backfill flag, source watermark, and any maintenance window. These labels help prevent a report from comparing a normal day with a recovery event. If the team has few comparable runs, show the raw run list and describe the limitation instead of presenting a precise-looking threshold.
 
-## Common pitfalls
+:::predict A job's total duration rose from 18 to 41 minutes on a day when input rows nearly doubled. Its task durations stayed near their 14-day median, while queue delay rose from 1 to 17 minutes. Should the team reset the runtime baseline or diagnose a Spark regression?
+Neither conclusion follows from total duration alone. Separate queue delay from active task time and compare runs with similar input volume and trigger context. The evidence points to both increased volume and queueing, while stable task durations argue against a demonstrated Spark regression. Preserve the comparable-run count and source window in the incident record.
+:::
 
+:::warning Common pitfalls
 - Comparing a backfill with a daily incremental run. Segment them by work type.
 - Selecting the fastest prior run. Use a distribution and disclose its sample count.
 - Adding parallel task durations to estimate wall-clock time. Use job duration for end-to-end timing.
 - Treating an inapplicable zero duration field as evidence of no work. Check the job shape and schema.
 - Calling all elapsed time execution time. Inspect queue and setup phases.
 - Ignoring input size. Retain the workload volume and source window with each comparison.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare current run duration with a baseline of similar executions.
 - Distinguish job wall-clock duration from task-level activity in a multi-task run.
 - Recognize queue, setup, execution, and cleanup as separate possible contributors.
 - Select task timeline data for multi-task historical analysis where available.
 - Support a regression finding with input, revision, configuration, and sample details.
+:::
 
 ## Summary
 

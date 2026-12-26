@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-016
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-7
+lang: ko
 title: 명시적인 품질 규칙으로 Silver 및 Gold 데이터 검증
 summary: 수익 파이프라인에 적용할 검증 규칙과 시행 조치를 선택한 다음, 결과 품질 지표를 모니터링합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/expectations
+  title: Manage data quality with pipeline expectations
+  checked: '2026-12-13'
+  expect:
+  - Retaining invalid records is the default behavior
+  - Query data quality or expectations metrics
+- url: https://docs.databricks.com/aws/en/ldp/best-practices
+  title: Best practices for Lakeflow pipelines
+  checked: '2026-12-13'
+  expect:
+  - expectations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소매업체가 Lakeflow 파이프라인에서 일일 매출 합계를 게시합니다. 업스트림 POS 변경으로 Silver에 음수 수량과 누락된 거래 식별자가 유입되기 시작했습니다. 재무팀은 신뢰할 수 있는 Gold 합계가 필요하고, 지원 담당자는 전체 일일 로드를 잃지 않으면서 원본 결함을 해결할 수 있도록 거부된 행에 관한 충분한 근거가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -70,22 +94,72 @@ def daily_sales_gold():
 | `expect_or_drop` | 대상에서 제외하고 건수를 계산 | 사용할 수 없는 레코드 삭제 | 삭제된 레코드 조사 및 파악 |
 | `expect_or_fail` | 위반 시 흐름 실패 | 중요한 게시 경계 보호 | 담당자 및 복구 절차 지정 |
 
-## 흔히 발생하는 문제
+:::predict Gold 합계는 전체적으로 Silver와 일치하지만 한 매장의 매출은 두 배가 되고 다른 매장은 사라졌습니다. 어떤 검증이 빠졌습니까?
+보고 단위에서 매장과 업무 날짜 키, 행 개수, 금액을 비교합니다. 총합이 같아도 서로 상쇄되는 오류를 놓칠 수 있습니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-016-review",
+  "type": "branch",
+  "title": "보고서 불균형 찾기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "회사 전체 금액은 일치하지만 필요한 매장 키 하나가 없습니다. 게시자는 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "게시를 보류하고 매장 매핑을 추적한다.",
+          "verdict": "best",
+          "outcome": "릴리스 전에 누락된 매장을 조사합니다.",
+          "explain": "계약은 매장별 결과를 요구합니다.",
+          "next": "second"
+        },
+        {
+          "label": "회사 전체 합계가 맞으므로 보고서를 승인한다.",
+          "verdict": "avoid",
+          "outcome": "한 매장의 보고서가 여전히 없습니다.",
+          "explain": "최상위 합계만으로 구성원 여부를 검증할 수 없습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "매핑을 수정했습니다. 어떤 테스트를 반복해야 합니까?",
+      "choices": [
+        {
+          "label": "최종 파일 크기만 확인한다.",
+          "verdict": "avoid",
+          "outcome": "매장 할당은 여전히 검증되지 않았습니다.",
+          "explain": "비슷한 파일에도 서로 다른 업무 키가 들어갈 수 있습니다."
+        },
+        {
+          "label": "Silver와 매장별 매출 및 키 범위를 비교한다.",
+          "verdict": "best",
+          "outcome": "상쇄되는 차이를 찾아낼 수 있습니다.",
+          "explain": "원래 결함은 매장 간에 매출을 옮겼습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 설명 주석을 품질 검사로 간주. 파이프라인이 평가하는 Boolean 표현식을 인코딩하세요.
 - 유효하지 않은 행이 사라진다고 가정하고 `expect`을 사용. 기본 동작은 행을 유지하므로 제외가 필요하면 삭제 정책을 선택하세요.
 - 메트릭을 검토하지 않고 레코드를 삭제. 건수를 모니터링하고 실패율의 의미 있는 변화를 조사하세요.
 - 불완전한 모든 필드에 `fail` 적용. 영향이 적고 변동이 큰 필드 때문에 유용한 처리가 중단될 수 있으므로 중요한 불변 조건에만 실패 정책을 적용하세요.
 - Gold 집계만 검증. 규칙의 의미가 명확한 가장 이른 계층에 검사를 추가하고, 중요한 게시 결과도 검증하세요.
 - 기대 사항 통과를 전체 정확성의 증거로 간주. 검사는 인코딩된 조건과 파이프라인이 처리하는 데이터에만 적용됩니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 각 기대 사항 정책을 유효하지 않은 행에 요구되는 처리 방식과 연결합니다.
 - 기본 기대 사항은 유효하지 않은 레코드를 유지하고 메트릭을 생성한다는 점을 알아둡니다.
 - 명시적인 데이터 품질 요구 사항을 표현하는 행 수준 조건을 선택합니다.
 - 파이프라인 기대 사항 메트릭과 이벤트 로그 레코드를 사용해 위반을 모니터링합니다.
 - 검증과 문제 해결을 구분합니다. 규칙은 잘못된 데이터를 감지하거나 제어하고, 담당자는 원인을 해결해야 합니다.
+:::
 
 ## 요약
 

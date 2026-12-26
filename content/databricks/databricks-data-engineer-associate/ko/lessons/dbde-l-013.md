@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-013
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-4
+lang: ko
 title: 레코드를 중복 제거하고 적절한 단위로 집계
 summary: 레코드를 중복 제거하고 적절한 단위로 집계합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates
+  title: DataFrame dropDuplicates reference
+  checked: '2026-12-13'
+  expect:
+  - List of columns to use for duplicate comparison
+- url: https://docs.databricks.com/aws/en/structured-streaming/deduplication
+  title: Deduplicate streaming records
+  checked: '2026-12-13'
+  expect:
+  - Drop exact duplicate records
+  - The operator doesn’t evict state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 식품 유통업체는 매장 단말이 다시 연결된 후 동일한 POS 이벤트를 반복해서 받습니다. 재무팀은 매장과 제품별 일일 합계도 필요하고, 감사 담당자는 재시도 처리 방식에 대한 재현 가능한 설명을 요구합니다. 데이터 엔지니어는 집계 전에 이벤트 식별 규칙을 정의하고, 정당한 반복 판매는 보존하며, 출력 단위를 명확히 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -60,22 +84,72 @@ daily_item_sales = (
 
 스트림의 경우 이벤트 시간과 워터마크를 명시적으로 정의하세요. 정확히 동일한 중복에 이벤트 타임스탬프가 포함된다면 `dropDuplicates(["store_id", "transaction_id", "event_time"])`는 워터마크와 함께 해당 타임스탬프를 키로 사용할 수 있습니다. 의도한 중복 키에서 이벤트 시간을 제외한다면 문서화된 워터마크 내 연산자를 사용하고, 선택한 런타임에서 지연 데이터가 처리되는 방식을 검증하세요. 배치 재실행도 출력 단계에서 멱등성을 보장해야 합니다. 그래야 이미 게시된 데이터가 이중 계산되지 않습니다.
 
-## 흔한 문제
+:::predict 유통업체가 동일한 구매 주문서 사본 두 개와 수량이 다른 후속 개정본을 받았습니다. 고유 행 개수만으로는 무엇을 놓칩니까?
+완전히 같은 중복은 제거해도 두 개의 버전은 모두 남을 수 있습니다. 주문 및 항목 키, 권위 있는 개정 순서, 동률 처리 규칙을 정의합니다. 수량을 더하기 전에 적용할 버전을 선택합니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-013-review",
+  "type": "branch",
+  "title": "개정된 구매 주문서 조정",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "이전 개정본이 나중에 도착했습니다. 현재 주문을 결정할 필드는 무엇입니까?",
+      "choices": [
+        {
+          "label": "프로듀서가 검증한 개정 순서를 사용한다.",
+          "verdict": "best",
+          "outcome": "전달이 늦어져도 수정본이 현재 버전으로 유지됩니다.",
+          "explain": "도착 시각은 업무상의 순서와 다를 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "마지막으로 받은 파일을 유지한다.",
+          "verdict": "avoid",
+          "outcome": "이전 수량이 수정본을 대체합니다.",
+          "explain": "전송 지연으로 도착 순서가 뒤바뀔 수 있습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "두 행의 개정 번호는 같지만 수량이 다릅니다. 어떤 합계가 타당합니까?",
+      "choices": [
+        {
+          "label": "수량이 더 큰 쪽을 자동으로 사용한다.",
+          "verdict": "avoid",
+          "outcome": "근거 없는 선택이 합계에 포함됩니다.",
+          "explain": "수량은 개정 지표가 아닙니다."
+        },
+        {
+          "label": "불일치한 항목은 소스 조정을 위해 보류한다.",
+          "verdict": "best",
+          "outcome": "집계 전에 충돌을 확인할 수 있습니다.",
+          "explain": "개정 규칙만으로는 이 동률에서 우선 항목을 정할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **트랜잭션 ID가 전역적으로 고유하다고 간주합니다.** 중복 제거 전에 소스가 ID를 테넌트나 매장별로 구분하는지 확인하세요.
 - **수정 사항을 재시도로 합쳐 버립니다.** 페이로드 버전을 비교하고 이벤트가 변경될 수 있다면 정렬된 업데이트 규칙을 사용하세요.
 - **설명용 필드를 그룹 목록에 무심코 추가합니다.** 모든 그룹화 열이 요청된 보고 단위에 포함되어야 하는지 확인하세요.
 - **측정값이 고유 고객 수를 의미하는데 count를 사용합니다.** 비즈니스 정의에 맞는 측정값을 선택하세요.
 - **null 키를 무시합니다.** 식별할 수 없는 레코드는 명시적인 격리 또는 수정 정책에 따라 처리하세요.
 - **워터마크가 모든 지연 이벤트를 보존한다고 가정합니다.** 지연 허용 범위에 합의하고 그 범위를 벗어난 이벤트를 조정하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 소스 계약에 따라 중복 제거 키를 정의합니다.
 - 중복 재시도와 수정 처리가 필요한 변경 레코드를 구분합니다.
 - 집계의 그룹화 열에서 출력 단위를 파악합니다.
 - 배치 중복 제거와 워터마크를 사용하는 상태 기반 스트림 중복 제거를 구분합니다.
 - 중복 제거가 정당한 이벤트를 삭제하거나 합계를 부풀리지 않는지 검증합니다.
+:::
 
 ## 요약
 

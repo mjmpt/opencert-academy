@@ -1,14 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-019
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-3
+lang: ko
 title: 데이터 계약에 맞는 Lakeflow Jobs 트리거 선택
 summary: 예약, 파일 도착 및 테이블 업데이트 트리거를 데이터 제품이 준비되는 방식에 맞추세요.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On a time-based schedule
+  - On the update of source tables
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when source tables are updated
+  - All tables are updated
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when new files arrive
+  - best effort to check for new files every minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소매업체는 매장으로부터 재고 내보내기 파일을 일정하지 않은 시간에 받습니다. 분석 팀은 현재 10분마다 새로 고침을 시작하지만, 마지막 매장에서 파일을 업로드하기도 전에 실행되는 경우가 많습니다. 데이터 소유자는 아침 보고서를 위한 예측 가능한 대체 수단을 유지하면서 의미 있는 준비 신호에 응답해 작업이 시작되기를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -46,22 +77,26 @@ Lakeflow Jobs는 시계, 모니터링되는 스토리지 위치 또는 하나 �
 
 05:30 예약 조정 작업을 의도적인 안전망으로 유지할 수 있지만, 새 데이터가 없어도 처리할 수 있도록 설계해야 합니다. 현재 사용 중인 작업 구성에서 여러 트리거를 지원한다면 대체 동작을 명시하고 각 실행을 시작한 트리거를 모니터링하세요. 소스 준비 상태가 불분명한 문제를 촘촘한 예약으로 해결하려 하지 마세요. 그러면 유휴 실행이 반복되고 실제 도착 지연이 드러나지 않습니다. 세 가지 방식 모두에서 모니터링 대상 데이터를 읽고 대상에 쓰는 데 필요한 권한만 가진 서비스 주체 또는 작업 소유자를 지정하세요.
 
-## 흔히 발생하는 문제
+:::predict 파일 도착으로 재고 작업이 시작되지만 마지막 창고는 아직 전달을 마치지 않았습니다. 트리거와 워크플로는 각각 무엇을 해야 합니까?
+도착 이벤트로 준비 상태 확인을 시작합니다. 전체 배치를 처리하기 전에 창고 식별자를 매니페스트와 조정합니다. 반복 알림은 같은 전달 기간으로 처리해야 합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 도착 시간이 매우 불규칙한데 예약을 선택해 빈 작업을 반복 실행합니다. 입력 이벤트가 실제 준비 신호라면 도착 또는 테이블 이벤트를 사용하세요.
 - 파일 도착 트리거가 클라우드 객체가 쓰이는 즉시 실행된다고 가정합니다. 폴링 방식은 결국 감지되는 동작으로 보고 적절한 지연을 고려해 설계하세요.
 - 임시 파일이나 관련 없는 파일도 포함하는 넓은 스토리지 루트를 감시합니다. 생산자 계약에 맞게 경로 범위를 정하고 매니페스트를 검증하세요.
 - 한 테이블의 변경이 드문데도 모든 테이블이 업데이트되어야 하는 조건을 선택합니다. 먼저 모니터링되는 모든 입력의 주기를 확인하세요.
 - 소비자에게 일관된 입력 쌍이 필요한데도 어느 테이블이든 업데이트되면 되는 조건을 선택합니다. 조정된 준비 상태 조건을 사용하거나 입력 버전을 검증하세요.
 - 트리거가 중복을 방지한다고 여깁니다. 처리된 배치 또는 버전 식별자를 기록하고 태스크 효과가 반복 실행 가능하도록 만드세요.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 시간 기반 요구 사항은 예약에, 불규칙한 소스 전달은 이벤트 트리거에 대응시킵니다.
 - Unity Catalog 위치에 파일이 도착하는 경우와 거버넌스 적용 테이블이 업데이트되는 경우를 구분합니다.
 - 데이터 계약에 따라 any-table 및 all-table 조건을 해석합니다.
 - 트리거 지연과 작업 동시성이 관찰되는 시작 시간에 영향을 준다는 점을 파악합니다.
 - 트리거 신호와 태스크 수준의 품질 및 완전성 검사를 구분합니다.
+:::
 
 ## 요약
 

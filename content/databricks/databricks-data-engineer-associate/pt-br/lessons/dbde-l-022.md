@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-022
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-2
+lang: pt-br
 title: Configure variáveis de bundle e substituições de destino com segurança
 summary: Configure variáveis de bundle e substituições de destino com segurança.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/variables
+  title: Substitutions and variables in Declarative Automation Bundles
+  checked: '2026-12-13'
+  expect:
+  - --var
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Declarative Automation Bundles configuration
+  checked: '2026-12-13'
+  expect:
+  - targets
+  - target deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de supermercados mantém um Lakeflow Job que carrega dados diários de vendas em um catálogo governado. A mesma definição deve ser executada em um workspace de desenvolvimento, um workspace de qualidade e em produção, cada um com um catálogo e um warehouse diferentes. Uma revisão de versão descobriu que um desenvolvedor havia inserido diretamente o catálogo de produção em uma tarefa. A equipe da plataforma de dados precisa de valores específicos por ambiente com um caminho de resolução previsível e uma forma segura de inspecionar a configuração efetiva antes da implantação.
+:::
 
 ## O que você precisa saber
 
@@ -76,22 +100,26 @@ Antes de promover a alteração, revise o mapeamento do destino e confirme que o
 | JSON de substituição do destino | Arquivo de substituições local ou no escopo do destino | Pode estar ausente do controle de versão e da CI |
 | Substituição do bundle | Contexto como destino do bundle ou host do workspace | Evite duplicar o contexto como entrada personalizada |
 
-## Armadilhas comuns
+:::predict O mapeamento de lançamento define `destination_catalog` como `sales`, mas o executor ainda exporta `BUNDLE_VAR_destination_catalog=sales_dev`; `databricks bundle validate -t prod` resolve para `sales_dev`. Qual origem prevalece e o que deve ser corrigido antes da implantação?
+A variável de ambiente tem precedência sobre o mapeamento do destino. Remova ou atualize deliberadamente o valor desatualizado do executor, valide `prod` novamente e confirme o catálogo e o workspace efetivos. Não implante enquanto o destino resolvido divergir do destino de produção aprovado.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar uma variável de bundle como parâmetro de execução do job.** As variáveis são resolvidas durante a implantação. Use um parâmetro do job para valores que mudam a cada execução.
 - **Presumir que o mapeamento do destino sempre prevalece.** Os valores da linha de comando e do ambiente têm precedência mais alta. Inspecione todo o ambiente de execução.
 - **Usar produção como valor padrão.** Escolha um valor padrão seguro ou exija um valor explícito para que um destino omitido não grave em produção sem ser percebido.
 - **Depender de um arquivo de substituições não rastreado na CI.** Coloque os valores de ambiente necessários em uma fonte de configuração controlada e reproduzível.
 - **Presumir que a validação comprova que o destino está correto.** Confirme separadamente o destino selecionado, a identidade do workspace, o catálogo e as permissões.
 - **Armazenar credenciais em variáveis comuns.** Use o tratamento de segredos compatível com a plataforma e restrinja quem pode acessar as credenciais de implantação.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione variáveis de bundle para valores que diferem por ambiente de implantação.
 - Reconheça que as variáveis são resolvidas durante a implantação, enquanto os parâmetros do job podem variar em tempo de execução.
 - Aplique a ordem de precedência quando várias fontes definirem a mesma variável.
 - Diferencie variáveis personalizadas de substituições integradas, como `${bundle.target}`.
 - Diagnostique por que uma implantação de CI resolve um valor diferente do mapeamento de destino registrado.
+:::
 
 ## Resumo
 
