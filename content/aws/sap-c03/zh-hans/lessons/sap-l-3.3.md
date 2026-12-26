@@ -1,14 +1,54 @@
 ---
 id: sap-l-3.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.3
 lang: zh-hans
-title: "成本分摊与可见性：标签、报告、预算和回收费设计"
-summary: "分摊以强制标签开始，而非电子表格估算。 CUR 显示折扣后逐行项有效价格。 Budgets 和异常检测使月份可纠正。 共享服务需要显式分摊规则。 无修复归属的可见性毫无改变。"
+title: 成本分摊与可见性：标签、报告、预算和回收费设计
+summary: 分摊以强制标签开始，而非电子表格估算。 CUR 显示折扣后逐行项有效价格。 Budgets 和异常检测使月份可纠正。 共享服务需要显式分摊规则。 无修复归属的可见性毫无改变。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
+  title: AWS Cost Management and Cost Explorer (AWS)
+  checked: 2026-12-10
+  expect:
+  - cost management
+  - aws cost
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 财务收到 40 个账户一张混合账单，要求每团队报其花费。工程师凭猜回答，三账户共一套标签，沙箱账户失控负载均衡器在钱花光后才达月度评审。您需要基于标签、详细报告和预算的成本分摊设计，在月份仍可纠正时把每美元分给负责人。
+:::
 
 ## 核心知识
 
@@ -58,23 +98,25 @@ aws budgets create-budget --account-id 111122223333 --budget file://budget.json
 | 异常检测 | 本周何意外尖峰 | 明天调查该维度 |
 | 未标花费报告 | 谁的成本无法归因 | 数天内标记或指派归属 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 每月成本报告显示某项目支出翻倍，但许多资源没有负责人标签，账单将其归类为未分配。第一项矫正措施是什么？
+使用成本与使用量数据找出支出增加所涉及的资源和账户，接着指派负责人，并通过布建流程修正分配标签。设定预算或异常通知，并确认下一份报告会反映修正后的负责人信息。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 团队每账户发明标签键，使分摊数据无法联结。
 - 每月只看一张混合组织账单，付款后才发现沙箱失控。
 - 无文件驱动因素分摊共享 NAT 和负载均衡器成本，引回收费争议。
 - 买无人拥有的仪表板，闲置资源发现老化无人评审。
 - 向团队报未混合价而财务付混合有效价，侵蚀信任。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 以标签策略和账户供应基线强制标签分类。
 - 中心投递 CUR 数据，按资源和标签查询。
 - 财务、平台和产品受众各给独立视图。
 - 按账户和标签预算，月内异常告警。
 - 记录共享成本分摊驱动因素，闭合每周修复回路。
+:::
 
 ## 总结
 

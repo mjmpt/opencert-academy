@@ -1,14 +1,50 @@
 ---
 id: sap-l-5.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: pt-br
-title: "Projetar infraestrutura como código: templates, módulos e padrões reutilizáveis"
-summary: "Templates são a fonte da verdade auditável. Parâmetros carregam a variação de ambiente, módulos carregam a reutilização. Conjuntos de mudanças pré-visualizam o impacto antes da execução. A detecção de deriva torna as edições manuais visíveis. Segredos pertencem a um armazenamento de segredos, e não a templates."
+title: 'Projetar infraestrutura como código: templates, módulos e padrões reutilizáveis'
+summary: Templates são a fonte da verdade auditável. Parâmetros carregam a variação de ambiente, módulos carregam a reutilização. Conjuntos de
+  mudanças pré-visualizam o impacto antes da execução. A detecção de deriva torna as edições manuais visíveis. Segredos pertencem a um armazenamento
+  de segredos, e não a templates.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Engenheiros constroem cada ambiente à mão no console. A produção foi corrigida no lugar durante um incidente, a homologação difere da produção de maneiras não documentadas, e uma conta nova leva seis semanas de chamados para chegar a um estado conhecido. Você precisa de um projeto de infraestrutura como código, com templates revisados, ambientes parametrizados e módulos reutilizáveis que tornem os ambientes reproduzíveis.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +94,25 @@ Passo 4: ative a detecção de deriva em um cronograma, alarme sobre deriva, e c
 | Conjuntos de mudanças e varredura | Pré-visualização e verificação de política antes de aplicar | Atualizações destrutivas-surpresa em produção |
 | Detecção programada de deriva | Edições de console viram defeitos visíveis | Produção corrigida no lugar e esquecida |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma alteração revisada em um template propõe uma configuração de armazenamento público e inclui uma senha de banco de dados como valor padrão de um parâmetro. O que o revisor deve exigir antes de aprovar a mudança de infraestrutura?
+Rejeite a exposição pública, a menos que um requisito aprovado a justifique, e remova a senha do template. Armazene o segredo em um serviço gerenciado de segredos e conceda à função de implantação ou de carga de trabalho somente o acesso necessário. Revise o conjunto de mudanças para entender o impacto real nos recursos, valide o template e as verificações de política e promova o mesmo artefato revisado entre os ambientes. Os parâmetros devem expressar variações de ambiente que não sejam segredos. O template e o histórico de mudanças continuam sendo a fonte de verdade auditável.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Construir produção no console e documentá-la depois, de memória.
 - Bifurcar um template por ambiente, até homologação e produção codificarem sistemas diferentes.
 - Guardar senhas de banco de dados como parâmetros simples de template no controle de versão.
 - Aplicar atualizações de pilha sem conjuntos de mudanças em recursos de produção com estado.
 - Aceitar a deriva como normal em vez de corrigi-la pelo template.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Defina a infraestrutura em templates revisados e parametrizados, sob controle de versão.
 - Componha pilhas por camada, com saídas fluindo para as pilhas consumidoras.
 - Implante linhas de base entre contas e Regions, com StackSets.
 - Valide, varra e pré-visualize mudanças com conjuntos de mudanças antes de aplicar.
 - Detecte e corrija a deriva em um cronograma.
+:::
 
 ## Resumo
 

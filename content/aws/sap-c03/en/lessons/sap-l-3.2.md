@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A workload moves 60 TB a month out of S3 to customers, web servers in private subnets fetch patches through NAT gateways, and finance sees separate charges for regional transfer, NAT processing and internet egress that nobody can explain. A well intentioned design routed all S3 traffic through NAT gateways in every zone. You need data path design that sends each flow over its cheapest correct route.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,72 @@ Step 4: keep one NAT gateway per zone for true egress, shrink NAT volume with an
 | Chatty tiers across zones | Inter AZ transfer on every call | Zone local placement or consolidated tiers |
 | Cross Region backup copies | Continuous full replication by default | Backup copies matched to recovery objectives |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict Private application instances repeatedly fetch the same objects from S3 through a NAT gateway, and customer downloads of static files generate repeated origin transfer. Which two path changes address the evidence?
+Route private S3 access through an S3 gateway VPC endpoint so those requests avoid the NAT path. Put cacheable customer downloads behind CloudFront with S3 as origin, then check cache hit rate and transfer charges to confirm the design.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-l-3.2-branch",
+  "type": "branch",
+  "title": "Trace the private S3 path",
+  "prompt": "Read the evidence at each decision point and choose the action that matches it.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A private subnet fetches S3 objects through NAT and the bill shows high processed bytes. Which route design should the architect evaluate?",
+      "choices": [
+        {
+          "label": "Use an S3 gateway VPC endpoint in the relevant route table and verify the application path and NAT volume.",
+          "verdict": "best",
+          "outcome": "S3 requests can use the gateway endpoint instead of the NAT path, addressing the measured processed bytes.",
+          "explain": "Check route-table association and compare NAT processed bytes after the change while confirming the application still reads its objects.",
+          "next": "second"
+        },
+        {
+          "label": "Add more NAT capacity so the same S3 traffic can continue through the public egress path.",
+          "verdict": "avoid",
+          "outcome": "More NAT capacity leaves the S3 requests on the same billed path.",
+          "explain": "The issue is repeated S3 traffic through NAT, so adding capacity does not remove that route or its processing charges."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Static downloads are repeatedly served from S3 to customers in several locations. Which delivery change should the team measure?",
+      "choices": [
+        {
+          "label": "Keep serving static files directly from S3 and wait for origin transfer to rise further before changing the delivery path.",
+          "verdict": "avoid",
+          "outcome": "The repeated customer downloads would continue to reach the origin without testing a cache path.",
+          "explain": "For content served repeatedly across locations, measure whether edge caching reduces origin transfer and improves delivery."
+        },
+        {
+          "label": "Use CloudFront with S3 as the origin and check cache hits and origin transfer after rollout.",
+          "verdict": "best",
+          "outcome": "The rollout can test whether edge cache hits reduce repeated S3 origin transfer.",
+          "explain": "Compare cache-hit rate and origin bytes for the static content after a scoped rollout."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Routing S3 traffic through NAT gateways because the private subnet default route points there.
 - Creating interface endpoints for S3 and DynamoDB where gateway endpoints suffice.
 - Centralising NAT for inspection without pricing the processing concentration.
 - Serving cacheable downloads directly from origin to distant customers on every request.
 - Replicating continuously across Regions when scheduled backups meet the recovery objective.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Inventory every flow by path and meter before redesigning routes.
 - Use gateway endpoints for S3 and DynamoDB traffic from private subnets.
 - Use CloudFront to cut origin egress for distributable content.
 - Keep zonal NAT for true egress and shrink its processed volume.
 - Match replication volume to recovery objectives instead of default maximums.
+:::
 
 ## Summary
 

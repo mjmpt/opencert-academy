@@ -1,14 +1,55 @@
 ---
 id: sap-l-3.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: ko
-title: "네트워크 비용 아키텍처 패턴: 중앙 송출, 검사 및 엔드포인트 배치"
-summary: "일괄 중앙화는 소수만 필요한 검사로 모든 흐름에 요금을 부과합니다. 게이트웨이 엔드포인트는 S3와 DynamoDB의 저렴한 올바른 경로입니다. 인터페이스 엔드포인트는 존당 시간당 더하기 처리에 요금이 부과됩니다. 흐름 분류는 핵심 네트워크 비용 아키텍처 기술입니다. 비용 귀속은 설계 규칙이 사용과 접촉해 살아남았는지 증명합니다."
+title: '네트워크 비용 아키텍처 패턴: 중앙 송출, 검사 및 엔드포인트 배치'
+summary: 일괄 중앙화는 소수만 필요한 검사로 모든 흐름에 요금을 부과합니다. 게이트웨이 엔드포인트는 S3와 DynamoDB의 저렴한 올바른 경로입니다. 인터페이스 엔드포인트는 존당 시간당 더하기 처리에 요금이 부과됩니다. 흐름 분류는 핵심 네트워크
+  비용 아키텍처 기술입니다. 비용 귀속은 설계 규칙이 사용과 접촉해 살아남았는지 증명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 규제 그룹이 모든 VPC 송출을 중앙 계정 방화벽을 통과하게 강제합니다. 지연과 NAT 처리 비용이 오르고, 개발 팀은 승인 패키지 다운로드가 존 셋을 통과한다고 불평하며, 나중 검토는 S3 트래픽도 검사 경로를 헤어핀한 것을 발견합니다. 정책이 요구하는 곳에 필수 검사를 유지하고 로컬에 머물거나 AWS 서비스 경로에 있어야 할 트래픽 통과 요금을 지불하지 않게 멈추는 네트워크 비용 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +99,25 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type I
 | 동서 티어 트래픽 | VPC 보안 그룹 안 | 통과나 검사 통행료 없음 |
 | 임대 회선 하이브리드 복제 | Direct Connect 연결 | 인터넷 송출과 다른 전송 처리 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 중앙 검사 VPC가 대부분의 아웃바운드 트래픽을 처리하지만 청구서에 NAT 처리량이 많고 프라이빗 워크로드의 S3 접근도 반복된다. 네트워크 팀은 먼저 무엇을 평가해야 하는가?
+필수 인터넷 이그레스와 서비스 트래픽을 분리하고 각 흐름과 경로를 정량화한 뒤 적절한 경우 S3 게이트웨이 엔드포인트를 평가한다. 검사가 필요한 흐름에는 검사를 유지하고 공유 라우팅을 바꾸기 전에 수정된 데이터 경로와 측정 처리량을 비교한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - AWS 서비스 호출을 포함해 모든 트래픽을 중앙 검사를 통과하게 강제합니다.
 - 흐름 필요 없이 모든 VPC 모든 존에 인터페이스 엔드포인트를 배치합니다.
 - 공유 게이트웨이 하나로 NAT 시간당 비용을 아끼고 존 간 전송으로 더 냅니다.
 - 지연과 처리 비용을 더하는 방화벽으로 S3 트래픽을 검사합니다.
 - 어느 흐름이 내는지 증명할 VPC별 비용 귀속 없이 송출을 중앙화합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 경로와 검사를 선택하기 전에 흐름을 분류합니다.
 - AWS 서비스 트래픽을 엔드포인트에 유지하고 NAT 경로에서 벗어나게 합니다.
 - 프라이버시나 정책 요구 곳에만 인터페이스 엔드포인트 통행료를 냅니다.
 - 의무 송출 클래스를 검사하고 로컬 클래스는 그대로 둡니다.
 - 검토용 VPC별 NAT, Transit, 엔드포인트 처리를 귀속합니다.
+:::
 
 ## 요약
 

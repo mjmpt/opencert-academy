@@ -1,14 +1,50 @@
 ---
 id: sap-l-3.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: pt-br
-title: "Projetar em torno dos modelos de preço da AWS para computação: On-Demand, Reserved, Savings Plans e Spot"
-summary: "O On-Demand compra flexibilidade, compromissos compram linhas de base com desconto. O Spot só está seguro onde a interrupção foi projetada. Savings Plans comprometem dólares de computação, Reserved Instances comprometem formatos. O dimensionamento correto deve preceder o compromisso, ou os descontos travam o desperdício. Cobertura e desperdício são métricas recorrentes de governança."
+title: 'Projetar em torno dos modelos de preço da AWS para computação: On-Demand, Reserved, Savings Plans e Spot'
+summary: O On-Demand compra flexibilidade, compromissos compram linhas de base com desconto. O Spot só está seguro onde a interrupção foi projetada.
+  Savings Plans comprometem dólares de computação, Reserved Instances comprometem formatos. O dimensionamento correto deve preceder o compromisso,
+  ou os descontos travam o desperdício. Cobertura e desperdício são métricas recorrentes de governança.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma roda 120 instâncias EC2 em uma linha de base estável, mais um lote noturno que sobe para 300. Toda instância é On-Demand, o financeiro pergunta por que a linha de base estável paga preço cheio por anos de uso previsível, e uma tentativa de economizar movendo tudo para Spot causou falhas em lote durante interrupções de capacidade. Você precisa de um projeto de compra de computação que associe o compromisso à previsibilidade e o risco de capacidade à tolerância da carga.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +94,72 @@ Passo 4: centralize a autoridade de compra, alarme sobre cobertura e desperdíci
 | Camada web mista | Linha de base comprometida mais rajada On-Demand | Auto Scaling entre zonas em uma camada sem estado |
 | Formatos de instância em rápida mudança | Savings Plans em vez de formatos rígidos de Reserved | Flexibilidade entre família, tamanho e Region |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma revisão de dimensionamento mostra que a frota de computação operou perto da mesma linha de base por seis meses, mas o compromisso proposto cobre o pico e os tamanhos recentes das instâncias estão programados para mudar. Com o que o comprador deve se comprometer agora?
+Comprometa-se apenas com a linha de base estável medida após o dimensionamento correto e a revisão de compatibilidade. Mantenha o pico incerto em capacidade flexível On-Demand e reavalie a cobertura após a mudança das instâncias, em vez de fixar o pico atual.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "Escolha o escopo do compromisso",
+  "prompt": "Leia as evidências em cada ponto de decisão e escolha a ação correspondente.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Os dados de custo mostram uma linha de base estável, um pico sazonal e uma futura mudança de família de instâncias. Qual decisão de compra a pessoa responsável por FinOps deve aprovar nesta revisão?",
+      "choices": [
+        {
+          "label": "Assuma um compromisso com a linha de base estável após o dimensionamento correto e cubra a demanda de pico incerta com flexibilidade até medir o efeito da mudança de família.",
+          "verdict": "best",
+          "outcome": "A compra cobre a demanda estável medida sem pagar tarifas de compromisso pelo pico sazonal.",
+          "explain": "Mantenha flexível o pico incerto e reavalie o compromisso após medir a mudança de família das instâncias.",
+          "next": "second"
+        },
+        {
+          "label": "Assuma um compromisso com o pico atual usando reservas rígidas de instâncias antes de validar a mudança de família planejada.",
+          "verdict": "avoid",
+          "outcome": "A reserva fixaria a capacidade de pico enquanto a demanda e a compatibilidade da família de instâncias continuam incertas.",
+          "explain": "Uma configuração rígida pode deixar compromisso sem uso após o dimensionamento correto ou a migração; primeiro verifique a linha de base e a compatibilidade."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O dimensionamento correto reduziu a linha de base estável, e o uso continua estável abaixo da previsão original. O que a pessoa responsável deve verificar antes de renovar a cobertura?",
+      "choices": [
+        {
+          "label": "Recalcule a cobertura com base no uso e na compatibilidade atuais e assuma um compromisso apenas com a linha de base verificada.",
+          "verdict": "best",
+          "outcome": "A compra revisada reflete a linha de base estável menor e a compatibilidade atual da família.",
+          "explain": "Use evidências atuais de uso e compatibilidade antes de renovar um compromisso; mantenha flexível a demanda incerta."
+        },
+        {
+          "label": "Renove o compromisso da previsão original sem verificar o uso atual nem a compatibilidade da família de instâncias.",
+          "verdict": "avoid",
+          "outcome": "Isso renovaria uma capacidade que o dimensionamento correto já mostrou que talvez não seja necessária.",
+          "explain": "A previsão original antecede a redução medida e a mudança de família planejada, portanto não é uma base sólida para renovação."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Comprometer três anos em instâncias superdimensionadas e descontar desperdício em escala.
 - Rodar serviços previsíveis com estado no Spot sem tratamento de interrupção.
 - Comprar formatos rígidos de Reserved para uma frota prestes a migrar para contêineres.
 - Misturar modelos de compra sem ler a utilização por família e tag a partir dos dados de custo.
 - Permitir que toda conta compre compromissos, sem nenhuma revisão central de cobertura ou desperdício.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Associe modelos de preço à previsibilidade e à tolerância à interrupção.
 - Faça o dimensionamento correto antes do compromisso, incluindo opções Graviton onde compatíveis.
 - Use Savings Plans para compromisso flexível de linha de base e Spot para tolerância a falhas projetada.
 - Preveja a cobertura a partir de dados de custo e uso, e revise trimestralmente.
 - Centralize a autoridade de compra e alarme sobre cobertura e desperdício.
+:::
 
 ## Resumo
 

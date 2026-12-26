@@ -41,9 +41,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturer migrates 40 servers and a 6 TB database to AWS in three waves. The network link saturates during the first replication test, the database cutover plan assumes a weekend with no rehearsals, and file shares arrive without integrity checks. You need execution design for server replication, database migration and file data movement, with rehearsed cutover and rollback per wave.
+:::
 
 ## What you need to know
 
@@ -94,23 +94,25 @@ Step 4: hold rollback until business acceptance passes and the rollback window e
 | Very large offline transfer | Physical transfer option confirmed current | Device availability checked at design time |
 | Wave rollback | Source retained until acceptance passes | Rollback rehearsed with timed steps |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A database rehearsal records nonzero replication lag, while the application owner has not completed target smoke tests and the source remains available. Should the team switch production traffic?
+No. Keep the source authoritative, resolve or account for replication lag, and complete owner smoke tests in a rehearsal. Cut over only when the agreed lag, validation, and rollback gates pass, retaining the source until acceptance.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Cutting production over on a weekend plan that was never rehearsed with owners present.
 - Saturating the production link with unthrottled initial replication during business hours.
 - Changing the source database schema mid migration and breaking replication tasks.
 - Declaring transfer success from job status without counts or checksum validation.
 - Assuming physical transfer device availability from older material for a new design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Replicate continuously and rehearse test cutovers per wave.
 - Use DMS full load plus change capture with validation for databases.
 - Budget bandwidth for initial loads separately from ongoing deltas.
 - Verify integrity by counts, checksums and owner smoke tests.
 - Gate cutover on lag, rehearsal and rollback evidence.
+:::
 
 ## Summary
 

@@ -1,14 +1,56 @@
 ---
 id: sap-l-4.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: pt-br
-title: "Projetar arquiteturas de recuperação de desastres: RTO, RPO e as quatro estratégias de DR"
-summary: "O RTO limita a indisponibilidade, o RPO limita a perda de dados. Estratégias mais baratas trocam recuperação mais longa por custo corrente menor. Pilot light, standby morno e ativo-ativo formam um espectro de custo. A medição do atraso define o RPO honesto. DR não testado é DR presumido, o que não é DR nenhum."
+title: 'Projetar arquiteturas de recuperação de desastres: RTO, RPO e as quatro estratégias de DR'
+summary: O RTO limita a indisponibilidade, o RPO limita a perda de dados. Estratégias mais baratas trocam recuperação mais longa por custo corrente
+  menor. Pilot light, standby morno e ativo-ativo formam um espectro de custo. A medição do atraso define o RPO honesto. DR não testado é DR presumido,
+  o que não é DR nenhum.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de pagamentos opera em uma única Region. A liderança define objetivos de recuperação depois de um achado do regulador: serviços críticos de pagamento devem se recuperar em quatro horas, com no máximo quinze minutos de perda de dados, enquanto sistemas de relatórios podem tolerar um dia. O plano atual de backup restaura um banco de dados em nove horas e nunca foi testado. Você precisa de estratégias de DR associadas por carga aos objetivos de tempo de recuperação e ponto de recuperação, com o custo subindo apenas onde os objetivos exigem.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +100,25 @@ Passo 4: execute um exercício cronometrado de failover em uma janela de manuten
 | Standby morno | Minutos a dezenas de minutos | Ambiente funcional reduzido |
 | Multi-site ativo-ativo | Indisponibilidade quase zero, segundos de risco de perda de dados | Quase produção duplicada em todo lugar |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um serviço de pagamentos precisa de um RTO de 4 horas e um RPO de 15 minutos. O exercício de restauração mais recente levou 9 horas, enquanto a camada de relatórios tolera um dia para a recuperação. Qual estratégia o responsável deve financiar para cada carga de trabalho?
+Use uma estratégia de recuperação que atenda ao objetivo de cada carga de trabalho. A camada de pagamentos precisa de uma recuperação mais rápida do que o plano testado de backup e restauração. Portanto, avalie uma warm standby com replicação contínua e atraso medido inferior a 15 minutos. Mantenha backup e restauração para relatórios se a duração da restauração e a frequência dos backups atenderem aos objetivos de um dia. Registre o custo mensal e comprove o caminho de recuperação dos pagamentos em um exercício cronometrado. Não escolha active-active como padrão, pois custa mais e exige trabalho adicional de consistência sem evidências de que esses objetivos o exijam.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Selecionar ativo-ativo para toda carga, independentemente dos objetivos declarados dela.
 - Citar o RPO a partir do marketing da replicação em vez do atraso medido sob carga de produção.
 - Manter um banco de dados standby sem uma camada de aplicativo implantável nem failover de DNS atrás dele.
 - Tratar a existência de backups como prova de recuperação, sem um exercício cronometrado de restauração.
 - Permitir que ambientes standby derivem das AMIs, dos esquemas e da configuração de produção.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Derive a estratégia por carga a partir dos valores de RTO e RPO dela.
 - Associe o atraso da replicação de dados ao RPO e meça-o continuamente.
 - Implante os ambientes de recuperação a partir dos mesmos templates da produção.
 - Faça o failover dos usuários com verificações de integridade e valores curtos de TTL.
 - Prove os objetivos com exercícios cronometrados e feche as lacunas encontradas.
+:::
 
 ## Resumo
 

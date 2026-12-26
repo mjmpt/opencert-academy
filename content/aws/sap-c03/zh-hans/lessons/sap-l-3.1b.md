@@ -1,14 +1,53 @@
 ---
 id: sap-l-3.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: zh-hans
-title: "计算之外的定价模型：许可、托管服务定价与承诺策略"
-summary: "不同服务按不同计量收费。 许可成本可主导数据库总成本。 承诺跟随已证明稳态计量，逐服务评审。 转移和 NAT 处理是一阶成本设计。 以有效价格回显改变团队行为。"
+title: 计算之外的定价模型：许可、托管服务定价与承诺策略
+summary: 不同服务按不同计量收费。 许可成本可主导数据库总成本。 承诺跟随已证明稳态计量，逐服务评审。 转移和 NAT 处理是一阶成本设计。 以有效价格回显改变团队行为。
+origin: ai-draft
+sources:
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 财务评审一份增长快于营收的云账单。计算折扣只覆盖环境一部分，溢价数据库许可主导一工作负载，数据转移收费让两团队吃惊，无人能解释哪些承诺适用哪些账户。您需要超越 EC2 实例的价格架构评审，延伸到许可、托管服务和传输行项，并有承诺什么、灵活保留什么的策略。
+:::
 
 ## 核心知识
 
@@ -58,23 +97,25 @@ aws ce get-cost-and-usage --time-period Start=2026-11-01,End=2026-12-01 --granul
 | 数据转移和 NAT 处理 | 带端点和缓存的路径设计 | 先修路径，再承诺其他 |
 | 无服务器请求和 GB 秒 | 请求量和内存尺寸 | 计算交叉点分析，非盲目迁移 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 数据库持续运行且需求可预测；开发集群只在营业时间使用，而且可以停止。哪种采购计划最符合这些证据？
+确认数据库引擎、区域和规模假设后，评估为稳定的数据库基准用量购买承诺。安排开发集群在非工作时间停止，先测量使用量减少幅度，再购买任何额外承诺。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 折扣 EC2 小时，而许可繁重数据库定价不动地主导账单。
 - 承诺下年产品路线图退出的服务。
 - 优化实例价却忽视数据转移和 NAT 处理计量。
 - 用量已移账户中搁浅折扣，无覆盖评审。
 - 口号式迁无服务器，不算请求量交叉点。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择杠杆前读每服务定价计量。
 - 成本架构纳入许可感知引擎选择。
 - 按服务中心针对已证明稳态用量承诺。
 - 按生命周期、缩容到零和批处理模式塑形消费。
 - 季度节奏评审覆盖、浪费和前计量。
+:::
 
 ## 总结
 

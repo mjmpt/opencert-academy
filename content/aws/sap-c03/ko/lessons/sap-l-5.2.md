@@ -1,14 +1,53 @@
 ---
 id: sap-l-5.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: ko
-title: "CI/CD 파이프라인 설계: 단계, 배포 전략 및 롤백"
-summary: "CI는 출처를 구축하고, CD는 테스트 산출물을 승격합니다. 블루 그린은 전체 환경을 교체하고 카나리는 측정 퍼센트를 이동합니다. 롤백 경로는 전략마다 다르며 설계해야 합니다. 카나리 진행은 타이머가 아닌 알람이 구동해야 합니다. 스키마 설계가 롤백이 실제인지 결정합니다."
+title: 'CI/CD 파이프라인 설계: 단계, 배포 전략 및 롤백'
+summary: CI는 출처를 구축하고, CD는 테스트 산출물을 승격합니다. 블루 그린은 전체 환경을 교체하고 카나리는 측정 퍼센트를 이동합니다. 롤백 경로는 전략마다 다르며 설계해야 합니다. 카나리 진행은 타이머가 아닌 알람이 구동해야 합니다. 스키마
+  설계가 롤백이 실제인지 결정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+  title: What is CodeDeploy (AWS)
+  checked: 2026-12-10
+  expect:
+  - codedeploy
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 출시가 금요일 오후 서버 수동 업로드입니다. 빌드는 개발자 노트북 하나에서 일어나고 롤백은 지난주 서버 파일시스템 백업 복원이며 나쁜 릴리스가 모든 고객에 동시 도달했습니다. 자동 빌드와 테스트, 단계형 배포 전략, 측정 롤백을 갖춘 파이프라인 설계가 필요합니다. 출시를 일상적이고 되돌릴 수 있게 만듭니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +97,71 @@ aws codepipeline create-pipeline --pipeline file://pipeline.json --region us-eas
 | Lambda 앨리어스 가중 | 버전 사이 퍼센트 라우팅 | 가중치 즉시 되돌리기 |
 | 빅뱅 수동 업로드 | 모두에게 모든 것 동시 변경 | 압박 아래 파일시스템 백업 복원 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 카나리 빌드가 시험을 통과했지만, 첫 트래픽 구간에서 운영 오류 경보가 합의된 임계값을 넘었습니다. 파이프라인이 시간 경과만으로 다음 비율 단계로 진행해야 할까요?
+아니요. 승격을 멈추고 경보에 따라 설계된 롤백이나 트래픽 복귀 절차를 실행하세요. 후보 빌드와 이전 산출물을 비교할 수 있도록 빌드 출처 정보, 배포 표식, 경보 시간 구간을 보존하세요. 대표 트래픽에서 후보가 정의된 상태 기준을 통과한 뒤에만 진행하세요. 애플리케이션 롤백으로 호환되지 않는 데이터 변경을 되돌릴 수 없으므로 데이터베이스와 메시지 스키마 변경이 롤백 경로와 호환되는지 확인하세요. 시간 측정은 경과 시간을 보여줄 뿐 서비스 상태는 보여주지 않습니다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-canary-rollback-gates",
+  "type": "branch",
+  "title": "상태 근거가 기준에 미달하면 카나리 승격을 중단하세요",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "운영 카나리의 첫 트래픽 구간에서 합의된 오류 경보를 넘었지만 빌드와 시험은 통과했습니다. 타이머가 만료되면 파이프라인을 진행해야 할까요?",
+      "choices": [
+        {
+          "label": "후보가 CI를 통과했고 카나리가 예정된 시간 동안 실행됐으므로 일정대로 진행하세요.",
+          "verdict": "avoid",
+          "outcome": "이미 운영 상태 기준을 위반한 후보에 더 많은 사용자가 노출됩니다.",
+          "explain": "경과 시간과 CI 성공으로 운영 경보 실패를 무시할 수 없습니다. 승격을 중단하고 설계된 롤백이나 트래픽 복귀를 실행하세요."
+        },
+        {
+          "label": "승격을 중단하고 경보 및 배포 근거를 보존한 뒤 시험된 롤백 경로로 트래픽을 되돌리세요.",
+          "verdict": "best",
+          "outcome": "팀이 후보를 진단할 근거를 보존하는 동안 카나리 범위가 제한됩니다.",
+          "explain": "카나리 진행 여부는 측정된 상태로 결정합니다. 빌드 출처 정보, 배포 표식, 경보 시간 구간을 보존하고 다시 승격하기 전에 조사하세요.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "애플리케이션 롤백은 준비되었지만 후보는 데이터베이스 스키마도 변경했습니다. 릴리스 책임자는 어떤 조건을 확인해야 할까요?",
+      "choices": [
+        {
+          "label": "파이프라인 롤백이 애플리케이션 산출물과 함께 데이터베이스도 자동 복원한다고 가정하세요.",
+          "verdict": "avoid",
+          "outcome": "이전 애플리케이션이 사용할 수 없는 스키마를 대상으로 실행될 수 있습니다.",
+          "explain": "산출물 롤백이 데이터베이스 롤백을 뜻하지는 않습니다. 릴리스 설계에서 스키마 호환성과 데이터 복구를 별도로 정해야 합니다."
+        },
+        {
+          "label": "스키마가 이전 애플리케이션 버전과 계속 호환되는지 또는 시험된 데이터 복구 경로가 있는지 확인하세요.",
+          "verdict": "best",
+          "outcome": "롤백 계획은 애플리케이션 코드와 애플리케이션이 읽는 데이터 구조를 모두 고려합니다.",
+          "explain": "애플리케이션 롤백만으로 호환되지 않는 스키마를 안전하게 되돌릴 수 없습니다. 호환 가능한 단계별 스키마 변경을 사용하거나 릴리스 전에 시험된 복구 경로를 입증하세요."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 환경별 산출물 재구축하여 프로덕션이 미테스트 비트 실행합니다.
 - 스키마 변경 트래픽 되돌릴 수 없는 데이터베이스 마이그레이션에 블루 그린 선택합니다.
 - 알람 임계값 없이 카나리 승격하여 진행이 증거 아닌 타이머입니다.
 - 모든 단계 공유 넓은 관리자 역할을 파이프라인에 줍니다.
 - 서버 백업 복원을 롤백 정의한 채 금요일 노트북에서 출시합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 한 번 구축하고 단계 전반 동일 산출물 승격합니다.
 - 롤백과 관찰 필요에 배포 전략을 맞춥니다.
 - 위험 요구 곳 승인와 함께 오류와 지연 알람으로 진행 게이트합니다.
 - 단계별 파이프라인 아이덴티티 범위 지정하고 산출물 계보 보호합니다.
 - 코드 롤백 가능하도록 데이터베이스 변경을 하위 호환 유지합니다.
+:::
 
 ## 요약
 

@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A warm standby design exists on paper in a second Region. During the annual exercise, DNS still pointed at the failed primary for twenty minutes, the standby database lagged schema changes from production, and operators improvised promotion steps from chat messages. You need implementation discipline for traffic failover, data promotion and automated runbooks that make recovery a rehearsed procedure.
+:::
 
 ## What you need to know
 
@@ -89,23 +89,71 @@ Step 4: exercise quarterly with rotating scenarios, time every phase, and file g
 | Same pipeline both Regions | Schema drift in the standby | Deployment version parity report |
 | Automated promotion runbook | Improvised steps under pressure | Timed runbook execution log |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict During a regional exercise, Route 53 health checks pass because the standby port is open, but application readiness is unknown and replication lag is 22 minutes against a 15-minute RPO. Should the operator promote the standby?
+No. An open port does not prove that the application is ready, and the measured lag exceeds the accepted data-loss objective. Keep the primary authoritative while the team validates application readiness and investigates lag. Use the runbook's abort threshold, fence the old primary before any promotion, and promote only after the data owner accepts a measured state within the RPO gate. Record detection, decision, promotion, and client recovery times separately. A DNS change alone cannot make unsafe data promotion safe.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-dns-recovery-gate",
+  "type": "branch",
+  "title": "Gate regional promotion on readiness and data safety",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The standby port responds, but the readiness endpoint has not been checked and replication lag is 22 minutes against a 15-minute RPO. What should the incident lead do?",
+      "choices": [
+        {
+          "label": "Keep the primary authoritative, verify application readiness, and resolve or explicitly accept lag within the RPO gate.",
+          "verdict": "best",
+          "outcome": "The team retains a known data authority while it checks service readiness and the measured recovery point.",
+          "explain": "Promotion needs both application readiness and an accepted data state. Compare measured lag with the RPO threshold and record the owner decision before proceeding.",
+          "next": "second"
+        },
+        {
+          "label": "Promote now because the DNS health check sees an open port.",
+          "verdict": "avoid",
+          "outcome": "Traffic may reach an unready application while the promotion exceeds the accepted data-loss window.",
+          "explain": "A port probe does not establish application readiness, and 22 minutes of lag is outside the 15-minute RPO. Hold promotion until the runbook gates are met."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The primary Region begins responding again while operators are preparing the standby. What must happen before the standby accepts writes?",
+      "choices": [
+        {
+          "label": "Fence the old primary through the approved isolation steps, then follow the promotion runbook and verify the new writer.",
+          "verdict": "best",
+          "outcome": "Only one Region remains authorized to accept writes during the transition.",
+          "explain": "A returning but partitioned primary can create divergent writes. The runbook must isolate the old writer before promoting the standby, then verify the selected writer and application path."
+        },
+        {
+          "label": "Allow both Regions to accept writes until DNS caches expire, then compare their records.",
+          "verdict": "avoid",
+          "outcome": "The recovery process can create split-brain data before clients converge on one endpoint.",
+          "explain": "DNS TTL does not fence a database writer. Prevent concurrent writes with the approved isolation step before promotion."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Setting a long TTL on failover records and blaming DNS when users stay on the failed endpoint.
 - Promoting a standby whose schema lags production by unapplied migrations.
 - Promoting without fencing a partitioned primary, creating divergent writes.
 - Keeping promotion steps in chat messages instead of versioned runbooks.
 - Exercising only database restore while DNS and application scaling stay untested.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Drive traffic failover with health checks and short TTL values.
 - Deploy and migrate both Regions from one pipeline to prevent drift.
 - Fence the old primary before promoting the standby.
 - Encode promotion, smoke tests and notifications in automation runbooks.
 - Exercise the full path and record achieved objectives per phase.
+:::
 
 ## Summary
 

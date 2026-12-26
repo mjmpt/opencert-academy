@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: zh-hans
-title: "设计灾难恢复架构：RTO、RPO 与四种 DR 策略"
-summary: "RTO 界定停机，RPO 界定数据丢失。 更便宜策略以更长恢复换更低运行成本。 Pilot light、warm standby 和 active active 组成成本光谱。 滞后测量设定诚实 RPO。 未测 DR 是假定 DR，等于没有 DR。"
+title: 设计灾难恢复架构：RTO、RPO 与四种 DR 策略
+summary: RTO 界定停机，RPO 界定数据丢失。 更便宜策略以更长恢复换更低运行成本。 Pilot light、warm standby 和 active active 组成成本光谱。 滞后测量设定诚实 RPO。 未测 DR 是假定 DR，等于没有 DR。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家支付平台只在一个 Region 运营。监管发现后管理层设定恢复目标：关键支付服务四小时内恢复、数据丢失至多十五分钟，报表系统可容忍一天。当前备份计划恢复数据库要九小时且从未测试。您需要逐工作负载匹配恢复时间和恢复点目标的 DR 策略，成本只在目标要求处上升。
+:::
 
 ## 核心知识
 
@@ -58,23 +98,25 @@ aws backup describe-recovery-point --recovery-point-arn arn:aws:backup:us-west-2
 | Warm standby | 数分钟到数十分钟 | 缩尺功能环境 |
 | 多站点活跃活跃 | 近零停机，秒级数据丢失风险 | 处处近复制生产 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 某支付服务要求 RTO 为 4 小时、RPO 为 15 分钟；最近一次恢复演练耗时 9 小时，而报表层可容忍一天的恢复时间。负责人应为每种工作负载资助哪种策略？
+采用满足各工作负载目标的恢复策略。支付层需要比已测试的备份与还原方案更快的恢复路径，因此应评估温备和持续复制，并测量复制延迟是否低于 15 分钟。若报表层的还原时长和备份频率满足一天的目标，则继续使用备份与还原。记录每月成本，并通过限时演练验证支付层恢复路径。不要默认选择主动主动模式，因为它成本更高，也会增加一致性管理工作，而目前没有证据表明这些目标需要这种模式。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 不顾所述目标为每工作负载选 active active。
 - 以复制营销引 RPO，而非生产负载下实测滞后。
 - 保留无可部署应用层或 DNS 故障转移的待机数据库。
 - 无计时恢复演练把备份存在当恢复证明。
 - 让待机环境漂离生产 AMI、模式和配置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 从每工作负载 RTO 和 RPO 值推导策略。
 - 数据复制滞后与 RPO 匹配并持续测量。
 - 从与生产相同模板部署恢复环境。
 - 以健康检查和短 TTL 把用户故障转移。
 - 以计时演练证明目标并闭合发现缺口。
+:::
 
 ## 总结
 

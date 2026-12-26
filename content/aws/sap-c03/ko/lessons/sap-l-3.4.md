@@ -1,14 +1,61 @@
 ---
 id: sap-l-3.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: ko
-title: "스토리지 및 데이터베이스 비용 최적화: 수명 주기, 클래스 및 엔진 경제학"
-summary: "스토리지 클래스 가격만으로 총비용을 결정하지 않습니다. 수명 주기 규칙은 최소 요금 기간을 존중해야 합니다. 고아 스냅샷과 볼륨은 순수 무가치 청구입니다. Aurora I/O optimized는 스토리지 가격을 I/O 요금 제로와 맞바꿉니다. DynamoDB 청구 모드는 트래픽 예측 가능성을 따릅니다."
+title: '스토리지 및 데이터베이스 비용 최적화: 수명 주기, 클래스 및 엔진 경제학'
+summary: 스토리지 클래스 가격만으로 총비용을 결정하지 않습니다. 수명 주기 규칙은 최소 요금 기간을 존중해야 합니다. 고아 스냅샷과 볼륨은 순수 무가치 청구입니다. Aurora I/O optimized는 스토리지 가격을 I/O 요금 제로와 맞바꿉니다.
+  DynamoDB 청구 모드는 트래픽 예측 가능성을 따릅니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 스토리지와 데이터베이스 요금이 이제 컴퓨팅을 초과합니다. S3 버킷 하나가 자주 액세스 클래스 객체를 7년간 보유하고, 분리되지 않은 EBS 스냅샷 수천 개가 누적되며, DynamoDB 테이블은 평탄 정상 트래픽에 온디맨드 요율을 내고, Aurora I/O 요금이 재무 검토를 놀라게 합니다. 각 데이터셋을 가장 저렴한 올바른 스토리지 동작에 맞추는 수명 주기와 엔진 경제학이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +105,72 @@ aws s3api put-bucket-lifecycle-configuration --bucket example-archive --lifecycl
 | I/O 무거운 Aurora 클러스터 | I/O optimized 가격 옵션 | 스토리지 가격 상승 대 I/O 저축 교차 |
 | 정상 대용량 DynamoDB | 자동 스케일링 프로비저닝 모드 | 여유 계획 없는 급증 스로틀 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict S3 인벤토리에서 몇 달 동안 읽지 않은 객체가 많지만 애플리케이션 팀은 측정된 복구 시간 요구 사항이 없고 감사 중 일부 객체를 가져올 수 있다. 전환 전에 스토리지 담당자는 무엇을 해야 하는가?
+애플리케이션 및 감사 담당자와 접근 및 보존 요구 사항을 측정한 다음 검색 요금과 최소 저장 기간을 포함해 후보 스토리지 클래스를 비교한다. 범위를 제한한 수명 주기 규칙을 시범 적용하고 전체 적용 전에 검색 동작을 검증한다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "수명 주기 제안 검토",
+  "prompt": "각 의사 결정 지점의 증거를 읽고 그에 맞는 조치를 선택한다.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "인벤토리에 드물게 읽히는 객체 묶음이 있지만 감사 검색 요구와 복구 시점은 문서화되지 않았다. 스토리지 담당자는 무엇을 해야 하는가?",
+      "choices": [
+        {
+          "label": "객체가 오래되었다는 이유만으로 버킷 전체를 즉시 아카이브 클래스로 전환한다.",
+          "verdict": "avoid",
+          "outcome": "버킷 전체 변경은 아직 확인되지 않은 검색 비용을 더하거나 감사 접근 요구를 놓칠 수 있다.",
+          "explain": "객체의 수명만으로 검색 빈도, 보존 의무 또는 복구 시점 요구를 알 수 없다. 클래스를 선택하기 전에 이를 확인한다."
+        },
+        {
+          "label": "보존 및 검색 요구를 확인하고 전체 저장 및 검색 비용을 비교한 뒤 범위를 제한한 수명 주기 규칙을 시험한다.",
+          "verdict": "best",
+          "outcome": "제한된 시범 적용은 더 넓게 전환하기 전에 확인된 요구를 기준으로 비용과 검색 동작을 검증한다.",
+          "explain": "저장, 검색, 최소 기간 및 조기 삭제 비용을 포함하고 범위를 제한한 객체 그룹에 규칙을 검증한다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "여러 스냅샷에 등록된 소유자가 없지만 한 복구 계획은 최근 스냅샷 체인에 의존한다. 스냅샷을 만료하기 전에 소유자는 어떤 조치를 해야 하는가?",
+      "choices": [
+        {
+          "label": "등록된 소유자가 없는 스냅샷을 삭제해 지금 스토리지 비용을 줄인다.",
+          "verdict": "avoid",
+          "outcome": "소유자가 없는 스냅샷도 워크로드 복구 계획을 지원할 수 있으므로 즉시 삭제하면 필요한 복원 지점을 잃을 위험이 있다.",
+          "explain": "스냅샷을 워크로드와 복구 목표에 연결하고 필요한 복원 지점을 검증하며 고아 후보를 만료하기 전에 소유자를 확인한다."
+        },
+        {
+          "label": "스냅샷을 워크로드와 복구 목표에 연결하고 필요한 복원 지점을 검증하며 고아 후보를 만료하기 전에 소유자를 확인한다.",
+          "verdict": "best",
+          "outcome": "복구에 필요한 스냅샷 체인은 보호하면서 실제 고아 후보는 만료 대상으로 검토할 수 있다.",
+          "explain": "만료 정책을 적용하기 전에 복구 계획에 따라 복원 지점과 소유자를 검증한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 검색 요금이 저축을 초과하는데 추측 일정으로 객체를 아카이브 클래스로 이동합니다.
 - 보이지 않게 청구되는 불완전 멀티파트 업로드와 비현재 버전을 잊습니다.
 - 삭제가 위험하게 느껴진다고 만료 정책 없이 모든 스냅샷을 영구 유지합니다.
 - 용량 예약이 할인할 평탄 트래픽에 온디맨드 DynamoDB 요율을 냅니다.
 - 둘 중 어느 것도 필요 없는 개발 워크로드에 습관으로 Multi AZ와 복제본을 적용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 수명 주기 전환을 쓰기 전에 액세스 패턴을 측정합니다.
 - 스토리지 수학에 검색 요금, 최소 기간, 조기 삭제 효과를 포함합니다.
 - 정책으로 고아 볼륨, 스냅샷, 버전, 멀티파트 업로드를 만료합니다.
 - 측정 I/O와 트래픽 모양에서 데이터베이스 가격 옵션을 선택합니다.
 - 활용 데이터로 블록 볼륨과 캐시 노드를 권리 크기 조정합니다.
+:::
 
 ## 요약
 

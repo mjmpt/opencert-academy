@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Finance receives one blended bill for 40 accounts and asks each team what it spent. Engineers answer with guesses, three accounts share one tag set, and a runaway load balancer in a sandbox account reaches the monthly review after the money is gone. You need a cost allocation design built on tags, detailed reports and budgets that assigns every dollar to an owner while the month is still correctable.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: document allocation rules for shared NAT gateways, load balancers and tr
 | Anomaly detection | What spiked unexpectedly this week | Investigate the dimension tomorrow |
 | Untagged spend report | Whose cost cannot be attributed | Tag or assign ownership within days |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A monthly cost report shows one project’s spend doubled, but many resources have no owner tag and the bill groups them as unallocated. What is the first corrective action?
+Use the cost and usage data to identify the resources and accounts behind the increase, then assign accountable owners and repair the allocation tags through the provisioning process. Set a budget or anomaly alert and verify the next report reflects the corrected ownership.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Letting teams invent tag keys per account so allocation data cannot be joined.
 - Reviewing one blended organisation bill monthly and discovering sandbox runaways after payment.
 - Allocating shared NAT and load balancer costs with no documented driver, causing chargeback disputes.
 - Buying dashboards nobody owns, with idle resource findings ageing unreviewed.
 - Reporting unblended prices to teams while finance pays blended effective prices, eroding trust.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enforce a tag taxonomy with tag policies and account vending baselines.
 - Deliver CUR data centrally and query it per resource and tag.
 - Give finance, platform and product audiences separate views.
 - Budget per account and tag with anomaly alerts inside the month.
 - Document shared cost allocation drivers and close the weekly remediation loop.
+:::
 
 ## Summary
 

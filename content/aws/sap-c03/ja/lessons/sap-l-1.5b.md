@@ -1,13 +1,59 @@
 ---
 id: sap-l-1.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: ja
-title: "データアーキテクチャパターン：データストアのレプリケーション、パーティショニング、復旧"
-summary: "Multi-AZ はゾーンを守り、レプリカは読み取りをスケーリングします。 非同期レプリケーションは常にデータ損失ウィンドウを伴います。 キー設計が、分散ストアが均等にスケーリングするかを決定します。 バックアップは、レプリケーションが忠実にコピーする論理的ミスに答えます。 復旧目標は、リストアの時間が計測された場合にのみ現実です。"
+title: データアーキテクチャパターン：データストアのレプリケーション、パーティショニング、復旧
+summary: Multi-AZ はゾーンを守り、レプリカは読み取りをスケーリングします。 非同期レプリケーションは常にデータ損失ウィンドウを伴います。 キー設計が、分散ストアが均等にスケーリングするかを決定します。 バックアップは、レプリケーションが忠実にコピーする論理的ミスに答えます。
+  復旧目標は、リストアの時間が計測された場合にのみ現実です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.html
+  title: 'Amazon DynamoDB: How it works (AWS)'
+  checked: 2026-12-10
+  expect:
+  - amazon dynamodb
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 成長中のサービスはリレーショナルデータベースに注文を保存しています。月末レポートがチェックアウトを遅らせ、マーケティングの一斉送信が主側を飽和させ、災害復旧テストではバックアップは存在するが、クリーンなアカウントへの完全リストアを誰も計測していないことが示されます。リーダーシップは、読み取りスケーリング、ゾーン障害からの保護、データ損失とダウンタイムの明確な制限を持つテスト済み復旧ストーリーを求めています。正確な保証を持つレプリケーションと復旧パターンが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -56,23 +102,25 @@ aws rds create-db-instance-read-replica --db-instance-identifier orders-reportin
 | 時点復旧 | 選択した時点前の論理的破損 | 即時復旧。リストア完了には時間がかかる |
 | S3 バージョニングと Object Lock | オブジェクト上書きと改ざん耐性 | アプリケーション層自体の可用性 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict レポート用レプリカではマーケティングのアクセス急増時に14分の遅延が発生しています。一方、経営陣は昨夜のバックアップで復旧準備が整っていると証明できるか尋ねています。それぞれの懸念に答える証拠は何ですか？
+遅延の測定値はレポート処理の鮮度を示すため、チームはレポートがその遅れを許容できるか確認し、許容できない場合は読み取り経路または容量を調整します。この測定値だけでは復旧準備が整っているとは証明できません。隔離されたアカウントへの復元を時間計測して行い、目標復旧時点と目標復旧時間に照らして測定すれば、その証拠になります。レプリケーションは誤った削除も複製する可能性があるため、バックアップ復元テストには想定したエラーより前の時点を含めます。観測した遅延、復元所要時間、復旧した時刻、再接続に必要なアプリケーションの変更を記録します。こうした測定値から、バックアップジョブの状態だけでは分からない制約が明らかになります。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 読み取りレプリカを書き込み向け高可用性ソリューションと呼ぶこと。主側が依然としてすべての書き込みを単独で受け付けます。
 - 突然のリージョン障害時に非同期リージョン間レプリカでゼロデータ損失を期待すること。
 - すべての書き込みをホットパーティションに集中させるタイムスタンプから DynamoDB キーを設計すること。
 - 隔離リストアテストなしに、本番データと同じアカウントとリージョンにのみバックアップを保持すること。
 - 論理的に削除されたデータをレプリケーションし、レプリケーションがミスから守らないことに驚くこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Multi-AZ 可用性、スループット向け読み取りレプリカ、災害復旧向けリージョン間コピーを区別します。
 - すべての非同期仕組みについてデータ損失と遅延挙動を述べます。
 - ホットパーティションを避けるために、クエリパターンから分散キーを設計します。
 - 論理的損失にはバックアップと時点復旧を、計測したリストアでテストして使用します。
 - 各データストアについて復旧ポイントと復旧時間を定量化します。
+:::
 
 ## まとめ
 

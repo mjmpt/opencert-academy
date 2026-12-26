@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A data platform lands raw files in S3, keeps them hot for seven years, copies them nightly into Redshift with always on clusters, backs up every snapshot twice across Regions, and serves a reporting API from the transactional database. Total storage and database spend grows while nobody can state the retention need per dataset. You need an end to end tiering design where each tier earns its cost with a stated retention and access need.
+:::
 
 ## What you need to know
 
@@ -90,23 +90,25 @@ Step 4: align AWS Backup vault lifecycle and copy rules to the same matrix, dele
 | Backups per dataset | Vault lifecycle matched to recovery objective | Restore test proves a colder path works |
 | Expired data | Scheduled deletion in every copy location | No review needed, deletion is the policy |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A backup review finds several old snapshots with no linked workload owner, while the recovery plan still requires a recent restore point for one production system. What is the safe cost action?
+Map each snapshot to its workload and recovery requirement, retain the restore points required by the approved policy, and ask owners to confirm unlinked copies before expiry. Apply lifecycle controls only after a restore test confirms the retained chain meets recovery objectives.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Tiering the primary bucket while forgotten cross Region backup copies keep billing.
 - Running nightly reporting clusters around the clock including idle nights.
 - Retaining non production databases at production size and schedule by inertia.
 - Keeping data beyond retention because deletion was never scheduled anywhere.
 - Choosing archive tiers without proving the restore path and its retrieval time.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build one retention and access matrix covering primaries, warehouses, backups and copies.
 - Enforce tiers with lifecycle rules, backup vault policies and capacity schedules.
 - Price warehouse and database capacity by actual use windows.
 - Expire data in every location when retention ends.
 - Prove cold restores so archive savings are real.
+:::
 
 ## Summary
 

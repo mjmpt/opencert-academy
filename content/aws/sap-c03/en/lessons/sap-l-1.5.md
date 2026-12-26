@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform supports a product catalogue, user sessions, nightly reports, a legacy file share and a customer facing API with mixed reads. The current design puts everything on one relational instance and one large file server. Reports slow the API, file locks stall editors, and session reads cost more than they should. You need service choices driven by access patterns rather than by familiarity.
+:::
 
 ## What you need to know
 
@@ -87,23 +87,29 @@ Step 4: move reporting reads off the transactional primary to a read replica or 
 | Key value lookups at any scale | DynamoDB | Serverless item access by primary key |
 | Full text search and log analytics | OpenSearch Service | Inverted index search that relational scans cannot match |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: separate the transaction path from each supporting pattern
 
-## Common pitfalls
+The platform's symptoms are evidence that its services are matched to infrastructure convenience rather than access behavior. Start with a short inventory: session reads need a key-based low-latency path; the catalogue API needs a transactional system of record; editors need shared file semantics; reports need analytical scans; and the legacy file share needs a migration or compatibility decision. Move session data only after defining key design, expiry, and the behavior when a session is absent. Keep transactions on RDS or Aurora where relational consistency and joins are required, and avoid sending reporting scans to the same primary during API peak hours. A read replica or warehouse copy can serve reports, with freshness expectations recorded for the business. EFS or a suitable FSx option addresses concurrent file access differently from S3 object storage; lifecycle tiers can lower cost for completed artefacts, but retrieval characteristics belong in the plan. Add ElastiCache only for measured hot reads and test the cache-miss path back to the database. Review API latency, lock contention, replica lag, cache hit rate, and cost by access pattern after migration.
 
+:::predict A report scan slows the customer API, file locks stall editors, and session lookups burden the relational primary; what service map should the architecture review propose?
+Separate the patterns: keep relational transactions on RDS or Aurora, serve reporting through a replica or warehouse copy, use EFS or a suitable FSx service for shared files, and move key-based sessions to a purpose-designed DynamoDB pattern. Consider ElastiCache only for measured hot reads and verify miss behavior.
+:::
+
+:::warning Common pitfalls
 - Forcing every access pattern onto one relational instance because the team knows SQL.
 - Storing files that need locking and directory semantics directly as S3 objects.
 - Mounting one EBS volume on many instances and expecting shared file behaviour.
 - Reading from an asynchronous replica for read your writes flows that need the primary.
 - Designing DynamoDB keys without considering hot partitions under the real traffic shape.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match storage by interface, sharing model and lifecycle behaviour.
 - Match databases by dominant query pattern: keys, relations, search, graph or scans.
 - Separate analytical reads from transactional primaries.
 - Respect service performance behaviour such as replica lag and partition distribution.
 - Cache hot reads close to the application and test the cache miss path.
+:::
 
 ## Summary
 

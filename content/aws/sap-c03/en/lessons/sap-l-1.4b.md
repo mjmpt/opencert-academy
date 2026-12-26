@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team finds that every server can reach every other server, the database accepts connections from the whole VPC, and a public web tier is exposed through a single instance with a public address. Traffic spikes take the site down because there is no load balancer, and users in two continents receive slow responses from one origin. You need segmentation, load balancing and DNS based traffic direction that match the tier design.
+:::
 
 ## What you need to know
 
@@ -84,23 +84,29 @@ Step 4: publish the public name as an alias to the load balancer, attach a Route
 | Network Load Balancer | Layer 4, TCP and UDP | Extreme connection rates and source IP needs |
 | Route 53 failover policy | DNS answers driven by health checks | Directing users away from a failed endpoint |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: make each layer enforce the boundary it understands
 
-## Common pitfalls
+The platform evidence shows unrestricted east-west access, an overbroad database rule, and a single public instance serving users across continents. Treat these as separate review findings. Use security groups to express stateful workload relationships: the application group receives traffic from the load-balancer group, and the database group accepts its database port from the application group. Use network ACLs only for coarse subnet-level stateless guardrails, including the return traffic implications. Put the web service behind an Application Load Balancer when HTTP path routing, target health, and WAF integration are required. Spread targets across zones and check target health and scaling behavior during a controlled load test. For geography, choose a Route 53 routing policy that matches the actual need: health-check failover for an unavailable endpoint, or a suitable latency-based direction when user latency across regions is the concern. DNS health answers do not repair an unhealthy origin, so validate the health check and the alternate deployment. Close the ticket with rule inspection, healthy target evidence, and regional response measurements rather than a claim that a load balancer alone solved global availability.
 
+:::predict The database accepts connections from every VPC host, the only public web server fails under a traffic spike, and distant users report slow responses; what should the review change and verify?
+Restrict database ingress to the application security group, place healthy application targets behind a multi-zone Application Load Balancer, and use an appropriate Route 53 policy with checked health endpoints or regional latency evidence. Verify target health, denied unintended database paths, and user response from both regions.
+:::
+
+:::warning Common pitfalls
 - Using security groups for broad subnet blocking that belongs in network ACLs, or the reverse layering by habit.
 - Leaving the database reachable from the whole VPC because security groups were copied from a tutorial.
 - Choosing sticky sessions to avoid externalising state, then losing free instance replacement.
 - Setting long DNS TTL values on failover records, so users stay on failed endpoints after health checks trip.
 - Exposing a standalone instance publicly instead of placing a load balancer with health checks in front.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Segment with stateful security groups for tier rules and stateless NACLs as subnet guardrails.
 - Choose ALB for HTTP layer 7 needs, NLB for layer 4 scale, GWLB for appliance insertion.
 - Give load balancers meaningful health checks and target groups across zones.
 - Use Route 53 routing policies with health checks and short failover TTL values.
 - Attach WAF at the load balancer for layer 7 web attack protection.
+:::
 
 ## Summary
 

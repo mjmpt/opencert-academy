@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: ko
-title: "Infrastructure as code 운영: 드리프트, 업데이트, 교체 및 다중 계정 배포"
-summary: "드리프트는 리소스 상태만이 아닌 과정 신호입니다. 교체 동작은 상태 저장 리소스에서 미리 봐야 합니다. 퍼센트 롤아웃은 인프라 폭발 범위를 제한합니다. 스택 삭제는 데이터 거버넌스 결정입니다. 콘솔 경로가 제한될 때 파이프라인이 권위가 유지됩니다."
+title: 'Infrastructure as code 운영: 드리프트, 업데이트, 교체 및 다중 계정 배포'
+summary: 드리프트는 리소스 상태만이 아닌 과정 신호입니다. 교체 동작은 상태 저장 리소스에서 미리 봐야 합니다. 퍼센트 롤아웃은 인프라 폭발 범위를 제한합니다. 스택 삭제는 데이터 거버넌스 결정입니다. 콘솔 경로가 제한될 때 파이프라인이 권위가 유지됩니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 플랫폼 팀이 템플릿을 채택한 뒤 실시간 문제 셋 발견합니다. 사고 수정이 콘솔에 이뤄져 드리프트 알람이 주간 발동하고, 스택 업데이트가 프로덕션 데이터베이스 교체를 시도하며, 네트워크 수정 40계정 롤아웃은 수동 배포 40회를 뜻합니다. 드리프트 처리하고 상태 저장 리소스 보호하며 계정 전반을 하나의 통제 운영으로 배포하는 IaC 운영이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +99,25 @@ aws cloudformation create-change-set --stack-name prod-data --change-set-name re
 | 삭제와 교체 정책 | 업데이트나 제거 우발 데이터 손실 | 리소스 의도별 보유, 스냅샷, 차단 |
 | 파이프라인 전용 프로덕션 액세스 | 시간 압박 검토 우회 | 비상 글래스 로깅 IAM 제한 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 스택 드리프트 검사에서 운영 데이터베이스를 콘솔에서 수동으로 크기 조정한 사실을 발견했습니다. 제안된 템플릿 업데이트에는 데이터베이스 교체가 표시됩니다. 업데이트를 적용하기 전에 운영자는 무엇을 해야 할까요?
+업데이트를 멈추고 배포된 상태와 의도한 템플릿을 조정하세요. 상태를 보유한 데이터베이스의 변경 집합과 교체 동작을 검사하고 백업 및 복구 근거를 확인한 다음 필요한 교체 작업 시간에 대한 소유자의 승인을 받으세요. 리소스에 맞는 보호 조치와 단계적 배포를 적용해 관리되는 템플릿 경로로 드리프트를 바로잡으세요. 데이터 보유 인프라를 교체할 수 있는 드리프트 수정을 무해한 작업으로 취급하지 마세요. 승인된 목표 상태를 기록하고 배포 후 검증하세요.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 의도 교정 대신 주간 드리프트를 배경 노이즈 수용합니다.
 - 변경 집합 미리보기 없이 템플릿 업데이트를 프로덕션 데이터베이스에 직접 적용합니다.
 - 카나리 범위 없이 전체 동시성으로 네트워크 템플릿을 40계정에 배포합니다.
 - 데이터 보존과 의존 스택 검사한 적 없는 스택 삭제합니다.
 - 스택 소유 프로덕션 계정 일상 콘솔 변경 허용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 일정에 드리프트 탐지하고 습관이 아닌 결정으로 교정합니다.
 - 변경 집합과 교체 정책으로 상태 저장 스택 변경 미리보기합니다.
 - 단계 퍼센트 StackSets로 기준선 팬아웃합니다.
 - 로깅 비상 예외와 함께 프로덕션 변경을 파이프라인으로 제한합니다.
 - 비상 콘솔 변경 코드화나 되돌리기로 사고 루프 닫습니다.
+:::
 
 ## 요약
 

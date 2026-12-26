@@ -1,14 +1,60 @@
 ---
 id: sap-l-3.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: pt-br
-title: "Arquitetura de custo de armazenamento e de banco de dados: sistemas de camadas de ponta a ponta"
-summary: "O escalonamento em camadas une o tempo de retenção à frequência de acesso. Toda localização de cópia pertence à mesma matriz. Warehouse ocioso e capacidade dev são desperdício de agendamento. Cópias de backup precisam de ciclo de vida e expiração como as primárias. A exclusão em cronograma é um controle de custo e de risco."
+title: 'Arquitetura de custo de armazenamento e de banco de dados: sistemas de camadas de ponta a ponta'
+summary: O escalonamento em camadas une o tempo de retenção à frequência de acesso. Toda localização de cópia pertence à mesma matriz. Warehouse
+  ocioso e capacidade dev são desperdício de agendamento. Cópias de backup precisam de ciclo de vida e expiração como as primárias. A exclusão
+  em cronograma é um controle de custo e de risco.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  title: What is Amazon Redshift (AWS)
+  checked: 2026-12-10
+  expect:
+  - redshift
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma de dados recebe arquivos brutos no S3, os mantém quentes por sete anos, copia-os todas as noites para o Redshift com clusters sempre ligados, faz backup de todo snapshot duas vezes entre Regions, e atende uma API de relatórios a partir do banco de dados transacional. O gasto total de armazenamento e de banco de dados cresce, enquanto ninguém consegue afirmar a necessidade de retenção por conjunto de dados. Você precisa de um projeto de escalonamento de ponta a ponta, em que cada camada justifique o custo, com uma retenção e uma necessidade de acesso declaradas.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +105,25 @@ Passo 4: alinhe o ciclo de vida de cofres do AWS Backup e as regras de cópia à
 | Backups por conjunto de dados | Ciclo de vida de cofre ajustado ao objetivo de recuperação | Um teste de restauração prova que um caminho mais frio funciona |
 | Dados expirados | Exclusão agendada em toda localização de cópia | Nenhuma revisão necessária, a exclusão é a política |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma revisão de backup encontra snapshots antigos sem responsável de carga de trabalho vinculado, enquanto o plano de recuperação ainda exige um ponto de restauração recente para um sistema de produção. Qual é a ação de custo segura?
+Associe cada snapshot à carga de trabalho e ao requisito de recuperação, mantenha os pontos exigidos pela política aprovada e peça aos responsáveis que confirmem as cópias sem vínculo antes da expiração. Aplique controles de ciclo de vida somente depois que um teste de restauração confirmar que a cadeia mantida atende aos objetivos de recuperação.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Escalonar o bucket primário enquanto cópias de backup esquecidas entre Regions continuam cobrando.
 - Rodar clusters de relatório noturno vinte e quatro horas, incluindo noites ociosas.
 - Manter bancos de dados de não produção no tamanho e no cronograma de produção, por inércia.
 - Manter dados além da retenção porque a exclusão nunca foi agendada em lugar nenhum.
 - Escolher camadas de arquivo sem provar o caminho de restauração e o tempo de recuperação dele.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Monte uma única matriz de retenção e acesso, cobrindo primários, warehouses, backups e cópias.
 - Imponha as camadas com regras de ciclo de vida, políticas de cofre de backup e cronogramas de capacidade.
 - Precifique a capacidade de warehouse e de banco de dados pelas janelas reais de uso.
 - Expire os dados em toda localização quando a retenção termina.
 - Prove restaurações frias, para que as economias de arquivo sejam reais.
+:::
 
 ## Resumo
 

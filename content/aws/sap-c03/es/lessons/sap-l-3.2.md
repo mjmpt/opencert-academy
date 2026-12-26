@@ -1,14 +1,55 @@
 ---
 id: sap-l-3.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: es
-title: "Optimización de costes de transferencia de datos y de red: rutas de egress, NAT y endpoints"
-summary: "La ruta decide el precio más que el volumen por sí solo. Los gateway endpoints mantienen el tráfico a S3 fuera de rutas NAT e internet. NAT cobra por hora más por GB procesado. CloudFront convierte el egress repetido en aciertos de caché en el borde. Los flujos entre zonas y entre Regions llevan sus propios medidores de transferencia."
+title: 'Optimización de costes de transferencia de datos y de red: rutas de egress, NAT y endpoints'
+summary: La ruta decide el precio más que el volumen por sí solo. Los gateway endpoints mantienen el tráfico a S3 fuera de rutas NAT e internet.
+  NAT cobra por hora más por GB procesado. CloudFront convierte el egress repetido en aciertos de caché en el borde. Los flujos entre zonas y
+  entre Regions llevan sus propios medidores de transferencia.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+  title: What is AWS Global Accelerator (AWS)
+  checked: 2026-12-10
+  expect:
+  - global accelerator
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una carga mueve 60 TB al mes desde S3 hacia clientes, los servidores web en subredes privadas descargan parches mediante NAT gateways, y finanzas ve cargos separados por transferencia regional, procesamiento NAT y egress a internet que nadie puede explicar. Un diseño bienintencionado enrutó todo el tráfico a S3 mediante NAT gateways en cada zona. Usted necesita un diseño de rutas de datos que envíe cada flujo por su ruta correcta más barata.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +99,72 @@ Paso 4: mantenga un NAT gateway por zona para egress verdadero, reduzca el volum
 | Niveles comunicativos entre zonas | Transferencia entre zonas en cada llamada | Colocación local por zona o niveles consolidados |
 | Copias de seguridad entre Regions | Replicación completa continua por defecto | Copias ajustadas a objetivos de recuperación |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Las instancias privadas obtienen repetidamente los mismos objetos de S3 mediante una gateway de NAT, y las descargas de archivos estáticos por los clientes generan transferencia repetida desde el origen. ¿Qué dos cambios de ruta responden a estas pruebas?
+Dirija el acceso privado a S3 mediante un punto de enlace de gateway VPC de S3 para que esas solicitudes eviten la ruta de NAT. Coloque las descargas de clientes que se pueden almacenar en caché detrás de CloudFront con S3 como origen, y luego revise la tasa de aciertos de caché y los cargos de transferencia para confirmar el diseño.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-l-3.2-branch",
+  "type": "branch",
+  "title": "Rastrear la ruta privada a S3",
+  "prompt": "Revise las pruebas en cada punto de decisión y elija la acción que corresponda.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una subred privada obtiene objetos de S3 mediante NAT y la factura muestra muchos bytes procesados. ¿Qué diseño de ruta debería evaluar el arquitecto?",
+      "choices": [
+        {
+          "label": "Use un endpoint de gateway de VPC de S3 en la tabla de rutas correspondiente y verifique la ruta de la aplicación y el volumen de NAT.",
+          "verdict": "best",
+          "outcome": "Las solicitudes de S3 pueden usar el endpoint de gateway en vez de la ruta de NAT, lo que responde a los bytes procesados medidos.",
+          "explain": "Compruebe la asociación con la tabla de rutas y compare los bytes procesados por NAT después del cambio, confirmando que la aplicación siga leyendo sus objetos.",
+          "next": "second"
+        },
+        {
+          "label": "Añada capacidad a NAT para que el mismo tráfico de S3 continúe usando la ruta de salida pública.",
+          "verdict": "avoid",
+          "outcome": "Más capacidad de NAT mantiene las solicitudes de S3 en la misma ruta facturable.",
+          "explain": "El problema es el tráfico repetido de S3 a través de NAT; añadir capacidad no elimina esa ruta ni sus cargos de procesamiento."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Las descargas estáticas se sirven repetidamente desde S3 a clientes en varias ubicaciones. ¿Qué cambio de distribución debería medir el equipo?",
+      "choices": [
+        {
+          "label": "Seguir sirviendo los archivos estáticos directamente desde S3 y esperar a que aumente más la transferencia desde el origen antes de cambiar la ruta de distribución.",
+          "verdict": "avoid",
+          "outcome": "Las descargas repetidas de clientes seguirían llegando al origen sin probar una ruta de caché.",
+          "explain": "Para contenido servido repetidamente en varias ubicaciones, mida si el almacenamiento en caché en el borde reduce la transferencia desde el origen y mejora la entrega."
+        },
+        {
+          "label": "Use CloudFront con S3 como origen y compruebe los aciertos de caché y la transferencia desde el origen después del despliegue.",
+          "verdict": "best",
+          "outcome": "El despliegue permite probar si los aciertos de caché en el borde reducen la transferencia repetida desde el origen S3.",
+          "explain": "Compare la tasa de aciertos de caché y los bytes del origen para el contenido estático después de un despliegue acotado."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Enrutar tráfico a S3 mediante NAT gateways porque la ruta por defecto de la subred privada apunta allí.
 - Crear endpoints de interfaz para S3 y DynamoDB donde los gateway endpoints bastan.
 - Centralizar NAT para inspección sin valorar la concentración de procesamiento.
 - Servir descargas cacheables directo desde el origen a clientes distantes en cada solicitud.
 - Replicar continuamente entre Regions cuando copias programadas satisfacen el objetivo de recuperación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Inventaríe cada flujo por ruta y medidor antes de rediseñar rutas.
 - Use gateway endpoints para tráfico a S3 y DynamoDB desde subredes privadas.
 - Use CloudFront para recortar el egress de origen en contenido distribuible.
 - Mantenga NAT zonal para egress verdadero y reduzca su volumen procesado.
 - Ajuste el volumen de replicación a objetivos de recuperación en lugar de máximos por defecto.
+:::
 
 ## Resumen
 

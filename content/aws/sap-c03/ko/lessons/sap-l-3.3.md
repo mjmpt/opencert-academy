@@ -1,14 +1,55 @@
 ---
 id: sap-l-3.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.3
 lang: ko
-title: "비용 배분과 가시성: 태그, 보고서, 예산 및 차징백 설계"
-summary: "배분은 스프레드시트 추정이 아닌 강제 태그에서 시작합니다. CUR는 할인 뒤 품목별 유효 가격을 보여 줍니다. 예산과 이상 탐지는 달을 교정 가능하게 만듭니다. 공유 서비스는 명시 배분 규칙이 필요합니다. 교정 소유 없는 가시성은 아무것도 바꾸지 않습니다."
+title: '비용 배분과 가시성: 태그, 보고서, 예산 및 차징백 설계'
+summary: 배분은 스프레드시트 추정이 아닌 강제 태그에서 시작합니다. CUR는 할인 뒤 품목별 유효 가격을 보여 줍니다. 예산과 이상 탐지는 달을 교정 가능하게 만듭니다. 공유 서비스는 명시 배분 규칙이 필요합니다. 교정 소유 없는 가시성은 아무것도
+  바꾸지 않습니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
+  title: AWS Cost Management and Cost Explorer (AWS)
+  checked: 2026-12-10
+  expect:
+  - cost management
+  - aws cost
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 재무는 계정 40개 블렌드 청구서 하나를 받아 각 팀이 얼마 썼는지 묻습니다. 엔지니어는 추측으로 답하고, 세 계정이 태그 집합 하나를 공유하며, 샌드박스 계정 폭주 로드 밸런서가 돈이 사라진 뒤 월간 검토에 도달합니다. 달이 아직 교정 가능한 동안 모든 달러를 소유자에게 할당하는 태그, 상세 보고서, 예산 기반 비용 배분 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +99,25 @@ aws budgets create-budget --account-id 111122223333 --budget file://budget.json
 | 이상 탐지 | 이번 주 예상 밖 급증은 무엇인가 | 내일 차원 조사 |
 | 태그 없는 지출 보고서 | 누구 비용을 귀속할 수 없는가 | 며칠 내 태그 또는 소유 할당 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 월간 비용 보고서에서 한 프로젝트의 지출이 두 배로 늘었지만 여러 리소스에 소유자 태그가 없어 청구서에서 미할당 항목으로 묶인다. 가장 먼저 취할 시정 조치는 무엇인가?
+비용 및 사용량 데이터로 증가를 일으킨 리소스와 계정을 찾아 책임자를 지정하고 프로비저닝 절차를 통해 비용 배분 태그를 수정한다. 예산 또는 이상 징후 알림을 설정하고 다음 보고서에서 소유 정보가 바로잡혔는지 확인한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 계정마다 팀이 태그 키를 발명하게 두어 배분 데이터를 조인할 수 없습니다.
 - 조직 블렌드 청구서 하나를 월간 검토하고 결제 뒤 샌드박스 폭주를 발견합니다.
 - 문서화 구동자 없이 공유 NAT와 로드 밸런서 비용을 배분해 차징백 분쟁을 일으킵니다.
 - 소유자 없는 대시보드를 사서 유휴 리소스 조사 결과를 검토 없이 오래둡니다.
 - 재무가 블렌드 유효 가격을 내는데 팀에 블렌드되지 않은 가격을 보고하여 신뢰를 깎습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 태그 정책과 계정 벤딩 기준선으로 태그 분류법을 강제합니다.
 - CUR 데이터를 중앙 전달하고 리소스와 태그별로 쿼리합니다.
 - 재무, 플랫폼, 제품 청중에 별도 보기를 줍니다.
 - 달 안 이상 알람과 함께 계정과 태그별 예산을 정합니다.
 - 주간 교정 루프를 닫고 공유 비용 배분 구동자를 문서화합니다.
+:::
 
 ## 요약
 

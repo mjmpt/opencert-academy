@@ -1,14 +1,54 @@
 ---
 id: sap-l-3.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: ko
-title: "데이터 전송 및 네트워크 비용 최적화: 송출 경로, NAT 및 엔드포인트"
-summary: "경로가 볼륨만으로보다 가격을 결정합니다. 게이트웨이 엔드포인트는 S3 트래픽을 NAT와 인터넷 경로에서 벗어나게 합니다. NAT는 시간당 더하기 처리 GB당 요금을 부과합니다. CloudFront는 반복 송출을 엣지 캐시 히트로 바꿉니다. 존 간과 리전 간 흐름은 자체 전송 미터를 운반합니다."
+title: '데이터 전송 및 네트워크 비용 최적화: 송출 경로, NAT 및 엔드포인트'
+summary: 경로가 볼륨만으로보다 가격을 결정합니다. 게이트웨이 엔드포인트는 S3 트래픽을 NAT와 인터넷 경로에서 벗어나게 합니다. NAT는 시간당 더하기 처리 GB당 요금을 부과합니다. CloudFront는 반복 송출을 엣지 캐시 히트로 바꿉니다.
+  존 간과 리전 간 흐름은 자체 전송 미터를 운반합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+  title: What is AWS Global Accelerator (AWS)
+  checked: 2026-12-10
+  expect:
+  - global accelerator
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 워크로드가 매월 S3에서 고객으로 60TB를 이동하고, 프라이빗 서브넷 웹 서버가 NAT 게이트웨이를 통해 패치를 가져오며, 재무는 리전 전송, NAT 처리, 인터넷 송출 별도 요금을 보지만 설명할 수 있는 사람이 없습니다. 선의 설계가 모든 존 NAT 게이트웨이를 통해 모든 S3 트래픽을 라우팅했습니다. 각 흐름을 가장 저렴한 올바른 경로로 보내는 데이터 경로 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +98,72 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type G
 | 존 전반 채팅 티어 | 호출마다 존 간 전송 | 존 로컬 배치 또는 통합 티어 |
 | 리전 간 백업 복사본 | 기본 지속 전체 복제 | 복구 목표에 맞춘 백업 복사본 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 프라이빗 애플리케이션 인스턴스가 NAT 게이트웨이를 통해 S3의 같은 객체를 반복해서 가져오고, 고객의 정적 파일 다운로드도 원본 전송을 반복해서 발생시킨다. 이 증거에 대응하는 경로 변경 두 가지는 무엇인가?
+프라이빗 S3 접근을 S3 게이트웨이 VPC 엔드포인트로 라우팅해 해당 요청이 NAT 경로를 우회하게 한다. 캐시 가능한 고객 다운로드는 S3를 원본으로 하는 CloudFront 뒤에 두고, 캐시 적중률과 전송 요금을 확인해 설계를 검증한다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-l-3.2-branch",
+  "type": "branch",
+  "title": "프라이빗 S3 경로 추적",
+  "prompt": "각 의사 결정 지점의 증거를 읽고 그에 맞는 조치를 선택한다.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "프라이빗 서브넷이 NAT를 통해 S3 객체를 가져오며 청구서에 처리 바이트가 많이 표시된다. 설계자는 어떤 경로 구성을 검토해야 하는가?",
+      "choices": [
+        {
+          "label": "관련 라우팅 테이블에서 S3 게이트웨이 VPC 엔드포인트를 사용하고 애플리케이션 경로와 NAT 사용량을 확인한다.",
+          "verdict": "best",
+          "outcome": "S3 요청은 NAT 경로 대신 게이트웨이 엔드포인트를 이용해 측정된 처리 바이트 문제를 줄일 수 있다.",
+          "explain": "라우팅 테이블 연결을 확인하고 변경 후 NAT 처리 바이트를 비교하는 한편 애플리케이션이 계속 객체를 읽는지 확인한다.",
+          "next": "second"
+        },
+        {
+          "label": "같은 S3 트래픽이 공용 이그레스 경로로 계속 흐르도록 NAT 용량을 늘린다.",
+          "verdict": "avoid",
+          "outcome": "NAT 용량을 늘려도 S3 요청은 같은 요금 부과 경로에 남는다.",
+          "explain": "문제는 NAT를 통과하는 반복 S3 트래픽이다. 용량을 추가해도 경로와 처리 요금은 없어지지 않는다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "정적 다운로드가 여러 지역의 고객에게서 S3를 통해 반복 제공된다. 팀은 어떤 전달 방식 변경을 측정해야 하는가?",
+      "choices": [
+        {
+          "label": "전달 경로 변경을 더 미루고 원본 전송량이 더 늘어날 때까지 정적 파일을 S3에서 직접 제공한다.",
+          "verdict": "avoid",
+          "outcome": "캐시 경로를 시험하지 않으면 고객의 반복 다운로드가 계속 원본에 도달한다.",
+          "explain": "여러 지역에 반복 제공되는 콘텐츠에 대해 엣지 캐싱이 원본 전송량을 줄이고 전달을 개선하는지 측정한다."
+        },
+        {
+          "label": "S3를 원본으로 하는 CloudFront를 사용하고 배포 후 캐시 적중과 원본 전송량을 확인한다.",
+          "verdict": "best",
+          "outcome": "시범 배포를 통해 엣지 캐시 적중이 반복되는 S3 원본 전송을 줄이는지 확인할 수 있다.",
+          "explain": "범위를 제한해 배포한 뒤 정적 콘텐츠의 캐시 적중률과 원본 바이트를 비교한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 프라이빗 서브넷 기본 경로가 가리킨다고 S3 트래픽을 NAT 게이트웨이로 라우팅합니다.
 - 게이트웨이 엔드포인트로 충분한 곳에 S3와 DynamoDB 인터페이스 엔드포인트를 만듭니다.
 - 처리 집중 가격 없이 검사를 위해 NAT를 중앙화합니다.
 - 요청마다 캐시 가능 다운로드를 먼 고객 오리진에서 직접 서비스합니다.
 - 일정 백업이 복구 목표를 충족하는데 리전을 지속 복제합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 경로 재설계 전에 경로와 미터별 모든 흐름 인벤토리합니다.
 - 프라이빗 서브넷 S3와 DynamoDB 트래픽에 게이트웨이 엔드포인트를 사용합니다.
 - 배포 가능 콘텐츠 오리진 송출 절감에 CloudFront를 사용합니다.
 - 진짜 송출용 존 NAT를 유지하고 처리 볼륨을 줄입니다.
 - 기본 최대값 대신 복구 목표에 복제 볼륨을 맞춥니다.
+:::
 
 ## 요약
 

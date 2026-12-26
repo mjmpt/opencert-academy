@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A customer portal terminates TLS with a certificate file copied onto each web server. An expired certificate caused an outage last quarter, database passwords sit in a properties file in the deployment package, and an internal API still accepts HTTP calls between services. You need certificate lifecycle, secret rotation and transit encryption designs that remove manual file handling.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: close the plaintext internal path. Internal service calls move to HTTPS 
 | Internal service encryption | HTTPS with validated certificates and tight policies | Assumed safety of plaintext inside the VPC |
 | Hybrid link protection | VPN IPsec or private Direct Connect path | Sensitive traffic over plaintext internet paths |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The central egress inspection account reports healthy appliances, but a workload subnet’s route table sends new traffic directly to a NAT gateway. Where should the operator begin?
+Begin with the workload route table and trace the actual path for the destination. Appliance health does not prove that the subnet uses the inspection path. Compare the route table, gateway or transit attachment, and return route, then make a controlled routing correction with an approved rollback. Confirm symmetric return traffic and inspect flow records after the change. Keep the NAT gateway only where its documented function is required, and ensure it cannot bypass the intended inspection boundary. The evidence should identify the source subnet, destination class, next hop and observed path, so the team can show that the architecture enforces the approved egress design.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Renewing certificates by hand on each server until one expiry causes an outage.
 - Keeping database passwords in deployment packages after introducing a secrets store.
 - Rotating a secret without designing how pooled client connections learn the new value.
 - Terminating TLS at the edge and calling the whole path encrypted while internal calls remain plaintext.
 - Granting broad secretsmanager:GetSecretValue on all secrets to every application role.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use ACM managed certificates on load balancers and distributions, with modern TLS policies.
 - Store credentials in Secrets Manager with KMS protection and tested rotation.
 - Scope secret retrieval by IAM role to one secret per application.
 - Design encryption in transit for every segment, including internal calls.
 - Monitor imported certificate expiry and rotation failures.
+:::
 
 ## Summary
 

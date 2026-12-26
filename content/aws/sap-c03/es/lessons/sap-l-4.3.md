@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: es
-title: "Requisitos de continuidad de negocio y resiliencia: radio de explosión, aislamiento de fallos y degradación elegante"
-summary: "La redundancia sin aislamiento aún comparte destino. El cambio es una clase de fallo que necesita control de radio de explosión. Los reintentos sin presupuestos amplifican interrupciones. Las prioridades de degradación son decisiones de producto tomadas por anticipado. El fallo controlado convierte afirmaciones de resiliencia en mediciones."
+title: 'Requisitos de continuidad de negocio y resiliencia: radio de explosión, aislamiento de fallos y degradación elegante'
+summary: La redundancia sin aislamiento aún comparte destino. El cambio es una clase de fallo que necesita control de radio de explosión. Los
+  reintentos sin presupuestos amplifican interrupciones. Las prioridades de degradación son decisiones de producto tomadas por anticipado. El
+  fallo controlado convierte afirmaciones de resiliencia en mediciones.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma sobrevive a fallos de un solo servidor, pero un error de despliegue se propagó una vez a cada cuenta, una interrupción de una dependencia posterior cayó en cascada a fallos de pago, y una persona inquilina ruidosa consumió capacidad compartida para todas. La dirección pide requisitos de continuidad que limiten el radio de explosión por diseño, degraden con elegancia ante fallos de dependencias, y aíslen inquilinos. Usted necesita patrones de resiliencia más allá de la simple redundancia.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +98,25 @@ Paso 4: ejecute un game day que mate una dependencia posterior y una sobrecarga 
 | Admisión en cola durante interrupción | Fallo de procesamiento posterior | Retraso aceptable comunicado a clientes |
 | Servicio de caché obsoleta | Degradación del nivel de datos | Máxima obsolescencia que el negocio acepta |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un error de implementación llegó a todas las cuentas a la vez, y los reintentos de un cliente consumieron el grupo compartido de conexiones a la base de datos durante una interrupción de un servicio dependiente. ¿Qué límites de resiliencia debería cambiar primero el equipo de plataforma?
+Limite el radio de impacto tanto en los cambios como en las solicitudes. Despliegue mediante una cuenta piloto o una celda, observe los errores visibles para las personas usuarias y las señales de saturación, y detenga o revierta antes de ampliar la promoción si el cambio degrada el servicio. Añada límites de solicitudes por cliente y presupuestos de conexiones para que un cliente no consuma la capacidad compartida. Defina qué funciones de compra se degradan de forma controlada cuando la dependencia posterior no está disponible. La redundancia por sí sola no habría contenido ni la implementación en todo el entorno ni la carga del cliente ruidoso.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Liberar un cambio a cada cuenta y Region simultáneamente sin puerta de presupuesto de errores.
 - Reintentar una dependencia fallida agresivamente hasta que ambos sistemas colapsen juntos.
 - Compartir un pool de capacidad entre inquilinos sin límites por inquilino.
 - Inventar prioridades de degradación durante un incidente en lugar de decidirlas por anticipado.
 - Afirmar resiliencia desde diagramas de redundancia sin ejercicios de fallo controlado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reduzca el radio de explosión por ámbito de zona, cuenta, celda, inquilino y despliegue.
 - Entregue cambios progresivamente con reversión automática ante señales de error.
 - Acote cada llamada a dependencia con tiempos de espera, presupuestos de reintento y cortacircuitos.
 - Predefina degradación elegante por dependencia y clase de tráfico.
 - Verifique la resiliencia con game days frente a hipótesis de estado estable.
+:::
 
 ## Resumen
 

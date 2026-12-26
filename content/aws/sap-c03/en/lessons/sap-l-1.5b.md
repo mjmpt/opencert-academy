@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A growing service stores orders in a relational database. Month end reporting slows checkout, a marketing blast saturates the primary, and the disaster recovery test shows backups exist but nobody has timed a full restore to a clean account. Leadership wants read scaling, protection against a zone failure, and a tested recovery story with clear limits for data loss and downtime. You need replication and recovery patterns with their exact guarantees.
+:::
 
 ## What you need to know
 
@@ -88,23 +88,25 @@ Step 4: rehearse recovery. Restore the database and a DynamoDB table into an iso
 | Point in time restore | Logical corruption before a chosen moment | Instant recovery, restore takes time to complete |
 | S3 versioning and Object Lock | Object overwrite and tamper resistance | Availability of the application tier itself |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The reporting replica shows a 14 minute lag during the marketing burst, while leadership asks whether last night’s backup proves recovery readiness. Which evidence answers each concern?
+The lag measurement answers freshness for the reporting workload, so the team should confirm whether its reports tolerate that delay and adjust the read path or capacity if they do not. It does not prove recovery readiness. A timed restore into an isolated account, measured against the recovery point and recovery time objectives, provides that evidence. Replication can copy an accidental delete, so the backup restore test must include a point before the simulated error. Record the observed lag, restore duration, recovered timestamp and any application changes needed to reconnect. Those measurements expose limits that a backup job status alone cannot show.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling a read replica a high availability solution for writes, when the primary still accepts all writes alone.
 - Expecting zero data loss from an asynchronous cross Region replica during a sudden Region failure.
 - Designing DynamoDB keys from a timestamp that concentrates all writes on hot partitions.
 - Keeping backups only in the same account and Region as production data with no isolated restore test.
 - Replicating logically deleted data and being surprised that replication does not protect against mistakes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Multi AZ availability, read replicas for throughput and cross Region copies for disaster recovery.
 - State data loss and lag behaviour for every asynchronous mechanism.
 - Design distribution keys from the query pattern to avoid hot partitions.
 - Use backups and point in time restore for logical loss, tested by timed restores.
 - Quantify recovery point and recovery time for each data store.
+:::
 
 ## Summary
 

@@ -1,14 +1,51 @@
 ---
 id: sap-l-1.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: es
-title: "Diseño de arquitectura de red VPC: CIDR, subredes y enrutamiento"
-summary: "Una subred es pública solo cuando su tabla de rutas llega a un internet gateway. La asignación CIDR repetible por zona evita fallos de crecimiento y solape. Los NAT gateways son zonales, así que los niveles privados necesitan uno por zona usada. Los niveles de datos pertenecen a rutas sin ninguna vía a internet. Las tablas de rutas, no los nombres, deciden adónde va realmente el tráfico."
+title: 'Diseño de arquitectura de red VPC: CIDR, subredes y enrutamiento'
+summary: Una subred es pública solo cuando su tabla de rutas llega a un internet gateway. La asignación CIDR repetible por zona evita fallos de
+  crecimiento y solape. Los NAT gateways son zonales, así que los niveles privados necesitan uno por zona usada. Los niveles de datos pertenecen
+  a rutas sin ninguna vía a internet. Las tablas de rutas, no los nombres, deciden adónde va realmente el tráfico.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html
+  title: Configure subnets (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - subnet
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa lanza su primera VPC de producción con una subred grande en una Availability Zone. Una base de datos se ubica en la misma subred que los servidores web, una persona administradora abre SSH al mundo para llegar a una instancia, y una ejecución fallida posterior muestra que la base de datos nunca fue alcanzable desde el siguiente nivel. Usted necesita un diseño de VPC con espacio de direcciones planificado, subredes separadas por nivel y zona, y enrutamiento que exprese las rutas de tráfico previstas.
+:::
 
 ## Lo que necesita saber
 
@@ -60,23 +97,75 @@ Paso 4: verifique rastreando. Desde una instancia de aplicación, confirme que l
 | Pública solo por nombre | Sin ruta a internet gateway | Un error de diseño: las instancias no tienen ruta a internet |
 | Aislada | Sin ruta a internet ni NAT | Niveles de datos sensibles con acceso solo mediante endpoints |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión guiada: rastrea la ruta y el permiso como controles separados
 
-## Errores comunes
+El incidente combina un defecto de topología con un defecto de control de acceso. Una base de datos en la misma subred que los servidores web carece de un límite claro entre capas, y una regla SSH pública expone una vía administrativa aunque se pretendiera que la instancia fuera privada. Rediseña primero el plan de direcciones, reserva rangos que no se solapen para cada capa y zona de disponibilidad, y registra la asignación para evitar solapamientos accidentales en el futuro. Asigna tablas de rutas distintas a las subredes públicas del balanceador, las subredes privadas de aplicaciones y las subredes aisladas de datos. Una capa de aplicaciones privada puede usar una puerta de enlace NAT en la misma zona para las actualizaciones salientes necesarias sin aceptar nuevas conexiones entrantes desde Internet; una subred de datos no necesita una ruta predeterminada. Por separado, usa referencias a grupos de seguridad para que el puerto de la base de datos acepte tráfico solo del grupo de aplicaciones. Sigue las rutas previstas desde cada capa y verifica tanto los flujos permitidos como los denegados. Una ruta puede hacer que un destino sea accesible, pero no sustituye una regla de grupo de seguridad; de igual modo, un grupo de seguridad restrictivo no puede crear una ruta inexistente. Documenta ambos controles y sus evidencias en el registro del cambio.
 
+:::predict La primera VPC tiene una subred en una sola zona de disponibilidad, la base de datos comparte esa subred con los servidores web y SSH está abierto desde 0.0.0.0/0. ¿Qué debe establecer el diseño de reemplazo?
+Planifica rangos de capas que no se solapen en al menos dos zonas de disponibilidad, coloca el balanceador en subredes públicas, las aplicaciones en subredes privadas y los datos en subredes aisladas. Limita el tráfico entrante a la base de datos al grupo de seguridad de aplicaciones y elimina el acceso SSH público; verifica por separado las rutas y el comportamiento de los grupos de seguridad.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-tiered-vpc-route-review",
+  "type": "branch",
+  "title": "Repara las capas de la VPC de producción y verifica sus rutas",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una VPC de producción tiene una sola subred, la base de datos está junto a los servidores web y SSH está abierto al mundo. ¿Cuál es el primer plan de cambio?",
+      "choices": [
+        {
+          "label": "Traslada la base de datos a una subred nueva en la misma zona y deja implícito el plan de direcciones existente.",
+          "verdict": "avoid",
+          "outcome": "La base de datos queda algo más separada, pero siguen sin resolverse el diseño de una sola zona y los rangos no documentados.",
+          "explain": "Un traslado parcial de subred no satisface la resiliencia multizona indicada ni evita solapamientos futuros. Registra la asignación de direcciones y el plan de capas antes del despliegue."
+        },
+        {
+          "label": "Asigna rangos que no se solapen a las capas pública, de aplicaciones y de datos en varias zonas de disponibilidad, y luego asigna tablas de rutas por capa.",
+          "verdict": "best",
+          "outcome": "El cambio comienza con un diseño resiliente explícito y asigna a cada capa una política de rutas que se puede revisar.",
+          "explain": "La planificación de direcciones y la separación por capas establecen la topología antes de trasladar rutas y cargas de trabajo. Las zonas separadas atienden el fallo de una sola zona del diseño actual.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Después de construir el diseño por capas, la aplicación debe acceder a la base de datos y debe fallar cualquier inicio de conexión directo desde Internet. ¿Qué evidencias deben cerrar el cambio?",
+      "choices": [
+        {
+          "label": "Confirma que la base de datos no tenga una IP pública y declárala aislada sin revisar las rutas ni los grupos de seguridad.",
+          "verdict": "avoid",
+          "outcome": "La ausencia de una dirección pública por sí sola no demuestra que la base de datos sea inaccesible desde fuentes no previstas de la VPC.",
+          "explain": "El ticket exige verificar una ruta exclusiva para la aplicación. Inspecciona las tablas de rutas y las reglas de entrada del grupo de seguridad de la base de datos; luego prueba los flujos permitidos y denegados."
+        },
+        {
+          "label": "Rastrea las tablas de rutas y prueba la entrada a la base de datos desde el grupo de seguridad de aplicaciones; luego confirma que se denieguen los inicios de conexión públicos y el acceso directo a la base de datos.",
+          "verdict": "best",
+          "outcome": "La revisión demuestra la ruta prevista y los límites que deben seguir cerrados.",
+          "explain": "Las tablas de rutas determinan las rutas, mientras que los grupos de seguridad controlan el tráfico permitido. Prueba ambos por separado para no confundir una ruta accesible con una autorización."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Nombrar pública una subred porque las instancias reciben IP públicas, mientras su tabla de rutas no tiene ruta a internet gateway.
 - Compartir un NAT gateway entre zonas, lo que añade un punto de fallo y coste de transferencia entre zonas.
 - Elegir rangos de subred diminutos sin espacio de crecimiento, lo que obliga a renumerar al expandirse los niveles.
 - Colocar la base de datos en la subred de aplicación porque el acceso directo parece conveniente.
 - Dividir CIDR que solapan rangos locales, lo que bloquea después el enrutamiento híbrido.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Planifique el espacio CIDR por zona y nivel antes de crear subredes, con espacio de crecimiento y sin solapes.
 - Defina pública y privada por enrutamiento, y repita niveles en al menos dos Availability Zones.
 - Dé a cada subred privada un NAT gateway en su propia zona para acceso en salida.
 - Mantenga los niveles de datos sin rutas a internet y alcanzables solo desde el nivel de aplicación.
 - Verifique diseños rastreando rutas y leyendo flow logs, no confiando en nombres de subred.
+:::
 
 ## Resumen
 

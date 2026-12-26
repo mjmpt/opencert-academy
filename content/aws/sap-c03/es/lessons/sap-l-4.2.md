@@ -1,14 +1,56 @@
 ---
 id: sap-l-4.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: es
-title: "Diseño de arquitecturas de recuperación ante desastres: RTO, RPO y las cuatro estrategias de DR"
-summary: "RTO acota el tiempo de inactividad; RPO acota la pérdida de datos. Las estrategias más baratas intercambian recuperación más larga por menor coste corriente. Pilot light, warm standby y active active forman un espectro de coste. La medición del retardo fija el RPO honesto. Una DR no probada es una DR supuesta, que no es DR en absoluto."
+title: 'Diseño de arquitecturas de recuperación ante desastres: RTO, RPO y las cuatro estrategias de DR'
+summary: RTO acota el tiempo de inactividad; RPO acota la pérdida de datos. Las estrategias más baratas intercambian recuperación más larga por
+  menor coste corriente. Pilot light, warm standby y active active forman un espectro de coste. La medición del retardo fija el RPO honesto. Una
+  DR no probada es una DR supuesta, que no es DR en absoluto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma de pagos opera en una Region. La dirección fija objetivos de recuperación tras un hallazgo regulador: los servicios críticos de pago deben recuperarse en cuatro horas con como máximo quince minutos de pérdida de datos, mientras los sistemas de informes toleran un día. El plan actual de copias restaura una base de datos en nueve horas y nunca se ha probado. Usted necesita estrategias de DR asignadas por carga a objetivos de tiempo y punto de recuperación, con el coste subiendo solo donde los objetivos lo exigen.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +100,25 @@ Paso 4: ejecute un ejercicio cronometrado de conmutación en una ventana de mant
 | Warm standby | Minutos a decenas de minutos | Entorno funcional reducido |
 | Multi site active active | Tiempo de inactividad casi cero, segundos de riesgo de pérdida de datos | Producción casi duplicada en todas partes |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un servicio de pagos requiere un RTO de 4 horas y un RPO de 15 minutos; el ejercicio de recuperación más reciente tardó 9 horas, mientras que el nivel de informes tolera un día de recuperación. ¿Qué estrategia debería financiar la persona responsable para cada carga de trabajo?
+Use una estrategia de recuperación que cumpla el objetivo de cada carga de trabajo. El nivel de pagos necesita una recuperación más rápida que la que ofrece el plan probado de copia de seguridad y restauración, así que evalúe una instancia de espera en caliente con replicación continua y una demora medida inferior a 15 minutos. Mantenga la copia de seguridad y restauración para informes si la duración de restauración y la frecuencia de las copias cumplen los objetivos de un día. Registre el coste mensual y demuestre la ruta de pagos en un ejercicio cronometrado. No elija activo-activo por defecto porque cuesta más y añade trabajo de coherencia sin pruebas de que estos objetivos lo requieran.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Seleccionar active active para cada carga sin atender sus objetivos indicados.
 - Citar el RPO desde el marketing de replicación en lugar del retardo medido bajo carga de producción.
 - Mantener una base de datos standby sin nivel de aplicación desplegable ni conmutación DNS tras ella.
 - Tratar la existencia de copias como prueba de recuperación sin un ejercicio cronometrado de restauración.
 - Permitir que entornos standby deriven de AMI, esquemas y configuración de producción.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Derive la estrategia por carga desde sus valores de RTO y RPO.
 - Iguale el retardo de replicación de datos al RPO y mídelo continuamente.
 - Despliegue entornos de recuperación desde las mismas plantillas que producción.
 - Conmute usuarias con comprobaciones de estado y valores TTL cortos.
 - Pruebe objetivos con ejercicios cronometrados y cierre los huecos hallados.
+:::
 
 ## Resumen
 

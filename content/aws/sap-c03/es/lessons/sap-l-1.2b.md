@@ -1,14 +1,55 @@
 ---
 id: sap-l-1.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: es
-title: "Arquitecturas de AI generativa con Amazon Bedrock: recuperación, herramientas y elección de modelo"
-summary: "Bedrock ofrece una API unificada a modelos fundacionales de terceros. La recuperación aporta hechos de la empresa y citas que el modelo por sí solo no tiene. Las llamadas a herramientas las propone el modelo, pero su código las valida y ejecuta. Los conjuntos de evaluación detectan regresiones en precisión, cita y comportamiento de rechazo. El filtrado por inquilino debe ocurrir en el momento de la recuperación, antes de que el contexto llegue al modelo."
+title: 'Arquitecturas de AI generativa con Amazon Bedrock: recuperación, herramientas y elección de modelo'
+summary: Bedrock ofrece una API unificada a modelos fundacionales de terceros. La recuperación aporta hechos de la empresa y citas que el modelo
+  por sí solo no tiene. Las llamadas a herramientas las propone el modelo, pero su código las valida y ejecuta. Los conjuntos de evaluación detectan
+  regresiones en precisión, cita y comportamiento de rechazo. El filtrado por inquilino debe ocurrir en el momento de la recuperación, antes de
+  que el contexto llegue al modelo.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html
+  title: What is Amazon OpenSearch Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - opensearch service
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una organización de soporte quiere un asistente de chat que responda desde sus propios manuales y pueda consultar el estado de un pedido llamando una API interna. La dirección pide un diseño que no entrene un modelo con datos de la empresa, que cite fuentes, que rechace preguntas fuera de los manuales y que pueda cambiar el modelo subyacente sin reconstruir la aplicación. Usted necesita ubicar recuperación, llamada a herramientas y controles de seguridad en torno a un modelo fundacional.
+:::
 
 ## Lo que necesita saber
 
@@ -61,23 +102,75 @@ Paso 4: ejecute el conjunto de evaluación contra el despliegue de staging. Prom
 | Ajuste fino de un modelo | El estilo o formato debe aprenderse en profundidad | Coste y deriva, rara vez necesario para fundamentar hechos |
 | Ruta de escalado humano | La pregunta está fuera de alcance o tiene baja confianza | Respuestas erróneas silenciosas en lugar de rechazo |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión resuelta: hacer visibles la evidencia y la autoridad en el límite del asistente
 
-## Errores comunes
+El asistente de soporte tiene dos responsabilidades distintas: responder una pregunta sobre un manual usando material recuperado y consultar el pedido de un cliente mediante una herramienta interna. Mantén explícitas esas rutas. Recupera fragmentos con metadatos de producto, versión y grupo de acceso, y luego filtra según el grupo permitido para el usuario que inició sesión antes de que el modelo reciba contexto alguno. La respuesta debe citar los identificadores de las fuentes recuperadas para que quien revise pueda comprobar si la afirmación se basa en la revisión correcta del manual. La invocación de herramientas requiere una lista de permitidos y validación de esquema independientes: el modelo puede proponer un identificador de pedido, pero la aplicación verifica la autorización de quien realiza la solicitud y valida el identificador antes de llamar a la API interna. Devuelve solo los campos de estado mínimos necesarios para el soporte. Define cómo rechazar una pregunta sin un fragmento aplicable o con recuperación de baja confianza, y prueba que el asistente indique que no puede respaldar la respuesta en vez de improvisar. Conserva casos de evaluación para versiones obsoletas del manual, consultas entre grupos, argumentos de herramienta mal formados y cambios de modelo. Así, la precisión de las fuentes y el control de acceso son criterios de aceptación independientes.
 
+:::predict Un agente de soporte pide un pedido ajeno a su grupo de clientes asignado. La recuperación devuelve un fragmento pertinente del manual y el modelo propone una llamada a una API interna. ¿Qué debe permitir la aplicación?
+Puede usar el manual solo si el fragmento está permitido para el grupo de acceso del usuario que inició sesión. Debe autorizar por separado la consulta del pedido y validar los argumentos de la herramienta antes de llamar a la API. Una recuperación pertinente no concede acceso a los registros de clientes. Si falla cualquiera de las comprobaciones, rechaza la solicitud o elévala para revisión, y registra el motivo para la evaluación.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-grounded-support-assistant",
+  "type": "branch",
+  "title": "Fundamentar las respuestas de soporte en evidencia autorizada",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El asistente recupera un fragmento del manual de pedidos, pero sus metadatos indican que pertenece a otro grupo de acceso de soporte. ¿Qué debe hacer la capa de recuperación?",
+      "choices": [
+        {
+          "label": "Conservar el fragmento porque es pertinente y confiar en que el modelo no repita detalles confidenciales.",
+          "verdict": "avoid",
+          "outcome": "El contenido no autorizado ya entró en el contexto del modelo, así que la redacción de la respuesta no puede restablecer el límite de acceso.",
+          "explain": "Aplica la autorización durante la recuperación. Las instrucciones del prompt no sustituyen el filtrado de fragmentos según el grupo de acceso de quien realiza la solicitud."
+        },
+        {
+          "label": "Excluye el fragmento para este usuario y luego responde solo con material permitido o indica que no hay evidencia disponible.",
+          "verdict": "best",
+          "outcome": "El asistente no revela un fragmento del manual de otro grupo y puede indicar con claridad cuándo carece de evidencia autorizada.",
+          "explain": "La recuperación debe aplicar los metadatos del grupo de acceso antes de que el contexto llegue al modelo. Un pasaje pertinente no queda autorizado automáticamente para todos los usuarios que iniciaron sesión.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Hay una respuesta permitida del manual y el modelo propone una llamada a la API de estado de pedidos con un ID de pedido. ¿Qué comprobación debe hacerse antes de la llamada?",
+      "choices": [
+        {
+          "label": "Llama a la API porque la recuperación del manual tuvo éxito y el modelo proporcionó un ID sintácticamente válido.",
+          "verdict": "avoid",
+          "outcome": "Un identificador que parece válido y la documentación autorizada no conceden permiso para consultar un pedido de cliente.",
+          "explain": "La recuperación del manual y el acceso al pedido son decisiones separadas. Aplica la autorización de quien realiza la solicitud y valida el esquema de entrada de la API antes de enviar la petición."
+        },
+        {
+          "label": "Valida el argumento de la herramienta y autoriza por separado a quien realiza la solicitud para consultar ese pedido antes de invocar la API interna.",
+          "verdict": "best",
+          "outcome": "La consulta interna se limita a solicitudes validadas que el usuario de soporte que inició sesión tiene permiso para realizar.",
+          "explain": "La llamada a herramientas no transfiere la autorización al modelo. Antes de la consulta, la aplicación valida el argumento propuesto y comprueba los permisos de quien realiza la solicitud."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Llenar cada prompt con manuales completos, lo que eleva coste y latencia y entierra el pasaje relevante.
 - Recuperar documentos sin filtrado por inquilino, lo que puede colocar datos de otro cliente en el contexto del prompt.
 - Permitir que el modelo ejecute herramientas directo con credenciales de la aplicación y sin validación de argumentos.
 - Promover un modelo nuevo por afirmaciones comerciales en lugar de un conjunto de evaluación fijo con la versión anterior conservada para reversión.
 - Tratar un tiempo agotado o una recuperación vacía como motivo para improvisar una respuesta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use Bedrock para llamar modelos fundacionales sin entrenarlos ni alojarlos.
 - Fundamente respuestas factuales con recuperación sobre documentos fragmentados y filtrados por acceso, y exija citas.
 - Valide cada llamada a herramienta en código y ejecute herramientas bajo el rol de la aplicación, nunca con credenciales aportadas por el modelo.
 - Evalúe cambios de modelo y prompt en un conjunto de pruebas fijo antes de promoverlos.
 - Diseñe el coste mediante tamaño de contexto, caché y enrutamiento de modelos, y registre la versión del modelo por respuesta.
+:::
 
 ## Resumen
 

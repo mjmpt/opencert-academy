@@ -1,14 +1,57 @@
 ---
 id: sap-l-2.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: pt-br
-title: "Avaliação de políticas, limites e políticas de controle de serviço em profundidade"
-summary: "A negação explícita sempre vence qualquer permissão. Limites e SCPs limitam permissões, nunca as concedem. O acesso entre contas geralmente precisa de permissões dos dois lados. Condições podem transformar uma permissão correspondente em uma negação. Barreiras precisam de testes e caminhos de exceção protegidos."
+title: Avaliação de políticas, limites e políticas de controle de serviço em profundidade
+summary: A negação explícita sempre vence qualquer permissão. Limites e SCPs limitam permissões, nunca as concedem. O acesso entre contas geralmente
+  precisa de permissões dos dois lados. Condições podem transformar uma permissão correspondente em uma negação. Barreiras precisam de testes
+  e caminhos de exceção protegidos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities (AWS)
+  checked: 2026-12-10
+  expect:
+  - permissions boundaries
+  - permissions boundary
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Dois incidentes confundem uma equipe de plataforma. Um desenvolvedor com uma política de Allow ainda recebe AccessDenied em uma conta de produção, e um membro da equipe de segurança muda uma política de função esperando um acesso mais amplo, sem efeito. Separadamente, a liderança se preocupa que um administrador de uma conta de carga de trabalho possa desativar o logging. Você precisa explicar como políticas de identidade, políticas de recurso, limites, políticas de sessão e políticas de controle de serviço se combinam, e projetar barreiras que limitem contas sem conceder acesso.
+:::
 
 ## O que você precisa saber
 
@@ -61,23 +104,25 @@ Passo 4: remova a permissão ampla que foi adicionada durante o incidente, mante
 | Política de controle de serviço | Organização, OU ou conta | Limita todos os principais no escopo da conta |
 | Política de sessão | Uma sessão temporária | Estreita essa sessão abaixo do máximo da função |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma função de implantação pode gravar em um único bucket de artefatos, mas sua política de confiança aceita sessões de uma organização externa inteira. O que a revisão deve alterar primeiro?
+Restrinja a política de confiança à identidade da carga de trabalho pretendida e a um contexto verificável, como o repositório aprovado e a ramificação de implantação. Depois, teste a sessão da função resultante antes da implantação. A política de permissões já limita a ação de destino, mas não determina qual carga de trabalho externa pode assumir a função. Revise os dois lados de forma independente: a política de confiança determina quem pode entrar, enquanto a política de permissões determina o que a sessão pode fazer. Mantenha a função válida por pouco tempo, registre a assunção e o uso pelo CloudTrail e atribua um responsável pelas alterações em cada política. Se o sistema externo não puder fornecer as declarações exigidas, documente a exceção e use um caminho de integração separado e restrito, em vez de ampliar todas as funções de implantação.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Adicionar uma política de Allow para corrigir uma negação causada por uma negação explícita ou por um limite, o que não pode ajudar.
 - Tratar uma SCP ou um limite como uma concessão e se perguntar por que ninguém consegue agir.
 - Anexar uma SCP que nega tudo à produção sem um teste em sandbox, criando uma interrupção.
 - Esquecer a permissão do lado do recurso para acesso entre contas a um bucket ou chave.
 - Permitir que administradores de cargas modifiquem as barreiras que os limitam.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Percorra a avaliação em ordem: negação implícita, negação explícita, limites, depois permissões e condições.
 - Use SCPs para limitar contas e limites para limitar principais, políticas de identidade para conceder.
 - Exija que os dois lados permitam na maioria das chamadas entre contas.
 - Teste SCPs em uma OU sandbox antes da produção e proteja as ações da barreira.
 - Diagnostique negações a partir da evidência do CloudTrail e da simulação, camada por camada.
+:::
 
 ## Resumo
 

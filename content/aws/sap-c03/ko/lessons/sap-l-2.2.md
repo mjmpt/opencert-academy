@@ -1,14 +1,49 @@
 ---
 id: sap-l-2.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: ko
-title: "AWS KMS 암호화 및 키 관리: 키, 그랜트 및 봉투 암호화"
-summary: "KMS 키는 데이터 키를 암호화하고, 데이터 키는 데이터를 암호화합니다. 키 정책과 IAM 정책이 함께 복호화 액세스를 결정합니다. 자동 교체는 애플리케이션 변경 없이 데이터 키를 재암호화합니다. 키를 비활성화하면 다시 활성화할 때까지 그 데이터가 사용할 수 없게 됩니다. 별도 키는 환경과 분류 경계를 보존합니다."
+title: 'AWS KMS 암호화 및 키 관리: 키, 그랜트 및 봉투 암호화'
+summary: KMS 키는 데이터 키를 암호화하고, 데이터 키는 데이터를 암호화합니다. 키 정책과 IAM 정책이 함께 복호화 액세스를 결정합니다. 자동 교체는 애플리케이션 변경 없이 데이터 키를 재암호화합니다. 키를 비활성화하면 다시 활성화할 때까지 그
+  데이터가 사용할 수 없게 됩니다. 별도 키는 환경과 분류 경계를 보존합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS KMS concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - kms keys
+- url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+  title: AWS CloudHSM (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudhsm
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 재무 시스템이 RDS에 카드홀더 인접 토큰을, S3에 파일을 저장합니다. 기본 암호화 설정이 어떤 리소스에는 있는데 다른 리소스에는 없고, 애플리케이션 팀이 개발과 프로덕션에 KMS 키 하나를 공유하며, 감사자가 누가 복호화할 수 있는지, 키가 어떻게 교체되는지, 사고 중 키가 비활성화되면 무슨 일이 일어나는지 묻습니다. 환경을 분리하고 키 최소 권한을 강제하며 봉투 암호화를 설명하는 키 관리 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +94,71 @@ aws kms create-alias --alias-name alias/finance-prod --target-key-id 1234abcd-12
 | 외부 키 스토어 | KMS 인터페이스를 갖춘 외부 보유 키 물질 | 외부 HSM 환경과 연결된 보관 |
 | 환경을 가로지른 공유 키 | 유용한 것 없음 | 피하십시오, 환경 분리를 무너뜨림 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 애플리케이션에 AWS 서비스로 향하는 비공개 연결이 필요하지만, 변경 요청은 새 NAT 게이트웨이와 퍼블릭 경로를 제안합니다. 검토자는 어떤 설계를 평가해야 합니까?
+서비스 VPC 엔드포인트를 먼저 평가하십시오. 해당 트래픽을 인터넷 게이트웨이나 NAT 경로로 보내지 않고도 비공개 서비스 접근을 제공할 수 있습니다. 서비스와 엔드포인트 유형이 필요한 작업을 지원하는지 확인한 다음 엔드포인트 정책과 보안 그룹 또는 라우팅 테이블을 애플리케이션에 맞게 제한하십시오. DNS 확인과 엔드포인트 연결 가능 여부도 검증 계획에 포함하십시오. 승인된 외부 목적지로 나가는 데 NAT 게이트웨이가 필요할 수는 있지만, 이를 추가한다고 해당 서비스 연결에 퍼블릭 경로가 필요한 것은 아닙니다. 변경을 승인하기 전에 애플리케이션 서브넷에서 유효 경로, 엔드포인트 정책, 보안 그룹 규칙, 흐름 로그를 확인해야 합니다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-private-kms-access",
+  "type": "branch",
+  "title": "KMS 접근을 비공개로 유지하고 권한 범위를 좁히십시오",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "애플리케이션이 비공개 서브넷에서 AWS KMS를 호출해야 합니다. 변경안은 해당 트래픽에 NAT 게이트웨이와 퍼블릭 경로를 제안합니다. 검토자는 어떤 설계를 승인해야 합니까?",
+      "choices": [
+        {
+          "label": "KMS 인터페이스 VPC 엔드포인트를 평가하고 애플리케이션에 맞게 범위를 제한한 다음 비공개 이름 확인과 연결 가능 여부를 시험하십시오.",
+          "verdict": "best",
+          "outcome": "애플리케이션은 해당 호출을 위한 퍼블릭 경로를 추가하지 않고도 비공개 서비스 경로로 KMS에 접근할 수 있습니다.",
+          "explain": "인터페이스 엔드포인트는 지원되는 서비스에 비공개 연결을 제공합니다. 엔드포인트 정책과 보안 그룹의 권한 범위도 최소 권한 원칙에 맞게 제한하고, DNS와 실제 연결 가능 여부를 확인해야 합니다.",
+          "next": "second"
+        },
+        {
+          "label": "새 NAT 게이트웨이를 통해 KMS 요청을 보내고 애플리케이션 서브넷에 퍼블릭 경로를 추가합니다.",
+          "verdict": "avoid",
+          "outcome": "요구사항은 비공개 서비스 접근인데 KMS 트래픽은 제안된 외부 송신 경로를 사용하게 됩니다.",
+          "explain": "NAT 게이트웨이는 외부로 나가는 연결을 제공하며 경로를 비공개로 만들지는 않습니다. 대신 KMS 인터페이스 VPC 엔드포인트를 검토하고 비공개 DNS, 보안 그룹, 엔드포인트 정책, 라우팅 연결 가능 여부를 검증하십시오."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "엔드포인트에 연결할 수 있지만 프로덕션 키에서 Decrypt를 호출하면 애플리케이션 역할에 AccessDenied가 반환됩니다. 키 소유자는 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "키 정책과 역할의 IAM 권한에서 해당 키에 필요한 작업을 허용하는지 확인하십시오.",
+          "verdict": "best",
+          "outcome": "검토에서는 키 쪽 통제와 거부된 작업에 대한 호출자 권한을 모두 확인합니다.",
+          "explain": "키 정책은 KMS 키의 기본 접근 통제입니다. 계정 간 사용에는 키 정책과 호출자의 IAM 정책이 모두 해당 작업을 허용해야 합니다. 관련 없는 권한을 넓혀도 거부 원인을 진단할 수 없습니다."
+        },
+        {
+          "label": "애플리케이션 역할에 kms:*를 연결하고 키 정책을 확인하지 않은 채 다시 시도합니다.",
+          "verdict": "avoid",
+          "outcome": "키 쪽 거부는 그대로일 수 있는데 역할에는 광범위한 KMS 권한이 부여됩니다.",
+          "explain": "광범위한 IAM 작업 권한은 키 정책을 대신하지 않으며 어떤 권한 검사에서 Decrypt가 거부됐는지도 설명하지 못합니다. 접근을 변경하기 전에 정확한 키, 작업, 호출자 정책을 확인하십시오."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 민감 데이터용으로 개발과 프로덕션 사이에 KMS 키 하나를 공유합니다.
 - 키 하나에 GenerateDataKey와 Decrypt만 필요할 때 애플리케이션 역할에 kms:*를 부여합니다.
 - 암호화 불가 효과를 이해하지 않고 랜섬웨어 첫 대응으로 프로덕션 키를 비활성화합니다.
 - 저장 시 암호화하고 전송 중 평문이나 내부 서비스 호출 평문을 무시합니다.
 - 대상 계정 키 가용성을 계획하지 않고 계정 간 복사본을 만듭니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 봉투 암호화를 사용하고 서비스가 KMS 키 아래 데이터 키를 생성하게 합니다.
 - 서비스 역할별 키 정책과 좁은 그랜트로 키를 제어합니다.
 - 교체 활성화와 함께 환경 및 데이터 분류별로 키를 분리합니다.
 - 보관 요구를 관리형, 고객 관리형 또는 CloudHSM 옵션에 맞춥니다.
 - 복원, 복제 및 사고 복구 경로용 키 가용성을 계획합니다.
+:::
 
 ## 요약
 

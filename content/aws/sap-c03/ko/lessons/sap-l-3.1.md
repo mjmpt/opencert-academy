@@ -1,14 +1,49 @@
 ---
 id: sap-l-3.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: ko
-title: "컴퓨팅 AWS 가격 모델 설계: On-Demand, Reserved, Savings Plans 및 Spot"
-summary: "On-Demand는 유연성을 사고, 약정은 할인 기준선을 삽니다. Spot은 중단 설계가 있는 곳에서만 안전합니다. Savings Plans는 컴퓨팅 달러를 약정하고, Reserved Instances는 모양을 약정합니다. 할인이 낭비를 고정하지 않도록 약정 전에 권리 크기 조정이 선행해야 합니다. 커버리지와 낭비는 반복 거버넌스 메트릭입니다."
+title: '컴퓨팅 AWS 가격 모델 설계: On-Demand, Reserved, Savings Plans 및 Spot'
+summary: On-Demand는 유연성을 사고, 약정은 할인 기준선을 삽니다. Spot은 중단 설계가 있는 곳에서만 안전합니다. Savings Plans는 컴퓨팅 달러를 약정하고, Reserved Instances는 모양을 약정합니다. 할인이 낭비를
+  고정하지 않도록 약정 전에 권리 크기 조정이 선행해야 합니다. 커버리지와 낭비는 반복 거버넌스 메트릭입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 플랫폼이 정상 기준선 EC2 인스턴스 120대와 야간 배치 300대까지 버스트를 실행합니다. 모든 인스턴스가 On-Demand이고 재무는 정상 기준선이 수년간 예측 사용에 전가격을 내는 이유를 물으며, 전부 Spot으로 이동해 돈을 아끼려는 시도는 용량 중단 중 배치 실패를 일으켰습니다. 약정을 예측 가능성에, 용량 위험을 워크로드 허용에 맞추는 컴퓨팅 구매 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +93,72 @@ aws autoscaling create-auto-scaling-group --auto-scaling-group-name orders-web -
 | 혼합 웹 티어 | 약정 기준선 더하기 On-Demand 버스트 | 상태 없는 티어 존 전반 Auto Scaling |
 | 빠르게 변하는 인스턴스 모양 | 경직 Reserved보다 Savings Plans | 패밀리, 크기, 리전 유연성 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 규모 조정 검토 결과 컴퓨팅 인프라가 거의 같은 기준 부하로 여섯 달 동안 운영되었지만, 제안된 약정은 최대 부하까지 포함하고 최근 인스턴스 크기는 변경될 예정이다. 구매 담당자는 지금 무엇을 약정해야 하는가?
+규모 조정과 호환성 검토 후 측정된 안정 기준 부하만 약정한다. 불확실한 최대 부하는 유연한 On-Demand 용량으로 유지하고, 현재 최대치에 고정하는 대신 인스턴스 변경 후 보장 범위를 다시 평가한다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "약정 범위 선택",
+  "prompt": "각 의사 결정 지점의 증거를 읽고 그에 맞는 조치를 선택한다.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "비용 자료에는 안정적인 기준 부하, 계절성 최대 부하, 예정된 인스턴스 패밀리 변경이 나타난다. FinOps 담당자는 이번 검토에서 어떤 구매 결정을 승인해야 하는가?",
+      "choices": [
+        {
+          "label": "규모를 조정한 안정 기준 부하를 약정하고, 패밀리 변경을 측정할 때까지 불확실한 최대 수요는 유연한 용량으로 처리한다.",
+          "verdict": "best",
+          "outcome": "이 구매는 계절성 최대 부하에 약정 요금을 지불하지 않고 측정된 안정 수요를 충당한다.",
+          "explain": "불확실한 최대 부하는 유연하게 유지한 뒤 인스턴스 패밀리 변경을 측정하고 약정을 다시 검토한다.",
+          "next": "second"
+        },
+        {
+          "label": "계획된 패밀리 변경을 검증하기 전에 경직된 인스턴스 예약으로 현재 최대 부하를 약정한다.",
+          "verdict": "avoid",
+          "outcome": "수요와 인스턴스 패밀리 적합성이 모두 불확실한 상황에서 예약하면 최대 용량에 고정될 수 있다.",
+          "explain": "경직된 구성은 규모 조정이나 마이그레이션 후 사용하지 않는 약정을 남길 수 있다. 먼저 기준 부하와 호환성을 확인한다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "규모 조정으로 안정 기준 부하가 줄었고 사용량도 원래 예측보다 낮은 수준에서 꾸준하다. 보장 범위를 갱신하기 전에 담당자는 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "현재 사용량과 호환성을 바탕으로 보장 범위를 다시 계산하고 검증된 기준 부하만 약정한다.",
+          "verdict": "best",
+          "outcome": "수정된 구매안은 더 작은 안정 기준 부하와 현재 인스턴스 패밀리 호환성을 반영한다.",
+          "explain": "약정을 갱신하기 전에 현재 사용량과 호환성 증거를 활용하고 불확실한 수요는 유연하게 유지한다."
+        },
+        {
+          "label": "현재 사용량이나 인스턴스 패밀리 적합성을 확인하지 않고 원래 예측에 따른 약정을 갱신한다.",
+          "verdict": "avoid",
+          "outcome": "그러면 규모 조정 결과 필요하지 않을 수 있다고 이미 드러난 용량을 다시 약정하게 된다.",
+          "explain": "원래 예측은 측정된 감소와 계획된 패밀리 변경보다 앞선 자료이므로 갱신 근거로 적절하지 않다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 과대 인스턴스에 3년 약정하고 낭비를 대규모 할인합니다.
 - 중단 처리 없이 예측 상태 저장 서비스를 Spot으로 실행합니다.
 - 컨테이너 마이그레이션 예정 플릿에 경직 Reserved 모양을 삽니다.
 - 비용 데이터 패밀리와 태그별 활용률을 읽지 않고 구매 모델을 섞습니다.
 - 중앙 커버리지나 낭비 검토 없이 모든 계정이 약정을 사게 둡니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 가격 모델을 예측 가능성과 중단 허용에 맞춥니다.
 - 호환 곳 Graviton 옵션을 포함해 약정 전에 권리 크기 조정합니다.
 - 유연한 기준선 약정에 Savings Plans, 설계 장애 허용에 Spot을 사용합니다.
 - 비용 및 사용 데이터 커버리지를 예측하고 분기 검토합니다.
 - 구매 권한을 중앙화하고 커버리지와 낭비에 알람을 겁니다.
+:::
 
 ## 요약
 

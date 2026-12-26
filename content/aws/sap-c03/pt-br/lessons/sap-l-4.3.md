@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: pt-br
-title: "Requisitos de continuidade de negócio e resiliência: raio de impacto, isolamento de falhas e degradação graciosa"
-summary: "Redundância sem isolamento ainda compartilha o destino. Mudança é uma classe de falha que precisa de controle do raio de impacto. Novas tentativas sem orçamentos amplificam interrupções. Prioridades de degradação são decisões de produto tomadas com antecedência. Falha controlada transforma alegações de resiliência em medições."
+title: 'Requisitos de continuidade de negócio e resiliência: raio de impacto, isolamento de falhas e degradação graciosa'
+summary: Redundância sem isolamento ainda compartilha o destino. Mudança é uma classe de falha que precisa de controle do raio de impacto. Novas
+  tentativas sem orçamentos amplificam interrupções. Prioridades de degradação são decisões de produto tomadas com antecedência. Falha controlada
+  transforma alegações de resiliência em medições.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma sobrevive a falhas de servidor único, mas um erro de implantação já se propagou para todas as contas, uma interrupção de dependência posterior cascateou para falhas no checkout, e um tenant ruidoso consumiu a capacidade compartilhada de todos. A liderança pede requisitos de continuidade que limitem o raio de impacto por projeto, degradem graciosamente sob falha de dependência, e isolem tenants. Você precisa de padrões de resiliência além da redundância simples.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +98,25 @@ Passo 4: execute um game day que mate uma dependência posterior e uma sobrecarg
 | Entrada em fila durante interrupção | Falha de processamento posterior | Atraso aceitável comunicado aos clientes |
 | Atendimento por cache desatualizado | Degradação da camada de dados | Desatualização máxima que o negócio aceita |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um erro de implantação chegou a todas as contas ao mesmo tempo, e as novas tentativas de um locatário consumiram o pool compartilhado do banco de dados durante uma interrupção de uma dependência posterior. Quais limites de resiliência a equipe da plataforma deve alterar primeiro?
+Limite o raio de impacto nos limites de mudança e de solicitação. Faça a implantação primeiro em uma conta canário ou célula, observe os sinais de erros percebidos pelos usuários e de saturação, e interrompa ou reverta antes de ampliar a promoção se a mudança degradar o serviço. Adicione limites de taxa por locatário e cotas para o pool de conexões para impedir que um locatário consuma a capacidade compartilhada. Defina quais funções de checkout podem operar de forma degradada quando a dependência posterior estiver indisponível. A redundância, por si só, não teria contido a implantação que atingiu todo o ambiente nem a carga excessiva de um único locatário.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Liberar uma mudança para toda conta e Region simultaneamente, sem nenhum portão de orçamento de erros.
 - Tentar de novo agressivamente uma dependência com falha, até os dois sistemas colapsarem juntos.
 - Compartilhar um único pool de capacidade entre tenants, sem limites por tenant.
 - Inventar prioridades de degradação durante um incidente em vez de decidi-las com antecedência.
 - Alegar resiliência a partir de diagramas de redundância, sem exercícios de falha controlada.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Encolha o raio de impacto por escopo de zona, conta, célula, tenant e implantação.
 - Entregue mudanças progressivamente, com reversão automática diante de sinais de erro.
 - Limite toda chamada a dependência com tempos limite, orçamentos de novas tentativas e circuit breakers.
 - Pré-defina a degradação graciosa por dependência e classe de tráfego.
 - Verifique a resiliência com game days frente a hipóteses de estado estável.
+:::
 
 ## Resumo
 

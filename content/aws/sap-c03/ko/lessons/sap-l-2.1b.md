@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: ko
-title: "정책 평가, 경계 및 서비스 제어 정책 심화"
-summary: "명시적 거부는 어떤 허용보다도 항상 우선합니다. 경계와 SCP는 권한을 제한하며 절대 부여하지 않습니다. 계정 간 액세스는 보통 양쪽 허용이 필요합니다. 조건은 일치하는 허용을 거부로 바꿀 수 있습니다. 가드레일에는 테스트와 보호된 예외 경로가 필요합니다."
+title: 정책 평가, 경계 및 서비스 제어 정책 심화
+summary: 명시적 거부는 어떤 허용보다도 항상 우선합니다. 경계와 SCP는 권한을 제한하며 절대 부여하지 않습니다. 계정 간 액세스는 보통 양쪽 허용이 필요합니다. 조건은 일치하는 허용을 거부로 바꿀 수 있습니다. 가드레일에는 테스트와 보호된 예외
+  경로가 필요합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities (AWS)
+  checked: 2026-12-10
+  expect:
+  - permissions boundaries
+  - permissions boundary
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 두 사고가 한 플랫폼 팀을 혼란시킵니다. 허용 정책을 가진 개발자가 프로덕션 계정에서 여전히 AccessDenied를 받고, 보안 팀원이 더 넓은 액세스를 기대하고 역할 정책을 바꾸지만 효과가 없습니다. 별도로 리더십은 워크로드 계정 관리자가 로깅을 비활성화할 수 있음을 우려합니다. 아이덴티티 정책, 리소스 정책, 경계, 세션 정책 및 서비스 제어 정책이 어떻게 결합되는지 설명하고 액세스를 부여하지 않고 계정을 제한하는 가드레일을 설계해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -61,23 +103,25 @@ aws iam simulate-principal-policy \
 | 서비스 제어 정책 | 조직, OU 또는 계정 | 계정 범위 모든 보안 주체 제한 |
 | 세션 정책 | 임시 세션 하나 | 그 세션을 역할 최대값 아래로 좁힘 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 배포 역할은 아티팩트 버킷 하나에 쓸 수 있지만, 신뢰 정책은 외부 조직 전체의 세션을 허용합니다. 검토에서 가장 먼저 무엇을 바꿔야 합니까?
+신뢰 정책을 의도한 워크로드 ID와 확인 가능한 맥락으로 좁히십시오. 예를 들어 승인된 저장소와 배포 브랜치를 지정한 뒤, 출시 전에 해당 역할 세션을 시험하십시오. 권한 정책은 대상 작업을 제한하지만 어떤 외부 워크로드가 역할을 맡을 수 있는지는 정하지 않습니다. 두 정책을 각각 검토하십시오. 신뢰 정책은 누가 들어올 수 있는지 정하고, 권한 정책은 세션이 무엇을 할 수 있는지 정합니다. 역할의 유효 시간을 짧게 하고 CloudTrail로 역할 수임과 사용을 기록하며, 두 정책 변경의 담당자를 지정하십시오. 외부 시스템이 필요한 클레임을 제공할 수 없다면 예외를 문서화하고, 모든 배포 역할의 범위를 넓히는 대신 별도의 제한된 연동 경로를 사용하십시오.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 명시적 거부나 경계 제한이 만든 거부를 허용 정책 추가로 고치려 합니다. 도움이 되지 않습니다.
 - SCP나 경계를 부여로 취급하여 아무도 행동할 수 없음을 이상하게 여깁니다.
 - 샌드박스 테스트 없이 프로덕션에 모두 거부 SCP를 연결하여 중단을 만듭니다.
 - 버킷이나 키 계정 간 액세스의 리소스 쪽 허용을 잊습니다.
 - 워크로드 관리자가 자신을 제한하는 가드레일을 수정하게 둡니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 순서대로 평가를 걷습니다. 암시적 거부, 명시적 거부, 제한, 다음 허용과 조건입니다.
 - 계정 제한에 SCP, 보안 주체 제한에 경계, 부여에 아이덴티티 정책을 사용합니다.
 - 대부분 계정 간 호출에서 양쪽 모두 허용을 요구합니다.
 - 프로덕션 전에 샌드박스 OU에서 SCP를 테스트하고 가드레일 동작을 보호합니다.
 - CloudTrail과 시뮬레이션 증거로 계층별로 거부를 진단합니다.
+:::
 
 ## 요약
 

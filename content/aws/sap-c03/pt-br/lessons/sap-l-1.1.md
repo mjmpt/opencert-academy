@@ -1,14 +1,46 @@
 ---
 id: sap-l-1.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: pt-br
-title: "Projetar arquiteturas pensadas para a nuvem: princípios e o Well-Architected Framework"
-summary: "O projeto em nuvem substitui a capacidade fixa de pico por capacidade elástica que acompanha a demanda. Camadas sem estado, verificações de integridade e várias Availability Zones tornam suportável a falha de um componente. Os pilares do Well-Architected estruturam a revisão em operações, segurança, confiabilidade, desempenho, custo e sustentabilidade. Backups só contam quando uma restauração foi testada e cronometrada. Infrastructure as code torna a reconstrução em uma segunda Region um procedimento, e não um projeto."
+title: 'Projetar arquiteturas pensadas para a nuvem: princípios e o Well-Architected Framework'
+summary: O projeto em nuvem substitui a capacidade fixa de pico por capacidade elástica que acompanha a demanda. Camadas sem estado, verificações
+  de integridade e várias Availability Zones tornam suportável a falha de um componente. Os pilares do Well-Architected estruturam a revisão em
+  operações, segurança, confiabilidade, desempenho, custo e sustentabilidade. Backups só contam quando uma restauração foi testada e cronometrada.
+  Infrastructure as code torna a reconstrução em uma segunda Region um procedimento, e não um projeto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de varejo mantém um portal de clientes em dois servidores físicos em um escritório. A cada promoção de dezembro o site fica lento até quase parar, uma única falha de disco já deixou o catálogo fora do ar por um dia, e a equipe compra hardware novo em fevereiro que depois fica ocioso por dez meses. A direção pede um projeto em nuvem que atenda o tráfego de pico sem capacidade permanente excedente, que sobreviva à falha de um componente sem um incidente com perda de dados e que possa ser reconstruído em uma segunda Region se a primeira ficar indisponível. Você precisa explicar quais princípios de projeto produzem esses resultados e como revisar o resultado.
+:::
 
 ## O que você precisa saber
 
@@ -57,23 +89,29 @@ Passo 4: revise o projeto pilar por pilar e registre um item de evidência por p
 | Reconstruir em uma segunda Region | Infrastructure as code com templates regionais | Tempo de implantação do template e resultado do teste de fumaça |
 | Evitar custo de capacidade ociosa | Capacidade que se contrai após o pico | Custo por unidade de negócio em semanas calmas e de pico |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+### Análise guiada: separe o pico sazonal do objetivo de recuperação
 
-## Armadilhas comuns
+A queda de movimento do varejista em dezembro e os servidores ociosos durante todo o ano apontam para dois requisitos de arquitetura diferentes. O dimensionamento trata do aumento previsível, mas, por si só, não torna inofensiva uma falha de disco nem cria um caminho de recuperação em outra Region. Registre uma meta para o tempo de resposta no pico e um objetivo de recuperação separado para o catálogo e seus dados. Em seguida, teste a arquitetura com evidências de falha: uma verificação de integridade deve remover uma instância de aplicação não saudável, a capacidade substituta deve ser iniciada em outra Availability Zone e uma cópia restaurada do banco de dados deve poder ser usada em um ambiente de recuperação isolado. Para a questão sazonal, compare a atividade de dimensionamento e a latência no pico medido com a capacidade e o custo de fevereiro. Uma arquitetura que passa no teste de pico, mas mantém capacidade fixa em funcionamento o ano inteiro, não atende ao requisito de custo. Um backup que existe, mas nunca foi restaurado, não comprova a recuperação. Portanto, a análise deve relacionar a disponibilidade, as evidências de restauração e as medições de custo ao chamado original, em vez de aceitar um diagrama como comprovação.
 
+:::predict O tráfego de dezembro é várias vezes maior que a linha de base de fevereiro, e o único banco de dados do catálogo está em um disco no escritório. Quais evidências a análise da arquitetura deve exigir antes de considerar a proposta resiliente e elástica?
+Exija um teste de carga que mostre o nível de aplicação sendo dimensionado entre várias Availability Zones, com o tempo de resposta dentro do objetivo acordado, além de um teste de restauração a partir de backups gerenciados e um procedimento documentado para reconstruir tudo em uma segunda Region, validado por um teste básico bem-sucedido do catálogo. Compare a capacidade e o custo nos períodos de pico e de baixa para confirmar que a capacidade diminui depois da promoção.
+:::
+
+:::warning Armadilhas comuns
 - Projetar para a carga média e comprar capacidade de pico permanente, o que recria o problema do servidor ocioso na nuvem.
 - Tratar um cronograma de backup como prova de recuperabilidade sem jamais executar uma restauração.
 - Adicionar uma fila, uma segunda Region ou uma reescrita serverless a todo problema, mesmo quando o requisito é um simples posicionamento Multi AZ.
 - Revisar apenas o pilar Reliability e ignorar Operational Excellence, de modo que ninguém seja responsável por alarmes, controle de mudanças ou aprendizado com incidentes.
 - Partir do princípio de que um serviço gerenciado elimina a necessidade de verificações de integridade, limites de capacidade e alarmes de custo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique como parar de adivinhar a capacidade mais a automação muda um projeto para tráfego de pico.
 - Associe cada requisito ao pilar responsável e nomeie o mecanismo e a evidência.
 - Distinga um servidor hospedado em nuvem de uma arquitetura projetada para a nuvem.
 - Declare as consequências para tempo de recuperação e ponto de recuperação quando uma segunda Region é proposta.
 - Escolha o mecanismo menos complexo que atenda ao objetivo declarado.
+:::
 
 ## Resumo
 

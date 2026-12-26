@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payments platform operates in one Region. Leadership sets recovery objectives after a regulator finding: critical payment services must recover within four hours with at most fifteen minutes of data loss, while reporting systems can tolerate a day. The current backup plan restores a database in nine hours and has never been tested. You need DR strategies matched per workload to recovery time and recovery point objectives, with cost rising only where objectives demand it.
+:::
 
 ## What you need to know
 
@@ -85,23 +85,25 @@ Step 4: run a timed failover exercise in a maintenance window, measure achieved 
 | Warm standby | Minutes to tens of minutes | Scaled down functional environment |
 | Multi site active active | Near zero downtime, seconds of data loss risk | Near duplicate production everywhere |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A payment service needs an RTO of 4 hours and an RPO of 15 minutes; the latest restore exercise took 9 hours, while the reporting tier tolerates a day of recovery. Which strategy should the owner fund for each workload?
+Use a recovery strategy that meets each workload's objective. The payment tier needs a faster recovery path than the tested backup-and-restore plan, so evaluate a warm standby with continuous replication and measured lag under 15 minutes. Keep backup and restore for reporting if its restore duration and backup frequency meet the one-day objectives. Record the monthly cost and prove the payment path in a timed exercise. Do not select active-active by default because it costs more and adds consistency work without evidence that these objectives require it.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Selecting active active for every workload regardless of its stated objectives.
 - Quoting RPO from replication marketing instead of measured lag under production load.
 - Keeping a standby database with no deployable application tier or DNS failover behind it.
 - Treating backup existence as recovery proof without a timed restore exercise.
 - Letting standby environments drift from production AMIs, schemas and configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive the strategy per workload from its RTO and RPO values.
 - Match data replication lag to the RPO and measure it continuously.
 - Deploy recovery environments from the same templates as production.
 - Fail users over with health checks and short TTL values.
 - Prove objectives with timed exercises and close the gaps found.
+:::
 
 ## Summary
 

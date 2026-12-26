@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: zh-hans
-title: "用 AWS Organizations 与 Control Tower 落地多账户治理"
-summary: "AWS Organizations 把账户置于受 SCP 治理的 OU 下分组。 Control Tower 自动化落地基线护栏和基线配置。 预防控制拒绝，检测控制报告漂移。 账户供应必须自动应用日志、身份和标签。 管理账户是组织中最敏感的账户。"
+title: 用 AWS Organizations 与 Control Tower 落地多账户治理
+summary: AWS Organizations 把账户置于受 SCP 治理的 OU 下分组。 Control Tower 自动化落地基线护栏和基线配置。 预防控制拒绝，检测控制报告漂移。 账户供应必须自动应用日志、身份和标签。 管理账户是组织中最敏感的账户。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+- url: https://docs.aws.amazon.com/controltower/latest/userguide/welcome.html
+  title: AWS Control Tower (AWS)
+  checked: 2026-12-10
+  expect:
+  - control tower
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个集团在两年内由不同团队创建，从一个账户扩展到 40 个账户。无人能说清哪些账户持生产数据，各账户日志不同，三个团队各发明了自己的标签和命名规则。管理层想要一个落地基线：有中心护栏、委派管理和可重复创建已合规账户的方法。您需要一种围绕组织单元和预防控制构建的组织设计。
+:::
 
 ## 核心知识
 
@@ -59,23 +99,25 @@ aws organizations list-organizational-units --parent-id r-ab12
 | Control Tower 护栏 | 基线预防和检测控制 | 每注册账户的必须做控制 |
 | 账户工厂 | 可重复合规账户创建 | 供应时应用权限集、日志和标签 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 发布后，应用团队报告出现间歇性超时。CloudWatch 显示目标响应时间急剧上升，但 CPU 保持稳定，目标运行状况检查也通过。事件负责人接下来应检查什么？
+检查受影响时段的请求跟踪和依赖项指标，再将负载均衡器的目标响应时间与应用程序及下游服务延迟进行比较。运行状况检查正常且 CPU 稳定，并不能排除数据库调用缓慢、连接池耗尽或依赖项队列积压。使用关联日志和跟踪定位等待环节，并在调整容量前查看发布变更记录。如果证据指向下游瓶颈，就扩展或修复该依赖项，并端到端验证延迟。将告警、跟踪样本和恢复耗时写入事件记录，让后续容量决策依据实测行为，而不是只看 CPU。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 因根用户绕开多数护栏而在管理账户运行生产工作负载。
 - OU 按团队名设计，而 SCP 需求实际遵循风险和环境。
 - 把 Control Tower 注册当自动合规，无定制或漂移修复。
 - 每次手工建账户，日志和标签各不相同。
 - 部署检测 Config 规则却无预防 SCP 护栏。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按治理范围把账户组织为 OU，管理账户保持空。
 - 按服务委派到成员账户，例如安全账户管理。
 - 用 Control Tower 护栏和账户工厂供应实现天生合规账户。
 - 预防性 SCP 叠加检测性 Config 和 Security Hub 基线。
 - 经 RAM 中心共享资源，而不是每账户复制。
+:::
 
 ## 总结
 

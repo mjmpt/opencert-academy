@@ -1,14 +1,44 @@
 ---
 id: sap-l-1.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.1
 lang: ko
-title: "클라우드에 맞게 설계한 아키텍처: 원칙과 Well-Architected Framework"
-summary: "클라우드 설계는 고정된 피크 용량을 수요를 따르는 탄성 용량으로 대체합니다. 상태 없는 티어, 상태 검사 및 다수의 Availability Zone을 갖추면 컴포넌트 장애를 견딜 수 있습니다. Well-Architected 기둥은 운영, 보안, 안정성, 성능, 비용 및 지속 가능성 전반의 검토를 구조화합니다. 백업은 복원이 테스트되고 시간이 측정되었을 때만 의미를 가집니다. Infrastructure as code를 사용하면 두 번째 Region 재구축이 프로젝트가 아닌 절차가 됩니다."
+title: '클라우드에 맞게 설계한 아키텍처: 원칙과 Well-Architected Framework'
+summary: 클라우드 설계는 고정된 피크 용량을 수요를 따르는 탄성 용량으로 대체합니다. 상태 없는 티어, 상태 검사 및 다수의 Availability Zone을 갖추면 컴포넌트 장애를 견딜 수 있습니다. Well-Architected 기둥은 운영,
+  보안, 안정성, 성능, 비용 및 지속 가능성 전반의 검토를 구조화합니다. 백업은 복원이 테스트되고 시간이 측정되었을 때만 의미를 가집니다. Infrastructure as code를 사용하면 두 번째 Region 재구축이 프로젝트가 아닌 절차가 됩니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+  title: AWS Certified Solutions Architect Professional (SAP-C03) exam guide (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws certified solutions architect
+  - sap-c03
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매 그룹이 사무실의 물리 서버 두 대에서 고객 포털을 운영하고 있습니다. 매년 12월 프로모션마다 사이트가 극도로 느려지고, 디스크 장애 한 번으로 카탈로그가 하루 동안 오프라인이 된 적이 있으며, 2월에 구매한 새 하드웨어는 10개월 동안 유휴 상태로 남습니다. 경영진은 피크 트래픽을 상시 과잉 용량 없이 처리하고, 데이터 손실 사고 없이 컴포넌트 장애를 견디며, 첫 번째 사무실이 사용할 수 없게 되면 두 번째 Region에서 재구축할 수 있는 클라우드 설계를 요청합니다. 어떤 설계 원칙이 그런 결과를 만들며 결과를 어떻게 검토해야 하는지 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,23 +87,29 @@ aws wellarchitected get-workload --workload-id retail-portal-review --region us-
 | 두 번째 Region 재구축 | 리전별 템플릿을 갖춘 Infrastructure as code | 템플릿 배포 시간과 스모크 테스트 결과 |
 | 유휴 용량 비용 회피 | 피크 후 줄어드는 용량 | 조용한 주와 피크 주의 비즈니스 단위별 비용 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 계절성 급증과 복구 목표를 분리한다
 
-## 흔한 실수
+소매업체의 십이월 성능 저하와 연중 유휴 서버는 서로 다른 설계 요구 사항을 가리킨다. 확장은 예측 가능한 급증에 대응하지만 디스크 장애를 무해하게 만들거나 다른 리전의 복구 경로를 만들지는 않는다. 최대 부하의 응답 시간 목표와 카탈로그 및 데이터의 복구 목표를 별도로 기록한다. 그런 다음 장애 증거에 따라 설계를 시험한다. 상태 검사는 비정상 애플리케이션 인스턴스를 제외하고 대체 용량은 다른 가용 영역에서 시작되어야 하며, 복원된 데이터베이스 사본은 격리된 복구 환경에서 사용할 수 있어야 한다. 계절성 요구에는 최대 부하 때의 확장 활동과 지연 시간을 이월의 용량 및 비용과 비교한다. 최대 부하 시험은 통과했지만 연중 고정 용량을 유지한다면 비용 요구에는 답하지 못한 것이다. 백업이 있어도 한 번도 복원하지 않았다면 복구를 입증하지 못했다. 검토에서는 다이어그램을 증거로 받아들이지 말고 가용성, 복원 증거, 비용 측정을 원래 티켓과 함께 살펴야 한다.
 
+:::predict 십이월 트래픽은 이월 기준보다 몇 배 높고 카탈로그 데이터베이스는 사무실 디스크 하나에만 있다. 제안을 탄력적이고 복원력 있다고 판단하기 전에 설계 검토에서 어떤 증거를 요구해야 하는가?
+응답 시간이 합의된 목표 안에 있는 상태로 애플리케이션 계층이 여러 가용 영역에 걸쳐 확장됨을 보여주는 부하 시험과 관리형 백업 복원 시험을 요구한다. 카탈로그 스모크 테스트가 성공한 두 번째 리전 재구축도 문서화한다. 프로모션 후 용량이 줄어드는지 확인하려면 최대 부하 및 조용한 기간의 용량과 비용을 비교한다.
+:::
+
+:::warning 흔한 실수
 - 평균 부하에 맞춰 설계하고 피크 용량을 영구 구매하는 실수는 클라우드에서도 유휴 서버 문제를 재현합니다.
 - 복원을 수행해 본 적이 없는데도 백업 일정을 복구 가능성 증거로 취급합니다.
 - 요구가 단순한 Multi AZ 배치인데도 모든 문제에 대기열, 두 번째 Region 또는 서버리스 재작성을 더합니다.
 - Reliability 기둥만 검토하고 Operational Excellence를 무시하여 알람, 변경 제어 또는 사고 학습의 소유자가 정해지지 않습니다.
 - 관리형 서비스가 상태 검사, 용량 제한 및 비용 알람의 필요를 없앤다고 가정합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 용량 추측 중단과 자동화가 피크 트래픽 설계를 어떻게 바꾸는지 설명합니다.
 - 각 요구를 소유 기둥에 매핑하고 메커니즘과 증거를 명시합니다.
 - 클라우드 호스팅 서버와 클라우드에 맞게 설계한 아키텍처를 구분합니다.
 - 두 번째 Region을 제안할 때 복구 시간과 복구 시점의 결과를 명시합니다.
 - 명시된 목표를 충족하는 가장 단순한 메커니즘을 선택합니다.
+:::
 
 ## 요약
 

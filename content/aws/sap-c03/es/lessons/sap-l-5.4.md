@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.4
 lang: es
-title: "Diseño de automatización operativa y sistemas resilientes: runbooks, autocuración y respuesta orientada a eventos"
-summary: "Los runbooks son código operativo revisado. Los límites de intentos impiden que los bucles de autocuración amplifiquen interrupciones. Los roles limitados acotan el radio de explosión de la automatización. La sustitución sin diagnóstico oculta defectos. Las personas conservan decisiones nuevas; la automatización conserva la repetición."
+title: 'Diseño de automatización operativa y sistemas resilientes: runbooks, autocuración y respuesta orientada a eventos'
+summary: Los runbooks son código operativo revisado. Los límites de intentos impiden que los bucles de autocuración amplifiquen interrupciones.
+  Los roles limitados acotan el radio de explosión de la automatización. La sustitución sin diagnóstico oculta defectos. Las personas conservan
+  decisiones nuevas; la automatización conserva la repetición.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge (AWS)
+  checked: 2026-12-10
+  expect:
+  - eventbridge
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Las personas operadoras repiten a mano los mismos pasos de incidente: reiniciar un servicio colgado, rotar un certificado caducado, drenar una cola, y parchear una flota entre cuentas. Los scripts viven en un portátil y cada ejecución depende de quién está de guardia. Usted necesita automatización operativa que codifique runbooks, cure fallos conocidos con seguridad, y deje a las personas las decisiones nuevas.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +99,25 @@ Paso 4: mida mensualmente éxito de automatización, tiempo medio de remediació
 | Escalado orientado a eventos | Profundidad de cola y demanda por programación | Concurrencia máxima y alarmas de coste |
 | Feature flags interruptor de parada | Ruta de función rota en producción | Auditoría de cambios de flag y revisión de responsable |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una corrección activada por una alarma reinicia cada minuto un servicio que falla, pero la tasa de errores no baja y la capacidad de reemplazo sigue creciendo. ¿Qué cambio debería hacer la persona responsable de la automatización?
+Detenga la acción repetida y limite el manual operativo con un máximo de intentos, un tope de concurrencia y una condición clara de escalamiento. Antes de reiniciar más instancias, compruebe si un defecto de despliegue o un fallo de dependencia causa la señal de estado. Use una función de alcance limitado y etiquetas de destino, registre cada ejecución en el historial de auditoría y defina claramente cómo detenerse o revertir. Derive el incidente no resuelto a una persona con el panel y el contexto del manual operativo enlazados. La recuperación automática debe abordar un modo de fallo conocido, no amplificar uno desconocido.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Automatizar un bucle de reinicio sin límite de intentos contra un despliegue defectuoso.
 - Ejecutar runbooks bajo roles amplios de administradora en cada cuenta.
 - Curar instancias mientras se oculta el defecto de despliegue que sigue fallando comprobaciones de salud.
 - Mantener runbooks como scripts en portátiles fuera del control de versiones y la auditoría.
 - Activar automatización destructiva desde alarmas sin aprobación ni condición de parada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Codifique procedimientos repetidos como runbooks versionados de Automation con roles limitados.
 - Active remediaciones seguras desde alarmas y programaciones mediante EventBridge.
 - Acote cada automatización con límites de intentos, topes de concurrencia y escalado.
 - Empareje la autocuración con señales de reversión para que los defectos afloren en lugar de revolver.
 - Mida el tiempo de remediación y promueva pasos manuales repetidos a runbooks.
+:::
 
 ## Resumen
 

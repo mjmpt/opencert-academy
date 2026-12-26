@@ -1,13 +1,54 @@
 ---
 id: sap-l-3.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: ja
-title: "ネットワークコストアーキテクチャパターン：集約送信、検査、エンドポイント配置"
-summary: "一律集約は、検査を必要とする少数のフローにもすべてのフローに検査料金を課します。 ゲートウェイエンドポイントは S3 と DynamoDB 向け安価で正しい経路です。 インターフェースエンドポイントはゾーンごとに時間料金に処理を加えて課金します。 フロー分類は中核のネットワークコストアーキテクチャスキルです。 コスト帰属は、設計ルールが使用量に触れて生き残ったかを証明します。"
+title: ネットワークコストアーキテクチャパターン：集約送信、検査、エンドポイント配置
+summary: 一律集約は、検査を必要とする少数のフローにもすべてのフローに検査料金を課します。 ゲートウェイエンドポイントは S3 と DynamoDB 向け安価で正しい経路です。 インターフェースエンドポイントはゾーンごとに時間料金に処理を加えて課金します。 フロー分類は中核のネットワークコストアーキテクチャスキルです。
+  コスト帰属は、設計ルールが使用量に触れて生き残ったかを証明します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある規制グループは、すべての VPC 送信を中央アカウントのファイアウォールを通すよう強制しています。レイテンシーと NAT 処理コストが上がり、開発チームは承認パッケージダウンロードが 3 ゾーンを横断することに不満を述べ、後のレビューで S3 トラフィックも検査経路を通してヘアピンしていたことが判明します。ポリシーが要求する場所に必須検査を保ち、ローカルに留まるべき、あるいは AWS サービス経路上に留まるべきトラフィックの通過料金支払いを止めるネットワークコスト設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +98,25 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type I
 | 東西層トラフィック | VPC セキュリティグループ内 | Transit や検査通行料なし |
 | リース回線上のハイブリッドレプリケーション | Direct Connect アタッチメント | 転送扱いがインターネット送信と異なる |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 中央検査 VPC がほとんどの送信トラフィックを処理していますが、請求データでは NAT 処理量が多く、プライベートワークロードから S3 へのアクセスも繰り返されています。ネットワークチームは最初に何を評価すべきですか。
+必要なインターネット向け送信とサービス向け通信を分け、それぞれのフローと経路を定量化し、適切な場合は S3 のゲートウェイエンドポイントを評価します。必要なフローに対する検査は維持し、共有ルーティングを変更する前に、変更後のデータ経路と測定された処理量を比較します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - AWS サービスコールを含めすべてのトラフィックを中央検査を通すよう強制すること。
 - フローニーズなしにすべての VPC のすべてのゾーンにインターフェースエンドポイントを配置すること。
 - 共有ゲートウェイ 1 つで NAT 時間コストを節約し、ゾーン間転送でより多く支払うこと。
 - レイテンシーと処理コストを加えるファイアウォールを通して S3 トラフィックを検査すること。
 - どのフローが支払うかを証明する VPC ごとのコスト帰属なしに送信を集約すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 経路と検査を選択する前にフローを分類します。
 - AWS サービストラフィックをエンドポイント上に保ち、NAT 経路から遠ざけます。
 - プライバシーやポリシーが要求する場合にのみインターフェースエンドポイント通行料を支払います。
 - 必須送信クラスを検査し、ローカルクラスを放っておきます。
 - レビュー向けに VPC ごとに NAT、Transit、エンドポイント処理を帰属させます。
+:::
 
 ## まとめ
 

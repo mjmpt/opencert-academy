@@ -1,14 +1,55 @@
 ---
 id: sap-l-2.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: ko
-title: "인증서, 시크릿 및 전송 중 암호화: ACM, Secrets Manager 및 TLS"
-summary: "ACM은 AWS 리소스 수동 인증서 교체를 제거합니다. Secrets Manager는 자격 증명을 교체하고 애플리케이션은 런타임에 가져옵니다. 교체는 클라이언트가 자격 증명을 안정적으로 새로 고칠 때만 동작합니다. 전송 중 암호화는 엣지뿐 아니라 내부 세그먼트도 커버해야 합니다. Parameter Store는 구성에, Secrets Manager는 교체 자격 증명에 맞습니다."
+title: '인증서, 시크릿 및 전송 중 암호화: ACM, Secrets Manager 및 TLS'
+summary: ACM은 AWS 리소스 수동 인증서 교체를 제거합니다. Secrets Manager는 자격 증명을 교체하고 애플리케이션은 런타임에 가져옵니다. 교체는 클라이언트가 자격 증명을 안정적으로 새로 고칠 때만 동작합니다. 전송 중 암호화는 엣지뿐
+  아니라 내부 세그먼트도 커버해야 합니다. Parameter Store는 구성에, Secrets Manager는 교체 자격 증명에 맞습니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - certificate manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 고객 포털이 각 웹 서버에 복사한 인증서 파일로 TLS를 종료합니다. 만료한 인증서가 지난 분기에 중단을 일으켰고, 데이터베이스 비밀번호는 배포 패키지 프로퍼티 파일에 앉으며, 내부 API는 여전히 서비스 사이 HTTP 호출을 허용합니다. 수동 파일 처리를 제거하는 인증서 수명 주기, 시크릿 교체 및 전송 암호화 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +99,25 @@ aws secretsmanager create-secret --name finance/prod/db --description "Finance p
 | 내부 서비스 암호화 | 검증 인증서와 타이트 정책을 갖춘 HTTPS | VPC 내부 평문에 대한 가정된 안전 |
 | 하이브리드 링크 보호 | VPN IPsec 또는 프라이빗 Direct Connect 경로 | 평문 인터넷 경로의 민감 트래픽 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 중앙 외부 송신 검사 계정에서는 어플라이언스가 정상이라고 보고하지만, 워크로드 서브넷의 라우팅 테이블은 새 트래픽을 NAT 게이트웨이로 직접 보냅니다. 운영자는 어디서 조사를 시작해야 합니까?
+워크로드 라우팅 테이블부터 확인하고 대상까지의 실제 경로를 추적하십시오. 어플라이언스가 정상이라고 해서 서브넷이 검사 경로를 이용한다는 뜻은 아닙니다. 라우팅 테이블, 게이트웨이 또는 전송 연결, 반환 경로를 비교한 뒤 승인된 롤백 절차를 갖춘 통제된 경로 수정을 수행하십시오. 반환 트래픽의 대칭성을 확인하고 변경 후 흐름 기록을 살펴보십시오. 문서화된 기능이 필요한 곳에서만 NAT 게이트웨이를 유지하고, 의도한 검사 경계를 우회할 수 없게 하십시오. 증거에는 출발지 서브넷, 대상 분류, 다음 홉, 관측된 경로를 명시해야 팀이 승인된 외부 송신 설계가 적용됨을 입증할 수 있습니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 서버마다 손으로 인증서를 교체하다가 만료 하나가 중단을 일으킵니다.
 - 시크릿 스토어를 도입한 뒤에도 배포 패키지에 데이터베이스 비밀번호를 유지합니다.
 - 풀링 클라이언트 연결이 새 값을 배우는 방식을 설계하지 않고 시크릿을 교체합니다.
 - 엣지에서 TLS를 종료하고 내부 호출이 평문인 채 전체 경로가 암호화됐다고 부릅니다.
 - 모든 애플리케이션 역할에 모든 시크릿에 넓은 secretsmanager:GetSecretValue를 부여합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 현대 TLS 정책과 함께 로드 밸런서와 배포에 ACM 관리형 인증서를 사용합니다.
 - KMS 보호와 테스트한 교체와 함께 Secrets Manager에 자격 증명을 저장합니다.
 - IAM 역할로 시크릿 검색을 애플리케이션당 시크릿 하나로 범위 지정합니다.
 - 내부 호출을 포함해 모든 세그먼트 전송 중 암호화를 설계합니다.
 - 가져온 인증서 만료와 교체 실패를 모니터링합니다.
+:::
 
 ## 요약
 

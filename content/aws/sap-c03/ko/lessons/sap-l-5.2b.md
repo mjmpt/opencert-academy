@@ -1,14 +1,53 @@
 ---
 id: sap-l-5.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: ko
-title: "DevSecOps 파이프라인: 스캔, 서명, 정책 게이트 및 시크릿 처리"
-summary: "가장 이른 실행 가능 단계가 각 검사를 소유합니다. 커밋한 시크릿은 최신 커밋 제거만이 아닌 교체합니다. 프라이빗 레지스트리와 서명이 빌드 입력을 보호합니다. 런타임 가드레일은 파이프라인 게이트 백스톱이지 대체가 아닙니다. 예외에는 소유자와 만료 날짜가 필요합니다."
+title: 'DevSecOps 파이프라인: 스캔, 서명, 정책 게이트 및 시크릿 처리'
+summary: 가장 이른 실행 가능 단계가 각 검사를 소유합니다. 커밋한 시크릿은 최신 커밋 제거만이 아닌 교체합니다. 프라이빗 레지스트리와 서명이 빌드 입력을 보호합니다. 런타임 가드레일은 파이프라인 게이트 백스톱이지 대체가 아닙니다. 예외에는 소유자와
+  만료 날짜가 필요합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 파이프라인이 분 단위로 배포하지만 아무것도 스캔하지 않습니다. 취약 라이브러리가 프로덕션에 도달하고, 개발자가 API 키를 커밋해 파이프라인이 충실히 출하했으며, 인프라 템플릿이 Config 규칙이 몇 주 뒤 발견할 때까지 스토리지를 인터넷에 열었습니다. 결함을 막는 파이프라인 위치 DevSecOps 제어, 첫 번째 라인이 아닌 백스톱 런타임 가드레일이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +98,25 @@ aws codeartifact list-packages --domain example-domain --repository orders-deps 
 | 산출물 서명과 프라이빗 레지스트리 | 변조나 미승인 빌드 입력 | 배포 역할 범위와 CloudTrail 감사 |
 | 위험 변경 승인 게이트 | 미검토 프로덕션 영향 | 변경 집합 미리보기와 배포 알람 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 스캐너가 커밋된 빌드 파일에서 클라우드 자격 증명을 발견했고 최신 커밋에서 해당 문자열을 지웠습니다. 탐지 결과를 해결된 것으로 보기 전에 파이프라인 책임자는 무엇을 해야 할까요?
+자격 증명이 노출되었을 가능성이 있다고 보고 대응하세요. 발급 서비스에서 폐기하거나 교체하고 사용 내역 근거를 검토하세요. 이후 비밀 값 조회는 단계별 역할이 적용되는 승인된 비밀 저장소를 사용하세요. 최신 문자열을 지워도 이전 커밋이 없어지거나 자격 증명이 무효화되지는 않습니다. 예외가 있다면 사고 책임자와 만료 시점을 기록하고, 자격 증명이 이력에 추가로 들어가는 것을 막을 수 있도록 비밀 검사 기준을 파이프라인 초기에 추가하세요. 빌드 출처를 입증할 수 있도록 산출물 서명과 레지스트리 제어도 파이프라인에 유지하세요.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 배포 뒤 월간 스캔하고 보고서를 제어라 부릅니다.
 - 로그 보이는 빌드 환경 변수 배포 자격 증명 저장합니다.
 - 팀이 출하하려고 파이프라인 우회할 때까지 모든 낮은 심각도 조사 결과 차단합니다.
 - 만료 없이 예외로 퍼블릭 템플릿 스캐너 조사 결과 수용합니다.
 - 모든 단계 넓은 관리자 역할 하나로 파이프라인 보호합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 코드, 의존성, 시크릿, 이미지 빌드 시점 스캔으로 승격을 게이트합니다.
 - 단계 범위 역할 아래 시크릿 스토어 파이프라인 시크릿 유지합니다.
 - 서명과 프라이빗 레지스트리로 산출물 출처 검증합니다.
 - 검토 코드 인프라 정책을 강제하고 SCP와 Config 백스톱 둡니다.
 - 런타임 조사 결과를 노화 메트릭과 함께 파이프라인 백로그 피드백합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,61 @@
 ---
 id: sap-l-1.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: es
-title: "Patrones de arquitectura de datos: replicación, particionado y recuperación de almacenes"
-summary: "Multi AZ protege la zona; las réplicas escalan las lecturas. La replicación asíncrona siempre trae una ventana de pérdida de datos. El diseño de claves decide si un almacén distribuido escala de forma uniforme. Las copias responden a errores lógicos que la replicación copia fielmente. Los objetivos de recuperación solo son reales cuando una restauración se ha cronometrado."
+title: 'Patrones de arquitectura de datos: replicación, particionado y recuperación de almacenes'
+summary: Multi AZ protege la zona; las réplicas escalan las lecturas. La replicación asíncrona siempre trae una ventana de pérdida de datos. El
+  diseño de claves decide si un almacén distribuido escala de forma uniforme. Las copias responden a errores lógicos que la replicación copia
+  fielmente. Los objetivos de recuperación solo son reales cuando una restauración se ha cronometrado.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.html
+  title: 'Amazon DynamoDB: How it works (AWS)'
+  checked: 2026-12-10
+  expect:
+  - amazon dynamodb
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un servicio en crecimiento guarda pedidos en una base de datos relacional. Los informes de fin de mes ralentizan el pago, una campaña comercial satura el primario, y la prueba de recuperación ante desastres muestra que existen copias de seguridad pero nadie ha cronometrado una restauración completa a una cuenta limpia. La dirección quiere escalado de lectura, protección ante el fallo de una zona y un relato de recuperación probado con límites claros de pérdida de datos y tiempo de inactividad. Usted necesita patrones de replicación y recuperación con sus garantías exactas.
+:::
 
 ## Lo que necesita saber
 
@@ -57,23 +104,25 @@ Paso 4: ensaye la recuperación. Restaure la base de datos y una tabla de Dynamo
 | Restauración a un punto en el tiempo | Corrupción lógica antes de un momento elegido | Recuperación instantánea, la restauración tarda en completarse |
 | Versionado de S3 y Object Lock | Sobrescritura de objetos y resistencia a manipulación | Disponibilidad del propio nivel de aplicación |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La réplica de informes presenta un retraso de 14 minutos durante el pico de actividad de marketing, mientras la dirección pregunta si la copia de seguridad de anoche demuestra que estamos preparados para recuperarnos. ¿Qué evidencia responde a cada inquietud?
+La medición del retraso responde a la actualidad de los datos de informes. El equipo debe confirmar si los informes toleran esa demora y, si no, ajustar la ruta de lectura o la capacidad. Esto no demuestra que haya preparación para la recuperación. Una restauración cronometrada en una cuenta aislada, medida frente a los objetivos de punto de recuperación y tiempo de recuperación, aporta esa evidencia. La replicación puede copiar un borrado accidental, por lo que la prueba de restauración debe incluir un punto anterior al error simulado. Registra el retraso observado, la duración de la restauración, la marca de tiempo recuperada y cualquier cambio en la aplicación necesario para volver a conectarla. Esas mediciones revelan límites que el estado de una tarea de copia de seguridad por sí solo no muestra.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Llamar a una réplica de lectura solución de alta disponibilidad para escrituras, cuando el primario sigue aceptando solo todas las escrituras.
 - Esperar cero pérdida de datos desde una réplica asíncrona entre Regions durante un fallo súbito de Region.
 - Diseñar claves de DynamoDB desde una marca de tiempo que concentra todas las escrituras en particiones calientes.
 - Mantener copias solo en la misma cuenta y Region que los datos de producción sin una prueba de restauración aislada.
 - Replicar datos eliminados lógicamente y sorprenderse de que la replicación no protege contra errores.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga disponibilidad Multi AZ, réplicas de lectura para rendimiento y copias entre Regions para recuperación ante desastres.
 - Indique el comportamiento de pérdida de datos y retardo de cada mecanismo asíncrono.
 - Diseñe claves de distribución desde el patrón de consulta para evitar particiones calientes.
 - Use copias y restauración a un punto en el tiempo para pérdida lógica, probadas con restauraciones cronometradas.
 - Cuantifique punto y tiempo de recuperación para cada almacén de datos.
+:::
 
 ## Resumen
 

@@ -1,14 +1,48 @@
 ---
 id: sap-l-2.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: zh-hans
-title: "用 AWS KMS 做加密与密钥管理：密钥、授权与信封加密"
-summary: "KMS 密钥加密数据密钥，数据密钥加密数据。 密钥策略加 IAM 策略共同决定解密访问。 自动轮换重新加密数据密钥，无需应用变更。 停用密钥使数据不可用，直到重新启用。 分离密钥保留环境和分类边界。"
+title: 用 AWS KMS 做加密与密钥管理：密钥、授权与信封加密
+summary: KMS 密钥加密数据密钥，数据密钥加密数据。 密钥策略加 IAM 策略共同决定解密访问。 自动轮换重新加密数据密钥，无需应用变更。 停用密钥使数据不可用，直到重新启用。 分离密钥保留环境和分类边界。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS KMS concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - kms keys
+- url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+  title: AWS CloudHSM (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudhsm
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个财务系统把持卡人相邻令牌存放在 RDS，把文件存放在 S3。有些资源有默认加密设置而其他没有，应用团队在开发和生产间共享一个 KMS 密钥，审计员问谁能解密、密钥如何轮换，以及事故期间停用密钥会发生什么。您需要一种密钥管理设计：分离环境，对密钥强制最小权限，并解释信封加密。
+:::
 
 ## 核心知识
 
@@ -59,23 +93,71 @@ aws kms create-alias --alias-name alias/finance-prod --target-key-id 1234abcd-12
 | 外部密钥存储 | 以 KMS 接口持有的外部密钥材料 | 托管与外部 HSM 环境挂钩 |
 | 跨环境共享密钥 | 无有用控制 | 避免：塌陷环境分离 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 应用程序需要与某项 AWS 服务建立私有连接，但变更请求建议新增 NAT 网关和公有路由。审查者应评估哪种设计？
+优先评估服务 VPC 端点，因为它可以在不让流量经过互联网网关或 NAT 路径的情况下私下访问服务。检查服务和端点类型是否支持所需操作，然后将端点策略以及安全组或路由表限制到该应用程序。把 DNS 解析和端点可达性纳入验证计划。获批的出站目标可能仍需要 NAT 网关，但新增 NAT 网关并不意味着服务连接必须使用公有路由。批准变更前，应从应用子网验证生效路由、端点策略、安全组规则和流日志。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-private-kms-access",
+  "type": "branch",
+  "title": "保持 KMS 访问私有且授权范围严格受限",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "应用程序需要从私有子网调用 AWS KMS。变更方案为该流量新增 NAT 网关和公有路由。审查者应批准哪种设计？",
+      "choices": [
+        {
+          "label": "评估 KMS 接口型 VPC 端点，将访问范围限制到该应用程序，并测试私有名称解析和可达性。",
+          "verdict": "best",
+          "outcome": "应用程序可以通过私有服务路径访问 KMS，无需为这些调用添加公有路由。",
+          "explain": "接口端点可为受支持的服务提供私有连接。其端点策略和安全组仍需遵循最低权限原则，团队还应验证 DNS 和实际可达性。",
+          "next": "second"
+        },
+        {
+          "label": "让 KMS 请求经由新 NAT 网关发送，并从应用子网添加公有路由。",
+          "verdict": "avoid",
+          "outcome": "尽管需求是私有服务访问，KMS 流量仍会走所提议的出站路径。",
+          "explain": "NAT 网关提供出站连接，并不会让路径变成私有。应审查 KMS 接口型 VPC 端点，并验证其私有 DNS、安全组、端点策略和路由可达性。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "端点可达，但应用程序角色调用生产密钥的 Decrypt 操作时收到 AccessDenied。密钥负责人应检查什么？",
+      "choices": [
+        {
+          "label": "检查密钥策略，以及角色针对特定密钥执行所需操作的 IAM 授权。",
+          "verdict": "best",
+          "outcome": "审查会同时检查密钥侧控制和调用方对被拒绝操作的授权。",
+          "explain": "密钥策略是 KMS 密钥的主要访问控制。跨账户使用时，密钥策略和调用方的 IAM 策略都必须允许该具体操作；扩大无关权限无法查明此次拒绝的原因。"
+        },
+        {
+          "label": "给应用程序角色附加 kms:*，不检查密钥策略就重试。",
+          "verdict": "avoid",
+          "outcome": "角色获得了广泛的 KMS 权限，但密钥侧的拒绝可能依旧存在。",
+          "explain": "宽泛的 IAM 操作权限不能取代密钥策略，也无法说明是哪项授权检查拒绝了 Decrypt。更改访问权限前，应检查具体密钥、操作和调用方策略。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 敏感数据在开发与生产间共享一个 KMS 密钥。
 - 应用角色只需要一个密钥上的 GenerateDataKey 和 Decrypt，却授予 kms:*。
 - 把停用生产密钥作为勒索软件第一反应，不理解加密不可用影响。
 - 只做静态加密，忽视传输中或内部服务调用中的明文。
 - 创建跨账户副本却不规划目的账户密钥可用性。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 用信封加密，让服务在 KMS 密钥下生成数据密钥。
 - 以密钥策略和按服务角色的窄授权控制密钥。
 - 按环境和数据分类分离密钥，启用轮换。
 - 把托管需求匹配到托管、客户托管或 CloudHSM 选项。
 - 规划恢复、复制和事故恢复路径的密钥可用性。
+:::
 
 ## 总结
 

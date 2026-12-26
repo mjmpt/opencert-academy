@@ -1,14 +1,60 @@
 ---
 id: sap-l-2.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: ko
-title: "준수 요구를 충족하는 아키텍처 설계: 로깅, 거주 및 증거"
-summary: "중앙 트레일은 워크로드 계정 침해를 견딥니다. 예방, 탐지 및 증거는 세 개의 별도 계층입니다. 거주는 주 지점만이 아니라 데이터 모든 복사본을 포함합니다. 데이터 이벤트는 비용 제어를 위해 민감 스토어로 범위 지정합니다. 보존은 감사 창을 커버해야 합니다. 그렇지 않으면 증거가 사라집니다."
+title: '준수 요구를 충족하는 아키텍처 설계: 로깅, 거주 및 증거'
+summary: 중앙 트레일은 워크로드 계정 침해를 견딥니다. 예방, 탐지 및 증거는 세 개의 별도 계층입니다. 거주는 주 지점만이 아니라 데이터 모든 복사본을 포함합니다. 데이터 이벤트는 비용 제어를 위해 민감 스토어로 범위 지정합니다. 보존은 감사 창을
+  커버해야 합니다. 그렇지 않으면 증거가 사라집니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html
+  title: What is AWS CloudTrail (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  title: Blocking public access to Amazon S3 storage (AWS)
+  checked: 2026-12-10
+  expect:
+  - block public access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 결제 회사는 관리자가 MFA로 인증되고, API 활동이 1년간 리전 안에 로깅되며, 카드홀더 데이터가 승인 리전을 절대 떠나지 않고, 스토리지 퍼블릭 노출이 정책으로 불가능함을 규제자에게 증명해야 합니다. 감사자는 경고 없이 계정을 표본 선택합니다. 준수 제어가 예방적, 탐지적, 증거적이 동시에 동작하는 아키텍처가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +104,25 @@ aws cloudtrail create-trail --name org-trail --s3-bucket-name audit-log-archive-
 | 유출 우회 경로 없음 | 조직별 엔드포인트 및 버킷 정책 | 민감 스토어 CloudTrail 데이터 이벤트 |
 | 허둥대지 않고 감사자 표본 선택 | 감사 창에 맞춘 보존 | 자동 증거 Audit Manager 평가 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 감사인이 분기 내내 스토리지 버킷이 비공개였다는 증거를 요청합니다. 현재 설정은 준수하지만 한 계정에는 보존된 구성 이력이 없습니다. 어떤 증거 공백이 남아 있습니까?
+현재 상태는 지금의 구성만 입증합니다. 이력이 보존되지 않으면 과거 표본 날짜의 버킷 상태를 확인할 수 없습니다. 관련 리소스 유형에 대해 AWS Config 기록을 활성화하고 보존한 뒤 해당 이력을 중앙에서 집계하고 API 변경의 CloudTrail 증거를 로그 보관소에 보존하십시오. SCP나 Block Public Access 같은 예방 통제를 사용해 공개 노출 가능성을 낮추고, 탐지 규칙으로 구성 이탈을 알리십시오. 증거 저장소 자체의 보존 기간과 접근 통제도 검증하십시오. 그러면 감사인은 표본 구성 상태를 변경 이벤트와 비교해 시간에 따른 예방 및 탐지를 모두 입증할 수 있습니다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 조사 중인 관리자가 변경할 수 있는 같은 워크로드 계정 버킷으로 로깅합니다.
 - 거주용 주 리소스 리전을 세고 백업, 복제본 및 로그 복사본을 잊습니다.
 - 예방 SCP 없이 탐지 규칙을 활성화하여 부준수 상태가 자유롭게 만들어졌다 나중에 발견됩니다.
 - 민감 데이터로 범위를 정하는 대신 모든 스토어에 높은 비용 데이터 이벤트를 켭니다.
 - 소유자, 만료 또는 Config 가시성 없는 채팅 스레드에 예외를 살게 둡니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 무결성 검증과 불변 보존과 함께 위임 관리 아래 중앙 로깅합니다.
 - SCP, Block Public Access 및 엔드포인트 정책으로 부준수 상태를 막습니다.
 - 백업과 로그를 포함해 모든 데이터 복사본을 거주로 거버넌스합니다.
 - Config, Security Hub 및 Audit Manager 증거로 제어를 증명합니다.
 - 보상 제어를 갖춘 기록 만료 면제로 예외를 처리합니다.
+:::
 
 ## 요약
 

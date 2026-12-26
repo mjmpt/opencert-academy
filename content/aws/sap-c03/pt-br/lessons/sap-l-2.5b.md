@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: pt-br
-title: "Governança de IA responsável: avaliação, monitoramento e supervisão humana para sistemas de ML"
-summary: "Métricas de equidade pertencem ao lado das métricas de precisão na aprovação. O monitoramento de deriva detecta mudanças do mundo que verificações de integridade perdem. Superações são sinal de treinamento e evidência de governança, e não defeitos. A pontuação em sombra prova um modelo candidato antes que ele decida. A reprodutibilidade de decisões passadas exige modelos e dados versionados."
+title: 'Governança de IA responsável: avaliação, monitoramento e supervisão humana para sistemas de ML'
+summary: Métricas de equidade pertencem ao lado das métricas de precisão na aprovação. O monitoramento de deriva detecta mudanças do mundo que
+  verificações de integridade perdem. Superações são sinal de treinamento e evidência de governança, e não defeitos. A pontuação em sombra prova
+  um modelo candidato antes que ele decida. A reprodutibilidade de decisões passadas exige modelos e dados versionados.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um credor usa um modelo de aprendizado de máquina para marcar candidaturas para revisão. Reguladores perguntam como o modelo foi testado quanto a viés entre grupos protegidos, o que acontece quando os dados de entrada derivam, quem pode anular uma marcação, e como um candidato pode obter uma decisão humana. A equipe de ciência de dados tem notebooks e um endpoint implantado, mas nenhum monitoramento formal nem trilha de revisão. Você precisa de uma governança que cubra o ciclo de vida do modelo, dos dados de treinamento ao comportamento de anulação.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +99,25 @@ Passo 4: agende a revalidação periódica e revisões de deriva, com o dono do 
 | Supervisão humana | Códigos de motivo, superação do revisor, caminho de apelação | Log de superações com justificativa e revisor |
 | Garantia periódica | Revalidação programada por um dono independente | Relatório de revalidação e aprovações de mudança |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A precisão geral do modelo de crédito está estável, mas o Model Monitor aponta um novo canal de solicitação cujas distribuições de entrada diferem da linha de base de treinamento, e aumentam as revisões manuais nesse canal. O que a pessoa responsável pelo risco deve fazer antes de permitir decisões automatizadas nele?
+Pause as decisões automatizadas no canal afetado, encaminhe os casos para revisão humana, preserve o modelo e as evidências de entrada e investigue a deriva e os padrões de intervenção. Revalide a qualidade e a equidade entre subgrupos com dados recentes representativos antes de decidir se um modelo corrigido pode voltar após uma comparação em modo sombra.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Implantar com base na precisão média sem jamais medir resultados para grupos protegidos.
 - Monitorar só a integridade do servidor, de modo que a deriva de entrada degrada decisões sem ninguém perceber.
 - Permitir que o modelo recuse automaticamente sem códigos de motivo, revisão humana nem caminho de apelação.
 - Retreinar com dados recentes sem repetir a avaliação de viés para a versão nova.
 - Manter versões do modelo e snapshots de treinamento irrecuperáveis para investigação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Avalie viés, explicabilidade e precisão em dados reservados e representativos antes da aprovação.
 - Monitore deriva e qualidade de previsão em produção, com playbooks de resposta alarmados.
 - Mantenha revisão humana, códigos de motivo e caminhos de apelação no projeto da decisão.
 - Versione modelos e dados para que qualquer decisão histórica possa ser reproduzida.
 - Atribua propriedade independente do risco do modelo e revalidação periódica.
+:::
 
 ## Resumo
 

@@ -1,14 +1,56 @@
 ---
 id: sap-l-1.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: ko
-title: "안전한 네트워크 설계: 분할, 로드 밸런싱 및 DNS"
-summary: "보안 그룹은 그룹을 참조하고, NACL은 순서대로 서브넷을 필터링합니다. ALB는 HTTP를 지능적으로 라우팅하고, NLB는 대규모로 TCP와 UDP를 전달합니다. 부하 테스트와 상태 검사 경로는 실제 애플리케이션 준비 상태를 반영해야 합니다. 장애 조치 라우팅은 TTL 값이 클라이언트의 빠른 이동을 허용할 때만 도움이 됩니다. 관리는 열린 포트가 아니라 관리형 세션 액세스 뒤에 속합니다."
+title: '안전한 네트워크 설계: 분할, 로드 밸런싱 및 DNS'
+summary: 보안 그룹은 그룹을 참조하고, NACL은 순서대로 서브넷을 필터링합니다. ALB는 HTTP를 지능적으로 라우팅하고, NLB는 대규모로 TCP와 UDP를 전달합니다. 부하 테스트와 상태 검사 경로는 실제 애플리케이션 준비 상태를 반영해야 합니다.
+  장애 조치 라우팅은 TTL 값이 클라이언트의 빠른 이동을 허용할 때만 도움이 됩니다. 관리는 열린 포트가 아니라 관리형 세션 액세스 뒤에 속합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/what-is-load-balancer.html
+  title: Application Load Balancer (Elastic Load Balancing)
+  checked: 2026-12-10
+  expect:
+  - elastic load balancing
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC (AWS)
+  checked: 2026-12-10
+  expect:
+  - virtual private cloud
+  - amazon vpc
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 플랫폼 팀은 모든 서버가 다른 모든 서버에 도달할 수 있고, 데이터베이스가 VPC 전체에서 연결을 허용하며, 퍼블릭 웹 티어가 퍼블릭 주소를 가진 단일 인스턴스에 노출되어 있음을 발견합니다. 로드 밸런서가 없어 트래픽 급증이 사이트를 다운시키고, 두 대륙의 사용자는 한 오리진에서 느린 응답을 받습니다. 티어 설계에 맞는 분할, 로드 밸런싱 및 DNS 기반 트래픽 방향이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -57,23 +99,29 @@ aws route53 create-health-check --caller-reference primary-web-2026-12 \
 | Network Load Balancer | 계층 4, TCP 및 UDP | 극단적인 연결률과 원본 IP 요구 |
 | Route 53 장애 조치 정책 | 상태 검사로 구동되는 DNS 답 | 장애 엔드포인트에서 사용자를 멀리 방향 전환 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+### 검토 예제: 각 계층이 이해하는 경계를 적용한다
 
-## 흔한 실수
+플랫폼 증거에는 제한 없는 동서 트래픽, 지나치게 넓은 데이터베이스 규칙, 여러 대륙 사용자에게 서비스를 제공하는 단일 공용 인스턴스가 나타난다. 이를 별도의 검토 항목으로 다룬다. 보안 그룹으로 상태 저장 워크로드 관계를 표현한다. 애플리케이션 그룹은 로드 밸런서 그룹에서 트래픽을 받고 데이터베이스 그룹은 애플리케이션 그룹에서 데이터베이스 포트 트래픽만 허용한다. 네트워크 ACL은 반환 트래픽 영향을 고려해 서브넷 수준의 무상태 보호에만 사용한다. HTTP 경로 라우팅, 대상 상태 검사, WAF 연동이 필요하면 웹 서비스를 Application Load Balancer 뒤에 둔다. 대상을 여러 영역에 분산하고 통제된 부하 테스트에서 상태와 확장을 점검한다. 지역성에는 실제 요구에 맞는 Route 53 정책을 고른다. 사용할 수 없는 엔드포인트에는 상태 검사 기반 장애 조치를 쓰고 지역 간 지연이 문제라면 적절한 지연 시간 기반 라우팅을 검토한다. DNS 상태 응답만으로 비정상 원본이 고쳐지지는 않으므로 상태 검사와 대체 배포를 검증한다. 로드 밸런서 하나로 전 세계 가용성이 해결됐다고 주장하지 말고 규칙 검사, 정상 대상 증거, 지역별 응답 측정으로 티켓을 닫는다.
 
+:::predict 데이터베이스가 모든 VPC 호스트의 연결을 받고 유일한 공용 웹 서버는 트래픽 급증에 실패하며 먼 지역 사용자도 느린 응답을 보고한다. 검토에서 무엇을 변경하고 확인해야 하는가?
+데이터베이스 인바운드를 애플리케이션 보안 그룹으로 제한하고 정상 애플리케이션 대상을 여러 영역의 Application Load Balancer 뒤에 둔다. 상태 엔드포인트를 확인하거나 지역 지연 증거에 맞는 Route 53 정책을 사용한다. 대상 상태, 의도하지 않은 데이터베이스 경로의 차단, 양쪽 지역의 사용자 응답을 검증한다.
+:::
+
+:::warning 흔한 실수
 - 네트워크 ACL에 속하는 넓은 서브넷 차단을 보안 그룹으로 사용하거나 그 반대 계층을 습관으로 사용합니다.
 - 보안 그룹을 튜토리얼에서 복사해 데이터베이스가 VPC 전체에서 도달 가능하게 둡니다.
 - 상태 외부화를 피하려고 스티키 세션을 선택한 뒤 자유로운 인스턴스 교체를 잃습니다.
 - 장애 조치 레코드에 긴 DNS TTL 값을 설정하여 상태 검사가 발동한 뒤에도 사용자가 장애 엔드포인트에 머뭅니다.
 - 상태 검사를 갖춘 로드 밸런서 앞에 배치하는 대신 단일 인스턴스를 퍼블릭에 노출합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 티어 규칙에는 상태 저장 보안 그룹을, 서브넷 가드레일에는 Stateless NACL을 사용해 분할합니다.
 - HTTP 계층 7 요구에 ALB, 계층 4 확장에 NLB, 어플라이언스 삽입에 GWLB를 선택합니다.
 - 로드 밸런서에 의미 있는 상태 검사와 존 전반 대상 그룹을 부여합니다.
 - Route 53 라우팅 정책에 상태 검사와 짧은 장애 조치 TTL 값을 사용합니다.
 - 계층 7 웹 공격 보호를 위해 로드 밸런서에 WAF를 연결합니다.
+:::
 
 ## 요약
 

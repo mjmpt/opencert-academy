@@ -1,14 +1,55 @@
 ---
 id: sap-l-5.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.3
 lang: pt-br
-title: "Projetar soluções de observabilidade e monitoramento: métricas, logs, traces e SLOs"
-summary: "Sintomas vencem sinais vitais de infraestrutura para plantão. Logs devem sobreviver às instâncias que os produziram. Traces localizam a dependência que as métricas apenas suspeitam. Orçamentos de erros convertem confiabilidade em governador de liberações. Sinais de observabilidade são arquitetura precificada, como qualquer carga."
+title: 'Projetar soluções de observabilidade e monitoramento: métricas, logs, traces e SLOs'
+summary: Sintomas vencem sinais vitais de infraestrutura para plantão. Logs devem sobreviver às instâncias que os produziram. Traces localizam
+  a dependência que as métricas apenas suspeitam. Orçamentos de erros convertem confiabilidade em governador de liberações. Sinais de observabilidade
+  são arquitetura precificada, como qualquer carga.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: What is CloudWatch Logs (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch logs
+- url: https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+  title: What is AWS X-Ray (AWS)
+  checked: 2026-12-10
+  expect:
+  - x-ray
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um serviço de checkout falha devagar por quarenta minutos, enquanto os painéis mostram servidores verdes. A CPU está normal, ninguém rastreia qual dependência posterior desacelerou, os logs do aplicativo ficam em instâncias que foram substituídas, e o primeiro sinal do cliente é um post na rede social. Você precisa de um projeto de observabilidade, entre métricas, logs e traces, com objetivos de nível de serviço que digam aos operadores o que os usuários realmente vivenciam.
+:::
 
 ## O que você precisa saber
 
@@ -63,23 +104,71 @@ Passo 4: defina o SLO do checkout e o orçamento de erros, crie alarmes de taxa 
 | CloudTrail e logs de fluxo | Quem chamou o quê, e por onde o tráfego fluiu | Escopo de eventos de dados e volume de consultas |
 | Alarmes de taxa de queima do SLO | Estamos gastando o orçamento de erros perigosamente | Proliferação de painéis sem donos |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A latência do checkout aumenta por 40 minutos enquanto a CPU do servidor permanece normal, e as instâncias substituídas já não mantêm os logs relevantes da aplicação. O que a equipe de plantão deve usar para localizar a falha percebida pelo usuário?
+Comece pelos sinais dos sintomas, como a proporção de erros de checkout e os percentis de latência. Em seguida, examine os rastreamentos para encontrar a etapa posterior lenta. Pesquise os logs estruturados centralizados pelo identificador de rastreamento ou de correlação e compare as solicitações afetadas com os marcadores de implantação. O fato de a CPU do host estar normal não descarta uma dependência bloqueada, saturação do pool de conexões nem amplificação de novas tentativas. Defina um alerta de consumo acelerado do orçamento de erro vinculado ao SLO e retenha os logs além do ciclo de vida das instâncias para manter as evidências do incidente disponíveis. Associe ao alerta o responsável pelo serviço e o runbook.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-checkout-observability-triage",
+  "type": "branch",
+  "title": "Rastreie o sintoma do checkout entre os sinais",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A latência do checkout está elevada enquanto a CPU do host permanece normal. Que evidências a equipe de plantão deve examinar primeiro para localizar a falha percebida pelo usuário?",
+      "choices": [
+        {
+          "label": "Compare os sinais de latência e taxa de erros do checkout e, em seguida, examine os rastreamentos para encontrar a etapa posterior lenta.",
+          "verdict": "best",
+          "outcome": "A investigação começa pelos sintomas do cliente e acompanha a solicitação até a dependência que está consumindo tempo.",
+          "explain": "A CPU normal do host não descarta uma dependência lenta nem a saturação do pool de conexões. Os sinais de latência e de erros vinculados ao SLO estabelecem o impacto, e os rastreamentos identificam a etapa lenta.",
+          "next": "second"
+        },
+        {
+          "label": "Aguarde a CPU ultrapassar o limite antes de abrir a telemetria da aplicação.",
+          "verdict": "avoid",
+          "outcome": "A equipe de plantão pode deixar passar uma falha que afeta usuários sem saturar a CPU do host.",
+          "explain": "A utilização da infraestrutura é um contexto de diagnóstico, não substitui os sinais de latência e de erros percebidos pelos usuários. Rastreie o caminho da solicitação afetada enquanto o sintoma estiver ocorrendo."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "As instâncias afetadas foram substituídas e os logs locais desapareceram. Como a equipe deve investigar as solicitações que ultrapassaram o objetivo de latência?",
+      "choices": [
+        {
+          "label": "Reinicie as instâncias restantes e use uma nova amostra de logs locais.",
+          "verdict": "avoid",
+          "outcome": "As evidências originais do incidente continuam indisponíveis, e a reinicialização pode apagar ainda mais contexto de diagnóstico.",
+          "explain": "Os logs locais não sobrevivem à substituição de forma confiável. Logs estruturados centralizados com identificadores de correlação devem ser retidos para que a equipe encontre os registros dos rastreamentos lentos."
+        },
+        {
+          "label": "Consulte os logs estruturados centralizados pelo identificador de rastreamento ou de correlação e compare as solicitações afetadas com os marcadores de implantação.",
+          "verdict": "best",
+          "outcome": "A equipe consegue relacionar os detalhes retidos das solicitações à dependência lenta e a qualquer mudança recente.",
+          "explain": "A retenção centralizada de logs preserva evidências além do ciclo de vida das instâncias. Os identificadores de correlação conectam os logs aos rastreamentos, e os marcadores de implantação ajudam a distinguir um incidente relacionado a mudanças de um problema em uma dependência."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Alarmar sobre CPU de host, enquanto os sinais de erro e latência voltados ao usuário ficam sem medição.
 - Deixar logs de aplicativo em instâncias que o Auto Scaling substitui durante incidentes.
 - Métricas personalizadas de alta cardinalidade, por usuário ou pedido, que explodem o custo sem percepção.
 - Tracar com amostragem completa em todo caminho, independentemente do volume e do orçamento.
 - Criar alarmes sem dono, runbook nem roteamento para a equipe de serviço.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Alarme sobre métricas de sintoma do usuário, derivadas de SLOs.
 - Envie logs estruturados centralmente, com identificadores de correlação e camadas de retenção.
 - Trace requisições entre serviços para encontrar o salto lento.
 - Roteie todo alarme para um dono, com link para runbook.
 - Projete a retenção dos sinais e a cardinalidade pensando em custo, e também em percepção.
+:::
 
 ## Resumo
 

@@ -1,14 +1,59 @@
 ---
 id: sap-l-1.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: zh-hans
-title: "数据架构模式：复制、分区与数据存储恢复"
-summary: "Multi AZ 保护可用区，副本扩展读取。 异步复制总带有数据丢失窗口。 键设计决定分布式存储是否均匀扩缩。 备份应对逻辑错误，复制则忠实复制它们。 恢复目标只有在恢复经过计时后才真实。"
+title: 数据架构模式：复制、分区与数据存储恢复
+summary: Multi AZ 保护可用区，副本扩展读取。 异步复制总带有数据丢失窗口。 键设计决定分布式存储是否均匀扩缩。 备份应对逻辑错误，复制则忠实复制它们。 恢复目标只有在恢复经过计时后才真实。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.html
+  title: 'Amazon DynamoDB: How it works (AWS)'
+  checked: 2026-12-10
+  expect:
+  - amazon dynamodb
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个成长中的服务把订单存在关系数据库中。月末报表拖慢结账，营销轰炸饱和主库，灾难恢复测试表明备份存在却无人计时过完整恢复到干净账户。管理层想要读扩展、抗区故障保护，以及有明确数据丢失和停机界限的、经过测试的恢复故事。您需要带确切保证的复制和恢复模式。
+:::
 
 ## 核心知识
 
@@ -57,23 +102,25 @@ aws rds create-db-instance-read-replica --db-instance-identifier orders-reportin
 | 时间点恢复 | 选定时刻之前的逻辑损坏 | 即时恢复，恢复需要时间完成 |
 | S3 版本管理和 Object Lock | 对象覆写和篡改抵抗 | 应用层本身的可用性 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 营销流量激增期间，报表副本出现 14 分钟延迟，而管理层想知道昨晚的备份能否证明已做好恢复准备。分别用什么证据回答这两个问题？
+延迟测量反映报表工作负载的数据新鲜度，因此团队应确认报表能否容忍这段延迟；如果不能，就调整读取路径或容量。这不能证明恢复准备就绪。应在隔离账户中进行计时恢复，并对照恢复点目标和恢复时间目标进行测量，以此提供证据。复制可能会同步意外删除，因此备份恢复测试必须包含模拟错误发生前的时间点。记录观测到的延迟、恢复耗时、恢复出的时间戳，以及重新连接所需的应用程序更改。这些测量能揭示仅凭备份作业状态无法显示的限制。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 称只读副本为写入高可用方案，而主库仍单独接受所有写入。
 - Region 突发故障时期待异步跨 Region 副本零数据丢失。
 - 按时间戳设计 DynamoDB 键，把所有写入集中到热点分区。
 - 备份只留在与生产数据相同的账户和 Region，无隔离恢复测试。
 - 复制逻辑删除的数据，又惊讶于复制不防错误。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 Multi AZ 可用性、扩展吞吐的只读副本、灾难恢复的跨 Region 副本。
 - 为每个异步机制说明数据丢失和滞后行为。
 - 按查询模式设计分布键，避免热点分区。
 - 用备份和时间点恢复应对逻辑丢失，以计时恢复测试。
 - 为每种数据存储量化恢复点和恢复时间。
+:::
 
 ## 总结
 

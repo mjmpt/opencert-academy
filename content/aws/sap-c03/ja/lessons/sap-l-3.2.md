@@ -1,13 +1,53 @@
 ---
 id: sap-l-3.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: ja
-title: "データ転送とネットワークコストの最適化：送信経路、NAT、エンドポイント"
-summary: "経路はボリューム単独より価格を決定します。 ゲートウェイエンドポイントは S3 トラフィックを NAT とインターネット経路から遠ざけます。 NAT は時間料金に処理 GB 当たり料金を加えて課金します。 CloudFront は繰り返し送信をエッジキャッシュヒットに変えます。 AZ 間およびリージョン間フローは独自の転送メーターを運びます。"
+title: データ転送とネットワークコストの最適化：送信経路、NAT、エンドポイント
+summary: 経路はボリューム単独より価格を決定します。 ゲートウェイエンドポイントは S3 トラフィックを NAT とインターネット経路から遠ざけます。 NAT は時間料金に処理 GB 当たり料金を加えて課金します。 CloudFront は繰り返し送信をエッジキャッシュヒットに変えます。
+  AZ 間およびリージョン間フローは独自の転送メーターを運びます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html
+  title: What is AWS Global Accelerator (AWS)
+  checked: 2026-12-10
+  expect:
+  - global accelerator
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるワークロードは月 60 TB を S3 から顧客へ移動し、プライベートサブネットの Web サーバーは NAT ゲートウェイを通してパッチを取得し、財務部門は誰も説明できないリージョン転送、NAT 処理、インターネット送信の別料金を見ています。善意の設計がすべての S3 トラフィックをすべてのゾーンの NAT ゲートウェイを通してルーティングしました。各フローを最も安い正しいルートで送るデータ経路設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +97,72 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type G
 | ゾーンをまたぐおしゃべりな層 | コールごとの AZ 間転送 | ゾーンローカル配置か統合層 |
 | リージョン間バックアップコピー | デフォルトによる継続全レプリケーション | 復旧目標に合わせたバックアップコピー |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict プライベートアプリケーションインスタンスは同じオブジェクトを S3 から NAT ゲートウェイ経由で繰り返し取得し、静的ファイルの顧客ダウンロードもオリジン転送を繰り返し発生させています。どの2つの経路変更がこの証拠に対応しますか。
+プライベート S3 アクセスを S3 ゲートウェイ VPC エンドポイント経由にし、該当リクエストが NAT 経路を通らないようにします。キャッシュ可能な顧客ダウンロードは S3 をオリジンとする CloudFront の背後に置き、その後キャッシュヒット率と転送料金を確認します。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-l-3.2-branch",
+  "type": "branch",
+  "title": "プライベート S3 経路を追跡する",
+  "prompt": "各判断点の証拠を読み、それに合った対応を選びます。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "プライベートサブネットは NAT 経由で S3 オブジェクトを取得し、請求データでは処理バイト数が多くなっています。アーキテクトはどの経路設計を評価すべきですか。",
+      "choices": [
+        {
+          "label": "該当するルートテーブルに S3 ゲートウェイ VPC エンドポイントを使い、アプリケーション経路と NAT 使用量を確認します。",
+          "verdict": "best",
+          "outcome": "S3 リクエストが NAT 経路を使わずゲートウェイエンドポイントを利用できるため、測定された処理バイト数への対応になります。",
+          "explain": "ルートテーブルとの関連付けを確認し、変更後の NAT 処理バイト数を比較するとともに、アプリケーションが引き続きオブジェクトを読み取れることを確かめます。",
+          "next": "second"
+        },
+        {
+          "label": "增加 NAT 容量，讓相同的 S3 流量繼續走公開出口路徑。",
+          "verdict": "avoid",
+          "outcome": "增加 NAT 容量仍會讓 S3 請求使用相同的計費路徑。",
+          "explain": "問題是 S3 流量反覆經過 NAT；增加容量不會移除該路徑或其處理費用。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "靜態下載檔案持續由 S3 提供給多個地點的客戶。團隊應測量哪項交付路徑變更？",
+      "choices": [
+        {
+          "label": "繼續直接從 S3 提供靜態檔案，等來源傳輸量進一步增加後再變更交付路徑。",
+          "verdict": "avoid",
+          "outcome": "沒有測試快取路徑，客戶重複下載仍會連到來源。",
+          "explain": "對於在多個地點重複提供的內容，測量邊緣快取是否能減少來源傳輸並改善交付。"
+        },
+        {
+          "label": "以 S3 為來源使用 CloudFront，並在推出後檢查快取命中與來源傳輸量。",
+          "verdict": "best",
+          "outcome": "此部署可測試邊緣快取命中是否會減少重複的 S3 來源傳輸。",
+          "explain": "在限定範圍推出後，比較該靜態內容的快取命中率與來源位元組數。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - プライベートサブネットのデフォルトルートがそちらを指すという理由で、S3 トラフィックを NAT ゲートウェイを通してルーティングすること。
 - ゲートウェイエンドポイントで十分な場所で、S3 と DynamoDB 向けインターフェースエンドポイントを作成すること。
 - 処理集中を価格付けせずに検査向け NAT を集約すること。
 - キャッシュ可能なダウンロードを、リクエストごとに遠方の顧客へオリジンから直接提供すること。
 - スケジュールバックアップが復旧目標を満たす場合に、リージョン間で継続レプリケーションすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ルート再設計前に、経路とメーターごとにすべてのフローを棚卸しします。
 - プライベートサブネットからの S3 と DynamoDB トラフィックにはゲートウェイエンドポイントを使用します。
 - 配信可能コンテンツ向けオリジン送信を削減するために CloudFront を使用します。
 - 本当の送信向けにゾーン単位 NAT を保ち、処理ボリュームを縮小します。
 - デフォルト最大値ではなく、復旧目標にレプリケーション量を合わせます。
+:::
 
 ## まとめ
 

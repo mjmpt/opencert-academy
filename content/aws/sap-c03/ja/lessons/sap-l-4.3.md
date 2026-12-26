@@ -1,13 +1,51 @@
 ---
 id: sap-l-4.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: ja
-title: "事業継続性とレジリエンス要件：影響範囲、障害隔離、段階的劣化"
-summary: "隔離なしの冗長性はいまだ運命を共有します。 変更は影響範囲制御を必要とする障害クラスです。 予算なしのリトライは障害を増幅します。 劣化優先順位は事前に行われる製品判断です。 管理された障害はレジリエンス主張を測定に変えます。"
+title: 事業継続性とレジリエンス要件：影響範囲、障害隔離、段階的劣化
+summary: 隔離なしの冗長性はいまだ運命を共有します。 変更は影響範囲制御を必要とする障害クラスです。 予算なしのリトライは障害を増幅します。 劣化優先順位は事前に行われる製品判断です。 管理された障害はレジリエンス主張を測定に変えます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームは単一サーバー障害を乗り越えますが、デプロイメントエラーが一度すべてのアカウントへ伝播し、下流依存関係障害がチェックアウト失敗へカスケードし、うるさいテナント 1 つが全員向け共有容量を消費しました。リーダーシップは、設計で影響範囲を制限し、依存関係障害下で優雅に劣化し、テナントを隔離する継続性要件を求めています。単なる冗長性を超えたレジリエンスパターンが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +95,25 @@ aws cloudwatch put-metric-alarm --alarm-name checkout-error-budget-burn --namesp
 | 障害中キュー受付 | 下流処理障害 | 顧客へ伝える許容遅延 |
 | 古いキャッシュ対応 | データ層劣化 | ビジネスが受け入れる最大陳腐化 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict デプロイの誤りが一度にすべてのアカウントへ及び、下流サービスの停止中に、あるテナントの再試行が共有共有データベース接続プールを使い切りました。プラットフォームチームは、どの耐障害性の境界を最初に変更すべきですか？
+変更とリクエストの両方の境界で影響範囲を制限します。カナリアアカウントまたはセルを通じて段階的に展開し、利用者から見たエラーとリソース逼迫の指標を監視します。変更によってサービスが悪化した場合は、展開範囲を広げる前に停止またはロールバックします。テナントごとのレート制限と接続プールの上限を設け、一つのテナントが共有容量を使い切らないようにします。下流の依存先が利用できない場合に、チェックアウト機能のどれを縮退運転させるか定義します。冗長化だけでは、全体に及ぶデプロイも過剰な負荷を出すテナントも封じ込められません。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - エラー予算ゲートなしに、1 つの変更を同時にすべてのアカウントとリージョンへリリースすること。
 - 両システムが一緒に崩壊するまで、失敗依存関係を積極的にリトライすること。
 - テナントごとの制限なしに、テナントをまたいで 1 つの容量プールを共有すること。
 - 事前に決定する代わりに、インシデント中に劣化優先順位を即興すること。
 - 管理された障害演習なしに冗長性図からレジリエンスを主張すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ゾーン、アカウント、セル、テナント、デプロイメントスコープで影響範囲を縮小します。
 - エラーシグナルで自動ロールバック付きプログレッシブに変更を届けます。
 - タイムアウト、リトライ予算、サーキットブレーカーですべての依存関係コールを制限します。
 - 依存関係とトラフィッククラスごとに段階的劣化を事前定義します。
 - 定常状態仮説に対するゲームデーでレジリエンスを検証します。
+:::
 
 ## まとめ
 

@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturing group keeps factory control systems on premises because they need local operation during internet outages. Finance systems already run in AWS, and the company wants plant applications to use cloud analytics without moving control traffic, to share one sign in experience, and to apply the same logging and patching discipline on both sides. You need a hybrid design with deliberate choices for connectivity, identity and operations.
+:::
 
 ## What you need to know
 
@@ -92,23 +92,29 @@ Step 4: ship logs and inventory from both sides into the central account. Config
 | Outposts or local operation | Workloads must run during WAN outages | Capacity and service subset planning |
 | Identity Center federation | One sign in for people across accounts | Permission sets still need least privilege design |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: prove the hybrid boundary before moving workloads
 
-## Common pitfalls
+The factory requirement is local continuity during a WAN outage, so do not design as if every plant function can depend on AWS connectivity. First inventory plant and VPC CIDR ranges, including reserved future ranges, and confirm they do not overlap. Then decide which traffic may cross the boundary: analytics exports and approved application requests can use the hybrid path, while control traffic remains local. A primary Direct Connect path can serve steady traffic when its provisioning and cost fit; a Site-to-Site VPN can provide a separate backup route, with routing behavior rehearsed rather than assumed. Validate name resolution in both directions for the domains the applications actually use. Federation should give people a central sign-in path with job-scoped permission sets, while local services that must continue offline retain a documented local operating procedure. Finally, send network, identity, inventory, and application logs to the agreed central operational view and rehearse a link loss. Evidence should show the plant control service stays available locally, cloud analytics resumes when the link returns, and operators can identify the interruption without broadening access as a workaround.
 
+:::predict Two plant CIDR ranges overlap a planned VPC range, and the factory control system must keep operating when the WAN is unavailable; what must the architecture review resolve first?
+Resolve the address overlap before creating peering or transit routes, and keep the outage-critical control workload local. Define a non-overlapping plan, then test the approved analytics path over the primary link and its backup, plus verify that local operation continues during an actual rehearsal of link loss.
+:::
+
+:::warning Common pitfalls
 - Building hybrid links before fixing CIDR overlaps, then discovering that peering and transit attachments refuse the ranges.
 - Treating the private link as a trust boundary and allowing broad factory to cloud traffic by default.
 - Copying long lived access keys to on premises servers instead of using roles with temporary credentials.
 - Monitoring only the AWS side, so the first sign of a site problem is a cloud alarm with no local context.
 - Placing latency sensitive control workloads in the cloud with no behaviour defined for a WAN outage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose VPN for speed and backup, Direct Connect for steady predictable bandwidth, transit gateway for scale.
 - Plan non overlapping CIDR ranges before connecting anything.
 - Federate human identity through Identity Center and give workloads roles with temporary credentials.
 - Segment hybrid traffic deliberately and resolve hybrid DNS consistently.
 - Operate both sides with shared logging, patching and a rehearsed link failure behaviour.
+:::
 
 ## Summary
 

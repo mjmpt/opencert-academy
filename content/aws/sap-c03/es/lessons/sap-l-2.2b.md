@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: es
-title: "Certificados, secretos y cifrado en tránsito: ACM, Secrets Manager y TLS"
-summary: "ACM elimina la renovación manual de certificados en recursos de AWS. Secrets Manager rota credenciales y las aplicaciones las obtienen en tiempo de ejecución. La rotación solo funciona cuando los clientes refrescan credenciales de forma fiable. El cifrado en tránsito debe cubrir segmentos internos, no solo el borde. Parameter Store encaja en configuración; Secrets Manager encaja en credenciales rotativas."
+title: 'Certificados, secretos y cifrado en tránsito: ACM, Secrets Manager y TLS'
+summary: ACM elimina la renovación manual de certificados en recursos de AWS. Secrets Manager rota credenciales y las aplicaciones las obtienen
+  en tiempo de ejecución. La rotación solo funciona cuando los clientes refrescan credenciales de forma fiable. El cifrado en tránsito debe cubrir
+  segmentos internos, no solo el borde. Parameter Store encaja en configuración; Secrets Manager encaja en credenciales rotativas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - certificate manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un portal de clientes termina TLS con un archivo de certificado copiado a cada servidor web. Un certificado caducado causó una interrupción el trimestre pasado, las contraseñas de base de datos residen en un archivo de propiedades dentro del paquete de despliegue, y una API interna aún acepta llamadas HTTP entre servicios. Usted necesita diseños de ciclo de vida de certificados, rotación de secretos y cifrado en tránsito que eliminen el tratamiento manual de archivos.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +100,25 @@ Paso 4: cierre la ruta interna en texto claro. Las llamadas internas de servicio
 | Cifrado interno de servicios | HTTPS con certificados validados y políticas estrechas | Seguridad supuesta del texto claro dentro de la VPC |
 | Protección de enlace híbrido | VPN IPsec o ruta privada Direct Connect | Tráfico sensible por rutas de internet en texto claro |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La cuenta central de inspección de salida informa que sus dispositivos funcionan correctamente, pero la tabla de rutas de una subred de cargas de trabajo envía el tráfico nuevo directamente a una puerta de enlace NAT. ¿Por dónde debería empezar la persona operadora?
+Empieza por la tabla de rutas de la carga de trabajo y rastrea la ruta real al destino. Que los dispositivos funcionen correctamente no demuestra que la subred use la ruta de inspección. Compara la tabla de rutas, la puerta de enlace o el enlace de tránsito y la ruta de retorno. Después, corrige el enrutamiento de forma controlada y con una reversión aprobada. Confirma que el tráfico de retorno sea simétrico y examina los registros de flujo tras el cambio. Conserva la puerta de enlace NAT solo cuando su función documentada sea necesaria y asegúrate de que no pueda eludir el límite de inspección previsto. La evidencia debe identificar la subred de origen, la clase de destino, el siguiente salto y la ruta observada, para que el equipo pueda demostrar que la arquitectura aplica el diseño de salida aprobado.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Renovar certificados a mano en cada servidor hasta que una caducidad causa una interrupción.
 - Mantener contraseñas de base de datos en paquetes de despliegue tras introducir un almacén de secretos.
 - Rotar un secreto sin diseñar cómo las conexiones agrupadas de clientes aprenden el valor nuevo.
 - Terminar TLS en el borde y llamar cifrada a toda la ruta mientras las llamadas internas permanecen en texto claro.
 - Conceder secretsmanager:GetSecretValue amplio sobre todos los secretos a cada rol de aplicación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use certificados administrados de ACM en balanceadores y distribuciones, con políticas TLS modernas.
 - Guarde credenciales en Secrets Manager con protección KMS y rotación probada.
 - Limite la recuperación de secretos por rol de IAM a un secreto por aplicación.
 - Diseñe cifrado en tránsito para cada segmento, incluidas llamadas internas.
 - Supervise la caducidad de certificados importados y los fallos de rotación.
+:::
 
 ## Resumen
 

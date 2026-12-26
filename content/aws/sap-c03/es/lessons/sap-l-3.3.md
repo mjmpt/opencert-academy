@@ -1,14 +1,56 @@
 ---
 id: sap-l-3.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.3
 lang: es
-title: "Asignación de costes y visibilidad: etiquetas, informes, presupuestos y diseño de facturación interna"
-summary: "La asignación empieza con etiquetas impuestas, no con estimaciones en hoja de cálculo. CUR muestra precios efectivos por partida tras descuentos. Los presupuestos y la detección de anomalías vuelven corregible el mes. Los servicios compartidos necesitan reglas explícitas de asignación. La visibilidad sin responsabilidad de remediación no cambia nada."
+title: 'Asignación de costes y visibilidad: etiquetas, informes, presupuestos y diseño de facturación interna'
+summary: La asignación empieza con etiquetas impuestas, no con estimaciones en hoja de cálculo. CUR muestra precios efectivos por partida tras
+  descuentos. Los presupuestos y la detección de anomalías vuelven corregible el mes. Los servicios compartidos necesitan reglas explícitas de
+  asignación. La visibilidad sin responsabilidad de remediación no cambia nada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
+  title: AWS Cost Management and Cost Explorer (AWS)
+  checked: 2026-12-10
+  expect:
+  - cost management
+  - aws cost
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Finanzas recibe una sola factura mezclada para 40 cuentas y pregunta a cada equipo qué gastó. La ingeniería responde con conjeturas, tres cuentas comparten un conjunto de etiquetas, y un balanceador desbocado en una cuenta sandbox llega a la revisión mensual después de gastarse el dinero. Usted necesita un diseño de asignación de costes construido sobre etiquetas, informes detallados y presupuestos que asigne cada dólar a una persona responsable mientras el mes aún es corregible.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +100,25 @@ Paso 4: documente reglas de asignación para NAT gateways, balanceadores y trans
 | Detección de anomalías | Qué se disparó inesperadamente esta semana | Investigue la dimensión mañana |
 | Informe de gasto sin etiquetar | El coste de quién no puede atribuirse | Etiquete o asigne propiedad en días |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un informe mensual de costos muestra que el gasto de un proyecto se duplicó, pero muchos recursos no tienen etiquetas de propietario y la factura los agrupa como no asignados. ¿Cuál es la primera medida correctiva?
+Use los datos de costo y uso para identificar los recursos y cuentas detrás del aumento; después, asigne responsables y corrija las etiquetas de asignación mediante el proceso de aprovisionamiento. Configure una alerta de presupuesto o anomalía y verifique que el próximo informe refleje la titularidad corregida.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Permitir que los equipos inventen claves de etiqueta por cuenta para que los datos de asignación no puedan unirse.
 - Revisar una sola factura organizativa mezclada mensualmente y descubrir desbocados sandbox tras el pago.
 - Asignar costes compartidos de NAT y balanceadores sin impulsor documentado, causando disputas de facturación interna.
 - Comprar paneles sin responsable, con hallazgos de recursos inactivos envejeciendo sin revisión.
 - Informar precios sin mezclar a equipos mientras finanzas paga precios efectivos mezclados, erosionando la confianza.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Imponga una taxonomía de etiquetas con políticas de etiquetas y líneas base de creación de cuentas.
 - Entregue datos CUR centralmente y consúltelos por recurso y etiqueta.
 - Dé a finanzas, plataforma y producto audiencias vistas separadas.
 - Presupueste por cuenta y etiqueta con alertas de anomalía dentro del mes.
 - Documente impulsores de asignación de costes compartidos y cierre el bucle semanal de remediación.
+:::
 
 ## Resumen
 

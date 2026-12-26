@@ -1,14 +1,58 @@
 ---
 id: sap-l-3.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: ko
-title: "스토리지 및 데이터베이스 비용 아키텍처: 종단 티어링 시스템"
-summary: "티어링은 보존 시간과 액세스 빈도를 결합합니다. 모든 복사본 위치가 같은 매트릭스에 속합니다. 유휴 웨어하우스와 개발 용량은 일정 낭비입니다. 백업 복사본은 주 지점처럼 수명 주기와 만료가 필요합니다. 일정 삭제는 비용과 위험 제어입니다."
+title: '스토리지 및 데이터베이스 비용 아키텍처: 종단 티어링 시스템'
+summary: 티어링은 보존 시간과 액세스 빈도를 결합합니다. 모든 복사본 위치가 같은 매트릭스에 속합니다. 유휴 웨어하우스와 개발 용량은 일정 낭비입니다. 백업 복사본은 주 지점처럼 수명 주기와 만료가 필요합니다. 일정 삭제는 비용과 위험 제어입니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  title: What is Amazon Redshift (AWS)
+  checked: 2026-12-10
+  expect:
+  - redshift
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 데이터 플랫폼이 S3에 원본 파일을 랜딩하고 7년간 핫하게 유지하며, 상시 클러스터로 야간 Redshift에 복사하고, 모든 스냅샷을 두 번 복제해 리전 전반 백업하며, 트랜잭션 데이터베이스에서 보고 API를 서비스합니다. 데이터셋별 보존 필요를 말할 수 있는 사람이 없는 채 총 스토리지와 데이터베이스 지출이 커집니다. 각 티어가 명시 보존과 액세스 필요로 비용을 정당화하는 종단 티어링 설계가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +103,25 @@ aws backup list-backup-plans --region us-east-1
 | 데이터셋별 백업 | 복구 목표 매칭 볼트 수명 주기 | 더 콜드 경로 동작 증명 복원 테스트 |
 | 만료 데이터 | 모든 복사본 위치 일정 삭제 | 검토 불필요, 삭제가 정책 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 백업 검토에서 워크로드 소유자와 연결되지 않은 오래된 스냅샷이 몇 개 발견되었지만, 복구 계획은 운영 시스템 하나에 최근 복원 지점을 요구한다. 안전한 비용 절감 조치는 무엇인가?
+각 스냅샷을 워크로드 및 복구 요구 사항에 연결하고 승인된 정책에 필요한 복원 지점은 유지하며 연결되지 않은 사본은 소유자에게 확인한 후 만료한다. 복원 테스트로 유지된 체인이 복구 목표를 충족하는지 확인한 뒤에만 수명 주기 제어를 적용한다.
+:::
 
-## 흔한 실수
-
+:::warning 흔한 실수
 - 주 버킷 티어링하면서 잊힌 리전 간 백업 복사본이 계속 청구합니다.
 - 유휴 밤을 포함해 야간 보고 클러스터를 하루 종일 실행합니다.
 - 관성으로 비프로덕션 데이터베이스를 프로덕션 크기와 일정에 유지합니다.
 - 삭제가 어디에도 일정 조정되지 않아 보존 너머 데이터를 유지합니다.
 - 복원 경로와 검색 시간을 증명하지 않고 아카이브 티어를 선택합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 주 지점, 웨어하우스, 백업, 복사본을 커버하는 보존과 액세스 매트릭스 하나를 구축합니다.
 - 수명 주기 규칙, 백업 볼트 정책, 용량 일정으로 티어를 강제합니다.
 - 실제 사용 창으로 웨어하우스와 데이터베이스 용량을 가격 매깁니다.
 - 보존 종료 시 모든 위치 데이터를 만료합니다.
 - 아카이브 저축이 진짜이도록 콜드 복원을 증명합니다.
+:::
 
 ## 요약
 

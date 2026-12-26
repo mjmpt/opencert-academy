@@ -1,14 +1,50 @@
 ---
 id: sap-l-2.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: pt-br
-title: "Criptografia e gerenciamento de chaves com AWS KMS: chaves, concessões e criptografia em envelope"
-summary: "Chaves KMS criptografam chaves de dados, chaves de dados criptografam dados. Política de chave mais política do IAM juntas decidem o acesso de descriptografia. A rotação automática recriptografa chaves de dados sem mudanças no aplicativo. Desativar uma chave torna os dados dela indisponíveis até ela ser reativada. Chaves separadas preservam fronteiras de ambiente e de classificação."
+title: 'Criptografia e gerenciamento de chaves com AWS KMS: chaves, concessões e criptografia em envelope'
+summary: Chaves KMS criptografam chaves de dados, chaves de dados criptografam dados. Política de chave mais política do IAM juntas decidem o
+  acesso de descriptografia. A rotação automática recriptografa chaves de dados sem mudanças no aplicativo. Desativar uma chave torna os dados
+  dela indisponíveis até ela ser reativada. Chaves separadas preservam fronteiras de ambiente e de classificação.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html
+  title: AWS KMS concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - kms keys
+- url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+  title: AWS CloudHSM (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudhsm
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um sistema financeiro armazena tokens adjacentes a cartões no RDS e arquivos no S3. A configuração padrão de criptografia existe em alguns recursos, mas não em outros, a equipe do aplicativo compartilha uma única chave KMS entre desenvolvimento e produção, e um auditor pergunta quem pode descriptografar, como as chaves rotacionam, e o que acontece se uma chave for desativada durante um incidente. Você precisa de um projeto de gerenciamento de chaves que separe ambientes, imponha privilégio mínimo sobre as chaves, e explique a criptografia em envelope.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +95,71 @@ Passo 4: ensaie o caminho de incidente. Desative a chave de homologação em um 
 | Armazenamento externo de chaves | Material de chave mantido externamente com interface KMS | Custódia ligada a um ambiente externo de HSM |
 | Chave compartilhada entre ambientes | Nada útil | Evite: colapsa a separação de ambientes |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict O aplicativo precisa de uma conexão privada a um serviço da AWS, e a solicitação de alteração propõe um novo gateway NAT e uma rota pública. Qual projeto o revisor deve avaliar?
+Avalie primeiro um endpoint de VPC do serviço, pois ele pode fornecer acesso privado sem enviar esse tráfego por um gateway de internet ou caminho NAT. Verifique se o serviço e o tipo de endpoint dão suporte às operações necessárias. Em seguida, restrinja a política do endpoint e o grupo de segurança ou a tabela de rotas ao aplicativo. Inclua a resolução DNS e a alcançabilidade do endpoint no plano de validação. Um gateway NAT ainda pode ser necessário para destinos de saída aprovados, mas adicioná-lo não torna necessária uma rota pública para a conexão com o serviço. Antes de aprovar a alteração, a revisão deve verificar as rotas efetivas, a política do endpoint, as regras do grupo de segurança e os logs de fluxo da sub-rede do aplicativo.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-private-kms-access",
+  "type": "branch",
+  "title": "Mantenha privado e estritamente autorizado o acesso ao KMS",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um aplicativo precisa chamar o AWS KMS a partir de uma sub-rede privada. A alteração propõe um gateway NAT e uma rota pública para esse tráfego. Qual projeto o revisor deve aprovar?",
+      "choices": [
+        {
+          "label": "Avalie um endpoint de interface de VPC para o KMS, restrinja-o ao aplicativo e teste a resolução de nomes privada e a alcançabilidade.",
+          "verdict": "best",
+          "outcome": "O aplicativo pode acessar o KMS por um caminho privado para o serviço, sem adicionar uma rota pública para essas chamadas.",
+          "explain": "Um endpoint de interface fornece conectividade privada ao serviço compatível. A política do endpoint e o grupo de segurança ainda precisam de escopo de privilégio mínimo, e a equipe deve verificar o DNS e a alcançabilidade efetiva.",
+          "next": "second"
+        },
+        {
+          "label": "Envie as solicitações ao KMS pelo novo gateway NAT e adicione uma rota pública a partir da sub-rede do aplicativo.",
+          "verdict": "avoid",
+          "outcome": "O tráfego do KMS seguiria o caminho de saída proposto, embora o requisito seja acesso privado ao serviço.",
+          "explain": "Um gateway NAT fornece conectividade de saída, mas não torna privado o caminho. Avalie um endpoint de interface de VPC para o KMS e valide o DNS privado, o grupo de segurança, a política do endpoint e a alcançabilidade da rota."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O endpoint está acessível, mas a função do aplicativo recebe AccessDenied ao chamar Decrypt na chave de produção. O que o proprietário da chave deve inspecionar?",
+      "choices": [
+        {
+          "label": "Verifique a política da chave e a autorização do IAM da função para a operação necessária nessa chave específica.",
+          "verdict": "best",
+          "outcome": "A revisão verifica tanto o controle do lado da chave quanto a autorização do solicitante para a operação negada.",
+          "explain": "A política da chave é o principal controle de acesso a uma chave do KMS. Para uso entre contas, tanto a política da chave quanto a política do IAM do solicitante devem permitir a operação específica. Ampliar permissões sem relação com o caso não ajudaria a diagnosticar essa negação."
+        },
+        {
+          "label": "Associe kms:* à função do aplicativo e tente novamente sem revisar a política da chave.",
+          "verdict": "avoid",
+          "outcome": "A função recebe permissões amplas no KMS, enquanto a negação do lado da chave pode continuar sem alteração.",
+          "explain": "Uma ação ampla do IAM não substitui a política da chave nem explica qual verificação de autorização negou Decrypt. Inspecione a chave, a operação e as políticas do solicitante exatas antes de alterar o acesso."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Compartilhar uma única chave KMS entre desenvolvimento e produção para dados sensíveis.
 - Conceder kms:* a funções de aplicativo quando apenas GenerateDataKey e Decrypt em uma chave são necessários.
 - Desativar uma chave de produção como primeira resposta a ransomware sem entender os efeitos de indisponibilidade da criptografia.
 - Criptografar em repouso e ignorar texto puro em trânsito ou em chamadas internas de serviço.
 - Criar cópias entre contas sem planejar a disponibilidade da chave na conta de destino.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Use criptografia em envelope e permita que os serviços gerem chaves de dados sob chaves KMS.
 - Controle chaves com políticas de chave e concessões estreitas por função de serviço.
 - Separe chaves por ambiente e classificação de dados, com rotação ativada.
 - Associe necessidades de custódia às opções gerenciada pela AWS, gerenciada pelo cliente ou CloudHSM.
 - Planeje a disponibilidade da chave para caminhos de restauração, replicação e recuperação de incidentes.
+:::
 
 ## Resumo
 

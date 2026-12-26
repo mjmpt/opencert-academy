@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: es
-title: "Operaciones resilientes: margen de capacidad, copias funcionales y procedimientos de continuidad"
-summary: "El margen se dimensiona según el fallo que debe sobrevivir. Un ejercicio de restauración convierte la política de copias en evidencia de recuperación. El acceso preparado por anticipado decide la velocidad del incidente. Los derechos de eliminación de copias son un límite de seguridad. Los procedimientos de continuidad son operaciones, no documentos."
+title: 'Operaciones resilientes: margen de capacidad, copias funcionales y procedimientos de continuidad'
+summary: El margen se dimensiona según el fallo que debe sobrevivir. Un ejercicio de restauración convierte la política de copias en evidencia
+  de recuperación. El acceso preparado por anticipado decide la velocidad del incidente. Los derechos de eliminación de copias son un límite de
+  seguridad. Los procedimientos de continuidad son operaciones, no documentos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un servicio supera en papel su revisión de disponibilidad: dos zonas, copias automáticas, y un runbook. Una evacuación real de zona muestra entonces a la zona superviviente al 95 por ciento de capacidad, una restauración de copia tarda seis horas porque nadie la ensayó, y la persona de guardia carece de permiso para escalar la cuenta standby. Usted necesita un diseño de resiliencia operativa donde margen, prueba de restauración y acceso se ingenierizan antes de necesitarse.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +99,71 @@ Paso 4: preautorice conjuntos de permisos de guardia para cuentas de producción
 | Plantillas de decisión y comunicación | Responsables nombradas para conmutación y estado | Línea de tiempo del ejercicio revisada por interesadas |
 | Margen de cuotas | Límites de dependencias y servicios elevados antes del pico | Inventario de cuotas con fechas de revisión |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Tras perder una zona de disponibilidad, la flota restante funciona al 92 por ciento de la capacidad probada y un ejercicio de restauración no puede descifrar la copia de seguridad en la cuenta de recuperación. ¿Qué debería hacer la persona responsable de continuidad antes de declarar que el diseño está listo?
+Trate ambos resultados como brechas de preparación. Dimensione y valide suficiente margen para el escenario indicado de pérdida de componentes, y confirme que la cuenta de recuperación tiene el acceso necesario a la clave antes del siguiente ejercicio de restauración. Pruebe una restauración representativa en la cuenta y región previstas y registre el tiempo de recuperación alcanzado, el punto de datos y las comprobaciones del servicio. Limite los permisos para eliminar datos y cambiar claves a funciones de confianza. Un calendario de copias de seguridad escrito o una cifra nominal de capacidad no demuestra que la ruta de recuperación funcione.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-c03-continuity-capacity-restore",
+  "type": "branch",
+  "title": "Demuestre la capacidad y la recuperación de copias de seguridad ante fallos",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Tras perder una zona de disponibilidad, la flota restante alcanza el 92 por ciento de la capacidad probada. ¿Qué debería hacer la persona responsable de continuidad antes de declarar listo el diseño?",
+      "choices": [
+        {
+          "label": "Aceptar el resultado porque el servicio permaneció en línea durante este ejercicio.",
+          "verdict": "avoid",
+          "outcome": "El diseño apenas demuestra margen para un aumento posterior de la demanda u otro fallo de componentes.",
+          "explain": "Sobrevivir a un ejercicio no demuestra capacidad suficiente para el escenario de fallo indicado. Compare la carga observada con la demanda requerida y valide un objetivo seguro de margen."
+        },
+        {
+          "label": "Mida la capacidad restante frente a la carga requerida, establezca un objetivo de margen y repita la prueba de pérdida.",
+          "verdict": "best",
+          "outcome": "El equipo puede demostrar si la flota restante mantiene el nivel de servicio requerido tras la pérdida probada.",
+          "explain": "El margen debe dimensionarse para el fallo que el diseño afirma poder soportar. Registre la carga de prueba, la capacidad restante y el resultado visible para las personas usuarias; después verifique el objetivo revisado en un ejercicio.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Hay una copia de seguridad, pero el ejercicio de restauración anterior no pudo descifrarla en la cuenta de recuperación. ¿Cuál es la siguiente prueba necesaria?",
+      "choices": [
+        {
+          "label": "Dar por cerrada la brecha después de confirmar que el trabajo de copia de seguridad terminó correctamente.",
+          "verdict": "avoid",
+          "outcome": "El equipo aún no tiene pruebas de que la cuenta de recuperación pueda descifrar o restaurar los datos.",
+          "explain": "Un trabajo de copia de seguridad correcto no prueba los permisos de recuperación, el acceso a la clave, la duración de restauración ni la utilidad de la aplicación. La condición de restauración fallida debe probarse de nuevo y documentarse."
+        },
+        {
+          "label": "Restaure una copia representativa en la cuenta y región previstas, valide el acceso a la clave y las comprobaciones del servicio, y registre el tiempo de recuperación.",
+          "verdict": "best",
+          "outcome": "El equipo prueba toda la ruta de recuperación, incluida la dependencia de la clave y un resultado de servicio utilizable.",
+          "explain": "Una política de copias de seguridad no demuestra que se pueda recuperar. Confirme que la identidad de recuperación puede usar la clave necesaria, realice la restauración y registre el tiempo de recuperación alcanzado y las pruebas de validación."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Dimensionar la capacidad mínima para carga media para que la zona superviviente se sobrecargue tras una evacuación.
 - Contar trabajos de copia como prueba de recuperación sin restauración cronometrada en una cuenta aislada.
 - Descubrir durante un incidente que la guardia carece de permiso en la cuenta standby.
 - Permitir que personas administradoras de carga eliminen copias de seguridad y copias en bóvedas en la misma cuenta.
 - Elevar cuotas de terceros y de servicios solo después de que empieza el incidente pico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Dimensione la capacidad para el escenario superviviente, no para promedios.
 - Pruebe la recuperación con restauraciones cronometradas en cuentas aisladas.
 - Preautorice el acceso de incidentes entre cuentas de producción y standby.
 - Proteja copias centralmente frente a los equipos cuyo compromiso guardan.
 - Ejercite evacuación, acceso y comunicación juntos.
+:::
 
 ## Resumen
 

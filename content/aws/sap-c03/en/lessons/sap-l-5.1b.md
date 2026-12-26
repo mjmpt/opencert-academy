@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team adopts templates, then discovers three live problems. Drift alerts fire weekly because incident fixes were made in the console, a stack update tries to replace a production database, and rolling a network fix to 40 accounts means forty manual deployments. You need IaC operations that handle drift, protect stateful resources, and deploy across accounts as one controlled operation.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: after each incident console fix, file the template correction or revert 
 | Deletion and replace policies | Accidental data loss on update or removal | Retain, snapshot or block per resource intent |
 | Pipeline only production access | Bypass of review under time pressure | IAM restriction with break glass logging |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict A stack drift check finds that a production database was manually resized in the console, and the proposed template update says it will replace the database. What should the operator do before applying the update?
+Pause the update and reconcile the deployed state with the intended template. Inspect the change set and replacement behaviour for the stateful database, confirm backup and recovery evidence, and obtain owner approval for any required replacement window. Correct drift through the governed template path, with protections and staged rollout appropriate to the resource. Do not treat drift correction as harmless when it could replace data-bearing infrastructure. Record the approved target state and verify it after deployment.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Accepting weekly drift as background noise instead of correcting intent.
 - Applying template updates directly to production databases without a change set preview.
 - Deploying a network template to forty accounts at full concurrency with no canary scope.
 - Deleting stacks whose data retention and dependent stacks were never checked.
 - Allowing routine console mutation in production accounts that own stacks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Detect drift on a schedule and correct it by decision, not by habit.
 - Preview stateful stack changes with change sets and replacement policies.
 - Fan out baselines with StackSets in staged percentages.
 - Restrict production mutation to pipelines with logged break glass exceptions.
 - Close incident loops by codifying or reverting emergency console changes.
+:::
 
 ## Summary
 

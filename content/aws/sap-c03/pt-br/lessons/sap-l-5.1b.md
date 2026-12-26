@@ -1,14 +1,56 @@
 ---
 id: sap-l-5.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: pt-br
-title: "Operar infraestrutura como código: deriva, atualizações, substituição e implantação multi-conta"
-summary: "A deriva é um sinal de processo, e não apenas um estado de recurso. O comportamento de substituição deve ser pré-visualizado para recursos com estado. Implantações percentuais limitam o raio de impacto da infraestrutura. A exclusão de pilha é uma decisão de governança de dados. Pipelines permanecem autoritativos quando os caminhos de console são restritos."
+title: 'Operar infraestrutura como código: deriva, atualizações, substituição e implantação multi-conta'
+summary: A deriva é um sinal de processo, e não apenas um estado de recurso. O comportamento de substituição deve ser pré-visualizado para recursos
+  com estado. Implantações percentuais limitam o raio de impacto da infraestrutura. A exclusão de pilha é uma decisão de governança de dados.
+  Pipelines permanecem autoritativos quando os caminhos de console são restritos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma adota templates e depois descobre três problemas vivos. Alertas de deriva disparam semanalmente porque correções de incidente foram feitas no console, uma atualização de pilha tenta substituir um banco de dados de produção, e lançar uma correção de rede para 40 contas significa quarenta implantações manuais. Você precisa de operações de IaC que tratem a deriva, protejam recursos com estado, e implantem entre contas como uma operação controlada única.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +101,25 @@ Passo 4: depois de cada correção de incidente pelo console, arquive a correç�
 | Políticas de exclusão e de substituição | Perda acidental de dados na atualização ou remoção | Reter, tirar snapshot ou bloquear, conforme a intenção do recurso |
 | Acesso de produção só pelo pipeline | Contorno da revisão sob pressão de tempo | Restrição do IAM, com logging de quebra-vidro |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma verificação de desvio da pilha detecta que um banco de dados de produção foi redimensionado manualmente pelo console, e a atualização proposta do template informa que substituirá o banco de dados. O que o operador deve fazer antes de aplicar a atualização?
+Pause a atualização e reconcilie o estado implantado com o template pretendido. Inspecione o conjunto de mudanças e o comportamento de substituição do banco de dados com estado, confirme as evidências de backup e recuperação e obtenha a aprovação do responsável para qualquer janela de substituição necessária. Corrija o desvio pelo processo governado do template, com proteções e implantação gradual adequadas ao recurso. Não trate a correção de desvio como inofensiva quando ela puder substituir uma infraestrutura que contém dados. Registre o estado de destino aprovado e verifique-o após a implantação.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Aceitar a deriva semanal como ruído de fundo em vez de corrigir a intenção.
 - Aplicar atualizações de template diretamente a bancos de dados de produção, sem uma pré-visualização por conjunto de mudanças.
 - Implantar um template de rede para quarenta contas em concorrência total, sem escopo canário.
 - Excluir pilhas cujos dados retidos e pilhas dependentes nunca foram verificados.
 - Permitir mutação rotineira pelo console em contas de produção que são donas de pilhas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Detecte a deriva em um cronograma e corrija-a por decisão, e não por hábito.
 - Pré-visualize mudanças em pilhas com estado, com conjuntos de mudanças e políticas de substituição.
 - Distribua linhas de base com StackSets, em percentuais faseados.
 - Restrinja a mutação em produção a pipelines, com exceções registradas de quebra-vidro.
 - Feche ciclos de incidente codificando ou revertendo mudanças emergenciais pelo console.
+:::
 
 ## Resumo
 

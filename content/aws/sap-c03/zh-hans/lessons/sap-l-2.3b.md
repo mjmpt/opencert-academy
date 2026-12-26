@@ -1,14 +1,52 @@
 ---
 id: sap-l-2.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: zh-hans
-title: "治理运维：Config、Security Hub、Audit Manager 与委派管理"
-summary: "Config 记录状态历史，CloudTrail 记录 API 活动。 Security Hub 统一发现并按标准给账户评分。 委派管理使日常治理脱离管理账户。 证据须保留在工作负载管理员无法篡改处。 发现归属和到期日把仪表板转为修复。"
+title: 治理运维：Config、Security Hub、Audit Manager 与委派管理
+summary: Config 记录状态历史，CloudTrail 记录 API 活动。 Security Hub 统一发现并按标准给账户评分。 委派管理使日常治理脱离管理账户。 证据须保留在工作负载管理员无法篡改处。 发现归属和到期日把仪表板转为修复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security hub
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个安全团队从四个不同控制台接收发现，却仍答不了简单审计问题：哪些账户存持卡人数据、它们是否加密、上月谁改了网络规则。每工作负载账户各跑脚本。您需要带一条证据链、持续配置检查的中心治理运维，和无需管理账户即可日常工作的委派管理。
+:::
 
 ## 核心知识
 
@@ -59,23 +97,71 @@ aws securityhub get-findings --max-results 20 --region us-east-1
 | GuardDuty 与 Inspector | 某物是否恶意或有漏洞 | 发现流入 Security Hub |
 | Audit Manager | 能否向审计员证明控制 | 用自动证据构建的评估 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 迁移仪表板显示复制延迟正在下降，但应用团队尚未在切换期间验证写入，也未确认回退耗时。变更准备好了吗？
+还没有。延迟下降只是一个就绪信号，不能证明应用程序可以安全切换端点。确认复制状态达到约定阈值，根据迁移方法暂停或控制写入，验证有代表性的数据和应用行为，并在变更窗口内演练端点切换和回退。记录谁负责作出继续或停止决定，以及哪个指标会触发回退。在新路径通过验证前，保留原数据路径。只有当数据正确性、应用连接和有计时记录的恢复路径都已在约定窗口内得到验证，迁移才算准备就绪。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "以证据作为切换门槛，并保留可审计的决策记录",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "迁移仪表板显示复制延迟正在下降，但应用团队尚未在切换期间验证写入，也未确认回退耗时。变更准备好了吗？",
+      "choices": [
+        {
+          "label": "暂缓切换，验证有代表性的写入，并演练有计时记录且明确继续或停止责任人的回退。",
+          "verdict": "best",
+          "outcome": "只有在证明数据行为正常且恢复路径可行后，变更才能通过门槛。",
+          "explain": "记录可接受的延迟阈值、写入验证结果、回退耗时、决策负责人和回退触发条件。在目标通过约定检查前保留原路径。",
+          "next": "second"
+        },
+        {
+          "label": "因为延迟正在下降，说明目标已准备就绪，所以批准切换。",
+          "verdict": "avoid",
+          "outcome": "团队会在未证明写入正确性或计时恢复路径的情况下迁移流量。",
+          "explain": "延迟只是一个信号。它无法证明目标端的代表性写入正常，也无法证明回退能在变更窗口内完成。验证和回退门槛通过前，应暂缓切换。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "演练结束后，控制负责人批准了切换。团队应如何留存证据，以便日后审查这项决定？",
+      "choices": [
+        {
+          "label": "在工作负载团队聊天中保存截图，流量迁移后关闭变更工单。",
+          "verdict": "avoid",
+          "outcome": "这类证据没有持久的控制记录，可能随聊天内容一起被修改或丢失。",
+          "explain": "临时截图无法形成可留存、可审查的控制和决策记录。应将测量结果和负责人批准关联到变更记录及受保护的证据存储中。"
+        },
+        {
+          "label": "将验证结果、延迟测量、批准记录和回退证据存入中央归档，并移除工作负载管理员的写入权限。",
+          "verdict": "best",
+          "outcome": "审查记录将运行结果与可追责的批准关联起来，并受到保护，工作负载团队无法修改。",
+          "explain": "治理证据需要明确负责人，并保存在工作负载管理员无法更改的位置。集中委派采集和受保护的归档有助于日后审计抽查。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 手工访问四十个账户，只为回答一个关于加密和变更的审计问题。
 - 收集发现却无负责人、到期日或工单路径，分数永不移动。
 - 以宽泛权限自动修复，创建新的提权路径。
 - 让工作负载管理员更改证明其合规的证据存储桶。
 - 把 Config 当 API 日志，丢失 CloudTrail 提供的谁与何时细节。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 中心聚合 Config 历史，用一致性包评估基线。
 - 在委派管理下在 Security Hub 中心化发现并按标准评分。
 - 把发现路由到归属团队并跟踪修复。
 - 用自动源构建带不可变保留的审计证据。
 - 用委派管理员使治理无需管理账户运行。
+:::
 
 ## 总结
 

@@ -1,13 +1,54 @@
 ---
 id: sap-l-2.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: ja
-title: "ポリシー評価、境界、サービスコントロールポリシーの詳細"
-summary: "明示的拒否は常にいかなる許可にも勝ちます。 境界と SCP は権限を上限設定しますが、決して付与しません。 アカウントをまたぐアクセスは通常、両側の許可を必要とします。 条件は一致した許可を拒否に変えることができます。 ガードレールにはテストと保護された例外経路が必要です。"
+title: ポリシー評価、境界、サービスコントロールポリシーの詳細
+summary: 明示的拒否は常にいかなる許可にも勝ちます。 境界と SCP は権限を上限設定しますが、決して付与しません。 アカウントをまたぐアクセスは通常、両側の許可を必要とします。 条件は一致した許可を拒否に変えることができます。 ガードレールにはテストと保護された例外経路が必要です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+  title: Policy evaluation logic (AWS IAM)
+  checked: 2026-12-10
+  expect:
+  - policy evaluation logic
+  - explicit deny
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html
+  title: Permissions boundaries for IAM entities (AWS)
+  checked: 2026-12-10
+  expect:
+  - permissions boundaries
+  - permissions boundary
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (AWS Organizations)
+  checked: 2026-12-10
+  expect:
+  - service control polic
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 2 つのインシデントがプラットフォームチームを惑わせます。Allow ポリシーを持つ開発者が本番アカウントでいまだに AccessDenied を受け取り、セキュリティチーム員がより広いアクセスを期待してロールポリシーを変更しても効果がありません。別に、リーダーシップは、ワークロードアカウント管理者がログ記録を無効化できることを心配しています。アイデンティティポリシー、リソースポリシー、境界、セッションポリシー、サービスコントロールポリシーがどう組み合わさるかを説明し、アクセスを付与せずにアカウントを上限設定するガードレールを設計する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,23 +101,25 @@ aws iam simulate-principal-policy \
 | サービスコントロールポリシー | 組織、OU、アカウント | アカウントスコープ内のすべてのプリンシパルを上限設定 |
 | セッションポリシー | 1 つの一時セッション | そのセッションをロール最大値以下へ狭める |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict デプロイ用ロールは一つのアーティファクトバケットに書き込めますが、その信頼ポリシーは外部組織全体からのセッションを受け入れます。レビューで最初に何を変更すべきですか？
+信頼ポリシーを、承認済みリポジトリやデプロイブランチなど、対象ワークロードIDと検証可能なコンテキストに絞り、展開前にそのロールセッションをテストします。権限ポリシーは書き込み先の操作をすでに制限していますが、どの外部ワークロードがロールを引き受けられるかは定めていません。両方を個別に確認します。信頼ポリシーは誰が入れるかを決め、権限ポリシーはセッションで何ができるかを決めます。ロールの有効期間を短くし、CloudTrailで引き受けと利用を記録し、どちらのポリシーにも変更責任者を割り当てます。外部システムが必要なクレームを提供できない場合は、例外を文書化し、すべてのデプロイ用ロールの範囲を広げるのではなく、制限した別の連携経路を使います。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 明示的拒否や境界上限で起きた拒否を直すために Allow ポリシーを追加すること。役に立ちません。
 - SCP や境界を付与として扱い、なぜ誰も行動できないのか不思議に思うこと。
 - サンドボックステストなしに本番へすべて拒否 SCP をアタッチし、障害を作ること。
 - バケットやキーへのアカウント間アクセスでリソース側許可を忘れること。
 - ワークロード管理者に、自分を制約するガードレールを変更させること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 評価を順序でたどります。暗黙的拒否、明示的拒否、上限、次に許可と条件です。
 - アカウント上限には SCP を、プリンシパル上限には境界を、付与にはアイデンティティポリシーを使用します。
 - ほとんどのアカウント間コールでは両側の許可を要求します。
 - 本番前にサンドボックス OU で SCP をテストし、ガードレールアクションを守ります。
 - CloudTrail とシミュレーション証拠から、層ごとに拒否を診断します。
+:::
 
 ## まとめ
 

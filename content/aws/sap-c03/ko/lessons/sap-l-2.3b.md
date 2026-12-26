@@ -1,14 +1,53 @@
 ---
 id: sap-l-2.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.3
 lang: ko
-title: "거버넌스 운영: Config, Security Hub, Audit Manager 및 위임 관리"
-summary: "Config는 상태 이력을 기록하고, CloudTrail은 API 활동을 기록합니다. Security Hub는 조사 결과를 통합하고 표준 대비 계정을 점수화합니다. 위임 관리는 일상 거버넌스를 관리 계정 밖에 둡니다. 증거는 워크로드 관리자가 변조할 수 없는 곳에 보존해야 합니다. 조사 결과 소유자와 기한은 대시보드를 교정으로 바꿉니다."
+title: '거버넌스 운영: Config, Security Hub, Audit Manager 및 위임 관리'
+summary: Config는 상태 이력을 기록하고, CloudTrail은 API 활동을 기록합니다. Security Hub는 조사 결과를 통합하고 표준 대비 계정을 점수화합니다. 위임 관리는 일상 거버넌스를 관리 계정 밖에 둡니다. 증거는 워크로드 관리자가
+  변조할 수 없는 곳에 보존해야 합니다. 조사 결과 소유자와 기한은 대시보드를 교정으로 바꿉니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html
+  title: Introduction to AWS Security Hub CSPM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security hub
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/what-is-aws-organizations.html
+  title: AWS Organizations (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 보안 팀이 네 가지 다른 콘솔 조사 결과를 받고도 간단한 감사자 질문에 답하지 못합니다. 어느 계정이 카드홀더 데이터를 저장하고, 암호화되어 있으며, 지난달 누가 네트워크 규칙을 바꿨습니까? 각 워크로드 계정은 자기 스크립트를 실행합니다. 증거 트레일 하나, 지속 구성 검사, 일상 작업에 관리 계정을 요구하지 않는 위임 관리를 갖춘 중앙 거버넌스 운영이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -59,23 +98,71 @@ aws securityhub get-findings --max-results 20 --region us-east-1
 | GuardDuty 및 Inspector | 뭔가 악성이거나 취약한가 | Security Hub로 조사 결과 흐름 |
 | Audit Manager | 감사자에게 제어를 증명할 수 있는가 | 자동 증거로 구축한 평가 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 마이그레이션 대시보드에는 복제 지연이 줄어드는 것으로 표시되지만, 애플리케이션 팀은 전환 중 쓰기를 검증하지 않았고 롤백 시간도 확인하지 않았습니다. 변경을 진행할 준비가 됐습니까?
+아니요. 지연 감소는 준비 상태를 보여주는 신호 하나일 뿐이며 애플리케이션이 안전하게 엔드포인트를 바꿀 수 있다는 증거는 아닙니다. 복제 상태가 합의된 기준 안에 있는지 확인하고, 마이그레이션 방식에 따라 쓰기를 중지하거나 통제하며, 대표 데이터를 검증하고 변경 시간 내에 엔드포인트 전환과 롤백을 연습하십시오. 진행 또는 중단 결정을 맡을 사람과 롤백을 촉발하는 지표를 기록하십시오. 새 경로가 검증을 통과할 때까지 기존 데이터 경로를 유지하십시오. 데이터 정확성, 애플리케이션 연결, 시간을 측정한 복구 경로가 모두 합의된 시간 안에 입증되어야 마이그레이션 준비가 된 것입니다.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-governance-cutover-evidence",
+  "type": "branch",
+  "title": "컷오버는 증거를 기준으로 결정하고 검토 가능한 기록을 남기십시오",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "마이그레이션 대시보드에는 복제 지연이 줄어드는 것으로 표시되지만, 애플리케이션 팀은 전환 중 쓰기를 검증하지 않았고 롤백 시간도 확인하지 않았습니다. 변경을 진행할 준비가 됐습니까?",
+      "choices": [
+        {
+          "label": "전환을 보류하고 대표 쓰기를 검증한 다음, 진행 또는 중단 책임자를 지정해 시간을 재며 롤백을 연습하십시오.",
+          "verdict": "best",
+          "outcome": "데이터 동작과 실행 가능한 복구 경로가 입증될 때까지 변경 승인을 보류합니다.",
+          "explain": "허용된 지연 기준, 쓰기 검증, 롤백 시간, 결정 책임자, 롤백 조건을 기록하십시오. 대상이 합의된 점검을 통과할 때까지 기존 경로를 유지하십시오.",
+          "next": "second"
+        },
+        {
+          "label": "지연이 줄어드는 것은 대상이 준비됐다는 뜻이므로 전환을 승인합니다.",
+          "verdict": "avoid",
+          "outcome": "팀은 쓰기 정확성이나 시간을 측정한 복구 경로를 입증하지 않은 채 트래픽을 옮기게 됩니다.",
+          "explain": "지연은 신호 하나일 뿐입니다. 대상에서 대표 쓰기가 작동하는지 또는 롤백이 변경 시간 안에 가능한지는 보여주지 않습니다. 검증과 롤백 기준을 통과할 때까지 컷오버를 보류하십시오."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "리허설 후 통제 담당자가 컷오버를 승인했습니다. 나중에 결정을 검토할 수 있도록 팀은 증거를 어떻게 보존해야 합니까?",
+      "choices": [
+        {
+          "label": "워크로드 팀 대화방에 화면 갈무리를 남기고 트래픽이 이동한 뒤 변경 티켓을 닫습니다.",
+          "verdict": "avoid",
+          "outcome": "증거에는 지속적으로 보존되는 통제 기록이 없으며 대화방과 함께 변경되거나 사라질 수 있습니다.",
+          "explain": "일시적인 화면 갈무리만으로는 통제와 결정에 대한 보존된 검토 가능 기록이 만들어지지 않습니다. 측정 결과와 책임자의 승인을 변경 기록 및 보호된 증거 저장소에 연결하십시오."
+        },
+        {
+          "label": "검증 결과, 지연 측정값, 승인, 롤백 증거를 워크로드 관리자의 쓰기 접근을 제거한 중앙 보관소에 저장하십시오.",
+          "verdict": "best",
+          "outcome": "검토 기록은 운영 결과를 책임 있는 승인과 연결하며 워크로드 팀으로부터 보호됩니다.",
+          "explain": "거버넌스 증거에는 소유자가 있어야 하며 워크로드 관리자가 변경할 수 없는 위치에 보존되어야 합니다. 중앙에서 위임 수집하고 보호된 보관소에 저장하면 이후 감사 표본 추출을 지원할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 암호화와 변경에 대한 감사자 질문 하나에 답하려고 계정 40개를 손으로 방문합니다.
 - 소유자, 기한 또는 티켓 경로 없이 조사 결과를 수집하여 점수가 절대 움직이지 않습니다.
 - 새 상승 경로를 만드는 넓은 권한으로 자동 교정합니다.
 - 워크로드 관리자가 준수를 증명하는 증거 버킷을 변경하게 둡니다.
 - Config를 API 로그 취급하면 CloudTrail이 주는 누가 언제 세부정보를 잃습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Config 이력을 중앙 집계하고 준수 팩으로 기준선을 평가합니다.
 - 위임 관리 아래 Security Hub에 조사 결과를 중앙화하고 표준을 점수화합니다.
 - 교정 추적과 함께 조사 결과를 소유 팀으로 라우팅합니다.
 - 불변 보존과 함께 자동 원천에서 감사 증거를 구축합니다.
 - 관리 계정 없이 거버넌스가 실행되도록 위임 관리자를 사용합니다.
+:::
 
 ## 요약
 

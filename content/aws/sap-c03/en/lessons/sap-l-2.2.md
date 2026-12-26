@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A finance system stores cardholder adjacent tokens in RDS and files in S3. The default encryption setting exists on some resources but not others, the application team shares one KMS key across dev and production, and an auditor asks who can decrypt, how keys rotate, and what happens if a key is disabled during an incident. You need a key management design that separates environments, enforces least privilege on keys, and explains envelope encryption.
+:::
 
 ## What you need to know
 
@@ -82,23 +82,71 @@ Step 4: rehearse the incident path. Disable the staging key in a game day, obser
 | External key store | Externally held key material with KMS interface | Custody tied to an external HSM estate |
 | Shared key across environments | Nothing useful | Avoid: collapses environment separation |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The application needs a private connection to an AWS service, and the change request proposes a new NAT gateway plus a public route. Which design should the reviewer evaluate?
+Evaluate a service VPC endpoint first, because it can provide private service access without sending that traffic through an internet gateway or NAT path. Check whether the service and endpoint type support the required operations, then scope the endpoint policy and security group or route table to the application. Keep DNS resolution and endpoint reachability in the validation plan. A NAT gateway may still be needed for approved outbound destinations, but adding one does not make a public route necessary for the service connection. The review should verify effective routes, endpoint policy, security group rules and flow logs from the application subnet before approving the change.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-private-kms-access",
+  "type": "branch",
+  "title": "Keep KMS access private and narrowly authorized",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An application needs to call AWS KMS from a private subnet. The change proposes a NAT gateway and a public route for that traffic. Which design should the reviewer approve?",
+      "choices": [
+        {
+          "label": "Evaluate a KMS interface VPC endpoint, scope it to the application, and test the private name resolution and reachability.",
+          "verdict": "best",
+          "outcome": "The application can reach KMS through a private service path without adding a public route for those calls.",
+          "explain": "An interface endpoint provides private connectivity to the supported service. Its endpoint policy and security group still need least-privilege scope, and the team should verify DNS and effective reachability.",
+          "next": "second"
+        },
+        {
+          "label": "Send KMS requests through the new NAT gateway and add a public route from the application subnet.",
+          "verdict": "avoid",
+          "outcome": "The KMS traffic would take the proposed egress path even though the requirement is private service access.",
+          "explain": "A NAT gateway provides outbound connectivity; it does not make the path private. Review a KMS interface VPC endpoint and validate its private DNS, security group, endpoint policy, and route reachability instead."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The endpoint is reachable, but the application role receives AccessDenied when it calls Decrypt on the production key. What should the key owner inspect?",
+      "choices": [
+        {
+          "label": "Check the key policy and the role’s IAM authorization for the required operation on the specific key.",
+          "verdict": "best",
+          "outcome": "The review checks both the key-side control and the caller authorization for the denied operation.",
+          "explain": "The key policy is the primary access control for a KMS key. For cross-account use, both the key policy and the caller’s IAM policy must allow the specific operation; broadening unrelated permissions would not diagnose this denial."
+        },
+        {
+          "label": "Attach kms:* to the application role and retry without reviewing the key policy.",
+          "verdict": "avoid",
+          "outcome": "The role gains broad KMS permissions while the key-side denial may remain unchanged.",
+          "explain": "A broad IAM action does not replace the key policy or explain which authorization check denied Decrypt. Inspect the exact key, operation, and caller policies before changing access."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Sharing one KMS key between development and production for sensitive data.
 - Granting kms:* to application roles when only GenerateDataKey and Decrypt on one key are needed.
 - Disabling a production key as a first ransomware response without understanding encryption unavailability effects.
 - Encrypting at rest and ignoring plaintext in transit or over internal service calls.
 - Creating cross account copies without planning key availability in the destination account.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use envelope encryption and let services generate data keys under KMS keys.
 - Control keys with key policies and narrow grants per service role.
 - Separate keys per environment and data classification, with rotation enabled.
 - Match custody needs to managed, customer managed or CloudHSM options.
 - Plan key availability for restore, replication and incident recovery paths.
+:::
 
 ## Summary
 

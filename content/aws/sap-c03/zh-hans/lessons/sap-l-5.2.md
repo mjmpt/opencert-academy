@@ -1,14 +1,52 @@
 ---
 id: sap-l-5.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: zh-hans
-title: "设计 CI/CD 流水线：阶段、部署策略与回滚"
-summary: "CI 建溯源，CD 晋级经测工件。 蓝绿切换整环境，金丝雀移已测百分比。 回滚路径逐策略不同，必须设计。 告警而非定时器驱动金丝雀推进。 模式设计决定回滚是否真实。"
+title: 设计 CI/CD 流水线：阶段、部署策略与回滚
+summary: CI 建溯源，CD 晋级经测工件。 蓝绿切换整环境，金丝雀移已测百分比。 回滚路径逐策略不同，必须设计。 告警而非定时器驱动金丝雀推进。 模式设计决定回滚是否真实。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+  title: What is CodeDeploy (AWS)
+  checked: 2026-12-10
+  expect:
+  - codedeploy
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 发布是周五下午手工上传服务器。构建在一台开发笔记本，回滚意味着恢复上周服务器文件系统备份，坏发布一次到达每客户。您需要自动构建测试、分阶段部署策略和已测量回滚的流水线设计，使发布成日常且可逆。
+:::
 
 ## 核心知识
 
@@ -58,23 +96,71 @@ aws codepipeline create-pipeline --pipeline file://pipeline.json --region us-eas
 | Lambda 别名加权 | 版本间百分比路由 | 权重立即移回 |
 | 大爆炸手工上传 | 一切同时对全员变更 | 压力下文件系统备份恢复 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 金丝雀构建通过测试，但首次流量切片期间，生产错误告警超过了约定阈值。流水线应按计时器推进到下一个比例吗？
+不应。停止推广，并依据告警启动既定回滚或流量切回流程。保留构建来源信息、部署标记和告警时间段，以便团队将候选构件与先前构件进行比较。只有候选构件在有代表性的流量下通过既定健康门槛后，才能继续推进。确认数据库和消息架构变更仍兼容回滚路径，因为应用回滚无法撤销不兼容的数据变更。计时器只能测量经过的时间，不能衡量服务健康状况。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-canary-rollback-gates",
+  "type": "branch",
+  "title": "健康证据未达标时停止金丝雀发布",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "首个生产金丝雀流量切片触发了约定的错误告警，尽管构建和测试均已通过。计时器到期后，流水线应继续推进吗？",
+      "choices": [
+        {
+          "label": "按计划推进，因为候选构件通过了 CI，且金丝雀运行时间已达到计划时长。",
+          "verdict": "avoid",
+          "outcome": "更多用户会受到已经未通过生产健康门槛的候选构件影响。",
+          "explain": "经过时间和 CI 成功都不能凌驾于生产告警失败之上。停止推广，并执行既定回滚或流量切回。"
+        },
+        {
+          "label": "停止推广，保留告警和部署证据，并通过经过测试的回滚路径切回流量。",
+          "verdict": "best",
+          "outcome": "金丝雀影响范围保持有限，同时团队保留诊断候选构件所需的证据。",
+          "explain": "金丝雀推进应由实测健康状况决定。保留构建来源信息、部署标记和告警时间段，调查清楚后再进行下一次推广。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "应用回滚已经就绪，但候选版本也更改了数据库架构。发布负责人应验证什么条件？",
+      "choices": [
+        {
+          "label": "假设流水线回滚会随应用构件自动还原数据库。",
+          "verdict": "avoid",
+          "outcome": "回滚后，先前版本的应用可能会遇到无法使用的架构。",
+          "explain": "构件回滚并不意味着数据库也会回滚。发布设计必须分别说明架构兼容性和数据恢复方案。"
+        },
+        {
+          "label": "确认架构仍兼容先前版本的应用，或已具备经过测试的数据恢复路径。",
+          "verdict": "best",
+          "outcome": "回滚计划同时考虑应用代码及其读取的数据结构。",
+          "explain": "应用回滚本身无法安全撤销不兼容的架构变更。发布前应采用兼容的分阶段架构变更，或证明恢复路径已通过测试。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 每环境重建工件，使生产运行未经测试比特。
 - 数据库迁移模式变更无法按流量回滚，却选蓝绿。
 - 金丝雀无告警阈值晋级，推进成定时器而非证据。
 - 每阶段共享宽泛管理员角色给流水线。
 - 周五笔记本发布，回滚定义为服务器备份恢复。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 建一次，跨阶段晋级同一工件。
 - 部署策略匹配回滚和观测需要。
 - 错误和延迟告警把关推进，风险需要处批准。
 - 按阶段作用域流水线身份，保护工件血统。
 - 数据库变更保持向后兼容，使代码回滚仍可行。
+:::
 
 ## 总结
 

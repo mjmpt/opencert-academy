@@ -1,14 +1,50 @@
 ---
 id: sap-l-5.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: es
-title: "Diseño de infraestructura como código: plantillas, módulos y patrones reutilizables"
-summary: "Las plantillas son la fuente auditable de verdad. Los parámetros llevan la variación de entorno; los módulos llevan la reutilización. Los conjuntos de cambios previsualizan el impacto antes de ejecutar. La detección de deriva vuelve visibles los cambios manuales. Los secretos pertenecen a un almacén de secretos, no a plantillas."
+title: 'Diseño de infraestructura como código: plantillas, módulos y patrones reutilizables'
+summary: Las plantillas son la fuente auditable de verdad. Los parámetros llevan la variación de entorno; los módulos llevan la reutilización.
+  Los conjuntos de cambios previsualizan el impacto antes de ejecutar. La detección de deriva vuelve visibles los cambios manuales. Los secretos
+  pertenecen a un almacén de secretos, no a plantillas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 La ingeniería construye cada entorno a mano en la consola. Producción se parcheó en sitio durante un incidente, staging difiere de producción en formas no documentadas, y una cuenta nueva tarda seis semanas de tickets en llegar a un estado conocido. Usted necesita un diseño de infraestructura como código con plantillas revisadas, entornos parametrizados y módulos reutilizables que vuelvan reproducibles los entornos.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +94,25 @@ Paso 4: active la detección de deriva en una programación, alarme ante deriva,
 | Conjuntos de cambios y escaneo | Previsualización y comprobación de política antes de aplicar | Actualizaciones destructivas sorpresa a producción |
 | Detección programada de deriva | Las ediciones en consola se vuelven defectos visibles | Producción parcheada en sitio y olvidada |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un cambio revisado de plantilla propone una configuración de almacenamiento público e incluye una contraseña de base de datos como valor predeterminado de un parámetro. ¿Qué debería exigir la persona revisora antes de aprobar el cambio de infraestructura?
+Rechace la exposición pública salvo que un requisito aprobado la justifique y elimine la contraseña de la plantilla. Guarde el secreto en un almacén de secretos administrado y conceda a la función de implementación o de carga de trabajo solo el acceso que necesita. Revise el conjunto de cambios para conocer el impacto real en los recursos, valide la plantilla y las comprobaciones de políticas, y luego promueva el mismo artefacto revisado por los entornos. Los parámetros deben expresar variaciones ambientales que no sean secretas. La plantilla y su historial de cambios siguen siendo la fuente de verdad auditable.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Construir producción en la consola y documentarla después de memoria.
 - Bifurcar una plantilla por entorno hasta que staging y producción codifiquen sistemas distintos.
 - Guardar contraseñas de bases de datos como parámetros planos de plantilla en control de versiones.
 - Aplicar actualizaciones de pila sin conjuntos de cambios en recursos de producción con estado.
 - Aceptar la deriva como normal en lugar de corregirla mediante la plantilla.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Defina infraestructura en plantillas revisadas y parametrizadas bajo control de versiones.
 - Componga pilas por capa con salidas que fluyen a pilas consumidoras.
 - Despliegue líneas base entre cuentas y Regions con StackSets.
 - Valide, escanee y previsualice cambios con conjuntos de cambios antes de aplicar.
 - Detecte y corrija deriva en una programación.
+:::
 
 ## Resumen
 

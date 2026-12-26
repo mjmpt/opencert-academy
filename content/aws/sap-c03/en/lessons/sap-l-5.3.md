@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A checkout service fails slowly for forty minutes while dashboards show green servers. CPU is normal, nobody traces which downstream slowed, application logs sit on instances that were replaced, and the first customer signal is a social media post. You need observability design across metrics, logs and traces with service level objectives that tell operators what users actually experience.
+:::
 
 ## What you need to know
 
@@ -90,23 +90,71 @@ Step 4: define the checkout SLO and error budget, create multi window burn rate 
 | CloudTrail and flow logs | Who called what and where traffic flowed | Data event scope and query volume |
 | SLO burn rate alarms | Are we spending the error budget dangerously | Dashboard sprawl without owners |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict Checkout latency rises for 40 minutes while server CPU remains normal, and replaced instances no longer hold the relevant application logs. What should the on-call team use to locate the user-visible failure?
+Start with symptom signals such as checkout error ratio and latency percentiles, then inspect traces for the slow downstream hop. Search centralized structured logs by trace or correlation identifier and compare the affected requests with deployment markers. Host CPU being normal does not rule out a blocked dependency, connection-pool saturation, or retry amplification. Define an SLO-linked burn alert and retain logs beyond instance life so the incident evidence remains available. Attach the service owner and runbook to the alert.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-c03-checkout-observability-triage",
+  "type": "branch",
+  "title": "Trace the checkout symptom across signals",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Checkout latency is elevated while host CPU remains normal. Which evidence should the on-call inspect first to locate the user-visible failure?",
+      "choices": [
+        {
+          "label": "Compare checkout latency and error-rate signals, then inspect traces for the slow downstream hop.",
+          "verdict": "best",
+          "outcome": "The investigation starts from customer symptoms and follows the request to the dependency consuming time.",
+          "explain": "Normal host CPU does not rule out a slow dependency or connection-pool saturation. SLO-linked latency and error signals establish impact, and traces identify the slow hop.",
+          "next": "second"
+        },
+        {
+          "label": "Wait for CPU to cross its threshold before opening application telemetry.",
+          "verdict": "avoid",
+          "outcome": "The on-call may miss a user-impacting failure that does not saturate host CPU.",
+          "explain": "Infrastructure utilization is diagnostic context, not a substitute for user-facing latency and error signals. Trace the affected request path while the symptom is present."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The affected instances were replaced, and their local logs are gone. How should the team investigate the requests that exceeded the latency objective?",
+      "choices": [
+        {
+          "label": "Restart the remaining instances and rely on a new sample of local logs.",
+          "verdict": "avoid",
+          "outcome": "The original incident evidence remains unavailable and restarting can erase more diagnostic context.",
+          "explain": "Local logs do not survive replacement reliably. Central structured logs with correlation identifiers should be retained so the team can find records for the slow traces."
+        },
+        {
+          "label": "Query centralized structured logs by trace or correlation identifier and compare the affected requests with deployment markers.",
+          "verdict": "best",
+          "outcome": "The team can connect retained request details to the slow dependency and any recent change.",
+          "explain": "Central log retention preserves evidence beyond instance life. Correlation identifiers connect logs to traces, and deployment markers help distinguish a change-related incident from a dependency issue."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Alarming on host CPU while user facing error and latency signals stay unmeasured.
 - Leaving application logs on instances that Auto Scaling replaces during incidents.
 - High cardinality custom metrics per user or order that explode cost without insight.
 - Tracing at full sample on every path regardless of volume and budget.
 - Creating alarms with no owner, runbook or routing to the service team.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Alarm on user symptom metrics derived from SLOs.
 - Ship structured logs centrally with correlation identifiers and retention tiers.
 - Trace requests across services to find the slow hop.
 - Route every alarm to an owner with a runbook link.
 - Design signal retention and cardinality for cost as well as insight.
+:::
 
 ## Summary
 

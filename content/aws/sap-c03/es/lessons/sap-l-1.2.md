@@ -1,14 +1,60 @@
 ---
 id: sap-l-1.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: es
-title: "Integración de servicios administrados de AI y ML en arquitecturas de producción"
-summary: "Los servicios administrados de AI convierten tareas estándar de extracción y análisis en llamadas a API. SageMaker sirve para modelos personalizados entrenados con sus datos y desplegados como endpoints. Los umbrales de confianza y las colas de revisión humana protegen la calidad ante entradas inciertas. Guardar los resultados una vez evita repetir el coste de llamadas y hace los resultados reproducibles. El diseño de coste y privacidad pertenece a la integración, no a lo posterior."
+title: Integración de servicios administrados de AI y ML en arquitecturas de producción
+summary: Los servicios administrados de AI convierten tareas estándar de extracción y análisis en llamadas a API. SageMaker sirve para modelos
+  personalizados entrenados con sus datos y desplegados como endpoints. Los umbrales de confianza y las colas de revisión humana protegen la calidad
+  ante entradas inciertas. Guardar los resultados una vez evita repetir el coste de llamadas y hace los resultados reproducibles. El diseño de
+  coste y privacidad pertenece a la integración, no a lo posterior.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: 2026-12-10
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract (AWS)
+  checked: 2026-12-10
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe (AWS)
+  checked: 2026-12-10
+  expect:
+  - transcribe
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2 (AWS)
+  checked: 2026-12-10
+  expect:
+  - lex v2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística recibe correos de clientes, documentos aduaneros como imágenes y grabaciones de llamadas. El personal analista abre cada elemento a mano, copia campos a una hoja de cálculo y etiqueta el sentimiento para un informe mensual. La empresa quiere automatización para extraer campos de documentos, etiquetar sentimiento y entidades, detectar etiquetas en imágenes de paquetes dañados y convertir voz a texto en llamadas, sin construir modelos por su cuenta. Usted necesita una arquitectura que llame servicios administrados de AI dentro del flujo de aplicación existente y que gestione fallos, coste y privacidad con sensatez.
+:::
 
 ## Lo que necesita saber
 
@@ -57,23 +103,29 @@ Paso 4: la generación de informes lee las salidas validadas y almacenadas en lu
 | Voz a texto para grabaciones | API administrada de Amazon Transcribe | El vocabulario o las reglas de hablantes necesitan personalización |
 | Una predicción propia desde sus datos | El servicio administrado no encaja | Entrenamiento y alojamiento de endpoint con SageMaker |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión resuelta: mantener separados los resultados del servicio y los datos comerciales aprobados
 
-## Errores comunes
+En el flujo de logística, cada tipo de entrada se ajusta a un servicio administrado distinto: los formularios aduaneros escaneados requieren extracción de campos, las grabaciones requieren transcripción, las imágenes de paquetes requieren etiquetas y el texto de correo puede clasificarse por sentimiento o entidades. La decisión operativa no consiste solo en elegir qué API llamar. Conserva el objeto de origen y su identidad, guarda la respuesta del servicio como resultado derivado y valida los campos obligatorios antes de que la hoja de cálculo o el informe los utilice. Ante un vencimiento del tiempo de espera, reintenta el mismo elemento mediante un paso acotado del flujo de trabajo, en vez de reiniciar todo el lote diario. Un resultado de baja confianza o con formato incorrecto debe enviarse a una cola de revisión humana con la referencia del origen y el motivo, sin convertirse silenciosamente en un campo confiable. Haz seguimiento del volumen de solicitudes, el costo por tipo de documento, la tasa de reintentos y el porcentaje enviado a revisión. Para proteger la privacidad, limita el acceso a las entradas y salidas sin procesar al grupo operativo. Crea una copia de análisis con controles independientes y oculta los datos personales cuando corresponda. Esto permite rastrear el origen cuando un analista cuestiona un campo y evita que una respuesta del servicio se considere autoritativa sin validación.
 
+:::predict Un escaneo aduanero se procesa dos veces después de un vencimiento temporal del tiempo de espera, y el informe generado ahora muestra dos envíos. ¿Cómo debe impedir el flujo de trabajo que lleguen datos incorrectos al informe?
+Usa el objeto de origen y el ID del manifiesto como clave de procesamiento estable, haz idempotentes los reintentos y guarda por separado el resultado sin procesar del servicio y los campos validados. Exige comprobaciones de esquema y confianza antes de publicar un resultado. Envía las extracciones ambiguas o con formato incorrecto a revisión humana y haz que los informes lean solo el resultado validado.
+:::
+
+:::warning Errores comunes
 - Llamar un servicio administrado de AI y escribir su salida sin procesar directo en el sistema de registro, sin comprobación de confianza ni ruta de revisión humana.
 - Enviar datos personales sin clasificar a un almacén analítico porque el servicio de extracción los devolvió, en lugar de enmascarar y separar copias.
 - Volver a ejecutar llamadas de AI en cada generación de informe en lugar de guardar las salidas una vez.
 - Desplegar un endpoint personalizado de SageMaker sin supervisión de deriva, así la calidad decae sin aviso.
 - Ignorar las diferencias de coste entre lotes y modo síncrono en trabajos atrasados grandes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asigne tareas estándar a servicios administrados de AI y reserve SageMaker para modelos personalizados.
 - Diseñe preparación de entrada, validación, umbrales de confianza y revisión humana en torno a cada llamada de AI.
 - Guarde entradas, salidas y versión del servicio juntos para poder reproducir y auditar cualquier resultado.
 - Controle el coste con modos por lotes, deduplicación, caché y resultados almacenados.
 - Use roles de IAM, cifrado y minimización de datos en cargas que procesan datos de negocio mediante servicios de AI.
+:::
 
 ## Resumen
 

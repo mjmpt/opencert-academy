@@ -1,14 +1,48 @@
 ---
 id: sap-l-5.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: zh-hans
-title: "设计基础设施即代码：模板、模块和可复用模式"
-summary: "模板是可审计事实来源。 参数承载环境变体，模块承载复用。 变更集执行前预览影响。 漂移检测使手工编辑可见。 机密属于机密存储，不属于模板。"
+title: 设计基础设施即代码：模板、模块和可复用模式
+summary: 模板是可审计事实来源。 参数承载环境变体，模块承载复用。 变更集执行前预览影响。 漂移检测使手工编辑可见。 机密属于机密存储，不属于模板。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 工程师在控制台手工构建每环境。生产在事故中被原地打补丁，预发布以未记录方式不同于生产，新账户要六周工单才达已知状态。您需要基础设施即代码设计，带经评审模板、参数化环境和可复用模块，使环境可复现。
+:::
 
 ## 核心知识
 
@@ -58,23 +92,25 @@ aws cloudformation create-stack --stack-name prod-network --template-body file:/
 | 变更集和扫描 | 应用前预览和政策检查 | 生产意外破坏性更新 |
 | 计划漂移检测 | 控制台编辑成可见缺陷 | 生产原地补丁被忘记 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 经过审核的模板变更拟启用存储公开访问，并将数据库密码作为参数默认值嵌入。批准基础设施变更前，审核人员应要求什么？
+除非获批需求有充分依据，否则应拒绝公开访问，并从模板中移除密码。将密钥存入受管密钥存储，并仅向部署角色或工作负载角色授予所需权限。检查变更集对资源的实际影响，验证模板和策略检查，然后将同一份已审核构件逐步发布到各环境。参数应表示非敏感的环境差异。模板及其变更历史仍是可审计的事实来源。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 控制台建生产，事后凭记忆记录。
 - 每环境分叉模板，直至预发布和生产编码不同系统。
 - 数据库密码存版本控制中普通模板参数。
 - 有状态生产资源不带变更集应用堆栈更新。
 - 接受漂移为正常，而非经模板更正。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 在经评审、参数化、版本控制的模板中定义基础设施。
 - 按层组合堆栈，输出流向消费堆栈。
 - 以 StackSets 跨账户 Region 部署基线。
 - 应用前以变更集验证、扫描和预览变更。
 - 按计划检测和更正漂移。
+:::
 
 ## 总结
 

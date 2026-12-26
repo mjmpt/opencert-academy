@@ -1,14 +1,59 @@
 ---
 id: sap-l-2.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: pt-br
-title: "Arquiteturas de conformidade para cargas reguladas: estruturas, proteção de dados e ciclo de vida"
-summary: "O escopo de auditoria segue os dados regulados para onde as cópias forem. O Macie responde onde os dados sensíveis realmente estão. Ferramentas centrais compartilhadas podem atender escopos regulados separados. Retenção e descarte são controles com evidência, e não limpeza doméstica. Caminhos de quebra-vidro precisam de alarmes e revisão para continuar comprováveis."
+title: 'Arquiteturas de conformidade para cargas reguladas: estruturas, proteção de dados e ciclo de vida'
+summary: O escopo de auditoria segue os dados regulados para onde as cópias forem. O Macie responde onde os dados sensíveis realmente estão. Ferramentas
+  centrais compartilhadas podem atender escopos regulados separados. Retenção e descarte são controles com evidência, e não limpeza doméstica.
+  Caminhos de quebra-vidro precisam de alarmes e revisão para continuar comprováveis.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie (AWS)
+  checked: 2026-12-10
+  expect:
+  - macie
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: Amazon Inspector (AWS)
+  checked: 2026-12-10
+  expect:
+  - inspector
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/detective/latest/adminguide/what-is-detective.html
+  title: What is Amazon Detective (AWS)
+  checked: 2026-12-10
+  expect:
+  - detective
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um provedor de tecnologia de saúde e um processador de pagamentos com cartão compartilham uma única equipe de plataforma. Os dois enfrentam auditorias externas, uma para o tratamento de dados de saúde e outra para controles de cartão de pagamento, e os dois armazenam dados regulados nas mesmas contas que dados comuns de aplicativo. A equipe precisa de segregação, descoberta de dados sensíveis, evidência de vulnerabilidade e retenção que satisfaça dois calendários de auditoria diferentes. Você precisa de uma arquitetura de conformidade que separe escopos regulados sem duplicar a plataforma inteira.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +104,71 @@ Passo 4: aplique políticas de ciclo de vida e de Object Lock por conjunto de da
 | Tratamento de vulnerabilidades | Análise de risco e evidência de correção | Evidência trimestral de varredura interna e externa |
 | Ciclo de vida dos dados | Procedimentos de retenção e descarte | Limites de retenção e prova de descarte seguro |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma descoberta do Macie identifica um número de cartão de pagamento em um bucket de uso geral. O bucket está criptografado e não tem acesso público. Qual é a próxima ação de conformidade?
+Trate a descoberta como um problema de posicionamento de dados fora do escopo, embora a criptografia e os controles de privacidade estejam habilitados. Identifique o responsável pelo conjunto de dados, determine se o objeto deve ser movido para a conta regulamentada dedicada ou excluído conforme a política de retenção e registre a decisão, o responsável e a data limite. Após a correção, repita a descoberta e guarde o resultado como evidência. A criptografia reduz a exposição, mas não restabelece a segregação de contas nem restringe o escopo da auditoria. Verifique também se cópias de backup e réplicas seguem as mesmas regras de localização aprovadas e atualize o inventário de dados para que futuras varreduras confirmem o limite pretendido.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-macie-data-disposition",
+  "type": "branch",
+  "title": "Decida o destino dos dados confidenciais e comprove o limite regulamentado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O Macie encontra um número de cartão de pagamento em um bucket S3 de uso geral. O bucket está criptografado e não tem acesso público. O que o responsável pelos dados deve fazer em seguida?",
+      "choices": [
+        {
+          "label": "Considere suficientes a criptografia e o bloqueio do acesso público e encerre a descoberta como estando em conformidade.",
+          "verdict": "avoid",
+          "outcome": "O objeto confidencial continua em uma conta e um bucket fora do limite regulamentado pretendido.",
+          "explain": "A criptografia e os controles de acesso público reduzem a exposição, mas não resolvem o posicionamento dos dados nem o escopo da auditoria. Identifique o responsável e decida se a política exige mover ou excluir o objeto."
+        },
+        {
+          "label": "Identifique o responsável pelo conjunto de dados, escolha uma transferência ou exclusão conforme a política e registre a decisão e a data limite.",
+          "verdict": "best",
+          "outcome": "A descoberta tem uma decisão atribuída a um responsável que coloca o objeto no escopo aprovado ou o remove conforme as regras de retenção.",
+          "explain": "O Macie identifica onde há dados confidenciais. O responsável deve aplicar a decisão sobre retenção e limite da conta. Registre a decisão para que a correção possa ser verificada.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O objeto foi movido ou excluído. Que evidências o responsável pela conformidade deve verificar antes de encerrar a descoberta?",
+      "choices": [
+        {
+          "label": "Repita a descoberta e verifique se backups e réplicas seguem as mesmas regras aprovadas de localização e retenção.",
+          "verdict": "best",
+          "outcome": "O responsável verifica se a descoberta original foi resolvida e se cópias não mantiveram a mesma lacuna de escopo.",
+          "explain": "A decisão fica incompleta se um backup ou uma réplica ainda mantiver os dados fora do limite aprovado. Guarde o resultado da descoberta de acompanhamento e as evidências da localização das cópias."
+        },
+        {
+          "label": "Encerre a descoberta assim que o objeto principal deixar de aparecer no bucket original.",
+          "verdict": "avoid",
+          "outcome": "A equipe pode não perceber cópias retidas ou não ter provas de que a decisão final seguiu a política.",
+          "explain": "A visualização de um único objeto não comprova que a descoberta esteja limpa em todas as cópias nem que a ação de retenção exigida tenha sido registrada. Verifique a decisão e guarde as evidências antes de encerrar."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Misturar dados regulados e comuns em buckets compartilhados, o que expande o escopo de auditoria para tudo.
 - Executar a descoberta de dados uma vez antes de uma auditoria e perder dados sensíveis que chegam depois.
 - Tratar um relatório de varredura de vulnerabilidades como remediação, com achados envelhecendo além dos prazos de auditoria.
 - Manter backups e réplicas fora das Regions aprovadas enquanto a primária permanece dentro do escopo.
 - Usar o acesso de quebra-vidro rotineiramente, sem alarme nem revisão pós-uso.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Segregue dados regulados em contas dedicadas, com controles preventivos mais estritos.
 - Mapeie cada requisito de estrutura para um mecanismo, um controle detectivo e evidência retida.
 - Execute a descoberta do Macie continuamente e remedie dados sensíveis fora do escopo.
 - Governe retenção, Object Lock, cópias de backup e exclusão segura por conjunto de dados.
 - Mantenha a evidência contínua, para que as auditorias amostrem o histórico em vez de acionarem projetos.
+:::
 
 ## Resumo
 

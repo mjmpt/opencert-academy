@@ -1,13 +1,51 @@
 ---
 id: sap-l-5.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.4
 lang: ja
-title: "運用自動化とレジリエントシステムの設計：ランブック、自己回復、イベント駆動対応"
-summary: "ランブックはレビューされた運用コードです。 試行制限は回復ループが障害を増幅することを止めます。 スコープロールは自動化影響範囲を制限します。 診断なし置換は欠陥を隠します。 人間は新しい判断を保ち、自動化は繰り返しを保ちます。"
+title: 運用自動化とレジリエントシステムの設計：ランブック、自己回復、イベント駆動対応
+summary: ランブックはレビューされた運用コードです。 試行制限は回復ループが障害を増幅することを止めます。 スコープロールは自動化影響範囲を制限します。 診断なし置換は欠陥を隠します。 人間は新しい判断を保ち、自動化は繰り返しを保ちます。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What is Amazon EventBridge (AWS)
+  checked: 2026-12-10
+  expect:
+  - eventbridge
+- url: https://docs.aws.amazon.com/lambda/latest/dg/welcome.html
+  title: What is AWS Lambda (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws lambda
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 オペレーターは同じインシデントステップを手作業で繰り返します。ハングしたサービスを再起動し、期限切れ証明書をローテーションし、キューをドレインし、アカウントをまたいでフリートをパッチします。スクリプトはノート PC 1 台に存在し、すべての実行がオンコール担当者に依存します。ランブックを符号化し、既知失敗を安全に回復し、新しい判断を人間に残す運用自動化が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +96,25 @@ aws events put-rule --name checkout-auto-remediation --event-pattern file://patt
 | イベント駆動スケーリング | キュー深さとスケジュールベース需要 | 最大同時性とコストアラーム |
 | キルスイッチ機能フラグ | 本番の壊れた機能経路 | フラグ変更監査と所有者レビュー |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict アラームを受けた修復処理が、障害中のサービスを毎分再起動します。しかしエラー率は下がらず、置き換えられる容量は増え続けています。自動化の責任者は何を変更すべきですか？
+同じ処理の繰り返しを止め、試行回数の上限、同時実行数の上限、明確なエスカレーション条件を設けて運用手順を制限します。さらにインスタンスを再起動する前に、デプロイの不具合や依存先の障害が健全性シグナルの原因か確認します。対象を限定したロールとターゲットタグを使い、各実行を監査履歴に記録して、ロールバックまたは停止の動作を明示します。解決していないインシデントは、関連するダッシュボードと運用手順書の情報を添えて担当者に引き継ぎます。修復は既知の障害モードに対処するものであり、不明な問題を増幅させてはいけません。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 欠陥デプロイメントに対して試行制限なしに再起動ループを自動化すること。
 - すべてのアカウントをまたぐ広い管理者ロールでランブックを実行すること。
 - ヘルスチェックに失敗し続けるデプロイメント欠陥を隠しながらインスタンスを回復すること。
 - バージョン管理と監査の外にノート PC スクリプトとしてランブックを保持すること。
 - 承認や停止条件なしに、アラームから破壊的自動化をトリガーすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スコープロール付きバージョン管理 Automation ランブックとして繰り返し手順を符号化します。
 - EventBridge を通してアラームとスケジュールから安全な是正をトリガーします。
 - 試行制限、同時性上限、エスカレーションですべての自動化を制限します。
 - 欠陥が空転するのではなく表面化するよう、自己回復とロールバックシグナルを組み合わせます。
 - 是正時間を測定し、繰り返し手作業ステップをランブックへ昇格させます。
+:::
 
 ## まとめ
 

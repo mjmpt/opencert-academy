@@ -1,13 +1,48 @@
 ---
 id: sap-l-3.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.1
 lang: ja
-title: "コンピューティング向け AWS 価格モデルの設計：On-Demand、Reserved、Savings Plans、Spot"
-summary: "On-Demand は柔軟性を買い、コミットメントは割引ベースラインを買います。 Spot は中断向けに設計された場合にのみ安全です。 Savings Plans はコンピューティングのドル額をコミットし、Reserved Instances は形状をコミットします。 コミットメントの前にライツサイジングしなければ、割引は無駄を固定します。 カバレッジと無駄は継続的なガバナンスメトリクスです。"
+title: コンピューティング向け AWS 価格モデルの設計：On-Demand、Reserved、Savings Plans、Spot
+summary: On-Demand は柔軟性を買い、コミットメントは割引ベースラインを買います。 Spot は中断向けに設計された場合にのみ安全です。 Savings Plans はコンピューティングのドル額をコミットし、Reserved Instances は形状をコミットします。
+  コミットメントの前にライツサイジングしなければ、割引は無駄を固定します。 カバレッジと無駄は継続的なガバナンスメトリクスです。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html
+  title: What are Savings Plans (AWS)
+  checked: 2026-12-10
+  expect:
+  - savings plans
+- url: https://aws.amazon.com/ec2/pricing/on-demand/
+  title: Amazon EC2 On-Demand pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - on-demand
+  - pricing
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 あるプラットフォームは安定ベースラインで 120 台の EC2 インスタンスを、夜間バッチが 300 台までバーストして実行しています。すべてのインスタンスが On-Demand で、財務部門はなぜ安定ベースラインが何年もの予測可能な使用に全文価格を払うのか尋ね、すべてを Spot へ移して節約しようとする試みは容量中断中にバッチ失敗を起こしました。予測可能性にコミットメントを合わせ、容量リスクにワークロード許容度を合わせるコンピューティング購買設計が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +92,72 @@ aws autoscaling create-auto-scaling-group --auto-scaling-group-name orders-web -
 | 混在 Web 層 | コミット済みベースラインと On-Demand バースト | ステートレス層でゾーンをまたぐ Auto Scaling |
 | 急速に変化するインスタンス形状 | 固定的な Reserved 形状より Savings Plans | ファミリー、サイズ、リージョンをまたぐ柔軟性 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 適正化レビューでは、計算処理群が6か月間ほぼ同じ基準負荷で稼働していますが、提案された契約はピーク負荷を対象にし、最近のインスタンスサイズは変更予定です。購入担当者は今どの範囲を契約すべきですか。
+適正化と互換性の確認後に測定した安定基準負荷だけを契約します。不確実なピークは柔軟なオンデマンド容量で賄い、現在のピークを固定するのではなく、インスタンス変更後にカバー率を再評価します。
+:::
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "sap-l-3.1-branch",
+  "type": "branch",
+  "title": "契約範囲を選ぶ",
+  "prompt": "各判断点の証拠を読み、それに合った対応を選びます。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "コストデータには安定した基準負荷、季節的なピーク、今後のインスタンスファミリー変更が示されています。FinOps 責任者は今回のレビューでどの購入判断を承認すべきですか。",
+      "choices": [
+        {
+          "label": "適正化後の安定基準負荷だけを契約し、ファミリー変更を測定するまでは不確実なピーク需要を柔軟に賄います。",
+          "verdict": "best",
+          "outcome": "季節的なピークに契約料金を払わず、測定済みの安定需要をカバーできます。",
+          "explain": "不確実なピークは柔軟なままにし、インスタンスファミリー変更を測定後に契約を再検討します。",
+          "next": "second"
+        },
+        {
+          "label": "予定されているファミリー変更を確認する前に、固定的なインスタンス予約で現在のピークを契約します。",
+          "verdict": "avoid",
+          "outcome": "需要とインスタンスファミリーへの適合性がどちらも不確かなまま、予約でピーク容量を固定してしまいます。",
+          "explain": "固定構成では、適正化や移行後に未使用の契約が残ることがあります。まず基準負荷と互換性を確認します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "適正化によって安定基準負荷が減り、使用量は元の予測を下回って安定しています。カバーを更新する前に、所有者は何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "現在の使用量と互換性からカバー率を再計算し、確認済みの基準負荷だけを契約します。",
+          "verdict": "best",
+          "outcome": "更新後の購入は、縮小した安定基準負荷と現在のファミリー互換性を反映します。",
+          "explain": "契約を更新する前に現在の使用量と互換性の証拠を使い、不確実な需要は柔軟に保ちます。"
+        },
+        {
+          "label": "現在の使用量やインスタンスファミリー適合性を確認せず、元の予測契約を更新します。",
+          "verdict": "avoid",
+          "outcome": "適正化によって不要かもしれないと判明した容量まで更新してしまいます。",
+          "explain": "元の予測は測定済みの削減と予定されたファミリー変更より前のものなので、更新の確かな根拠にはなりません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 過大インスタンスに 3 年コミットし、大規模に無駄を割り引くこと。
 - 中断処理なしに予測可能なステートフルサービスを Spot で実行すること。
 - コンテナへ移行しようとしているフリートに 固定的な Reserved 形状を買うこと。
 - ファミリーとタグごとの利用率をコストデータから読まずに購買モデルを混在させること。
 - 中央カバレッジや無駄レビューなしに、すべてのアカウントにコミットメントを買わせること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 価格モデルを予測可能性と中断許容度に合わせます。
 - 互換場所では Graviton オプションを含め、コミット前にライツサイズします。
 - 柔軟なベースラインコミットメントには Savings Plans を、設計された障害許容には Spot を使用します。
 - コストと使用データからカバレッジを予測し、四半期ごとにレビューします。
 - 購買権限を中央集権し、カバレッジと無駄にアラームを付けます。
+:::
 
 ## まとめ
 

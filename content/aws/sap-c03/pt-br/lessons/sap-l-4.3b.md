@@ -1,14 +1,54 @@
 ---
 id: sap-l-4.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.3
 lang: pt-br
-title: "Operações resilientes: margem de capacidade, backups funcionais e procedimentos de continuidade"
-summary: "A margem é dimensionada pela falha que ela deve sobreviver. Um exercício de restauração converte a política de backup em evidência de recuperação. O acesso preparado com antecedência decide a velocidade do incidente. Direitos de exclusão de backup são uma fronteira de segurança. Procedimentos de continuidade são operações, e não documentos."
+title: 'Operações resilientes: margem de capacidade, backups funcionais e procedimentos de continuidade'
+summary: A margem é dimensionada pela falha que ela deve sobreviver. Um exercício de restauração converte a política de backup em evidência de
+  recuperação. O acesso preparado com antecedência decide a velocidade do incidente. Direitos de exclusão de backup são uma fronteira de segurança.
+  Procedimentos de continuidade são operações, e não documentos.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-what-ec2-auto-scaling.html
+  title: Amazon EC2 Auto Scaling (AWS)
+  checked: 2026-12-10
+  expect:
+  - auto scaling
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um serviço passa na revisão de disponibilidade no papel: duas zonas, backups automatizados, e um runbook. Uma evacuação real de zona mostra então a zona sobrevivente a 95 por cento de capacidade, uma restauração de backup leva seis horas porque ninguém a ensaiou, e o engenheiro de plantão não tem permissão para escalar a conta standby. Você precisa de um projeto de resiliência operacional em que margem, prova de restauração e acesso são projetados antes de serem necessários.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +99,71 @@ Passo 4: pré-autorize conjuntos de permissões de plantão para as contas de pr
 | Templates de decisão e comunicação | Donos nomeados para failover e status | Linha do tempo do exercício revista pelos interessados |
 | Margem de cotas | Limites de serviço e de dependência elevados antes do pico | Inventário de cotas, com datas de revisão |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Após a perda de uma Availability Zone, a frota restante opera a 92 por cento da capacidade testada e um exercício de restauração não consegue descriptografar o backup na conta de recuperação. O que o responsável pela continuidade deve fazer antes de declarar que o projeto está pronto?
+Trate os dois resultados como lacunas de prontidão. Dimensione e valide capacidade excedente suficiente para o cenário declarado de perda de componentes, e confirme que a conta de recuperação tem o acesso necessário à chave antes do próximo exercício de restauração. Teste uma restauração representativa na conta e na Região previstas e registre o tempo de recuperação obtido, o ponto de dados recuperado e as verificações do serviço. Restrinja as permissões de exclusão e alteração de chave a funções confiáveis. Um cronograma de backup documentado ou um valor nominal de capacidade não comprova que o caminho de recuperação funciona.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-continuity-capacity-restore",
+  "type": "branch",
+  "title": "Comprove a capacidade e a recuperação de backups durante uma falha",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Após a perda de uma Availability Zone, a frota restante alcança 92 por cento da capacidade testada. O que o responsável pela continuidade deve fazer antes de considerar o projeto pronto?",
+      "choices": [
+        {
+          "label": "Aceite o resultado porque o serviço permaneceu online durante este exercício.",
+          "verdict": "avoid",
+          "outcome": "O projeto demonstrou pouca capacidade excedente para um aumento adicional da demanda ou outra falha de componente.",
+          "explain": "Sobreviver a um exercício não comprova capacidade suficiente para o cenário de falha declarado. Compare a carga observada com a demanda necessária e valide uma meta segura de capacidade excedente."
+        },
+        {
+          "label": "Meça a capacidade restante em relação à carga necessária, defina uma meta de capacidade excedente e repita o teste de perda.",
+          "verdict": "best",
+          "outcome": "A equipe pode demonstrar se a frota restante sustenta o nível de serviço necessário após a perda testada.",
+          "explain": "A capacidade excedente precisa ser dimensionada para a falha que o projeto afirma suportar. Registre a carga do teste, a capacidade restante e o resultado percebido pelo usuário. Depois, valide a meta revisada em um exercício.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Há um backup, mas o exercício de restauração anterior não conseguiu descriptografá-lo na conta de recuperação. Qual é a próxima evidência necessária?",
+      "choices": [
+        {
+          "label": "Considere a lacuna resolvida depois de confirmar que a tarefa de backup foi concluída com êxito.",
+          "verdict": "avoid",
+          "outcome": "A equipe ainda não tem evidências de que a conta de recuperação consiga descriptografar ou restaurar os dados.",
+          "explain": "Uma tarefa de backup concluída com êxito não testa as permissões de recuperação, o acesso à chave, a duração da restauração nem a usabilidade da aplicação. É preciso repetir e documentar o teste da condição de restauração que falhou."
+        },
+        {
+          "label": "Restaure uma cópia representativa na conta e na Região previstas, valide o acesso à chave e as verificações do serviço, e registre o tempo de recuperação.",
+          "verdict": "best",
+          "outcome": "A equipe testa todo o caminho de recuperação, incluindo a dependência da chave e um resultado de serviço utilizável.",
+          "explain": "Uma política de backup não comprova a recuperação. Confirme que a identidade de recuperação pode usar a chave necessária, execute a restauração e registre o tempo obtido e as evidências de validação."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Dimensionar a capacidade mínima para a carga média, de modo que a zona sobrevivente sobrecarrega após uma evacuação.
 - Contar trabalhos de backup como prova de recuperação, sem nenhuma restauração cronometrada em uma conta isolada.
 - Descobrir durante um incidente que o plantão não tem permissão na conta standby.
 - Permitir que administradores de carga excluam backups e cópias de cofres na mesma conta.
 - Elevar cotas de terceiros e de serviço apenas depois que o incidente de pico começa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Dimensione a capacidade para o cenário de sobrevivência, e não para as médias.
 - Prove a recuperação com restaurações cronometradas em contas isoladas.
 - Pré-autorize o acesso a incidentes entre as contas de produção e de standby.
 - Proteja os backups centralmente das equipes cujo comprometimento eles protegem.
 - Exercite evacuação, acesso e comunicação juntos.
+:::
 
 ## Resumo
 

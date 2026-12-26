@@ -1,14 +1,60 @@
 ---
 id: sap-l-3.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: es
-title: "Arquitectura de costes de almacenamiento y bases de datos: estratificación de sistemas de extremo a extremo"
-summary: "La estratificación une el tiempo de retención con la frecuencia de acceso. Cada ubicación de copia pertenece a la misma matriz. La capacidad inactiva de warehouse y desarrollo es desperdicio de programación. Las copias de seguridad necesitan ciclo de vida y caducidad como los primarios. La eliminación programada es un control de coste y riesgo."
+title: 'Arquitectura de costes de almacenamiento y bases de datos: estratificación de sistemas de extremo a extremo'
+summary: La estratificación une el tiempo de retención con la frecuencia de acceso. Cada ubicación de copia pertenece a la misma matriz. La capacidad
+  inactiva de warehouse y desarrollo es desperdicio de programación. Las copias de seguridad necesitan ciclo de vida y caducidad como los primarios.
+  La eliminación programada es un control de coste y riesgo.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html
+  title: What is Amazon Redshift (AWS)
+  checked: 2026-12-10
+  expect:
+  - redshift
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma de datos aterriza archivos sin procesar en S3, los mantiene calientes durante siete años, los copia cada noche a Redshift con clústeres siempre activos, respalda cada snapshot dos veces entre Regions, y sirve una API de informes desde la base de datos transaccional. El gasto total de almacenamiento y bases de datos crece mientras nadie puede indicar la necesidad de retención por conjunto de datos. Usted necesita un diseño de estratificación de extremo a extremo donde cada nivel justifique su coste con una necesidad indicada de retención y acceso.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +105,25 @@ Paso 4: alinee el ciclo de vida y las reglas de copia de bóvedas de AWS Backup 
 | Copias por conjunto de datos | Ciclo de vida de bóveda ajustado al objetivo de recuperación | Una prueba de restauración prueba que funciona una ruta más fría |
 | Datos caducados | Eliminación programada en cada ubicación de copia | Sin revisión necesaria, la eliminación es la política |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Una revisión de copias de seguridad detecta varias instantáneas antiguas sin propietario de carga de trabajo vinculado, mientras que el plan de recuperación aún exige un punto de restauración reciente para un sistema de producción. ¿Qué medida de costos es segura?
+Asocie cada instantánea con su carga de trabajo y requisito de recuperación, conserve los puntos de restauración exigidos por la política aprobada y pida a los propietarios que confirmen las copias sin vínculo antes de caducarlas. Aplique controles de ciclo de vida solo después de que una prueba de restauración confirme que la cadena conservada cumple los objetivos de recuperación.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Estratificar el bucket primario mientras copias olvidadas entre Regions siguen facturando.
 - Ejecutar clústeres nocturnos de informes las veinticuatro horas incluidas noches inactivas.
 - Retener bases de datos no productivas a tamaño y programación de producción por inercia.
 - Mantener datos más allá de la retención porque la eliminación nunca se programó en ningún lugar.
 - Elegir niveles de archivo sin probar la ruta de restauración y su tiempo de recuperación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Construya una matriz de retención y acceso que cubra primarios, warehouses, copias y réplicas.
 - Imponga niveles con reglas de ciclo de vida, políticas de bóvedas de copia y programaciones de capacidad.
 - Valore el precio de la capacidad de warehouse y bases de datos por ventanas reales de uso.
 - Cadque datos en cada ubicación cuando termine la retención.
 - Pruebe restauraciones frías para que los ahorros de archivo sean reales.
+:::
 
 ## Resumen
 

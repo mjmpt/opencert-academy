@@ -1,14 +1,60 @@
 ---
 id: sap-l-1.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.5
 lang: zh-hans
-title: "按访问模式选择存储与数据库服务"
-summary: "S3 是对象，EBS 是块，EFS 与 FSx 是共享文件。 RDS 与 Aurora 服务关系工作负载，DynamoDB 大规模服务键访问。 专用存储存在于搜索、图、文档和仓库。 副本滞后和分区热点是设计约束，不是意外。 题干中的访问模式决定服务，而不是熟悉程度。"
+title: 按访问模式选择存储与数据库服务
+summary: S3 是对象，EBS 是块，EFS 与 FSx 是共享文件。 RDS 与 Aurora 服务关系工作负载，DynamoDB 大规模服务键访问。 专用存储存在于搜索、图、文档和仓库。 副本滞后和分区热点是设计约束，不是意外。 题干中的访问模式决定服务，而不是熟悉程度。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html
+  title: What is Amazon Elastic File System (AWS)
+  checked: 2026-12-10
+  expect:
+  - elastic file system
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个平台支持产品目录、用户会话、夜间报表、一个遗留文件共享和带混合读的面向客户 API。当前设计把一切放在一个关系实例和一台大文件服务器上。报表拖慢 API，文件锁阻塞剪辑人员，会话读取成本过高。您需要由访问模式而不是熟悉程度驱动的服务选择。
+:::
 
 ## 核心知识
 
@@ -56,23 +102,29 @@ aws dynamodb create-table --table-name sessions --attribute-definitions Attribut
 | 任意规模键值查询 | DynamoDB | 按主键无服务器访问条目 |
 | 全文搜索和日志分析 | OpenSearch Service | 关系扫描无法匹配的倒排索引搜索 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 案例复盘：将事务路径与各类支撑模式分别规划
 
-## 常见误区
+平台的症状表明，服务选型迎合的是基础设施便利，而不是访问行为。先做简要盘点：会话读取需要基于键的低延迟路径；目录 API 需要事务型权威数据源；编辑人员需要共享文件语义；报告需要分析型扫描；旧文件共享则需要迁移或兼容性决策。只有先定义键设计、过期时间以及会话不存在时的处理方式，才迁移会话数据。关系一致性和联接不可或缺时，将事务保留在 RDS 或 Aurora 上；避免在 API 高峰期间把报告扫描也压到同一个主库上。只读副本或数据仓库副本可以服务报告，同时要记录业务对数据新鲜度的要求。EFS 或合适的 FSx 选项可用来解决并发文件访问，方式不同于 S3 对象存储；生命周期分层可以降低已完成制品的成本，但应在方案中说明取回特性。仅在测得热点读取后添加 ElastiCache，并测试缓存未命中时回退到数据库的路径。迁移后按访问模式检查 API 延迟、锁争用、副本延迟、缓存命中率和成本。
 
+:::predict 报告扫描拖慢客户 API，文件锁让编辑人员停滞，会话查询也给关系型主库带来负担；架构审核应提出怎样的服务映射？
+按访问模式拆分：关系型事务保留在 RDS 或 Aurora 上，通过只读副本或数据仓库副本处理报告，使用 EFS 或合适的 FSx 服务支持共享文件，并采用专为此设计的 DynamoDB 模式存储基于键的会话。只有测得热点读取后才考虑 ElastiCache，并验证缓存未命中时的处理路径。
+:::
+
+:::warning 常见误区
 - 团队熟悉 SQL，就把每种访问模式强行放一个关系实例。
 - 把需要锁和目录语义的文件直接存为 S3 对象。
 - 把一个 EBS 卷挂到许多实例并期待共享文件行为。
 - 需要主库的读写一致流却从异步副本读取。
 - 设计 DynamoDB 键时不考虑真实流量形态下的热点分区。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按接口、共享模型和生命周期行为匹配存储。
 - 按主导查询模式匹配数据库：键、关系、搜索、图或扫描。
 - 把分析读与事务主库分离。
 - 尊重服务性能行为，例如副本滞后和分区分布。
 - 在应用附近缓存热点读，并测试缓存未命中路径。
+:::
 
 ## 总结
 

@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: pt-br
-title: "Pipelines DevSecOps: varredura, assinatura, portões de política e tratamento de segredos"
-summary: "O estágio acionável mais cedo é dono de cada verificação. Um segredo commitado é rotacionado, e não apenas removido do commit mais recente. Registros privados e assinatura protegem as entradas do build. Barreiras de execução sustentam os portões do pipeline, e não os substituem. Exceções precisam de donos e datas de expiração."
+title: 'Pipelines DevSecOps: varredura, assinatura, portões de política e tratamento de segredos'
+summary: O estágio acionável mais cedo é dono de cada verificação. Um segredo commitado é rotacionado, e não apenas removido do commit mais recente.
+  Registros privados e assinatura protegem as entradas do build. Barreiras de execução sustentam os portões do pipeline, e não os substituem.
+  Exceções precisam de donos e datas de expiração.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um pipeline implanta em minutos, mas não varre nada. Uma biblioteca vulnerável alcançou a produção, um desenvolvedor commitou uma chave de API que o pipeline fielmente enviou, e um template de infraestrutura abriu o armazenamento para a internet até uma regra do Config notar, semanas depois. Você precisa de controles DevSecOps colocados no pipeline, onde eles param defeitos, com barreiras de execução como rede de segurança em vez de primeira linha.
+:::
 
 ## O que você precisa saber
 
@@ -59,23 +99,25 @@ Passo 4: roteie os achados de produção do Inspector e do Security Hub para o b
 | Assinatura de artefatos e registros privados | Entradas de build adulteradas ou não aprovadas | Delimitação de função de implantação e auditoria do CloudTrail |
 | Portões de aprovação em mudanças arriscadas | Impacto não revisado em produção | Pré-visualização do conjunto de mudanças e alarmes de implantação |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Um analisador encontra uma credencial de nuvem em um arquivo de compilação versionado, e a confirmação mais recente remove a sequência de texto. O que o responsável pelo pipeline deve fazer antes de considerar o achado resolvido?
+Presuma que a credencial pode ter sido exposta. Revogue-a ou troque-a no serviço emissor, analise as evidências de uso e transfira a busca futura de segredos para um serviço aprovado de armazenamento de segredos, com uma função restrita à etapa. Remover a sequência mais recente não apaga a confirmação anterior nem invalida a credencial. Registre o responsável pelo incidente e a data de expiração de qualquer exceção. Depois, adicione uma barreira de verificação de segredos suficientemente cedo para impedir que outra credencial entre no histórico. Mantenha a assinatura dos artefatos e os controles do registro no pipeline para preservar a procedência da compilação.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Varrer mensalmente após a implantação e chamar o relatório de controle.
 - Guardar credenciais de implantação em variáveis de ambiente de build visíveis nos logs.
 - Bloquear todo achado de baixa severidade, até as equipes contornarem o pipeline para enviar.
 - Aceitar achados de scanner de template público como exceções, sem expiração.
 - Proteger o pipeline com uma única função ampla de administrador, para todos os estágios.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Condicione a promoção à varredura no momento de build de código, dependências, segredos e imagens.
 - Mantenha os segredos do pipeline num armazenamento de segredos, sob funções delimitadas por estágio.
 - Verifique a proveniência dos artefatos com assinatura e registros privados.
 - Imponha a política de infraestrutura como código na revisão, com redes de SCP e Config.
 - Retroalimente os achados de execução ao backlog do pipeline, com métricas de envelhecimento.
+:::
 
 ## Resumo
 

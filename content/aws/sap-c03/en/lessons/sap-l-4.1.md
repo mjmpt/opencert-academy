@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer with 80 applications plans to exit its data centre in eighteen months. The programme team has a spreadsheet of servers, no agreed migration patterns, and enthusiasm for rewriting everything at once. Finance wants a phased plan with funding tied to milestones. You need a migration strategy built on assessment, pattern selection per application and a funded mobilisation that proves waves before committing the estate.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,72 @@ Step 4: execute production waves through the factory, gate each wave on rehearsa
 | Refactor | Differentiating product fails at cloud patterns | Highest investment, phased by value slices |
 | Retire or retain | Redundant or constrained by regulation | Retain carries a revisit date, retire is immediate scope reduction |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict Portfolio discovery finds an application with a data centre exit deadline, unresolved upstream dependencies, and a landing zone pilot that has not yet tested rollback. Should it enter the next production wave?
+Do not place it in a production wave yet. Refresh dependency evidence, complete landing zone and rollback proof in a representative pilot, then select and justify the application’s migration pattern and gate its wave on owner acceptance.
+:::
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sap-l-4.1-branch",
+  "type": "branch",
+  "title": "Gate the migration wave",
+  "prompt": "Read the evidence at each decision point and choose the action that matches it.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Discovery lists an application with unresolved dependencies. Its landing zone pilot has not tested rollback. Should it proceed to production migration?",
+      "choices": [
+        {
+          "label": "Start replication now because the data centre exit deadline is more important than wave readiness evidence.",
+          "verdict": "avoid",
+          "outcome": "Replication would begin while dependencies and rollback readiness are unresolved.",
+          "explain": "A deadline does not replace dependency discovery or a representative rollback test; hold the workload until the wave gate is met."
+        },
+        {
+          "label": "Hold it from the production wave, refresh dependencies, and complete representative pilot and rollback evidence first.",
+          "verdict": "best",
+          "outcome": "The application stays out of production migration until its dependencies and rollback path are understood.",
+          "explain": "Refresh the dependency map and collect pilot and rollback results before approving a production wave.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the pilot proves the landing zone, the owner confirms the application is stable and has no differentiation case for redesign, but the exit deadline is close. Which migration proposal fits?",
+      "choices": [
+        {
+          "label": "Rehost with a documented post-migration optimization backlog and an owner acceptance gate.",
+          "verdict": "best",
+          "outcome": "Rehosting fits a stable application with no current redesign case and a close exit deadline, while preserving optimization as tracked follow-up work.",
+          "explain": "Record the optimization backlog and owner gate so migration speed does not erase the later improvement work."
+        },
+        {
+          "label": "Refactor the application before migration despite no differentiation need and a close deadline.",
+          "verdict": "avoid",
+          "outcome": "An unneeded redesign adds scope and time without evidence that it supports the close exit deadline.",
+          "explain": "Choose refactor when a business or technical differentiation case supports it; the stated evidence favors a bounded rehost proposal."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Starting server replication before discovery, landing zone and wave dependency planning exist.
 - Assigning refactor to every application because cloud native sounds modern.
 - Ignoring retire candidates, which shrink waves and funding needs for free.
 - Skipping a pilot wave and scaling an unproven factory to production applications.
 - Scheduling waves by server list order without dependency mapping.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess the estate and build the business case before movement begins.
 - Select a migration pattern per application from the 7 Rs with evidence.
 - Mobilise landing zone, skills and tooling, then prove them with a pilot wave.
 - Run repeatable waves through a migration factory with readiness gates.
 - Defer optimisation explicitly for rehosted workloads instead of losing it.
+:::
 
 ## Summary
 

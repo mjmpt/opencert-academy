@@ -1,13 +1,51 @@
 ---
 id: sap-l-2.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: ja
-title: "責任ある AI ガバナンス：ML システムの評価、監視、人間による監督"
-summary: "公平性メトリクスは承認において精度メトリクスのそばに置かれます。 ドリフト監視はヘルスチェックが見逃す世界の変化を検出します。 上書きは欠陥ではなく、学習シグナルとガバナンス証拠です。 シャドースコアリングは候補モデルが判断する前にそれを証明します。 過去の判断の再現性には、バージョン管理されたモデルとデータが必要です。"
+title: 責任ある AI ガバナンス：ML システムの評価、監視、人間による監督
+summary: 公平性メトリクスは承認において精度メトリクスのそばに置かれます。 ドリフト監視はヘルスチェックが見逃す世界の変化を検出します。 上書きは欠陥ではなく、学習シグナルとガバナンス証拠です。 シャドースコアリングは候補モデルが判断する前にそれを証明します。 過去の判断の再現性には、バージョン管理されたモデルとデータが必要です。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある貸し手は申請をレビュー対象としてフラグ付けするために機械学習モデルを使用しています。規制当局は、モデルが保護グループをまたいでバイアスについてどうテストされたか、入力データがドリフトすると何が起きるか、誰がフラグを上書きできるか、申請者が人間の判断をどう得られるかを尋ねます。データサイエンスチームはノートブックとデプロイ済みエンドポイントを持ちますが、形式的監視もレビュートレイルもありません。学習データから上書き挙動までモデルライフサイクルをカバーするガバナンスが必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,23 +96,25 @@ aws sagemaker describe-endpoint --endpoint-name lending-review --region us-east-
 | 人間監督 | 理由コード、レビュアー上書き、不服申立て経路 | 根拠とレビュアーを持つ上書きログ |
 | 定期アシュアランス | 独立所有者によるスケジュール再検証 | 再検証レポートと変更承認 |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 融資モデル全体の正確度は安定していますが、Model Monitor が、入力分布が学習時の基準と異なる新しい申込チャネルを検知し、そのチャネルでは審査担当者による上書きが増えています。自動判断を許可する前に、リスク責任者は何をすべきですか。
+該当チャネルの自動判断を一時停止し、案件を人による審査に回し、モデルと入力の証拠を保持して、分布の変化と上書き傾向を調査します。修正済みモデルをシャドー比較で復帰させるか判断する前に、最近の代表的なデータで品質とサブグループ間の公平性を再検証します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 保護グループ向け結果を決して測定せずに、平均精度でデプロイすること。
 - サーバー健全性のみを監視し、入力ドリフトが判断を気付かずに劣化させること。
 - 理由コード、人間レビュー、不服申立て経路なしにモデルを自動拒否させること。
 - 新バージョン向けバイアス評価を繰り返さずに、最近のデータで再学習すること。
 - 調査向けにモデルバージョンと学習スナップショットを復旧不能な状態に保持すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 承認前に、代表的保持データでバイアス、説明可能性、精度を評価します。
 - アラーム付き対応プレイブックで本番ドリフトと予測品質を監視します。
 - 判断設計に人間レビュー、理由コード、不服申立て経路を保ちます。
 - 過去の任意の判断を再現できるよう、モデルとデータをバージョン管理します。
 - 独立したモデルリスク所有権と定期再検証を割り当てます。
+:::
 
 ## まとめ
 

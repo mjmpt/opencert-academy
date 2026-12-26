@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A group expands from one account to 40 accounts created by different teams over two years. Nobody can say which accounts hold production data, logging differs per account, and three teams each invented their own tagging and naming rules. Leadership wants a landing zone with central guardrails, delegated administration, and a repeatable way to create accounts that arrive compliant. You need an organisation design built around organisational units and preventive controls.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: implement account factory vending with Identity Center permission sets, 
 | Control Tower guardrails | Baseline preventive and detective controls | Must do controls on every enrolled account |
 | Account factory | Repeatable compliant account creation | Permission sets, logging and tags applied at vending |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict An application team reports intermittent timeouts after a release. CloudWatch shows a sharp rise in target response time, while CPU remains steady and target health checks pass. What should the incident lead inspect next?
+Inspect request traces and dependency metrics for the affected time window, then compare load balancer target response time with application and downstream service latency. Healthy checks and steady CPU do not rule out a slow database call, connection pool exhaustion or a dependency queue. Use correlated logs and traces to locate the wait, and review the release change record before modifying capacity. If the evidence points to a downstream bottleneck, scale or repair that dependency and validate end to end latency. Keep the alarm, trace sample and recovery time in the incident record so the next capacity decision follows observed behaviour rather than a CPU-only assumption.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Running production workloads in the management account because its root bypasses most guardrails.
 - Designing OUs to mirror team names while SCP needs follow risk and environment instead.
 - Treating Control Tower enrolment as automatic compliance with no customisations or drift remediation.
 - Creating accounts manually with different logging and tagging each time.
 - Deploying detective Config rules without any preventive SCP guardrails.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Structure accounts into OUs by governance scope and keep the management account empty.
 - Delegate administration per service to member accounts such as the security account.
 - Use Control Tower guardrails and account factory vending for born compliant accounts.
 - Layer preventive SCPs with detective Config and Security Hub baselines.
 - Share resources centrally with RAM instead of duplicating them per account.
+:::
 
 ## Summary
 

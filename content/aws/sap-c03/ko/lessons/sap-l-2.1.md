@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.1
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.1
 lang: ko
-title: "아이덴티티 보안 아키텍처 설계: 보안 주체, 페더레이션 및 최소 권한"
-summary: "사람은 페더레이션하고, 워크로드는 역할을 수임하며, 키는 예외입니다. 임시 자격 증명은 만료되어 유출 손상을 제한합니다. 권한 집합은 직무를 계정에 중앙 매핑합니다. 경계는 위임 관리자가 과잉 권한을 발행하는 것을 막습니다. Access Analyzer가 발견한 미사용 액세스는 보관하지 말고 제거해야 합니다."
+title: '아이덴티티 보안 아키텍처 설계: 보안 주체, 페더레이션 및 최소 권한'
+summary: 사람은 페더레이션하고, 워크로드는 역할을 수임하며, 키는 예외입니다. 임시 자격 증명은 만료되어 유출 손상을 제한합니다. 권한 집합은 직무를 계정에 중앙 매핑합니다. 경계는 위임 관리자가 과잉 권한을 발행하는 것을 막습니다. Access
+  Analyzer가 발견한 미사용 액세스는 보관하지 말고 제거해야 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html
+  title: IAM roles (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam roles
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html
+  title: AWS multi-factor authentication in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - multi-factor authentication
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html
+  title: Access keys for IAM users (AWS)
+  checked: 2026-12-10
+  expect:
+  - access keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 직원 300명과 AWS 계정 20개를 가진 회사가 여전히 프로젝트마다 공유 관리자 액세스 키 하나를 위키에 저장해 사용합니다. 전 계약자는 떠난 뒤 몇 달이 지나도 키가 동작하고, 역할을 만들 수 있는 개발자는 역할에 전체 관리자 권한을 부여할 수 있습니다. 리더십은 사람 단일 로그인, 워크로드 단기 자격 증명, 각 직무로 제한한 권한을 요구합니다. 상시 키를 제거하고 권한 상승을 막는 아이덴티티 아키텍처가 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -58,23 +98,71 @@ aws iam simulate-principal-policy \
 | IAM 역할 세션 | EC2, ECS, Lambda 및 CI 시스템 워크로드 | 임시 자격 증명 자동 교체 |
 | 키를 가진 IAM 사용자 | 소유자와 만료를 갖춘 레거시 예외 | 장기, 교체하고 모니터링하거나 제거 |
 
-표는 이 레슨의 결정 지름길입니다. 시나리오를 표와 대조해 읽고, 익숙하게 들리는 행이 아니라 티켓에 명시된 제약에 맞는 행을 명시하십시오.
+:::predict 기업용 ID 공급자에서 계약자 계정은 비활성화했지만, 오래된 IAM 액세스 키가 여전히 계정 목록에 나타납니다. 관리자는 무엇을 해야 하며 향후 직원 접근은 어떻게 처리해야 합니까?
+계약자 키를 비활성화하고 제거한 다음, CloudTrail과 자격 증명 보고서에서 예외 처리가 필요한 사용 흔적이 더는 없는지 확인하십시오. 직원은 IAM Identity Center 권한 집합을 직무 그룹에 연결해 접근하게 하고, ID 공급자를 통해 MFA를 적용하십시오. 워크로드는 범위가 제한된 역할을 맡아 임시 자격 증명을 받아야 합니다. 역할 권한 경계로 위임된 역할 생성을 제한하고, 별도의 신뢰받는 팀만 해당 경계를 변경하도록 하십시오. 이렇게 하면 확인된 두 문제가 모두 해결됩니다. 퇴사 처리가 중앙에서 이뤄지고, 역할 생성으로 무제한 권한을 얻을 수 없게 됩니다. 이전 후 마지막 사용 정보와 정책 활동을 검토해 직무에 필요하지 않은 권한을 줄이십시오.
+:::
 
-## 흔한 실수
+```oca-lab
+{
+  "id": "sap-c03-identity-key-offboarding",
+  "type": "branch",
+  "title": "퇴사 처리의 공백을 막고 위임된 역할을 제한하십시오",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "기업용 ID 공급자에는 계약자가 비활성화된 것으로 표시되지만, 해당 사람의 IAM 액세스 키는 계정 목록에서 여전히 활성 상태입니다. 관리자가 가장 먼저 해야 할 일은 무엇입니까?",
+      "choices": [
+        {
+          "label": "지금 키를 비활성화하고 사용 증거를 보존하십시오. 승인된 종속성이 있는지 확인한 뒤 점검이 끝나면 키를 제거하십시오.",
+          "verdict": "best",
+          "outcome": "이전 계약자는 더는 활성 키를 사용할 수 없으며, 팀은 정당한 워크로드가 키에 의존하는지 기록합니다.",
+          "explain": "ID 공급자 계정을 비활성화해도 별도의 IAM 액세스 키는 비활성화되지 않습니다. 키를 비활성화하고 CloudTrail 및 자격 증명 사용 증거를 조사한 뒤, 문서화된 종속성을 해결하고 자격 증명을 제거하십시오.",
+          "next": "second"
+        },
+        {
+          "label": "ID 공급자 계정은 이미 비활성화했으므로 다음 정기 교체 시점까지 키를 활성 상태로 둡니다.",
+          "verdict": "avoid",
+          "outcome": "퇴사한 사람은 여전히 사용할 수 있는 자격 증명을 가지고 있으며, 이 자격 증명은 ID 공급자의 비활성화 조치에 포함되지 않습니다.",
+          "explain": "IAM 액세스 키는 AWS에 직접 인증하며, 연동된 ID가 비활성화된 후에도 사용 가능할 수 있습니다. 키 자체를 즉시 통제하고 증거에 따라 제거해야 합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "팀에서 애플리케이션 역할을 만들 수 있고, 설계상 권한 경계로 해당 역할을 제한해야 합니다. 누가 경계 자체를 변경할 수 있어야 합니까?",
+      "choices": [
+        {
+          "label": "배포에 더 많은 권한이 필요할 때마다 각 역할 생성자가 경계를 수정하거나 제거하도록 허용합니다.",
+          "verdict": "avoid",
+          "outcome": "위임된 역할 생성자가 자신이 부여할 수 있는 권한을 제한하도록 마련된 상한을 제거할 수 있습니다.",
+          "explain": "같은 주체가 경계를 변경할 수 있다면 안전장치가 위임된 역할 생성을 제한하지 못합니다. 경계 변경은 별도의 신뢰받는 보안 역할이 맡고 검토하도록 하십시오."
+        },
+        {
+          "label": "경계 변경은 별도의 신뢰받는 팀이 맡고, 새로 만든 역할이 승인된 상한을 넘지 않는지 확인하십시오.",
+          "verdict": "best",
+          "outcome": "애플리케이션 팀은 경계가 적용된 역할을 만들 수 있고, 별도의 권한 주체가 안전장치 변경을 통제합니다.",
+          "explain": "권한 경계는 역할이 받을 수 있는 최대 권한을 제한합니다. 경계 변경 권한을 분리하면 이 한도가 유지되고, 검토를 통해 배포된 역할이 이를 준수하는지 확인할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - 직원 변경을 견디고 귀속할 수 없는 위키에 프로젝트마다 관리자 키 하나를 공유합니다.
 - 역할 생성자가 어떤 정책이든 연결하게 두면 역할 생성이 관리자 생성이 됩니다.
 - 액세스 키를 코드, 컨테이너 이미지 또는 인스턴스 사용자 데이터에 저장합니다.
 - 넓은 직무 정책을 부여하고 마지막 사용 데이터를 검토해 가지치기하지 않습니다.
 - 로그인은 페더레이션하되 기본으로 모든 그룹에 관리자 권한 집합을 부여합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 루트 사용자를 키 없이 MFA 보호 상태로 비상 작업 전용으로 유지합니다.
 - 계정과 직무별 권한 집합과 함께 Identity Center로 사람을 페더레이션합니다.
 - 임시 자격 증명과 범위 지정 신뢰 정책을 갖춘 역할로 워크로드를 실행합니다.
 - Access Analyzer, 조건, 경계 및 검토 루프로 최소 권한을 달성합니다.
 - 역할 생성과 정책 연결 주변 상승 작업을 제어합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,61 @@
 ---
 id: sap-l-4.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: pt-br
-title: "Implementação de recuperação de desastres: failover de DNS, dados entre Regions e runbooks de recuperação"
-summary: "O TTL de DNS decide com que rapidez os clientes honram o failover. Verificações de integridade devem sondar a prontidão real, e não a abertura da porta. A promoção sem cerca arrisca dados de cérebro dividido. Runbooks sob controle de mudanças vencem a recuperação improvisada. O retorno à Region primária faz parte do projeto."
+title: 'Implementação de recuperação de desastres: failover de DNS, dados entre Regions e runbooks de recuperação'
+summary: O TTL de DNS decide com que rapidez os clientes honram o failover. Verificações de integridade devem sondar a prontidão real, e não a
+  abertura da porta. A promoção sem cerca arrisca dados de cérebro dividido. Runbooks sob controle de mudanças vencem a recuperação improvisada.
+  O retorno à Region primária faz parte do projeto.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um projeto de standby morno existe no papel em uma segunda Region. Durante o exercício anual, o DNS ainda apontava para o primário com falha por vinte minutos, o banco de dados do standby estava atrasado em relação a mudanças de esquema da produção, e os operadores improvisaram etapas de promoção a partir de mensagens de chat. Você precisa de disciplina de implementação para failover de tráfego, promoção de dados e runbooks automatizados, que torne a recuperação um procedimento ensaiado.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +105,71 @@ Passo 4: exercite trimestralmente, com cenários rotativos, cronometre cada fase
 | Mesmo pipeline nas duas Regions | Deriva de esquema no standby | Relatório de paridade de versões de implantação |
 | Runbook automatizado de promoção | Etapas improvisadas sob pressão | Log cronometrado de execução do runbook |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Durante um exercício regional, as verificações de integridade do Route 53 passam porque a porta da instância em espera está aberta, mas a prontidão da aplicação é desconhecida e o atraso da replicação é de 22 minutos, acima do RPO de 15 minutos. O operador deve promover a instância em espera?
+Não. Uma porta aberta não comprova que a aplicação está pronta, e o atraso medido excede o objetivo aceito de perda de dados. Mantenha a instância primária como autoridade enquanto a equipe valida a prontidão da aplicação e investiga o atraso. Use o limite de interrupção do runbook, isole a instância primária antiga antes de qualquer promoção e só promova depois que o responsável pelos dados aceitar um estado medido dentro do limite do RPO. Registre separadamente os tempos de detecção, decisão, promoção e recuperação dos clientes. Uma mudança de DNS, por si só, não torna segura uma promoção de dados arriscada.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-dns-recovery-gate",
+  "type": "branch",
+  "title": "Condicione a promoção regional à prontidão e à segurança dos dados",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A porta da instância em espera responde, mas o endpoint de prontidão ainda não foi verificado e o atraso da replicação é de 22 minutos, acima do RPO de 15 minutos. O que o líder do incidente deve fazer?",
+      "choices": [
+        {
+          "label": "Mantenha a instância primária como autoridade, verifique a prontidão da aplicação e resolva o atraso ou aceite-o explicitamente dentro do limite do RPO.",
+          "verdict": "best",
+          "outcome": "A equipe mantém uma autoridade de dados conhecida enquanto verifica a prontidão do serviço e o ponto de recuperação medido.",
+          "explain": "A promoção exige tanto a prontidão da aplicação quanto um estado de dados aceito. Compare o atraso medido com o limite do RPO e registre a decisão do responsável antes de prosseguir.",
+          "next": "second"
+        },
+        {
+          "label": "Promova agora porque a verificação de integridade do DNS detecta uma porta aberta.",
+          "verdict": "avoid",
+          "outcome": "O tráfego pode chegar a uma aplicação que não está pronta, enquanto a promoção excede a janela aceita de perda de dados.",
+          "explain": "Uma sondagem de porta não comprova a prontidão da aplicação, e 22 minutos de atraso estão fora do RPO de 15 minutos. Suspenda a promoção até que os critérios do runbook sejam atendidos."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A Região primária começa a responder novamente enquanto os operadores preparam a instância em espera. O que precisa acontecer antes que a instância em espera aceite gravações?",
+      "choices": [
+        {
+          "label": "Isole a instância primária antiga seguindo as etapas de isolamento aprovadas. Em seguida, siga o runbook de promoção e verifique a nova instância gravável.",
+          "verdict": "best",
+          "outcome": "Durante a transição, somente uma Região continua autorizada a aceitar gravações.",
+          "explain": "Uma instância primária que retorna, mas continua isolada por uma partição, pode gerar gravações divergentes. O runbook precisa isolar a instância gravável antiga antes de promover a instância em espera. Depois, verifique a instância gravável escolhida e o caminho da aplicação."
+        },
+        {
+          "label": "Permita que as duas Regiões aceitem gravações até que os caches de DNS expirem. Depois, compare os registros.",
+          "verdict": "avoid",
+          "outcome": "O processo de recuperação pode gerar dados divididos antes que os clientes passem a usar um único endpoint.",
+          "explain": "O TTL do DNS não isola uma instância gravável de banco de dados. Impeça gravações simultâneas usando a etapa de isolamento aprovada antes da promoção."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Definir um TTL longo em registros de failover e culpar o DNS quando os usuários permanecem no endpoint com falha.
 - Promover um standby cujo esquema está atrasado em relação à produção, por migrações não aplicadas.
 - Promover sem cercar um primário particionado, criando gravações divergentes.
 - Manter as etapas de promoção em mensagens de chat em vez de runbooks versionados.
 - Exercitar apenas a restauração do banco de dados, enquanto o DNS e o escalonamento do aplicativo ficam não testados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Acione o failover de tráfego com verificações de integridade e valores curtos de TTL.
 - Implante e migre as duas Regions a partir de um único pipeline, para evitar deriva.
 - Cerque o primário antigo antes de promover o standby.
 - Codifique a promoção, os testes de fumaça e as notificações em runbooks de automação.
 - Exercite o caminho completo e registre os objetivos alcançados por fase.
+:::
 
 ## Resumo
 

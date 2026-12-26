@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.1b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.1
 lang: zh-hans
-title: "运维基础设施即代码：漂移、更新、替换和多账户部署"
-summary: "漂移是流程信号，不只是资源状态。 有状态资源替换行为必须预览。 百分比推出界定基础设施影响半径。 堆栈删除是数据治理决定。 控制台路径受限时流水线保持权威。"
+title: 运维基础设施即代码：漂移、更新、替换和多账户部署
+summary: 漂移是流程信号，不只是资源状态。 有状态资源替换行为必须预览。 百分比推出界定基础设施影响半径。 堆栈删除是数据治理决定。 控制台路径受限时流水线保持权威。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html
+  title: CloudFormation StackSets concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - stacksets
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html
+  title: What is CloudFormation (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudformation
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+- url: https://docs.aws.amazon.com/cdk/v2/guide/home.html
+  title: What is the AWS CDK (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws cdk
+  - cloud development kit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 平台团队采用模板，随后发现三大实时问题。事故修复在控制台做，漂移告警周周响，堆栈更新试图替换生产数据库，网络修复滚到 40 账户意味着四十次手工部署。您需要处理漂移、保护有状态资源、并把跨账户部署作一次受控运维的 IaC 运维。
+:::
 
 ## 核心知识
 
@@ -59,23 +99,25 @@ aws cloudformation create-change-set --stack-name prod-data --change-set-name re
 | 删除和替换政策 | 更新或移除意外数据丢失 | 按资源意图保留、快照或阻断 |
 | 仅流水线生产访问 | 时间压力绕评审 | IAM 限制加应急日志 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 堆栈偏差检查发现生产数据库曾在控制台中被手动调整大小，而拟议的模板更新显示将替换该数据库。应用更新前，运维人员应怎么做？
+暂停更新，并将已部署状态与预期模板协调一致。检查变更集以及有状态数据库的替换行为，确认备份和恢复证据，并为任何必要的替换窗口取得负责人批准。通过受治理的模板路径修正偏差，并根据资源情况设置保护措施和分阶段发布。若偏差修正可能替换承载数据的基础设施，不要将其视为无害操作。记录获批的目标状态，并在部署后验证。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 接受周漂移为背景噪声，而非更正意图。
 - 无变更集预览把模板更新直应用于生产数据库。
 - 全并发无金丝雀范围把网络模板部署四十账户。
 - 删数据保留和依赖堆栈从未查的堆栈。
 - 允许拥有堆栈生产账户例行控制台变更。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按计划检测漂移，按决定而非习惯更正它。
 - 以变更集和替换政策预览有状态堆栈变更。
 - 分阶段百分比以 StackSets 扇出基线。
 - 生产变更限制流水线，带日志应急例外。
 - 编码或回退紧急控制台变更闭事故回路。
+:::
 
 ## 总结
 

@@ -1,14 +1,61 @@
 ---
 id: sap-l-2.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: es
-title: "Diseño de arquitecturas para cumplir requisitos de cumplimiento: registro, residencia y evidencia"
-summary: "Los trails centrales sobreviven al compromiso de una cuenta de carga. Prevención, detección y evidencia son tres capas separadas. La residencia incluye cada copia de los datos, no solo la principal. Los eventos de datos se limitan a almacenes sensibles para controlar coste. La retención debe cubrir la ventana de auditoría o la evidencia desaparece."
+title: 'Diseño de arquitecturas para cumplir requisitos de cumplimiento: registro, residencia y evidencia'
+summary: Los trails centrales sobreviven al compromiso de una cuenta de carga. Prevención, detección y evidencia son tres capas separadas. La
+  residencia incluye cada copia de los datos, no solo la principal. Los eventos de datos se limitan a almacenes sensibles para controlar coste.
+  La retención debe cubrir la ventana de auditoría o la evidencia desaparece.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/what_is_cloudtrail.html
+  title: What is AWS CloudTrail (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html
+  title: CloudTrail concepts (AWS)
+  checked: 2026-12-10
+  expect:
+  - management events
+  - data events
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  title: Blocking public access to Amazon S3 storage (AWS)
+  checked: 2026-12-10
+  expect:
+  - block public access
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de pagos debe probar a su regulador que las personas administradoras se autentican con MFA, que la actividad de API se registra durante un año en Region, que los datos de tarjetas nunca salen de Regions aprobadas, y que la exposición pública del almacenamiento es imposible por política. Las personas auditoras muestrearán cuentas sin aviso. Usted necesita una arquitectura donde los controles de cumplimiento sean preventivos, detectivos y probatorios a la vez.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +105,25 @@ Paso 4: active paquetes de conformidad de Config y estándares de Security Hub e
 | Sin rutas de exfiltración que eludan | Políticas de endpoint y bucket por organización | Eventos de datos de CloudTrail en almacenes sensibles |
 | Muestreo de auditoría sin carrera | Retención alineada con la ventana de auditoría | Evaluaciones de Audit Manager desde evidencia automática |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La persona auditora solicita pruebas de que un bucket de almacenamiento permaneció privado durante todo el trimestre. La configuración actual cumple los requisitos, pero una cuenta no conserva el historial de configuración. ¿Qué brecha de evidencia persiste?
+El estado actual solo demuestra la configuración presente. Sin historial conservado, no permite establecer el estado del bucket en fechas anteriores seleccionadas para la muestra. Habilita y conserva el registro de AWS Config para los tipos de recursos pertinentes, centraliza ese historial y preserva en el archivo de registros la evidencia de CloudTrail sobre cambios de API. Usa un control preventivo, como una SCP o Block Public Access, para reducir la posibilidad de exposición pública, y una regla de detección para informar de desviaciones. Valida también el periodo de conservación y los controles de acceso del propio almacén de evidencia. Así, la persona auditora puede comparar los estados de configuración muestreados con los eventos de cambio y demostrar la prevención y la detección a lo largo del tiempo.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Registrar en un bucket en la misma cuenta de carga que una persona administradora bajo investigación puede alterar.
 - Contar la Region del recurso principal para residencia y olvidar copias de seguridad, réplicas y copias de registros.
 - Activar reglas detectivas sin ninguna SCP preventiva, así estados no conformes se crean libremente y se hallan después.
 - Activar eventos de datos para cada almacén con alto coste en lugar de limitarlos a datos sensibles.
 - Permitir que excepciones vivan en hilos de chat sin responsable, caducidad ni visibilidad de Config.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Registre centralmente bajo administración delegada con validación de integridad y retención inmutable.
 - Evite estados no conformes con SCP, Block Public Access y políticas de endpoint.
 - Gobierne cada copia de datos para residencia, incluidas copias de seguridad y registros.
 - Pruebe controles con evidencia de Config, Security Hub y Audit Manager.
 - Trate excepciones como exenciones registradas y caducables con controles compensadores.
+:::
 
 ## Resumen
 

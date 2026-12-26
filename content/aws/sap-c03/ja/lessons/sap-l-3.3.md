@@ -1,13 +1,53 @@
 ---
 id: sap-l-3.3
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.3
 lang: ja
-title: "コスト配分と可視性：タグ、レポート、予算、チャージバック設計"
-summary: "配分はスプレッドシート見積ではなく、強制されたタグから始まります。 CUR は割引後の明細項目ごとの実効価格を示します。 予算と異常検出により月を修正可能にします。 共有サービスには明示的な配分ルールが必要です。 是正所有権なしの可視性は何も変えません。"
+title: コスト配分と可視性：タグ、レポート、予算、チャージバック設計
+summary: 配分はスプレッドシート見積ではなく、強制されたタグから始まります。 CUR は割引後の明細項目ごとの実効価格を示します。 予算と異常検出により月を修正可能にします。 共有サービスには明示的な配分ルールが必要です。 是正所有権なしの可視性は何も変えません。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
+  title: Cost and usage reports (AWS Data Exports)
+  checked: 2026-12-10
+  expect:
+  - cost and usage reports
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/what-is-ce.html
+  title: AWS Cost Management and Cost Explorer (AWS)
+  checked: 2026-12-10
+  expect:
+  - cost management
+  - aws cost
+- url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+  title: Managing costs with AWS Budgets (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws budgets
+- url: https://aws.amazon.com/pricing/
+  title: AWS pricing (AWS)
+  checked: 2026-12-10
+  expect:
+  - pricing
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+  title: Security best practices in IAM (AWS)
+  checked: 2026-12-10
+  expect:
+  - security best practices in iam
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 財務部門は 40 アカウント向け 1 つの混合請求を受け取り、各チームに支出を尋ねます。エンジニアは推測で答え、3 アカウントが 1 つのタグセットを共有し、サンドボックスアカウントの暴走ロードバランサーが、金銭が消えた後に月次レビューへ到達します。タグ、詳細レポート、予算に基づくコスト配分設計が必要です。月がまだ修正可能な間にすべてのドルを所有者へ割り当てます。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +97,25 @@ aws budgets create-budget --account-id 111122223333 --budget file://budget.json
 | 異常検出 | 今週何が予期せずスパイクしたか | 明日、その次元を調査する |
 | タグなし支出レポート | 誰のコストを帰属できないか | 数日以内にタグ付けするか所有権を割り当てる |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 月次コスト報告では、あるプロジェクトの支出が2倍になっていますが、多くのリソースには所有者タグがなく、請求データでは未割り当てとしてまとめられています。最初の是正措置は何ですか。
+コストと使用量のデータから増加の背景にあるリソースとアカウントを特定し、責任を持つ所有者を割り当て、リソース作成手順で割り当てタグを修正します。予算または異常検知アラートを設定し、次回の報告で所有者情報が正しく反映されることを確認します。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - チームにアカウントごとにタグキーを発明させ、配分データを結合できなくすること。
 - 1 つの混合組織請求を月次レビューし、支払い後にサンドボックス暴走を発見すること。
 - 文書化ドライバーなしに共有 NAT とロードバランサーコストを配分し、チャージバック論争を起こすこと。
 - 誰も所有しないダッシュボードを買い、アイドルリソース検出結果がレビューなしに古くなること。
 - 財務が混合実効価格を支払う一方で、チームへ未混合価格を報告し、信頼を失うこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - タグポリシーとアカウントベンディングベースラインでタグ分類法を強制します。
 - CUR データを中央に配信し、リソースとタグごとにクエリします。
 - 財務、プラットフォーム、製品視聴者へ別ビューを与えます。
 - アカウントとタグごとに予算を設定し、月内異常アラートを持たせます。
 - 共有コスト配分ドライバーを文書化し、週次是正ループを閉じます。
+:::
 
 ## まとめ
 

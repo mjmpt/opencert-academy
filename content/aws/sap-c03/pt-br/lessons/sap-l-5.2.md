@@ -1,14 +1,54 @@
 ---
 id: sap-l-5.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: pt-br
-title: "Projetar pipelines de CI/CD: estágios, estratégias de implantação e reversão"
-summary: "A CI constrói proveniência, a CD promove o artefato testado. O azul-verde troca ambientes inteiros, o canário desloca percentuais medidos. Caminhos de reversão diferem por estratégia e devem ser projetados. Alarmes, e não temporizadores, devem conduzir a progressão canário. O projeto do esquema decide se a reversão é real."
+title: 'Projetar pipelines de CI/CD: estágios, estratégias de implantação e reversão'
+summary: A CI constrói proveniência, a CD promove o artefato testado. O azul-verde troca ambientes inteiros, o canário desloca percentuais medidos.
+  Caminhos de reversão diferem por estratégia e devem ser projetados. Alarmes, e não temporizadores, devem conduzir a progressão canário. O projeto
+  do esquema decide se a reversão é real.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html
+  title: What is CodeDeploy (AWS)
+  checked: 2026-12-10
+  expect:
+  - codedeploy
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+  title: What is Amazon API Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - api gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Liberações são uploads manuais para servidores nas tardes de sexta-feira. Builds acontecem no notebook de um único desenvolvedor, a reversão significa restaurar o backup da semana passada do sistema de arquivos do servidor, e uma liberação ruim alcançou todos os clientes de uma vez. Você precisa de um projeto de pipeline, com build e testes automatizados, estratégias de implantação faseadas e reversão medida, que torne liberar rotineiro e reversível.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +98,71 @@ Passo 4: delimite as funções do pipeline e de implantação por estágio, assi
 | Ponderada por alias do Lambda | Roteamento percentual entre versões | Trocar os pesos de volta instantaneamente |
 | Upload manual big bang | Tudo muda para todos de uma vez | Restauração de backup do sistema de arquivos, sob pressão |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict Uma compilação canário passa nos testes, mas o alarme de erros em produção ultrapassa o limite acordado durante a primeira parcela de tráfego. O pipeline deve avançar para o próximo percentual quando o cronômetro terminar?
+Não. Interrompa a promoção e execute a reversão prevista ou devolva o tráfego com base no alarme. Preserve a procedência da compilação, o marcador da implantação e a janela do alarme para que a equipe compare o candidato com o artefato anterior. Só avance depois que o candidato passar pelos critérios de integridade definidos com tráfego representativo. Confirme se as mudanças de esquema do banco de dados e das mensagens continuam compatíveis com o caminho de reversão, pois reverter a aplicação não desfaz uma mudança de dados incompatível. O cronômetro mede o tempo decorrido, não a integridade do serviço.
+:::
 
-## Armadilhas comuns
+```oca-lab
+{
+  "id": "sap-c03-canary-rollback-gates",
+  "type": "branch",
+  "title": "Interrompa a promoção canário quando as evidências de integridade falharem",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A primeira parcela do canário em produção ultrapassa o limite acordado do alarme de erros, embora a compilação e os testes tenham sido aprovados. O pipeline deve avançar quando o cronômetro terminar?",
+      "choices": [
+        {
+          "label": "Avance conforme o cronograma, pois o candidato passou na CI e o canário funcionou pelo tempo planejado.",
+          "verdict": "avoid",
+          "outcome": "Mais usuários receberão um candidato que já está violando o critério de integridade da produção.",
+          "explain": "O tempo decorrido e o êxito na CI não anulam um alarme de produção que indica falha. Interrompa a promoção e use a reversão prevista ou devolva o tráfego."
+        },
+        {
+          "label": "Interrompa a promoção, preserve as evidências do alarme e da implantação e devolva o tráfego pelo caminho de reversão testado.",
+          "verdict": "best",
+          "outcome": "O alcance do canário continua limitado enquanto a equipe mantém evidências para diagnosticar o candidato.",
+          "explain": "A progressão do canário é controlada pela integridade medida. Mantenha a procedência da compilação, o marcador da implantação e a janela do alarme. Investigue antes de promover novamente.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A reversão da aplicação está pronta, mas o candidato também alterou um esquema de banco de dados. Que condição o responsável pela versão deve verificar?",
+      "choices": [
+        {
+          "label": "Presuma que a reversão do pipeline restaure automaticamente o banco de dados junto com o artefato da aplicação.",
+          "verdict": "avoid",
+          "outcome": "A versão pode deixar a aplicação anterior diante de um esquema que ela não consegue usar.",
+          "explain": "Reverter o artefato não implica reverter o banco de dados. O projeto da versão precisa especificar separadamente a compatibilidade do esquema e a recuperação dos dados."
+        },
+        {
+          "label": "Confirme que o esquema continua compatível com a versão anterior da aplicação ou que existe um caminho de recuperação de dados testado.",
+          "verdict": "best",
+          "outcome": "O plano de reversão considera tanto o código da aplicação quanto a estrutura dos dados que ela lê.",
+          "explain": "Uma reversão da aplicação não consegue, por si só, desfazer com segurança um esquema incompatível. Use uma mudança gradual de esquema compatível ou demonstre um caminho de recuperação testado antes da versão."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Reconstruir o artefato por ambiente, de modo que a produção roda bits não testados.
 - Escolher azul-verde para uma migração de banco de dados cuja mudança de esquema não pode reverter por tráfego.
 - Promover canários sem limites de alarme, de modo que a progressão é um temporizador em vez de evidência.
 - Dar ao pipeline uma função ampla de administrador, compartilhada por todos os estágios.
 - Liberar na sexta-feira a partir de um notebook, com a reversão definida como restauração de backup do servidor.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Construa uma vez e promova o artefato idêntico entre os estágios.
 - Associe a estratégia de implantação às necessidades de reversão e de observação.
 - Condicione a progressão a alarmes de erro e de latência, com aprovação onde o risco exige.
 - Delimite a identidade do pipeline por estágio e proteja a linhagem dos artefatos.
 - Mantenha mudanças de banco de dados retrocompatíveis, para que a reversão do código permaneça viável.
+:::
 
 ## Resumo
 

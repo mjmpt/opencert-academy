@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A company launches its first production VPC with one large subnet in one Availability Zone. A database sits in the same subnet as the web servers, an administrator opens SSH to the world to reach an instance, and a failed posting run later shows the database was never reachable from the next tier. You need a VPC design with planned address space, separated subnets per tier and zone, and routing that expresses the intended traffic paths.
+:::
 
 ## What you need to know
 
@@ -83,23 +83,75 @@ Step 4: verify by tracing. From an application instance, confirm outbound intern
 | Public by name only | No internet gateway route | A design error: instances get no internet path |
 | Isolated | No internet or NAT route | Sensitive data tiers with endpoint access only |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: trace the route and the permission as separate controls
 
-## Common pitfalls
+The incident combines a topology defect with an access-control defect. A database sharing a subnet with web servers has no clear tier boundary, and a public SSH rule exposes an administrative path even if the instance was intended to be private. Rebuild the address plan first, reserve non-overlapping ranges for each tier and Availability Zone, and record the allocation so later teams do not create an accidental overlap. Give public load-balancer subnets, private application subnets, and isolated data subnets distinct route tables. A private application tier can use a same-zone NAT gateway for necessary outbound updates without accepting new inbound internet connections; a data subnet need not have a default route. Separately, use security-group references so the database port accepts traffic from the application group only. Trace the expected paths from each tier and verify both permitted and denied flows. A route can make a destination reachable, but it does not replace a security-group rule; likewise, a restrictive security group cannot create a missing route. Document both controls and their evidence in the change record.
 
+:::predict The first VPC has one subnet in one Availability Zone, the database shares it with web hosts, and SSH is open from 0.0.0.0/0; what should the replacement design establish?
+Plan non-overlapping tier ranges across at least two Availability Zones, put the load balancer in public subnets, applications in private subnets, and data in isolated subnets. Restrict database ingress to the application security group and remove public SSH; verify routes and security-group behavior separately.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-tiered-vpc-route-review",
+  "type": "branch",
+  "title": "Repair the production VPC tiers and verify their paths",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A production VPC has one subnet, the database sits beside web hosts, and SSH is open to the world. What is the first change plan?",
+      "choices": [
+        {
+          "label": "Move the database to a new subnet in the same zone and leave the existing address plan implicit.",
+          "verdict": "avoid",
+          "outcome": "The database gains some separation, but the one-zone layout and undocumented ranges remain unresolved.",
+          "explain": "A partial subnet move does not meet the stated multi-zone resilience or prevent future overlap. Record the address allocation and tier plan before deployment."
+        },
+        {
+          "label": "Allocate non-overlapping ranges for public, application, and data tiers across multiple Availability Zones, then map route tables per tier.",
+          "verdict": "best",
+          "outcome": "The change begins with an explicit resilient layout and gives each tier a route policy that can be reviewed.",
+          "explain": "Address planning and tier separation establish the topology before routes and workloads are moved. Separate zones address a single-zone failure in the current design.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the tiered layout is built, the application must reach the database while direct internet initiation must fail. What evidence should close the change?",
+      "choices": [
+        {
+          "label": "Confirm that the database has no public IP, then declare it isolated without checking routes or security groups.",
+          "verdict": "avoid",
+          "outcome": "A missing public address alone does not establish that the database is unreachable from unintended VPC sources.",
+          "explain": "The ticket requires a verified application-only path. Inspect route tables and database security-group ingress, then test permitted and denied flows."
+        },
+        {
+          "label": "Trace the route tables and test database ingress from the application security group, then confirm public initiation and direct database access are denied.",
+          "verdict": "best",
+          "outcome": "The review demonstrates the intended path and the boundaries that must remain closed.",
+          "explain": "Route tables determine paths, while security groups control allowed traffic. Test both separately so a reachable route is not mistaken for authorization."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Naming a subnet public because instances receive public IPs, while its route table has no internet gateway route.
 - Sharing one NAT gateway across zones, which adds a failure point and cross zone transfer cost.
 - Choosing tiny subnet ranges with no growth room, forcing renumbering when tiers expand.
 - Placing the database in the application subnet because direct access feels convenient.
 - Carving CIDRs that overlap on premises ranges, which blocks hybrid routing later.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Plan CIDR space per zone and tier before creating subnets, with growth room and no overlaps.
 - Define public and private by routing, and repeat tiers across at least two Availability Zones.
 - Give each private subnet a NAT gateway in its own zone for outbound access.
 - Keep data tiers without internet routes and reachable only from the application tier.
 - Verify designs by tracing routes and reading flow logs, not by trusting subnet names.
+:::
 
 ## Summary
 

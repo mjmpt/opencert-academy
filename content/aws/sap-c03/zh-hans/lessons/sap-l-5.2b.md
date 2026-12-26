@@ -1,14 +1,52 @@
 ---
 id: sap-l-5.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-5.2
 lang: zh-hans
-title: "DevSecOps 流水线：扫描、签名、政策门与机密处理"
-summary: "最早可行动阶段拥有每检查。 已提交机密需轮换，不能仅从最新提交删。 私有注册表和签名保护构建输入。 运行时护栏后援流水线门，而非替代它们。 例外需要负责人和到期日。"
+title: DevSecOps 流水线：扫描、签名、政策门与机密处理
+summary: 最早可行动阶段拥有每检查。 已提交机密需轮换，不能仅从最新提交删。 私有注册表和签名保护构建输入。 运行时护栏后援流水线门，而非替代它们。 例外需要负责人和到期日。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html
+  title: AWS CodeBuild (AWS)
+  checked: 2026-12-10
+  expect:
+  - codebuild
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+  title: What is AWS CodePipeline (AWS)
+  checked: 2026-12-10
+  expect:
+  - codepipeline
+- url: https://docs.aws.amazon.com/codeartifact/latest/ug/welcome.html
+  title: AWS CodeArtifact (AWS)
+  checked: 2026-12-10
+  expect:
+  - codeartifact
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-essentials.html
+  title: AWS Config (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一条流水线分钟级部署却不扫任何物。漏洞库到达生产，开发提交 API 密钥流水线忠实发出，基础设施模板开放存储到互联网，数周后 Config 规则才注意到。您需要流水线中置于停缺陷处的 DevSecOps 控制，运行时护栏作后援而非第一线。
+:::
 
 ## 核心知识
 
@@ -59,23 +97,25 @@ aws codeartifact list-packages --domain example-domain --repository orders-deps 
 | 工件签名和私有注册表 | 被篡改或未批准构建输入 | 部署角色作用域和 CloudTrail 审计 |
 | 高风险变更批准门 | 未评审生产影响 | 变更集预览和部署告警 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 扫描器在已提交的构建文件中发现云凭据，最新提交已移除该字符串。流水线负责人在认定问题已解决前必须做什么？
+假设凭据可能已经泄露。在签发服务中撤销或轮换凭据，检查其使用证据，并将后续密钥获取转移到经批准的密钥存储，使用限定到阶段的角色。移除最新字符串并不能抹去先前提交，也不会使凭据失效。记录事件负责人以及任何例外的到期时间，并尽早添加密钥扫描门槛，防止其他凭据进入历史记录。继续在流水线中保留构件签名和注册表控制，以证明构建来源。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 部署后月扫并称报告为控制。
 - 部署凭证存日志可见构建环境变量。
 - 每低严重发现阻断至团队绕流水线交付。
 - 公开模板扫描发现无到期接受为例外。
 - 每阶段一宽泛管理员角色保护流水线。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 构建时扫描代码、依赖、机密和镜像把关晋级。
 - 流水线机密存阶段作用域角色下机密存储。
 - 以签名和私有注册表验证工件溯源。
 - 评审中强制政策即代码，SCP 和 Config后援。
 - 运行时发现反馈流水线待办，带老化指标。
+:::
 
 ## 总结
 

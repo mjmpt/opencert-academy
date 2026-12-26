@@ -1,14 +1,54 @@
 ---
 id: sap-l-2.5b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: es
-title: "Gobernanza de AI responsable: evaluación, supervisión y supervisión humana en sistemas de ML"
-summary: "Las métricas de equidad pertenecen junto a las de precisión en la aprobación. La supervisión de deriva detecta cambios del mundo que las comprobaciones de salud pierden. Las anulaciones son señal de entrenamiento y evidencia de gobernanza, no defectos. La puntuación en sombra prueba un modelo candidato antes de que decida. La reproducibilidad de decisiones pasadas exige modelos y datos versionados."
+title: 'Gobernanza de AI responsable: evaluación, supervisión y supervisión humana en sistemas de ML'
+summary: Las métricas de equidad pertenecen junto a las de precisión en la aprobación. La supervisión de deriva detecta cambios del mundo que
+  las comprobaciones de salud pierden. Las anulaciones son señal de entrenamiento y evidencia de gobernanza, no defectos. La puntuación en sombra
+  prueba un modelo candidato antes de que decida. La reproducibilidad de decisiones pasadas exige modelos y datos versionados.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudwatch
+- url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+  title: What is AWS Audit Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - audit manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una entidad prestamista usa un modelo de aprendizaje automático para marcar solicitudes para revisión. Los reguladores preguntan cómo se probó el modelo frente a sesgos entre grupos protegidos, qué ocurre cuando los datos de entrada derivan, quién puede anular una marca, y cómo una persona solicitante puede obtener una decisión humana. El equipo de ciencia de datos tiene notebooks y un endpoint desplegado pero ninguna supervisión formal ni rastro de revisión. Usted necesita una gobernanza que cubra el ciclo de vida del modelo desde los datos de entrenamiento hasta el comportamiento de anulación.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +99,25 @@ Paso 4: programe revalidación periódica y revisiones de deriva con la persona 
 | Supervisión humana | Códigos de motivo, anulación de revisora, ruta de apelación | Registro de anulaciones con justificación y revisora |
 | Aseguramiento periódico | Revalidación programada por una persona responsable independiente | Informe de revalidación y aprobaciones de cambio |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La precisión general del modelo de préstamos se mantiene estable, pero Model Monitor detecta un nuevo canal de solicitudes cuyas distribuciones de entrada difieren de la referencia de entrenamiento, y aumentan las anulaciones de revisores en ese canal. ¿Qué debe hacer el responsable del riesgo antes de permitir allí decisiones automatizadas?
+Suspenda las decisiones automatizadas para el canal afectado, derive los casos a revisión humana, preserve las pruebas del modelo y de las entradas, e investigue la deriva y los patrones de anulación. Vuelva a validar la calidad y la equidad entre subgrupos con datos recientes representativos antes de decidir si un modelo corregido puede volver tras una comparación en modo sombra.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Desplegar por precisión promedio sin medir nunca resultados para grupos protegidos.
 - Supervisar solo la salud del servidor, así la deriva de entrada degrada decisiones sin aviso.
 - Permitir que el modelo rechace automáticamente sin códigos de motivo, revisión humana ni ruta de apelación.
 - Reentrenar con datos recientes sin repetir la evaluación de sesgo para la versión nueva.
 - Mantener versiones de modelo e instantáneas de entrenamiento irrecuperables para investigación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Evalúe sesgo, explicabilidad y precisión en datos reservados representativos antes de la aprobación.
 - Supervise deriva y calidad de predicción en producción con manuales de respuesta alarmados.
 - Mantenga revisión humana, códigos de motivo y rutas de apelación en el diseño de la decisión.
 - Versione modelos y datos para poder reproducir cualquier decisión histórica.
 - Asigne propiedad independiente del riesgo del modelo y revalidación periódica.
+:::
 
 ## Resumen
 

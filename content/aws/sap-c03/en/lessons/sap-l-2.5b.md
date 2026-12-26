@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A lender uses a machine learning model to flag applications for review. Regulators ask how the model was tested for bias across protected groups, what happens when input data drifts, who can override a flag, and how an applicant can get a human decision. The data science team has notebooks and a deployed endpoint but no formal monitoring or review trail. You need governance that covers model lifecycle from training data to override behaviour.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: schedule periodic revalidation and drift reviews with the model risk own
 | Human oversight | Reason codes, reviewer override, appeal path | Override log with rationale and reviewer |
 | Periodic assurance | Scheduled revalidation by an independent owner | Revalidation report and change approvals |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The lending model’s overall accuracy is stable, but Model Monitor reports a new application channel whose input distributions differ from the training baseline, and reviewer overrides are rising in that channel. What should the risk owner do before allowing automated decisions there?
+Pause automated decisions for the affected channel, route cases to human review, preserve the model and input evidence, and investigate drift and override patterns. Revalidate quality and subgroup fairness on representative recent data before deciding whether a corrected model can return through shadow comparison.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Deploying on average accuracy while never measuring outcomes for protected groups.
 - Monitoring server health only, so input drift degrades decisions unnoticed.
 - Letting the model auto decline with no reason codes, human review or appeal path.
 - Retraining on recent data without repeating bias evaluation for the new version.
 - Keeping model versions and training snapshots unrecoverable for investigation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Evaluate bias, explainability and accuracy on representative held out data before approval.
 - Monitor drift and prediction quality in production with alarmed response playbooks.
 - Keep human review, reason codes and appeal paths in the decision design.
 - Version models and data so any historic decision can be reproduced.
 - Assign independent model risk ownership and periodic revalidation.
+:::
 
 ## Summary
 

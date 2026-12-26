@@ -1,14 +1,59 @@
 ---
 id: sap-l-4.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: zh-hans
-title: "灾难恢复实施：DNS 故障转移、跨 Region 数据与恢复手册"
-summary: "DNS TTL 决定客户端多快遵从故障转移。 健康检查须探测真实就绪，而非端口打开。 无隔离提升冒脑裂风险。 变更控制下手册胜过即兴恢复。 返回主 Region 是设计一部分。"
+title: 灾难恢复实施：DNS 故障转移、跨 Region 数据与恢复手册
+summary: DNS TTL 决定客户端多快遵从故障转移。 健康检查须探测真实就绪，而非端口打开。 无隔离提升冒脑裂风险。 变更控制下手册胜过即兴恢复。 返回主 Region 是设计一部分。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html
+  title: Choosing a routing policy (Amazon Route 53)
+  checked: 2026-12-10
+  expect:
+  - routing policy
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html
+  title: AWS Systems Manager Automation (AWS)
+  checked: 2026-12-10
+  expect:
+  - automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一份 warm standby 设计在纸面上存在于第二个 Region。年度演练期间，DNS 仍指向故障主端点二十钟，待机数据库滞后生产模式变更，运维人员从聊天消息即兴提升步骤。您需要流量故障转移、数据提升和自动手册的实施纪律，使恢复成为演练程序。
+:::
 
 ## 核心知识
 
@@ -58,23 +103,71 @@ aws route53 create-health-check --caller-reference payments-primary-2026 --healt
 | 两 Region 同流水线 | 待机模式漂移 | 部署版本平价报告 |
 | 自动提升手册 | 压力下即兴步骤 | 计时手册执行日志 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 区域演练期间，Route 53 运行状况检查因备用端口开放而通过，但应用是否就绪尚不清楚，复制延迟为 22 分钟，超过 15 分钟的 RPO。运维人员是否应提升备用环境？
+不应。端口开放不能证明应用已就绪，而且实测延迟超过了可接受的数据丢失目标。主环境应继续作为权威数据源，同时由团队验证应用就绪情况并调查延迟。遵循运行手册中的中止阈值，在任何提升操作前隔离旧主环境；只有数据负责人接受实测状态符合 RPO 门槛后才可提升。分别记录检测、决策、提升和客户端恢复时间。仅更改 DNS 无法让不安全的数据提升变得安全。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-dns-recovery-gate",
+  "type": "branch",
+  "title": "以就绪状态和数据安全作为区域提升的门槛",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "备用端口有响应，但尚未检查就绪端点，复制延迟为 22 分钟，超过 15 分钟的 RPO。事件负责人应怎么做？",
+      "choices": [
+        {
+          "label": "让主环境继续作为权威数据源，验证应用就绪情况，并解决延迟，或明确接受符合 RPO 门槛的延迟。",
+          "verdict": "best",
+          "outcome": "团队在检查服务就绪情况和实测恢复点时，仍保留已知的数据权威源。",
+          "explain": "提升操作必须同时满足应用就绪和数据状态可接受。将实测延迟与 RPO 阈值比较，并在继续操作前记录负责人的决定。",
+          "next": "second"
+        },
+        {
+          "label": "现在就提升，因为 DNS 运行状况检查发现端口开放。",
+          "verdict": "avoid",
+          "outcome": "流量可能会到达尚未就绪的应用，同时提升操作超出可接受的数据丢失时限。",
+          "explain": "端口探测不能证明应用已就绪，22 分钟的延迟也超出 15 分钟的 RPO。应暂停提升，直到满足运行手册中的门槛。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "运维人员准备备用环境时，主区域又开始响应。在备用环境接受写入前必须做什么？",
+      "choices": [
+        {
+          "label": "按照获批的隔离步骤隔离旧主环境，然后遵循提升运行手册并验证新的写入端。",
+          "verdict": "best",
+          "outcome": "转换期间只能有一个区域获准接受写入。",
+          "explain": "重新接入但仍处于网络分区状态的主环境可能产生分歧写入。运行手册必须要求在提升备用环境前隔离旧写入端，然后验证选定的写入端和应用路径。"
+        },
+        {
+          "label": "让两个区域都接受写入，等 DNS 缓存过期后再比较记录。",
+          "verdict": "avoid",
+          "outcome": "恢复过程可能在客户端统一到一个端点前产生脑裂数据。",
+          "explain": "DNS TTL 不能隔离数据库写入端。提升前应执行获批的隔离步骤，防止并发写入。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 故障转移记录设长 TTL，用户滞留故障端点却怪 DNS。
 - 提升模式滞后未应用迁移的生产的待机。
 - 未隔离被分区主就提升，造分叉写入。
 - 提升步骤留在聊天消息，而非版本化手册。
 - 只演数据库恢复，DNS 和应用扩缩未测。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 以健康检查和短 TTL 值驱动流量故障转移。
 - 从一流水线部署迁移两 Region 防漂移。
 - 待机提升前先隔离旧主。
 - 在自动手册中编码提升、冒烟测试和通知。
 - 演练全路径并记录逐阶段达成目标。
+:::
 
 ## 总结
 

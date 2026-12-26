@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A group grows to 40 VPCs across three accounts. Engineers add VPC peering connections by hand until nobody can draw the network, some pairs of VPCs cannot talk because peering is not transitive, and a shared reporting database must be reachable from every VPC without exposing it publicly. You need a hub design that scales, segments accounts, and offers private service access from many networks.
+:::
 
 ## What you need to know
 
@@ -87,23 +87,75 @@ Step 4: publish the shared database service as an endpoint service. Create inter
 | Gateway endpoint for S3 and DynamoDB | Route table entry to two AWS services | S3 or DynamoDB traffic must stay off internet paths |
 | Direct Connect or VPN attachment | On premises networks join the hub | Hybrid sites need hub routing like VPCs |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+### Worked review: choose hub routing and service exposure deliberately
 
-## Common pitfalls
+At 40 VPCs, a hand-built full mesh creates an operational burden that grows with every new pair, and peering does not forward transitively. A Transit Gateway can centralize attachments and route-table segmentation, but the hub is only useful if its tables encode the intended boundaries. Separate production, non-production, and shared-services routing domains, then document which attachments associate with each table and which routes are propagated or explicitly added. Remove stale peering routes only after the replacement path is tested, otherwise cleanup can cause an outage. The reporting database has a different need: consumers require a private connection to one provider service, not broad IP reachability to the provider VPC. Publish an endpoint service and approve interface endpoints for the intended consumer accounts, with endpoint policies scoped to those accounts. Test from representative consumer VPCs and confirm an unapproved account cannot connect. Review flow logs and attachment route tables for unintended paths. This makes the hub's transit role and PrivateLink's service-specific access distinct controls, and it gives the network team a repeatable onboarding checklist instead of another manual peer.
 
+:::predict Forty VPCs need segmented connectivity, while every account needs private access to one reporting database without reaching the provider VPC generally; what design should be reviewed?
+Use Transit Gateway route tables to segment transitive VPC connectivity, and expose the reporting service through an endpoint service with approved interface endpoints and scoped endpoint policies. Verify representative routes and consumer access, and remove old peering paths only after the replacement has passed connectivity checks.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-transit-private-service-review",
+  "type": "branch",
+  "title": "Scale the VPC network and keep reporting access private",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Forty VPCs have an undocumented peering mesh, and new accounts need segmented connectivity. Which design step should happen first?",
+      "choices": [
+        {
+          "label": "Add every missing VPC peering pair and rely on the mesh to forward traffic for other VPCs.",
+          "verdict": "avoid",
+          "outcome": "The mesh becomes harder to operate and still cannot provide transitive routing through a peer.",
+          "explain": "VPC peering is a direct pair connection without transitivity. More individual peers do not create a scalable routed hub or clear security domains."
+        },
+        {
+          "label": "Define Transit Gateway route-table domains for production, non-production, and shared services before attaching spokes.",
+          "verdict": "best",
+          "outcome": "The hub starts with explicit routing boundaries that can be reviewed as each account joins.",
+          "explain": "Transit Gateway supports hub-and-spoke routing, but route-table associations and propagation determine segmentation. Set those rules before migrating existing paths.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A shared reporting database should serve approved consumer VPCs without exposing the provider network broadly. How should the service be offered?",
+      "choices": [
+        {
+          "label": "Propagate a route from every consumer into the provider VPC and allow all provider subnet destinations.",
+          "verdict": "avoid",
+          "outcome": "The route grants broader network reachability than the single reporting service requires.",
+          "explain": "The requirement is service access, not general network access. Use an endpoint service and verify only approved consumer endpoints can reach it."
+        },
+        {
+          "label": "Publish an endpoint service and approve interface endpoints for intended accounts with scoped endpoint policies.",
+          "verdict": "best",
+          "outcome": "Consumers receive private, service-specific access while the provider VPC remains unexposed as a general routed network.",
+          "explain": "PrivateLink provides private service access to consumers without requiring broad routing to the provider VPC. Approval and policy scope limit who can use it."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming peering is transitive and routing spoke to spoke traffic through a peered hub VPC.
 - Putting every attachment in one default transit gateway route table, which connects everything to everything.
 - Building interface endpoints where a gateway endpoint for S3 would satisfy the requirement with a route entry.
 - Sharing a transit gateway without route segmentation between production and non production accounts.
 - Forgetting one subnet per zone in a transit gateway attachment, which breaks zone local reachability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Transit Gateway where many VPCs need transitive routing with central segmentation.
 - Reserve peering for a small number of direct pairs and state its non transitive limit.
 - Use PrivateLink to offer a service privately to many consumer VPCs without hub routing.
 - Use gateway endpoints for S3 and DynamoDB service traffic inside VPC route tables.
 - Design transit gateway route tables as the network policy, not as an afterthought.
+:::
 
 ## Summary
 

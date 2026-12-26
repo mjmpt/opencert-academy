@@ -33,9 +33,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A bank pilots a customer chat assistant built on a foundation model. Compliance worries that the model might reveal one customer data to another, produce harmful or investment advice it should not give, or leak prompts into logs. The pilot also sends user text to a third party model provider. You need controls around the model call that protect data, constrain output and leave an audit trail.
+:::
 
 ## What you need to know
 
@@ -86,23 +86,25 @@ Step 4: test adversarial cases before launch: cross tenant retrieval attempts, r
 | Prompt injection in documents | Instruction hierarchy and tool validation in code | Adversarial evaluation set outcomes |
 | Cost abuse through the endpoint | Per tenant throttles and spend alarms | Usage records per tenant and model version |
 
-The table is the decision shortcut for this lesson. Read the scenario back against it and name the row that matches the constraint stated in the ticket, not the row that sounds most familiar.
+:::predict The assistant’s guardrail masks customer identifiers in model output, but an application log stores the original prompt in a broadly readable bucket. Which control gap should be fixed?
+Treat the prompt log as a separate sensitive data store. Minimise or mask identifiers before invocation where possible, then restrict log access to the operational roles that need it, encrypt the store, and set retention to the approved period. Confirm whether invocation logging is necessary for this use case and avoid retaining full prompt content when metadata or redacted records meet the audit need. The output filter protects what the customer sees, but it does not retroactively protect copies written by the application. Validate tenant isolation in retrieval and logging, and keep model and guardrail versions in the audit record without exposing unnecessary customer text.
+:::
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Relying on a system prompt as the only control against harmful or regulated output.
 - Logging full prompts and responses into a general bucket with broad read access.
 - Sharing retrieved context or caches across tenants without filtering.
 - Granting model invocation rights broadly to developer roles in production.
 - Launching with no kill switch, rollback version or adversarial test set.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enforce content, topic, sensitive data and grounding policy with Bedrock Guardrails.
 - Scope model access by IAM to specific models, guardrails and service roles.
 - Minimise and mask data sent to models and govern log retention deliberately.
 - Throttle per tenant and alarm on spend and guardrail interventions.
 - Test adversarial and cross tenant cases and keep a rollback kill switch.
+:::
 
 ## Summary
 

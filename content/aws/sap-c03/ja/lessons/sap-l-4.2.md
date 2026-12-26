@@ -1,13 +1,54 @@
 ---
 id: sap-l-4.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-4.2
 lang: ja
-title: "災害復旧アーキテクチャの設計：RTO、RPO、4 つの DR 戦略"
-summary: "RTO はダウンタイムを制限し、RPO はデータ損失を制限します。 安い戦略はより低い稼働コストと引き換えに長い復旧をトレードオフします。 Pilot Light、Warm Standby、Active-Active がコストスペクトルを形成します。 遅延測定が正直な RPO を設定します。 テストされていない DR は仮定された DR であり、全く DR ではありません。"
+title: 災害復旧アーキテクチャの設計：RTO、RPO、4 つの DR 戦略
+summary: RTO はダウンタイムを制限し、RPO はデータ損失を制限します。 安い戦略はより低い稼働コストと引き換えに長い復旧をトレードオフします。 Pilot Light、Warm Standby、Active-Active がコストスペクトルを形成します。 遅延測定が正直な
+  RPO を設定します。 テストされていない DR は仮定された DR であり、全く DR ではありません。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html
+  title: Creating Amazon Route 53 health checks (AWS)
+  checked: 2026-12-10
+  expect:
+  - health checks
+  - failover
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: Replicating objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - replication
+- url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+  title: AWS Well-Architected Framework (AWS)
+  checked: 2026-12-10
+  expect:
+  - well-architected framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 ある決済プラットフォームは 1 リージョンで運用しています。規制当局の指摘後にリーダーシップが復旧目標を設定しました。重要決済サービスは 4 時間以内に復旧しなければならずデータ損失は最大 15 分、一方レポートシステムは 1 日を許容できます。現在のバックアップ計画はデータベースを 9 時間でリストアし、決してテストされていません。復旧時間と復旧ポイント目標にワークロードごとに合わせ、目標が要求する場所にのみコストを上げる DR 戦略が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,23 +98,25 @@ aws backup describe-recovery-point --recovery-point-arn arn:aws:backup:us-west-2
 | Warm Standby | 数分から数十分 | スケールダウン機能環境 |
 | Multi-Site Active-Active | ほぼゼロダウンタイム。数秒のデータ損失リスク | ほぼすべての場所で本番複製に近い |
 
-この表がこのレッスンの意思決定の近道です。シナリオを表に照らして読み直し、チケットに記載された制約に合う行の名前を挙げてください。最も聞き慣れた行ではありません。
+:::predict 決済サービスでは RTO が 4時間、RPO が 15分必要です。直近の復旧訓練には 9時間かかりましたが、レポート層では復旧に一日かかっても許容されます。各ワークロードにどの戦略への予算を割り当てるべきですか？
+各ワークロードの目標を満たす復旧戦略を選びます。決済層には、テスト済みのバックアップと復元の計画より速い復旧経路が必要です。継続的レプリケーションを行うウォームスタンバイを評価し、測定した遅延が 15分未満であることを確認します。レポート層は、復元時間とバックアップ頻度が一日の目標を満たすなら、バックアップと復元を継続します。月額費用を記録し、時間を計った訓練で決済経路を実証します。目標上必要だという根拠がないまま、費用が高く整合性の管理も増える active-active を既定で選ばないでください。
+:::
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 記載された目標にかかわらずすべてのワークロードに Active-Active を選択すること。
 - 本番負荷下計測遅延ではなく、レプリケーションマーケティングから RPO を引用すること。
 - デプロイ可能なアプリケーション層やその背後の DNS フェイルオーバー持たないスタンバイデータベースを保持すること。
 - 時間計測リストア演習なしにバックアップ存在を復旧証明として扱うこと。
 - スタンバイ環境を本番 AMI、スキーマ、設定からドリフトさせること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RTO と RPO 値からワークロードごとの戦略を導きます。
 - データレプリケーション遅延を RPO に合わせ、継続測定します。
 - 本番と同じテンプレートから復旧環境をデプロイします。
 - ヘルスチェックと短い TTL 値でユーザーをフェイルオーバーします。
 - 時間計測演習で目標を証明し、見つけた隙間を閉じます。
+:::
 
 ## まとめ
 

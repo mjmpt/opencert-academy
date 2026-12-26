@@ -1,14 +1,55 @@
 ---
 id: sap-l-1.3b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.3
 lang: es
-title: "Ubicación de datos y cargas híbridas: storage gateway, DataSync y operación en el borde"
-summary: "File Gateway mantiene velocidad local con durabilidad en S3 mediante caché. La programación y limitación de DataSync hacen utilizables los enlaces limitados para movimiento masivo. El procesamiento debe moverse hacia los datos, no los datos hacia el procesamiento. La ubicación en el borde intercambia elasticidad por latencia y autonomía. El tamaño de caché y el retardo de subida son las métricas de experiencia de usuario en diseños de gateway."
+title: 'Ubicación de datos y cargas híbridas: storage gateway, DataSync y operación en el borde'
+summary: File Gateway mantiene velocidad local con durabilidad en S3 mediante caché. La programación y limitación de DataSync hacen utilizables
+  los enlaces limitados para movimiento masivo. El procesamiento debe moverse hacia los datos, no los datos hacia el procesamiento. La ubicación
+  en el borde intercambia elasticidad por latencia y autonomía. El tamaño de caché y el retardo de subida son las métricas de experiencia de usuario
+  en diseños de gateway.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/storagegateway/latest/userguide/Welcome.html
+  title: AWS Storage Gateway (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage gateway
+- url: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html
+  title: What is AWS DataSync (AWS)
+  checked: 2026-12-10
+  expect:
+  - datasync
+- url: https://docs.aws.amazon.com/fsx/latest/WindowsGuide/Welcome.html
+  title: Amazon FSx for Windows File Server (AWS)
+  checked: 2026-12-10
+  expect:
+  - fsx for windows
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html
+  title: What is AWS Outposts (AWS)
+  checked: 2026-12-10
+  expect:
+  - outposts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un archivo multimedia guarda 400 TB de video en instalaciones locales con un equipo local pequeño. Las personas editoras del estudio necesitan acceso rápido a archivos recientes, finanzas quiere el archivo protegido fuera del sitio, y una persona productora quiere procesar material nuevo con transcodificación en la nube. El enlace de red está ocupado durante el día y tranquilo de noche. Usted necesita decisiones de ubicación para datos existentes, datos nuevos y procesamiento que respeten tanto la velocidad de acceso como la capacidad del enlace.
+:::
 
 ## Lo que necesita saber
 
@@ -57,23 +98,29 @@ Paso 4: pruebe los comportamientos ante fallos. Desconecte la WAN durante una se
 | Procesamiento en la nube junto a S3 | Los datos grandes cruzarían el enlace repetidamente en caso contrario | El egress y el tráfico de retorno de derivados aún cuestan |
 | Outposts o ubicación en el borde | La operación local debe sobrevivir a la pérdida WAN | Capacidad local finita pedida por anticipado |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+### Revisión resuelta: coordinar el calendario de traslado con el conjunto de trabajo de edición
 
-## Errores comunes
+El archivo de 400 TB no tiene un único patrón de acceso. Los editores vuelven a abrir repetidamente un conjunto activo relativamente pequeño, mientras que los proyectos terminados necesitan protección externa duradera y el metraje nuevo requiere transcodificación intensiva en cómputo. Mide el conjunto de trabajo activo y los fallos de caché actuales antes de dimensionar la caché de File Gateway. Elegir el tamaño de la caché según el archivo completo sería un desperdicio, pero una caché demasiado pequeña haría esperar a los editores mientras se recuperan archivos. Programa el traslado masivo con DataSync para la ventana nocturna de baja actividad y revisa la finalización de la tarea y los errores de transferencia antes de marcar como completada la copia. Mantén la copia de S3 y su política de ciclo de vida como ruta de archivo duradera, y procesa el metraje nuevo junto a esa copia en AWS para que los archivos multimedia intermedios no crucen el enlace ocupado durante el día. Devuelve al estudio solo los derivados aprobados e incluye esa salida de datos en la estimación. Durante la validación, desconecta la WAN en un ensayo controlado y observa qué archivos en caché siguen disponibles. Luego restaura desde la copia en la nube un proyecto terminado que se haya eliminado. El ticket solo se cumple cuando hay evidencia del acceso local, la protección externa y el rendimiento de procesamiento.
 
+:::predict Los editores del estudio informan fallos de caché en proyectos actuales mientras el enlace diurno está saturado, y el área de finanzas exige una copia externa del archivo de 400 TB. ¿Qué plan de ubicación y transferencia corresponde?
+Mantén el conjunto de trabajo activo medido en una caché de File Gateway con el tamaño adecuado, programa el traslado masivo con DataSync a S3 durante la ventana nocturna de baja actividad y transcodifica junto a la copia de S3 en AWS. Verifica el comportamiento de los fallos de caché y el retraso de carga, la finalización de las tareas, la evidencia de restauración y el costo de devolver los derivados terminados.
+:::
+
+:::warning Errores comunes
 - Suponer que un file gateway hace síncrona la copia en la nube, cuando las subidas y el comportamiento de caché son asíncronos.
 - Programar transferencias masivas en horario laboral por un enlace ocupado sin limitación.
 - Mover datos sin procesar a la nube para procesarlos y luego devolver intermedios, en lugar de procesar junto a los datos.
 - Diseñar operación en el borde sin comportamiento local de autenticación, parcheo ni registro para periodos de interrupción.
 - Pedir dispositivos de transferencia física sin confirmar la disponibilidad actual para clientes nuevos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asigne el tipo de gateway a las necesidades de protocolo y durabilidad, y dimensione cachés desde el conjunto de trabajo.
 - Use programaciones y limitación de DataSync para respetar enlaces limitados y verificar transferencias.
 - Coloque el procesamiento junto a la copia de datos más grande para evitar movimiento repetido por la WAN.
 - Indique explícitamente capacidad en el borde, orden de degradación y comportamiento ante interrupciones.
 - Confirme la disponibilidad actual antes de depender de dispositivos de transferencia física.
+:::
 
 ## Resumen
 

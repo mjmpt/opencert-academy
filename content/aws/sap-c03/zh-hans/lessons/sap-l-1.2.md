@@ -1,14 +1,57 @@
 ---
 id: sap-l-1.2
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.2
 lang: zh-hans
-title: "将托管 AI 与 ML 服务集成到生产架构"
-summary: "托管 AI 服务把标准提取和分析任务转为 API 调用。 SageMaker 用于在您的数据上训练并部署为端点的自定义模型。 置信度阈值和人工复核队列保护不确定输入的质量。 只存储一次输出可避免重复调用成本并使结果可复现。 成本与隐私设计属于集成本身，而非事后追加。"
+title: 将托管 AI 与 ML 服务集成到生产架构
+summary: 托管 AI 服务把标准提取和分析任务转为 API 调用。 SageMaker 用于在您的数据上训练并部署为端点的自定义模型。 置信度阈值和人工复核队列保护不确定输入的质量。 只存储一次输出可避免重复调用成本并使结果可复现。 成本与隐私设计属于集成本身，而非事后追加。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend (AWS)
+  checked: 2026-12-10
+  expect:
+  - comprehend
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition (AWS)
+  checked: 2026-12-10
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract (AWS)
+  checked: 2026-12-10
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe (AWS)
+  checked: 2026-12-10
+  expect:
+  - transcribe
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI (AWS)
+  checked: 2026-12-10
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2 (AWS)
+  checked: 2026-12-10
+  expect:
+  - lex v2
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司接收客户电子邮件、图片形式的海关单证和通话录音。分析人员逐件手工打开，把字段抄进电子表格，并为月度报告标注情感。公司希望自动化：从文档提取字段、标注情感和实体、对受损包裹进行图像标签检测，以及把通话转成文字，无需自己构建模型。您需要一种架构，在现有应用流程内调用托管 AI 服务，并妥善处理故障、成本和隐私。
+:::
 
 ## 核心知识
 
@@ -57,23 +100,29 @@ aws comprehend detect-sentiment --text "The parcel arrived damaged and nobody re
 | 录音转文字 | Amazon Transcribe 托管 API | 词汇或说话人规则需要定制 |
 | 源于您数据专有预测 | 托管服务并不适用 | SageMaker 训练与端点托管 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+### 复盘示例：将服务输出与已批准的业务数据分开
 
-## 常见误区
+在物流工作流中，不同输入类型适合不同的托管服务：扫描的海关表单需要提取字段，录音需要转录，包裹图像需要识别标签，电子邮件文本则可分类其情绪或实体。运维决策不只是选择调用哪个 API。应保留源对象及其身份信息，将服务响应作为派生结果保存，并在电子表格或报告使用数据前核验必填字段。遇到超时时，应通过有界的工作流步骤重试同一项，而不是让整个每日批次重新开始。置信度低或格式错误的结果应连同来源引用和原因进入人工审核队列，不能悄悄变成可信字段。跟踪请求量、按文档类型统计的成本、重试率，以及升级审核的比例。为保护隐私，应限制运维组访问原始输入和输出；在必要时对个人数据进行遮盖，并创建单独受控的分析副本。这样，分析人员质疑某个字段时可以追溯来源，也能避免未经核验的服务响应被当作权威数据。
 
+:::predict 海关扫描件在一次短暂超时后被处理了两次，生成的报告现在出现两条货运记录。工作流应如何防止错误数据进入报告？
+使用源对象和舱单 ID 作为稳定的处理键，确保重试具有幂等性，并将原始服务输出与已核验字段分开存储。发布结果前要求通过架构和置信度检查；将含糊或格式错误的提取结果交由人工审核，并让报告只读取已核验的输出。
+:::
+
+:::warning 常见误区
 - 调用托管 AI 服务后把原始输出直接写入记录系统，没有置信度检查或人工复核路径。
 - 因为提取服务返回了个人数据，就把未分类的个人数据送入分析存储，而不是掩码并分离副本。
 - 每次生成报告都重跑 AI 调用，而不是只存一次输出。
 - 部署自定义 SageMaker 端点却不监控漂移，质量悄然衰减。
 - 大积压场景忽略批处理与同步的成本差异。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将标准任务匹配到托管 AI 服务，把 SageMaker 留给自定义模型。
 - 围绕每次 AI 调用设计输入准备、校验、置信度阈值和人工复核。
 - 将输入、输出和服务版本一并存储，使任何结果可复现、可审计。
 - 用批处理模式、去重、缓存和已存结果控制成本。
 - 对通过 AI 服务处理业务数据的工作负载，使用 IAM 角色、加密和数据最小化。
+:::
 
 ## 总结
 

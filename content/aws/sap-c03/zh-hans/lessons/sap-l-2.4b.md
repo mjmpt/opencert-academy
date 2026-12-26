@@ -1,14 +1,57 @@
 ---
 id: sap-l-2.4b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.4
 lang: zh-hans
-title: "受监管工作负载合规架构：框架、数据保护与生命周期"
-summary: "审计范围跟随受监管数据落到何处。 Macie 回答敏感数据实际所在。 共享中心工具可服务分离受监管范围。 保留和处置是带证据的控制，不是家务。 应急路径需告警和评审才可证明。"
+title: 受监管工作负载合规架构：框架、数据保护与生命周期
+summary: 审计范围跟随受监管数据落到何处。 Macie 回答敏感数据实际所在。 共享中心工具可服务分离受监管范围。 保留和处置是带证据的控制，不是家务。 应急路径需告警和评审才可证明。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie (AWS)
+  checked: 2026-12-10
+  expect:
+  - macie
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: Amazon Inspector (AWS)
+  checked: 2026-12-10
+  expect:
+  - inspector
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html
+  title: What is Amazon GuardDuty (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardduty
+- url: https://docs.aws.amazon.com/detective/latest/adminguide/what-is-detective.html
+  title: What is Amazon Detective (AWS)
+  checked: 2026-12-10
+  expect:
+  - detective
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/what-is-backup.html
+  title: What is AWS Backup (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws backup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家健康技术提供商和一家卡支付处理商共用一个平台团队。两者都面临外部审计，一为健康数据处理，一为支付卡控制，两者受监管数据都与普通应用数据同账户存储。团队需要分段、敏感数据发现、漏洞证据，以及满足两个不同审计日历的保留。您需要一种在不复制整个平台下分离受监管范围的合规架构。
+:::
 
 ## 核心知识
 
@@ -59,23 +102,71 @@ aws macie2 get-macie-session --region us-east-1
 | 漏洞处理 | 风险分析和补丁证据 | 季度内部和外部扫描证据 |
 | 数据生命周期 | 保留和处置程序 | 保留限制和安全处置证明 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict Macie 发现通用存储桶中含有支付卡号。该存储桶已加密且未公开访问。接下来应采取什么合规措施？
+即使已启用加密和隐私控制，也应将此发现视为数据放置范围不符合要求的问题。确定数据集负责人，判断对象是否必须迁移到专用受监管账户，或依据保留策略删除，并记录处置方案、负责人和截止日期。修复后重新执行发现扫描，并保留结果作为证据。加密能降低暴露风险，却不能恢复账户隔离或缩小审计范围。还要确认备份副本和复制副本遵循相同的获批位置规则，并更新数据清单，以便后续扫描验证预期边界。
+:::
 
-## 常见误区
+```oca-lab
+{
+  "id": "sap-c03-macie-data-disposition",
+  "type": "branch",
+  "title": "处置敏感数据并证明受监管边界有效",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Macie 在通用 S3 存储桶中发现支付卡号。该存储桶已加密且未公开访问。数据负责人接下来应怎么做？",
+      "choices": [
+        {
+          "label": "将加密和阻止公有访问视为足够的控制，然后以符合要求为由关闭发现项。",
+          "verdict": "avoid",
+          "outcome": "敏感对象仍留在预期受监管边界之外的账户和存储桶中。",
+          "explain": "加密和公有访问控制可以降低暴露风险，却不能解决数据放置或审计范围问题。应确定负责人，并根据策略决定迁移还是删除对象。"
+        },
+        {
+          "label": "确定数据集负责人，根据策略选择迁移或删除，并记录处置方案和截止日期。",
+          "verdict": "best",
+          "outcome": "该发现项已有明确责任人作出决定，使对象进入获批范围，或按保留规则将其删除。",
+          "explain": "Macie 会识别敏感数据所在位置；负责人必须依据保留和账户边界要求作出处理决定。记录处置方案，以便验证修复结果。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "对象已迁移或删除。合规负责人在关闭发现项前应检查什么证据？",
+      "choices": [
+        {
+          "label": "重新执行发现扫描，并验证备份和复制副本遵循相同的获批位置和保留规则。",
+          "verdict": "best",
+          "outcome": "负责人要确认原发现已解决，且副本没有保留相同的范围缺口。",
+          "explain": "如果备份或复制副本仍将数据放在获批边界之外，处置就不完整。应留存后续发现扫描结果和副本位置证据。"
+        },
+        {
+          "label": "只要原存储桶中不再能看到主要对象，就立即关闭发现项。",
+          "verdict": "avoid",
+          "outcome": "团队可能遗漏留存的副本，也可能缺少证据证明最终处置符合策略。",
+          "explain": "仅检查单个对象无法证明所有副本的扫描结果均无问题，也无法证明已记录要求的保留处理措施。关闭前应验证处置结果并留存证据。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 共享存储桶混放受监管和普通数据，把审计范围扩大到一切。
 - 审计前只跑一次数据发现，错过后来到达的敏感数据。
 - 把漏洞扫描报告当修复，发现老过审计截止日。
 - 主副本在范围内而备份和副本在批准 Region 之外。
 - 常规使用应急访问，无告警或事后评审。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 受监管数据分段进专用账户，控制更严格预防。
 - 把每框架要求映射到机制、检测控制和保留证据。
 - 持续运行 Macie 发现，修复范围外敏感数据。
 - 按数据集治理保留、Object Lock、备份副本和安全删除。
 - 保持证据持续，使审计抽样历史而非触发项目。
+:::
 
 ## 总结
 

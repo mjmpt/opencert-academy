@@ -1,14 +1,54 @@
 ---
 id: sap-l-3.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.2
 lang: zh-hans
-title: "网络成本架构模式：中心化出口、检查与端点放置"
-summary: "一刀切中心化让每流为少数需要的检查付费。 网关端点是 S3 与 DynamoDB 便宜正确路径。 接口端点按区小时加处理收费。 流分类是核心网络成本架构技能。 成本归因证明设计规则是否顶住用量。"
+title: 网络成本架构模式：中心化出口、检查与端点放置
+summary: 一刀切中心化让每流为少数需要的检查付费。 网关端点是 S3 与 DynamoDB 便宜正确路径。 接口端点按区小时加处理收费。 流分类是核心网络成本架构技能。 成本归因证明设计规则是否顶住用量。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html
+  title: NAT gateways (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - nat gateway
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家受监管集团迫使每 VPC 出口经中心账户防火墙。延迟和 NAT 处理成本攀升，开发团队抱怨批准包下载穿越三区，后期评审发现 S3 流量也发夹经检查路径。您需要一种网络成本设计：政策要求处保留强制检查，停止为应本地留或走 AWS 服务路径的流量付中转账。
+:::
 
 ## 核心知识
 
@@ -58,23 +98,25 @@ aws ec2 create-vpc-endpoint --vpc-id vpc-0123456789abcdef0 --vpc-endpoint-type I
 | 东西向层流量 | VPC 安全组内 | 无中转或检查税 |
 | 专线混合复制 | Direct Connect 附加 | 转移待遇不同于互联网出口 |
 
-该表是本课的决策捷径。请对照场景重读此表，并写出与工单中所述约束匹配的那一行，而不是最熟悉的那一行。
+:::predict 中央检查 VPC 处理了大多数对外流量，但账单显示 NAT 处理量很高，私有工作负载也反复访问 S3。网络团队应先评估什么？
+将必要的互联网出口与服务流量分开，量化各自的流量和路径，并在适当情况下评估 S3 网关端点。保留需要检查的流量，在变更共用路由之前比较调整后的数据路径与实测处理量。
+:::
 
-## 常见误区
-
+:::warning 常见误区
 - 包括 AWS 服务调用在内一切迫经中心检查。
 - 无流需求每 VPC 每区放接口端点。
 - 一共享网关省 NAT 小时成本，跨区转移付更多。
 - 防火墙检查 S3 流量，增加延迟和处理成本。
 - 中心化出口而无逐 VPC 成本归因证明哪流付费。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选路径和检查前先分类流。
 - AWS 服务流量留在端点，避开 NAT 路径。
 - 接口端点过路费只在隐私或政策要求处付。
 - 检查强制出口类，其他本地类放行。
 - 逐 VPC 归因 NAT、中转和端点处理以便评审。
+:::
 
 ## 总结
 

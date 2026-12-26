@@ -1,14 +1,62 @@
 ---
 id: sap-l-3.4
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-3.4
 lang: es
-title: "Optimización de costes de almacenamiento y bases de datos: ciclos de vida, clases y economía de motores"
-summary: "El precio de la clase de almacenamiento solo nunca decide el coste total. Las reglas de ciclo de vida deben respetar duraciones mínimas de cargo. Los snapshots y volúmenes huérfanos son valor puro sin facturar. Aurora I/O optimized intercambia precio de almacenamiento por cero cargos de E/S. El modo de facturación de DynamoDB sigue la predictibilidad del tráfico."
+title: 'Optimización de costes de almacenamiento y bases de datos: ciclos de vida, clases y economía de motores'
+summary: El precio de la clase de almacenamiento solo nunca decide el coste total. Las reglas de ciclo de vida deben respetar duraciones mínimas
+  de cargo. Los snapshots y volúmenes huérfanos son valor puro sin facturar. Aurora I/O optimized intercambia precio de almacenamiento por cero
+  cargos de E/S. El modo de facturación de DynamoDB sigue la predictibilidad del tráfico.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes (AWS)
+  checked: 2026-12-10
+  expect:
+  - storage class
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html
+  title: Managing the lifecycle of objects (Amazon S3)
+  checked: 2026-12-10
+  expect:
+  - lifecycle
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html
+  title: What is Amazon Relational Database Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - relational database service
+  - amazon rds
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Welcome.html
+  title: Amazon Aurora (AWS)
+  checked: 2026-12-10
+  expect:
+  - amazon aurora
+  - aurora
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Welcome.html
+  title: Amazon DynamoDB (AWS)
+  checked: 2026-12-10
+  expect:
+  - dynamodb
+- url: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html
+  title: Amazon EBS volumes (AWS)
+  checked: 2026-12-10
+  expect:
+  - ebs volumes
+  - amazon ebs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Los cargos de almacenamiento y bases de datos superan ahora al cómputo. Un bucket S3 guarda siete años de objetos en la clase de acceso frecuente, miles de snapshots EBS desadjuntos se acumulan, una tabla DynamoDB paga tarifas bajo demanda por tráfico estable plano, y los cargos de E/S de Aurora sorprenden a la revisión financiera. Usted necesita economía de ciclo de vida y de motores que alinee cada conjunto de datos con el comportamiento de almacenamiento correcto más barato.
+:::
 
 ## Lo que necesita saber
 
@@ -58,23 +106,72 @@ Paso 4: recalcule el precio de bases de datos: pruebe Aurora I/O optimized para 
 | Clúster Aurora pesado en E/S | Opción de precios I/O optimized | Cruce de subida de precio de almacenamiento frente a ahorro de E/S |
 | DynamoDB de volumen alto estable | Modo aprovisionado con escalado automático | Picos limitados sin planificación de margen |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict Un inventario de S3 muestra muchos objetos sin lecturas durante meses, pero el equipo de aplicaciones no ha medido el requisito de tiempo de restauración y algunos objetos podrían recuperarse durante auditorías. ¿Qué debe hacer el responsable del almacenamiento antes de trasladarlos?
+Mida las necesidades de acceso y retención con los responsables de la aplicación y auditoría; después, compare clases de almacenamiento candidatas, incluidos los cargos de recuperación y las duraciones mínimas. Pruebe una regla de ciclo de vida de alcance limitado y valide la recuperación antes de aplicarla de forma general.
+:::
 
-## Errores comunes
+```oca-lab
+{
+  "id": "sap-l-3.4-branch",
+  "type": "branch",
+  "title": "Revisar la propuesta de ciclo de vida",
+  "prompt": "Revise las pruebas en cada punto de decisión y elija la acción que corresponda.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El inventario muestra un grupo de objetos con lecturas poco frecuentes, pero no están documentadas las necesidades de recuperación de auditoría ni los tiempos de restauración. ¿Qué debe hacer el responsable del almacenamiento?",
+      "choices": [
+        {
+          "label": "Trasladar de inmediato todo el bucket a una clase de archivo porque los objetos son antiguos.",
+          "verdict": "avoid",
+          "outcome": "El cambio en todo el bucket podría generar cargos de recuperación o no atender necesidades de acceso de auditoría aún no determinadas.",
+          "explain": "La antigüedad del objeto no indica por sí sola la frecuencia de recuperación, las obligaciones de retención ni los tiempos de restauración; confirme esos requisitos antes de elegir una clase."
+        },
+        {
+          "label": "Confirme los requisitos de retención y recuperación, compare todos los costos de almacenamiento y recuperación, y luego pruebe una regla de ciclo de vida de alcance limitado.",
+          "verdict": "best",
+          "outcome": "Una prueba limitada contrasta el costo y el comportamiento de recuperación con requisitos conocidos antes de una transición más amplia.",
+          "explain": "Incluya costos de almacenamiento, recuperación, duración mínima y eliminación anticipada; después, valide la regla en un grupo acotado de objetos.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Varias instantáneas no tienen un propietario registrado, pero un plan de recuperación depende de una cadena reciente de instantáneas para un sistema de producción. ¿Qué debe hacer el responsable antes de caducar alguna instantánea?",
+      "choices": [
+        {
+          "label": "Eliminar ahora las instantáneas sin propietario registrado para reducir el costo de almacenamiento.",
+          "verdict": "avoid",
+          "outcome": "Una instantánea sin propietario registrado aún podría ser necesaria para recuperar una carga de trabajo, así que eliminarla de inmediato arriesga perder un punto de restauración requerido.",
+          "explain": "Asocie las instantáneas con las cargas de trabajo y los objetivos de recuperación, valide los puntos de restauración necesarios y confirme la titularidad antes de caducar candidatas huérfanas."
+        },
+        {
+          "label": "Asocie las instantáneas con las cargas de trabajo y los objetivos de recuperación, valide los puntos de restauración necesarios y confirme la titularidad antes de caducar candidatas huérfanas.",
+          "verdict": "best",
+          "outcome": "La cadena de instantáneas necesaria para la recuperación permanece protegida mientras se revisan para caducidad las candidatas realmente huérfanas.",
+          "explain": "Valide los puntos de restauración y la titularidad según el plan de recuperación antes de aplicar una política de caducidad."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Mover objetos a clases de archivo en una programación adivinada mientras las cuotas de recuperación superan el ahorro.
 - Olvidar cargas multipart incompletas y versiones nocurrent que facturan invisiblemente.
 - Mantener cada snapshot para siempre porque eliminar parece arriesgado, sin política de caducidad.
 - Pagar tarifas bajo demanda de DynamoDB por tráfico plano que las reservas de capacidad descontarían.
 - Aplicar Multi AZ y réplicas por hábito a cargas de desarrollo que no necesitan ninguna.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Mida patrones de acceso antes de escribir transiciones de ciclo de vida.
 - Incluya cuotas de recuperación, duraciones mínimas y efectos de eliminación temprana en la matemática de almacenamiento.
 - Cadque por política volúmenes, snapshots, versiones y cargas multipart huérfanos.
 - Elija opciones de precios de bases de datos desde formas medidas de E/S y tráfico.
 - Dimensione correctamente volúmenes en bloques y nodos de caché desde datos de utilización.
+:::
 
 ## Resumen
 

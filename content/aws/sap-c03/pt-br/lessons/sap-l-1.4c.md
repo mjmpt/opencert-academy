@@ -1,14 +1,56 @@
 ---
 id: sap-l-1.4c
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-1.4
 lang: pt-br
-title: "Conectividade em escala: Transit Gateway, PrivateLink e projeto hub e spoke"
-summary: "O Transit Gateway é um roteador central com tabelas de rotas segmentadas. O peering conecta apenas pares e nunca roteia de forma transitiva. O PrivateLink oferece acesso privado provedor-consumidor por endpoints. Endpoints de gateway atendem S3 e DynamoDB por tabelas de rotas. O projeto da tabela de rotas decide quem alcança quem em uma rede central."
+title: 'Conectividade em escala: Transit Gateway, PrivateLink e projeto hub e spoke'
+summary: O Transit Gateway é um roteador central com tabelas de rotas segmentadas. O peering conecta apenas pares e nunca roteia de forma transitiva.
+  O PrivateLink oferece acesso privado provedor-consumidor por endpoints. Endpoints de gateway atendem S3 e DynamoDB por tabelas de rotas. O projeto
+  da tabela de rotas decide quem alcança quem em uma rede central.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html
+  title: How AWS Transit Gateway works (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - transit gateway
+- url: https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html
+  title: AWS PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - privatelink
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html
+  title: VPC endpoints and PrivateLink concepts (Amazon VPC)
+  checked: 2026-12-10
+  expect:
+  - vpc endpoints
+  - privatelink
+- url: https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html
+  title: What is Direct Connect (AWS)
+  checked: 2026-12-10
+  expect:
+  - direct connect
+- url: https://docs.aws.amazon.com/ram/latest/userguide/what-is.html
+  title: AWS Resource Access Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - resource access manager
+  - ram
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo cresce para 40 VPCs em três contas. Engenheiros adicionam conexões de peering de VPC à mão até que ninguém consiga desenhar a rede, alguns pares de VPCs não conseguem se falar porque o peering não é transitivo, e um banco de dados compartilhado de relatórios deve ser alcançável a partir de toda VPC sem expô-lo publicamente. Você precisa de um projeto central que escale, segmente contas e ofereça acesso privado a serviços a partir de muitas redes.
+:::
 
 ## O que você precisa saber
 
@@ -60,23 +102,75 @@ Passo 4: publique o serviço compartilhado de banco de dados como um serviço de
 | Endpoint de gateway para S3 e DynamoDB | Entrada de tabela de rotas para dois serviços da AWS | O tráfego para S3 ou DynamoDB deve ficar fora dos caminhos de internet |
 | Anexação Direct Connect ou VPN | Redes no local entram no hub | Locais híbridos precisam de roteamento central como as VPCs |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+### Análise guiada: escolha deliberadamente o roteamento pelo hub e a exposição de serviços
 
-## Armadilhas comuns
+Com 40 VPCs, uma malha completa criada manualmente gera uma carga operacional que cresce a cada novo par, e o peering não encaminha tráfego de forma transitiva. Um Transit Gateway pode centralizar conexões e segmentação por tabelas de rotas, mas o hub só é útil se suas tabelas definirem os limites previstos. Separe os domínios de roteamento de produção, não produção e serviços compartilhados, depois documente quais conexões se associam a cada tabela e quais rotas são propagadas ou adicionadas explicitamente. Remova rotas de peering obsoletas somente depois de testar o caminho substituto, caso contrário a limpeza pode causar uma interrupção. O banco de dados de relatórios tem outra necessidade: os consumidores precisam de uma conexão privada com um único serviço do provedor, não de alcance amplo por IP à VPC do provedor. Publique um serviço de endpoint e aprove endpoints de interface para as contas consumidoras previstas, com políticas de endpoint limitadas a essas contas. Teste a partir de VPCs consumidoras representativas e confirme que uma conta não aprovada não consegue se conectar. Revise os logs de fluxo e as tabelas de rotas das conexões em busca de caminhos não previstos. Assim, a função de trânsito do hub e o acesso específico a serviços do PrivateLink são controles distintos, e a equipe de rede recebe uma lista de integração repetível em vez de mais um peering manual.
 
+:::predict Quarenta VPCs precisam de conectividade segmentada, enquanto cada conta precisa de acesso privado a um único banco de dados de relatórios sem alcançar de forma geral a VPC do provedor; que projeto deve ser revisado?
+Use tabelas de rotas do Transit Gateway para segmentar a conectividade transitiva entre VPCs e exponha o serviço de relatórios por meio de um serviço de endpoint, com endpoints de interface aprovados e políticas de endpoint restritas. Verifique rotas representativas e o acesso dos consumidores, e remova caminhos de peering antigos somente depois que a conectividade substituta passar pelas verificações.
+:::
+
+```oca-lab
+{
+  "id": "sap-c03-transit-private-service-review",
+  "type": "branch",
+  "title": "Amplie a rede de VPCs e mantenha privado o acesso aos relatórios",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Quarenta VPCs têm uma malha de peering não documentada, e novas contas precisam de conectividade segmentada. Qual etapa do projeto deve ocorrer primeiro?",
+      "choices": [
+        {
+          "label": "Adicione todos os pares de peering de VPC que faltam e conte com a malha para encaminhar o tráfego de outras VPCs.",
+          "verdict": "avoid",
+          "outcome": "A malha fica mais difícil de operar e continua sem oferecer roteamento transitivo por meio de uma conexão de peering.",
+          "explain": "O peering de VPC é uma conexão direta entre dois pares, sem trânsito. Mais conexões individuais não criam um hub roteado escalável nem domínios de segurança claros."
+        },
+        {
+          "label": "Defina domínios de tabelas de rotas do Transit Gateway para produção, não produção e serviços compartilhados antes de conectar as VPCs satélites.",
+          "verdict": "best",
+          "outcome": "O hub começa com limites de roteamento explícitos que podem ser revisados à medida que cada conta se conecta.",
+          "explain": "O Transit Gateway oferece suporte ao roteamento em hub e spoke, mas as associações e a propagação nas tabelas de rotas determinam a segmentação. Defina essas regras antes de migrar os caminhos existentes.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Um banco de dados compartilhado de relatórios deve atender VPCs consumidoras aprovadas sem expor amplamente a rede do provedor. Como o serviço deve ser oferecido?",
+      "choices": [
+        {
+          "label": "Propague uma rota de cada consumidor para a VPC do provedor e permita todos os destinos das sub-redes do provedor.",
+          "verdict": "avoid",
+          "outcome": "A rota concede um alcance de rede mais amplo do que o necessário para o único serviço de relatórios.",
+          "explain": "O requisito é acesso ao serviço, não acesso geral à rede. Use um serviço de endpoint e verifique se somente endpoints consumidores aprovados conseguem acessá-lo."
+        },
+        {
+          "label": "Publique um serviço de endpoint e aprove endpoints de interface para as contas previstas, com políticas de endpoint restritas.",
+          "verdict": "best",
+          "outcome": "Os consumidores recebem acesso privado e específico ao serviço, enquanto a VPC do provedor não fica exposta como uma rede roteada de uso geral.",
+          "explain": "O PrivateLink oferece aos consumidores acesso privado ao serviço sem exigir roteamento amplo para a VPC do provedor. A aprovação e o escopo da política limitam quem pode usá-lo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Partir do princípio de que o peering é transitivo e rotear tráfego de spoke para spoke por uma VPC central com peering.
 - Colocar toda anexação em uma única tabela de rotas padrão do transit gateway, o que conecta tudo a tudo.
 - Construir endpoints de interface onde um endpoint de gateway para S3 atenderia ao requisito com uma entrada de rota.
 - Compartilhar um transit gateway sem segmentação de rotas entre contas de produção e de não produção.
 - Esquecer uma sub-rede por zona em uma anexação ao transit gateway, o que quebra a alcançabilidade local da zona.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Use o Transit Gateway onde muitas VPCs precisam de roteamento transitivo com segmentação central.
 - Reserve o peering para um pequeno número de pares diretos e declare o limite não transitivo dele.
 - Use o PrivateLink para oferecer um serviço privadamente a muitas VPCs consumidoras sem roteamento central.
 - Use endpoints de gateway para o tráfego de serviço para S3 e DynamoDB dentro de tabelas de rotas de VPC.
 - Projete as tabelas de rotas do transit gateway como a política de rede, e não como um detalhe posterior.
+:::
 
 ## Resumo
 

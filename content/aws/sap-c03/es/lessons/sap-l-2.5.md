@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.5
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.5
 lang: es
-title: "Controles de seguridad y de AI responsable: guardrails, protección de datos y acceso a modelos"
-summary: "Las guardrails imponen política fuera del prompt. Los filtros de datos sensibles enmascaran identificadores en ambas direcciones. El aislamiento por inquilino debe sostenerse en recuperación, caché y registros. El registro de invocaciones es un almacén sensible que necesita diseño de retención. El acceso a modelos exige la misma disciplina de IAM que cualquier API privilegiada."
+title: 'Controles de seguridad y de AI responsable: guardrails, protección de datos y acceso a modelos'
+summary: Las guardrails imponen política fuera del prompt. Los filtros de datos sensibles enmascaran identificadores en ambas direcciones. El
+  aislamiento por inquilino debe sostenerse en recuperación, caché y registros. El registro de invocaciones es un almacén sensible que necesita
+  diseño de retención. El acceso a modelos exige la misma disciplina de IAM que cualquier API privilegiada.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails (AWS)
+  checked: 2026-12-10
+  expect:
+  - guardrails
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: Amazon Bedrock overview (AWS)
+  checked: 2026-12-10
+  expect:
+  - bedrock
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html
+  title: What is IAM Identity Center (AWS)
+  checked: 2026-12-10
+  expect:
+  - iam identity center
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco prueba un asistente de chat con clientes construido sobre un modelo fundacional. Cumplimiento teme que el modelo revele datos de un cliente a otro, produzca consejos dañinos o de inversión que no debería dar, o filtre prompts a registros. La prueba también envía texto de usuarias a un proveedor externo de modelos. Usted necesita controles en torno a la llamada al modelo que protejan datos, restrinjan la salida y dejen un rastro de auditoría.
+:::
 
 ## Lo que necesita saber
 
@@ -59,23 +101,25 @@ Paso 4: pruebe casos adversariales antes del lanzamiento: intentos de recuperaci
 | Inyección de prompt en documentos | Jerarquía de instrucciones y validación de herramientas en código | Resultados del conjunto de evaluación adversarial |
 | Abuso de coste por el endpoint | Limitadores por inquilino y alarmas de gasto | Registros de uso por inquilino y versión del modelo |
 
-La tabla es el atajo de decisión de esta lección. Vuelva a leer el escenario contra ella y nombre la fila que coincide con la restricción indicada en el ticket, no la fila que suena más familiar.
+:::predict La protección del asistente oculta los identificadores de clientes en la salida del modelo, pero un registro de la aplicación guarda la instrucción original en un bucket al que pueden acceder muchas personas. ¿Qué brecha de control debe corregirse?
+Trata el registro de instrucciones como un almacén independiente de datos sensibles. Siempre que sea posible, minimiza u oculta los identificadores antes de invocar el modelo. Después, restringe el acceso a los registros a los roles operativos que lo necesiten, cifra el almacén y establece la conservación durante el periodo aprobado. Confirma si el registro de invocaciones es necesario para este caso y evita conservar el contenido completo de las instrucciones cuando los metadatos o los registros redactados satisfagan las necesidades de auditoría. El filtro de salida protege lo que ve el cliente, pero no protege retroactivamente las copias que escribe la aplicación. Valida el aislamiento entre clientes durante la recuperación y el registro, y conserva las versiones del modelo y de la protección en el registro de auditoría sin exponer texto innecesario de los clientes.
+:::
 
-## Errores comunes
-
+:::warning Errores comunes
 - Confiar en un prompt del sistema como único control contra salida dañina o regulada.
 - Registrar prompts y respuestas completos en un bucket general con acceso amplio de lectura.
 - Compartir contexto recuperado o cachés entre inquilinos sin filtrado.
 - Conceder derechos de invocación de modelos ampliamente a roles de desarrollo en producción.
 - Lanzar sin interruptor de parada, versión de reversión ni conjunto de pruebas adversarial.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Imponga política de contenido, temas, datos sensibles y fundamentación con Bedrock Guardrails.
 - Limite el acceso a modelos por IAM a modelos, guardrails y roles de servicio concretos.
 - Minimice y enmascare datos enviados a modelos y gobierne deliberadamente la retención de registros.
 - Limite por inquilino y alarme ante gasto e intervenciones de guardrail.
 - Pruebe casos adversariales y entre inquilinos y mantenga un interruptor de parada con reversión.
+:::
 
 ## Resumen
 

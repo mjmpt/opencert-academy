@@ -1,14 +1,56 @@
 ---
 id: sap-l-2.2b
 exam: sap-c03
+exam_version: exam guide for SAP-C03 (no version number or date shown on the guide pages read)
+objective_ids:
+- sap-2.2
 lang: pt-br
-title: "Certificados, segredos e criptografia em trânsito: ACM, Secrets Manager e TLS"
-summary: "O ACM remove a renovação manual de certificados em recursos da AWS. O Secrets Manager rotaciona credenciais e os aplicativos as buscam em tempo de execução. A rotação só funciona quando os clientes renovam as credenciais de forma confiável. A criptografia em trânsito deve cobrir segmentos internos, e não só a borda. O Parameter Store atende a configuração, o Secrets Manager atende a credenciais rotativas."
+title: 'Certificados, segredos e criptografia em trânsito: ACM, Secrets Manager e TLS'
+summary: O ACM remove a renovação manual de certificados em recursos da AWS. O Secrets Manager rotaciona credenciais e os aplicativos as buscam
+  em tempo de execução. A rotação só funciona quando os clientes renovam as credenciais de forma confiável. A criptografia em trânsito deve cobrir
+  segmentos internos, e não só a borda. O Parameter Store atende a configuração, o Secrets Manager atende a credenciais rotativas.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html
+  title: What is AWS Certificate Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - certificate manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+  title: What is AWS Secrets Manager (AWS)
+  checked: 2026-12-10
+  expect:
+  - secrets manager
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html
+  title: AWS Key Management Service (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws key management service
+  - aws kms
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront (AWS)
+  checked: 2026-12-10
+  expect:
+  - cloudfront
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html
+  title: AWS WAF (AWS)
+  checked: 2026-12-10
+  expect:
+  - aws waf
+  - firewall manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um portal de clientes termina TLS com um arquivo de certificado copiado para cada servidor web. Um certificado expirado causou uma interrupção no trimestre passado, senhas de banco de dados ficam em um arquivo de propriedades no pacote de implantação, e uma API interna ainda aceita chamadas HTTP entre serviços. Você precisa de projetos de ciclo de vida de certificado, rotação de segredos e criptografia em trânsito que removam o tratamento manual de arquivos.
+:::
 
 ## O que você precisa saber
 
@@ -58,23 +100,25 @@ Passo 4: feche o caminho interno em texto puro. Chamadas internas entre serviço
 | Criptografia interna entre serviços | HTTPS com certificados validados e políticas restritas | Segurança presumida do texto puro dentro da VPC |
 | Proteção de link híbrido | IPsec de VPN ou caminho privado Direct Connect | Tráfego sensível por caminhos de internet em texto puro |
 
-A tabela é o atalho de decisão desta lição. Releia o cenário confrontando-o com ela e nomeie a linha que corresponde à restrição declarada no chamado, e não a linha que parece mais familiar.
+:::predict A conta central de inspeção de saída informa que os dispositivos estão íntegros, mas a tabela de rotas de uma sub-rede de carga de trabalho envia o tráfego novo diretamente a um gateway NAT. Por onde o operador deve começar?
+Comece pela tabela de rotas da carga de trabalho e rastreie o caminho real até o destino. A integridade dos dispositivos não comprova que a sub-rede use o caminho de inspeção. Compare a tabela de rotas, o gateway ou anexo de trânsito e a rota de retorno. Em seguida, faça uma correção controlada de roteamento com reversão aprovada. Confirme o tráfego de retorno simétrico e inspecione os registros de fluxo após a alteração. Mantenha o gateway NAT apenas onde sua função documentada for necessária e garanta que ele não contorne o limite de inspeção previsto. As evidências devem identificar a sub-rede de origem, a classe de destino, o próximo salto e o caminho observado, para que a equipe demonstre que a arquitetura aplica o projeto de saída aprovado.
+:::
 
-## Armadilhas comuns
-
+:::warning Armadilhas comuns
 - Renovar certificados à mão em cada servidor até uma expiração causar uma interrupção.
 - Manter senhas de banco de dados em pacotes de implantação depois de introduzir um armazenamento de segredos.
 - Rotacionar um segredo sem projetar como as conexões de clientes em pool aprendem o valor novo.
 - Terminar o TLS na borda e chamar todo o caminho de criptografado enquanto chamadas internas permanecem em texto puro.
 - Conceder secretsmanager:GetSecretValue amplo em todos os segredos a toda função de aplicativo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Use certificados gerenciados pelo ACM em balanceadores de carga e distribuições, com políticas TLS modernas.
 - Armazene credenciais no Secrets Manager com proteção do KMS e rotação testada.
 - Delimite a recuperação de segredos por função do IAM a um segredo por aplicativo.
 - Projete a criptografia em trânsito para todo segmento, incluindo chamadas internas.
 - Monitore a expiração de certificados importados e falhas de rotação.
+:::
 
 ## Resumo
 
