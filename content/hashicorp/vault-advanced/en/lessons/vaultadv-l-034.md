@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services company uses LDAP for employees and OIDC for its engineering portal. A staff member can authenticate through either method, but audit staff need one stable Vault identity and one consistent set of additional access policies. The access team must understand how aliases, entities, and groups relate before changing the identity records.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,30 @@ When an employee changes teams, update membership through the approved identity 
 
 If two auth mounts represent distinct populations, do not merge their aliases just because their usernames match. First confirm that they identify the same person, then verify the aliases belong to different mount accessors. If the aliases originate from the same mount, the documented entity constraint prevents two aliases for that backend on one entity. Resolve the upstream identity mapping instead of creating an ambiguous record.
 
-## Common pitfalls
+## Worked case: A person appears twice
 
+An employee signs in through two approved auth methods during a migration. The identity view shows two aliases, each tied to its own auth mount, and both aliases are associated with one entity. A team group grants a read policy to the entity. The employee can read the team path through either login, while another employee with an alias on only one auth method cannot use the other login. An administrator suggests deleting the duplicate alias because one human should have one alias. The evidence instead shows the intended model: aliases represent auth-method-specific identities and can connect to one entity; the entity is the stable person or workload record where shared identity policies can apply. Before any cleanup, compare alias mount accessors and entity associations. Removing an alias can disrupt the corresponding login association. Confirm that both aliases belong to the same intended person, that the group membership is correct, and that policy assignment is attached at the proper identity layer. Test each login with a non-sensitive capability check. If two aliases were accidentally merged, correct the entity association through the approved identity workflow; do not broaden policies to compensate for a mistaken mapping.
+
+:::predict Two auth-method aliases are linked to one verified employee entity, and both logins receive the same group policy. What explains this result?
+Each alias is specific to its auth method, while the shared entity connects those aliases and can receive identity group policy. Preserve the mapping after verifying ownership; deleting an alias would remove a valid login association.
+:::
+
+:::warning Common pitfalls
 - **Treating an alias as the entity.** The alias represents one auth-method identity; the entity consolidates identities.
 - **Ignoring mount accessors.** A path or auth type alone can misidentify which login backend owns an alias.
 - **Assuming directory synchronization is automatic.** Explicitly manage identity associations or configure supported provisioning.
 - **Treating identity policies as replacements for token policies.** Evaluate both policy sources when calculating access.
 - **Granting broad write access to identity endpoints.** Alias and membership changes can attach greater privileges.
 - **Merging on a mutable display field.** Use a trusted, stable identifier and verify ownership before linking accounts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how multiple authentication identities can map to one Vault entity.
 - Distinguish an alias, entity, internal group, and external group alias.
 - Use mount accessors when analyzing alias ownership.
 - Recognize that entity and group policies add to token policies.
 - Identify identity write permissions as a possible privilege escalation route.
+:::
 
 ## Summary
 

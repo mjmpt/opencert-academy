@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider runs Vault Enterprise on three cloud virtual machines in one region. After maintenance, operators must not coordinate manual unseal shares on every node. The security team approves a cloud KMS key, but requires a least-privilege machine identity and a tested recovery process before the seal configuration reaches production.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,30 @@ The incident runbook should distinguish a KMS outage from lost recovery shares. 
 
 A change to the seal backend is a migration, not merely a harmless configuration edit. HashiCorp documents migration procedures and backup requirements. Plan downtime where required, verify that both old and new seal mechanisms are available during the supported migration, and follow the procedure for the specific Vault version and edition. The operator should not remove the old key or permissions until migration is verified and all nodes use the target seal.
 
-## Common pitfalls
+## Worked case review
 
+After a planned restart, Vault remains sealed even though the seal stanza names the expected cloud key service. The deployment environment also contains a seal-related environment variable, and the service identity recently changed. The team has two competing theories: the configuration file is malformed, or the effective seal settings and external permissions differ from the operator’s assumption. Inspect the effective configuration source first because the environment variable can take precedence. Then verify the Vault host’s identity, access to the configured key, network and TLS path, and the external service response using the supported operational diagnostics. Do not print key material or credentials into the ticket. A configuration that parses does not prove that the service identity can use the key. Conversely, changing cloud permissions without confirming which seal configuration is active may modify the wrong resource. Restore the intended configuration source or narrowly correct the service identity permissions, then conduct a controlled restart in the approved window. Confirm automatic unseal and record the observed dependency and owner. Keep the seal key protected and ensure recovery material is documented separately.
+
+:::predict The seal stanza appears correct, but an environment variable is also set and the service identity changed. What should be checked first?
+
+Determine the effective seal configuration, including the environment variable precedence, then verify the active service identity can use the configured key. A correct-looking file alone does not establish the running configuration or authorization.
+:::
+
+:::warning Common pitfalls
 - **Treating recovery shares as KMS replacements.** They authorize quorum operations but cannot decrypt the root key when the seal service is unavailable.
 - **Embedding static cloud keys in HCL.** Use the platform identity or a protected credential mechanism and check which identity Vault actually resolves.
 - **Granting permissions only in one policy layer.** Check the principal policy and the KMS key policy or grant that governs the key.
 - **Testing only the active node.** Validate startup access on every cluster member, especially newly provisioned standbys.
 - **Deleting an old key after changing an alias.** Retain key material needed for existing encrypted data and follow the provider rotation procedure.
 - **Assuming backups remove the dependency.** A storage snapshot still contains data protected by the seal key.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an external seal permits Vault to decrypt its root key at startup.
 - Identify the provider key, region, credentials, permissions, and network path required for auto-unseal.
 - Distinguish recovery-key quorum authorization from Shamir unseal shares.
 - Recognize that loss of the external key can make Vault data unrecoverable even when storage backups exist.
+:::
 
 ## Summary
 

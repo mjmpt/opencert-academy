@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving Vault from a small pilot to a production cluster using Integrated Storage. A rehearsal filled the host's data volume and caused writes to fail, while a separate sizing test showed memory pressure when the Raft dataset grew. The operations lead must correct the storage and memory plan without weakening protection for sensitive memory or allowing operators to start Vault with ambiguous configuration.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,29 @@ Close the change with the observed values and follow-up owner. Include the mount
 | Shared filesystem for Raft and host | Simple initial layout | Vault growth can consume system space | Separate partition and alert on capacity |
 | Multiple conflicting config files | Allows file-based composition | Non-deterministic merge results | Keep settings consistent and review together |
 
-## Common pitfalls
+## Worked case review
 
+A node restarts after the operating system reports memory pressure. The change record shows `disable_mlock` was enabled during an earlier deployment, and integrated storage data shares the same filesystem as routine logs. The application team argues for adding RAM immediately; the storage owner worries that a full disk could affect service recovery. Both explanations are plausible, so establish the failure mode from host metrics and service logs before selecting a remedy. Compare peak resident memory, configured limits, swap behavior, filesystem free space, and the timing of the restart. If memory pressure is real, estimate the working set and test a resource adjustment under expected load. If storage is the limiting factor, separate the storage capacity and monitoring concern from memory tuning. Disabling memory locking has operational implications and must be considered with the platform’s memory and storage behavior, not copied from another host. Keep a configuration backup and make one controlled change at a time. Validate restart behavior, service health, and disk monitoring after the change. The ticket should explain which evidence ruled out the competing cause and include a rollback trigger.
+
+:::predict The node restarted during a period of reported memory pressure, and storage shares a filesystem with logs. What should the operator establish before changing memory settings?
+
+Correlate the restart with memory and filesystem metrics and service logs. The operator must identify whether memory pressure, storage exhaustion, or another event caused the restart before changing `disable_mlock` or resource limits.
+:::
+
+:::warning Common pitfalls
 - **Treating `disable_mlock` as a universal hardening toggle.** Make the choice based on storage mode and swap controls.
 - **Disabling mlock but leaving unencrypted swap enabled.** That can expose sensitive pages on disk.
 - **Putting Raft data on the root filesystem without a capacity boundary.** Use a dedicated partition and monitor it.
 - **Assuming the last configuration file wins.** Conflicting merged settings may not resolve in a predictable order.
 - **Checking configuration without checking the running host.** Verify mount, permissions, memory, and effective service settings after deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why Integrated Storage changes the mlock decision.
 - Pair disabled mlock with an explicit swap protection plan.
 - Use a separate storage partition to reduce the impact of Vault filling a filesystem.
 - Identify non-deterministic configuration merging as a deployment risk.
+:::
 
 ## Summary
 

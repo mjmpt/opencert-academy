@@ -35,11 +35,11 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team has built a new three-node Vault cluster with integrated Raft storage. The nodes can reach one another over the private service network, TLS is enabled, and the storage volume is persistent. The change window is approved, but the service has not yet been initialized. The security lead asks you to run the first ceremony without putting key material in shell history, a ticket, or a shared terminal transcript. The team also needs a repeatable record of which node was initialized and how the other nodes will join.
 
 Before initialization, the backend has no Vault data. Initialization creates cryptographic material and, with Shamir sealing, returns shares and an initial root token. Treat those outputs as powerful credentials in a controlled security event.
+:::
 
 ## What you need to know
 
@@ -94,15 +94,67 @@ After initialization, the team checks Vault status and applies the correct unsea
 | Initial root token | Performs initial highly privileged API operations | Restrict, use for bootstrap, then revoke as designed |
 | Ceremony record | Shows what was done and verified | Keep evidence, never include key or token values |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "vaultadv-l-11-case-branch",
+  "type": "branch",
+  "title": "Confirm the initialization target and custody process",
+  "prompt": "Review all evidence in each node before choosing. Each decision has one best response and one response to avoid.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The ticket identifies vault-a as the new cluster. The storage inventory shows vault-a and vault-b use the same backend. A prior change record says only vault-a should initialize it. What should the operator do?",
+      "choices": [
+        {
+          "label": "Pause and verify the backend identity and approved cluster plan before initializing either node.",
+          "verdict": "best",
+          "outcome": "The backend identity is verified before initialization.",
+          "explain": "The nodes share a backend and the record assigns initialization to vault-a. Confirming scope prevents an unintended second initialization attempt.",
+          "next": "resolution"
+        },
+        {
+          "label": "Run initialization on vault-b because it is reachable and currently reports uninitialized.",
+          "verdict": "avoid",
+          "outcome": "A reachable server could still point to the wrong backend.",
+          "explain": "Reachability does not establish that the node is the correct target. Shared storage and the ticket conflict with this choice."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The approved target has been confirmed and initialization completed. The output contains unseal key shares and an initial root token. The change ticket is visible to the broad operations group. What is the correct closeout?",
+      "choices": [
+        {
+          "label": "Paste the complete output in the ticket so every operator can reproduce the work.",
+          "verdict": "avoid",
+          "outcome": "The ticket would expose sensitive initialization material.",
+          "explain": "The output contains sensitive material. Broadly sharing it defeats the custody plan."
+        },
+        {
+          "label": "Transfer the material through the approved custody process, verify custodians can use their assigned shares, and record only nonsecret completion evidence.",
+          "verdict": "best",
+          "outcome": "The custodians receive the material through approved channels.",
+          "explain": "Controlled custody and nonsecret evidence preserve both recoverability and confidentiality."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
 
+:::predict The change ticket says the new cluster is initialized on node vault-a, while the operator is about to initialize vault-b because it is currently reachable. What should the operator verify before running initialization on vault-b?
+The operator should stop and confirm that vault-b is an intended independent Vault cluster with its own storage backend. Initialization is a one-time cluster setup action, and only one Vault needs to initialize a shared storage backend. The reachability of a second node is not evidence that it is uninitialized. Check the approved architecture, storage identity, and initialization record, then proceed only against the designated new cluster. This avoids creating conflicting or unintended cluster state.
+:::
+
+:::warning Common pitfalls
 A frequent error is to confuse the root token with the unseal key. They are separate credentials with different roles. Another is to assume that more shares always means stronger security. The threshold must remain operationally attainable while enforcing the desired custody model. A third error is to initialize each Raft peer independently. Shared storage initialization and peer joining are separate stages, so follow the storage-specific procedure.
 
 Operators sometimes redirect CLI output into a file for convenience. That file can be copied by backups, endpoint monitoring, or shell automation. Use only a reviewed secure delivery path. Similarly, a successful command does not mean that initialization is safe if a terminal recorder or CI system retained its output. Include output handling in the preflight checklist.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For a scenario question, identify the seal type, storage topology, and intended custody model before choosing a command. Shamir sealing produces key shares and requires the configured threshold. Auto-unseal depends on an external seal mechanism and returns recovery keys. A shared HA backend is initialized once, after which peers join. Protect both the initial root token and key material, and do not confuse their purposes.
+:::
 
 ## Summary
 

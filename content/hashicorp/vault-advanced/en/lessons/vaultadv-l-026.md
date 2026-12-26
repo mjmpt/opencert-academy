@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor must keep credential services available if its primary Vault site becomes inaccessible. A tabletop exercise found that the recovery team knew how to start servers but had never tested Vault Enterprise disaster recovery promotion. The platform lead must configure a warm secondary, preserve its activation material safely, and document who can authorize a failover.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,75 @@ For an unplanned event, the operator first establishes that the primary is truly
 | Replicated material | Includes tokens and leases | Replication model differs; follow its documented use case |
 | Backup protection | Does not protect against replicated deletion or corruption | Does not replace snapshots |
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict The primary is unreachable from clients and replication is disconnected, but an independent management path reaches one primary host and storage is healthy. Should the team promote now?
+No. A replication disconnect and failed application route do not prove cluster loss. The reachable host and healthy storage are evidence against immediate promotion, though they do not prove the full primary is healthy. Have incident authority check the primary through independent management, establish whether remaining nodes can serve, and fence the primary from clients if the recovery decision changes. Record the secondary identity and replication status. Promotion is a deliberate role change requiring the DR operation token, not a connectivity repair. If independent checks establish primary loss and the authorized decision is made, follow the documented promotion and canary sequence. If replicated data is damaged, use backup recovery because replication can carry harmful changes too. This pause reduces split brain risk.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-026-decision",
+  "type": "branch",
+  "title": "Evidence based operations decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Replication is disconnected, but a management path reaches the primary and storage is healthy. What next?",
+      "choices": [
+        {
+          "label": "Pause promotion and establish primary health through independent checks with incident authority.",
+          "verdict": "best",
+          "outcome": "The team can distinguish a routing problem from primary loss.",
+          "explain": "A working management path justifies an independent health check before changing roles.",
+          "next": "second"
+        },
+        {
+          "label": "Promote immediately because clients cannot reach the primary.",
+          "verdict": "avoid",
+          "outcome": "Two clusters could become active.",
+          "explain": "A broken client route does not establish that the existing primary stopped serving other clients."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Primary loss is independently confirmed and failover authorized. What is the next safe action?",
+      "choices": [
+        {
+          "label": "Route clients to the secondary before promotion.",
+          "verdict": "avoid",
+          "outcome": "Clients reach a cluster still in its secondary role.",
+          "explain": "Changing the client route cannot promote the cluster."
+        },
+        {
+          "label": "Use the approved DR operation token to promote the verified secondary, confirm role, then test a canary.",
+          "verdict": "best",
+          "outcome": "The destination role is verified before client cutover.",
+          "explain": "After confirming isolation and authorization, test one approved client path before moving the remaining traffic."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - Treating replication as a backup. Keep snapshots because destructive writes replicate to the secondary.
 - Activating the wrong cluster. Confirm its identity and existing data because activation deletes secondary data.
 - Generating the activation token too early. Its default TTL is 30 minutes and it is single use; create it immediately before activation.
 - Treating a secondary as an active read-only client endpoint. It rejects most client requests until promoted and does not forward them to the primary.
 - Assuming the secondary promotes itself. Define the decision authority and train operators to obtain a DR operation token.
 - Sizing only for the replication workload. Plan compute, nodes, storage, and network for production client load after promotion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what a DR secondary contains and why clients cannot use it before promotion.
 - Distinguish disaster recovery replication from performance replication and backups.
 - Order the primary enablement, token generation, secondary enablement, and status checks.
 - Identify activation-token sensitivity and the data-loss risk when enabling the secondary.
 - Plan network paths, seal-key holders, capacity, and client redirection for a tested failover.
+:::
 
 ## Summary
 

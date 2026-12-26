@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform runs Vault Enterprise in two data centers. After maintenance restarts several nodes, operators must not manually reconstruct Shamir shares on every server. The security team requires root-key operations to use an HSM and asks what resilience that design provides, and which failure modes it introduces.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,28 @@ Before enabling the seal, agree on the sequence with the security and platform t
 
 Each node needs a working seal integration. A successful active-node test does not prove the standby has the library, network path, PIN, or slot. Validate rolling maintenance one node at a time. Assess a DR secondary independently; it can use a different seal configuration, while local mounts and other unreplicated items still need attention.
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict After restart, HSM-backed Vault nodes cannot complete seal operations; storage is healthy and the HSM device reports unavailable on one site. What does the evidence prioritize?
+Prioritize the seal and HSM dependency path, not storage. Healthy storage does not let a sealed node complete operations that depend on the configured seal. Compare device reachability, client library and configuration health, and status from the other site. Determine whether failure is isolated to one network path or shared by the device service. Do not repeatedly restart every node or assume Shamir shares are the recovery method for an HSM-sealed deployment. Follow the supported integration procedure and preserve device and Vault logs. The incident record should distinguish inability to access the seal from data-store failure. After service returns, validate seal behavior and intended root-key operations in the approved test scope. HSM-backed sealing improves key handling but makes the HSM, client, credentials, and network part of availability design.
+:::
+
+:::warning Common pitfalls
 - Treating recovery keys as a replacement HSM. They authorize selected operations but cannot decrypt the root key for unseal.
 - Assuming HSM use removes all key custody work. PIN protection, HSM backups, key labels, and device recovery remain operational responsibilities.
 - Deleting an old HSM key immediately after changing its label. Older ciphertext may still depend on that key until rewrap completes.
 - Copying a production PIN into a Vault configuration repository. Use a protected runtime mechanism and limit who can inspect the service environment.
 - Testing only the active node. Standbys and DR clusters need their own library, identity, network, and key validation.
 - Calling a single HSM highly available. Analyze device, network, power, credential, and maintenance failure domains.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that HSM auto-unseal delegates root-key decryption to a trusted cryptographic device.
 - Recognize PKCS#11 auto-unseal as a Vault Enterprise capability with deployment dependencies.
 - Distinguish recovery keys from Shamir unseal keys and understand their limits.
 - Identify HSM key backup and availability as part of Vault disaster recovery planning.
 - Explain why seal changes and key rotation require old key availability and rewrap monitoring.
+:::
 
 ## Summary
 

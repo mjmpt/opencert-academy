@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics team has to answer an audit finding about excessive access in a Kubernetes production cluster. The auditor cites a control framework, but the platform team needs to show concrete settings, owners, and evidence rather than claim that Kubernetes is compliant by itself. The security lead asks for a repeatable mapping from control intent to cluster configuration and operating records.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,26 @@ The team compares required controls with implementation evidence. It records a g
 | Procedure | Makes operation repeatable | Access review and exception workflow |
 | Control evidence | Shows implementation and operation | Live authorization check and dated review record |
 
-## Common pitfalls
+:::predict Framework mapping case: A review spreadsheet marks “encryption” complete because the cluster uses encrypted transport, but the team has no evidence for stored secrets or snapshot access. What should the assessor conclude?
 
+The control is only partially evidenced. Transport encryption protects data in transit but does not establish protection for stored Kubernetes secrets or provider snapshots. The assessor should split the broad row into distinct data states and request evidence for the configured encryption at rest and the provider-side snapshot permissions. Keep the original status open until those checks identify scope, owner, and result. This avoids turning a framework label into a claim that one control covers unrelated paths.
+:::
+
+:::warning Common pitfalls
 - **Calling a framework a configuration.** Translate each applicable outcome into a concrete control and verification method.
 - **Claiming compliance from a single scan.** State the tested scope, date, limitations, and remaining gaps.
 - **Treating a Role name as proof of least privilege.** Inspect its verbs, resources, bindings, and indirect workload effects.
 - **Ignoring managed-service boundaries.** Confirm which party operates each component and retain the responsibility record.
 - **Keeping exceptions indefinitely.** Give each exception an owner, compensating measure, and review date.
 - **Saving evidence without context.** Record the cluster, scope, command, identity, timestamp, and result.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a framework, technical baseline, policy, procedure, and enforcing control.
 - Connect control intent to Kubernetes access and workload safeguards.
 - Identify evidence that demonstrates implementation and continuing operation.
 - Recognize why scope and responsibility boundaries matter in a managed cluster.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a payment API whose containers run as root because an old image writes temporary files under `/var`. A security review finds that the namespace also accepts privileged Pods. The platform team must reduce process privileges while giving the application team a clear path to fix the filesystem dependency.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,30 @@ Server-side dry run can reveal schema or admission rejection without persisting 
 
 When staging is clean, the platform team can label the namespace for a policy level. Use versioned labels that match the intended Kubernetes minor version, so upgrades do not silently change applied rules. Manage labels through the same controlled configuration process as other security policy. If admission rejects a controller template, inspect workload events and fix the source manifest or chart. A live Pod edit will not persist when its controller recreates it.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A billing service is moved to a new image and starts failing its readiness check. The Pod is running, its container uses a non-root UID, and the event reports a write failure under the application cache directory. The old image used a different directory layout. One engineer suspects that the Restricted profile blocked the Pod, but the Pod exists and the process is running. Another suggests removing the namespace policy. The team compares the new image's expected writable paths with the Pod volume mounts and security context. It finds that the cache path is on the read-only root filesystem and no writable volume is mounted there. No admission warning or rejection appears for this request. The evidence therefore points to filesystem configuration after admission, not a profile enforcement failure. The owner adds a dedicated writable temporary volume at the documented cache path, retains non-root execution and the capability restrictions, and tests both startup and a representative billing operation. They verify the Pod template and resulting mount in staging before rolling the deployment. The namespace policy remains in place. If the application does not need persistent cache data, the team selects temporary storage appropriate to the workload rather than making the entire root filesystem writable. This decision changes one narrow write location and preserves the remaining hardening settings. The ticket captures the image revision, path, test result, and rollback image so later updates do not repeat the same guesswork.
+
+:::predict A billing Pod is admitted and running as non-root, but readiness fails on a write to its cache path. The new image changed directory layout, and the root filesystem is read-only. What is the evidence-based fix?
+Mount a dedicated writable volume at the cache path, then test the billing operation while preserving the non-root identity and other restrictions. The Pod passed admission and reached the application, so removing namespace policy would not address the observed filesystem write failure.
+:::
+
+:::warning Common pitfalls
 - **Setting only `runAsUser`.** UID selection does not force admission to require non-root execution. Set `runAsNonRoot` and ensure the image's configured user is compatible.
 - **Assuming the Pod-level context wins.** A container-level value overrides a conflicting Pod-level value for overlapping settings. Review every app, init, and ephemeral container.
 - **Leaving escalation implicit.** The documented default is true when the field is omitted. Set false when compatible, then check for privileged mode and `CAP_SYS_ADMIN` conflicts.
 - **Making the root filesystem read-only without testing.** The process may need a temporary directory, cache, or socket. Provide narrow writable mounts and exercise them in staging.
 - **Treating a warning as enforcement.** Warn and audit modes help discovery. Only enforce mode rejects a nonconforming request.
 - **Relaxing policy for an entire cluster after one failure.** Find the specific workload requirement and isolate any justified exception to the smallest namespace and owner group.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Pod-level and container-level security context settings, including override behavior.
 - Relate non-root identity, capabilities, privilege escalation, read-only filesystems, and seccomp to the risks they reduce.
 - Compare Privileged, Baseline, and Restricted policy intent.
 - Explain how namespace admission enforcement differs from audit and warning modes.
 - Identify why admission policy, image design, runtime behavior, and node configuration must be reviewed together.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ status: draft
 exam_version: Current public CNCF KCSA Curriculum (unversioned)
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team receives an alert that a public-facing service is making unexpected outbound connections. The service runs in Kubernetes and processes appointment requests. The incident lead needs to reduce the blast radius while developers inspect a dependency and the application’s request handling.
+:::
 
 ## What you need to know
 
@@ -115,21 +115,72 @@ For the network alert, preserve the current manifest and relevant events before 
 
 This process treats containment and remediation as separate actions. Containment reduces exposure while evidence is gathered. Remediation removes the defect or unauthorized access path. A restart can clear a process but does not prove a compromised image or dependency has been replaced. A new Pod created from the same vulnerable artifact can reproduce the incident. Confirm the deployed artifact identity and its configuration after the change.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kubernetes-kcsa-006-case-branch",
+  "type": "branch",
+  "title": "Workload runtime correction",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "A Pod reports a directory permission failure and requests privileged mode. What is the narrowest safe response?",
+      "choices": [
+        {
+          "label": "Keep privileged mode and add a broad hostPath mount.",
+          "outcome": "The workload gains unnecessary host access.",
+          "verdict": "avoid",
+          "explain": "A broad host mount exposes more than the application directory and leaves the ownership issue unresolved."
+        },
+        {
+          "label": "Remove privileged mode and correct the required writable path or ownership using the documented application need.",
+          "outcome": "The application gets a writable path without blanket privileges.",
+          "verdict": "best",
+          "explain": "Match the path ownership to the runtime user and verify that startup succeeds under the required security context.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "After the change, the Pod starts but violates the namespace security policy. What should the operator do?",
+      "choices": [
+        {
+          "label": "Review the exact policy violation and adjust the workload to comply before rollout.",
+          "outcome": "The replacement manifest can pass the required admission check.",
+          "verdict": "best",
+          "explain": "Read the rejected field and retest the corrected workload against the same namespace controls."
+        },
+        {
+          "label": "Disable namespace enforcement for all workloads to preserve availability.",
+          "outcome": "The namespace loses protection for unrelated workloads.",
+          "verdict": "avoid",
+          "explain": "A single workload rejection calls for a focused manifest review, not a namespace-wide exception."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Runtime configuration case: A Pod restarts after a rollout. Its event shows a permission failure writing an application directory; the manifest also requests privileged mode although the process needs only that one directory. What is the narrowest correction?
+
+Remove privileged mode and correct ownership or the configured writable path using the application’s documented needs and the Pod security context. The event identifies a file permission problem, not evidence that the container needs host-level privilege. Reproduce the failure in the approved test environment, change one setting, and confirm the process starts while the Pod remains within the intended security standard. Keep the image and policy evidence, since changing the security context can expose a separate policy violation.
+:::
+
+:::warning Common pitfalls
 - **Assuming a container is a virtual machine.** Account for the shared host kernel and constrain process privileges.
 - **Running as root because the image defaults to it.** Test the application as a non-root identity and adjust file ownership.
 - **Granting privileged mode to fix a permission error.** Identify the specific required operation and grant the narrowest capability.
 - **Mounting a ServiceAccount token by habit.** Disable automatic mounting when the application does not call the Kubernetes API.
 - **Treating a network policy as application authorization.** Enforce user and object-level access in application code too.
 - **Restarting without replacing the vulnerable artifact.** Deploy a rebuilt, reviewed image and verify its identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how workload security contexts reduce process privileges.
 - Compare the intent of Privileged, Baseline, and Restricted Pod Security Standards.
 - Distinguish application authorization from Kubernetes RBAC and network controls.
 - Explain why containment, patching, rebuilding, and rollout verification are separate steps.
+:::
 
 ## Summary
 

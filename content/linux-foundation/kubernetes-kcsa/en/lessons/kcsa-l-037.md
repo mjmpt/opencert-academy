@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network operates three Kubernetes clusters for internal applications. A security review finds that one operations laptop trusts an old API endpoint certificate, while a newly deployed service presents a certificate that clients reject. The platform team needs to explain which components establish trust and how to renew credentials without distributing signing keys.
+:::
 
 ## What you need to know
 
@@ -66,22 +66,30 @@ Rotation should be planned as a coordinated trust change. First identify every s
 | Leaf private key | Proves possession of the leaf public key | Restricted secret mount or credential store | Exposure permits impersonation until revocation or expiry |
 | CSR | Requests a certificate with a public key and identity details | Approval workflow | Unreviewed requests may receive inappropriate identity |
 
-## Common pitfalls
+### Scope of a namespace binding
 
+An operator cannot read a Pod in `reports`, while a teammate can. The first operator is authenticated, and the ticket shows a RoleBinding in `operations` but none in `reports`. A cluster administrator suggests changing authentication because the request is denied. The audit entry identifies the authenticated user and the denied resource and namespace. This evidence separates identity establishment from authorization scope. Confirm the intended user or group and the required least-privilege permission, then add a narrowly scoped binding in the target namespace if approved. Do not grant a cluster-wide role merely to resolve one namespace request. Recheck the exact read action after the binding change.
+
+:::predict Does the denial evidence point to authentication failure or missing authorization in the target namespace?
+It points to missing authorization: the audit entry identifies the authenticated user, and the shown binding exists only in another namespace. If access is approved, add a scoped binding in `reports` for the required action, then verify that action specifically.
+:::
+
+:::warning Common pitfalls
 - **Confusing encryption with identity.** TLS encryption alone does not establish that the peer is the intended server. Validate the chain and the name.
 - **Treating a CSR as an issued credential.** A request has no trusted signature until an authorized signer issues a certificate.
 - **Sharing private keys to simplify deployment.** Generate or provision distinct keys for distinct identities and keep signing keys especially restricted.
 - **Using a client certificate as authorization.** Authentication establishes an identity. RBAC or another authorization policy still governs allowed actions.
 - **Replacing a CA without checking dependencies.** Inventory trust bundles and rollout order before changing the trust anchor.
 - **Suppressing validation errors.** Bypassing TLS checks hides broken trust and permits interception. Correct the name, chain, or configuration instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a CA signature, certificate, public key, and private key work together to establish trust.
 - Distinguish the API server’s serving certificate from a client certificate used for authentication.
 - Describe why a private CA certificate must be distributed to clients that validate the API server.
 - Recognize that CSR creation, approval, signing, and authorization are separate steps.
 - Identify the operational effects of key exposure, incorrect names, expiry, and CA rotation.
+:::
 
 ## Summary
 

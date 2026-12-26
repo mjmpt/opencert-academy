@@ -36,9 +36,9 @@ status: draft
 exam_version: Current public CNCF KCSA Curriculum (unversioned)
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is preparing a release for its inventory API. The build pipeline publishes an image tagged `stable`, and the cluster pulls from an internal registry. During an incident review, two nodes are found running different image contents under that same tag. The platform engineer must make the release identity reproducible and ensure only reviewed artifacts reach production.
+:::
 
 ## What you need to know
 
@@ -114,21 +114,72 @@ For incident response, preserve the manifest revision, deployment events, regist
 
 The right controls depend on the threat model. A public open-source image may have a different access model than an internal proprietary service, but both need an accountable source and update process. Teams should define who may build, who may approve, and who may deploy. Automating those checks reduces reliance on memory, but the policy itself must be maintained as keys, repositories, and release processes change.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kubernetes-kcsa-005-case-branch",
+  "type": "branch",
+  "title": "Image provenance response",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "A rollout references a digest different from the approved build record and shows ImagePullBackOff. What is the best next action?",
+      "choices": [
+        {
+          "label": "Retry the mutable tag until the registry responds.",
+          "outcome": "The release identity is still uncertain.",
+          "verdict": "avoid",
+          "explain": "Retrying a mutable tag may retrieve different content without establishing which image was approved."
+        },
+        {
+          "label": "Stop rollout and restore the approved digest through the release process, preserving manifest and event evidence.",
+          "outcome": "The rollout now refers to the approved artifact.",
+          "verdict": "best",
+          "explain": "Compare the deployment reference with the recorded release digest before allowing new replicas.",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The approved digest is restored, but the Pod still cannot pull it. Which evidence should guide the next check?",
+      "choices": [
+        {
+          "label": "Inspect the pull event and registry access configuration for the authorized workload identity.",
+          "outcome": "The team can distinguish a rejected pull from an unapproved image.",
+          "verdict": "best",
+          "explain": "The pull event records the registry response. Check it against the workload identity and repository access policy."
+        },
+        {
+          "label": "Replace the digest with a newer tag to test whether the Pod starts.",
+          "outcome": "The rollout would use a different artifact.",
+          "verdict": "avoid",
+          "explain": "Changing the image reference cannot explain a registry authorization failure."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Image provenance case: A release Pod reports ImagePullBackOff after a tag was changed. The deployment manifest now names a familiar repository, but the digest differs from the approved build record. What evidence decides whether to retry or roll back?
+
+The changed digest is the decisive provenance mismatch. Compare the deployment reference with the approved build record and registry image metadata, then stop rollout and restore the known approved digest through the release process. The pull error alone could be connectivity or authorization, but neither explains why the requested content differs from the recorded artifact. Preserve the manifest revision, digest, and event text. Do not keep retrying a mutable tag, since that can fetch different content while obscuring the release identity.
+:::
+
+:::warning Common pitfalls
 - **Treating a tag as a fixed release.** Record and deploy the digest when repeatability matters.
 - **Assuming a scan proves safety.** Use scan results as one input alongside source and build review.
 - **Storing registry passwords in manifests.** Use an approved credential mechanism and restrict access.
 - **Assuming signing automatically blocks bad images.** Confirm a verifier enforces the required trust policy.
 - **Changing a tag without checking pull policy.** Inspect the Pod template and understand its effective policy.
 - **Deleting a compromised tag and stopping there.** Find running workloads and remediate them explicitly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a mutable tag from a digest that identifies image content.
 - Explain why repository access and a controlled promotion process matter.
 - Recognize scanning, signing, and provenance as related but distinct controls.
 - Relate the image in a Deployment template to the artifact that runs in Pods.
+:::
 
 ## Summary
 

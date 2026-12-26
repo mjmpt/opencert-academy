@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company’s finance API begins opening connections to unfamiliar destinations after a dependency update. The API receives legitimate traffic from a gateway and queries a database, but it should not contact arbitrary Pods or the public internet. The platform operator needs to describe the attacker’s possible network position, contain unnecessary paths, and avoid mistaking a policy object for an enforced control.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,30 @@ A server-side dry run checks API acceptance, not data-plane enforcement. Validat
 
 Use telemetry to identify the source Pod and destination before changing policy. NetworkPolicy does not create a universal event for each dropped packet. The CNI, host firewall, cloud flow logs, or service mesh may hold evidence. Correlate records with Pod lifecycle events because replacement Pods can have new IPs but the same labels and template.
 
-## Common pitfalls
+## Case review
 
+Start with a flow tuple and source identity, then compare it to the API Pod labels, namespace labels, policy direction, peer selectors, protocol, and port. Check every applicable policy because allowed rules are additive. Verify the CNI and use controlled positive and negative connectivity checks in the environment. Keep DNS and required database flows accounted for so containment does not create a second outage. NetworkPolicy does not necessarily provide a record for each dropped packet, so identify which CNI, firewall, cloud flow log, or mesh telemetry can confirm the result. State clearly what the available evidence cannot show.
+
+:::predict Evidence: finance API egress logs show a new connection to an unknown destination. The finance API has ingress restrictions, and a NetworkPolicy object exists, but the operator has not checked its selected Pods or egress rules. What must be established before calling the connection blocked by policy?
+Establish that an egress policy selects the finance API Pod, that no applicable policy allows the destination and port, and that the installed CNI enforces the policy. Then test the actual data path and preserve the flow evidence. Ingress restrictions do not block outbound connections, and the existence of an object alone proves no enforcement.
+:::
+
+:::warning Common pitfalls
 - **Assuming namespace membership blocks lateral traffic.** A namespace alone does not impose a network boundary. Define and test policy explicitly.
 - **Creating a policy without checking CNI support.** The API object may exist while enforcement is absent. Verify the actual network plugin.
 - **Using ingress deny as egress containment.** Egress is a separate direction. Select and restrict both where the threat requires it.
 - **Confusing selector combinations.** Namespace and Pod selectors in one peer entry narrow together; separate peers can broaden access.
 - **Forgetting DNS and operational dependencies.** A default-deny egress policy can break name resolution and monitoring. Add narrowly scoped required flows.
 - **Treating successful dry run as proof of enforcement.** API validation does not test the packet path. Run positive and negative connectivity checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace attacker paths from external entry through Services and Pods, across namespace boundaries, and toward external destinations.
 - Distinguish ingress controls from egress controls and state which Pods a policy selects.
 - Recognize that NetworkPolicy enforcement requires a supporting network plugin.
 - Interpret the difference between combined selectors in one peer and alternative peer entries.
 - Select layered controls while preserving required DNS, application, and response flows.
+:::
 
 ## Summary
 

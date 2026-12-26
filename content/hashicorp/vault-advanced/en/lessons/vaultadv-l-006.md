@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company has three Vault nodes using AWS KMS auto-unseal. During a key administration change, a security engineer disables the KMS key while rotating an unrelated cloud role. One standby restarts and remains sealed, while the active node still serves traffic. The incident lead must restore startup capability, protect the data, and prevent a repeat without treating recovery shares as a substitute for KMS.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,30 @@ If the desired change is from one seal mechanism to another, the team treats it 
 
 After the incident or migration, the service owner updates dependency monitoring. Alerts should fire when a seal key is disabled, when policy changes affect Vault’s role, and when a node stays sealed past the expected startup window. Runbooks should identify the key owners and distinguish a KMS service issue from unavailable recovery shares. Repeat recovery exercises after changes to credentials, routes, key policies, Vault versions, or cloud accounts.
 
-## Common pitfalls
+## Worked case review
 
+A maintenance window includes an external key rotation and a Vault seal migration. During preflight, one operator says recovery shares are sufficient to decrypt the root key if the external service is unavailable. Another asks whether a backup exists. The first claim confuses recovery keys with the external seal key. Review the current seal type, migration plan, supported sequence, backup status, and access to required recovery material before touching production. HashiCorp’s seal concepts distinguish recovery keys from material that decrypts the root key. Therefore recovery shares do not remove the need for the external seal dependency during this scenario. Confirm key access with the external service owner and validate the backup through the approved recovery process. If either precondition is missing, postpone the migration and resolve it. During execution, follow the documented migration process, preserve the ability to identify which seal configuration is active, and monitor startup and unseal status. Do not combine an unrelated key rotation with the migration unless the approved plan explicitly covers both. Afterward, verify service health and document the new dependency, recovery roles, and rollback decision points.
+
+:::predict The external seal service is unavailable during preflight. Can the team rely on recovery shares to decrypt the root key and proceed with migration?
+
+No. Recovery keys do not decrypt the root key. Verify external seal access and a backup before migration; postpone the change while the required external dependency is unavailable.
+:::
+
+:::warning Common pitfalls
 - **Relying on traffic as a health check.** An active node can mask a standby that cannot auto-unseal. Test node restarts and monitor each member.
 - **Trying recovery shares against a KMS outage.** Shares authorize selected quorum operations; they cannot decrypt the root key.
 - **Disabling the old key after rotation.** Existing encrypted data can still need that key material for decryption.
 - **Treating a backup as a cryptographic escape hatch.** A snapshot does not recreate a deleted KMS key or unwrap the root key.
 - **Combining key rotation with seal migration.** These have different semantics and procedures; separate the change plans.
 - **Using a generic administrator role to fix access.** Restore the minimum documented permission and verify the Vault identity and key policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose auto-unseal failures by checking key availability, identity, permission, region, and connectivity.
 - Explain why recovery keys and backups cannot replace the configured external seal mechanism.
 - Distinguish provider key rotation from changing Vault’s seal backend.
 - Plan a seal migration with a backup, both mechanisms available, and a procedure matched to version and edition.
+:::
 
 ## Summary
 

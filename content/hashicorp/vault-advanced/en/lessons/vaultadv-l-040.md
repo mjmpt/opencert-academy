@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company has a service that reads a database password from a Vault KV v2 path at startup. The password is rotated by the security team, but the service keeps using the old value until an operator restarts the host. The platform team needs Agent to render the approved key into a service-readable file and refresh it safely.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,30 @@ For a rotation test, update the KV value using the approved operator workflow, t
 | PKI certificate with `pkiCert` | Fetch when absent or expired | Avoids unnecessary certificate generation on ordinary Agent restart |
 | Missing required field | Configurable strict key error | Combine strict key validation with an explicit alert and recovery path |
 
-## Common pitfalls
+## Worked case: A rotation is absent from the application
 
+A KV v2 password is changed through the approved operator workflow. Agent logs show a later successful render, and the destination file modification time advances. The file contains the new expected field and has the configured restrictive mode, but the running application continues to authenticate with the old password until its process is restarted. The team considers a wrong KV response path, a failed Agent refresh, or an application that reads the file only at startup. The successful render and changed file evidence argue against the first two explanations. Confirm the application's documented reload behavior and arrange a controlled reload mechanism if needed. Avoid repeatedly lowering the render interval, because that would increase reads without causing a process that caches credentials to reload. Test the complete sequence in a nonproduction environment: rotate, observe render, verify file ownership and content safely, trigger the supported reload, then confirm the application uses the new credential. Keep secret values out of logs and record timestamps and status instead.
+
+:::predict Agent successfully rendered the rotated value and updated the protected file, but the running process keeps using the old credential until restart. What failed?
+The render succeeded; the application is not reloading or rereading the file. Add or use a controlled application reload integration and validate the full rotation sequence. A shorter Vault polling interval alone cannot update a cached process value.
+:::
+
+:::warning Common pitfalls
 - Using the wrong KV response nesting. Check the engine version and returned data shape before writing the field expression.
 - Leaving `error_on_missing_key` disabled for a required credential. A placeholder can look like a successful render to a downstream process.
 - Expecting static KV changes to appear instantly. Account for the configured periodic render interval.
 - Leaving credential file permissions at 0644. Specify and verify a restrictive mode and directory access.
 - Forgetting that backups preserve previous secret values. Protect or disable backups according to the rollback policy.
 - Assuming that a file update reloads the application. Confirm the application watches the file or arrange a controlled reload hook.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `secret` or `pkiCert` based on the data type and renewal needs.
 - Configure source or contents, destination, permissions, and missing-key behavior coherently.
 - Distinguish refresh behavior for renewable, static, and non-renewable leased data.
 - Explain how strict template errors interact with Agent retry and exit behavior.
 - Include local file access and application reload behavior in the design.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider receives an audit finding after an application support account retrieves a database credential from a production namespace. The account was meant to inspect Pod health, but a broad Role also allowed it to read Secrets. The team must trace where that credential could travel and reduce exposure without disrupting the service.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,30 @@ Then inventory Secret references in workload specifications and compare them wit
 | Application log or telemetry | Redaction and safe diagnostics | Log tests using synthetic markers |
 | Repository or build output | Secret provisioning and pipeline access control | Repository history and build permissions |
 
-## Common pitfalls
+### Secret access during support
 
+In the payments namespace, the support identity is approved for Pod status during a daytime incident. The access review shows a RoleBinding to a Role that includes `get` on Secrets. The application Pod mounts one database Secret, while its peer Pod does not. The support request record shows no need to inspect credentials. One reviewer argues the actual exposure is limited because the Secret is mounted by only one container; another points to the API permission, which is independent of the mount. The binding is the decisive evidence for direct API access. Remove Secret verbs from the support role, retain the Pod permissions needed for the ticket, and verify authorization again. The workload mount still deserves a separate review because its process can read that value.
+
+:::predict Which control directly explains why the support identity could retrieve the database Secret, despite the mount being limited to one Pod?
+The Role granted `get` on Secrets and its RoleBinding attached that grant to the support identity. Pod mount scope limits workload delivery, but it does not cancel API authorization. Removing that verb from the bound role addresses the demonstrated path; the mount remains a distinct workload exposure to assess.
+:::
+
+:::warning Common pitfalls
 - **Treating base64 as encryption.** Decode any sample value mentally during review and configure encryption at rest for stored data.
 - **Granting `list` because the caller needs one item.** Prefer a narrowly named permission only when the workflow supports it, and consider whether a controller can perform the operation instead.
 - **Assuming namespaces alone isolate credentials.** Review cross-namespace bindings, cluster-scoped rights, Pod creation, and node access.
 - **Giving every container the same mount.** Mount only necessary keys in the specific container that consumes them.
 - **Assuming encryption at rest prevents API disclosure.** Keep RBAC and audit controls because authorized API reads still return usable values.
 - **Rotating only the Kubernetes object after a leak.** Revoke or rotate the external credential itself, then remove exposed copies and inspect the disclosure route.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a sensitive value from API object through storage, Pod delivery, and application use.
 - Distinguish encoding from encryption and authorization.
 - Identify the exposure created by Secret read permissions, especially broad `list`, `watch`, and wildcard grants.
 - Recognize why namespace separation must be paired with scoped identities and workload permissions.
 - Select layered controls that protect both stored data and runtime access.
+:::
 
 ## Summary
 

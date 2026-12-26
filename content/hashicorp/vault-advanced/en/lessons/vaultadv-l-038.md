@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company operates one Vault Enterprise cluster for three product divisions. Each division needs its own authentication methods, secret engines, policies, identities, and delegated administrators. The central security team must retain platform oversight while avoiding accidental access between tenant data.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,29 @@ For a child namespace request from a parent context, a relative namespace header
 | Dedicated mount path | Separate secrets engine path under a namespace | Teams share administration but need path-level organization and policies |
 | Separate Vault deployment | Independent cluster and infrastructure lifecycle | Tenants require stronger operational separation or distinct failure domains |
 
-## Common pitfalls
+## Worked case: A tenant can authenticate but cannot find its mount
 
+A tenant administrator logs in successfully using the tenant's namespace context, but a request to the expected secrets path returns not found. The parent platform team confirms the mount exists in a sibling namespace, not in the tenant's child namespace. The tenant's token has a policy with a matching-looking path, and the API request includes the tenant namespace header. Competing explanations include a bad token, a missing ACL grant, and namespace-local mount context. A successful login establishes identity, not that a mount exists in that namespace. The sibling mount's presence does not make it appear in the child namespace. Verify the namespace context and mount inventory at the exact boundary, then decide whether the tenant should receive its own mount or whether the service should call the owning namespace under an explicitly approved design. Do not copy root credentials into the tenant or assume policies create mounts. Keep ownership and lifecycle clear, because namespaces share an underlying Vault instance and are not separate clusters.
+
+:::predict The tenant login succeeds, the request carries the child namespace, and the mount exists only in a sibling namespace. What best explains the not-found response?
+The request is correctly scoped to the child namespace, where that mount is absent. Authentication and a matching policy do not create or expose a sibling mount. Resolve the ownership and mount placement design at the namespace boundary.
+:::
+
+:::warning Common pitfalls
 - Assuming a namespace is available in every Vault edition. Confirm Enterprise or HCP Vault Dedicated requirements.
 - Treating a namespace name as a secret mount path. Namespace context and mount path are separate routing components.
 - Sending a correct API path with the wrong `X-Vault-Namespace` header. Confirm both pieces during troubleshooting.
 - Giving tenant administrators a root token for convenience. Use scoped delegation and review administrative permissions.
 - Assuming tenant isolation prevents central administrators from enforcing global policies. Understand shared control paths.
 - Building an excessively deep hierarchy without ownership and lifecycle rules. Keep the structure aligned to real administration boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how namespaces provide Enterprise secure multi-tenancy and delegation.
 - Resolve API routing using namespace context and mount paths.
 - Distinguish namespace isolation from separate Vault infrastructure.
 - Identify when parent-child relationships and administrative delegation matter.
+:::
 
 ## Summary
 

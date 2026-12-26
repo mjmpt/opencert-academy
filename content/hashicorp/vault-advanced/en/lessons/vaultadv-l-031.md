@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national insurance company operates one Vault Enterprise cluster for application credentials. Its active node is healthy, but a burst of policy and KV reads is consuming CPU there while two standby nodes remain mostly idle. The platform team needs more read capacity without creating a separate replication topology or changing how applications authenticate.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,77 @@ Finally, record the workload split. Track active-node CPU, standby request volum
 
 Choose the feature that matches the bottleneck. A team seeking failover alone needs HA. A team with excess eligible reads in one cluster may use performance standbys. A team serving clients in distant regions may evaluate performance replication and its separate operational requirements.
 
-## Common pitfalls
+## Worked case: A Tuesday read surge
 
+During the 10:00 to 10:15 window, the active node's CPU rises with KV reads, while both standby nodes show low CPU. The load balancer reports successful TCP checks on all three nodes. A sample `vault status` from one standby reports `HA Mode: standby` and identifies it as a performance standby. A policy write sent to that node succeeds but takes longer than the same operation sent to the active node. The team considers three explanations: standby routing is broken, the nodes are ordinary standbys, or reads are not being selected separately from writes. The status evidence rules out the second explanation for the sampled node. TCP success alone does not establish performance mode or prove the load balancer is choosing it. Separate read and write observations show the write path is functional and adds a forwarding hop. The next review should compare target membership and request-class routing with performance-standby health information, then measure eligible reads on each target. Keep the write path available to the active node or accept and measure forwarding. Do not treat a latency change as proof of a routing fault until read and write operations are separated.
+
+:::predict A sampled standby reports performance standby mode, reads concentrate on the active node, and writes via standby are slower. Which diagnosis best fits the combined evidence?
+The performance standby is operating, but routing is not placing enough eligible reads on the standby pool; the slower write is consistent with forwarding to the active node. Verify health-based target selection and read distribution before changing cluster settings.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-031-evidence-branch",
+  "type": "branch",
+  "title": "Resolve the read-routing evidence",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Two performance standbys are healthy. `vault status` confirms performance standby mode on one; read requests still reach the active node, and a write through standby has higher latency.",
+      "choices": [
+        {
+          "label": "Inspect health-aware target membership and separate read distribution from writes, then measure standby read volume.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Read distribution is measured on eligible standby nodes.",
+          "explain": "The node is already confirmed as a performance standby. The evidence points to routing selection for eligible reads, while forwarding accounts for the slower write."
+        },
+        {
+          "label": "Disable performance standby mode on the node because one write was slower.",
+          "verdict": "avoid",
+          "outcome": "Read capacity falls without identifying the write delay.",
+          "explain": "A forwarded write is expected to add a hop. Disabling the feature would remove read capacity without addressing the observed routing distribution."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The load balancer target list contains all nodes but does not use a performance standby health signal. A controlled read can be sent directly to the confirmed standby; a controlled write succeeds through it.",
+      "choices": [
+        {
+          "label": "Route every request to standbys and suppress forwarding with `X-Vault-No-Request-Forwarding`.",
+          "verdict": "avoid",
+          "outcome": "Requests requiring the active node can fail.",
+          "explain": "That header does not disable performance standby forwarding, and indiscriminate routing can add latency to writes."
+        },
+        {
+          "label": "Keep the write request, then compare the direct active-node path and forwarded path while directing eligible reads using verified standby health.",
+          "verdict": "best",
+          "outcome": "The comparison separates write forwarding from standby read routing.",
+          "explain": "The evidence establishes working forwarding and a target-selection gap. A measured read/write split tests the intended benefit without changing cluster behavior."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault administration exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - Treating every standby as a read-serving node. Verify the Enterprise performance standby state before routing traffic.
 - Sending writes to standbys and assuming they are processed locally. Writes to storage are forwarded to the active node and can be slower.
 - Confusing performance standbys with performance secondaries. One is a node in the HA cluster; the other is a separate replicated cluster.
 - Using `X-Vault-No-Request-Forwarding` as a performance standby control. Performance standbys do not respect that header as a forwarding disable switch.
 - Setting `disable_performance_standby` on only one server. Keep the setting synchronized across the cluster.
 - Measuring only total requests. Separate read and write latency to determine whether the feature addresses the actual bottleneck.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether a scenario needs HA failover, local read capacity, or regional performance replication.
 - Identify read-only operations as candidates for local service on a performance standby.
 - Explain why storage writes go to the active node and can incur forwarding latency.
 - Recognize Enterprise licensing and server-to-server connectivity as prerequisites.
 - Identify `vault status`, Consul tags, and `sys/health` as ways to verify or route to performance standbys.
+:::
 
 ## Summary
 

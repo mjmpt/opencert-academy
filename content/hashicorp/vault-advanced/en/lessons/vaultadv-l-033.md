@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company runs Vault Enterprise in a central region and performance secondaries near its application teams. A new secondary is approved for a country where only the shared `payments/` and `transit/` mounts may be present. The security reviewer asks for a repeatable way to constrain replication to that cluster and prove which identity the filter targets.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,76 @@ During a controlled change, first capture the current filter and the secondary I
 
 When a secondary is rebuilt, do not copy the old filter command blindly. Read the new cluster's status after activation and use its current `secondary_id`. If the activation flow generated a new token and the primary was updated, create the filter again. Keep the approved path list in controlled configuration, but treat the cluster identifier as deployment-specific data that must be verified at execution time.
 
-## Common pitfalls
+## Worked case: A rebuilt country secondary
 
+The replacement secondary is active and its status reports `secondary_id` `c7d91e`. The change ticket still lists the old secondary identifier `b4a210`, and an operator has drafted an allow filter for `payments/` and `transit/`. The residency requirement permits only those two paths. A friendly inventory label says `country-west`, but no API operation should use that label as the cluster identifier. Three explanations are under review: the filter is already attached because the label is unchanged, the old ID remains correct after replacement, or the new status ID is the filter target. The status response is the authoritative evidence for this activated secondary. Allow mode matches the small explicitly approved set. Before applying it, confirm both strings against the current mount and namespace inventory, because an excluded path will not be available locally even to a privileged client. After writing, read the filter back and test representative authorized reads on the secondary. Keep the change record updated with the new identifier and repeat this check after any future activation workflow that changes the secondary identity.
+
+:::predict The replacement status shows `secondary_id` `c7d91e`; only `payments/` and `transit/` are approved. What should the operator target and configure?
+Target `c7d91e` from current replication status and use an allow filter containing the verified `payments/` and `transit/` paths. The old ID and friendly label do not identify the active replacement. Read back the filter and verify data availability.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-033-evidence-branch",
+  "type": "branch",
+  "title": "Resolve the secondary filter identity",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The replacement secondary status reports `secondary_id` `c7d91e`. Its approved residency list contains `payments/` and `transit/`; the old ticket ID is `b4a210`.",
+      "choices": [
+        {
+          "label": "Use `c7d91e` from current status as the filter target and verify the two approved paths against the mount inventory before applying allow mode.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The filter targets the current secondary.",
+          "explain": "The current status identifies the active secondary. Allow mode expresses the requirement to replicate only the enumerated paths."
+        },
+        {
+          "label": "Keep the old ID because the friendly inventory name has not changed, then apply deny mode.",
+          "verdict": "avoid",
+          "outcome": "The filter still refers to the previous secondary ID.",
+          "explain": "The old identifier belongs to the replaced secondary, and deny mode would replicate paths beyond the small approved list."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The filter readback names `c7d91e` and allow mode with the two verified paths. A representative read from `payments/` succeeds on the secondary; an unapproved shared path is absent.",
+      "choices": [
+        {
+          "label": "Add a broad wildcard to make all application paths available, then rely on ACL policies to satisfy residency.",
+          "verdict": "avoid",
+          "outcome": "Unrelated paths become eligible for replication.",
+          "explain": "ACLs control capabilities, not replication presence or residency. A wildcard would violate the explicit allow list."
+        },
+        {
+          "label": "Record the filter and current secondary ID, then verify expected approved-path availability and keep the unapproved path excluded.",
+          "verdict": "best",
+          "outcome": "The application paths are checked against the intended replication scope.",
+          "explain": "Readback and representative access checks confirm the intended scope. Recording the deployment-specific ID supports the next replacement procedure."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault administration exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Using a friendly secondary label in the API URL.** Read `secondary_id` from replication status and target that value.
 - **Assuming the default is restrictive.** Shared mounts replicate by default, so establish an explicit policy for residency boundaries.
 - **Confusing local mounts with filters.** A local mount is cluster-local storage; a filter governs replicated paths for one secondary.
 - **Treating a filter as an ACL.** Replication scope controls data presence, while policies govern capabilities.
 - **Forgetting filter recreation after reactivation.** Include it after a new activation token and update-primary operation.
 - **Ignoring removal effects.** A deny filter can remove data that already reached the secondary, so assess application impact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose allow mode when only enumerated mount or namespace paths should replicate.
 - Choose deny mode when a small set must be excluded from a broad replicated set.
 - Locate the secondary's `secondary_id` and use it to identify the filter target.
 - Distinguish path filters, local mounts, ACL policies, and DR replication.
+:::
 
 ## Summary
 

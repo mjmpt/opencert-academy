@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network moves a reporting database from a node-local test cluster to a managed Kubernetes environment. The database contains regulated records, and a previous test volume remained on a worker after its claim was deleted. The platform team must make the production storage path understandable, limit accidental data loss, and avoid treating Kubernetes attachment settings as encryption or access control.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,30 @@ Before a production rollout, use a disposable test claim to exercise creation, P
 
 For data that must be preserved through workload replacement, keep the claim lifecycle separate from the Pod lifecycle. A Deployment can be recreated while the claim persists. For stateful workloads, use a controller and storage design appropriate to the application. Do not assume a replica count alone creates a consistent database backup. Coordinate database-level consistency, volume snapshots, and restore validation.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A finance application team requests deletion of a PersistentVolumeClaim after a test migration. The claim is Bound to a volume with a retention policy, and the storage team says the external array still contains the test data. A second engineer assumes deleting the claim also erases the backend immediately. The platform operator checks the claim, its bound volume, reclaim policy, and storage team's documented backend process before approving the request. The claim is namespaced and represents a request to storage; it is not itself proof that every byte in the external system has been erased. The volume's reclaim behavior determines what Kubernetes does after claim release, while the storage backend may have its own lifecycle. The test data is confirmed to contain a copied customer export, so the team pauses deletion until data ownership and sanitization are confirmed. Storage staff verify the target volume identifier against the change record and complete the approved backend cleanup. Only then does the application owner remove the test claim and report the resulting volume state. The operator retains the evidence that maps the claim to the volume and the backend confirmation. A competing concern is that the claim might still be needed by a rollback workload; the team checks active Pod references and the migration sign-off first. This resolution avoids both accidental loss of rollback data and false assurance from an API object disappearing. The key operational distinction is that claim deletion, volume reclaim behavior, and physical backend data handling are related steps with separate evidence and owners.
+
+:::predict A Bound claim is slated for deletion, but it references a volume with a retention policy and the storage team confirms copied customer data remains on the backend. What must be established before deleting the claim?
+Confirm the claim-to-volume mapping, check active Pod and rollback references, and obtain the storage team's approved backend cleanup confirmation before claim removal. The claim's disappearance alone does not prove that retained backend data was erased.
+:::
+
+:::warning Common pitfalls
 - **Treating ReadWriteOnce as a single-Pod authorization rule.** It describes a mounting mode with node semantics. Review workload identity and namespace permissions separately.
 - **Assuming a claim name proves encryption.** Inspect the StorageClass, CSI configuration, backend settings, and key management evidence.
 - **Deleting a PVC to erase regulated records.** Reclaim behavior is provisioner-specific. Verify secure disposal with the storage owner.
 - **Using hostPath as a shortcut for persistent data.** It ties data to a node path and weakens portability and isolation. Use an approved storage class or managed volume design.
 - **Confusing a successful bind with a successful backup.** Binding only connects the claim and PV. Test independent recovery from a known-good backup.
 - **Sharing a claim without checking application consistency.** Mountability does not make concurrent writes safe for every database or filesystem.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a PVC request from the PV resource that satisfies it.
 - Interpret access modes as mount capabilities, not identity or encryption controls.
 - Trace dynamic provisioning through a StorageClass and its provisioner.
 - Explain how reclaim behavior affects the backing asset after a claim is released.
 - Identify storage security as a combination of Kubernetes, CSI, node, backend, and key controls.
+:::
 
 ## Summary
 

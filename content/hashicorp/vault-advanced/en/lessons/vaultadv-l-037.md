@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank lets application operators read ordinary configuration without delay. A production signing key, however, requires a second person to approve each read during a change window. The Vault team needs the workflow to preserve the operator's request while reviewers authorize it, without granting reviewers direct access to the secret.
+:::
 
 ## What you need to know
 
@@ -108,21 +108,29 @@ For a policy that permits routine reads and controlled writes, the ACL could gra
 | Sentinel policy | Whether a policy rule evaluates true for a request or control group workflow | Additional Enterprise policy logic |
 | Audit device | What Vault request and response activity is recorded | Investigation and accountability |
 
-## Common pitfalls
+## Worked case: A control group request is waiting
 
+A sensitive operation has passed the caller's ordinary policy check but remains pending. The response includes a wrapping token for authorization, and the configured control group requires two distinct authorized approvers. One approver has already authorized; the requester asks the on-call operator to retry the original operation repeatedly because the service window is closing. The evidence indicates a control-group authorization step is incomplete, not that the policy should be widened or the request should be replayed as a new action. Confirm the request's pending state and expiry, notify the designated second approver through the approved workflow, and preserve the original authorization context. Each approver should review the operation details before authorizing. If the request expires, follow the documented renewal or resubmission process rather than sharing the wrapping token or bypassing the threshold. Keep the requester, approvers, and operation identity auditable. This resolves the wait without weakening the independent approval requirement.
+
+:::predict One of two required approvers has authorized a pending sensitive operation. What is the correct next action?
+Have the designated second approver review and authorize the same pending request within its valid period. The threshold is incomplete, so repeated execution or policy expansion would not satisfy the required independent approval.
+:::
+
+:::warning Common pitfalls
 - Treating approval as a substitute for the caller's ACL capability. The request still needs a permitted operation.
 - Forgetting that an unset `controlled_capabilities` applies the factor to all operations on the path.
 - Configuring a controlled capability that the ACL stanza does not grant. Keep both capability sets consistent.
 - Assuming two factors necessarily require two unique people. Check identity group overlap and authorization semantics.
 - Copying a response wrapping token into a broadly visible ticket. Share only the required accessor through an approved process.
 - Testing only successful approval. Also exercise rejected, ineligible, and expired workflows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why the initial response is wrapped while factors remain outstanding.
 - Identify the role of the authorizer's identity group and approval threshold.
 - Determine whether a factor applies to all operations or only its controlled capabilities.
 - Preserve the ACL capability boundary when adding approval requirements.
+:::
 
 ## Summary
 

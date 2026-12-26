@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company reports intermittent Vault request failures after a storage maintenance window. The application team can show failed API calls, while the platform team sees a brief leader transition and a restart on one node. The incident lead must decide which evidence belongs in server operational logs, audit records, or telemetry before changing the logging level.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,76 @@ If the evidence remains insufficient, the team creates a narrow reproduction in 
 
 The closeout notes separate observation from conclusion. “Node two emitted a storage error before the leader transition” is an observation. “The storage delay caused the transition” is a causal conclusion that needs supporting evidence. This distinction prevents a plausible timeline from becoming an untested change request. It also gives the next operator a reproducible question to investigate.
 
-## Common pitfalls
+### Case evidence and decision
 
+The incident lead should also preserve the collection configuration revision and note whether clocks on both nodes and the storage service are synchronized. Without that context, apparent ordering may reflect delayed collection rather than event order. If a repeat occurs, the team can compare the same fields across nodes and determine whether the failure follows the storage dependency or the client path. This makes the follow-up test narrow and useful.
+
+:::predict At 14:02 vault-2 reports storage delay and transaction error, vault-1 becomes active four seconds later, payment-api records one failed request, and telemetry shows latency rising only on vault-2. Which evidence should lead the causal investigation?
+Treat storage delay as a candidate, not a finding. Compare storage service health with vault-2's neighboring operational records, then inspect audit records for the exact payment request and response. The metric establishes an interval trend; the operational sequence establishes what the process reported. Neither proves that the delay caused the client failure. Check whether vault-1 handled retries and whether other clients failed at the same time. If only one request failed during the role transition, retry behavior remains a competing explanation. Record timestamps, node names, and request outcomes before changing log verbosity. A bounded diagnostic increase is useful only if existing records leave a specific server-process question unanswered. The conclusion must distinguish observed ordering from confirmed causation.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-021-decision",
+  "type": "branch",
+  "title": "Evidence based operations decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "At 14:02 vault-2 reports storage delay, vault-1 becomes active, and one API request fails. What evidence leads next?",
+      "choices": [
+        {
+          "label": "Compare storage health and operational records, then correlate the API request in audit records.",
+          "verdict": "best",
+          "outcome": "The request can be placed on the failover timeline.",
+          "explain": "Operational records show node events. Audit records help identify the particular client request.",
+          "next": "second"
+        },
+        {
+          "label": "Raise trace logging everywhere and conclude storage caused the failure.",
+          "verdict": "avoid",
+          "outcome": "The diagnosis assumes a cause before comparing the records.",
+          "explain": "Wider logging cannot establish causation for a past request and may collect unrelated data."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Storage records show latency on vault-2 and audit shows the request failed during transition. What conclusion is supported?",
+      "choices": [
+        {
+          "label": "Declare the storage delay the sole cause because it came first.",
+          "verdict": "avoid",
+          "outcome": "The report overstates the evidence.",
+          "explain": "A delay before a failed request is consistent with several failure paths."
+        },
+        {
+          "label": "Report the observed delay and transition, note retry success, and keep causation open pending correlation.",
+          "verdict": "best",
+          "outcome": "The incident note distinguishes timing from cause.",
+          "explain": "The retry succeeded after the transition. Compare the storage measurements with unaffected requests to test the hypothesis."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a server log as an API ledger.** Use audit records to inspect request and response detail.
 - **Treating an audit entry as an internal diagnostic.** Pair it with operational logs when the server process is failing.
 - **Reading one isolated error.** Include surrounding events, node identity, and dependency health.
 - **Assuming a warning proves causation.** State what the record shows, then test the suspected relationship.
 - **Collecting only the node that became active.** Compare all cluster nodes across the same time window.
 - **Leaving verbose logging enabled.** Define a bounded window, collection owner, and restoration step.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Vault operational logs from audit device records and telemetry.
 - Select server logs to investigate internal process behavior and configuration warnings.
 - Correlate events across nodes and time without claiming unsupported causation.
 - Choose an appropriate log level for a bounded diagnostic task.
+:::
 
 ## Summary
 

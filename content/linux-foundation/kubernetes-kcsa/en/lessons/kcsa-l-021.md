@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team has split its Kubernetes cluster into namespaces for billing, reporting, and development. An engineer assigned to billing needs to inspect failed Pods and read their logs during a support shift. The security review finds that the engineer’s role can also create role bindings across the cluster. The platform team must preserve useful troubleshooting access while removing the path to grant broader permissions.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,78 @@ Apply reviewed manifests through the team’s normal change process, then test t
 
 The platform team should remove the old cluster-wide binding after verifying that no other support workflow depends on it. If access is temporary, track its expiry in the ticket and remove the binding at the end of the window. Keep the role manifest under version control so reviewers can see the exact verbs and resources. Record who approved the change and which identity was tested. Do not copy tokens or kubeconfig credentials into the ticket.
 
-## Common pitfalls
+## Case review
 
+The namespace team has five failed Pods and one engineer who needs read-only triage. The safe review starts with identity and all bindings, not the role name. Record the authenticated subject, groups, namespace, requested verbs, referenced role rules, and binding scope. Compare the observed support task with each permission. Reading Pod status and logs has a clear operational purpose. Creating bindings has a different purpose and can transfer access. A least-privilege change should preserve the former while removing the latter, then repeat an effective-access check against both a required read request and a prohibited binding request.
+
+:::predict Ticket evidence: the billing engineer can read Pod status and logs in `billing`, while the effective-access review also shows a ClusterRoleBinding that grants the engineer’s group permission to create RoleBindings cluster-wide. Which finding explains the escalation risk?
+The ClusterRoleBinding is the decisive risk. A namespace Role for troubleshooting does not cancel a broader additive grant. Remove or narrowly replace the binding after confirming its owner and required scope, then verify the effective permissions again. Keep the Pod and log read permissions needed for the support ticket, and treat log access as sensitive because application output can contain private data. A Role definition by itself grants nothing; the binding and the complete set of applicable group grants determine access.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-021-case-branch",
+  "type": "branch",
+  "title": "Support access review",
+  "prompt": "The binding inventory shows a group-wide grant that includes RoleBinding creation. The ticket requires only Pod status and log review in billing.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Choose the smallest safe change after confirming the binding owner.",
+      "choices": [
+        {
+          "label": "Keep the billing read permissions and remove the group\u2019s cluster-wide RoleBinding creation grant, then verify both required reads and denied binding creation.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "The task needs namespace troubleshooting. Removing the broader capability closes the privilege transfer path while preserving required support.",
+          "next": "resolution"
+        },
+        {
+          "label": "Delete the engineer\u2019s billing Role and leave the cluster-wide grant unchanged.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "The broader binding remains effective, and deleting the useful narrow role does not remove the escalation capability."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The revised check confirms billing Pod and log reads succeed, while creating a binding is forbidden.",
+      "choices": [
+        {
+          "label": "Treat the RoleBinding manifest as sufficient proof and skip an effective permission check.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "A manifest does not show all additive grants or group membership."
+        },
+        {
+          "label": "Record those results in the ticket and schedule recurring access review for the owning group.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "The check tests both the business need and the removed capability, and an owner can maintain the grant."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a Role as a grant.** A Role only defines rules. Check the bindings that attach it to subjects.
 - **Assuming a namespaced binding limits every permission.** It limits namespaced resources in that namespace, but cluster-scoped resources have different scope.
 - **Using wildcards for convenience.** Enumerate required verbs and resources to avoid accidental future access.
 - **Forgetting group grants.** Inspect every group attached to the authenticated user and all bindings for those groups.
 - **Giving Secret access to solve a log problem.** Logs and Secret objects are separate resources. Grant only the access the task requires.
 - **Ignoring workload-mediated access.** Review who can create or modify Pods and service account use, not only direct Secret reads.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish authentication, authorization, and admission control in the request path.
 - Select Role, ClusterRole, RoleBinding, or ClusterRoleBinding based on resource scope.
 - Read a rule by API group, resource, subresource, and verb.
 - Recognize additive grants and inspect group membership when calculating effective access.
 - Identify RBAC editing, binding, escalation, and impersonation as sensitive capabilities.
+:::
 
 ## Summary
 

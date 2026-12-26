@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company is moving its secrets service from one Vault server to a three-node cluster across separate failure zones. An infrastructure change window is scheduled after a storage volume alert exposed the single server as a recovery risk. The operator must make the nodes form one Raft cluster and ensure clients can continue reaching Vault when leadership changes.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,28 @@ Useful checks include the Vault health endpoint and the Raft peer listing. The e
 | Request forwarding | Standbys relay requests to the active node | Can cluster peers communicate over the protected cluster path? |
 | Client redirection | Standbys direct clients to the active API address | Can clients reach that address without a redirect loop? |
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict After a node restart, two Vault servers report active while the third cannot reach Raft peers; the load balancer still sends traffic to all three. What evidence separates routing from membership fault?
+Establish Raft membership and leadership state from each node's operational status and logs before broad traffic changes. Two active reports are serious evidence of inconsistent views, but a load balancer health check cannot determine Raft authority. Compare peer reachability, configured addresses, storage health, and restart time. Confirm all nodes report the same cluster identity. Then inspect client responses and redirects to test whether the entry point mishandles active-node routing. Avoid adding nodes or changing addresses before the existing membership state is understood. Once one authoritative active node is established, correct routing and validate a controlled request. Record roles and membership before and after the change. HA provides failover through supported shared storage; it does not make every node an independent writer.
+:::
+
+:::warning Common pitfalls
 - Treating more Vault servers as a read-scaling solution. HA elects one active server; identify the actual data-store bottleneck before scaling.
 - Reusing a `node_id` or data path across servers. Give each member an independent identity and persistent directory.
 - Setting `api_addr` to a hostname that only the load balancer can resolve. Confirm client reachability and redirect behavior from real client networks.
 - Opening the cluster port broadly. Limit peer communication to the cluster network and validate the TLS configuration.
 - Assuming `retry_join` automatically unseals a Shamir-sealed node. Joining and unsealing are distinct operations.
 - Calling a Raft replica a backup. Keep snapshots and test restoration because cluster replication also propagates unwanted changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the active node and standby behavior in a multi-server Vault deployment.
 - Select Integrated Storage when the scenario calls for Raft-based replicated cluster data.
 - Distinguish `api_addr` client routing from `cluster_addr` peer communication.
 - Recognize that a three-voter cluster tolerates one unavailable voter while preserving a majority.
 - Diagnose a failed join by checking addresses, network reachability, storage path, node identity, and seal state.
+:::
 
 ## Summary
 

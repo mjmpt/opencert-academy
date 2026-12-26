@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is moving a billing service from a manually managed cluster to a Git-based release pipeline. Its security review finds privileged containers and mutable image tags in older deployment files. The platform team needs automated checks that stop unsafe new workloads, produce evidence for auditors, and still let engineers correct rejected releases without bypassing controls.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,29 @@ An engineer’s first pipeline run fails because the Helm values make the billin
 
 For an emergency exception, require a named approver, a narrow namespace or workload scope, an expiry, and a tracked follow-up. Record the reason and the exact policy rule affected. A blanket disablement would erase the control for unrelated teams and make later evidence difficult to interpret. Remove the exception after the application has been corrected, then verify the normal policy rejects the old unsafe form again.
 
-## Common pitfalls
+### Check the rendered workload
 
+A pipeline passes checks on a source template, but the rendered Deployment contains a privileged container after environment values are applied. Admission rejects the write and records the field and submitting automation identity. The release engineer believes the cluster rule is too strict because the source file passed. The two results refer to different objects: the pipeline inspected the template, while admission evaluated the rendered request. Fix the rendered input path and make the pipeline check the same output submitted to the API. Preserve admission as the enforcement boundary, then verify the accepted live object and retain the policy version and rejection evidence.
+
+:::predict Why did the pipeline pass while admission rejected the Deployment, and which check should be aligned?
+The pipeline checked the source template, but rendering added the privileged field that admission evaluated. Change the pipeline to inspect the rendered object submitted to the API, then confirm the live accepted object matches the approved output.
+:::
+
+:::warning Common pitfalls
 - **Scanning only source templates.** Render charts and overlays first, or generated fields may escape review.
 - **Assuming CI governs all writers.** Enforce critical constraints at admission for every API writer.
 - **Using admission as read authorization.** Admission checks writes. Use RBAC and other access controls for reads.
 - **Setting security context only at Pod level.** Inspect container overrides because they can change effective settings.
 - **Treating a scanner result as enforcement.** Decide whether a finding blocks promotion and how exceptions are approved.
 - **Ignoring the policy service itself.** Protect webhook credentials and test failure behavior because admission can affect API requests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an early pipeline check from a cluster-side admission decision.
 - Identify the point where admission evaluates a write request relative to authentication, authorization, and persistence.
 - Choose evidence sources that let an operator connect a release to the object accepted by the cluster.
 - Recognize why a policy check does not replace authorization or runtime monitoring.
+:::
 
 ## Summary
 

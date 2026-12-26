@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company discovers that two departing administrators still hold Vault unseal shares. Its security lead requires a new custody roster before the next audit. The Vault cluster is healthy, and the operations team must replace the shares without interrupting applications or confusing the change with encryption-key rotation.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,25 @@ For auto-unseal, the same change plan uses a recovery target and describes the K
 
 If the operation must be abandoned, an authorized operator can inspect status and deliberately cancel it. Cancellation resets progress and discards submitted shares or configuration for that attempt. The operator then records why it was canceled and starts over only after confirming the old attempt is no longer active. A rollback is not accomplished by restoring the old shares after a successful rekey. At that point, the new shares are the active set.
 
-## Common pitfalls
+:::predict The rekey request is approved and Vault is unsealed, but one existing key-share custodian is unavailable and the configured quorum has not been met. Can the operator substitute a newly appointed custodian's share or lower the threshold during this operation?
+No. The new custodian does not possess an existing share, and changing the threshold is not a substitute for meeting the current quorum. Pause the rekey, preserve the current key control, and arrange participation by enough authorized existing custodians to satisfy the configured threshold. Continue only through the documented rekey procedure and verify the resulting share distribution and custody records. This distinguishes an approved goal from the prerequisites that protect control of the cluster.
+:::
 
+:::warning Common pitfalls
 - **Confusing rekey with encryption-key rotation.** Rekey replaces unseal or recovery shares. `operator rotate` advances the encryption key ring.
 - **Using barrier rekey with auto-unseal.** Select the recovery target and verify the cluster’s actual seal mode first.
 - **Choosing a threshold without recovery coverage.** Model staff absences and incidents so a quorum remains attainable.
 - **Exposing plaintext shares in command history.** Use secure interactive input and PGP recipient encryption where appropriate.
 - **Treating recovery shares as a KMS backup.** They authorize some operations but cannot decrypt the root key.
 - **Leaving an incomplete operation unnoticed.** Check status, document the nonce and participants securely, and cancel only as an intentional reset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the correct rekey target for Shamir sealing versus auto-unseal.
 - Explain why existing quorum material is required to begin a rekey.
 - Distinguish share count from the threshold needed to reconstruct the key.
 - Identify safe handling and verification steps for newly generated shares.
+:::
 
 ## Summary
 

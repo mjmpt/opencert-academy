@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a healthy three-node Vault cluster using Integrated Storage. A routine capacity review calls for replacing one aging server, then adding a fourth node in a new zone. During the first attempt, an engineer starts both new hosts at once and sees only one member catch up. The incident lead must distinguish node startup from successful Raft membership and choose a safe, observable sequence.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,31 @@ If the join reports that the node already belongs to a different cluster, do not
 
 The final change record should include pre-change peer membership, the new node ID, seal compatibility check, addresses used, command or configuration method, post-join health evidence, and any peer removal. Keep secrets out of the record. This record helps incident responders establish how topology changed and whether the node reached its expected state.
 
-## Common pitfalls
+## Worked case review
 
+During replacement, an old Raft member is still listed while the replacement host is ready. A second member has intermittent health reports, and the change owner wants to remove both old nodes and join two replacements together to save time. That plan risks losing the majority needed for Integrated Storage operation and makes failures harder to isolate. First capture current membership and health, identify which members are healthy, and calculate whether the planned single change preserves a majority. Follow the documented removal and join sequence one node at a time. After each action, inspect membership and health before continuing. If the remaining healthy members do not provide a majority, stop and restore a safe cluster state rather than proceed with another removal. A replacement should not inherit an old node’s data directory as a shortcut; handle removed-node data according to the documented procedure. The evidence for completion is the expected member list, healthy status, and a stable cluster after each change. Keep the maintenance ticket explicit about the stop condition and who can authorize recovery.
+
+:::predict One member is unhealthy and two removals are proposed together. What must the operator establish before removing any member?
+
+Establish current healthy membership and confirm a majority will remain after one removal. Then make and verify a single membership change before considering the next; two simultaneous removals could eliminate the majority.
+:::
+
+:::warning Common pitfalls
 - **Starting multiple members together.** Join one node, verify it, and then proceed to the next.
 - **Joining through port 8201.** Point the join operation at the active node's API address, typically the configured API endpoint.
 - **Assuming the service is healthy because it started.** Inspect peer membership, health, and voter status.
 - **Mismatching seal configuration.** Match the cluster's Shamir or auto-unseal mechanism and required key material.
 - **Using a non-voter to satisfy quorum.** Non-voting Enterprise nodes do not contribute to the majority.
 - **Deleting data during a routine retry.** Clear a removed node's old data only after confirming its membership state and exact local path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish initializing the first node from joining an uninitialized node to an existing cluster.
 - Select `retry_join` or the Raft join command based on the deployment's discovery model.
 - Explain why node health and voter state must be checked before the next membership change.
 - Calculate voting majority from voters, excluding non-voting Enterprise members.
 - Recognize the special local-data cleanup required before a removed peer rejoins.
+:::
 
 ## Summary
 

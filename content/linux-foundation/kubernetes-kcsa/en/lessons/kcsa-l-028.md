@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public education platform experiences a sudden rise in failed API requests and delayed instructor logins. At the same time, a faulty import job creates Pods until its namespace reaches capacity, and an autoscaled web tier consumes the remaining node resources. The operations lead must identify which layer is overloaded and protect critical cluster operations without assuming one control stops every denial-of-service path.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,77 @@ Next, the web tier is checked separately. Its Deployment rollout policy and auto
 
 For a sustained incident, communicate which functions are degraded and preserve evidence. Review audit records for unusual API calls, events for scheduling and admission failures, and application logs for expensive endpoints. If abusive traffic reaches the external edge, use controls there while protecting API server capacity separately. After stabilization, run a controlled load exercise in a nonproduction environment and verify that critical controllers and user-facing requests still receive service under the expected failure conditions.
 
-## Common pitfalls
+## Case review
 
+Use timestamps to align API server latency and request classification with quota events, Deployment rollout state, Pod resource requests, and node conditions. These are competing but potentially simultaneous failure domains. If import retries drive API load, pause or correct the job with its owner; if creates are rejected at quota, check whether the quota is intentionally bounding the workload; if nodes are pressured, inspect actual Pod use and scheduling headroom. Preserve rollout availability while changing one scoped factor at a time. Confirm recovery with the corresponding metric or event, not only a user report that logins feel faster.
+
+:::predict Evidence: API latency rises during an import burst, the import namespace reaches its Pod quota, and node memory pressure begins after a web Deployment rollout. Which single control should the operator change first to address all three symptoms?
+There is no single control that addresses all three. Separate the API request pressure, namespace admission limit, and node memory pressure. Check APF classification and client behavior, quota usage and rejected creates, then Pod requests, limits, and node conditions. Changing the quota alone will not solve API or node pressure and may admit more work.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-028-case-branch",
+  "type": "branch",
+  "title": "Import and rollout pressure",
+  "prompt": "API latency coincides with import requests. The imports namespace is at Pod quota. Node memory pressure begins during a web rollout.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Choose the first response.",
+      "choices": [
+        {
+          "label": "Pause or correct the import job with its owner while separately checking APF signals, quota events, and node resource evidence.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "This limits the known noisy source and preserves diagnosis of three distinct layers.",
+          "next": "resolution"
+        },
+        {
+          "label": "Increase the imports quota and APF concurrency together so retries can finish.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "That may admit more work and increase downstream pressure without identifying the cause."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The web rollout has pending replicas and the node reports memory pressure.",
+      "choices": [
+        {
+          "label": "Delete pending replicas and disable the quota permanently.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "This can reduce availability and remove a useful namespace boundary without fixing resource sizing."
+        },
+        {
+          "label": "Review Pod requests and actual use, quota headroom, and rollout settings before adjusting capacity; verify availability after one scoped change.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "The remaining evidence concerns workload and node capacity, which quota or APF changes alone cannot resolve."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating APF as a web traffic shield.** It governs API server request handling; protect application ingress on its actual traffic path.
 - **Assuming quota guarantees node capacity.** Quota bounds admitted aggregate values, while actual capacity and competing namespaces still matter.
 - **Omitting workload requests.** A quota enforcing CPU or memory can cause admission rejection when new Pods omit required values.
 - **Setting quotas without rollout headroom.** A Deployment may be unable to create surge replicas during an update.
 - **Increasing concurrency during every incident.** More concurrent API work can transfer pressure to handlers or storage.
 - **Changing several controls at once.** Use metrics and scoped changes so the effect and rollback remain clear.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish control plane API exhaustion from workload resource exhaustion and application request floods.
 - Explain how APF classifies, isolates, queues, and dispatches Kubernetes API requests.
 - Select namespace quotas and resource declarations to limit a noisy workload’s allocation.
 - Recognize why rollout capacity and external traffic controls require separate planning.
+:::
 
 ## Summary
 

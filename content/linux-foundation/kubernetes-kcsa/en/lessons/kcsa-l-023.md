@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company runs a shared Kubernetes cluster for its billing and analytics teams. A security review finds that a test Pod in analytics can connect directly to a billing database Pod, even though no Service exposes that database. The platform team needs a baseline that blocks unrequested cross-namespace traffic, then a narrow path for the billing API to reach its database.
+:::
 
 ## What you need to know
 
@@ -143,22 +143,78 @@ The team applies policy through its reviewed configuration repository and observ
 | Service mesh policy | Often workload identity and layer 7 requests | Standard CNI enforcement unless separately configured |
 | Node isolation | Workloads onto separate nodes or pools | Fine-grained service-to-service policy by itself |
 
-## Common pitfalls
+## Case review
 
+The change request contains a direct Pod-to-Pod path, labels for the billing API and database, and a stated CNI capability. Before adding a broad namespace rule, verify which database Pods the selector matches and whether an existing policy permits the analytics peer. Then define the intended exception from billing API to database on the documented application port and validate both that connection and a prohibited analytics connection. Confirm DNS separately if egress is isolated. The policy object is only one part of the proof: selected labels, direction, peer logic, port, and actual data-plane behavior must agree.
+
+:::predict Evidence: the analytics Pod connects to a billing database Pod by IP. The billing namespace has an ingress default-deny policy, but the database still accepts the connection. The CNI is documented to enforce NetworkPolicy. Which explanation should be tested first?
+Check whether the database Pod is selected by the ingress policy and whether another applicable policy allows the source. A default deny only isolates selected Pods in its direction, and allows from applicable policies are additive. Also verify the actual labels and source identity. The CNI support evidence makes absent enforcement less likely, but does not prove that this specific policy selects the database Pod.
+:::
+
+```oca-lab
+{
+  "id": "kubernetes-kcsa-023-case-branch",
+  "type": "branch",
+  "title": "Tenant traffic review",
+  "prompt": "A billing ingress default deny exists. Analytics still connects to a billing database Pod. CNI support is confirmed; database labels and other policies have not yet been checked.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Choose the next investigation step.",
+      "choices": [
+        {
+          "label": "Check database labels, policy selectors, direction, and every applicable allow rule before changing the baseline.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "The existing evidence points to selection or an additive allowance as live possibilities.",
+          "next": "resolution"
+        },
+        {
+          "label": "Add another default deny policy and assume it overrides every existing allowance.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "Applicable policies add allowed traffic; another policy cannot subtract an existing permission."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Labels show only the billing API should reach the database on TCP 5432. DNS is separately required.",
+      "choices": [
+        {
+          "label": "Allow all Pods in namespaces carrying the billing label to all database ports.",
+          "verdict": "avoid",
+          "outcome": "Risk remains",
+          "explain": "That broadens both the peer population and port access beyond the evidence."
+        },
+        {
+          "label": "Add the narrowly selected API to database TCP 5432 allowance, retain DNS\u2019s verified path, then test both approved and analytics flows.",
+          "verdict": "best",
+          "outcome": "Evidence-based containment",
+          "explain": "The exception matches the stated application dependency and tests its boundary."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Creating a policy without checking the CNI.** The object can exist while traffic remains unrestricted. Confirm plugin support and run connectivity tests.
 - **Assuming policy order gives deny precedence.** Standard NetworkPolicy allowances combine additively. Review every policy selecting the Pod and direction.
 - **Mixing selector logic accidentally.** A standalone namespace peer and a Pod peer are alternatives. Combine selectors in one peer when both conditions must match.
 - **Forgetting DNS when isolating egress.** Name lookups fail unless the required DNS path is allowed. Confirm the actual DNS namespace and labels.
 - **Treating a namespace as a network firewall.** Namespace boundaries alone do not block Pod traffic. Apply and test network policy explicitly.
 - **Leaving selector labels writable by untrusted tenants.** Labels can influence policy membership. Restrict changes to security-relevant namespace and Pod labels.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish ingress isolation from egress isolation and determine which endpoint policies affect a flow.
 - Explain why default-deny policies are paired with narrow DNS and application allowances.
 - Read a peer containing namespace and Pod selectors as an intersection, and separate peers as alternatives.
 - Recognize that applicable NetworkPolicy rules are additive and that a compatible CNI is required for enforcement.
 - Compare network-layer policy with namespace organization and service-mesh controls.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform team separates application secrets by environment. A production service can read its own database credential but must not list or modify other teams' secrets. A recent policy change caused a 403 after a KV v2 mount migration, so the on-call administrator needs to identify the path mismatch and restore only the intended access.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,77 @@ Before deploying an expansion, build a small test matrix. Include the intended s
 
 A safe rollout also records the policy revision and the identity mapping changed with it. If access fails, rollback the policy content or mapping that changed, not the entire auth method. Because policy updates affect associated users immediately, schedule the change with the application owner and retain a way for administrators to reach Vault if the workload becomes unavailable.
 
-## Common pitfalls
+## Worked case: A KV v2 migration causes a 403
 
+The service ticket names one intended credential, `kv/data/apps/payments/db`. The mount inventory confirms KV v2 at `kv/`. The workload token has `payments-read` attached, and the stored policy grants `read` on `kv/apps/payments/db`. Audit evidence records a read request to the `data/` route and a permission denial. A neighboring secret must remain inaccessible, and the runtime must not list or write. The competing explanations are a missing assignment, an incorrect API path in the policy, or an overly restrictive capability. The attached policy rules against a missing assignment. `read` is appropriate for the observed data read, while the missing `data/` segment explains why the rule does not match. Correct the path narrowly, inspect the stored policy, then evaluate the workload token's capabilities on the intended and neighboring paths. A successful administrator test is not sufficient. Avoid granting a prefix wildcard, list, or write capability: none is supported by this evidence and each would enlarge access beyond the ticket.
+
+:::predict The workload token has `payments-read`; audit records a denied read of `kv/data/apps/payments/db`, but policy names `kv/apps/payments/db`. What is the smallest supported correction?
+Change the policy path to the observed KV v2 API route `kv/data/apps/payments/db`, retain only `read`, and verify effective capabilities with the workload token. The assignment exists and the requested operation is a read, so adding broad paths or capabilities is unjustified.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-035-evidence-branch",
+  "type": "branch",
+  "title": "Resolve the KV v2 authorization failure",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The workload token has `payments-read`. Audit records a read of `kv/data/apps/payments/db`; the stored rule grants read on `kv/apps/payments/db`. The neighboring secret must stay denied.",
+      "choices": [
+        {
+          "label": "Correct the rule to the exact observed KV v2 data path and keep only the read capability.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The rule now names the requested KV v2 path.",
+          "explain": "The assignment exists and the request is a read. The missing `data/` segment explains the mismatch without requiring broader privileges."
+        },
+        {
+          "label": "Grant read and list over `kv/data/apps/*` to make the error disappear.",
+          "verdict": "avoid",
+          "outcome": "Other application paths are unnecessarily included.",
+          "explain": "A broad prefix and list capability exceed the requested single-secret read and could expose sibling names or values."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The revised policy is stored, but only the administrator token has been checked so far. The service identity must read the intended secret and remain unable to read its neighbor or write either path.",
+      "choices": [
+        {
+          "label": "Use the administrator token's successful read as proof, then close the ticket.",
+          "verdict": "avoid",
+          "outcome": "Only the administrator access path has been verified.",
+          "explain": "An administrator's capabilities do not establish the workload token's effective policy or verify the denied boundary."
+        },
+        {
+          "label": "Evaluate capabilities and perform safe status-only checks with the workload identity on the intended, neighboring, and write paths.",
+          "verdict": "best",
+          "outcome": "The workload identity is tested on its intended path.",
+          "explain": "The workload token is the relevant principal. Positive and negative cases verify both the requested grant and its boundary."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault administration exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Writing a KV v2 rule without `data/` or `metadata/`.** Confirm the API route from the client request and engine version.
 - **Assuming `read` includes `list`.** Grant each operation deliberately and on the correct route.
 - **Using `*` to repair a 403.** Test the exact path and fix the narrowest mismatch.
 - **Uploading a policy and assuming users receive it.** Verify the auth or identity mapping and the resulting token policies.
 - **Testing with an administrator token.** Reproduce the request with the workload identity.
 - **Forgetting immediate effect.** Stage and review policy changes because attached users are affected as soon as the policy changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate a service requirement into a path and the minimum capabilities.
 - Distinguish exact, prefix-glob, and single-segment path matching.
 - Diagnose KV v2 data and metadata path errors.
 - Separate policy storage from identity or auth assignment.
 - Validate effective token permissions on the actual request path.
+:::
 
 ## Summary
 

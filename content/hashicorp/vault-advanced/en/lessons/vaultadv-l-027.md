@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional power failure takes the primary Vault cluster offline for a financial services team. The secondary site is healthy, but the network team cannot yet tell whether the primary hosts are down or only isolated from the secondary. The incident commander needs a safe decision process before clients are redirected.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,75 @@ curl --header "X-Vault-Token: $DR_OPERATION_TOKEN" \
 
 If a safety check rejects promotion, do not immediately retry with `force`. Capture the error and compare cluster versions and topology with the runbook. A successful response alone does not prove that applications use the intended cluster; validate access and audit visibility from the client path.
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict Clients cannot reach the primary and replication is disconnected, but its management endpoint answers and storage checks pass. What must be established before invoking promotion?
+Do not promote based only on client outage and disconnected replication. The answering management endpoint and healthy storage are competing evidence that the primary may exist behind a routing or service failure. Establish through independent paths whether it can accept writes, and fence it from clients if failover becomes necessary. Confirm the secondary identity, name the authorized decision maker, and retrieve the DR operation token only after the decision. If the primary is functioning, repair the client route or replication path instead of creating a second primary. If it is lost, promote the secondary through the approved endpoint, verify its role, and move a canary before broad routing changes. Keep the former primary isolated if it returns. These steps resolve ambiguity before a high-impact role change.
+:::
+
+```oca-lab
+{
+  "id": "vault-advanced-l-027-decision",
+  "type": "branch",
+  "title": "Evidence based operations decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The primary management endpoint answers despite a client outage. What should be established?",
+      "choices": [
+        {
+          "label": "Establish whether the primary can accept writes through independent checks and fence it if approved.",
+          "verdict": "best",
+          "outcome": "The operator verifies which cluster can accept writes.",
+          "explain": "A reachable management endpoint alone cannot establish the state of application traffic.",
+          "next": "second"
+        },
+        {
+          "label": "Promote when the secondary health check passes.",
+          "verdict": "avoid",
+          "outcome": "The old primary may still accept writes.",
+          "explain": "A healthy secondary establishes its own readiness only."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Primary loss is confirmed and the old primary is fenced. What next?",
+      "choices": [
+        {
+          "label": "Use force and leave the former primary reachable.",
+          "verdict": "avoid",
+          "outcome": "The old write path is reintroduced.",
+          "explain": "Reconnecting the former primary before the documented recovery procedure risks conflicting updates."
+        },
+        {
+          "label": "Promote the verified secondary with the DR operation token, confirm role, and validate a canary.",
+          "verdict": "best",
+          "outcome": "The first application check runs against a verified primary.",
+          "explain": "Keep the former primary isolated during validation and record the role and canary result."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Vault operations exercise. HashiCorp and Vault are trademarks of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - Promoting after a lost replication connection alone. A partition can make a healthy primary appear absent. Gather independent evidence and obtain the incident decision first.
 - Assuming the secondary is a live read replica. It rejects most client requests until promoted. Test the promotion path during recovery exercises.
 - Treating replication as a backup. It also reproduces deletions and corruption. Keep snapshots and rehearse restoration separately.
 - Forgetting to fence the old primary. Two writable clusters can create divergent changes. Block client access before the former primary returns.
 - Putting the DR operation token in shell history or an incident ticket. Retrieve it through an approved secret mechanism and keep it out of logs.
 - Redirecting every client at once. Start with a canary, check policy and authentication behavior, and expand traffic while monitoring.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize that a DR secondary is a warm standby and does not serve normal clients before promotion.
 - Explain why Vault does not perform automatic DR promotion when replication connectivity is lost.
 - Identify that promotion targets the secondary and requires a DR operation token.
 - Separate recovery from a cluster loss from restoration after replicated data corruption.
 - Include fencing, client routing, and downstream replication in the operational consequences of promotion.
+:::
 
 ## Summary
 

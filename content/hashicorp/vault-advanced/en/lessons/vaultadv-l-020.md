@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team sees sporadic authentication failures during a storage maintenance window. Vault process logs show no restart, but the audit collector has a forty-minute gap from one cluster node. A second audit destination continued receiving events. The operations lead must decide whether the gap means requests were not served, identify the likely failure boundary, and restore collection without weakening audit controls.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,26 @@ For a new cluster, enable an audit device immediately after initialization so su
 
 If a device must be replaced, establish and test the replacement path before removing the healthy destination. Confirm all nodes can write to it. Observe both streams during a controlled verification request, correlate by request ID, and make sure the remote analytics path receives the event. Preserve logs from the old device according to retention rules. A device disable stops new writes to it and can affect later hash computation for its associated entries, so treat disablement as a consequential configuration change with a documented evidence plan.
 
-## Common pitfalls
+:::predict During a collector outage, the local audit file continues to receive entries and Vault clients report successful requests, while the remote destination has a gap. Does the remote gap show that Vault failed to serve requests?
+No. The local stream and successful client reports are evidence against that conclusion for the observed interval. Vault guarantees an audit write to at least one enabled device, so investigate the remote device or downstream collection path, including connectivity, receiver capacity, and ingestion lag. Preserve the local records and correlate by request ID when comparing destinations. Report this as a destination-specific collection gap until evidence points to a Vault-side request failure.
+:::
 
+:::warning Common pitfalls
 - **Treating audit delivery as best-effort telemetry.** Vault can refuse a request when it cannot write to any enabled device.
 - **Assuming two devices guarantee identical copies.** Analyze all destinations and track gaps by device.
 - **Testing configuration only on a quiet development server.** Benchmark under production-like conditions before rollout.
 - **Rotating a file without coordinating Vault and the collector.** Confirm the HUP and verify collection from the new file.
 - **Expecting a DR secondary to emit audit entries before promotion.** Interpret device activity in light of cluster role.
 - **Disabling the remaining healthy device during troubleshooting.** Restore or validate an alternate path first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how audit-device failure can affect Vault API availability.
 - Choose diverse device types and a remote analysis destination for resilience.
 - Determine whether a gap is Vault-side, device-side, or downstream ingestion.
 - Account for file rotation, node reachability, and Enterprise secondary behavior.
 - Describe a safe test and change process that preserves an audit path.
+:::
 
 ## Summary
 

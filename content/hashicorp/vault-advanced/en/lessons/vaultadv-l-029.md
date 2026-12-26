@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider is preparing a Vault Enterprise deployment for credentials that fall under a strict key-handling audit. The auditor asks how selected Vault values receive an additional encryption layer tied to the organization’s PKCS#11 hardware security module (HSM). During a tabletop exercise, the HSM network path is briefly interrupted, and the operations team also needs to understand the consequence for Vault availability.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,26 @@ For example, the design review might record: “Seal wrap protects supported Vau
 | What happens during device loss? | Failover test and operational runbook | That Vault HA alone removes the HSM dependency |
 | What supports the audit claim? | Module validation evidence and control mapping | That the entire application is certified |
 
-## Exam focus
-
+:::exam-lens Exam focus
 The objective asks you to describe the benefits and use cases of Enterprise seal wrap with PKCS#11. Recognize the additional encryption layer for supported values, the connection to key storage and transport requirements, and the fact that the seal must remain available during Vault runtime. Separate the security benefit from claims about total storage encryption or blanket compliance.
 
 In a scenario, identify whether the requirement concerns additional protection for Vault values, HSM-managed key operations, or availability during device failure. A design that satisfies a key-handling requirement still needs a reliable HSM architecture and a tested recovery plan. Do not confuse seal wrap with auto-unseal: both involve seal integrations, but this objective concerns the extra encryption layer and its use cases.
+:::
 
-## Common pitfalls
+### Case evidence and decision
 
+:::predict An auditor asks whether every byte in storage is encrypted by the HSM; seal wrap is enabled for supported values, but an HSM route failure affected Vault operations. What statement is supported?
+State that seal wrap adds an encryption layer to supported values through the configured seal, while Vault's normal storage protection remains distinct. The evidence does not support a claim that every backend byte is HSM-encrypted. The route failure also shows the seal is an operational dependency, so include tested availability and recovery evidence. Identify covered values from the deployed version's documentation and configuration. Separate technical scope from broader compliance conclusions, which require relevant validation and organizational controls. Do not infer success from a license or PKCS#11 library being present. Record the outage window, affected operations, and recovery behavior, then verify redundancy assumptions with a controlled test.
+:::
+
+:::warning Common pitfalls
 - **Treating seal wrap as encryption of every storage byte.** Describe it as an additional layer for supported values, and verify the documented scope.
 - **Assuming the HSM is optional after startup.** Plan for HSM availability throughout Vault runtime and test interruption behavior.
 - **Claiming automatic compliance.** Tie the control to validated module evidence, deployment settings, procedures, and the actual audit requirement.
 - **Ignoring shared failure domains.** Check whether Vault nodes share a device, client, network path, or credential dependency.
 - **Assuming any PKCS#11 device works.** Confirm the supported Vault version, HSM model, library, and configuration.
 - **Confusing seal wrap with ordinary storage encryption.** Explain the extra layer separately from Vault’s normal protection of stored data.
+:::
 
 ## Summary
 

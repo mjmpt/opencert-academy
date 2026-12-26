@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed-service provider rotates an engineer off a customer account after a contract ends. The engineer's laptop still has several kubeconfig files and a shell shortcut that selects a production cluster. The security lead needs to remove the old access, reduce the risk of accidental commands against the wrong cluster, and establish a safe process for future client credentials.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,30 @@ When a support ticket includes a kubeconfig, the responder does not run it direc
 
 At offboarding, the access owner compares identity provider membership, certificates or tokens, Kubernetes authorization, automation references, and audit evidence. The owner records the revocation result and tests that the old identity can no longer authenticate. This is stronger evidence than observing that a laptop no longer has a file. For a service account used by automation, trace the consuming workload before removal, then replace its credential or permissions without leaving an unowned long-lived token in a pipeline.
 
-## Common pitfalls
+## Worked incident: evidence before change
 
+A release engineer opens a ticket after a manifest apply returns a forbidden response. The engineer says the account was granted deployment access yesterday. The kubeconfig context points to the production cluster, but its user entry invokes an exec credential plugin that now exits with a missing executable error. In a separate terminal, an administrator's context successfully reads the Deployment. These facts create two hypotheses: the engineer's request is unauthenticated because the client cannot obtain credentials, or the engineer authenticated but lacks authorization. The administrator verifies the context and plugin path without asking the engineer to paste a token or key into the ticket. The plugin failure occurs before a usable credential is sent, so the forbidden result must be interpreted with the actual client output and API response rather than assumed to be a definitive RBAC denial. The team restores the approved plugin package from its trusted distribution channel and confirms that it returns the expected credential format. The engineer retries a narrowly scoped read and then the intended deployment action using the same context. If the authenticated request still returns forbidden, the administrator compares the identity, verb, resource, and namespace against the RoleBinding. It does not hand over the administrator kubeconfig as a workaround. The case is closed only after the engineer's intended identity is confirmed and the required action is authorized by a narrow binding. The ticket records context name, plugin version, response class, and the binding change, while excluding credential contents. This evidence-based sequence keeps client credential acquisition separate from server-side authorization.
+
+:::predict The engineer's selected context invokes a missing exec credential plugin. The admin context works, but that does not prove the engineer's identity or permissions. What is the next diagnostic action?
+Restore the approved client plugin, confirm it returns the configured credential format, and retry with the engineer's context before reviewing RBAC. The client cannot currently establish the intended request identity, so changing a RoleBinding or sharing an admin kubeconfig would be premature.
+:::
+
+:::warning Common pitfalls
 - **Trusting a context name.** Verify the API endpoint and identity because local labels can be inaccurate.
 - **Deleting a kubeconfig as revocation.** Revoke or rotate the credential at its issuer, then remove local copies.
 - **Running an attachment immediately.** Inspect untrusted kubeconfig content, especially cluster URLs and exec plugin commands.
 - **Assuming authentication grants only safe access.** Review authorization independently and grant only necessary API verbs and resources.
 - **Printing credentials into tickets.** Redact sensitive values and use approved secret handling for diagnostics.
 - **Removing a service identity without tracing consumers.** Find dependent automation, replace its credential deliberately, and confirm the old identity is no longer used.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish client configuration, authentication, and authorization.
 - Identify kubeconfig contexts and how `kubectl` selects a cluster and user.
 - Recognize the risk of untrusted kubeconfig files and exec credential plugins.
 - Choose credential revocation or rotation when access has been exposed or should end.
 - Use context and endpoint checks to reduce wrong-cluster operations.
+:::
 
 ## Summary
 
