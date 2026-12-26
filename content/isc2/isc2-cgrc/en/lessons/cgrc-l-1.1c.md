@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A city agency holds benefits case files, two vendor databases and a public web portal in one authorization boundary. A manager proposes copying case files to a training environment so developers can test faster. Records contain names, household income and health related notes. The privacy officer objects. The developers say the data is already inside the network. The security architect says the copies would sit outside the assessed boundary. The case needs a clear statement of which security and privacy concepts are at stake and which duties follow each data type.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,20 @@ Decide the request field by field. List the case file elements, mark the income 
 
 In exam stems, watch for the phrase already inside the network. It signals the distractor that location replaces classification and purpose. The strong answer keeps sensitivity attached to the data, chooses synthetic or minimized substitutes, and names owners for both the security and the privacy decision. A copy guarded well is still worse than a copy never made, and the lesson table row for privacy exists to remind you of that ordering.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Copying production data into test environments because the network feels safe. Sensitivity travels with the data.
 - Treating de identified data as risk free without checking re identification risk.
 - Protecting only confidentiality and forgetting integrity or availability consequences.
 - Collecting more personal data than the purpose needs and keeping it indefinitely.
 - Letting security monitoring expand without privacy review of purpose and retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match CIA and privacy concepts to the harm in each scenario.
 - Apply classification to copies, backups, exports and disposal.
 - Choose minimization and purpose limits over convenience copies of production data.
 - Name accountable owners for both security and privacy decisions.
+:::
 
 ## Summary
 
@@ -116,3 +116,7 @@ In exam stems, watch for the phrase already inside the network. It signals the d
 - Classification determines handling rules across the data lifecycle.
 - Copies inherit sensitivity unless properly transformed.
 - Security and privacy owners must jointly approve conflicting requirements.
+
+:::predict The agency needs realistic training data, while the proposed copy contains identifiable benefits and health details and would sit outside the assessed boundary. Which action best resolves the security and privacy conflict?
+Pause the copy, establish purpose and minimum data needs, then use an approved de-identified or synthetic dataset and verify that residual identification risk and handling obligations are addressed.
+:::

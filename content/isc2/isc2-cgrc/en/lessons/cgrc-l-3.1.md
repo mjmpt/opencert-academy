@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A product team launches a new service on the company cloud platform. The platform team says security is handled centrally. The product team assumes the slide deck from the platform review satisfies its audit. An assessor asks for configuration evidence for the product tenancy, identity settings and inherited monitoring. The slide deck covers none of those specifics. The team must separate baseline obligations from inherited evidence and collect what inheritance cannot prove.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,29 @@ Build the inheritance map from the baseline outward. List every control requirem
 
 When a slide deck appears in a stem, ask three questions before crediting it. What scope did it assess? Which period and configuration? Which consumer duties remain? Most inheritance distractors fail one of those questions. Strong answers keep provider evidence for provider scope and collect local proof for everything the consumer controls.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Inheritance is a claim about responsibility and evidence, not a transfer of accountability by label. The system owner should compare the provider's assessment scope with the actual service, tenant options, regions and contract version. A current report can still be irrelevant if it covers a different service boundary or excludes the feature in use. The competing explanation is that the provider is reputable and its report is recent, so further checks duplicate assurance work. Reputation and recency are useful inputs, but they do not establish which controls the provider performs or whether the customer configuration remains effective. A responsibility matrix resolves that ambiguity by assigning provider, customer or shared duties, then pairing each assignment with evidence. For shared controls, collect both sides: provider facility access evidence may need to be joined with customer account approval records. For customer-only duties, inherited certification cannot substitute for local proof. Reassess the matrix after service changes, contract renewal or material assessment findings. This gives assessors a traceable route from control requirement to the party that operates it and the record that demonstrates operation.
+
+:::predict The cloud report covers provider data centers and platform operations, while the clinic configures tenant roles and approves staff access. The service owner proposes marking the whole access control inherited. Is that supported?
+No. Record the provider's scoped contribution and the clinic's tenant role and approval duties separately. Treat access as shared or customer responsibility according to the actual service boundary, then attach provider and local evidence to the corresponding parts. A broad report does not prove customer configuration.
+:::
+
+:::warning Common pitfalls
 - Using a provider slide deck as system evidence. Scope and dates must match.
 - Claiming inheritance for settings the consumer actually controls.
 - Cherry picking baseline controls without risk decisions.
 - Letting one stale provider report support many systems silently.
 - Missing change notice duties when providers alter services.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Start from the baseline, then tailor and map inheritance per control.
 - Split provider and consumer duties for hybrid controls.
 - Verify inherited evidence scope, currency and applicability.
 - Keep collective expiry tracking across consumer systems.
+:::
 
 ## Summary
 

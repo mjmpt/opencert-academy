@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university research computing cluster serves public teaching workloads and unpublished grant data with commercial value. The information security office proposes one moderate rating for the whole platform. A principal investigator argues the grant data deserves high protection. Teaching staff fear controls that will slow public courses. The categorization decision needs impact analysis per information type, not a negotiation based on volume or loudest voice.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,20 @@ Categorize by information type first. List public course content, student record
 
 Read the impact table as a language of harm. Limited, serious and severe outcomes select different baselines for reasons an authorizer can explain. When a stem mentions current control weakness as a reason to raise or lower impact, treat it as a distractor: categorization ignores how well protected the system currently is. Potential harm sets the category, controls answer to it, and the order is a favorite exam sorting test.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Lowering impact because controls are weak or because downgrading is convenient. Category follows harm.
 - Rating the whole mixed system by its largest volume instead of highest impact type.
 - Claiming separation without architecture evidence for identity, storage and networks.
 - Scoring confidentiality only and ignoring integrity or availability harm.
 - Leaving categories unchanged after new data types enter the system.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Judge potential impact per information type using harm statements.
 - Apply the high water mark and test separation claims with evidence.
 - Keep categorization independent from current control strength.
 - Connect category to baseline selection, assessment depth and monitoring.
+:::
 
 ## Summary
 
@@ -116,3 +116,7 @@ Read the impact table as a language of harm. Limited, serious and severe outcome
 - Separation must be proven before it lowers a category.
 - Category selects baselines and oversight intensity.
 - Triggers require recategorization as missions and data change.
+
+:::predict A cluster combines public teaching and unpublished grant data. Staff claim separate workloads, but identity and backups are shared. How should the system category be decided?
+Score confidentiality, integrity and availability impact for each information type and retain the high water mark until architecture evidence proves effective separation across shared identity and backup layers.
+:::

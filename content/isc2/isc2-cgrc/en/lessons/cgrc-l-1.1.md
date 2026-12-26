@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regional health network applies for a new patient portal contract. The chief information security officer asks who can accept residual risk if the portal cannot meet every control before go live. The project manager says the vendor contract is signed, so the risk is the vendor's problem. The privacy officer says the hospital remains responsible for patient data. The board pack needs one named owner, a clear risk appetite statement and a record of who may approve an exception. Without those governance basics, every later control decision turns into an argument about authority.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,20 @@ Apply the trace to the portal pack. Beside each residual risk line, write the ac
 
 The fence record in this lesson is the pattern to copy. It forces options, cost and residual risk into one view before a forum decides. In an exam stem, the equivalent strong answer is the option that creates that record and routes it to the accountable role. Answers that name a tool, a vendor or a project milestone first are usually distractors, however sensible they sound as engineering steps.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a signed vendor contract as a transfer of risk ownership. Contracts allocate tasks and remedies. They do not remove the data owner's accountability.
 - Letting the delivery team approve its own high impact exception. Escalate to the role that owns the consequence.
 - Writing a risk appetite statement with no measurable tolerance. Vague words cannot guide control selection.
 - Confusing an informed stakeholder with an approver. Record who decided, separately from who was notified.
 - Leaving exceptions open ended. Every acceptance needs conditions and an expiry or review trigger.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the answer that names the accountable risk owner and routes decisions above delegated limits upward.
 - Distinguish appetite at enterprise level from tolerance at system or process level.
 - Recognize governance failures such as merged build and approval roles or missing oversight reports.
 - Pick documented escalation and decision records over informal agreement or vendor assertions.
+:::
 
 ## Summary
 
@@ -117,3 +117,7 @@ The fence record in this lesson is the pattern to copy. It forces options, cost 
 - Exceptions need conditions, an owner and an expiry date.
 - Independent oversight protects the quality of risk acceptance decisions.
 - Vendor contracts do not move accountability for organizational data.
+
+:::predict The portal cannot meet one required control before launch. The vendor contract is signed, but the hospital owns the patient relationship and residual exposure. Which governance action should occur before the exception is used?
+Name the accountable risk owner, assess residual exposure against approved appetite, and record a bounded exception with safeguards, rationale and expiry before launch.
+:::

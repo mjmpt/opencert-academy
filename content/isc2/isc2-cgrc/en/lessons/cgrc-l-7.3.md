@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A healthcare supplier faces three audit types in one year: an internal audit of access controls, a hospital customer audit of evidence handling, and a regulator review of privacy duties. Teams treat each as a separate emergency, rebuilding binders and rehearsing interviews. Repeat findings appear across all three because corrective actions from the first audit never propagated. Leadership wants one audit readiness discipline that supports internal improvement, customer confidence and regulatory credibility without three parallel programs.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,82 @@ Authority differences matter for consequence handling, not for factual presentat
 
 Audit calendars should anticipate the strictest engagement and prepare once. A customer audit with contractual evidence rights and a regulator review with legal authority both test retrieval, honesty and corrective propagation. Preparing to the higher standard satisfies the lower engagement without extra binders. Programs that prepare per audit type pay repeatedly and still meet the strictest auditor unprepared. One discipline, scoped extracts, shared corrective tracking is the economical design.
 
-## Common pitfalls
+## Make audit evidence repeatable across engagements
 
+Audit readiness starts with an evidence inventory that identifies the owner, source, period, scope, access rule, and retention location for each record. In the healthcare supplier case, the same access approval may support internal assurance and a customer commitment, but each auditor may be entitled to a different extract. Keep one controlled source and prepare a scoped copy or view with access logging. Record exactly what was provided and when. If the evidence cannot be found within the normal retrieval window, investigate whether the issue is indexing, ownership, retention, or missing documentation instead of reconstructing a record from memory.
+
+A delayed response has more than one plausible cause. The evidence may exist but be stored under a different service name, or the control owner may never have produced it. Compare the evidence index with the system inventory, interview the owner, and inspect the underlying repository. If the record exists, repair the index and test retrieval again with a different staff member. If it does not exist, record the gap and assess the affected period. Do not create a replacement that appears contemporaneous. A later corrective record must have its actual creation date and must not imply that the missing control operated earlier.
+
+Repeat findings across internal, customer, and regulatory work should prompt a systemic review. Determine whether the same process, template, or staffing model exists in sibling services. A single missed approval may be local; repeated missing approvals across units suggest a central workflow or governance issue. Compare samples, identify the common cause, and assign an owner who can change the shared process. Track actions in one corrective register while preserving each audit’s finding, scope, and due date. This supports consolidated improvement without blurring distinct obligations or hiding who raised each issue.
+
+Interview preparation should make staff more accurate, not more scripted. Brief them on the audit scope, evidence locations, roles, and how to say when they do not know an answer. Encourage them to describe actual work and escalate contradictions. If a documented process is routinely bypassed, record the practice and investigate why. Coaching people to repeat a procedure they do not follow creates risk when the auditor samples actual tickets. A truthful explanation paired with an owned correction is more credible than a polished statement that the records disprove.
+
+Audit authority affects access, response deadlines, escalation, and consequences. Internal audit may report to management; a customer may rely on contract rights; a regulator may exercise legal authority. Follow the relevant engagement rules and protect confidential information through authorized channels. Yet facts should not change by audience. Reconcile any difference before release and explain legitimate scope distinctions. After each engagement, review request turnaround, evidence quality, finding themes, and corrective action completion. Use the results to improve ordinary operations so readiness is a byproduct of sound records rather than a last-minute binder exercise.
+
+:::predict Audit evidence: a customer request for the March access sample cannot be met from the index; the system owner finds a signed file in a repository labeled with the former service name, and the file covers only two of four clinics. What should the coordinator provide and record?
+Verify the file’s source, date, and two-clinic scope, provide it only through the authorized channel with that limitation stated, log the response, and record the retrieval-index gap and uncovered clinics for corrective review. Do not describe the sample as covering all four clinics.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-73-audit-evidence",
+  "type": "branch",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "A customer requests a March access sample. The index has no result. The owner locates a signed file under the former service name, and it covers two of four clinics. What should the audit coordinator do?",
+      "choices": [
+        {
+          "label": "Rename the file and describe it as the March sample for all clinics",
+          "outcome": "The response overstates what the evidence establishes.",
+          "verdict": "avoid",
+          "explain": "Changing a label cannot extend the sample to the two clinics absent from the record."
+        },
+        {
+          "label": "Verify the file’s source and scope, provide it through the authorized channel with the two-clinic limit, and log the response",
+          "next": "cause",
+          "outcome": "The customer receives relevant evidence with an accurate scope statement and a traceable response.",
+          "verdict": "best",
+          "explain": "The dated file can support only the population it actually covers; authorized handling and response logging preserve accountability."
+        }
+      ]
+    },
+    "cause": {
+      "prompt": "The file is valid for two clinics, but the index failed to find it and the other clinics have no linked sample. What should follow?",
+      "choices": [
+        {
+          "label": "Record the indexing cause, assess the uncovered clinics, and route both issues into corrective tracking with owners",
+          "outcome": "The program addresses the evidence retrieval process and the incomplete population coverage.",
+          "verdict": "best",
+          "explain": "Separating the two gaps allows corrective work to target records management and control evidence respectively."
+        },
+        {
+          "label": "Close the issue because the signed file proves the access process exists",
+          "outcome": "A retrieval problem and a population gap remain unaddressed.",
+          "verdict": "avoid",
+          "explain": "One valid partial record does not resolve indexing failure or establish coverage for the other clinics."
+        }
+      ]
+    }
+  },
+  "title": "Verify the scope of audit evidence"
+}
+```
+
+:::warning Common pitfalls
 - Rebuilding separate binders with diverging facts per auditor.
 - Repeat findings whose root causes never spread corrective action.
 - Rehearsed staff scripts contradicted by sampled work.
 - Treating customer audits as marketing exercises.
 - Audit findings filed outside the corrective action system.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish internal, customer and regulatory audit authority and consequence.
 - Maintain one evidence system with scoped extracts for each auditor.
 - Propagate findings into systemic corrective action.
 - Prepare staff for honest evidence retrieval and escalation.
+:::
 
 ## Summary
 

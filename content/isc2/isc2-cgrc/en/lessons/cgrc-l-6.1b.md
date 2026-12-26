@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university hospital prepares its authorization package for a research data platform. The team assembles documents from four groups over six weeks. The categorization worksheet predates a new data type. Inheritance references point to a provider report that expired last quarter. One response plan milestone depends on a system the package describes as out of scope. The authorizer office asks the team to rebuild traceability before the decision meeting, because the package cannot currently show which obligations its conclusions rest on.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,36 @@ Rebuild the research platform trace register link by link, checking currency fir
 
 The trace table gives the break symptom per link. Exam options that repair the named link with current, scoped evidence beat options that add new documents elsewhere. Traceability problems are solved at the broken link, in the open, with version notes.
 
-## Common pitfalls
+## Test trace links with a sampled obligation
 
+A trace register is useful only when a reviewer can follow its links and understand their limits. Select one obligation with operational impact, locate the control or process intended to address it, and inspect the evidence that supports the status. Then follow the result into the risk record and any requested authorization decision. A chain that ends in a document title is not complete. The evidence should identify a record, date, responsible source, relevant population, and result. If the link points to a folder containing several years of mixed material, the reviewer still has to do the author’s work and may select the wrong period.
+
+A stale artifact can be authentic and still fail to support a current claim. In the municipal records case, the access review is signed and properly retained, but it predates the migration of two departments into the system. One explanation is that those departments were intentionally outside the review population. Another is that the owner reused an old artifact without noticing the scope change. Compare the review’s population, the current inventory, and the migration approval. If the departments were excluded by design, the package must state that boundary and identify how their access is governed. If they are now in scope, obtain current evidence and update dependent status claims. The date alone does not determine the answer; scope and applicability do.
+
+Scope terms should have stable meanings across the package. “Records platform,” “archive service,” and “case system” may refer to different boundaries or to the same service under informal names. Build a small glossary or map aliases to one authoritative identifier. Compare the system description, assessment plan, evidence index, and authorization request for component names, service providers, locations, and time periods. A naming mismatch can hide a missing population even when each document is locally accurate. The reviewer should write down any unresolved ambiguity and route it to the person accountable for the boundary rather than silently choosing a preferred interpretation.
+
+When a trace link breaks, repair it without rewriting history. Preserve the original finding and record what the evidence did and did not establish at the time. Add the newly located or newly collected artifact with its actual date and scope. If a prior status depended on invalid evidence, correct that status and identify which decisions relied on it. This may require notifying governance or reopening a review. The discomfort of a visible correction is smaller than the risk of leaving a false claim in an authorization package. Version history should make the correction understandable to a later reviewer who did not attend the working session.
+
+Keep the trace register current during ordinary operations. A change to a service provider, record population, control implementation, or obligation can invalidate a previously sound link. Assign ownership for link review and define events that trigger it. A periodic sample can reveal dead links, but event-driven updates are needed when the underlying system changes. Evidence should be retained under an approved schedule and accessible to the people who need to make the decision. Avoid copying sensitive records into an ungoverned spreadsheet merely to make the trace register convenient. A pointer with access controls and enough context is often safer and more maintainable.
+
+:::predict The trace register points to access review AR-22, signed in March. The inventory shows two departments joined the records platform in June, and no later review is linked. What is the correct next step before claiming current access coverage?
+Compare the review population with the approved boundary and migration record. If the departments are in scope, obtain current access evidence and update the status; if deliberately excluded, document the boundary and identify their separate governance. The old signature alone does not prove current coverage.
+:::
+
+:::warning Common pitfalls
 - Assembling stale documents whose conclusions no longer rest on current facts.
 - Letting boundary statements drift between description and assessment scope.
 - Citation links that point to expired provider evidence.
 - Decision summaries that cannot be traced to findings or responses.
 - Reconstructing traceability under deadline instead of maintaining it continuously.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace obligations through controls, results, findings and responses to the decision.
 - Check currency and scope for every evidence and inheritance link.
 - Reconcile scope statements across all package documents.
 - Maintain traceability as a continuous program habit with version control.
+:::
 
 ## Summary
 

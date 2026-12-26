@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Owners dispute two findings and accept five. The accepted findings need corrective actions, but dates in the draft plan precede procurement lead times. One accepted risk has no compensating control. The authorizer will review the initial report next week. The security manager must turn adjudicated findings into a risk response plan with owners, milestones, interim protections and residual risk statements.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,82 @@ The response elements table contrasts required content with weak versions that a
 
 Root cause analysis deserves its own line in every accepted finding plan. Symptom fixes for approval failures that ignore workload, tooling or training causes will reopen at retest and consume the credibility the response plan was meant to build. Add a root cause statement, the systemic check that looks for sibling processes with the same weakness, and the verification sample that would expose recurrence. Authorizers fund credible plans, and credibility comes from causes addressed rather than activities announced.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Arguing facts to avoid accepting ownership of valid findings.
 - Writing corrective actions without owners, dates or resources.
 - Promising future tools as interim protection.
 - Fixing symptoms while root process causes remain.
 - Letting missed milestones pass without escalation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Adjudicate facts before planning responses.
 - Require owners, milestones, resources and interim controls.
 - State residual risk during the remediation window.
 - Verify fixes over new operating periods.
+:::
+
+
+### Make response plans executable and governable
+
+A report identifies that emergency account reviews were inconsistent. The proposed response says “retrain administrators by Friday,” but records show that the review queue is shared across three teams and the workflow does not assign a required approver. Training may help, yet the evidence points to a process design problem. A credible response names the accountable service owner, changes the workflow to require an independent approver, provides a dated test milestone, and states who funds or configures the change. Until deployment, a security reviewer can inspect each emergency account activation and compare the record with the approved request. The interim check needs an owner, cadence, exception path and evidence location. The authorizer can then judge the actual remaining exposure instead of relying on a promised future control.
+
+Milestones should reflect dependencies and include evidence of completion. “Workflow update complete” is not enough if affected teams have not adopted it. A useful sequence might include approved design, configured test environment, user acceptance, production change approval, deployment, and a defined period of operating samples. Dates should account for change windows and supplier lead time. If a milestone slips, the plan should state who is notified and what interim protection continues. A missed date without escalation leaves the authorizer unaware that residual risk has grown.
+
+Risk acceptance is a governance decision with an authorized owner, scope, rationale, duration and review trigger. An operational manager may provide impact details but may lack authority to accept enterprise risk. Confirm the delegation and record any conditions. Acceptance does not erase the finding or stop monitoring. If the accepted exposure changes materially, an exception should be revisited. A planned fix and an accepted risk are different response paths, and an item can have a temporary acceptance while a funded fix proceeds.
+
+Verification should test the cause and the outcome. If unclear duties caused missing approvals, sample the redesigned workflow across teams and confirm both approval capture and timely account action. A one-time demonstration only shows that the new configuration can work. It does not show that operators use it over the next period. Tie closure to evidence from a defined operating window and retain the original finding reference so future monitoring can detect recurrence.
+
+:::predict A corrective plan promises administrator training, but evidence shows emergency account reviews lack an assigned approver and the shared queue has no workflow gate. What response should the authorizer expect?
+The plan should address the workflow and ownership cause, not rely on training alone. Name an accountable owner, implement and test the required approver gate, use a documented interim independent review, set dependency-based milestones, and state residual risk during the transition. Verify sustained operation with a later sample before closure.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "cgrc-5-4-risk-response-branch",
+  "title": "Build an executable risk response",
+  "prompt": "Convert a verified emergency-account review gap into an owned response with interim protection.",
+  "start": "cause",
+  "nodes": {
+    "cause": {
+      "prompt": "Emergency account reviews lack assigned approvers. The queue is shared across teams, and the draft response proposes training only. What should the security manager do?",
+      "choices": [
+        {
+          "label": "Assign a service owner to add and test a required approver workflow gate, while defining an interim independent review.",
+          "next": "milestones",
+          "verdict": "best",
+          "outcome": "The response addresses the process cause and current exposure",
+          "explain": "Training alone cannot enforce assignment or capture evidence when the queue lacks a gate. A workflow change addresses the observed cause, and an operating interim review protects the period before deployment."
+        },
+        {
+          "label": "Close the finding after training because staff awareness is the fastest available corrective action.",
+          "verdict": "avoid",
+          "outcome": "The response leaves the workflow defect operating",
+          "explain": "Training may support adoption, but the evidence shows that the process does not assign an approver. Without correcting that design and protecting the interim period, the same omission can recur."
+        }
+      ]
+    },
+    "milestones": {
+      "prompt": "The workflow change depends on a vendor release window in six weeks. What should the response plan present to the authorizer now?",
+      "choices": [
+        {
+          "label": "Set dependency-based design, test, approval, and deployment milestones; document interim review evidence, residual risk, owner, and escalation trigger.",
+          "verdict": "best",
+          "outcome": "The authorizer can judge exposure throughout remediation",
+          "explain": "A future release does not protect today’s accounts. Milestones tied to the dependency and a defined interim control make progress and remaining risk visible until sustained operation can be verified."
+        },
+        {
+          "label": "Keep the original Friday completion date and state that residual risk will be zero after the vendor update.",
+          "verdict": "avoid",
+          "outcome": "The date and risk claim ignore known dependencies",
+          "explain": "A completion date that precedes the vendor window is not credible, and deployment alone does not demonstrate effective operation. State realistic milestones and verify the workflow across an operating period."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

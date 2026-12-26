@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A financial services group faces three reviews in one quarter: a regulator exam, a customer security questionnaire and an internal audit. Each team keeps its own spreadsheets. Policy documents live on a shared drive with no version history. Evidence for the same control is collected three times in three formats. Leadership wants one program that maps requirements to controls, assigns owners and produces reliable evidence on demand. The first task is to describe the program as a process with inputs, activities and outputs.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,20 @@ Build the single evidence flow by starting from obligations, not from documents.
 
 The table in this lesson is a sorting test for artifacts you inherit. Ask of any document: does it state intent, a measurable rule, a procedure, or proof? Files that claim to be policy but list tool settings belong in a standard. Screenshots presented as proof belong in evidence only when dated, scoped and tied to a system. Sorting artifacts correctly is most of the redesign, and it is the skill the exam question is really measuring.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Collecting the same evidence three times for three reviewers. Collect once and scope the extract.
 - Writing tool settings into executive policy. Policies should outlive tool versions.
 - Treating a policy statement as proof of compliance. Evidence must show operation over time.
 - Centralizing ownership so far from systems that local risk disappears.
 - Reporting metrics with no corrective action path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace requirements to controls, owners and evidence without gaps.
 - Separate policy, standard, procedure and evidence layers.
 - Choose collect once and reuse designs for multiple reviews.
 - Feed findings into program improvement and corrective action tracking.
+:::
 
 ## Summary
 
@@ -115,3 +115,53 @@ The table in this lesson is a sorting test for artifacts you inherit. Ask of any
 - Evidence quality determines audit outcomes.
 - Metrics are useful only when they trigger action.
 - Enterprise templates still need system level tailoring.
+
+:::predict Three reviewers request evidence for the same control, but the policy copy has no version history and the metric has no owner. What should the compliance lead establish first?
+Create a controlled requirement-to-control-to-owner evidence map, identify the authoritative policy version, and define an owner and action threshold for the metric.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-program-evidence-map",
+  "title": "Compliance evidence workflow",
+  "type": "branch",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "Three reviewers request the same access review in different formats. What should the compliance lead organize first?",
+      "choices": [
+        {
+          "label": "Send the three reviewers separate requests and reconcile later.",
+          "verdict": "avoid",
+          "outcome": "Separate requests can collect conflicting versions of the review.",
+          "explain": "Parallel evidence requests multiply inconsistent versions."
+        },
+        {
+          "label": "Map each obligation to a control, accountable owner and authoritative evidence source.",
+          "verdict": "best",
+          "next": "govern",
+          "outcome": "Each reviewer can trace an obligation to the same approved record.",
+          "explain": "A shared mapping reduces duplicate collection while retaining traceability."
+        }
+      ]
+    },
+    "govern": {
+      "prompt": "The team now reports the percentage of overdue access reviews. What makes that metric actionable?",
+      "choices": [
+        {
+          "label": "Set a named owner, threshold, reporting cadence and corrective action path.",
+          "verdict": "best",
+          "outcome": "An overdue review rate above the threshold triggers a named response.",
+          "explain": "A threshold connects observed status to an operational decision."
+        },
+        {
+          "label": "Publish the metric without a threshold or response owner.",
+          "verdict": "avoid",
+          "outcome": "The dashboard shows overdue reviews without assigning follow-up.",
+          "explain": "A number without an action path does not manage compliance."
+        }
+      ]
+    }
+  }
+}
+```

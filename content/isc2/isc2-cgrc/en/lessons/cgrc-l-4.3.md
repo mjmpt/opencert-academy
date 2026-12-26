@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A software vendor loses a customer audit because implementation evidence sits in personal drives. The lead engineer who configured identity left the company. Tickets reference systems by nicknames. Screenshots lack dates and scope. The customer expands its sample and delays renewal. The vendor needs implementation documentation that survives staff changes and supports assessor sampling without heroics.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,80 @@ Rebuild documentation for the platform in assessor order. Create per control sum
 
 The table names the failure each documentation element prevents. Identifier lists, personal paths, undated claims and mailbox ownership are the inherited symptoms. When a stem shows evidence depending on one employee, the strong answer institutionalizes the record with owners, versions and pointers. Retrieval discipline is control evidence in its own right.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Storing evidence in personal drives controlled by one employee.
 - Labeling planned controls as implemented to look ready.
 - Using undated screenshots without scope or collector identity.
 - Letting summaries drift from operational reality after changes.
 - Scrambling before audits instead of sampling evidence routinely.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Document implementation, parameters, owners and evidence pointers.
 - Index living operational records instead of copying binders.
 - Version summaries and separate planned from operating state.
 - Apply retention and legal hold rules to evidence itself.
+:::
+
+
+### Traceability should survive a handoff
+
+A control summary is useful only when a second administrator can follow it without asking its author to translate shorthand. Suppose the summary says “MFA enforced for admins” and points to a screenshot in a shared folder. That may describe design, but it does not identify which tenant, administrator population, policy version, date, or operating period the image represents. A competing explanation is that the setting is correct and the evidence pointer is simply incomplete. Resolve it by locating the authoritative policy export, recording the tenant and policy identifier, documenting the included privileged roles, and linking dated enforcement and exception records for the period. If the export covers only cloud administrators while the control claim includes service desk operators, narrow the claim or gather the missing evidence.
+
+Identifiers need stable meaning. If one ticket calls a server “billing-prod” and a monitoring export calls it “srv-044,” the evidence index should map both names to the approved asset identifier and note the mapping source. This avoids an assessor treating two records as different systems or joining records that refer to different hosts. Record the mapping owner and effective date because aliases can be reused after decommissioning. For inherited controls, identify the provider assertion, the customer responsibility and the evidence that supports the boundary. A contract clause alone cannot show that the provider performed a particular operating task during the sampled period.
+
+Review documentation on a change trigger, not only on an annual calendar. A new identity provider, revised parameter, ownership transfer or system boundary change should update the summary and evidence links. Keep prior versions so an assessor can test the version that applied during a past period. The current record should identify its approval and superseded version. This gives operators a usable runbook while preserving history. A clean index does not prove a control is effective, but it makes the claim testable and keeps evidence collection from depending on personal memory.
+
+:::predict A control summary claims all privileged identities require MFA, but the linked export names only the cloud administrator group. What should the assessor or control owner do next?
+Treat the claim as broader than the evidence currently supports. Confirm the authoritative privileged population and whether service desk, database and emergency identities are in scope. Then obtain dated policy and operating evidence for the missing populations, or revise the summary to a narrower, accurate claim and identify the gap. A screenshot or a verbal assurance cannot fill the population mismatch.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "cgrc-4-3-evidence-traceability-branch",
+  "title": "Repair a control evidence trail",
+  "prompt": "Resolve an implementation summary whose evidence pointers do not establish population, period, and ownership.",
+  "start": "summary",
+  "nodes": {
+    "summary": {
+      "prompt": "The summary says all privileged accounts receive quarterly approval. Its only pointer is a screenshot of a policy page with no tenant or date. What is the best first action?",
+      "choices": [
+        {
+          "label": "Keep the summary unchanged because the policy screenshot shows that quarterly approval is configured.",
+          "verdict": "avoid",
+          "outcome": "A design artifact is mistaken for operating evidence",
+          "explain": "A configured requirement does not prove reviewers completed the quarter’s approvals. Without tenant, population, dates, and records, the claim cannot be tested and the summary overstates support."
+        },
+        {
+          "label": "Identify the authoritative account population and tenant, then retrieve dated approval records and policy evidence for the stated quarter.",
+          "next": "reconcile",
+          "verdict": "best",
+          "outcome": "The claim is decomposed into testable scope and period evidence",
+          "explain": "The screenshot may support design intent but cannot establish which identities were reviewed or when. Defining the population and period lets the owner gather relevant records and expose any omitted role groups."
+        }
+      ]
+    },
+    "reconcile": {
+      "prompt": "The export covers cloud administrators, while the approved control population also includes database operators. What should the evidence index state?",
+      "choices": [
+        {
+          "label": "Rename the cloud export as “privileged accounts” and rely on the database team’s verbal confirmation.",
+          "verdict": "avoid",
+          "outcome": "The evidence label hides an unsupported scope expansion",
+          "explain": "Renaming an export does not add database operators to its contents. Verbal confirmation can guide collection but cannot substitute for retrievable period evidence of the required review."
+        },
+        {
+          "label": "Map both populations to the approved control scope, attach dated database review evidence, and record any period gap with an owner and disposition.",
+          "verdict": "best",
+          "outcome": "The evidence map reflects the full approved scope",
+          "explain": "A population mismatch must be resolved explicitly. Adding the missing population’s records or honestly recording its gap preserves traceability and gives assessors a defensible sample frame."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

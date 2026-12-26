@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An assessor must evaluate quarterly access reviews across twelve months and four systems. The team offers the largest department as the sample. The assessor wants coverage across periods, privileged accounts and exceptions. Both sides need a sampling plan tied to risk and period claims. Without it, testing will either miss failures or burden staff with unrepresentative demands. The preparation meeting must agree methods before samples are drawn.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,35 @@ Agree the sampling and methods plan in preparation. Define populations per syste
 
 The methods table is a selection guide for exam stems. Records existence questions want examination. Workaround and understanding questions want interviews. Mechanism behavior questions want tests. Options that match method to assertion type while covering the claimed periods and strata are the defensible plans. Favorable sample offers from owners should be declined politely and documented.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Letting owners choose only favorable samples.
 - Using one fixed sample size regardless of risk and variance.
 - Relying on interviews where live testing is feasible.
 - Issuing vague evidence requests that invite binder building.
 - Moving sensitive samples without agreed protection handling.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design samples from population, risk and period claims.
 - Justify size and selection method in the plan.
 - Triangulate examine, interview and test methods.
 - Run disciplined, specific evidence requests with protection rules.
+:::
+
+
+### Document the sample logic before the first request
+
+An assessor is testing twelve monthly reviews across four systems. The operations manager offers the largest department because its records are tidy. That is a useful source for understanding workflow, but it does not answer whether higher risk systems or other months operated consistently. Define the population first: review instances, in-scope systems, eligible accounts, exceptions and relevant months. Then stratify by system and risk, include privileged populations and known exception periods, and use a random element where selection is intended to support a broader conclusion. If a prior failure suggests a targeted sample, label it as targeted and avoid presenting it as statistically representative.
+
+The method must fit the assertion. To establish that a reviewer completed an approval, examine workflow history and reviewer identity. To determine whether an account was actually disabled, inspect identity events and test current access through an authorized administrative procedure. An interview can explain why a ticket stalled, but it cannot prove the technical state. A test can establish current behavior, but it cannot by itself establish what happened in earlier months. Combining methods closes those gaps while keeping the conclusion within what the evidence supports.
+
+Requests should be precise enough that owners can respond once. Name the control, population, date range, system, fields and acceptable secure transfer channel. For example, ask for a dated export of quarterly privileged-account review decisions for the listed systems, plus disposition evidence for rejected or stale accounts. Avoid asking for “all access evidence,” which produces irrelevant material and increases exposure of personal data. Explain the assessment purpose and restrict copies to authorized staff. If the owner cannot provide a requested source, record the reason, alternative source considered and effect on assurance.
+
+Selection and handling notes are part of the workpaper. Record who generated each sample, the query or filters, selection method, substitutions and exclusions. A replacement should not quietly remove an exception because the first record is difficult to retrieve. If a sampled item is unavailable, investigate whether the gap itself indicates a retention or process issue, then follow the approved procedure for replacement and limitation reporting. This gives the reviewer enough detail to reproduce the path from population to conclusion.
+
+:::predict An owner offers a clean sample from the largest department, while the claim covers four systems and includes privileged reviews throughout the year. How should the assessor proceed?
+Define the population across all four systems and the full period, then select using documented risk strata and a random element where appropriate. Include privileged and exception cases because they affect risk. The largest department can inform workflow but cannot stand in for the whole population without a justified sampling rationale.
+:::
 
 ## Summary
 

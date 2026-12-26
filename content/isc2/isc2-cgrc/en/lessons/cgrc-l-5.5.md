@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Owner responses corrected three factual errors and supplied strong evidence for one disputed finding. Two findings remain contested. Leadership wants the final report to reflect corrections without hiding contested items or overstating assurance. The assessment lead must adjudicate responses, lock ratings and issue a final report that authorizers and customers can rely on.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,35 @@ Adjudicate and issue in sequence. Evaluate each response against criteria and pe
 
 Pressure to delete contested findings is the trap to refuse. Recorded dissent with an unchanged rating tells the truth twice: what evidence proved, and what the owner believes. Final reports that preserve that distinction earn authorizer trust. Reports that launder disagreement into consensus earn findings in the next assessment cycle.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Changing ratings under pressure without new qualifying evidence.
 - Accepting retrospective records as proof of past operation.
 - Deleting contested findings instead of recording dissent.
 - Circulating edited report copies without version control.
 - Filing the report without feeding monitoring and corrective tracking.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Adjudicate responses strictly against criteria and period rules.
 - Document every rating change with evidence rationale.
 - Preserve dissent and assurance limits in the final report.
 - Version and distribute reports with scoped extracts.
+:::
+
+
+### Preserve the evidence period and the report of record
+
+During factual review, an owner provides a spreadsheet showing that a quarterly review occurred six months ago. File metadata says it was created last week, and no workflow history or contemporaneous approval record is available. The owner explains that the reviewer kept notes offline and rebuilt the sheet after a laptop replacement. That explanation may be sincere, but it does not establish when the review occurred or whether the listed accounts were the population at the time. Search for independent records such as protected identity events, original meeting notes with reliable dates, ticket history or system audit logs. If they corroborate the action and period, document how they resolve the gap. If they do not, the spreadsheet can inform a corrective plan or future review but cannot, by itself, change the historical rating.
+
+A separate response may reveal a real factual error. For example, a report identifies a database as production, while an approved decommission ticket and asset register show it was removed before the assessment period. Verify that the identifiers match and that no replacement host inherited the same alias. If established, correct the scope statement and affected rating with a change note that cites the evidence. This differs from a request to lower severity because the owner considers the issue low impact. The first changes a proven fact; the second is a risk argument to evaluate under the stated method and authority.
+
+The final report should preserve each material conclusion, including dissent. A response appendix can record the owner’s position, the assessor’s decision, evidence considered and unresolved points. Do not edit the owner’s words into agreement. A locked master copy should have a version identifier, approval date, change log, retention location and authorized distribution list. Any customer extract should state its scope and derive from that master version. If a correction is issued later, retain the prior version and identify which one supersedes it.
+
+Assurance limitations remain relevant after factual review. A corrected typo does not remove a sampling limitation, and an accepted corrective action does not make the prior period effective. Handoffs should retain finding identifiers, owners, milestones, exceptions and monitoring dates. A final report is useful when a later authorizer can determine what was assessed, what evidence supported the result, what changed during review and what remains exposed. Version discipline and period logic provide that continuity even when personnel change.
+
+:::predict An owner submits a spreadsheet created last week to show that a quarterly review occurred six months ago, but no workflow history or contemporaneous approval record exists. Should the historical rating change?
+Not on the spreadsheet alone. Check independent records with reliable dates and scope, such as protected identity events or ticket history. If those corroborate the review, record the evidence and rationale for any rating change. If they do not, treat the spreadsheet as a lead or as support for future corrective work, preserve the period limitation, and record the owner’s dissent in the final report.
+:::
 
 ## Summary
 

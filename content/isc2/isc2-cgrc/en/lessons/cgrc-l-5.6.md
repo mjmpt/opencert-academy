@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A corrective action plan lists fourteen fixes with no owners for five. Two milestones slipped twice without escalation. A claimed fix for account reviews passes one sample ticket but fails the next quarter. Leadership asks whether the plan reduces risk or only documents intentions. The program manager must impose POA&M discipline: owners, milestones, interim controls, aging escalation and verification sampling.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,38 @@ Clean the register item by item. Assign owners, resources and feasible milestone
 
 The POA&M table contrasts disciplined elements with their failure symptoms. Team owned actions, silent slips, fix dates as protection and single ticket closures are the symptoms to name in review. When a stem asks whether a plan reduces risk, audit those four elements first. The answer is visible in the register long before the next assessment.
 
-## Common pitfalls
+## Reviewing a corrective plan against evidence
 
+At the monthly governance review, do not treat a green status field as proof of reduced risk. Read the finding, the affected boundary, the owner’s evidence, the interim protection, and the next milestone as one record. In the regional clinic case, the issue is not merely that the network change is late. The finding concerns a control that separates administrative access from clinical devices. The plan should state which locations and systems are affected, why the current configuration misses the requirement, who can approve the change, what resource is reserved, and when the organization will test the result. A date without an owner or a funded change window is a forecast, not a credible commitment.
+
+Two explanations can fit an overdue milestone. A supplier delay may be outside the owner’s direct control, or the team may have failed to reserve staff and a maintenance window. The distinction matters because the response differs. Compare the purchase order and supplier delivery notice with the internal change calendar, staffing assignment, and prior milestone history. If the supplier has missed a confirmed date while internal prerequisites are complete, record the dependency, update the forecast, and escalate the residual exposure to the person who can accept or constrain it. If the internal prerequisites are absent, assign them explicitly instead of blaming the supplier. In either case, preserve the original date and explain the revision so the record shows the actual trajectory.
+
+An interim control deserves credit only when evidence shows that it operates over the affected period. A supervisor’s promise to review access is weak evidence. A dated review record, a defined population, documented exceptions, and evidence that exceptions were resolved support a stronger conclusion. Ask who performs the review when that supervisor is absent, how late reviews are escalated, and whether the control covers every site in scope. If the evidence covers only the main clinic, state that limit; do not imply that the rural sites receive the same protection. Interim measures also need an end date or a trigger for renewal. Otherwise temporary risk acceptance can silently become permanent policy.
+
+Closure is a separate decision from implementation. A change ticket marked complete proves that work was performed, but it does not prove that the finding is corrected. The verifier should use a suitable assessment method, inspect the changed configuration or sample operation, and record the result against the original requirement. When the check fails, keep the item open, describe the remaining gap, and revise the plan. When it passes, attach the evidence, identify the verifier, note the scope and date, and obtain the required review before closure. A successful retest on one system cannot close a finding that applies to several clinics unless the evidence justifies that sample or the remaining population is tested.
+
+A useful review asks whether the plan is still the best response. A new dependency, a changed boundary, repeated missed dates, or an interim control failure can alter the risk even when the technical fix is unchanged. Escalation is not punishment for an owner. It gives governance a timely chance to add resources, narrow use, renew a temporary measure with justification, or reconsider the planned date. Keep the decision and its rationale in the same traceable record. This makes later review possible without relying on a meeting participant’s memory.
+
+:::predict Ticket CG-184 is 41 days overdue: the supplier’s signed notice moved delivery by 30 days, the internal change window and staff are confirmed, and weekly access-review records cover only the main clinic although the finding includes three sites. What should the risk coordinator record and escalate before the next review?
+Record the supplier dependency and revised forecast while preserving the original milestone, disclose that the interim review covers only one of three sites, and escalate the uncovered exposure for a decision on added protection or scope. Do not mark the item mitigated or closed from the delivery notice alone.
+:::
+
+
+
+:::warning Common pitfalls
 - Keeping ownerless or dateless intentions in the register.
 - Letting milestones slip without escalation or fresh risk acceptance.
 - Closing fixes on activity completion rather than retest evidence.
 - Sampling one favorable artifact to close a systemic finding.
 - Forgetting interim controls during long remediation windows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Run POA&M items as owned, dated and resourced risk records.
 - Escalate aging items and expire stale risk acceptance.
 - Protect risk during remediation with interim controls.
 - Verify fixes by resampling new operating periods.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two assessors rate the same evidence differently. One sees clean tickets and marks a control satisfied. The other notes missing approvals inside those tickets and wants a deficiency. The system owner produces a manager email stating reviews happened. The assessment lead must apply agreed criteria for sufficiency, reconcile conflicting evidence and record the rationale so the final report is defensible.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,82 @@ Resolve the access review dispute by elements. Restate actor, action, frequency 
 
 The evaluation table is the workflow in miniature. Element map, evidence inventory, conflict rule, rating. Exam options that jump from artifact existence to satisfaction skip the middle steps where most rating errors live. Slow down at the element map, and the correct rating usually becomes unavoidable.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Rating controls satisfied because artifacts exist, ignoring missing required elements.
 - Treating manager recollection as equal to contemporaneous system records.
 - Negotiating severity to erase factual findings.
 - Accepting not applicable claims without scope evidence.
 - Rating periods satisfied where records were never generated.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Evaluate evidence element by element against tailored text.
 - Resolve conflicts with source reliability rules and wider sampling.
 - Separate factual rating from severity and response urgency.
 - Challenge exclusions with scope proof.
+:::
+
+
+### Separate the existence of a record from proof of the required action
+
+Two assessors review a set of access tickets. One sees a ticket for every sampled account and marks the review satisfied. The other notices that several tickets lack an approver and two accounts remained active after a removal decision. The owner supplies a manager email saying that approvals were completed. The evidence supports multiple explanations: ticket fields may be incomplete while approval occurred elsewhere, or the required approval and removal steps may genuinely have been missed. Resolve the conflict by checking the authoritative workflow history, identity events, reviewer delegation records and timestamps for the sampled period. If an approved alternate channel existed, verify its records and scope. If no such records exist, the email is corroboration of recollection, not proof that each required action occurred.
+
+Rate each requirement element against the agreed criteria before discussing severity. Capture whether the evidence establishes the correct actor, action, frequency, population and period. A control can be partly effective when review decisions occurred but follow-through was delayed; the rating should use the program’s defined scale and explain the unmet element. Severity then considers exposure, duration, number of accounts, privilege and compensating protections. A high consequence does not create missing evidence, and a low consequence does not erase a documented failure.
+
+Exclusions require positive support. A system owner may state that an emergency account is outside the quarterly review population. Check the approved scope, account inventory, documented exception, expiration and monitoring requirements. If the account is genuinely excluded under an authorized rule, explain the boundary and any remaining obligation. If it is only absent from the spreadsheet, treat that as a population completeness issue. Excluding difficult records after selection biases the sample and can hide precisely the risk the assessment is meant to evaluate.
+
+Calibration should compare reasoning, not force identical outcomes where evidence differs. Assessors can review a common case against the same criteria, note why evidence is persuasive or limited, and record how severity factors were applied. When disagreement persists, a lead reviewer should identify the controlling requirement and resolve facts through additional evidence or testing. Record the rationale, including uncertainty. A defensible rating shows the path from evidence to requirement judgment and from judgment to risk severity.
+
+:::predict Access tickets exist for every sampled account, but several lack approvers and two accounts remained active after removal decisions. A manager email says approvals occurred. What should resolve the rating disagreement?
+Check authoritative workflow history, identity events, approved alternate approval records and period timestamps for each sampled account. The email may guide that search but does not prove the required actions. Rate each requirement element under the agreed criteria, then assess severity separately using exposure and duration.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "cgrc-5-2b-rating-evidence-branch",
+  "title": "Rate conflicting access evidence",
+  "prompt": "Resolve competing evidence explanations before assigning a rating or severity.",
+  "start": "tickets",
+  "nodes": {
+    "tickets": {
+      "prompt": "Tickets exist for sampled accounts, but some lack approvers and two accounts stayed active after removal decisions. A manager email says approvals occurred. What should the lead do?",
+      "choices": [
+        {
+          "label": "Accept the email and ticket count as sufficient because the manager owns the review process.",
+          "verdict": "avoid",
+          "outcome": "Role authority is substituted for evidence of completion",
+          "explain": "Ownership does not prove each required approval or disablement occurred. The email can direct evidence collection, but the control rating needs records that establish the actions for the sample period."
+        },
+        {
+          "label": "Compare workflow history, identity events, delegated approval records and timestamps to the requirement elements for each account.",
+          "next": "calibrate",
+          "verdict": "best",
+          "outcome": "Conflicting explanations are tested against authoritative evidence",
+          "explain": "Tickets, email and technical events support different parts of the claim. Reviewing source records by actor, action and time can establish whether an alternate approved channel was used or required steps were missed."
+        }
+      ]
+    },
+    "calibrate": {
+      "prompt": "Workflow evidence confirms four approvals, but two accounts remained enabled for ten days after removal decisions. What is the sound conclusion process?",
+      "choices": [
+        {
+          "label": "Rate the approval and follow-through elements under the agreed scale, document the two delays, then assess severity from privilege, duration, and exposure.",
+          "verdict": "best",
+          "outcome": "Requirement judgment and risk impact remain distinct",
+          "explain": "The evidence supports completed approvals but also a removal delay. The plan’s rating criteria govern the control judgment, while severity reflects the actual exposure and any protections."
+        },
+        {
+          "label": "Mark the control satisfied because approvals were recorded, then mention the two delays only in a general risk paragraph.",
+          "verdict": "avoid",
+          "outcome": "A required follow-through element is hidden from the rating basis",
+          "explain": "If removal is part of the requirement, delayed disablement is material evidence. A general paragraph cannot substitute for rating the required element and preserving the sample-specific rationale."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

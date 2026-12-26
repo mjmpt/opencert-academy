@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Six months after launch, a hospital portal passes its penetration test fixes but fails operations review. Patches wait for vendor windows that never align. Leaver accounts remain active for weeks. Configuration drift accumulates after emergency fixes. The controls were implemented once, yet daily operations erode them. The hospital needs operating routines that keep implemented controls effective between formal assessments.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,33 @@ Install the routines as a set. Set exposure based patch cadences with emergency 
 
 The table links cadence drivers to evidence types. Exposure drives patching, HR events drive lifecycle processing, change rate drives drift checks and privilege sensitivity drives reviews. Stems that describe launch success followed by quiet failure are asking for operating routines, not a rebuild. Choose the option that schedules, owns and evidences the routine.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating launch implementation as permanent effectiveness.
 - Patching by severity score alone without exposure and verification.
 - Leaving leaver accounts active while teams debate ownership.
 - Allowing emergency fixes to bypass drift and change records forever.
 - Letting administrators approve and review their own privileged access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Operate controls through scheduled routines with evidence.
 - Prioritize patching by exposure and verify remediation.
 - Drive account changes from authoritative HR events.
 - Detect and ticket configuration drift against baselines.
+:::
+
+
+### Operating evidence distinguishes a missed cycle from a bad record
+
+Consider a hospital patch register showing a critical server update as overdue for 41 days. The service owner says the scanner is stale because the server was patched during an emergency window. Two explanations fit the dashboard: the patch never completed, or the inventory and scan data did not refresh. Resolve the difference with the approved change ticket, package deployment result, reboot record, post-change scan and application health check. If deployment succeeded but the scan points to an old asset identifier, correct inventory mapping and document the evidence trail. If the reboot failed and the current scan still reports the vulnerable version, the control did not operate for that asset. Do not mark the item resolved from a ticket closure alone.
+
+Account lifecycle evidence needs the same care. A terminated contractor remains in the directory, but HR says the person transferred to a different supplier. Compare the authoritative personnel status, sponsor approval, account owner and last authentication event. A transfer can explain a still-needed account, but it does not authorize an old role or remove the duty to recertify access. The resolution is an approved current sponsorship and least privilege, or prompt disablement. Record the decision and completion time in the identity workflow so the next reviewer can distinguish a valid transfer from a missed leaver action.
+
+Operational metrics should preserve denominators and age. “Ninety percent patched” hides whether the remaining ten percent are isolated test servers or externally exposed systems. Report counts by severity, exposure, exception age and business owner. Pair a patch metric with verification failures and rollback rates. A falling backlog can otherwise reflect closed tickets rather than corrected systems. When metrics disagree, reconcile the source population and sample records before changing a risk conclusion. This is how daily administration becomes evidence of control operation rather than a dashboard decoration.
+
+:::predict A critical patch ticket is closed, but the next authenticated scan still reports the vulnerable version on the same production host. What evidence should determine whether the patch control operated?
+Use the deployment result, reboot status, current host identity and post-change scan to establish actual state. The closed ticket records workflow completion, not successful remediation. If the scan is stale, validate its timestamp and asset mapping, then collect a current scan. Keep the exception open until evidence shows the vulnerable version is removed or an authorized, time-bounded response is operating.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payments startup serves merchants in three countries and stores card numbers through a processor. The founders ask for the cheapest compliance package that will satisfy investors. One merchant contract requires annual assessment evidence. A regulator inquiry asks about data residency. The processor contract limits card data handling. The startup must determine required compliance per flow, because a single cheap badge cannot satisfy different legal, contractual and scheme duties at once.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,29 @@ Derive required compliance per flow using the steps. Inventory data types, regio
 
 Watch for the menu trap in exam stems. Options that start from a preferred badge, a vendor tier or the cheapest package invert the professional sequence. Strong answers derive duties from scope, category, law and contract, then rank mandatory, contractual and discretionary requirements. If an option protects investment optics instead of deriving flow duties, it is describing the startup founders request, not the CGRC answer.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+The evidence should be separated by authority and scope. The processor contract governs permitted handling and evidence exchange, while the merchant clause creates a separate assessment commitment. The regulator inquiry is a trigger to establish which residency rule applies to which records; it is not itself proof that every workload must move. A reasonable competing explanation is that the processor already covers the startup, so a separate analysis adds cost without value. That conclusion fails because processor evidence cannot demonstrate the startup's own access, configuration, merchant commitments or regional transfer decisions. Another tempting explanation is that the investor's preferred badge resolves all three concerns. It cannot establish legal applicability or override signed terms. The analyst should map each data flow, identify its owner and region, then record the governing source and required evidence. Where the source is uncertain, the entry should remain an open applicability question with an owner and due date, not be converted into a confident claim. This lets leadership fund real obligations while avoiding unsupported scope expansion.
+
+:::predict The inquiry names the EU support analytics export, which contains aggregated transaction statistics and no card data; a merchant contract separately requires annual assessment evidence for checkout. Should the team apply the processor's card controls to every flow?
+No. Keep the card-related scope on the checkout flow, confirm privacy and residency duties for the EU export, and record the merchant assessment clause against its covered service. The evidence supports different scopes. Document the reasoning and unresolved legal applicability for review.
+:::
+
+:::warning Common pitfalls
 - Starting from the cheapest badge and hoping obligations fit. Derive duties first.
 - Missing contractual duties that exceed legal minimums.
 - Applying one baseline to every flow regardless of data and region.
 - Forgetting governance and operational requirements beside technical controls.
 - Letting sales sign control promises that engineering has never assessed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive required compliance from scope, category, law and contract.
 - Separate mandatory, contractual and discretionary requirements.
 - Scope obligations per flow, data type and region with rationale.
 - Version the determination and review it on change triggers.
+:::
 
 ## Summary
 

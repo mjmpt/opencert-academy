@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A benefits agency operates under a three year authorization. Developers ship a partner data feed, operations upgrades the identity platform, and a vendor applies a major release, all in one quarter. No security impact analyses exist. Monitoring shows the partner feed bypassing a logging control, and the identity upgrade altered privileged workflows the assessment never tested. The agency needs change management that analyzes impact before implementation and decides which changes need reassessment or authorizer review.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,82 @@ The category table gives handling per class. Exam options that place boundary ch
 
 Change records should carry the evidence updates they cause, linked by identifier. A significant change record that never references revised flow registers, retest results or updated risk statements leaves the authorization file describing the old system. Auditors sample change records precisely to test that linkage. Close change tickets only when documentation, baselines and evidence pointers reflect the implemented state, and keep the closure evidence retrievable for the next assessment cycle.
 
-## Common pitfalls
+## Route change using impact, not labels
 
+A change request should describe what is changing, why it is needed, which system components and data flows are affected, and what evidence supports the proposed impact. The benefits agency’s partner feed appears small because it adds one interface, but the interface changes the boundary and sends personal information to another organization. A routine software patch may be larger in line count yet stay within an approved baseline. Categorize based on effect on controls, risk, mission, and authorization assumptions, not on the number of files or the sponsor’s preferred urgency.
+
+Two interpretations of the identity upgrade are plausible. The vendor may have changed only the administrative console, leaving authentication and privileged workflows untouched. Or the new release may alter account lifecycle behavior that the agency’s assessment relied on. Compare release notes, configuration differences, test results, system diagrams, and affected control evidence. Ask the identity owner to demonstrate the new workflow with representative role changes and termination cases. If the impact remains uncertain, keep the change in review and define what evidence resolves uncertainty. Calling a change minor because no incident has occurred confuses absence of observed harm with evidence of no impact.
+
+Impact analysis should precede implementation except where an approved emergency process applies. Review boundary, data types, interfaces, control responsibilities, inherited services, operational dependencies, and required reassessment. Then route the change to the authorized decision level. A minor change may need a recorded approval and focused verification. A significant change may require updated documentation, targeted assessment, or authorizer review before use. An emergency path should define who can invoke it, what minimum safeguards apply, what records are kept, and when retrospective review occurs. “Urgent” by itself does not create an emergency exception.
+
+After approval, update the configuration baseline and the records that describe the authorized system. Verify that implementation matches the approved design and that affected controls still operate. The partner feed should have an owner, a documented data flow, an approved destination, and evidence that relevant safeguards are functioning. If implementation differs from the approved change, pause the affected activity where feasible and route the variance through change control. Do not quietly update the diagram to match an unauthorized state, because that would erase the distinction between approval and drift.
+
+Drift monitoring helps identify changes that bypass the process, but it does not replace the process. A detected difference needs triage: determine whether it is an authorized change not yet reflected in the baseline, a measurement error, or an unapproved modification. Preserve the observed state and compare it with approved records. Then correct the records or the system through the appropriate review. Repeated drift from the same team may indicate unclear procedures, an impractical approval path, or weak ownership. Address the cause while retaining accountability for each individual change.
+
+:::predict Change evidence: the partner feed adds a new external data flow with personal information and no impact analysis; the identity upgrade has release notes showing changed privileged account lifecycle behavior, while the team labels both changes routine. What should the change authority do before implementation?
+Require impact analysis for both, examine the new boundary and data flow for the partner feed, and assess the identity workflow against affected controls and evidence. Route each according to its authorization consequence, with targeted assessment or authorizer review where material impact is found.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-71-change-routing",
+  "type": "branch",
+  "start": "feed",
+  "nodes": {
+    "feed": {
+      "prompt": "A partner feed introduces a new external flow of personal information. The sponsor calls it routine and asks for implementation tomorrow. What is the appropriate first governance action?",
+      "choices": [
+        {
+          "label": "Approve it as minor because it adds only one interface",
+          "outcome": "The feed can alter boundary, privacy duties and control evidence without review.",
+          "verdict": "avoid",
+          "explain": "Interface count does not determine authorization impact, and the new data flow has not been analyzed."
+        },
+        {
+          "label": "Document the data flow and affected boundary and controls, analyze impact, then route for the required approval",
+          "next": "identity",
+          "outcome": "The change receives a decision based on its effect on risk and authorization assumptions.",
+          "verdict": "best",
+          "explain": "Impact analysis establishes what evidence and approval level are needed before the change proceeds."
+        }
+      ]
+    },
+    "identity": {
+      "prompt": "Release notes show the identity upgrade changes privileged account lifecycle behavior. How should the team classify it?",
+      "choices": [
+        {
+          "label": "Keep the routine label because the vendor supplies the release and no incident is known",
+          "outcome": "The team relies on ownership and lack of observed harm instead of impact evidence.",
+          "verdict": "avoid",
+          "explain": "Vendor origin and no reported incident do not establish that assessed workflows remain unchanged."
+        },
+        {
+          "label": "Treat it as significant until analysis determines affected controls, evidence updates and any reassessment or authorizer review",
+          "outcome": "The approval path follows the changed security behavior and its evidence impact.",
+          "verdict": "best",
+          "explain": "A changed privileged workflow can alter control operation and the basis of authorization."
+        }
+      ]
+    }
+  },
+  "title": "Route a change for impact review"
+}
+```
+
+:::warning Common pitfalls
 - Implementing partner connections and upgrades without impact analysis.
 - Calling boundary changing changes minor under schedule pressure.
 - Emergency paths that never receive retrospective analysis.
 - Baselines and summaries left describing the pre change system.
 - No drift detection between approved change and live configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Analyze security impact before implementing changes.
 - Categorize changes by effect on boundary, controls and risk.
 - Route significant changes to reassessment or authorizer review.
 - Keep baselines, summaries and evidence updated with changes.
+:::
 
 ## Summary
 

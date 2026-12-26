@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An assessor requests the control implementation summary for a shared services platform. The document lists control identifiers with the word implemented beside each one. No parameters, no provider references and no boundary notes appear. Interviews produce different answers from each team. The assessor expands sampling because the documentation cannot narrow scope. The platform team must produce an audit ready control record that maps requirements to implementation and evidence.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,75 @@ Rewrite the record field by field. Replace identifiers with implementation, para
 
 Documentation quality also predicts assessment tone. Records that answer assessor questions in advance earn targeted sampling. Records that force assessors to reconstruct the system earn expanded sampling and longer fieldwork. Exam answers that invest in traceable, versioned records before the visit are usually the efficient and credible choice.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+A control record is useful when an assessor can move from requirement to implementation without relying on an author's memory. The identifier establishes which requirement is discussed, but does not show the chosen mechanism, operating population, parameter or result. A screenshot may be authentic yet still lack date, system identity or proof that the setting persisted. The competing explanation is that a technical team can answer questions during assessment, making detailed records unnecessary. That approach creates key-person dependence and makes historical operation difficult to establish when staff change. A stronger record names the implementation owner, the evidence custodian, the collection period and the system boundary. It also distinguishes design evidence, such as an approved configuration, from operating evidence, such as dated review results. When an artifact is generated automatically, preserve enough context to identify its source and extraction time. Avoid copying sensitive records into broadly accessible folders; link to controlled repositories and document access. Periodic sampling can test whether links resolve, artifacts remain current and the recorded parameter matches production. The result is a maintainable evidence chain rather than a collection of screenshots assembled just before an audit.
+
+:::predict A control record names the control ID and says “appropriate settings applied.” The attached screenshot has no date or system identifier, although the configuration repository records a reviewed baseline commit. Is the current evidence sufficient to demonstrate operation?
+No. Connect the control to the concrete implementation and parameter, identify the affected system, and retain dated operating evidence from the review period. The repository commit can support design and configuration history, but the undated screenshot cannot establish current operation on a specific system.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-3-1b-case-branch",
+  "type": "branch",
+  "title": "Repairing an incomplete control record",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "The assessor samples a control record with only an identifier, an undated screenshot, and a baseline commit. What should the owner do first?",
+      "choices": [
+        {
+          "label": "Add more screenshots from the same folder and retain the original record fields.",
+          "verdict": "avoid",
+          "outcome": "The missing context remains missing",
+          "explain": "More undated images do not establish scope, currency or the required parameter. The record needs traceability and evidence provenance."
+        },
+        {
+          "label": "Trace the requirement to a named implementation, parameter, system boundary and dated evidence source.",
+          "verdict": "best",
+          "outcome": "The evidence chain becomes assessable",
+          "explain": "The identifier and commit are useful starting points. Naming the implementation and tying dated evidence to the relevant system answers what operates and when it was observed.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The repository shows a reviewed baseline, but the assessor asks whether the service desk actually performed the monthly review. What artifact answers that question?",
+      "choices": [
+        {
+          "label": "The baseline commit alone, because approved configuration proves the review took place.",
+          "verdict": "avoid",
+          "outcome": "Design evidence is mistaken for operating evidence",
+          "explain": "An approved baseline does not show a monthly review occurred. Preserve an operating record with date, scope and outcome."
+        },
+        {
+          "label": "A dated review record identifying the population, reviewer, exceptions and linked follow-up tickets.",
+          "verdict": "best",
+          "outcome": "Operating evidence addresses the question",
+          "explain": "A baseline commit shows intended configuration. A dated review artifact demonstrates the recurring activity and its results."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Listing identifiers with implemented beside each. Assessors need parameters and evidence.
 - Blending design claims with operating proof without labels.
 - Letting interviews contradict the written record.
 - Reusing provider evidence without scope and date links.
 - Sharing the full internal register publicly instead of tiered extracts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Document implementation, parameters, owners, inheritance and evidence per control.
 - Maintain traceability from obligation through baseline to evidence.
 - Separate design inspection from operating effectiveness proof.
 - Keep records current, consistent and version controlled.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A government contractor operates a case management system under a three year authorization. In month eight, the hosting provider changes regions and a major feature ships. Monitoring shows two controls failing repeatedly, yet the team plans to wait for the scheduled annual review. An exception approved last year has no expiry and no compensating control record. Leadership asks whether the authorization still means anything and what must happen now. The answer depends on keeping authorization, monitoring and exceptions connected.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,20 @@ Rebuild the authorization file in dependency order. Log the region change and th
 
 Read the table as a health check for any authorization you inherit. If the approval has no conditions, monitoring has no triggers, or exceptions have no owners, the file is describing a past decision rather than a living one. Those three gaps predict most authorization findings. Fixing them in the file, with dates and names, is the practical skill this lesson is building.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Waiting for the annual review after a material change. Reassess changed areas promptly.
 - Letting implementers assess and approve their own systems without independent challenge.
 - Recording an exception with a future fix date as the only protection. Add compensating controls.
 - Collecting monitoring data that nobody reviews or acts on.
 - Allowing exceptions to age silently past their expiry dates.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Keep authorization, monitoring and exceptions connected across the lifecycle.
 - Separate assessor independence from authorizer risk acceptance.
 - Require compensating controls, owners, milestones and expiry for exceptions.
 - Trigger reassessment and authorizer review on material change.
+:::
 
 ## Summary
 
@@ -114,3 +114,7 @@ Read the table as a health check for any authorization you inherit. If the appro
 - Exceptions need interim protection and an end date.
 - Independent assessment protects the authorizer decision.
 - Material change weakens the old decision until reviewed.
+
+:::predict A hosting region change and major feature release occurred while two controls repeatedly fail and an exception has no expiry. What should the system team do now?
+Notify the authorizer of material changes and recurring failures, reassess control status and authorization conditions, and replace the unbounded exception with an approved, time-limited decision.
+:::

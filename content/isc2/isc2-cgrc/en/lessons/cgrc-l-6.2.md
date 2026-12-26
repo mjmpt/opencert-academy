@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A city benefits agency must decide whether its case portal can operate for the next payment cycle. Assessment found three major deficiencies, all with response plans under way. Interim manual checks operate daily. The payment cycle cannot move to the legacy system, which was decommissioned last year. The authorizer asks for the system risk posture in plain terms: what is exposed, what protects residents now, what closes by when, and what happens if operation waits. Finding counts alone cannot answer those questions.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,82 @@ Determine the portal posture with trajectory explicit. List findings by harm, cr
 
 Counts are the trap in posture stems. Seven findings can describe a falling risk trend or a rising one. Strong answers state harm, operating protection, trajectory and alternatives, then date the statement. Weak answers report numbers and recommend proceeding or stopping without that context.
 
-## Common pitfalls
+## Explain posture with a dated evidence trail
 
+A posture statement should let a reader distinguish current exposure from planned improvement. Start with the finding and affected service, then describe the protection that is operating now, the evidence period, the remaining uncertainty, and the trend since the last review. The coastal dispatch system has a documented configuration gap, a manual approval step, and an overdue vendor fix. Calling its posture “improving” because work is scheduled confuses intention with present protection. The statement can report both facts: the manual step is operating with sampled evidence, while the vendor correction remains late and the exposure continues for the affected interfaces.
+
+Competing explanations for a rising event count require investigation before the posture changes. The increase could reflect worsening control performance, or improved reporting that surfaces events previously missed. Compare the event definition, collection coverage, reporting participation, severity, and rate of confirmed exceptions over the same period. If coverage expanded, explain that the raw count is not directly comparable and use a consistent measure where available. If the same population and method show more unresolved exceptions, treat that as a deterioration signal. Do not select whichever explanation supports the desired authorization outcome. Record the evidence that supports the interpretation and the uncertainty that remains.
+
+Mission context affects whether residual risk is acceptable, but it does not make a control gap vanish. For dispatch, service interruption during a storm may have serious operational consequences. Keeping the service available may therefore have substantial benefit, while exposing dispatch credentials may create a different mission harm. Put both sides in the decision record. State who depends on the system, what functions are affected, what alternatives exist, and what would make continued operation unacceptable. A statement that only describes mission benefit can understate risk; a statement that only lists technical weaknesses can conceal the cost of delay. The accountable decision maker needs both.
+
+An interim measure changes posture only within its demonstrated scope and duration. If a manual approval process covers emergency changes but not routine vendor maintenance, describe that gap. Evidence might include sampled tickets, approval records, exception handling, and supervisory review. Ask whether the process operated on nights and weekends, whether the approver had authority, and whether the record identifies the exact change. A control that exists on paper but is routinely bypassed should not be presented as reliable protection. If evidence is incomplete, call the uncertainty out and set a short review trigger rather than assigning unsupported assurance.
+
+Posture is time-sensitive. Set triggers that require reassessment, such as a missed milestone, an expired interim measure, a material boundary change, or a trend in failures. Each trigger needs an owner and reporting route so the response does not depend on someone noticing a dashboard. If a trigger fires, update the dated statement, revisit assumptions, and determine whether the authorization conditions remain suitable. Preserve earlier versions so the trajectory is visible. A posture record that changes without an explanation makes governance harder; a record that never changes despite new evidence is equally untrustworthy.
+
+:::predict Dispatch posture evidence: the manual approval control passed 18 sampled emergency changes but does not cover routine vendor maintenance; the vendor fix is 24 days late, and event reporting expanded to include two depots this month. How should the posture statement describe the evidence and trend?
+State the verified protection and its emergency-only scope, disclose the overdue vendor fix and continuing maintenance exposure, and explain that the event count is not directly comparable because collection coverage expanded. Set a trigger to reassess using consistent coverage or new control evidence.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-62-posture-review",
+  "type": "branch",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "Event reports rose after two depots were added to collection. The vendor correction is late, and the manual approval process covers emergency changes only. What belongs in the dated posture statement?",
+      "choices": [
+        {
+          "label": "Call posture improved because the manual process is documented and reports increased",
+          "outcome": "The statement treats documentation and additional reporting as proof that exposure fell.",
+          "verdict": "avoid",
+          "explain": "A documented measure does not establish coverage of routine maintenance, and more reports may reflect broader collection."
+        },
+        {
+          "label": "Report the verified emergency-only protection, disclose the overdue correction and maintenance gap, and qualify the count trend because coverage expanded",
+          "next": "trigger",
+          "outcome": "The statement separates demonstrated protection, continuing exposure and a measurement change.",
+          "verdict": "best",
+          "explain": "The evidence supports limited protection, while broader collection prevents a simple like-for-like interpretation of the count."
+        }
+      ]
+    },
+    "trigger": {
+      "prompt": "A required monthly review finds the interim approval records missing for the latest period. What is the sound governance response?",
+      "choices": [
+        {
+          "label": "Escalate the missed evidence trigger, assess current exposure, and update the posture and conditions using available facts",
+          "outcome": "Governance can make a timely decision while the evidence gap is investigated.",
+          "verdict": "best",
+          "explain": "A missed review is itself relevant evidence and should prompt reassessment rather than silent continuation."
+        },
+        {
+          "label": "Keep the prior posture until the next annual assessment to avoid reacting to one missing report",
+          "outcome": "The authorization record remains based on evidence that is no longer current.",
+          "verdict": "avoid",
+          "explain": "A failed reporting condition removes the basis for assuming the interim measure operated during the period."
+        }
+      ]
+    }
+  },
+  "title": "Report a change in risk posture"
+}
+```
+
+:::warning Common pitfalls
 - Reporting finding counts as if they were a risk posture.
 - Crediting planned controls as operating protection.
 - Ignoring aging items and expired acceptances in the picture.
 - Omitting the harm of delay from the decision.
 - Filing the posture statement without review triggers or dates.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine posture from findings, operating protection, trajectory and mission context.
 - Credit only evidenced operating compensating controls.
 - Weigh operating now against delay and denial alternatives.
 - Date the statement and attach review triggers and escalation paths.
+:::
 
 ## Summary
 

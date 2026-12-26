@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An assessor arrives to evaluate a claims platform. Engineering shows a diagram with one box labeled application. Operations mentions a separate reporting database run by a contractor. Finance relies on nightly extracts to a shared file server. Nobody can say where the system ends, which connections carry sensitive data or which components the assessment must include. The assessment cannot start until the system description draws a defensible boundary and lists components, flows and interconnections.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,20 @@ Rebuild the description in the order the steps give. Inventory every component w
 
 Two exam signals recur in scoping stems. The first is the unlabeled diagram, which calls for a component inventory and flow register before testing. The second is the forgotten dependency, a contractor system, shared service or export path that carries production data. Name the owner, bring the component inside the boundary or manage it as a governed interconnection. Unowned components become unassessed risk by default, and strong answers refuse that default.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Drawing one box for a multi component platform. Assessors cannot scope a slogan.
 - Forgetting contractor operated components that process production data.
 - Leaving flows unlabeled so protections cannot be placed or tested.
 - Inheriting provider controls without checking currency and applicability.
 - Treating exports and reports as outside the security problem because they are files.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define and justify the boundary before planning assessment.
 - Inventory components with owners, including external operators.
 - Trace data flows with type, direction and protections.
 - Document inheritance and interconnections explicitly.
+:::
 
 ## Summary
 
@@ -118,3 +118,53 @@ Two exam signals recur in scoping stems. The first is the unlabeled diagram, whi
 - Flows show where protections must operate.
 - Inherited controls need current, scoped evidence.
 - Exclusions need rationale and interconnection management.
+
+:::predict A claims diagram omits the contractor reporting database and nightly finance export. What evidence should the assessor require before fixing scope?
+Inventory the database, export destination, owners, data types, paths and protections, then document inclusion or governed interconnection decisions with current inherited-control evidence.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-claims-boundary-evidence",
+  "title": "Claims system boundary review",
+  "type": "branch",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A data inventory lists a contractor database and a finance export missing from the application diagram. What should the team do before assessment sampling?",
+      "choices": [
+        {
+          "label": "Exclude both paths because neither appears in the application diagram.",
+          "verdict": "avoid",
+          "outcome": "The assessment may omit records crossing the application boundary.",
+          "explain": "Omission from a drawing does not remove operational dependency."
+        },
+        {
+          "label": "Trace both flows, identify data and owners, then document boundary or interconnection treatment.",
+          "verdict": "best",
+          "next": "govern",
+          "outcome": "The sampling plan can account for both previously missing flows.",
+          "explain": "The missing diagram elements are precisely the scope uncertainty to resolve."
+        }
+      ]
+    },
+    "govern": {
+      "prompt": "The contractor says a shared service provides access monitoring. What should support an inherited-control claim?",
+      "choices": [
+        {
+          "label": "A prior assessment from an unrelated service configuration.",
+          "verdict": "avoid",
+          "outcome": "Monitoring for the contractor database remains unverified.",
+          "explain": "An unrelated assessment cannot substantiate the controls relied upon here."
+        },
+        {
+          "label": "Current provider evidence tied to the service and configuration in use.",
+          "verdict": "best",
+          "outcome": "The assessor can check whether monitoring covers this deployment.",
+          "explain": "Applicability and currency make inherited evidence meaningful."
+        }
+      ]
+    }
+  }
+}
+```

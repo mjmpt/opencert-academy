@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An external assessment firm arrives at a logistics company. The contract lists forty controls, yet the system owner expects eighty. Evidence owners learned of the visit one week earlier. The lead assessor previously designed two of the systems under review. The engagement needs a preparation phase that locks scope, assigns infrastructure support and protects independence before testing starts.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,82 @@ Prepare the engagement before assessors arrive. Confirm scope against boundary, 
 
 In exam stems, locate the preparation failure first. Conflicting scope counts, conflicted assessors and missing access are preparation findings with preparation remedies. Options that fix scope, independence and logistics in a written plan before fieldwork starts are usually stronger than options that promise harder testing later.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Starting fieldwork with conflicting scope expectations.
 - Assigning assessors to systems they designed or operated.
 - Confusing vulnerability scans with operating effectiveness assessments.
 - Discovering evidence access problems after assessors arrive.
 - Skipping a readiness decision and hiding known gaps.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Lock scope, criteria, methods and logistics in a written plan.
 - Protect assessor independence and confirm competence.
 - Provision evidence access before fieldwork begins.
 - Record readiness gaps and expanded sampling consequences.
+:::
+
+
+### Turn a broad mandate into a testable plan
+
+A regional payment service is preparing for authorization renewal. The sponsor asks for a “full security review,” but the service boundary changed twice during the year and a cloud provider operates part of the logging platform. Planning begins by confirming the authorization boundary, applicable requirements, tailored parameters, assessment period and decision audience. A broad phrase from leadership is not a sampling frame. The plan should identify which components and inherited responsibilities are included, which are excluded, and what evidence will support each claim. Otherwise fieldwork can spend days testing a retired interface while missing the current administrative path.
+
+The assessment lead should distinguish a control that is absent from a control whose evidence is not yet available. For example, an owner may say that privileged access is reviewed monthly, while the request folder contains only the latest quarter. One explanation is a retention failure; another is a review process that began recently. Ask for the authoritative schedule, records from the period, source-system history and evidence of follow-up. If records cannot be produced, plan a method that tests current operation and state the historical assurance limit. Do not silently substitute a current demonstration for an annual claim.
+
+Preparation also allocates responsibilities. The system owner supplies records and explains workflow. The assessor selects samples and judges evidence against approved criteria. The authorizing official accepts residual risk. These roles should not collapse because an owner proposes a favorable sample or a manager requests a different rating. Agree on a contact for factual corrections, a path for scope disputes, secure evidence transfer and daily status reporting. A short documented kickoff can prevent later disagreement about whether a provider artifact, customer configuration or joint responsibility was being tested.
+
+A useful plan links each objective to a requirement, evidence request, method, population, period and responsible contact. It can adapt when evidence reveals a new risk, but changes should be documented with rationale and sponsor visibility. This preserves assessor independence and makes deviations reviewable. The plan is not a promise that every artifact will arrive. It is the agreed structure for reaching a supportable conclusion and explaining what could not be established.
+
+:::predict The sponsor requests a “full review,” while the service boundary changed twice and the provider operates part of logging. What should the assessment lead establish before selecting samples?
+Confirm the current authorized boundary, assessment period, tailored requirements, inherited provider responsibilities, exclusions and decision audience. Then map each claim to a population, method and evidence source. A generic full review label does not define what is in scope, and sampling before the boundary is settled can omit current components or test responsibilities assigned to another party.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "cgrc-5-1-assessment-scope-branch",
+  "title": "Set an assessment scope and sample frame",
+  "prompt": "Use boundary and period evidence to define a defensible assessment approach.",
+  "start": "boundary",
+  "nodes": {
+    "boundary": {
+      "prompt": "A payment service changed its cloud logging path twice. The sponsor requests a full review, and the provider operates log storage. What should the lead settle first?",
+      "choices": [
+        {
+          "label": "Select a convenient month of customer log exports and treat the provider service as outside scope.",
+          "verdict": "avoid",
+          "outcome": "The sample is selected before responsibility is established",
+          "explain": "Convenience does not define the assessment period or justify excluding an inherited service. The provider may operate a control relevant to the authorized claim, so responsibilities and evidence access must be agreed first."
+        },
+        {
+          "label": "Confirm the current authorization boundary, period, tailored logging responsibilities, provider inheritance, and decision audience.",
+          "next": "sample",
+          "verdict": "best",
+          "outcome": "The assessment claim has a defined boundary",
+          "explain": "Sampling only makes sense against a known system boundary and responsibility model. Confirming the period and inherited duties also prevents testing the wrong owner or treating provider evidence as customer evidence."
+        }
+      ]
+    },
+    "sample": {
+      "prompt": "The approved scope includes customer configuration and provider retention. The evidence folder has exports from only one business unit. What is the next planning action?",
+      "choices": [
+        {
+          "label": "Use the available unit as representative because it has the most complete records and avoids delaying fieldwork.",
+          "verdict": "avoid",
+          "outcome": "Convenience selection creates an unsupported conclusion",
+          "explain": "The most complete unit may not represent other units or provider retention. If evidence access is constrained, document the limitation and escalate it rather than implying broader assurance."
+        },
+        {
+          "label": "Define the full population and period, request provider retention evidence, and stratify selection across units and relevant risk conditions.",
+          "verdict": "best",
+          "outcome": "Methods and requests align to the complete claim",
+          "explain": "The existing folder is not a representative sample frame. Establishing population and provider evidence needs makes the method responsive to both customer and inherited control assertions."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 
