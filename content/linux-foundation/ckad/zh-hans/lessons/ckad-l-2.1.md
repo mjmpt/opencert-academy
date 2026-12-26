@@ -1,14 +1,38 @@
 ---
 id: ckad-l-2.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.1
 lang: zh-hans
 title: 使用 Service 实现蓝绿部署和金丝雀发布
 summary: 使用 Deployment 创建候选 Pod，并通过 Service 选择器控制流量发送到哪个版本。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+- url: https://kubernetes.io/docs/concepts/workloads/pods/
+  title: Pods (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Pods are the smallest deployable units of computing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售团队准备在繁忙的促销时段前替换结账 API。发布经理希望能快速切回旧版本，以便在新版本出故障时恢复服务，之后还计划推出一次发布，让一小部分测试用户使用候选版本。集群只有 Kubernetes 原语，因此这项变更使用单独的 Deployment 和 Service，并设置明确的标签。本课将区分完整的蓝绿切换与金丝雀发布，并说明 Kubernetes 不会自动提供哪些功能。
+:::
 
 ## 您需要了解的内容
 
@@ -101,22 +125,52 @@ kubectl -n shop get endpointslice -l kubernetes.io/service-name=checkout
 
 发布策略也取决于流量如何到达 Pod。在 rolling update 期间，Service selector 可能同时匹配两个 ReplicaSet 的 Pod。blue-green 设计通常会等新版本就绪后，再切换 Service selector。普通 Kubernetes Service 不提供内置的按百分比分配流量的 canary 控制。若团队需要固定流量比例，应使用合适的 Ingress controller、service mesh 或其他流量管理组件，并核实该组件的行为。观察窗口结束且回滚路径经过验证之前，应保留旧版本。扩大用户范围前，比较 readiness、错误率和关键应用指标。Deployment controller 管理 Pod 的发布状态，但不会判断应用是否满足业务发布条件。
 
-## 常见问题
+:::predict 绿色 checkout Deployment 有三个 Ready Pod，其隔离 Service 返回了正确的测试响应。生产 Service 的 selector 仍为 `color: blue`，发布工单要求进行 10% 的 canary。将 selector 改为 `color: green`，算是 10% 的 canary 吗？
+不算。这样切换 selector 会让 Service 整体转发到绿色端点，属于 blue-green 切换。现有证据只能证明候选版本已就绪，不能证明流量按权重分配。在配置好支持明确权重的路由层之前，让生产环境继续使用蓝色版本；或者批准完整切换，并设定回滚触发条件且保留蓝色版本的容量。
+:::
 
+```oca-lab
+{
+  "id": "ckad-2-1-checkout-release-decision",
+  "type": "branch",
+  "title": "选择结账服务的发布路径",
+  "prompt": "根据端点和应用证据，决定如何向用户开放候选版本。",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "绿色版本有三个 Ready Pod，并通过了隔离的结账测试。生产环境仍选择蓝色版本。工单要求逐步开放流量。运维人员接下来应核实什么？",
+      "choices": [
+        {"label": "检查已安装的 ingress 或 gateway 是否支持加权路由，然后定义并观察候选版本所需的流量占比。", "next": "observe", "verdict": "best", "outcome": "已确认真实的渐进式流量开放机制", "explain": "绿色 Pod 就绪证明候选版本可用，但基础 Service 选择器无法表达流量百分比。流量拆分必须由路由层控制，并提供证据证明目标用户群收到相应流量。"},
+        {"label": "在九个蓝色副本旁增加一个绿色副本，并声称恰好有百分之十的请求会到达绿色版本。", "verdict": "avoid", "outcome": "把副本数量误当成请求比例保证", "explain": "端点数量无法保证精确的请求占比，因为客户端连接和路由行为都会影响分布。应使用支持权重的组件，并确认实际观测到的流量分布。"}
+      ]
+    },
+    "observe": {
+      "prompt": "已配置加权路由。在观察窗口内，绿色版本的结账错误增加，而蓝色版本仍然健康。下一步应采取什么行动？",
+      "choices": [
+        {"label": "由于绿色 Pod 仍处于 Ready 状态，保持候选版本的流量占比不变，直到计划的复查时间。", "verdict": "avoid", "outcome": "忽略了应用故障证据", "explain": "就绪状态并不能完整反映发布质量。结账错误增加已触及观察期间需要关注的问题，因此不应继续维持当前流量占比。"},
+        {"label": "将候选版本权重设为零，确认生产流量已返回蓝色版本，并保留绿色版本的日志和指标用于诊断。", "verdict": "best", "outcome": "停止开放流量，同时保留事件证据", "explain": "蓝色版本仍然健康时，可以通过路由控制撤回候选版本。变更后应验证端点和请求行为，然后调查已记录的绿色版本错误，再尝试发布。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - **一个选择器意外匹配了两种颜色。** 在生产选择器中加入版本或颜色标签。
 - **把副本数相同称为固定的金丝雀百分比。** 请求分布取决于路由层和连接行为。
 - **切换后立即移除蓝色版本。** 在发布窗口期间保留回滚容量。
 - **只用就绪状态作为发布测试。** 浅层探针可能通过，但结账功能仍可能出故障。
 - **忽略数据库兼容性。** 流量切换无法撤销不兼容的数据写入。
 - **更改标签却不检查端点。** 在补丁应用前后，验证 Service 选中的端点集合。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分并行运行的蓝绿部署与逐步开放流量的金丝雀发布。
 - 使用标签和 Service 选择器控制哪些 Pod 可以成为端点。
 - 了解基础 Service 无法表示精确的流量权重。
 - 在满足回滚条件之前，保持上一版本可用。
 - 将健康证据和数据兼容性纳入发布决策。
+:::
 
 ## 总结
 

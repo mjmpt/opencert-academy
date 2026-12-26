@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional ticketing platform deploys a new payment adapter. One replica returns intermittent HTTP 500 responses, but the Deployment remains available because other replicas continue serving traffic. The incident responder needs the exact container output from the failing Pod, including the previous process instance after a restart, without confusing application logs with Kubernetes events.
+:::
 
 ## What you need to know
 
@@ -95,17 +96,41 @@ A useful incident note includes the cluster context, namespace, Pod name, contai
 
 If a log stream is too large, narrow by `--since`, `--since-time`, or `--tail`, while preserving the timestamp around the reported failure. When following output, wait only long enough to reproduce the symptom safely, then stop the stream. A long-running follow command is not evidence that no errors occurred. It simply has not printed new lines matching the selected container stream during that interval. Cross-check the window against the Pod restart and event timeline.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reading the current container output when the failure occurred in the previous instance. Use `--previous` after confirming a restart.
 - Omitting `-c` in a multi-container Pod and inspecting the sidecar or the wrong container.
 - Logging from a Deployment and assuming the selected replica is the failing one. Identify the Pod first.
 - Using `kubectl logs` to find scheduling or image-pull events. Inspect Pod status and events for Kubernetes lifecycle messages.
 - Expecting Kubernetes to retrieve an application's private log file automatically. The normal log path captures container output streams.
 - Treating node-local logs as durable history after a Pod or node disappears. Use centralized logging for retention.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 Select the correct Pod and container, then choose current output, previous output, a time window, timestamps, or follow mode based on the task. Use events for Kubernetes-reported lifecycle issues and logs for process output. Multi-container Pods and restarts are frequent sources of wrong-target diagnosis. Scope commands precisely and verify the evidence belongs to the failing replica.
+:::
+
+:::predict Pod `payment-adapter-6dcf8d7f58-z8n6h` has two restarts, current output is only a startup banner, and `lastState.terminated` records a nonzero exit; which log stream should the operator inspect next?
+Request the retained previous instance for container `adapter` with timestamps, then correlate its final output with termination time and Pod events.
+:::
+
+```oca-lab
+{
+  "id": "ckad-34-restart-log-triage",
+  "type": "branch",
+  "title": "Triage a restarting payment adapter",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {"prompt": "Current adapter output is only a startup banner. The Pod reports two restarts and a prior nonzero exit. What do you inspect first?", "choices": [
+      {"label": "Read the retained previous adapter log with timestamps and compare it with Pod events", "verdict": "best", "outcome": "You obtain process evidence from the terminated instance.", "explain": "The current process has not reproduced the failure. Previous output and correlated event times distinguish application exit from lifecycle or probe issues.", "next": "interpret"},
+      {"label": "Delete the Pod to force a clean replacement", "verdict": "avoid", "outcome": "The same template may fail again and retained context can be lost.", "explain": "Deletion does not identify or correct the cause. Preserve status and available previous output first."}
+    ]},
+    "interpret": {"prompt": "Previous output ends with a config parse error. The volume mounted, and its key is `settings.yaml` while the process expects `config.yaml`. What should the ticket propose?", "choices": [
+      {"label": "Increase the CPU limit because the container exited", "verdict": "avoid", "outcome": "The proposal does not address the observed parse failure.", "explain": "The final log line identifies a configuration path mismatch. No resource evidence supports changing CPU."},
+      {"label": "Correct the key-to-path mapping or application path through normal change review, then verify rollout and logs", "verdict": "best", "outcome": "The proposed correction targets the mismatch and includes a recovery check.", "explain": "A successful mount rules out broad volume availability failure. Align the mounted filename with the process expectation and verify the resulting instance."}
+    ]}
+  }
+}
+```
 
 ## Summary
 

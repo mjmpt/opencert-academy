@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a thumbnail worker into a shared Kubernetes cluster. The first rollout fits on a large test node but leaves Pods Pending in production, where nodes are smaller and other teams share capacity. The service owner has copied a memory limit from a different workload and omitted CPU requests. The operator must define honest resource requirements that support placement and keep runtime behavior within a known boundary.
+:::
 
 ## What you need to know
 
@@ -101,8 +101,7 @@ The operator then checks the Deployment's admitted Pod template and observes the
 
 Setting request equal to limit is valid when the workload and policy call for it, but it is not mandatory. A lower request than limit allows burst use while scheduling based on a smaller baseline. This can improve utilization, but only if the node has real headroom for bursts. A limit does not reserve capacity. A request does not cap consumption.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Writing `250` when you intend 250 millicores. In CPU quantity syntax, `250` means 250 CPUs; use `250m` for a quarter CPU.
 - Omitting memory units. Use clear quantities such as `256Mi` or `1Gi` rather than ambiguous bare numbers.
 - Setting a request from an idle snapshot. Observe representative peak and startup behavior before selecting values.
@@ -111,12 +110,17 @@ Setting request equal to limit is valid when the workload and policy call for it
 - Forgetting sidecars when calculating Pod fit. Concurrent regular containers contribute to the Pod's scheduling requirement.
 - Copying a limit that is below normal peak demand. This can create predictable throttling or memory termination.
 - Treating a successful API create as proof that the Pod can schedule. Admission and node placement are separate stages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 The objective asks you to define resource requirements for a workload. Identify what the scheduler uses, how CPU quantities are written, and what happens when runtime use reaches a limit. Translate a stated measurement or scheduling symptom into a request or limit decision. Keep namespace quota separate from an individual container's resource block. If the task gives exact workload behavior, use it; do not infer a universal request from the image name or application category.
 
 Declare CPU and memory requests and limits in each container's `resources` block. Requests guide placement; limits constrain runtime use. CPU limits throttle excess usage, while memory above a limit can terminate a container. Size requirements from representative workload evidence, include sidecars in Pod calculations, and troubleshoot admission, scheduling, and runtime symptoms separately.
+:::
+
+:::predict A Pod is admitted but remains Pending with an event reporting insufficient memory on eligible nodes; the namespace quota has headroom. Which resource values and scope should be checked?
+Compare the Pod’s effective memory requests and eligible nodes’ allocatable memory, including concurrent containers, before changing namespace quota.
+:::
 
 ## Summary
 

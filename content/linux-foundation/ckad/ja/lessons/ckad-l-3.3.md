@@ -1,13 +1,37 @@
 ---
 id: ckad-l-3.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.3
 lang: ja
 title: kubectlを使用して高負荷のチェックアウトサービスを診断する
 summary: kubectlを使用して高負荷のチェックアウトサービスを診断する方法です。運用上の判断、コマンドの使用、検証、よくある障害パターンを扱います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - resource usage for node and pod
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - common issues with Kubernetes resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 あるフードデリバリー企業で、新しいカタログをインポートした後、チェックアウトのDeploymentに断続的な遅延が発生しています。当番エンジニアはKubernetesクラスターへのターミナルアクセス権を持っており、特定のPodが通常より多くのCPUまたはメモリを消費しているか、ノードに負荷がかかっているか、問題がnamespace全体に影響しているかを判断する必要があります。このタスクで求められているのは、組み込みのコマンドラインツールによる調査であり、新しい監視スタックの導入ではありません。
+:::
 
 ## 知っておくべきこと
 
@@ -79,17 +103,22 @@ kubectl get deployment checkout -n orders -o yaml
 
 小さなターミナルに出力を収める必要がある場合は、対応している出力形式で必要な列だけを選ぶか、ラベルでクエリの対象を絞ります。試験の目的では提供されたCLIツールが重視されるため、基本的な`get`、`describe`、`top`コマンドが確実な出発点です。エラーを分かりにくくしたり、試験環境にないユーティリティを必要としたりするシェルパイプラインの導入は避けます。並べ替えが必要な場合は、リソース出力で対応しているフィールドを選び、カスタムメトリクスが存在すると決めつけず、実際の並び順を確認します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - メトリクスが利用可能か確認せずに`top`を実行し、APIエラーを使用量ゼロとして扱う。
 - 複数コンテナを含むPod全体の値を1つのコンテナと比較し、`--containers`を一貫して指定しない。
 - namespaceを忘れ、別の場所にある同名のワークロードを調査する。
 - CPUまたはメモリの単一サンプルを傾向として扱う。このコマンドが示すのは現在のスナップショットです。
 - ノード上の他のPodと比較せず、1つのPodの遅延を理由にノードを原因と判断する。
 - 設定変更が求められていることを証拠が示す前に、requestまたはlimitを編集する。
+:::
 
-## 試験でのポイント
+:::exam-lens 試験でのポイント
 組み込みツールを使って、タスクで尋ねられている監視上の問いに答えます。メトリクスAPIが利用可能であれば、`kubectl top`で現在のリソース使用量を確認できます。`get`は状態と配置を素早く把握するためのものです。`describe`では設定、条件、イベントを確認できます。各コマンドの対象を、指定されたnamespaceとオブジェクトに絞ります。証拠から判断できる範囲を述べ、ある時点のメトリクスだけで原因を証明できると主張しないでください。
+:::
+
+:::predict Checkout Pod `checkout-7c9f8b6d5f-k4m2p` の CPU 使用量は 780m で、ほかの同種 Pod は約 220m です。ノード上のほかの Pod は通常どおりに見えます。次に行う有効な診断は何ですか？
+その Pod のコンテナ別内訳を確認し、原因を決めつける前に、同種 Pod とリクエスト量および最近のロールアウト状況を比較します。
+:::
 
 ## まとめ
 

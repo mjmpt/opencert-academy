@@ -1,14 +1,40 @@
 ---
-id: ckad-l-5.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
 lang: zh-hans
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ckad-l-5.3
+objective_ids:
+- ckad-5.3
 title: 使用 Ingress 规则路由 HTTP 流量
 summary: 配置主机和路径规则，选择 Ingress 控制器，并追踪请求经过 Service 后端的过程。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/
+  title: Ingress Controllers (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - You need to select at least one ingress controller
+  - there must be an ingress controller running
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商正在计划内的发布期间，将其网上商店拆分为目录服务和结账服务。集群团队必须通过一个公共入口发布这两项服务，按主机名和 URL 前缀路由请求，并确保现有的 `/` 路由仍指向目录服务。浏览器请求到达了负载均衡器，却返回其默认后端页面，因此这次变更既需要正确的 Ingress 规则，也需要正常运行的控制器。
+:::
 
 ## 需要了解的内容
 
@@ -122,22 +148,22 @@ curl -i -H 'Host: shop.example.test' http://192.0.2.40/shopping
 | NodePort Service | 在集群节点上暴露端口 | 将流量路由到节点地址的受控环境 | 节点可达性和分配的 Service 端口 |
 | Gateway API | 具有角色分离的侦听器和路由资源 | 需要使用不断演进的路由 API 的新设计 | 已安装的 Gateway 实现和支持的功能 |
 
-## 常见误区
-
+:::warning 常见误区
 - **假设 Ingress 对象就是代理。** 它只声明路由。应确认控制器已安装并处理其类别。
 - **使用错误的类别名称。** 有效对象也可能无人处理。将 `ingressClassName` 与集群的 IngressClass 资源进行比较。
 - **将后端指向容器端口。** Ingress 后端指定的是 Service 和 Service 端口。应确认 Service 会将流量映射到工作负载。
 - **将 Prefix 当作原始字符串前缀。** 根据基于路径元素的 Prefix 语义，`/shop` 不会匹配 `/shopping`。应明确测试边界路径。
 - **只调试清单。** 路由正确时，Service 仍可能没有就绪端点。应沿着请求路径检查 Service 和 Pod。
 - **假设 TLS 会保护每一段通信。** Ingress TLS 配置涉及面向控制器的连接。需要时应单独验证后端传输。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 Ingress 对象中用于主机、路径、路径类型、类别和 Service 后端的字段。
 - 区分 Ingress 路由与 Service 暴露类型。
 - 了解资源要影响流量就必须有控制器。
 - 将请求的主机和路径匹配到预期后端，包括 Prefix 边界。
 - 匹配路由未到达应用时，验证 Service 及其端点。
+:::
 
 ## 总结
 
@@ -147,3 +173,8 @@ curl -i -H 'Host: shop.example.test' http://192.0.2.40/shopping
 - `Exact` 和 `Prefix` 定义不同的路径匹配方式；Prefix 根据路径元素进行匹配。
 - 成功应用资源只代表 API 验证通过。应通过向控制器发送请求来验证实际行为。
 - Ingress 仍是稳定 API，而 Kubernetes 建议在新开发中使用 Gateway。
+
+:::predict 对 `/shopping` 的请求到达 Ingress controller 并返回目录服务响应，而 `/checkout` 返回 controller 默认后端页面。Ingress 配置了 `/checkout` Prefix 路径和目录服务的 `/` 路径。哪些证据最能区分路由规则选择和后端健康问题？
+
+使用配置中的确切 Host header 发送请求，并检查 controller 访问记录或事件中选中的规则。然后检查 checkout Service 和 EndpointSlices。默认页面表示可能没有规则匹配；如果 checkout 路由已匹配但端点不可用，故障就在后端链路的后续环节。
+:::

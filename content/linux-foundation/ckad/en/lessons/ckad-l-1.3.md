@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims platform still writes audit events to `/var/log/claims/events.log`. The node logging agent collects container standard output, but the vendor image cannot be changed during this release window. The platform team adds a small companion container to read the file and emit each record to its own standard output stream.
+:::
 
 ## What you need to know
 
@@ -123,21 +123,25 @@ Check that the `log-reader` output contains timestamps also written by `app`. If
 | Separate Deployment | Independent Pods behind a Service | Scales or serves independently of one application |
 | Init container | Before application containers | Performs finite setup that must finish first |
 
-## Common pitfalls
+:::predict The `claims-audit` Pod is Running and Ready, and the app container logs show new records, but the `log-reader` has an empty stream; both containers mount `audit`, while `kubectl describe` shows the reader mount is read-only. Which competing causes should be checked first?
+Check whether the application writes to the file path on the shared `audit` volume and whether the reader watches that same path. A read-only mount prevents the reader from modifying files, but it does not prevent reading them. The evidence makes Pod scheduling and application startup less likely causes because the Pod is Ready and app records exist. If the paths match, compare file permissions and reader arguments, then verify the shared file content and sidecar logs before investigating the downstream collector.
+:::
 
+:::warning Common pitfalls
 - Assuming a shared network namespace also shares files. Declare a volume and mount it in both containers.
 - Treating `emptyDir` as retained audit storage. Export records to a durable system when Pod deletion must not erase them.
 - Mounting the reader's volume read-write by default. Use a read-only mount when the helper only consumes records.
 - Expecting YAML order to sequence ordinary containers. They may start concurrently; use explicit coordination when startup ordering is required.
 - Forgetting that each replica adds another helper and its resource requests. Recalculate capacity when scaling the application.
 - Using a generic readiness probe to report collector health. Keep application traffic health and log delivery monitoring aligned with their separate service objectives.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a sidecar when the helper should run alongside one application Pod and use its local data or network namespace.
 - Distinguish shared Pod networking from filesystem sharing, which requires an explicit volume mount.
 - Compare a per-Pod helper with a DaemonSet or independently scaled Deployment by lifecycle and placement.
 - Inspect container-specific state, logs, mounts, and resource declarations when the Pod behaves unexpectedly.
+:::
 
 ## Summary
 

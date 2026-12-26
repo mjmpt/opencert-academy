@@ -1,15 +1,36 @@
 ---
 id: ckad-l-1.1b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
 objective_ids:
 - ckad-1.1
 lang: ja
 title: テスト環境から本番環境への安全なイメージ昇格
 summary: 環境間での成果物の識別を学びます。具体的なKubernetesワークロードに適用し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+- url: https://kubernetes.io/docs/concepts/workloads/pods/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - a group of one or more containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 給与計算SaaSチームはステージングでテストに合格し、短い変更作業時間内に同じビルドを本番環境へ昇格させる必要があります。以前のリリースでは環境ごとにソースを別々に再ビルドし、依存関係レイヤーが異なっていました。新しい手順書では、成果物の識別情報を維持しながら、レジストリアクセスとPodのプル失敗を診断できる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -103,23 +124,75 @@ kubectl describe pods -n payroll -l app=payroll-api
 | 実行時構成を変更 | イメージを再ビルドせずにPod設定を変更する | Deployment差分と参照先のConfigMapまたはSecret |
 | 以前のダイジェストへ戻す | 以前記録したイメージバージョンを選択する | レジストリの保持、アクセス、ロールアウト状態 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "ckad-1-1b-payroll-promotion-branch",
+  "type": "branch",
+  "title": "給与計算イメージの昇格を解決する",
+  "prompt": "リリース記録とPodイベントを使って、安全な次の対応を選んでください。",
+  "start": "pull-review",
+  "nodes": {
+    "pull-review": {
+      "prompt": "給与計算のステージングはダイジェスト `sha256:bbbb...` で合格しました。本番環境もそのダイジェストを参照していますが、Podイベントには `unauthorized` とあります。別の名前空間ではプルできます。オペレーターが最初に確認すべきことは何ですか？",
+      "choices": [
+        {
+          "label": "`payroll` 名前空間に意図したレジストリSecretがあり、PodまたはServiceAccountから参照されていることを確認する。",
+          "next": "rollout-check",
+          "verdict": "best",
+          "outcome": "レジストリ認可の境界で失敗を調査する",
+          "explain": "イベントはアクセス拒否を示しており、別の場所でプルに成功したことは、オブジェクトが利用可能である証拠です。レジストリ認証情報と参照は名前空間ごとに管理されます。テスト済みダイジェストを変更する前に、本番Podのアクセス経路を確認してください。"
+        },
+        {
+          "label": "同じソースからイメージを再ビルドし、記録済みダイジェストを直ちに置き換える。",
+          "verdict": "avoid",
+          "outcome": "観測された拒否に対処せず、未テストの成果物を導入する",
+          "explain": "現在のイベントは認可の失敗を示しており、イメージ内容の欠落や不具合ではありません。再ビルドすると別の成果物ができ、本番ワークロードにレジストリへのアクセス権は付与されません。"
+        }
+      ]
+    },
+    "rollout-check": {
+      "prompt": "名前空間のSecretを修正すると、新しいPodが起動しました。昇格確認を完了するには、どの証拠が必要ですか？",
+      "choices": [
+        {
+          "label": "Podが記録済みダイジェストを使い、Readyになり、Deploymentのロールアウトが完了したことを確認する。イベントとリリース記録も保持する。",
+          "verdict": "avoid",
+          "outcome": "成果物は確認できたが、利用者向けサービスは未確認のままである",
+          "explain": "コンテナが起動しただけでは、Ready状態やロールアウト完了は確認できません。コントローラーとReadyレプリカを確認し、リリース記録がテスト済みダイジェストを引き続き示していることを確認してください。"
+        },
+        {
+          "label": "Podのイメージ参照とReady条件を確認し、`kubectl rollout status` でDeploymentの完了を確認する。",
+          "verdict": "best",
+          "outcome": "成果物の同一性とコントローラーの収束を両方確認する",
+          "explain": "Pod参照によって本番環境とテスト済み成果物が結び付き、Ready状態とロールアウト状況によってDeploymentの収束を確認できます。管理されたロールバックに備えて、以前のダイジェストを利用可能な状態で保管してください。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetesの管理演習例です。KubernetesはThe Linux Foundationの商標です。OpenCert AcademyはThe Linux Foundationと提携または承認関係にありません。"
+}
+```
 
+:::predict 給与計算のロールアウトが停止し、新しいPodは`ImagePullBackOff`です。イベントには`unauthorized`とあり、Deploymentはステージングでテスト済みのダイジェストを選択したままです。別の名前空間のPodではそのダイジェストをプルできました。不正な成果物参照とアクセス範囲の問題を区別するため、本番側で最初に確認すべきことは何ですか？
+`payroll`名前空間に想定したレジストリSecretがあるかを調べ、`imagePullSecrets`または参照先ServiceAccountを通じてPodが利用できることを確認します。同じダイジェストを別の場所でプルできたことは、成果物が存在しない可能性を下げ、イベントは現在の失敗が認可に関するものだと示しています。完全なリポジトリパスも確認しますが、名前空間の認証情報を解決する前に再ビルドしたり、変更可能なタグへ切り替えたりしないでください。アクセスを修正した後、新たなプルを観察し、Readyレプリカ数とロールアウト完了を確認します。
+:::
+
+:::warning よくある落とし穴
 - ステージング後に再ビルドして、ソースが同じなら成果物も同じだと思い込む。テスト済みダイジェストを昇格させるか、新しいビルドに対して全テストをやり直します。
 - レジストリ間でタグラベルを比較する。検証済みダイジェストを比較し、コピー時には両方のリポジトリ位置を記録します。
 - ワークステーションのレジストリログインに頼る。Podの名前空間とServiceAccountから、ノードランタイムが使える認証情報を提供してください。
 - `ImagePullBackOff`を根本原因とみなす。再試行状態の前に発生したPodイベントを読み、具体的なパス、権限、接続性の問題を修正します。
 - Deploymentを適用すれば新しいイメージが既に提供されていると思い込む。ロールアウト状態を確認し、準備完了のPodとReplicaSetを調べます。
 - 切り替え後に以前のリリース記録を削除する。ダイジェストを保持し、レジストリの保持期間がロールバック期間を満たすようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ステージングテストに合格したイメージのダイジェストを維持して昇格すべき理由を説明する。
 - イメージの識別情報と環境固有の実行時構成を分ける。
 - Podのプルに必要な非公開レジストリ認証情報の配置場所を特定する。
 - Podイベントを使って、成果物の欠落、アクセス拒否、ネットワーク障害を見分ける。
 - Deploymentのロールアウトが完了したか、どのリビジョンが準備完了かを確認する。
 - ダイジェストによる識別だけでは、出所やセキュリティ承認を証明できない理由を説明する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
 lang: zh-hans
 title: 为区域日志收集器选择控制器
 summary: 控制器表达不同的期望状态。将这种模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A DaemonSet ensures that all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在三个可用区运行 Kubernetes 节点。日志收集器必须在每个符合条件的节点上运行；面向客户的 API 需要受控数量的可互换副本；每晚的报告则必须按计划运行一次。团队需要根据期望行为选择控制器，而不是为每个进程都选择 Deployment。
+:::
 
 ## 需要了解的内容
 
@@ -98,22 +121,26 @@ kubectl describe daemonset node-log-agent -n operations
 
 对于 API，应先验证 Deployment 的滚动更新，然后确认 Service 选择了就绪副本。对于报告，应检查 CronJob 和它最近创建的 Job，而不是统计长时间运行的 Pod。单次 `kubectl get pods` 的结果无法说明进程类型是否符合业务需求。
 
-## 常见陷阱
+:::predict operations DaemonSet 报告 `DESIRED=5`、`READY=4`；第五个节点带有 `observability=enabled` 标签，但也带有 `maintenance=reserved:NoSchedule` 污点，且该节点上没有 Pod。团队应增加副本，还是先检查调度资格？
+先检查 DaemonSet 的容忍度、第五个节点的状态和相关事件。DaemonSet 的期望覆盖范围根据符合条件的节点计算；如果没有匹配的容忍度，`NoSchedule` 污点可能会排除该节点。因此，数量差距可能来自放置规则，而非副本不足。确认该保留节点是否应运行此代理，以及该污点是否为已批准的边界。只有确认后，才进行范围明确的放置变更，并根据获准的节点集合验证期望数和就绪数。
+:::
 
+:::warning 常见陷阱
 - **把 DaemonSet 当成固定副本池。** 它的数量取决于符合条件的节点。应将节点选择规则与要求的覆盖范围进行比较。
 - **假设每个节点都符合条件。** 选择器和污点可能会排除某些节点。诊断缺少 Pod 之前，应先确认目标节点集合。
 - **用 Deployment 运行本应退出的任务。** Deployment 会替换已完成的 Pod。有限任务应使用 Job，计划任务应使用 CronJob。
 - **编辑由控制器管理的 Pod。** 父对象会根据模板替换它。应更新所属控制器并观察其滚动更新。
 - **把 Pod 创建等同于服务可用。** API 是否能接收流量取决于就绪状态和 Service 端点。
 - **假设 CronJob 的运行时间设置能避免重复副作用。** 应设计任务，使其能够容忍重试和可能的重叠运行，并有意选择并发行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分副本维护、按节点放置、有限执行和计划执行。
 - 跟踪 Deployment 到 ReplicaSet 和 Pod 的关系，以及 CronJob 到 Job 和 Pod 的关系。
 - 结合节点选择器和污点解读 DaemonSet 状态。
 - 确定更改应放在父对象模板中，还是放在单独的 Service 选择器中。
 - 验证就绪条件和完成条件，不要只依赖对象是否存在。
+:::
 
 ## 总结
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs separate development teams in one Kubernetes namespace while a migration is underway. A batch of new Pods remains Pending, and the namespace team also reports that their deployment pipeline cannot create another Service. The platform engineer must distinguish per-container resource requests and limits from namespace-wide quotas before changing manifests or cluster capacity.
+:::
 
 ## What you need to know
 
@@ -91,8 +91,7 @@ After an adjustment, inspect the quota again and watch the rollout. A quota incr
 
 A ResourceQuota can protect a shared cluster from unbounded namespace growth, but it does not replace node capacity planning. Requests help the scheduler make placement decisions, but they do not impose an upper runtime bound. Limits impose runtime constraints, but they do not reserve capacity. In a troubleshooting ticket, name the scope of the failing control before proposing a change.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a Pending Pod as proof that the quota is exhausted. Check the event and quota usage independently.
 - Treating free node memory as proof that a namespace can create more requested memory. Quota admission and node scheduling are separate checks.
 - Lowering a limit when the error refers to `requests.memory`. The quota tracks the named resource dimension.
@@ -100,12 +99,36 @@ A ResourceQuota can protect a shared cluster from unbounded namespace growth, bu
 - Forgetting object-count quotas. A namespace may have CPU headroom and still be unable to create another Service or Pod.
 - Assuming a quota reserves node capacity. It constrains aggregate namespace use, while scheduler placement remains node-specific.
 - Changing a quota without checking LimitRange defaults. Defaulted values can affect what new Pods request and whether they fit the quota.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For this objective, identify whether a task concerns per-container behavior, Pod placement, or namespace admission. Requests influence scheduling and may be charged against quota. Limits bound runtime use. ResourceQuota controls aggregate namespace consumption or object counts. When a question includes an API rejection, inspect quota; when it includes a scheduler event, inspect requests and eligible node capacity. The exam can test the distinction without requiring a cluster-wide capacity redesign.
 
 Requests inform scheduling, limits constrain container use, and ResourceQuota limits aggregate namespace use or object counts. A quota rejection happens at admission; a scheduling failure happens when the scheduler cannot find a suitable node. Confirm the exact resource key and scope before changing a manifest, quota, or cluster capacity. A quota increase alone does not ensure that newly admitted Pods can run.
+:::
+
+:::predict A Deployment scale is rejected with a `requests.memory` quota message, while node metrics show spare memory; which scope should the operator investigate first?
+Compare the namespace quota’s hard and used `requests.memory` values and inspect effective Pod requests before considering node capacity.
+:::
+
+```oca-lab
+{
+  "id": "ckad-43-quota-scale-decision",
+  "type": "branch",
+  "title": "Resolve a rejected checkout scale request",
+  "start": "admission",
+  "nodes": {
+    "admission": {"prompt": "Scaling checkout is rejected for `requests.memory`. Nodes have free memory. Which evidence comes first?", "choices": [
+      {"label": "Compare namespace quota hard and used values, then inspect effective requests and LimitRange defaults", "verdict": "best", "outcome": "You test the admission constraint that returned the error.", "explain": "A quota rejection occurs before scheduling. Node capacity does not change namespace aggregate accounting, and defaults can affect admitted request values.", "next": "remedy"},
+      {"label": "Raise every container memory limit", "verdict": "avoid", "outcome": "This may increase quota consumption and does not address the named request dimension.", "explain": "The error identifies `requests.memory`. Limits and requests are distinct quota dimensions."}
+    ]},
+    "remedy": {"prompt": "Quota usage leaves only 1Gi, but the proposed replicas request 2Gi total. What is a sound next proposal?", "choices": [
+      {"label": "Increase the namespace quota without checking node fit", "verdict": "avoid", "outcome": "Admission may succeed while Pods remain unschedulable.", "explain": "Quota and node placement are separate checks. A quota adjustment alone creates no node capacity."},
+      {"label": "Coordinate a reviewed quota adjustment or smaller replica change, then separately watch scheduling events", "verdict": "best", "outcome": "The proposal addresses admission and preserves a distinct placement check.", "explain": "Choose a truthful request and approved namespace allowance. After admission, scheduler events determine whether eligible nodes can fit the Pods."}
+    ]}
+  }
+}
+```
 
 ## Summary
 

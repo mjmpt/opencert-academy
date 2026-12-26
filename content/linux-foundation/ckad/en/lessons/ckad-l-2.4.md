@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team deploys the same web service to test and production. The base manifests should stay common, while production needs a different replica count, image tag, and public hostname. The deployment ticket asks you to use Kustomize so the environment-specific changes remain reviewable and do not fork the entire manifest set.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,24 @@ For a rollback, return the overlay to a known prior commit and reapply it, or us
 
 If apply reports no change, that means the desired object representation matched the API state for the operation. It does not prove that the application is healthy. Read the Deployment’s conditions, Pod events, and Service endpoints. If the rendered manifest is correct but runtime behavior is wrong, investigate scheduling, image availability, configuration, and readiness rather than repeatedly editing the overlay.
 
-## Common pitfalls
+:::predict The staging overlay renders the expected replica count, but its output also changes the production namespace. Is the correct next step to apply the overlay because the replica value is right?
+No. The rendered namespace is concrete evidence that the overlay targets the wrong environment. Review the base and overlay transformations, render staging again, and confirm the namespace and all changed fields before applying. A correct replica count cannot make an incorrect target safe.
+:::
 
+:::warning Common pitfalls
 - Editing the base when only one environment should change. Use a targeted overlay.
 - Applying before reviewing rendered output. Render the target directory and inspect the final objects.
 - Treating a render as a deployment. Use apply only when the task asks to change the cluster.
 - Assuming an overlay chooses the cluster. Confirm the kubectl context and namespace.
 - Replacing whole objects for a small change. Keep patches limited and check selectors.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize a kustomization directory and choose kubectl kustomize or kubectl apply -k.
 - Explain the relationship between a reusable base and an environment overlay.
 - Render and review final manifests before applying them.
 - Verify controller convergence after the API accepts the objects.
+:::
 
 ## Summary
 

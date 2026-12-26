@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.1
 lang: ja
 title: コントローラーとともにカスタムリソースを安全に使用する
 summary: 観測可能な Kubernetes の状態に基づく、再現可能な手順に従います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - resource types added to Kubernetes through API extensions
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/
+  title: API extensions (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - The CustomResourceDefinition (CRD) mechanism allows you
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業が、テストクラスターに承認済みの証明書オペレーターをインストールします。このオペレーターは、カスタムリソース `CertificateRequest` を追加します。開発者がリソースを1つ作成しますが、待機状態のままで Secret は作成されません。変更チケットには、アプリケーションチームが CRD を手動で作成するよう記載されています。プラットフォームエンジニアは、API の型が存在するか、コントローラーがインストールされているか、そしてオペレーターがどの namespace とフィールドを想定しているかを確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -83,21 +106,44 @@ spec:
 
 Custom Resource は、独自のライフサイクルを持つ API contract として扱います。サンプル manifest を適用する前に、インストール済み CRD で提供される version、scope、schema を確認します。resource は namespace 単位または cluster 単位の場合があり、オブジェクト名だけでは scope を判断できません。Operator がインストールされ、正常に動作していることを確認します。Custom Resource 作成後は status conditions と events を読みます。CRD は API server が型を認識できるようにします。オブジェクトを監視して reconciliation を行うのは controller です。controller がない、または停止している場合、API がオブジェクトを受け付けても実際の処理は起きないことがあります。アップグレードでは Operator の互換性と変換動作に関する文書を確認します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **CRD がコントローラーだと思い込む。** API 型が存在しても、その動作を実装するプロセスがない場合があります。
 - **API グループや複数形を推測する。** 先にリソースを検出し、CRD を調べてください。
 - **すべてのカスタムリソースが namespaced だと考える。** namespace を選ぶ前に CRD のスコープを確認してください。
 - **別のオペレーターバージョンの例をそのまま使う。** インストール済みの提供バージョンとスキーマを確認してください。
 - **オブジェクト1つを削除するために CRD を削除する。** その型のすべてのカスタムオブジェクトに影響する可能性があります。
 - **調整が阻止されているのに、受け入れ済みのオブジェクトを作り直す。** status、イベント、コントローラーの健全性、参照先のオブジェクトを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CRD、カスタムリソース、それに作用するコントローラーの違いを説明する。
 - kubectl を使ってリソースのグループ、複数形、スコープ、バージョンを調べる。
 - 受け入れられたオブジェクトが調整されないままになる理由を説明する。
 - 拡張機能のインストールを変更する前に、status とコントローラーの健全性を調べる。
+:::
+
+:::predict namespaced な report カスタムリソースは受け付けられていますが、status が更新されません。コントローラーログには、そのリソース種別への更新が forbidden と記録されています。管理者は次に何を調べますか？
+コントローラーの ServiceAccount に対する Role または ClusterRole のバインディングで、report リソースへの個別の update 権限を確認します。可能な場合は対象 namespace に範囲を限定します。
+:::
+
+```oca-lab
+{
+  "id": "ckad-41-report-controller-triage",
+  "type": "branch",
+  "title": "停止した report リソースを追跡する",
+  "start": "accepted",
+  "nodes": {
+    "accepted": {"prompt": "report カスタムリソースは存在しますが、status が変化していません。コントローラーは稼働中です。変更を提案する前に、どの証拠を集めますか？", "choices": [
+      {"label": "保存されたオブジェクト、イベント、コントローラーログを同じオブジェクトと時刻で照合する", "verdict": "best", "outcome": "検証、調整、後続処理の障害を区別できます。", "explain": "受け付けられたことだけでは調整の成功を証明できません。オブジェクトの状態、イベント、コントローラー出力を照合すると、どの段階で停止したかを特定できます。", "next": "forbidden"},
+      {"label": "カスタムリソースをすぐに削除して作り直す", "verdict": "avoid", "outcome": "障害が再発し、有用な証拠を失うおそれがあります。", "explain": "作り直しても、調整の遅延や拒否の原因は診断できません。まず現在の証拠を取得します。"}
+    ]},
+    "forbidden": {"prompt": "コントローラーログに report 種別への status 更新が forbidden と記録されています。適切な次の確認はどれですか？", "choices": [
+      {"label": "調整を続行できるよう、コントローラーに cluster-admin を付与する", "verdict": "avoid", "outcome": "無関係な権限まで付与され、具体的に不足する権限が分かりにくくなります。", "explain": "1つの操作が拒否されたからといって、広範なアクセス権は正当化されません。ServiceAccount、動詞、リソース、範囲を確認します。"},
+      {"label": "ServiceAccount のバインディングで、範囲を限定した status 更新権限を確認し、限定的でレビュー済みの修正を提案する", "verdict": "best", "outcome": "明示された認可エラーに対し、最小限の範囲で証拠を確認します。", "explain": "バインディングとリソースの範囲を確認し、承認された修正後に同じオブジェクトの調整が進むかを観察します。"}
+    ]}
+  }
+}
+```
 
 ## まとめ
 

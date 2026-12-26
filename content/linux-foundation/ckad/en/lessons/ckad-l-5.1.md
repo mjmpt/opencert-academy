@@ -12,9 +12,9 @@ review: {"expert":{"by":"","date":""},"second":{"by":"","date":""}}
 status: "draft"
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payment company runs a public web tier and an internal API in the same Kubernetes cluster. A security review finds that any pod can currently open a connection to the API port. The platform team must limit API ingress to the web tier while retaining DNS and required monitoring traffic. They need a policy that selects the intended pods and can be verified without assuming that every cluster network enforces policy.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,22 @@ The commands confirm object state and selector inputs. They do not prove packet 
 | Isolate all namespace pods | `podSelector: {}` | Broad default deny applies to selected direction |
 | Permit a labeled namespace | `namespaceSelector` | Every matching pod may be a peer unless narrowed |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating apply success as enforcement.** Check the network plugin and test packet paths. API storage alone does not filter traffic.
 - **Selecting the wrong label.** Compare policy selectors with live pod labels before relying on isolation.
 - **Putting selectors in separate peer items.** Separate items mean alternatives and can grant broader access. Combine namespace and pod selectors in one item when both must match.
 - **Assuming a second policy denies traffic allowed by the first.** Allows are additive. Review every policy selecting the pods.
 - **Forgetting the other direction.** Isolated source egress and destination ingress must both permit a pod-to-pod flow.
 - **Leaving peers or ports empty by accident.** Missing peer or port constraints can allow all peers or ports for that rule.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the pods selected by a policy and determine which direction becomes isolated.
 - Work out the combined effect of multiple policies, remembering that allows accumulate.
 - Read peer selectors correctly, including namespace and pod selectors in one peer.
 - Determine whether a connection needs both source egress and destination ingress permission.
 - Recognize that enforcement depends on a supporting network plugin.
+:::
 
 ## Summary
 
@@ -118,3 +118,8 @@ The commands confirm object state and selector inputs. They do not prove packet 
 - Policies add allowed traffic; they do not cancel another policy's allowance.
 - Both ends' policies matter when source egress and destination ingress are isolated.
 - Verify selectors, plugin support, and actual traffic in the cluster.
+
+:::predict A NetworkPolicy selecting `api` Pods allows ingress from `web` Pods on TCP 8080. The policy is accepted, labels match, and API calls still succeed from an unrelated namespace. What competing explanation must be resolved before changing the selector?
+
+Confirm that the cluster network plugin enforces NetworkPolicy. API acceptance and matching labels do not prove packet filtering. Identify the installed implementation and its enforcement support, then test from controlled source Pods while checking policy selection and plugin behavior.
+:::

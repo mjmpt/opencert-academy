@@ -1,10 +1,39 @@
 ---
 id: ckad-l-4.7
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.7
 lang: ja
 title: ワークロードのIDとしてのServiceAccount
 summary: ワークロードのIDとしてのServiceAccount。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A service account is a type of non-human account
+  - Each service account is bound to a Kubernetes namespace
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Configure Service Accounts for Pods (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - serviceAccountName
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief シナリオ
+定期レポートのジョブが必要とするのは、`reports` 名前空間で ConfigMap を読み取る権限だけです。専用 ServiceAccount で動く Pod が API から 403 を受け取りました。最小限の認可修正を提案し、ID と適用範囲を確認できる証拠を示してください。
+:::
 
 ## ワークロードのIDとAPIアクセス
 
@@ -101,22 +130,22 @@ Deploymentを変更したら、ロールアウトを待って新しく作成さ�
 | ClusterRoleBinding | クラスター全体のスコープにおけるClusterRoleの権限 | 文書化された機能に広いスコープが必要なコントローラー |
 | トークンの自動マウントを無効化 | 自動投影されるAPI認証情報なし | Kubernetes APIでの認証を必要としないアプリケーション |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ServiceAccountを権限付与と混同する。** 呼び出し元を識別するのがServiceAccountで、RBACの認可はBindingが与えます。
 - **PodのIDではなく、人間のオペレーターをBindingに指定する。** サブジェクトには、ワークロードと同じ名前空間のServiceAccountを指定する必要があります。
 - **1つの名前空間だけでよいのにClusterRoleBindingを使う。** RoleBindingでClusterRoleをBindingすれば、名前空間スコープを保てます。
 - **1回の`get`が失敗したために`list`を追加する。** 動詞を広げる前に、実際のAPIリクエストとオブジェクト名を確認してください。
 - **プログラムがAPIを呼び出すのにトークン投影を無効化する。** 自動マウントを無効にする前に、アプリケーションがその認証情報を必要としなくなったことを確認してください。
 - **IDを変更した後、Deploymentだけを調べる。** 既存のPodは元の仕様を保持するため、置き換えられたPodを確認してください。
+:::
 
-## 試験でのポイント
-
+:::exam-lens 試験でのポイント
 - Pod仕様内の`serviceAccountName`を見つけ、名前空間を確認する。
 - トークンベースの認証とRBAC認可を区別する。
 - 必要なスコープに応じてRoleBindingまたはClusterRoleBindingを選ぶ。
 - ルールのAPIグループ、リソース、動詞、任意のリソース名を合わせて確認する。
 - ServiceAccountのサブジェクトを指定した`kubectl auth can-i`で、特定の操作をテストする。
+:::
 
 ## まとめ
 
@@ -125,3 +154,8 @@ Deploymentを変更したら、ロールアウトを待って新しく作成さ�
 - Podレベルのトークン自動マウント設定は、認証情報の自動投影を制御します。
 - RoleBindingを使うと、ClusterRoleの権限を1つの名前空間内に付与できます。
 - ワークロードのテンプレート、Bindingのサブジェクト、正確な認可リクエストを確認します。
+
+:::predict report-export PodがKubernetes APIからHTTP 403を受け取ります。Pod仕様には`report-reader`が指定され、`reports`名前空間にRoleBindingがあります。誤ったIDと不完全な権限ルールを区別する証拠は何ですか？
+
+稼働中Podの名前空間とServiceAccountを確認し、RoleBindingのサブジェクトとRoleルールを調べます。`system:serviceaccount:reports:report-reader`として、正確なリクエストを`kubectl auth can-i`でテストします。IDが一致して拒否される場合は、ルールのリソース、APIグループ、動詞、または名前空間スコープを確認します。
+:::

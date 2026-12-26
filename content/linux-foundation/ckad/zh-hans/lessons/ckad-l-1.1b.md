@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.1b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.1
 lang: zh-hans
 title: 在测试与生产环境之间安全地推广镜像
 summary: 跨环境保持制品身份。将此模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+- url: https://kubernetes.io/docs/concepts/workloads/pods/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - a group of one or more containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个薪资 SaaS 团队已在预发布环境通过测试，现在需要在短暂的变更窗口内将同一构建推广到生产环境。此前的一次发布为每个环境分别重建了源代码，产生了不同的依赖层。新的运行手册必须保持制品身份一致，同时让注册表访问问题和 Pod 拉取失败易于诊断。
+:::
 
 ## 需要了解的内容
 
@@ -102,23 +125,75 @@ kubectl describe pods -n payroll -l app=payroll-api
 | 更改运行时配置 | 更改 Pod 设置，但不重建镜像 | Deployment 差异及引用的 ConfigMap 或 Secret |
 | 回滚到之前的摘要 | 选择之前记录的镜像版本 | 注册表保留情况、访问权限和发布状态 |
 
-## 常见问题
+```oca-lab
+{
+  "id": "ckad-1-1b-payroll-promotion-branch",
+  "type": "branch",
+  "title": "排查工资系统镜像晋级问题",
+  "prompt": "根据发布记录和 Pod 事件，选择安全的下一步操作。",
+  "start": "pull-review",
+  "nodes": {
+    "pull-review": {
+      "prompt": "工资系统 staging 已通过测试，使用摘要 `sha256:bbbb...`。Production 引用了该摘要，但 Pod 事件显示 `unauthorized`；另一个命名空间可以拉取它。运维人员应先核实什么？",
+      "choices": [
+        {
+          "label": "检查 `payroll` 命名空间是否包含预期的 registry secret，以及 Pod 或 service account 是否引用了它。",
+          "next": "rollout-check",
+          "verdict": "best",
+          "outcome": "在 registry 授权边界排查故障",
+          "explain": "事件报告访问被拒绝，而其他位置成功拉取表明该对象可用。Registry 凭据和引用按命名空间隔离，因此在更改已测试的摘要之前，先检查 production Pod 的访问路径。"
+        },
+        {
+          "label": "从相同源代码重新构建镜像，并立即替换记录的摘要。",
+          "verdict": "avoid",
+          "outcome": "引入了未经测试的新制品，且没有处理已观察到的拒绝访问",
+          "explain": "当前事件说明授权失败，并未说明镜像内容缺失或有问题。重新构建会生成不同的制品，也不会赋予 production 工作负载访问 registry 的权限。"
+        }
+      ]
+    },
+    "rollout-check": {
+      "prompt": "命名空间中的 secret 已修正，新 Pod 也已启动。哪些证据可以完成晋级检查？",
+      "choices": [
+        {
+          "label": "确认 Pod 使用记录的摘要且已达到 Ready，并确认 Deployment rollout 完成；保留事件和发布记录。",
+          "verdict": "avoid",
+          "outcome": "虽然确认了制品，但仍未验证面向用户的服务",
+          "explain": "容器正在运行并不能证明它已就绪或 rollout 已完成。检查控制器和就绪副本，然后确认发布记录仍指向已测试的摘要。"
+        },
+        {
+          "label": "检查 Pod 镜像引用和 Ready 条件，然后确认 `kubectl rollout status` 显示 Deployment 已完成。",
+          "verdict": "best",
+          "outcome": "已同时确认制品身份和控制器收敛状态",
+          "explain": "Pod 引用将 production 与已测试的制品关联起来，而就绪状态和 rollout status 表明 Deployment 已收敛。保留先前的摘要，以便受控回滚。"
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes administration exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
+:::predict payroll 滚动更新停滞，新 Pod 处于 `ImagePullBackOff`；事件报告 `unauthorized`，Deployment 仍选择在 staging 测试过的摘要，而另一个命名空间成功拉取了它。生产侧检查什么最能区分访问范围问题和错误的制品引用？
+检查 `payroll` 命名空间中的预期注册表 Secret，并确认 `imagePullSecrets` 或所引用的 ServiceAccount 将其提供给 Pod。同一摘要在其他位置成功拉取，说明制品缺失的可能性较低；事件则指出当前故障是授权问题。也要检查完整仓库路径，但在解决命名空间凭据问题前，不要重新构建或切换到可变标签。修复访问后，观察新的拉取，并验证就绪副本和滚动更新是否完成。
+:::
+
+:::warning 常见问题
 - 预发布测试后重新构建，并假定源代码相同就能保证制品相同。应推广经过测试的摘要，或对新构建重新执行完整测试流程。
 - 比较不同注册表中的标签。应比较经过验证的摘要，并在复制时记录两个仓库位置。
 - 依赖工作站的注册表登录。确保 Pod 所在命名空间和 ServiceAccount 提供的凭据可供节点运行时使用。
 - 将 `ImagePullBackOff` 当作根本原因。读取导致重试状态的 Pod 事件，并修正具体的路径、权限或网络连接问题。
 - 认为应用 Deployment 后，新镜像就已经开始提供服务。检查发布状态，并检查就绪 Pod 和 ReplicaSet。
 - 切换后删除之前的发布记录。保留其摘要，并确保注册表保留策略覆盖回滚窗口。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释为什么推广时应保留通过预发布测试的镜像摘要。
 - 区分镜像身份和特定环境的运行时配置。
 - 确定私有注册表凭据必须在哪里可用，Pod 才能拉取镜像。
 - 使用 Pod 事件区分制品缺失、访问被拒和网络故障。
 - 确认 Deployment 发布是否完成，以及哪个修订版本已就绪。
 - 解释为什么摘要身份本身不能证明来源或安全审批。
+:::
 
 ## 总结
 

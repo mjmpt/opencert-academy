@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.2
 lang: ja
 title: APIリクエストをアクセス制御の各段階で追跡する
 summary: APIリクエストをアクセス制御の各段階で追跡します。観測可能な Kubernetes の状態に基づく、繰り返し実行できる手順に従います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: 2026-12-12
+  expect:
+  - human users and Kubernetes service accounts
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - All Kubernetes clusters have two categories of users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 デリバリーパイプラインは `staging` の Deployment を一覧表示できますが、新しい ServiceAccount が導入された後、Deployment を更新できなくなりました。チームメイトはリリースを進めるため、パイプラインの ID に `cluster-admin` をバインドすることを提案します。セキュリティレビュー担当者は、より範囲を絞った修正と、認証、認可、アドミッション制御がどの段階で機能するかの説明を求めています。エンジニアはリクエストの ID を特定し、必要な namespace 権限だけを付与する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -97,21 +120,25 @@ kubectl -n staging describe rolebinding release-bot-deployments
 
 アクセス失敗を調べるときは、binding を編集する前に API server、context、namespace、verb、resource、認証された username を記録します。`kubectl auth can-i` は特定のリクエストについて authorization layer に問い合わせますが、結果は確認に使った identity と context に依存します。確認結果が許可でも、controller や admission policy がオブジェクトを受け付けるとは限りません。逆に、admission による拒否は、追加の RBAC 権限が必要という意味ではありません。可能であれば server の応答メッセージと audit 情報を使い、どの段階が拒否したかを特定します。許可される操作と、引き続き拒否されるべき操作の両方をテストとして残します。これにより最小権限の変更をレビューしやすくし、意図しない権限拡大を検出できます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **namespace の問題を解決するために cluster-admin を付与する。** 必要最小限の Role を定義し、対象 namespace 内でバインドします。
 - **ID を確認する前に権限を編集する。** 先に kubeconfig の context と ServiceAccount を確認します。
 - **`Forbidden` を不正なマニフェストと混同する。** 認可拒否とアドミッションポリシーによる拒否を区別します。
 - **慣例で ClusterRoleBinding を使う。** RoleBinding でも ClusterRole をバインドでき、付与範囲を namespace 内に限定できます。
 - **ワークロードの default ServiceAccount に広範なアクセス権を与える。** 役割の異なるアプリケーション機能には、専用の ID を使用します。
 - **`can-i` の成功だけでワークフロー全体が確認できたと考える。** 実際のクライアント ID と、アドミッションやコントローラーの動作も確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 認証、認可、アドミッションの正しいリクエスト順序を把握する。
 - namespace の範囲には Role と RoleBinding、クラスター全体の範囲にはクラスター用の binding を選ぶ。
 - Pod の ServiceAccount を特定し、その API 権限を判断する。
 - 応答の根拠を使って、RBAC による拒否とアドミッションによる拒否を区別する。
+:::
+
+:::predict ワークロードからのリクエストは認可拒否を受けていますが、名前解決は成功しています。拒否が ID によるものかネットワーク到達性によるものかを特定するには、何を比較しますか？
+リクエストで認証された ID と適用される認可ポリシーの判定を調べます。DNS の成功が示すのは名前解決だけである点も考慮します。
+:::
 
 ## まとめ
 

@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A meal delivery company sees intermittent latency in its checkout Deployment after a new catalog import. The on-call engineer has terminal access to a Kubernetes cluster and needs to determine whether one Pod is consuming unusual CPU or memory, whether a node is under pressure, and whether the problem affects the whole namespace. The task calls for built-in command-line inspection, not a new monitoring stack.
+:::
 
 ## What you need to know
 
@@ -103,17 +104,22 @@ Keep terminal work reproducible. Save the exact namespace, resource name, and ti
 
 When output must fit a small terminal, select only relevant columns with supported output formats or narrow the query by label. The objective emphasizes provided CLI tools, so basic `get`, `describe`, and `top` commands are the dependable starting points. Avoid introducing shell pipelines that obscure errors or require utilities absent from the exam environment. If sorting is useful, choose a field supported by the resource output and verify the resulting order rather than assuming a custom metric exists.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Running `top` without checking whether metrics are available, then treating an API error as zero usage.
 - Comparing a multi-container Pod total with one container rather than enabling `--containers` consistently.
 - Forgetting the namespace and investigating a similarly named workload elsewhere.
 - Treating a single CPU or memory sample as a trend. The command is a current snapshot.
 - Blaming a node because one Pod is slow without comparing other Pods on that node.
 - Editing requests or limits before the evidence shows that configuration is the requested fix.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 Use the built-in tools to answer the task's specific monitoring question. `kubectl top` is for current resource use when the metrics API is available. `get` gives a quick state and placement view. `describe` provides configuration, conditions, and events. Scope each command to the named namespace and object. State what the evidence supports, and do not claim that a point-in-time metric proves the cause.
+:::
+
+:::predict Checkout Pod `checkout-7c9f8b6d5f-k4m2p` reads 780m CPU, its peers read about 220m, and other Pods on the node look ordinary; what is the next useful diagnostic move?
+Inspect that Pod’s container breakdown and compare its request volume and recent rollout context with a peer before assigning a cause.
+:::
 
 ## Summary
 

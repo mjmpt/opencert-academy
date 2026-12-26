@@ -1,14 +1,40 @@
 ---
-id: ckad-l-5.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
 lang: ja
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ckad-l-5.3
+objective_ids:
+- ckad-5.3
 title: ホスト名とパスのルールでHTTPトラフィックをルーティングする
 summary: ホストとパスのルールを設定し、Ingressコントローラーを選択して、Serviceバックエンドを通るリクエストを追跡します。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/
+  title: Ingress Controllers (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - You need to select at least one ingress controller
+  - there must be an ingress controller running
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、予定されたリリースに合わせて、ストアフロントをカタログサービスとチェックアウトサービスに分割しています。クラスター担当チームは、1つの公開エントリーポイントを通じて両方のサービスを公開し、ホスト名とURLプレフィックスでリクエストをルーティングし、既存の`/`ルートはカタログを指す状態に保つ必要があります。ブラウザーからのリクエストはロードバランサーに到達しますが、デフォルトバックエンドのページが返されます。そのため、この変更には正しいIngressルールと、正常に動作するコントローラーの両方が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -122,22 +148,22 @@ curl -i -H 'Host: shop.example.test' http://192.0.2.40/shopping
 | NodePort Service | クラスターノード上で公開するポート | ノードアドレスにルーティングする管理された環境 | ノードへの到達性と割り当てられたServiceポート |
 | Gateway API | 役割を分けたリスナーおよびルートリソース | 進化するルーティングAPIを必要とする新しい設計 | インストール済みGateway実装とサポート機能 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Ingressオブジェクト自体がプロキシだと思い込む。** これはルーティングを宣言するだけです。コントローラーがインストールされ、そのクラスを処理していることを確認してください。
 - **誤ったクラス名を使う。** 有効なオブジェクトでも処理されないことがあります。`ingressClassName`をクラスターのIngressClassリソースと照合してください。
 - **バックエンドにコンテナポートを指定する。** IngressバックエンドではServiceとServiceポートを指定します。Serviceがトラフィックをワークロードに渡すことを確認してください。
 - **Prefixを単なる文字列プレフィックスとして扱う。** パス要素に基づくPrefixの意味では、`/shop`は`/shopping`に一致しません。境界となるパスを明示的にテストしてください。
 - **マニフェストだけをデバッグする。** ルートが正しくても、ServiceにReadyなエンドポイントがないことがあります。ServiceからPodまでリクエストを追跡してください。
 - **TLSですべての通信区間が保護されると思い込む。** IngressのTLS設定が対象とするのは、コントローラーに接続する区間です。必要な場合はバックエンドへの通信も別途確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ホスト、パス、パスタイプ、クラス、Serviceバックエンドに対応するIngressオブジェクトのフィールドを特定する。
 - IngressのルーティングとServiceの公開タイプを区別する。
 - リソースがトラフィックに影響するにはコントローラーが必要だと理解する。
 - Prefixの境界を含め、リクエストのホストとパスを意図したバックエンドに対応付ける。
 - 一致するルートがアプリケーションに届かない場合、Serviceとそのエンドポイントを確認する。
+:::
 
 ## まとめ
 
@@ -147,3 +173,8 @@ curl -i -H 'Host: shop.example.test' http://192.0.2.40/shopping
 - `Exact`と`Prefix`ではパスの照合方法が異なり、Prefixはパス要素に基づきます。
 - applyの成功で確認できるのはAPIの検証までです。コントローラーへのリクエストで動作を確認してください。
 - Ingressは安定したAPIですが、Kubernetesは新規開発にGatewayを推奨しています。
+
+:::predict `/shopping`へのリクエストはIngressコントローラーに到達してカタログの応答を返しますが、`/checkout`はコントローラーのデフォルトページを返します。Ingressには`/checkout`のPrefixパスと、カタログ向けの`/`パスがあります。ルール選択とバックエンドの健全性を最も適切に区別する証拠は何ですか？
+
+設定済みのHostヘッダーを正確に指定してリクエストを送り、選択されたルールについてコントローラーのアクセス記録またはイベントを確認します。次にcheckout ServiceとEndpointSliceを調べます。デフォルトページはルールに一致しなかった可能性を示します。一致したcheckoutルートでエンドポイントが利用不可なら、バックエンド経路の後段に問題があります。
+:::

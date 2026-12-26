@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
 lang: ja
 title: アプリケーションコンテナとログサイドカーの連携
 summary: Pod 内のコンテナは、ライフサイクルの境界を共有します。このパターンを具体的な Kubernetes ワークロードに適用し、実行時の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+- url: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Init containers can contain utilities or setup scripts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 請求プラットフォームは、監査イベントを引き続き `/var/log/claims/events.log` に書き込みます。ノードのログエージェントはコンテナの標準出力を収集しますが、このリリース期間中はベンダーイメージを変更できません。そこでプラットフォームチームは、小さなコンパニオンコンテナを追加し、ファイルを読み取って各レコードを独自の標準出力ストリームに出力します。
+:::
 
 ## 知っておくべきこと
 
@@ -99,21 +122,25 @@ kubectl logs claims-audit -c log-reader --tail=5
 | 独立した Deployment | Service の背後にある独立した Pod | 1 つのアプリケーションとは独立してスケール、またはサービスを提供 |
 | init container | アプリケーションコンテナの起動前 | 最初に完了する必要がある一時的なセットアップ |
 
-## よくある落とし穴
+:::predict `claims-audit` PodはRunningかつReadyで、アプリコンテナのログには新しいレコードが表示されていますが、`log-reader`のストリームは空です。両方のコンテナが`audit`をマウントしており、`kubectl describe`ではreaderのマウントが読み取り専用と示されています。まず、どの競合原因を確認すべきですか？
+アプリケーションが共有`audit`ボリューム上のファイルパスに書き込んでいるか、readerが同じパスを監視しているかを確認します。読み取り専用マウントはreaderによるファイル変更を防ぎますが、読み取りは妨げません。PodがReadyでアプリのレコードも存在するため、Podのスケジューリングやアプリ起動が原因である可能性は低いと考えられます。パスが一致する場合は、ファイル権限とreaderの引数を比較し、下流のcollectorを調べる前に共有ファイルの内容とsidecarログを確認します。
+:::
 
+:::warning よくある落とし穴
 - ネットワーク名前空間を共有すればファイルも共有されると思い込むこと。ボリュームを宣言し、両方のコンテナにマウントしてください。
 - `emptyDir` を監査レコードの保持先として扱うこと。Pod の削除後もレコードを残す必要がある場合は、永続的なシステムにエクスポートしてください。
 - リーダーのボリュームを既定で読み書き可能にすること。ヘルパーがレコードを読み取るだけなら、読み取り専用でマウントしてください。
 - YAML の順序によって通常のコンテナの起動順序が決まると思い込むこと。通常のコンテナは並行して起動する場合があります。起動順序が必要な場合は、明示的に調整してください。
 - レプリカごとにヘルパーとそのリソース要求量が追加されることを忘れること。アプリケーションをスケールするときは、容量を再計算してください。
 - コレクターのヘルスを報告するために汎用の readiness probe を使うこと。アプリケーションへのトラフィックの正常性とログ配信の監視は、それぞれのサービス目標に合わせてください。
+:::
 
-## 試験でのポイント
-
+:::exam-lens 試験でのポイント
 - ヘルパーを 1 つのアプリケーション Pod と並行して実行し、そのローカルデータまたはネットワーク名前空間を使用する場合は、サイドカーを選択します。
 - Pod で共有されるネットワークと、明示的なボリュームマウントが必要なファイル共有を区別します。
 - ライフサイクルと配置の観点から、Pod ごとのヘルパーと DaemonSet、独立してスケールする Deployment を比較します。
 - Pod が予期しない動作をした場合は、コンテナごとの状態、ログ、マウント、リソース宣言を調べます。
+:::
 
 ## まとめ
 

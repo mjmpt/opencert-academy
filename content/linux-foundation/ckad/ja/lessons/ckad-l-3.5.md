@@ -1,14 +1,37 @@
 ---
 id: ckad-l-3.5
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.5
 lang: ja
 title: ワークロードの症状から原因を特定するトラブルシューティング
 summary: 観測可能な Kubernetes の状態に基づく、再現可能な手順に従います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Debugging common containerized application issues
+  checked: 2026-12-12
+  expect:
+  - Debugging common containerized application issues
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  title: Debugging common cluster issues
+  checked: 2026-12-12
+  expect:
+  - Debugging common cluster issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のオンライン小売業者が、季節キャンペーンの前にチェックアウト API をデプロイします。Deployment では希望レプリカ数が 3 と報告されていますが、Ready なのは 1 つだけです。Service は存在し、DNS も名前を解決しますが、リクエストで断続的にエラーが返ります。インシデントチケットには、最近のイメージ変更とノードの交換が記載されています。アプリケーションチームは再起動を求めていますが、プラットフォームエンジニアには、コンテナの不具合、プローブの失敗、スケジューリングの問題、ネットワーク経路の問題を区別できる証拠が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -75,21 +98,25 @@ kubectl -n shop get endpointslices -l kubernetes.io/service-name=checkout
 | 1 つのノード上で多数のワークロードが失敗する | ノードまたは共有ランタイム | ノードの条件とイベント |
 | DNS は解決するが、接続できない | ポート、エンドポイント、ポリシー | 待ち受け、targetPort、NetworkPolicy |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **backoff の表示を根本原因とみなす。** まず終了状態、イベント、直前のログを確認してください。
 - **証拠を集める前に再起動する。** 再起動によって最も有用な障害情報が消えることがあります。まずステータスとログを記録してください。
 - **Service オブジェクトがあれば、トラフィックの宛先も存在すると考える。** EndpointSlice と readiness を確認してください。
 - **ログだけを証拠にする。** スケジューリングやマウントの障害は、アプリケーションプロセスが何も書き込む前に発生することがあります。
 - **複数の変数を一度に変更する。** 対象を絞って 1 つ修正し、同じステータス指標を比較してください。
 - **API に受け付けられたことを復旧と混同する。** ロールアウトの収束を待ち、実際のリクエスト経路を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スケジューリング、イメージ、プロセス、プローブ、Service の症状を区別できるコマンドを選びます。
 - イベントと直前のコンテナログを使って、最近の障害を特定します。
 - 編集する前に、Deployment から ReplicaSet、Pod へとたどります。
 - Service の存在だけで判断せず、セレクターと Ready なエンドポイントを確認します。
+:::
+
+:::predict checkout のロールアウトは Ready ですが、その Service の EndpointSlice にアドレスがありません。ユーザー向けリクエスト経路が復旧したと判断する前に、どの証拠を確認しますか？
+Service の selector と Ready な Pod のラベルを比較し、target port を確認してから、承認された経路を通じて制御されたリクエストを実行します。
+:::
 
 ## まとめ
 

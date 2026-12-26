@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.1
 lang: zh-hans
 title: 使用自定义资源及其控制器时确保安全
 summary: 使用自定义资源及其控制器时确保安全。采用基于可观测 Kubernetes 状态的可重复工作流程。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - resource types added to Kubernetes through API extensions
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/
+  title: API extensions (Kubernetes)
+  checked: 2026-12-12
+  expect:
+  - The CustomResourceDefinition (CRD) mechanism allows you
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在测试集群中安装了一个已批准的证书 Operator。该 Operator 添加了一个 `CertificateRequest` 自定义资源。开发人员提交了一个请求，但它一直处于等待状态，也没有生成 Secret。变更工单要求应用团队手动创建 CRD。平台工程师必须确定该 API 类型是否存在、是否已安装控制器，以及 Operator 需要哪个命名空间和哪些字段。
+:::
 
 ## 您需要了解的内容
 
@@ -83,21 +106,44 @@ spec:
 
 应将 Custom Resource 视为具有独立生命周期的 API contract。应用示例 manifest 前，先检查已安装 CRD 提供的版本、scope 和 schema。资源可能是 namespaced 或 cluster-scoped，不能仅凭对象名称判断其 scope。确认 Operator 已安装且运行正常，创建 Custom Resource 后再查看其 status conditions 和 events。CRD 让 API server 识别该类型，负责观察对象并执行协调的是 controller。如果 controller 缺失或故障，API 仍可能接受对象，但对象不会产生预期效果。规划升级时，应查看 Operator 对兼容性和版本转换的说明。
 
-## 常见问题
-
+:::warning 常见问题
 - **误以为 CRD 就是控制器。** API 类型可能存在，但没有进程实现其行为。
 - **猜测 API 组名或复数资源名。** 请先发现资源并检查 CRD。
 - **认为所有自定义资源都属于命名空间级。** 选择命名空间前，请查看 CRD 的作用域。
 - **复制其他 Operator 版本的示例。** 请检查已安装的服务版本和架构。
 - **为了清理一个对象而删除 CRD。** 这可能会影响该类型的所有自定义对象。
 - **协调受阻时重新创建已被接受的对象。** 请检查状态、事件、控制器运行状况和引用对象。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 CRD、自定义资源和对其采取行动的控制器。
 - 使用 kubectl 发现资源组、复数名称、作用域和版本。
 - 解释为什么已被接受的对象仍可能未得到协调。
 - 更改扩展安装之前，先检查状态和控制器运行状况。
+:::
+
+:::predict 一个命名空间范围的 report 自定义资源已被接受，但 status 没有更新；控制器日志记录了对该资源类型的 forbidden update。管理员接下来应检查什么？
+('检查控制器 ServiceAccount 所绑定的 Role 或 ClusterRole，确认其对 report 资源具有特定的 update 权限，并尽可能限定在对应命名空间。', 'status')
+:::
+
+```oca-lab
+{
+  "id": "ckad-41-report-controller-triage",
+  "type": "branch",
+  "title": "追查停滞的 report 资源",
+  "start": "accepted",
+  "nodes": {
+    "accepted": {"prompt": "report 自定义资源已创建，但 status 没有变化。控制器正在运行。提出变更前应收集什么证据？", "choices": [
+      {"label": "检查已存储对象、事件和控制器日志，确认它们对应同一对象和时间点", "verdict": "best", "outcome": "你可以区分验证、协调和下游故障。", "explain": "请求被接受并不能证明协调已完成。关联对象状态、事件和控制器输出，可以定位停止的阶段。", "next": "forbidden"},
+      {"label": "立即删除并重新创建自定义资源", "verdict": "avoid", "outcome": "故障可能再次发生，而且有用证据可能丢失。", "explain": "重新创建无法诊断延迟或被拒绝的协调过程。应先收集当前证据。"}
+    ]},
+    "forbidden": {"prompt": "控制器日志指出，对 report 类型执行 status update 时被拒绝。哪项后续操作合适？", "choices": [
+      {"label": "授予控制器 cluster-admin 权限，使协调过程能够继续", "verdict": "avoid", "outcome": "这会授予无关权限，并掩盖具体缺少的权限。", "explain": "一次操作被拒绝并不能证明需要广泛权限。应确认 ServiceAccount、verb、resource 和作用范围。"},
+      {"label": "检查 ServiceAccount 绑定，确认范围最小的 status update 权限，然后提出经过审查的限定范围修正", "verdict": "best", "outcome": "调查依据明确的授权失败，并遵循最小范围原则收集证据。", "explain": "核实绑定和资源范围，然后观察经批准修正后同一对象是否完成协调。"}
+    ]}
+  }
+}
+```
 
 ## 总结
 

@@ -1,14 +1,37 @@
 ---
 id: ckad-l-5.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.1
 lang: ja
 title: NetworkPolicyでPodのトラフィックを制御する
 summary: Podを選択し、IngressまたはEgressを分離して、加算的なNetworkPolicyルールを把握します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - NetworkPolicies allow you to specify rules for traffic flow
+- url: https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+  title: Declare Network Policies (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - declare network policies that govern how pods communicate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模な決済会社が、同じKubernetesクラスター内で公開Web層と内部APIを運用しています。セキュリティレビューで、現在はどのPodからでもAPIポートに接続できることが判明しました。プラットフォームチームは、DNSと必要な監視トラフィックを維持しながら、APIへのIngressをWeb層に限定する必要があります。また、すべてのクラスターのネットワークがポリシーを適用すると決めつけずに、ポリシーが意図したPodを選択していることを検証する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -88,22 +111,22 @@ kubectl get networkpolicy -n payments -o yaml
 | 名前空間内のすべてのPodを分離する | `podSelector: {}` | 選択した方向に広範なデフォルト拒否が適用されます |
 | ラベル付き名前空間を許可する | `namespaceSelector` | 条件を狭めない限り、一致するすべてのPodがピアになります |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **applyの成功を適用の証拠とみなす。** ネットワークプラグインを確認し、パケットの経路をテストしてください。APIに保存されただけではトラフィックはフィルタリングされません。
 - **誤ったラベルを選択する。** 分離を前提とする前に、ポリシーのセレクターと実行中のPodラベルを比較してください。
 - **セレクターを別々のピア項目に入れる。** 項目を分けると選択肢となり、より広いアクセスを許可することがあります。名前空間とPodの両方を一致させる場合は、同じ項目にまとめてください。
 - **2つ目のポリシーが1つ目で許可されたトラフィックを拒否すると考える。** 許可は加算されます。Podを選択するすべてのポリシーを確認してください。
 - **もう一方の方向を忘れる。** Pod間通信では、分離された送信元のEgressと宛先のIngressの両方で許可する必要があります。
 - **意図せずピアやポートを空のままにする。** ピアまたはポートの制約がないと、そのルールですべてのピアまたはポートが許可されることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ポリシーが選択するPodを特定し、どの方向が分離されるか判断します。
 - 許可が累積することを踏まえて、複数のポリシーを組み合わせた効果を把握します。
 - 同じピア内の名前空間セレクターとPodセレクターを含め、ピアセレクターを正しく読み取ります。
 - 接続に送信元のEgress許可と宛先のIngress許可の両方が必要か判断します。
 - 適用には、NetworkPolicyをサポートするネットワークプラグインが必要であることを理解します。
+:::
 
 ## まとめ
 
@@ -112,3 +135,8 @@ kubectl get networkpolicy -n payments -o yaml
 - ポリシーは許可されるトラフィックを加算し、別のポリシーによる許可を取り消しません。
 - 送信元のEgressと宛先のIngressが分離されている場合は、両側のポリシーが関係します。
 - クラスター内でセレクター、プラグインのサポート状況、実際のトラフィックを検証します。
+
+:::predict `api` Podを選択するNetworkPolicyは、TCP 8080で`web` PodからのIngressを許可しています。ポリシーは受け付けられ、ラベルも一致しますが、無関係な名前空間からのAPI呼び出しが引き続き成功します。セレクターを変更する前に解決すべき別の原因は何ですか？
+
+クラスターのネットワークプラグインがNetworkPolicyを適用することを確認します。APIに受け付けられ、ラベルが一致しても、パケットがフィルタリングされる証拠にはなりません。導入済み実装と適用機能を確認し、制御された送信元Podからテストしながら、ポリシー選択とプラグインの動作を調べます。
+:::

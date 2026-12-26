@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.4b
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.4
 lang: zh-hans
 title: 持久化应用数据的存储声明
 summary: 使用 PVC 将应用 Pod 与存储请求解耦，然后验证绑定和挂载行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A PersistentVolumeClaim (PVC) is a request for storage by a user
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes volumes provide a way for containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区诊所运行一个队列处理器，它将已完成的任务写入容器本地路径。更换节点期间，Pod 在其他位置重新创建，队列数据随之消失。平台工单要求提供能在 Pod 替换后保留数据的持久化存储，同时让应用清单不依赖特定供应商的磁盘名称。本课将创建存储请求、检查绑定、挂载声明，并梳理管理员在关闭变更前必须验证的事项。
+:::
 
 ## 需要了解的内容
 
@@ -89,22 +112,26 @@ spec:
 
 PVC 不是备份。复制、快照、恢复测试和保留策略属于独立的运维控制措施。考试可能会问哪种机制能在 Pod 替换后保留数据，但实际运维还要考虑后端故障后如何恢复数据。应将它们视为不同的问题，不要根据 Bound 状态推断已有备份保障。
 
-## 常见问题
+:::predict `queue-data` 声明处于 `Bound`，Pod 也处于 Running，但 worker 在写入 `/var/lib/queue` 时报告 `permission denied`；进程以 UID 1001 运行，卷也挂载在该路径。哪些证据可以区分绑定失败和应用访问失败？
+检查 Pod 的卷挂载和事件，然后将挂载目录的所有权与权限同 UID 1001 及存储驱动程序行为进行对照。`Bound` 表示声明已匹配存储，Running 表示 Pod 已启动，但两者都不能证明进程可以写入。挂载路径仍可能有误，不过报告路径与声明的挂载位置一致时，应优先检查文件系统访问。先以应用身份进行受控写入验证，再考虑更改声明容量、访问模式或删除数据。
+:::
 
+:::warning 常见问题
 - **习惯性地为临时数据选择 PVC。** 临时缓存可以使用 `emptyDir`；持久化配置会增加生命周期和调度方面的约束。
 - **认为 Bound 就能证明应用可以访问。** 检查 Pod 挂载，并验证一次具有代表性的应用写入。
 - **假设每个集群都会通过声明创建磁盘。** 动态配置需要适用的 StorageClass 和配置程序。
 - **删除故障 Pod 时一并删除声明。** 声明可能持有有价值的状态，删除它可能触发回收行为。
 - **让独立副本共用一个声明。** 共享写入前，请确认访问语义和应用一致性。
 - **挂载到已打包的应用文件目录上。** 选择不会遮蔽镜像必需内容的数据路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分命名空间级别的 PVC 请求和集群级别的 PV 资源。
 - 判断是否可以通过 StorageClass 使用动态配置。
 - 通过 Pod 卷和名称匹配的容器挂载来连接声明。
 - 根据存储类、容量、访问模式和事件诊断 Pending 声明。
 - 区分 Pod 替换、声明删除和备份策略。
+:::
 
 ## 总结
 

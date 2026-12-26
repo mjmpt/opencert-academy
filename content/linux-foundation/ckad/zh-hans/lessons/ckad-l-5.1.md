@@ -1,14 +1,37 @@
 ---
 id: ckad-l-5.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.1
 lang: zh-hans
 title: 使用 NetworkPolicy 控制 Pod 流量
 summary: 选择 Pod，隔离入口或出口流量，并分析可叠加的 NetworkPolicy 规则。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - NetworkPolicies allow you to specify rules for traffic flow
+- url: https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+  title: Declare Network Policies (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - declare network policies that govern how pods communicate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家小型支付公司在同一个 Kubernetes 集群中运行公共 Web 层和内部 API。一次安全审查发现，目前任何 Pod 都可以连接到 API 端口。平台团队必须将 API 的入口流量限制为仅允许来自 Web 层，同时保留 DNS 和必要的监控流量。他们需要一个能选中预期 Pod 的策略，并且能够在不假设所有集群网络都会强制执行策略的前提下验证它。
+:::
 
 ## 需要了解的内容
 
@@ -88,22 +111,22 @@ kubectl get networkpolicy -n payments -o yaml
 | 隔离命名空间中的所有 Pod | `podSelector: {}` | 所选方向应用范围较广的默认拒绝 |
 | 允许带标签的命名空间 | `namespaceSelector` | 除非进一步缩小范围，否则每个匹配的 Pod 都可以作为对端 |
 
-## 常见问题
-
+:::warning 常见问题
 - **把 apply 成功当作策略已执行。** 检查网络插件并测试数据包路径。仅将对象保存到 API 中不会过滤流量。
 - **选择了错误的标签。** 在依赖隔离效果前，将策略选择器与正在运行的 Pod 标签进行比较。
 - **将选择器放在不同的对端项中。** 不同项表示可选条件，可能会授予更广泛的访问权限。当命名空间和 Pod 选择器都必须匹配时，应将它们放在同一项中。
 - **以为第二个策略会拒绝第一个策略允许的流量。** 允许规则会累加。应检查所有选中这些 Pod 的策略。
 - **忘记检查另一个方向。** 当源 Pod 的出口流量和目标 Pod 的入口流量都处于隔离状态时，两者都必须允许 Pod 到 Pod 的流量。
 - **意外留下空的对端或端口限制。** 缺少对端或端口约束时，该规则可能会允许所有对端或所有端口。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别策略选中的 Pod，并确定哪个方向会变为隔离状态。
 - 推导多个策略的合并效果，记住允许的流量会累加。
 - 正确解读对端选择器，包括放在同一个对端中的命名空间和 Pod 选择器。
 - 判断某个连接是否需要同时获得源端出口许可和目标端入口许可。
 - 认识到策略是否执行取决于网络插件是否支持。
+:::
 
 ## 总结
 
@@ -112,3 +135,8 @@ kubectl get networkpolicy -n payments -o yaml
 - 多个策略会累加允许的流量，一个策略不会取消另一个策略的许可。
 - 当源端出口流量和目标端入口流量都处于隔离状态时，双方的策略都很重要。
 - 应在集群中验证选择器、插件支持情况和实际流量。
+
+:::predict NetworkPolicy 选择了 `api` Pod，并允许来自 `web` Pod、目标端口为 TCP 8080 的入口流量。策略已被接受，标签也匹配，但来自另一个无关命名空间的 API 调用仍然成功。在修改 selector 前，必须先排除哪种其他解释？
+
+确认集群网络插件是否执行 NetworkPolicy。API 接受对象和标签匹配都不能证明数据包过滤已经生效。确认已安装的实现及其策略执行支持，然后从受控源 Pod 测试，同时检查策略选择情况和插件行为。
+:::

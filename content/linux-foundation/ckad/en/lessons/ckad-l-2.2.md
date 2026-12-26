@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments team changes the API image during a scheduled maintenance window. The manifest applies cleanly, but new Pods fail readiness because the image uses a renamed health endpoint. The administrator needs to recognize the Deployment and ReplicaSet relationship, inspect rollout status, and return to the last working revision without deleting healthy Pods by hand. This lesson uses declarative updates and controller evidence to make the change reviewable.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,26 @@ Changing a Deployment image updates the template and creates a rollout. Deleting
 
 The controller acts on a desired state, not on a release ticket or an image registry event. Updating the Pod template creates a new ReplicaSet and starts reconciliation. Scaling the Deployment changes the desired replica count, but does not by itself create a new revision. A rollout can pause when progress stops, for example when new Pods cannot become ready or a quota prevents scheduling. Inspect the Deployment conditions and ReplicaSet events before changing the strategy. `maxUnavailable` and `maxSurge` bound the temporary availability and extra-Pod tradeoff for a rolling update. Their values must fit the workload's replica count and available cluster capacity. A zero value for one field has specific behavior, so use the API documentation rather than assuming it means the same thing for both fields.
 
-## Common pitfalls
+:::predict The new Deployment revision is available in the ReplicaSet list, but its Pods are not Ready and the rollout has stopped progressing. The image pull succeeds and events show readiness probe failures. Is rolling back the first diagnostic step?
+No. The evidence points to a running revision whose readiness contract is failing, rather than a missing image. Inspect the Pod events, configured path and port, and application response first. If the revision is confirmed bad or the change window requires recovery, roll back deliberately and then correct the template. A revision number alone does not explain the failure.
+:::
 
+:::warning Common pitfalls
 - **Treating a successful apply as a successful rollout.** Wait for rollout status and inspect available replicas.
 - **Deleting failed Pods repeatedly.** Their ReplicaSet recreates them with the same faulty template.
 - **Undoing without checking data effects.** Template rollback does not reverse database or queue changes.
 - **Assuming history revisions map to every edit.** Template changes create revisions; scale changes alone do not.
 - **Setting aggressive availability bounds to speed release.** More unavailable replicas can reduce service capacity.
 - **Changing a Deployment selector during an update.** Selectors are a stable ownership contract and should not be mutated.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace Deployment ownership through ReplicaSets to Pods.
 - Identify which edits create a new Pod template revision.
 - Explain how surge and unavailable bounds affect a rolling update.
 - Use rollout status and history to verify or recover an update.
 - Distinguish deleting a Pod from reverting the Deployment template.
+:::
 
 ## Summary
 

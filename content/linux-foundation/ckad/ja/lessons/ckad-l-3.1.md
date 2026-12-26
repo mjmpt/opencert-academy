@@ -1,14 +1,37 @@
 ---
 id: ckad-l-3.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.1
 lang: ja
 title: 廃止された API バージョンをアップグレード前に置き換える
 summary: 廃止された API バージョンをアップグレード前に置き換えます。意図を明確にした変更を行い、変更後のリソースを確認して、結果を検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/using-api/deprecation-guide/
+  title: Deprecated API migration guide
+  checked: '2026-12-12'
+  expect:
+  - the old API is deprecated and eventually removed
+- url: https://kubernetes.io/docs/concepts/overview/kubernetes-api/
+  title: The Kubernetes API
+  checked: '2026-12-12'
+  expect:
+  - The Kubernetes API lets you query and manipulate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売企業の本番前クラスターで、Kubernetes のアップグレード後にマニフェストが拒否されました。そのマニフェストには、以前のクラスターでは受け付けられていた API バージョンが引き続き宣言されています。運用チケットでは、サポートされているバージョンを特定し、オブジェクトのフィールドを移行して、同じ廃止の影響が本番環境に及ぶ前に保存済みリソースを確認することが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -83,20 +106,71 @@ API バージョンを変更すると、デフォルト値や検証ルールが�
 
 リソースの移行後は、新しいソースと提供中の稼働オブジェクトの両方を確認してください。リポジトリを再度検索し、削除されたバージョンが残っていないことを確認します。レンダリング済みのチャートを確認し、ワークロードコントローラーがリソースを受け付けることを確かめてください。大規模な環境では、各クラスターのバージョンと拡張機能の構成に対してディスカバリーの確認を繰り返します。マニフェストがサポートするバージョン範囲を明確にするため、簡潔な互換性マトリックスを維持してください。
 
-## よくある落とし穴
+:::predict 変換後の Ingress は `networking.k8s.io/v1` で server-side dry run に合格しましたが、route にアドレスがなく、controller のイベントには設定された class が処理対象ではないと表示されています。残った症状の原因は API バージョンの移行ですか。
+いいえ。dry run の結果は API server がリソースの形式を受け付けることを裏付けています。controller のイベントは、API 検証後の処理または class 設定を示しています。導入済みの controller と意図した IngressClass を確認してから route をテストします。別の controller 選択の問題に対処するために、正しく移行したスキーマを元に戻さないでください。
+:::
 
+```oca-lab
+{
+  "id": "ckad-3-1-ingress-api-migration-triage",
+  "type": "branch",
+  "title": "Ingress 移行の失敗を解決する",
+  "prompt": "API と controller の証拠を使い、安全な移行手順を選んでください。",
+  "start": "api-error",
+  "nodes": {
+    "api-error": {
+      "prompt": "マニフェストの apply で networking.k8s.io/v1beta1 は提供されていないと報告されました。現在の API discovery では networking.k8s.io/v1 に Ingress が表示されています。再試行の前に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "旧 Ingress スキーマと現在のスキーマを比較して backend と path のフィールドを更新し、対象クラスターに対して server-side dry run を行う。",
+          "next": "runtime",
+          "verdict": "best",
+          "outcome": "API グループとスキーマを合わせて移行した",
+          "explain": "discovery から、この種類のリソースは別バージョンで引き続き利用できることが分かります。移行時にはスキーマの変更も考慮し、server-side validation で保存前に対象 API に対する妥当性を確認します。"
+        },
+        {
+          "label": "apiVersion の文字列だけを変更し、直ちに本番環境へ apply する。",
+          "verdict": "avoid",
+          "outcome": "フィールドの非互換性と対象環境での動作を未確認のまま残した",
+          "explain": "置き換え先のバージョンではフィールド構造が異なる場合があります。変更プロセスを通じて適用する前に、変換したオブジェクトを対象 API で検証します。"
+        }
+      ]
+    },
+    "runtime": {
+      "prompt": "変換したリソースは server-side dry run に合格し、apply されました。controller のイベントには IngressClass が処理対象ではないと表示されています。次の対応では、どの証拠を確認すべきですか。",
+      "choices": [
+        {
+          "label": "意図した IngressClass と導入済み controller の設定を調べ、controller の状態と route の動作を確認する。",
+          "verdict": "best",
+          "outcome": "controller の選択問題を該当する層で扱った",
+          "explain": "API が受け付けたことは、controller がそのオブジェクトを所有する証拠にはなりません。イベントは class の処理境界を示しているため、その設定を調べ、生成された route の動作を確認します。"
+        },
+        {
+          "label": "route にアドレスがないため、削除された beta apiVersion に戻す。",
+          "verdict": "avoid",
+          "outcome": "実行時の別の症状を API ライフサイクルの問題と誤診した",
+          "explain": "対象 API は変換済みオブジェクトをすでに受け付けています。提供されていないバージョンに戻すと最初の失敗が再発し、リソースを controller に処理させる設定も行われません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 置き換え先のスキーマが変わっているのに、apiVersion だけを置き換えること。現在のスキーマに合わせてフィールドを移行してください。
 - どのクラスターも同じ API を提供していると考えること。対象クラスターでディスカバリーを確認してください。
 - CRD がない状態を、組み込み API の削除と取り違えること。インストール済みの拡張機能を確認してください。
 - スキーマエラーと認可拒否を混同すること。API エラーの全文を確認してください。
 - 稼働中のオブジェクトだけを修正し、デプロイ自動化にある古いソーステンプレートを残すこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - マニフェストやエラーに記載された API グループ、バージョン、種類を特定します。
 - サポートされる API バージョンを、問題に示された Kubernetes バージョンと比較します。
 - フィールドが変わっている場合は、バージョンだけでなくスキーマも更新します。
 - API の廃止と、拡張機能の不足、無効なフィールド、認可エラーを区別します。
+:::
 
 ## まとめ
 

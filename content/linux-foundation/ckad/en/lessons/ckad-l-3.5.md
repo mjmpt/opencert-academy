@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer deploys a checkout API before a seasonal campaign. The Deployment reports three desired replicas, but only one is Ready. The Service exists and DNS resolves, yet requests intermittently return errors. The incident ticket includes a recent image change and a node replacement. The application team asks for a restart, while the platform engineer needs evidence that distinguishes a bad container, a failed probe, a scheduling issue, and a network path problem.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,31 @@ The second check matters. Ready Pods that do not appear in the EndpointSlice sug
 | Many workloads fail on one node | Node or shared runtime | Node conditions and node events |
 | DNS resolves, connection fails | Port, endpoint, policy | Listener, targetPort, NetworkPolicy |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a backoff label as the root cause.** Read termination state, events, and previous logs first.
 - **Restarting before collecting evidence.** A restart can clear the most useful failure context. Capture status and logs first.
 - **Assuming a Service object means traffic has a destination.** Inspect EndpointSlices and readiness.
 - **Using logs as the only evidence.** Scheduling and mount failures can happen before the application process writes anything.
 - **Changing several variables at once.** Make one targeted correction, then compare the same status indicators.
 - **Confusing API acceptance with recovery.** Wait for rollout convergence and exercise the real request path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose commands that separate scheduling, image, process, probe, and service symptoms.
 - Use events and previous container logs to identify recent failures.
 - Trace a Deployment through ReplicaSets and Pods before editing it.
 - Verify Services through selectors and ready endpoints, not object existence alone.
+:::
+
+For this checkout incident, two plausible explanations compete. The application may read the wrong configuration filename, or the Service may route to Pods that are not ready. A successful ConfigMap mount says Kubernetes attached the volume, but it does not prove that the mounted key has the name expected by the process. The previous application log identifies the missing path. The Pod template and ConfigMap contents show whether that filename exists. Separately, a ready Pod absent from the EndpointSlice would keep the traffic path broken even after the process starts. Verify both process configuration and selected backends before closing the ticket. This is stronger than treating a passing rollout as end-to-end recovery.
+
+Failure scope also changes the likely cause. If only new replicas fail after a Deployment revision, compare the new template, image, environment, volume mounts, and probe settings with the last known healthy revision. If old and new replicas fail together, look for a shared dependency, node condition, or namespace policy. If application logs are silent, that is not proof that the process did nothing. Scheduling, image retrieval, volume setup, and sandbox creation can fail before application output exists. Use events for those stages. Preserve object names and timestamps so observations can be matched against rollout history.
+
+An operational correction should be narrow and reversible. Fix a confirmed filename mismatch in the maintained source and follow the team's change path. Do not edit a live Pod by hand when its controller will recreate it from a template. After applying the reviewed change, check rollout status, Pod readiness, EndpointSlices, and a controlled request. If the endpoint list remains empty, return to selector and readiness evidence instead of repeating the same configuration change. This sequence makes each result useful for deciding the next step.
+
+:::predict The checkout rollout is Ready, but its Service EndpointSlice contains no addresses; what evidence should you inspect before declaring the user request path recovered?
+Compare the Service selector with ready Pod labels, then verify the target port and perform a controlled request through the approved path.
+:::
 
 ## Summary
 

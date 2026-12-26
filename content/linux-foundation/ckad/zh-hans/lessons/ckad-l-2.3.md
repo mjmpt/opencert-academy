@@ -1,14 +1,42 @@
 ---
 id: ckad-l-2.3
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.3
 lang: zh-hans
 title: 使用 Helm 安全部署 chart
 summary: 使用 Helm 安全部署 chart。谨慎执行变更，检查生成的资源，并验证结果。
+origin: ai-draft
+sources:
+- url: https://helm.sh/docs/intro/using_helm/
+  title: Using Helm
+  checked: '2026-12-12'
+  expect:
+  - This guide assumes you are familiar with charts, repositories, and releases
+- url: https://kubernetes.io/docs/reference/tools/
+  title: Kubernetes tools reference
+  checked: '2026-12-12'
+  expect:
+  - Helm is a tool for managing packages
+- url: https://kubernetes.io/docs/reference/glossary/
+  title: Kubernetes glossary
+  checked: '2026-12-12'
+  expect:
+  - a reproducible way of creating and sharing Kubernetes applications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性软件公司已统一其 API 容器，但各团队仍在手动编写 Kubernetes 清单。平台团队为暂存环境的发布选定了一个现有 Helm chart。你的任务是使用明确的 release 名称安装该软件包，检查渲染后的资源，并使用相同配置进行推广，同时避免混淆 chart 与正在运行的 release。
+:::
 
 ## 需要了解的内容
 
@@ -70,20 +98,50 @@ namespace 用于组织命名空间范围的资源和访问边界，但并不会�
 
 限时考试中，输入命令前先阅读要求的结果。如果题目要求部署现有软件包，应确定合适的 Helm 操作，并保留指定的 chart 和 release 详情。避免更改无关资源。包含最终状态检查的简洁命令序列更安全，因为每一步都会单独显示错误，并为修正留出时间。
 
-## 常见问题
+:::predict Helm 报告 release `catalog-staging` 已部署，但 Deployment 没有 Ready 副本，Pod 报告镜像拉取错误。Helm 操作成功是否证明应用已成功发布？
+不能。Helm 记录了 release 操作，但 Kubernetes 工作负载证据表明镜像无法拉取。检查渲染后的镜像引用、registry 访问权限和 Pod 事件。对同一 release 重复安装无法修复错误或无法访问的镜像。修正问题后，升级同一 release，并单独验证控制器是否已收敛。
+:::
 
+```oca-lab
+{
+  "id": "ckad-2-3-catalog-helm-triage",
+  "type": "branch",
+  "title": "排查 Chart 发布问题",
+  "prompt": "区分 Helm release 状态与 Kubernetes 运行时证据。",
+  "start": "release",
+  "nodes": {
+    "release": {
+      "prompt": "Helm status 显示已部署，但 catalog Deployment 没有 Ready 副本。Pod 事件显示渲染后的镜像出现 ImagePullBackOff。首先应调查什么？",
+      "choices": [
+        {"label": "检查渲染后的镜像名称和标签，然后核实获批的 registry 访问权限以及准确的 Pod 事件消息。", "next": "fix", "verdict": "best", "outcome": "直接调查发生故障的运行时层", "explain": "release 已存在，但 Kubernetes 无法获取镜像。渲染后的配置和 Pod 事件可以帮助区分镜像名称错误或缺少标签，与 registry 授权或可用性问题。"},
+        {"label": "使用相同的 release 名称和值文件反复运行 helm install，直到 Pod 变为 Ready。", "verdict": "avoid", "outcome": "观测到的镜像拉取故障仍未查明", "explain": "重复安装不会修正无效的镜像引用或访问故障，而且该 release 名称已经存在。更改 release 之前，应先诊断报告的镜像拉取问题。"}
+      ]
+    },
+    "fix": {
+      "prompt": "Chart values 中包含已过时的镜像标签。平台团队已批准标签 4.2.1。应如何修正并检查现有的 staging release？",
+      "choices": [
+        {"label": "修改获批的 values 输入，使用固定的 Chart 版本升级现有 release，然后检查 Helm 状态和 Deployment rollout。", "verdict": "best", "outcome": "同一 release 获得可审查的修正", "explain": "升级会保留 release 标识，并明确记录预期的 values 变更。随后确认 Ready 副本数量和有代表性的 staging 响应，因为 Helm 状态与应用健康需要分别检查。"},
+        {"label": "删除 namespace 并创建新的 release，但不记录所用的 Chart 版本或 values。", "verdict": "avoid", "outcome": "无关资源和变更证据面临风险", "explain": "删除 namespace 的影响范围远大于修正一个镜像值，还可能移除无关对象。未固定版本的新安装也会降低可复现性。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - 安装前没有检查 chart 版本。固定并记录获批的软件包版本。
 - 在错误的 namespace 中重复使用 release 名称。检查目标 namespace 和现有 release。
 - 认为 Helm 成功就代表 Pod 已就绪。验证 Kubernetes rollout 和应用健康状态。
 - 在普通 values 文件中存储凭据。使用获批的 Secret 处理方式。
 - 将回滚视为撤销数据库副作用。应先检查应用兼容性。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据安装、升级、检查或回滚选择对应的 Helm 命令。
 - 区分 chart 软件包和具名 release。
 - 固定 chart 版本，并提供目标 values 和 namespace。
 - 分别验证 release 状态和 Kubernetes 工作负载健康状态。
+:::
 
 ## 总结
 

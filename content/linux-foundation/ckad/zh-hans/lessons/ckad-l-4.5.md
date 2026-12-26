@@ -1,14 +1,37 @@
 ---
 id: ckad-l-4.5
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.5
 lang: zh-hans
 title: ConfigMaps 用于应用程序配置
 summary: 在 ConfigMaps 中存储非机密设置，并将所选值作为环境变量或文件供容器使用。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/configmap/
+  title: ConfigMaps (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - store non-confidential data in key-value pairs
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+  title: Configure a Pod to Use a ConfigMap
+  checked: '2026-12-12'
+  expect:
+  - Configure a Pod to Use a ConfigMap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区新闻服务将编辑端点和缓存时长保存在镜像文件中。当前，常规配置变更需要重新构建并推广应用程序镜像，导致无害的更改也要延迟。平台团队希望使用一个有版本记录的配置对象，让指定容器能够使用它，并在发布期间验证配置。
+:::
 
 ## 您需要了解的内容
 
@@ -112,8 +135,7 @@ spec:
 | ConfigMap 卷 | 应用程序读取配置文件 | 投射的文件最终会更新 | 应用程序可能不会重新加载；挂载可能遮住文件 |
 | ConfigMap `subPath` 挂载 | 必须让单个文件出现在确切路径 | 不会自动接收更新 | 更改后需要重启 Pod |
 
-## 常见问题
-
+:::warning 常见问题
 - **将凭据放入 ConfigMap。** ConfigMap 用于存储非机密数据。敏感值应使用 Secret。
 - **期望环境变量自动刷新。** 环境变量在容器启动时固定。请滚动更新 Pod 以使用新值。
 - **挂载到已有内容的目录上。** 挂载可能会遮住镜像中的文件。请选择专用路径。
@@ -121,12 +143,13 @@ spec:
 - **将 `envFrom` 用于包含无关键的 ConfigMap。** 所有符合条件的键都会被导入。如果 ConfigMap 由多个用途共享，请优先使用显式引用。
 - **将 API 接受更新与应用程序采用配置混为一谈。** 请验证 Pod 和应用程序状态，而不只是检查 ConfigMap 对象。
 - **键名含义模糊。** 请保持名称稳定且含义明确，尤其是在多个团队共同负责相邻设置时。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 要识别 ConfigMap 如何将非机密配置与镜像内容分离。给定一个清单时，判断数据是通过环境变量还是文件传递给容器。明确选择键，将 ConfigMap 挂载为卷，并理解为什么更新 ConfigMap 后现有环境不会改变。检查 ConfigMap 是否位于 Pod 所在的命名空间中，并确认引用的键名完全匹配。对于文件更新，请考虑应用程序是否会重新加载数据，以及 subPath 是否会阻止投射数据更新。
 
 ConfigMap 用于存储非机密字符串配置。Pod 可以将键作为环境变量使用，也可以将其作为文件放在挂载卷中。要更改环境变量值，需要使用新的容器；subPath 挂载的文件不会自动接收投射数据更新。请让 ConfigMap 专用于特定用途，在适当路径挂载，并验证发布和应用程序行为。
+:::
 
 ## 总结
 
@@ -135,3 +158,8 @@ ConfigMap 用于存储非机密字符串配置。Pod 可以将键作为环境变
 - ConfigMap 卷会将键投射为文件，而挂载可能会遮住镜像中的现有文件。
 - 要更改环境变量，需要替换 Pod；`subPath` 文件不会自动更新。
 - 更改配置后，请验证发布和应用程序行为。
+
+:::predict Deployment 在 ConfigMap 更新后仍显示 Ready，但诊断端点显示旧的功能模式，Pod 环境中仍有 `MODE=legacy`。现在 ConfigMap 中是 `MODE=stable`。哪种机制能解释这些证据，管理员接下来应验证什么？
+
+进程环境是在容器启动时设置的，因此更新 ConfigMap 不会改变现有环境。确认 Pod 使用了预期的 ConfigMap 键，然后滚动更新以替换 Pod，并验证新进程环境和应用响应。
+:::

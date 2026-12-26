@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.1
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.1
 lang: zh-hans
 title: 为门诊排班服务构建可复现的镜像
 summary: 镜像构建输入与运行时执行。将此模式应用于具体的 Kubernetes 工作负载，并验证其运行时行为。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+- url: https://kubernetes.io/docs/concepts/workloads/pods/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - a group of one or more containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性门诊集团有一个排班 API，它在开发人员的笔记本电脑上运行正常，但在节点更换后失败。该镜像使用了未固定版本的基础镜像构建，并依赖构建上下文中遗留的一个文件。发布工单要求使用可重复构建的镜像、缩小运行时范围，并确保 Kubernetes Pod 能够拉取已发布的制品，且不会继承构建时凭据。
+:::
 
 ## 您需要了解的内容
 
@@ -98,21 +121,25 @@ kubectl describe pod -n clinic -l app=scheduler
 | 拉取策略 | 运行时何时查询镜像仓库 | 节点可以使用本地副本吗？ |
 | Pod 事件 | 观察到的调度或拉取结果 | 为什么这个容器尚未启动？ |
 
-## 常见陷阱
+:::predict `clinic` 调度器 Deployment 有两个 Pod 处于 `ImagePullBackOff`；最新 Pod 事件显示 `unauthorized: authentication required`，镜像引用是已记录的摘要，而且另一个命名空间能够拉取同一摘要。管理员应先检查什么证据？这能排除什么情况？
+检查 `clinic` 命名空间是否有预期的 imagePullSecret，以及 Pod 模板或其 ServiceAccount 是否引用了该 Secret。事件表明这是注册表授权失败。另一个命名空间能够成功拉取，说明该摘要存在；已记录的引用也降低了拼写错误的可能性。命名空间级凭据不会自动提供给此 Pod。确认 Secret 类型和仓库访问权限，然后观察新的拉取尝试和滚动更新。不要通过更改摘要或放宽拉取策略来掩盖授权问题。
+:::
 
+:::warning 常见陷阱
 - 将 Kubernetes 清单当作构建配方。先构建并发布镜像，再设置 Pod 模板引用。
 - 将整个代码仓库复制到构建上下文。限制构建输入，并排除制品中不需要的本地文件。
 - 在后续镜像层中删除密钥。从一开始就让凭据远离镜像层，并使用受支持的密钥挂载方式进行构建时访问。
 - 假设可变的发布标签标识不可变字节。当准确的制品身份很重要时，请部署已记录的摘要。
 - 运行时仍无法拉取镜像时就查看应用程序日志。请先查看 Pod 事件，仅在容器创建后检查进程输出。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分镜像构建、Pod 执行和镜像仓库获取。
 - 解读完整镜像引用，并说明标签和摘要的作用。
 - 选择或解读镜像拉取策略，避免将其与授权混淆。
 - 根据事件和命名空间范围内的凭据诊断 Pod 拉取失败。
 - 更改 Pod 模板后验证 Deployment 滚动更新。
+:::
 
 ## 总结
 

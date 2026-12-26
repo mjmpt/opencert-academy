@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company installs an approved certificate operator in a test cluster. The operator adds a `CertificateRequest` custom resource. A developer submits one, but it stays in a waiting state and no Secret appears. The change ticket asks the application team to create a CRD manually. The platform engineer must determine whether the API type exists, whether a controller is installed, and which namespace and fields the operator expects.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,44 @@ This example illustrates the workflow and is not a universal CertificateRequest 
 
 Treat a custom resource as an API contract with its own lifecycle. Before applying an example manifest, inspect the installed CRD for its served versions, scope, and schema. A resource can be namespaced or cluster-scoped, and the same-looking object name does not tell you which scope applies. Check whether the operator is installed and healthy, then read its status conditions and events after creating the custom resource. The CRD makes the type available to the API server; the controller is the component that observes objects and performs reconciliation. If the controller is absent or failing, the object can be accepted by the API and still have no practical effect. Plan upgrades with the operator's documented compatibility and conversion behavior.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming a CRD is a controller.** The API type can exist while no process implements its behavior.
 - **Guessing the API group or plural.** Discover resources and inspect the CRD first.
 - **Treating every custom resource as namespaced.** Read the CRD’s scope before choosing a namespace.
 - **Copying a sample from another operator version.** Check the installed served version and schema.
 - **Deleting a CRD to clean up one object.** This can affect every custom object of that type.
 - **Recreating an accepted object when reconciliation is blocked.** Read status, events, controller health, and referenced objects.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a CRD, a custom resource, and the controller that acts on it.
 - Discover resource group, plural, scope, and version with kubectl.
 - Explain why an accepted object may remain unreconciled.
 - Inspect status and controller health before changing an extension installation.
+:::
+
+:::predict A namespaced report custom resource is accepted but has no status update; the controller log records a forbidden update on that resource kind. What should the administrator inspect next?
+Inspect the controller ServiceAccount’s Role or ClusterRole bindings for the specific update permission on the report resource, scoped to the namespace where possible.
+:::
+
+```oca-lab
+{
+  "id": "ckad-41-report-controller-triage",
+  "type": "branch",
+  "title": "Trace a stalled report resource",
+  "start": "accepted",
+  "nodes": {
+    "accepted": {"prompt": "The report custom resource exists, but status has not changed. The controller is running. What evidence do you collect before proposing a change?", "choices": [
+      {"label": "Inspect the stored object, events, and controller log for the same object and timestamp", "verdict": "best", "outcome": "You can separate validation, reconciliation, and downstream failures.", "explain": "Acceptance alone does not prove reconciliation. Correlated object state, events, and controller output identify the stage that stopped.", "next": "forbidden"},
+      {"label": "Delete and recreate the custom resource immediately", "verdict": "avoid", "outcome": "The failure may recur and useful evidence may be lost.", "explain": "Recreation does not diagnose a delayed or denied reconciliation. Capture current evidence first."}
+    ]},
+    "forbidden": {"prompt": "The controller log identifies a forbidden status update on the report kind. Which follow-up is appropriate?", "choices": [
+      {"label": "Grant the controller cluster-admin so reconciliation can proceed", "verdict": "avoid", "outcome": "This grants unrelated authority and obscures the exact missing permission.", "explain": "One denied operation does not justify broad access. Confirm the ServiceAccount, verb, resource, and scope."},
+      {"label": "Inspect ServiceAccount bindings for the narrow status update permission, then propose a scoped reviewed correction", "verdict": "best", "outcome": "The investigation follows the explicit authorization failure with least-scope evidence.", "explain": "Verify the binding and resource scope, then observe whether the same object reconciles after an approved correction."}
+    ]}
+  }
+}
+```
 
 ## Summary
 

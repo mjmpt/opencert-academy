@@ -1,14 +1,38 @@
 ---
 id: ckad-l-2.2
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.2
 lang: zh-hans
 title: 管理 Deployment 和滚动更新
 summary: 安全地更改 Deployment 模板、监控发布进度，并从有问题的修订版本恢复。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
+  title: ReplicaSets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - maintain a stable set of replica Pods running
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 支付团队在计划的维护窗口期间更改 API 镜像。清单顺利应用，但新 Pod 因镜像使用了重命名后的健康检查端点而未能通过就绪检查。管理员需要了解 Deployment 与 ReplicaSet 的关系、检查发布状态，并恢复到上一个正常工作的修订版本，而无需手动删除健康的 Pod。本课使用声明式更新和控制器证据，使更改过程可供审查。
+:::
 
 ## 需要了解的内容
 
@@ -71,22 +95,26 @@ kubectl -n prod rollout status deployment/payments-api --timeout=120s
 
 控制器根据期望状态执行操作，而不是根据发布工单或镜像仓库事件执行。更新 Pod template 会创建新的 ReplicaSet 并启动协调过程。调整 Deployment 的副本数只会改变期望副本数，本身不会创建新 revision。如果新 Pod 无法变为 ready，或 quota 阻止其调度，rollout 可能因进度停滞而暂停。修改策略前，先查看 Deployment conditions 和 ReplicaSet events。rolling update 中，`maxUnavailable` 和 `maxSurge` 用于限制可用性变化与额外 Pod 数量之间的取舍。其值应符合副本数和集群可用容量。两个字段设为零时的行为并不相同，因此应查阅 API 文档，不能假设含义一致。
 
-## 常见问题
+:::predict 新 Deployment 修订版本已出现在 ReplicaSet 列表中，但其 Pod 未处于 Ready 状态，滚动更新也停止了。镜像拉取成功，事件显示就绪探针失败。回滚是首要诊断步骤吗？
+不是。现有证据指向一个正在运行但就绪条件失败的修订版本，而不是镜像缺失。先检查 Pod 事件、配置的路径和端口，以及应用响应。如果确认该修订版本有问题，或变更窗口要求恢复，再有计划地回滚，然后修正模板。仅凭修订版本号无法解释故障。
+:::
 
+:::warning 常见问题
 - **把成功应用配置视为成功发布。** 请等待发布状态，并检查可用副本数。
 - **反复删除失败的 Pod。** 它们所属的 ReplicaSet 会使用相同的故障模板重新创建 Pod。
 - **未检查数据影响就撤销更新。** 模板回滚不会撤销数据库或队列中的更改。
 - **假设每次编辑都对应一个历史修订版本。** 模板更改会创建修订版本，单独更改副本数则不会。
 - **设置激进的可用性边界以加快发布。** 更多副本不可用会降低服务容量。
 - **在更新期间更改 Deployment 选择器。** 选择器是稳定的所有权契约，不应修改。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 沿着 ReplicaSet 到 Pod 的关系追踪 Deployment 的所有权。
 - 判断哪些编辑会创建新的 Pod 模板修订版本。
 - 说明突增和不可用数量限制如何影响滚动更新。
 - 使用发布状态和历史记录验证更新或从更新中恢复。
 - 区分删除 Pod 与恢复 Deployment 模板。
+:::
 
 ## 总结
 

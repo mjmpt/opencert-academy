@@ -1,14 +1,37 @@
 ---
 id: ckad-l-1.4c
 exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.4
 lang: zh-hans
 title: 用于临时工作区和共享文件的临时卷
 summary: 为一次性数据选择 Pod 级存储，并了解哪些临时卷类型有各自独立的生命周期规则。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/
+  title: Ephemeral volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Ephemeral volumes are specified inline in the Pod spec
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes volumes provide a way for containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 媒体团队为一个 API Pod 添加了一个生成缩略图的 sidecar。API 将源文件写入共享临时目录，sidecar 在上传前读取这些文件。Pod 被移除后，团队不再需要这些临时文件，但 Pod 运行期间两个容器都必须能看到相同的文件。变更评审必须选择合适的临时卷，并说明它为什么不能替代 API 的持久上传存储。
+:::
 
 ## 需要了解的内容
 
@@ -85,22 +108,26 @@ kubectl -n media exec thumbnail-api -c publisher -- cat /incoming/check.txt
 
 滚动更新可能会在旧 Pod 仍处于终止过程中时创建新 Pod。每个 Pod 都有独立的 `emptyDir`，因此进行中的交接数据不会自动转移到新版本。如果 sidecar 必须跨越滚动更新边界完成工作，就要明确持久化队列，或协调关闭和排空行为。卷源本身不提供应用级的交付保证。
 
-## 常见误区
+:::predict 缩略图发布 sidecar 在 API 容器仍运行时可以读取 `/incoming/check.txt`，但 Pod 在滚动更新期间重新创建后，该文件消失了。这说明共享挂载损坏，还是符合预期的 `emptyDir` 生命周期？
+这是符合预期的生命周期。两个容器共享 Pod 时能够成功读取，说明它们的挂载指向同一个卷。重新创建 Pod 会生成新的 `emptyDir`，先前的文件不会转移。如果文件必须在替换后保留，应将其存入持久化系统，并将临时交接数据与之分开。
+:::
 
+:::warning 常见误区
 - **认为容器重启意味着临时空间会更新。** Pod 可能在容器重启期间继续存在，应依据 Pod 生命周期来判断。
 - **认为临时空间在重新调度后仍会保留。** 替换 Pod 会获得不同的 `emptyDir`。
 - **认为内存介质没有上限。** 它会消耗内存，并影响容器限制和节点压力。
 - **将 Secret 或 ConfigMap 用作数据目录。** 这些数据源用于配置，而不是可变的工作输出。
 - **默认允许两个容器都进行写入。** 只读挂载可以限制辅助容器能够更改的内容。
 - **因为 sidecar 能读取临时输出，就认为它是持久数据。** 共享可见性不会延长卷的生命周期。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 临时文件只需保留在单个 Pod 生命周期内时，选择 `emptyDir`。
 - 说明多个容器如何将同一卷挂载到不同路径。
 - 区分通用临时声明和可复用的 PVC。
 - 考虑内存支持卷的内存消耗和节点放置。
 - 识别何时所谓的临时存储需求实际上是持久性需求。
+:::
 
 ## 总结
 

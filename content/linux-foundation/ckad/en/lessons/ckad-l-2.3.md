@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company has standardized its API container, but each team still hand-writes Kubernetes manifests. The platform team selects an existing Helm chart for the staging release. Your task is to install that package with an explicit release name, inspect the rendered resources, and promote the same configuration without confusing a chart with a running release.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,71 @@ Practice the command pattern in a disposable cluster or a documented lab. Add a 
 
 On the timed exam, read the requested outcome before typing. If it says deploy an existing package, identify which Helm operation is appropriate and preserve the specified chart and release details. Avoid changing unrelated resources. A concise sequence with a final status check is safer than a long command chain because each step exposes its own error and leaves time for correction.
 
-## Common pitfalls
+:::predict Helm reports that release `catalog-staging` is deployed, but the Deployment has zero Ready replicas and its Pods report an image pull error. Did Helm success prove the application rollout succeeded?
+No. Helm recorded a release operation, while Kubernetes workload evidence shows the image could not be pulled. Check the rendered image reference, registry access, and Pod events. Reinstalling the same release will not repair an incorrect or inaccessible image. Once corrected, upgrade the same release and verify controller convergence separately.
+:::
 
+```oca-lab
+{
+  "id": "ckad-2-3-catalog-helm-triage",
+  "type": "branch",
+  "title": "Triage a chart release",
+  "prompt": "Separate Helm release state from Kubernetes runtime evidence.",
+  "start": "release",
+  "nodes": {
+    "release": {
+      "prompt": "Helm status says deployed, but the catalog Deployment has zero Ready replicas. Pod events show ImagePullBackOff for the rendered image. What is the best first investigation?",
+      "choices": [
+        {
+          "label": "Inspect the rendered image name and tag, then check the approved registry access and the exact Pod event message.",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "The failing runtime layer is investigated directly",
+          "explain": "The release exists, but Kubernetes cannot obtain the image. Rendered configuration and Pod events distinguish a typo or missing tag from a registry authorization or availability issue."
+        },
+        {
+          "label": "Run helm install again with the same release name and values file until Pods become Ready.",
+          "verdict": "avoid",
+          "outcome": "The observed pull failure remains unexplained",
+          "explain": "Repeating installation does not change an invalid image reference or access failure, and the release name already exists. Diagnose the reported image pull problem before changing the release."
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "The chart values contain an obsolete image tag. The platform team approved tag 4.2.1. How should the existing staging release be corrected and checked?",
+      "choices": [
+        {
+          "label": "Change the approved values input, upgrade the existing release with its pinned chart version, then inspect Helm status and Deployment rollout.",
+          "verdict": "best",
+          "outcome": "The same release receives a reviewable correction",
+          "explain": "Upgrade preserves the release identity and makes the intended values change explicit. Then confirm Ready replicas and a representative staging response, because Helm state and application health are separate checks."
+        },
+        {
+          "label": "Delete the namespace and create a fresh release without recording which chart version or values were used.",
+          "verdict": "avoid",
+          "outcome": "Unrelated resources and change evidence are put at risk",
+          "explain": "Namespace deletion is broader than correcting one image value and may remove unrelated objects. A fresh unpinned install also weakens reproducibility."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Installing without checking the chart version. Pin and record the approved package version.
 - Reusing a release name in the wrong namespace. Check the target namespace and existing releases.
 - Assuming Helm success means Pods are ready. Verify Kubernetes rollout and application health.
 - Storing credentials in an ordinary values file. Use the approved secret handling path.
 - Treating rollback as reversal of database side effects. Check application compatibility first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the Helm command that matches install, upgrade, inspection, or rollback.
 - Distinguish a chart package from a named release.
 - Pin chart version and supply the intended values and namespace.
 - Verify release state and Kubernetes workload health separately.
+:::
 
 ## Summary
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media team adds a thumbnailing sidecar to an API Pod. The API writes source files to a shared scratch directory, and the sidecar reads them before upload. The team does not need those temporary files after the Pod is removed, but both containers must see the same files while it runs. The change review must select the right ephemeral volume and explain why it is not a substitute for the API’s durable upload store.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,26 @@ For each data path, identify its owner, retention need, and consumers before sel
 
 A rollout can create a new Pod while the old Pod is still terminating. Each Pod has a distinct `emptyDir`, so in-flight handoff data is not automatically transferred between revisions. If the sidecar must finish work across rollout boundaries, persist the queue or coordinate shutdown and drain behavior explicitly. The volume source alone does not provide application-level delivery guarantees.
 
-## Common pitfalls
+:::predict The thumbnail publisher can read `/incoming/check.txt` while the API container remains running, but the file is absent after the Pod is recreated during a rollout. Does this show a broken shared mount or the expected `emptyDir` lifecycle?
+It is the expected lifecycle. A successful read while both containers share the Pod confirms that their mounts refer to the same volume. Recreating the Pod creates a new `emptyDir`; the earlier file is not transferred. If the file must survive replacement, store it in a persistent system and keep scratch handoff separate.
+:::
 
+:::warning Common pitfalls
 - **Assuming container restart means new scratch.** The Pod can remain while a container restarts; reason about Pod lifetime.
 - **Assuming scratch survives rescheduling.** A replacement Pod gets a different `emptyDir`.
 - **Treating a memory medium as unlimited.** It consumes memory and can affect container limits and node pressure.
 - **Using a Secret or ConfigMap as a data directory.** Those sources are intended for configuration, not mutable work output.
 - **Giving both containers writable access by default.** Read-only mounts can narrow what a helper container can change.
 - **Calling temporary output durable because a sidecar reads it.** Shared visibility does not extend the volume lifetime.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `emptyDir` when temporary files should last only for one Pod.
 - Explain how multiple containers mount the same volume under different paths.
 - Distinguish generic ephemeral claims from reusable PVCs.
 - Account for memory-backed volume consumption and node placement.
 - Identify when a scratch requirement is actually a durability requirement.
+:::
 
 ## Summary
 
