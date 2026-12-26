@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
 lang: pl
 title: "Pojęcia doświadczenia, strategii i transformacji"
 summary: "Wyjaśnij doświadczenie, strategię i transformację oraz ich wpływ na decyzje zarządcze."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd zarządu programu
+Zarząd programu cyfrowego analizuje świeżo uruchomiony portal pracowniczy. Dostępność systemu wynosi 99.9%, a mimo to spadła frekwencja na szkoleniach. Dwa działy finansowe po cichu zachowały stare arkusze kalkulacyjne, bo zamknięcie miesiąca wydawało się wolniejsze i mniej przejrzyste. Jeden z członków zarządu nazywa każdą aktualizację oprogramowania „transformacją”, inny traktuje roczny arkusz budżetu jak „strategię”, a wsparcie wskazuje frustrację użytkowników. Przed zatwierdzeniem finansowania drugiej fazy zarząd potrzebuje jasnych definicji operacyjnych, które rzeczywiście kierują decyzjami o finansowaniu i wycofaniu.
+:::
 
-Zarząd programu cyfrowego miejsca pracy analizuje ponowne uruchomienie portalu. Wzrosło jego użycie, spadła frekwencja na szkoleniach, a dwa działy po cichu zachowały stare arkusze kalkulacyjne, bo nowe ekrany działały wolniej pod presją. Przewodnicząca prosi o proste definicje doświadczenia, strategii i transformacji, zanim zatwierdzi dalsze finansowanie. Jeden z dyrektorów nazywa transformacją każdą zmianę, inny utożsamia strategię z budżetem, a kierownik wsparcia chce powiązać rozmowę z tym, co pracownicy rzeczywiście odczuwają podczas zadań na koniec miesiąca. Przewodnicząca chce też powiązać każde pojęcie z decyzją zarządu w tym kwartale, ponieważ niejasny język doprowadził już do trzech konkurencyjnych uzasadnień biznesowych dla tych samych prac.
+
+
+
+:::predict Przed sprawdzeniem: Organizacja w sześć tygodni zastępuje stare narzędzie ITSM nową platformą chmurową, ale zachowuje te same wąskie gardła akceptacji, przekazania między działami i miary liczby zgłoszeń. Sponsor ogłasza transformację po uruchomieniu. Czy to transformacja w rozumieniu ITIL?
+**Nie.** Sama wymiana narzędzia to zmiana technologii. Transformacja wymaga trwałej zmiany sposobu tworzenia wartości, w tym struktury działania, umiejętności, przepływów pracy, bodźców i miar.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -44,11 +68,12 @@ Zamień rozmowę zarządu w jednostronicowy zapis, który nowy członek przeczyt
 6. Zapisz decyzję oraz dowody sprzeciwu, aby kolejny zarząd wiedział, dlaczego przesunięto środki.
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+Zapis decyzji zarządu (przegląd środowiska pracy, Q2):
+- Dowody doświadczenia:  2 działy nadal prowadzą równoległe arkusze zamknięcia miesiąca mimo dostępności 99.9%
+- Wynik strategii:      jedna zaufana ścieżka portalu do zamknięcia miesiąca w ciągu 2 kwartałów
+- Finansowany priorytet: prowadzone sprawdzanie zadań + dyżur wsparcia w czasie zamknięcia miesiąca
+- Jawne wykluczenie:    własne portale startowe działów odłożono do czasu, gdy zaufają głównej ścieżce
+- Dowód transformacji:  arkusze równoległe wycofane, brak porzuceń zamknięcia miesiąca przez 3 kolejne cykle
 ```
 
 Notatka wymaga, aby każde pojęcie było poparte dowodami. Doświadczenie to nie tylko ocena nastroju, ponieważ można zaobserwować wykonane zadanie i wycofane obejście. Strategię pokazuje wiersz z wykluczeniem. Transformację sprawdza się przez zmianę zachowań utrzymującą się miesiącami, co chroni zarząd przed ogłoszeniem sukcesu już w dniu uruchomienia.
@@ -59,20 +84,18 @@ Notatka wymaga, aby każde pojęcie było poparte dowodami. Doświadczenie to ni
 | Strategia | Priorytet i wykluczenie | Lista budżetowa bez wyborów |
 | Transformacja | Trwały nowy model działania | Wymiana narzędzia przy starych nawykach |
 
-## Częste pułapki
+:::warning Typowe pułapki związane z tymi trzema pojęciami
+- **Mylenie dostępności technicznej z doświadczeniem**: dostępność mierzy działanie systemu, a doświadczenie obejmuje pewność użytkownika, jasność procesu i możliwość odzyskania sprawności.
+- **Mylenie listy budżetowej ze strategią**: finansowanie bez jawnych priorytetów i wykluczeń powoduje, że zespoły konkurują o te same ograniczone zasoby.
+- **Ogłaszanie transformacji w dniu uruchomienia**: go-live potwierdza dostarczenie zmiany; trwała zmiana zachowania i wycofanie obejść potwierdzają transformację.
+- **Lekceważenie arkuszy używanych poza systemem**: nieoficjalne obejścia są mocnym sygnałem, że oficjalny sposób pracy zawodzi pod presją.
+:::
 
-- **Utożsamianie dostępności z doświadczeniem.** Dostępność techniczna ma znaczenie, ale użytkownicy oceniają też jasność, zaufanie i przywracanie działania.
-- **Nazywanie budżetu strategią.** Bez priorytetów i wykluczeń budżet nie rozstrzyga kompromisów.
-- **Ogłaszanie transformacji w dniu uruchomienia.** Zachowania i miary muszą się zmienić i pozostać zmienione.
-- **Pomijanie obejść.** Ukryty arkusz dowodzi, że nowy model nie zdobył jeszcze zaufania.
-- **Mieszanie pojęć.** Doświadczenie opisuje użycie, strategia kieruje wyborami, a transformacja zmienia model działania.
-
-## Na egzaminie
-
-- Zdefiniuj każde pojęcie przez jego kryterium, a następnie dopasuj do niego dowody ze scenariusza.
-- Uznaj świadome wykluczenie za mocny sygnał strategii w treści odpowiedzi.
-- Zaakceptuj deklarację transformacji dopiero przy trwałej zmianie zachowań.
-- Wykorzystuj obejścia i porzucanie zadań jako dowody dotyczące doświadczenia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-1.2
+- Każde twierdzenie o **doświadczeniu** sprawdzaj względem wykonania rzeczywistego zadania, oceny użytkownika i obecności obejść.
+- **Strategię** rozpoznawaj po jawnym priorytecie, kierunku przydziału zasobów i **świadomym wykluczeniu** konkurujących wniosków.
+- Odróżniaj jednorazową wymianę narzędzia od **transformacji**, która trwale zmienia strukturę, umiejętności, technologię, partnerów i miary.
+:::
 
 ## Podsumowanie
 

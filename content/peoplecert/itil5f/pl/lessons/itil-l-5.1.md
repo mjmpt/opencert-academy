@@ -1,15 +1,38 @@
 ---
 id: itil-l-5.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.1]
 lang: pl
 title: 'Strumienie wartości: podstawowe, wspierające i złożoność'
 summary: Zdefiniuj strumienie wartości, odróżnij strumienie podstawowe od wspierających
-  i zastosuj myślenie o złożoności do projektowania przepływu pracy.
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Stagnacja czasu obsługi wniosków kredytowych
+Detaliczny kredytodawca naciska na zespół analizy kredytowej, by szybciej sprawdzał wnioski. Analitycy skracają własny czas przeglądu o 30%, a mimo to kredytobiorcy nadal czekają prawie dwa tygodnie na ofertę, bo wnioski utknęły w oczekiwaniu na dokumenty, kolejkach weryfikacji tożsamości i powrotach niekompletnych formularzy. Narysowanie pracy od początku do końca jako **głównych i wspierających strumieni wartości** ujawnia, gdzie rzeczywiście znajduje się wąskie gardło.
+:::
 
-Kredytodawca próbuje skrócić czas zatwierdzania wniosków, polecając zespołowi kredytowemu szybszą pracę. Czas zatwierdzania prawie się nie zmienia, ponieważ opóźnienia powstają podczas oczekiwania na dokumenty, w kolejkach systemowych i przy przekazywaniu pracy poza zespołem. Osoba kierująca doskonaleniem przedstawia pracę jako strumień wartości: kroki, przez które przechodzi wniosek od pierwszego kontaktu do decyzji, oraz strumienie wspierające, które dostarczają dane, dostęp i specjalistyczne kontrole. Dopiero wtedy widać kroki będące ograniczeniami i można usprawnić przepływ zamiast ponaglać pracowników.
+
+
+
+:::predict Przed sprawdzeniem: Dlaczego skrócenie czasu analizy wniosków kredytowych o 30% nie zmniejszyło całkowitego czasu oczekiwania?
+Ograniczenie systemu znajdowało się poza analizą, w kroku wejściowym lub przekazaniu: niekompletne dokumenty wracały wielokrotnie. Usprawnienie kroku, który nie jest wąskim gardłem, przesuwa pracę do następnej kolejki, nie skracając przepływu od początku do końca.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -51,11 +74,12 @@ Zmapuj strumień zatwierdzania wniosków kredytowych i oznacz kroki podstawowe, 
 6. Po zmianie ponownie zmierz czas przepływu od początku do końca i co tydzień przeglądaj mapę.
 
 ```text
-strumień: od wniosku kredytowego do decyzji
-kroki podstawowe: przyjęcie, ocena, decyzja, oferta
-kroki wspierające: dane do weryfikacji tożsamości, usługa dokumentów, dane z biura informacji kredytowej
-największe opóźnienie: oczekiwanie na dokumenty między przyjęciem a oceną
-pierwsza zmiana: lista kontrolna kompletności przy przyjęciu
+podział strumienia zatwierdzania kredytów:
+- Główna ścieżka:        Przyjęcie -> Ocena kredytowa -> Decyzja -> Oferta
+- Dane wspierające:      kontrola tożsamości KYC, usługa weryfikacji dokumentów, API biura kredytowego
+- Zmierzone wąskie gardło: poszukiwanie dokumentów między Przyjęciem a Oceną (jakość danych wspierających)
+- Pierwsza interwencja:  obowiązkowa kontrola kompletności przyjęcia przed przekazaniem akt do Oceny
+- Oczekiwany wynik:      mniej zwrotów; krótsze całkowite oczekiwanie kredytobiorcy bez pośpiechu analityków
 ```
 
 Przykład działa, ponieważ pierwsza zmiana dotyczy kroku wspierającego, który ograniczał zasilanie podstawowego strumienia. Myślenie o strumieniu wartości pozwala znaleźć taką przyczynę, śledząc zapotrzebowanie, a nie strukturę organizacyjną. Wyjaśnia też, dlaczego potrzebne jest tu myślenie o złożoności: informacja zwrotna o czasie przepływu dociera dopiero po obsłużeniu partii spraw, dlatego zespoły potrzebują krótkich cykli pomiarowych i dyscypliny w zmienianiu jednego ograniczenia naraz.
@@ -66,20 +90,18 @@ Przykład działa, ponieważ pierwsza zmiana dotyczy kroku wspierającego, któr
 | Wspierający strumień wartości | Dostarcza dane, dostęp lub wydajność krokom podstawowym | Poprawa jakości danych wejściowych i czasu realizacji przez dostawcę |
 | Zarządzanie strumieniem wartości | Utrzymuje pomiar i ciągłe usprawnianie mapy | Przegląd miar przepływu i dostosowywanie jednego ograniczenia naraz |
 
-## Częste błędy
+:::warning Antywzorce projektowania strumieni wartości
+- **Mówienie zajętym zespołom, by „pracowały ciężej”**: wezwanie nie usuwa strukturalnych opóźnień przy przekazaniu ani pętli poprawek.
+- **Ignorowanie wspierających strumieni wartości**: wolna kontrola tożsamości, złe dane wejściowe lub opóźnione dane dostawcy często wyznaczają maksymalną szybkość całego głównego strumienia.
+- **Traktowanie złożonych przepływów jak deterministycznych prognoz**: polegaj na małych eksperymentach, widocznych kolejkach i szybkiej informacji zwrotnej, a nie sztywnych planach dalekiego zasięgu.
+- **Równe zwiększanie zdolności wszędzie**: najpierw inwestuj wyłącznie w zmierzone wąskie gardło.
+:::
 
-- **Optymalizowanie zapracowanych zespołów zamiast przepływu.** Całkowity czas skraca się tylko wtedy, gdy poprawi się działanie bloku będącego ograniczeniem.
-- **Traktowanie mapy jak plakatu.** Mapa bez pomiarów starzeje się w ciągu kilku tygodni i wprowadza w błąd przy wyborze usprawnień.
-- **Ignorowanie strumieni wspierających.** Etapy wspierające często wyznaczają górną granicę wydajności strumienia podstawowego.
-- **Szczegółowe prognozowanie złożonego przepływu.** W warunkach złożoności krótkie pętle informacji zwrotnej są skuteczniejsze niż odległe prognozy.
-- **Zwiększanie wydajności wszędzie.** Dodatkowa wydajność poza ograniczeniem zwiększa koszt, ale nie przepływ.
-
-## Na egzaminie
-
-- Zdefiniuj w jednym zdaniu strumień wartości, podstawowy strumień wartości i wspierający strumień wartości.
-- Uzasadnij krótkie pętle informacji zwrotnej i małe partie za pomocą myślenia o złożoności.
-- Prześledź opóźnienie do kroku w strumieniu, który je powoduje, uwzględniając kroki wspierające.
-- Rozróżnij dowody z mapowania od działań zarządczych, gdy scenariusz łączy te kwestie.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-5.1
+- Zdefiniuj **strumień wartości** jako sekwencję działań od początku do końca, przekraczającą granice zespołów i dostawców, która zmienia określony popyt w wartość dla konsumenta.
+- Odróżniaj **główne strumienie wartości** (bezpośrednio dostarczają wyniki konsumentowi) od **wspierających strumieni wartości** (zapewniają zdolności, dane lub kontrole potrzebne głównym strumieniom).
+- Stosuj **myślenie o złożoności** (krótkie pętle informacji zwrotnej, małe partie, próby zmian, optymalizacja zmierzonego ograniczenia), a nie odizolowane lokalne przyspieszenia.
+:::
 
 ## Podsumowanie
 

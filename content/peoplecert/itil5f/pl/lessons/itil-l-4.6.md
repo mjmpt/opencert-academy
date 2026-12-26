@@ -1,14 +1,38 @@
 ---
 id: itil-l-4.6
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.6]
 lang: pl
 title: Model ciągłego doskonalenia
 summary: Wyjaśnij model ciągłego doskonalenia i jego rolę w całym systemie wartości.
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["continual improvement model's step-by-step approach", "Continual improvement"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Powtarzający się cykl awarii w telekomunikacyjnym handlu detalicznym
+Sprzedawca usług telekomunikacyjnych organizuje co jesień duży „zryw doskonałości usług”. Zespoły gorączkowo poprawiają najgłośniejszą skargę członka zarządu, ogłaszają sukces przy uruchomieniu i się rozwiązują. Sześć miesięcy później wracają te same awarie płatności i aktywacji, bo nikt nie zmierzył punktu wyjścia, nie sprawdził zmiany bieżących miar ani nie odpowiadał za utrzymanie poprawy. Zastąpienie corocznych zrywów stałym **Ciągłym doskonaleniem** wymaga użycia **Modelu ciągłego doskonalenia ITIL** jako zamkniętej, powtarzalnej pętli w całym systemie wartości.
+:::
 
-Operator telekomunikacyjny usprawnia usługi podczas corocznych zrywów projektowych. Zespoły naprawiają problem, na który najgłośniej skarżą się klienci, świętują uruchomienie, a po sześciu miesiącach obserwują powrót tej samej awarii, ponieważ nie ustalono miar, właścicieli ani przeglądów kontrolnych. Dyrektor ds. usług chce, aby ciągłe doskonalenie stało się stałym elementem systemu, z modelem, który rozpoczyna się od wizji i obecnej sytuacji, określa stan docelowy, planuje działania, realizuje je i sprawdza wyniki w pętli, która nigdy nie uznaje pracy za zakończoną.
+
+
+
+:::predict Przed sprawdzeniem: Zespół pomija pomiar początkowej liczby błędów provisioningu, by oszczędzić dwa tygodnie, a po wdrożeniu nowego formularza ogłasza dużą poprawę, bo formularz wygląda czyściej. Które dwa kroki Modelu Ciągłego Doskonalenia pominięto?
+**Krok 2, „Gdzie jesteśmy teraz?”, oraz krok 6, „Czy dotarliśmy tam?”.** Bez poziomu bazowego i późniejszego porównania z celem wrażenia z dnia uruchomienia nie dowodzą mierzalnej poprawy.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -49,13 +73,7 @@ Skonfiguruj pętlę ciągłego doskonalenia dla jednej usługi, stosując sekwen
 5. Realizuj działania w ramach zwykłego ładu organizacyjnego i po ustabilizowaniu zmian ponownie mierz wyniki w rzeczywistych warunkach.
 6. Porównaj nowe wyniki z punktem odniesienia, zmień cele i przenieś działania, które nadal są potrzebne, do kolejnego cyklu.
 
-```text
-zamiar: zapisana wizja i cele
-punkt odniesienia: zmierzone rezultaty, koszty, ryzyko, doświadczenia
-stan docelowy: mierzalne poziomy i horyzont
-działania: ustalone priorytety, właściciele, zasoby
-realizacja i sprawdzenie: miary z rzeczywistych warunków porównane z punktem odniesienia
-```
+
 
 Pętla zmienia doskonalenie z okresowych zrywów w codzienną praktykę operacyjną. Dyscyplina ustalania punktu odniesienia kończy spory o to, czy sytuacja się poprawiła. Zmiana celu pozwala zachować realistyczne ambicje, gdy zmieniają się warunki. Ta sama sekwencja sprawdza się przy naprawie kolejki zgłoszeń i przy zmianie portfela, dlatego scenariusze egzaminacyjne sprawdzają kolejność działań, a nie rozmiar zmiany.
 
@@ -66,20 +84,151 @@ Pętla zmienia doskonalenie z okresowych zrywów w codzienną praktykę operacyj
 | Planowanie i realizacja | Kto co zrobi i do kiedy? | Dobre intencje bez właścicieli |
 | Sprawdzenie i dostosowanie | Czy wyniki się zmieniły? | Powrót tych samych niepowodzeń |
 
-## Częste błędy
 
-- **Prowadzenie doskonalenia jako corocznych zrywów.** Wiedza zanika, podczas gdy usługi codziennie się zmieniają.
-- **Pominięcie punktu odniesienia.** Bez początkowych miar nie można zweryfikować twierdzeń o postępie.
-- **Naprawianie tylko najgłośniej zgłaszanego problemu.** Priorytet powinny wyznaczać zamiar i cel, a nie natężenie skarg.
-- **Ogłaszanie zwycięstwa w chwili uruchomienia.** O doskonaleniu świadczą sprawdzone wyniki w rzeczywistych warunkach, a nie daty dostarczenia.
-- **Pozostawianie działań bez właściciela.** Osierocone działania trafiają do kolejnego cyklu zapomnianych inicjatyw.
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "Siedem kroków Ciągłego doskonalenia: od wizji do utrzymania tempa",
+  "caption": "Doskonalenie zaczyna się od wizji strategicznej i uczciwej bazy, sprawdza rzeczywistą zmianę względem celu i utrwala korzyści w codziennej pracy przed następnym cyklem.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "vis",
+      "role": "Krok 1",
+      "label": "Jaka jest wizja?"
+    },
+    {
+      "id": "now",
+      "role": "Krok 2",
+      "label": "Gdzie jesteśmy teraz?"
+    },
+    {
+      "id": "tgt",
+      "role": "Krok 3",
+      "label": "Gdzie chcemy być?"
+    },
+    {
+      "id": "plan",
+      "role": "Kroki 4–5",
+      "label": "Zaplanuj i działaj"
+    },
+    {
+      "id": "chk",
+      "role": "Kroki 6–7",
+      "label": "Sprawdź i utrzymaj tempo"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vis",
+      "to": "now",
+      "label": "uzgodnij cele"
+    },
+    {
+      "from": "now",
+      "to": "tgt",
+      "label": "luka względem bazy"
+    },
+    {
+      "from": "tgt",
+      "to": "plan",
+      "label": "przypisane działania"
+    },
+    {
+      "from": "plan",
+      "to": "chk",
+      "label": "sprawdź na żywo -> powtórz"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Ustal zamiar strategiczny (Jaka jest wizja?)",
+      "note": "Powiąż doskonalenie bezpośrednio z wizją, misją i celami biznesowymi oraz wartością dla interesariuszy, aby lokalne poprawki nie osłabiły szerszej strategii.",
+      "activeNodes": [
+        "vis"
+      ],
+      "states": {
+        "vis": "Wizja uzgodniona"
+      },
+      "badge": "Nie pozwala ślepo gonić za najgłośniejszą skargą"
+    },
+    {
+      "label": "2. Zmierz uczciwy poziom bazowy (Gdzie jesteśmy teraz?)",
+      "note": "Przed zmianą obiektywnie oceń obecne wyniki, koszty, ryzyko i doświadczenie. Bez poziomu bazowego nie da się udowodnić postępu.",
+      "activeNodes": [
+        "vis",
+        "now"
+      ],
+      "activeEdge": "vis->now",
+      "states": {
+        "now": "Poziom bazowy zapisany"
+      },
+      "badge": "Bez poziomu bazowego opinie nie potwierdzą poprawy"
+    },
+    {
+      "label": "3. Ustal mierzalny stan docelowy (Gdzie chcemy być?)",
+      "note": "Określ konkretne, mierzalne cele (CSF i KPI) oraz realistyczny horyzont, które odzwierciedlają rzeczywistą poprawę wartości.",
+      "activeNodes": [
+        "now",
+        "tgt"
+      ],
+      "activeEdge": "now->tgt",
+      "states": {
+        "tgt": "Mierzalny cel"
+      },
+      "badge": "Cele są jawnymi hipotezami do sprawdzenia"
+    },
+    {
+      "label": "4. Zbuduj plan i podejmij działanie (kroki 4 i 5)",
+      "note": "Ustal priorytet konkretnych działań, wskaż właścicieli i finansowanie, a potem realizuj je iteracyjnie w ramach zwykłego zarządzania i praktyk zmian.",
+      "activeNodes": [
+        "tgt",
+        "plan"
+      ],
+      "activeEdge": "tgt->plan",
+      "states": {
+        "plan": "Zrealizowano iteracyjnie"
+      },
+      "badge": "Sama data uruchomienia nie dowodzi poprawy"
+    },
+    {
+      "label": "5. Sprawdź wyniki i utrzymaj tempo (kroki 6 i 7)",
+      "note": "Porównaj bieżące miary po zmianie z poziomem bazowym (Czy dotarliśmy do celu?). Utrwal potwierdzone zyski w codziennych procedurach albo zmień cele lub działania i zasil następną pętlę (Jak utrzymamy tempo?).",
+      "activeNodes": [
+        "plan",
+        "chk"
+      ],
+      "activeEdge": "plan->chk",
+      "states": {
+        "chk": "Zweryfikowano i utrwalono"
+      },
+      "badge": "Zamyka pętlę i zapobiega powrotowi dawnych awarii"
+    }
+  ]
+}
+```
 
-## Na egzaminie
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-4.6
+- Znaj kolejno wszystkie **siedem kroków** Modelu ciągłego doskonalenia:
+  1. *Jaka jest wizja?*
+  2. *Gdzie jesteśmy teraz?*
+  3. *Gdzie chcemy być?*
+  4. *Jak tam dotrzemy?*
+  5. *Podejmij działanie*
+  6. *Czy dotarliśmy?*
+  7. *Jak utrzymać tempo?*
+- Wymagaj **dowodów bazowych** przed zmianą i **zweryfikowanego porównania wyniku na żywo** po niej, zamiast świętować dzień uruchomienia.
+- Korzystaj z utrzymywanego **Rejestru ciągłego doskonalenia (CIR)** ze wskazanymi właścicielami i regularnym rytmem przeglądu, aby zachować poprawę w całym systemie wartości.
 
-- Prześledź doskonalenie przez zamiar, punkt odniesienia, cel, plan, realizację i sprawdzenie.
-- Wymagaj dowodów ustalenia punktu odniesienia, zanim zaakceptujesz twierdzenia o postępie.
-- Przypisuj właścicieli i zasoby oraz ustalaj rytm przeglądów dla każdego działania doskonalącego.
-- Zamykaj pętlę, porównując bieżące wyniki i aktualizując cel.
+### Rozróżnianie podobnych odpowiedzi egzaminacyjnych dla itil-4.6
+
+Pytania egzaminacyjne o Model ciągłego doskonalenia sprawdzają kolejność kroków i dyscyplinę dowodową:
+- Odrzucaj odpowiedzi przechodzące od skargi bezpośrednio do rozwiązania („Podejmij działanie”) bez ustalenia dopasowania strategicznego (**Krok 1**) lub zmierzenia obiektywnego **poziomu bazowego** (**Krok 2**).
+- Odrzucaj odpowiedzi ogłaszające koniec doskonalenia w dniu go-live lub na podstawie subiektywnych wrażeń; wymagaj pomiaru po wdrożeniu względem poziomu bazowego (**Krok 6: Czy dotarliśmy?**).
+- Preferuj odpowiedzi utrwalające potwierdzone poprawy w codziennych standardach i zasilające następną pętlę przez priorytetyzowany **Rejestr ciągłego doskonalenia** (**Krok 7: Jak utrzymać tempo?**).
+:::
 
 ## Podsumowanie
 

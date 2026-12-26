@@ -1,14 +1,38 @@
 ---
 id: itil-l-4.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
 lang: pl
 title: "System wartości ITIL"
 summary: "Wyjaśnij elementy systemu wartości ITIL i jego cel."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Dopasowanie modelu operacyjnego krajowego sprzedawcy
+Krajowy sprzedawca przez lata prowadził systemy POS w sklepach, usługi internetowe e-commerce i IT łańcucha dostaw magazynów według trzech odrębnych zestawów zasad kierowniczych. Każdy silos optymalizował własne wskaźniki, wspólni dostawcy otrzymywali sprzeczne zawiadomienia o zmianach, a trzy inicjatywy doskonalenia konkurowały o tych samych inżynierów baz danych. Dyrektor operacyjny potrzebuje jednego spójnego obrazu systemu pokazującego, jak **możliwości i popyt** przekształcają się w **wartość**, bez pozwalania lokalnym silosom działać w sprzecznych kierunkach.
+:::
 
-Ogólnokrajowa sieć handlowa reorganizuje wsparcie po latach prowadzenia odrębnych strategii dla sklepów, handlu elektronicznego i systemów łańcucha dostaw. Każdy obszar optymalizuje własne miary, dostawcy otrzymują sprzeczne powiadomienia o zmianach, a projekty doskonalenia konkurują o tych samych specjalistów. Dyrektor operacyjny prosi o jeden obraz systemu pokazujący, jak szanse i popyt stają się wartością, gdzie działa ład organizacyjny, gdzie odbywa się codzienna praca łańcucha wartości oraz jak praktyki i doskonalenie zapewniają spójność całości.
+
+
+
+:::predict Przed sprawdzeniem: Dyrektor chce rozwiązać sprzeczne komunikaty do dostawców przez utworzenie pięciu działów: ładu, łańcucha wartości, praktyk, zasad i doskonalenia. Dlaczego to błędnie interpretuje System Wartości ITIL?
+System Wartości opisuje współdziałające zdolności i przepływ pracy, a nie strukturę raportowania. Pięć osobnych działów utworzyłoby nowe silosy. Zasady, ład, łańcuch wartości, praktyki i doskonalenie działają wspólnie w całej organizacji.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Tworzenie wartości zaczyna się wraz z pojawieniem się szansy lub popytu: moż
 
 Prześledź scenariusz od sygnału do wyniku. Opcje, które przechodzą bezpośrednio od popytu do dostarczania, zwykle pomijają ład organizacyjny, projektowanie i doskonalenie wymagane na egzaminie.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący mapy systemu wartości sieci handlowej i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,11 +73,12 @@ Narysuj na jednej stronie system wartości sieci handlowej i umieść w nim sprz
 6. Opublikuj jednostronicowy obraz systemu i wycofaj sprzeczne ścieżki powiadomień omijające ład organizacyjny.
 
 ```text
-sygnały: zapisany popyt i szanse
-ład organizacyjny: kierunek, granice, rozliczalność
-łańcuch wartości: działania tworzące i dostarczające wartość
-praktyki: sprawdzone, powtarzalne sposoby pracy
-doskonalenie: dowody przekazane właścicielom
+zapis uzgodnienia systemu wartości sprzedawcy:
+- Wspólne przyjęcie: jeden uporządkowany backlog dla inżynierów baz POS, WWW i magazynowych
+- Limity zarządzania: wspólne okno zmian dostawców + poziomy ryzyka zamiast sprzecznych zawiadomień
+- Przepływ łańcucha wartości: Engage -> Plan -> Obtain/Build -> Transition -> Deliver & Support
+- Dopasowanie praktyk: przewodniki Change Enablement + Incident + Problem + Supplier dostosowane raz
+- Pętla doskonalenia: cotygodniowy przegląd usterek płatności i zapasów między kanałami z nazwanymi właścicielami
 ```
 
 Jednostronicowy obraz systemu daje sieci handlowej wspólną mapę. Sprzeczne powiadomienia stają się widocznym omijaniem ładu organizacyjnego, a nie konfliktem osobowości. Dowody dotyczące doskonalenia mogą teraz krążyć między sklepami, handlem elektronicznym i systemami dostaw, ponieważ każdy element ma miejsce na mapie i przypisanego właściciela.
@@ -66,20 +90,133 @@ Jednostronicowy obraz systemu daje sieci handlowej wspólną mapę. Sprzeczne po
 | Łańcuch wartości | Które działania tworzą wartość? | Zaangażowanie, projektowanie, dostarczanie, wsparcie |
 | Praktyki i doskonalenie | Jak pracujemy i się uczymy? | Wspólne procedury, przekazywane dowody |
 
-## Częste błędy
+:::warning Antywzorce systemu wartości
+- **Traktowanie systemu wartości jak organigramu**: jego elementy oznaczają skoordynowane funkcje systemu, a nie hierarchię raportowania.
+- **Zalewanie łańcucha wartości nieprzefiltrowanym popytem**: każde przyjęte zgłoszenie zużywa ograniczoną zdolność specjalistów; najpierw ustalaj priorytety przez zarządzanie i zasady.
+- **Mylenie praktyk zarządczych z działaniami łańcucha wartości**: praktyki to zestawy zasobów i zdolności używane w wielu działaniach łańcucha.
+- **Zamykanie dowodów doskonalenia w lokalnych działach**: wąskie gardła między obszarami znikają dopiero, gdy dowody zasilają doskonalenie całego systemu.
+:::
 
-- **Traktowanie systemu wartości jak schematu organizacyjnego.** Elementy opisują ukierunkowanie i przepływ, a nie podległość służbową.
-- **Pozwalanie każdemu obszarowi optymalizować się osobno.** Lokalne korzyści przenoszące koszty gdzie indziej podważają cel systemu.
-- **Pominięcie miejsca ładu organizacyjnego.** Brak właściciela limitów prowadzi do sprzecznych powiadomień i ryzykownych zmian.
-- **Mylenie praktyk z działaniami łańcucha.** Praktyki ukierunkowują powtarzalną pracę wewnątrz przepływu łańcucha.
-- **Pozbawienie doskonalenia dowodów.** Uczenie się między obszarami ustaje, gdy miary pozostają w lokalnych raportach.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "Od możliwości i popytu do wartości przez pięć komponentów systemu wartości",
+  "caption": "Możliwości i popyt trafiają do systemu wartości, gdzie Zasady przewodnie, Zarządzanie, Łańcuch wartości, Praktyki i Ciągłe doskonalenie współdziałają, by tworzyć wartość.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "in",
+      "role": "Wejścia",
+      "label": "Możliwości i popyt"
+    },
+    {
+      "id": "gov",
+      "role": "Kierunek",
+      "label": "Zasady przewodnie i Zarządzanie"
+    },
+    {
+      "id": "vc",
+      "role": "Realizacja",
+      "label": "Łańcuch wartości i Praktyki"
+    },
+    {
+      "id": "ci",
+      "role": "Uczenie się",
+      "label": "Ciągłe doskonalenie"
+    },
+    {
+      "id": "val",
+      "role": "Wyjście",
+      "label": "Wartość"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "gov",
+      "label": "filtracja i priorytety"
+    },
+    {
+      "from": "gov",
+      "to": "vc",
+      "label": "kierunek i ograniczenia"
+    },
+    {
+      "from": "vc",
+      "to": "ci",
+      "label": "dowody z eksploatacji"
+    },
+    {
+      "from": "ci",
+      "to": "val",
+      "label": "trwałe wyniki"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Możliwości i popyt uruchamiają system",
+      "note": "Praca zaczyna się, gdy pojawia się rzeczywisty popyt konsumenta, obowiązek regulacyjny, luka wydajności lub możliwość strategiczna. Filtrowanie wejść chroni ograniczone zasoby specjalistów przed szumem o niskiej wartości.",
+      "activeNodes": [
+        "in"
+      ],
+      "states": {
+        "in": "Wyzwalacze zweryfikowane"
+      },
+      "badge": "Nieuzasadniona praca marnuje ograniczone zasoby"
+    },
+    {
+      "label": "2. Zasady przewodnie i Zarządzanie ukierunkowują wybory",
+      "note": "Zasady przewodnie zapewniają spójne decyzje zespołów, a Zarządzanie określa limity uprawnień, granice zgodności i odpowiedzialność w sklepach, e-commerce i łańcuchu dostaw.",
+      "activeNodes": [
+        "in",
+        "gov"
+      ],
+      "activeEdge": "in->gov",
+      "states": {
+        "gov": "Limity i priorytety określone"
+      },
+      "badge": "Kończy sprzeczne zawiadomienia o zmianach dostawców"
+    },
+    {
+      "label": "3. Łańcuch wartości i Praktyki zarządcze realizują pracę",
+      "note": "Działania łańcucha wartości koordynują przepływ od początku do końca (angażowanie, planowanie, projektowanie, budowa, dostarczanie, wsparcie) z użyciem sprawdzonych Praktyk zarządczych (Incydent, Zmiana, Dostawca, Problem).",
+      "activeNodes": [
+        "gov",
+        "vc"
+      ],
+      "activeEdge": "gov->vc",
+      "states": {
+        "vc": "Skoordynowane dostarczanie"
+      },
+      "badge": "Praktyki dostarczają sprawdzonych zdolności w przepływie łańcucha wartości"
+    },
+    {
+      "label": "4. Ciągłe doskonalenie zamienia informacje zwrotne w trwałą wartość",
+      "note": "Dowody wydajności ze sklepów, e-commerce i magazynów zasilają Ciągłe doskonalenie wszystkich komponentów, dzięki czemu uzyskiwana wartość stale rośnie.",
+      "activeNodes": [
+        "vc",
+        "ci",
+        "val"
+      ],
+      "activeEdge": "ci->val",
+      "states": {
+        "ci": "Uczenie się między silosami",
+        "val": "Spójna wartość"
+      },
+      "badge": "System wartości to sposób działania, nie organigram"
+    }
+  ]
+}
+```
 
-- Wymień pięć elementów i pytanie, na które każdy odpowiada.
-- Prześledź sygnały od szansy lub popytu do zrealizowanej wartości.
-- Uwzględnij granice i rozliczalność ładu organizacyjnego przed oceną działań lokalnych.
-- Kieruj dowody dotyczące wyników do doskonalenia obejmującego różne elementy.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-4.1
+- Wskaż dokładne wejścia (**Możliwości i popyt**), wyjście (**Wartość**) oraz **pięć komponentów**: **Zasady przewodnie**, **Zarządzanie**, **Łańcuch wartości**, **Praktyki zarządcze**, **Ciągłe doskonalenie**.
+- Prawidłowo klasyfikuj działania: progi akceptacji = **Zarządzanie**; cykliczne zdolności = **Praktyki**; przepływ dostawy od początku do końca = **Łańcuch wartości**; heurystyki decyzji = **Zasady przewodnie**; powtarzalne doskonalenie oparte na dowodach = **Ciągłe doskonalenie**.
+- Rozpoznawaj główny cel systemu: **eliminację silosów organizacyjnych** i uzgadnianie wszystkich komponentów wokół spójnego tworzenia wartości.
+:::
 
 ## Podsumowanie
 
@@ -87,4 +224,3 @@ Jednostronicowy obraz systemu daje sieci handlowej wspólną mapę. Sprzeczne po
 - **Elementy ukierunkowują, sprawują nadzór, wykonują i uczą się**: Każdy odpowiada na inne pytanie zarządcze.
 - **Szanse i popyt uruchamiają system**: System wartości nie zaczyna się od samej aktywności.
 - **Szanse i popyt wchodzą jako sygnały uruchamiające**: Tworzenie wartości zaczyna się wraz z pojawieniem się szansy lub popytu, takiego jak możliwość rynkowa, potrzeba odbiorcy, obowiązek regulacyjny albo luka w wynikach.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

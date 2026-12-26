@@ -22,9 +22,17 @@ review:
 status: draft
 ---
 
-## Scenariusz
+:::brief Audyt zgodności sprzedawcy energii
+Audyt wewnętrzny sprzedawcy energii wykrywa dwa lata nieskoordynowanych decyzji regionalnych: kierownicy podpisywali niezależne umowy z dostawcami, udzielali doraźnych wyjątków od zasad przechowywania danych klientów i zezwalali na ryzykowne weekendowe zmiany rozliczeń bez centralnej widoczności. Każdy zespół regionalny działał w dobrej wierze, ale zarząd nie potrafi wskazać regulatorom, kto zaakceptował całkowite ryzyko przedsiębiorstwa. Przywrócenie **Zarządzania** wymaga jasnego kierunku, wyraźnych progów decyzyjnych i aktywnego nadzoru, bez kierowania każdego rutynowego zgłoszenia operacyjnego do zarządu.
+:::
 
-Detaliczny sprzedawca energii odkrywa, że przez dwa lata zespoły regionalne samodzielnie zatwierdzały umowy z dostawcami, wyjątki od zasad przechowywania danych i weekendowe zmiany systemów. Każda decyzja miała lokalne uzasadnienie, ale organizacja nie potrafi wskazać, kto zaakceptował łączne ryzyko ani czy regulatorzy otrzymają spójne stanowisko. Zarząd oczekuje ładu organizacyjnego, który wyznacza kierunek i sprawuje nadzór, nie zmieniając każdej decyzji operacyjnej w punkt obrad komitetu. Potrzebuje też działań, które przekładają ten kierunek na praktykę: zasad, praw decyzyjnych, przeglądu wyników i dowodów audytowych.
+
+
+
+:::predict Przed sprawdzeniem: Po audycie nieautoryzowanych umów regionalnych dyrektor chce, by centrala osobiście zatwierdzała każdy zakup i wniosek o zmianę IT powyżej 500 USD. Dlaczego to nie jest właściwy ład?
+Miesza nadzór z wykonaniem operacyjnym. Centralna akceptacja rutynowych decyzji niskiego ryzyka tworzy kolejki i zachęca do omijania kontroli. Ład powinien stosować progi oparte na ryzyku, dawać zespołom swobodę w jasnych granicach i eskalować istotne ryzyko.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -72,11 +80,10 @@ Zaprojektuj poprawę ładu organizacyjnego sprzedawcy, określając prawa decyzy
 6. Zapisuj każdą decyzję zastrzeżoną w rejestrze ładu organizacyjnego wraz z uzasadnieniem i datą przeglądu.
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+reset zarządzania u sprzedawcy energii:
+- Poziomy decyzji: regionalny (standardowe operacje) | centralny (rozliczenia/dostawca > $50k) | zarząd (ustawy/dane)
+- Zasada wyjątku: wskazany właściciel wyjątku + udokumentowane ryzyko + obowiązkowy przegląd wygaśnięcia po 90 dniach
+- Higiena progów: audyt dwa razy w roku usuwa nieaktualne limity i dodaje nowe przepisy
 ```
 
 Ta zmiana przywraca kierunek bez centralizowania każdej decyzji. Regiony zachowują szybkość działania w opublikowanych granicach. Wyjątki mają właścicieli i dowody. Powtarzające się wyjątki pokazują, w jakich obszarach rzeczywistość się zmieniła, dzięki czemu ład organizacyjny pozostaje wiarygodny, a nie tylko pozorny.
@@ -88,20 +95,18 @@ Ta zmiana przywraca kierunek bez centralizowania każdej decyzji. Regiony zachow
 | Limity i zasady | Jaka swoboda jest dostępna? | Ukryte narastanie ryzyka |
 | Monitorowanie i nadzór | Czy działania są zgodne z prawem? | Niespodziewane ustalenia audytu |
 
-## Częste pułapki
+:::warning Tryby awarii zarządzania
+- **Mylenie nadzoru z wykonaniem**: zarządy wyznaczają kierunek i limity oraz monitorują, a zespoły operacyjne realizują pracę w tych granicach.
+- **Tworzenie polityk bez progów**: niejasne polecenia w rodzaju „uważaj na dane” nie mówią nikomu, kiedy eskalować.
+- **Pozostawianie progów bez przeglądu przez lata**: przestarzałe limity blokują normalne operacje albo nie zatrzymują nowych ryzyk regulacyjnych.
+- **Ignorowanie powtarzających się wyjątków**: częste wyjątki wskazują na nieaktualną politykę wymagającą zmiany, a nie tylko surowszego pouczania.
+:::
 
-- **Mylenie ładu organizacyjnego z operacjami.** Nadzór, który sam wykonuje zadania, spowalnia realizację i zaciera odpowiedzialność.
-- **Centralne zatwierdzanie wszystkiego.** Powszechne kolejki uczą zespoły ukrywania decyzji.
-- **Ustalanie limitów bez właścicieli.** W ciągu kilku tygodni nieprzypisane wyjątki stają się faktycznie obowiązującymi zasadami.
-- **Monitorowanie bez konsekwencji.** Przeglądy, które nigdy nie zmieniają limitów ani finansowania, są teatrem.
-- **Ignorowanie powtarzających się wyjątków.** Powtarzalne schematy sygnalizują, że rzeczywistość przerosła zasady.
-
-## Zakres egzaminu
-
-- Oddziel wyznaczanie kierunku i nadzór w ramach ładu organizacyjnego od realizacji operacyjnej.
-- W odpowiedziach dotyczących ładu organizacyjnego wskaż prawa decyzyjne, limity zasad i właścicieli wyjątków.
-- Stosuj eskalację opartą na ryzyku w jasno określonych granicach.
-- Zamknij pętlę między dowodami z monitorowania a uczeniem się i aktualizacją zasad.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-4.3
+- Oddzielaj **Zarządzanie** (ocena, kierowanie, monitorowanie, określanie praw decyzyjnych i limitów) od **wykonania operacyjnego**.
+- Szukaj **eskalacji opartej na ryzyku**, jawnych **progów** i **wskazanych właścicieli wyjątków**, a nie powszechnej akceptacji centralnej ani całkowitej swobody lokalnej.
+- Pamiętaj, że zarządzanie musi **monitorować i przeglądać własne progi** na podstawie trendów wyjątków i dowodów audytowych.
+:::
 
 ## Podsumowanie
 
@@ -111,4 +116,3 @@ Ta zmiana przywraca kierunek bez centralizowania każdej decyzji. Regiony zachow
 - **Progi przekładają ład organizacyjny na praktykę:** Obejmują limity wydatków, poziomy ryzyka, budżety błędów i warunki eskalacji, które każdy potrafi przytoczyć bez dzwonienia do komitetu.
 - **Ład organizacyjny poddaje własne progi przeglądom:** Progi się starzeją.
 - **Ład organizacyjny równoważy swobodę i kontrolę:** Zapewnia swobodę operacyjną w jasno określonych granicach, a wyjątki pozostawia decydentom ponoszącym za nie odpowiedzialność.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

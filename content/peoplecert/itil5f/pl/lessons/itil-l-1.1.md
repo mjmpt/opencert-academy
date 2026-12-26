@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
 lang: pl
 title: "Pojęcia zarządzania produktem i usługą"
 summary: "Zdefiniuj produkt, usługę oraz zarządzanie produktami i usługami w prostych kategoriach operacyjnych."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd zarządczy
+Kierownik service desk rozpoczyna kwartalny przegląd po tym, jak trzy działy opisują tę samą platformę płacową na sprzeczne sposoby. Zespół inżynieryjny nazywa ją produktem, bo tworzy i wydaje kod. Wsparcie mówi o usłudze, bo pracownicy polegają na niej w każdym cyklu wypłat. Finanse pytają, dlaczego licencje na oprogramowanie są w jednym budżecie, a dyżury w innym. Twoim celem jest ustalenie wspólnego języka operacyjnego, który łączy to, co powstaje, wartość doświadczaną przez konsumentów oraz odpowiedzialność za decyzje w całym cyklu życia, od utworzenia do wycofania.
+:::
 
-Kierownik service desk rozpoczyna przegląd po tym, jak trzy zespoły opisały tę samą platformę na trzy różne sposoby. Zespół aplikacyjny nazywa ją produktem, bo ją tworzy i wydaje. Zespół wsparcia mówi o usłudze, bo użytkownicy codziennie na niej polegają. Finanse pytają, dlaczego koszt licencji zapisano po stronie produktu, a koszt personelu po stronie usługi. Kierownik potrzebuje wspólnego zestawu definicji, który rozdzieli to, co powstało, od doświadczanej wartości i pracy zarządczej utrzymującej przydatność obu elementów w czasie, bez tworzenia nowej ścieżki akceptacji dla każdej rozmowy.
+
+
+
+:::predict Przed sprawdzeniem: Czy uptime 99,95% i 10 000 logowań dziennie dowodzą wysokiej wartości, jeśli pracownicy stale stosują ręczne obejścia, by uniknąć błędów rozliczeń?
+**Nie.** Uptime jest technicznym wynikiem produktu, a liczba logowań może wynikać z obowiązku. Wartość zależy od tego, czy odbiorca osiąga pożądany wynik przy akceptowalnym koszcie, ryzyku i doświadczeniu.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -44,12 +68,13 @@ Przeprowadź przegląd jako krótkie ćwiczenie na zgłoszeniu. Kierownik ma prz
 6. Na koniec połącz stronę z aktywnym zgłoszeniem, aby kolejna osoba oceniała dowody, a nie opinie.
 
 ```text
-offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+oferta: platforma płacowa
+produkt: aplikacja płacowa, moduł raportowy, dzierżawa hostingu
+usługa: wsparcie cyklu wypłat, administracja dostępami, odtwarzanie po incydencie
+wynik: pracownicy otrzymują prawidłową wypłatę w dniu wypłaty
+zasoby: dyżur wsparcia 0.5 FTE, opłata licencyjna dostawcy, jakość danych HR
+właściciel decyzji: właściciel usługi płacowej
+następny przegląd cyklu życia: koniec kwartału
 ```
 
 Notatka rozdziela poziomy, które wcześniej zlewały się podczas przeglądu. Finanse widzą koszt produktu i koszt usługi w osobnych wierszach. Wsparcie widzi, jaki wynik chroni dyżur. Wiersz właściciela kończy nawyk uznawania, że popularność sama dowodzi wartości. Osoba kontrolująca może teraz ocenić, czy zmiana kosztu lub ryzyka uzasadnia inną decyzję.
@@ -61,20 +86,159 @@ Notatka rozdziela poziomy, które wcześniej zlewały się podczas przeglądu. F
 | Wynik | Prawidłowa wypłata w dniu wypłaty | Jaką wartość użytkownicy zauważyliby w razie awarii? |
 | Zasób | Czas specjalistów, opłaty dostawcy | Jaki ograniczony nakład utrudnia dostarczanie? |
 
-## Częste pułapki
+:::warning Typowe błędy w audycie i na egzaminie
+- **Zrównanie produktu z usługą**: sprawny plik programu nadal może nie działać jako usługa, jeśli zawiedzie wsparcie, nadawanie dostępów lub odtwarzanie działania.
+- **Kończenie odpowiedzialności przy uruchomieniu**: zarządzanie cyklem życia obejmuje eksploatację, doskonalenie i ostateczne wycofanie.
+- **Pomijanie ograniczonych zasobów**: plany ignorujące dostępność personelu, opłaty dostawców lub jakość informacji zawodzą pod obciążeniem operacyjnym.
+- **Uznawanie liczby użyć za wartość**: użytkownicy bez alternatywy mogą generować duży ruch, nawet gdy oferta jest kosztowna i podatna na błędy.
+- **Rozmycie odpowiedzialności za decyzję między komitetami**: współpraca jest cenna, ale jedna wskazana osoba musi odpowiadać za decyzję o kontynuacji, zmianie lub wycofaniu.
+:::
 
-- **Nazywanie produktu usługą.** Aplikacja może istnieć, gdy usługa zawodzi, dlatego oceniaj każdy poziom na podstawie właściwych mu dowodów.
-- **Ocena wartości wyłącznie podczas uruchomienia.** Koszt, ryzyko i doświadczenie zmieniają się po wydaniu i mogą odwrócić początkową decyzję.
-- **Pomijanie zasobów.** Plan bez wskazanych ludzi, pieniędzy i dostępności dostawcy jest życzeniem, a nie zapisem zarządczym.
-- **Uznawanie popularności za wartość.** Intensywne użycie może oznaczać zależność, przyzwyczajenie lub brak alternatywy, a nie dobry wynik.
-- **Niejasna odpowiedzialność.** Wspólne zainteresowanie jest w porządku, ale jedna wskazana osoba musi odpowiadać za decyzję o kontynuacji lub wycofaniu.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "Jak zarządzanie produktami i usługami łączy decyzje o budowie z trwałą wartością",
+  "caption": "Tworzenie wartości wymaga mierzalnych wyników i jasnej odpowiedzialności od koncepcji do wycofania, nie tylko przy uruchomieniu.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "plan",
+      "role": "Decyduj",
+      "label": "Zakres i zasoby"
+    },
+    {
+      "id": "build",
+      "role": "Twórz",
+      "label": "Wydanie produktu"
+    },
+    {
+      "id": "run",
+      "role": "Eksploatuj",
+      "label": "Dostarczanie usługi"
+    },
+    {
+      "id": "eval",
+      "role": "Nadzoruj",
+      "label": "Pomiar i wycofanie"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "build",
+      "label": "budżet i właściciel"
+    },
+    {
+      "from": "build",
+      "to": "run",
+      "label": "przejście"
+    },
+    {
+      "from": "run",
+      "to": "eval",
+      "label": "miary wyników"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Od początku określ wynik, właściciela i ograniczone zasoby",
+      "note": "Przed budową zapisz personel, opłaty dostawców i oczekiwane wyniki, aby plan nie zakładał nieograniczonej dostępności pracowników.",
+      "activeNodes": [
+        "plan"
+      ],
+      "states": {
+        "plan": "Właściciel i budżet ustalone"
+      },
+      "badge": "Zapobiega przekazaniu wsparcia bez finansowania"
+    },
+    {
+      "label": "2. Dostarcz produkt i przejdź do działającej usługi",
+      "note": "Tania budowa bez monitoringu i runbooków oznacza lata kosztownej pracy wsparcia po uruchomieniu.",
+      "activeNodes": [
+        "build",
+        "run"
+      ],
+      "activeEdge": "build->run",
+      "states": {
+        "build": "Aplikacja wydana",
+        "run": "Wsparcie aktywne"
+      },
+      "badge": "Produkt istnieje jako element bieżącej wartości usługi"
+    },
+    {
+      "label": "3. Mierz wyniki i decyduj: kontynuować, doskonalić czy wycofać",
+      "note": "Mierz koszty, ryzyko, doświadczenie użytkowników i wyniki, aby zarządzać ofertą przez cały cykl życia.",
+      "activeNodes": [
+        "run",
+        "eval"
+      ],
+      "activeEdge": "run->eval",
+      "states": {
+        "eval": "Przegląd kwartalny"
+      },
+      "badge": "O wartości świadczą wyniki, a nie aplauz po uruchomieniu ani liczba użyć"
+    }
+  ]
+}
+```
 
-- Przed wyborem odpowiedzi w pytaniu definicyjnym rozdziel produkt, usługę, wynik i zasób.
-- Szukaj całego okresu od utworzenia do wycofania, gdy odpowiedź opisuje pracę zarządczą.
-- Odrzucaj odpowiedzi kończące się na uruchomieniu, zakupie lub popularności, gdy scenariusz dotyczy wartości w czasie.
-- Wybierz odpowiedź wskazującą właściciela i ograniczony zasób, gdy plan sprawia wrażenie bezkosztowego.
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "Rozstrzygnij podział odpowiedzialności za produkt płacowy i usługę",
+  "prompt": "Podejmij dwie kolejne decyzje zarządcze, aby określić mierzalną wartość i jasną odpowiedzialność za cykl życia.",
+  "trademark": "Illustrative management scenario. ITIL is a registered trademark of PeopleCert.",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "Krok 1: Inżynieria twierdzi, że jej zadanie zarządcze się skończyło, bo aplikacja płacowa ruszyła zgodnie z harmonogramem i wydanie nie miało usterek. Wsparcie zgłasza 40 pilnych zgłoszeń w każdym cyklu wypłat. Co powinien zaproponować kierownik service desk?",
+      "choices": [
+        {
+          "label": "Utwórz jeden wspólny rekord usługi łączący wydania produktu, bieżące wsparcie, ograniczone zasoby i wynik wypłaty, ze wskazanym właścicielem",
+          "outcome": "Skuteczne zarządzanie cyklem życia",
+          "verdict": "best",
+          "explain": "Zarządzanie produktem i usługą obejmuje razem budowę, eksploatację, doskonalenie i wycofanie. Powiązanie wydań z kosztami wsparcia i wynikiem konsumenta likwiduje podział między budową a eksploatacją.",
+          "next": "n2"
+        },
+        {
+          "label": "Zatwierdź osobny silos budżetowy, aby inżynieria śledziła miary uruchomień, a wsparcie niezależnie liczyło zgłoszenia",
+          "outcome": "Utrwala silosy organizacyjne",
+          "verdict": "avoid",
+          "explain": "Oddzielenie miar budowy od wyników operacyjnych ukrywa rzeczywisty koszt tanich uruchomień, które generują dużo powtarzalnej pracy wsparcia."
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "Krok 2: Sześć miesięcy później liczba użyć jest wysoka, bo każdy pracownik musi logować się po odcinek wypłaty, ale ręczne obejścia kosztują 30 godzin pracy miesięcznie i grożą opóźnieniem zgłoszeń. Finanse pytają, czy platforma zapewnia dużą wartość. Jak powinien odpowiedzieć właściciel?",
+      "choices": [
+        {
+          "label": "Uznaj dużą liczbę logowań za dowód wysokiej wartości i odłóż zmiany do następnego roku",
+          "outcome": "Myli obowiązkowe użycie z wartością",
+          "verdict": "avoid",
+          "explain": "Popularność ani obowiązkowe użycie nie dowodzą wartości. Rosnące koszty operacyjne, ręczna praca i ryzyko braku zgodności wskazują na spadek wartości."
+        },
+        {
+          "label": "Przedstaw mierzalne wyniki, koszty, ryzyko i dane o godzinach pracy, aby podjąć decyzję o doskonaleniu lub wymianie",
+          "outcome": "Decyzja o cyklu życia oparta na dowodach",
+          "verdict": "best",
+          "explain": "ITIL Version 5 kładzie nacisk na mierzalną wydajność i świadome decyzje dotyczące kosztów, ryzyka, doświadczenia i zrównoważonego rozwoju, które pomagają zdecydować o kontynuacji, doskonaleniu lub wycofaniu."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens ITIL Foundation (Version 5), punkty decyzyjne dla celu itil-1.1
+- Przed wyborem odpowiedzi prawidłowo sklasyfikuj przykłady jako produkt, usługę, wynik lub zasób.
+- Wybieraj odpowiedzi obejmujące cały cykl życia, od koncepcji do wycofania, zamiast pojedynczego uruchomienia.
+- Pamiętaj, że świadome decyzje opierają się na mierzalnych wynikach, kosztach, ryzyku i doświadczeniu, a nie samej popularności.
+- Preferuj rozwiązania, które uwzględniają ograniczone zasoby i wskazują osobę odpowiedzialną za decyzję.
+:::
 
 ## Podsumowanie
 

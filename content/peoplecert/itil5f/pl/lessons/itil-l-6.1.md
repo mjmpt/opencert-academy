@@ -1,15 +1,38 @@
 ---
 id: itil-l-6.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
 objective_ids: [itil-6.1]
 lang: pl
 title: "AI w cyklu życia produktu i usługi"
 summary: "Zdefiniuj AI, dojrzałość AI, GenAI i agentic AI oraz wyjaśnij, jak AI wspiera działania w cyklu życia i automatyzację."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI-enabled environments", "manage digital products and services"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd pilota asystenta wsparcia w handlu detalicznym
+Service desk sprzedawcy detalicznego testuje asystenta AI, który podsumowuje przychodzące incydenty, tworzy szkice artykułów wiedzy i sugeruje prawdopodobne przyczyny na podstawie dawnych zgłoszeń. Średni czas czytania zgłoszenia zauważalnie spada, ale gdy historia jest skąpa, asystent tworzy pewnie brzmiące, zmyślone rozwiązania i wpisuje je bezpośrednio do aktywnych zgłoszeń. Przekształcenie AI z ryzykownego pokazu w niezawodną zdolność cyklu życia wymaga jasnego słownictwa (**AI**, **GenAI**, **Agentic AI**, **dojrzałość AI**) i jawnych zabezpieczeń operacyjnych.
+:::
 
-Sprzedawca detaliczny testuje copilot wsparcia, który podsumowuje incydenty, tworzy projekty artykułów bazy wiedzy i na podstawie wcześniejszych rekordów sugeruje prawdopodobne przyczyny. Początkowe wyniki poprawiają jakość pierwszej odpowiedzi, ale to samo narzędzie wpisuje też do zgłoszeń przekonująco brzmiące błędne odpowiedzi, gdy dane źródłowe są ubogie. Właściciel usługi ustala zasady, które określają, gdzie AI może przygotowywać projekty, gdzie może działać, a gdzie decyzję musi podjąć człowiek. Praktyczna nauka jest taka: AI wspiera konkretne działania w cyklu życia, a wartość zależy od jakości danych, sposobu nadzoru i dojrzałości wykorzystania, a nie wyłącznie od modelu.
+
+
+
+:::predict Przed sprawdzeniem: Dyrektor kupuje licencje na najnowszy model AI i twierdzi, że firma osiągnęła wysoką dojrzałość AI. Dlaczego to nie odpowiada definicji dojrzałości?
+Dojrzałość AI jest zdolnością organizacji, a nie zakupem oprogramowania. Wymaga rutynowego, nadzorowanego użycia w strumieniach wartości, zatwierdzonych standardów danych, przeszkolonych pracowników, próbek jakości, jasnej odpowiedzialności człowieka i obsługi incydentów.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -51,11 +74,12 @@ Ustal zabezpieczenia dla copilota wsparcia obejmującego działania w cyklu życ
 6. Wyznacz osobę odpowiedzialną za copilota, ścieżkę zgłaszania incydentów oraz przełącznik awaryjny należący do wskazanej osoby.
 
 ```text
-wsparcie: projekt podsumowania zgłoszenia (ze źródłem)
-automatyczna akceptacja: niskie ryzyko, wysoka ufność, możliwość odwrócenia
-kolejka weryfikacji: niska ufność lub wpływ na konsumenta
-pomiar: wyrywkowa kontrola dokładności, zaoszczędzone minuty, przyczyny błędów
-zabezpieczenie: osoba odpowiedzialna, dziennik audytowy, przełącznik awaryjny
+karta zabezpieczeń operacyjnych asystenta handlu detalicznego:
+- Zakres:        wewnętrzne podsumowania zgłoszeń i szkice bazy wiedzy (odnośniki do źródeł obowiązkowe)
+- Automatycznie: tylko podgląd szkicu do odczytu; brak bezpośrednich zapisów do zamkniętych pól zgłoszenia
+- Bramka kontroli: agent sprawdza każdą odpowiedź widoczną dla klienta i aktualizację oficjalnego rekordu
+- KPI jakości:   cotygodniowa próbka dokładności + zaoszczędzone minuty + przyczyny luk danych
+- Kontrola:      wskazany właściciel usługi, pełny dziennik promptów/działań, udokumentowany wyłącznik
 ```
 
 Zapamiętaj schemat: wsparcie, próg, dowody. AI zasługuje na szerszy zakres zastosowań, gdy jej działanie jest mierzone i odbywa się w ramach zabezpieczeń, czynność po czynności. Schemat ten chroni również łańcuch wartości: eksploatacja i obsługa zyskują na szybkości dzięki podsumowaniom i klasyfikacji, a odpowiedzialność za decyzje zmieniające rekordy, zobowiązania lub wyniki dla konsumentów pozostaje po stronie wskazanych osób.
@@ -66,20 +90,18 @@ Zapamiętaj schemat: wsparcie, próg, dowody. AI zasługuje na szerszy zakres za
 | Projektowanie i tworzenie | Przygotowywanie specyfikacji, testów i informacji o wydaniu | Zatwierdzanie treści przed ich oficjalnym opublikowaniem |
 | Eksploatacja i obsługa | Klasyfikowanie, korelowanie zdarzeń i podsumowywanie rekordów | Odpowiedzialność za decyzje dotyczące konsumentów i wyjątki |
 
-## Częste pułapki
+:::warning Typowe błędy wdrażania AI w zarządzaniu usługami
+- **Pozwalanie, by szkice bez kontroli zapisywały oficjalne rekordy**: modele generatywne proponują, a odpowiedzialni ludzie sprawdzają i zatwierdzają.
+- **Mylenie GenAI z Agentic AI**: tworzenie tekstu jest generatywne; łączenie wywołań narzędzi dla osiągnięcia celu jest agentowe i wymaga ściślejszych granic uprawnień.
+- **Pomijanie odnośników do źródeł**: niezweryfikowane szkice spowalniają agentów wsparcia i podkopują zaufanie.
+- **Uznawanie udanego pilota za dojrzałą eksploatację**: pokazy nie zapewniają stałego próbkowania dokładności, właściciela ani ścieżek odzyskiwania po błędach.
+:::
 
-- **Przypisywanie projektom roli decyzji.** Wynik generatywny proponuje. Osoby odpowiedzialne podejmują decyzję.
-- **Automatyzacja przed rozpoczęciem pomiarów.** Automatyzacja bez pomiarów równie sprawnie skaluje błędy, co sukcesy.
-- **Pomijanie odnośników do źródeł.** Projekty, których nie można zweryfikować, spowalniają pracowników i zanieczyszczają rekordy.
-- **Uznawanie pilotażu za dojrzałe wykorzystanie.** Dojrzałość wymaga standardów, pomiarów i osób odpowiedzialnych, a nie demonstracji.
-- **Pozwalanie agentom na niekontrolowane zapisywanie oficjalnych rekordów.** Ścieżki audytowe i progi zapobiegają niezauważalnemu pogarszaniu jakości danych.
-
-## Na egzaminie
-
-- Zdefiniuj AI, GenAI, agentic AI i dojrzałość AI, nie mieszając zakresów tych pojęć.
-- Umieść wsparcie AI we właściwej czynności cyklu życia i wskaż decyzję pozostającą po stronie człowieka.
-- Wybieraj zabezpieczenia: progi, kolejki weryfikacji, odnośniki do źródeł i ścieżki audytowe.
-- Oceniaj dojrzałość na podstawie rutynowego wykorzystania pod nadzorem i zmierzonych wyników, a nie zakupionych narzędzi.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-6.1
+- W pytaniach scenariuszowych wyraźnie odróżniaj **AI**, **generatywną AI (GenAI)**, **Agentic AI** i **dojrzałość AI**.
+- Dopasowuj każdy etap cyklu życia (Rozpoznaj, Zaprojektuj, Buduj, Eksploatuj/Dostarczaj/Wspieraj) do realistycznych **zastosowań AI**, zachowując **odpowiedzialność człowieka** za zobowiązania i rekordy.
+- Przed rozszerzeniem automatyzacji wymagaj **zabezpieczeń**: progów pewności, kolejek kontroli ludzkiej, odnośników do źródeł, dzienników audytu, próbkowania dokładności, wskazanego właściciela i wyłącznika.
+:::
 
 ## Podsumowanie
 

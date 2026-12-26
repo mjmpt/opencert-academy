@@ -1,14 +1,38 @@
 ---
 id: itil-l-3.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.3]
 lang: pl
 title: "Działania związane z pozyskiwaniem i budową"
 summary: "Wyjaśnij pozyskiwanie i budowę ofert, w tym wybór między wytwarzaniem, zakupem i współpracą."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Decyzja o wymianie oprogramowania floty logistycznej
+Regionalna firma logistyczna musi wymienić przestarzałe oprogramowanie do planowania tras w dwunastu zajezdniach. Finanse analizują trzy różne propozycje: standardowe narzędzie SaaS z najniższą opłatą licencyjną w pierwszym roku, własną budowę od podstaw oraz platformę regionalnego partnera dostosowaną do trzech wyspecjalizowanych zajezdni łańcucha chłodniczego. Rozsądne **Pozyskanie i budowa** wymaga oceny całkowitego kosztu cyklu życia (w tym integracji, szkoleń, wsparcia i warunków wyjścia), ochrony standardowych ścieżek aktualizacji przez dyscyplinę konfiguracji oraz potwierdzenia **operacyjności** przed przejściem.
+:::
 
-Grupa logistyczna musi zastąpić narzędzia do planowania tras w swoich oddziałach. Jeden dostawca oferuje standardowy produkt o słabej obsłudze lokalnych zasad, zespół wewnętrzny proponuje rozwiązanie własne, a regionalny partner sugeruje dostosowanie swojej platformy dla trzech oddziałów. Dział finansowy widzi trzy ceny, operacje widzą trzy profile ryzyka, a sponsor chce reguły decyzji uwzględniającej dopasowanie do wyników, całkowity koszt, szybkość, umiejętności i koszt wyjścia, zanim ktokolwiek podpisze umowę. Chodzi o etap pozyskiwania i budowy, a wybór musi być udokumentowany.
+
+
+
+:::predict Przed sprawdzeniem: Dlaczego należy unikać rozległej modyfikacji gotowego produktu, gdy standardowa konfiguracja i niewielka zmiana procesu zapewniają ten sam wynik?
+Rozległa modyfikacja może zablokować standardową ścieżkę aktualizacji, zwiększyć koszt testów regresji po każdej poprawce dostawcy i osłabić jego wsparcie. Tani zakup zmienia się wtedy w stałe zadłużenie utrzymaniowe.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Budowa obejmuje programowanie, konfigurację, testy, dokumentację, materiały s
 
 Zapytaj, co otrzyma zespół wsparcia przy przekazaniu. Instrukcje operacyjne, miary i przeszkolony personel są wynikami budowy, a nie dodatkami do etapu przekazania.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący decyzji o pozyskaniu narzędzia do planowania tras i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,11 +73,12 @@ Porównaj trzy opcje planowania tras w jednym zapisie decyzji zrozumiałym dla f
 6. Podpisz umowę dopiero wtedy, gdy gotowość do przekazania, zdolność do eksploatacji i warunki wyjścia znajdą się w tym samym rekordzie.
 
 ```text
-opcje: standardowy produkt, rozwiązanie własne, platforma partnera
-zakres kosztów: licencja/budowa, integracja, szkolenia, wsparcie, wyjście
-test dopasowania: lokalne zasady, ograniczenia prawne, różnice między oddziałami
-zdolność do eksploatacji: monitorowanie, instrukcje operacyjne, przeszkolone wsparcie
-dowód decyzji: wyniki pilotażu i obciążenie wsparcia
+zapis wyjścia z etapu Pozyskanie i budowa (platforma planowania tras):
+- Model pozyskania: standardowy rdzeń SaaS skonfigurowany dla 9 zajezdni + moduł łańcucha chłodniczego partnera dla 3 zajezdni
+- Koszt cyklu życia: model TCO dla 3 lat (licencje + integracja API + szkolenia + klauzula eksportu danych przy wyjściu)
+- Dostosowanie: odrzucono 12 z 14 dziwactw starszych arkuszy; skonfigurowano 2 ustawowe zasady łańcucha chłodniczego
+- Operacyjność: progi alertów, przetestowane wycofanie (< 15 min) i runbooki zajezdni zweryfikowane w pilotażu
+- Reguła bramki: przejście dla wielu zajezdni otwiera się dopiero po 14-dniowym pilotażu potwierdzającym operacyjność i SLA wysyłki
 ```
 
 Rekord zastępuje wybieranie wyłącznie według ceny oceną uwzględniającą cykl życia. Najtańsza licencja może przegrać po uwzględnieniu integracji i kosztu wyjścia. Opcja partnerska jest uczciwie oceniana, ponieważ jawnie określono zakres dostosowania i warunki wsparcia. Operacje bardziej ufają dowodom z pilotażu niż pokazom dostawcy.
@@ -65,20 +89,86 @@ Rekord zastępuje wybieranie wyłącznie według ceny oceną uwzględniającą c
 | Budowa rozwiązania własnego | Dokładne dopasowanie zasad | Umiejętności, wsparcie, długoterminowa opieka |
 | Dostosowanie przez partnera | Lokalna wiedza | Zależność i prawa do zmian |
 
-## Częste błędy
 
-- **Porównywanie wyłącznie ceny licencji.** O wartości decyduje całkowity koszt użytkowania, a nie pierwsza faktura.
-- **Nadmierne dostosowywanie standardowego produktu.** Głębokie zmiany utrudniają aktualizacje i osłabiają wsparcie.
-- **Traktowanie budowy jako samego programowania.** Wyniki dotyczące zdolności do eksploatacji zapobiegają niespodziankom podczas przekazania.
-- **Pomijanie pilotażu.** Rzeczywiste warunki oddziału ujawniają problemy dopasowania ukryte w materiałach sprzedażowych.
-- **Ignorowanie kosztu wyjścia.** Warunki uzależnienia kształtują przyszłe negocjacje i wymianę rozwiązania.
+```oca-lab
+{
+  "id": "itil-l-3-3-acquire-branch",
+  "type": "branch",
+  "title": "Zarządzaj wyborem: zbudować, kupić czy współpracować przy planowaniu tras",
+  "prompt": "Podejmij dwie kolejne decyzje w etapach Pozyskaj i zbuduj, które chronią wartość całego cyklu życia i gotowość operacyjną.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "a1",
+  "nodes": {
+    "a1": {
+      "prompt": "Krok 1: Dostawca gotowego SaaS ma najniższą opłatę licencyjną w pierwszym roku, ale kierownicy zajezdni żądają przepisania 14 podstawowych modułów dostawcy, aby oprogramowanie naśladowało każdy nietypowy element starych arkuszy. Co powinien zalecić właściciel usługi?",
+      "choices": [
+        {
+          "label": "Porównaj całkowity koszt cyklu życia (integracja, szkolenia, wsparcie, wyjście), skonfiguruj standardowy produkt tylko dla rzeczywistych wymagań prawnych lub wyników i przetestuj go w jednej zajezdni przed wdrożeniem w całej flocie",
+          "outcome": "Chroni dopasowanie standardu i wartość cyklu życia",
+          "verdict": "best",
+          "explain": "Konfiguracja zachowuje wsparcie dostawcy i przyszłe aktualizacje, a zarazem pozwala uczciwie ocenić całkowity koszt. Pilotaż w jednej zajezdni ujawni braki dopasowania operacyjnego przed zobowiązaniem wielu zajezdni.",
+          "next": "a2"
+        },
+        {
+          "label": "Od razu podpisz najtańszą licencję SaaS na pierwszy rok i dopłać dostawcy za głębokie dostosowanie wszystkich 14 starszych przepływów zajezdni",
+          "outcome": "Niszczy ścieżkę aktualizacji i ukrywa koszt cyklu życia",
+          "verdict": "avoid",
+          "explain": "Głębokie dostosowanie standardowego produktu utrudnia przyszłe aktualizacje, zwiększa stałe opłaty wsparcia i niweluje przewagę kosztową zakupu standardowego oprogramowania."
+        }
+      ]
+    },
+    "a2": {
+      "prompt": "Krok 2: Programowanie kończy funkcje optymalizacji tras dwa tygodnie przed terminem, ale alerty monitoringu, runbooki wsparcia zajezdni i procedury wycofania nie zostały jeszcze zbudowane ani przetestowane. Inżynieria chce przejść do etapu Przejście w następny poniedziałek. Jak zdecydować?",
+      "choices": [
+        {
+          "label": "Natychmiast zatwierdź Przejście, bo wszystkie funkcje przeszły testy jednostkowe, a wsparcie może napisać runbooki po uruchomieniu",
+          "outcome": "Przekazuje nieoperacyjną usługę do etapu Przejście",
+          "verdict": "avoid",
+          "explain": "Wydanie z kompletem funkcji, ale bez monitoringu, runbooków, kontroli dostępu i przetestowanego wycofania zmienia dzień uruchomienia w generator incydentów."
+        },
+        {
+          "label": "Wstrzymaj bramkę wyjścia, aż wraz z funkcjami zostaną sprawdzone artefakty operacyjności: pulpity monitoringu, przetestowane wycofanie, runbooki wsparcia i przeszkolone przekazanie do service desk",
+          "outcome": "Wymusza wbudowaną operacyjność",
+          "verdict": "best",
+          "explain": "Rezultaty Pozyskania i budowy od początku obejmują operacyjność i gotowość do przejścia, a nie tylko działający kod lub skonfigurowane ekrany."
+        }
+      ]
+    }
+  }
+}
+```
 
-## Na egzaminie
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-3.3
+- Oceniaj decyzje **Zbuduj, Kup lub Współpracuj** według **całkowitego kosztu cyklu życia** (licencja/budowa, integracja, szkolenia, wsparcie i **warunki wyjścia**), dopasowania, szybkości, umiejętności i ryzyka, nigdy tylko ceny pierwszego roku.
+- Preferuj **konfigurację** zamiast rozległego dostosowywania, by chronić standardowe aktualizacje produktu i wsparcie dostawcy.
+- Traktuj **artefakty operacyjności** (monitoring, przetestowane wycofanie, runbooki, bezpieczeństwo, przeszkolone wsparcie) jako obowiązkowe **kryteria wyjścia z etapu Pozyskanie i budowa** przed rozpoczęciem przejścia.
+:::
 
-- Porównuj wytwarzanie, zakup i współpracę pod kątem dopasowania, całkowitego kosztu, ryzyka, szybkości i wyjścia.
-- Uwzględniaj integrację, szkolenia, wsparcie i wyjście obok ceny nagłówkowej.
-- Chroń wartość standardowego produktu przez dyscyplinę konfiguracji.
-- Przed zatwierdzeniem przekazania wymagaj dowodów zdolności do eksploatacji.
+### Operacyjność jest obowiązkowym wynikiem budowy
+
+Niezależnie od tego, czy organizacja kupuje, buduje, czy współpracuje z partnerem, praca nie kończy się wtedy, gdy kompiluje się kod. Przed przejściem do produkcji zaprojektuj i sprawdź operacyjność w ramach pozyskiwania i budowy:
+
+- **Telemetria i alerty:** automatyczne kontrole kondycji, progi opóźnień i alerty o błędach kanału dyspozycji muszą być widoczne na wspólnych pulpitach operacyjnych.
+- **Przetestowane wdrożenie i wycofanie:** udokumentowane kroki awaryjne należy przećwiczyć w środowisku testowym, aby błędne wydanie tabeli tras można było odwrócić w minuty, zamiast zatrzymać magazyny na noc.
+- **Dowody bezpieczeństwa, dostępu i odtwarzania:** potrzebne są kontrole dostępu oparte na rolach dla magazynów, potwierdzone ćwiczenia kopii zapasowej i odtwarzania oraz instrukcje znanych błędów dla pierwszej linii.
+- **Przeszkolone przekazanie wsparcia:** pracownicy service desk i koordynatorzy magazynów powinni przejść typowe awarie dyspozycji przed rozpoczęciem pilotażu w pierwszym magazynie.
+
+### Bramkowanie wdrożenia w 12 magazynach pilotażem w jednym miejscu
+
+Nie podpisuj umowy na wszystkie 12 magazynów wyłącznie na podstawie obietnic dostawcy. Właściciel usługi planowania tras ustala mierzalną bramkę zakończenia budowy. Pilotaż jednego magazynu powinien potwierdzić telemetrię GPS, obsługę wyjątków łańcucha chłodniczego, alerty operacyjne oraz możliwość wycofania w mniej niż 15 minut. Dopiero 14-dniowy pilotaż, który spełnia kryteria operacyjności i SLA dyspozycji, otwiera przejście dla pozostałych magazynów. Jeśli brak alertów lub niejasne wyjątki ujawnią się podczas pilotażu, poprawki pozostają tańsze, zanim zależy od systemu kolejnych 11 magazynów.
+
+### Zależności partnerskie i warunki wyjścia przed podpisaniem umowy
+
+Gdy organizacja korzysta z regionalnego dostawcy, na przykład dla trasowania łańcucha chłodniczego w 3 z 12 magazynów, granice handlowe i operacyjne trzeba ustalić przed integracją kodu:
+
+- **Zakres dostosowania:** określ, które zasady łańcucha chłodniczego konfiguruje się w module partnera, a które wymagałyby kodu niestandardowego. Ustal, kto utrzymuje rozszerzenia po aktualizacji interfejsów API platformy.
+- **Wspólne incydenty i zmiany:** zdefiniuj czasy reakcji i współwłasność triage, gdy alert temperatury zawiedzie między podstawowym planistą SaaS a modułem partnera.
+- **Wyjście i przenośność danych:** wymagaj standardowych formatów eksportu historii tras, udokumentowanych okresów wycofywania API i stawek pomocy przy zmianie dostawcy. Nie pozwól, by koszty wyjścia tworzyły nieuzasadnione uzależnienie w czwartym roku.
+
+### Sprawdzenie operacyjności w ćwiczeniu awarii
+
+Lista kontrolna sama nie dowodzi operacyjności. Przed zamknięciem etapu budowy zespół powinien przeprowadzić ćwiczenie w środowisku testowym: zasymulować uszkodzony import harmonogramu magazynu, potwierdzić alert telemetrii w ciągu 5 minut, odnaleźć właściwą instrukcję znanego błędu, sprawdzić zapis działania operatora w logu kontroli dostępu i wycofać tabelę tras do poprzedniej wersji w czasie krótszym niż 15 minut. Dopiero przejście takiego ćwiczenia pokazuje, że usługa jest możliwa do eksploatacji i wsparcia przed przekazaniem.
+
 
 ## Podsumowanie
 
@@ -86,4 +176,3 @@ Rekord zastępuje wybieranie wyłącznie według ceny oceną uwzględniającą c
 - **Konfiguracja chroni dopasowanie standardowego produktu**: Dostosowuje ustawienia, przepływy pracy i dane do lokalnych potrzeb bez zmiany podstawowego rozwiązania.
 - **Wyniki budowy muszą potwierdzać gotowość do przekazania**: Obejmują dowody testów, monitorowanie, procedury wdrożenia i wycofania oraz dokumentację operacyjną.
 - **Budowa od początku wymaga zdolności do eksploatacji**: Obejmuje programowanie, konfigurację, testy, dokumentację, szkolenia i gotowość operacyjną.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

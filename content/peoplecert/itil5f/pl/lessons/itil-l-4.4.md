@@ -22,9 +22,17 @@ review:
 status: draft
 ---
 
-## Scenariusz
+:::brief Awaria przepustowości sieci paczek
+Krajowy przewoźnik paczek stale nie dotrzymuje wieczornych obietnic dostawy. Zespoły sprzedaży oferują ekspres dostawę następnego dnia z późnym odbiorem bez sprawdzania obciążenia sortowni, regionalne magazyny nieformalnie przejmują nadmiar za drogie nadgodziny, a finanse nie potrafią wskazać, gdzie ucieka marża. Każdy dział broni własnych liczb, ale klient widzi jedną niespełnioną obietnicę. Mapowanie **łańcucha wartości** i jego **strumieni wartości** ujawnia, gdzie naprawdę zawodzą sygnały popytu, przekazania działań i pętle informacji zwrotnej.
+:::
 
-Sieć kurierska traci wieczorną przepustowość, ponieważ obietnice składane klientom rosną szybciej niż możliwości sortowania, transportu i planowania dostaw. Zespoły sprzedaży obiecują dostawy następnego dnia, oddziały po cichu obsługują wyjątki, a dział finansowy nie widzi, gdzie ucieka marża. Dyrektor operacyjny prosi o opisanie przepływu za pomocą pojęć łańcucha wartości: wejść popytowych, działań przekształcających, wyjść i informacji zwrotnej. Chce ująć je w jednym przepływie, aby decyzje o przepustowości przestały być sporami między działami dysponującymi tylko częściowymi danymi.
+
+
+
+:::predict Przed sprawdzeniem: Szybsze skanery zwiększają wydajność sortowania o 25%, ale terminowość dostaw następnego dnia nie poprawia się, bo sprzedaż po 18:00 nadal przyjmuje więcej przesyłek, niż pomieszczą furgonetki. Dlaczego lokalna poprawa nie pomogła?
+Usprawnienie jednego ogniwa nie poprawia wartości końcowej, gdy dominuje ograniczenie lub wadliwe przekazanie w dalszej części przepływu. Zmiany łańcucha wartości ocenia się po wyniku dla odbiorcy i skutkach w kolejnych działaniach, a nie po szybkości pojedynczego działu.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -66,11 +74,12 @@ Odwzoruj przepływ popytu w sieci kurierskiej jako łańcuch wartości z wejści
 6. Opublikuj mapę łańcucha i przeglądaj ją za każdym razem, gdy obietnice sprzedaży ulegną istotnej zmianie.
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+audyt przekazań w łańcuchu wartości paczek:
+- Sygnał wejściowy: sprzedane ekspresowe ulepszenia wieczorne według strefy pocztowej
+- Słaba granica:    Angażuj (obietnica sprzedaży) -> Dostarczaj (limit sortowni magazynu)
+- Ukryty koszt:     nieformalne wieczorne nadgodziny + ręczne przekierowanie kurierów
+- Naprawa granicy: bieżąca kontrola przepustowości sortowni jako obowiązkowe kryterium wyjścia przed potwierdzeniem odbioru
+- Wynik zwrotny:    rzeczywisty odsetek dostaw na czas i koszt wyjątków co tydzień trafiają do Angażuj i Planuj
 ```
 
 Mapa zastępuje spory między działami dowodami dotyczącymi przepływu. Obietnice sprzedaży są teraz zestawiane z danymi o przepustowości dokładnie w miejscu przekazania, w którym uciekała marża. Nieformalna obsługa wyjątków staje się widocznym kosztem. Dzięki temu dyrektor może świadomie sfinansować większą przepustowość sortowania albo zaostrzyć obietnice. Informacje zwrotne o dostarczonych rezultatach wracają do oceny jakości zaangażowania.
@@ -82,20 +91,18 @@ Mapa zastępuje spory między działami dowodami dotyczącymi przepływu. Obietn
 | Wyjście | Terminowo dostarczona przesyłka | Dowód rezultatu i doświadczenia |
 | Informacja zwrotna | Reklamacje i wyjątki | Nauka trafia do kolejnego cyklu |
 
-## Częste pułapki
+:::warning Antywzorce łańcucha wartości i strumienia wartości
+- **Mapowanie bloków organigramu zamiast przepływu od początku do końca**: diagramy działów ukrywają przekazania, przy których narastają oczekiwanie i poprawki.
+- **Ignorowanie nieformalnej pracy wyrównawczej**: nadgodziny poza ewidencją i ręczne gaszenie pożarów ukrywają rzeczywisty koszt działań.
+- **Mylenie łańcucha wartości z pojedynczym strumieniem wartości**: różne strumienie (standardowy, priorytetowy, zwroty) przechodzą przez ten sam łańcuch z różną szybkością i kontrolami.
+- **Porzucanie informacji zwrotnej**: bez kierowania wyjątków dostaw z powrotem do Angażuj i Planuj przeciążenie powraca w każdym sezonie szczytowym.
+:::
 
-- **Odwzorowywanie działów zamiast przepływu.** Schematy organizacyjne ukrywają miejsca przekazań, w których faktycznie wycieka wartość.
-- **Pomijanie nieformalnej pracy.** Ukryta obsługa wyjątków zaniża rzeczywisty koszt działań.
-- **Optymalizacja tylko jednego ogniwa.** Lokalnie szybsza praca może pozbawić kolejne działanie zasobów albo przeciążyć je napływem.
-- **Mylenie łańcucha ze strumieniem.** Łańcuch to system, a strumień to jedna ścieżka popytu przez ten system.
-- **Pomijanie informacji zwrotnej na wyjściu.** Doświadczenia z dostawy muszą ponownie wpływać na decyzje o zaangażowaniu i projektowaniu.
-
-## Zakres egzaminu
-
-- Prześledź popyt w całym przepływie: od wejść, przez działania, po wyjścia i informację zwrotną.
-- Oceń każde działanie pod kątem jakości przekazania do następnego działania.
-- Odróżniaj odpowiedzi o łańcuchu na poziomie systemu od odpowiedzi o przepływie w strumieniu.
-- Uwzględniaj koszt nieformalnej pracy kompensacyjnej w koszcie łańcucha.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne łańcucha wartości dla celu itil-4.4
+- Odróżniaj **łańcuch wartości** (połączone działania operacyjne na poziomie systemu) od **strumienia wartości** (konkretna ścieżka od początku do końca dla określonego rodzaju popytu).
+- Śledź popyt od początku do końca przez **wejścia -> działania -> przekazania -> wyjścia -> informacje zwrotne**, w tym ukryty koszt nieformalnych wyjątków.
+- Powtarzające się awarie granic diagnozuj przez sprawdzanie brakujących **kryteriów wejścia i wyjścia** między działaniami, zamiast obwiniać tylko ostatni zespół.
+:::
 
 ## Podsumowanie
 
@@ -104,4 +111,3 @@ Mapa zastępuje spory między działami dowodami dotyczącymi przepływu. Obietn
 - **Działania są połączone, a nie odizolowane:** Zależą od siebie pod względem informacji i czasu.
 - **Każde działanie w łańcuchu wymaga kryteriów wejścia i wyjścia:** Każde działanie musi wiedzieć, jak wygląda prawidłowe wejście i jakie wyjście przekazać dalej.
 - **Strumienie wartości przebiegają w ramach łańcucha:** Strumień wartości to jedna kompleksowa ścieżka przez działania łańcucha, dotycząca określonego rodzaju popytu.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

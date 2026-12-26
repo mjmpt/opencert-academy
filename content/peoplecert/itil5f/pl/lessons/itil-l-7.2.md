@@ -1,15 +1,38 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
 objective_ids: [itil-7.2]
 lang: pl
 title: "ITIL, PRINCE2 i zarządzanie projektami"
 summary: "Wyjaśnij, dlaczego zarządzanie projektami ma znaczenie w ITIL oraz jak PRINCE2 uzupełnia cykl życia produktu i usługi."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Rozczarowanie systemem obsługi spraw po uruchomieniu
+Rada miejska prowadzi dziewięciomiesięczną modernizację systemu obsługi spraw jako projekt o stałym budżecie. Projekt realizuje każdy kamień milowy na czas i w budżecie, zamyka radę projektu i kończy pracę. Trzy miesiące później operacje pierwszej linii zmagają się z przepływami pracy niezgodnymi z grafikami zmian, wsparcie nie ma szkolenia odciętego pod koniec, by utrzymać koszty, a nikt nie potrafi potwierdzić, czy zrealizowano oszczędności obiecane w uzasadnieniu biznesowym. Projekt osiągnął rezultaty rzeczowe, lecz usługa nie osiągnęła wyników, bo **zarządzanie projektami (PRINCE2)** i **zarządzanie usługami (ITIL)** rozdzielono na etapie przekazania.
+:::
 
-Rada miejska finansuje modernizację systemu zarządzania sprawami jako dziewięciomiesięczny projekt o ustalonym zakresie i bramce etapu przypadającej na uruchomienie. Trzy miesiące po uruchomieniu zespół usługowy odkrywa, że nowe przepływy pracy kolidują z grafikami personelu, ze względu na równoważenie budżetu pominięto szkolenia, a uzasadnienie korzyści zakładało wzrost efektywności, którego nikt nie mierzy. Projekt dostarczył wyniki na czas. Usługa nigdy nie osiągnęła zakładanego rezultatu. Późniejszy przegląd łączy dyscyplinę projektową i zarządzanie usługą w jednym cyklu życia: projekty tworzą lub zmieniają usługi, a zarządzanie usługą potwierdza, czy zmiana przyniosła wartość.
+
+
+
+:::predict Przed sprawdzeniem: Kierownik projektu PRINCE2 dostarcza platformę płacową dwa tygodnie przed terminem i 5% poniżej budżetu, ale pomija szkolenie service desk i próby wycofania. Czy przy zamknięciu projektu można uznać, że osiągnięto pełną wartość?
+**Nie.** Terminowe i oszczędne dostarczenie oprogramowania potwierdza wykonanie produktu projektu, nie wartość usługi. Właściciel usługi musi zaakceptować gotowość operacyjną, a przegląd korzyści po uruchomieniu porównać wyniki z poziomem bazowym.
+:::
+
 
 ## Co musisz wiedzieć
 
@@ -51,11 +74,12 @@ Połącz projekt w stylu PRINCE2 z przekazaniem usługi i przeglądem korzyści 
 6. Przekazuj wnioski operacyjne do kolejnych założeń projektowych w ramach ciągłego doskonalenia.
 
 ```text
-uzasadnienie biznesowe: wyniki usługi i ich miary
-dowody na bramce etapu: gotowość, szkolenia, wsparcie
-tolerancje: granice kosztu, czasu, zakresu i jakości
-zamknięcie: produkty i ryzyka przekazane właścicielowi usługi
-przegląd korzyści: wartości bazowe a bieżące wyniki
+zintegrowany styk zarządzania PRINCE2 i ITIL (modernizacja obsługi spraw):
+- Business case:    bazowy czas i koszt obecnego cyklu spraw; uzasadnienie projektu powiązane z wynikami działającej usługi
+- Bramki etapowe:   szkolenie, runbooki wsparcia i dopasowanie do grafiku zmian jako obowiązkowe produkty bramki
+- Tolerancje:       progi kosztu/czasu/zakresu uruchamiają eskalację wyjątku przed cięciem operacyjności
+- Zamknięcie projektu: formalne przekazanie usługi, otwarty rejestr ryzyk i plan przeglądu korzyści właścicielowi usługi
+- Po zamknięciu:    przegląd korzyści po 90 dniach i 180 dniach względem bazy; wnioski trafiają do Ciągłego doskonalenia
 ```
 
 Wzorzec egzaminacyjny dotyczy pracy na styku. PRINCE2 kontroluje ograniczone przedsięwzięcie projektowe za pomocą etapów, tolerancji i rozliczalnych ról. ITIL zapewnia, że zmieniona usługa trafia do zarządzanego cyklu życia z właścicielem, miarami i doskonaleniem. Odpowiedzi kończące się na uruchomieniu pomijają sens połączenia tych podejść, ponieważ wartość pojawia się dopiero wtedy, gdy operacje obsługują zmianę, a dowody dotyczące korzyści potwierdzają założenia.
@@ -66,20 +90,18 @@ Wzorzec egzaminacyjny dotyczy pracy na styku. PRINCE2 kontroluje ograniczone prz
 | Realizacja zmiany | Plany etapów i kontrola wyjątków | Działania związane z projektowaniem, budowaniem i przekazaniem |
 | Potwierdzenie wartości | Raport zamknięcia i wnioski | Eksploatacja, pomiar wyników i ciągłe doskonalenie |
 
-## Częste pułapki
+:::warning Typowe awarie na styku projektu i usługi
+- **Ogłaszanie realizacji wartości w dniu go-live**: projekty dostarczają produkty, a bieżąca eksploatacja usługi realizuje i potwierdza korzyści w czasie.
+- **Cięcie szkoleń lub runbooków dla utrzymania budżetu projektu**: oszczędność groszy przy budowie kosztuje później lata obsługi incydentów.
+- **Prowadzenie zarządzania projektem i usługą w oddzielnych światach**: wspólne uzasadnienie inwestycji musi uwzględniać łącznie koszt budowy i wieloletnie koszty operacyjne.
+- **Brak bazowego pomiaru sprzed projektu**: bez miar początkowych przegląd korzyści po zamknięciu nie potwierdzi poprawy wyników.
+:::
 
-- **Ogłaszanie sukcesu w chwili uruchomienia.** O rzeczywistym sukcesie decydują gotowość do przekazania i korzyści.
-- **Stały zakres przy zmieniających się potrzebach usługi.** Dowody na bramkach etapów muszą potwierdzać wyniki, a nie tylko dostarczone produkty.
-- **Pominięcie gotowości operacyjnej.** Szkolenia, wsparcie i instrukcje operacyjne także są produktami projektu.
-- **Utrata wartości bazowych.** Przeglądy korzyści wymagają zapisania miar początkowych.
-- **Oddzielne zarządzanie projektem i usługą.** Jedna logika inwestycyjna obejmuje budowanie i eksploatację.
-
-## Zakres egzaminu
-
-- Wyjaśnij, dlaczego zarządzanie projektami jest potrzebne w ramach prac nad cyklem życia ITIL.
-- Opisz kontrolę PRINCE2 za pomocą etapów, tolerancji, ról i obsługi wyjątków.
-- Uwzględnij dalszy przebieg po zamknięciu: przekazanie odpowiedzialności właścicielowi usługi i przegląd korzyści.
-- Połącz nadzór nad projektem z wynikami usługi i wnioskami z ciągłego doskonalenia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-7.2
+- Rozpoznawaj, że **ITIL współdziała z PRINCE2** i innymi ramami zarządzania projektami: projekty bezpiecznie dostarczają ograniczone zmiany, a ITIL zarządza bieżącym cyklem życia produktu i usługi.
+- Znaj główne atuty **PRINCE2**: **uzasadnienie w business case**, **zarządzanie etapami**, **zarządzanie przez wyjątki z tolerancjami** oraz **jasne role kierowania, zarządzania i dostarczania**.
+- Wykraczaj poza zamknięcie projektu: wymagaj **formalnego przekazania operacyjnego wskazanemu właścicielowi usługi**, **produktów gotowości operacyjnej**, **przeglądu korzyści po uruchomieniu względem poziomu bazowego** i **przekazania wniosków operacyjnych do Ciągłego doskonalenia**.
+:::
 
 ## Podsumowanie
 

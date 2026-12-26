@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: pl
 title: "Relacje usługowe i role interesariuszy"
 summary: "Wyjaśnij relacje usługowe oraz role, które wiążą się z odpowiedzialnością w ich ramach."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Audyt IT po połączeniu klinik
+Grupa szpitalna połączyła trzy kliniki regionalne w jedną wspólną organizację usług IT. Po sześciu miesiącach superużytkownicy klinik nadal omijają service desk i dzwonią do ulubionego lokalnego technika, finanse pytają, kto autoryzował ryzykowną weekendową zmianę bazy opóźniającą poniedziałkowe wizyty, a zewnętrzny dostawca obwinia nieudokumentowane „opóźnienie umowy”. Zanim kolejna weekendowa zmiana dotknie terminarzy pacjentów, dyrektor usług musi wskazać odpowiedzialne **role interesariuszy** w relacji usługowej.
+:::
 
-Grupa szpitali łączy trzy zespoły IT klinik w jedną organizację usługową. Superużytkownicy w każdej klinice nadal dzwonią do ulubionego technika, partner finansowy pyta, kto zaakceptował ryzykowną zmianę weekendową, a opiekun klienta u dostawcy twierdzi, że opóźnienie spowodował kierownik umowy, choć nikt nie potrafi go prześledzić. Nowy dyrektor usługi potrzebuje jasnego podziału ról, który sprawdzi się pod presją: kto dostarcza, kto konsumuje, kto sponsoruje, kto zaopatruje i kto odpowiada za wynik, gdy decyzja obejmuje wszystkie te grupy.
+
+
+
+:::predict Przed sprawdzeniem: W piątek po południu dostawca stacji roboczych proponuje obejście awarii, które do poniedziałku omija zwykłe logowanie audytowe. Czy opiekun dostawcy może zaakceptować to ryzyko w imieniu szpitala?
+**Nie.** Dostawca może przedstawić opcje i skutki techniczne, lecz ryzyko operacyjne i zgodności w imieniu odbiorcy akceptuje uprawniony wewnętrzny właściciel usługi, konsultując się z kliniką i ładem organizacyjnym, gdy jest to wymagane.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,14 @@ Przygotuj mapę ról dla połączonej usługi klinik i sprawdź ją na przykład
 6. Opublikuj mapę w rekordzie usługi i połącz z nią decyzję o spornej zmianie.
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+Mapa ról w usłudze planowania pracy po połączeniu klinik:
+- Usługa:               wsparcie środowiska pracy klinik i planowania wizyt
+- Konsument:            personel klinik regionalnych i kierownicy praktyk
+- Dostawca:             połączona organizacja usług IT szpitala
+- Dostawcy zewnętrzni:  operator sieci i dostawca stacji roboczych dla medycyny
+- Sponsor:              dyrektor operacyjny (zatwierdza finansowanie roczne)
+- Właściciel usługi:    właściciel usługi systemów klinicznych (jedyna osoba akceptująca ryzyko zmiany operacyjnej)
+- Częstotliwość przeglądu: wspólny przegląd wyników co dwa tygodnie + zapisane zgody na zmiany weekendowe
 ```
 
 Mapa kończy zwyczaj kontaktowania się z ulubionym technikiem, bo pokazuje odpowiedzialną ścieżkę. Rozmowy nieformalne nadal mogą służyć wymianie porad, ale decyzje przechodzą przez wskazane role. Pytanie finansów o zmianę weekendową otrzymuje możliwą do prześledzenia odpowiedź, ponieważ ryzyko akceptuje określona rola, a nie osoba, która akurat była na spotkaniu.
@@ -66,20 +93,18 @@ Mapa kończy zwyczaj kontaktowania się z ulubionym technikiem, bo pokazuje odpo
 | Dostawca zewnętrzny | Zapewnia elementy objęte umową | Mylenie z właścicielem usługi |
 | Właściciel usługi | Odpowiada za wynik i decyzje o ryzyku | Gubienie wśród osób pomagających |
 
-## Częste pułapki
+:::warning Wzorce błędów w zarządzaniu relacjami
+- **Korzystanie z nieformalnych kontaktów z ulubionym technikiem**: przysługi niszczą widoczność, ograniczają dane o trendach i nie zostawiają śladu audytowego po awarii.
+- **Anonimowa akceptacja ryzyka**: przy zmianach weekendowych i obejściach trzeba wskazać rolę odpowiedzialną za zaakceptowany wpływ na konsumenta.
+- **Mylenie rezultatów dostawcy z własnością usługi**: elementy objęte umową wspierają usługę, ale wewnętrzny dostawca odpowiada za złożony wynik.
+- **Przeglądy wyłącznie raz do roku**: czekanie dwunastu miesięcy pozwala, by ciche rozminięcie oczekiwań przerodziło się w formalny spór.
+:::
 
-- **Zastępowanie ról prywatnymi kontaktami.** Kontakty do ulubionych osób omijają nadzór i nie pozostawiają dowodów.
-- **Mylenie dostawcy z dostawcą zewnętrznym.** Elementy objęte umową nie odpowiadają za wynik konsumenta.
-- **Ukrywanie akceptacji ryzyka.** Decyzja weekendowa wymaga wskazanej roli, która zaakceptowała ryzyko konsumenta.
-- **Brak zapisanych oczekiwań.** Prywatne wersje prawdy ujawniają się podczas incydentów jako spory.
-- **Przeglądy tylko raz do roku.** Roczny termin pozwala, by niekontrolowany dryf stał się kosztowny.
-
-## Na egzaminie
-
-- Przed oceną działania wypisz role dostawcy, konsumenta, dostawcy zewnętrznego, sponsora i właściciela.
-- Przypisz akceptację ryzyka właścicielowi usługi, a nie najgłośniejszemu uczestnikowi.
-- Traktuj zapisy relacji jako zarządzane zasoby z rytmem przeglądów i wspólnymi miarami.
-- Odrzucaj decyzje podejmowane poza oficjalną ścieżką, gdy scenariusz podkreśla możliwość ich prześledzenia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-1.5
+- Przed wyborem działania rozpoznaj dokładne **role interesariuszy** w scenariuszu: konsumenta, dostawcę, partnera, sponsora, właściciela usługi i osobę ds. relacji biznesowych.
+- **Właściciel usługi** przyjmuje **ryzyko operacyjne** zmian i obejść; nie może tego robić nieformalny kontakt ani dostawca zewnętrzny.
+- Preferuj aktywne, regularne **przeglądy usług** oparte na wspólnych zapisach, a nie niewypowiedziane założenia lub coroczne rytuały umowne.
+:::
 
 ## Podsumowanie
 

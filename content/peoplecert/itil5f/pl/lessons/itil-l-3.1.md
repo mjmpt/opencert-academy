@@ -1,14 +1,38 @@
 ---
 id: itil-l-3.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
 lang: pl
 title: "Cykl życia produktu i usługi"
 summary: "Wyjaśnij cykl życia, jego etapy i iteracyjne wykorzystanie w decyzjach zarządczych."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd cyklu życia platformy transportowej
+Organ transportu publicznego prowadzi platformę informacji pasażerskiej, uruchomioną pięć lat temu jako mały pilotaż miejski. Dziś rozkłady autobusów na żywo, alerty o zakłóceniach, odnośniki do biletów i komunikaty o dostępności pochodzą od czterech różnych dostawców, lecz nikt nie potrafi wskazać etapu cyklu życia właściwego dla każdej funkcji. Aktualizacje rozkładu wymagają szybkich cotygodniowych wydań, a zmiany dostępności i zakupów od dostawców wymagają pełnych zapewnień. Bez wspólnego **cyklu życia produktu i usługi** oraz jasnych pętli iteracji każde rutynowe wydanie przypomina doraźny kryzys.
+:::
 
-Organ transportu publicznego prowadzi usługę informacji pasażerskiej, która zaczęła się jako pilotaż w jednym mieście. Pięć lat później rozkłady, alerty, odnośniki do biletów i wskazówki dotyczące dostępności pochodzą od różnych dostawców, a żaden zespół nie potrafi powiedzieć, jaki etap życia usługi nastąpi dalej. Duża zmiana rozkładu wymusza cotygodniowe wydania, jednak poważne incydenty nadal podlegają kwartalnemu cyklowi planowania. Właściciel usługi musi przedstawić pełny cykl życia, wyjaśnić, gdzie w jego ramach stosuje się iteracje, i przestać traktować każde wydanie jak ponowne rozpoczęcie albo kryzys.
+
+
+
+:::predict Przed sprawdzeniem: Kierownik transportu chce poddawać każdą cotygodniową aktualizację rozkładu autobusów temu samemu ośmiotygodniowemu komitetowi co wielomilionową wymianę dostawcy biletów. Jaką zasadę cyklu życia narusza?
+**Dopasowanie szybkości iteracji do ryzyka i odwracalności.** Cotygodniowe aktualizacje są częste, niskiego ryzyka i łatwe do cofnięcia, więc powinny korzystać z szybkiej, ustandaryzowanej pętli. Długa kontrola jest właściwa dla zmian trudnych do odwrócenia.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Usługi bez właściciela powstają, gdy zespoły budujące rozwiązanie rozchod
 
 Sprawdź, który etap obejmuje bieżącą decyzję i który rekord dowodzi, że oferta jest w nim właściwie umiejscowiona. Brak dowodów dotyczących etapu zwykle oznacza problem z odpowiedzialnością, a nie z nakładem pracy.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący mapy cyklu życia informacji pasażerskiej i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,11 +73,12 @@ Umieść usługę informacji pasażerskiej w cyklu życia i określ zasady itera
 6. Opublikuj mapę cyklu życia w rekordzie usługi i przeglądaj ją podczas każdego kwartalnego planowania.
 
 ```text
-etapy: rozpoznanie, projektowanie, pozyskanie/budowa, przekazanie, eksploatacja/dostarczanie/wsparcie, doskonalenie, wycofanie
-pętla tygodniowa: kontrola danych, małe wydanie, powiadomienie, obserwacja
-pętla wolniejsza: dostępność, warunki dostawców, zapewnienie jakości
-kandydaci do wycofania: zduplikowane kanały alertów
-właściciel: właściciel usługi informacji pasażerskiej
+zapis zarządzania cyklem życia platformy transportowej:
+- Właściciel usługi: właściciel usługi informacji pasażerskiej (odpowiedzialność obejmuje wielu dostawców)
+- Szybka pętla (co tydzień): dane rozkładu -> automatyczne sprawdzenie schematu/wycofania -> przejście -> produkcja
+- Pętla z bramką (duża zmiana): zmiany umowy dostępności/dostawcy -> rozpoznanie/projekt -> pełna bramka gotowości
+- Pętla informacji zwrotnej: tematy wsparcia + dzienniki pominiętych alertów przeglądane co dwa tygodnie jako dane wejściowe do backlogu projektu
+- Wycofanie: duplikatny kanał alertów SMS zaplanowano do wyłączenia w Q3 po powiadomieniu użytkowników
 ```
 
 Mapa kończy z nawykiem rozpoczynania wszystkiego od nowa. Cotygodniowa zmiana staje się planowaną iteracją w ramach eksploatacji, a nie kwartalnym kryzysem. Wolniejsze decyzje zachowują własną ścieżkę zapewnienia jakości. Odpowiedzialność za etapy przetrwa zmianę dostawców, ponieważ historia oferty znajduje się w rekordzie, a nie w pamięci poszczególnych osób.
@@ -66,20 +90,133 @@ Mapa kończy z nawykiem rozpoczynania wszystkiego od nowa. Cotygodniowa zmiana s
 | Przekazanie | Wdrożenie do użycia na żywo | Gotowość i plan wycofania |
 | Eksploatacja i wsparcie | Prowadzenie i doskonalenie | Miary wyniku i doświadczenia |
 
-## Częste błędy
+:::warning Typowe błędne wyobrażenia o cyklu życia
+- **Traktowanie cyklu życia jak jednokierunkowego wodospadu**: dowody z bieżącej eksploatacji regularnie wracają do rozpoznania, projektu i budowy.
+- **Nadawanie każdej zmianie jednego stałego tempa**: zmiany regulacyjne o dużym ryzyku wymagają pełniejszego zapewnienia niż rutynowe, odwracalne aktualizacje.
+- **Kończenie odpowiedzialności po zamknięciu projektu wdrożeniowego**: usługi bez właściciela gromadzą ukryte koszty wsparcia i nie są prawidłowo wycofywane.
+- **Pomijanie wycofania**: utrzymywanie równoległych kanałów alertów SMS marnuje budżet dostawcy i dezorientuje pasażerów.
+:::
 
-- **Traktowanie cyklu życia jak jednokierunkowej taśmy produkcyjnej.** Informacja zwrotna może zasadnie kierować pracę do wcześniejszych etapów.
-- **Prowadzenie wszystkich iteracji w tym samym tempie.** Zmiany wysokiego ryzyka wymagają pełniejszego zapewnienia jakości niż poprawki danych rozkładu.
-- **Kończenie odpowiedzialności przy uruchomieniu.** Operatorzy przejmują koszty i ryzyko, którym zespoły budujące rozwiązanie powinny zapobiegać.
-- **Pomijanie wycofania.** Zduplikowane kanały pochłaniają środki i dezorientują użytkowników, dopóki ktoś ich nie wycofa.
-- **Mylenie dat projektu z etapami.** Kamień milowy w kalendarzu nie dowodzi gotowości cyklu życia.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "Iteracyjne etapy cyklu życia produktu i usługi",
+  "caption": "Etapy nakładają się i powtarzają pod wpływem informacji zwrotnej z eksploatacji i ryzyka; nie biegną raz po sztywnej linii prostej.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "Etap 1",
+      "label": "Rozpoznaj i zaprojektuj"
+    },
+    {
+      "id": "build",
+      "role": "Etap 2",
+      "label": "Pozyskaj i zbuduj"
+    },
+    {
+      "id": "trans",
+      "role": "Etap 3",
+      "label": "Przejście"
+    },
+    {
+      "id": "ops",
+      "role": "Etap 4",
+      "label": "Eksploatuj, dostarczaj i wspieraj"
+    },
+    {
+      "id": "ret",
+      "role": "Etap 5",
+      "label": "Doskonal lub wycofaj"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "zatwierdzony zakres"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "wydanie gotowe do eksploatacji"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "bramka gotowości"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "dowody z eksploatacji"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Rozpoznaj rzeczywisty popyt i określ ograniczenia",
+      "note": "Zanim zatwierdzisz wydatki na inżynierię lub zakupy, zweryfikuj popyt pasażerów, przepisy o dostępności i zakres finansowania.",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "Popyt i projekt określone"
+      },
+      "badge": "Miary niewłaściwego etapu prowadzą do błędnych akceptacji"
+    },
+    {
+      "label": "2. Pozyskaj lub zbuduj przyrosty gotowe do eksploatacji",
+      "note": "Aktualizuj dane rozkładowe lub pozyskuj moduły partnerów z monitoringiem, runbookami i kryteriami wycofania od pierwszego dnia.",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "Przyrost zbudowany"
+      },
+      "badge": "Projekty się kończą, odpowiedzialność za cykl życia trwa"
+    },
+    {
+      "label": "3. Bezpiecznie przeprowadź usługę do eksploatacji",
+      "note": "Dopasuj poziom zapewnienia do ryzyka: szybkie automatyczne kontrole dla odwracalnych cotygodniowych aktualizacji rozkładu, dokładniejsze bramki gotowości dla dużych zmian dostępności lub umów.",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "Bramka zaliczona",
+        "ops": "Usługa działa"
+      },
+      "badge": "Tempo iteracji odpowiada odwracalności i ryzyku"
+    },
+    {
+      "label": "4. Wykorzystaj informacje z eksploatacji do iteracji lub wycofania zduplikowanych kanałów",
+      "note": "Dowody operacyjne wracają do Rozpoznaj/Zaprojektuj, by wspierać doskonalenie, albo uruchamiają zaplanowane wycofanie nakładających się starszych kanałów alertów.",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "Iteruj lub wycofaj"
+      },
+      "badge": "Wycofanie zbędnych kanałów ogranicza koszty i dezorientację użytkowników"
+    }
+  ]
+}
+```
 
-- Ustal etap oferty przed oceną właściwej decyzji lub miary.
-- Dopasuj tempo iteracji do częstotliwości informacji zwrotnej i kosztu cofnięcia.
-- Utrzymuj odpowiedzialność i kryteria wycofania na wszystkich etapach.
-- Odrzucaj w scenariuszach opisy cyklu życia jako procesu wykonywanego tylko raz.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-3.1
+- Przed wyborem miar lub akceptacji umieść scenariusz na właściwym etapie **cyklu życia produktu i usługi**: rozpoznanie, projekt, pozyskanie/budowa, przejście, eksploatacja/dostawa/wsparcie, doskonalenie/wycofanie.
+- Rozumiej **iteracyjny postęp**: etapy powtarzają się w pętlach informacji zwrotnej dopasowanych do **ryzyka, szybkości informacji zwrotnej i kosztu odwrócenia**.
+- Utrzymuj **wskazanego właściciela cyklu życia** i jawne **kryteria wycofania** długo po zamknięciu początkowych projektów budowy.
+:::
 
 ## Podsumowanie
 
@@ -87,4 +224,3 @@ Mapa kończy z nawykiem rozpoczynania wszystkiego od nowa. Cotygodniowa zmiana s
 - **Iteracje odbywają się wewnątrz cyklu życia**: Oznaczają powtarzanie pracy etapowej w krótkich cyklach z wykorzystaniem informacji zwrotnych.
 - **Odpowiedzialność za cykl życia trwa po zakończeniu projektu**: Projekty się kończą, produkty i usługi trwają.
 - **Cykl życia zapobiega usługom bez właściciela**: Powstają, gdy zespoły budujące rozwiązanie rozchodzą się po uruchomieniu, a operatorzy przejmują nieudokumentowane decyzje.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.
