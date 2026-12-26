@@ -1,13 +1,39 @@
 ---
 id: dbx-l-1.2
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.2
 lang: pt-br
-title: "Combinar tarefas de modelo com requisitos de negócio"
-summary: "Nomeie o formato da tarefa e o consumidor da saída antes de nomear qualquer modelo. Tarefas de geração, embedding e extração falham de modos diferentes e precisam de testes diferentes. Fatos de latência e volume em um cenário são critérios de seleção de tarefa. Um aplicativo comumente compõe vários formatos de tarefa em sequência. Uma configuração única para cada pedido costuma ter desempenho pior em etapas de recuperação e extração."
+title: Combinar tarefas de modelo com requisitos de negócio
+summary: Nomeie o formato da tarefa e o consumidor da saída antes de nomear qualquer modelo. Tarefas de geração, embedding e extração falham de
+  modos diferentes e precisam de testes diferentes. Fatos de latência e volume em um cenário são critérios de seleção de tarefa. Um aplicativo
+  comumente compõe vários formatos de tarefa em sequência. Uma configuração única para cada pedido costuma ter desempenho pior em etapas de recuperação
+  e extração.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+- url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+  title: AI Playground (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Playground
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um patrocinador de negócio lista quatro pedidos para um único assistente. A equipe quer resumos curtos de documentos de política longos, uma caixa de busca que responde a partir de manuais internos, extração de datas e valores de e-mails de fornecedores e um rascunho de resposta no tom da empresa. O patrocinador pergunta se uma única configuração de tarefa de modelo pode cobrir os quatro. O engenheiro deve mapear cada pedido para uma tarefa de modelo distinta e explicar por que uma configuração única teria desempenho pior em pelo menos dois deles.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +69,7 @@ for request, shape in TASKS.items():
     print(f"{request}: {shape}")
 ```
 
-Note que dois pedidos compartilham o formato de geração, mas diferem em suas restrições. O resumo deve preservar obrigações de um documento longo, enquanto o rascunho de resposta deve corresponder às regras de tom. Mesmo formato, avaliação diferente. O pedido dos manuais é o único que precisa de uma etapa de embedding, e o pedido de extração é o único cuja saída deve ser analisável como registro. Quando você apresenta essa tabela ao patrocinador, a conversa sai da preferência de marca para a definição do trabalho, que é onde a economia acontece. Em termos de exame, qualquer enunciado que nomeie um resultado de negócio sem nomear um formato de tarefa pede que você forneça o formato a partir do resultado e do consumidor. Prototipar nesta área funciona melhor com um pedido representativo e um pedido deliberadamente incômodo. O pedido representativo prova o caminho feliz. O pedido incômodo, como um campo ausente, uma instrução conflitante ou um pedido fora do escopo declarado, prova que o desenho falha de modo controlado. Registre as duas execuções com o prompt exato, a evidência recuperada e as escolhas de ferramentas, para que um revisor posterior veja qual parte do desenho produziu o comportamento, em vez de adivinhar apenas pelo texto final. Quando os requisitos ainda estão fluidos, congele uma pequena amostra de aceitação antes de otimizar qualquer coisa. Escolha pedidos representativos e pedidos incômodos, registre o comportamento desejado de cada um em palavras simples e mantenha essa amostra fixa enquanto os desenhos mudam. Amostras de aceitação evitam um desvio comum em que cada nova demonstração redefine sucesso em torno do que o protótipo atual produz. Elas também dão aos patrocinadores um artefato concreto para aprovar, o que é mais rápido e honesto do que debater adjetivos como útil ou inteligente. Na avaliação posterior, a mesma amostra cresce para um conjunto rotulado sem mudar seu propósito, então o trabalho inicial de aceitação nunca é esforço desperdiçado.
+Note que dois pedidos compartilham o formato de geração, mas diferem em suas restrições. O resumo deve preservar obrigações de um documento longo, enquanto o rascunho de resposta deve corresponder às regras de tom. Mesmo formato, avaliação diferente. O pedido dos manuais é o único que precisa de uma etapa de embedding, e o pedido de extração é o único cuja saída deve ser analisável como registro. Quando você apresenta essa tabela ao patrocinador, a conversa sai da preferência de marca para a definição do trabalho, que é onde a economia acontece. Em termos de exame, qualquer enunciado que nomeie um resultado de negócio sem nomear um formato de tarefa pede que você forneça o formato a partir do resultado e do consumidor.
 
 ### Comparação
 
@@ -56,20 +82,26 @@ Note que dois pedidos compartilham o formato de geração, mas diferem em suas r
 
 Dois pedidos podem compartilhar um formato de tarefa e ainda precisar de testes separados, enquanto um pedido pode exigir dois formatos em sequência.
 
-## Armadilhas comuns
+Uma equipe de análise de sinistros pede um processo de recebimento mais rápido. Escolha dez solicitações representativas e registre o que uma pessoa precisa fazer em seguida. Se cada solicitação precisar de um nome de fila, compare a precisão do encaminhamento com a regra atual. Se os agentes, em vez disso, gastarem tempo localizando datas em anexos, meça a precisão da extração dessas datas. Um resumo fluente pode deixar ambos os gargalos intactos.
 
+:::predict O patrocinador pede resumos de documentos de política, respostas fundamentadas em manuais, extração de datas e valores de e-mails de fornecedores e uma resposta preliminar no tom da empresa. Qual configuração de tarefa de modelo cobre os quatro pedidos?
+Nenhuma configuração única serve para os quatro. Associe resumos e respostas preliminares à geração, perguntas sobre manuais à recuperação seguida de geração, e datas e valores à extração estruturada. Defina testes separados para omissões, trechos sem respaldo, preenchimento dos campos e tom.
+:::
+
+:::warning Armadilhas comuns
 - Escolher uma marca de modelo antes de nomear o formato da tarefa e o consumidor da saída.
 - Tratar qualidade de recuperação como problema de geração e trocar o modelo de chat por um maior.
 - Supor que uma configuração de endpoint serve igualmente à latência de chat ao vivo e ao volume em lote durante a noite.
 - Esquecer que a saída de extração deve ser analisável, então fluência é a medida errada de sucesso.
 - Deixar o patrocinador formular um aplicativo como uma tarefa só quando o desenho claramente tem várias etapas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Mapeie um requisito de negócio para um formato de tarefa de geração, embedding, extração ou recuperação.
 - Preveja a falha característica de cada formato de tarefa e teste essa falha.
 - Use fatos de consumidor e latência em um enunciado para eliminar opções que, de outro modo, seriam capazes.
 - Decomponha um pedido único de aplicativo em etapas com formatos de tarefa separados.
+:::
 
 ## Resumo
 

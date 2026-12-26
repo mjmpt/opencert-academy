@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A baseline prompt produces accurate but terse answers that support staff consider unusable. The desired output keeps the same facts, adds a short greeting, explains the next step in plain language, and ends with a clear offer of help. The team must adjust the prompt from baseline to desired output and prove the facts did not change while the presentation did.
+:::
 
 ## What you need to know
 
@@ -59,7 +59,9 @@ DESIRED = INVARIANTS + (
 )
 ```
 
-The invariants string is byte identical in both versions, which is the point. Presentation changed, grounding and refusal did not. Evaluators then score the same labelled questions twice: fact support must stay level while greeting, next step clarity, and closing checks rise. If fact support falls, the presentation edit is revised rather than accepted, however charming the sample answers look. In the exam, look for the option that preserves task invariants and changes presentation with an example, then retests both dimensions. Options that rewrite everything, or that let tone instructions outrank refusal rules, break the contract this objective teaches. Keep the boundary between application code and model behaviour explicit. Put validation, formatting, and safety checks in code you control, and reserve the model call for the language task itself. When a requirement is deterministic, such as a date range or a required identifier, code should enforce it rather than hoping a prompt instruction does. Exam options that move a hard rule into prose instructions are usually the trap in this section. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. One presentation variable deserves special care: length guidance. Asking for warmer or more helpful answers often inflates output length until latency and user patience suffer, while the facts stay unchanged. Measure answer length before and after the adjustment on the same labelled set, and treat length growth as a cost of the style change to be approved consciously. If length doubles for a greeting and closing, tighten the example rather than accepting the tax silently. The exam occasionally encodes desired output changes with unchanged length expectations. Candidates who measure presentation dimensions separately, including length, catch regressions that fact scores alone would hide completely.
+The invariants string is byte identical in both versions, which is the point. Presentation changed, grounding and refusal did not. Evaluators then score the same labelled questions twice: fact support must stay level while greeting, next step clarity, and closing checks rise. If fact support falls, the presentation edit is revised rather than accepted, however charming the sample answers look. In the exam, look for the option that preserves task invariants and changes presentation with an example, then retests both dimensions. Options that rewrite everything, or that let tone instructions outrank refusal rules, break the contract this objective teaches.
+
+One presentation variable deserves special care: length guidance. Asking for warmer or more helpful answers often inflates output length until latency and user patience suffer, while the facts stay unchanged. Measure answer length before and after the adjustment on the same labelled set, and treat length growth as a cost of the style change to be approved consciously. If length doubles for a greeting and closing, tighten the example rather than accepting the tax silently. The exam occasionally encodes desired output changes with unchanged length expectations. Candidates who measure presentation dimensions separately, including length, catch regressions that fact scores alone would hide completely.
 
 ### Comparison
 
@@ -72,20 +74,26 @@ The invariants string is byte identical in both versions, which is the point. Pr
 
 Style changes presentation only. Grounding, citation, and refusal behaviour are invariants to retest, not variables to redecorate.
 
-## Common pitfalls
+The baseline reply uses three paragraphs to explain a refund and never says what the customer must do. Give the candidate prompt a specific contract. Ask for the decision, one supporting policy reference and the next action. Use the same cases for both versions, including an eligible purchase, an expired return period and a missing receipt. Check each required field separately. In the missing-receipt case, a request for evidence can be a better answer than an invented decision. Keep this distinction in the review rubric so brevity alone cannot win the comparison.
 
+:::predict The baseline answer is factually grounded but terse. The desired answer adds a greeting, a plain-language next step, and an offer of help. Which prompt elements should remain invariant during the change?
+Keep grounding, citations, and refusal behavior unchanged while modifying presentation instructions and adding a target-shape example. Rescore the same evaluation set for factual quality and presentation so the team can attribute any change to the intended style adjustment.
+:::
+
+:::warning Common pitfalls
 - Rewriting the whole prompt for a tone change and losing grounding instructions.
 - Describing desired style with adjectives instead of a concrete target example.
 - Changing tone, length, and structure at once so regressions cannot be attributed.
 - Retesting only friendly happy path questions and missing refusal changes.
 - Letting a warm closing instruction override abstention on uncovered questions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Hold task invariants stable while adjusting presentation from baseline to desired.
 - Specify the desired output with a concrete example answer shape.
 - Change one presentation variable at a time and rescore the same set.
 - Retest grounding, citations, and refusals after every style adjustment.
+:::
 
 ## Summary
 

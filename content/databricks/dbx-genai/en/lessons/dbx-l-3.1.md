@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team must assemble a Databricks RAG application and debates frameworks. One developer wants hand written calls everywhere, another wants a full agent framework for a simple prompt and retrieval flow, and a third cites LangChain because prior prototypes used it. The lead asks for a selection based on the components the application actually needs, the tracing support available, and the cost of the framework dependency, rather than on familiarity.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,9 @@ def fits(requirements, capabilities):
     return all(capabilities.get(name, False) for name, wanted in requirements.items() if wanted)
 ```
 
-Run the inventory before naming products. The needs column shows a fixed retrieval flow with tracing, which points at chain components from a framework with Databricks and MLflow integrations, and away from an agent runtime whose dynamic tool choice nobody required. If a later requirement adds genuine tool selection, the capabilities column changes and the selection is revisited on evidence. That revisiting habit matters for maintenance and it is the answer pattern the exam seeks: component inventory first, platform integration second, runtime shape third, dependency ownership always stated. Popularity never appears in the function, because popularity is not a requirement. Treat every prompt change during development as an experiment with one variable at a time. Change the instruction, or the retrieved context, or the model, then rerun the same small labelled set. Changing three things at once produces a score and no explanation, and the explanation is the part you need when the score falls in production. A short run log that names the single changed variable beside the outcome is enough discipline for most teams. Edge case hunting should be scheduled, not left to inspiration. Maintain a list of awkward inputs known to break language systems, such as instructions embedded in evidence, missing fields, conflicting sources, very long inputs, and requests in each supported language. Run that list after every material change to prompts, models, retrieval, or guardrails, even when headline metrics improve. Headline metrics average over the traffic you already handle well. Edge lists probe the traffic you handle badly. Exam scenarios are built from edge lists in prose form, which is why candidates who practise with awkward inputs recognise the planted defect in a stem before reading the options. A selection spike settles framework debates faster than opinion exchanges. Build the thinnest end to end slice, one prompt through one endpoint to one parsed answer, in each serious candidate approach, and compare diff size, tracing quality, and upgrade risk on that slice. The spike is disposable by design, so its cost is bounded and its evidence is concrete. Teams that skip spikes choose frameworks by tutorial familiarity and discover integration friction during the real build. Exam stems describing a framework that looked simple in examples but fought the platform endpoint are really describing a missing spike. Prototype the integration seam first, because seams are where framework choices succeed or fail.
+Run the inventory before naming products. The needs column shows a fixed retrieval flow with tracing, which points at chain components from a framework with Databricks and MLflow integrations, and away from an agent runtime whose dynamic tool choice nobody required. If a later requirement adds genuine tool selection, the capabilities column changes and the selection is revisited on evidence. That revisiting habit matters for maintenance and it is the answer pattern the exam seeks: component inventory first, platform integration second, runtime shape third, dependency ownership always stated. Popularity never appears in the function, because popularity is not a requirement.
+
+A selection spike settles framework debates faster than opinion exchanges. Build the thinnest end to end slice, one prompt through one endpoint to one parsed answer, in each serious candidate approach, and compare diff size, tracing quality, and upgrade risk on that slice. The spike is disposable by design, so its cost is bounded and its evidence is concrete. Teams that skip spikes choose frameworks by tutorial familiarity and discover integration friction during the real build. Exam stems describing a framework that looked simple in examples but fought the platform endpoint are really describing a missing spike. Prototype the integration seam first, because seams are where framework choices succeed or fail.
 
 ### Comparison
 
@@ -73,20 +75,70 @@ Run the inventory before naming products. The needs column shows a fixed retriev
 
 A framework is selected against an inventory. Familiarity and popularity are not inventory items.
 
-## Common pitfalls
+:::predict The application is a fixed question → retrieval → prompt → answer flow and needs Databricks endpoint calls plus MLflow traces; no dynamic tool choice is required. Should the team select a full agent runtime because it is popular?
+No. Inventory the required components, confirm framework integration with the endpoint, retriever, and tracing, then compare dependency and upgrade ownership. A fixed sequence is a chain; avoid agent complexity unless the task needs the model to choose tools dynamically.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-3-1-framework-fit",
+  "type": "branch",
+  "title": "Choose a framework for the fixed RAG flow",
+  "start": "runtime",
+  "nodes": {
+    "runtime": {
+      "prompt": "The application uses a fixed retrieve-then-answer flow with a Databricks endpoint and MLflow tracing. It does not need dynamic tool choice. What runtime shape should the team evaluate?",
+      "choices": [
+        {
+          "label": "Choose a full agent runtime because it is the most popular framework in the team.",
+          "verdict": "avoid",
+          "outcome": "Popularity replaces the component and runtime inventory",
+          "explain": "Popularity does not establish integration fit. The stated flow has no dynamic tool-choice requirement."
+        },
+        {
+          "label": "Use a chain-oriented framework that fits the endpoint, retriever, and tracing components without an agent loop.",
+          "verdict": "best",
+          "outcome": "The runtime matches the stated fixed sequence",
+          "explain": "The design already defines the stage order. Agent runtime complexity is not justified unless a later requirement needs dynamic tool selection.",
+          "next": "spike"
+        }
+      ]
+    },
+    "spike": {
+      "prompt": "Two candidates claim support for the needed components. What evidence should decide between them before the full build?",
+      "choices": [
+        {
+          "label": "Build a thin end-to-end slice and compare endpoint fit, retriever behavior, tracing quality, and dependency ownership.",
+          "verdict": "best",
+          "outcome": "The integration seam is tested with bounded effort",
+          "explain": "A small spike makes platform friction and trace coverage visible before the team commits to a dependency and upgrade path."
+        },
+        {
+          "label": "Select the candidate with the longest tutorial and defer tracing tests until production.",
+          "verdict": "avoid",
+          "outcome": "Platform integration risk is postponed until after design commitment",
+          "explain": "Tutorial familiarity does not prove endpoint or tracing compatibility. Those requirements should be checked in the candidate slice."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing a framework from developer familiarity before listing required components.
 - Buying an agent runtime for a fixed pipeline that never needs dynamic tool choice.
 - Ignoring tracing and endpoint integration fit on the Databricks platform.
 - Hand writing every call for a large tool based agent that needs standard contracts.
 - Skipping upgrade ownership for pinned framework and package versions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Inventory required components before comparing LangChain and similar tools.
 - Weigh Databricks endpoint integration and MLflow tracing support.
 - Match chain versus agent runtime to fixed versus dynamic reasoning needs.
 - State dependency ownership and upgrade testing in the selection.
+:::
 
 ## Summary
 

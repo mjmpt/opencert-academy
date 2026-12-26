@@ -1,13 +1,40 @@
 ---
 id: dbx-l-3.3
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.3
 lang: pt-br
-title: "Selecionar estratégia de fragmentação a partir de avaliação de modelo e recuperação"
-summary: "A seleção de fragmentação é uma comparação empírica em recuperação rotulada. Limites de modelo eliminam desenhos antes de métricas serem comparadas. Perfis de falha apontam para a estratégia corretiva correspondente. O reparo pai-filho serve à fome de contexto por fragmentos pequenos. O registro da decisão preserva evidência para mudanças posteriores de corpus."
+title: Selecionar estratégia de fragmentação a partir de avaliação de modelo e recuperação
+summary: A seleção de fragmentação é uma comparação empírica em recuperação rotulada. Limites de modelo eliminam desenhos antes de métricas serem
+  comparadas. Perfis de falha apontam para a estratégia corretiva correspondente. O reparo pai-filho serve à fome de contexto por fragmentos pequenos.
+  O registro da decisão preserva evidência para mudanças posteriores de corpus.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+  title: AI Search retrieval quality guide (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Search retrieval quality guide
+  - metadata filtering
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Dois desenhos de fragmentação estão sobre a mesa para contratos. O desenho A usa fragmentos pequenos de parágrafo e recupera com nitidez, mas perde contexto de cláusulas. O desenho B usa fragmentos maiores de seção e responde com contexto, mas classifica cláusulas vizinhas acima da que cobre. A equipe deve selecionar entre eles usando restrições de modelo e evidência de avaliação de recuperação, e não debatendo estética de documentos.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +68,9 @@ def choose(designs):
     return max(designs, key=lambda name: designs[name]['recall'])
 ```
 
-O vencedor em recall é fragmentos pequenos de parágrafo, mas a decisão não terminou. Sua classe de falha é contexto, que a equipe pode reparar com recuperação pai-filho usando os mesmos fragmentos pequenos para combinação. O desenho de seção grande falha em classificação, mais difícil de reparar sem encolher os fragmentos ao redor dos quais foi construído. Então a escolha medida é fragmentos pequenos mais um mecanismo de contexto pai, registrados com ambos os perfis. Note como restrições de modelo ainda valem: seções pai retornadas ao prompt devem caber no orçamento de geração tratado como entrada medida de desenho. Avaliação, restrições e perfil de falha juntos fazem a seleção. Preferência por documentos arrumados não aparece em lugar nenhum. Trate cada mudança de prompt durante o desenvolvimento como um experimento com uma variável de cada vez. Mude a instrução, ou o contexto recuperado, ou o modelo, e depois reexecute o mesmo pequeno conjunto rotulado. Mudar três coisas ao mesmo tempo produz uma pontuação e nenhuma explicação, e a explicação é a parte de que você precisa quando a pontuação cai em produção. Um registro curto de execução que nomeia a única variável mudada ao lado do desfecho é disciplina suficiente para a maioria das equipes. A velocidade de desenvolvimento nesta área esconde uma armadilha: é fácil mudar prompts, modelos e fragmentação na mesma tarde e atribuir o resultado à mudança que pareceu mais promissora. Resista a essa atribuição até uma execução controlada isolar a variável. Um notebook compartilhado de avaliação em que uma variável muda por execução, com resultados registrados ao lado das versões de conjunto de dados e pontuador, se paga na primeira regressão confusa. Equipes experientes tratam esse notebook como infraestrutura, e não como rascunho pessoal, e protegem seus conjuntos rotulados de edições casuais. A disciplina parece lenta por um dia e depois torna cada decisão posterior mais rápida, porque evidência substitui debate em revisões de desenho. O custo pertence à tabela de comparação de fragmentação ao lado de métricas de classificação. Fragmentos maiores e retornos de pais gastam tokens de prompt em cada consulta, então um desenho que vence recall por um ponto dobrando tokens de evidência pode perder a decisão de implantação para um quase equivalente mais barato. Registre distribuições de tokens de prompt para cada desenho no conjunto rotulado, usando profundidades realistas de recuperação. Perguntas financeiras posteriores focam no desenho que ninguém mediu quanto a custo durante a seleção. O exame planta cláusulas de orçamento em enunciados de fragmentação por este motivo. Um registro completo de seleção mostra qualidade, perfil de falha, conformidade com limites de modelo e custo em tokens juntos, para aprovadores trocarem conscientemente em vez de descobrirem gasto após elogios à precisão.
+O vencedor em recall é fragmentos pequenos de parágrafo, mas a decisão não terminou. Sua classe de falha é contexto, que a equipe pode reparar com recuperação pai-filho usando os mesmos fragmentos pequenos para combinação. O desenho de seção grande falha em classificação, mais difícil de reparar sem encolher os fragmentos ao redor dos quais foi construído. Então a escolha medida é fragmentos pequenos mais um mecanismo de contexto pai, registrados com ambos os perfis. Note como restrições de modelo ainda valem: seções pai retornadas ao prompt devem caber no orçamento de geração tratado como entrada medida de desenho. Avaliação, restrições e perfil de falha juntos fazem a seleção. Preferência por documentos arrumados não aparece em lugar nenhum.
+
+O custo pertence à tabela de comparação de fragmentação ao lado de métricas de classificação. Fragmentos maiores e retornos de pais gastam tokens de prompt em cada consulta, então um desenho que vence recall por um ponto dobrando tokens de evidência pode perder a decisão de implantação para um quase equivalente mais barato. Registre distribuições de tokens de prompt para cada desenho no conjunto rotulado, usando profundidades realistas de recuperação. Perguntas financeiras posteriores focam no desenho que ninguém mediu quanto a custo durante a seleção. O exame planta cláusulas de orçamento em enunciados de fragmentação por este motivo. Um registro completo de seleção mostra qualidade, perfil de falha, conformidade com limites de modelo e custo em tokens juntos, para aprovadores trocarem conscientemente em vez de descobrirem gasto após elogios à precisão.
 
 ### Comparação
 
@@ -54,20 +83,26 @@ O vencedor em recall é fragmentos pequenos de parágrafo, mas a decisão não t
 
 Selecione pelo perfil medido de falha e custo de reparo, com limites de modelo aplicados como restrições rígidas.
 
-## Armadilhas comuns
+Um conjunto de avaliação inclui perguntas que exigem tanto o título de uma tabela quanto uma nota de rodapé. Trechos pequenos recuperam o valor solicitado, mas as respostas omitem a restrição da nota. Compare uma versão que mantém a tabela junto com suas notas com a divisão atual. Acompanhe a recuperação dos dois fatos, a correção da resposta e o tamanho do contexto. Se a nova divisão melhorar respostas sobre tabelas, mas deixar definições curtas de fora, considere aplicá-la somente a tabelas.
 
+:::predict Em perguntas sobre contratos, fragmentos pequenos de parágrafo recuperam com precisão, mas omitem cláusulas que os regem; seções maiores mantêm o contexto, mas classificam cláusulas vizinhas acima da resposta. Que projeto a equipe deve escolher?
+Use as classes de falha rotuladas para comparar um projeto pai-filho que retorna contexto com unidades menores seguidas de reclassificação. Meça a cobertura da recuperação e a completude do contexto, e verifique a precisão das citações quando seções pai forem incluídas nos prompts. Mantenha a linha de base mais simples salvo se a falha visada melhorar.
+:::
+
+:::warning Armadilhas comuns
 - Escolher tamanho de fragmento por estética de documento em vez de evidência rotulada de recuperação.
 - Ignorar limites de embedding e prompt até o desenho vencedor estourá-los.
 - Tratar ambas as classes de falha com uma estratégia favorita independentemente do perfil.
 - Registrar apenas a métrica do vencedor e perder o plano de reparo para sua classe de falha.
 - Reusar uma decisão de corpus anterior sem remedir nos novos tipos de documento.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Compare desenhos de fragmentação em um conjunto fixo rotulado de recuperação por classe de falha.
 - Aplique limites de contexto de embedding e geração como restrições rígidas de desenho.
 - Combine a estratégia corretiva com o perfil dominante de falha.
 - Registre a evidência de seleção e o plano de reparo para falhas restantes.
+:::
 
 ## Resumo
 

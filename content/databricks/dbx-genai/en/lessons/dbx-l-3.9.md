@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team must pick a model for document classification from a hub listing. Several entries claim high accuracy, but cards differ on licence terms, input limits, languages, training data notes, and maintenance status. The cheapest entry forbids the intended commercial use according to its card, and another was superseded last year. The engineer must shortlist from metadata before any evaluation run.
+:::
 
 ## What you need to know
 
@@ -63,7 +63,9 @@ def shortlist(entries, needed_input, needed_languages):
     ]
 ```
 
-Entry B is eliminated by licence before its accuracy is even considered, and entry C fails both the input limit and the language requirement for this application. Only entries that survive card filters deserve evaluation budget. Note that the numbers here are illustrative card facts for the exercise. In real selection they are read from the actual listing and copied into the record with the card version. The exam pattern is identical: a clause about licence, limits, or languages eliminates an otherwise attractive option, and candidates who rank by headline accuracy alone fall into the trap. Read the card, filter hard, then evaluate survivors. Treat every prompt change during development as an experiment with one variable at a time. Change the instruction, or the retrieved context, or the model, then rerun the same small labelled set. Changing three things at once produces a score and no explanation, and the explanation is the part you need when the score falls in production. A short run log that names the single changed variable beside the outcome is enough discipline for most teams. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. Provenance checks deserve one concrete habit: verify that the hub entry identity matches the artefact identity at deployment time. Download counts and names are easy to copy incorrectly between similar entries, and a same named superseded version can slip into a pipeline built for its successor. Record entry name, version, publisher, and a card snapshot reference in the selection record, then confirm those values again in the deployment checklist. Licence terms can also change between versions, so the card read during selection must match the version deployed. Exam traps often hinge on versions. Reading the current card for the exact deployed version is the unglamorous step that prevents the trap from springing.
+Entry B is eliminated by licence before its accuracy is even considered, and entry C fails both the input limit and the language requirement for this application. Only entries that survive card filters deserve evaluation budget. Note that the numbers here are illustrative card facts for the exercise. In real selection they are read from the actual listing and copied into the record with the card version. The exam pattern is identical: a clause about licence, limits, or languages eliminates an otherwise attractive option, and candidates who rank by headline accuracy alone fall into the trap. Read the card, filter hard, then evaluate survivors.
+
+Provenance checks deserve one concrete habit: verify that the hub entry identity matches the artefact identity at deployment time. Download counts and names are easy to copy incorrectly between similar entries, and a same named superseded version can slip into a pipeline built for its successor. Record entry name, version, publisher, and a card snapshot reference in the selection record, then confirm those values again in the deployment checklist. Licence terms can also change between versions, so the card read during selection must match the version deployed. Exam traps often hinge on versions. Reading the current card for the exact deployed version is the unglamorous step that prevents the trap from springing.
 
 ### Comparison
 
@@ -76,20 +78,26 @@ Entry B is eliminated by licence before its accuracy is even considered, and ent
 
 Card filters run before evaluation. A rights or limits failure cannot be cured by a benchmark score.
 
-## Common pitfalls
+A model card reports strong results for English support tickets. The application must also handle short Japanese product codes inside customer messages. Record the model revision and the languages represented in the published tests. Use an approved sample containing the codes to measure whether they survive intact. An aggregate language score cannot answer that specific question.
 
+:::predict A model card shows strong classification accuracy, but its license forbids the planned commercial use; another listing has supported language and input limits but a lower download count. Which evidence should govern selection?
+Reject the license-incompatible model regardless of accuracy or cost. Compare eligible cards for intended task, input limits, languages, training notes, publisher, and maintenance status, then validate candidates on representative documents. Popularity and downloads do not establish deployment suitability.
+:::
+
+:::warning Common pitfalls
 - Ranking hub entries by headline accuracy before reading licence and limit facts.
 - Deploying a model whose terms forbid the commercial use in the scenario.
 - Assuming language and input support that the card does not state.
 - Choosing a superseded entry because its download count looked reassuring.
 - Keeping no record of which card version justified the shortlist.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read model cards and hub metadata as the first selection filter.
 - Treat licence, limits, languages, and task scope as hard eliminators.
 - Record entry name, version, publisher, and card facts in the rationale.
 - Evaluate only card survivors against application shaped probes.
+:::
 
 ## Summary
 

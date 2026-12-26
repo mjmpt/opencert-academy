@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A multi step assistant loses context between stages. Tool results, user preferences learned in one session, and intermediate reasoning state live only in prompt text, so a restart or a longer conversation corrupts the workflow. The engineer must configure a persistent datastore for intermediate memory and structured information, with sessions scoped to one interaction and durable memory governed separately.
+:::
 
 ## What you need to know
 
@@ -62,7 +62,9 @@ def resume_stage(session_record, stage_name):
     return session_record['stage_results'].get(stage_name)
 ```
 
-The two records live at different scopes for a reason. The session record carries intermediate stage results under a session key, so a restarted worker can resume at the compatibility check instead of redoing the warranty lookup. The memory record carries durable preferences under a user key, governed by retention and consent rules, and never silently merged into unrelated sessions. Readers fetch by key rather than by rereading prompt history. Reviewers should ask for the key design, retry behaviour, retention rule, and deletion path for every store in the proposal. Missing any answer locates the state fault the exam stem planted, whether the symptom is lost context, duplicated retries, or privacy carryover. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Session store sizing and retention deserve operational attention alongside logical design. Long lived sessions accumulate tool results and transcripts, so the design states maximum session lifetime, archival behaviour for completed interactions, and capacity alerts for the store. Memory stores grow user by user, making per user deletion and export path testing a recurring duty rather than a launch task. These operational clauses rarely appear in demos, which is why exam scenarios encode state faults as unbounded growth or undeletable histories. Configure retention and deletion at creation, monitor store growth by scope, and rehearse a user deletion before regulators ask for proof.
+The two records live at different scopes for a reason. The session record carries intermediate stage results under a session key, so a restarted worker can resume at the compatibility check instead of redoing the warranty lookup. The memory record carries durable preferences under a user key, governed by retention and consent rules, and never silently merged into unrelated sessions. Readers fetch by key rather than by rereading prompt history. Reviewers should ask for the key design, retry behaviour, retention rule, and deletion path for every store in the proposal. Missing any answer locates the state fault the exam stem planted, whether the symptom is lost context, duplicated retries, or privacy carryover.
+
+Session store sizing and retention deserve operational attention alongside logical design. Long lived sessions accumulate tool results and transcripts, so the design states maximum session lifetime, archival behaviour for completed interactions, and capacity alerts for the store. Memory stores grow user by user, making per user deletion and export path testing a recurring duty rather than a launch task. These operational clauses rarely appear in demos, which is why exam scenarios encode state faults as unbounded growth or undeletable histories. Configure retention and deletion at creation, monitor store growth by scope, and rehearse a user deletion before regulators ask for proof.
 
 ### Comparison
 
@@ -75,20 +77,72 @@ The two records live at different scopes for a reason. The session record carrie
 
 Sessions scope one interaction. Memory persists deliberately under governance. Prompts render selected state only.
 
-## Common pitfalls
+A customer opens a new support conversation after an earlier case has closed. The assistant still cites the previous delivery address. Inspect how the application selects the conversation key, when stored values expire and which fields should survive closure. Test two conversations for the same customer in parallel. Updating one delivery address should leave the other case unchanged. Confirm that expired data is no longer returned.
 
+:::predict A worker restart loses tool results, retries append duplicates, and user preferences have no deletion path. What state design addresses all three?
+Persist stage results by session key with idempotent overwrite or upsert behavior. Store durable preferences separately under a governed user key with access, retention, consent, and deletion rules. Render selected fields into prompts.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-11-state-store",
+  "type": "branch",
+  "title": "Persist session state with a deliberate scope",
+  "start": "session",
+  "nodes": {
+    "session": {
+      "prompt": "A worker restart loses a warranty lookup result, and a retry appends the same stage result twice. What state-store pattern should the engineer use?",
+      "choices": [
+        {
+          "label": "Write intermediate results under a session key with idempotent overwrite or upsert behavior, then let later stages read by that key.",
+          "verdict": "best",
+          "outcome": "A restarted stage can resume without duplicating state",
+          "explain": "Named persistent state survives worker restarts. Keyed, repeatable writes prevent retries from creating duplicate results for downstream stages.",
+          "next": "memory"
+        },
+        {
+          "label": "Keep all prior tool results only in a long prompt and restart the full conversation after failure.",
+          "verdict": "avoid",
+          "outcome": "Recovery still depends on fragile in-memory prompt history",
+          "explain": "Prompt text is not a durable system of record and may be truncated or lost across restarts."
+        }
+      ]
+    },
+    "memory": {
+      "prompt": "The team also stores user language preferences across sessions. What additional rule must accompany that durable memory?",
+      "choices": [
+        {
+          "label": "Store preferences indefinitely under the session key so any future conversation can reuse them.",
+          "verdict": "avoid",
+          "outcome": "Session state and durable memory are improperly combined",
+          "explain": "Preferences that persist across sessions need a deliberate user scope and governance rules, not an indefinite session record."
+        },
+        {
+          "label": "Define the user key, reader permissions, retention period, consent basis, and tested deletion path.",
+          "verdict": "best",
+          "outcome": "Cross-session state has an explicit governance lifecycle",
+          "explain": "Durable memory can contain personal information. Scope and deletion must be designed with the store rather than added after a request arrives."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Keeping intermediate state only in prompt text that restarts and retries corrupt.
 - Merging session working state with durable user memory into one undifferentiated store.
 - Appending stage results under retry so later stages read duplicates.
 - Configuring retention forever with no deletion path for personal state.
 - Letting preferences leak across users or contexts through shared state keys.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate session scoped working state from durable governed memory.
 - Store intermediate results as keyed structured records, rendered into prompts selectively.
 - State retention, permissions, and deletion paths for every state store.
 - Design keys and retry behaviour so any worker can resume a stage.
+:::
 
 ## Summary
 

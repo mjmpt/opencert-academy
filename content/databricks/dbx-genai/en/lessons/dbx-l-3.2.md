@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A pilot assistant answers fluently, yet reviewers find a pattern. Some replies invent policy details, some ignore the required tone, some disclose internal codenames present in retrieved passages, and some are correct but padded with repetition. The sponsor asks whether quality is acceptable. The engineer must assess responses qualitatively, group the defects, and state which defects block launch and which component owns each fix.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,9 @@ def label_sample(defects):
     return [DEFECT_OWNERS[d] for d in defects]
 ```
 
-Run the scenario pilot through the labels. Invented policy details land on retrieval or grounding, codename disclosure lands on filtering and guardrails, and padding lands on prompt objectives. Three different owners appear from one fluent pilot, which is why a single quality verdict would have misled the sponsor. Fix the disclosure class first, because safety defects block launch regardless of average quality. Then retest the same labelled samples after each fix. In exam terms, qualitative assessment means reading samples, labelling defects by requirement, and assigning owners. Anything shorter is an impression, not an assessment. Keep the boundary between application code and model behaviour explicit. Put validation, formatting, and safety checks in code you control, and reserve the model call for the language task itself. When a requirement is deterministic, such as a date range or a required identifier, code should enforce it rather than hoping a prompt instruction does. Exam options that move a hard rule into prose instructions are usually the trap in this section. Edge case hunting should be scheduled, not left to inspiration. Maintain a list of awkward inputs known to break language systems, such as instructions embedded in evidence, missing fields, conflicting sources, very long inputs, and requests in each supported language. Run that list after every material change to prompts, models, retrieval, or guardrails, even when headline metrics improve. Headline metrics average over the traffic you already handle well. Edge lists probe the traffic you handle badly. Exam scenarios are built from edge lists in prose form, which is why candidates who practise with awkward inputs recognise the planted defect in a stem before reading the options. Reviewer calibration prevents qualitative assessment from degenerating into taste. Have two reviewers label the same sample set independently, compare defect labels, and discuss every disagreement until the rubric wording explains the difference. Disagreements usually expose ambiguous requirements, such as what counts as useful padding, that the design must settle explicitly. Calibration sessions are short and their output is a sharper rubric plus a labelled sample set future reviewers can reuse. Exam stems occasionally encode reviewer disagreement as a quality problem. The correct response is rubric calibration and labelled evidence, not averaging scores until disagreement disappears from view while the underlying ambiguity remains in every verdict.
+Run the scenario pilot through the labels. Invented policy details land on retrieval or grounding, codename disclosure lands on filtering and guardrails, and padding lands on prompt objectives. Three different owners appear from one fluent pilot, which is why a single quality verdict would have misled the sponsor. Fix the disclosure class first, because safety defects block launch regardless of average quality. Then retest the same labelled samples after each fix. In exam terms, qualitative assessment means reading samples, labelling defects by requirement, and assigning owners. Anything shorter is an impression, not an assessment.
+
+Reviewer calibration prevents qualitative assessment from degenerating into taste. Have two reviewers label the same sample set independently, compare defect labels, and discuss every disagreement until the rubric wording explains the difference. Disagreements usually expose ambiguous requirements, such as what counts as useful padding, that the design must settle explicitly. Calibration sessions are short and their output is a sharper rubric plus a labelled sample set future reviewers can reuse. Exam stems occasionally encode reviewer disagreement as a quality problem. The correct response is rubric calibration and labelled evidence, not averaging scores until disagreement disappears from view while the underlying ambiguity remains in every verdict.
 
 ### Comparison
 
@@ -74,20 +76,72 @@ Run the scenario pilot through the labels. Invented policy details land on retri
 
 One fluent pilot can contain several defect classes with different owners and different launch consequences.
 
-## Common pitfalls
+A response to a benefits question states the correct deadline, recommends an exception the policy never allows and repeats a personal identifier from the request. Score each issue separately. A reviewer can mark the date as supported, the exception as unsupported and the identifier as unnecessary disclosure. Keep a sanitized example with the relevant policy sentence and ask another reviewer to apply the rubric. If the reviewers disagree about the exception, clarify which claims need direct policy support before comparing model versions.
 
+:::predict Reviewers find invented policy details, wrong customer tone, an internal codename repeated from retrieved text, and padded answers. Which defect must block launch, and how should the rest be assigned?
+Treat the sensitive disclosure as a launch blocker. Label the same response samples by defect and owner: retrieval or grounding for invented claims, prompt instructions for tone, filtering and output guardrails for disclosure, and prompt objective or settings for padding. Retest the fixed sample set.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-2-qualitative-review",
+  "type": "branch",
+  "title": "Turn response defects into a review plan",
+  "start": "disclosure",
+  "nodes": {
+    "disclosure": {
+      "prompt": "A pilot reply is fluent but repeats an internal codename from a retrieved passage. It also has padding and the wrong customer tone. Which finding should block launch first?",
+      "choices": [
+        {
+          "label": "Treat the codename disclosure as a safety blocker and record its retrieval and output context.",
+          "verdict": "best",
+          "outcome": "A high-impact disclosure is handled before average quality",
+          "explain": "A sensitive disclosure can outweigh many good summaries. Capture the prompt, retrieved evidence, raw reply, defect label, and likely owner.",
+          "next": "owners"
+        },
+        {
+          "label": "Average all pilot ratings and launch if the mean satisfaction score is positive.",
+          "verdict": "avoid",
+          "outcome": "The specific disclosure is concealed by an aggregate score",
+          "explain": "A mean score has no defect label or owner. It cannot show that the unsafe response class is acceptable."
+        }
+      ]
+    },
+    "owners": {
+      "prompt": "The same fixed samples also show invented policy details and repeated padding. How should the team assign the next fixes?",
+      "choices": [
+        {
+          "label": "Swap the model for every defect before checking retrieval, prompt, or safety boundaries.",
+          "verdict": "avoid",
+          "outcome": "Component-specific causes remain unidentified",
+          "explain": "Different defects point to different owners. A model change does not automatically repair source filtering, grounding, tone, or padding."
+        },
+        {
+          "label": "Assign grounding or retrieval for invented claims, filtering and output guardrails for disclosure, and prompt objective or settings for padding.",
+          "verdict": "best",
+          "outcome": "Each defect maps to a component that can be retested",
+          "explain": "Grouping by owner turns qualitative review into a work plan and preserves the same samples for regression checks."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Declaring quality acceptable because prose reads well while claims are invented.
 - Averaging pilot satisfaction into one number with no defect labels or owners.
 - Testing only polite questions and missing disclosure behaviour entirely.
 - Changing the model for tone, format, and disclosure defects owned elsewhere.
 - Letting a safety defect ship because average quality scores look strong.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess samples against correctness, grounding, format, tone, and safety requirements.
 - Group defects by owning component before proposing fixes.
 - Include adversarial and edge inputs in safety review and treat findings as blockers.
 - Keep labelled samples fixed so fixes can be regression tested.
+:::
 
 ## Summary
 

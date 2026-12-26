@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support agent must reach users where they already work. Executives want answers inside team chat, field staff need a simple web page on managed devices, and developers want a programmatic interface for their own tooling. The team debates building one interface and forcing every audience through it. The engineer must match interface options such as Databricks Apps, chat integrations, and conversational APIs to each usage scenario.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ INTERFACES = [
 ]
 ```
 
-Notice what does not vary in the plan. Every surface calls the same governed agent backend, so prompts, retrieval rights, guardrails, and evaluation stay centralised. What varies is rendering, identity entry, and interaction shape per habitat. A chat surface must map chat identity to workspace rights. An app surface authenticates staff directly. An API surface authenticates calling services and expects programmatic handling of citations and refusals. Exam questions probe exactly these mapping clauses. When a stem describes one forced interface for mixed audiences, the correct response splits surfaces by habitat while keeping one governed backend. That split is the assessed design move in this final deployment objective. Test components in isolation before you test the assembled application. Call the retriever with a fixed query and inspect the passages. Call the model endpoint with a fixed prompt and inspect the raw response. Then run the chain. This order turns a vague complaint about answer quality into a located fault in one layer, and it is the order the exam expects when a stem describes a correct retrieval result followed by a malformed final answer. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Interface launches need per surface acceptance tests mirroring the backend gates. Chat surfaces must prove identity mapping with restricted users, app surfaces must prove sign in and citation rendering, and API surfaces must prove refusal and error contracts for programmatic callers. Backend evaluation passing says nothing about surface specific failures such as thread context loss or mobile rendering breakage. Keep surface tests in the pipeline from domain four, owned beside the backend tests. Exam scenarios sometimes shift blame to the agent for failures that live in a surface mapping. Per surface acceptance evidence separates backend behaviour from presentation faults cleanly during triage and review.
+Notice what does not vary in the plan. Every surface calls the same governed agent backend, so prompts, retrieval rights, guardrails, and evaluation stay centralised. What varies is rendering, identity entry, and interaction shape per habitat. A chat surface must map chat identity to workspace rights. An app surface authenticates staff directly. An API surface authenticates calling services and expects programmatic handling of citations and refusals. Exam questions probe exactly these mapping clauses. When a stem describes one forced interface for mixed audiences, the correct response splits surfaces by habitat while keeping one governed backend. That split is the assessed design move in this final deployment objective.
+
+Interface launches need per surface acceptance tests mirroring the backend gates. Chat surfaces must prove identity mapping with restricted users, app surfaces must prove sign in and citation rendering, and API surfaces must prove refusal and error contracts for programmatic callers. Backend evaluation passing says nothing about surface specific failures such as thread context loss or mobile rendering breakage. Keep surface tests in the pipeline from domain four, owned beside the backend tests. Exam scenarios sometimes shift blame to the agent for failures that live in a surface mapping. Per surface acceptance evidence separates backend behaviour from presentation faults cleanly during triage and review.
 
 ### Comparison
 
@@ -68,20 +70,26 @@ Notice what does not vary in the plan. Every surface calls the same governed age
 
 One governed backend can serve several surfaces. Audiences should not be forced through one habitat.
 
-## Common pitfalls
+A scheduling assistant offers to move a customer appointment. Before requesting confirmation, show the current time, proposed time, time zone and affected booking. Give cancellation the same visibility as confirmation. Test a second request while the first is waiting for approval. The displayed action and its confirmation must remain attached to the same booking. After submission, use the scheduling service result to distinguish a completed change from a pending request. If the service times out, show the uncertainty and check the recorded state before offering a retry.
 
+:::predict Executives need answers in team chat, field staff need a managed-device web page, and developers need programmatic access. What should the interface design preserve across channels?
+Choose an interface for each audience while preserving one validated answer contract, citations, access checks, and failure behavior. Test actual interaction and device constraints instead of forcing all users through one interface.
+:::
+
+:::warning Common pitfalls
 - Forcing every audience through a single interface that fits only one habitat.
 - Shipping a notebook interface as the production user experience.
 - Adding a chat bot with no identity mapping into governed resource access.
 - Offering raw APIs to executives who need a rendered collaborative surface.
 - Duplicating agent backends per interface instead of governing one backend.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match interface class to audience habitat and consumer type.
 - Host staff web surfaces as governed Databricks Apps where sign in is required.
 - Design chat integrations with identity mapping and thread context rules.
 - Keep one governed agent backend behind every surface.
+:::
 
 ## Summary
 

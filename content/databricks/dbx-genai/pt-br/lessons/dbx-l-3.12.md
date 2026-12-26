@@ -1,13 +1,39 @@
 ---
 id: dbx-l-3.12
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.12
 lang: pt-br
-title: "Comparar fases de avaliação e monitoramento do ciclo de vida GenAI"
-summary: "A avaliação prova uma versão em dados rotulados antes do lançamento. O monitoramento observa comportamento lançado sob tráfego ao vivo descontrolado. A prova offline expira quando corpus, tráfego ou mundo mudam. Pontuadores compartilhados mantêm resultados de fases comparáveis sem mesclá-los. Descobertas de monitoramento se tornam o próximo conjunto de dados de avaliação."
+title: Comparar fases de avaliação e monitoramento do ciclo de vida GenAI
+summary: A avaliação prova uma versão em dados rotulados antes do lançamento. O monitoramento observa comportamento lançado sob tráfego ao vivo
+  descontrolado. A prova offline expira quando corpus, tráfego ou mundo mudam. Pontuadores compartilhados mantêm resultados de fases comparáveis
+  sem mesclá-los. Descobertas de monitoramento se tornam o próximo conjunto de dados de avaliação.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  title: Set up production monitoring (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - production monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma revisão de lançamento mistura dois relatórios. Um mostra pontuações de conjunto rotulado de antes do lançamento comparando versões de prompt. O outro mostra qualidade de tráfego ao vivo amostrada de traces de produção, latência e gasto em tokens em tendência de alta após uma atualização de corpus. Um gerente pergunta por que ambos os relatórios existem se a avaliação já aprovou o lançamento. O engenheiro deve separar a fase de avaliação da fase de monitoramento e declarar o que cada uma prova.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +67,9 @@ def monitor_live(traces, scorers):
     return {'phase': 'monitoring', 'inputs': 'production', 'decision': 'stay or investigate'}
 ```
 
-As funções parecem similares porque o maquinário de pontuadores é compartilhado. Seus contratos diferem em tudo que importa: fonte de entrada, conhecimento de expectativa, momento relativo ao lançamento e decisão que cada um apoia. No cenário, o relatório pré-lançamento prova a combinação lançada em seu conjunto rotulado, enquanto o relatório de produção detecta que uma mudança de corpus alterou o comportamento ao vivo depois. Ambos os relatórios podem estar corretos ao mesmo tempo. Um gerente que pergunta por que monitoramento existe após avaliação aprovada detectou o limite, e a resposta é que prova de avaliação expira quando o mundo muda. Nomeie a fase, suas entradas e sua decisão, e perguntas de ciclo de vida no exame se resolvem rápido. Trate cada mudança de prompt durante o desenvolvimento como um experimento com uma variável de cada vez. Mude a instrução, ou o contexto recuperado, ou o modelo, e depois reexecute o mesmo pequeno conjunto rotulado. Mudar três coisas ao mesmo tempo produz uma pontuação e nenhuma explicação, e a explicação é a parte de que você precisa quando a pontuação cai em produção. Um registro curto de execução que nomeia a única variável mudada ao lado do desfecho é disciplina suficiente para a maioria das equipes. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. Confusão de fase frequentemente se esconde em decks de slides que mesclam pontuações offline e gráficos ao vivo em uma única história de sucesso. Separe os artefatos fisicamente: relatórios de avaliação carregam versões de conjunto de dados e pontuador com decisões de limites, enquanto relatórios de monitoramento carregam janelas de tempo, segmentos de tráfego e tendências alinhadas à mudança. Um slide combinado convida o público a tratar um passe offline como garantia ao vivo, que expira silenciosamente quando corpora ou tráfego mudam. Manter artefatos distintos força a conversa de expiração em cada revisão de lançamento. O exame codifica essa confusão misturando tipos de relatório em um enunciado. Nomear fase, entradas e decisão de cada artefato é o jeito mais rápido de desembaraçá-lo corretamente sob pressão de tempo.
+As funções parecem similares porque o maquinário de pontuadores é compartilhado. Seus contratos diferem em tudo que importa: fonte de entrada, conhecimento de expectativa, momento relativo ao lançamento e decisão que cada um apoia. No cenário, o relatório pré-lançamento prova a combinação lançada em seu conjunto rotulado, enquanto o relatório de produção detecta que uma mudança de corpus alterou o comportamento ao vivo depois. Ambos os relatórios podem estar corretos ao mesmo tempo. Um gerente que pergunta por que monitoramento existe após avaliação aprovada detectou o limite, e a resposta é que prova de avaliação expira quando o mundo muda. Nomeie a fase, suas entradas e sua decisão, e perguntas de ciclo de vida no exame se resolvem rápido.
+
+Confusão de fase frequentemente se esconde em decks de slides que mesclam pontuações offline e gráficos ao vivo em uma única história de sucesso. Separe os artefatos fisicamente: relatórios de avaliação carregam versões de conjunto de dados e pontuador com decisões de limites, enquanto relatórios de monitoramento carregam janelas de tempo, segmentos de tráfego e tendências alinhadas à mudança. Um slide combinado convida o público a tratar um passe offline como garantia ao vivo, que expira silenciosamente quando corpora ou tráfego mudam. Manter artefatos distintos força a conversa de expiração em cada revisão de lançamento. O exame codifica essa confusão misturando tipos de relatório em um enunciado. Nomear fase, entradas e decisão de cada artefato é o jeito mais rápido de desembaraçá-lo corretamente sob pressão de tempo.
 
 ### Comparação
 
@@ -54,20 +82,26 @@ As funções parecem similares porque o maquinário de pontuadores é compartilh
 
 Pontuadores compartilhados não mesclam fases. A prova de avaliação é delimitada à sua versão e conjunto de dados.
 
-## Armadilhas comuns
+Um candidato passa em um teste offline composto por perguntas do trimestre passado. Em produção, clientes começam a perguntar sobre um produto novo que nunca apareceu no conjunto de teste. Compare amostras de perguntas reais com as categorias de avaliação e meça a frequência com que o produto novo aparece. Peça aos revisores que rotulem uma seleção representativa e acrescente um subconjunto separado à próxima avaliação. Preserve o conjunto anterior para que a equipe ainda possa detectar regressões em produtos conhecidos.
 
+:::predict Antes do lançamento, um conjunto rotulado compara versões de prompt; depois de uma atualização do corpus, rastreamentos de produção mostram aumento de latência e gasto de tokens. Por que a revisão de lançamento deve manter os dois relatórios?
+A avaliação rotulada apoia uma decisão antes do lançamento: comparar, reter ou publicar, com base em expectativas conhecidas. O monitoramento de produção mostra alterações, deriva, incidentes, latência e custo no uso real. Use esses sinais para investigar ou reverter e acrescente falhas confirmadas à avaliação de regressão.
+:::
+
+:::warning Armadilhas comuns
 - Tratar um passe pré-lançamento como garantia permanente sob tráfego de produção em mudança.
 - Chamar observação ao vivo de dashboard de avaliação da próxima versão candidata.
 - Usar pontuadores diferentes offline e online para quedas não poderem ser comparadas.
 - Ignorar sinais de custo e latência porque pontuações de qualidade passaram na avaliação.
 - Não rotear traces surpreendentes de produção de volta a conjuntos rotulados de avaliação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Coloque experimentos rotulados pré-lançamento em avaliação e sinais ao vivo em monitoramento.
 - Declare a decisão que cada fase apoia e o escopo de versão de sua prova.
 - Reuse pontuadores e formatos de trace entre fases sem mesclar conclusões.
 - Feche o ciclo promovendo falhas de produção revisadas a conjuntos de avaliação.
+:::
 
 ## Resumo
 

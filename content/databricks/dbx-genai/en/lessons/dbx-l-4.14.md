@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Prompt wording now lives in four notebooks and a slide deck. Production behaviour changes after edits nobody can reconstruct, and evaluation results cannot be tied to the exact prompt that produced them. The team must move prompts into version control with a lifecycle: register, evaluate, promote, monitor, and retire, using aliases the deployed application loads.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,9 @@ prompt = mlflow.genai.register_prompt(
 loaded = mlflow.genai.load_prompt('prompts:/main.support.answer_prompt@production')
 ```
 
-The registration call creates an immutable version with declared variables and ownership tags. The load call targets the production alias, so promotion and rollback become alias operations after evaluation. Nothing about the application code embeds the template text. Reviewers can trace any production answer to a prompt version and the evaluation that promoted it. In the exam, look for this complete chain whenever prompt chaos is described: registry with versions, aliases per environment, evaluation gates before alias movement, lineage to application versions, and retirement of superseded versions. Missing links in that chain are the faults stems plant, however elegant the competing prompt wording sounds. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Prompt retirement deserves a closing ritual that teams often skip. When an alias leaves a version behind, confirm nothing still loads it directly by version number, archive its evaluation record with the application release it served, and keep the version readable for audit. Hard coded version references scattered through clients are the usual reason retirement stalls forever. Alias discipline from the start makes retirement a non event, because clients never named versions in the first place. Exam stems about prompts that cannot be deleted often encode hidden hard coded loads. The lifecycle answer includes hunting those loads down so superseded versions can rest without becoming undead production dependencies.
+The registration call creates an immutable version with declared variables and ownership tags. The load call targets the production alias, so promotion and rollback become alias operations after evaluation. Nothing about the application code embeds the template text. Reviewers can trace any production answer to a prompt version and the evaluation that promoted it. In the exam, look for this complete chain whenever prompt chaos is described: registry with versions, aliases per environment, evaluation gates before alias movement, lineage to application versions, and retirement of superseded versions. Missing links in that chain are the faults stems plant, however elegant the competing prompt wording sounds.
+
+Prompt retirement deserves a closing ritual that teams often skip. When an alias leaves a version behind, confirm nothing still loads it directly by version number, archive its evaluation record with the application release it served, and keep the version readable for audit. Hard coded version references scattered through clients are the usual reason retirement stalls forever. Alias discipline from the start makes retirement a non event, because clients never named versions in the first place. Exam stems about prompts that cannot be deleted often encode hidden hard coded loads. The lifecycle answer includes hunting those loads down so superseded versions can rest without becoming undead production dependencies.
 
 ### Comparison
 
@@ -73,20 +75,26 @@ The registration call creates an immutable version with declared variables and o
 
 Aliases carry deployment intent. Immutable versions carry reproducible evidence.
 
-## Common pitfalls
+A team changes the production prompt alias on Friday. On Monday a reviewer tries to reproduce an incorrect answer by loading the same alias, which has since moved again. The alias now resolves to different instructions. Record the concrete prompt version used when the original request ran and compare it with the version in the proposed correction. Replay the sanitized input with the same retrieval evidence, model configuration and output parser. Keep both results and the approval record. During a rollback rehearsal, verify the version resolved by a new application request after the alias change. This catches a process that still holds an older prompt in memory even though the registry view shows the expected assignment.
 
+:::predict Prompt edits are split across four notebooks and a slide deck; production behavior changed, and prior scores cannot be tied to a prompt revision. What lifecycle control is missing?
+Store prompts in version control with review and named versions. Tie evaluation to the exact prompt, model, and index binding, then promote an approved alias. Keep ownership and rollback explicit.
+:::
+
+:::warning Common pitfalls
 - Keeping production prompts as notebook text or slide deck copies nobody can version.
 - Hard coding prompt text or version numbers inside application code.
 - Promoting prompt edits on demo impressions without labelled evaluation.
 - Moving aliases with no lineage to the application versions they served.
 - Deleting superseded versions instead of retiring them for audit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Register prompts as immutable versions in a governed prompt registry.
 - Load production prompts by environment alias, never by embedded text.
 - Gate alias promotion on evaluation with model and index bindings recorded.
 - Preserve lineage and retire superseded versions for audit.
+:::
 
 ## Summary
 

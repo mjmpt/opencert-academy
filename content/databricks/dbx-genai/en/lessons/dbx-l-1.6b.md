@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two weeks after choosing builders, the platform team struggles with the details. The supervisor routes manual questions to the data specialist and leaves document questions unanswered, because subagent descriptions are vague. The extraction job returns supplier amounts in inconsistent formats, because the schema lacks field guidance and no human reviews low confidence rows. The team must fix descriptions, schemas, and review loops for the two builders rather than switching models.
+:::
 
 ## What you need to know
 
@@ -65,7 +65,7 @@ SCHEMA = {
 }
 ```
 
-Read the manuals description as a routing rule. It owns document questions, returns citations, and refuses uncovered questions, which tells the supervisor both where to send manual questions and what to expect back. The data specialist description owns structured facts and refuses wording questions, which reduces the misrouting seen in the scenario. The schema entries remove format ambiguity before extraction runs at volume. Neither artefact mentions a model. That is the lesson: builder quality lives in descriptions, schemas, permissions, and review loops that the team writes and maintains. A design note that separates the user request, the evidence the answer may use, and the action the system may take prevents most later confusion. Write those three lists before choosing any model or tool. If a requirement cannot be placed in one list, the design still has a hidden step that will surface during testing as a vague prompt or an uncontrolled tool call. Exam stems reward the candidate who names the missing input or output first, because the correct component choice usually follows from that naming step. A useful review habit for design work is to read the artefact aloud as a sequence of handoffs. Name the input a stage receives, the decision it makes, and the output the next stage inherits. Any handoff you cannot name in one sentence is a place where guesses enter, and guesses at handoffs are the defects that survive demos because the author unconsciously supplies the missing value. Writing the handoff list in the ticket, before code, turns those guesses into explicit design choices a reviewer can approve or replace. Keep the list beside prompts and tool definitions so later edits update the same artefact instead of forking it in chat threads.
+Read the manuals description as a routing rule. It owns document questions, returns citations, and refuses uncovered questions, which tells the supervisor both where to send manual questions and what to expect back. The data specialist description owns structured facts and refuses wording questions, which reduces the misrouting seen in the scenario. The schema entries remove format ambiguity before extraction runs at volume. Neither artefact mentions a model. That is the lesson: builder quality lives in descriptions, schemas, permissions, and review loops that the team writes and maintains.
 
 ### Comparison
 
@@ -78,20 +78,26 @@ Read the manuals description as a routing rule. It owns document questions, retu
 
 Model changes rarely fix routing or schema defects, because descriptions and field definitions are the inputs those behaviours read.
 
-## Common pitfalls
+A service desk receives one message containing a damaged parcel report and a question about a refund. Extraction can capture the order number, delivery date and damage category in a predictable record. It cannot decide which team owns each request just by filling those fields. In a supervised design, record which specialist receives the damage evidence and which receives the refund question. Give both the same verified order identifier. A useful acceptance test drops the order number from the message. Check that the workflow asks for it before either specialist claims to have inspected the order or promises a refund. Inspect the resulting record and both handoffs separately.
 
+:::predict The supervisor sends manual questions to a data specialist, while Finance extracts amounts in mixed formats and has no low-confidence review. What should the team correct before changing models?
+Clarify each subagent’s ownership, sources, and refusal rules; constrain permissions to the caller’s rights. Add field-specific format guidance and examples to the extraction schema, then sample and review low-confidence rows by error cluster. These are builder configuration and review gaps.
+:::
+
+:::warning Common pitfalls
 - Blaming the model for misrouting when subagent descriptions never stated ownership clearly.
 - Invoking specialist tools with wider permissions than the calling user holds.
 - Defining extraction fields by name only, with no format or example guidance.
 - Skipping human review of low confidence extractions until errors reach finance.
 - Accepting a builder demo with no labelled routing questions or extraction examples.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Fix misrouting by rewriting subagent descriptions, instructions, and refusal rules.
 - Treat subagents as tools with contracts and caller sized permissions.
 - Improve extraction through schema guidance, examples, and confidence based review.
 - Demand labelled test inputs for routing and extraction before accepting a demo.
+:::
 
 ## Summary
 

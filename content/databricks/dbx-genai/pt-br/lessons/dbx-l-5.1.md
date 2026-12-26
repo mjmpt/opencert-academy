@@ -1,13 +1,38 @@
 ---
 id: dbx-l-5.1
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-5.1
 lang: pt-br
-title: "Usar técnicas de mascaramento como guardrails para atingir um objetivo de desempenho"
-summary: "O mascaramento substitui valores sensíveis estruturados enquanto as interações continuam. O bloqueio continua correto para pedidos inseguros e acertos de segredos personalizados. Verificações de padrão tratam formatos de cartão e identificador de forma determinística. O mascaramento deve preceder registro e armazenamento, e não seguir a exibição. Amostras acionadas e de falso positivo provam o objetivo de desempenho."
+title: Usar técnicas de mascaramento como guardrails para atingir um objetivo de desempenho
+summary: O mascaramento substitui valores sensíveis estruturados enquanto as interações continuam. O bloqueio continua correto para pedidos inseguros
+  e acertos de segredos personalizados. Verificações de padrão tratam formatos de cartão e identificador de forma determinística. O mascaramento
+  deve preceder registro e armazenamento, e não seguir a exibição. Amostras acionadas e de falso positivo provam o objetivo de desempenho.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+  title: Guardrails for AI services (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Guardrails for AI services
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+  title: What is Unity Catalog (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um assistente de suporte deve manter respostas úteis enquanto números de cartão e identificadores nacionais em trechos recuperados nunca chegam a usuários ou registros. Bloquear cada resposta que contém um padrão sensível quebraria ajuda legítima de faturamento, pois usuários frequentemente precisam que a discussão dos últimos dígitos seja mascarada, e não recusada. O engenheiro deve usar mascaramento como guardrail que atinja o objetivo de desempenho da resposta sem vazar dados sensíveis estruturados.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +64,9 @@ def mask_value(value):
     return '***MASKED***' if value else value
 ```
 
-A função de marcador marca o contrato em vez de reimplementar detectores: valores estruturados correspondentes são substituídos, texto legítimo ao redor sobrevive e o valor bruto nunca chega à exibição ou ao armazenamento. A equipe de faturamento ainda pode discutir a referência mascarada com o cliente, que é o objetivo de desempenho preservado. Codinomes personalizados seguem o caminho adjacente de regra personalizada do domínio três, bloqueando onde marcadores ainda vazariam contexto. Quando a revisão pergunta onde o mascaramento fica, responda com limites: conteúdo recuperado entrante, respostas saintes e cada registro ou tabela que esses fluxos tocam. Mascare tarde e o segredo já viajou. Mascare nos limites e todo o pipeline permanece útil sem carregar valores brutos. Propriedade fecha a maioria das lacunas de governança. Nomeie a pessoa ou equipe que aprova uma nova fonte de dados, revisa uma mudança de guardrail e pode interromper um endpoint com mau comportamento. Controles técnicos sem dono decaem assim que o primeiro pedido urgente os contorna. Em cenários de exame, frases como ninguém revisou a fonte ou a equipe desativou a verificação para cumprir prazo apontam para falha de propriedade, e a correção é um aprovador nomeado mais o controle técnico. Lacunas de propriedade merecem a mesma instrumentação que lacunas técnicas. Acompanhe quanto tempo aprovações de fonte esperam, com que frequência exceções de guardrail são pedidas e quais equipes repetidamente contornam a revisão sob pressão de prazo. Essas métricas de processo revelam se um controle é odiado porque está errado ou porque falta pessoal. Um controle que todos contornam não protege nada, por mais sólido que seu desenho pareça. Publicar tempo de aprovação e contagens de exceção em revisões operacionais permite à liderança financiar o gargalo em vez de culpar o portão. Cenários de exame codificam falhas de propriedade como frases de ninguém revisou. A correção sempre emparelha um controle técnico com um dono nomeado medido em sua operação. Revisões de mascaramento devem inspecionar artefatos armazenados, e não apenas respostas ao vivo. Amostre tabelas de fragmentos, traces de prompt e registros de inferência após a configuração e busque padrões brutos com os mesmos detectores usados no limite. Uma resposta final limpa ao lado de traces armazenados sujos significa que o mascaramento foi colocado tarde demais no fluxo. Trate a própria busca como um portão de lançamento com resultados registrados por armazenamento. Enunciados de exame ocasionalmente mencionam registros explicitamente para testar este raciocínio de colocação. O desenho correto mascara na ingestão e na recuperação, além da saída, e depois prova limpeza nos armazéns que revisores podem consultar depois, porque segredos em repouso são a violação que sobrevive ao fim da conversa.
+A função de marcador marca o contrato em vez de reimplementar detectores: valores estruturados correspondentes são substituídos, texto legítimo ao redor sobrevive e o valor bruto nunca chega à exibição ou ao armazenamento. A equipe de faturamento ainda pode discutir a referência mascarada com o cliente, que é o objetivo de desempenho preservado. Codinomes personalizados seguem o caminho adjacente de regra personalizada do domínio três, bloqueando onde marcadores ainda vazariam contexto. Quando a revisão pergunta onde o mascaramento fica, responda com limites: conteúdo recuperado entrante, respostas saintes e cada registro ou tabela que esses fluxos tocam. Mascare tarde e o segredo já viajou. Mascare nos limites e todo o pipeline permanece útil sem carregar valores brutos.
+
+Revisões de mascaramento devem inspecionar artefatos armazenados, e não apenas respostas ao vivo. Amostre tabelas de fragmentos, traces de prompt e registros de inferência após a configuração e busque padrões brutos com os mesmos detectores usados no limite. Uma resposta final limpa ao lado de traces armazenados sujos significa que o mascaramento foi colocado tarde demais no fluxo. Trate a própria busca como um portão de lançamento com resultados registrados por armazenamento. Enunciados de exame ocasionalmente mencionam registros explicitamente para testar este raciocínio de colocação. O desenho correto mascara na ingestão e na recuperação, além da saída, e depois prova limpeza nos armazéns que revisores podem consultar depois, porque segredos em repouso são a violação que sobrevive ao fim da conversa.
 
 ### Comparação
 
@@ -52,20 +79,72 @@ A função de marcador marca o contrato em vez de reimplementar detectores: valo
 
 O mascaramento atinge um objetivo duplo: nenhum valor sensível bruto e interações úteis que continuam.
 
-## Armadilhas comuns
+Uma regra de ocultação remove todos os números, inclusive o código do produto necessário para encaminhar um reparo. Teste a regra em exemplos pareados com referências de produto e identificadores pessoais. Meça os valores protegidos que não foram detectados, os valores úteis perdidos e o tempo acrescentado à solicitação.
 
+:::predict O assistente precisa ajudar com cobrança sem que números de cartão ou identificadores nacionais em trechos recuperados cheguem a usuários ou registros. Bloquear toda resposta com um padrão confidencial impediria ajuda legítima. Que proteção atende melhor aos dois objetivos?
+Oculte valores estruturados correspondentes nos limites de entrada, recuperação, saída e registro, preservando o texto legítimo ao redor. Use bloqueio para codinomes personalizados ou solicitações inseguras quando a substituição não for suficiente e inspecione rastros e tabelas armazenados com os mesmos detectores.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-5-1-mask-boundary",
+  "type": "branch",
+  "title": "Oculte valores confidenciais sem prejudicar a ajuda com cobrança",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "Uma resposta sobre cobrança precisa mencionar uma referência de cartão, mas o trecho recuperado inclui o número completo. Bloquear toda resposta com um padrão de cartão também impediria ajuda legítima com cobrança. O que o serviço deve fazer?",
+      "choices": [
+        {
+          "label": "Oculte o número estruturado correspondente e preserve a explicação de cobrança ao redor.",
+          "verdict": "best",
+          "outcome": "A resposta continua útil sem expor o valor bruto",
+          "explain": "A ocultação é adequada para valores estruturados confidenciais em uma ajuda legítima. Ela substitui o valor e permite que o contexto ao redor permaneça.",
+          "next": "logs"
+        },
+        {
+          "label": "Permita a resposta completa porque o cliente perguntou sobre cobrança.",
+          "verdict": "avoid",
+          "outcome": "O valor bruto do cartão chega ao usuário",
+          "explain": "Uma solicitação legítima não justifica expor um identificador confidencial completo. O limite de saída ainda precisa de um controle."
+        }
+      ]
+    },
+    "logs": {
+      "prompt": "A resposta exibida está ocultada, mas um rastro de inferência ainda contém o valor original. A proteção está completa?",
+      "choices": [
+        {
+          "label": "Sim. Somente a saída visível ao cliente precisa ocultar o valor.",
+          "verdict": "avoid",
+          "outcome": "Valores confidenciais brutos continuam consultáveis nos registros armazenados",
+          "explain": "Registros e rastros armazenados podem expor o mesmo valor depois que uma conversa termina. Eles fazem parte do limite protegido."
+        },
+        {
+          "label": "Não. Aplique a mesma política de detecção e ocultação ao conteúdo recuperado e aos rastros armazenados; depois, verifique tabelas e registros.",
+          "verdict": "best",
+          "outcome": "Dados confidenciais são verificados nos limites de exibição e armazenamento",
+          "explain": "Ocultar somente a resposta final é tarde demais se o conteúdo bruto já chegou a registros ou tabelas. Revise os artefatos armazenados com os mesmos detectores."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Bloquear cada resposta acionada e quebrar fluxos legítimos de ajuda de faturamento.
 - Mascarar apenas a resposta exibida enquanto registros e traces mantêm valores brutos.
 - Supor que padrões genéricos capturam codinomes específicos da organização sem regras personalizadas.
 - Pular amostras de falso positivo para o mascaramento excessivo destruir silenciosamente a utilidade.
 - Tratar mascaramento como redação de prompt em vez de verificação de guardrail no limite.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha mascaramento quando segredos estruturados estão dentro de interações de outro modo legítimas.
 - Prefira verificações gerenciadas de dados sensíveis e adicione regras personalizadas para segredos locais.
 - Mascare em limites de recuperação, saída e registro antes de o armazenamento ocorrer.
 - Teste amostras acionadas, falsos positivos e conclusão de tarefa de ponta a ponta.
+:::
 
 ## Resumo
 

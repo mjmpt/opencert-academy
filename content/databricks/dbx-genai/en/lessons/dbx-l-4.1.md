@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retrieval chain works in a notebook, but serving needs one artefact that accepts a question plus optional context, cleans the input, calls the model logic, and returns a validated answer record. The team must package the chain as an MLflow Python function model with explicit pre processing and post processing stages, so the serving endpoint receives a stable signature instead of notebook state.
+:::
 
 ## What you need to know
 
@@ -74,7 +74,9 @@ class ChainModel(mlflow.pyfunc.PythonModel):
         return outputs
 ```
 
-Trace one row through the artefact. Pre processing cleans and structures the question, the placeholder marks where retrieval and the model call belong inside the same code path, and post processing returns a record matching the stated output shape. A unit test can call preprocess and postprocess directly with canned values, while an endpoint test calls predict with signature shaped input. That layered testing is the professional pattern the objective rewards. In the exam, identify the artefact flavour, then check that pre processing resolves context in code, post processing validates output, and signature plus dependencies are logged. Missing any piece locates the flaw. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. One testing habit protects pyfunc artefacts from serving surprises. Load the logged model in a fresh environment during the pipeline and call predict with the exact input examples stored beside the signature, including optional field variations. Fresh loads expose missing dependencies and undeclared imports that notebook sessions hide through accumulated kernel state. The same smoke call in deployment pipelines catches signature drift before clients do. Exam stems describing artefacts that worked for the author and failed for everyone else are describing this missing clean load test. Treat author environment success as no evidence at all, and make the fresh load with examples the release gate for flavour, signature, and dependency claims together.
+Trace one row through the artefact. Pre processing cleans and structures the question, the placeholder marks where retrieval and the model call belong inside the same code path, and post processing returns a record matching the stated output shape. A unit test can call preprocess and postprocess directly with canned values, while an endpoint test calls predict with signature shaped input. That layered testing is the professional pattern the objective rewards. In the exam, identify the artefact flavour, then check that pre processing resolves context in code, post processing validates output, and signature plus dependencies are logged. Missing any piece locates the flaw.
+
+One testing habit protects pyfunc artefacts from serving surprises. Load the logged model in a fresh environment during the pipeline and call predict with the exact input examples stored beside the signature, including optional field variations. Fresh loads expose missing dependencies and undeclared imports that notebook sessions hide through accumulated kernel state. The same smoke call in deployment pipelines catches signature drift before clients do. Exam stems describing artefacts that worked for the author and failed for everyone else are describing this missing clean load test. Treat author environment success as no evidence at all, and make the fresh load with examples the release gate for flavour, signature, and dependency claims together.
 
 ### Comparison
 
@@ -87,20 +89,72 @@ Trace one row through the artefact. Pre processing cleans and structures the que
 
 The pyfunc contract carries deterministic stages in code and reserves the model call for the language task.
 
-## Common pitfalls
+A batch contains two customer questions with different document permissions. Exercise the packaged model with both rows in one call. Verify that preprocessing preserves each request’s context and that the returned citations stay associated with the right row.
 
+:::predict A notebook chain cleans a question, calls retrieval and a model, then returns raw text; the endpoint requires a validated answer record with optional context. What should the pyfunc artefact define?
+Implement deterministic preprocessing and postprocessing around the chain call, declare a model signature and dependencies, and test the exact input and output examples in a fresh environment. Validate or refuse malformed output before serving so clients receive the declared record shape.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-1-pyfunc-contract",
+  "type": "branch",
+  "title": "Package the chain as a serving contract",
+  "start": "artefact",
+  "nodes": {
+    "artefact": {
+      "prompt": "A notebook chain accepts a question and optional context, but serving needs a validated answer record. Which package design should the engineer test?",
+      "choices": [
+        {
+          "label": "Deploy the notebook as-is and let the endpoint infer the output schema from raw text.",
+          "verdict": "avoid",
+          "outcome": "Notebook state and raw text can break the client contract",
+          "explain": "A notebook does not itself declare the pyfunc signature, dependencies, or deterministic output shape required by serving."
+        },
+        {
+          "label": "Wrap deterministic preprocessing, the retrieval and model call, and postprocessing in an MLflow pyfunc model with a signature and dependencies.",
+          "verdict": "best",
+          "outcome": "The served artefact defines the same input and output contract as the chain",
+          "explain": "Preprocessing resolves inputs, the model step runs the chain, and postprocessing validates the record. Signature and dependencies support reproducible loading.",
+          "next": "promotion"
+        }
+      ]
+    },
+    "promotion": {
+      "prompt": "The registered artefact passes evaluation, but the promotion job proposes rebuilding it with current dependencies. What should the release process do?",
+      "choices": [
+        {
+          "label": "Promote the evaluated registered version and run a fresh-load smoke test with its stored input examples.",
+          "verdict": "best",
+          "outcome": "The released artefact remains tied to its evaluation evidence",
+          "explain": "Rebuilding can change dependencies and invalidate prior evaluation. A clean environment load tests the logged model, signature, and dependency set."
+        },
+        {
+          "label": "Rebuild during promotion and assume the new package is equivalent because the notebook code is unchanged.",
+          "verdict": "avoid",
+          "outcome": "The deployed dependencies may differ from the tested artefact",
+          "explain": "Notebook source equality does not prove the same dependency environment or model version. Promote the version that was evaluated."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Serving raw notebook cells instead of a signed pyfunc artefact with dependencies.
 - Leaving context resolution to prompt prose instead of pre processing code.
 - Returning raw generation text with no post processing validation step.
 - Logging a model with no signature or input examples for clients to target.
 - Testing only end to end and never unit testing pre and post processing alone.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Package chain logic as a pyfunc model with a serving predict contract.
 - Resolve fields and evidence in pre processing functions outside the model call.
 - Validate and shape outputs in post processing before returning records.
 - Log signature, dependencies, and input examples with the artefact version.
+:::
 
 ## Summary
 

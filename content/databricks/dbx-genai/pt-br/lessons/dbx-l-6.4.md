@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.4
 lang: pt-br
-title: "Usar registro de inferência para avaliar desempenho de aplicação RAG implantada"
-summary: "O registro de inferência registra pedidos ao vivo, evidência e respostas por versão. Identificadores recuperados separam falhas de atualidade de falhas de geração. Pontuadores amostrados sobre registros produzem tendências comparáveis de qualidade em produção. Campos de registro ausentes limitam a capacidade de diagnóstico durante incidentes. O alinhamento a eventos de mudança atribui regressões a lançamentos ou atualizações."
+title: Usar registro de inferência para avaliar desempenho de aplicação RAG implantada
+summary: O registro de inferência registra pedidos ao vivo, evidência e respostas por versão. Identificadores recuperados separam falhas de atualidade
+  de falhas de geração. Pontuadores amostrados sobre registros produzem tendências comparáveis de qualidade em produção. Campos de registro ausentes
+  limitam a capacidade de diagnóstico durante incidentes. O alinhamento a eventos de mudança atribui regressões a lançamentos ou atualizações.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  title: Set up production monitoring (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - production monitoring
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um assistente RAG implantado passou na avaliação, mas usuários agora relatam respostas desatualizadas após uma atualização do corpus. A equipe tem registros de endpoint, mas sem visão clara do que foi recuperado ou respondido ao vivo. O engenheiro deve usar registro de inferência e traces de produção para avaliar desempenho implantado, separando falhas de atualidade de recuperação de falhas de geração com evidência ao vivo.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +68,9 @@ ORDER BY hits DESC
 LIMIT 20;
 ```
 
-O formato da consulta é o hábito diagnóstico: conte quais fragmentos a produção realmente recuperou após a atualização e depois compare identificadores e datas com o conjunto atual esperado. Estenda o registro com texto de resposta, versão de prompt e desfechos de pontuadores em amostras, e cada classe de reclamação se resolve em uma etapa. Identificadores obsoletos acusam sincronização ou vínculo de índice. Identificadores novos com respostas erradas acusam geração. Identificadores ausentes para perguntas de reclamação acusam cobertura ou fragmentação. Nenhuma dessas conclusões está disponível apenas pela disponibilidade do endpoint. O registro de inferência ganha seu lugar tornando o comportamento RAG implantado inspecionável por pedido, que é a promessa que este objetivo testa. As escolhas de monitoramento devem seguir a pergunta que você precisa responder após o lançamento. Se a pergunta é se respostas permaneceram corretas, você precisa de pontuação amostral de qualidade. Se a pergunta é se o serviço permaneceu disponível e acessível, você precisa de sinais de latência, erro e volume de tokens unidos por endpoint e tempo. Coletar cada sinal por padrão produz dashboards que ninguém lê, enquanto não coletar nenhum deixa o primeiro sinal de problema para reclamações de usuários. Combine o sinal com a decisão que ele apoiará. Revisões de monitoramento devem começar das decisões tomadas, e não dos gráficos admirados. Para cada alerta que disparou, registre se levou a rollback, investigação, adição a conjunto de dados ou nenhuma ação, e por quê. Sinais que nunca mudam uma decisão são candidatos a remoção ou ajuste de limite, porque consomem atenção de que quebras reais precisam. Sinais que disparam repetidamente sem donos são achados de pessoal, e não de ferramentas. Esta revisão centrada em decisões mantém dashboards honestos enquanto tráfego e recursos evoluem. Ela também cria o histórico de tendências que permite a uma equipe defender orçamentos de alerta. Em resumo, audite o sistema de monitoramento com o mesmo rigor que ele aplica ao serviço monitorado. O planejamento de retenção de registros equilibra diagnosticabilidade contra privacidade e custo em uma agenda. Retenção quente para incidentes recentes, seguida de retenção agregada ou mascarada para análise de tendências, dá a operadores evidência detalhada quando nova e exposição limitada depois. O desenho declara janelas por classe de campos, em vez de um único período geral para cada payload. Revisões de acesso para leitores de registros pertencem à mesma agenda, pois o estagiário de ontem vira o leitor não autorizado de amanhã sem desativação. Enunciados de exame ocasionalmente culpam registros ausentes ou registros acumulados. A resposta equilibrada desenha níveis de retenção com donos, combinando necessidade investigativa com exposição em cada idade do registro.
+O formato da consulta é o hábito diagnóstico: conte quais fragmentos a produção realmente recuperou após a atualização e depois compare identificadores e datas com o conjunto atual esperado. Estenda o registro com texto de resposta, versão de prompt e desfechos de pontuadores em amostras, e cada classe de reclamação se resolve em uma etapa. Identificadores obsoletos acusam sincronização ou vínculo de índice. Identificadores novos com respostas erradas acusam geração. Identificadores ausentes para perguntas de reclamação acusam cobertura ou fragmentação. Nenhuma dessas conclusões está disponível apenas pela disponibilidade do endpoint. O registro de inferência ganha seu lugar tornando o comportamento RAG implantado inspecionável por pedido, que é a promessa que este objetivo testa.
+
+O planejamento de retenção de registros equilibra diagnosticabilidade contra privacidade e custo em uma agenda. Retenção quente para incidentes recentes, seguida de retenção agregada ou mascarada para análise de tendências, dá a operadores evidência detalhada quando nova e exposição limitada depois. O desenho declara janelas por classe de campos, em vez de um único período geral para cada payload. Revisões de acesso para leitores de registros pertencem à mesma agenda, pois o estagiário de ontem vira o leitor não autorizado de amanhã sem desativação. Enunciados de exame ocasionalmente culpam registros ausentes ou registros acumulados. A resposta equilibrada desenha níveis de retenção com donos, combinando necessidade investigativa com exposição em cada idade do registro.
 
 ### Comparação
 
@@ -55,20 +83,26 @@ O formato da consulta é o hábito diagnóstico: conte quais fragmentos a produ�
 
 Registros ao vivo separam falhas de recuperação, geração e operação com evidência por pedido.
 
-## Armadilhas comuns
+Um usuário relata uma resposta desatualizada após uma atualização de política. Localize a solicitação usando o identificador e o intervalo de tempo aprovados. Verifique qual versão da aplicação a atendeu e se o registro disponível inclui o trecho recuperado. Se o registro contiver somente a pergunta e a resposta final, ele não poderá demonstrar qual documento foi selecionado. Use evidências autorizadas de rastros para distinguir recuperação desatualizada de síntese incorreta. Registre a observação ausente como requisito de registro e revise o impacto sobre a privacidade antes de coletar campos adicionais. Preserve apenas as evidências necessárias para essa decisão.
 
+:::predict Após uma atualização do corpus, usuários relatam respostas desatualizadas. Os registros do endpoint mostram as solicitações, mas não quais trechos foram recuperados ou citados. O que o engenheiro deve inspecionar por meio do registro de inferência?
+Rastreie entradas reais, identificadores e versões dos trechos recuperados, saídas e tempos pertinentes para determinar se as evidências desatualizadas vieram da admissão da fonte, da sincronização do índice, da recuperação ou da geração. Associe a constatação à alteração do corpus e acrescente o caso confirmado à avaliação.
+:::
+
+:::warning Armadilhas comuns
 - Diagnosticar reclamações implantadas de memória quando registros de inferência guardam o registro.
 - Registrar respostas sem identificadores recuperados, cegando o diagnóstico de recuperação.
 - Fazer média da qualidade de produção entre segmentos para uma falha de atualização se esconder na média.
 - Reter payloads sensíveis brutos em registros além da disciplina de privacidade e mascaramento.
 - Culpar geração por evidência obsoleta que falhas de sincronização entregaram.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Avalie comportamento RAG implantado a partir de registros de inferência e traces de produção.
 - Leia identificadores recuperados e respostas juntos para localizar a etapa com falha.
 - Pontue traces ao vivo amostrados e alinhe quebras de tendência a eventos de mudança.
 - Desenhe campos de registro, retenção e acesso para diagnosticabilidade com privacidade.
+:::
 
 ## Resumo
 

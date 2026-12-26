@@ -1,13 +1,48 @@
 ---
 id: dbx-l-4.4b
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.4
 lang: pt-br
-title: "Elementos de artefato RAG em profundidade: flavour, assinatura e registro de pacote"
-summary: "Assinaturas inferidas registram acidentes, a menos que revisores as corrijam. Flavour decide como lógica personalizada de predict é empacotada e servida. Dependências são importações curadas em versões testadas. Exemplos de entrada se tornam testes de contrato repetidos na implantação. Carregamento em ambiente limpo é a prova de completude do artefato."
+title: 'Elementos de artefato RAG em profundidade: flavour, assinatura e registro de pacote'
+summary: Assinaturas inferidas registram acidentes, a menos que revisores as corrijam. Flavour decide como lógica personalizada de predict é empacotada
+  e servida. Dependências são importações curadas em versões testadas. Exemplos de entrada se tornam testes de contrato repetidos na implantação.
+  Carregamento em ambiente limpo é a prova de completude do artefato.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
+  title: Deploy custom models with Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - custom Python code
+  - model signature
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - pyfunc
+  - predict
+  - input example
+- url: https://docs.databricks.com/aws/en/mlflow/models/
+  title: Log, load, and register MLflow models (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Python MLflow models
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 A lista de verificação RAG existe no papel, mas o primeiro artefato registrado falha em verificações de implantação. A assinatura foi inferida de uma única entrada de string, enquanto a cadeia também aceita campos opcionais de contexto. Dependências eram quaisquer que a sessão do notebook tinha instalado naquele dia. Testes de implantação pegam descompassos de formato que o autor do prompt nunca viu. O engenheiro deve aprofundar disciplina de flavour, assinatura e dependências até um ambiente limpo carregar o artefato corretamente.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +78,9 @@ examples = pd.DataFrame({
 signature = infer_signature(examples, pd.DataFrame({'answer': ['text']}))
 ```
 
-A chamada de inferência é apenas a etapa do meio. Antes dela, a equipe decide quais campos o contrato promete, incluindo região neste exemplo. Depois dela, revisores comparam a assinatura inferida com essa promessa e repetem cada formato de exemplo contra um artefato carregado limpo. Dependências recebem o mesmo tratamento: curadas para importações, fixadas em versões testadas, carregadas do zero. Quando um enunciado descreve um endpoint rejeitando um campo opcional, percorra esta lição em ordem: o campo estava no contrato prometido, a inferência o capturou e um teste de carga limpa o repetiu. A etapa ausente é sua resposta. Um artefato de implantação é reproduzível apenas quanto a sua dependência menos visível. Liste modelo, modelo de embedding, índice ou tabela, prompt e cada versão de pacote antes de chamar uma montagem de terminada. Quando um endpoint de serviço se comporta mal, essa lista diz qual camada testar primeiro e para o erro comum de reconstruir a cadeia enquanto a falha real está em um índice desatualizado. Guarde a lista com a versão do modelo, e não em uma mensagem de chat. Deriva de configuração é o inimigo silencioso de sistemas montados. Nomes de endpoints, identidades de índices, aliases de prompt e vínculos de embedding são registrados no lançamento e depois editados informalmente durante incidentes e esquecidos. Agende auditorias de deriva que comparem configuração ao vivo com o registro de lançamento e investiguem cada diferença como mudança aprovada sem papelada ou atalho de incidente precisando reversão. Auditorias de deriva são baratas quando vínculos são nomeados em código e configuração, e quase impossíveis quando vivem em estado de notebook. Trate o registro de lançamento como fonte da verdade de configuração e faça edições de produção fluírem pelas mesmas etapas de pipeline que criaram o registro originalmente. Testes de carga limpa merecem um lugar fixo no script de lançamento, em vez de depender de memória de revisores. O script instala apenas dependências declaradas, carrega o artefato registrado por seu nome governado e versão, repete cada formato documentado de entrada e registra aprovação ou falha por formato ao lado da assinatura. Falhas apontam então para a cláusula exata de contrato que quebrou, seja um campo opcional, uma versão de dependência ou um formato de saída. Automação importa porque cargas limpas manuais decaem para cargas do notebook do autor sob pressão de prazo. Enunciados de exame que descrevem verificações de implantação que passam apenas na sessão do autor descrevem a ausência deste portão roteirizado. Automatize a prova ou a prova deixa de existir.
+A chamada de inferência é apenas a etapa do meio. Antes dela, a equipe decide quais campos o contrato promete, incluindo região neste exemplo. Depois dela, revisores comparam a assinatura inferida com essa promessa e repetem cada formato de exemplo contra um artefato carregado limpo. Dependências recebem o mesmo tratamento: curadas para importações, fixadas em versões testadas, carregadas do zero. Quando um enunciado descreve um endpoint rejeitando um campo opcional, percorra esta lição em ordem: o campo estava no contrato prometido, a inferência o capturou e um teste de carga limpa o repetiu. A etapa ausente é sua resposta.
+
+Testes de carga limpa merecem um lugar fixo no script de lançamento, em vez de depender de memória de revisores. O script instala apenas dependências declaradas, carrega o artefato registrado por seu nome governado e versão, repete cada formato documentado de entrada e registra aprovação ou falha por formato ao lado da assinatura. Falhas apontam então para a cláusula exata de contrato que quebrou, seja um campo opcional, uma versão de dependência ou um formato de saída. Automação importa porque cargas limpas manuais decaem para cargas do notebook do autor sob pressão de prazo. Enunciados de exame que descrevem verificações de implantação que passam apenas na sessão do autor descrevem a ausência deste portão roteirizado. Automatize a prova ou a prova deixa de existir.
 
 ### Comparação
 
@@ -56,20 +93,26 @@ A chamada de inferência é apenas a etapa do meio. Antes dela, a equipe decide 
 
 Inferência rascunha a assinatura. Revisão e testes de carga limpa decidem se o contrato é verdadeiro.
 
-## Armadilhas comuns
+Uma chamada de exemplo usa uma string, enquanto o cliente de serviço envia um registro com campos separados para pergunta e conversa. Compare a assinatura de entrada registrada com uma solicitação sanitizada do cliente. Teste o artefato salvo pela mesma interface de carregamento usada na implantação. Mantenha um teste negativo para um campo obrigatório ausente, para que a equipe consiga distinguir erros de contrato de falhas de recuperação.
 
+:::predict Um modelo RAG registrado inferiu sua assinatura a partir de uma única entrada de texto, mas a cadeia também aceita campos de contexto opcionais; o serviço não tem os pacotes instalados no notebook. O que deve ser corrigido?
+Declare uma assinatura para as variações reais de entrada e para o registro de saída, registre as dependências necessárias e teste o flavor empacotado em um ambiente limpo. Capture a configuração do modelo e dos vínculos para permitir um serviço reproduzível.
+:::
+
+:::warning Armadilhas comuns
 - Aceitar uma assinatura inferida sem compará-la com o contrato prometido ao cliente.
 - Registrar dependências como qualquer coisa que a sessão do notebook por acaso continha.
 - Escolher um flavour que não pode empacotar a lógica personalizada de recuperação de que predict precisa.
 - Testar rapidamente apenas o único exemplo feliz usado para inferência.
 - Tratar carregamento em ambiente limpo como polimento opcional de lançamento.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Revise assinaturas inferidas contra o contrato deliberado de clientes, incluindo campos opcionais.
 - Combine empacotamento de flavour com o código personalizado que predict realmente executa.
 - Cure dependências para importações em versões testadas e carregue o artefato limpo.
 - Repita todos os formatos documentados de entrada como testes rápidos de implantação.
+:::
 
 ## Resumo
 

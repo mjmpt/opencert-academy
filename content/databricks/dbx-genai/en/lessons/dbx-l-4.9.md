@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Overnight, the data team must classify two million support tickets and insert model generated summaries into a governed table for morning review. Hour long notebook loops calling a chat endpoint ticket by ticket will not finish in the window. The engineer must identify this as a batch inference workload and use ai_query in SQL over the table instead of row by row application calls.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ FROM main.support.tickets
 LIMIT 100;
 ```
 
-The LIMIT is deliberate teaching discipline: develop and cost the prompt on a sample before running two million rows. In production the same shape runs over the full governed table with results written to an output table under the job design. Note the endpoint argument is a string literal naming a managed endpoint, and the request is the per row text expression, matching the documented ai_query(endpoint, request) form for foundation style endpoints. Reviewers check three things beside syntax: caller permission on the endpoint, prompt construction per row, and where failed rows are recorded. Batch identification in the exam is easy once volume and table outputs are spotted. Correct ai_query application is the assessed remainder. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Batch job costing should be sampled at production prompt shapes before the window is promised. Run the ai_query statement over a representative slice, measure elapsed time and endpoint usage, and extrapolate with headroom for retries and skewed rows. Longer rows and error heavy segments often dominate runtime in ways averages hide. Record the sample size, prompt version, and endpoint identity beside the estimate so the full run can be audited against its forecast. Exam stems sometimes promise overnight completion from demo timing on ten rows. The professional habit converts samples into window plans with failure recording, which is what operations teams actually need from the engineer.
+The LIMIT is deliberate teaching discipline: develop and cost the prompt on a sample before running two million rows. In production the same shape runs over the full governed table with results written to an output table under the job design. Note the endpoint argument is a string literal naming a managed endpoint, and the request is the per row text expression, matching the documented ai_query(endpoint, request) form for foundation style endpoints. Reviewers check three things beside syntax: caller permission on the endpoint, prompt construction per row, and where failed rows are recorded. Batch identification in the exam is easy once volume and table outputs are spotted. Correct ai_query application is the assessed remainder.
+
+Batch job costing should be sampled at production prompt shapes before the window is promised. Run the ai_query statement over a representative slice, measure elapsed time and endpoint usage, and extrapolate with headroom for retries and skewed rows. Longer rows and error heavy segments often dominate runtime in ways averages hide. Record the sample size, prompt version, and endpoint identity beside the estimate so the full run can be audited against its forecast. Exam stems sometimes promise overnight completion from demo timing on ten rows. The professional habit converts samples into window plans with failure recording, which is what operations teams actually need from the engineer.
 
 ### Comparison
 
@@ -68,20 +70,72 @@ The LIMIT is deliberate teaching discipline: develop and cost the prompt on a sa
 
 ai_query turns table rows into governed batch inference. Volume and table outputs are the identifying signals.
 
-## Common pitfalls
+A report needs classifications for yesterday’s closed tickets by the next morning. Keep a stable ticket identifier with each request and result. On a partial failure, reconcile missing identifiers before resubmitting work so completed rows do not inflate the report.
 
+:::predict Two million tickets need summaries before morning review; serial notebook loops call the chat endpoint once per ticket. What inference pattern should be evaluated?
+Use batch inference with SQL `ai_query` over the ticket dataset and write results through a governed pipeline. Validate schema, representative quality, throughput, and cost at planned volume instead of serial per-row calls.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-9-batch-inference",
+  "type": "branch",
+  "title": "Run ticket summaries within the batch window",
+  "start": "pattern",
+  "nodes": {
+    "pattern": {
+      "prompt": "Two million support tickets must be summarized before morning review. A notebook loop sends one chat request per ticket and cannot finish in the window. Which pattern should be evaluated?",
+      "choices": [
+        {
+          "label": "Add more notebook cells that call the endpoint once per row in sequence.",
+          "verdict": "avoid",
+          "outcome": "The serial bottleneck remains in the morning workload",
+          "explain": "More cells do not change the per-row serial call pattern or demonstrate that the batch can meet its deadline."
+        },
+        {
+          "label": "Use SQL `ai_query` across the ticket dataset and write outputs through the governed batch pipeline.",
+          "verdict": "best",
+          "outcome": "Inference is expressed as a dataset workload",
+          "explain": "The use case is large-scale batch inference. A SQL-based path avoids an hour-long serial request loop and fits governed table processing.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The batch query completes on a sample. What evidence should qualify it for the morning run?",
+      "choices": [
+        {
+          "label": "Check output schema, summary quality on representative tickets, throughput, and cost at planned volume.",
+          "verdict": "best",
+          "outcome": "The batch path is checked for correctness and operational fit",
+          "explain": "A successful query alone does not establish useful summaries or deadline performance. Validate the contract and workload scale before release."
+        },
+        {
+          "label": "Approve it because the sample query returned text for each row.",
+          "verdict": "avoid",
+          "outcome": "Quality and full-volume runtime remain unknown",
+          "explain": "Presence of output does not prove content quality, schema compatibility, cost, or completion within the morning window."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Looping a notebook over millions of rows when a single SQL batch statement fits.
 - Using ai_query for interactive answers where users wait per request.
 - Running the full table before sampling prompt quality and cost on a small limit.
 - Forgetting definer permission on the endpoint the SQL invokes.
 - Losing failed rows silently instead of recording them for review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify batch workloads by volume, window tolerance, and table shaped outputs.
 - Apply ai_query(endpoint, request) over governed tables with per row prompts.
 - Sample, cost, and permission test the job before the full window run.
 - Separate batch contention from interactive latency in the serving design.
+:::
 
 ## Summary
 

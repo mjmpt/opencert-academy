@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A RAG chain must become a registered, servable artefact. The team lists what the model package needs so the serving environment can run it and clients can call it correctly. Missing pieces keep surfacing in review: no embedding configuration, no retriever binding, no dependency list, and a signature guessed from one notebook run. The engineer must enumerate the basic elements completely before logging anything.
+:::
 
 ## What you need to know
 
@@ -62,7 +62,9 @@ ARTEFACT = {
 }
 ```
 
-Walk the checklist against a serving failure. An endpoint that cannot load the code lacks flavour or dependencies. Clients failing shape validation lack a signature or examples. Retrieval returning nonsense after a change lacks embedding and retriever binding discipline. Each element maps to a failure class, and the checklist turns debugging into matching symptoms to missing elements. In the exam, options that polish the prompt while omitting elements from this list are incomplete by definition. Recite flavour, embedding model, retriever, dependencies, examples, and signature whenever a RAG packaging stem appears, then check the stem facts against the list for the missing element it is really about. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Completeness reviews for the six elements can be run as a failure matching exercise. For each element, name the serving symptom its absence would produce, using the table in this lesson, then check the artefact record for that symptom class during deployment testing. Teams that rehearse symptoms catch omissions during review, while teams that only recite element names discover them through client failures. The exercise takes minutes per element and converts a checklist into diagnostic knowledge. In the exam, stems present the symptom and ask which element is missing or mishandled. Practising the symptom mapping in advance turns those questions into direct recall of a rehearsed table.
+Walk the checklist against a serving failure. An endpoint that cannot load the code lacks flavour or dependencies. Clients failing shape validation lack a signature or examples. Retrieval returning nonsense after a change lacks embedding and retriever binding discipline. Each element maps to a failure class, and the checklist turns debugging into matching symptoms to missing elements. In the exam, options that polish the prompt while omitting elements from this list are incomplete by definition. Recite flavour, embedding model, retriever, dependencies, examples, and signature whenever a RAG packaging stem appears, then check the stem facts against the list for the missing element it is really about.
+
+Completeness reviews for the six elements can be run as a failure matching exercise. For each element, name the serving symptom its absence would produce, using the table in this lesson, then check the artefact record for that symptom class during deployment testing. Teams that rehearse symptoms catch omissions during review, while teams that only recite element names discover them through client failures. The exercise takes minutes per element and converts a checklist into diagnostic knowledge. In the exam, stems present the symptom and ask which element is missing or mishandled. Practising the symptom mapping in advance turns those questions into direct recall of a rehearsed table.
 
 ### Comparison
 
@@ -76,20 +78,26 @@ Walk the checklist against a serving failure. An endpoint that cannot load the c
 
 The six elements are one completeness checklist. Any missing element is a serving failure waiting for traffic.
 
-## Common pitfalls
+Start a clean process with only the packaged application and its declared configuration. Run a known question and verify the source identifier. This exposes dependencies that were available only in the author’s interactive session.
 
+:::predict A RAG artefact registers, but serving lacks embedding configuration and retriever binding, so it cannot reproduce notebook behavior. Which elements should be verified?
+Verify flavor and signature, dependencies, embedding configuration, retriever or index binding, prompt, and input examples as one logged artefact. Test a fresh load and endpoint-shaped request before promotion.
+:::
+
+:::warning Common pitfalls
 - Logging a model with no declared flavour appropriate for custom serving code.
 - Swapping the embedding model without rebinding the retriever and index.
 - Omitting dependencies so the artefact runs only in the author notebook.
 - Shipping without input examples or a signature for clients to target.
 - Treating prompt quality work as a substitute for artefact element completeness.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recite and check flavour, embedding model, retriever, dependencies, examples, and signature.
 - Bind embedding model and retriever together as one vector space contract.
 - State dependencies at tested versions for clean environment reconstruction.
 - Log signature and input examples as the client facing contract and smoke test.
+:::
 
 ## Summary
 

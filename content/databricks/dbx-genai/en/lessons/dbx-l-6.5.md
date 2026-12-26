@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Token spend for a chat assistant triples in a month. Traffic grew modestly, but support finds long retrieved contexts, retry storms after format failures, and one notebook job hammering an expensive endpoint. Finance demands control. The engineer must use Databricks cost visibility and governing features to attribute spend correctly and apply the matching lever per cause.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ SPEND_CAUSES = {
 }
 ```
 
-Read the table against the incident. Traffic growth was modest, so volume alone cannot explain a tripling, and attribution campaigns reveal the three multipliers hiding inside ordinary looking totals. Each cause receives its own lever and its own verification metric: prompt tokens per request after trimming, retry rate after schema fixes, and queries per minute from the scoped identity after limits. Finance receives a driver based forecast instead of a percentage cut. Exam scenarios compress this into clauses about contexts, retries, and rogue jobs. Name attribution first, then the matched Databricks lever per cause, and cost control becomes engineering rather than austerity theatre. Keep evaluation and monitoring connected by using the same scorers and the same trace shape in both phases. Then a production quality drop can be compared directly with the offline result that justified release, and a scorer change does not create two different definitions of good. When a stem contrasts a pre-release experiment with live traffic analysis, that continuity is usually the intended distinction, and the wrong options swap the two phases. Cost reviews belong in the same meeting as quality reviews. A quality fix that doubles prompt tokens, a latency fix that doubles model spend, and a traffic spike that looks like an outage all become clearest when quality, latency, error, and cost trends share one timeline aligned to change events. Teams that review cost quarterly in a finance forum discover multipliers months after engineers could have removed them. Teams that review weekly with builders present fix retry storms and context bloat while the evidence is warm. Put the four trend families on one page, mark every release and corpus event, and let the cheapest safe lever per break be decided by the people who own the components. Cost attribution needs identity hygiene to stay meaningful. Shared notebook jobs and generic service accounts blur spend ownership into an untraceable pool where every lever meets resistance. Require named workload identities for batch jobs and per team endpoint usage tags where the platform supports them, then review unattributed spend as a governance defect monthly. Attribution quality metrics, such as the share of tokens bound to a named owner, show whether control programmes are improving or decaying. Exam scenarios plant rogue jobs beside legitimate growth precisely because identity separation decides whether finance gets answers or arguments. Bind spend to owners first, and every Databricks cost lever becomes usable.
+Read the table against the incident. Traffic growth was modest, so volume alone cannot explain a tripling, and attribution campaigns reveal the three multipliers hiding inside ordinary looking totals. Each cause receives its own lever and its own verification metric: prompt tokens per request after trimming, retry rate after schema fixes, and queries per minute from the scoped identity after limits. Finance receives a driver based forecast instead of a percentage cut. Exam scenarios compress this into clauses about contexts, retries, and rogue jobs. Name attribution first, then the matched Databricks lever per cause, and cost control becomes engineering rather than austerity theatre.
+
+Cost attribution needs identity hygiene to stay meaningful. Shared notebook jobs and generic service accounts blur spend ownership into an untraceable pool where every lever meets resistance. Require named workload identities for batch jobs and per team endpoint usage tags where the platform supports them, then review unattributed spend as a governance defect monthly. Attribution quality metrics, such as the share of tokens bound to a named owner, show whether control programmes are improving or decaying. Exam scenarios plant rogue jobs beside legitimate growth precisely because identity separation decides whether finance gets answers or arguments. Bind spend to owners first, and every Databricks cost lever becomes usable.
 
 ### Comparison
 
@@ -68,20 +70,51 @@ Read the table against the incident. Traffic growth was modest, so volume alone 
 
 Attribution precedes levers. Each spend cause has a different Databricks control and verification metric.
 
-## Common pitfalls
+A daily bill rises while request volume stays flat. Compare input and output token counts per completed task, retry frequency and model selection by application version. A prompt change that adds examples to every request can increase input cost without changing traffic. Test a shorter version on the same evaluation cases and compare the savings with any change in quality.
 
+:::predict Token spend tripled while traffic grew modestly; traces show long contexts, retries after format failures, and a notebook repeatedly calling an expensive endpoint. What should finance and engineering do first?
+Attribute spend by request, identity, and cause before applying reductions. Then trim context with evaluation, fix format reliability to reduce retries, and scope the notebook workload with appropriate limits. Verify token use, retry rate, and query volume for each lever.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-6-5-cost-attribution",
+  "type": "branch",
+  "title": "Attribute spend before applying cost levers",
+  "start": "causes",
+  "nodes": {
+    "causes": {
+      "prompt": "Spend tripled with modest traffic growth. The team observes long retrieved contexts, retries after format failures, and a notebook repeatedly calling an expensive endpoint. What should finance and engineering do first?",
+      "choices": [
+        {"label": "Attribute tokens and requests by workload identity and cause before choosing a lever for each multiplier.", "verdict": "best", "outcome": "Cost changes target measured causes instead of the whole system", "explain": "Traffic alone does not explain the increase. Attribution distinguishes context, retry, and uncontrolled workload contributions.", "next": "verify"},
+        {"label": "Apply a flat endpoint-wide percentage cut to every team immediately.", "verdict": "avoid", "outcome": "The cut may damage useful workloads without addressing root causes", "explain": "A blanket limit does not identify which requests or failures drove spend and may reduce service without removing multipliers."}
+      ]
+    },
+    "verify": {
+      "prompt": "Attribution confirms all three causes. Which verification matches the targeted fixes?",
+      "choices": [
+        {"label": "Track tokens per request after context trimming, retry rate after schema repair, and query volume for the scoped notebook identity.", "verdict": "best", "outcome": "Each lever has a measurable result", "explain": "The verification metric should match the cause: context size, format retries, or request volume. This shows whether the intervention worked."},
+        {"label": "Compare only total monthly spend after making all changes at once.", "verdict": "avoid", "outcome": "The team cannot attribute the result to a specific fix", "explain": "An aggregate total hides which intervention helped and may conceal a remaining retry or context multiplier."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Applying a blanket usage cut before attributing spend by cause and identity.
 - Trimming contexts blindly and breaking grounded quality the evaluation would catch.
 - Rationing tokens while retry storms from format failures keep multiplying spend.
 - Scoping rate limits to everyone instead of the identity causing the burst.
 - Pricing models per token instead of cost per completed application request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Attribute token spend by endpoint, workload, identity, and request shape first.
 - Apply prompt volume levers with evaluation evidence for safe trimming.
 - Fix format reliability defects that multiply spend through retries.
 - Bound abuse and accidents with identity scoped rate limits and permissions.
+:::
 
 ## Summary
 

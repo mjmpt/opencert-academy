@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team assembles scorers for a manuals assistant. The list mixes a relevance judge, a safety judge, a correctness judge that expects known answers, and a custom code scorer checking citations. Reviewers ask which judges need ground truth supplied and which can score live traces without reference answers. The engineer must classify judges by their ground truth requirement before wiring production monitoring.
+:::
 
 ## What you need to know
 
@@ -56,7 +56,9 @@ JUDGES = [
 ]
 ```
 
-Classify before wiring. The correctness entry demands a labelled dataset with expected answers, so it belongs to offline evaluation and to harvested production samples once labelled. Relevance and safety entries can run over live sampled traces immediately. The citation check is code based, needing structure rules rather than human references. Hybrid sets like this explain how a team can claim both deep offline correctness evidence and broad live monitoring without contradiction. In the exam, phrases about expected answers, reference facts, or known responses mark the ground truth class. Options that run reference judges on unlabelled live traffic, or that refuse all references offline, fail the classification this objective teaches. Monitoring choices should follow the question you need to answer after launch. If the question is whether answers stayed correct, you need sampled quality scoring. If the question is whether the service stayed available and affordable, you need latency, error, and token volume signals joined by endpoint and time. Collecting every signal by default produces dashboards nobody reads, while collecting none leaves the first sign of trouble to user complaints. Match the signal to the decision it will support. Cost reviews belong in the same meeting as quality reviews. A quality fix that doubles prompt tokens, a latency fix that doubles model spend, and a traffic spike that looks like an outage all become clearest when quality, latency, error, and cost trends share one timeline aligned to change events. Teams that review cost quarterly in a finance forum discover multipliers months after engineers could have removed them. Teams that review weekly with builders present fix retry storms and context bloat while the evidence is warm. Put the four trend families on one page, mark every release and corpus event, and let the cheapest safe lever per break be decided by the people who own the components. Ground truth curation needs disagreement handling built into labelling workflow. When labellers conflict, route the case to an SME decision with rationale recorded, then update the labelling guide so the same ambiguity is decided consistently afterwards. Majority voting without rationale encodes noise as truth and teaches judges the wrong boundary. Periodic re-labelling of a frozen sample measures label drift as guidelines evolve. Exam scenarios occasionally present correctness scores falling while experts say answers improved, which usually means stale or noisy references. The disciplined response audits ground truth currency and labeller agreement before questioning the application that the references were built to judge.
+Classify before wiring. The correctness entry demands a labelled dataset with expected answers, so it belongs to offline evaluation and to harvested production samples once labelled. Relevance and safety entries can run over live sampled traces immediately. The citation check is code based, needing structure rules rather than human references. Hybrid sets like this explain how a team can claim both deep offline correctness evidence and broad live monitoring without contradiction. In the exam, phrases about expected answers, reference facts, or known responses mark the ground truth class. Options that run reference judges on unlabelled live traffic, or that refuse all references offline, fail the classification this objective teaches.
+
+Ground truth curation needs disagreement handling built into labelling workflow. When labellers conflict, route the case to an SME decision with rationale recorded, then update the labelling guide so the same ambiguity is decided consistently afterwards. Majority voting without rationale encodes noise as truth and teaches judges the wrong boundary. Periodic re-labelling of a frozen sample measures label drift as guidelines evolve. Exam scenarios occasionally present correctness scores falling while experts say answers improved, which usually means stale or noisy references. The disciplined response audits ground truth currency and labeller agreement before questioning the application that the references were built to judge.
 
 ### Comparison
 
@@ -69,20 +71,26 @@ Classify before wiring. The correctness entry demands a labelled dataset with ex
 
 Reference requirement is a per scorer property that decides dataset needs and phase fit.
 
-## Common pitfalls
+A reviewer can assess whether the answer repeats the supplied passage without knowing whether the passage is current. To test the actual effective date, provide a verified reference for each example. Include one case where the retrieved passage is obsolete. A response can accurately reflect that text and still fail the business question. Report the two judgments separately and identify which one requires the reference.
 
+:::predict A scorer set includes relevance, safety, correctness against known answers, and a code check for exact citations. Which judge needs expected answers, and what should the team preserve for review?
+The correctness judge needs ground-truth answers to compare against. Preserve labelled expectations for that scorer, while keeping the citation code check deterministic and reviewing its evidence separately. Do not treat a judge score as ground truth when the expected answer is absent.
+:::
+
+:::warning Common pitfalls
 - Running reference based correctness judges over unlabelled production traffic.
 - Rejecting all ground truth and losing deep offline correctness evidence.
 - Trusting scores from stale references after a corpus refresh changed truth.
 - Classifying code based structure checks as human judgement tasks.
 - Wiring production monitoring around references live traffic does not carry.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify each judge by whether it needs reference answers or facts.
 - Reserve reference based correctness for labelled offline and harvested sets.
 - Use reference free judges for live sampled monitoring breadth.
 - Curate ground truth freshness alongside source document currency.
+:::
 
 ## Summary
 

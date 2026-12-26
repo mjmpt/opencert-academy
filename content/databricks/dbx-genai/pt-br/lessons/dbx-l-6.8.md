@@ -1,13 +1,40 @@
 ---
 id: dbx-l-6.8
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.8
 lang: pt-br
-title: "Usar o AI Gateway para acompanhar implantações de LLM e agentes"
-summary: "As funções do AI Gateway acompanham uso, payloads e limites de volume por serviço. Tabelas de uso atribuem tokens a serviços, chamadores e cargas. Tabelas de inferência preservam payloads governados para investigação de incidentes. A limitação de taxa contém explosões e trabalhos descontrolados por classe de identidade. A documentação atual de gateway decide tabelas e comportamentos exatos por espaço de trabalho."
+title: Usar o AI Gateway para acompanhar implantações de LLM e agentes
+summary: As funções do AI Gateway acompanham uso, payloads e limites de volume por serviço. Tabelas de uso atribuem tokens a serviços, chamadores
+  e cargas. Tabelas de inferência preservam payloads governados para investigação de incidentes. A limitação de taxa contém explosões e trabalhos
+  descontrolados por classe de identidade. A documentação atual de gateway decide tabelas e comportamentos exatos por espaço de trabalho.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints
+  title: AI Gateway for serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Guardrails
+  - inference tables
+- url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+  title: Governance for model serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Enable inference tables
+  - Rate limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Vários endpoints LLM e um agente agora servem o espaço de trabalho por caminhos governados. A liderança não consegue responder perguntas básicas: quantos tokens cada serviço consumiu, quais chamadores impulsionaram picos, como pedidos e respostas pareceram durante um incidente e quais serviços violaram expectativas de taxa. O engenheiro deve usar recursos de acompanhamento do AI Gateway em tabelas de inferência, tabelas de uso e limitação de taxa para tornar implantações observáveis e limitadas.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +66,9 @@ GATEWAY_PLAN = [
 ]
 ```
 
-Mapeie perguntas da liderança a linhas. Atribuição de tokens por serviço e chamador se resolve de registros de uso. Perguntas de payload de incidente se resolvem de tabelas de inferência sob disciplina de retenção. Contenção de picos se resolve de limites de taxa delimitados por classe de identidade. Um serviço que habilita apenas uma linha responde apenas uma pergunta da liderança, por mais moderno que seu dashboard pareça. A documentação atual importa para nomes exatos de tabelas, geração de gateway e comportamentos de payload em um dado espaço de trabalho. O exame testa lógica de seleção de função que sobrevive a essas mudanças de nome. Quando um enunciado pergunta como acompanhar uma implantação, nomeie a função de gateway correspondente à pergunta, seus dados governados e seu dono. Essa precisão é o objetivo. Mantenha avaliação e monitoramento conectados usando os mesmos pontuadores e o mesmo formato de trace nas duas fases. Então uma queda de qualidade em produção pode ser comparada diretamente com o resultado offline que justificou o lançamento, e uma mudança de pontuador não cria duas definições diferentes de bom. Quando um enunciado contrasta um experimento antes do lançamento com análise de tráfego ao vivo, essa continuidade costuma ser a distinção pretendida, e as opções erradas trocam as duas fases. Revisões de monitoramento devem começar das decisões tomadas, e não dos gráficos admirados. Para cada alerta que disparou, registre se levou a rollback, investigação, adição a conjunto de dados ou nenhuma ação, e por quê. Sinais que nunca mudam uma decisão são candidatos a remoção ou ajuste de limite, porque consomem atenção de que quebras reais precisam. Sinais que disparam repetidamente sem donos são achados de pessoal, e não de ferramentas. Esta revisão centrada em decisões mantém dashboards honestos enquanto tráfego e recursos evoluem. Ela também cria o histórico de tendências que permite a uma equipe defender orçamentos de alerta. Em resumo, audite o sistema de monitoramento com o mesmo rigor que ele aplica ao serviço monitorado. A habilitação de gateway deve ser inventariada por serviço com exclusões explícitas justificadas. Alguns serviços internos de baixo risco podem razoavelmente pular registro de payload mantendo atribuição de uso e limites, desde que a decisão e seu dono estejam registrados. Lacunas não inventariadas, em que ninguém sabe se um serviço registra alguma coisa, são o risco real. Mantenha um registro de serviços mapeando cada endpoint e agente às suas funções de gateway, colocações de tabelas, retenção e classes de limite, revisado quando serviços lançam ou aposentam. Enunciados de exame às vezes descrevem um serviço governado ao lado de um endpoint sombra sem acompanhamento. O hábito do registro traz serviços sombra à tona durante revisão, em vez de durante o incidente que os expõe.
+Mapeie perguntas da liderança a linhas. Atribuição de tokens por serviço e chamador se resolve de registros de uso. Perguntas de payload de incidente se resolvem de tabelas de inferência sob disciplina de retenção. Contenção de picos se resolve de limites de taxa delimitados por classe de identidade. Um serviço que habilita apenas uma linha responde apenas uma pergunta da liderança, por mais moderno que seu dashboard pareça. A documentação atual importa para nomes exatos de tabelas, geração de gateway e comportamentos de payload em um dado espaço de trabalho. O exame testa lógica de seleção de função que sobrevive a essas mudanças de nome. Quando um enunciado pergunta como acompanhar uma implantação, nomeie a função de gateway correspondente à pergunta, seus dados governados e seu dono. Essa precisão é o objetivo.
+
+A habilitação de gateway deve ser inventariada por serviço com exclusões explícitas justificadas. Alguns serviços internos de baixo risco podem razoavelmente pular registro de payload mantendo atribuição de uso e limites, desde que a decisão e seu dono estejam registrados. Lacunas não inventariadas, em que ninguém sabe se um serviço registra alguma coisa, são o risco real. Mantenha um registro de serviços mapeando cada endpoint e agente às suas funções de gateway, colocações de tabelas, retenção e classes de limite, revisado quando serviços lançam ou aposentam. Enunciados de exame às vezes descrevem um serviço governado ao lado de um endpoint sombra sem acompanhamento. O hábito do registro traz serviços sombra à tona durante revisão, em vez de durante o incidente que os expõe.
 
 ### Comparação
 
@@ -51,20 +80,26 @@ Mapeie perguntas da liderança a linhas. Atribuição de tokens por serviço e c
 
 Uso, payload e limites são três funções. Cada uma responde a uma pergunta diferente de acompanhamento.
 
-## Armadilhas comuns
+Duas equipes compartilham um endpoint. Após um lançamento, o uso dobra, mas nenhuma delas relata mais usuários. Compare a quantidade de solicitações e o volume de tokens usando os campos de atribuição aprovados. Verifique se uma equipe adicionou novas tentativas ou alterou o prompt. Se ambas usarem a mesma identidade e não houver atribuição separada, declare essa limitação antes de alocar os custos. Teste a atribuição com tráfego conhecido de cada equipe.
 
+:::predict A liderança pergunta quais chamadores causaram um pico de tokens e quais solicitações e respostas apareceram durante um incidente. Que evidências do AI Gateway respondem a cada parte?
+Use registros de uso para volume de tokens e atribuição aos chamadores e registros de carga útil para o conteúdo das solicitações e respostas quando a governança permitir. Restrinja o acesso e a retenção. Capturas de tela de cargas úteis não substituem os totais de uso, e agregados de uso não revelam detalhes do conteúdo.
+:::
+
+:::warning Armadilhas comuns
 - Responder perguntas de payload em incidente apenas com agregados de uso.
 - Reter payloads de inferência indefinidamente sem mascaramento ou disciplina de leitores.
 - Definir um único limite global de taxa em vez de limites por classe de identidade.
 - Presumir nomes de tabelas de gateway e comportamentos de payload sem ler a documentação atual.
 - Habilitar recursos de acompanhamento sem dono revisando atribuição ou violações.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Combine cada pergunta de acompanhamento com tabelas de uso, tabelas de inferência ou limitação de taxa.
 - Governe retenção, mascaramento e acesso de payload quando o registro de inferência está ligado.
 - Delimite limites de taxa por serviço e identidade com propriedade de violações.
 - Verifique forma atual de gateway e comportamentos de tabelas na documentação do espaço de trabalho.
+:::
 
 ## Resumo
 

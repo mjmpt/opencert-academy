@@ -1,13 +1,39 @@
 ---
 id: dbx-l-3.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.4
 lang: pt-br
-title: "Aumentar prompts com contexto do usuário de campos-chave, termos e intenções"
-summary: "Perguntas elípticas precisam de campos resolvidos antes de recuperação ou geração. Campos, termos e intenção são as três fontes de aumento. Fatos rotulados e filtros de direitos pertencem ao prompt aumentado. Referências não resolvidas acionam esclarecimento, nunca suposição do modelo. Vazamento de contexto entre usuários é falha de desenho de aumento."
+title: Aumentar prompts com contexto do usuário de campos-chave, termos e intenções
+summary: Perguntas elípticas precisam de campos resolvidos antes de recuperação ou geração. Campos, termos e intenção são as três fontes de aumento.
+  Fatos rotulados e filtros de direitos pertencem ao prompt aumentado. Referências não resolvidas acionam esclarecimento, nunca suposição do modelo.
+  Vazamento de contexto entre usuários é falha de desenho de aumento.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+- url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+  title: AI Playground (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Playground
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Usuários fazem perguntas curtas como e no mês passado, ou o premium, supondo que o assistente conhece sua conta, região e nível de produto pelo formulário enviado. O prompt nu responde genericamente ou adivinha. O engenheiro deve aumentar o prompt com contexto estruturado extraído de campos-chave, termos e intenção detectada, sem vazar o contexto de um usuário para outra conversa.
+:::
 
 ## O que você precisa saber
 
@@ -45,7 +71,9 @@ def augment(question, form):
     }
 ```
 
-A função nunca adivinha um identificador de conta. Ela rotula o que o formulário forneceu, sinaliza a referência de data não resolvida para esclarecimento e retorna uma estrutura sobre a qual a recuperação pode filtrar. Na aplicação completa, região e nível resolvidos restringiriam a busca no índice antes de qualquer trecho chegar ao prompt, o que evita que evidência de nível errado seja recuperada. Note que o tratamento de intenção ficaria ao lado desta função, classificando a pergunta em faturamento ou cobertura antes de instruções serem montadas. Cenários de exame comprimem essas etapas em uma única edição tentadora de prompt. O desenho correto mantém a resolução em código, rotula o contexto para o modelo, filtra por direito e esclarece quando uma referência não pode ser resolvida. Leia falhas qualitativamente antes de recorrer a um modelo maior. Classifique uma amostra de respostas ruins em grupos como evidência ausente, evidência errada, formato ignorado, conteúdo inseguro e conteúdo correto no tom errado. Cada grupo aponta para um componente diferente, e apenas alguns grupos respondem à escolha de modelo. Essa etapa de classificação é lenta por uma hora e rápida pelo resto do projeto, porque impede a equipe de pagar por um modelo maior para corrigir um problema de dados. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. O tratamento de intenção merece regras explícitas de precedência quando sinais entram em conflito. Um campo de formulário dizendo nível premium e uma pergunta mencionando plano padrão não podem ambos orientar a recuperação, então o desenho declara qual fonte vence e quando esclarecimento é exigido em vez disso. Regras de precedência pertencem ao código de aumento com testes para entradas conflitantes, porque o modelo de outro modo fará média de contexto contraditório em ficção confiante. Registre o contexto resolvido por pedido em traces, para uma resposta de nível errado poder ser rastreada a um erro de resolução, em vez de culpar a recuperação. Enunciados de exame plantam campos conflitantes deliberadamente. A resposta disciplinada os resolve em código por precedência declarada, rotula o resultado para o modelo e esclarece quando precedência não resolve a referência.
+A função nunca adivinha um identificador de conta. Ela rotula o que o formulário forneceu, sinaliza a referência de data não resolvida para esclarecimento e retorna uma estrutura sobre a qual a recuperação pode filtrar. Na aplicação completa, região e nível resolvidos restringiriam a busca no índice antes de qualquer trecho chegar ao prompt, o que evita que evidência de nível errado seja recuperada. Note que o tratamento de intenção ficaria ao lado desta função, classificando a pergunta em faturamento ou cobertura antes de instruções serem montadas. Cenários de exame comprimem essas etapas em uma única edição tentadora de prompt. O desenho correto mantém a resolução em código, rotula o contexto para o modelo, filtra por direito e esclarece quando uma referência não pode ser resolvida.
+
+O tratamento de intenção merece regras explícitas de precedência quando sinais entram em conflito. Um campo de formulário dizendo nível premium e uma pergunta mencionando plano padrão não podem ambos orientar a recuperação, então o desenho declara qual fonte vence e quando esclarecimento é exigido em vez disso. Regras de precedência pertencem ao código de aumento com testes para entradas conflitantes, porque o modelo de outro modo fará média de contexto contraditório em ficção confiante. Registre o contexto resolvido por pedido em traces, para uma resposta de nível errado poder ser rastreada a um erro de resolução, em vez de culpar a recuperação. Enunciados de exame plantam campos conflitantes deliberadamente. A resposta disciplinada os resolve em código por precedência declarada, rotula o resultado para o modelo e esclarece quando precedência não resolve a referência.
 
 ### Comparação
 
@@ -58,20 +86,26 @@ A função nunca adivinha um identificador de conta. Ela rotula o que o formulá
 
 O contexto deve ser resolvido, rotulado e verificado quanto a direitos antes da recuperação, e não adivinhado pelo modelo.
 
-## Armadilhas comuns
+Um cliente escreve que a substituição chegou atrasada. O registro do pedido contém tanto o envio original quanto uma substituição. Passe o identificador e a data prometida da substituição ao prompt e verifique se a resposta cita o envio correto.
 
+:::predict Um usuário pergunta “e no mês passado?” e “a opção premium”, mas o prompt não contém a conta, a região nem o nível do produto informado no formulário. O assistente faz suposições. O que o enriquecimento do prompt deve fazer?
+Resolva e passe explicitamente como contexto os campos estruturados disponíveis, os termos detectados e a intenção. Se a conta ou a data estiver ausente ou ambígua, faça uma pergunta de esclarecimento em vez de supor. Use esses campos nos filtros de recuperação e no formato da resposta e teste se somente o contexto autorizado está incluído.
+:::
+
+:::warning Armadilhas comuns
 - Deixar o modelo inferir conta, nível ou datas pelo tom e pela redação.
 - Despejar todo o formulário ou uma conversa anterior no prompt como contexto bruto.
 - Recuperar antes de resolver campos, para evidência de nível errado entrar no prompt.
 - Passar referências não resolvidas em branco ao modelo em vez de esclarecer.
 - Carregar o contexto de um usuário para outra sessão por estado compartilhado de prompt.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Resolva referências elípticas a partir de campos estruturados antes de a recuperação executar.
 - Extraia termos e intenção para guiar filtros, escolha de evidência e formato de resposta.
 - Apresente o contexto como fatos rotulados e delimitados com filtros de direitos aplicados.
 - Esclareça quando uma referência necessária não puder ser resolvida dos campos fornecidos.
+:::
 
 ## Resumo
 

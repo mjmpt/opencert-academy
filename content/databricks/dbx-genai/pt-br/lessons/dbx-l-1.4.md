@@ -1,13 +1,41 @@
 ---
 id: dbx-l-1.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.4
 lang: pt-br
-title: "Traduzir objetivos de negócio em entradas e saídas de pipeline"
-summary: "Objetivos de negócio se tornam três listas: entradas, saídas e condições de recusa. Toda saída precisa de um consumidor e de uma verificação que prove sua correção. Entrada em tempo de execução, entrada de conhecimento e dados de controle pertencem a classes separadas. O entregável é uma descrição a partir da qual outro engenheiro possa construir sem nova entrevista com o patrocinador. Escolhas de ferramentas e modelo são julgadas pelas listas, nunca antes delas."
+title: Traduzir objetivos de negócio em entradas e saídas de pipeline
+summary: 'Objetivos de negócio se tornam três listas: entradas, saídas e condições de recusa. Toda saída precisa de um consumidor e de uma verificação
+  que prove sua correção. Entrada em tempo de execução, entrada de conhecimento e dados de controle pertencem a classes separadas. O entregável
+  é uma descrição a partir da qual outro engenheiro possa construir sem nova entrevista com o patrocinador. Escolhas de ferramentas e modelo são
+  julgadas pelas listas, nunca antes delas.'
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+- url: https://www.databricks.com/learn/certification/genai-engineer-associate
+  title: Databricks Certified Generative AI Engineer Associate (Databricks)
+  checked: 2026-12-10
+  expect:
+  - Generative AI Engineer Associate
+  - Model Serving
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 A gestão de produtos aprova um assistente de suporte com este objetivo: reduzir perguntas repetidas sobre manuais de produto respondendo a partir de documentos atuais, mostrar a fonte de cada resposta e recusar-se a adivinhar quando nenhuma fonte cobre a pergunta. O engenheiro deve transformar esse parágrafo em uma descrição de desenho listando as entradas de que o pipeline precisa, as saídas que deve produzir e as condições sob as quais deve se abster. Sem essa descrição, fabricantes e escolhas de modelo não podem ser avaliados de forma justa.
+:::
 
 ## O que você precisa saber
 
@@ -45,7 +73,7 @@ O exemplo transforma o parágrafo do patrocinador em três listas explícitas em
 # - evidence conflicts and no source is authoritative
 ```
 
-Compare esse artefato com uma lista curta de modelos. A lista curta não pode ser julgada até que as entradas e saídas estejam fixas, porque um modelo que escreve prosa bonita ainda pode falhar nos requisitos de citação e recusa. A descrição de desenho também dá à equipe de avaliação a estrutura do seu conjunto rotulado: perguntas cobertas, perguntas descobertas que devem ser recusadas e perguntas cuja evidência mudou recentemente. No exame, enunciados formulam objetivos em linguagem de negócio e depois oferecem opções em níveis diferentes de abstração. A opção que reformula o objetivo como entradas, saídas e condições de recusa é a que este objetivo recompensa. Uma nota de desenho que separa o pedido do usuário, a evidência que a resposta pode usar e a ação que o sistema pode tomar evita a maior parte da confusão posterior. Escreva essas três listas antes de escolher qualquer modelo ou ferramenta. Se um requisito não puder ser colocado em uma lista, o desenho ainda tem uma etapa oculta que aparecerá nos testes como um prompt vago ou uma chamada de ferramenta descontrolada. Enunciados do exame recompensam o candidato que nomeia primeiro a entrada ou saída ausente, porque a escolha correta do componente costuma decorrer dessa nomeação. Quando os requisitos ainda estão fluidos, congele uma pequena amostra de aceitação antes de otimizar qualquer coisa. Escolha pedidos representativos e pedidos incômodos, registre o comportamento desejado de cada um em palavras simples e mantenha essa amostra fixa enquanto os desenhos mudam. Amostras de aceitação evitam um desvio comum em que cada nova demonstração redefine sucesso em torno do que o protótipo atual produz. Elas também dão aos patrocinadores um artefato concreto para aprovar, o que é mais rápido e honesto do que debater adjetivos como útil ou inteligente. Na avaliação posterior, a mesma amostra cresce para um conjunto rotulado sem mudar seu propósito, então o trabalho inicial de aceitação nunca é esforço desperdiçado.
+Compare esse artefato com uma lista curta de modelos. A lista curta não pode ser julgada até que as entradas e saídas estejam fixas, porque um modelo que escreve prosa bonita ainda pode falhar nos requisitos de citação e recusa. A descrição de desenho também dá à equipe de avaliação a estrutura do seu conjunto rotulado: perguntas cobertas, perguntas descobertas que devem ser recusadas e perguntas cuja evidência mudou recentemente. No exame, enunciados formulam objetivos em linguagem de negócio e depois oferecem opções em níveis diferentes de abstração. A opção que reformula o objetivo como entradas, saídas e condições de recusa é a que este objetivo recompensa.
 
 ### Comparação
 
@@ -58,20 +86,26 @@ Compare esse artefato com uma lista curta de modelos. A lista curta não pode se
 
 Uma afirmação de objetivo que não produz lista de recusas está incompleta, porque o sistema de outro modo responderá perguntas que deveria recusar.
 
-## Armadilhas comuns
+Uma gerente de loja quer que um assistente explique por que um pedido não chegou na data prometida. O número do pedido, sozinho, não é uma entrada suficiente. O sistema precisa da data prometida mostrada no checkout, dos eventos de envio disponíveis ao cliente e do fuso horário usado em cada evento. Defina a saída como a data prometida, o estado real, uma explicação sustentada por evidências e uma referência ao evento relevante. Teste com um pedido sem leitura da transportadora. A resposta deve identificar a leitura ausente e deixar o motivo sem resolução. Registrar um atraso fictício da transportadora produziria uma resposta aparentemente completa, mas menos útil ao agente de suporte.
 
+:::predict O objetivo do suporte exige respostas baseadas em manuais atuais, uma fonte para cada resposta e recusa quando nenhum trecho sustenta a afirmação. Um protótipo retorna uma resposta fluente sem citação para uma pergunta sem cobertura. Qual requisito de projeto não foi aplicado?
+Defina como entrada o conhecimento atual ao qual o usuário tem direito, exija identificadores de citação na saída e determine as condições de abstenção e a resposta de recusa. Teste uma pergunta coberta e outra sem cobertura. Fluência não comprova evidência nem atende ao requisito de recusa.
+:::
+
+:::warning Armadilhas comuns
 - Pular para uma lista curta de modelos antes de entradas, saídas e recusas estarem escritas.
 - Tratar o corpus como texto de prompt em vez de entrada de conhecimento governada.
 - Esquecer o caso de abstenção, para perguntas descobertas receberem respostas inventadas.
 - Declarar saídas sem consumidores ou verificações, o que torna a aceitação impossível de julgar.
 - Misturar limites de controle na base de conhecimento em vez de mantê-los como configurações de desenho.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Traduza um parágrafo de objetivo de negócio em listas de entradas, saídas e recusas.
 - Anexe um consumidor e uma verificação de aceitação a cada saída exigida.
 - Separe entrada em tempo de execução, conhecimento governado e dados de controle na descrição.
 - Reconheça a descrição de desenho como o artefato a produzir antes da seleção de ferramentas.
+:::
 
 ## Resumo
 

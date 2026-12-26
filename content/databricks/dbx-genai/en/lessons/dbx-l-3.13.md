@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A supervisor agent must answer questions that need both document evidence and structured business data. Document specialists handle manuals, while a Genie based specialist answers questions over governed tables in natural language. Users complain the supervisor either guesses table facts from documents or ignores the data specialist entirely. The engineer must wire the data specialist through its conversational interface with clear delegation and permissions.
+:::
 
 ## What you need to know
 
@@ -59,7 +59,9 @@ def ask_data(question, context):
     return payload  # sent to the Genie specialist conversational interface
 ```
 
-The descriptions do the routing work before any model is called. A figures question matches the business_data ownership, a wording question matches documents, and a mixed question triggers both delegations under the combination instructions. The payload shows context travelling with the question, so the specialist answers the resolved business question rather than a pronoun filled fragment. Permissions are applied inside the specialist path, preserving Unity Catalog governance over the tables. In the exam, when a supervisor guesses numbers while accurate passages sit beside it, the missing piece is almost always this data specialist wiring with ownership, context, and rights stated explicitly. Read failures qualitatively before you reach for a larger model. Sort a sample of bad answers into groups such as missing evidence, wrong evidence, ignored format, unsafe content, and correct content in the wrong tone. Each group points at a different component, and only some groups respond to model choice at all. This sorting step is slow for an hour and fast for the rest of the project, because it stops the team from paying for a bigger model to fix a data problem. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. Mixed questions deserve their own test class in multi-agent evaluation. A question needing a figure from tables plus a clause from manuals fails if either delegation drops context or if combination rules mishandle disagreement. Build such questions deliberately, with resolved context fields attached, and assert values, citations, and precedence behaviour separately. Routing accuracy on single domain questions can hide complete failure on mixed ones, which are the questions executives actually ask. Exam stems frequently combine both needs in one sentence. Candidates who test mixed delegations explicitly, with permission checks per specialist, answer those stems with designs that work beyond the demo.
+The descriptions do the routing work before any model is called. A figures question matches the business_data ownership, a wording question matches documents, and a mixed question triggers both delegations under the combination instructions. The payload shows context travelling with the question, so the specialist answers the resolved business question rather than a pronoun filled fragment. Permissions are applied inside the specialist path, preserving Unity Catalog governance over the tables. In the exam, when a supervisor guesses numbers while accurate passages sit beside it, the missing piece is almost always this data specialist wiring with ownership, context, and rights stated explicitly.
+
+Mixed questions deserve their own test class in multi-agent evaluation. A question needing a figure from tables plus a clause from manuals fails if either delegation drops context or if combination rules mishandle disagreement. Build such questions deliberately, with resolved context fields attached, and assert values, citations, and precedence behaviour separately. Routing accuracy on single domain questions can hide complete failure on mixed ones, which are the questions executives actually ask. Exam stems frequently combine both needs in one sentence. Candidates who test mixed delegations explicitly, with permission checks per specialist, answer those stems with designs that work beyond the demo.
 
 ### Comparison
 
@@ -72,20 +74,72 @@ The descriptions do the routing work before any model is called. A figures quest
 
 Document evidence and governed table facts are different specialist jobs under one coordinator.
 
-## Common pitfalls
+A regional manager asks for last quarter’s revenue and the policy that defines a return. Send the revenue question to the governed data service with the intended region and period. Retrieve the policy from the document source. Before presenting the answer, check that the policy applies to the reported period and identify each source separately.
 
+:::predict A supervisor combines manual evidence with a Genie answer, but the table specialist receives only “what about last month?” and a privileged identity returns a restricted regional figure. What two delegation controls are missing?
+Pass resolved product, region, and period context with the question, and enforce the caller’s Unity Catalog rights through the Genie specialist path. Preserve the specialist’s values and provenance for combination. Do not rely on supervisor prompt wording to replace access controls.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-13-genie-delegation",
+  "type": "branch",
+  "title": "Delegate governed data questions safely",
+  "start": "context",
+  "nodes": {
+    "context": {
+      "prompt": "A user asks for last month's premium-region total. The supervisor resolves period and product but sends only “what about last month?” to the Genie specialist. What should the tool contract carry?",
+      "choices": [
+        {
+          "label": "Pass the resolved period, product, and region with the question and preserve the returned value and provenance.",
+          "verdict": "best",
+          "outcome": "The specialist answers the intended business question",
+          "explain": "Resolved context prevents a vague query. Preserving values and basis lets the supervisor combine data results without changing the figure.",
+          "next": "permissions"
+        },
+        {
+          "label": "Send only the fragment and ask the supervisor to infer the missing filters from manual text.",
+          "verdict": "avoid",
+          "outcome": "The data specialist receives an underspecified request",
+          "explain": "Document wording does not reliably supply table filters such as period or region. Carry structured context explicitly."
+        }
+      ]
+    },
+    "permissions": {
+      "prompt": "The specialist returns a regional figure using an identity with broader Unity Catalog access than the caller. What should the team change?",
+      "choices": [
+        {
+          "label": "Keep the privileged identity and rely on the supervisor prompt not to mention restricted values.",
+          "verdict": "avoid",
+          "outcome": "Access control is replaced by a language instruction",
+          "explain": "Prompt wording does not enforce Unity Catalog authorization. Restrict access within the specialist path."
+        },
+        {
+          "label": "Make the specialist path respect caller rights and test it with a restricted user.",
+          "verdict": "best",
+          "outcome": "Delegation preserves the user's data boundary",
+          "explain": "A privileged specialist identity can expose restricted aggregates. Delegation design must state and test the permission path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Letting the supervisor invent table figures instead of delegating to the Genie specialist.
 - Routing on vague descriptions so data questions land on the document specialist.
 - Sending bare questions without resolved context to the data specialist.
 - Delegating under a privileged identity that widens the callers table access.
 - Merging document and table disagreements with no stated precedence rule.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Delegate structured data questions to a Genie specialist through its conversational interface.
 - Carry resolved context in the specialist payload and preserve returned values.
 - Apply caller permissions through delegation to governed tables.
 - Write ownership descriptions and combination rules for mixed questions.
+:::
 
 ## Summary
 

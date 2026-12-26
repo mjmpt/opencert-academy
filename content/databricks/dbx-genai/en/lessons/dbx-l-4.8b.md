@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three indexes serve three corpora. Internal manuals change daily and must stay fresh automatically. A partner catalogue arrives as precomputed vectors nightly. A laboratory prototype needs manual upserts while experiments run. The team must choose index and sync patterns per corpus instead of forcing one pattern everywhere, and state the update duty each pattern creates.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ PATTERNS = {
 }
 ```
 
-Assign each corpus in the scenario to a row. Manuals are governed text changing daily, so platform computed Delta Sync fits and sync duties stay with the platform pipeline. The partner catalogue arrives precomputed, so self managed vectors fit and the team owns embedding provenance. The laboratory prototype lives outside governed tables, so direct access fits its exploratory duties honestly, missed delete risk included. Forcing one pattern across all three corpora would misassign ownership somewhere. Exam questions present exactly such mixed corpora and reward per corpus ownership reasoning. State who computes vectors, who syncs, and who deletes, for each index separately. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Deletion drills deserve scheduled practice for every sync pattern. Remove a test document from the source, run the pattern duties for that index class, and query until the content is provably absent, recording how long each pattern took to converge. Automatic sync patterns should converge through their pipelines, while direct access patterns converge only when caller delete code runs correctly. The drill exposes missed delete bugs and stale replica surprises while the document is synthetic. Legal takedown readiness from domain five depends on this drill being boring. Exam stems about withdrawn content still retrieved are asking whether deletion duties were ever rehearsed for the chosen pattern.
+Assign each corpus in the scenario to a row. Manuals are governed text changing daily, so platform computed Delta Sync fits and sync duties stay with the platform pipeline. The partner catalogue arrives precomputed, so self managed vectors fit and the team owns embedding provenance. The laboratory prototype lives outside governed tables, so direct access fits its exploratory duties honestly, missed delete risk included. Forcing one pattern across all three corpora would misassign ownership somewhere. Exam questions present exactly such mixed corpora and reward per corpus ownership reasoning. State who computes vectors, who syncs, and who deletes, for each index separately.
+
+Deletion drills deserve scheduled practice for every sync pattern. Remove a test document from the source, run the pattern duties for that index class, and query until the content is provably absent, recording how long each pattern took to converge. Automatic sync patterns should converge through their pipelines, while direct access patterns converge only when caller delete code runs correctly. The drill exposes missed delete bugs and stale replica surprises while the document is synthetic. Legal takedown readiness from domain five depends on this drill being boring. Exam stems about withdrawn content still retrieved are asking whether deletion duties were ever rehearsed for the chosen pattern.
 
 ### Comparison
 
@@ -67,20 +69,26 @@ Assign each corpus in the scenario to a row. Manuals are governed text changing 
 
 Freshness guarantees follow ownership. Automatic sync patterns and manual patterns fail in different ways.
 
-## Common pitfalls
+A source correction changes a policy date from May to June. Record the source commit time and check which update process is responsible for making that change searchable. For a synchronized index, inspect the latest successful synchronization and its coverage. For a directly managed index, inspect the application’s write result for that document. Query the corrected key and a distinct unchanged passage. The first test verifies propagation, while the second checks that the update did not disturb a neighboring record.
 
+:::predict Manuals change daily, a partner catalog arrives as precomputed vectors nightly, and a lab needs manual upserts. Should all three indexes use the same sync pattern?
+No. Match index type and synchronization to source and freshness needs: controlled Delta Sync for table-backed manuals, the supported direct-access pattern for precomputed vectors, and deliberate upserts for experiments. Verify readiness and updates.
+:::
+
+:::warning Common pitfalls
 - Forcing one index pattern across corpora with different vector ownership realities.
 - Computing query vectors with a different model than stored self managed vectors.
 - Assuming direct access indexes stay fresh without caller maintained deletes.
 - Choosing platform embeddings for a corpus whose specialised vectors already exist.
 - Ignoring hybrid and full text contracts when exact identifiers must match lexically.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign each corpus a sync pattern by vector ownership and update duty.
 - Keep query side embedding aligned with stored vector provenance.
 - Name missed delete and duplicate upsert risks for direct access patterns.
 - Match full text, vector, or hybrid contracts to the query needs stated.
+:::
 
 ## Summary
 

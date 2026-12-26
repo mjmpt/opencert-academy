@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A field service assistant must answer a customer question by first checking the warranty status in a database, then finding the relevant manual section, then calculating whether a spare part fits the installed model, and only then drafting a reply. A prototype that sends the whole task to the model in one step hallucinates part numbers. The engineer must define the tools, order them, and state what information passes between stages so the model reasons in stages instead of in one leap.
+:::
 
 ## What you need to know
 
@@ -64,7 +64,7 @@ def stage_order(serial, question, part):
     return {"warranty": warranty, "manual": manual, "fit": fit}
 ```
 
-Trace the data flow. The model value produced by the warranty lookup is the input to both the manual search and the compatibility check, so those stages cannot run before it. Drafting waits for all three results. If the compatibility check returns false, the design should change the reply or ask for a different part rather than drafting around the result. Notice also that no stage paraphrases another stage output. Identifiers and fields survive intact, which is what makes the final reply auditable. Exam options that reorder these stages or collapse them into one model step break the dependency arrows you just drew. Prototyping in this area works best with one representative request and one deliberately awkward request. The representative request proves the happy path. The awkward request, such as a missing field, a conflicting instruction, or a request outside the stated scope, proves that the design fails in a controlled way. Record both runs with the exact prompt, retrieved evidence, and tool choices, so a later reviewer can see which part of the design produced the behaviour instead of guessing from the final text alone. A useful review habit for design work is to read the artefact aloud as a sequence of handoffs. Name the input a stage receives, the decision it makes, and the output the next stage inherits. Any handoff you cannot name in one sentence is a place where guesses enter, and guesses at handoffs are the defects that survive demos because the author unconsciously supplies the missing value. Writing the handoff list in the ticket, before code, turns those guesses into explicit design choices a reviewer can approve or replace. Keep the list beside prompts and tool definitions so later edits update the same artefact instead of forking it in chat threads.
+Trace the data flow. The model value produced by the warranty lookup is the input to both the manual search and the compatibility check, so those stages cannot run before it. Drafting waits for all three results. If the compatibility check returns false, the design should change the reply or ask for a different part rather than drafting around the result. Notice also that no stage paraphrases another stage output. Identifiers and fields survive intact, which is what makes the final reply auditable. Exam options that reorder these stages or collapse them into one model step break the dependency arrows you just drew.
 
 ### Comparison
 
@@ -77,20 +77,72 @@ Trace the data flow. The model value produced by the warranty lookup is the inpu
 
 Any stage that needs a value produced by a later stage reveals an ordering error in the design.
 
-## Common pitfalls
+A purchasing assistant has tools to look up a supplier, retrieve invoices and calculate a balance. Two suppliers share the same display name. Returning the first result and continuing would produce a plausible balance for the wrong account. Require the lookup to return a stable supplier identifier and a match count. If the count is two, request the additional information needed to resolve the supplier before retrieving invoices. On a unique match, pass the identifier to the invoice tool and the returned amounts and currency to the calculator. Reject a mixed-currency total unless the workflow has an approved conversion step.
 
+:::predict A customer asks whether a spare part fits. The assistant has a serial number, but the warranty lookup has not returned the installed model; the manual search and compatibility tool are available. Which stage should run first?
+Run the warranty lookup first to obtain the verified model and status. Use that model for manual search, then pass the model and candidate part to compatibility checking. Draft only after these structured results exist; do not infer a part number from the question.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-1-5-tool-order",
+  "type": "branch",
+  "title": "Order the field-service tools",
+  "start": "warranty",
+  "nodes": {
+    "warranty": {
+      "prompt": "A customer provides a serial number and asks whether a spare part fits. The manual search requires the installed model, but warranty lookup has not run. Which tool should run first?",
+      "choices": [
+        {
+          "label": "Look up the serial number and pass the returned model and status to manual search.",
+          "verdict": "best",
+          "outcome": "The manual search receives verified product context",
+          "explain": "The warranty lookup produces the model needed by the next stage. Explicit handoffs keep tool inputs grounded in returned records.",
+          "next": "compatibility"
+        },
+        {
+          "label": "Search for a likely part number from the customer's wording, then infer the installed model.",
+          "verdict": "avoid",
+          "outcome": "The chain begins without verified device identity",
+          "explain": "The request does not establish the installed model. Guessing at the first handoff can send every later tool the wrong input."
+        }
+      ]
+    },
+    "compatibility": {
+      "prompt": "Manual search returns a relevant section, but the compatibility tool has not checked the candidate part against the installed model. What can the assistant tell the customer?",
+      "choices": [
+        {
+          "label": "Run compatibility checking with the model and part, then draft from its verdict and the earlier results.",
+          "verdict": "best",
+          "outcome": "The reply follows the designed tool sequence",
+          "explain": "The compatibility tool produces a verdict and reason. Drafting after that step prevents a confident answer based on an unverified part number."
+        },
+        {
+          "label": "State that the part fits because the manual section was relevant.",
+          "verdict": "avoid",
+          "outcome": "A search result is mistaken for a compatibility decision",
+          "explain": "The manual passage is evidence for the compatibility tool, not its verdict. The required calculation and reason are still missing."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Sending the whole multi-step task to the model in one call and hoping it sequences the steps itself.
 - Drafting the reply before warranty, evidence, and compatibility results exist.
 - Passing prose summaries between tools so identifiers and exact fields get lost.
 - Letting an action tool run before read only gathering and checks have completed.
 - Defining tools by name only, with no stated input, output, or side effect contract.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define each tool by input, output, and side effect before sequencing the stages.
 - Order tools by information dependency using the before and after clues in a stem.
 - Pass structured fields and identifiers between stages instead of prose summaries.
 - Gate action tools behind completed gathering, checks, and required confirmations.
+:::
 
 ## Summary
 

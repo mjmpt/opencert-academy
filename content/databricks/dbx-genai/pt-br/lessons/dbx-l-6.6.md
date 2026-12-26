@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.6
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.6
 lang: pt-br
-title: "Acompanhar um endpoint LLM ao vivo com tabelas de inferência e Agent Monitoring"
-summary: "Tabelas de inferência fornecem evidência governada de payload para endpoints ao vivo. O Agent Monitoring interpreta tráfego amostrado em sinais de qualidade e operação. A economia da amostragem torna o julgamento contínuo acessível e honesto. Tendências alinhadas à versão atribuem quebras a lançamentos e atualizações. Propriedade de alertas transforma sinais em resposta operacional."
+title: Acompanhar um endpoint LLM ao vivo com tabelas de inferência e Agent Monitoring
+summary: Tabelas de inferência fornecem evidência governada de payload para endpoints ao vivo. O Agent Monitoring interpreta tráfego amostrado
+  em sinais de qualidade e operação. A economia da amostragem torna o julgamento contínuo acessível e honesto. Tendências alinhadas à versão atribuem
+  quebras a lançamentos e atualizações. Propriedade de alertas transforma sinais em resposta operacional.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  title: Set up production monitoring (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - production monitoring
+- url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+  title: Governance for model serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Enable inference tables
+  - Rate limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um endpoint voltado ao cliente precisa de supervisão contínua após o lançamento. Produto quer tendências de qualidade, operações quer visibilidade de latência e erro, e conformidade quer registros de pedidos e respostas retidos sob governança. O engenheiro deve combinar tabelas de inferência para registros de payload com Agent Monitoring para sinais de qualidade e operação sobre o endpoint ao vivo.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ MONITORING_STACK = [
 ]
 ```
 
-Percorra os pedidos do cenário pela pilha. A conformidade recebe registros Delta governados com retenção e permissões da camada de inferência. Operações recebe tendências de latência, erro e custo fatiadas por versão da camada de monitoramento. Produto recebe tendências amostradas de qualidade com definições de pontuadores compartilhadas com a avaliação. Ninguém recebe um fluxo bruto e um desejo. No exame, quando um enunciado pergunta como um endpoint ao vivo é acompanhado, responda com camadas e papéis primeiro, amostragem e fatiamento depois e propriedade por último. Opções que nomeiam apenas um dashboard, apenas uma tabela de registros ou apenas feedback de usuários cobrem cada uma uma camada de uma resposta de três camadas e devem perder para a pilha completa. Sinais de custo pertencem ao lado de sinais de qualidade, e não em relatório financeiro separado que chega um mês depois. Volume de tokens por endpoint, por grupo de usuários e por tipo de pedido mostra se uma correção de qualidade, como mais contexto recuperado, multiplicou silenciosamente a conta. Revisar custo e qualidade juntos transforma um aviso abstrato sobre prompts caros em uma troca concreta sobre a qual decidir com números do mesmo período. Revisões de monitoramento devem começar das decisões tomadas, e não dos gráficos admirados. Para cada alerta que disparou, registre se levou a rollback, investigação, adição a conjunto de dados ou nenhuma ação, e por quê. Sinais que nunca mudam uma decisão são candidatos a remoção ou ajuste de limite, porque consomem atenção de que quebras reais precisam. Sinais que disparam repetidamente sem donos são achados de pessoal, e não de ferramentas. Esta revisão centrada em decisões mantém dashboards honestos enquanto tráfego e recursos evoluem. Ela também cria o histórico de tendências que permite a uma equipe defender orçamentos de alerta. Em resumo, audite o sistema de monitoramento com o mesmo rigor que ele aplica ao serviço monitorado. Revisões de acompanhamento ao vivo devem fechar com um ensaio de registro de mudanças. Escolha uma janela passada de lançamento e reconstrua, apenas de tabelas de inferência e tendências de monitoramento, quais vínculos de modelo, prompt e índice serviram em cada hora e onde qualidade ou latência se moveram. Lacunas nessa reconstrução são defeitos de instrumentação a corrigir antes de o próximo incidente exigir o mesmo truque sob pressão. Equipes que podem repetir sua própria história com confiança respondem perguntas de reguladores e clientes em horas. As que não podem discutem de memória. Enunciados de exame sobre comportamento ao vivo irrastreável tratam realmente de vínculos ausentes no desenho de monitoramento. Ensaie a reconstrução até o registro contar a história sem ajuda.
+Percorra os pedidos do cenário pela pilha. A conformidade recebe registros Delta governados com retenção e permissões da camada de inferência. Operações recebe tendências de latência, erro e custo fatiadas por versão da camada de monitoramento. Produto recebe tendências amostradas de qualidade com definições de pontuadores compartilhadas com a avaliação. Ninguém recebe um fluxo bruto e um desejo. No exame, quando um enunciado pergunta como um endpoint ao vivo é acompanhado, responda com camadas e papéis primeiro, amostragem e fatiamento depois e propriedade por último. Opções que nomeiam apenas um dashboard, apenas uma tabela de registros ou apenas feedback de usuários cobrem cada uma uma camada de uma resposta de três camadas e devem perder para a pilha completa.
+
+Revisões de acompanhamento ao vivo devem fechar com um ensaio de registro de mudanças. Escolha uma janela passada de lançamento e reconstrua, apenas de tabelas de inferência e tendências de monitoramento, quais vínculos de modelo, prompt e índice serviram em cada hora e onde qualidade ou latência se moveram. Lacunas nessa reconstrução são defeitos de instrumentação a corrigir antes de o próximo incidente exigir o mesmo truque sob pressão. Equipes que podem repetir sua própria história com confiança respondem perguntas de reguladores e clientes em horas. As que não podem discutem de memória. Enunciados de exame sobre comportamento ao vivo irrastreável tratam realmente de vínculos ausentes no desenho de monitoramento. Ensaie a reconstrução até o registro contar a história sem ajuda.
 
 ### Comparação
 
@@ -52,20 +80,26 @@ Percorra os pedidos do cenário pela pilha. A conformidade recebe registros Delt
 
 Registros, interpretação, regras de amostragem e alinhamento à mudança formam uma única pilha de acompanhamento ao vivo.
 
-## Armadilhas comuns
+Um painel não mostra solicitações de uma aplicação recém-implantada durante sua primeira hora. O responsável pela aplicação tem três IDs de resposta bem-sucedidos. Compare o nome do endpoint e a hora da implantação com a configuração do monitoramento. Procure os identificadores nos registros de inferência aprovados e verifique a hora da ingestão mais recente. Um atraso no registro pode fazer um endpoint funcional parecer ocioso. Se os registros estiverem presentes, mas o gráfico estiver vazio, verifique o filtro de versão e o fuso horário do gráfico. Mantenha o intervalo marcado como incompleto até explicar a discrepância. Registre uma solicitação conhecida e a hora em que ela ficou visível para fornecer uma referência medida ao próximo operador.
 
+:::predict Após o lançamento, o produto precisa acompanhar tendências de qualidade, operações precisa enxergar latência e erros, e conformidade exige registros governados de solicitações e respostas. Que projeto de monitoramento deve atender a essas necessidades?
+Combine tabelas de inferência e Agent Monitoring com regras de acesso e retenção de escopo restrito. Acompanhe sinais de qualidade e operacionais no tráfego real, verifique a governança dos registros e defina responsáveis e limites de resposta. O monitoramento em produção complementa a avaliação pré-lançamento, não a substitui.
+:::
+
+:::warning Armadilhas comuns
 - Habilitar registros de payload sem interpretação de monitoramento ou propriedade de alertas.
 - Prometer julgar cada resposta ao vivo independentemente da economia de pontuadores.
 - Reter registros de inferência sem governança, retenção ou disciplina de mascaramento.
 - Fatiar tendências sem vínculos de versão, bloqueando atribuição de mudanças.
 - Tratar reclamações de usuários como o sistema de monitoramento de registro.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Habilite tabelas de inferência para registros governados de pedidos e respostas ao vivo.
 - Sobreponha sinais de qualidade e operação do Agent Monitoring a esses registros.
 - Amostre tráfego deliberadamente com pontuadores compartilhados e limites de alerta com dono.
 - Fatie tendências por versão e eventos de mudança para atribuição de incidentes.
+:::
 
 ## Resumo
 

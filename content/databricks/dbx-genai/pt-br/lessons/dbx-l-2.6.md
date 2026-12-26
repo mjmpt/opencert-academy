@@ -1,13 +1,41 @@
 ---
 id: dbx-l-2.6
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-2.6
 lang: pt-br
-title: "Avaliar desempenho de recuperação com ferramentas e métricas"
-summary: "Falhas de recuperação e falhas de geração precisam de medições separadas. Perguntas rotuladas com identificadores aceitáveis de trecho tornam a classificação mensurável. Classes de falha apontam para correções de fragmentação, embedding, filtros ou metadados. Métricas agregadas devem ser combinadas com inspeção de classificações individuais. Uma resposta fluente a partir de evidência errada é falha de recuperação, e não triunfo do modelo."
+title: Avaliar desempenho de recuperação com ferramentas e métricas
+summary: Falhas de recuperação e falhas de geração precisam de medições separadas. Perguntas rotuladas com identificadores aceitáveis de trecho
+  tornam a classificação mensurável. Classes de falha apontam para correções de fragmentação, embedding, filtros ou metadados. Métricas agregadas
+  devem ser combinadas com inspeção de classificações individuais. Uma resposta fluente a partir de evidência errada é falha de recuperação, e
+  não triunfo do modelo.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+  title: AI Search retrieval quality guide (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Search retrieval quality guide
+  - metadata filtering
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Usuários relatam que respostas ignoram a seção certa do manual mesmo com geração fluente. A equipe suspeita da recuperação, mas opiniões diferem e cada experimento muda alguma coisa. O engenheiro monta um conjunto rotulado de perguntas em que cada pergunta nomeia os trechos que devem ser recuperados e depois mede com que frequência trechos aceitáveis aparecem perto do topo da classificação, antes de tocar no modelo.
+:::
 
 ## O que você precisa saber
 
@@ -45,7 +73,7 @@ relevant = {"p2", "p9"}
 print(recall_at_k(ranked, relevant, 3), precision_at_k(ranked, relevant, 3))
 ```
 
-A classificação de amostra coloca um trecho relevante em segundo e o outro em terceiro, então recall em três é completo enquanto precision em três é dois terços. Essa combinação conta uma história precisa: tudo o que era necessário foi encontrado dentro do corte, ao custo de um trecho irrelevante ocupando espaço de prompt. Uma avaliação somente de geração nunca poderia contar essa história. Execute o mesmo cálculo após cada mudança de fragmentação ou metadados e leia os fragmentos melhor classificados das perguntas rotuladas piores. No exame, uma opção que relata apenas satisfação com a resposta para uma suspeita de recuperação mediu a camada errada, e uma opção que ajusta a geração para uma falha de recall corrigiu a etapa errada. Uma falha de recuperação encontrada tarde nesta etapa raramente é falha de modelo. Inspecione o fragmento que chegou ao prompt, seu documento de origem e os metadados anexados antes de mudar qualquer configuração de modelo. Essa ordem importa porque um modelo perfeito não pode recuperar evidência nunca recuperada, e uma janela de contexto maior apenas esconde um parser quebrado por um tempo. Escreva no ticket a consulta com falha, o fragmento esperado e o fragmento realmente retornado, e o próximo experimento se desenha sozinho. Um pipeline de preparação merece o mesmo ceticismo que código de produção. Execute nele uma entrada deliberadamente quebrada, como um documento sem título, uma página duplicada ou texto em codificação inesperada, e observe se a falha é alta ou silenciosa. Degradação silenciosa é o desfecho perigoso, porque a qualidade da recuperação se erode enquanto dashboards ficam verdes. Falhas altas com identificadores de documento anexados permitem que operadores ponham uma fonte em quarentena, em vez de depurar todo o corpus. Incorpore essas sondas em verificações de ingestão desde o início e registre resultados por documento para que a saúde do corpus possa ser acompanhada por fonte, dono e formato ao longo do tempo, em vez de descoberta por reclamações de usuários.
+A classificação de amostra coloca um trecho relevante em segundo e o outro em terceiro, então recall em três é completo enquanto precision em três é dois terços. Essa combinação conta uma história precisa: tudo o que era necessário foi encontrado dentro do corte, ao custo de um trecho irrelevante ocupando espaço de prompt. Uma avaliação somente de geração nunca poderia contar essa história. Execute o mesmo cálculo após cada mudança de fragmentação ou metadados e leia os fragmentos melhor classificados das perguntas rotuladas piores. No exame, uma opção que relata apenas satisfação com a resposta para uma suspeita de recuperação mediu a camada errada, e uma opção que ajusta a geração para uma falha de recall corrigiu a etapa errada.
 
 ### Comparação
 
@@ -58,20 +86,72 @@ A classificação de amostra coloca um trecho relevante em segundo e o outro em 
 
 A quarta linha é o caso de limite que prova por que a recuperação deve ser medida sozinha.
 
-## Armadilhas comuns
+Para dez perguntas de suporte, os revisores registram uma passagem obrigatória por pergunta. Oito consultas recuperam essa passagem entre os cinco primeiros resultados, mas apenas três a colocam em primeiro lugar. Informe as duas contagens junto com o limite. O conjunto de cinco resultados dá ao gerador mais oportunidades de encontrar a resposta, enquanto a posição ruim em primeiro lugar importa se o chamador enviar apenas um resultado. Inspecione as duas falhas completas antes de ajustar a classificação. Uma passagem ausente pode exigir uma correção de ingestão que uma mudança de ordenação não consegue fornecer.
 
+:::predict Em um conjunto rotulado, o trecho correto aparece entre os candidatos recuperados para a maioria das perguntas, mas costuma ficar abaixo de trechos irrelevantes. A equipe altera o prompt de geração, a fluência melhora e as posições na recuperação continuam iguais. O que o próximo experimento deve medir?
+Meça a recuperação nas perguntas rotuladas fixas antes de alterar a geração: verifique se há um trecho relevante e sua posição. Inspecione as falhas por fonte, fragmento e filtro. Mantenha estável o conjunto de perguntas para comparar mudanças na recuperação sem confundi-las com a redação da resposta.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-2-6-retrieval-evaluation",
+  "type": "branch",
+  "title": "Diagnostique a recuperação antes da geração",
+  "start": "labelled-set",
+  "nodes": {
+    "labelled-set": {
+      "prompt": "Os usuários dizem que as respostas ignoram a seção correta do manual. O conjunto rotulado registra os trechos esperados, e uma alteração no prompt de geração deixou a prosa mais fluente sem mudar as posições de recuperação. O que o engenheiro deve medir em seguida?",
+      "choices": [
+        {
+          "label": "Meça a presença e a posição dos trechos nas perguntas rotuladas fixas, depois inspecione as falhas por fragmento, fonte e filtro.",
+          "verdict": "best",
+          "outcome": "A qualidade da recuperação é isolada da fluência da resposta",
+          "explain": "Os rótulos dos trechos esperados mostram se a recuperação encontrou e classificou as evidências. Um conjunto estável de perguntas torna comparáveis os experimentos de recuperação.",
+          "next": "miss"
+        },
+        {
+          "label": "Continue reescrevendo o prompt de resposta até os usuários gostarem do texto.",
+          "verdict": "avoid",
+          "outcome": "A evidência ausente ou mal posicionada continua sem ser medida",
+          "explain": "Uma redação melhor não comprova que o trecho correto entrou no prompt. Ela altera a geração e deixa sem solução a falha suspeita de recuperação."
+        }
+      ]
+    },
+    "miss": {
+      "prompt": "A inspeção mostra que o trecho esperado está ausente dos candidatos porque um filtro de metadados exclui o documento. Qual é o próximo experimento?",
+      "choices": [
+        {
+          "label": "Altere a temperatura do modelo e mantenha o filtro como está.",
+          "verdict": "avoid",
+          "outcome": "O trecho esperado continua indisponível para geração",
+          "explain": "A temperatura afeta a geração, não determina se a recuperação retorna um trecho filtrado. A falha observada ocorre antes da chamada do modelo."
+        },
+        {
+          "label": "Inspecione os campos e valores do filtro, corrija a regra de admissão ou filtragem e meça novamente o mesmo conjunto rotulado.",
+          "verdict": "best",
+          "outcome": "O experimento trata a falha de recuperação identificada",
+          "explain": "O fragmento esperado foi filtrado; portanto, a primeira correção deve ser na lógica do filtro ou nos metadados. Mantenha fixo o conjunto de avaliação para medir se a cobertura da recuperação melhora."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Julgar recuperação pela fluência da resposta, o que mistura duas camadas de falha em uma pontuação.
 - Mudar o conjunto de perguntas entre experimentos, tornando comparações sem sentido.
 - Citar uma única métrica agregada sem inspecionar falhas individuais por classe.
 - Trocar para um modelo de geração maior quando a medição de recall mostra que a evidência nunca chegou.
 - Ajustar tamanho de fragmento por impressão em vez de resultados rotulados de classificação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Meça recuperação em um conjunto rotulado antes de qualquer chamada de geração ser pontuada.
 - Use contagens estilo recall e precision em corte fixo para comparar experimentos.
 - Classifique falhas e corrija a classe que você de fato encontrou.
 - Mantenha perguntas rotuladas fixas enquanto escolhas de fragmentação e embedding variam.
+:::
 
 ## Resumo
 

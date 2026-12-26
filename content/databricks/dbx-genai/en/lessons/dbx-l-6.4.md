@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A deployed RAG assistant passed evaluation, yet users now report stale answers after a corpus refresh. The team has endpoint logs but no clear view into what was retrieved or answered live. The engineer must use inference logging and production traces to assess deployed performance, separating retrieval freshness faults from generation faults with live evidence.
+:::
 
 ## What you need to know
 
@@ -58,7 +58,9 @@ ORDER BY hits DESC
 LIMIT 20;
 ```
 
-The query shape is the diagnostic habit: count which chunks production actually retrieved after the refresh, then compare identifiers and dates with the expected current set. Extend the record with answer text, prompt version, and scorer outcomes on samples, and each complaint class resolves to a stage. Stale identifiers indict sync or index binding. Fresh identifiers with wrong answers indict generation. Missing identifiers for complaint questions indict coverage or chunking. None of those conclusions is available from endpoint uptime alone. Inference logging earns its place by making deployed RAG behaviour inspectable per request, which is the promise this objective tests. Monitoring choices should follow the question you need to answer after launch. If the question is whether answers stayed correct, you need sampled quality scoring. If the question is whether the service stayed available and affordable, you need latency, error, and token volume signals joined by endpoint and time. Collecting every signal by default produces dashboards nobody reads, while collecting none leaves the first sign of trouble to user complaints. Match the signal to the decision it will support. Monitoring reviews should start from decisions taken, not graphs admired. For each alert that fired, record whether it led to a rollback, an investigation, a dataset addition, or no action, and why. Signals that never change a decision are candidates for removal or threshold tuning, because they consume attention that real breaks need. Signals that repeatedly fire without owners are staffing findings, not tooling findings. This decision centred review keeps dashboards honest as traffic and features evolve. It also creates the trend history that lets a team defend alert budgets. In short, audit the monitoring system with the same rigour it applies to the monitored service. Log retention planning balances diagnosability against privacy and cost on a schedule. Hot retention for recent incidents, followed by aggregated or masked retention for trend analysis, gives operators detailed evidence when it is fresh and bounded exposure afterwards. The design states windows per field class rather than one blanket period for every payload. Access reviews for log readers belong in the same schedule, since yesterday intern becomes tomorrow unauthorised reader without deprovisioning. Exam stems occasionally fault either missing logs or hoarded logs. The balanced answer designs retention tiers with owners, matching investigative need to exposure at each age of the record.
+The query shape is the diagnostic habit: count which chunks production actually retrieved after the refresh, then compare identifiers and dates with the expected current set. Extend the record with answer text, prompt version, and scorer outcomes on samples, and each complaint class resolves to a stage. Stale identifiers indict sync or index binding. Fresh identifiers with wrong answers indict generation. Missing identifiers for complaint questions indict coverage or chunking. None of those conclusions is available from endpoint uptime alone. Inference logging earns its place by making deployed RAG behaviour inspectable per request, which is the promise this objective tests.
+
+Log retention planning balances diagnosability against privacy and cost on a schedule. Hot retention for recent incidents, followed by aggregated or masked retention for trend analysis, gives operators detailed evidence when it is fresh and bounded exposure afterwards. The design states windows per field class rather than one blanket period for every payload. Access reviews for log readers belong in the same schedule, since yesterday intern becomes tomorrow unauthorised reader without deprovisioning. Exam stems occasionally fault either missing logs or hoarded logs. The balanced answer designs retention tiers with owners, matching investigative need to exposure at each age of the record.
 
 ### Comparison
 
@@ -71,20 +73,26 @@ The query shape is the diagnostic habit: count which chunks production actually 
 
 Live logs separate retrieval, generation, and operational faults with per request evidence.
 
-## Common pitfalls
+A user reports an outdated answer after a policy update. Locate the request using the approved identifier and time window. Check which application version served it and whether the available record includes the retrieved passage. If the record contains only the question and final answer, it cannot establish which document was selected. Use authorized trace evidence to distinguish stale retrieval from incorrect synthesis. Record the missing observation as a logging requirement and review its privacy impact before collecting additional fields. Preserve only the evidence needed for that decision.
 
+:::predict After a corpus refresh, users report stale answers. Endpoint logs show requests but not which passages were retrieved or cited. What should the engineer inspect through inference logging?
+Trace live inputs, retrieved passage identifiers and versions, outputs, and relevant timing to determine whether stale evidence came from source admission, index sync, retrieval, or generation. Tie the finding to the corpus change and add the confirmed case to evaluation.
+:::
+
+:::warning Common pitfalls
 - Diagnosing deployed complaints from memory when inference logs hold the record.
 - Logging responses without retrieved identifiers, blinding retrieval diagnosis.
 - Averaging production quality across segments so a refresh fault hides in the mean.
 - Retaining raw sensitive payloads in logs beyond privacy and masking discipline.
 - Blaming generation for stale evidence that sync failures delivered.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess deployed RAG behaviour from inference logs and production traces.
 - Read retrieved identifiers and answers together to locate the faulty stage.
 - Score sampled live traces and align trend breaks with change events.
 - Design log fields, retention, and access for diagnosability with privacy.
+:::
 
 ## Summary
 

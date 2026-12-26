@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.3
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.3
 lang: pt-br
-title: "Avaliar desempenho de agentes com pontuação e tracing do MLflow"
-summary: "Falhas de agentes vivem em etapas que respostas finais escondem. Traces do MLflow tornam escolhas e argumentos de ferramentas evidência inspecionável. Pontuadores de desfecho, trajetória e etapa capturam classes diferentes de falha. A avaliação executa o agente, captura traces e pontua por versão. Traces de incidentes se tornam casos de regressão com expectativas de trajetória."
+title: Avaliar desempenho de agentes com pontuação e tracing do MLflow
+summary: Falhas de agentes vivem em etapas que respostas finais escondem. Traces do MLflow tornam escolhas e argumentos de ferramentas evidência
+  inspecionável. Pontuadores de desfecho, trajetória e etapa capturam classes diferentes de falha. A avaliação executa o agente, captura traces
+  e pontua por versão. Traces de incidentes se tornam casos de regressão com expectativas de trajetória.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview
+  title: MLflow Tracing overview (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow Tracing
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um agente de suporte baseado em ferramentas se comporta de forma inconsistente diante da mesma pergunta. Respostas finais às vezes citam a ferramenta de garantia, às vezes a pulam e às vezes a chamam com um número de série malformado. A equipe precisa de avaliação no nível do agente, e não apenas pontuação de respostas. O engenheiro deve usar traces do MLflow para observar cada etapa e pontuadores para avaliar comportamento em um conjunto rotulado de agentes.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +69,9 @@ results = mlflow.genai.evaluate(
 )
 ```
 
-A chamada de avaliação é curta porque o maquinário é o ponto: o harness executa o agente em entradas rotuladas, o tracing captura cada span de modelo e ferramenta e pontuadores anexam julgamentos a esses traces para comparação de versões. Em revisão, pergunte qual pontuador teria capturado o argumento malformado de número de série. Se a resposta é nenhum, o conjunto de pontuadores tem um ponto cego de trajetória independentemente das pontuações de desfecho. Adicione um pontuador de trajetória baseado em código para ferramentas exigidas e argumentos válidos, mantenha juízes LLM para qualidade de respostas e bloqueie promoção com ambos. Enunciados de exame recompensam exatamente essa completude. Respostas certas por caminhos errados devem falhar, e a pontuação de traces do MLflow é como a falha se torna visível e repetível. Sinais de custo pertencem ao lado de sinais de qualidade, e não em relatório financeiro separado que chega um mês depois. Volume de tokens por endpoint, por grupo de usuários e por tipo de pedido mostra se uma correção de qualidade, como mais contexto recuperado, multiplicou silenciosamente a conta. Revisar custo e qualidade juntos transforma um aviso abstrato sobre prompts caros em uma troca concreta sobre a qual decidir com números do mesmo período. Revisões de custo pertencem à mesma reunião que revisões de qualidade. Uma correção de qualidade que dobra tokens de prompt, uma correção de latência que dobra gasto com modelo e um pico de tráfego que parece uma interrupção ficam mais claros quando tendências de qualidade, latência, erro e custo compartilham uma linha do tempo alinhada a eventos de mudança. Equipes que revisam custo trimestralmente em um fórum financeiro descobrem multiplicadores meses depois de engenheiros poderem removê-los. Equipes que revisam semanalmente com construtores presentes corrigem tempestades de novas tentativas e inchaço de contexto enquanto a evidência está quente. Coloque as quatro famílias de tendências em uma página, marque cada lançamento e evento de corpus e deixe as pessoas donas dos componentes decidirem a alavanca segura mais barata por quebra. Expectativas de trajetória devem ser escritas com o mesmo cuidado que expectativas de resposta. Para cada caso rotulado de agente, registre quais ferramentas devem ser chamadas, quais são proibidas e quais campos de argumentos devem corresponder à evidência de origem. Revisores julgam então se o agente se comportou corretamente mesmo quando a resposta final lê bem. Revisores do conjunto de dados também devem incluir trajetórias quase corretas, em que o agente chamou a ferramenta certa com um argumento sutilmente errado, porque esses casos ensinam limites de pontuadores onde eles importam. Cenários de exame codificam falhas de trajetória em cláusulas únicas sobre chamadas puladas ou malformadas. Caminhos esperados explícitos no conjunto de dados transformam essas cláusulas em portões determinísticos de lançamento.
+A chamada de avaliação é curta porque o maquinário é o ponto: o harness executa o agente em entradas rotuladas, o tracing captura cada span de modelo e ferramenta e pontuadores anexam julgamentos a esses traces para comparação de versões. Em revisão, pergunte qual pontuador teria capturado o argumento malformado de número de série. Se a resposta é nenhum, o conjunto de pontuadores tem um ponto cego de trajetória independentemente das pontuações de desfecho. Adicione um pontuador de trajetória baseado em código para ferramentas exigidas e argumentos válidos, mantenha juízes LLM para qualidade de respostas e bloqueie promoção com ambos. Enunciados de exame recompensam exatamente essa completude. Respostas certas por caminhos errados devem falhar, e a pontuação de traces do MLflow é como a falha se torna visível e repetível.
+
+Expectativas de trajetória devem ser escritas com o mesmo cuidado que expectativas de resposta. Para cada caso rotulado de agente, registre quais ferramentas devem ser chamadas, quais são proibidas e quais campos de argumentos devem corresponder à evidência de origem. Revisores julgam então se o agente se comportou corretamente mesmo quando a resposta final lê bem. Revisores do conjunto de dados também devem incluir trajetórias quase corretas, em que o agente chamou a ferramenta certa com um argumento sutilmente errado, porque esses casos ensinam limites de pontuadores onde eles importam. Cenários de exame codificam falhas de trajetória em cláusulas únicas sobre chamadas puladas ou malformadas. Caminhos esperados explícitos no conjunto de dados transformam essas cláusulas em portões determinísticos de lançamento.
 
 ### Comparação
 
@@ -56,20 +84,72 @@ A chamada de avaliação é curta porque o maquinário é o ponto: o harness exe
 
 A avaliação de agentes pontua trajetórias e etapas a partir de traces, e não apenas desfechos de texto final.
 
-## Armadilhas comuns
+Um agente recebe uma pontuação alta pela resposta final, mas invoca a mesma consulta quatro vezes. Compare o rastro com uma execução bem-sucedida de consulta única. Verifique se os argumentos mudaram, se chamadas anteriores falharam e quanto tempo cada chamada acrescentou. Uma chamada repetida após um erro transitório tem uma explicação diferente de um ciclo sobre resultados bem-sucedidos idênticos. Acompanhe separadamente o êxito da tarefa e as chamadas desnecessárias para que uma correção de desempenho não oculte uma queda na qualidade das respostas para perguntas difíceis.
 
+:::predict Às vezes, um agente de suporte cita a ferramenta de garantia, às vezes a ignora e, em outras ocasiões, envia um número de série malformado; a pontuação da resposta final não detecta esse comportamento. Que evidências de avaliação devem ser acrescentadas?
+Capture rastros do MLflow e pontue os caminhos obrigatórios de ferramenta e a validade dos argumentos, além da correção e da segurança da resposta. Use casos rotulados que incluam o número de série malformado e o caminho que ignora a ferramenta; em seguida, compare as mesmas métricas entre versões e condicione a promoção aos resultados do percurso.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-6-3-agent-trajectory",
+  "type": "branch",
+  "title": "Pontue o percurso do agente além da resposta",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "A mesma pergunta sobre garantia às vezes ignora a ferramenta e às vezes a chama com um número de série malformado, mas o avaliador da resposta final aprova algumas execuções. Que evidências devem ser acrescentadas?",
+      "choices": [
+        {
+          "label": "Mantenha somente a pontuação da correção da resposta porque os usuários veem a resposta final.",
+          "verdict": "avoid",
+          "outcome": "Chamadas ignoradas e malformadas à ferramenta continuam invisíveis",
+          "explain": "A mesma resposta pode ser obtida por um percurso inseguro ou sem suporte. O requisito do fluxo de trabalho inclui o caminho da ferramenta."
+        },
+        {
+          "label": "Capture rastros do MLflow e acrescente uma métrica de percurso para o uso obrigatório da ferramenta e a validade do argumento de número de série.",
+          "verdict": "best",
+          "outcome": "Uma resposta aparentemente correta obtida por um caminho defeituoso pode ser detectada",
+          "explain": "A pontuação somente do resultado não mostra se o agente chamou a ferramenta obrigatória ou usou argumentos válidos. A avaliação que considera os rastros torna o comportamento visível.",
+          "next": "gate"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "A nova métrica de percurso identifica chamadas ignoradas. Como ela deve afetar a avaliação de lançamento?",
+      "choices": [
+        {
+          "label": "Revise um rastro informalmente e promova se a resposta final parecer plausível.",
+          "verdict": "avoid",
+          "outcome": "A decisão de lançamento não tem evidências reproduzíveis do percurso",
+          "explain": "Um único rastro informal não mostra se o defeito se repete nem se o candidato regrediu em relação ao caminho de ferramenta esperado."
+        },
+        {
+          "label": "Execute a avaliação em casos rotulados fixos e condicione a promoção aos resultados do percurso e da qualidade da resposta.",
+          "verdict": "best",
+          "outcome": "As evidências do lançamento cobrem etapas e resultados",
+          "explain": "Casos fixos tornam o comportamento repetível entre versões. Tanto as respostas corretas quanto o comportamento obrigatório da ferramenta importam para esse agente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Pontuar respostas finais enquanto mau uso de ferramentas se esconde atrás de desfechos sortudos.
 - Avaliar sem tracing, para falhas de etapas não poderem ser inspecionadas nem rotuladas.
 - Omitir verificações de trajetória para caminhos exigidos e proibidos de ferramentas.
 - Comparar versões em conjuntos de dados ou conjuntos de pontuadores diferentes entre execuções.
 - Deixar incidentes de campo se repetirem porque nenhum caso rastreado entrou no conjunto de dados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Capture traces do MLflow para cada execução rotulada de avaliação de agentes.
 - Pontue desfechos, trajetórias e argumentos de etapas como níveis separados.
 - Execute o agente pelo harness de avaliação em vez de apenas avaliar texto salvo.
 - Promova falhas rastreadas a casos de conjunto de dados com trajetórias esperadas.
+:::
 
 ## Resumo
 

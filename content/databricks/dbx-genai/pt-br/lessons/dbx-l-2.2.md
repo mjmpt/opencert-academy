@@ -1,13 +1,39 @@
 ---
 id: dbx-l-2.2
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-2.2
 lang: pt-br
-title: "Filtrar conteúdo irrelevante que degrada a qualidade do RAG"
-summary: "Boilerplate polui embeddings, classificações, prompts e citações. A repetição em todo o corpus identifica com segurança a maior parte das linhas removíveis. Regras de admissão e filtros dentro do documento são camadas diferentes. Registre padrões removidos e revise-os antes de confiar no filtro. A redação do prompt não desfaz uma preparação que admitiu lixo."
+title: Filtrar conteúdo irrelevante que degrada a qualidade do RAG
+summary: Boilerplate polui embeddings, classificações, prompts e citações. A repetição em todo o corpus identifica com segurança a maior parte
+  das linhas removíveis. Regras de admissão e filtros dentro do documento são camadas diferentes. Registre padrões removidos e revise-os antes
+  de confiar no filtro. A redação do prompt não desfaz uma preparação que admitiu lixo.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+  title: Build an unstructured data pipeline for RAG (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - unstructured data pipeline for RAG
+- url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+  title: AI Search retrieval quality guide (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Search retrieval quality guide
+  - metadata filtering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O mesmo corpus de manuais agora recupera corretamente em estrutura, mas respostas citam menus de navegação, avisos de cookies, cabeçalhos repetidos e um rodapé desatualizado que contradiz o texto atual da política. Usuários reclamam que respostas mencionam opções que o produto não oferece mais. O engenheiro deve encontrar onde conteúdo irrelevante entra nos fragmentos e removê-lo na preparação, em vez de pedir ao modelo que o ignore no momento da resposta.
+:::
 
 ## O que você precisa saber
 
@@ -44,7 +70,9 @@ def keep_line(line, repeated_lines, total_docs):
     return True
 ```
 
-O teste de repetição usa contagens de todo o corpus, e não um palpite sobre um documento. Uma linha presente em quase cada documento não carrega conhecimento discriminante, enquanto um aviso repetido porque cada procedimento precisa dele ainda será pego pelo mesmo teste e deve ser protegido por revisão. Essa tensão é intencional no exemplo: automatize o lixo óbvio e depois inspecione remoções agrupadas antes de confiar no filtro. Quando um enunciado descreve respostas citando menus ou rodapés aposentados, esta etapa de preparação é onde intervir. Instruções de prompt para ignorar texto irrelevante não podem descontaminar um embedding calculado sobre boilerplate. Meça a recuperação antes de ajustar a geração. Um pequeno conjunto rotulado de perguntas com trechos de origem conhecidos permite dizer se uma mudança ajudou a encontrar ou apenas mudou a redação de uma resposta errada. Fixe as perguntas de avaliação enquanto você experimenta, ou cada comparação vira uma discussão sobre qual teste era mais difícil. Quando uma métrica se move, verifique visualmente algumas recuperações individuais, porque agregados podem esconder uma falha sistemática em um tipo de documento. Um pipeline de preparação merece o mesmo ceticismo que código de produção. Execute nele uma entrada deliberadamente quebrada, como um documento sem título, uma página duplicada ou texto em codificação inesperada, e observe se a falha é alta ou silenciosa. Degradação silenciosa é o desfecho perigoso, porque a qualidade da recuperação se erode enquanto dashboards ficam verdes. Falhas altas com identificadores de documento anexados permitem que operadores ponham uma fonte em quarentena, em vez de depurar todo o corpus. Incorpore essas sondas em verificações de ingestão desde o início e registre resultados por documento para que a saúde do corpus possa ser acompanhada por fonte, dono e formato ao longo do tempo, em vez de descoberta por reclamações de usuários. Uma regra protetora mantém honesta a filtragem agressiva. Mantenha uma pequena lista de permissão de frases com conhecimento que se repetem legitimamente, como avisos de segurança que pertencem a cada procedimento, e revise essa lista sempre que um novo tipo de documento entrar no corpus. Estatísticas de repetição sozinhas não distinguem um aviso repetido de um rodapé repetido, pois ambos aparecem em toda parte por desenho. A lista de permissão registra o julgamento humano de que uma linha repetida carrega conhecimento, com um dono que pode defender a exceção em auditoria. Filtros mais listas de permissão mais registros de remoção dão aos revisores três artefatos para verificar, evidência bem mais forte do que uma única afirmação de que lixo foi removido na preparação.
+O teste de repetição usa contagens de todo o corpus, e não um palpite sobre um documento. Uma linha presente em quase cada documento não carrega conhecimento discriminante, enquanto um aviso repetido porque cada procedimento precisa dele ainda será pego pelo mesmo teste e deve ser protegido por revisão. Essa tensão é intencional no exemplo: automatize o lixo óbvio e depois inspecione remoções agrupadas antes de confiar no filtro. Quando um enunciado descreve respostas citando menus ou rodapés aposentados, esta etapa de preparação é onde intervir. Instruções de prompt para ignorar texto irrelevante não podem descontaminar um embedding calculado sobre boilerplate.
+
+Uma regra protetora mantém honesta a filtragem agressiva. Mantenha uma pequena lista de permissão de frases com conhecimento que se repetem legitimamente, como avisos de segurança que pertencem a cada procedimento, e revise essa lista sempre que um novo tipo de documento entrar no corpus. Estatísticas de repetição sozinhas não distinguem um aviso repetido de um rodapé repetido, pois ambos aparecem em toda parte por desenho. A lista de permissão registra o julgamento humano de que uma linha repetida carrega conhecimento, com um dono que pode defender a exceção em auditoria. Filtros mais listas de permissão mais registros de remoção dão aos revisores três artefatos para verificar, evidência bem mais forte do que uma única afirmação de que lixo foi removido na preparação.
 
 ### Comparação
 
@@ -57,20 +85,26 @@ O teste de repetição usa contagens de todo o corpus, e não um palpite sobre u
 
 Uma instrução de prompt para ignorar lixo não repara classificações ou embeddings que o lixo já distorceu.
 
-## Armadilhas comuns
+Um manual do funcionário repete um aviso legal em todas as páginas. Para uma pergunta conhecida sobre licença, registre quantos dos cinco primeiros resultados contêm a cláusula real de elegibilidade. Remova apenas o aviso repetido do corpo pesquisável, preserve sua localização na fonte e execute a mesma pergunta novamente. Verifique se uma exceção substantiva ao lado do rodapé ainda aparece.
 
+:::predict Os fragmentos recuperados incluem links de navegação, avisos de cookies, cabeçalhos repetidos e um rodapé desatualizado que contradiz um manual atual. O prompt de resposta deve pedir ao modelo que ignore essas linhas?
+Remova ou filtre o ruído durante a preparação dos documentos, mantendo registros das fontes e remoções. Exclua materiais desatualizados ou substituídos na etapa de admissão e atualize as fontes. Instruções no prompt não corrigem de forma confiável textos contraditórios ou genéricos que já chegaram aos candidatos de recuperação.
+:::
+
+:::warning Armadilhas comuns
 - Dizer ao modelo para ignorar boilerplate em vez de removê-lo antes do embedding.
 - Apagar texto repetido às cegas, inclusive avisos repetidos porque cada procedimento precisa deles.
 - Corrigir admissão de fontes quando a falha é boilerplate dentro de documentos admitidos.
 - Filtrar silenciosamente sem registro de padrões removidos para auditoria.
 - Culpar o modelo de geração por respostas que citam menus e rodapés.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Remova boilerplate baseado em repetição antes de embedding e fragmentação.
 - Separe decisões de admissão de fontes de decisões de filtragem dentro do documento.
 - Inspecione remoções agrupadas para proteger linhas repetidas com conhecimento.
 - Verifique o filtro executando novamente perguntas que antes citavam lixo.
+:::
 
 ## Resumo
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An agent needs three capabilities: governed Unity Catalog functions, a hosted GitHub service, and a bespoke internal ticketing API that only the team can expose. The team debates building three servers from scratch. The engineer must match each need to a managed, external, or custom MCP arrangement and state the hosting and auth duty each choice creates.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ INTEGRATIONS = [
 ]
 ```
 
-Work the classification before discussing code. Catalog functions are platform native, so managed MCP paths provide governed access with the least new hosting. The hosted source service is operated by its provider, so the team registers connections, scopes credentials, and allows only the tools the agent needs. The ticketing API exists nowhere else, so a custom server hosted as an app earns its maintenance cost, with argument validation and per caller auth owned by the team. Each class fails differently when neglected: managed paths drift with platform changes, external paths with provider changes, custom paths with team maintenance gaps. Naming class, identity, tool scope, and failure behaviour per integration is the complete answer pattern for this objective. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Tool descriptions for MCP servers need the same ownership discipline as supervisor subagents. Each exposed tool should state its purpose, acceptable arguments, side effects, and refusal conditions in language the calling agent can route on. Vague tool descriptions cause the same misrouting symptoms as vague subagent descriptions, one layer down. Review tool descriptions whenever the underlying API changes, and test routing with representative agent requests per tool. Exam scenarios describing agents calling the wrong internal tool often trace to description quality rather than model capability. Managed and external tools inherit provider descriptions, so the teams review duty shifts to selecting and scoping rather than rewriting them.
+Work the classification before discussing code. Catalog functions are platform native, so managed MCP paths provide governed access with the least new hosting. The hosted source service is operated by its provider, so the team registers connections, scopes credentials, and allows only the tools the agent needs. The ticketing API exists nowhere else, so a custom server hosted as an app earns its maintenance cost, with argument validation and per caller auth owned by the team. Each class fails differently when neglected: managed paths drift with platform changes, external paths with provider changes, custom paths with team maintenance gaps. Naming class, identity, tool scope, and failure behaviour per integration is the complete answer pattern for this objective.
+
+Tool descriptions for MCP servers need the same ownership discipline as supervisor subagents. Each exposed tool should state its purpose, acceptable arguments, side effects, and refusal conditions in language the calling agent can route on. Vague tool descriptions cause the same misrouting symptoms as vague subagent descriptions, one layer down. Review tool descriptions whenever the underlying API changes, and test routing with representative agent requests per tool. Exam scenarios describing agents calling the wrong internal tool often trace to description quality rather than model capability. Managed and external tools inherit provider descriptions, so the teams review duty shifts to selecting and scoping rather than rewriting them.
 
 ### Comparison
 
@@ -67,20 +69,72 @@ Work the classification before discussing code. Catalog functions are platform n
 
 Hosting class follows capability ownership. Commodity platform needs should not become custom servers.
 
-## Common pitfalls
+A team wants its assistant to consult a governed catalog and a partner scheduling service. Start by writing down the operations actually needed. Reading catalog descriptions and submitting a scheduling change have different consequences. Check whether a supported managed integration already provides the approved catalog lookup. For the partner service, establish who runs the server, which identity reaches it and how failures are reported. Consider custom code only for a documented capability gap with a named maintenance owner. Test the read operation and a refused change separately. The service owner should be able to trace which tool handled each request and confirm that a rejected change left the schedule intact.
 
+:::predict An agent needs Unity Catalog functions, hosted GitHub, and a bespoke internal ticket API. Must the team build all three MCP servers?
+No. Use the managed option for supported Unity Catalog functions, an external server for hosted GitHub, and a custom server for the internal API. Verify permissions, ownership, and tool contracts for each.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-13-mcp-selection",
+  "type": "branch",
+  "title": "Match MCP server ownership to the capability",
+  "start": "catalog",
+  "nodes": {
+    "catalog": {
+      "prompt": "The agent needs governed Unity Catalog functions. The team proposes writing a custom MCP server even though a managed option supports the required capability. What should the platform team evaluate?",
+      "choices": [
+        {
+          "label": "Use the managed MCP option for the supported catalog capability and verify its access contract.",
+          "verdict": "best",
+          "outcome": "The supported managed integration avoids unnecessary server ownership",
+          "explain": "The capability is already available through a managed option. The team should verify permissions and contract rather than recreate it without need.",
+          "next": "ticket"
+        },
+        {
+          "label": "Build every server from scratch so all integrations use identical code.",
+          "verdict": "avoid",
+          "outcome": "The team assumes avoidable implementation and maintenance work",
+          "explain": "A single implementation style is not a requirement. Select server type from capability, ownership, and application need."
+        }
+      ]
+    },
+    "ticket": {
+      "prompt": "The same agent needs a hosted GitHub service and a bespoke internal ticketing API that only the team can expose. Which server choices fit?",
+      "choices": [
+        {
+          "label": "Use the managed Unity Catalog server for both services without checking tool support.",
+          "verdict": "avoid",
+          "outcome": "The chosen server may not expose either required capability",
+          "explain": "Managed server support is capability-specific. Verify the contract and use external or custom servers where the application requires them."
+        },
+        {
+          "label": "Connect the hosted external service through its external MCP server and build a custom server for the internal API.",
+          "verdict": "best",
+          "outcome": "Each capability has a server with the appropriate owner",
+          "explain": "The hosted integration and bespoke internal API have different ownership. Matching server type to capability avoids rebuilding the hosted service and preserves control of the private API."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Building custom servers for capabilities the platform already provides managed.
 - Connecting external servers with unrestricted data exposure and no tool allow list.
 - Embedding external credentials in agent code instead of governed connections.
 - Exposing internal APIs as tools without argument validation or per caller auth.
 - Ignoring failure behaviour when a server class is unavailable during agent runs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify each needed capability as managed, external, or custom by ownership.
 - Consume managed platform tools without unnecessary custom hosting.
 - Govern external connections with scoped credentials and tool allow lists.
 - Own hosting, validation, auth, and audit logging for custom MCP servers.
+:::
 
 ## Summary
 

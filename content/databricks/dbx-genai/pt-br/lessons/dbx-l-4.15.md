@@ -1,13 +1,39 @@
 ---
 id: dbx-l-4.15
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.15
 lang: pt-br
-title: "Desenvolver uma interface interativa apropriada para cenários de agente"
-summary: "Escolha de interface segue onde cada público já trabalha. Databricks Apps hospedam superfícies interativas governadas para a equipe. Integrações de chat precisam de mapeamento de identidade para direitos do espaço de trabalho. APIs conversacionais servem consumidores programáticos, e não usuários humanos de chat. Superfícies variam por público enquanto o backend governado permanece único."
+title: Desenvolver uma interface interativa apropriada para cenários de agente
+summary: Escolha de interface segue onde cada público já trabalha. Databricks Apps hospedam superfícies interativas governadas para a equipe.
+  Integrações de chat precisam de mapeamento de identidade para direitos do espaço de trabalho. APIs conversacionais servem consumidores programáticos,
+  e não usuários humanos de chat. Superfícies variam por público enquanto o backend governado permanece único.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/
+  title: Develop agents on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Agent Bricks
+  - MLflow Tracing
+- url: https://docs.databricks.com/aws/en/agents/custom-agents/non-conversational-agents
+  title: Non-conversational AI agents using MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Non-conversational AI agents using MLflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um agente de suporte deve alcançar usuários onde eles já trabalham. Executivos querem respostas dentro do chat da equipe, equipe de campo precisa de uma página web simples em dispositivos gerenciados e desenvolvedores querem uma interface programática para suas próprias ferramentas. A equipe debate construir uma interface e forçar cada público por ela. O engenheiro deve combinar opções de interface como Databricks Apps, integrações de chat e APIs conversacionais a cada cenário de uso.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ INTERFACES = [
 ]
 ```
 
-Note o que não varia no plano. Cada superfície chama o mesmo backend governado de agente, para prompts, direitos de recuperação, guardrails e avaliação permanecerem centralizados. O que varia é renderização, entrada de identidade e formato de interação por habitat. Uma superfície de chat deve mapear identidade de chat para direitos de espaço de trabalho. Uma superfície de aplicativo autentica a equipe diretamente. Uma superfície de API autentica serviços chamadores e espera tratamento programático de citações e recusas. Questões de exame sondam exatamente essas cláusulas de mapeamento. Quando um enunciado descreve uma interface forçada única para públicos mistos, a resposta correta divide superfícies por habitat mantendo um único backend governado. Essa divisão é o movimento de desenho avaliado neste objetivo final de implantação. Teste componentes em isolamento antes de testar a aplicação montada. Chame o recuperador com uma consulta fixa e inspecione os trechos. Chame o endpoint de modelo com um prompt fixo e inspecione a resposta bruta. Depois execute a cadeia. Essa ordem transforma uma reclamação vaga sobre qualidade de respostas em uma falha localizada em uma camada, e é a ordem que o exame espera quando um enunciado descreve um resultado correto de recuperação seguido de uma resposta final malformada. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Lançamentos de interface precisam de testes de aceitação por superfície espelhando portões de backend. Superfícies de chat devem provar mapeamento de identidade com usuários restritos, superfícies de aplicativo devem provar login e renderização de citações e superfícies de API devem provar contratos de recusa e erro para chamadores programáticos. Avaliação de backend aprovada nada diz sobre falhas específicas de superfície, como perda de contexto em threads ou quebra de renderização móvel. Mantenha testes de superfície no pipeline do domínio quatro, pertencentes ao lado dos testes de backend. Cenários de exame às vezes deslocam culpa para o agente por falhas que vivem em um mapeamento de superfície. Evidência de aceitação por superfície separa comportamento de backend de falhas de apresentação com limpeza durante triagem e revisão.
+Note o que não varia no plano. Cada superfície chama o mesmo backend governado de agente, para prompts, direitos de recuperação, guardrails e avaliação permanecerem centralizados. O que varia é renderização, entrada de identidade e formato de interação por habitat. Uma superfície de chat deve mapear identidade de chat para direitos de espaço de trabalho. Uma superfície de aplicativo autentica a equipe diretamente. Uma superfície de API autentica serviços chamadores e espera tratamento programático de citações e recusas. Questões de exame sondam exatamente essas cláusulas de mapeamento. Quando um enunciado descreve uma interface forçada única para públicos mistos, a resposta correta divide superfícies por habitat mantendo um único backend governado. Essa divisão é o movimento de desenho avaliado neste objetivo final de implantação.
+
+Lançamentos de interface precisam de testes de aceitação por superfície espelhando portões de backend. Superfícies de chat devem provar mapeamento de identidade com usuários restritos, superfícies de aplicativo devem provar login e renderização de citações e superfícies de API devem provar contratos de recusa e erro para chamadores programáticos. Avaliação de backend aprovada nada diz sobre falhas específicas de superfície, como perda de contexto em threads ou quebra de renderização móvel. Mantenha testes de superfície no pipeline do domínio quatro, pertencentes ao lado dos testes de backend. Cenários de exame às vezes deslocam culpa para o agente por falhas que vivem em um mapeamento de superfície. Evidência de aceitação por superfície separa comportamento de backend de falhas de apresentação com limpeza durante triagem e revisão.
 
 ### Comparação
 
@@ -52,20 +80,26 @@ Note o que não varia no plano. Cada superfície chama o mesmo backend governado
 
 Um único backend governado pode servir várias superfícies. Públicos não devem ser forçados por um único habitat.
 
-## Armadilhas comuns
+Um assistente de agendamento oferece alterar o horário de um compromisso do cliente. Antes de pedir confirmação, mostre o horário atual, o horário proposto, o fuso horário e a reserva afetada. Dê à opção de cancelamento a mesma visibilidade da confirmação. Teste uma segunda solicitação enquanto a primeira aguarda aprovação. A ação exibida e sua confirmação devem permanecer associadas à mesma reserva. Após o envio, use o resultado do serviço de agendamento para distinguir uma alteração concluída de uma solicitação pendente. Se o serviço exceder o tempo limite, mostre a incerteza e verifique o estado registrado antes de oferecer uma nova tentativa.
 
+:::predict Executivos precisam de respostas no chat da equipe, funcionários de campo precisam de uma página Web em dispositivos gerenciados e desenvolvedores precisam de acesso programático. O que o projeto da interface deve preservar entre os canais?
+Escolha uma interface para cada público, preservando um contrato de resposta validado, as citações, as verificações de acesso e o comportamento em caso de falha. Teste a interação real e as restrições dos dispositivos, em vez de obrigar todos a usar uma única interface.
+:::
+
+:::warning Armadilhas comuns
 - Forçar cada público por uma única interface que serve apenas a um habitat.
 - Lançar uma interface de notebook como a experiência de produção do usuário.
 - Adicionar um chatbot sem mapeamento de identidade para acesso governado a recursos.
 - Oferecer APIs brutas a executivos que precisam de uma superfície colaborativa renderizada.
 - Duplicar backends de agente por interface, em vez de governar um único backend.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Combine classe de interface com habitat do público e tipo de consumidor.
 - Hospede superfícies web da equipe como Databricks Apps governados onde login é exigido.
 - Desenhe integrações de chat com mapeamento de identidade e regras de contexto de threads.
 - Mantenha um único backend governado de agente atrás de cada superfície.
+:::
 
 ## Resumo
 

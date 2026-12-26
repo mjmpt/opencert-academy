@@ -1,13 +1,39 @@
 ---
 id: dbx-l-4.5
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.5
 lang: pt-br
-title: "Registrar um modelo no Unity Catalog usando MLflow"
-summary: "Registro no Unity Catalog publica modelos como ativos governados. Versões e aliases tornam promoção e rollback operações limpas. Colocação em catálogo e privilégios governam o ciclo de vida do modelo. Linhagem liga comportamento de produção a evidência produtora. Artefatos de execução são saída de desenvolvimento, versões registradas são lançamentos."
+title: Registrar um modelo no Unity Catalog usando MLflow
+summary: Registro no Unity Catalog publica modelos como ativos governados. Versões e aliases tornam promoção e rollback operações limpas. Colocação
+  em catálogo e privilégios governam o ciclo de vida do modelo. Linhagem liga comportamento de produção a evidência produtora. Artefatos de execução
+  são saída de desenvolvimento, versões registradas são lançamentos.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/models/
+  title: Log, load, and register MLflow models (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Python MLflow models
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+  title: What is Unity Catalog (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O artefato RAG é registrado e testado em um experimento. Equipes de produção agora precisam de uma versão governada e nomeada que possam implantar, permisionar e reverter sem caçar execuções em notebooks. O engenheiro deve registrar o modelo no Unity Catalog pelo MLflow, com disciplina de catálogo e esquema, aliases ou versões que o processo de implantação possa mirar e permissões que revisores possam auditar.
+:::
 
 ## O que você precisa saber
 
@@ -47,7 +73,9 @@ with mlflow.start_run():
     )
 ```
 
-A chamada de registro vincula três decisões de uma vez: o nome governado em três partes, a assinatura que clientes miram e o exemplo de entrada que testes de implantação repetem. ChainModel representa a classe pyfunc da lição anterior. Após o registro, processos de implantação miram versões e aliases de main.rag.manuals_chain, em vez de artefatos de execução. Revisores verificam colocação em catálogo, privilégios e links de linhagem ao lado da chamada. No exame, quando um enunciado pergunta como um modelo testado em notebook se torna o modelo de produção, percorra esta sequência: registre com assinatura e exemplos, registre no Unity Catalog sob um nome governado, implante uma versão por um alias e mantenha linhagem à execução produtora. Teste componentes em isolamento antes de testar a aplicação montada. Chame o recuperador com uma consulta fixa e inspecione os trechos. Chame o endpoint de modelo com um prompt fixo e inspecione a resposta bruta. Depois execute a cadeia. Essa ordem transforma uma reclamação vaga sobre qualidade de respostas em uma falha localizada em uma camada, e é a ordem que o exame espera quando um enunciado descreve um resultado correto de recuperação seguido de uma resposta final malformada. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Governança de alias precisa do mesmo cuidado que colocação de modelo. Aliases de produção devem mover-se apenas pelos portões de pipeline da avaliação, com identidade móvel e motivo registrados, porque um alias é efetivamente um ponteiro de produção que qualquer pessoa com direitos pode balançar. Revise histórico de alias durante incidentes para reconstruir qual versão serviu a qual janela de tráfego. Equipes que movem aliases casualmente perdem a capacidade de responder perguntas básicas de responsabilidade após um incidente. O exame codifica caos de alias como confusão de versão durante rollback. Mantenha movimento de alias estreito, registrado e reversível, e o modelo registrado se torna a unidade estável de implantação que o registro prometeu em primeiro lugar.
+A chamada de registro vincula três decisões de uma vez: o nome governado em três partes, a assinatura que clientes miram e o exemplo de entrada que testes de implantação repetem. ChainModel representa a classe pyfunc da lição anterior. Após o registro, processos de implantação miram versões e aliases de main.rag.manuals_chain, em vez de artefatos de execução. Revisores verificam colocação em catálogo, privilégios e links de linhagem ao lado da chamada. No exame, quando um enunciado pergunta como um modelo testado em notebook se torna o modelo de produção, percorra esta sequência: registre com assinatura e exemplos, registre no Unity Catalog sob um nome governado, implante uma versão por um alias e mantenha linhagem à execução produtora.
+
+Governança de alias precisa do mesmo cuidado que colocação de modelo. Aliases de produção devem mover-se apenas pelos portões de pipeline da avaliação, com identidade móvel e motivo registrados, porque um alias é efetivamente um ponteiro de produção que qualquer pessoa com direitos pode balançar. Revise histórico de alias durante incidentes para reconstruir qual versão serviu a qual janela de tráfego. Equipes que movem aliases casualmente perdem a capacidade de responder perguntas básicas de responsabilidade após um incidente. O exame codifica caos de alias como confusão de versão durante rollback. Mantenha movimento de alias estreito, registrado e reversível, e o modelo registrado se torna a unidade estável de implantação que o registro prometeu em primeiro lugar.
 
 ### Comparação
 
@@ -60,20 +88,26 @@ A chamada de registro vincula três decisões de uma vez: o nome governado em tr
 
 Registro transforma um artefato de experimento em uma identidade governada, implantável e pronta para rollback de modelo.
 
-## Armadilhas comuns
+Um ticket de lançamento indica uma versão do modelo, mas omite o catálogo e o esquema. Dois ambientes contêm modelos com o mesmo nome abreviado e número de versão. Comece pela execução aprovada e registre o nome completo registrado, a versão e o artefato de origem. Carregue essa versão específica usando a identidade de implantação pretendida e compare o resultado de uma entrada conhecida com o registro de validação. Se a equipe usar um alias para promoção, capture a versão resolvida antes e depois da alteração. Assim, outro operador poderá determinar se uma resposta inesperada veio de um artefato registrado diferente ou de uma mudança fora do modelo.
 
+:::predict Um modelo RAG testado existe apenas em uma execução de experimento, mas a produção precisa de um nome governado, versão, permissões e reversão. Que etapa de registro está faltando?
+Registre o modelo MLflow testado no Unity Catalog, revise a responsabilidade e o acesso e implante uma versão registrada específica. Preserve as evidências de execução e avaliação e mantenha uma versão anterior disponível para reversão controlada.
+:::
+
+:::warning Armadilhas comuns
 - Implantar artefatos de execução de experimento diretamente, em vez de versões governadas registradas.
 - Reconstruir por ambiente, em vez de promover versões por aliases.
 - Registrar em esquemas pessoais sem disciplina de privilégios nem propriedade.
 - Editar versões no lugar e destruir cadeias de evidência de avaliação.
 - Registrar sem linhagem a registros de execução, dados e avaliação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Registre artefatos registrados no Unity Catalog sob nomes governados em três partes.
 - Implante versões imutáveis por aliases de ambiente para promoção e rollback.
 - Aplique privilégios de catálogo e propriedade ao modelo registrado.
 - Preserve linhagem do registro de volta a execução, dados e avaliação.
+:::
 
 ## Resumo
 

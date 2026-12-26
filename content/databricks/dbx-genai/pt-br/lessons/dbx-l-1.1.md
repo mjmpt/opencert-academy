@@ -1,13 +1,39 @@
 ---
 id: dbx-l-1.1
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.1
 lang: pt-br
-title: "Projetar prompts para um formato de saída específico"
-summary: "Um prompt formatado é um contrato com o sistema que consome a próxima saída. Mostre um exemplo concreto e enumere os valores permitidos para campos codificados. Estabeleça o comportamento para informação ausente em vez de deixar o modelo inventá-la. Valide a resposta em código antes de qualquer sistema posterior usá-la. Pontue a conformidade de formato separadamente da correção do conteúdo nos testes."
+title: Projetar prompts para um formato de saída específico
+summary: Um prompt formatado é um contrato com o sistema que consome a próxima saída. Mostre um exemplo concreto e enumere os valores permitidos
+  para campos codificados. Estabeleça o comportamento para informação ausente em vez de deixar o modelo inventá-la. Valide a resposta em código
+  antes de qualquer sistema posterior usá-la. Pontue a conformidade de formato separadamente da correção do conteúdo nos testes.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+  title: AI Playground (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Playground
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma equipe de suporte quer que um modelo transforme tickets de texto livre em um registro fixo para um fluxo de trabalho posterior. O registro precisa de uma categoria, um valor de prioridade de uma lista curta e um resumo de uma frase, sem prosa extra. As primeiras tentativas retornam parágrafos úteis que o parser do fluxo rejeita, e a equipe pede um desenho de prompt que produza o formato exigido com confiabilidade e ainda use o texto do ticket como evidência.
+:::
 
 ## O que você precisa saber
 
@@ -55,7 +81,7 @@ def validate(reply):
     return record
 ```
 
-Execute o construtor com um ticket normal, um ticket sem categoria clara e um ticket que cita a palavra categoria em seu corpo. O primeiro deve ser analisável e válido, o segundo ainda deve retornar o formato combinado com o valor de reserva que seu desenho especifica, e o terceiro testa se o modelo confunde uma pista no texto com uma instrução. Se a validação falhar, registre a resposta bruta ao lado da versão do prompt para que a falha possa ser reproduzida. Em uma revisão de desenho, aponte para a função de validação e diga que a conformidade de formato é imposta por código, enquanto o prompt apenas a torna provável. Essa distinção é o centro deste objetivo e se transfere para qualquer esquema, de um registro JSON a um modelo fixo de relatório. Uma nota de desenho que separa o pedido do usuário, a evidência que a resposta pode usar e a ação que o sistema pode tomar evita a maior parte da confusão posterior. Escreva essas três listas antes de escolher qualquer modelo ou ferramenta. Se um requisito não puder ser colocado em uma lista, o desenho ainda tem uma etapa oculta que aparecerá nos testes como um prompt vago ou uma chamada de ferramenta descontrolada. Enunciados do exame recompensam o candidato que nomeia primeiro a entrada ou saída ausente, porque a escolha correta do componente costuma decorrer dessa nomeação. Um hábito útil de revisão em trabalho de desenho é ler o artefato em voz alta como uma sequência de entregas entre etapas. Nomeie a entrada que uma etapa recebe, a decisão que ela toma e a saída que a próxima etapa herda. Qualquer entrega que você não consiga nomear em uma frase é um ponto onde suposições entram, e suposições nas entregas são os defeitos que sobrevivem a demonstrações porque o autor fornece sem perceber o valor ausente. Escrever a lista de entregas no ticket, antes do código, transforma essas suposições em escolhas explícitas de desenho que um revisor pode aprovar ou substituir. Mantenha a lista ao lado dos prompts e das definições de ferramentas para que edições posteriores atualizem o mesmo artefato em vez de bifurcá-lo em conversas de chat.
+Execute o construtor com um ticket normal, um ticket sem categoria clara e um ticket que cita a palavra categoria em seu corpo. O primeiro deve ser analisável e válido, o segundo ainda deve retornar o formato combinado com o valor de reserva que seu desenho especifica, e o terceiro testa se o modelo confunde uma pista no texto com uma instrução. Se a validação falhar, registre a resposta bruta ao lado da versão do prompt para que a falha possa ser reproduzida. Em uma revisão de desenho, aponte para a função de validação e diga que a conformidade de formato é imposta por código, enquanto o prompt apenas a torna provável. Essa distinção é o centro deste objetivo e se transfere para qualquer esquema, de um registro JSON a um modelo fixo de relatório.
 
 ### Comparação
 
@@ -68,20 +94,70 @@ Execute o construtor com um ticket normal, um ticket sem categoria clara e um ti
 
 Uma opção de exame que apenas reforça a redação do prompt, sem esquema, exemplo ou validação, deixa todas essas falhas possíveis.
 
-## Armadilhas comuns
+:::predict O chamado relata um “problema de cobrança”, mas não informa prioridade; a saída aceita somente `low`, `normal` ou `urgent`, além de um resumo de uma frase. O modelo retorna um parágrafo com `high`. O que o construtor deve fazer antes de enviar o registro às etapas seguintes?
+Mantenha explícitos o esquema acordado e os valores permitidos, defina o valor alternativo para prioridade ausente e valide a resposta em código. Rejeite ou corrija uma saída malformada segundo uma regra documentada; uma instrução mais forte no prompt, por si só, não garante o contrato das etapas seguintes.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-1-1-output-contract",
+  "type": "branch",
+  "title": "Imponha o contrato do registro do chamado",
+  "start": "schema",
+  "nodes": {
+    "schema": {
+      "prompt": "Um chamado de suporte não tem prioridade clara. O registro das etapas seguintes permite apenas low, normal ou urgent e exige um resumo de uma frase. O que o prompt deve incluir?",
+      "choices": [
+        {
+          "label": "Peça uma resposta útil e concisa e confie que o modelo deduzirá a estrutura do registro.",
+          "verdict": "avoid",
+          "outcome": "O analisador das etapas seguintes ainda recebe texto sem controle",
+          "explain": "Uma instrução genérica não especifica as chaves, os valores permitidos nem o comportamento para dados ausentes. A falha original continua possível."
+        },
+        {
+          "label": "Nomeie as chaves e os valores permitidos, mostre um objeto de exemplo e defina um valor alternativo para prioridade ausente.",
+          "verdict": "best",
+          "outcome": "O modelo recebe um contrato de saída que pode ser verificado",
+          "explain": "Um formato concreto e uma alternativa atendem às expectativas para dados ausentes e para o analisador. Eles aumentam a chance de conformidade sem substituir a validação em código.",
+          "next": "reply"
+        }
+      ]
+    },
+    "reply": {
+      "prompt": "O modelo retorna JSON válido, mas define a prioridade como `high`, que não é um valor permitido. O que deve ocorrer antes do uso pelas etapas seguintes?",
+      "choices": [
+        {
+          "label": "Valide o valor pelo esquema e aplique a alternativa documentada ou rejeite a resposta para revisão.",
+          "verdict": "best",
+          "outcome": "Somente registros que atendem ao contrato seguem adiante",
+          "explain": "A validação em código verifica a semântica após a geração. Uma alternativa ou etapa de revisão trata um valor incompatível sem inventar uma categoria em silêncio."
+        },
+        {
+          "label": "Aceite porque a resposta é sintaticamente um JSON válido.",
+          "verdict": "avoid",
+          "outcome": "Um valor de negócio inválido passa apesar da estrutura correta",
+          "explain": "Validar a sintaxe não impõe o contrato de valores permitidos. O registro ainda pode quebrar a lógica seguinte ou encaminhar o chamado incorretamente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Pedir uma resposta curta e depois aceitar um parágrafo com um pedido de desculpas anexo, o que quebra o parser.
 - Listar campos obrigatórios sem valores permitidos, para o modelo inventar categorias novas plausíveis.
 - Colocar o pedido de raciocínio e o pedido rígido de formato em um único bloco de instrução indiferenciado.
 - Testar apenas tickets do caminho feliz e descobrir o comportamento de reserva em produção.
 - Tratar uma falha de análise como problema de qualidade do modelo quando o esquema nunca foi mostrado como exemplo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Projete um prompt que obtenha uma resposta em formato específico para um consumidor posterior nomeado.
 - Escolha esquema, exemplo e redação de reserva quando um enunciado descreve falhas de análise ou validação.
 - Coloque a validação em código e mantenha o artefato retornado separado da prosa explicativa.
 - Meça a conformidade de formato em casos-limite, e não apenas em entradas representativas.
+:::
 
 ## Resumo
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Configuration opinions multiply in review. One engineer wants wider result depth for safety, another wants narrow depth for latency, and a third wants more synced columns for richer prompts. The lead ends debate by scheduling a measurement session. The engineer must run controlled configuration experiments and return numbers for quality, latency, and payload cost per setting.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ def timed_query(index, text, depth):
     return {'results': len(results), 'seconds': round(elapsed, 3), 'depth': depth}
 ```
 
-The halted shape matters more than the timing precision. Each run names its depth, returns a result count, and records elapsed seconds beside it. Extend the harness to labelled recall per depth, payload characters per column set, and interactive percentile latency, and the review debate ends with a table all parties can read. Note the discipline in what is fixed: same query text, same index, same filters unless filters are the variable. In the exam, the engineer who proposes this session, with variables isolated and workload classes separated, is answering the objective. Opinions about depth are cheap. Measurements with revisit triggers are configuration. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Measurement sessions also need a control run that should never be skipped: the current production configuration measured on the same harness. Without that baseline, experimental settings win against a remembered status quo rather than against measured reality. Baseline latency percentiles and payload sizes often surprise teams whose mental model comes from launch day. Record the control with identical queries and windows, then compare challengers against it. Exam options sometimes propose experiments with boutique settings and no baseline. Correct measurement design anchors every claim to the incumbent numbers, so improvements are proven deltas instead of opinions about numbers. Record the harness version and the frozen query set identifiers in the session log, because a later rerun with edited questions silently breaks comparability. Freeze the labelled questions for the whole session, or every setting wins on a different test and the meeting reconvenes with the same disagreement it started with, now wearing charts as decoration.
+The halted shape matters more than the timing precision. Each run names its depth, returns a result count, and records elapsed seconds beside it. Extend the harness to labelled recall per depth, payload characters per column set, and interactive percentile latency, and the review debate ends with a table all parties can read. Note the discipline in what is fixed: same query text, same index, same filters unless filters are the variable. In the exam, the engineer who proposes this session, with variables isolated and workload classes separated, is answering the objective. Opinions about depth are cheap. Measurements with revisit triggers are configuration.
+
+Measurement sessions also need a control run that should never be skipped: the current production configuration measured on the same harness. Without that baseline, experimental settings win against a remembered status quo rather than against measured reality. Baseline latency percentiles and payload sizes often surprise teams whose mental model comes from launch day. Record the control with identical queries and windows, then compare challengers against it. Exam options sometimes propose experiments with boutique settings and no baseline. Correct measurement design anchors every claim to the incumbent numbers, so improvements are proven deltas instead of opinions about numbers. Record the harness version and the frozen query set identifiers in the session log, because a later rerun with edited questions silently breaks comparability. Freeze the labelled questions for the whole session, or every setting wins on a different test and the meeting reconvenes with the same disagreement it started with, now wearing charts as decoration.
 
 ### Comparison
 
@@ -70,20 +72,26 @@ The halted shape matters more than the timing precision. Each run names its dept
 
 One variable at a time, quality beside latency and payload, workload classes reported separately.
 
-## Common pitfalls
+During a comparison, the first configuration serves 100 queries in sequence. The second serves the same queries from ten concurrent clients. The change in response time cannot be attributed to index configuration alone. Repeat each run with the same concurrency, filters, top result count and source snapshot. Report the first requests separately from steady traffic. Next, introduce one known change to a product description and time how long it takes to become searchable. Keep this freshness measurement separate from query latency so the operator can tell whether increasing serving capacity would address the observed delay.
 
+:::predict Three engineers want greater result depth, more synced columns, or hourly updates, but no one measured a shared query set. What should the Vector Search session compare?
+Measure retrieval quality, freshness, latency, and cost for fixed queries while changing one setting at a time. Record endpoint capacity, depth, filters, and sync behavior to show the trade-offs.
+:::
+
+:::warning Common pitfalls
 - Debating configuration from opinions with no controlled measurement session.
 - Changing depth, filters, and columns together so effects cannot be attributed.
 - Reporting quality alone and discovering latency or payload cost in production.
 - Blending interactive and batch traffic into one meaningless average latency.
 - Ending the session without revisit triggers for corpus or model changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Isolate one configuration variable per experiment under fixed conditions.
 - Record retrieval quality, latency, and payload cost for every setting.
 - Report interactive and batch workload classes separately.
 - Close with a recorded decision and explicit revisit triggers.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Several LLM endpoints and an agent now serve the workspace through governed paths. Leadership cannot answer basic questions: how many tokens did each service consume, which callers drove spikes, what did requests and responses look like during an incident, and which services breached rate expectations. The engineer must use AI Gateway tracking features across inference tables, usage tables, and rate limiting to make deployments observable and bounded.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ GATEWAY_PLAN = [
 ]
 ```
 
-Map leadership questions to rows. Token attribution by service and caller resolves from usage records. Incident payload questions resolve from inference tables under retention discipline. Spike containment resolves from rate limits scoped per identity class. A service that enables only one row answers only one leadership question, however modern its dashboard looks. Current documentation matters for exact table names, gateway generation, and payload behaviours in a given workspace. The exam tests function selection logic that survives those naming changes. When a stem asks how to track a deployment, name the gateway function matching the question, its governed data, and its owner. That precision is the objective. Keep evaluation and monitoring connected by using the same scorers and the same trace shape in both phases. Then a production quality drop can be compared directly with the offline result that justified release, and a scorer change does not create two different definitions of good. When a stem contrasts a pre-release experiment with live traffic analysis, that continuity is usually the intended distinction, and the wrong options swap the two phases. Monitoring reviews should start from decisions taken, not graphs admired. For each alert that fired, record whether it led to a rollback, an investigation, a dataset addition, or no action, and why. Signals that never change a decision are candidates for removal or threshold tuning, because they consume attention that real breaks need. Signals that repeatedly fire without owners are staffing findings, not tooling findings. This decision centred review keeps dashboards honest as traffic and features evolve. It also creates the trend history that lets a team defend alert budgets. In short, audit the monitoring system with the same rigour it applies to the monitored service. Gateway enablement should be inventoried per service with explicit exclusions justified. Some low risk internal services may reasonably skip payload logging while keeping usage attribution and limits, provided the decision and its owner are recorded. Uninventoried gaps, where nobody knows whether a service logs anything, are the actual risk. Maintain a service register mapping each endpoint and agent to its gateway functions, table placements, retention, and limit classes, reviewed when services launch or retire. Exam stems sometimes describe one governed service beside an untracked shadow endpoint. The register habit surfaces shadow services during review instead of during the incident that exposes them.
+Map leadership questions to rows. Token attribution by service and caller resolves from usage records. Incident payload questions resolve from inference tables under retention discipline. Spike containment resolves from rate limits scoped per identity class. A service that enables only one row answers only one leadership question, however modern its dashboard looks. Current documentation matters for exact table names, gateway generation, and payload behaviours in a given workspace. The exam tests function selection logic that survives those naming changes. When a stem asks how to track a deployment, name the gateway function matching the question, its governed data, and its owner. That precision is the objective.
+
+Gateway enablement should be inventoried per service with explicit exclusions justified. Some low risk internal services may reasonably skip payload logging while keeping usage attribution and limits, provided the decision and its owner are recorded. Uninventoried gaps, where nobody knows whether a service logs anything, are the actual risk. Maintain a service register mapping each endpoint and agent to its gateway functions, table placements, retention, and limit classes, reviewed when services launch or retire. Exam stems sometimes describe one governed service beside an untracked shadow endpoint. The register habit surfaces shadow services during review instead of during the incident that exposes them.
 
 ### Comparison
 
@@ -67,20 +69,26 @@ Map leadership questions to rows. Token attribution by service and caller resolv
 
 Usage, payload, and limits are three functions. Each answers a different tracking question.
 
-## Common pitfalls
+Two teams share an endpoint. After a rollout, usage doubles but neither team reports more users. Compare request counts and token volume using the approved attribution fields. Check whether one team added retries or changed its prompt. If both teams use the same identity and no separate attribution is recorded, state that limitation before assigning costs. Test the attribution on known traffic from each team.
 
+:::predict Leadership asks which callers drove a token spike and what requests and responses appeared during an incident. Which AI Gateway evidence answers each part?
+Use usage records for token volume and caller attribution, and payload records for request and response content where governance permits. Keep access and retention scoped. Payload screenshots do not replace usage totals, and usage aggregates do not reveal content details.
+:::
+
+:::warning Common pitfalls
 - Answering payload incident questions from usage aggregates alone.
 - Retaining inference payloads indefinitely with no masking or reader discipline.
 - Setting one global rate limit instead of per identity class limits.
 - Assuming gateway table names and payload behaviours without reading current docs.
 - Enabling tracking features with no owner reviewing attribution or breaches.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match each tracking question to usage tables, inference tables, or rate limiting.
 - Govern payload retention, masking, and access when inference logging is on.
 - Scope rate limits per service and identity with breach ownership.
 - Verify current gateway form and table behaviours in workspace documentation.
+:::
 
 ## Summary
 

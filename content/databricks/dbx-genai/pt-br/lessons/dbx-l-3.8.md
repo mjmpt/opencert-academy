@@ -1,13 +1,40 @@
 ---
 id: dbx-l-3.8
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.8
 lang: pt-br
-title: "Selecionar comprimento de contexto de modelo de embedding de documentos, consultas e otimização"
-summary: "Limites de contexto de embedding delimitam o texto de fragmento que um vetor pode representar fielmente. Estrutura de origem sugere unidades e consultas sugerem granularidade de combinação. Desenhos pai-filho reconciliam consultas curtas com necessidades de contexto mais amplo. A estratégia de otimização muda qual escolha de contexto é acessível. Limites são fatos específicos de modelo a ler e depois verificar por medição."
+title: Selecionar comprimento de contexto de modelo de embedding de documentos, consultas e otimização
+summary: Limites de contexto de embedding delimitam o texto de fragmento que um vetor pode representar fielmente. Estrutura de origem sugere unidades
+  e consultas sugerem granularidade de combinação. Desenhos pai-filho reconciliam consultas curtas com necessidades de contexto mais amplo. A
+  estratégia de otimização muda qual escolha de contexto é acessível. Limites são fatos específicos de modelo a ler e depois verificar por medição.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+- url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+  title: AI Search retrieval quality guide (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Search retrieval quality guide
+  - metadata filtering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um corpus de avisos curtos e contratos longos compartilha uma configuração de embedding. Avisos incorporam bem, enquanto cláusulas de contratos classificam mal quando fragmentos excedem o que o modelo de embedding representa efetivamente. Comprimentos de consulta são curtos, orçamento de otimização é modesto e a equipe debate comprimento de contexto como se maior fosse automaticamente mais seguro. O engenheiro deve selecionar o tratamento de contexto de embedding a partir de documentos de origem, consultas esperadas e estratégia de otimização.
+:::
 
 ## O que você precisa saber
 
@@ -40,7 +67,9 @@ def needs_smaller_chunks(chunks, model_limit_chars):
     return [c[:40] for c in chunks if not fits_embedding(c, model_limit_chars)]
 ```
 
-O auxiliar recebe o limite como entrada explícita porque limites de embedding são fatos específicos de modelo, e não constantes universais a memorizar. Um pipeline que codifica um limite de um modelo anterior representará silenciosamente fragmentos errados após uma troca de modelo. A lista needs_smaller também é diagnóstica: quando muitos fragmentos excedem o limite, a correção é divisão estrutural do domínio dois, e não esperança. Quando poucos fragmentos o excedem, recuperação pai-filho pode preservar contexto sem violar o limite. Apresente o limite, a distribuição de tamanhos de fragmento e os resultados rotulados de classificação juntos, e a seleção de comprimento de contexto vira um registro de desenho baseado em evidência. Mantenha explícito o limite entre código da aplicação e comportamento do modelo. Coloque validação, formatação e verificações de segurança em código que você controla, e reserve a chamada ao modelo para a própria tarefa de linguagem. Quando um requisito é determinístico, como um intervalo de datas ou um identificador exigido, código deve impô-lo, em vez de esperar que uma instrução de prompt o faça. Opções de exame que movem uma regra rígida para instruções em prosa costumam ser a armadilha nesta seção. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. Uma auditoria prática de contexto evita surpresas de embedding quando corpora evoluem. Amostre periodicamente comprimentos de fragmentos da tabela ao vivo e compare sua distribuição com o limite do modelo de embedding em uso, relatando a parcela de fragmentos perto ou além do limite efetivo. Deriva de distribuição após uma mudança de fragmentação ou um novo tipo de documento aparece nessa auditoria antes de métricas de classificação colapsarem. Emparelhe a auditoria com verificações rotuladas de recuperação nas classes mais longas de fragmentos, pois esses fragmentos carregam o risco de diluição. Enunciados de exame às vezes descrevem uma mudança de corpus para documentos mais longos após uma escolha de contexto ter sido feita. O hábito de auditoria pega o descompasso enquanto a correção ainda é um ajuste de fragmentação, e não uma reconstrução emergencial.
+O auxiliar recebe o limite como entrada explícita porque limites de embedding são fatos específicos de modelo, e não constantes universais a memorizar. Um pipeline que codifica um limite de um modelo anterior representará silenciosamente fragmentos errados após uma troca de modelo. A lista needs_smaller também é diagnóstica: quando muitos fragmentos excedem o limite, a correção é divisão estrutural do domínio dois, e não esperança. Quando poucos fragmentos o excedem, recuperação pai-filho pode preservar contexto sem violar o limite. Apresente o limite, a distribuição de tamanhos de fragmento e os resultados rotulados de classificação juntos, e a seleção de comprimento de contexto vira um registro de desenho baseado em evidência.
+
+Uma auditoria prática de contexto evita surpresas de embedding quando corpora evoluem. Amostre periodicamente comprimentos de fragmentos da tabela ao vivo e compare sua distribuição com o limite do modelo de embedding em uso, relatando a parcela de fragmentos perto ou além do limite efetivo. Deriva de distribuição após uma mudança de fragmentação ou um novo tipo de documento aparece nessa auditoria antes de métricas de classificação colapsarem. Emparelhe a auditoria com verificações rotuladas de recuperação nas classes mais longas de fragmentos, pois esses fragmentos carregam o risco de diluição. Enunciados de exame às vezes descrevem uma mudança de corpus para documentos mais longos após uma escolha de contexto ter sido feita. O hábito de auditoria pega o descompasso enquanto a correção ainda é um ajuste de fragmentação, e não uma reconstrução emergencial.
 
 ### Comparação
 
@@ -53,20 +82,26 @@ O auxiliar recebe o limite como entrada explícita porque limites de embedding s
 
 Contexto de embedding, fragmentação, consultas e estratégia de otimização formam uma decisão medida única.
 
-## Armadilhas comuns
+A seção mais longa de um manual cabe no gerador, mas excede o limite de entrada do modelo de embeddings. Coloque uma exceção conhecida no final e verifique se uma consulta sobre ela a recupera. Inspecione o texto realmente incorporado antes de alterar o gerador.
 
+:::predict Avisos curtos são incorporados bem, mas trechos de contrato maiores que a capacidade efetiva de representação do modelo de embeddings têm classificação ruim; as consultas são curtas e o orçamento de otimização é modesto. A equipe deve selecionar por padrão o modelo com a maior janela de contexto?
+Não. Ajuste o limite do modelo de embeddings ao tamanho estrutural dos trechos e à granularidade esperada das consultas, depois meça a recuperação com perguntas rotuladas sobre contratos. Um modelo maior só é útil se representar fielmente o texto necessário e melhorar os resultados dentro do custo; filtros ou reclassificação podem corrigir outras falhas.
+:::
+
+:::warning Armadilhas comuns
 - Escolher o maior contexto disponível sem verificar desfechos rotulados de classificação.
 - Incorporar fragmentos grandes demais cujos trechos-chave o vetor mal representa.
 - Dividir em fragmentos para consultas curtas e famintar consultas de síntese de contexto.
 - Codificar o limite de contexto de um modelo em um pipeline que depois troca de modelos.
 - Ignorar caminhos de otimização mais baratos, como filtros de metadados ou reclassificação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Limite comprimento de fragmento incorporado pela documentação do modelo de embedding escolhido.
 - Combine granularidade de fragmento com a distribuição esperada de consultas no cenário.
 - Declare a estratégia de otimização que justifica a escolha de contexto.
 - Confirme a escolha com medição rotulada de classificação de recuperação.
+:::
 
 ## Resumo
 

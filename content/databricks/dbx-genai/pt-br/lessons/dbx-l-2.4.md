@@ -1,13 +1,38 @@
 ---
 id: dbx-l-2.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-2.4
 lang: pt-br
-title: "Escrever texto fragmentado em tabelas Delta Lake no Unity Catalog"
-summary: "Tabelas de fragmentos no Unity Catalog substituem cópias divergentes de notebooks. Chaves estáveis tornam atualização e retirada de documentos operações seguras. A validação pertence antes da escrita, e não depois de reclamações de consumidores. O modo de escrita é consequência do desenho de chaves e do escopo do trabalho. Fragmentos herdam a sensibilidade de seus documentos de origem."
+title: Escrever texto fragmentado em tabelas Delta Lake no Unity Catalog
+summary: Tabelas de fragmentos no Unity Catalog substituem cópias divergentes de notebooks. Chaves estáveis tornam atualização e retirada de documentos
+  operações seguras. A validação pertence antes da escrita, e não depois de reclamações de consumidores. O modo de escrita é consequência do desenho
+  de chaves e do escopo do trabalho. Fragmentos herdam a sensibilidade de seus documentos de origem.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/delta/
+  title: What is Delta Lake in Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Delta Lake
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+  title: What is Unity Catalog (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Fragmentos agora existem na memória do notebook com texto e metadados, mas três equipes precisam do mesmo corpus para experimentos, construção de índices e avaliação. Cópias em notebooks pessoais divergem em dias. O engenheiro deve definir as operações e a sequência que persistem fragmentos como tabela Delta Lake governada no Unity Catalog, com chaves estáveis e caminho de atualização para documentos alterados.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +68,9 @@ chunks.write.format("delta").mode("overwrite").saveAsTable(
 )
 ```
 
-Leia a sequência, e não a API. Linhas carregam doc_id e chunk_seq antes de qualquer escrita acontecer, o que torna possível depois uma atualização no nível do documento. O nome da tabela usa a forma catálogo.esquema.tabela que o Unity Catalog espera. Em um pipeline real, o modo overwrite mostrado aqui seria delimitado pelo desenho do trabalho, substituindo a partição ou o conjunto de documentos pretendido sob agenda controlada, em vez de esmagar dados sem relação. Quando você explicar esta lição em uma revisão, enfatize chaves primeiro, validação depois, modo de escrita por último. Essa ordem é a sequência avaliada neste objetivo. Mantenha a idempotência da ingestão em mente enquanto você lê qualquer descrição de pipeline. Pergunte o que acontece quando o mesmo documento chega duas vezes, quando um documento é retirado e quando uma correção substitui uma versão anterior. Um pipeline que anexa sem uma chave estável de documento acabará recuperando a redação antiga e a nova e apresentando a contradição ao modelo como se ambas fossem atuais. Chaves estáveis, metadados de origem e um caminho de exclusão são recursos de recuperação, e não detalhes de organização. Um pipeline de preparação merece o mesmo ceticismo que código de produção. Execute nele uma entrada deliberadamente quebrada, como um documento sem título, uma página duplicada ou texto em codificação inesperada, e observe se a falha é alta ou silenciosa. Degradação silenciosa é o desfecho perigoso, porque a qualidade da recuperação se erode enquanto dashboards ficam verdes. Falhas altas com identificadores de documento anexados permitem que operadores ponham uma fonte em quarentena, em vez de depurar todo o corpus. Incorpore essas sondas em verificações de ingestão desde o início e registre resultados por documento para que a saúde do corpus possa ser acompanhada por fonte, dono e formato ao longo do tempo, em vez de descoberta por reclamações de usuários. Ensaio de atualização pertence à primeira semana de produção para tabelas de fragmentos. Pegue um documento de origem, altere um parágrafo, execute o caminho de atualização e verifique por consulta que a recuperação agora retorna a nova redação, e não ambas as versões lado a lado. Depois retire um documento de teste e confirme que seus fragmentos desaparecem da tabela e dos resultados do índice após a sincronização. Esses dois exercícios exercitam chaves, escopo de escrita e comportamento de exclusão enquanto os riscos ainda são sintéticos. Equipes que pulam ensaio de atualização costumam descobrir falhas de desenho de chaves durante uma correção real, quando ambas as versões de uma política respondem perguntas em paralelo e ninguém sabe qual cópia o modelo viu por último.
+Leia a sequência, e não a API. Linhas carregam doc_id e chunk_seq antes de qualquer escrita acontecer, o que torna possível depois uma atualização no nível do documento. O nome da tabela usa a forma catálogo.esquema.tabela que o Unity Catalog espera. Em um pipeline real, o modo overwrite mostrado aqui seria delimitado pelo desenho do trabalho, substituindo a partição ou o conjunto de documentos pretendido sob agenda controlada, em vez de esmagar dados sem relação. Quando você explicar esta lição em uma revisão, enfatize chaves primeiro, validação depois, modo de escrita por último. Essa ordem é a sequência avaliada neste objetivo.
+
+Ensaio de atualização pertence à primeira semana de produção para tabelas de fragmentos. Pegue um documento de origem, altere um parágrafo, execute o caminho de atualização e verifique por consulta que a recuperação agora retorna a nova redação, e não ambas as versões lado a lado. Depois retire um documento de teste e confirme que seus fragmentos desaparecem da tabela e dos resultados do índice após a sincronização. Esses dois exercícios exercitam chaves, escopo de escrita e comportamento de exclusão enquanto os riscos ainda são sintéticos. Equipes que pulam ensaio de atualização costumam descobrir falhas de desenho de chaves durante uma correção real, quando ambas as versões de uma política respondem perguntas em paralelo e ninguém sabe qual cópia o modelo viu por último.
 
 ### Comparação
 
@@ -56,20 +83,72 @@ Leia a sequência, e não a API. Linhas carregam doc_id e chunk_seq antes de qua
 
 O modo de escrita segue o desenho de chaves. Append sem chaves duplica, e overwrite sem escopo destrói documentos sem relação.
 
-## Armadilhas comuns
+Uma segunda execução grava outra cópia de cada parágrafo em um manual revisado. Compare o identificador da fonte, a revisão e a posição do trecho nas duas execuções. Decida se a tabela deve manter o histórico ou expor apenas a revisão atual. Verifique se a repetição da mesma entrada produz a quantidade de registros esperada e preserva o vínculo com a fonte.
 
+:::predict Três equipes precisam dos mesmos fragmentos para experimentos, criação de índices e avaliação. Cópias em notebooks pessoais divergem, e um documento de origem corrigido precisa substituir os fragmentos antigos. Que contrato de persistência está faltando?
+Grave os fragmentos validados em uma tabela Delta Lake governada no Unity Catalog, com chaves estáveis para documentos e fragmentos, metadados de origem e um caminho de atualização. Reconcilie substituições e remoções pelas chaves em vez de anexar outra cópia. Assim, leituras compartilhadas e correções podem ser repetidas.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-2-4-delta-refresh",
+  "type": "branch",
+  "title": "Persista e atualize os fragmentos compartilhados",
+  "start": "write",
+  "nodes": {
+    "write": {
+      "prompt": "Três equipes precisam do mesmo corpus de fragmentos para experimentos, criação de índices e avaliação. As cópias nos notebooks divergem, e cada fragmento não tem uma chave de origem estável. O que o engenheiro deve fazer antes de compartilhar o corpus?",
+      "choices": [
+        {
+          "label": "Mantenha cada cópia em notebook e peça às equipes que as comparem antes de criar índices.",
+          "verdict": "avoid",
+          "outcome": "O corpus continua divergente e difícil de atualizar",
+          "explain": "Uma comparação manual não oferece uma fonte compartilhada da verdade nem uma forma confiável de identificar fragmentos substituídos."
+        },
+        {
+          "label": "Grave os fragmentos validados em uma tabela Delta governada no Unity Catalog com chaves estáveis para documentos e fragmentos, além de metadados de origem.",
+          "verdict": "best",
+          "outcome": "As equipes podem consumir um único corpus governado e rastreável",
+          "explain": "Chaves estáveis e metadados dão suporte a leituras compartilhadas, avaliação e atualizações futuras. Validar antes da publicação impede que um lote incorreto chegue a todos os consumidores.",
+          "next": "correction"
+        }
+      ]
+    },
+    "correction": {
+      "prompt": "Um documento de origem é corrigido e ingerido novamente. Os novos fragmentos são anexados e os antigos permanecem sob o mesmo documento. O que o processo de atualização deve fazer?",
+      "choices": [
+        {
+          "label": "Anexe cada correção e confie na classificação da recuperação para escolher o texto mais recente.",
+          "verdict": "avoid",
+          "outcome": "Versões contraditórias continuam disponíveis para recuperação",
+          "explain": "A classificação não determina qual versão é oficial. Remova os fragmentos substituídos ou marque-os pelo processo de atualização definido."
+        },
+        {
+          "label": "Use as chaves estáveis do documento e dos fragmentos para substituir a versão afetada e remover os fragmentos antigos conforme a regra aprovada.",
+          "verdict": "best",
+          "outcome": "Os consumidores veem a versão corrigida sem duplicatas desatualizadas",
+          "explain": "O projeto de atualização precisa tratar tanto substituições quanto remoções. Chaves estáveis permitem reconciliar o documento alterado sem expor ao mesmo tempo o texto antigo e o novo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Manter fragmentos apenas na memória do notebook enquanto equipes constroem cópias privadas divergentes.
 - Anexar reexecuções sem chaves estáveis de documento e fragmento, duplicando evidência.
 - Escrever antes de filtragem, fragmentação, metadados e validação concluírem.
 - Ignorar privilégios do Unity Catalog para fragmentos derivados de origens restritas.
 - Tratar overwrite como padrão inofensivo sem delimitar o que ele substitui.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Persista fragmentos como tabela Delta Lake governada no Unity Catalog.
 - Desenhe chaves estáveis de documento e fragmento antes de escolher um modo de escrita.
 - Ordene corretamente extração, filtragem, fragmentação, validação e escrita.
 - Aplique disciplina de sensibilidade da origem e linhagem à tabela de fragmentos.
+:::
 
 ## Resumo
 

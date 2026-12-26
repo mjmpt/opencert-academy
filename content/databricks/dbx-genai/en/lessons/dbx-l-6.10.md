@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Subject matter experts review live answers weekly and leave comments in a shared document that engineers skim when time permits. The same factual errors recur for months, and fixes ship by developer intuition. The team must incorporate SME feedback systematically into datasets, scorers, prompts, and source fixes, with owners and regression checks per feedback class.
+:::
 
 ## What you need to know
 
@@ -64,7 +64,9 @@ def sme_case(question, answer, verdict, defect_class):
     }
 ```
 
-The record shape is the systematisation. Verdict without question and evidence cannot reproduce the failure. Defect class without owner cannot route the fix. Owner without a release gate cannot prove recurrence stopped. Extend the record with retrieved identifiers and trajectory expectations from domain six agent evaluation, and SME cases become indistinguishable in quality from engineered dataset cases, which is the goal. Review the backlog by class each cycle and staffing follows evidence, such as a source steward when source gaps dominate. In the exam, choose the option that industrialises expert feedback into labelled, owned, gated cases. Comment collection without routing or gating is the scenario defect restated. Keep evaluation and monitoring connected by using the same scorers and the same trace shape in both phases. Then a production quality drop can be compared directly with the offline result that justified release, and a scorer change does not create two different definitions of good. When a stem contrasts a pre-release experiment with live traffic analysis, that continuity is usually the intended distinction, and the wrong options swap the two phases. Cost reviews belong in the same meeting as quality reviews. A quality fix that doubles prompt tokens, a latency fix that doubles model spend, and a traffic spike that looks like an outage all become clearest when quality, latency, error, and cost trends share one timeline aligned to change events. Teams that review cost quarterly in a finance forum discover multipliers months after engineers could have removed them. Teams that review weekly with builders present fix retry storms and context bloat while the evidence is warm. Put the four trend families on one page, mark every release and corpus event, and let the cheapest safe lever per break be decided by the people who own the components. SME capacity planning closes the loop sustainably. Expert hours are the scarcest resource in the feedback system, so sampling should target high risk and high disagreement areas rather than uniform review of every answer. Publish turnaround expectations and backlog by defect class, and escalate classes whose recurrence rate stays flat despite fixes, since those signal missing source or policy decisions only leadership can settle. Protect expert time by pre labelling with scorers and presenting only cases needing judgement. Exam scenarios sometimes encode expert overload as the reason feedback decays. The professional design respects SME capacity as a budgeted input, which keeps the loop alive after launch enthusiasm fades.
+The record shape is the systematisation. Verdict without question and evidence cannot reproduce the failure. Defect class without owner cannot route the fix. Owner without a release gate cannot prove recurrence stopped. Extend the record with retrieved identifiers and trajectory expectations from domain six agent evaluation, and SME cases become indistinguishable in quality from engineered dataset cases, which is the goal. Review the backlog by class each cycle and staffing follows evidence, such as a source steward when source gaps dominate. In the exam, choose the option that industrialises expert feedback into labelled, owned, gated cases. Comment collection without routing or gating is the scenario defect restated.
+
+SME capacity planning closes the loop sustainably. Expert hours are the scarcest resource in the feedback system, so sampling should target high risk and high disagreement areas rather than uniform review of every answer. Publish turnaround expectations and backlog by defect class, and escalate classes whose recurrence rate stays flat despite fixes, since those signal missing source or policy decisions only leadership can settle. Protect expert time by pre labelling with scorers and presenting only cases needing judgement. Exam scenarios sometimes encode expert overload as the reason feedback decays. The professional design respects SME capacity as a budgeted input, which keeps the loop alive after launch enthusiasm fades.
 
 ### Comparison
 
@@ -77,20 +79,26 @@ The record shape is the systematisation. Verdict without question and evidence c
 
 Expert comments become improvements only as labelled, owned, gated dataset cases.
 
-## Common pitfalls
+A specialist marks an answer incorrect because it applies the current refund policy to an older order. Ask the specialist to identify the relevant effective date and the passage supporting the expected response. Preserve the order date in a sanitized test case. Add another order just after the policy change. If a proposed correction simply forces every answer to use the older rule, the second example will expose the regression. Review both responses with the specialist before accepting the change.
 
+:::predict SMEs leave weekly comments, but the same factual errors recur and engineers fix issues by intuition. What feedback process would make those reviews actionable?
+Convert comments into labelled examples with the prompt, retrieved evidence, response, defect class, and owner. Cluster recurring errors, update the relevant component, and run regression evaluation on the fixed set. Track resolution and verify whether the error returns in live traces.
+:::
+
+:::warning Common pitfalls
 - Collecting SME comments in documents nobody converts into dataset cases.
 - Fixing the favourite layer regardless of the defect class evidence shows.
 - Averaging expert disagreement away and corrupting ground truth labels.
 - Shipping fixes with no regression run over the accumulated SME cases.
 - Letting the same defect class recur for months with no owner tracking.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Convert SME comments into labelled cases with evidence, verdict, and class.
 - Route each class to its owning component and named owner.
 - Record expert disagreement rationale as design decisions to resolve.
 - Gate releases on accumulated SME cases and track recurrence by class.
+:::
 
 ## Summary
 

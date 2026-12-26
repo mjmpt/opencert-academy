@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The RAG checklist exists on paper, yet the first logged artefact fails deployment checks. The signature was inferred from a single string input while the chain also accepts optional context fields. Dependencies were whatever the notebook session had installed that day. Deployment testing catches shape mismatches the prompt author never saw. The engineer must deepen flavour, signature, and dependency discipline until a clean environment loads the artefact correctly.
+:::
 
 ## What you need to know
 
@@ -63,7 +63,9 @@ examples = pd.DataFrame({
 signature = infer_signature(examples, pd.DataFrame({'answer': ['text']}))
 ```
 
-The inference call is only the middle step. Before it, the team decides which fields the contract promises, including region in this example. After it, reviewers compare the inferred signature with that promise and replay every example shape against a clean loaded artefact. Dependencies get the same treatment: curated to imports, pinned to tested versions, loaded fresh. When a stem describes an endpoint rejecting an optional field, walk this lesson in order: was the field in the promised contract, did inference capture it, and did a clean load test replay it. The missing step is your answer. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Clean load testing deserves a fixed place in the release script rather than relying on reviewer memory. The script installs only the declared dependencies, loads the registered artefact by its governed name and version, replays every documented input shape, and records pass or fail per shape beside the signature. Failures then point at the exact contract clause that broke, whether an optional field, a dependency version, or an output shape. Automation matters because manual clean loads decay into author notebook loads under deadline pressure. Exam stems describing deployment checks that pass only in the author session are describing the absence of this scripted gate. Automate the proof or the proof stops existing.
+The inference call is only the middle step. Before it, the team decides which fields the contract promises, including region in this example. After it, reviewers compare the inferred signature with that promise and replay every example shape against a clean loaded artefact. Dependencies get the same treatment: curated to imports, pinned to tested versions, loaded fresh. When a stem describes an endpoint rejecting an optional field, walk this lesson in order: was the field in the promised contract, did inference capture it, and did a clean load test replay it. The missing step is your answer.
+
+Clean load testing deserves a fixed place in the release script rather than relying on reviewer memory. The script installs only the declared dependencies, loads the registered artefact by its governed name and version, replays every documented input shape, and records pass or fail per shape beside the signature. Failures then point at the exact contract clause that broke, whether an optional field, a dependency version, or an output shape. Automation matters because manual clean loads decay into author notebook loads under deadline pressure. Exam stems describing deployment checks that pass only in the author session are describing the absence of this scripted gate. Automate the proof or the proof stops existing.
 
 ### Comparison
 
@@ -76,20 +78,26 @@ The inference call is only the middle step. Before it, the team decides which fi
 
 Inference drafts the signature. Review and clean load testing decide whether the contract is true.
 
-## Common pitfalls
+An example invocation uses one string, while the serving client sends a record with separate question and conversation fields. Compare the logged input signature with a sanitized client request. Test the saved artifact through the same loading interface used by the deployment. Keep a negative test for a missing required field so the team can distinguish contract errors from retrieval failures.
 
+:::predict A logged RAG model inferred its signature from one string input, but the chain also accepts optional context fields; serving lacks notebook-installed packages. What should be corrected?
+Declare a signature for the actual input variations and output record, log required dependencies, and test the packaged flavor in a clean environment. Capture model and binding configuration for reproducible serving.
+:::
+
+:::warning Common pitfalls
 - Accepting an inferred signature without comparing it to the promised client contract.
 - Logging dependencies as whatever the notebook session happened to contain.
 - Choosing a flavour that cannot package the custom retrieval logic predict needs.
 - Smoke testing only the single happy example used for inference.
 - Treating clean environment loading as optional release polish.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Review inferred signatures against the deliberate client contract, including optional fields.
 - Match flavour packaging to the custom code predict actually executes.
 - Curate dependencies to imports at tested versions and clean load the artefact.
 - Replay all documented input shapes as deployment smoke tests.
+:::
 
 ## Summary
 

@@ -1,13 +1,39 @@
 ---
 id: dbx-l-3.13
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.13
 lang: pt-br
-title: "Habilitar sistemas multiagente a recuperar dados por Genie e APIs conversacionais"
-summary: "Especialistas Genie atendem perguntas governadas de dados dentro de um sistema multiagente. Interfaces conversacionais são contratos de ferramenta entre supervisor e especialista. Contexto resolvido viaja com cada pergunta delegada. A delegação deve preservar direitos de quem chama sobre tabelas governadas. Descrições e regras de combinação decidem roteamento e tratamento de discordância."
+title: Habilitar sistemas multiagente a recuperar dados por Genie e APIs conversacionais
+summary: Especialistas Genie atendem perguntas governadas de dados dentro de um sistema multiagente. Interfaces conversacionais são contratos
+  de ferramenta entre supervisor e especialista. Contexto resolvido viaja com cada pergunta delegada. A delegação deve preservar direitos de quem
+  chama sobre tabelas governadas. Descrições e regras de combinação decidem roteamento e tratamento de discordância.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/genie/
+  title: Genie (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Genie
+- url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor
+  title: Supervisor Agent for multi-agent systems (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Supervisor Agent
+  - MCP servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um agente supervisor deve responder perguntas que precisam tanto de evidência em documentos quanto de dados estruturados de negócio. Especialistas em documentos tratam manuais, enquanto um especialista baseado em Genie responde perguntas sobre tabelas governadas em linguagem natural. Usuários reclamam que o supervisor ou adivinha fatos de tabela a partir de documentos ou ignora completamente o especialista de dados. O engenheiro deve ligar o especialista de dados por sua interface conversacional com delegação e permissões claras.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +69,9 @@ def ask_data(question, context):
     return payload  # sent to the Genie specialist conversational interface
 ```
 
-As descrições fazem o trabalho de roteamento antes de qualquer modelo ser chamado. Uma pergunta de números corresponde à propriedade business_data, uma de redação corresponde a documentos e uma mista aciona ambas as delegações sob as instruções de combinação. O payload mostra contexto viajando com a pergunta, para o especialista responder à pergunta de negócio resolvida, e não a um fragmento cheio de pronomes. Permissões são aplicadas dentro do caminho do especialista, preservando governança Unity Catalog sobre as tabelas. No exame, quando um supervisor adivinha números enquanto trechos precisos estão ao lado, a peça ausente é quase sempre esta ligação do especialista de dados com propriedade, contexto e direitos declarados explicitamente. Leia falhas qualitativamente antes de recorrer a um modelo maior. Classifique uma amostra de respostas ruins em grupos como evidência ausente, evidência errada, formato ignorado, conteúdo inseguro e conteúdo correto no tom errado. Cada grupo aponta para um componente diferente, e apenas alguns grupos respondem à escolha de modelo. Essa etapa de classificação é lenta por uma hora e rápida pelo resto do projeto, porque impede a equipe de pagar por um modelo maior para corrigir um problema de dados. A velocidade de desenvolvimento nesta área esconde uma armadilha: é fácil mudar prompts, modelos e fragmentação na mesma tarde e atribuir o resultado à mudança que pareceu mais promissora. Resista a essa atribuição até uma execução controlada isolar a variável. Um notebook compartilhado de avaliação em que uma variável muda por execução, com resultados registrados ao lado das versões de conjunto de dados e pontuador, se paga na primeira regressão confusa. Equipes experientes tratam esse notebook como infraestrutura, e não como rascunho pessoal, e protegem seus conjuntos rotulados de edições casuais. A disciplina parece lenta por um dia e depois torna cada decisão posterior mais rápida, porque evidência substitui debate em revisões de desenho. Perguntas mistas merecem sua própria classe de teste em avaliação multiagente. Uma pergunta que precisa de um número de tabelas mais uma cláusula de manuais falha se qualquer delegação descartar contexto ou se regras de combinação tratarem discordância mal. Construa essas perguntas deliberadamente, com campos de contexto resolvido anexados, e afirme valores, citações e comportamento de precedência separadamente. Precisão de roteamento em perguntas de domínio único pode esconder falha completa em mistas, que são as perguntas que executivos realmente fazem. Enunciados de exame frequentemente combinam ambas as necessidades em uma frase. Candidatos que testam delegações mistas explicitamente, com verificações de permissão por especialista, respondem a esses enunciados com desenhos que funcionam além da demonstração.
+As descrições fazem o trabalho de roteamento antes de qualquer modelo ser chamado. Uma pergunta de números corresponde à propriedade business_data, uma de redação corresponde a documentos e uma mista aciona ambas as delegações sob as instruções de combinação. O payload mostra contexto viajando com a pergunta, para o especialista responder à pergunta de negócio resolvida, e não a um fragmento cheio de pronomes. Permissões são aplicadas dentro do caminho do especialista, preservando governança Unity Catalog sobre as tabelas. No exame, quando um supervisor adivinha números enquanto trechos precisos estão ao lado, a peça ausente é quase sempre esta ligação do especialista de dados com propriedade, contexto e direitos declarados explicitamente.
+
+Perguntas mistas merecem sua própria classe de teste em avaliação multiagente. Uma pergunta que precisa de um número de tabelas mais uma cláusula de manuais falha se qualquer delegação descartar contexto ou se regras de combinação tratarem discordância mal. Construa essas perguntas deliberadamente, com campos de contexto resolvido anexados, e afirme valores, citações e comportamento de precedência separadamente. Precisão de roteamento em perguntas de domínio único pode esconder falha completa em mistas, que são as perguntas que executivos realmente fazem. Enunciados de exame frequentemente combinam ambas as necessidades em uma frase. Candidatos que testam delegações mistas explicitamente, com verificações de permissão por especialista, respondem a esses enunciados com desenhos que funcionam além da demonstração.
 
 ### Comparação
 
@@ -56,20 +84,72 @@ As descrições fazem o trabalho de roteamento antes de qualquer modelo ser cham
 
 Evidência em documentos e fatos governados de tabela são trabalhos diferentes de especialistas sob um coordenador.
 
-## Armadilhas comuns
+Uma gerente regional pede a receita do trimestre passado e a política que define uma devolução. Envie a pergunta sobre receita ao serviço de dados governado com a região e o período pretendidos. Recupere a política da fonte documental. Antes de apresentar a resposta, verifique se a política se aplica ao período informado e identifique cada fonte separadamente.
 
+:::predict Um supervisor combina evidências de manuais com uma resposta do Genie, mas o especialista de tabelas recebe apenas “e no mês passado?” e uma identidade privilegiada retorna um total regional restrito. Quais dois controles de delegação faltam?
+Passe à pergunta o contexto resolvido de produto, região e período, e imponha os direitos do solicitante no caminho do especialista Genie pelo Unity Catalog. Preserve valores e proveniência retornados pelo especialista para a combinação. Não confie no texto do prompt do supervisor para substituir controles de acesso.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-13-genie-delegation",
+  "type": "branch",
+  "title": "Delegue com segurança perguntas sobre dados governados",
+  "start": "context",
+  "nodes": {
+    "context": {
+      "prompt": "Um usuário pede o total da região premium no mês passado. O supervisor resolve período e produto, mas envia apenas “e no mês passado?” ao especialista Genie. O que o contrato da ferramenta deve transportar?",
+      "choices": [
+        {
+          "label": "Passe o período, produto e região resolvidos junto com a pergunta e preserve o valor e a proveniência retornados.",
+          "verdict": "best",
+          "outcome": "O especialista responde à pergunta de negócio pretendida",
+          "explain": "O contexto resolvido evita uma consulta vaga. Preservar valores e base permite que o supervisor combine os resultados sem alterar o número.",
+          "next": "permissions"
+        },
+        {
+          "label": "Envie apenas o fragmento e peça ao supervisor para inferir os filtros ausentes a partir do texto do manual.",
+          "verdict": "avoid",
+          "outcome": "O especialista de dados recebe um pedido sem especificação suficiente",
+          "explain": "O texto do documento não fornece com segurança filtros de tabela como período ou região. Passe explicitamente o contexto estruturado."
+        }
+      ]
+    },
+    "permissions": {
+      "prompt": "O especialista retorna um valor regional usando uma identidade com mais acesso ao Unity Catalog do que o solicitante. O que a equipe deve mudar?",
+      "choices": [
+        {
+          "label": "Mantenha a identidade privilegiada e confie que o prompt do supervisor não mencionará valores restritos.",
+          "verdict": "avoid",
+          "outcome": "Um controle de acesso é substituído por uma instrução de linguagem",
+          "explain": "O texto do prompt não impõe a autorização do Unity Catalog. Restrinja o acesso dentro do caminho do especialista."
+        },
+        {
+          "label": "Faça o caminho do especialista respeitar os direitos do solicitante e teste com um usuário restrito.",
+          "verdict": "best",
+          "outcome": "A delegação preserva os limites de dados do usuário",
+          "explain": "Uma identidade privilegiada do especialista pode expor agregados restritos. O projeto de delegação precisa definir e testar o caminho de permissões."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Deixar o supervisor inventar números de tabela em vez de delegar ao especialista Genie.
 - Rotear por descrições vagas para perguntas de dados caírem no especialista em documentos.
 - Enviar perguntas nuas sem contexto resolvido ao especialista de dados.
 - Delegar sob uma identidade privilegiada que amplia o acesso de quem chama a tabelas.
 - Mesclar discordâncias entre documento e tabela sem regra declarada de precedência.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Delegue perguntas de dados estruturados a um especialista Genie por sua interface conversacional.
 - Carregue contexto resolvido no payload do especialista e preserve valores retornados.
 - Aplique permissões de quem chama por delegação a tabelas governadas.
 - Escreva descrições de propriedade e regras de combinação para perguntas mistas.
+:::
 
 ## Resumo
 
