@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.1
 lang: pt-br
 title: 'Planejamento de varreduras: escopo, agendamento, sensibilidade e integração com desenvolvimento seguro'
 summary: Como planejar varreduras considerando janelas de negócio, posicionamento do scanner, escopo e pipeline de desenvolvimento de software.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks (CIS)
+  checked: 2026-11-23
+  expect:
+  - benchmarks
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de comércio eletrônico executou uma varredura completa em uma tarde de sexta-feira, durante o horário de maior movimento. O scanner abriu milhares de conexões ao serviço de checkout, triplicou o tempo de resposta e encheu a linha de suporte com reclamações de clientes. Separadamente, a equipe de desenvolvimento publica software duas vezes por dia, mas a varredura mensal deixa uma biblioteca vulnerável em produção por semanas. Você precisa de um plano que examine com frequência suficiente para ser útil e com cuidado suficiente para não causar impacto.
+:::
 
 ## O que você precisa saber
 
@@ -66,13 +94,13 @@ Resolva os dois problemas da empresa de comércio eletrônico.
 **1. Defina escopo e agenda.**
 
 ```text
-Scanning standard v2
-Internet-facing (shop.example.com, api.example.com): external scan weekly (Tue 03:00 UTC), plus after each release
-Internal servers: credentialed weekly, Sat 01:00-05:00 local
-Laptops: agent, continuous, report daily
-Checkout service: scan only with scanner at 5 requests/second, safe checks, never during Fri 12:00-20:00 local
-Cloud accounts: daily posture scan via API, plus on every IaC change
-Out of scope: payment processor hosted pages (contract forbids), partner API gateway
+Padrão de varredura v2
+Expostos à Internet (shop.example.com, api.example.com): varredura externa semanal (ter. 03:00 UTC), além de após cada versão
+Servidores internos: semanal com credenciais, sáb. 01:00-05:00 no horário local
+Notebooks: agente, contínuo, relatório diário
+Serviço de checkout: varrer apenas com o scanner a 5 solicitações/segundo, verificações seguras, nunca sex. 12:00-20:00 no horário local
+Contas de nuvem: varredura diária de postura via API, além de cada alteração de IaC
+Fora do escopo: páginas hospedadas pelo processador de pagamentos (proibido pelo contrato), gateway de API do parceiro
 ```
 
 **2. Posicione os scanners.** Um scanner interno na VLAN de servidores, um mecanismo remoto na rede virtual da nuvem e uma varredura externa feita por um provedor fora da rede. Uma regra de firewall permite que o endereço do scanner acesse portas de gerenciamento nos alvos e registra as conexões.
@@ -90,8 +118,8 @@ Out of scope: payment processor hosted pages (contract forbids), partner API gat
 **4. Verifique após a aplicação de patches.** Quando uma equipe implanta uma correção, examine somente aquele ativo, compare o resultado com o anterior e encerre o achado quando o scanner deixar de identificá-lo.
 
 ```text
-Finding: openssl 1.1.1k on web-04 (CVE-2021-3711)
-Rescan 2026-11-23 02:40: package openssl 3.0.13 installed -> RESOLVED
+Achado: openssl 1.1.1k em web-04 (CVE-2021-3711)
+Nova varredura 2026-11-23 02:40: pacote openssl 3.0.13 instalado -> RESOLVIDO
 ```
 
 **5. Consulte a SBOM.** Surge uma vulnerabilidade crítica em uma biblioteca. Pesquise no repositório de SBOMs.
@@ -115,22 +143,72 @@ Duas aplicações usam a biblioteca. Agora você sabe onde aplicar os patches se
 | Intensidade | O que as verificações seguras e limites de taxa protegem? |
 | Pipeline | Em qual etapa essa análise custa menos? |
 
-## Erros comuns
+:::predict O serviço de checkout fica lento durante uma varredura agendada, enquanto uma nova versão é implantada no mesmo dia. O que o responsável pela varredura deve fazer antes de retomá-la?
+Pause ou reduza a varredura conforme as condições de interrupção acordadas, avise o responsável pelo serviço e registre o horário e o impacto observado. Confirme os limites de concorrência e de solicitações do scanner; depois escolha uma janela de baixo impacto aprovada para o serviço de checkout. A versão nova também justifica uma verificação orientada por evento, mas ela deve usar um perfil seguro e um alvo autorizado de homologação ou produção. Verifique o alcance do scanner e o escopo antes de interpretar a ausência de resultados. Mantenha o processador de pagamentos e outros sistemas de terceiros excluídos, a menos que o contrato e o responsável autorizem explicitamente os testes. Após ajustar e executar a varredura, compare a integridade do serviço com a cobertura do scanner, documente as verificações adiadas e agende-as em vez de contar o trabalho interrompido como concluído.
+:::
 
+```oca-lab
+{
+  "id": "cysa-scan-plan-branch-01",
+  "type": "branch",
+  "title": "Retome uma varredura que causou impacto",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O tempo de resposta do checkout aumenta durante uma varredura autorizada e o responsável relata impacto para os clientes. O que o responsável pela varredura deve fazer?",
+      "choices": [
+        {
+          "label": "Pause ou limite a taxa conforme o plano de interrupção, avise o responsável e registre o impacto.",
+          "verdict": "best",
+          "outcome": "O serviço é protegido e a interrupção da varredura fica documentada.",
+          "explain": "A condição de interrupção acordada existe para limitar danos operacionais.",
+          "next": "second"
+        },
+        {
+          "label": "Continue na mesma taxa até que todas as verificações terminem.",
+          "verdict": "avoid",
+          "outcome": "O impacto para os clientes pode continuar ou aumentar.",
+          "explain": "A busca por completude não justifica ignorar os controles aprovados de impacto no serviço."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A varredura foi interrompida e há uma nova versão agendada. Como a avaliação restante deve ser planejada?",
+      "choices": [
+        {
+          "label": "Marque a varredura como concluída porque o scanner gerou um relatório.",
+          "verdict": "avoid",
+          "outcome": "O relatório pode ocultar cobertura incompleta.",
+          "explain": "Uma avaliação interrompida precisa de registros explícitos de cobertura e acompanhamento."
+        },
+        {
+          "label": "Acorde uma janela e um perfil mais seguros, verifique o escopo e registre e execute as verificações adiadas.",
+          "verdict": "best",
+          "outcome": "A equipe retoma o trabalho com carga controlada e registro claro da cobertura.",
+          "explain": "A varredura reagendada precisa considerar a sensibilidade do serviço e a alteração da versão."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Examinar durante o horário de pico.** Combine janelas e limites de taxa com os responsáveis pelo serviço.
 - **Deixar que firewalls ocultem alvos.** Um scanner mal posicionado pode produzir um relatório tranquilo e falsa confiança.
 - **Interromper builds por qualquer achado médio.** As equipes podem contornar a barreira. Interrompa pelos problemas importantes e acompanhe os demais.
 - **Não ter SBOM ou inventário.** Sem isso, não é possível localizar sistemas afetados quando uma falha de biblioteca é anunciada.
 - **Examinar terceiros sem permissão.** Consulte contratos e a política do provedor.
 - **Nunca verificar as correções.** Um chamado encerrado é uma afirmação. Uma nova varredura é uma evidência.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Crie um plano de varredura com escopo, frequência, janela, posicionamento e intensidade.
 - Explique em que etapa do pipeline cada tipo de varredura se encaixa.
 - Descreva por que a correção deve ser seguida por uma varredura de verificação.
 - Reconheça como firewalls, largura de banda e sensibilidade afetam os resultados.
 - Identifique limites legais e contratuais para varreduras.
+:::
 
 ## Resumo
 

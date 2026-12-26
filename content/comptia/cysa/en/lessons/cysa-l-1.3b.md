@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A web server's access log is 3 GB. Someone says the server was probed from a single address for two days, and wants the list of every URL that returned a 200 to that address, sorted by size, in the next hour. The SIEM only retains seven days and the export is flat text. You can open the file in an editor and scroll, or you can spend five minutes with `grep`, `awk`, `sort` and a regular expression. Analysts who can write small queries and scripts turn hours into minutes and can repeat the work on the next incident.
+:::
 
 ## What you need to know
 
@@ -146,22 +146,75 @@ Defanging (`203[.]0[.]113[.]50`, `hxxp://`) prevents accidental clicks when you 
 | Decode obfuscation | base64, hex, regex | Multiple layers, wrong character set |
 | Repeat over many items | Script | Secrets, rate limits, error handling |
 
-## Common pitfalls
+:::predict Evidence: a Linux auth log contains 1,842 failed password records for one source, but a separate search finds no accepted login from that source. What can the analyst conclude and what is the next check?
+The records support a concentrated failed-login pattern, not a successful compromise. Confirm the time range and log coverage, then check other authentication sources and related accounts for a success or follow-on activity. Preserve the query and its scope so another analyst can reproduce the result.
+:::
+```oca-lab
+{
+  "id": "cysa-13b-auth-log-review",
+  "type": "branch",
+  "title": "Review a failed login pattern",
+  "start": "failures",
+  "nodes": {
+    "failures": {
+      "prompt": "A log query finds many failed password records from one source. What should the analyst do before describing the event?",
+      "choices": [
+        {
+          "label": "Confirm the log format, time range, and collection coverage, then preserve the query and counts.",
+          "verdict": "best",
+          "outcome": "The failure pattern is documented with its evidence scope.",
+          "explain": "Field assumptions and missing intervals can change what a count means.",
+          "next": "success"
+        },
+        {
+          "label": "Call it a confirmed account compromise based only on the failed records.",
+          "verdict": "avoid",
+          "outcome": "The report overstates what the evidence establishes.",
+          "explain": "Failed authentication does not demonstrate a successful login."
+        }
+      ]
+    },
+    "success": {
+      "prompt": "The failure query is validated and no accepted login appears in that file. What is the best next check?",
+      "choices": [
+        {
+          "label": "Check other authentication sources and related account activity for the same period.",
+          "verdict": "best",
+          "outcome": "The analyst can report whether additional evidence supports access and identify source gaps.",
+          "explain": "One file may not contain every authentication path or follow-on event."
+        },
+        {
+          "label": "Treat the empty result as proof that no login succeeded anywhere.",
+          "verdict": "avoid",
+          "outcome": "The conclusion exceeds the search coverage.",
+          "explain": "An empty result applies only to the searched source and time range."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked example: making a log query reviewable
+
+An incident lead asks whether a burst of failed logons came before an account's successful access. Before filtering, copy the original log to the approved analysis location and record its hash. Confirm the source's timestamp format, time zone, and fields by inspecting representative lines. Run a narrow query for the account and incident window, then save the command and output. Search for both failure and success events, because counting failures alone cannot answer whether access followed. If the source rotates during the window, locate the adjacent files and check collection status. Compare the source address with other accounts only when that comparison is within the approved investigation scope. A large count from one address may reflect an automated service or a user error, so include nearby successful events and account context. Report the exact source, dates, query criteria, and whether relevant logs were unavailable. This lets a second analyst reproduce the result and prevents an empty search from being presented as proof that access did not happen.
+
+:::warning Common pitfalls
 - **Assuming field positions.** Confirm the log format before using `$9` or `$10`. Custom log formats shift fields.
 - **Over-greedy regular expressions.** A pattern that matches too much floods you with false matches. Test on a small sample and anchor where possible.
 - **Running samples to see what happens.** Use `strings`, `file` and a sandbox, never a double click on a workstation.
 - **Pasting live indicators.** Defang URLs and IPs in tickets and chats.
 - **Editing the only copy of evidence.** Work on a copy and record the hash of the original.
 - **Leaving credentials in scripts.** Rotate any key that ever touched a shared repository.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read a short command or query and say what it returns.
 - Pick the right technique to extract, count, decode or identify something from log data.
 - Explain why hashes, `file` checks and strings analysis are safe first steps for unknown files.
 - Recognize regex fragments for IP addresses, domains and hashes.
 - Describe the value of scripting and version-controlled queries for consistent, repeatable analysis.
+:::
 
 ## Summary
 

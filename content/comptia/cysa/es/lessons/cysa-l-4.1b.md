@@ -1,14 +1,43 @@
 ---
 id: cysa-l-4.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.1
 lang: es
 title: Métricas de gestión de vulnerabilidades, SLA y participación de responsables
-summary: Cómo diseñar SLA de corrección, elegir y calcular métricas, crear paneles que impulsen acciones y colaborar con responsables de activos, proveedores y dirección para mantener las correcciones en marcha.
+summary: Cómo diseñar SLA de corrección, elegir y calcular métricas, crear paneles que impulsen acciones y colaborar con responsables de activos,
+  proveedores y dirección para mantener las correcciones en marcha.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-24
+  expect:
+  - patch management
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - service level agreement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Seis meses después de implantar los nuevos informes del hospital, el CIO pide al responsable de vulnerabilidades definir SLA de corrección, incluirlos en los acuerdos de servicio de TI y presentar un panel en la reunión mensual de operaciones. Los líderes de equipo temen que los SLA sean imposibles y que el panel se use para culparlos. El responsable debe diseñar objetivos y métricas justos, medibles y útiles para mejorar la seguridad.
+:::
 
 ## Lo que necesita saber
 
@@ -68,19 +97,19 @@ Las métricas son más útiles cuando motivan decisiones: aprobar ventanas de ma
 ## Cómo funciona en la práctica
 
 ```text
-SLA policy v1 (approved by CIO)
-  - Clock starts at first detection; stops at verified fix in rescan
-  - Emergency 72h, Critical 15d, High 30d, Medium 90d
-Monthly dashboard (operations meeting)
-  Team        Open crit  SLA attain  MTTR crit  Overdue >90d  Exceptions (expired)
-  Servers          4        88%        11 d          2              5 (0)
-  Network          1        92%         9 d          0              2 (0)
-  Clinical eng.    9        40%        48 d         14             12 (3)
-  Web              0       100%         6 d          0              0 (0)
-Actions
-  - Clinical engineering: vendor meeting on device patch program; renew 3 expired exceptions
-    with updated compensating controls or escalate to risk committee
-  - Servers: standard change approved for monthly OS patching -> expected MTTR 8 d
+Política de SLA v1 (aprobada por CIO)
+  - El reloj comienza con la primera detección y se detiene con la corrección verificada en un nuevo análisis
+  - Emergencia 72h, crítico 15d, alto 30d, medio 90d
+Panel mensual (reunión de operaciones)
+  Equipo        Críticos abiertos  Cumplimiento de SLA  MTTR crítico  Vencidos >90d  Excepciones (vencidas)
+  Servidores          4        88%        11 d          2              5 (0)
+  Red                  1        92%         9 d          0              2 (0)
+  Ingeniería clínica  9        40%        48 d         14             12 (3)
+  Web                 0       100%         6 d          0              0 (0)
+Acciones
+  - Ingeniería clínica: reunión con el proveedor sobre el programa de parches de dispositivos; renovar 3 excepciones vencidas
+    con controles compensatorios actualizados o escalar al comité de riesgos
+  - Servidores: cambio estándar aprobado para parches mensuales del sistema operativo -> MTTR previsto 8 d
 ```
 
 Calcular MTTR de un equipo es sencillo cuando se exportan los datos:
@@ -108,20 +137,34 @@ Registre sus propuestas y la decisión tomada.
 
 Publique los cambios acordados en el siguiente panel mensual para que todos puedan verlos.
 
-## Errores habituales
+### Ejemplo trabajado: interpretar una métrica antes de cambiar un SLA
 
+Un panel mensual informa 40 hallazgos abiertos de ingeniería clínica, frente a 25. Al mismo tiempo, la cobertura de análisis autenticado aumentó del 62 por ciento al 91 por ciento porque se corrigieron credenciales para varios segmentos de dispositivos. El gerente debe mostrar ese cambio de alcance junto al recuento. El total nuevo representa trabajo importante, pero compararlo con el mes anterior como si se hubieran medido los mismos activos induciría a error.
+
+El equipo separa luego los hallazgos por nivel de riesgo, antigüedad, importancia del servicio y estado de excepción. Tres hallazgos críticos afectan dispositivos con un proceso de mantenimiento controlado por el proveedor. El responsable del activo confirma la siguiente ventana de servicio aprobada y aporta la referencia de soporte del proveedor. El responsable de vulnerabilidades registra un plan de acción fechado, identifica a quien lo ejecutará y revisa si siguen vigentes los controles de aislamiento y supervisión existentes. Cada excepción tiene aprobador y fecha de vencimiento. El panel puede mostrar que los elementos siguen abiertos y explicar la restricción administrada.
+
+Antes de proponer un SLA más estricto, el gerente revisa la definición del reloj y los tiempos recientes de corrección verificada del equipo. El reloj comienza con la detección y termina después de confirmar la corrección, no cuando se marca completo el ticket. Las medias se muestran junto con el recuento y los intervalos de antigüedad porque unos pocos casos pueden hacer que una media parezca mejor o peor que la cola real. El cumplimiento de SLA se presenta junto con la cobertura de análisis para que los equipos no parezcan exitosos por dejar activos sin revisar.
+
+En la reunión de operaciones, el gerente solicita una decisión de coordinación con el proveedor y una ventana de mantenimiento recurrente. El siguiente informe mostrará si la ventana redujo el riesgo vencido y si la cobertura se mantuvo alta. Si cambian las definiciones o el alcance, el panel anota la fecha y el motivo y presenta un período con resultados comparables de antes y después.
+
+:::predict Un panel muestra que aumentaron los hallazgos abiertos del equipo de ingeniería clínica después de que un análisis autenticado llegara a dispositivos no vistos antes, mientras el tiempo medio de corrección se mantuvo estable; ¿qué debe explicar el gerente?
+Separa el cambio de cobertura del rendimiento de corrección, muestra el alcance anterior y el ampliado e informa del riesgo verificado según la antigüedad y la criticidad del activo. El recuento mayor puede reflejar mejor visibilidad en lugar de una respuesta peor, pero los hallazgos recién descubiertos aún necesitan responsables y prioridades. Mantenga constantes las definiciones y las ventanas de medición, divulgue cómo se cuentan las excepciones y no compare equipos distintos sin contexto. Use la revisión para identificar una decisión, como una ventana de mantenimiento del proveedor o más recursos de análisis. Las métricas deben aclarar el riesgo y los pasos siguientes, no premiar una cobertura incompleta.
+:::
+
+:::warning Errores habituales
 - **Definir SLA sin considerar explotación ni exposición.**
 - **Detener los plazos al cerrar tickets** en vez de al verificar la corrección con otro escaneo.
 - **Usar demasiadas métricas** que nadie lee.
 - **Usar los paneles para culpar a equipos**, lo que fomenta ocultar activos.
 - **Mantener excepciones sin vencimiento ni revisión.**
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Diseñe SLA de corrección según el riesgo.
 - Calcule e interprete MTTR, cumplimiento del SLA, antigüedad de pendientes y cobertura.
 - Cree paneles e informes que motiven acciones.
 - Colabore con responsables, proveedores y dirección, y gestione excepciones.
+:::
 
 ## Resumen
 

@@ -1,14 +1,47 @@
 ---
 id: cysa-l-1.5
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.5
 lang: ja
 title: セキュリティ運用の効率化とプロセス改善
 summary: 標準プロセス、自動化、プレイブック、ツール連携、指標により、小規模なSOCが少ないミスでより多くのアラートを処理する方法を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: Security orchestration, automation, and response (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - orchestration
+- url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+  title: Federal Government Cybersecurity Incident and Vulnerability Response Playbooks (CISA)
+  checked: 2026-11-23
+  expect:
+  - playbooks
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - performance
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations (NIST)
+  checked: 2026-11-23
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 SOCは8人のアナリストで1日に約420件のアラートをクローズしています。その半数は偽陽性で、4分の1は同じ4つの手動検索が必要です。アナリストは午前中、IPアドレスを5つのブラウザータブへコピーしています。先月、本物の侵入アラートが重複アラートに埋もれて19時間待たされました。経営陣は人員を増やさずにトリアージ時間を短縮するよう求めています。答えはプロセス改善、標準化、自動化の組み合わせと、その効果を測る方法です。
+:::
 
 ## 知っておくべきこと
 
@@ -63,17 +96,17 @@ SOCは8人のアナリストで1日に約420件のアラートをクローズし
 **2. プレイブックを書く。**
 
 ```text
-Trigger: user clicks "Report phish" -> mailbox rule delivers to phish@
-1. Extract sender, headers, URLs, attachments (automated)
-2. Enrich: URL reputation, attachment hash verdict, sandbox detonation (automated)
-3. Search: other recipients of same message ID or subject within 7 days (automated)
-4. Decide:
-     verdict malicious  -> step 5
-     verdict clean      -> reply to user, close
-     verdict unknown    -> route to analyst
-5. Respond: purge from all mailboxes (approval if > 50 recipients), block URL and sender,
-   list users who clicked, force password reset for credential entry
-6. Document: ticket updated, metrics tagged, detection rule candidate noted
+起点: ユーザーが「報告書フィッシング」をクリック -> メールボックスルールがフィッシング@へ配送
+1. 送信者、ヘッダー、URL、添付ファイルを抽出 (自動)
+2. 強化: URL 評判、添付ファイルハッシュ判定、サンドボックス実行 (自動)
+3. 検索: 7日以内に同じメッセージ IDまたは件名を受信した他の受信者 (自動)
+4. 判定:
+     判定悪意あり -> 手順 5
+     判定問題なし -> ユーザーに返信し終了
+     判定不明 -> 分析担当者へ送る
+5. 対応: 全メールボックスから削除 (受信者が50超なら承認)、URLと送信者を遮断し、
+   クリックしたユーザーを一覧化し、認証情報入力者にはパスワードリセットを強制
+6. 記録: チケット更新、指標にタグ付け、検出ルール候補を記載
 ```
 
 **3. 自動手順を実装する。** SOARワークフローから、手順1ではメールゲートウェイAPIを、手順2ではサンドボックスAPIを呼び出します。
@@ -94,22 +127,26 @@ POST /api/v1/messages/search
 
 誰も理解していないルール、気付かれずに失敗する連携、期限のない許可リストはすべて負債です。使っていないルールを廃止し、連携をテストし、許可リストを見直す定期レビューを設けます。
 
-## よくある落とし穴
+:::predict フィッシングワークフローで中央値終了時間が47分から12分に短縮しましたが、確認で分析担当者が判定を確認する前に1通が37 メールボックスから一括削除されたと分かりました。改善は成功ですか。何を変えるべきですか？
+速度指標は改善しましたが、ワークフローの判断境界に危険があります。自動抽出、情報の補強、受信者検索、チケット更新は維持します。広範な一括削除など影響の大きい対応前に確認済み判定を必須にし、ケースに承認記録を残します。誤一括削除と悪性メッセージの見逃しを含め、応答時間と対応精度を測定します。判定基準が飛ばされた理由を調べ対応手順書を更新してバージョン管理します。修正版ワークフローを代表的な過去ケースでステージング環境でのテストします。承認サービスまたは情報の補強情報源が使えない場合、欠落データを問題なし結果とみなさず、文書化された手動プロセスへ回します。
+:::
 
+:::warning よくある落とし穴
 - **標準化の前に自動化する。** アナリストが5通りの方法でアラートを処理している場合、プレイブックはそのうち1つを根拠なく選ぶことになります。
 - **封じ込めを自動化しすぎる。** CFOに関する偽陽性でアカウントが自動無効化されれば大問題です。承認や確度のしきい値を設けます。
 - **速度だけを測る。** 速く誤ることは、遅くても正しいより悪い結果です。速度と品質の指標を追います。
 - **アナリストの疲弊を無視する。** ノイズと反復作業は離職につながります。手作業を意図的に減らします。
 - **責任者を置かない。** プレイブックは古くなります。責任者と見直し日を決めます。
 - **気付かれない障害。** 情報拡充を停止してもアラートを出さない連携では、アナリストが空の状況情報を信頼することになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 自動化に適した作業と、人の判断が必要な作業を見分けます。
 - プレイブック、実行手順書、SOAR、情報拡充の役割を説明します。
 - 適切な指標を選び、誤解を招く要因を考慮して解釈します。
 - 標準化、調整、優先順位付け、レビューというプロセス改善手順を説明します。
 - 大規模な誤自動化やツール依存など、自動化のリスクを認識します。
+:::
 
 ## まとめ
 

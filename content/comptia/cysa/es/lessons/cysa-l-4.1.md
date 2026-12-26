@@ -1,14 +1,43 @@
 ---
 id: cysa-l-4.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.1
 lang: es
 title: Informes y comunicación en la gestión de vulnerabilidades
-summary: Cómo comunicar hallazgos de vulnerabilidad a distintas audiencias, crear planes de acción, gestionar impedimentos como sistemas heredados y restricciones del negocio, y usar métricas y SLA para medir el progreso.
+summary: Cómo comunicar hallazgos de vulnerabilidad a distintas audiencias, crear planes de acción, gestionar impedimentos como sistemas heredados
+  y restricciones del negocio, y usar métricas y SLA para medir el progreso.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - service level agreement
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-24
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El escaneo mensual de vulnerabilidades de un hospital produce un PDF de 600 páginas con 14.000 hallazgos. Se envía a todos los equipos de TI, pero nada cambia: el equipo de servidores dice que la lista es ilegible, ingeniería clínica afirma que sus dispositivos médicos «no se pueden parchear» y el CIO hace una pregunta sencilla que nadie puede contestar: «¿Estamos mejorando o empeorando?». El responsable de gestión de vulnerabilidades debe convertir datos sin procesar en informes y planes que impulsen acciones.
+:::
 
 ## Lo que necesita saber
 
@@ -77,17 +106,17 @@ Las plataformas de escaneo y gestión de tickets pueden generar informes para re
 Nuevo formato de informes del hospital:
 
 ```text
-Executive one-pager (monthly)
-  - Critical findings on internet-facing systems: 12 -> 3 (target 0)
-  - SLA compliance: critical 71% (target 95%), high 64% (target 90%)
-  - Top risks: 4 medical device models on unsupported OS (segmented, vendor plan due Q2)
-  - Decision needed: approve weekend maintenance window for imaging servers
-Owner reports (weekly, from the scanner, filtered by owner tag)
-  - Server team: 38 hosts need the November OS update -> one change ticket closes 4,100 findings
-  - Web team: TLS configuration fixes on 6 sites
-Exceptions register
-  - Infusion pump fleet: vendor-controlled; compensating controls: isolated VLAN,
-    allow-list firewall, IDS monitoring; owner: clinical engineering; expires 2027-03-31
+Resumen ejecutivo de una página (mensual)
+  - Hallazgos críticos en sistemas expuestos a Internet: 12 -> 3 (objetivo 0)
+  - Cumplimiento de SLA: crítico 71% (objetivo 95%), alto 64% (objetivo 90%)
+  - Riesgos principales: 4 modelos de dispositivos médicos con sistema operativo sin soporte (segmentados; plan del proveedor previsto para Q2)
+  - Decisión necesaria: aprobar una ventana de mantenimiento de fin de semana para servidores de imágenes
+Informes de responsables (semanales, desde el analizador, filtrados por etiqueta de responsable)
+  - Equipo de servidores: 38 hosts necesitan la actualización del sistema operativo de noviembre -> un ticket de cambio cierra 4,100 hallazgos
+  - Equipo Web: correcciones de configuración TLS en 6 sitios
+Registro de excepciones
+  - Flota de bombas de infusión: controlada por proveedor; controles compensatorios: VLAN aislada,
+    cortafuegos de lista permitida y supervisión de IDS; responsable: ingeniería clínica; vence 2027-03-31
 ```
 
 ### Comunicación eficaz
@@ -108,20 +137,34 @@ Mantenga las notas breves y basadas en hechos.
 
 Guárdelas con el informe del responsable para que sea fácil encontrar el historial de acuerdos.
 
-## Errores habituales
+### Ejemplo trabajado: convertir los resultados de análisis en un plan de acción
 
+Un informe de vulnerabilidades de un hospital contiene detecciones duplicadas, nombres de host antiguos y hallazgos de sistemas clínicos con distintas ventanas de mantenimiento. El analista de seguridad valida primero que cada activo siga activo y lo asigna a su responsable actual. Los registros duplicados solo se agrupan cuando se refieren al mismo problema subyacente en el mismo activo. El analista conserva la exportación de origen para que el resumen se pueda rastrear hasta la evidencia del análisis.
+
+El responsable de operaciones necesita trabajo que pueda programar. El analista agrupa los hallazgos confirmados por responsable e identifica cuáles están expuestos a Internet, cuáles afectan servicios confidenciales y cuáles tienen restricciones operativas registradas en el inventario de activos. Cada acción incluye el host verificado, el identificador del hallazgo, la fecha de detección, el vínculo a la evidencia, la corrección o el paso de evaluación propuesto y una fecha límite solicitada según el proceso de riesgos aprobado. Si el resultado del analizador requiere validación manual, se indica como tarea de validación y no como exposición confirmada.
+
+La vista ejecutiva usa unas pocas medidas estables: hallazgos críticos por servicio empresarial, elementos de alto riesgo vencidos, brechas de cobertura y excepciones próximas a vencer. Explica los cambios de alcance si se añadió una clínica o una clase de activos desde el mes anterior. La dirección ve la decisión necesaria, como una ventana de mantenimiento o una escalación al proveedor, mientras que los responsables técnicos reciben los detalles para actuar.
+
+El analista sigue cada respuesta en el sistema de tickets. Un ticket cerrado no se cuenta como resuelto hasta que la verificación acordada confirme que desapareció el hallazgo o que se aprobó formalmente una excepción. El siguiente informe indica qué cambió, qué queda pendiente y quién responde por el paso siguiente. Así, el informe se convierte en un ciclo de control y no en una instantánea mensual.
+
+:::predict El informe mensual de análisis muestra 18 hallazgos críticos, pero seis pertenecen a un grupo de activos retirado y cuatro tienen excepciones aprobadas; ¿qué debe enviar el analista al responsable de operaciones?
+Primero concilie el alcance y el estado de las excepciones; después envíe al responsable una lista breve de hallazgos verificados y accionables, con el activo afectado, la fecha de evidencia, la relevancia empresarial, el siguiente paso recomendado y la fecha límite. Mantenga el resumen ejecutivo centrado en el riesgo restante y las decisiones necesarias. No elimine registros en silencio: explique cómo se trataron los activos retirados y las excepciones para que los totales sigan siendo rastreables. Pida al responsable de activos que confirme la propiedad de cualquier sistema incierto y derive la aceptación de riesgo al aprobador autorizado. El informe debe ayudar a quien lo lee a tomar una decisión, no obligarlo a interpretar filas sin procesar del analizador.
+:::
+
+:::warning Errores habituales
 - **Enviar a todos los resultados sin procesar del escáner.**
 - **Informar solo CVSS** sin posibilidad de explotación ni contexto del activo.
 - **Omitir responsables y fechas** en los planes de acción.
 - **Mantener excepciones permanentes** sin vencimiento ni controles compensatorios.
 - **Usar métricas que premian cerrar hallazgos fáciles** mientras los críticos envejecen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Adapte los informes a ejecutivos, responsables de activos, auditores y proveedores.
 - Prepare planes de acción con responsables, fechas y verificación.
 - Identifique impedimentos y respuestas posibles, incluida la aceptación del riesgo.
 - Use métricas, KPI y SLA, como MTTR y cumplimiento del SLA.
+:::
 
 ## Resumen
 

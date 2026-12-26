@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.4b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.4
 lang: pt-br
 title: Construção de um programa de gerenciamento de vulnerabilidades
 summary: Ciclo de vida, papéis, políticas, métricas e tratamento de casos especiais que transformam varreduras em um programa funcional.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Há dois anos, a empresa comprou um scanner. Hoje, a ferramenta gera um relatório mensal que vai para uma caixa compartilhada que ninguém lê. O auditor pergunta quem é responsável pelas correções, quais são as metas e como a organização sabe se a quantidade de achados críticos está diminuindo. Há uma ferramenta, mas não há um programa. Esta lição explica como transformar varreduras em um programa de gerenciamento de vulnerabilidades: funções, políticas, ciclo, métricas e tratamento de casos difíceis.
+:::
 
 ## O que você precisa saber
 
@@ -72,29 +100,29 @@ Lance o programa em 90 dias.
 **Dias 1 a 30: estrutura inicial.**
 
 ```text
-- Inventory: reconcile network discovery, CMDB, cloud accounts and endpoint management.
-  Result: 4,820 assets, 3,970 in CMDB, 850 added; 61 with no owner -> escalate.
-- Policy v1: approved by CISO and CIO.
-- Roles: system owner named for each of 40 business services.
-- Scanner: credentialed profiles built per asset class; coverage baseline measured at 71 percent.
+- Inventário: reconciliar descoberta de rede, CMDB, contas de nuvem e gerenciamento de endpoints.
+  Resultado: 4,820 ativos, 3,970 na CMDB, 850 adicionados; 61 sem proprietário -> escalar.
+- Política v1: aprovada pelo CISO e CIO.
+- Funções: proprietário do sistema nomeado para cada um dos 40 serviços de negócio.
+- Scanner: perfis com credenciais criados por classe de ativo; cobertura de referência medida em 71 por cento.
 ```
 
 **Dias 31 a 60: operação.**
 
 ```text
-- Weekly scan cycle; P1 and P2 findings opened as tickets automatically, assigned by asset owner.
-- SLA table published:
-    P1 48 hours   P2 7 days   P3 14 days   P4 30 days   P5 90 days
-- Weekly 30-minute review with IT operations on P1 and P2 items.
-- Exception process live: form, approver, expiry, compensating controls required.
+- Ciclo semanal de varredura; achados P1 e P2 abertos automaticamente como chamados e atribuídos pelo proprietário do ativo.
+- Tabela de SLA publicada:
+    P1 48 horas   P2 7 dias   P3 14 dias   P4 30 dias   P5 90 dias
+- Revisão semanal de 30 minutos com operações de TI sobre itens P1 e P2.
+- Processo de exceção ativo: formulário, aprovador, expiração e controles compensatórios obrigatórios.
 ```
 
 **Dias 61 a 90: melhoria.**
 
 ```text
-- Dashboard: coverage 93 percent, P1 SLA met 88 percent, 14 expired exceptions.
-- Root cause: 60 percent of recurring findings come from two base images; fixed in the build pipeline.
-- Executive report: backlog of criticals down from 410 to 126; KEV exposure down to 2 items with approved exceptions.
+- Painel: cobertura 93 por cento, SLA P1 cumprido em 88 por cento, 14 exceções expiradas.
+- Causa raiz: 60 por cento dos achados recorrentes vêm de duas imagens base; corrigido no pipeline de build.
+- Relatório executivo: backlog de críticos caiu de 410 para 126; exposição a KEV caiu para 2 itens com exceções aprovadas.
 ```
 
 **Exemplo de automação de chamados** (sintaxe genérica):
@@ -134,22 +162,38 @@ Uma vez por trimestre, o responsável por vulnerabilidades e o diretor de TI ana
 | Gerenciado | Métricas, exceções, automação e varredura no pipeline |
 | Otimizado | Classificação baseada em risco e inteligência de ameaças, cobertura contínua, feedback para engenharia |
 
-## Erros comuns
+### Exemplo resolvido: diagnosticar uma melhoria enganosa
 
+Na revisão trimestral, o gerente de segurança percebe que as constatações em aberto caíram em um terço. O painel sugere progresso, mas a equipe de endpoints mudou recentemente o método de autenticação e duas contas de nuvem foram excluídas durante uma migração. O gerente compara os resultados da varredura com o inventário de ativos aprovado e nota que a cobertura caiu ao mesmo tempo que a contagem de constatações. A primeira tarefa é determinar se os ativos ausentes foram desativados, movidos ou simplesmente deixaram de ser avaliados.
+
+Os responsáveis pelos ativos confirmam que um segmento de teste antigo foi desativado. A equipe da plataforma em nuvem informa que as duas contas ainda hospedam cargas de produção, portanto sua ausência é uma lacuna de cobertura. O gerente designa alguém para restaurar o acesso do scanner pelo processo aprovado de credenciais e registra as datas em que as contas ficaram invisíveis. As constatações dos sistemas cobertos continuam válidas, mas o total não pode ser comparado diretamente com o trimestre anterior antes de entender o escopo. O relatório apresenta a mudança real de cobertura junto à tendência das constatações.
+
+Em seguida, o programa verifica as demais etapas do ciclo de vida. A descoberta de ativos identifica o que existe. Uma política define a frequência das avaliações e os responsáveis. A varredura produz observações que os analistas validam e priorizam. As equipes de correção aplicam patches ou controles aprovados. Uma nova varredura comparável verifica o resultado, enquanto a governança revisa itens atrasados e exceções. Se alguma etapa ficar sem responsável, o processo pode parar mesmo com as ferramentas de varredura em execução.
+
+Para as contas restauradas, a equipe de segurança valida uma pequena amostra autorizada antes de agendar a avaliação completa. O responsável pela nuvem revisa as constatações e confirma o contexto do serviço. Cada item aceito recebe um chamado, prazo baseado em risco e responsável pela correção. Após as mudanças, a equipe verifica os mesmos recursos novamente e registra se a constatação original foi eliminada. Se persistir, o responsável e o analista investigam juntos a configuração e as evidências do scanner, em vez de encerrar e reabrir o chamado repetidamente.
+
+O resumo trimestral separa cobertura, novas constatações, encerramentos validados, idade do trabalho atrasado, recorrências e exceções próximas da expiração. O gerente explica que a queda inicial foi causada em parte pela falta de visibilidade e, depois, informa a melhoria observada após a recuperação da cobertura. Isso oferece à liderança um relato mais confiável e estabelece uma linha de base clara para a próxima revisão. Agora a equipe pode avaliar se a correção está ficando mais rápida sem ocultar sistemas que precisam de atenção.
+
+:::predict Uma varredura mensal mostra menos constatações, mas várias unidades de negócio deixaram de informar ativos ao scanner. O programa de vulnerabilidades melhorou?
+Não há evidências suficientes para essa conclusão. Compare a cobertura da varredura com o inventário, identifique segmentos e responsáveis ausentes e restaure a cobertura autorizada antes de interpretar a contagem menor. Informe tanto a tendência das constatações quanto a porcentagem de ativos conhecidos avaliados. Um total menor pode refletir perda de visibilidade, não redução de risco; portanto, acompanhe a cobertura junto ao tempo de correção e às constatações recorrentes.
+:::
+
+:::warning Erros comuns
 - **Examinar sem definir responsáveis.** Achados sem alguém encarregado de corrigir viram decoração do painel.
 - **Definir SLAs sem acordo.** Metas impostas somente pela segurança fracassam. Negocie com operações e gerência.
 - **Contar achados em vez de riscos.** Uma queda no total pode esconder aumento de itens no KEV.
 - **Não controlar exceções.** Exceções permanentes enfraquecem o programa.
 - **Ignorar nuvem e ativos de terceiros.** Invasores não respeitam o escopo do scanner.
 - **Relatar somente à segurança.** Executivos e responsáveis precisam de visões próprias dos dados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva as etapas do ciclo de gerenciamento de vulnerabilidades e as responsabilidades de cada equipe.
 - Explique políticas, SLAs, exceções e métricas como componentes do programa.
 - Trate casos especiais: zero-day, sistemas legados, terceiros, nuvem e OT.
 - Escolha métricas que mostrem progresso real.
 - Relacione o programa a conceitos de risco e governança.
+:::
 
 ## Resumo
 

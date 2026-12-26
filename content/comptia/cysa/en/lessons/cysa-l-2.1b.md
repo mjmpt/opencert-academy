@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An e-commerce company ran a full scan on a Friday afternoon, the busiest sales hour of the week. The scanner opened thousands of connections to the checkout service, response times tripled and the support line filled with customer complaints. Separately, the development team ships twice a day, and the monthly scan means a vulnerable library can sit in production for weeks. You need a plan that scans often enough to be useful and carefully enough to be safe.
+:::
 
 ## What you need to know
 
@@ -134,22 +134,72 @@ Two applications use it. You know where to patch without scanning the whole esta
 | Intensity | What do safe checks and rate limits protect? |
 | Pipeline | Which stage finds this cheapest? |
 
-## Common pitfalls
+:::predict The checkout service slows during a scheduled scan, while a new release is deployed the same day. What should the scan owner do before resuming?
+Pause or reduce the scan according to the agreed stop conditions, notify the service owner, and record the time and observed impact. Confirm the scanner's concurrency and request limits, then choose a low-impact window approved for the checkout service. The release also warrants an event-driven check, but it should use a safe profile and an authorized staging or production target. Verify scanner reachability and scope before interpreting a quiet result. Keep the payment processor and other third-party systems excluded unless the contract and owner explicitly authorize testing. After the adjusted scan, compare service health and scan coverage, document any deferred checks, and schedule them rather than counting interrupted work as complete.
+:::
 
+```oca-lab
+{
+  "id": "cysa-scan-plan-branch-01",
+  "type": "branch",
+  "title": "Recover a disruptive scan",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Checkout response time rises during an authorized scan and the owner reports customer impact. What should the scan owner do?",
+      "choices": [
+        {
+          "label": "Pause or throttle according to the stop plan, notify the owner, and record the impact.",
+          "verdict": "best",
+          "outcome": "The service is protected and the scan interruption is documented.",
+          "explain": "The agreed stop condition exists to limit operational harm.",
+          "next": "second"
+        },
+        {
+          "label": "Continue at the same rate until every check finishes.",
+          "verdict": "avoid",
+          "outcome": "Customer impact may continue or increase.",
+          "explain": "Completeness does not justify ignoring the approved service impact controls."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The scan was interrupted and a new release is scheduled. How should the remaining assessment be planned?",
+      "choices": [
+        {
+          "label": "Mark the scan complete because the scanner produced a report.",
+          "verdict": "avoid",
+          "outcome": "The report may conceal incomplete coverage.",
+          "explain": "An interrupted assessment needs explicit coverage and follow-up records."
+        },
+        {
+          "label": "Agree on a safer window and profile, verify scope, then record and run any deferred checks.",
+          "verdict": "best",
+          "outcome": "The team resumes with controlled load and a clear coverage record.",
+          "explain": "A rescheduled scan must account for service sensitivity and the release change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Scanning at peak business time.** Agree windows and rate limits with service owners.
 - **Firewalls hiding targets.** A scan from the wrong place produces a quiet report and false confidence.
 - **Failing builds on every medium finding.** Teams will find ways around the gate. Fail on what matters, track the rest.
 - **No SBOM or inventory.** You cannot find affected systems when a library flaw is announced.
 - **Scanning third parties without permission.** Check contracts and provider policy.
 - **Never verifying fixes.** A closed ticket is a claim. A rescan is proof.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build a scan plan from scope, frequency, window, placement and intensity.
 - Explain where in a development pipeline each type of scan fits.
 - Describe why verification scans follow remediation.
 - Recognize how firewalls, bandwidth and sensitivity settings affect scan results.
 - Identify the legal and contractual boundaries of scanning.
+:::
 
 ## Summary
 

@@ -1,14 +1,42 @@
 ---
 id: cysa-l-4.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.1
 lang: ja
 title: 脆弱性管理の指標、SLA、関係者との連携
 summary: 修正SLAの設計、脆弱性管理指標の選択と計算、行動を促すダッシュボードの作成、資産所有者、ベンダー、経営陣との連携による修正の推進を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-24
+  expect:
+  - patch management
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - service level agreement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院の新しい報告を始めて6か月後、CIOから脆弱性管理責任者へ、正式な修正SLAを定めてITサービス合意に組み込み、月次運用会議でダッシュボードを提示するよう求められました。チームリーダーはSLAを達成できないことや、ダッシュボードが責任追及に使われることを心配しています。責任者は公平で測定可能であり、セキュリティ改善につながる目標と指標を設計しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -68,19 +96,19 @@ SLAは通常、リスクレベルごとに脆弱性を修正する最大期間�
 ## 実務での動作
 
 ```text
-SLA policy v1 (approved by CIO)
-  - Clock starts at first detection; stops at verified fix in rescan
-  - Emergency 72h, Critical 15d, High 30d, Medium 90d
-Monthly dashboard (operations meeting)
-  Team        Open crit  SLA attain  MTTR crit  Overdue >90d  Exceptions (expired)
+SLA ポリシー v1 (CIO承認)
+  - 時計は初回検出で開始し、再スキャンで修正確認後に停止
+  - Emergency 72h、重大 15d、高 30d、中 90d
+月次ダッシュボード (運用会議)
+  チーム未解決重大  SLA attain  MTTR 重大  Overdue >90d  例外 (期限切れ)
   Servers          4        88%        11 d          2              5 (0)
-  Network          1        92%         9 d          0              2 (0)
-  Clinical eng.    9        40%        48 d         14             12 (3)
+  ネットワーク          1        92%         9 d          0              2 (0)
+  臨床 eng.    9        40%        48 d         14             12 (3)
   Web              0       100%         6 d          0              0 (0)
-Actions
-  - Clinical engineering: vendor meeting on device patch program; renew 3 expired exceptions
-    with updated compensating controls or escalate to risk committee
-  - Servers: standard change approved for monthly OS patching -> expected MTTR 8 d
+対応
+  - 臨床工学部門: デバイスパッチプログラムをベンダーと協議。期限切れ例外 3件を更新
+    更新済み代替管理策を付けるか、リスク committeeへ上申
+  - Servers: 月次OS パッチ用標準変更承認 -> 予測MTTR 8日
 ```
 
 データをエクスポートすれば、チームのMTTRは簡単に計算できます。
@@ -108,20 +136,34 @@ SLAを毎年見直します。ワークステーションの自動パッチな�
 
 合意した変更は次の月次ダッシュボードとともに公開し、全員へ知らせます。
 
-## よくある落とし穴
+### 事例: SLA変更前に指標を解釈する
 
+月次ダッシュボードでは臨床工学部門の未解決検出事項が25件から40件に増えました。同時に複数デバイスセグメントの認証情報修正で認証済みスキャン範囲の網羅率は62 %から91 %へ上がりました。管理担当者は件数と並べて対象範囲変更を示します。新しい合計は重要な作業ですが、同じ資産を測ったかのように前月と比較すると誤解を招きます。
+
+次にリスク区分、経過期間、サービス重要度、例外状態で検出事項を分けます。重大 3件はベンダー管理保守プロセスのデバイスに影響します。資産担当者は次の承認サービス時間帯とベンダーサポート参照情報を示します。脆弱性管理担当者は日付付き対応計画と担当者を記録し、既存隔離/監視管理策の稼働を確認します。例外には承認者と期限を設定します。ダッシュボードは管理上の制約を説明しつつ未解決項目を表示できます。
+
+厳格なSLAを提案する前に、管理担当者は時計定義と直近の検証済み修正時間を確認します。時計は検出で始まりチケット完了扱いではなく修正確認後に止まります。少数ケースで平均が待ち行列実態より良くも悪くも見えるため、件数と経過期間帯を添えて平均を示します。資産を未評価にして成功に見せないよう、SLA達成率とスキャン範囲の網羅率を併記します。
+
+運用会議で管理担当者はベンダー調整判断と定期保守枠を求めます。次報告書で枠が期限超過リスクを減らしたか、網羅率が高く保たれたかを示します。定義/対象範囲変更時はダッシュボードに日付と理由を記し、比較可能な旧新期間を1つ提示します。
+
+:::predict 認証済みスキャンが未観測デバイスに届いた後臨床工学部門の未解決検出事項が増え、平均修正時間は安定しています。管理担当者は何を説明しますか？
+網羅率変更と修正性能を分け、以前と拡大後の対象範囲を示し、年齢と資産重要度別の検証済みリスクを報告します。件数増加は対応悪化でなく可視性向上かもしれませんが、新検出事項にも担当者と優先付けが要ります。定義と測定期間をそろえ、例外計上法を明かし、文脈なしで異なるチームを順位付けしません。ベンダー保守時間帯やスキャン支援など判断事項を確認で特定します。指標は不完全網羅率を褒めずリスクと次対応を明確にすべきです。
+:::
+
+:::warning よくある落とし穴
 - **悪用状況と露出を無視したSLA。**
 - 再スキャンで修正を確認する前に、**チケットのクローズで計測を止める。**
 - **誰も読まないほど指標が多い。**
 - **チームを責めるためにダッシュボードを使い、資産を隠させる。**
 - **期限やレビューのない例外。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リスクベースの修正SLAを設計します。
 - MTTR、SLA達成率、バックログの経過期間、カバレッジを計算して解釈します。
 - 行動につながるダッシュボードと報告を作ります。
 - 所有者、ベンダー、経営陣と連携し、例外を管理します。
+:::
 
 ## まとめ
 

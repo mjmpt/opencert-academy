@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company contained a ransomware attack that encrypted two warehouse management servers. Operations were down for nine hours. Now the CEO wants a report for the board, the legal team asks whether customers and regulators must be notified, the insurer requests a timeline, and the SOC manager wants to know why the attack was detected only after encryption started. Clear, accurate communication is as important as the technical response.
+:::
 
 ## What you need to know
 
@@ -120,20 +120,80 @@ Keep templates for each of these messages ready in the incident response plan, s
 
 Review the templates yearly.
 
-## Common pitfalls
+### Worked example: issuing a reliable incident update
 
+At 14:00, the incident commander prepares an update for executives, legal, operations, and the insurer. The case record supports three facts: two warehouse servers were unavailable for nine hours, the response team restored service from trusted systems, and identity records show activity beginning six days before the first alert. The team has reviewed specified proxy and firewall logs but has not resolved a gap in identity visibility. The update states those points and names the evidence sources and time ranges.
+
+The executive version explains the business effect, current service state, decisions requested, and when the next update will arrive. It does not include raw logs or technical indicators that do not help a business decision. Legal receives the known data categories, affected systems, relevant dates, and uncertainty so counsel can assess applicable duties. The SOC does not announce a legal conclusion. The insurer receives the required notice and timeline using the policy's approved contact route, with a copy retained in the case.
+
+For employees, communications staff prepare a short instruction about which systems are available and where to report problems. Legal and communications review customer wording before release. Internal teams use an approved channel that remains available if corporate email is affected. Each message carries a timestamp and version so responders can identify what was sent and when.
+
+After recovery, the team conducts root cause analysis without treating the first alert as the entire cause. It asks why the earlier activity was not visible, whether asset or account ownership delayed escalation, and which controls could improve detection. Each conclusion is supported by evidence or marked as unresolved. Actions receive owners, due dates, and a verification method. MTTD, time to contain, and time to recover are reported with their start and end definitions, so future comparisons remain meaningful.
+
+:::predict The logistics incident is contained, but identity logs show a six-day gap before detection, the insurer requests a timeline today, and legal has not decided whether notice is required; what should the SOC manager communicate?
+Provide a time-stamped factual timeline and clearly label the current scope, confirmed impact, open questions, and next update time. Give legal the evidence needed to assess notification duties without making that decision for them. Send the insurer the information required by the policy through its approved channel, and keep the board summary focused on operational impact, response status, and decisions requested. State that the log gap limits certainty. Do not turn absence of evidence into proof that no data was accessed.
+:::
+
+```oca-lab
+{
+  "id": "cysa-42-incident-update-branch",
+  "type": "branch",
+  "title": "Prepare a defensible incident update",
+  "start": "facts",
+  "nodes": {
+    "facts": {
+      "prompt": "The insurer requests a timeline, and identity logs have a six-day visibility gap. What belongs in the update?",
+      "choices": [
+        {
+          "label": "State that no access occurred during the gap because no record exists.",
+          "verdict": "avoid",
+          "outcome": "The update makes an unsupported claim.",
+          "explain": "Missing telemetry cannot establish that activity did not occur."
+        },
+        {
+          "label": "List confirmed times, evidence sources, and the visibility gap as an open limitation.",
+          "verdict": "best",
+          "outcome": "Readers can distinguish known facts from uncertainty.",
+          "explain": "A factual timeline should describe both evidence and its limits.",
+          "next": "audience"
+        }
+      ]
+    },
+    "audience": {
+      "prompt": "Legal is still assessing notification duties. What should the SOC provide?",
+      "choices": [
+        {
+          "label": "Send counsel the known data, systems, dates, and unresolved questions.",
+          "verdict": "best",
+          "outcome": "Counsel receives useful evidence for its assessment.",
+          "explain": "The SOC supplies accurate facts while legal evaluates notification."
+        },
+        {
+          "label": "Declare that notification is unnecessary based on current logs.",
+          "verdict": "avoid",
+          "outcome": "The SOC makes a legal conclusion without complete evidence.",
+          "explain": "Counsel assesses duties using the facts and applicable requirements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Communicating over compromised channels.**
 - **Speculating about data exposure** before analysis is complete.
 - **Missing notification deadlines** because legal was involved late.
 - **Blame-focused lessons-learned meetings**, which hide information.
 - **Recommendations without owners or dates.**
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify stakeholders and escalation paths and communicate appropriately with each.
 - Explain regulatory, contractual and customer notification responsibilities.
 - Describe incident report contents, root cause analysis and lessons learned.
 - Use SOC metrics such as MTTD, MTTR and dwell time.
+:::
 
 ## Summary
 

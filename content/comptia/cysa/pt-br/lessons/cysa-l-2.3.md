@@ -1,14 +1,48 @@
 ---
 id: cysa-l-2.3
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.3
 lang: pt-br
 title: Priorização e mitigação de vulnerabilidades
-summary: Como usar CVSS, EPSS, o catálogo CISA KEV e o contexto de negócio para decidir o que corrigir primeiro, além de correções comuns para falhas web e de sistema.
+summary: Como usar CVSS, EPSS, o catálogo CISA KEV e o contexto de negócio para decidir o que corrigir primeiro, além de correções comuns para
+  falhas web e de sistema.
+origin: ai-draft
+sources:
+- url: https://www.first.org/cvss/
+  title: Common Vulnerability Scoring System (FIRST)
+  checked: 2026-11-23
+  expect:
+  - common vulnerability scoring system
+- url: https://www.first.org/epss/
+  title: Exploit Prediction Scoring System (FIRST)
+  checked: 2026-11-23
+  expect:
+  - exploit prediction scoring system
+- url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  title: Known Exploited Vulnerabilities Catalog (CISA)
+  checked: 2026-11-23
+  expect:
+  - known exploited vulnerabilities
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A varredura de segunda-feira mostra 9.400 achados abertos, dos quais 612 têm severidade Crítica ou Alta. A equipe de patches consegue fazer cerca de 80 mudanças por semana. O CISO pergunta quais 80. Ordenar por CVSS coloca no início da lista uma escalação local de privilégios em um servidor de laboratório. Enquanto isso, uma vulnerabilidade do gateway VPN, com nota 8.8, está em uma lista governamental de falhas exploradas no mundo real. Priorizar significa decidir o que corrigir primeiro usando mais que uma pontuação e explicar a ordem aos responsáveis pelos sistemas.
+:::
 
 ## O que você precisa saber
 
@@ -67,11 +101,11 @@ CVE-2023-12345  5.9   0.62   no   shop-web-03          Internet   High
 **2. Aplique regras.** Um esquema simples:
 
 ```text
-P1: KEV = yes AND exposure = Internet           -> 48 hours
-P2: KEV = yes OR (EPSS >= 0.5 AND criticality >= Medium) -> 7 days
-P3: CVSS >= 7.0 AND (Internet OR criticality = High)     -> 14 days
-P4: CVSS >= 7.0 other                                    -> 30 days
-P5: everything else                                      -> next cycle or 90 days
+P1: KEV = sim E exposição = Internet -> 48 horas
+P2: KEV = sim OU (EPSS >= 0.5 E criticidade >= Média) -> 7 dias
+P3: CVSS >= 7.0 E (Internet OU criticidade = Alta) -> 14 dias
+P4: CVSS >= 7.0 nos demais casos -> 30 dias
+P5: todos os demais -> próximo ciclo ou 90 dias
 ```
 
 **3. Execute como consulta.** Exemplo em SIEM ou ferramenta de dados:
@@ -101,22 +135,82 @@ Resultado: 3 achados P1, 21 P2, 70 P3, 140 P4 e os restantes P5. Agora há 24 it
 | Falha VPN listada no KEV | 8.8 | 3 | Primeira | Explorada agora, exposta à internet, permite acesso à rede |
 | Falha web com exploit público em site de pagamento | 6.5 | 8 | Segunda | Exploração provável, exposta e com dados valiosos |
 
-## Erros comuns
+### Exemplo resolvido: transformar uma lista priorizada em decisão de alteração
 
+Um gerente de vulnerabilidades recebe três constatações antes da reunião semanal de mudanças. A primeira é uma falha de VPN listada no KEV em um gateway usado por funcionários remotos. A segunda é um problema com CVSS alto em um servidor de desenvolvimento sem rota a partir das redes de usuários ou da Internet. A terceira é uma falha web de gravidade média no portal público de pagamentos. O comitê precisa de uma ordem e justificativa defensável, não de um número copiado do scanner.
+
+O gerente primeiro confirma que produto e versão correspondem ao ativo afetado. Um inventário desatualizado pode tornar irrelevante para certo host um comunicado correto. O responsável pela VPN confirma a versão do gateway e a equipe consulta as orientações de correção do fornecedor. Como a falha tem exploração conhecida e o gateway está exposto, o gerente solicita a primeira janela segura. O responsável verifica redundância, configuração de backup e plano de reversão. Se não for possível corrigir imediatamente, a equipe documenta uma redução temporária da exposição e uma data definida para reavaliação.
+
+Para o servidor de desenvolvimento, o gerente verifica se o isolamento é real. O host ainda precisa de correção, mas sua acessibilidade atual e função de negócio permitem uma janela posterior. Se adiada, a exceção precisa ter escopo restrito, responsável e prazo. Para o portal de pagamentos, a equipe confirma que o componente vulnerável está no caminho das solicitações e que a atualização passou pelos testes de homologação. Ela é agendada depois da alteração no gateway, enquanto o responsável pela aplicação prepara o monitoramento e a reversão.
+
+O registro inclui gravidade CVSS, contexto EPSS, estado no KEV, exposição do ativo, importância dos dados e do serviço, salvaguardas conhecidas, responsável, prazo e justificativa. Esses campos explicam por que constatações com pontuações semelhantes recebem datas diferentes. Também permitem reavaliar o caso quando a exposição muda ou surge um novo comunicado. O gerente revisa a ordem no ciclo seguinte, pois risco é uma decisão atual, não uma propriedade permanente do chamado.
+
+:::predict A equipe tem duas constatações em aberto: uma falha com pontuação menor em uma VPN voltada à Internet e listada no KEV, e um problema local com pontuação maior em um host de laboratório isolado. Qual deve receber a janela de alteração mais próxima?
+Priorize a falha da VPN, pois a exploração confirmada, a exposição à Internet e o acesso à rede de negócios elevam seu risco prático. Consulte EPSS e CVSS para obter contexto; depois verifique o produto afetado e a correção disponível. O problema do laboratório ainda precisa de responsável e data de revisão, mas sua pontuação base maior não supera a exposição imediata e as evidências de exploração da VPN.
+:::
+
+```oca-lab
+{
+  "id": "cysa-23-priority-branch-v1",
+  "type": "branch",
+  "title": "Escolha a primeira alteração de vulnerabilidade",
+  "start": "gateway",
+  "nodes": {
+    "gateway": {
+      "prompt": "O gateway VPN está voltado à Internet e sua falha confirmada aparece no KEV. A correção passou pela homologação. Qual solicitação recebe a primeira janela?",
+      "choices": [
+        {
+          "label": "Corrija o host de laboratório isolado porque seu CVSS é maior",
+          "verdict": "avoid",
+          "outcome": "O gateway exposto continua sendo o risco de negócio mais urgente.",
+          "explain": "A pontuação base, sozinha, omite o estado de exploração e o contexto de acessibilidade do serviço."
+        },
+        {
+          "label": "Agende a correção da VPN na primeira janela segura",
+          "verdict": "best",
+          "outcome": "O gateway exposto e explorado ativamente é tratado primeiro.",
+          "explain": "A presença no KEV, a exposição externa e a correção validada justificam o agendamento urgente.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "O gateway não pode ser corrigido até uma breve janela de manutenção amanhã. O que o responsável deve registrar hoje?",
+      "choices": [
+        {
+          "label": "Encerre a constatação porque uma janela de manutenção foi agendada",
+          "verdict": "avoid",
+          "outcome": "A condição vulnerável continua presente e sem acompanhamento.",
+          "explain": "Uma alteração futura agendada não prova que a correção foi concluída."
+        },
+        {
+          "label": "Registre uma redução temporária e delimitada da exposição e o prazo da correção",
+          "verdict": "best",
+          "outcome": "O risco tem responsável, ação provisória e acompanhamento datado.",
+          "explain": "Uma medida temporária não substitui a correção validada e agendada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Ordenar somente por CVSS.** Isso consome esforço em falhas inacessíveis enquanto vulnerabilidades exploradas aguardam.
 - **Ignorar os dados dos ativos.** Sem inventário e criticidade, a priorização é um palpite. Corrija também a CMDB.
 - **Tratar EPSS como certeza.** É uma probabilidade, não um veredito. Mesmo um valor baixo representa alguma chance.
 - **Tornar controles compensatórios permanentes.** Uma regra WAF temporária precisa de prazo e plano para aplicar o patch.
 - **Pular a conversa com os responsáveis.** Uma classificação que ninguém aceita não produz resultado. Combine os níveis de serviço antecipadamente.
 - **Nunca reclassificar.** A prioridade muda quando a exploração começa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Classifique um conjunto de vulnerabilidades usando severidade, exploração, exposição e valor do ativo.
 - Explique o que EPSS e KEV acrescentam ao CVSS e quando cada um pesa mais.
 - Escolha um prazo de correção e justifique-o.
 - Reconheça quando controles compensatórios podem ser uma medida temporária.
 - Identifique os dados ausentes que impedem uma boa priorização, como inventário.
+:::
 
 ## Resumo
 

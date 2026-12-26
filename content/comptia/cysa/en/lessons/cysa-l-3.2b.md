@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After the checkout incident, the retailer's board approves a project to rebuild incident response readiness. The security manager must deliver a current incident response plan, playbooks for the five most likely incident types, a first tabletop exercise with executives, and a clear description of what the in-house CSIRT does and what is outsourced. Everything must be ready before the holiday trading season.
+:::
 
 ## What you need to know
 
@@ -121,20 +121,57 @@ Before peak business periods, run a short readiness check: on-call rota confirme
 
 Record the result of each readiness check with the date and the name of the person who ran it, fix any failed item before the peak period starts, and keep the checklist with the plan so it is easy to repeat next year.
 
-## Common pitfalls
+### Worked example: turning an exercise finding into readiness
 
+In a tabletop, the incident commander requests cloud audit records, but the listed contact routes to a general support queue. The team should not treat the exercise as complete because the plan contains a provider name. The coordinator records the delay, identifies the contract owner, and confirms the provider's documented incident channel and required account details. Legal and procurement review the applicable service terms, while the technical owner confirms which log types the service can supply and how requests are authenticated.
+
+The after-action report assigns the contract owner to update the contact sheet and the CSIRT lead to add a short evidence request checklist to the relevant playbook. The plan owner updates both the online copy and the offline copy. A second exercise inject tests whether the on-call analyst can find the route and whether the provider acknowledges the request through the expected channel. The result is recorded with the date, participants, and remaining limitation.
+
+The same method applies to decision authority. If nobody knows who can take checkout offline, leadership must name an approver and define an escalation backup. The playbook should identify the action owner, approval point, evidence to retain, and communications lead. This gives responders enough structure to act while leaving room for incident-specific judgment.
+
+:::predict The incident plan lists an old insurer hotline, the cloud provider has a separate escalation path, and the holiday exercise starts in three weeks; what should the coordinator prioritize?
+Verify the live contacts and contractual notification routes first, then test them in the exercise and record owners for any gap. A plan that names a service but gives responders no working contact cannot support timely coordination. The coordinator should check who may authorize service isolation, where offline plan copies are stored, and which team owns cloud evidence requests. The tabletop can then test a realistic decision and expose whether the internal CSIRT, provider, and retainer understand their boundaries. Assign each finding an owner and date, and retest important fixes before the peak season.
+:::
+
+```oca-lab
+{
+  "id": "cysa-32b-readiness-branch",
+  "type": "branch",
+  "title": "Resolve an exercise contact gap",
+  "start": "contact",
+  "nodes": {
+    "contact": {
+      "prompt": "During a tabletop, the cloud provider contact in the plan routes to general support. What should the coordinator do before the exercise ends?",
+      "choices": [
+        {"label": "Confirm the contract's incident route with its owner and document the verified path.", "verdict": "best", "outcome": "Responders gain a usable escalation route.", "explain": "The owner can verify the service-specific contact and required request details.", "next": "authority"},
+        {"label": "Leave the entry as written because the provider name is present.", "verdict": "avoid", "outcome": "The response may lose time in a general queue.", "explain": "A name without a tested route does not establish incident support."}
+      ]
+    },
+    "authority": {
+      "prompt": "The exercise also shows that no one knows who can isolate checkout. What should the plan owner record?",
+      "choices": [
+        {"label": "Ask responders to decide during a real outage.", "verdict": "avoid", "outcome": "A high impact decision remains unclear.", "explain": "The plan needs an accountable approver and an escalation backup."},
+        {"label": "Name the approver, backup, action owner, and review date in the playbook.", "verdict": "best", "outcome": "The next exercise can verify decision authority.", "explain": "Specific roles make the containment decision actionable and reviewable."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Plans that sit on a shelf** without testing.
 - **Playbooks without owners or decision points.**
 - **No executive involvement** until a real incident.
 - **Not knowing backup restore times** until they are needed.
 - **Assuming the MDR provider handles everything**; responsibilities must be clear.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the contents of an incident response plan.
 - Explain playbooks and runbooks and give examples.
 - Compare tabletop, walkthrough, functional and full-scale exercises.
 - Explain CSIRT services and the link to BC/DR plans.
+:::
 
 ## Summary
 

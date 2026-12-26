@@ -1,14 +1,42 @@
 ---
 id: cysa-l-3.1b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.1
 lang: ja
 title: 'フレームワークの適用: 脅威情報に基づく防御、Purple Team演習、検知範囲'
 summary: ATT&CKなどのフレームワークを日々の業務で使う方法を学びます。脅威プロファイルの作成、検知の対応付け、Purple Team演習、公開方法論を使ったテスト、カバレッジの報告を扱います。
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 フィッシングインシデント後、保険会社のCISOは小規模な「脅威情報に基づく防御」プログラムに予算を付けました。SOC責任者は、自社にとって重要な攻撃技法を選び、現在のツールで検知できるか確認し、6週間以内に社内レッドチームと最初のPurple Team演習を行う必要があります。取締役会は四半期ごとに進捗の1ページ要約を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -58,28 +86,28 @@ ATT&CKは各技法について、プロセス作成、コマンド実行、ネ�
 ## 実務での動作
 
 ```text
-Week 1: Threat profile
-  - Sector reports: ransomware affiliates, business email compromise, credential theft
-  - Top 15 techniques selected, e.g. T1566, T1059.001, T1003.001, T1021.001 (RDP),
-    T1047 (WMI), T1486, T1567 (exfil to cloud storage)
-Week 2-3: Coverage review
-  - T1003.001 LSASS dumping: EDR alert exists (detected)
-  - T1047 WMI remote execution: logged in EDR but no rule (logged only)
-  - T1567 exfiltration to cloud storage: no proxy content inspection (not covered)
-Week 4-5: Purple team exercise (authorized, test hosts, business hours)
-  - Red runs 8 techniques; blue watches SIEM and EDR live
-  - Results: 5 detected, 2 logged only, 1 missed; 3 new rules written and tested same day
-Week 6: Report
-  - One page: techniques tested, before/after status, next quarter's priorities
+週 1: 脅威プロファイル
+  - 業界報告書: ランサムウェア関連組織、業務メール侵害、認証情報窃取
+  - 上位15 手法を選定。例: T1566、T1059.001、T1003.001、T1021.001 (RDP)、
+    T1047 (WMI)、T1486、T1567 (クラウドストレージへの持ち出し)
+週 2-3: 網羅率確認
+  - T1003.001 LSASS 窃取: EDRアラートあり (検出)
+  - T1047 WMI リモート実行: EDRに記録されるがルールなし (記録のみ)
+  - T1567 クラウドストレージへの持ち出し: プロキシ内容検査なし (未対応)
+週 4-5: パープルチーム演習 (承認済み、テストホスト、営業時間内)
+  - 攻撃側チームが8 手法を実施。防御側チームはSIEMとEDRを稼働中監視。
+  - 結果: 5件検出、2件は記録のみ、1件見逃し。新ルール 3件を作成し同日テスト。
+週 6: 報告書
+  - 1 ページ: テストした手法、変更前後状態、次四半期の優先事項
 ```
 
 演習後に作成したT1047の検知案:
 
 ```text
-Rule: Remote WMI process creation
-Logic: process_creation where parent = "WmiPrvSE.exe"
-       and child in ("powershell.exe","cmd.exe") and logon_type = network
-Tuning: exclude known management servers; review weekly false positives
+ルール: リモート WMI プロセス作成
+ロジック: 親 = "WmiPrvSE.exe"のプロセス_creation
+       かつ子が("powershell.exe","cmd.exe")内、logon_type = ネットワーク
+調整: 既知の管理サーバーを除外し、誤検知を毎週確認
 ```
 
 ### 継続する
@@ -94,20 +122,79 @@ Tuning: exclude known management servers; review weekly false positives
 
 トラッカーの要約をRed Teamと共有し、次の演習を学びに基づいて計画します。
 
-## よくある落とし穴
+:::predict SOC 網羅率対応付けでは手法が「検出済み」ですが、先月のテスト中に基盤ログ情報源がイベント転送を停止しました。CISOは網羅率を検証済みと報告できますか？
+いいえ。状態を未検証または現在未対応とし、データ情報源を復旧して期待イベントを記録する承認済みテストを再実施します。管理策が防止、記録、検出、対応支援のどれを行ったか記録します。必要テレメトリがない場合、ベンダー機能や過去の成功テストは現在の網羅率を証明しません。
+:::
+```oca-lab
+{
+  "id": "cysa-31b-coverage-branch-v1",
+  "type": "branch",
+  "title": "検出網羅率の主張を検証する",
+  "start": "telemetry",
+  "nodes": {
+    "telemetry": {
+      "prompt": "手法は検出済み扱いですが、最新確認で必要なエンドポイントイベントがSIEMに届きませんでした。網羅率担当者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "SIEMルールが有効なので検出済みのままにする",
+          "verdict": "avoid",
+          "outcome": "対応付けが実運用網羅率を過大に示す。",
+          "explain": "入力イベントのない有効ルールでは検出を証明できません。"
+        },
+        {
+          "label": "主張を未検証にし、イベント収集を復旧する",
+          "verdict": "best",
+          "outcome": "対応付けが実際の証拠欠落を反映する。",
+          "explain": "必要テレメトリが欠けていると検出を検証できません。",
+          "next": "exercise"
+        }
+      ]
+    },
+    "exercise": {
+      "prompt": "テスト環境でイベント転送が復旧しました。承認済み確認中にパープルチームはどの証拠を記録すべきですか？",
+      "choices": [
+        {
+          "label": "期待イベント、観測アラート、対応時刻、後続対応担当者",
+          "verdict": "best",
+          "outcome": "結果を再現し特定の改善へ結び付けられる。",
+          "explain": "証拠と担当者で説明可能な網羅率状態と次の対応を裏付ける。"
+        },
+        {
+          "label": "テストツールがエラーなく完了したことだけ",
+          "verdict": "avoid",
+          "outcome": "テレメトリ、検出、対応の機能を証明できない。",
+          "explain": "ツール完了だけでは防御側チームが何を受け取り、どう動いたか分かりません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+### 事例: 網羅率の主張をテスト可能にする
+
+保険会社のSOCは脅威プロファイルで特定した挙動について小規模パープルチーム演習を計画します。演習前に検出技術担当者は分析規則が必要とするデータ構成要素、エンドポイント/SIEMでの収集設定、結果イベントを閲覧できるチームを確認します。演習担当者は承認ホスト、時間帯、成功基準、停止条件を書きます。「ルールがある」を観測結果から答えられる問いに変えます。
+
+確認中、攻撃側チームは指定テストホストで承認済み模擬手順だけを実施します。防御側チームはエンドポイントイベント、SIEM 取り込み時刻、アラート時刻、分析担当者対応を記録します。エンドポイントが挙動を遮断すれば防止です。通して利用可能なアラートを生成すれば検出と数えられる場合があります。アラートなしでイベントだけなら記録のみです。必要データが届かなければ収集欠落が明らかになります。網羅率対応付けでは区別を保ちます。
+
+検出技術担当者はアラートに対応可能な文脈があるか確認します。ホスト名だけでユーザー、プロセス関係、タイムスタンプがない通知は対応困難です。SOCは欠落項目を記録し、収集またはルールロジックを改善する担当者を割り当てます。変更後は同等条件で同じ承認確認を再実行します。有用信号を調整で黙って抑えないよう誤検知と通常管理への影響も記録します。
+
+演習追跡表は手法、テスト日、対象範囲、データ情報源、期待挙動、観測結果、分析担当者対応、後続対応チケットを関連付けます。四半期報告書は検証済み網羅率と未解決欠落を平易な業務用語で要約します。狭いテストの成功だけで手法全体を対応済みと主張しません。網羅率はテストした挙動、データパス、環境に限られます。SIEM移行やエンドポイントログ記録変更時は担当者が再検証を予定します。これで対応付けを最新に保ち、経営層に防御能力を正直に示せます。
+
+:::warning よくある落とし穴
 - **テストではなくベンダーの主張に基づくカバレッジマップ。**
 - **データソースを収集せずにルールを書く。**
 - **許可やルールオブエンゲージメントなしで本番環境をテストする。**
 - **フォローアップのない大規模な演習。** 小規模で頻繁に実施し、結果を追跡するほうが効果的です。
 - **偽陽性を無視する。** 新しい検知への信頼が損なわれます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 脅威情報に基づく防御と、それを支援するATT&CKの役割を説明します。
 - Purple Team演習と攻撃者エミュレーションを説明します。
 - OSSTMMやOWASPガイドなどのテスト方法論と、許可の必要性を認識します。
 - 検知範囲を正直に報告し、作業の優先順位に使います。
+:::
 
 ## まとめ
 

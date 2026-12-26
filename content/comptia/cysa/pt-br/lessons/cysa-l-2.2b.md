@@ -1,14 +1,43 @@
 ---
 id: cysa-l-2.2b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.2
 lang: pt-br
 title: Leitura de saídas do nmap, scanners web e ferramentas de postura na nuvem
-summary: Como interpretar resultados de mapeadores de rede, achados de scanners de aplicações web e relatórios de configurações incorretas na nuvem.
+summary: Como interpretar resultados de mapeadores de rede, achados de scanners de aplicações web e relatórios de configurações incorretas na
+  nuvem.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://csrc.nist.gov/glossary/term/false_positive
+  title: False positive (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - false positive
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Você recebe três saídas no mesmo dia: uma execução de mapeador de rede contra uma nova sub-rede, um relatório de scanner web do portal de clientes e um relatório de postura na nuvem de uma assinatura criada recentemente. Cada ferramenta usa uma linguagem própria. Equipes que leem somente a página de resumo corrigem o que a ferramenta destaca e ignoram a frase importante nas evidências. Esta lição ensina a interpretar cada tipo de saída e encontrar a decisão necessária.
+:::
 
 ## O que você precisa saber
 
@@ -108,22 +137,36 @@ Confirme quais objetos estão no bucket e quem é o responsável. Se houver expo
 | Este recurso de nuvem está exposto? | Relatório de postura e depois logs de acesso |
 | A correção funcionou? | Nova varredura com o mesmo método |
 
-## Erros comuns
+### Exemplo resolvido: conciliar três visões do scanner
 
+Um chamado de alteração informa que um portal de clientes foi movido para trás de um balanceador de carga no mês passado. Uma varredura de rede ainda lista o antigo host da aplicação como acessível em uma porta de gerenciamento. Separadamente, um scanner web relata a ausência de um cabeçalho de segurança no portal público, enquanto a ferramenta de postura na nuvem sinaliza um bucket de armazenamento de objetos como publicamente legível. São três observações distintas. Reuni-las em um único chamado genérico de “exposição crítica” obscureceria a responsabilidade e as evidências.
+
+Primeiro, verifique a identidade do ativo e o horário. Compare nome do host, endereço, horário da varredura e inventário. Pergunte ao responsável pela plataforma se o host antigo foi desativado ou mantido para administração. Valide o acesso a partir do segmento de teste aprovado e revise a regra atual do firewall. Se o host deve ser acessível somente pela rede de gerenciamento, documente esse escopo e verifique as restrições de origem. Não deduza exposição pública a partir de uma varredura feita dentro dessa rede.
+
+Em seguida, reproduza a constatação web na URL atual do portal e registre a resposta afetada. A ausência de cabeçalho pode ser um problema real de configuração, mas o impacto depende da aplicação e dos dados que ela processa. Envie a observação ao responsável pelo site com a página exata e a evidência da resposta. Para o bucket, examine a política de acesso efetiva e os registros recentes por ferramentas administrativas autorizadas. Confirme se o acesso público está habilitado, se os objetos contêm dados de negócios e se o scanner identificou a conta e a região corretas.
+
+Crie registros separados com os mesmos campos: ativo, ferramenta de origem, horário, ponto de observação do teste, condição observada, responsável e estado da validação. Peça a cada responsável que confirme a finalidade de negócio e a exposição. Faça nova varredura após uma alteração aprovada, com método comparável. Um resultado que desapareceu só é útil se a nova varredura cobriu o mesmo ativo e caminho. Se o scanner não alcançar o recurso após a alteração, verifique acesso e escopo antes de encerrar o problema. Assim, a cadeia entre observação e decisão permanece clara sem tratar um rótulo do scanner como prova de impacto.
+
+:::predict Um scanner relata uma interface administrativa exposta, mas o responsável afirma que ela só é acessível a partir de uma sub-rede de gerenciamento. O que o analista deve verificar antes de atribuir a gravidade?
+Compare o alvo e a rota do scanner com o diagrama de rede aprovado, verifique as regras do firewall e dos grupos de segurança na nuvem e confirme a interface de um ponto autorizado. A constatação continua sem confirmação até que a exposição possa ser reproduzida e a identidade do ativo esteja clara. Um banner não comprova uma versão vulnerável, e um endereço privado não prova isolamento. Registre evidências, local do teste e incertezas restantes para apoiar uma decisão fundamentada.
+:::
+
+:::warning Erros comuns
 - **Ler somente a coluna de severidade.** A evidência determina se o achado é real.
 - **Tratar filtered como closed.** Filtered significa que algum dispositivo bloqueou a sonda. O serviço ainda pode existir.
 - **Usar somente uma configuração de tempo e portas.** `-T4` é rápido, mas pode não encontrar serviços em uma rede lenta. Varreduras padrão também ignoram muitas portas. Use `-p-` para descoberta.
 - **Corrigir configuração incorreta na nuvem antes de verificar o acesso.** Preserve os logs, analise-os e depois corrija.
 - **Confiar em achados de baixa confiança sem validação.** Reproduza o resultado ou marque como não confirmado.
 - **Omitir os limites de uma varredura sem autenticação.** Informe o que o scanner não conseguiu acessar.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Interprete estados de portas e saídas de serviços do nmap e explique suas implicações.
 - Avalie um achado de scanner web conforme confiança, evidência e validação manual.
 - Reconheça categorias de configurações incorretas na nuvem e a ordem das ações diante de possível exposição.
 - Relacione achados separados em um caminho de ataque.
 - Escolha a etapa de validação que confirma ou refuta um resultado.
+:::
 
 ## Resumo
 

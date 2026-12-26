@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The SOC receives an alert about a suspicious attachment reported by a user. In the same hour the DNS team sees queries to a domain registered two days ago, and the network team has a packet capture from a switch mirror port. Three analysts reach for three different tools. A good analyst chooses a tool because of the question, not because it is familiar. This lesson sorts the main tool families: what question each answers, what it cannot tell you, and how they combine.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,30 @@ Four internal hosts queried it. WHOIS says the domain was created 48 hours ago.
 | How many hosts are affected? | SIEM search | Depends on log coverage |
 | How do I act fast at scale? | SOAR playbook | Bad playbooks automate mistakes |
 
-## Common pitfalls
+### Worked example: selecting tools and controlling response
 
+An analyst receives a suspicious attachment and a report that several users opened it. First, compute and record the file hash from the preserved copy. Static inspection can identify document features without running the file. If behavior needs review, submit it to an isolated sandbox approved for that purpose and capture the report identifier and time. Then query resolver logs for the domain and compare the results with endpoint process records. DNS answers which hosts looked up the name; EDR helps determine which process made the request and what happened on the host. A packet capture may add detail if it exists for the relevant interval, but encrypted content may remain unavailable. Before asking SOAR to block a domain or isolate systems, validate the indicator and identify possible business impact. A shared hosting address can serve unrelated services. Require the playbook to record the evidence, target list, approval, and action result. If one sensor has a gap, state that limit when reporting the number of affected hosts. The selected tools should each answer a defined question and leave a reproducible record.
+
+:::predict Evidence: a sandbox observed a document start PowerShell and contact a new domain, resolver records show four internal hosts queried it, and an endpoint file hash matches the sandbox artifact. What is the next operational decision?
+Confirm the four hosts and evidence in EDR and SIEM, then use the approved response process for isolation and scoped blocking. Have a person review any high impact automated action. The matching evidence supports a shared incident while preserving a reviewable action trail.
+:::
+
+:::warning Common pitfalls
 - **Using PCAP when flows would do.** Full capture eats storage. Start with flows and DNS, capture only for targeted questions.
 - **Trusting a clean sandbox run.** Time-delayed and environment-aware malware may stay quiet. Combine with static analysis and reputation.
 - **Detonating samples on a production network.** Use isolated analysis systems with controlled egress.
 - **Running unreviewed SOAR automation on production blocks.** A wrong block on a CDN address can take down a business service. Add approval steps for impactful actions.
 - **Forgetting to preserve evidence.** Hash and store files and captures with a record of who handled them.
 - **Collecting data nobody searches.** Every source should answer a defined question.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a question to the right tool family: packets, flows, endpoint, email, sandbox, SIEM, SOAR.
 - Interpret simple tool output such as a tcpdump filter, a hash lookup or a sandbox verdict.
 - Explain what a sandbox can and cannot prove.
 - Describe how automation (SOAR) speeds triage and where human approval stays.
 - Recognize the limits of each data source against encryption and evasion.
+:::
 
 ## Summary
 

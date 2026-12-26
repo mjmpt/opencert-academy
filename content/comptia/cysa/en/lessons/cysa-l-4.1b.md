@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six months into the hospital's new reporting, the CIO asks the vulnerability management lead to define formal remediation SLAs, put them into the IT service agreements, and present a dashboard at the monthly operations meeting. Team leads worry that the SLAs will be impossible to meet and that the dashboard will be used to blame them. The lead must design targets and metrics that are fair, measurable and lead to better security.
+:::
 
 ## What you need to know
 
@@ -128,20 +128,34 @@ Record their suggestions and the decision taken.
 
 Publish the agreed changes with the next monthly dashboard so everyone sees them.
 
-## Common pitfalls
+### Worked example: interpreting a metric before changing an SLA
 
+A monthly dashboard reports 40 open findings for clinical engineering, up from 25. At the same time, authenticated scan coverage increased from 62 percent to 91 percent because credentials were fixed for several device segments. The manager should show that scope change beside the count. The new total is important work, but comparing it with the previous month as if the same assets were measured would mislead the audience.
+
+The team then separates the findings by risk tier, age, service importance, and exception status. Three critical findings affect devices with a vendor-controlled maintenance process. The asset owner confirms the next approved service window and provides the vendor's support reference. The vulnerability manager records a dated action plan, names the owner, and reviews whether existing isolation and monitoring controls are still in place. Any exception has an approver and expiry date. The dashboard can show that the items remain open while explaining the managed constraint.
+
+Before proposing a tighter SLA, the manager reviews the clock definition and the team's recent verified remediation times. The clock begins at detection and stops after the fix is confirmed, not when a ticket is marked complete. Averages are shown with the count and age bands, because a small number of cases can make a mean look better or worse than the underlying queue. SLA attainment is paired with scan coverage so teams cannot appear successful by leaving assets unseen.
+
+At the operations meeting, the manager asks for a vendor coordination decision and a recurring maintenance slot. The next report will show whether the slot reduced overdue risk and whether coverage remained high. If definitions or scope change, the dashboard notes the date and reason and presents one period of comparable old and new results.
+
+:::predict A dashboard shows that the clinical engineering team's open findings rose after an authenticated scan reached previously unseen devices, while its average remediation time stayed stable; what should the manager explain?
+Separate the coverage change from remediation performance, show the prior and expanded scope, and report verified risk by age and asset criticality. The higher count may reflect better visibility rather than worsening response, but newly discovered findings still need owners and prioritization. Keep definitions and measurement windows consistent, disclose how exceptions are counted, and avoid ranking unlike teams without context. Use the review to identify a decision, such as a vendor maintenance window or additional scanning support. Metrics should make risk and next actions clearer, not reward incomplete coverage.
+:::
+
+:::warning Common pitfalls
 - **SLAs that ignore exploitation and exposure.**
 - **Clocks that stop when a ticket is closed** instead of when a rescan confirms the fix.
 - **Too many metrics** that nobody reads.
 - **Dashboards used to blame teams**, leading to hidden assets.
 - **Exceptions without expiry or review.**
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design risk-based remediation SLAs.
 - Calculate and interpret MTTR, SLA attainment, backlog age and coverage.
 - Build dashboards and reports that drive action.
 - Engage owners, vendors and leadership and manage exceptions.
+:::
 
 ## Summary
 

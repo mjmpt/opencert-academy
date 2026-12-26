@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your SIEM vendor ships an assistant that summarizes alerts and drafts queries. A colleague pastes a suspicious email, including internal names and a customer's account number, into a public chatbot to ask if it looks like phishing. A week later a red team shows that a hidden line in a web page, once read by an AI agent, made it send internal data to an outside address. AI helps the SOC, adds attack surface, and creates new data risks. You are asked to write the SOC's rules for using it.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,72 @@ Six invented facts are enough to forbid unreviewed use and to keep the review st
 
 Train staff and the help desk on verification, not detection by eye. Require a call-back to a known number for payment changes and MFA resets, no matter how convincing the voice. Use phishing-resistant authentication where possible.
 
-## Common pitfalls
+:::predict An assistant agrees with analysts on 81 of 100 historical alerts, invents facts in six summaries, and rates 11 cases below the final analyst severity. Should it be allowed to close alerts automatically?
+No. The evaluation shows material factual errors and under-rating that can hide urgent cases. Keep the assistant in a read-only role that drafts summaries or query suggestions. Require an analyst to verify each claim against raw events, and send uncertain or under-rated cases to normal review. Examine the six invented facts and eleven under-rated cases for common causes, then test a revised configuration against a separate labeled sample. Track error types, not only overall agreement, and repeat the evaluation after model or prompt changes. Do not include customer identifiers or restricted incident details in a service unless its data handling has been approved. The case record should identify generated content and retain the evidence supporting the analyst's decision.
+:::
 
+```oca-lab
+{
+  "id": "cysa-ai-review-branch-01",
+  "type": "branch",
+  "title": "Set boundaries for an alert assistant",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A test found six invented facts and eleven under-rated cases in 100 summaries. What role should the assistant have now?",
+      "choices": [
+        {
+          "label": "Keep it read-only for drafts and require an analyst to verify claims against event records.",
+          "verdict": "best",
+          "outcome": "The assistant can help with triage while decisions remain evidence-based.",
+          "explain": "Observed factual errors and under-rating make autonomous closure unsuitable.",
+          "next": "second"
+        },
+        {
+          "label": "Allow automatic closure when the assistant labels an alert low severity.",
+          "verdict": "avoid",
+          "outcome": "A low rating may suppress a case that needs investigation.",
+          "explain": "The evaluation already found under-rated cases, so the proposed action trusts a known failure mode."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The vendor updates the model and changes its summaries. What should the SOC do before relying on the new output?",
+      "choices": [
+        {
+          "label": "Repeat evaluation on a labeled sample and review factual errors and under-rating.",
+          "verdict": "best",
+          "outcome": "The team checks changed behavior before expanding use.",
+          "explain": "A model update can alter output quality, so prior evaluation does not establish current performance."
+        },
+        {
+          "label": "Assume the earlier score still applies and increase permissions.",
+          "verdict": "avoid",
+          "outcome": "The changed system is used without current evidence.",
+          "explain": "A new model behavior needs fresh evaluation, especially before access expands."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Pasting incident data into public tools.** The convenience leaks the very information you are protecting.
 - **Trusting generated commands.** Check flags and syntax before running anything on production.
 - **Giving agents broad rights.** Start read-only and add narrow permissions after testing.
 - **Treating model output as evidence.** A summary is not a log. Cite the underlying events.
 - **No inventory of AI use.** Shadow AI creates untracked data flows.
 - **Believing a vendor's "AI-powered" label.** Ask how it was trained, evaluated and updated.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify appropriate and risky uses of AI in a SOC.
 - Explain prompt injection, poisoning, data leakage and hallucination and how to reduce each.
 - Recognize AI-enabled attacks and the matching defense (verification procedures).
 - Describe governance elements such as policy, inventory, risk assessment, testing and monitoring.
 - Know that human review stays in the loop for consequential actions.
+:::
 
 ## Summary
 

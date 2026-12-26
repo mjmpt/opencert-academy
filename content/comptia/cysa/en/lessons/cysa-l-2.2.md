@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A scanner report for your web servers lists a "Critical" finding, an old TLS version enabled, an "Informational" note about a banner and 214 other lines. The system owner replies to the ticket: "Your tool is wrong. We removed that module last month." Part of the job is reading a scanner report critically: which fields matter, how to read a CVSS vector, how to decide whether a finding is real, and how to explain it so the owner can fix it.
+:::
 
 ## What you need to know
 
@@ -156,22 +156,26 @@ The vendor patched this package, and the banner is misleading. You mark the find
 
 Different products rename CVSS ranges, and some add their own priority score. Do not compare numbers from two tools without checking what each means.
 
-## Common pitfalls
+:::predict A scanner labels an old package version vulnerable, but the distribution changelog records a security backport. What evidence should support closing the finding?
+The version banner alone is not enough to decide. Confirm the installed package and exact distribution build on the affected host, then match the vendor changelog entry to the relevant vulnerability and fixed package revision. Check the scanner plugin's detection method and whether it relied only on a banner. If safe, use an independent read-only package query or authenticated scanner evidence. Record the host, observed build, vendor reference, check date, and reasoning in the finding. Mark it as a false positive only when the evidence establishes that this installed build contains the fix. If the package cannot be verified or credentials failed, keep the result unresolved and arrange a reliable check. A high score does not replace validation, and a closure should remain reproducible during the next scan.
+:::
 
+:::warning Common pitfalls
 - **Treating the severity label as risk.** Severity is one input. Asset value, exposure and exploitation matter as much.
 - **Accepting banner-based results as proof.** Check the package version or run a safe test.
 - **Marking false positives without evidence.** The finding will return and nobody will know why you closed it.
 - **Ignoring false negatives.** A clean result with failed authentication is not clean.
 - **Mixing CVSS versions.** A v2 score and a v3.1 score for the same CVE differ.
 - **Counting findings instead of fixing causes.** One bad template can create hundreds of rows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret a CVSS vector or score and say what it implies for urgency.
 - Distinguish true and false positives and negatives and say how to confirm.
 - Read a scanner entry and decide whether the evidence is enough.
 - Explain why scores differ between tools and versions.
 - Identify the root cause behind many similar findings.
+:::
 
 ## Summary
 

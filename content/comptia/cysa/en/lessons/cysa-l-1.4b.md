@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Your SOC has had no confirmed incident for three months, and the dashboard is green. The CISO asks whether that means you are safe or blind. Alerts only fire for what rules know about. Threat hunting is the practice of looking for adversary activity that the existing detections missed. This week's hunt starts from a report that attackers abuse scheduled tasks for persistence on servers. You will test whether any of your servers show that behavior.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,72 @@ The logon came via RDP (type 10) from a workstation, WS-0231, at 02:11. A servic
 | Penetration test | Engagement | Proof of exploitable paths |
 | Incident response | Confirmed incident | Containment and recovery |
 
-## Common pitfalls
+:::predict A scheduled task event names a service account, but the server has no process creation records for that hour. Is the task benign, and what is the next useful step?
+The missing process record does not make the task benign. It limits what the hunt can establish. Preserve the task creation event and inspect its creator, task definition, host role, and approved change records. Check whether process logging was enabled and healthy on that server at the time. Then compare the task name and configuration with the organization's known baseline and query other sources, such as endpoint inventory or centralized task configuration records. Escalate if the creator or action is unauthorized, while stating which execution details remain unknown. Record the telemetry gap as a hunt result and restore the missing coverage before claiming the search was complete.
+:::
 
+```oca-lab
+{
+  "id": "cysa-hunt-branch-01",
+  "type": "branch",
+  "title": "Triage an unusual scheduled task",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A task was created by a service account outside its normal deployment window. Process logs are incomplete. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Preserve the task event, review its definition and change record, and document the logging gap.",
+          "verdict": "best",
+          "outcome": "The hunt gathers context without overstating what the logs prove.",
+          "explain": "The task event is a lead. Missing process telemetry needs to be recorded and checked.",
+          "next": "second"
+        },
+        {
+          "label": "Close the case because there is no process event.",
+          "verdict": "avoid",
+          "outcome": "Potentially relevant evidence is dismissed despite incomplete visibility.",
+          "explain": "Absence of a record is not proof of benign activity when collection is incomplete."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The task action is not in the approved baseline and no change ticket exists. What should the analyst do?",
+      "choices": [
+        {
+          "label": "Delete the task immediately and report the host as clean.",
+          "verdict": "avoid",
+          "outcome": "Evidence may be lost and the cause remains unexamined.",
+          "explain": "Removal without an approved response step can erase useful context and does not establish scope."
+        },
+        {
+          "label": "Escalate through incident handling, preserve evidence, and search for related activity using available sources.",
+          "verdict": "best",
+          "outcome": "The finding receives investigation while evidence and uncertainty stay clear.",
+          "explain": "An unapproved task warrants escalation, and the missing process data remains a limitation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Hunting without a hypothesis.** "Look around for bad stuff" has no stopping rule. Write the question first.
 - **Hunting with missing data.** If the logs do not exist, say so, and add the source rather than hunt blind.
 - **Not keeping the queries.** A hunt that cannot be repeated is a lost asset. Save, tag and review it.
 - **Treating rare as malicious.** Rare means worth a look. Confirm with context before declaring an incident.
 - **Skipping the feedback.** Every successful hunt should become a detection, and every failed one should record its gaps.
 - **Hunting only with indicators.** Behavior and technique hunts find new variants where indicator sweeps cannot.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose of hunting and the assume-breach mindset.
 - Build a hypothesis from a threat report or an ATT&CK technique and identify the data needed.
 - Recognize hunting techniques such as stacking, baselining and pivoting.
 - Describe how findings turn into detections, tickets or incidents.
 - Compare hunting with triage, scanning and testing.
+:::
 
 ## Summary
 

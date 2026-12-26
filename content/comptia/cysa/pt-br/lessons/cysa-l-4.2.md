@@ -1,14 +1,43 @@
 ---
 id: cysa-l-4.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-4.2
 lang: pt-br
 title: Relatórios e comunicação em operações de segurança e resposta a incidentes
-summary: 'Como comunicar durante e após incidentes: partes interessadas e escalonamento, notificações regulatórias e a clientes, relatórios de incidentes, análise de causa raiz, lições aprendidas e métricas SOC, como tempo médio para detectar e responder.'
+summary: 'Como comunicar durante e após incidentes: partes interessadas e escalonamento, notificações regulatórias e a clientes, relatórios de
+  incidentes, análise de causa raiz, lições aprendidas e métricas SOC, como tempo médio para detectar e responder.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+  title: Root cause analysis (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - root cause
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/glossary/term/key_performance_indicator
+  title: Key performance indicator (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - performance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de logística conteve um ataque de ransomware que criptografou dois servidores de gerenciamento de armazém. As operações ficaram paradas por nove horas. Agora o CEO quer um relatório para o conselho, o jurídico pergunta se clientes e reguladores devem ser avisados, a seguradora solicita uma linha do tempo e o gerente do SOC quer saber por que o ataque só foi detectado depois do início da criptografia. Comunicação clara e precisa é tão importante quanto a resposta técnica.
+:::
 
 ## O que você precisa saber
 
@@ -70,22 +99,22 @@ Após um incidente, compartilhar indicadores e lições com parceiros confiávei
 ## Como funciona na prática
 
 ```text
-Board report (summary)
-  - What happened: ransomware encrypted 2 warehouse servers on 03 Nov; operations stopped 9h
-  - Cause: unpatched VPN appliance exploited 6 days earlier; attacker used valid admin account
-  - Detection: EDR alerted at encryption start; earlier lateral movement not alerted
-  - Data: no evidence of exfiltration (proxy and firewall logs reviewed); legal: no
-    personal data notification required; customers informed of delays
-  - Cost: estimated lost revenue and recovery costs; insurer notified within policy deadline
-  - Decisions requested: budget for 24/7 MDR; VPN replacement; MFA everywhere
-RCA (five whys)
-  - Why encrypted? Attacker had admin rights on servers.
-  - Why admin rights? Compromised admin account without MFA.
-  - Why compromised? Credentials harvested after VPN exploit.
-  - Why VPN exploitable? Patch released 3 weeks earlier, not applied.
-  - Why not applied? No SLA for network appliances; owner unclear.
-Metrics for this incident
-  - Dwell time: 6 days; MTTD (from first lateral movement): 5.5 days; time to contain: 50 min
+Relatório ao conselho (resumo)
+  - O que aconteceu: ransomware criptografou 2 servidores do armazém em 03 Nov; operações pararam por 9h
+  - Causa: appliance de VPN sem patch explorado 6 dias antes; invasor usou conta de administrador válida
+  - Detecção: EDR alertou no início da criptografia; movimento lateral anterior não gerou alerta
+  - Dados: sem evidência de exfiltração (logs de proxy e firewall revisados); jurídico: não há
+    notificação de dados pessoais necessária; clientes foram informados sobre atrasos
+  - Custo: receita perdida e custos de recuperação estimados; seguradora notificada dentro do prazo da apólice
+  - Decisões solicitadas: orçamento para MDR 24/7; substituição da VPN; MFA em todos os lugares
+Análise de causa raiz (cinco porquês)
+  - Por que criptografou? O invasor tinha direitos de administrador nos servidores.
+  - Por que tinha direitos de administrador? Conta administrativa comprometida sem MFA.
+  - Por que foi comprometida? Credenciais coletadas após a exploração da VPN.
+  - Por que a VPN podia ser explorada? O patch foi lançado 3 semanas antes e não foi aplicado.
+  - Por que não foi aplicado? Não havia SLA para appliances de rede; o responsável não estava claro.
+Métricas deste incidente
+  - Tempo de permanência: 6 dias; MTTD (desde o primeiro movimento lateral): 5.5 dias; tempo para conter: 50 min
 ```
 
 ### Comunicação durante o incidente
@@ -100,20 +129,80 @@ Mantenha modelos de cada mensagem no plano de resposta a incidentes para que a e
 
 Revise os modelos anualmente.
 
-## Erros comuns
+### Exemplo resolvido: emitir uma atualização confiável do incidente
 
+Às 14:00, o comandante do incidente prepara uma atualização para a diretoria, a equipe jurídica, operações e a seguradora. O registro do caso sustenta três fatos: dois servidores de depósito ficaram indisponíveis por nove horas, a equipe de resposta restaurou o serviço a partir de sistemas confiáveis e os registros de identidade mostram atividade iniciada seis dias antes do primeiro alerta. A equipe revisou logs específicos de proxy e firewall, mas ainda não resolveu uma lacuna de visibilidade de identidade. A atualização declara esses pontos e identifica as fontes de evidência e os intervalos de tempo.
+
+A versão executiva explica o efeito nos negócios, o estado atual do serviço, as decisões solicitadas e quando chegará a próxima atualização. Não inclui logs brutos nem indicadores técnicos que não apoiem uma decisão de negócio. A equipe jurídica recebe as categorias de dados conhecidas, os sistemas afetados, as datas relevantes e as incertezas para avaliar as obrigações aplicáveis. O SOC não anuncia uma conclusão jurídica. A seguradora recebe o aviso e a linha do tempo exigidos pelo canal de contato aprovado na apólice, e uma cópia é mantida no caso.
+
+Para os funcionários, a equipe de comunicação prepara uma instrução curta sobre quais sistemas estão disponíveis e onde relatar problemas. Jurídico e comunicação revisam o texto destinado a clientes antes da divulgação. As equipes internas usam um canal aprovado que permanece disponível caso o e-mail corporativo seja afetado. Cada mensagem contém horário e versão para que os respondentes identifiquem o que foi enviado e quando.
+
+Após a recuperação, a equipe conduz uma análise da causa raiz sem tratar o primeiro alerta como a causa completa. Pergunta por que a atividade anterior não estava visível, se a propriedade do ativo ou da conta atrasou o escalonamento e quais controles poderiam melhorar a detecção. Cada conclusão tem suporte em evidências ou é marcada como não resolvida. As ações recebem responsáveis, prazos e um método de verificação. MTTD, tempo para conter e tempo para recuperar são relatados com as respectivas definições de início e fim para que comparações futuras continuem válidas.
+
+:::predict O incidente de logística está contido, mas os logs de identidade mostram uma lacuna de seis dias antes da detecção, a seguradora pede uma linha do tempo hoje e a equipe jurídica ainda não decidiu se uma notificação é necessária. O que o gerente do SOC deve comunicar?
+Forneça uma linha do tempo factual com horários e identifique claramente o escopo atual, o impacto confirmado, as perguntas em aberto e o horário da próxima atualização. Dê à equipe jurídica as evidências necessárias para avaliar as obrigações de notificação, sem decidir por ela. Envie à seguradora as informações exigidas pela apólice usando o canal aprovado e mantenha o resumo à diretoria focado no impacto operacional, estado da resposta e decisões solicitadas. Declare que a lacuna nos logs limita a certeza. Não transforme ausência de evidências em prova de que nenhum dado foi acessado.
+:::
+
+```oca-lab
+{
+  "id": "cysa-42-incident-update-branch",
+  "type": "branch",
+  "title": "Prepare uma atualização de incidente defensável",
+  "start": "facts",
+  "nodes": {
+    "facts": {
+      "prompt": "A seguradora solicita uma linha do tempo e os logs de identidade têm uma lacuna de visibilidade de seis dias. O que deve constar na atualização?",
+      "choices": [
+        {
+          "label": "Declare que não houve acesso durante a lacuna porque não há registro.",
+          "verdict": "avoid",
+          "outcome": "A atualização faz uma afirmação sem suporte.",
+          "explain": "A falta de telemetria não estabelece que a atividade não ocorreu."
+        },
+        {
+          "label": "Liste horários confirmados, fontes de evidências e a lacuna de visibilidade como uma limitação em aberto.",
+          "verdict": "best",
+          "outcome": "Os leitores podem distinguir fatos conhecidos de incertezas.",
+          "explain": "Uma linha do tempo factual deve descrever as evidências e seus limites.",
+          "next": "audience"
+        }
+      ]
+    },
+    "audience": {
+      "prompt": "A equipe jurídica ainda está avaliando as obrigações de notificação. O que o SOC deve fornecer?",
+      "choices": [
+        {
+          "label": "Envie à equipe jurídica os dados, sistemas e datas conhecidos e as perguntas não resolvidas.",
+          "verdict": "best",
+          "outcome": "A equipe jurídica recebe evidências úteis para sua avaliação.",
+          "explain": "O SOC fornece fatos precisos enquanto a equipe jurídica avalia a notificação."
+        },
+        {
+          "label": "Declare que a notificação é desnecessária com base nos logs atuais.",
+          "verdict": "avoid",
+          "outcome": "O SOC chega a uma conclusão jurídica sem evidências completas.",
+          "explain": "A equipe jurídica avalia as obrigações com base nos fatos e requisitos aplicáveis."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Comunicar-se por canais comprometidos.**
 - **Especular sobre exposição de dados** antes de concluir a análise.
 - **Perder prazos de notificação** por envolver o jurídico tarde.
 - **Focar em culpa nas reuniões de lições aprendidas**, ocultando informações.
 - **Fazer recomendações sem responsáveis ou datas.**
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique partes interessadas e caminhos de escalonamento e comunique-se adequadamente com cada grupo.
 - Explique responsabilidades de notificação regulatória, contratual e a clientes.
 - Descreva o conteúdo de relatórios de incidentes, análise de causa raiz e lições aprendidas.
 - Use métricas do SOC, como MTTD, MTTR e dwell time.
+:::
 
 ## Resumo
 

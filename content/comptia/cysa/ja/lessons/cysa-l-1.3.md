@@ -1,14 +1,52 @@
 ---
 id: cysa-l-1.3
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.3
 lang: ja
 title: 悪意ある活動の判定に役立つツール
 summary: パケットキャプチャ、フローデータ、SIEM、SOAR、EDR、サンドボックス、評判サービス、メールヘッダー分析と、それぞれの使いどころを扱います。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: Security orchestration, automation, and response (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - orchestration
+- url: https://csrc.nist.gov/glossary/term/endpoint_detection_and_response
+  title: Endpoint detection and response (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - endpoint
+- url: https://csrc.nist.gov/glossary/term/sandbox
+  title: Sandbox (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - sandbox
+- url: https://www.rfc-editor.org/rfc/rfc7011
+  title: RFC 7011, IP Flow Information Export (IPFIX) protocol
+  checked: 2026-11-23
+  expect:
+  - ipfix
+- url: https://www.rfc-editor.org/rfc/rfc7489
+  title: RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)
+  checked: 2026-11-23
+  expect:
+  - dmarc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 SOCに、ユーザーが報告した不審な添付ファイルに関するアラートが届きます。同じ時間帯にDNSチームが2日前に登録されたドメインへの問い合わせを確認し、ネットワークチームはスイッチのミラーポートからパケットキャプチャを取得しています。3人のアナリストはそれぞれ別のツールを使おうとします。優れたアナリストは、使い慣れているからではなく、問いに合うツールを選びます。このレッスンでは主なツール群を整理します。それぞれが答えられる問い、分からないこと、組み合わせ方を学びます。
+:::
 
 ## 知っておくべきこと
 
@@ -90,22 +128,30 @@ index=dns query="*.parcel-track.example" earliest=-2d
 | 影響を受けたホスト数はどれだけか | SIEM検索 | ログのカバレッジ次第 |
 | 大規模にすばやく対応するには | SOARプレイブック | 不適切なプレイブックは誤りも自動化する |
 
-## よくある落とし穴
+### 事例: ツールを選び対応を制御する
 
+分析担当者は不審な添付ファイルと複数ユーザーが開いたとの報告を受けます。保全したコピーからファイルのハッシュ値を計算して記録します。静的検査なら実行せず文書の特徴を識別できます。挙動確認が必要なら承認済みの隔離サンドボックスに送信し、報告書のIDと時刻を記録します。次に名前解決ログでドメインを照会し、エンドポイントのプロセス記録と比較します。DNSは名前を照会したホストを示し、EDRはどのプロセスが要求したか、ホスト上で何が起きたかを判断する助けになります。該当時間帯のパケットキャプチャがあれば詳細を補えますが、暗号化された内容は見えない場合があります。SOARにドメイン遮断やシステム隔離を依頼する前に、指標と業務影響を検証します。共有ホスティングのアドレスは無関係なサービスにも使われます。手順書には証拠、対象一覧、承認、対応結果を記録します。センサーに欠落があれば、影響ホスト数の報告に制限を明示します。各ツールは明確な問いに答え、再現可能な記録を残すべきです。
+
+:::predict サンドボックスで文書がPowerShellを起動して未知のドメインへ接続。名前解決記録では内部ホスト4台が照会し、エンドポイントのファイルハッシュはサンドボックスの試料と一致します。次の運用判断は何ですか？
+EDR/SIEMで4台と証拠を確認し、承認済みの対応手順で隔離と範囲を絞った遮断を行います。影響の大きい自動対応は人が確認します。一致する証拠は共通のインシデントを裏付け、確認可能な対応履歴を残します。
+:::
+
+:::warning よくある落とし穴
 - **フローで十分なときにPCAPを使う。** 完全なキャプチャはストレージを消費します。まずフローとDNSを使い、対象を絞った問いにだけキャプチャを使います。
 - **サンドボックスで何も見つからない結果を信頼する。** 時間差で動くマルウェアや環境を識別するマルウェアは静かなままです。静的分析や評判情報と組み合わせます。
 - **本番ネットワーク上でサンプルを実行する。** 外向き通信を統制した隔離分析環境を使います。
 - **レビューされていないSOAR自動処理を本番ブロックに使う。** CDNアドレスを誤ってブロックすると業務サービスが停止する可能性があります。影響の大きい操作には承認を入れます。
 - **証拠を保全しない。** ファイルとキャプチャのハッシュを計算して保存し、取り扱った人を記録します。
 - **誰も検索しないデータを集める。** 各ソースに明確な目的を持たせます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パケット、フロー、エンドポイント、メール、サンドボックス、SIEM、SOARから、問いに合うツール群を選びます。
 - tcpdumpフィルター、ハッシュ照会、サンドボックス判定などの簡単な出力を解釈します。
 - サンドボックスが証明できることとできないことを説明します。
 - SOARによる自動化がトリアージを速める仕組みと、人の承認が必要な操作を説明します。
 - 暗号化や回避に対する各データソースの制限を認識します。
+:::
 
 ## まとめ
 

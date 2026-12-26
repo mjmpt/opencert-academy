@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer's SOC closes an incident: a phishing email led to a malicious macro, which ran an encoded PowerShell command, downloaded a loader and began scanning internal file servers before EDR isolated the laptop. The CISO asks the analyst team for two things: a clear explanation for the board of "how the attack worked", and a list of where the defenses should have stopped it earlier. A shared framework turns a pile of alerts into a story that both executives and engineers can act on.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,36 @@ Record the mapping in the incident report so future analysts can search past inc
 
 Review the mappings yearly.
 
-## Common pitfalls
+### Worked example: report evidence without overstating a campaign
 
+An analyst reviews an employee report of a suspicious attachment. The email gateway stored the message and delivery time. Endpoint telemetry shows that the recipient opened a document and that an office process started a script interpreter. Proxy records show a connection to a domain that the organization has not seen before. The endpoint was isolated before analysts confirmed any file access beyond the local workstation.
+
+The Kill Chain gives the incident commander a concise sequence: delivery, execution, attempted communication, and containment. It also directs questions toward earlier disruption. Could the gateway have held the attachment? Did the endpoint control block the child process? Did proxy policy prevent or alert on the new destination? The team should not claim later stages such as collection or exfiltration when the available evidence ends at the attempted connection.
+
+ATT&CK provides behavior labels for the report. The message can be described under the relevant phishing technique, and the observed script interpreter behavior can be mapped to the applicable execution technique if the process evidence supports it. The team records the technique IDs alongside the source event and timestamp. It does not map a behavior simply because it is common in threat reports. The mapping should help a later analyst find the same evidence and evaluate the detection.
+
+The Diamond Model helps organize the event's possible relationships. The victim is the employee workstation. The observed script is evidence about capability, while the destination domain is a possible infrastructure indicator. The adversary remains unknown. Analysts can search authorized internal telemetry and trusted sharing channels for prior sightings of the domain. If a separate event contains the same indicator, that may support a relationship, but shared infrastructure can also be reused or misattributed. Preserve the source and confidence for each pivot.
+
+The final report uses a timeline, a framework mapping, and a clear confidence statement. It lists confirmed actions, controls that worked, unresolved questions, and follow-up tasks. The SOC assigns one task to review email handling, another to validate endpoint policy, and a third to check whether the proxy generated the expected alert. The report is useful to leadership because it describes interruption points, and useful to engineers because each mapped behavior points to evidence they can inspect. Frameworks organize the work; they do not substitute for evidence.
+
+:::predict The insurer has an email alert, an endpoint process record, and proxy traffic to a new domain, but no confirmed link between the domain and another incident. Which framework should shape the immediate incident report?
+Use ATT&CK to label the observed behaviors and the Kill Chain to explain their sequence and possible disruption points. Keep the Diamond Model's infrastructure pivot as a hypothesis until evidence links the domain to other events. State what is observed separately from what is inferred, so a useful framework does not turn correlation into attribution.
+:::
+
+:::warning Common pitfalls
 - **Treating the Kill Chain as complete.** It underplays insider threats and post-compromise activity.
 - **Mapping alerts to ATT&CK without evidence**, which produces false confidence.
 - **Chasing 100 percent ATT&CK coverage.** Prioritize by threat relevance.
 - **Using frameworks only in reports.** Their value is in planning detections and tests.
 - **Ignoring the Diamond Model's pivots**, missing related activity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the stages of the Cyber Kill Chain and where defenses can break it.
 - Explain the Diamond Model's vertices and how analysts pivot between them.
 - Use MITRE ATT&CK tactics and technique IDs to describe behavior.
 - Choose the right framework for a task and know OSSTMM and OWASP testing guides exist.
+:::
 
 ## Summary
 

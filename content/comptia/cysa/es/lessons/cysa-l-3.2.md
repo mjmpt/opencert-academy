@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.2
 lang: es
 title: 'Proceso de respuesta a incidentes: ciclo de vida, NIST SP 800-61 Rev. 3 y CSF 2.0'
-summary: Fases de respuesta desde la preparación hasta las actividades posteriores, cómo NIST SP 800-61 Rev. 3 las relaciona con las funciones de Cybersecurity Framework 2.0 y qué significan para un analista del SOC.
+summary: Fases de respuesta desde la preparación hasta las actividades posteriores, cómo NIST SP 800-61 Rev. 3 las relaciona con las funciones
+  de Cybersecurity Framework 2.0 y qué significan para un analista del SOC.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://www.nist.gov/cyberframework
+  title: Cybersecurity Framework (NIST)
+  checked: 2026-11-24
+  expect:
+  - cybersecurity framework
+- url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+  title: CSIRT Services Framework version 2.1 (FIRST)
+  checked: 2026-11-24
+  expect:
+  - csirt
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El SOC de un minorista en línea recibe una alerta un sábado por la noche: podrían estar filtrándose datos de tarjetas desde los servidores de pago. El analista de guardia es nuevo y pregunta al responsable del equipo qué debe hacer primero. La empresa tiene un plan de respuesta a incidentes, pero se escribió hace años, nadie lo ha probado y no incluye los servicios de nube que usa ahora el minorista. Un proceso claro, que todos conocen antes del incidente, convierte el pánico en una respuesta controlada.
+:::
 
 ## Lo que necesita saber
 
@@ -65,22 +94,22 @@ Las decisiones de contención equilibran daños, impacto en el negocio y necesid
 Repase paso a paso el incidente del minorista del sábado:
 
 ```text
-Detection & analysis
-  22:14 Alert: outbound connections from checkout-02 to unknown host on TCP 443
-  22:20 Analyst validates: new process injected into web server; JS file on checkout page changed
-  22:31 Severity: High (payment data, customer-facing); incident commander paged
-Containment
-  22:45 Remove checkout-02 from load balancer; block destination domain at WAF and proxy
-  23:05 Take memory capture and disk snapshot of checkout-02 before changes
-  23:20 Check checkout-01 and -03: same modified JS on -03 -> remove from pool too
-Eradication
-  Sun 02:00 Root cause: vulnerable plugin; attacker web shell found; remove, rotate secrets
-Recovery
-  Sun 06:00 Rebuild servers from clean images with patched plugin; file integrity monitoring on
-  Sun 08:00 Return to service with enhanced monitoring for 30 days
-Post-incident
-  Legal: card brands and acquirer notified per contract; regulator assessment
-  Lessons learned meeting within 2 weeks; plan updated with cloud runbooks
+Detección y análisis
+  22:14 Alerta: conexiones salientes de checkout-02 a un host desconocido por TCP 443
+  22:20 El analista valida: proceso nuevo inyectado en el servidor Web; archivo JS cambiado en la página de pago
+  22:31 Gravedad: alta (datos de pago, cara al cliente); se avisó al comandante del incidente
+Contención
+  22:45 Se quitó checkout-02 del balanceador de carga; se bloqueó el dominio de destino en WAF y proxy
+  23:05 Se capturó memoria y una instantánea del disco de checkout-02 antes de los cambios
+  23:20 Se comprobaron checkout-01 y -03: el mismo JS modificado estaba en -03; también se retiró del grupo
+Erradicación
+  Domingo 02:00 Causa raíz: complemento vulnerable; se encontró una shell Web del atacante; se retiró y se rotaron secretos
+Recuperación
+  Domingo 06:00 Servidores reconstruidos desde imágenes limpias con el complemento parcheado; supervisión de integridad de archivos activada
+  Domingo 08:00 Servicio restablecido con supervisión reforzada durante 30 días
+Después del incidente
+  Legal: marcas de tarjetas y adquirente notificados según el contrato; evaluación del regulador
+  Reunión de lecciones aprendidas dentro de 2 semanas; plan actualizado con guías de operación en la nube
 ```
 
 ### Preparación para el próximo incidente
@@ -91,20 +120,32 @@ Registre en el caso la decisión de contención, quién la aprobó y el motivo. 
 
 Conserve estos registros con el caso durante el plazo que exija la política y téngalos disponibles para la reunión de lecciones aprendidas.
 
-## Errores habituales
+### Ejemplo trabajado: elegir la siguiente acción de respuesta
 
+A las 22:14, la supervisión informa de una conexión saliente inusual desde checkout-02. La alerta es un evento, todavía no un incidente confirmado. El analista revisa el registro de procesos y el registro de cambios Web. Ambos muestran actividad fuera de la ventana de lanzamiento aprobada y el responsable del servicio de pagos confirma que hay transacciones de clientes afectadas. Estos hechos independientes respaldan la clasificación como incidente y un impacto funcional alto. El analista abre un caso, registra la fuente y las horas de recopilación y avisa al comandante del incidente según el plan de escalamiento.
+
+El comandante pide a operaciones retirar checkout-02 del grupo de servicio mientras se captura evidencia. Esto limita la exposición y mantiene disponibles los demás nodos de pago. El equipo de respuesta comprueba esos nodos y el historial de despliegue compartido. Un cambio no autorizado coincidente en checkout-03 amplía el alcance. El equipo registra esa actualización y obtiene aprobación para retirar también ese nodo del servicio. La secuencia muestra por qué la determinación del alcance y la contención pueden alternarse. Un primer límite es provisional hasta revisar la siguiente evidencia.
+
+El registro del caso distingue hechos confirmados de hipótesis de trabajo. Anota quién aprobó cada acción, el efecto empresarial y la evidencia preservada antes de los cambios. Tras una recuperación limpia, el equipo compara la cronología con el plan. Si faltaba una fuente de registros en la nube, el responsable y la fecha límite para incorporarla se convierten en una tarea de preparación. Esto cierra el ciclo con una mejora concreta en vez de un recordatorio general.
+
+:::predict La telemetría de pago muestra que la página cambió a las 22:20, la alerta saliente comenzó seis minutos antes y dos servidores hermanos comparten la misma imagen de despliegue; ¿qué debe hacer ahora el responsable del incidente?
+Validar las señales como un solo incidente, abrir un caso y determinar el alcance de los tres servidores mientras se preserva su estado actual. El responsable debe asignar a alguien la recopilación de registros y capturas con marcas de tiempo, preguntar al responsable del servicio por el impacto actual en los pagos y registrar la gravedad según el impacto empresarial, informativo y de recuperación. Luego se puede aprobar la contención teniendo en cuenta el riesgo documentado y las necesidades de evidencia. La imagen compartida es una pista para investigar, no prueba de que todos los servidores estén comprometidos. Mantenga el análisis en curso durante la contención y actualice el alcance cuando cambie la evidencia. Cuando se entiendan los sistemas afectados y la causa, elimine la causa, recupere desde imágenes confiables, supervise el comportamiento del servicio y documente las decisiones para la revisión posterior al incidente.
+:::
+
+:::warning Errores habituales
 - **Borrar y reconstruir antes de recopilar pruebas**, lo que impide analizar la causa raíz.
 - **No definir de antemano quién puede desconectar sistemas del negocio.**
 - **Tener planes que ignoran servicios de nube y SaaS.**
 - **Omitir las lecciones aprendidas** porque el incidente «terminó».
 - **Usar marcas de tiempo y notas deficientes**, que debilitan los informes legales y regulatorios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene las fases de respuesta y explique qué ocurre en cada una.
 - Explique cómo NIST SP 800-61 Rev. 3 alinea la respuesta con las funciones de CSF 2.0.
 - Determine la gravedad mediante impacto funcional, impacto sobre la información y capacidad de recuperación.
 - Identifique las funciones y partes interesadas que participan en la respuesta.
+:::
 
 ## Resumen
 

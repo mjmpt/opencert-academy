@@ -1,14 +1,42 @@
 ---
 id: cysa-l-1.1c
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: es
-title: "Arquitectura de red y nube para analistas: segmentación, NAC, SASE y responsabilidad compartida"
-summary: "Cómo el diseño de red, el acceso basado en identidad y los modelos de nube cambian dónde puede observarse y detenerse un ataque."
+title: 'Arquitectura de red y nube para analistas: segmentación, NAC, SASE y responsabilidad compartida'
+summary: Cómo el diseño de red, el acceso basado en identidad y los modelos de nube cambian dónde puede observarse y detenerse un ataque.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-11-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-11-23
+  expect:
+  - controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una cadena minorista traslada a la nube sus servidores de punto de venta y añade SD-WAN en cada tienda. Dos semanas después, se infecta el portátil de un gerente. El SOC descubre que, por compartir una VLAN plana, podía llegar a la subred de procesamiento de tarjetas. El equipo de nube afirma que la seguridad corresponde al proveedor. Le piden revisar cómo el diseño de red limita la propagación y cómo los modelos de nube asignan responsabilidades de registros y controles.
+:::
 
 ## Lo que necesita saber
 
@@ -93,22 +121,26 @@ index=fw action=deny src_zone=store-user dest_zone=store-pos
 | Host de salto con MFA | Punto de auditoría claro | Añade un paso y debe reforzarse |
 | RDP o SSH directo desde Internet | No tiene una ventaja de seguridad | Recibe intentos de fuerza bruta y ataques de forma constante |
 
-## Errores habituales
+:::predict Evidencia: los dispositivos de usuarios de tienda necesitan el proxy y el servicio de inventario, las terminales POS necesitan la pasarela de pago y el registro del plano de control en la nube está habilitado en cada suscripción. ¿Qué límite debe validar primero el analista cuando se sospecha de un portátil de tienda?
+Verifique que se deniegue y registre la ruta de usuarios de tienda a POS y luego inspeccione los registros de flujo pertinentes. El mapa de inventario define la comunicación necesaria; una etiqueta de VLAN por sí sola no demuestra aislamiento. Confirme la regla y su telemetría en la política y los registros reales.
+:::
 
+:::warning Errores habituales
 - **Considerar una VLAN como límite de seguridad.** Sin filtrado y registro entre VLAN, no hay separación efectiva.
 - **Suponer que el proveedor de nube supervisa el tenant.** La responsabilidad del proveedor llega hasta la plataforma. La configuración, las identidades y los datos del tenant son responsabilidad del cliente.
 - **Dejar la auditoría para después.** No se pueden recuperar registros de nube que nunca se habilitaron.
 - **Excluir de la supervisión las redes de administración.** Los atacantes buscan redes que se consideran «solo para administradores».
 - **Confiar demasiado en SASE o ZTNA.** Centralizan registros y políticas, lo que ayuda, pero dependen de datos correctos de identidad y dispositivos.
 - **Olvidar las cargas efímeras.** La evidencia de contenedores y funciones desaparece si no se envían los registros a otro sistema.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija entre segmentación, microsegmentación, NAC y ZTNA según el riesgo descrito.
 - Explique las responsabilidades en IaaS, PaaS y SaaS y su relación con el registro.
 - Reconozca que reducir la superficie de ataque facilita la detección.
 - Identifique dónde se obtiene mejor visibilidad en un diseño y dónde queda un punto ciego.
 - Describa por qué la identidad y el estado del dispositivo son centrales en las decisiones de Zero Trust.
+:::
 
 ## Resumen
 

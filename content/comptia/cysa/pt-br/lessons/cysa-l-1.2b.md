@@ -1,14 +1,43 @@
 ---
 id: cysa-l-1.2b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.2
 lang: pt-br
 title: Indicadores de aplicações, identidade, e-mail e nuvem
-summary: Leitura de logs web, registros de autenticação, cabeçalhos de e-mail e logins na nuvem para identificar injeção, ataques a credenciais, phishing e tomada de contas.
+summary: Leitura de logs web, registros de autenticação, cabeçalhos de e-mail e logins na nuvem para identificar injeção, ataques a credenciais,
+  phishing e tomada de contas.
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://attack.mitre.org/techniques/T1566/
+  title: Phishing, technique T1566 (MITRE ATT&CK)
+  checked: 2026-11-23
+  expect:
+  - phishing
+- url: https://www.rfc-editor.org/rfc/rfc7489
+  title: RFC 7489, DMARC (IETF)
+  checked: 2026-11-23
+  expect:
+  - dmarc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Três alertas chegam em dez minutos. O firewall de aplicações web sinaliza uma sequência de solicitações com `' OR 1=1` em um parâmetro de busca. O provedor de identidade informa um login bem-sucedido de um usuário do financeiro em um país onde a empresa não atua, minutos depois de o mesmo usuário ter feito login na sede. Um terceiro chamado encaminha um e-mail parecido com um aviso de entrega que solicita login. Os alertas vêm de três ferramentas, mas um único adversário pode estar por trás deles. Você precisa interpretar cada artefato conforme seu contexto e decidir qual merece atenção primeiro.
+:::
 
 ## O que você precisa saber
 
@@ -91,22 +120,30 @@ O From mostra o domínio da própria empresa, mas `Return-Path` mostra outro. SP
 | Nova regra de encaminhamento da caixa de entrada | Alta | Login anterior a partir de um IP novo |
 | Sequência de falhas de login seguida de sucesso | Alta | Mesma origem em todas as tentativas |
 
-## Erros comuns
+### Exemplo resolvido: relacionar evidências de identidade e e-mail
 
+Às 09:44, o provedor de identidade registra uma autenticação bem-sucedida de um dispositivo desconhecido. O usuário relata ter aprovado uma notificação push pouco antes do evento. Um e-mail entregue naquela manhã afirma ser do Contas a Pagar, mas o remetente do envelope difere do remetente visível e os resultados de autenticação falham. Trate esses elementos como pistas relacionadas, não como uma cadeia comprovada. Preserve a mensagem com os cabeçalhos completos e registre os campos originais do evento de identidade. Peça à equipe de identidade que revise a sessão, o registro do dispositivo, o histórico de solicitações de MFA e os recursos acessados após a autenticação. Pesquise nos registros de auditoria da caixa postal regras de encaminhamento, alterações de delegação ou consentimento de aplicativos criados no mesmo período. Se as evidências confirmarem acesso não autorizado, siga o procedimento de contenção da conta e documente cada ação. Se o usuário estava viajando ou usando um serviço gerenciado de acesso seguro, a localização, sozinha, pode induzir ao erro; os detalhes do dispositivo e da sessão ainda precisam ser revisados. O registro do caso deve distinguir observações confirmadas da suspeita de relação entre a mensagem e a autenticação.
+
+:::predict Evidência: o log de identidade mostra um dispositivo novo e uma autenticação bem-sucedida em local distante depois que o usuário aprovou uma notificação push, enquanto os cabeçalhos da mensagem falham em SPF e DMARC para um remetente que se apresenta como interno. Qual evento tem prioridade imediata?
+Revise a sessão e o histórico de MFA; em seguida, contenha a sessão da conta conforme o plano de resposta, preservando o e-mail original. As evidências de autenticação e e-mail podem estar relacionadas, mas verifique o acesso e as alterações na caixa postal antes de afirmar essa relação.
+:::
+
+:::warning Erros comuns
 - **Alertar somente sobre falhas.** O evento perigoso pode ser o sucesso após muitas falhas ou o sucesso de um local novo.
 - **Confiar no endereço `From` visível.** Leia sempre os resultados de autenticação e o remetente do envelope.
 - **Tratar toda tentativa de scanner como ataque direcionado à sua empresa.** Aplicações expostas à internet recebem strings de injeção constantemente. Examine a resposta, não somente a solicitação.
 - **Esquecer a etapa após o comprometimento.** Regras de caixa de correio, novos consentimentos de aplicativos e novas chaves de API ajudam invasores a manter acesso após uma redefinição de senha.
 - **Confiar demais na geolocalização.** VPNs e operadoras móveis geram falsos casos de deslocamento impossível. Confirme com dados de dispositivo e sessão.
 - **Não preservar a mensagem.** Exporte o e-mail original com os cabeçalhos antes que o gateway o remova.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique indicadores de ataque a aplicações em linhas de log e decida se o ataque teve êxito.
 - Diferencie brute force, password spraying e credential stuffing pelos padrões.
 - Interprete resultados de autenticação e campos de cabeçalho para identificar falsificação e phishing.
 - Detecte sinais de comprometimento de identidade e as ações de persistência que vêm depois.
 - Priorize alertas pelo impacto provável e pela relação entre eles.
+:::
 
 ## Resumo
 

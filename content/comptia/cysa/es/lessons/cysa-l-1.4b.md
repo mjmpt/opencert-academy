@@ -1,14 +1,42 @@
 ---
 id: cysa-l-1.4b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.4
 lang: es
 title: 'Búsqueda de amenazas: hipótesis, datos y técnicas'
 summary: Cómo iniciar una búsqueda a partir de una hipótesis, qué datos y métodos usar y cómo convertir hallazgos en detecciones permanentes.
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-23
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/pubs/sp/800/150/final
+  title: SP 800-150, Guide to Cyber Threat Information Sharing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cyber threat information sharing
+- url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+  title: Indicator of compromise (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - indicator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El SOC lleva tres meses sin incidentes confirmados y el panel está en verde. El CISO pregunta si la organización está protegida o tiene puntos ciegos. Las alertas solo cubren lo que conocen las reglas. La búsqueda de amenazas investiga actividad adversaria no detectada. Esta semana comprobará si hay servidores con tareas programadas usadas para persistir.
+:::
 
 ## Lo que necesita saber
 
@@ -105,22 +133,72 @@ El inicio de sesión llegó por RDP (tipo 10) desde la estación WS-0231 a las 0
 | Prueba de penetración | Encargo | Prueba de rutas explotables |
 | Respuesta a incidentes | Incidente confirmado | Contención y recuperación |
 
-## Errores habituales
+:::predict Un evento de tarea programada menciona una cuenta de servicio, pero el servidor no tiene registros de creación de procesos para esa hora. ¿La tarea es legítima y cuál es el siguiente paso útil?
+La ausencia del registro del proceso no vuelve legítima la tarea. Limita lo que puede establecer la búsqueda. Conserve el evento de creación de la tarea e inspeccione quién la creó, su definición, la función del host y los registros de cambios aprobados. Compruebe si el registro de procesos estaba habilitado y en buen estado en ese servidor a esa hora. Luego compare el nombre y la configuración de la tarea con la referencia conocida de la organización y consulte otras fuentes, como el inventario de endpoints o los registros centralizados de configuración de tareas. Escale si el creador o la acción no están autorizados e indique qué detalles de ejecución siguen siendo desconocidos. Registre la brecha de telemetría como resultado de la búsqueda y restablezca la cobertura faltante antes de afirmar que la búsqueda fue completa.
+:::
 
+```oca-lab
+{
+  "id": "cysa-hunt-branch-01",
+  "type": "branch",
+  "title": "Clasifique una tarea programada inusual",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una cuenta de servicio creó una tarea fuera de su ventana de despliegue habitual. Los registros de procesos están incompletos. ¿Cuál es la acción más segura?",
+      "choices": [
+        {
+          "label": "Conserve el evento de la tarea, revise su definición y el registro de cambios, y documente la brecha de registro.",
+          "verdict": "best",
+          "outcome": "La búsqueda reúne contexto sin exagerar lo que demuestran los registros.",
+          "explain": "El evento de la tarea es una pista. Hay que registrar y comprobar la falta de telemetría de procesos.",
+          "next": "second"
+        },
+        {
+          "label": "Cierre el caso porque no hay ningún evento de proceso.",
+          "verdict": "avoid",
+          "outcome": "Se descarta evidencia potencialmente pertinente pese a que la visibilidad es incompleta.",
+          "explain": "La ausencia de un registro no demuestra actividad legítima cuando la recopilación está incompleta."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La acción de la tarea no está en la referencia aprobada y no existe un ticket de cambio. ¿Qué debe hacer el analista?",
+      "choices": [
+        {
+          "label": "Elimine la tarea inmediatamente e informe que el host está limpio.",
+          "verdict": "avoid",
+          "outcome": "Se puede perder evidencia y la causa queda sin examinar.",
+          "explain": "Eliminar sin un paso de respuesta aprobado puede borrar contexto útil y no determina el alcance."
+        },
+        {
+          "label": "Escale mediante el proceso de gestión de incidentes, conserve la evidencia y busque actividad relacionada en las fuentes disponibles.",
+          "verdict": "best",
+          "outcome": "El hallazgo se investiga y quedan claras la evidencia y la incertidumbre.",
+          "explain": "Una tarea no aprobada requiere escalamiento; la falta de datos de proceso sigue siendo una limitación."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Buscar sin hipótesis.** «Busque cosas malas» no define cuándo terminar. Escriba primero la pregunta.
 - **Buscar sin datos necesarios.** Si faltan registros, documente la brecha y añada la fuente en vez de investigar a ciegas.
 - **No guardar las consultas.** Una búsqueda que no se puede repetir pierde valor. Guárdela, etiquétela y revísela.
 - **Tratar algo infrecuente como malicioso.** La baja frecuencia merece investigación. Confirme el contexto antes de declarar un incidente.
 - **Omitir la retroalimentación.** Una búsqueda útil debe convertirse en una detección. Si no encuentra nada, documente también las brechas.
 - **Buscar solo indicadores.** Las búsquedas de comportamiento y técnicas encuentran variantes nuevas que las listas de indicadores no detectan.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique el propósito de la búsqueda y el enfoque de asumir que puede haber una vulneración.
 - Formule una hipótesis a partir de un informe de amenazas o técnica ATT&CK e identifique los datos necesarios.
 - Reconozca técnicas de búsqueda como agrupación por frecuencia, líneas base y análisis de relaciones.
 - Describa cómo un hallazgo se convierte en detección, ticket o incidente.
 - Compare la búsqueda con el triaje, el escaneo y las pruebas.
+:::
 
 ## Resumen
 

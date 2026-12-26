@@ -1,14 +1,48 @@
 ---
 id: cysa-l-1.4
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.4
 lang: pt-br
 title: Inteligência de ameaças e threat hunting
-summary: Tipos de agentes de ameaça, fontes de inteligência e níveis de confiança, comunidades de compartilhamento e como funciona uma busca baseada em hipótese.
+summary: Tipos de agentes de ameaça, fontes de inteligência e níveis de confiança, comunidades de compartilhamento e como funciona uma busca baseada
+  em hipótese.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/150/final
+  title: SP 800-150, Guide to Cyber Threat Information Sharing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cyber threat information sharing
+- url: https://csrc.nist.gov/glossary/term/threat_intelligence
+  title: Threat intelligence (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - threat
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-23
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+  title: Indicator of compromise (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - indicator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um boletim de um CERT nacional informa que um afiliado de ransomware está atacando hospitais regionais por meio de uma falha em um equipamento VPN e lista doze endereços IP e três hashes de arquivos. Você trabalha para um grupo regional de hospitais. Seu gerente pergunta: “Estamos incluídos nesse boletim?” e “Como sabemos o que fazer com essas informações?”. Inteligência de ameaças só é útil quando muda uma decisão. Esta lição explica o que é inteligência, de onde vem, como é avaliada e compartilhada e como prepara a busca da próxima lição.
+:::
 
 ## O que você precisa saber
 
@@ -92,22 +126,26 @@ Uma ocorrência: 198.51.100.77 se autenticou na VPN há 19 dias. É uma pista qu
 | Qual é a taxa de falsos positivos? | Testada nos seus logs | Resultados em seu CDN e provedor de nuvem |
 | Há regras de compartilhamento? | Rótulo TLP | Nenhuma |
 
-## Erros comuns
+:::predict Um boletim do CERT cita uma versão de appliance VPN encontrada no inventário de ativos, e um dos endereços listados aparece em um log de autenticação de 19 dias atrás. O que o analista deve concluir e fazer primeiro?
+O boletim é relevante e a correspondência no log é uma pista, não prova de comprometimento. Abra um caso, preserve o evento e os registros VPN próximos, valide o endereço e o horário e verifique se a conta e a origem correspondem a uma conexão aprovada. Pesquise a telemetria de autenticação e endpoint do mesmo período. Registre a fonte, o nível de confiança e quaisquer limites de cobertura dos logs. Se surgirem atividades corroborantes, siga o processo de resposta a incidentes. Caso contrário, mantenha a correspondência como observação investigada e continue o monitoramento. Não trate todo endereço listado como adversário confirmado nem bloqueie um endereço de serviço compartilhado sem verificar sua função e seu impacto. Defina a expiração dos controles temporários de indicadores e revise-os à luz de informações de inteligência atualizadas.
+:::
 
+:::warning Erros comuns
 - **Tratar listas de IOCs como inteligência.** Uma lista de IPs é um conjunto de dados. Inteligência relaciona esses dados a uma ameaça, um nível de confiança e uma decisão.
 - **Bloquear sem prazo de validade.** Indicadores perdem validade e endereços são atribuídos novamente. Bloqueios antigos interrompem o tráfego de negócio.
 - **Ignorar o rótulo de compartilhamento.** Enviar material TLP:RED a um fabricante quebra a confiança e pode encerrar o acesso aos feeds.
 - **Olhar somente para o futuro.** O comprometimento pode ter ocorrido antes da publicação do boletim. Pesquise o histórico.
 - **Coletar sem requisitos.** Um feed que ninguém solicitou sobrecarrega os analistas com alertas irrelevantes.
 - **Aceitar rótulos de alta confiança sem verificar.** Teste uma amostra dos indicadores na própria telemetria.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie inteligência estratégica, operacional, tática e técnica pelo público e pelo conteúdo.
 - Avalie uma fonte quanto à confiabilidade, atualidade e relevância.
 - Explique mecanismos e restrições de compartilhamento, como TLP, STIX, TAXII e ISACs.
 - Transforme um relatório em ações: pesquisar dados históricos, adicionar detecções, atualizar bloqueios e informar as partes interessadas.
 - Descreva o ciclo de inteligência e o papel do feedback.
+:::
 
 ## Resumo
 

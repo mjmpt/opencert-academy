@@ -1,14 +1,42 @@
 ---
 id: cysa-l-3.3
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.3
 lang: ja
 title: 'インシデント対応技法: 範囲特定、証拠取得、証拠保管連鎖'
 summary: 稼働中インシデントの範囲特定、揮発性と非揮発性の証拠を適切な順序で取得する方法、ハッシュによる完全性確認、証拠保管連鎖の維持、後の分析に備えたログとクラウド証拠の保全を学びます。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-24
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (NIST)
+  checked: 2026-11-24
+  expect:
+  - incident response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 エンジニアリング会社のEDRが14:05にファイルサーバー上の認証情報ダンプを検知しました。数分以内に同じ管理者アカウントが他の3台のサーバーへログインしたことが分かりました。経営陣は「安全のため」サーバーをすぐ消去して再構築したいと言います。そうすると、攻撃者の侵入方法、アクセスしたデータ、影響を受けた他のシステムを理解するために必要な証拠が失われるとアナリストは分かっています。このレッスンでは、迅速に対応しつつ証拠を後で使える状態に保つ技法を扱います。
+:::
 
 ## 知っておくべきこと
 
@@ -78,16 +106,16 @@ summary: 稼働中インシデントの範囲特定、揮発性と非揮発性�
 ## 実務での動作
 
 ```text
-14:05 EDR alert: LSASS access on FS-01 by unknown process
-14:08 Pivot: same admin account (svc-backup) signed in to FS-02, APP-01, DC-02 since 13:40
-14:12 Incident commander approves: isolate FS-01, FS-02, APP-01 via EDR network containment
-      (DC-02 cannot be isolated without impact -> monitor closely, restrict svc-backup)
-14:15 Disable svc-backup; reset its password; revoke Kerberos tickets (later krbtgt plan)
-14:20 Memory capture on FS-01, FS-02, APP-01 through EDR; hashes recorded
-14:50 VM snapshots of all three; SIEM export 7 days back for svc-backup and the hosts
-15:30 Chain of custody form for each item:
-      Item: FS-01 memory image | SHA-256: 9f2c...e1 | Collected by: A. Analyst 14:22
-      Stored: evidence share \\ev01\case-2211 (restricted) | Transfers: none yet
+14:05 EDRアラート: FS-01で未知プロセスがLSASSにアクセス
+14:08 手掛かり: 同じ管理アカウント (svc-バックアップ) が13:40以降にFS-02、アプリ-01、DC-02へログイン
+14:12 インシデント指揮担当者承認: EDR ネットワーク封じ込めでFS-01、FS-02、アプリ-01を隔離
+      (DC-02は影響なく隔離できないため厳重監視し、svc-バックアップを制限)
+14:15 svc-バックアップを無効化、パスワードリセット、Kerberos チケットを失効 (後日krbtgt計画)
+14:20 EDR経由でFS-01、FS-02、アプリ-01のメモリ取得を取得。ハッシュを記録
+14:50 3台のVM スナップショット。svc-バックアップと対象ホストの過去7日分SIEM エクスポート
+15:30 各証拠項目の連鎖 of 保管管理書式:
+      項目: FS-01 メモリイメージ | SHA-256: 9f2c...e1 | Collected by: A. 分析担当者 14:22
+      Stored: 証拠共有 \\ev01\ケース-2211 (restricted) | Transfers: まだなし
 ```
 
 WindowsとLinuxでイメージのハッシュを計算します。
@@ -105,20 +133,34 @@ $ sha256sum fs01-disk.img
 
 シフト交代時にケースログを確認し、次のアナリストが収集済みの情報と未完了事項を正確に把握できるようにします。
 
-## よくある落とし穴
+### 事例: 範囲を絞った証拠を保全する
 
+ヘルプデスクチケットでは財務ワークステーションに09:10に予期しないサインインプロンプトが表示されました。エンドポイントは起動中で、分析担当者には翌朝の中央 ID ログ保持期間警告が見えます。分析担当者はケースを開いてホスト名、割当ユーザー、タイムゾーン、チケット番号、監視システムが使う時計情報源を記録します。これで後からローカル/中央時刻を混同せず記録を比較できます。
+
+分析担当者は承認ツールでID/エンドポイントアラートの関連記録を先にエクスポートし、元のを保管してクエリ範囲を記録します。シャットダウンで揮発性情報が失われる可能性があるためインシデント責任者へ連絡し、承認済み収集手順に従います。作業しやすくするためデバイスを再起動しません。資格を持つ対応者が許可された揮発性データを取得し、ツールと開始/終了時刻を記録して制限付き証拠場所へ保存します。
+
+各証拠項目の保管管理記録に収集者、時刻、情報源、保存先、その後の移送すべてを記載します。暗号学的ハッシュは取得後の保存コピーに変更がないことを示す助けになりますが、元情報源の正確性や収集完全性は証明しません。ケース記録にはハッシュと取得方法の両方を残します。
+
+関連証拠が拡大を支えるまでは、対象範囲をワークステーションと特定アカウントに限定します。同じアカウントが他の管理資産で認証活動をしたか確認して結果を記録します。2台目が見つかったら、独自証拠記録を伴う文書化対象範囲更新にします。規律ある境界で調査を有用に保ち、根拠のない主張を防ぎます。
+
+:::predict ワークステーションは起動中でユーザーが不審ログインを報告し、中央ログ店舗は夜間に記録をローテーションします。分析担当者は何の証拠を優先すべきですか？
+インシデント時刻とシステム IDを記録し、利用可能な中央ログをすぐ保全します。権限とチーム能力の範囲内ならシャットダウン/再起動前の揮発性収集を調整します。各項目の収集時刻、担当、情報源、方法、保存先を記録します。ユーザー報告、認証記録、エンドポイントアラート、資産担当者情報で対象範囲を調べますが、単一指標を全影響デバイスの証拠としません。適切なら取得ファイルをハッシュ化し、元のを読み取り-のみで保ち、移送ごとに保管管理記録を維持します。安全に収集できない場合は即興せず制限を記録し上申します。
+:::
+
+:::warning よくある落とし穴
 - **メモリ取得の前に再起動または消去する。**
 - 検証済みコピーではなく、**原本の証拠を分析する。**
 - **ハッシュや証拠保管連鎖の記録がない。**
 - **範囲を狭くしすぎて**アカウントやクラウドサービスを見逃す。
 - 長期調査中に**ログの期限切れを許す。**
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 指標のピボット、時系列、アカウントとネットワークの確認で範囲を特定します。
 - 証拠収集時に揮発性の順序を適用します。
 - ハッシュと証拠保管連鎖で証拠の完全性を守ります。
 - 物理、仮想、クラウドシステムに適した取得方法を選びます。
+:::
 
 ## まとめ
 

@@ -1,14 +1,47 @@
 ---
 id: cysa-l-2.2
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.2
 lang: ja
 title: 脆弱性評価ツールの出力分析
 summary: ネットワークスキャナー、Webアプリケーションスキャナー、クラウドポスチャツール、デバッガーの結果を読み、真の指摘と偽陽性を区別します。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://csrc.nist.gov/glossary/term/false_positive
+  title: False positive (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - false positive
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-23
+  expect:
+  - web application security risks
+- url: https://www.first.org/cvss/
+  title: Common Vulnerability Scoring System (FIRST)
+  checked: 2026-11-23
+  expect:
+  - common vulnerability scoring system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Webサーバーのスキャナーレポートには「Critical」の指摘、古いTLSバージョンが有効という項目、バナーに関する「Informational」の注記、ほか214行が記載されています。システム所有者はチケットに「ツールが間違っている。先月そのモジュールを削除した」と返信しました。スキャナーレポートを批判的に読むことも業務の一部です。重要なフィールド、CVSSベクトルの読み方、指摘の真偽の判断方法、所有者が修正できる説明の仕方を学びます。
+:::
 
 ## 知っておくべきこと
 
@@ -132,22 +165,26 @@ $ apt changelog apache2 | grep -m1 -i CVE-2021-41773
 
 製品によってCVSSの範囲に別の名前を付けたり、独自の優先スコアを加えたりします。それぞれの意味を確認せずに、異なるツールの数値を比較してはいけません。
 
-## よくある落とし穴
+:::predict スキャナーは古いパッケージバージョンを脆弱と表示しますが、ディストリビューション変更履歴にはセキュリティ backportが記録されています。検出事項を終了する根拠は何ですか？
+バージョンバナーだけでは判断できません。対象ホストのインストール済みパッケージと正確なディストリビューションビルドを確認し、ベンダー変更履歴項目を該当脆弱性と修正版パッケージ改訂版に照合します。スキャナープラグインの検出方法とバナーだけに依存したかを確認します。安全なら独立した読み取り-のみパッケージクエリまたは認証済みスキャナー証拠を使います。ホスト、観測ビルド、ベンダー参照情報、確認日、判断理由を検出事項に記録します。インストール済みビルドに修正が含まれる証拠が得られた場合のみ誤検知とします。パッケージを検証できない、または認証情報失敗なら未解決のままにし、信頼できる確認を手配します。高いスコアは検証の代わりにならず、次回スキャンでも再現可能な終了記録を残します。
+:::
 
+:::warning よくある落とし穴
 - **重大度のラベルをリスクとみなす。** 重大度は入力の1つです。資産価値、露出、悪用も同様に重要です。
 - **バナーに基づく結果を証拠として受け入れる。** パッケージのバージョンを確認するか、安全なテストを実行します。
 - **根拠なく偽陽性と記録する。** 指摘が再び現れ、クローズした理由も分からなくなります。
 - **偽陰性を無視する。** 認証に失敗した状態の問題なしという結果は、クリーンとはいえません。
 - **異なるCVSSバージョンを混ぜる。** 同じCVEでもv2とv3.1のスコアは異なります。
 - **原因を修正せず指摘件数を数える。** 1つのテンプレートの問題が何百行も作ることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CVSSベクトルまたはスコアを解釈し、緊急度への影響を説明します。
 - 真陽性、偽陽性、真陰性、偽陰性を区別し、確認方法を説明します。
 - スキャナーの項目を読み、証拠が十分か判断します。
 - ツールやバージョン間でスコアが異なる理由を説明します。
 - 多数の類似した指摘の根本原因を特定します。
+:::
 
 ## まとめ
 

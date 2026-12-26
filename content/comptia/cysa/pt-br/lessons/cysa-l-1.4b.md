@@ -1,14 +1,42 @@
 ---
 id: cysa-l-1.4b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.4
 lang: pt-br
 title: 'Threat hunting: hipóteses, dados e técnicas'
 summary: Como iniciar uma busca com uma hipótese, quais dados e métodos usar e como transformar resultados em detecções permanentes.
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-23
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/pubs/sp/800/150/final
+  title: SP 800-150, Guide to Cyber Threat Information Sharing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cyber threat information sharing
+- url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+  title: Indicator of compromise (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - indicator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Seu SOC não confirmou nenhum incidente nos últimos três meses e o painel está todo verde. O CISO pergunta se isso significa que a organização está segura ou às cegas. Alertas só são disparados para o que as regras conhecem. Threat hunting é a busca por atividades de adversários que as detecções existentes não identificaram. A busca desta semana parte de um relatório segundo o qual invasores abusam de tarefas agendadas para persistir em servidores. Você vai testar se algum servidor apresenta esse comportamento.
+:::
 
 ## O que você precisa saber
 
@@ -105,22 +133,72 @@ O login ocorreu por RDP (tipo 10) a partir da estação WS-0231, às 02:11. Uma 
 | Teste de penetração | Engajamento | Prova de caminhos exploráveis |
 | Resposta a incidentes | Incidente confirmado | Contenção e recuperação |
 
-## Erros comuns
+:::predict Um evento de tarefa agendada cita uma conta de serviço, mas o servidor não tem registros de criação de processos para aquela hora. A tarefa é benigna e qual é a próxima etapa útil?
+A ausência do registro de processo não torna a tarefa benigna. Ela limita o que a busca pode estabelecer. Preserve o evento de criação da tarefa e examine seu criador, definição, função do host e registros de alteração aprovados. Verifique se o registro de processos estava habilitado e funcionando naquele servidor no horário. Depois compare o nome e a configuração da tarefa com a linha de base conhecida da organização e consulte outras fontes, como o inventário de endpoints ou registros centralizados de configuração de tarefas. Encaminhe o caso para escalonamento se o criador ou a ação não forem autorizados, indicando quais detalhes da execução permanecem desconhecidos. Registre a lacuna de telemetria como resultado da busca e restaure a cobertura ausente antes de declarar que a pesquisa foi completa.
+:::
 
+```oca-lab
+{
+  "id": "cysa-hunt-branch-01",
+  "type": "branch",
+  "title": "Faça a triagem de uma tarefa agendada incomum",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma tarefa foi criada por uma conta de serviço fora da janela normal de implantação. Os logs de processo estão incompletos. Qual é a ação seguinte mais segura?",
+      "choices": [
+        {
+          "label": "Preserve o evento da tarefa, revise sua definição e o registro de alteração e documente a lacuna nos logs.",
+          "verdict": "best",
+          "outcome": "A busca reúne contexto sem exagerar o que os logs comprovam.",
+          "explain": "O evento da tarefa é uma pista. É preciso registrar e verificar a telemetria de processo ausente.",
+          "next": "second"
+        },
+        {
+          "label": "Encerre o caso porque não há evento de processo.",
+          "verdict": "avoid",
+          "outcome": "Evidências possivelmente relevantes são descartadas apesar da visibilidade incompleta.",
+          "explain": "A ausência de um registro não prova atividade benigna quando a coleta está incompleta."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A ação da tarefa não consta na linha de base aprovada e não existe chamado de alteração. O que o analista deve fazer?",
+      "choices": [
+        {
+          "label": "Exclua a tarefa imediatamente e informe que o host está limpo.",
+          "verdict": "avoid",
+          "outcome": "Evidências podem se perder e a causa continuará sem análise.",
+          "explain": "A remoção sem uma etapa de resposta aprovada pode apagar contexto útil e não determina o escopo."
+        },
+        {
+          "label": "Escale o caso pelo processo de resposta a incidentes, preserve as evidências e pesquise atividade relacionada nas fontes disponíveis.",
+          "verdict": "best",
+          "outcome": "A constatação será investigada, mantendo claras as evidências e as incertezas.",
+          "explain": "Uma tarefa não aprovada deve ser escalada, e a falta de dados de processo continua sendo uma limitação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Buscar sem hipótese.** “Procurar coisas ruins” não tem critério de parada. Defina primeiro a pergunta.
 - **Buscar sem dados suficientes.** Se os logs não existem, registre isso e adicione a fonte em vez de investigar às cegas.
 - **Não guardar as consultas.** Uma busca que não pode ser repetida é um recurso perdido. Salve, identifique e revise.
 - **Tratar algo raro como malicioso.** Raridade indica que vale investigar. Confirme com contexto antes de declarar um incidente.
 - **Ignorar o feedback.** Toda busca bem-sucedida deve gerar uma detecção. Toda busca malsucedida deve registrar as lacunas encontradas.
 - **Buscar somente por indicadores.** Buscas comportamentais e por técnicas encontram variantes novas que consultas a indicadores não detectam.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique o objetivo do threat hunting e a premissa de assumir o comprometimento.
 - Formule uma hipótese a partir de um relatório ou técnica ATT&CK e identifique os dados necessários.
 - Reconheça técnicas como empilhamento, linha de base e aprofundamento da pesquisa.
 - Descreva como os resultados se tornam detecções, chamados ou incidentes.
 - Compare threat hunting com triagem, varredura e testes.
+:::
 
 ## Resumo
 

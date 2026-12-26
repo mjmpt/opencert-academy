@@ -1,14 +1,42 @@
 ---
 id: cysa-l-2.4b
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.4
 lang: es
 title: Creación de un programa de gestión de vulnerabilidades
 summary: Ciclo de vida, funciones, políticas, métricas y tratamiento de casos especiales que convierten el escaneo en un programa operativo.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls (CIS)
+  checked: 2026-11-23
+  expect:
+  - controls
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Hace dos años, la empresa compró un escáner. Hoy, cada mes, el escáner genera un informe que llega a un buzón compartido que nadie lee. El auditor pregunta quién se encarga de corregir las fallas, cuáles son los plazos y cómo se sabe si disminuye la cantidad de hallazgos críticos. Hay una herramienta, pero no existe un programa. Esta lección explica qué hace falta para crear un programa de gestión de vulnerabilidades: funciones, política, ciclo, métricas y gestión de casos difíciles.
+:::
 
 ## Lo que necesita saber
 
@@ -72,29 +100,29 @@ Ponga en marcha el programa en 90 días.
 **Días 1 a 30: base.**
 
 ```text
-- Inventory: reconcile network discovery, CMDB, cloud accounts and endpoint management.
-  Result: 4,820 assets, 3,970 in CMDB, 850 added; 61 with no owner -> escalate.
-- Policy v1: approved by CISO and CIO.
-- Roles: system owner named for each of 40 business services.
-- Scanner: credentialed profiles built per asset class; coverage baseline measured at 71 percent.
+- Inventario: conciliar descubrimiento de red, CMDB, cuentas en la nube y administración de endpoints.
+  Resultado: 4,820 activos, 3,970 en CMDB, se añadieron 850; 61 sin responsable -> escalar.
+- Política v1: aprobada por CISO y CIO.
+- Roles: responsable del sistema identificado para cada uno de los 40 servicios empresariales.
+- Analizador: perfiles autenticados creados por clase de activo; cobertura de referencia medida en 71 por ciento.
 ```
 
 **Días 31 a 60: operación.**
 
 ```text
-- Weekly scan cycle; P1 and P2 findings opened as tickets automatically, assigned by asset owner.
-- SLA table published:
+- Ciclo de análisis semanal; hallazgos P1 y P2 abiertos automáticamente como tickets y asignados por responsable del activo.
+- Tabla de SLA publicada:
     P1 48 hours   P2 7 days   P3 14 days   P4 30 days   P5 90 days
-- Weekly 30-minute review with IT operations on P1 and P2 items.
-- Exception process live: form, approver, expiry, compensating controls required.
+- Revisión semanal de 30 minutos con operaciones de TI sobre elementos P1 y P2.
+- Proceso de excepciones activo: formulario, aprobador, vencimiento y controles compensatorios obligatorios.
 ```
 
 **Días 61 a 90: mejora.**
 
 ```text
-- Dashboard: coverage 93 percent, P1 SLA met 88 percent, 14 expired exceptions.
-- Root cause: 60 percent of recurring findings come from two base images; fixed in the build pipeline.
-- Executive report: backlog of criticals down from 410 to 126; KEV exposure down to 2 items with approved exceptions.
+- Panel: cobertura 93 por ciento, SLA P1 cumplido en 88 por ciento, 14 excepciones vencidas.
+- Causa raíz: 60 por ciento de los hallazgos recurrentes procede de dos imágenes base; se corrigieron en el flujo de compilación.
+- Informe ejecutivo: pendientes críticos reducidos de 410 a 126; exposición KEV reducida a 2 elementos con excepciones aprobadas.
 ```
 
 **Ejemplo de automatización de tickets**, genérico:
@@ -134,22 +162,38 @@ Una vez por trimestre, el responsable de vulnerabilidades y el director de TI re
 | Gestionado | Métricas, excepciones, automatización y escaneo en la canalización |
 | Optimizado | Clasificación basada en riesgo e inteligencia, cobertura continua y retroalimentación a ingeniería |
 
-## Errores habituales
+### Ejemplo trabajado: diagnosticar una mejora engañosa
 
+En la revisión trimestral, el responsable de seguridad ve que los hallazgos abiertos disminuyeron un tercio. El panel sugiere progreso, pero el equipo de endpoints cambió recientemente el método de autenticación y se excluyeron dos cuentas en la nube durante una migración. El responsable compara los resultados del análisis con el inventario de activos aprobado y observa que la cobertura bajó al mismo tiempo que el recuento de hallazgos. La primera tarea es determinar si los activos faltantes se retiraron, se trasladaron o simplemente dejaron de evaluarse.
+
+Los responsables de activos confirman que se desmanteló un segmento de pruebas antiguo. El equipo de plataforma en la nube indica que las dos cuentas aún alojan cargas de trabajo de producción, por lo que su ausencia es una brecha de cobertura. El responsable asigna a alguien que restablezca el acceso del analizador mediante el proceso aprobado de credenciales y registra las fechas en que las cuentas dejaron de ser visibles. Los hallazgos de los sistemas cubiertos siguen siendo válidos, pero el total no se puede comparar directamente con el trimestre anterior hasta entender el alcance. El informe indica el cambio real de cobertura junto a la tendencia de hallazgos.
+
+El programa comprueba luego las demás etapas de su ciclo de vida. El descubrimiento de activos identifica lo que existe. Una política establece la frecuencia de evaluación y la responsabilidad. El análisis produce observaciones que los analistas validan y priorizan. Los equipos de corrección aplican parches o controles aprobados. Un nuevo análisis comparable comprueba el resultado, mientras que la gobernanza revisa elementos vencidos y excepciones. Si alguna etapa se queda sin responsable, el proceso puede estancarse aunque las herramientas de análisis sigan ejecutándose.
+
+Para las cuentas restablecidas, el equipo de seguridad valida una pequeña muestra autorizada antes de programar la evaluación completa. El responsable de la nube revisa los hallazgos y confirma el contexto del servicio. Cada elemento aceptado recibe un ticket, una fecha límite basada en el riesgo y un responsable de corrección. Tras los cambios, el equipo vuelve a analizar los mismos recursos y registra si desapareció el hallazgo original. Si persiste, el responsable y el analista investigan juntos la configuración y la evidencia del analizador en lugar de cerrar y reabrir el ticket repetidamente.
+
+El resumen trimestral separa cobertura, hallazgos nuevos, cierres validados, antigüedad del trabajo vencido, recurrencia y excepciones próximas a vencer. El responsable explica que la disminución inicial se debió en parte a una falta de visibilidad y luego informa de la mejora tras recuperar la cobertura. Esto proporciona a la dirección un informe más fiable y da a la siguiente revisión una referencia clara. El equipo ya puede preguntarse si la corrección está siendo más rápida sin ocultar los sistemas que requieren atención.
+
+:::predict Un análisis mensual muestra menos hallazgos, pero varias unidades de negocio dejaron de informar activos al analizador. ¿Ha mejorado el programa de vulnerabilidades?
+No hay evidencia suficiente para llegar a esa conclusión. Compare la cobertura de análisis con el inventario de activos, identifique segmentos y responsables ausentes y restablezca la cobertura autorizada antes de interpretar el menor recuento. Informe tanto la tendencia de hallazgos como el porcentaje de activos conocidos evaluados. Un total menor puede reflejar menos visibilidad, no menos riesgo; por eso, considere la cobertura una métrica del programa junto con el tiempo de corrección y los hallazgos recurrentes.
+:::
+
+:::warning Errores habituales
 - **Escanear sin asignar responsables.** Los hallazgos sin una persona encargada de corregirlos decoran el panel.
 - **Establecer SLA sin acuerdo.** Los plazos impuestos solo por seguridad fracasan. Acuérdelos con operaciones y dirección.
 - **Contar hallazgos en vez de riesgo.** Una cifra total menor puede ocultar un aumento de elementos KEV.
 - **No controlar las excepciones.** Las excepciones permanentes debilitan el programa.
 - **Ignorar activos de nube y terceros.** Los atacantes no respetan el alcance del escáner.
 - **Informar solo al equipo de seguridad.** La dirección y los responsables necesitan sus propias vistas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa las etapas del ciclo de gestión de vulnerabilidades y las responsabilidades.
 - Explique políticas, SLA, excepciones y métricas como elementos del programa.
 - Gestione casos especiales: días cero, sistemas heredados, terceros, nube y OT.
 - Elija métricas que muestren progreso real.
 - Relacione el programa con conceptos de riesgo y gobernanza.
+:::
 
 ## Resumen
 

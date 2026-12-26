@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.1
 lang: es
 title: 'Marcos de metodología de ataque: Kill Chain, Diamond Model y MITRE ATT&CK'
-summary: Cómo describen ataques Cyber Kill Chain, Diamond Model of Intrusion Analysis y MITRE ATT&CK, en qué se diferencian y cómo los analistas los usan para estructurar investigaciones, detecciones e informes.
+summary: Cómo describen ataques Cyber Kill Chain, Diamond Model of Intrusion Analysis y MITRE ATT&CK, en qué se diferencian y cómo los analistas
+  los usan para estructurar investigaciones, detecciones e informes.
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+- url: https://attack.mitre.org/techniques/T1566/
+  title: Phishing, technique T1566 (MITRE ATT&CK)
+  checked: 2026-11-24
+  expect:
+  - phishing
+- url: https://attack.mitre.org/techniques/T1059/001/
+  title: 'Command and Scripting Interpreter: PowerShell, technique T1059.001 (MITRE ATT&CK)'
+  checked: 2026-11-24
+  expect:
+  - powershell
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El SOC de una aseguradora regional cierra un incidente: un correo de phishing llevó a una macro maliciosa que ejecutó un comando PowerShell codificado, descargó un loader y comenzó a escanear servidores de archivos internos antes de que EDR aislara el portátil. El CISO pide al equipo dos cosas: explicar claramente a la junta cómo funcionó el ataque e identificar dónde las defensas podrían haberlo detenido antes. Un marco común transforma un conjunto de alertas en una historia sobre la que pueden actuar directivos e ingenieros.
+:::
 
 ## Lo que necesita saber
 
@@ -103,20 +132,36 @@ Incluya el mapeo en el informe del incidente para que los analistas futuros pued
 
 Revise los mapeos cada año.
 
-## Errores habituales
+### Ejemplo trabajado: informar evidencia sin exagerar una campaña
 
+Un analista revisa el informe de un empleado sobre un archivo adjunto sospechoso. La pasarela de correo guardó el mensaje y la hora de entrega. La telemetría de endpoint muestra que el destinatario abrió un documento y que un proceso de oficina inició un intérprete de scripts. Los registros del proxy muestran una conexión a un dominio que la organización no conocía. El endpoint se aisló antes de que los analistas confirmaran acceso a archivos más allá de la estación local.
+
+La Kill Chain ofrece al comandante del incidente una secuencia concisa: entrega, ejecución, intento de comunicación y contención. También orienta preguntas sobre interrupciones anteriores. ¿Podría la pasarela haber retenido el archivo adjunto? ¿El control del endpoint bloqueó el proceso secundario? ¿La política del proxy impidió o alertó sobre el destino nuevo? El equipo no debe afirmar etapas posteriores, como recopilación o exfiltración, cuando la evidencia disponible termina en el intento de conexión.
+
+ATT&CK proporciona etiquetas de comportamiento para el informe. El mensaje se puede describir mediante la técnica de phishing pertinente y, si la evidencia del proceso lo respalda, el comportamiento observado del intérprete de scripts se puede asignar a la técnica de ejecución aplicable. El equipo registra los ID de técnicas junto al evento de origen y su marca de tiempo. No asigna una técnica solo porque sea común en informes de amenazas. La asignación debe ayudar a otro analista a encontrar la misma evidencia y evaluar la detección.
+
+El Modelo Diamante ayuda a organizar las posibles relaciones del evento. La víctima es la estación de trabajo del empleado. El script observado aporta evidencia sobre la capacidad, mientras que el dominio de destino es un posible indicador de infraestructura. El adversario sigue siendo desconocido. Los analistas pueden buscar antecedentes del dominio en telemetría interna autorizada y canales de intercambio confiables. Si otro evento contiene el mismo indicador, podría respaldar una relación, pero la infraestructura compartida también se puede reutilizar o atribuir erróneamente. Conserve la fuente y el nivel de confianza de cada pivote.
+
+El informe final usa una cronología, un mapeo de marcos y una declaración clara de confianza. Enumera las acciones confirmadas, los controles que funcionaron, las preguntas sin resolver y las tareas de seguimiento. El SOC asigna una tarea para revisar el manejo de correo, otra para validar la política de endpoints y una tercera para comprobar si el proxy generó la alerta esperada. El informe sirve a la dirección porque describe puntos de interrupción y a los ingenieros porque cada comportamiento mapeado señala evidencia que pueden inspeccionar. Los marcos organizan el trabajo; no sustituyen la evidencia.
+
+:::predict El SOC tiene una alerta de correo, un registro de proceso del endpoint y tráfico del proxy hacia un dominio nuevo, pero no existe un vínculo confirmado entre el dominio y otro incidente. ¿Qué marco debe orientar el informe inmediato del incidente?
+Use ATT&CK para etiquetar los comportamientos observados y la Kill Chain para explicar su secuencia y posibles puntos de interrupción. Mantenga como hipótesis el pivote de infraestructura del Modelo Diamante hasta que la evidencia vincule el dominio con otros eventos. Indique por separado lo observado y lo inferido para que un marco útil no convierta una correlación en atribución.
+:::
+
+:::warning Errores habituales
 - **Tratar Kill Chain como un marco completo.** Da poca atención a amenazas internas y actividad posterior a la intrusión.
 - **Asignar alertas a ATT&CK sin pruebas**, lo que crea una falsa sensación de cobertura.
 - **Buscar cobertura ATT&CK del 100 %.** Priorice según la pertinencia de la amenaza.
 - **Usar marcos solo en informes.** Su valor también está en planificar detecciones y pruebas.
 - **Ignorar los pivotes de Diamond Model**, lo que hace pasar por alto actividades relacionadas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa las etapas de Cyber Kill Chain y dónde pueden interrumpirla las defensas.
 - Explique los vértices de Diamond Model y cómo pivotan los analistas entre ellos.
 - Use tácticas e identificadores de técnicas MITRE ATT&CK para describir comportamientos.
 - Elija el marco adecuado para una tarea y reconozca que existen guías de pruebas OSSTMM y OWASP.
+:::
 
 ## Resumen
 

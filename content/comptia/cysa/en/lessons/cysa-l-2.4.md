@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new compliance manager asks why some controls on your register are labeled "preventive" and others "detective", why the firewall policy is "technical" and the acceptable use policy "managerial", and why management signed a "risk acceptance" for a legacy system. The labels matter because they drive audits, budgets and the order of work. This lesson gives you the vocabulary for control types and risk handling, which the next lesson turns into a vulnerability management program.
+:::
 
 ## What you need to know
 
@@ -130,22 +130,82 @@ Backup copy offline, restore test        Technical   Corrective
 
 Ask "is this a thing we implement, or a decision we make about a risk?" Implementing MFA is a control. Deciding to buy insurance is a risk transfer. Writing a policy is a directive control. Deciding to not roll out MFA on one system, with approval, is risk acceptance.
 
-## Common pitfalls
+### Worked example: classify controls and treatment choices
 
+A payroll service owner reports that an update cannot be deployed before month-end processing. The team has an access policy, a change approval process, a network restriction, and a daily review of privileged activity. These measures play different roles. The policy and approval process direct behavior. The network restriction is a technical safeguard that reduces who can reach the service. The activity review is a detective measure. None of these facts alone proves that the underlying vulnerability has been corrected.
+
+The risk assessment begins with the system boundary and business function. The analyst confirms which payroll data is processed, who depends on the service, and whether the vulnerable component is reachable through the permitted connections. The service owner documents the consequence of an outage during the processing deadline. Operations then checks whether the update can be tested on a representative system and whether a reversible deployment is available. The analysis considers both the risk of leaving the weakness in place and the operational risk of changing the service under pressure.
+
+The team evaluates treatment options. It may reduce risk by limiting reachability and monitoring the remaining access while a tested patch is prepared. It may avoid the risk by temporarily disabling the affected function if the business can operate without it. It may transfer part of the financial impact through an appropriate contract or insurance arrangement, while recognizing that transfer does not remove technical exposure. An authorized leader may accept the residual risk for a defined period. Each option has an owner and evidence requirement.
+
+The decision record names the approver, states the scope, links the exposure evidence and safeguards, and sets a review date before the next major processing cycle. It also names the patch owner and the conditions that trigger immediate reassessment, such as a change in network access or new exploitation information. At review, the team verifies that the stated controls still operate and that the planned update has reached testing. If conditions change, the previous acceptance no longer answers the current risk question. This is how control operation and risk governance remain connected without confusing one for the other.
+
+:::predict A department wants to accept risk for an unpatched system because the maintenance window conflicts with a business deadline. What should the security analyst distinguish in the recommendation?
+Explain the current likelihood and impact, the controls already reducing exposure, and the remaining risk. Identify who has authority to accept that residual risk and for how long. The analyst can recommend a decision, but an approved exception is a governance choice, not a technical control and not proof of remediation. Set a review date and a concrete treatment plan so the decision can change when circumstances do.
+:::
+
+```oca-lab
+{
+  "id": "cysa-24-control-risk-branch-v1",
+  "type": "branch",
+  "title": "Review a temporary risk decision",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "Payroll cannot take the update before month-end. The network restriction is verified, and the system owner asks for an exception. What is the next governance step?",
+      "choices": [
+        {
+          "label": "Mark the vulnerability fixed because access is restricted",
+          "verdict": "avoid",
+          "outcome": "The unresolved weakness disappears from the remediation record.",
+          "explain": "A compensating safeguard can reduce risk but does not remove the vulnerable condition."
+        },
+        {
+          "label": "Present residual risk and safeguards to an authorized risk owner",
+          "verdict": "best",
+          "outcome": "The decision is made by an accountable approver with bounded evidence.",
+          "explain": "The analyst explains risk and controls while the authorized owner accepts or rejects the residual risk.",
+          "next": "review"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The approver accepts the risk through month-end. What belongs in the exception record?",
+      "choices": [
+        {
+          "label": "Owner, scope, control evidence, expiry, review date, and patch ticket",
+          "verdict": "best",
+          "outcome": "The temporary decision can be checked and revisited.",
+          "explain": "A dated record ties accepted residual risk to ongoing treatment and validation."
+        },
+        {
+          "label": "A permanent note that the business approved the delay",
+          "verdict": "avoid",
+          "outcome": "No one is accountable for reassessment or remediation.",
+          "explain": "Approval needs scope, ownership, and an end point to remain meaningful."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing control category with function.** Technical describes how it is built, preventive describes what it does. A control has both.
 - **Calling every compensating control equivalent.** It must provide comparable protection, and that must be verified.
 - **Accepting risk without an owner.** Security cannot accept business risk on behalf of the business.
 - **Treating risk transfer as risk removal.** Insurance pays after the loss. The incident still happens.
 - **Using precise numbers as if they were facts.** Quantitative estimates are rough. Document assumptions.
 - **No review date.** Risks change. A register entry without review rots.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a control by category and function.
 - Recognize compensating and detective controls in a scenario.
 - Select a risk response (mitigate, transfer, avoid, accept) and justify it.
 - Calculate SLE and ALE from given values.
 - Explain how vulnerability management uses risk language.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
 id: cysa-l-2.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-2.1
 lang: es
 title: Elección del método adecuado de escaneo de vulnerabilidades
-summary: Detección de activos, escaneos internos y externos, con credenciales y basados en agentes, métodos pasivos y activos, y cuidado especial con sistemas frágiles.
+summary: Detección de activos, escaneos internos y externos, con credenciales y basados en agentes, métodos pasivos y activos, y cuidado especial
+  con sistemas frágiles.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-23
+  expect:
+  - technical guide to information security testing
+- url: https://www.cisecurity.org/cis-benchmarks
+  title: CIS Benchmarks (Center for Internet Security)
+  checked: 2026-11-23
+  expect:
+  - benchmarks
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-23
+  expect:
+  - patch management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El escaneo trimestral de un hospital informa 40 hallazgos en la red médica y 6.000 en la corporativa. Tres semanas después, el proveedor de una bomba de infusión revela que un escaneo sin autenticación bloqueó dos bombas. Los auditores también exigen pruebas de escaneos autenticados en todos los servidores. Necesita un método exhaustivo para servidores, cuidadoso con equipos frágiles y claro sobre lo que detecta cada técnica.
+:::
 
 ## Lo que necesita saber
 
@@ -69,22 +103,22 @@ CMDB lists 847 assets in this range. 66 unknown hosts to investigate.
 **Paso 2: configure el perfil de escaneo.** Para los servidores, active comprobaciones con credenciales y use una cuenta dedicada.
 
 ```text
-Scan policy: Servers-Credentialed
-  Credentials: svc-vulnscan (SSH key, sudo for read-only commands; Windows local admin via LAPS vault)
-  Port range: default + 1-65535 on DMZ only
-  Max simultaneous hosts: 20
-  Max checks per host: 4
-  Safe checks only: ON
-  Time window: Sat 01:00-05:00
+Política de análisis: Servers-Credentialed
+  Credenciales: svc-vulnscan (clave SSH, sudo para comandos de solo lectura; administrador local de Windows mediante bóveda LAPS)
+  Rango de puertos: predeterminado + 1-65535 solo en DMZ
+  Máximo de hosts simultáneos: 20
+  Máximo de comprobaciones por host: 4
+  Solo comprobaciones seguras: ON
+  Ventana horaria: sábados 01:00-05:00
 ```
 
 **Paso 3: confirme que las credenciales funcionaron.** Si un escaneo autenticado no puede iniciar sesión, pasa silenciosamente a ser un escaneo sin credenciales. Revise en cada host el resultado del plugin «autenticación correcta».
 
 ```text
-Auth result summary
-  Authentication succeeded: 801 hosts
-  Authentication failed:     38 hosts  -> fix: expired key, firewall block, UAC remote restrictions
-  Not attempted:              8 hosts  -> not in scope
+Resumen del resultado de autenticación
+  Autenticación correcta: 801 hosts
+  Autenticación fallida:     38 hosts -> corregir: clave vencida, bloqueo del cortafuegos y restricciones remotas de UAC
+  No se intentó:              8 hosts -> fuera del alcance
 ```
 
 Sin esta comprobación, un informe limpio de 38 hosts no significa nada.
@@ -105,22 +139,26 @@ Sin esta comprobación, un informe limpio de 38 hosts no significa nada.
 | Escaneo dinámico de aplicaciones | Aplicación en ejecución | Muestra el comportamiento real | Necesita una instancia de prueba y no cubre todo |
 | Análisis estático y de composición | Código y bibliotecas | Se integra al principio del ciclo | Puede informar hallazgos que no se pueden alcanzar |
 
-## Errores habituales
+:::predict Un análisis autenticado informa de autenticación correcta en 801 servidores, falla en 38 y no enumera 66 hosts encontrados durante el descubrimiento. ¿Puede el equipo informar cobertura completa de vulnerabilidades?
+No. Los resultados muestran dos brechas de cobertura. Investigue los 38 fallos de autenticación porque esos hosts podrían haber recibido solo una vista limitada de la red. Concilie los 66 hosts descubiertos con el inventario de activos, los registros de responsables y las exclusiones aprobadas. Añádalos al alcance o documente por qué quedan fuera. Informe el método de análisis y el estado de autenticación por grupo de activos, no solo el total de hallazgos. Para dispositivos médicos, use el método pasivo aprobado o el acordado con el proveedor e indique sus límites de visibilidad. Programe un nuevo análisis después de corregir el acceso o el alcance y compare sus resultados con el inventario original para respaldar con evidencia cualquier afirmación de finalización.
+:::
 
+:::warning Errores habituales
 - **Tratar una autenticación fallida como host sin problemas.** Compruebe siempre que las credenciales funcionaron.
 - **Escanear sistemas frágiles de producción como si fueran servidores.** Un escaneo puede bloquear un dispositivo. Siga las recomendaciones del proveedor y use ventanas y perfiles seguros.
 - **Dejar derechos de administrador de dominio en la cuenta de escaneo.** Use privilegios mínimos y guarde la credencial en un vault.
 - **Escanear solo lo conocido.** Primero detecte los activos y trate los hosts desconocidos como hallazgos.
 - **Depender de un solo método.** Un escaneo externo no ve parches ausentes y uno autenticado no muestra lo que expone el firewall.
 - **Escanear con poca frecuencia.** Un escaneo trimestral deja hasta 90 días sin revisión, más tiempo del que tardan en aparecer muchos exploits.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija entre escaneo autenticado o no, basado en agentes o sin agentes, activo o pasivo según el activo y el riesgo.
 - Explique por qué la detección y el inventario preceden al escaneo.
 - Distinga el escaneo de vulnerabilidades de la evaluación de configuración y las pruebas de penetración.
 - Reconozca cuándo se requiere cuidado especial con sistemas OT, médicos y otros equipos frágiles.
 - Identifique problemas de alcance, autenticación y frecuencia en un escenario.
+:::
 
 ## Resumen
 

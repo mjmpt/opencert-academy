@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two years ago the company bought a scanner. Today the scanner produces a report each month that goes to a shared mailbox nobody reads. The auditor asks who owns remediation, what the targets are and how you know the number of critical findings is falling. There is a tool, but there is no program. This lesson explains what turns scanning into a vulnerability management program: roles, policy, cycle, metrics and handling for awkward cases.
+:::
 
 ## What you need to know
 
@@ -153,22 +153,38 @@ Once a quarter, the vulnerability lead and the IT director look at the same shor
 | Managed | Metrics, exceptions, automation, pipeline scanning |
 | Optimized | Risk-based ranking with threat intelligence, continuous coverage, feedback to engineering |
 
-## Common pitfalls
+### Worked example: diagnose a misleading improvement
 
+At the quarterly review, the security manager sees that open findings fell by one third. The dashboard suggests progress, but the endpoint team recently changed its authentication method and two cloud accounts were excluded during a migration. The manager compares the scan results with the approved asset inventory and notices that coverage dropped at the same time as the finding count. The first task is to determine whether the missing assets are retired, moved, or simply no longer assessed.
+
+The asset owners confirm that one old test segment was decommissioned. The cloud platform team says the two accounts still host production workloads, so their absence is a coverage gap. The manager assigns an owner to restore scanner access using the approved credential process and records the dates when the accounts became invisible. Findings from the covered systems remain valid, but the total cannot be compared directly with the prior quarter until the scope is understood. The report states the actual coverage change beside the finding trend.
+
+The program then checks the other stages of its lifecycle. Asset discovery identifies what exists. A policy sets assessment frequency and ownership. Scanning produces observations, which analysts validate and prioritize. Remediation teams apply patches or approved controls. A comparable rescan checks the result, while governance reviews overdue items and exceptions. If any stage loses an owner, the process can stall even when scan tools continue to run.
+
+For the restored accounts, the security team validates a small authorized sample before scheduling full assessment. The cloud owner reviews the findings and confirms service context. Each accepted item receives a ticket, risk-based due date, and remediation owner. After changes, the team rescans the same resources and records whether the original finding cleared. If it persists, the owner and analyst investigate the configuration and scanner evidence together rather than repeatedly closing and reopening the ticket.
+
+The quarterly summary separates coverage, new findings, validated closures, age of overdue work, recurrence, and exceptions nearing expiry. The manager explains that the initial drop was partly caused by missing visibility, then reports the improvement after coverage returned. This provides a more reliable account to leadership and gives the next review a clear baseline. The team can now ask whether remediation is getting faster without hiding the systems that need attention.
+
+:::predict A monthly scan shows fewer findings, but several business units stopped reporting assets to the scanner. Has the vulnerability program improved?
+Not enough evidence supports that conclusion. Compare scan coverage with the asset inventory, identify missing segments and owners, then restore authorized coverage before interpreting the lower count. Report both the finding trend and the percentage of known assets assessed. A smaller total can reflect reduced visibility rather than reduced risk, so treat coverage as a program metric alongside remediation time and recurring findings.
+:::
+
+:::warning Common pitfalls
 - **Scanning with no owners.** Findings without an assigned fixer become dashboard decoration.
 - **SLAs nobody agreed to.** Targets imposed by security alone fail. Negotiate them with operations and management.
 - **Counting findings instead of risk.** A falling total can hide a rising number of KEV items.
 - **No exception hygiene.** Permanent exceptions undermine the program.
 - **Ignoring cloud and third-party assets.** Attackers do not respect the scanner's scope.
 - **Reporting only to security.** Executives and owners need their own views of the data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the stages of the vulnerability management cycle and who does what.
 - Explain policies, SLAs, exceptions and metrics as program components.
 - Handle special cases: zero-days, legacy systems, third parties, cloud and OT.
 - Select metrics that show real progress.
 - Tie the program to risk and governance language.
+:::
 
 ## Summary
 

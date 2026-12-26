@@ -1,14 +1,48 @@
 ---
 id: cysa-l-1.4
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.4
 lang: es
 title: Inteligencia de amenazas y búsqueda de amenazas
-summary: Tipos de actores, fuentes y nivel de confianza de la inteligencia, comunidades de intercambio y funcionamiento de una búsqueda basada en hipótesis.
+summary: Tipos de actores, fuentes y nivel de confianza de la inteligencia, comunidades de intercambio y funcionamiento de una búsqueda basada
+  en hipótesis.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/150/final
+  title: SP 800-150, Guide to Cyber Threat Information Sharing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cyber threat information sharing
+- url: https://csrc.nist.gov/glossary/term/threat_intelligence
+  title: Threat intelligence (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - threat
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-23
+  expect:
+  - tactics
+- url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+  title: Indicator of compromise (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - indicator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un boletín de un CERT nacional indica que un afiliado de ransomware ataca hospitales de la región mediante una falla en un dispositivo VPN y enumera doce direcciones IP y tres hashes de archivos. Usted trabaja para un grupo hospitalario regional. Su gerente pregunta: «¿Estamos incluidos en este boletín?» y «¿Cómo sabemos qué hacer con esta información?». La inteligencia de amenazas solo es útil si cambia una decisión. Esta lección explica qué es, de dónde procede, cómo se evalúa y comparte, y cómo prepara la búsqueda de amenazas de la lección siguiente.
+:::
 
 ## Lo que necesita saber
 
@@ -92,22 +126,26 @@ Hay una coincidencia: 198.51.100.77 se autenticó en la VPN hace 19 días. Abra 
 | ¿Cuál es la tasa de falsos positivos? | Se comprobó con registros propios | Coincide con CDN y proveedor de nube propios |
 | ¿Qué reglas de intercambio se aplican? | Etiqueta TLP | Ninguna |
 
-## Errores habituales
+:::predict Un boletín de CERT menciona una versión de dispositivo VPN que aparece en el inventario de activos, y una de las direcciones indicadas aparece en un registro de autenticación de hace 19 días. ¿Qué debe concluir y hacer primero el analista?
+El boletín es pertinente y la coincidencia del registro es una pista, no una prueba de compromiso. Abra un caso, conserve el evento y los registros VPN circundantes, valide la dirección y la marca de tiempo, y compruebe si la cuenta y el origen coinciden con una conexión aprobada. Busque telemetría de autenticación y de endpoints relacionada con el mismo período. Registre la fuente, el nivel de confianza y los límites de cobertura de registros. Si aparece actividad que lo corrobore, siga el proceso de incidentes. Si no aparece, conserve la coincidencia como observación investigada y continúe supervisando. No trate todas las direcciones indicadas como adversarios confirmados ni bloquee una dirección de servicio compartida sin comprobar su función e impacto. Haga caducar los controles temporales de indicadores y revíselos frente a inteligencia actualizada.
+:::
 
+:::warning Errores habituales
 - **Confundir listas de IOC con inteligencia.** Una lista de IP es un dato. La inteligencia lo relaciona con una amenaza, un nivel de confianza y una decisión.
 - **Bloquear sin fecha de vencimiento.** Los indicadores caducan y las direcciones se reasignan. Los bloqueos antiguos interrumpen el tráfico del negocio.
 - **Ignorar las etiquetas de intercambio.** Compartir material TLP:RED con un proveedor rompe la confianza y puede cerrar el acceso a otras fuentes.
 - **Mirar solo hacia el futuro.** La vulneración puede haber ocurrido antes del boletín. Busque en el historial.
 - **Recopilar sin requisitos.** Una fuente que nadie pidió carga a los analistas con alertas irrelevantes.
 - **Aceptar etiquetas de alta confianza sin comprobarlas.** Contraste una muestra de indicadores con la telemetría propia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la inteligencia estratégica, operativa, táctica y técnica por su público y contenido.
 - Evalúe la fiabilidad, actualidad y pertinencia de una fuente.
 - Explique mecanismos y restricciones de intercambio como TLP, STIX, TAXII e ISAC.
 - Convierta un informe en acciones: buscar en el historial, añadir detecciones, actualizar bloqueos e informar a las partes interesadas.
 - Describa el ciclo de inteligencia e indique dónde intervienen los comentarios.
+:::
 
 ## Resumen
 

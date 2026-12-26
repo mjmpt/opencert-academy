@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On Monday morning the network team opens a ticket: outbound traffic from one finance laptop is small but steady, a few hundred bytes every 60 seconds to the same IP address, all weekend, while the laptop was supposedly asleep. The help desk sees nothing wrong on the screen. Your job is to decide whether this is malware, what else to look at, and what evidence would let you say so with confidence. An indicator is a clue, not a verdict. This lesson covers the network and host clues, and how to turn them into a finding.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,75 @@ If three hosts show up, you now have an incident, not an alert.
 | Many failed logons | User forgot password | Many accounts, one source, then a success |
 | DNS to many new domains | CDN, ad tech | High entropy names, TXT answers, one process |
 
-## Common pitfalls
+:::predict Evidence: one laptop made 4,312 HTTPS connections to a bare IP at roughly 60-second intervals with similar byte counts, and EDR attributes the sockets to an updater-like name in a public user directory. Which evidence should decide whether this is benign?
+Verify the executable's signature, hash, path, owner, and normal deployment, then compare the destination and process across the fleet. Regular timing alone is not a verdict. Preserve the network pattern and record what the host evidence confirms or leaves unknown.
+:::
+```oca-lab
+{
+  "id": "cysa-12-indicator-triage",
+  "type": "branch",
+  "title": "Assess a regular connection pattern",
+  "start": "pattern",
+  "nodes": {
+    "pattern": {
+      "prompt": "A laptop connects to one unfamiliar address every minute with similar byte counts. What is the best next step?",
+      "choices": [
+        {
+          "label": "Declare compromise from the timing pattern alone.",
+          "verdict": "avoid",
+          "outcome": "A benign updater or monitoring service may be misclassified.",
+          "explain": "A single network feature does not establish malicious activity."
+        },
+        {
+          "label": "Use EDR to identify the process and preserve its path, signature, and hash.",
+          "verdict": "best",
+          "outcome": "The analyst can compare the behavior with a known application and continue to fleet scoping.",
+          "explain": "Regular timing is an indicator, but process identity and context help determine its meaning.",
+          "next": "compare"
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "The process has an unusual path and an unfamiliar hash. How should the analyst test scope?",
+      "choices": [
+        {
+          "label": "Search only the current laptop and treat no second alert as proof of isolation.",
+          "verdict": "avoid",
+          "outcome": "Potentially related hosts remain unchecked.",
+          "explain": "A local result cannot establish fleet-wide scope."
+        },
+        {
+          "label": "Search fleet telemetry for the hash, path, and destination, noting the time range and sensor coverage.",
+          "verdict": "best",
+          "outcome": "The team can identify related hosts and state where visibility is incomplete.",
+          "explain": "Consistent indicators and an explicit coverage window make the scope result reviewable."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked example: separating an indicator from a verdict
+
+Suppose the connection pattern appears on one laptop late on Saturday. Start by confirming that the firewall records use the expected time zone and that the interval calculation uses ordered events from that host. A missing record can make an interval look longer than it was, so note whether collection was continuous. Next, ask EDR for the owning process and compare its full path with the approved software inventory. Check the signature status and hash against the version deployed by IT. A familiar product name in an unfamiliar directory is not enough to clear it. If the file is unsigned or the hash is absent from the approved deployment, keep the indicator open and search other endpoints for the same hash and destination. Record the query window, sources, and result count. If the endpoint sensor was offline, label the scope as unknown instead of reporting that no other hosts were affected. This sequence gives the incident lead evidence for a decision without treating a pattern as proof.
+
+:::warning Common pitfalls
 - **Treating regular traffic as automatically malicious.** Software updates and monitoring agents beacon too. Find the process before you decide.
 - **Calling high CPU a finding.** It is a lead. Pair it with a process name, a hash and a network connection.
 - **Stopping at the first host.** If one laptop beacons, search for the same destination everywhere, including hosts that are off now.
 - **Ignoring encrypted traffic.** You cannot read it, but you can still measure timing, volume, destination and certificate details.
 - **Relying on a single feed.** An IP that no reputation service flags is not clean. Attackers rent fresh infrastructure for every campaign.
 - **Skipping the baseline.** Without knowing normal, every anomaly is a guess.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize an indicator from a log, packet or process description and name its category: beaconing, scan, exfiltration, persistence, privilege escalation, evasion.
 - Decide which additional data source confirms or refutes an indicator.
 - Separate likely benign explanations from likely malicious ones using baselines.
 - Know common abused ports and protocols (445, 3389, 5985, 53, 443) and what unusual use looks like.
 - Pick the next investigative step rather than jumping to containment on weak evidence.
+:::
 
 ## Summary
 

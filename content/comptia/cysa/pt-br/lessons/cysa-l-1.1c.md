@@ -1,14 +1,43 @@
 ---
 id: cysa-l-1.1c
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-1.1
 lang: pt-br
 title: 'Arquitetura de rede e nuvem para analistas: segmentação, NAC, SASE e responsabilidade compartilhada'
-summary: Como o desenho da rede, o acesso baseado em identidade e os modelos de nuvem mudam onde um analista consegue observar e interromper um ataque.
+summary: Como o desenho da rede, o acesso baseado em identidade e os modelos de nuvem mudam onde um analista consegue observar e interromper um
+  ataque.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: SP 800-207, Zero Trust Architecture (NIST)
+  checked: 2026-11-23
+  expect:
+  - zero trust
+- url: https://csrc.nist.gov/glossary/term/attack_surface
+  title: Attack surface (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - attack surface
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-11-23
+  expect:
+  - controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma rede varejista migra os servidores de ponto de venda para um provedor de nuvem e adiciona uma conexão SD-WAN a cada loja. Duas semanas depois, o notebook de um gerente de loja é infectado. O SOC descobre que o notebook podia alcançar a sub-rede de processamento de cartões porque as lojas compartilhavam uma VLAN plana. Enquanto isso, a equipe de nuvem diz que o provedor é responsável pela segurança. O incidente ensina duas lições: o desenho da rede determina até onde uma infecção pode se espalhar, e os modelos de nuvem definem quem responde pelos logs e controles. Pedem que você revise o desenho e indique o que deve mudar.
+:::
 
 ## O que você precisa saber
 
@@ -93,22 +122,26 @@ index=fw action=deny src_zone=store-user dest_zone=store-pos
 | Jump host com MFA | Ponto de auditoria claro | Etapa adicional, precisa ser reforçado |
 | RDP ou SSH direto pela internet | Nenhuma vantagem relevante | Tráfego constante de força bruta e tentativas de exploração |
 
-## Erros comuns
+:::predict Evidência: dispositivos de usuários da loja precisam do proxy e do serviço de inventário, terminais de PDV precisam do gateway de pagamento e o registro do plano de controle na nuvem está habilitado em cada assinatura. Qual limite o analista deve validar primeiro quando há suspeita sobre um laptop da loja?
+Verifique se o caminho entre usuários da loja e o PDV é negado e registrado; depois examine os registros de fluxo relevantes. O mapa de inventário define a comunicação necessária. O rótulo de uma VLAN, por si só, não comprova isolamento. Confirme a regra e a telemetria na política e nos logs efetivos.
+:::
 
+:::warning Erros comuns
 - **Tratar uma VLAN como limite de segurança.** Sem filtragem e registro entre VLANs, não há separação efetiva.
 - **Supor que o provedor de nuvem monitora seu tenant.** A responsabilidade do provedor termina na plataforma. A configuração, as identidades e os dados são seus.
 - **Deixar os logs de auditoria para depois.** Logs de auditoria da nuvem que nunca foram habilitados não podem ser recuperados após o incidente.
 - **Isentar redes de gerenciamento do monitoramento.** Invasores gostam da rede considerada "somente para administradores".
 - **Confiar demais em SASE ou ZTNA como solução mágica.** Eles concentram logs e políticas, o que ajuda, mas dependem de dados corretos de identidade e dispositivo.
 - **Esquecer cargas de trabalho efêmeras.** Evidências de contêineres e funções serverless desaparecem se não forem enviadas para fora do nó.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Escolha entre segmentação, microssegmentação, NAC e ZTNA para um risco descrito.
 - Explique as responsabilidades em IaaS, PaaS e SaaS e o que isso significa para o registro de logs.
 - Reconheça a redução da superfície de ataque como objetivo de desenho que facilita a detecção.
 - Identifique onde o analista terá melhor visibilidade e onde ainda há pontos cegos.
 - Descreva por que identidade e postura do dispositivo são centrais nas decisões Zero Trust.
+:::
 
 ## Resumo
 

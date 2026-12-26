@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineering firm's EDR flags credential dumping on a file server at 14:05. Within minutes, the analyst sees the same administrator account logging in to three other servers. Management wants the servers wiped and rebuilt immediately "to be safe". The analyst knows that doing so would destroy the evidence needed to understand how the attacker got in, which data was touched, and whether other systems are affected. This lesson covers the techniques that let responders act fast while keeping evidence usable.
+:::
 
 ## What you need to know
 
@@ -125,20 +125,34 @@ Small teams cannot image every system. Prioritize: systems with confirmed malici
 
 Review the case log at each shift handover, so the next analyst knows exactly what has been collected and what is still pending.
 
-## Common pitfalls
+### Worked example: preserving a narrow evidence set
 
+A help desk ticket says a finance workstation displayed an unexpected sign-in prompt at 09:10. The endpoint remains powered on, and the assigned analyst sees a central identity log retention warning for the next morning. The analyst opens a case and records the hostname, assigned user, time zone, ticket number, and the clock source used by the monitoring system. These details let later reviewers compare records without silently mixing local and central times.
+
+The analyst first exports the relevant identity and endpoint alert records through approved tools, preserving the original exports and noting the query window. Because volatile information may be lost at shutdown, the analyst contacts the incident lead and follows the organization's approved collection procedure. The analyst does not reboot the device to make it easier to work on. A qualified responder collects the authorized volatile data, records the tool and start and end times, and stores the result in the restricted evidence location.
+
+For each evidence item, the custody record identifies who collected it, when, from which source, where it was stored, and every later transfer. A cryptographic hash can help show that a stored copy has not changed since acquisition, but it does not prove that the original source was accurate or that collection was complete. The case notes should therefore include both the hash and the method used to acquire the item.
+
+The scope remains limited to the workstation and the identified account until related evidence supports expansion. The analyst checks whether the same account has authentication activity on other managed assets and records the results. If a second device appears, it becomes a documented scope update with its own evidence record. This disciplined boundary keeps the investigation useful and prevents unsupported claims.
+
+:::predict A workstation is still powered on, the user reports a suspicious login, and the central log store will rotate records overnight; what evidence should the analyst prioritize?
+Record the incident time and system identity, preserve the available central logs immediately, then coordinate volatile collection before shutdown or reboot if authorized and within the team's capability. The analyst should capture collection time, collector, source, method, and destination for every item. Scope can use the user report, authentication records, endpoint alerts, and asset ownership data, but avoid treating one indicator as proof of all affected devices. Hash acquired files where appropriate, retain originals read-only, and maintain a custody record for each transfer. If collection cannot be completed safely, document the limitation and escalate rather than improvising.
+:::
+
+:::warning Common pitfalls
 - **Rebooting or wiping before collecting memory.**
 - **Analyzing original evidence** instead of verified copies.
 - **No hashes or chain of custody records.**
 - **Narrow scoping** that misses accounts and cloud services.
 - **Letting logs expire** during a long investigation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Scope an incident using pivoting, timelines and account and network review.
 - Apply the order of volatility when collecting evidence.
 - Use hashing and chain of custody to protect evidence integrity.
 - Choose acquisition methods for physical, virtual and cloud systems.
+:::
 
 ## Summary
 

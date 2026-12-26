@@ -1,14 +1,43 @@
 ---
 id: cysa-l-3.1
 exam: cysa
+exam_version: V4 (CS0-004), launched 2026-06-23
+objective_ids:
+- cysa-3.1
 lang: pt-br
 title: 'Frameworks de metodologia de ataque: Kill Chain, Diamond Model e MITRE ATT&CK'
-summary: Como Cyber Kill Chain, Diamond Model of Intrusion Analysis e MITRE ATT&CK descrevem ataques, em que diferem e como o analista os usa para estruturar investigações, detecções e relatórios.
+summary: Como Cyber Kill Chain, Diamond Model of Intrusion Analysis e MITRE ATT&CK descrevem ataques, em que diferem e como o analista os usa
+  para estruturar investigações, detecções e relatórios.
+origin: ai-draft
+sources:
+- url: https://attack.mitre.org/
+  title: MITRE ATT&CK
+  checked: 2026-11-24
+  expect:
+  - tactics
+- url: https://attack.mitre.org/techniques/T1566/
+  title: Phishing, technique T1566 (MITRE ATT&CK)
+  checked: 2026-11-24
+  expect:
+  - phishing
+- url: https://attack.mitre.org/techniques/T1059/001/
+  title: 'Command and Scripting Interpreter: PowerShell, technique T1059.001 (MITRE ATT&CK)'
+  checked: 2026-11-24
+  expect:
+  - powershell
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O SOC de uma seguradora regional encerra um incidente: um e-mail de phishing levou a uma macro maliciosa, que executou um comando PowerShell codificado, baixou um loader e começou a varrer servidores internos de arquivos antes que o EDR isolasse o notebook. O CISO pede duas coisas à equipe de analistas: uma explicação clara para o conselho de como o ataque funcionou e uma lista dos pontos em que as defesas poderiam tê-lo interrompido antes. Um framework comum transforma um conjunto de alertas em uma narrativa útil para executivos e engenheiros.
+:::
 
 ## O que você precisa saber
 
@@ -103,20 +132,36 @@ Registre o mapeamento no relatório de incidente para que analistas futuros pesq
 
 Revise os mapeamentos anualmente.
 
-## Erros comuns
+### Exemplo resolvido: relatar evidências sem exagerar uma campanha
 
+Um analista revisa o relato de um funcionário sobre um anexo suspeito. O gateway de e-mail armazenou a mensagem e o horário da entrega. A telemetria do endpoint mostra que o destinatário abriu um documento e que um processo do Office iniciou um interpretador de scripts. Os registros do proxy mostram uma conexão com um domínio nunca visto pela organização. O endpoint foi isolado antes que os analistas confirmassem qualquer acesso a arquivos além da estação local.
+
+A Kill Chain oferece ao responsável pelo incidente uma sequência concisa: entrega, execução, tentativa de comunicação e contenção. Também direciona perguntas para possíveis interrupções anteriores. O gateway poderia ter retido o anexo? O controle do endpoint bloqueou o processo filho? A política do proxy impediu a conexão ou alertou sobre o novo destino? A equipe não deve afirmar etapas posteriores, como coleta ou exfiltração, quando as evidências disponíveis terminam na tentativa de conexão.
+
+O ATT&CK fornece rótulos de comportamento para o relatório. A mensagem pode ser descrita pela técnica de phishing pertinente, e o comportamento observado do interpretador de scripts pode ser associado à técnica de execução aplicável se as evidências do processo derem suporte. A equipe registra os IDs das técnicas junto ao evento de origem e ao horário. Não associa um comportamento a uma técnica apenas por ser comum em relatórios de ameaças. O mapeamento deve ajudar outro analista a localizar as mesmas evidências e avaliar a detecção.
+
+O Diamond Model ajuda a organizar possíveis relações do evento. A vítima é a estação de trabalho do funcionário. O script observado é uma evidência de capacidade, enquanto o domínio de destino é um possível indicador de infraestrutura. O adversário continua desconhecido. Os analistas podem pesquisar a telemetria interna autorizada e canais confiáveis de compartilhamento para localizar registros anteriores do domínio. Se outro evento contiver o mesmo indicador, isso pode apoiar uma relação, mas a infraestrutura compartilhada também pode ser reutilizada ou atribuída incorretamente. Preserve a fonte e o nível de confiança de cada pivô.
+
+O relatório final usa uma linha do tempo, um mapeamento de frameworks e uma declaração clara de confiança. Lista ações confirmadas, controles que funcionaram, perguntas sem resposta e tarefas de acompanhamento. O SOC atribui uma tarefa para revisar o tratamento de e-mails, outra para validar a política de endpoint e uma terceira para verificar se o proxy gerou o alerta esperado. O relatório é útil à liderança porque descreve pontos de interrupção e aos engenheiros porque cada comportamento mapeado aponta para evidências que podem ser examinadas. Frameworks organizam o trabalho; não substituem as evidências.
+
+:::predict A seguradora tem um alerta de e-mail, um registro de processo do endpoint e tráfego do proxy para um domínio novo, mas não há ligação confirmada entre o domínio e outro incidente. Qual framework deve orientar o relatório imediato do incidente?
+Use ATT&CK para rotular os comportamentos observados e a Kill Chain para explicar a sequência e os possíveis pontos de interrupção. Mantenha o pivô de infraestrutura do Diamond Model como hipótese até que as evidências relacionem o domínio a outros eventos. Separe observações de inferências para que um framework útil não transforme correlação em atribuição.
+:::
+
+:::warning Erros comuns
 - **Tratar a Kill Chain como completa.** Ela dá pouca atenção a ameaças internas e atividades após o comprometimento.
 - **Mapear alertas para ATT&CK sem evidências.** Isso cria confiança falsa.
 - **Buscar 100% de cobertura ATT&CK.** Priorize conforme a relevância das ameaças.
 - **Usar frameworks somente em relatórios.** O valor está em planejar detecções e testes.
 - **Ignorar os aprofundamentos do Diamond Model.** Isso pode ocultar atividades relacionadas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva as etapas da Cyber Kill Chain e onde as defesas podem interrompê-la.
 - Explique os vértices do Diamond Model e como analistas investigam as relações entre eles.
 - Use táticas e IDs de técnicas MITRE ATT&CK para descrever comportamentos.
 - Escolha o framework adequado para uma tarefa e saiba que existem guias de teste OSSTMM e OWASP.
+:::
 
 ## Resumo
 
