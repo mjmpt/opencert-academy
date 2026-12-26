@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A municipal data team runs a static checker on a Python 3 import job before each monthly release. The report contains a likely undefined name, a warning about an unused import, and several style notices. The release engineer needs to fix the genuine defect, assess lower-risk findings, and show that the changes did not alter file processing.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,86 @@ For the remaining style notice, the author checks the repository standard and ad
 
 The review record should identify what changed and why, the checker command or CI job, tests run, and any accepted exception. Do not claim that a static checker proved the job correct. State the narrower evidence: one suspicious path was fixed, the relevant empty and populated file cases passed, and the configured static checks completed without that finding.
 
-## Common pitfalls
+:::predict The checker warning for `row_count` disappears after the team excludes `billing/parser.py` from analysis, while the empty-file test still fails. Has the defect been fixed?
 
+**Answer:** No. The configuration hid the finding and the runtime failure remains. Restore coverage of the file, initialize the count before iteration, and rerun the same analyzer plus empty and populated file tests.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-014-triage-empty-file-warning",
+  "type": "branch",
+  "title": "Triage the empty-file analyzer finding",
+  "prompt": "Use the report and runtime evidence to distinguish a source fix from a suppressed warning.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The analyzer reports `row_count` possibly undefined when a file has no records. A developer excludes the entire parser module, and the empty-file unit test still errors. What is the correct next action?",
+      "choices": [
+        {
+          "label": "Restore the module to analyzer scope, initialize the counter before the loop, and rerun analyzer and empty-file checks.",
+          "verdict": "best",
+          "outcome": "The source path is corrected and both static and runtime evidence cover the reported condition.",
+          "explain": "A disappearing report caused by exclusion does not resolve a runtime failure.",
+          "next": "second"
+        },
+        {
+          "label": "Keep the exclusion because the analyzer is now clean.",
+          "verdict": "avoid",
+          "outcome": "The test failure remains and future findings in the parser are hidden.",
+          "explain": "Check whether the finding disappeared because of code repair or scope removal."
+        },
+        {
+          "label": "Suppress the warning on every line in the package.",
+          "verdict": "avoid",
+          "outcome": "A broad suppression conceals unrelated defects and does not change the empty-file behavior.",
+          "explain": "Use a narrow reasoned suppression only for a confirmed tool limitation."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The corrected function returns zero for an empty file and counts two non-empty lines in a fixture. What should the release note say?",
+      "choices": [
+        {
+          "label": "State that the import job is defect-free because the analyzer is clean.",
+          "verdict": "avoid",
+          "outcome": "The claim extends beyond the enabled rules and tested file cases.",
+          "explain": "Describe evidence precisely and retain known limitations."
+        },
+        {
+          "label": "Report only that the warning count fell after exclusions changed.",
+          "verdict": "avoid",
+          "outcome": "The count does not establish a source fix and obscures the configuration change.",
+          "explain": "Record source and configuration changes separately."
+        },
+        {
+          "label": "State that the reported path was fixed, the same configured analyzer no longer reports it, and both file cases passed on the candidate revision.",
+          "verdict": "best",
+          "outcome": "The note states the scope and evidence without claiming that static analysis proves all behavior.",
+          "explain": "Tie the claim to the exact finding, configured check, tests, and revision."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating every finding as a defect.** Read the rule and surrounding code before editing.
 - **Ignoring severity and context.** Use likely impact and execution reach to prioritize work.
 - **Suppressing a rule globally for one case.** Keep exceptions narrow and explain why they are valid.
 - **Calling a clean report proof of correctness.** Add runtime tests for behavior and boundary cases.
 - **Changing the checker configuration without review.** Inspect rules and exclusions as part of the change.
 - **Fixing many unrelated warnings in one patch.** Keep the change set small enough to evaluate for regressions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what static analysis can identify before code execution.
 - Interpret a finding using its rule, location, context, and likely impact.
 - Choose when to fix, investigate, or narrowly suppress a finding.
 - Pair static checks with tests and review to validate a change.
+:::
 
 ## Summary
 

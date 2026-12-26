@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payroll provider is preparing a maintenance release that changes how overtime is rounded. A reviewer finds that the calculation has automated unit tests, but a clerk still needs to confirm that the revised payslip is understandable and that a large monthly import completes within the service target. The release manager asks the test analyst to choose evidence for each concern without treating one kind of test as a substitute for all the others.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,29 @@ For capacity, the team runs an automated test against a representative non-produ
 | Manual non-functional | Is the experience usable or understandable? | Notes from representative users | Subjective findings need context and consistent prompts |
 | Automated non-functional | Does performance or capacity meet a threshold? | Timings, load profile, environment record | Results may not transfer to a different environment |
 
-## Common pitfalls
+### Worked diagnostic: a manual check and a load result answer different questions
 
+A receptionist completes one reminder workflow and confirms that the message wording is understandable. Separately, an automated run sends 200 synthetic requests and reports a 1.8-second 95th-percentile response time against an agreed 1.0-second target. The manual check gives useful evidence about human interpretation for one workflow; it does not establish capacity or response time under load. The automated measurement addresses a non-functional performance criterion, but it does not prove that the reminder text is clear or that every functional branch is correct. Preserve the request count, environment, measured percentile, and target with the result. If the run misses the target, repeat under a controlled profile and investigate before comparing environments or claiming a product-wide performance defect.
+
+:::predict One receptionist approves the reminder wording, but an automated run of 200 synthetic requests measures 1.8 seconds at the 95th percentile against a 1.0-second target. What does each result establish?
+The manual review provides usability or wording evidence for the tested workflow. The automated load run shows that the measured performance criterion was missed in its recorded environment. Keep the two findings separate and repeat the performance run under a controlled profile; neither result proves the other's question.
+:::
+
+:::warning Common pitfalls
 - **Calling every automated check a functional test.** Automation describes execution; inspect the purpose to decide whether it checks behavior or a quality attribute.
 - **Treating a manual walkthrough as proof of performance.** A person checking one record cannot represent a large concurrent workload.
 - **Using a green test run as proof that no defects exist.** Record the scope and uncovered risks, then select additional cases based on impact.
 - **Automating an unstable expectation.** Agree the expected behavior first, especially for rounding, dates, and locale-sensitive output.
 - **Confusing type annotations with runtime validation.** Use explicit input checks when the application must reject invalid values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the purpose of functional tests from non-functional tests.
 - Select manual evaluation when human judgment about a workflow or presentation matters.
 - Select automation for repeatable checks with clear expected results.
 - Recognize that execution mode and test purpose are separate classifications.
 - State what a test result demonstrates and what its scope leaves untested.
+:::
 
 ## Summary
 

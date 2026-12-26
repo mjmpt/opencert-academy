@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A city library is changing its Python job that imports nightly membership updates from branch offices. The change adds a rule that suspended accounts must not receive renewal notices, while malformed dates must be reported for correction. The release manager needs evidence that the requirement was understood, the right cases ran, failures were handled, and the release decision can be reconstructed later.
+:::
 
 ## What you need to know
 
@@ -126,22 +126,27 @@ A practical sequence for the release is:
 
 A completion report should state scope rather than claim absolute quality. If a test remains blocked, identify the affected behavior and the mitigation or decision owner. The release decision may accept residual risk, postpone deployment, or require another check. Preserve the reasoning and command for later review.
 
-## Common pitfalls
+:::predict The approved library rule suppresses notices for suspended or unknown members. In the run record, the unknown-status case is marked passed, but the adapter log shows a call for that member. What should the release reviewer conclude and request next?
 
+**Answer:** The case failed despite its “passed” label. Preserve the log and revision, correct the expected-versus-actual record, and investigate the importer-to-adapter path before accepting the release.
+:::
+
+:::warning Common pitfalls
 - **Starting with test code before clarifying the rule.** Resolve missing or conflicting requirements with the owner, then record the expected outcome.
 - **Treating a green run as proof of correctness.** Report the conditions exercised and the limits of the evidence.
 - **Changing an expected result after a failure without review.** Confirm whether the requirement or implementation changed and preserve the decision.
 - **Recording only pass or fail.** Include revision, scope, command, environment, and failure references needed to reproduce the result.
 - **Counting executed lines as requirement coverage.** Map tests to behaviors and risks, then use code coverage only as a separate diagnostic.
 - **Putting real personal records in test fixtures.** Use synthetic data unless a controlled process explicitly requires otherwise.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Move from requirements and risks to conditions, cases, execution, evaluation, and reporting.
 - Distinguish expected results from observed results and investigate mismatches.
 - Explain how defect retesting and regression testing support a changed build.
 - Use traceability and coverage as aids while recognizing their limits.
 - Select `unittest` or `doctest` according to the behavior that needs evidence.
+:::
 
 ## Summary
 

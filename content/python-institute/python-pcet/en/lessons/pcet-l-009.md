@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility is replacing a meter-reading import used by its billing team. The release ticket says the import must reject malformed dates and preserve valid readings, but the test report only says “all checks passed.” The release manager needs evidence showing what was tested, with which data, and what happened when a check failed.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,25 @@ The verbose runner names each discovered method and reports failures. The comman
 
 For each requirement, keep a small traceability row such as `REQ-DATE-04 -> TC-DATE-07 -> run 1842`. The case description holds the input and expected result; the execution record holds what build 1842 actually did. If a run fails, open a defect with the exact input and sanitized output. When the fix arrives, rerun the failing case and the related boundary cases. Preserve the earlier failed result rather than overwriting it, because the history explains why the fix was made.
 
-## Common pitfalls
+:::predict Meter case `TC-DATE-07` expects `2024-02-29` to be accepted, but run 1842 records only “passed” and omits the build revision and actual value. Can this record support traceability, and what must be added?
 
+**Answer:** Not yet. Link the case to its requirement, record the build and environment, and capture the actual accepted value so another reviewer can interpret and reproduce run 1842.
+:::
+
+:::warning Common pitfalls
 - **Writing vague cases.** State a concrete input, action, and observable expected result.
 - **Recording only a pass count.** Preserve scope, build, environment, and failure evidence.
 - **Treating a requirement link as proof.** Review the case quality and its actual execution.
 - **Marking blocked tests as passed.** Report skipped coverage and the release risk plainly.
 - **Putting sensitive data in evidence.** Use synthetic inputs and sanitized logs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish test conditions, cases, procedures, results, and summaries.
 - Explain why traceability helps evaluate coverage and change impact.
 - Identify the evidence needed to reproduce a test failure.
 - Recognize how `unittest` cases, fixtures, assertions, and runners contribute to execution records.
+:::
 
 ## Summary
 

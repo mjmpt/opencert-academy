@@ -1,15 +1,38 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-014
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.4
+lang: es
 title: Clasifique los hallazgos del análisis estático con evidencia
-summary: Investigue cada hallazgo del verificador en relación con el código y las pruebas; luego corrija los riesgos confirmados
-  o documente una excepción limitada y justificada.
+summary: Investigue cada hallazgo del verificador en relación con el código y las pruebas; luego corrija los riesgos confirmados o documente una
+  excepción limitada y justificada.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/ast.html
+  title: ast, Abstract syntax trees
+  checked: '2026-12-13'
+  expect:
+  - The ast module helps Python applications to process trees of the Python abstract syntax grammar
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - supports test automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo municipal de datos ejecuta un verificador estático en un trabajo de importación de Python 3 antes de cada lanzamiento mensual. El informe contiene un nombre probablemente indefinido, una advertencia sobre una importación sin usar y varios avisos de estilo. La persona responsable del lanzamiento debe corregir el defecto real, evaluar los hallazgos de menor riesgo y demostrar que los cambios no alteraron el procesamiento de archivos.
+:::
 
 ## Lo que necesita saber
 
@@ -95,21 +118,86 @@ Para el aviso de estilo restante, la persona autora consulta las normas del repo
 
 El registro de revisión debe identificar qué cambió y por qué, el comando del verificador o el trabajo de CI, las pruebas ejecutadas y cualquier excepción aceptada. No afirme que un verificador estático demostró que el trabajo es correcto. Describa la evidencia más acotada: se corrigió una ruta sospechosa, pasaron los casos pertinentes con archivos vacíos y con datos, y las comprobaciones estáticas configuradas terminaron sin ese hallazgo.
 
-## Errores comunes
+:::predict La advertencia del verificador sobre `row_count` desaparece después de que el equipo excluye `billing/parser.py` del análisis, mientras la prueba de archivo vacío sigue fallando. ¿Se corrigió el defecto?
 
+**Respuesta:** No. La configuración ocultó el hallazgo y persiste el fallo en tiempo de ejecución. Vuelva a incluir el archivo, inicialice el contador antes de la iteración y vuelva a ejecutar el mismo analizador y las pruebas con archivos vacíos y con datos.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-014-triage-empty-file-warning",
+  "type": "branch",
+  "title": "Clasifique el hallazgo del analizador para el archivo vacío",
+  "prompt": "Use el informe y la evidencia de ejecución para distinguir una corrección del código fuente de una advertencia suprimida.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El analizador informa que `row_count` podría no estar definido si el archivo no contiene registros. Un desarrollador excluye todo el módulo del analizador y la prueba unitaria del archivo vacío sigue fallando. ¿Cuál es la siguiente acción correcta?",
+      "choices": [
+        {
+          "label": "Vuelva a incluir el módulo en el alcance del analizador, inicialice el contador antes del bucle y vuelva a ejecutar el analizador y las comprobaciones del archivo vacío.",
+          "verdict": "best",
+          "outcome": "Se corrige la ruta del código fuente y la evidencia estática y de ejecución cubre la condición informada.",
+          "explain": "Que el informe desaparezca por una exclusión no resuelve un fallo en tiempo de ejecución.",
+          "next": "second"
+        },
+        {
+          "label": "Mantenga la exclusión porque el analizador ahora está limpio.",
+          "verdict": "avoid",
+          "outcome": "El fallo de la prueba persiste y se ocultan hallazgos futuros del analizador.",
+          "explain": "Compruebe si el hallazgo desapareció por una corrección del código o por retirar el archivo del alcance."
+        },
+        {
+          "label": "Suprima la advertencia en todas las líneas del paquete.",
+          "verdict": "avoid",
+          "outcome": "Una supresión amplia oculta defectos no relacionados y no cambia el comportamiento del archivo vacío.",
+          "explain": "Use una supresión limitada y justificada solo ante una limitación confirmada de la herramienta."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La función corregida devuelve cero para un archivo vacío y cuenta dos líneas no vacías en un fixture. ¿Qué debe decir la nota de lanzamiento?",
+      "choices": [
+        {
+          "label": "Indique que el trabajo de importación no tiene defectos porque el analizador está limpio.",
+          "verdict": "avoid",
+          "outcome": "La afirmación excede las reglas habilitadas y los casos de archivo probados.",
+          "explain": "Describa la evidencia con precisión y conserve las limitaciones conocidas."
+        },
+        {
+          "label": "Informe solo de que disminuyó el número de advertencias tras cambiar las exclusiones.",
+          "verdict": "avoid",
+          "outcome": "El recuento no demuestra una corrección del código fuente y oculta el cambio de configuración.",
+          "explain": "Registre por separado los cambios del código fuente y de la configuración."
+        },
+        {
+          "label": "Indique que se corrigió la ruta informada, que el mismo analizador configurado ya no la señala y que ambos casos de archivo pasaron en la revisión candidata.",
+          "verdict": "best",
+          "outcome": "La nota especifica el alcance y la evidencia sin afirmar que el análisis estático demuestre todo el comportamiento.",
+          "explain": "Vincule la afirmación con el hallazgo exacto, la comprobación configurada, las pruebas y la revisión."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar todos los hallazgos como defectos.** Lea la regla y el código circundante antes de editar.
 - **Ignorar la gravedad y el contexto.** Priorice el trabajo según el impacto probable y el alcance de ejecución.
 - **Suprimir una regla globalmente por un solo caso.** Limite las excepciones y explique por qué son válidas.
 - **Considerar un informe limpio como prueba de corrección.** Añada pruebas en tiempo de ejecución para el comportamiento y los casos límite.
 - **Cambiar la configuración del verificador sin revisión.** Examine las reglas y exclusiones como parte del cambio.
 - **Corregir muchas advertencias no relacionadas en un solo parche.** Mantenga el conjunto de cambios lo bastante pequeño para evaluar las regresiones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique qué puede identificar el análisis estático antes de ejecutar el código.
 - Interprete un hallazgo según su regla, ubicación, contexto e impacto probable.
 - Decida cuándo corregir, investigar o suprimir de forma limitada un hallazgo.
 - Combine las comprobaciones estáticas con pruebas y revisiones para validar un cambio.
+:::
 
 ## Resumen
 

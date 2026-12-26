@@ -1,14 +1,38 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-017
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.1
+lang: es
 title: Depuración de un programa Python con pdb
 summary: Siga un fallo reproducible mediante puntos de interrupción, marcos de pila y valores locales con Python pdb.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/pdb.html
+  title: pdb, The Python Debugger (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - interactive source code debugger
+  - inspection of stack frames
+- url: https://docs.python.org/3/library/traceback.html
+  title: traceback, Print or retrieve a stack traceback (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - extract, format and print stack traces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una pequeña empresa de logística implementa un servicio Python que calcula la fecha de despacho de cada entrega. Un cliente informa que un envío programado justo antes de la medianoche aparece con un día de retraso en el panel de la mañana. Los datos de prueba pasan de forma aislada, por lo que el ingeniero de soporte necesita reproducir la entrada, localizar el primer valor incorrecto y conservar un registro de diagnóstico seguro sin modificar los datos de producción.
+:::
 
 ## Lo que necesita saber
 
@@ -69,21 +93,29 @@ Una investigación útil registra el primer valor incorrecto, no solo la cadena 
 
 Después de localizar un defecto, elimine el punto de interrupción temporal y escriba una prueba de regresión con la entrada saneada y la expectativa empresarial acordada. Ejecute esa prueba y luego el conjunto pertinente. Una observación del depurador no es una protección permanente. Si no puede reproducir el informe localmente, recopile contexto adicional seguro mediante el registro aprobado y reproduzca el caso con un accesorio representativo, en lugar de conectar una consola a producción.
 
-## Errores comunes
+### Diagnóstico resuelto: el primer valor incorrecto aparece antes de la fecha final
 
+Un informe de despacho muestra un día de entrega incorrecto para una marca de tiempo saneada cerca del límite de las 23:00 UTC. La función convierte `created_at` a UTC, compara la hora y puede sumar un día. Inspeccione primero la entrada y luego avance por `local_time`, la condición del límite y la fecha devuelta. Si la marca de tiempo ya tiene un desplazamiento inesperado, investigue el análisis o los datos de origen. Si `local_time` es correcto pero se toma la rama equivocada, compare el código con la política de despacho. Si la función devuelve la fecha esperada pero el informe difiere, siga el valor hasta la serialización o la presentación. Registre el primer punto donde el estado real diverge de lo esperado. Así, la siguiente prueba de regresión tendrá una entrada y un contrato precisos en lugar de un parche especulativo.
+
+:::predict Una marca de tiempo saneada es `2026-12-12 23:40 UTC` y la regla de despacho avanza la fecha a partir de las 23:00 UTC, inclusive. El panel muestra el 12 de diciembre. ¿Qué valores se deben inspeccionar primero en el depurador?
+Inspeccione `created_at` ya analizado, `local_time` convertido a UTC, la comparación con la hora límite 23 y la fecha devuelta. Con la regla indicada, la fecha esperada es el 13 de diciembre. Si la función devuelve esa fecha, siga después la serialización o la presentación en vez de cambiar el cálculo del límite.
+:::
+
+:::warning Errores comunes
 - **Avanzar sin una pregunta concreta.** Indique qué valor o rama está comprobando antes de usar `step` o `next`.
 - **Leer solo la última línea del rastreo de pila.** Inspeccione la ruta de llamada circundante para encontrar dónde entraron por primera vez datos no válidos en el cálculo.
 - **Tratar el depurador como si fuera de solo lectura.** Las expresiones pueden llamar funciones que modifican el estado, así que use un proceso desechable y datos saneados.
 - **Dejar `breakpoint()` en una ruta implementada.** Busque en el cambio antes de revisarlo y elimine las detenciones temporales.
 - **Suponer que el entorno local coincide con producción.** Registre la versión de Python, la zona horaria, la configuración y la revisión; luego reproduzca de forma segura la configuración pertinente.
 - **Cerrar el incidente sin una prueba de regresión.** Codifique el caso límite descubierto para que una edición posterior no restablezca el defecto de manera silenciosa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione `pdb` cuando necesite una inspección interactiva línea por línea.
 - Use los marcos de pila y los valores locales para seguir un fallo a través de las llamadas.
 - Distinga entre entrar en una función y avanzar sin entrar en ella.
 - Use un rastreo de pila para consultar el contexto registrado de una excepción y una prueba para una verificación repetible.
+:::
 
 ## Resumen
 

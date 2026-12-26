@@ -1,15 +1,37 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-015
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.5
+lang: es
 title: Lea la cobertura como evidencia sobre las rutas probadas
-summary: Use la cobertura de sentencias para encontrar código no ejecutado y luego evalúe si las pruebas cubren decisiones
-  y riesgos significativos.
+summary: Use la cobertura de sentencias para encontrar código no ejecutado y luego evalúe si las pruebas cubren decisiones y riesgos significativos.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace module documentation
+  checked: '2026-12-13'
+  expect:
+  - generate annotated statement coverage listings
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest documentation
+  checked: '2026-12-13'
+  expect:
+  - test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño minorista en línea está preparando una versión de su servicio de pedidos en Python. El informe de compilación indica que la cobertura de sentencias es del 92 por ciento, pero recientemente se escapó un defecto en los reembolsos. La persona responsable de la versión debe identificar qué indica esa cifra, qué omite y qué pruebas adicionales pueden reducir el riesgo concreto.
+:::
 
 ## Lo que necesita saber
 
@@ -92,20 +114,25 @@ Este ejemplo hace visible la diferencia. El ejecutor de pruebas informa si se pr
 
 Cuando un informe disminuya, compruebe primero si cambió el conjunto de pruebas o los archivos medidos. Un módulo nuevo sin pruebas puede reducir un porcentaje, mientras que una exclusión más amplia puede aumentarlo sin mejorar la seguridad. Use el control de versiones para revisar tanto el código como la configuración de medición. Anote el comando utilizado en la guía del equipo para que otra persona encargada del mantenimiento pueda reproducir la cifra.
 
-## Errores comunes
+:::predict Las pruebas de reembolso ejecutan las ramas de devolución y retención y producen un 92 % de cobertura de instrucciones, pero ninguna aserción comprueba un total negativo. ¿Qué brecha de evidencia queda?
 
+**Respuesta:** No se ha probado la ruta de total no válido. Añada un caso que compruebe `ValueError` para un total negativo; el 92 % de cobertura de instrucciones no comprueba ese contrato ni demuestra que los importes de reembolso sean correctos.
+:::
+
+:::warning Errores comunes
 - **Tratar un porcentaje alto como prueba de calidad.** Inspeccione las aserciones y pregunte si un resultado incorrecto plausible haría fallar alguna prueba.
 - **Confundir las líneas ejecutadas con los resultados de decisiones.** Añada casos para las rutas verdaderas y falsas importantes, y use informes de ramas cuando estén disponibles.
 - **Comparar informes con denominadores distintos.** Registre la herramienta, los archivos, las exclusiones y el conjunto de pruebas antes de interpretar un cambio.
 - **Probar solo la ruta ideal.** Incluya errores y límites que afecten a los reembolsos, los permisos o los datos almacenados.
 - **Añadir pruebas únicamente para alcanzar un objetivo.** Elija casos basados en los requisitos y los riesgos, y luego use la cobertura para encontrar puntos ciegos restantes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique la cobertura como una medida de la ejecución durante una ejecución de pruebas definida.
 - Distinga la ejecución de sentencias de los resultados de ramas y del comportamiento comprobado.
 - Interprete el código no cubierto como una señal para investigar, no como un veredicto automático de defecto.
 - Identifique por qué el alcance estable y las exclusiones importan al comparar porcentajes.
+:::
 
 ## Resumen
 

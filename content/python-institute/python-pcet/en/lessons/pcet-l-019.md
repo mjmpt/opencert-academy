@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional support team has a Python job that retries failed inventory updates. A nightly test reports only that an update failed, so the on-call engineer cannot tell whether the job selected the wrong record, retried too often, or received a timeout. The team needs useful diagnostic events without printing secrets or flooding normal runs.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,30 @@ class UpdateTests(unittest.TestCase):
 | Report a recoverable timeout | `WARNING` record | Assert retry count and warning context |
 | Report a failed operation | `ERROR` record | Assert failure result and relevant diagnostic record |
 
-## Common pitfalls
+### Worked diagnostic: two warning records preserve the retry context
 
+An inventory updater times out twice for sanitized item `SKU-42`, then returns `False`. The function logs a warning on each attempt with `item_id` and a one-based `attempt` value. A test using `assertLogs('updater', level='WARNING')` captures two records, confirms both fields are present, and verifies that the final result is false. This checks observable logging behavior without configuring a global handler or printing secret data. If the records are absent, inspect the logger name, threshold, and propagation path. If the attempts are present but the item identifier is missing, inspect the `extra` mapping and formatter assumptions. A useful incident record can state that two retries occurred for the synthetic item without storing credentials or customer details.
+
+:::predict The updater returns `False` after two timeouts for `SKU-42`, but the test captures no records from logger `updater` at WARNING level. What configuration and call evidence should be checked first?
+Check that the function emits through the `updater` logger at WARNING level, that the call actually makes two attempts, and that the logger's handler and propagation configuration allow capture. Then verify `item_id` and `attempt` on each record. Do not solve a test-capture issue by logging sensitive payloads.
+:::
+
+:::warning Common pitfalls
 - Calling `logging.info()` and expecting output under the default root threshold. Configure the application or capture the intended logger and level in the test.
 - Adding a handler to every module logger. Use module-level named loggers and central application configuration to avoid duplicated records.
 - Testing only the rendered message string. Assert the event level and useful record fields where those are the behavior under test.
 - Changing the root logger in test setup without restoring it. Keep capture scoped or register cleanup so other tests remain independent.
 - Logging entire request objects to make failures easier to reproduce. Record a safe identifier and redact sensitive fields.
 - Treating a warning as proof that the operation failed. Assert the return value or exception separately because logging does not control program flow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a severity that matches the operational significance of an event.
 - Distinguish logger creation, record handling, formatting, and filtering.
 - Explain why records can propagate and why handlers at multiple levels can duplicate output.
 - Use a scoped test capture to check that a code path emits a diagnostic event.
 - Keep log context useful while excluding credentials and sensitive payloads.
+:::
 
 ## Summary
 

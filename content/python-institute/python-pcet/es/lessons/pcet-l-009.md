@@ -1,14 +1,39 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-009
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.5
+lang: es
 title: Prepare documentación de pruebas que respalde una decisión de lanzamiento
 summary: Convierta una base de pruebas en casos rastreables, registros de ejecución y un informe claro de defectos.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+  - A test runner is a component which orchestrates the execution of tests
+- url: https://docs.python.org/3/library/unittest.html#organizing-test-code
+  title: Organizing test code (Python unittest)
+  checked: '2026-12-13'
+  expect:
+  - setUp()
+  - tearDown()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de servicios públicos está reemplazando una importación de lecturas de medidores que utiliza su equipo de facturación. El ticket de lanzamiento indica que la importación debe rechazar fechas mal formadas y conservar las lecturas válidas, pero el informe de pruebas solo dice «todas las comprobaciones se aprobaron». El responsable del lanzamiento necesita pruebas que muestren qué se probó, con qué datos y qué ocurrió cuando falló una comprobación.
+:::
 
 ## Lo que necesita saber
 
@@ -79,20 +104,25 @@ El ejecutor en modo detallado nombra cada método detectado e informa de los fal
 
 Para cada requisito, mantenga una fila breve de trazabilidad como `REQ-DATE-04 -> TC-DATE-07 -> run 1842`. La descripción del caso contiene la entrada y el resultado esperado; el registro de ejecución contiene lo que hizo realmente la compilación 1842. Si una ejecución falla, abra un defecto con la entrada exacta y la salida depurada. Cuando esté lista la corrección, vuelva a ejecutar el caso fallido y los casos límite relacionados. Conserve el resultado fallido anterior en vez de sobrescribirlo, porque el historial explica por qué se hizo la corrección.
 
-## Errores comunes
+:::predict El caso de medidor `TC-DATE-07` espera que se acepte `2024-02-29`, pero la ejecución 1842 solo registra «aprobado» y omite la revisión de compilación y el valor real. ¿Este registro permite la trazabilidad y qué falta añadir?
 
+**Respuesta:** Todavía no. Vincule el caso al requisito, registre la compilación y el entorno, y capture el valor aceptado real para que otra persona pueda interpretar y reproducir la ejecución 1842.
+:::
+
+:::warning Errores comunes
 - **Escribir casos vagos.** Especifique una entrada concreta, una acción y un resultado esperado observable.
 - **Registrar solo el recuento de aprobaciones.** Conserve el alcance, la compilación, el entorno y las pruebas del fallo.
 - **Tratar un vínculo a un requisito como prueba.** Revise la calidad del caso y su ejecución real.
 - **Marcar como aprobadas las pruebas bloqueadas.** Informe claramente de la cobertura omitida y del riesgo para el lanzamiento.
 - **Incluir datos sensibles en las pruebas.** Use entradas sintéticas y registros depurados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las condiciones, los casos, los procedimientos, los resultados y los resúmenes de prueba.
 - Explique por qué la trazabilidad ayuda a evaluar la cobertura y el impacto de los cambios.
 - Identifique las pruebas necesarias para reproducir un fallo de prueba.
 - Reconozca cómo los casos, los accesorios, las aserciones y los ejecutores de `unittest` contribuyen a los registros de ejecución.
+:::
 
 ## Resumen
 

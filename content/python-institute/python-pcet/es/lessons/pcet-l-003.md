@@ -1,15 +1,45 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-003
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.3
+lang: es
 title: Pruebas a lo largo del ciclo de vida del desarrollo de software
-summary: Incorpore comprobaciones útiles desde las primeras etapas y repítalas a medida que el software pasa de los requisitos
-  al mantenimiento.
+summary: Incorpore comprobaciones útiles desde las primeras etapas y repítalas a medida que el software pasa de los requisitos al mantenimiento.
+origin: ai-draft
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - Shift-Left Testing
+  - continuous testing
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - test fixture
+  - test runner
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (ISTQB)
+  checked: '2026-12-13'
+  expect:
+  - Testing Throughout the Software Development Lifecycle
+  - Waterfall, Agile, DevOps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un distribuidor regional de alimentos está sustituyendo un proceso basado en hojas de cálculo por un servicio Python que calcula las tarifas de entrega. La primera versión funciona con los pedidos habituales, pero un cambio de última hora en los recargos de fin de semana provoca una discrepancia en la facturación de producción. El equipo necesita un ciclo de vida en el que los requisitos, los cambios de código y las versiones reciban comprobaciones adecuadas, en lugar de reservar todas las pruebas para la semana de lanzamiento.
+:::
 
 ## Lo que necesita saber
 
@@ -81,20 +111,28 @@ La programación debe reflejar el valor y el coste de los comentarios. Una prueb
 
 En un proyecto secuencial, un plan formal de pruebas y una fase final de pruebas pueden ser controles contractuales importantes. El trabajo shift-left sigue siendo útil: quienes revisan pueden examinar los requisitos y los datos de prueba antes de declarar terminada la implementación. En un proyecto iterativo, puede repetirse un ciclo breve de comentarios en cada incremento. En un flujo de trabajo DevOps, las comprobaciones automatizadas pueden conectarse con la revisión de cambios y la implementación. Se aplica el mismo principio en todos los enfoques: asocie cada comprobación con una pregunta, registre su resultado e incorpore los descubrimientos al siguiente elemento de trabajo.
 
-## Errores habituales
+### Diagnóstico resuelto: un recargo tardío necesita comentarios en varios puntos
 
+Un cambio en la tarifa de entrega añade un recargo de fin de semana después de revisar los ejemplos normales de días laborables. El requisito indica que el recargo solo se aplica a rutas de fin de semana que cumplan las condiciones, pero el código combina la comprobación del calendario con el cálculo de distancia. El equipo debe revisar la regla y los ejemplos límite antes de implementar, añadir pruebas específicas para entradas de días laborables y fines de semana durante el cambio y ejecutar comprobaciones de integración donde un registro de ruta aporte los campos de fecha y distancia. Un flujo de versión puede confirmar la configuración y el resultado de facturación, mientras que la monitorización puede detectar un patrón inesperado tras el lanzamiento. Estas comprobaciones ocurren en distintos puntos del ciclo de vida y responden preguntas diferentes. Adelantar una revisión no elimina la necesidad de verificar la versión integrada, y un fallo tardío debe convertirse en un caso de regresión para el siguiente cambio.
+
+:::predict El cambio del recargo de fin de semana pasa los ejemplos unitarios ordinarios de días laborables, pero el registro de integración puede aportar una marca de tiempo con zona horaria y una distancia de ruta. ¿Qué evidencia se debe añadir antes del lanzamiento?
+Revise la regla de elegibilidad y los ejemplos límite, pruebe los casos de días laborables y fines de semana con marcas de tiempo controladas y verifique que la asignación de integración aporte la fecha y distancia previstas. Después ejecute el flujo de versión correspondiente y mantenga la monitorización de resultados de facturación inesperados. Un resultado unitario temprano no demuestra por sí solo que la asignación de campos o la configuración de despliegue sean correctas.
+:::
+
+:::warning Errores habituales
 - **Esperar a que la compilación incluya todas las funciones.** Revise los requisitos y los ejemplos mientras aún puedan modificarse, y continúe probando después.
 - **Tratar una suite unitaria superada como prueba de que la versión está lista.** Compruebe la integración, la configuración y los flujos de trabajo de usuario que los casos unitarios no ejecutan.
 - **Automatizar requisitos poco claros.** Acuerde primero los ejemplos esperados para que la automatización no preserve una interpretación equivocada.
 - **Equiparar Agile con la ausencia de planificación.** Las iteraciones siguen necesitando objetivos explícitos, condiciones de prueba y revisión de los resultados.
 - **Suponer que la automatización sustituye la colaboración.** Desarrolladores, personal de pruebas y operaciones, y responsables del producto aportan contextos distintos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Compare las pruebas en etapas tardías con las pruebas continuas en distintos enfoques del ciclo de vida.
 - Explique cómo los comentarios tempranos pueden reducir el retrabajo sin afirmar que las pruebas demuestran la ausencia de defectos.
 - Seleccione comprobaciones adecuadas para los requisitos, la implementación, la integración, el lanzamiento y el mantenimiento.
 - Describa cómo la automatización facilita los comentarios repetidos mientras sigue siendo necesaria la revisión humana.
+:::
 
 ## Resumen
 

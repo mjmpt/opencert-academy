@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor changes a function that validates quantities in an order file. The function now returns a plausible total even when a row contains a negative quantity, and the nightly report accepts it. The team needs executable checks for the function's contract, plus a clear distinction between assertions used during development and checks that must remain active in production.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,89 @@ Now consider a risky alternative: `assert quantity >= 0` at the start of `line_t
 
 Make each assertion explain a meaningful contract. A test that checks only `assertTrue(result)` may pass for many wrong values, because any nonempty string, nonzero number, or nonempty collection is truthy. Compare the exact expected value or use a more specific method. When checking floating point calculations, define an appropriate tolerance rather than assuming every arithmetic result is exactly representable. Test inputs should cover boundaries that matter to the requirement, such as zero, the smallest valid quantity, and invalid negative values.
 
-## Common pitfalls
+### Worked diagnostic: optimization removes an assertion used as input validation
 
+A quantity endpoint rejects `-1` during development because its first line is `assert quantity >= 0`. Under `python -O`, the same function accepts the value and returns a negative line total because Python omits assert statements in optimized execution. The caller's input is external, so rejection is part of the public contract and must use ordinary conditional logic. Replace that guard with `if quantity < 0: raise ValueError(...)`, then keep a separate assertion only for a documented internal invariant that follows from validated data. Run the invalid-input test both normally and with optimization to verify the API contract survives. A `unittest` assertion such as `assertRaises` is test code and is not removed by Python's optimization of application `assert` statements.
+
+:::predict A function begins with `assert quantity >= 0`; `line_total(-1, 4)` raises during a normal run but returns a negative value under `python -O`. What correction preserves the input contract?
+Use an explicit `if quantity < 0` check that raises the documented `ValueError`, then test the invalid input under both normal and optimized execution. Reserve `assert` for an internal invariant. Python may omit application assert statements under `-O`.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-018-validate-input-with-explicit-guard",
+  "type": "branch",
+  "title": "Validate input with an explicit guard",
+  "prompt": "Keep public input checks active and use assertions for internal expectations.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A quantity function begins with `assert quantity >= 0`. It rejects `-1` normally, but under `python -O` it returns a negative total. Which change enforces the public input contract in both modes?",
+      "choices": [
+        {
+          "label": "Keep the assert and add a comment that callers should avoid negative values.",
+          "verdict": "avoid",
+          "outcome": "A comment does not enforce the contract when optimized execution omits the assertion.",
+          "explain": "Reject invalid external values in executable conditional logic."
+        },
+        {
+          "label": "Replace the guard with `if quantity < 0: raise ValueError(...)` and test that documented exception.",
+          "verdict": "best",
+          "outcome": "Ordinary conditional code remains active under optimization and rejects the invalid quantity deliberately.",
+          "explain": "Application assert statements may be removed by `python -O`.",
+          "next": "second"
+        },
+        {
+          "label": "Catch every exception around the calculation and return zero.",
+          "verdict": "avoid",
+          "outcome": "This hides invalid input and unrelated defects behind a plausible total.",
+          "explain": "Raise the specific documented error for this invalid value."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the explicit guard, validated quantity and a nonnegative unit price imply a nonnegative total. What is an appropriate role for `assert total >= 0`?",
+      "choices": [
+        {
+          "label": "Treat it as the only rejection mechanism for untrusted quantity input.",
+          "verdict": "avoid",
+          "outcome": "The assertion occurs after calculation and may be removed under optimization.",
+          "explain": "It cannot replace the public input guard."
+        },
+        {
+          "label": "Use it as a documented internal invariant, while `unittest.assertRaises` checks the public invalid-input behavior.",
+          "verdict": "best",
+          "outcome": "The internal expectation and the test's contract assertion have separate purposes.",
+          "explain": "Test methods remain ordinary test code; application asserts are the optimized statements at issue."
+        },
+        {
+          "label": "Move the total calculation inside the assert expression so it runs only for the check.",
+          "verdict": "avoid",
+          "outcome": "Optimization could remove work required to produce the returned value.",
+          "explain": "Compute required values before checking an internal invariant."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using `assert` to validate external input.** Use explicit conditionals and deliberate exceptions for data that must be checked in every run mode.
 - **Placing required work inside the expression.** Optimization may remove the expression. Compute necessary values before the assertion.
 - **Confusing language assertions with test methods.** Use `unittest` assertion methods to verify test outcomes and report failures.
 - **Checking only truthiness.** Compare exact values or use a method that matches the property being tested.
 - **Asserting an unverified business rule.** Confirm the requirement first, then encode the invariant it actually guarantees.
 - **Treating one passing test as proof of correctness.** Add boundary and invalid-input cases based on the function contract.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when a Python `assert` raises `AssertionError`.
 - Recognize that optimization can remove language-level assert statements.
 - Choose explicit input validation for conditions that must always be enforced.
 - Use a specific `unittest.TestCase` assertion to describe expected behavior.
+:::
 
 ## Summary
 

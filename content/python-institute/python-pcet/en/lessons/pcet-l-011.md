@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small billing team is preparing a Python change that parses a nightly export. The pull request changes several conditions and adds a helper, but the normal test environment is temporarily unavailable. The reviewer wants to catch syntax mistakes, risky constructs, and unclear control flow before execution, while recording which risks still need runtime tests.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,26 @@ A useful review note might say: “The code converts `invoice_id` to `int`, whic
 
 When a finding is fixed, rerun the same static check and review the new diff. A changed line can introduce a different syntax or maintainability problem. Preserve the command output or CI result with the review record, but do not label a clean static check as full validation. The final change still needs dynamic tests for behavior, including the service boundary when it is safe to use a controlled test system.
 
-## Common pitfalls
+:::predict A source check parses `billing/parser.py` and finds `parse_invoice`, while review shows the code casts invoice ID `00042` to an integer. Does a successful AST check establish that the identifier requirement is met?
 
+**Answer:** No. The AST check establishes syntax and function presence only. The reviewer should flag the leading-zero loss and request a runtime case that preserves `00042` as text.
+:::
+
+:::warning Common pitfalls
 - **Treating a successful parse as proof of correctness.** Parsing checks grammar. Test behavior with representative inputs.
 - **Reviewing style before requirements.** Begin with the ticket and observable outcomes, then discuss readability.
 - **Assuming compile checks import every dependency.** Compilation does not execute normal module initialization paths.
 - **Ignoring the interpreter version.** Use the supported Python versions because syntax and AST details can vary.
 - **Accepting every tool warning as a defect.** Inspect context and record justified exceptions narrowly.
 - **Making vague review comments.** State the risk and the input or check that demonstrates it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish static review and analysis from execution-based testing.
 - Explain what syntax parsing and byte compilation can reveal.
 - Identify limits of automated findings and style conformance.
 - Use requirements and concrete input classes to guide a source review.
+:::
 
 ## Summary
 

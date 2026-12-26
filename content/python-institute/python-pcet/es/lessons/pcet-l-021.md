@@ -1,15 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-021
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.5
+lang: es
 title: Diseño de pruebas de caja negra a partir del comportamiento observable
-summary: Derive clases de equivalencia y pruebas de límites a partir de un contrato público de entradas y, luego, compruebe
-  las salidas sin depender de los detalles de implementación.
+summary: Derive clases de equivalencia y pruebas de límites a partir de un contrato público de entradas y, luego, compruebe las salidas sin depender
+  de los detalles de implementación.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+  - assertEqual()
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - then executes those sessions to verify that they work exactly as shown
+  - regression testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño proveedor de nóminas recibe un ticket después de que un cliente informa que se le aplicó la tarifa de horas extra a un turno de exactamente ocho horas. Otra parte del equipo mantiene la función, y quien realiza las pruebas dispone de las reglas publicadas, pero no de su diseño interno. La tarea consiste en exponer el defecto de comportamiento con pruebas que sigan siendo útiles si se reescribe la implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -85,21 +110,29 @@ Para un informe de defecto real, conserve la entrada, el resultado esperado, el 
 | Tabla de decisión | Varias condiciones determinan conjuntamente un resultado | Categoría de tarifa y tipo de turno | Puede crecer rápidamente cuando hay muchas condiciones |
 | Pruebas de transición de estado | Las acciones válidas dependen del estado actual | Ejecución de nómina: presentada, aprobada, pagada | No se centra en los límites de entradas numéricas |
 
-## Errores frecuentes
+### Diagnóstico resuelto: un contrato de umbral necesita representantes a ambos lados
 
+Una regla de nómina paga las horas regulares hasta 8 y aplica un multiplicador de horas extra por encima de 8. Las pruebas actuales usan 7 y 10 horas, pero omiten exactamente 8. Esos casos cubren dos particiones generales, pero no establecen a qué lado pertenece el límite. Añada una prueba con 8 y derive el resultado esperado de la regla aprobada; con una tarifa de 20, ocho horas regulares producen 160. Después conserve el caso de 10 horas, donde ocho horas regulares producen 160 y dos horas extra producen 60, para un total de 220. Si se admiten horas fraccionarias, la precisión permitida determina si 8.01 es un representante válido del límite. No deduzca la granularidad de entrada solo a partir de la implementación.
+
+:::predict La regla aprobada aplica horas extra solo por encima de 8 horas, pero las pruebas actuales cubren 7 y 10 y omiten exactamente 8. Con una tarifa de 20, ¿qué evidencia límite falta?
+Añada el caso de exactamente 8 horas y espere 160 por las ocho horas regulares. Conserve el caso de 10 horas con un total esperado de 220 para verificar la regla por encima del límite. Confirme la precisión admitida para horas fraccionarias antes de usar 8.01 como otro representante.
+:::
+
+:::warning Errores frecuentes
 - **Probar solo entradas típicas.** Incluya valores representativos de cada clase y las transiciones en las que cambia la regla.
 - **Tratar la implementación como especificación.** Confirme el comportamiento esperado en un contrato aprobado o con la persona responsable.
 - **Usar resultados esperados imprecisos.** Especifique valores exactos, unidades y tipos de error para que el fallo de la prueba sea claro.
 - **Elegir un límite imposible.** Respete la precisión de entrada y las reglas de validación de la interfaz.
 - **Combinar demasiadas condiciones en una prueba.** Separe los casos para que un fallo apunte a un solo comportamiento.
 - **Suponer que una muestra aprobada demuestra una clase entera.** Aporta evidencia, no una prueba; añada casos basados en riesgos para las excepciones probables.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique las particiones de entradas que deberían producir el mismo tipo de resultado.
 - Seleccione valores inmediatamente alrededor del límite de una regla de negocio.
 - Distinga un resultado esperado de un detalle de implementación.
 - Elija tablas de decisión para condiciones que interactúan y pruebas de estado para flujos de trabajo.
+:::
 
 ## Resumen
 

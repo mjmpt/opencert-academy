@@ -1,14 +1,37 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-016
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.6
+lang: es
 title: Refactorice las pruebas en torno a un comportamiento estable
 summary: Mejore la estructura de las pruebas y del código de producción en pasos pequeños, preservando el comportamiento observable.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest documentation
+  checked: '2026-12-13'
+  expect:
+  - sharing of setup and shutdown code for tests
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Readability counts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística tiene un módulo de pruebas de Python que crea una conexión a la base de datos en cada prueba y repite la misma configuración de envío. Cuesta entender el conjunto de pruebas y, en una limpieza reciente, se cambió una regla de redondeo sin que nadie lo notara. La persona responsable del mantenimiento quiere simplificar las pruebas y el código de producción, sin dejar de proteger el comportamiento.
+:::
 
 ## Lo que necesita saber
 
@@ -32,7 +55,7 @@ Antes de mover código, identifique el comportamiento que debe mantenerse establ
 
 Elija un punto de separación alrededor de los efectos secundarios. Un cálculo del precio de un envío puede aceptar el peso y la zona y, después, devolver un cargo. Una función independiente puede cargar la tarifa de la zona y almacenar el resultado. Las pruebas pueden pasar valores pequeños en memoria al cálculo sin abrir una base de datos. Cuando interviene un servicio externo, una interfaz acotada o una función invocable inyectada permite sustituir la dependencia. Evite crear un marco de pruebas complejo para una función sencilla.
 
-Refactorice en pasos pequeños. Cambie el nombre de una variable local, ejecute las pruebas específicas, extraiga un cálculo, vuelva a ejecutarlas y, después, ajuste el conjunto de pruebas más amplio. Si un paso cambia el comportamiento de forma inesperada, reviértalo o inspecciónelo antes de añadir más cambios. Los diffs pequeños ayudan a determinar si un fallo se debe a la refactorización o a un requisito nuevo. Que pase el conjunto de pruebas es una evidencia, no una prueba de que se haya capturado cada comportamiento; complemente las pruebas con una revisión e inspección de la cobertura.
+Refactorice en pasos pequeños. Cambie el nombre de una variable local, ejecute las pruebas específicas, extraiga un cálculo, vuelva a ejecutarlas y, después, ajuste el conjunto de pruebas más amplio. Si un paso cambia el comportamiento de forma inesperada, reviértalo o inspecciónelo antes de añadir más cambios. Los diffs pequeños ayudan a determinar si un fallo se debe a la refactorización o a un requisito nuevo. Si pasa `calculate_charge(2.5, 1.20)`, eso solo confirma el límite aritmético; no demuestra que `database.get_rate(zone)` devuelva la tarifa de la zona de envío solicitada. Mantenga una comprobación de integración separada para ese límite.
 
 ### Elija la cantidad adecuada de configuración compartida
 
@@ -104,20 +127,88 @@ Esto es razonable para un valor pequeño. En cambio, un objeto compartido grande
 | Usar un fixture | Cada prueba necesita recursos comunes nuevos | La limpieza se ejecuta tras los fallos y el estado está aislado |
 | Cambiar nombres o formato | Los nombres o la disposición ocultan la intención | El diff evita cambios de comportamiento no relacionados |
 
-## Errores frecuentes
+### Diagnóstico resuelto: el cálculo extraído pasa, pero el envoltorio selecciona la tarifa equivocada
 
+Una refactorización mueve la aritmética del envío a `calculate_charge(weight, rate)`. Su prueba específica pasa para 2.5 unidades de peso con una tarifa de 1.20 y devuelve 3.0. En la aplicación, un envío a la zona `north` sigue recibiendo un cargo calculado con la tarifa de `south`. La evidencia separa las funciones: el cálculo puro produce el resultado esperado para la tarifa recibida, mientras que la consulta o la asignación de argumentos del envoltorio sigue siendo sospechosa. Mantenga específica la prueba de aritmética y añada una comprobación de integración con tarifas sintéticas distintas para `north` y `south`. Afirme qué zona solicita el envoltorio y qué cargo devuelve. Una refactorización estructural debe conservar el comportamiento aprobado; si también cambia la política de tarifas, especifique y pruebe ese requisito como un cambio de comportamiento separado.
+
+:::predict `calculate_charge(2.5, 1.20)` devuelve 3.0, pero después de la refactorización un envío a `north` se factura con la tarifa de `south`. ¿Qué límite debe examinar la siguiente prueba?
+Conserve la comprobación del cálculo puro e inspeccione el límite entre el envoltorio y la base de datos. Use tarifas sintéticas distintas para `north` y `south`, verifique la zona solicitada y afirme el cargo resultante. La prueba de aritmética que pasa no demuestra que el envoltorio consulte o pase la tarifa correcta.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-016-preserve-shipment-behavior-refactor",
+  "type": "branch",
+  "title": "Conservar el comportamiento de envíos durante la refactorización",
+  "prompt": "Separe el cálculo puro de la consulta de datos y mantenga comprobable cada contrato.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "`charge_for_shipment(database, 2.5, 'north')` consulta la tarifa y calcula el cargo. El equipo extrae `calculate_charge(weight, rate)`. ¿En qué debe centrarse la prueba aritmética?",
+      "choices": [
+        {
+          "label": "Mantener puro el cálculo y afirmar `calculate_charge(2.5, 1.20) == 3.0` con una tarifa en memoria.",
+          "verdict": "best",
+          "outcome": "Esto comprueba la aritmética extraída sin requerir estado de la base de datos.",
+          "explain": "La consulta de tarifa sigue siendo otra responsabilidad en el límite del envoltorio.",
+          "next": "second"
+        },
+        {
+          "label": "Usar una base de datos de producción real para que la prueba unitaria tenga tarifas realistas.",
+          "verdict": "avoid",
+          "outcome": "La prueba pasa a depender de un estado externo y el cargo puede cambiar por motivos ajenos a la aritmética.",
+          "explain": "Use un valor controlado para la regla unitaria y pruebe la consulta por separado."
+        },
+        {
+          "label": "Simular `calculate_charge` y afirmar que devuelve el resultado configurado.",
+          "verdict": "avoid",
+          "outcome": "La prueba sustituye el comportamiento que debería verificar.",
+          "explain": "Mantenga real el cálculo central en su comprobación unitaria."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La prueba aritmética pasa, pero un envío a north sigue recibiendo la tarifa de south. ¿Qué evidencia debe capturar la prueba de integración separada?",
+      "choices": [
+        {
+          "label": "Afirmar únicamente que el envoltorio devolvió un número.",
+          "verdict": "avoid",
+          "outcome": "Un resultado numérico aún puede usar la tarifa de la zona equivocada.",
+          "explain": "Compruebe la entrada de consulta y un cargo esperado que permita distinguir zonas."
+        },
+        {
+          "label": "Use tarifas sintéticas distintas para north y south, verifique que el envoltorio solicite north y afirme el cargo resultante.",
+          "verdict": "best",
+          "outcome": "La prueba distingue la asignación correcta de zona de un defecto en la selección de tarifa.",
+          "explain": "Haga distintos los valores del fixture para que una consulta equivocada no pase sin detectarse."
+        },
+        {
+          "label": "Eliminar la prueba del envoltorio porque ya pasó el cálculo puro.",
+          "verdict": "avoid",
+          "outcome": "La prueba de cálculo no ejercita la consulta de la base de datos ni la asignación de argumentos.",
+          "explain": "Conserve evidencia para cada responsabilidad en su límite."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Combinar la limpieza con un cambio de regla.** Separe las ediciones estructurales del comportamiento corregido y haga explícito el requisito.
 - **Ajustar demasiado las pruebas a llamadas privadas.** Prefiera las salidas y las interacciones documentadas, salvo que una interacción forme parte del contrato.
 - **Compartir estado mutable en un fixture.** Proporcione a cada prueba una configuración independiente y una limpieza fiable.
 - **Ocultar valores clave en asistentes.** Mantenga visibles, cerca de la prueba, las entradas que explican una aserción.
 - **Extraer abstracciones sin una responsabilidad clara.** Refactorice solo cuando el nuevo límite facilite la comprensión o la verificación del comportamiento.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca la refactorización como una mejora estructural cuyo propósito es preservar el comportamiento.
 - Use pruebas para capturar el comportamiento actual o requerido antes de cambiar la organización.
 - Elija el alcance de la configuración y la limpieza de modo que las pruebas no se afecten entre sí.
 - Distinga un cálculo puro del código que realiza operaciones de E/S externas.
+:::
 
 ## Resumen
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic's appointment reminder job sends a message with the wrong date for some bookings. During review, an analyst finds that a developer used the booking creation date where the appointment date was required. The operations lead needs a clear incident explanation that separates the person's action, the code flaw, and the externally visible outcome.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,88 @@ Next, the team inspects why the defect entered the release. The requirement migh
 
 The team then checks whether the defect affected other reminders. Search logs and message records for the affected software version and relevant execution window. Estimate the number of reminders generated, identify whether follow-up contact is needed, and preserve the incident evidence. After fixing the code, run the focused regression test and the wider relevant suite. Confirm that deployment uses the corrected version and monitor subsequent output. A closed incident should connect the original failure, defect location, corrective change, regression evidence, and impact review.
 
-## Common pitfalls
+### Worked diagnostic: one reminder exposes three different facts
 
+Booking `A-184` was created on `2026-03-02` for an appointment on `2026-03-09`, and the message displayed the creation date. The wrong date in the sent message is the observed failure. The implementation reading `created_at` instead of `appointment_at` is the code defect relative to the requirement. A developer may have selected the wrong field while implementing the reminder, but that possible human error needs evidence such as the requirement wording, review notes, or change history. The data values make the defect reproducible because the two fields differ. Correct the field selection, add a regression test with these distinct dates, and inspect nearby records for impact. Do not collapse the investigation into a blame statement or call the exception-free run successful.
+
+:::predict The reminder for booking `A-184` displayed `2026-03-02`, while the record has `appointment_at` set to `2026-03-09`; the code reads `created_at`. Which part is the failure, which part is the defect, and what should the regression test assert?
+The displayed March 2 date is the failure, and selecting `created_at` instead of `appointment_at` is the defect. A regression test should use different values for both fields and assert that the reminder date is `2026-03-09`. Evidence about why the field was selected is needed before attributing a human error.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-002-separate-error-defect-failure",
+  "type": "branch",
+  "title": "Separate the reminder failure from its defect",
+  "prompt": "Use distinct synthetic dates to trace observation, code, and corrective evidence.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Synthetic record `A-184` has `created_at` equal to `2026-03-02` and `appointment_at` equal to `2026-03-09`. The reminder displays March 2 because `reminder_date` returns `booking['created_at']`. Which description is accurate?",
+      "choices": [
+        {
+          "label": "The developer's action is the failure, and the displayed date is the human error.",
+          "verdict": "avoid",
+          "outcome": "This reverses a work-product flaw and the observed system behavior, and assigns blame without evidence.",
+          "explain": "Classify the output and code separately before investigating causes."
+        },
+        {
+          "label": "There is no defect because the Python function returned a string without raising an exception.",
+          "verdict": "avoid",
+          "outcome": "Successful execution does not establish that the value matches the required appointment date.",
+          "explain": "Compare actual output with the approved criterion."
+        },
+        {
+          "label": "The displayed March 2 date is the failure, and selecting `created_at` is the defect relative to the requirement.",
+          "verdict": "best",
+          "outcome": "The observation and the flawed source selection are described at their correct points in the chain.",
+          "explain": "A possible human error needs separate evidence from the requirement and change history.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A fix changes the function to return `booking['appointment_at']`. Which regression evidence is strongest for this specific defect?",
+      "choices": [
+        {
+          "label": "Use different creation and appointment dates and assert the result is `2026-03-09`.",
+          "verdict": "best",
+          "outcome": "The test would fail for the old field selection and pass for the corrected behavior.",
+          "explain": "Distinct values make the wrong-field defect observable."
+        },
+        {
+          "label": "Use the same date for both fields and assert the reminder contains a date.",
+          "verdict": "avoid",
+          "outcome": "The old implementation could pass because both candidate fields have the same value.",
+          "explain": "Choose fixture data that distinguishes the fields."
+        },
+        {
+          "label": "Only check that no exception was raised.",
+          "verdict": "avoid",
+          "outcome": "A wrong date can be returned with no runtime error.",
+          "explain": "Assert the expected value derived from the requirement."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling every failure a bug.** A failure is observed behavior; investigate the responsible defect or external condition separately.
 - **Treating a defect as proof of individual negligence.** Record the work-product flaw and examine requirements, review, data, and controls.
 - **Assuming every defect always fails.** Identify the execution and data conditions that activate its effect.
 - **Assuming every exception is unexpected.** Compare it with the function's documented input and error contract.
 - **Using identical test values for similar fields.** Choose data that makes an incorrect field selection visible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish human mistakes, flaws in work products, and incorrect observed behavior.
 - Explain how a defect may cause a failure only under particular conditions.
 - Use testing or review to detect a defect before it affects users.
 - Interpret Python syntax errors and runtime exceptions as evidence, then trace them to expected behavior.
+:::
 
 ## Summary
 

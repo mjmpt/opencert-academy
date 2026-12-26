@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small logistics company deploys a Python service that calculates the dispatch date for each delivery. A customer reports that a shipment scheduled just before midnight appears one day late in the morning dashboard. The test data passes in isolation, so the support engineer needs to reproduce the input, locate the first incorrect value, and preserve a safe diagnostic record without changing production data.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,29 @@ A useful investigation records the first incorrect value rather than only the fi
 
 After locating a defect, remove the temporary breakpoint and write a regression test with the sanitized input and the agreed business expectation. Run that test, then the relevant suite. A debugger observation is not a permanent guard. If the report cannot be reproduced locally, capture additional safe context through approved logging and reproduce against a representative fixture rather than attaching a prompt to production.
 
-## Common pitfalls
+### Worked diagnostic: the first wrong value appears before the final date
 
+A dispatch report shows the wrong delivery day for a sanitized timestamp close to the 23:00 UTC cutoff. The function converts `created_at` to UTC, compares its hour, and may add one day. Inspect the input first, then step through `local_time`, the cutoff condition, and the returned date. If the timestamp already contains an unexpected offset, investigate parsing or source data. If `local_time` is correct but the condition takes the wrong branch, compare the code with the dispatch policy. If the function returns the expected date but the report differs, follow the value into serialization or display. Record the first point where actual state diverges from expectation. That gives the next regression test a precise input and contract instead of a speculative patch.
+
+:::predict A sanitized timestamp is `2026-12-12 23:40 UTC`, and the dispatch rule advances dates at or after 23:00 UTC. The dashboard shows December 12. What values should be inspected first in the debugger?
+Inspect the parsed `created_at`, the UTC-converted `local_time`, the comparison against cutoff hour 23, and the returned date. With the stated rule, the expected date is December 13. If the function returns that date, trace serialization or display next rather than changing the cutoff calculation.
+:::
+
+:::warning Common pitfalls
 - **Stepping without a question.** State which value or branch you are checking before using `step` or `next`.
 - **Reading only the last traceback line.** Inspect the surrounding call path to find where invalid data first entered the computation.
 - **Treating a debugger as read-only.** Expressions can call mutating functions, so use a disposable process and sanitized data.
 - **Leaving `breakpoint()` in a deployed path.** Search the change before review and remove temporary stops.
 - **Assuming the local environment matches production.** Record Python version, time zone, configuration, and revision, then reproduce relevant settings safely.
 - **Closing the incident without a regression test.** Encode the discovered boundary case so a later edit cannot silently restore the defect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `pdb` when interactive line-level inspection is needed.
 - Use stack frames and local values to trace a failure through calls.
 - Distinguish stepping into a function from advancing over it.
 - Use a traceback for recorded exception context and a test for repeatable verification.
+:::
 
 ## Summary
 

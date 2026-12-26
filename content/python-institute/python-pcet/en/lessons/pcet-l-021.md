@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payroll provider receives a ticket after a customer reports that a shift exactly eight hours long was charged the overtime rate. The function is maintained by another team, and the tester has its published rules but not its internal design. The task is to expose the behavior defect with tests that remain useful if the implementation is rewritten.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,29 @@ For a real defect report, retain the input, expected result, actual result, envi
 | Decision table | Several conditions jointly choose an outcome | Rate category plus shift type | Can grow quickly with many conditions |
 | State transition testing | Valid actions depend on current state | Submitted, approved, paid payroll run | Does not focus on numeric input boundaries |
 
-## Common pitfalls
+### Worked diagnostic: a threshold contract needs representatives on both sides
 
+A payroll rule pays regular hours through 8 and applies an overtime multiplier above 8. The current tests use 7 and 10 hours but omit exactly 8. Those cases cover two broad partitions yet do not establish which side owns the boundary. Add a test at 8 and derive its expected amount from the approved rule; for a rate of 20, eight regular hours produce 160. Then retain the 10-hour case, where eight regular hours produce 160 and two overtime hours produce 60, for a total of 220. If hours can be fractional, the supported precision determines whether 8.01 is a valid boundary representative. Do not infer input granularity from the implementation alone.
+
+:::predict The approved rule applies overtime only above 8 hours, but current tests cover 7 and 10 and omit exactly 8. At a rate of 20, what boundary evidence is missing?
+Add the exactly-8 case and expect 160 for eight regular hours. Keep the 10-hour case with expected total 220 to verify the above-boundary rule. Confirm supported fractional-hour precision before using 8.01 as another representative.
+:::
+
+:::warning Common pitfalls
 - **Testing only typical inputs.** Include class representatives and transitions where the rule changes.
 - **Treating the implementation as the specification.** Confirm expected behavior from an approved contract or owner.
 - **Using vague expected results.** Write exact values, units, and error types so the test can fail clearly.
 - **Selecting an impossible boundary.** Respect the input precision and validation rules of the interface.
 - **Combining too many conditions in one test.** Separate cases so a failure points to one behavior.
 - **Assuming a passing sample proves an entire class.** It provides evidence, not proof; add risk-based cases for likely exceptions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify input partitions that should produce the same kind of result.
 - Select values immediately around a business rule boundary.
 - Distinguish an expected result from an implementation detail.
 - Choose decision tables for interacting conditions and state tests for workflows.
+:::
 
 ## Summary
 
