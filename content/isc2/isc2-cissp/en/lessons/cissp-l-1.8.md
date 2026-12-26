@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A bank hires a database administrator through a staffing agency. In week two he is moved to a project that gives him production access, and nobody checks whether the agency's screening matches the bank's standard. Six months later he is moved to another team but keeps the old project's privileges. A year on, he resigns on bad terms on a Friday afternoon and is allowed to work until the end of the day while still holding admin rights. On Monday morning, a set of customer records is missing. HR, IT and security each thought another team owned the handover. The security manager is asked to build controls that cover the whole life of a person's relationship with the organization.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,74 @@ T+7 days  Confirmation that no residual access remains in any system
 
 An access review exports each user's permissions, compares them to the role template and flags extras. The DBA in the scenario would show the old project role plus the new team role, and the review would remove the old one.
 
-## Common pitfalls
+:::predict A contractor transfers from help desk work to database support, but the old ticketing role remains active. What should the manager do before the new duties begin?
+Review the new role with the manager, remove access no longer needed, approve only the database permissions required, and record the change. Verify the contractor's screening and agreement meet the role's requirements. A transfer is an access change that needs review, not just an additional group assignment.
+:::
+```oca-lab
+{
+  "id": "cissp-1-8-personnel-transfer",
+  "type": "branch",
+  "title": "Review access during a role transfer",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A contractor moves from help desk to database support and still has the old ticketing permissions. What should the manager request?",
+      "choices": [
+        {
+          "label": "Keep the old access and add broad database administration rights.",
+          "verdict": "avoid",
+          "outcome": "The contractor accumulates privileges unrelated to the new role.",
+          "explain": "Adding access without removing obsolete rights violates least privilege."
+        },
+        {
+          "label": "Review the new duties, remove unneeded access and approve the minimum database role.",
+          "verdict": "best",
+          "outcome": "Permissions match the contractor's current responsibilities.",
+          "explain": "A transfer requires access reassessment and a documented role change.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The agency confirms identity screening but cannot confirm the contractor signed the current confidentiality terms. What should happen before privileged access?",
+      "choices": [
+        {
+          "label": "Verify required screening and agreements with HR or procurement, then proceed through approval.",
+          "verdict": "best",
+          "outcome": "Personnel conditions are confirmed before elevated access is granted.",
+          "explain": "Third-party personnel must meet the organization's role-based requirements."
+        },
+        {
+          "label": "Grant access because the agency supplied the worker.",
+          "verdict": "avoid",
+          "outcome": "A required personnel control remains unverified.",
+          "explain": "Supplier involvement does not transfer the organization's accountability."
+        }
+      ]
+    }
+  }
+}
+```
+### Transfer control record
 
+The manager opens a role-change request that names the contractor, former role, new role, sponsor and effective date. The help-desk group is removed, database duties are mapped to a limited access profile, and the database owner approves the request. HR or procurement confirms that the screening and signed terms cover the new sensitivity. IT applies the change and records completion; the manager verifies that old access is gone. This creates a clear handoff between business authorization, personnel checks and technical execution.
+
+:::warning Common pitfalls
 - **Treating contractors differently.** They often hold privileged access with weaker screening.
 - **Delaying account removal for departures.** Hours of delay can matter for a hostile exit.
 - **Accumulated privileges.** Transfers without cleanup create powerful accounts nobody noticed.
 - **Screening once and never again.** Sensitive roles may need periodic re-checks within legal limits.
 - **Ignoring shared and service accounts a leaver knew.** Rotate them.
 - **Security acting alone.** HR and legal must be involved in screening, sanctions and monitoring.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match controls to lifecycle stages: screening, onboarding, transfer, termination.
 - Explain separation of duties, dual control, job rotation and mandatory vacation and what each prevents.
 - Pick the answer that removes access promptly and coordinates with HR for terminations.
 - Apply third-party personnel rules with sponsors, screening and time limits.
 - Recognize NDAs, acceptable use agreements and sanctions as part of the control set.
+:::
 
 ## Summary
 

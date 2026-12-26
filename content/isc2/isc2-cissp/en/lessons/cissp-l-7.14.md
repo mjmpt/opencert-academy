@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A red team hired by a pharmaceutical company gets into the research building in under 20 minutes. One tester follows employees through the staff entrance carrying two coffee cups. Another finds a fire door propped open with a wedge near the loading dock. Inside, a lab with sensitive research data has a badge reader, but the door's alarm has been switched off because it "kept going off". The cameras recorded everything, but nobody watched the footage until the report arrived. The site security manager has controls on paper; the problem is how they are operated. This lesson covers implementing and managing physical security as a daily practice.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,71 @@ Access control:  quarterly review of lab access by lab managers; badge controlle
 
 After three months, tailgating tests succeed 2 times out of 20 instead of 17 out of 20, door-held-open alarms drop by 60 percent after door repairs, and every lab alarm is answered within four minutes.
 
-## Common pitfalls
+:::predict The research lab badge reader records entries, but its door-held-open alarm was disabled after repeated alerts and nobody reviews camera footage during the shift. What should the site manager restore first?
+The manager should restore an actionable door alarm and assign a named response role for each shift. Facilities should inspect the door and sensor to find why alerts repeat, while security keeps the alarm enabled and documents temporary compensating patrols if repair takes time. Camera recording can support a later investigation, but it does not replace timely detection and response. The manager should verify the event path from sensor to notification to responder, record the response time, and confirm the door closes and locks. The review should also check who can change alarm settings and whether each change is logged. After the repair, a controlled test during an occupied shift can confirm that the alert reaches the right person and that staff know how to respond without delaying safe egress. Repeat tests and trend records show whether the fix holds.
+:::
 
+```oca-lab
+{
+  "id": "cissp-714-door",
+  "type": "branch",
+  "title": "Verify the laboratory door alarm",
+  "start": "shift",
+  "nodes": {
+    "shift": {
+      "prompt": "Facilities has fixed the door closer. The alarm now reaches a mailbox checked only on weekdays. What must change before the weekend?",
+      "choices": [
+        {
+          "label": "Route alerts to the on-duty responder and confirm coverage at handover.",
+          "outcome": "Every shift has someone responsible for acknowledging the alert.",
+          "explain": "A working sensor still needs a monitored notification path during weekend access.",
+          "verdict": "best",
+          "next": "check"
+        },
+        {
+          "label": "Ask the weekday supervisor to review weekend footage on Monday.",
+          "outcome": "A door left open on Saturday could go unattended for two days.",
+          "explain": "Video can help reconstruct events later. The lab needs a timely response when the alarm sounds.",
+          "verdict": "avoid"
+        }
+      ]
+    },
+    "check": {
+      "prompt": "During an approved weekend test the panel records the alarm, but nobody arrives. What should the manager verify?",
+      "choices": [
+        {
+          "label": "Accept the panel entry as evidence that the repair is complete.",
+          "outcome": "The test ends without confirming a response.",
+          "explain": "The entry proves the panel detected the condition. It says nothing about delivery or acknowledgement.",
+          "verdict": "avoid"
+        },
+        {
+          "label": "Trace delivery, acknowledgement and dispatch with the on-duty responder, then repeat the test.",
+          "outcome": "The manager can identify the missed handoff and measure response after correction.",
+          "explain": "Comparing the panel time with delivery and dispatch records distinguishes a routing problem from an unstaffed response.",
+          "verdict": "best"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Disabling alarms because of false alarms.** Fix the cause; a silent alarm protects nothing.
 - **Cameras nobody watches.** Recording helps investigations; detection needs monitoring or analytics.
 - **Relying on badges alone at busy doors.** Tailgating defeats them; add turnstiles, vestibules and awareness.
 - **Making escape doors fail secure.** Life safety requires free egress.
 - **Forgetting physical security systems are IT systems.** Controllers and cameras need patching and segmentation.
 - **Not reviewing access levels.** Badge access accumulates like IT access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select perimeter and internal controls for a site and explain their deter, detect, delay and respond roles.
 - Explain tailgating and piggybacking and the controls against them.
 - Choose fail-safe or fail-secure for a door and justify it.
 - Describe the daily operation, testing and metrics of a physical security program.
+:::
 
 ## Summary
 

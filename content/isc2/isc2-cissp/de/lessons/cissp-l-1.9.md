@@ -1,14 +1,47 @@
 ---
 id: cissp-l-1.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.9
 lang: de
-title: "Risikomanagement: Identifikation, Bewertung, Reaktion, Kontrollen und Überwachung"
-summary: "Qualitative und quantitative Risikoanalyse, ALE, Risikoreaktionen, Kontrolltypen und Reifegrad sowie die in der Prüfung erwarteten Risikorahmenwerke."
+title: 'Risikomanagement: Identifikation, Bewertung, Reaktion, Kontrollen und Überwachung'
+summary: Qualitative und quantitative Risikoanalyse, ALE, Risikoreaktionen, Kontrolltypen und Reifegrad sowie die in der Prüfung erwarteten Risikorahmenwerke.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessment
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk management framework
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: Residual risk, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - residual risk
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: Risk register, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - risk register
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionaler Energieversorger steht kurz davor, seine Kundenabrechnungsplattform zu einem Cloud-Anbieter zu verlagern. Der Projektsponsor will einen Starttermin, der CFO will die finanzielle Risikoexposition kennen, das Compliance-Team sorgt sich um personenbezogene Daten und die Betriebsleitung um Ausfälle. Der Risikoausschuss des Vorstands bittet den Sicherheitsmanager um eine einseitige Übersicht: Was könnte schiefgehen, wie schlimm und wie wahrscheinlich ist es, welche Optionen gibt es, was kostet jede Option und welches Risiko verbleibt. Der Manager muss einen strukturierten Risikoprozess durchführen, statt lediglich eine Liste von Befürchtungen abzugeben.
+:::
 
 ## Was Sie wissen müssen
 
@@ -126,22 +159,30 @@ Die Zahlen sind Beispiele. In der Praxis stammen die Eingangsgrößen aus Verlus
 | Erschwerter Ausstieg | Mittel | Mindern (Export jährlich getestet) | Niedrig | CFO | Genehmigt |
 | Latenz für ländliche Nutzende | Niedrig | Akzeptieren | Niedrig | COO | Akzeptiert |
 
-## Häufige Fehler
+### Eine Migrationsentscheidung dokumentieren
 
+Der Eintrag im Risikoregister nennt den Abrechnungsdienst, das Ausfallszenario, die betroffenen Kunden und die betrieblichen Folgen. Die Bewertung unterscheidet das inhärente Risiko vom Restrisiko nach Tests des Rücksetzverfahrens, der Besetzung des Wiederherstellungsteams und der Überwachung. Als Nachweise dienen Testergebnisse, Dienstabhängigkeiten und die für jede Maßnahme verantwortliche Person. Überschreitet das Restrisiko die genehmigte Toleranz, wird die Freigabe zurückgestellt, bis weitere Maßnahmen umgesetzt wurden oder die befugte Risikoverantwortungsperson eine formelle Entscheidung getroffen hat. Ein Projektzeitplan belegt nicht, dass das Risiko akzeptabel ist.
+
+:::predict Bei der Migration der Abrechnung drohen erhebliche Folgen durch einen Ausfall. Ein getestetes Rücksetzverfahren und ein besetzter Wiederherstellungsplan verringern jedoch die Wahrscheinlichkeit einer längeren Unterbrechung. Was gehört in die Risikoentscheidung?
+Das Ausfallszenario, sein inhärentes Risiko, die Kontrollen und Nachweise dokumentieren und anschließend das Restrisiko neu bewerten. Dieses Restrisiko mit der genehmigten Toleranz vergleichen und eine verantwortliche Person zuweisen. Die Projektsponsorin kann Maßnahmen vorschlagen, die Risikoakzeptanz liegt jedoch bei der festgelegten Risikobefugnis.
+:::
+
+:::warning Häufige Fehler
 - **Bedrohung und Risiko verwechseln.** Eine Bedrohung ist eine Schadensquelle. Risiko umfasst Eintrittswahrscheinlichkeit und Auswirkung auf ein konkretes Asset.
 - **Rechnen ohne Asset-Wert.** Bewertungen müssen mit geschäftlichen Auswirkungen verknüpft sein.
 - **Mehr für die Kontrolle ausgeben, als der verhinderte Schaden beträgt.** Vergleichen Sie die ALE-Reduktion mit den Kosten.
 - **Akzeptanz als Untätigkeit missverstehen.** Akzeptanz erfordert einen benannten Risikoeigentümer und eine Dokumentation.
 - **Glauben, eine Versicherung beseitige das Risiko.** Sie verlagert nur finanzielle Auswirkungen.
 - **Nur einmal bewerten.** Risiken ändern sich mit Technologie, Lieferanten und Bedrohungslage.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Berechnen Sie SLE, ALE und Kosten-Nutzen anhand eines kurzen Szenarios.
 - Wählen Sie zwischen Mindern, Übertragen, Vermeiden und Akzeptieren und wissen Sie, wer Risiken akzeptieren darf.
 - Unterscheiden Sie inhärentes Risiko, Restrisiko, Risikoappetit und Risikotoleranz.
 - Ordnen Sie Kontrolltypen und -funktionen zu, einschließlich kompensierender Kontrollen.
 - Folgen Sie dem Zyklus Rahmen festlegen, identifizieren, bewerten, reagieren und überwachen und wissen Sie, dass die Geschäftsleitung Entscheidungen über Restrisiken verantwortet.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.8
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.8
 lang: es
-title: "Seguridad del personal: verificación, acuerdos, incorporación, traslados, baja y terceros"
-summary: "Controles a lo largo del ciclo de vida del empleado, desde las verificaciones de antecedentes hasta la salida, además de los acuerdos con proveedores y contratistas."
+title: 'Seguridad del personal: verificación, acuerdos, incorporación, traslados, baja y terceros'
+summary: Controles a lo largo del ciclo de vida del empleado, desde las verificaciones de antecedentes hasta la salida, además de los acuerdos
+  con proveedores y contratistas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/separation_of_duty
+  title: Separation of duty, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - separation of duty
+- url: https://csrc.nist.gov/glossary/term/insider_threat
+  title: Insider threat, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - insider threat
+- url: https://csrc.nist.gov/glossary/term/personnel_security
+  title: Personnel security (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - personnel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco contrata a un administrador de bases de datos a través de una agencia de empleo. En la segunda semana lo cambian a un proyecto que le da acceso a producción, y nadie comprueba si la verificación de la agencia coincide con el estándar del banco. Seis meses después lo pasan a otro equipo, pero conserva los privilegios del proyecto anterior. Un año más tarde, dimite en malos términos un viernes por la tarde y se le permite trabajar hasta el final del día mientras aún tiene derechos de administrador. El lunes por la mañana faltan unos registros de clientes. RR. HH., TI y seguridad creían que la entrega la gestionaba otro equipo. Se le pide al responsable de seguridad que diseñe controles que cubran toda la vida de la relación de una persona con la organización.
+:::
 
 ## Lo que necesita saber
 ### Las personas forman parte del entorno de control
@@ -94,22 +123,74 @@ T+7 días  Confirmación de que no queda acceso residual en ningún sistema
 
 Una revisión de accesos exporta los permisos de cada usuario, los compara con la plantilla del puesto y marca los excesos. El DBA del escenario mostraría el antiguo rol del proyecto más el nuevo rol del equipo, y la revisión eliminaría el antiguo.
 
-## Errores comunes
+:::predict Una persona contratista pasa del servicio de asistencia técnica al soporte de bases de datos, pero su rol anterior en el sistema de tickets sigue activo. ¿Qué debe hacer la gerencia antes de que empiecen las nuevas tareas?
+Revise el nuevo rol con la gerencia, retire los accesos que ya no se necesitan, apruebe únicamente los permisos de base de datos requeridos y registre el cambio. Verifique que la investigación de antecedentes y el acuerdo de la persona contratista cumplan los requisitos del rol. Un traslado implica revisar los accesos, no solo añadir una asignación de grupo.
+:::
+```oca-lab
+{
+  "id": "cissp-1-8-personnel-transfer",
+  "type": "branch",
+  "title": "Revisar los accesos durante un cambio de rol",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una persona contratista pasa del servicio de asistencia técnica al soporte de bases de datos y conserva los permisos anteriores para el sistema de tickets. ¿Qué debe solicitar la gerencia?",
+      "choices": [
+        {
+          "label": "Conservar los accesos anteriores y añadir amplios derechos de administración de bases de datos.",
+          "verdict": "avoid",
+          "outcome": "La persona contratista acumula privilegios que no guardan relación con su nuevo rol.",
+          "explain": "Añadir accesos sin retirar los permisos obsoletos incumple el principio de privilegio mínimo."
+        },
+        {
+          "label": "Revise las nuevas tareas, retire los accesos innecesarios y apruebe el rol mínimo de base de datos.",
+          "verdict": "best",
+          "outcome": "Los permisos corresponden a las responsabilidades actuales de la persona contratista.",
+          "explain": "Un traslado exige reevaluar los accesos y documentar el cambio de rol.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La agencia confirma la verificación de identidad, pero no puede confirmar que la persona contratista haya firmado las condiciones de confidencialidad vigentes. ¿Qué debe hacerse antes de conceder acceso privilegiado?",
+      "choices": [
+        {
+          "label": "Verifique con Recursos Humanos o Compras la investigación de antecedentes y los acuerdos requeridos, y luego siga el proceso de aprobación.",
+          "verdict": "best",
+          "outcome": "Se confirman las condiciones de personal antes de conceder acceso elevado.",
+          "explain": "El personal de terceros debe cumplir los requisitos de la organización para su rol."
+        },
+        {
+          "label": "Conceda el acceso porque la agencia proporcionó a la persona.",
+          "verdict": "avoid",
+          "outcome": "Un control de personal obligatorio sigue sin verificarse.",
+          "explain": "La participación de un proveedor no transfiere la responsabilidad de la organización."
+        }
+      ]
+    }
+  }
+}
+```
+### Registro del control de traslado
 
+La gerencia abre una solicitud de cambio de rol que identifica a la persona contratista, el rol anterior, el nuevo rol, la persona patrocinadora y la fecha de entrada en vigor. Se retira el grupo del servicio de asistencia, se asignan las tareas de base de datos a un perfil de acceso limitado y la persona propietaria de la base de datos aprueba la solicitud. Recursos Humanos o Compras confirma que la investigación de antecedentes y las condiciones firmadas cubren la nueva sensibilidad. El equipo de TI aplica el cambio y registra su finalización; la gerencia verifica que se hayan retirado los accesos anteriores. Así se establece una transferencia clara entre la autorización del negocio, las verificaciones de personal y la ejecución técnica.
+
+:::warning Errores comunes
 - **Tratar a los contratistas de forma diferente.** A menudo tienen acceso privilegiado con verificaciones más débiles.
 - **Retrasar la retirada de cuentas en las bajas.** Unas horas de retraso pueden importar en una salida hostil.
 - **Privilegios acumulados.** Los traslados sin limpieza crean cuentas potentes que nadie ha notado.
 - **Verificar una sola vez y nunca más.** Los puestos sensibles pueden necesitar nuevas comprobaciones periódicas dentro de los límites legales.
 - **Ignorar las cuentas compartidas y de servicio que conocía quien se va.** Rótelas.
 - **Que seguridad actúe sola.** RR. HH. y legal deben participar en las verificaciones, las sanciones y la monitorización.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los controles con las etapas del ciclo de vida: verificación, incorporación, traslado, baja.
 - Explique la separación de funciones, el doble control, la rotación de puestos y las vacaciones obligatorias, y qué evita cada una.
 - Elija la respuesta que retira el acceso con prontitud y coordine con RR. HH. en las bajas.
 - Aplique las reglas de personal de terceros con patrocinadores, verificaciones y límites de tiempo.
 - Reconoce los NDA, los acuerdos de uso aceptable y las sanciones como parte del conjunto de controles.
+:::
 
 ## Resumen
 

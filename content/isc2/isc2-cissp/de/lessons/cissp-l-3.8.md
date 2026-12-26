@@ -1,14 +1,38 @@
 ---
 id: cissp-l-3.8
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.8
 lang: de
-title: "Sicherheitsprinzipien bei Standortwahl und Gebäudeplanung anwenden"
-summary: "Auswahl und Planung eines Standorts unter Berücksichtigung von Gefahrenanalyse, CPTED, Sicherheitszonen, gestaffelten Barrieren und Personensicherheit, bevor die erste Wand gebaut wird."
+title: Sicherheitsprinzipien bei Standortwahl und Gebäudeplanung anwenden
+summary: Auswahl und Planung eines Standorts unter Berücksichtigung von Gefahrenanalyse, CPTED, Sicherheitszonen, gestaffelten Barrieren und Personensicherheit,
+  bevor die erste Wand gebaut wird.
+origin: ai-draft
+sources:
+- url: https://www.cisa.gov/topics/physical-security
+  title: Physical Security (CISA)
+  checked: 2026-11-25
+  expect:
+  - physical security
+- url: https://csrc.nist.gov/glossary/term/defense_in_depth
+  title: Defense-in-depth (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - defense-in-depth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionaler Versicherer plant ein neues Rechenzentrum und Betriebsgebäude. Das Gebäudemanagement wählt drei Grundstücke in die engere Auswahl. Das günstigste liegt in einer Überschwemmungsebene eines Flusses, neben einer Chemiefabrik, mit einem öffentlichen Parkplatz direkt an der Gebäudewand. Das zweite befindet sich in einem Gewerbegebiet mit nur einer Zufahrtsstraße. Das dritte kostet mehr, liegt aber höher, in der Nähe von zwei Umspannwerken und zwei Glasfasertrassen. Der CFO bittet den Sicherheitsarchitekten bis Freitag um eine einseitige Empfehlung: „Welches Grundstück, und was muss der Entwurf enthalten, damit wir für Sicherheit nicht zweimal zahlen?“ Die Antwort beginnt lange vor Schlössern und Kameras. Standortwahl und Gebäudeplanung sind die günstigsten physischen Sicherheitsentscheidungen, die eine Organisation jemals trifft, weil alles später Hinzugefügte mehr kostet und schlechter wirkt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -100,22 +124,26 @@ Die Empfehlung listet Entwurfsregeln auf, die die Architekten einhalten müssen:
 | Rechenzentrum im Kern | Innenbereich | Verzögern |
 | Alarmierte Fail-Safe-Ausgänge | Gebäude | Personensicherheit, Missbrauch erkennen |
 
-## Häufige Fehler
+:::predict Nachweis: Das günstigste Grundstück ist überschwemmungsgefährdet, liegt neben einem Chemiewerk und ist öffentlich zugänglichen Parkplätzen ausgesetzt. Ein anderes Grundstück hat nur eine Zufahrtsstraße. Welcher Standort sollte die Empfehlung anführen?
+Führen Sie den höher gelegenen Standort an, sofern Gefahrenlage, Zufahrt, Notfallreaktion und Ausfallsicherheit der Versorgung bestätigt werden. Das günstigere, überschwemmungsgefährdete Grundstück neben einem Chemiewerk bringt vermeidbare externe Abhängigkeiten mit sich. Für den Standort mit nur einer Zufahrtsstraße ist eine dokumentierte Prüfung von Zugang und Geschäftskontinuität nötig. Vergleichen Sie Restrisiken und Lebenszykluskosten. Planen Sie für den ausgewählten Standort gestaffelte Barrieren und Verzögerungen für die Reaktion.
+:::
 
+:::warning Häufige Fehler
 - **Standortwahl allein nach dem Preis.** Gefahren und fehlende Versorgungsdiversität kosten über die Lebensdauer des Gebäudes mehr als die Einsparung beim Grundstück.
 - **Sicherheit erst nach dem Bau hinzufügen.** Das Nachrüsten von Wänden, Abständen und Raumaufteilung ist langsam und teuer; planen Sie es von Beginn an ein.
 - **Serverraum an einer Außenwand oder direkt unter dem Dach platzieren.** Wasser, Fahrzeuge und Eindringlinge erreichen ihn dort viel leichter.
 - **Ausgänge Fail-Secure auslegen.** Fluchttüren müssen Menschen bei Stromausfall hinauslassen; Personensicherheit hat Vorrang.
 - **Die Einrichtung bewerben.** Große Schilder und sichtbare Technik verraten Angreifern, was sich im Inneren befindet.
 - **Reaktionszeit ignorieren.** Barrieren, die kürzer verzögern als die Reaktion braucht, bremsen den Eindringling nur kurz.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären Sie, wie die Standortwahl Risiken durch natürliche, menschliche und versorgungsbezogene Bedrohungen senkt.
 - Beschreiben Sie die CPTED-Prinzipien und nennen Sie Beispiele für jedes Prinzip.
 - Wenden Sie gestaffelte Zonen mit den sensibelsten Gütern im Kern an.
 - Verknüpfen Sie Abschrecken, Erkennen, Verzögern und Reagieren mit Entwurfsentscheidungen.
 - Wählen Sie Fail-Safe- oder Fail-Secure-Verriegelung und erklären Sie, warum Personensicherheit Vorrang hat.
+:::
 
 ## Zusammenfassung
 

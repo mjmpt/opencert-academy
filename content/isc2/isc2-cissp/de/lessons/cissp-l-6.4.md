@@ -1,14 +1,38 @@
 ---
 id: cissp-l-6.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.4
 lang: de
-title: "Testergebnisse analysieren und Berichte erstellen"
-summary: "Rohe Testergebnisse in Entscheidungen umwandeln: Validierung von Feststellungen, risikobasierte Priorisierung, klare Berichte für verschiedene Zielgruppen, Behebungsverfolgung, Ausnahmemanagement und ethische Offenlegung."
+title: Testergebnisse analysieren und Berichte erstellen
+summary: 'Rohe Testergebnisse in Entscheidungen umwandeln: Validierung von Feststellungen, risikobasierte Priorisierung, klare Berichte für verschiedene
+  Zielgruppen, Behebungsverfolgung, Ausnahmemanagement und ethische Offenlegung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: SP 800-115, Technical Guide to Information Security Testing and Assessment (NIST)
+  checked: 2026-11-25
+  expect:
+  - information security testing
+- url: https://csrc.nist.gov/glossary/term/vulnerability_assessment
+  title: Vulnerability assessment (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - vulnerability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein E-Commerce-Unternehmen erhält seinen jährlichen Penetrationstestbericht: 180 Seiten, 214 Feststellungen, die meisten vom verwendeten Scanner als "mittel" eingestuft. Der CIO leitet ihn mit einer einzigen Zeile an das Infrastrukturteam weiter: "Beheben Sie das alles." Drei Monate später sind 30 Feststellungen geschlossen, meist die einfachen, während die eine Feststellung, mit der die Tester ein Konto eines Zahlungsadministrators übernehmen konnten, noch offen ist, weil sie eine Codeänderung erfordert. Der CISO kommt zu dem Schluss, dass nicht der Test das Problem war, sondern das, was danach geschah. Testergebnisse müssen analysiert, nach realem Risiko priorisiert, an die richtigen Personen berichtet und bis zum Abschluss verfolgt werden, wobei Ausnahmen formell zu behandeln sind.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,22 +117,30 @@ Kompensierende Kontrollen: isoliertes VLAN, eingehend nur vom Druckwarteschlange
 Restrisiko: mittel. Akzeptiert von: VP Operations. Läuft ab: 2027-06-30 (Hersteller-Upgrade fällig)
 ```
 
-## Häufige Fehler
+### Entscheiden, ob eine Ausnahme vertretbar ist
 
+Das Zahlungsteam kann eine geplante Codeänderung nicht bis zum festgelegten Behebungstermin abschließen, weil der Anbieter des Zahlungsgateways die Freigabe zertifizieren muss. Der Befund bleibt offen: Die betroffene Administratorfunktion ist über das Internet erreichbar und hat hohe geschäftliche Auswirkungen. Die für den Dienst verantwortliche Person schlägt eine Ausnahme vor. Die Sicherheitsanalystin dokumentiert die Abhängigkeit, die betroffene Version und die vorgeschlagenen vorübergehenden Kontrollen. Dazu gehören die Beschränkung des Administrationswegs auf einen genehmigten Verwaltungszugang und die Prüfung seiner Zugriffsprotokolle. Die befugte geschäftliche Risikoverantwortung bewertet das verbleibende Risiko und dokumentiert die Entscheidung mit einem Ablaufdatum, das an das Freigabezeitfenster des Anbieters gebunden ist. Die Analystin schließt den ursprünglichen Befund nicht allein deshalb, weil die Ausnahme genehmigt wurde. Der Datensatz unterscheidet zwischen Behebung und vorübergehender Risikoakzeptanz. Das Nachverfolgungsdatum löst eine erneute Prüfung aus, falls sich die Freigabe verzögert. Nach Installation der Codeänderung testet das Team den ursprünglichen Sachverhalt erneut und schließt den Befund erst, wenn Nachweise die Behebung der Schwachstelle bestätigen. So weist der Bericht sowohl das verbleibende Risiko als auch die bestätigte Reparatur korrekt aus.
+
+:::predict Der Befund zum Administratorzugang des Zahlungssystems bleibt offen, weil der Anbieter die Codeänderung zertifizieren muss. Die für den Dienst verantwortliche Person schlägt vorübergehende Zugriffsbeschränkungen und eine Protokollprüfung vor. Was macht den Ausnahmedatensatz angemessen?
+Grund, betroffenen Befund, kompensierende Kontrollen und Restrisiko dokumentieren. Die Akzeptanz durch eine für dieses Risiko befugte Führungskraft einholen, ein Ablaufdatum setzen und den Befund offen lassen, bis ein erneuter Test die spätere Behebung bestätigt. Die Genehmigung dokumentiert eine befristete Entscheidung, sie belegt keine Behebung. Der Bericht sollte neben dem Status die für die Ausnahme verantwortliche Person und den nächsten Prüftermin zeigen. So kann die Leitung akzeptiertes Restrisiko von bereits erneut geprüften und geschlossenen Befunden unterscheiden.
+:::
+
+:::warning Häufige Fehler
 - **Rohberichte weiterleiten.** Unvalidierte, ungruppierte Feststellungen überlasten Teams und verdecken das Wesentliche.
 - **Allein nach Scanner-Score priorisieren.** Der Kontext verändert das Risiko.
 - **Die einfachen Punkte zuerst beheben.** Sichtbarer Fortschritt kann kritische offene Risiken verbergen.
 - **Feststellungen ohne Nachtest schließen.** Eine unwirksame Behebung bleibt eine Feststellung.
 - **Ausnahmen ohne Ablaufdatum oder ordnungsgemäße Freigabe.** Sie werden zu dauerhaftem, unbetreutem Risiko.
 - **Eine Drittanbieter-Schwachstelle veröffentlichen, bevor der Hersteller reagieren kann.** Nutzen Sie koordinierte Offenlegung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben, wie Testergebnisse validiert, gruppiert, auf Grundursachen untersucht und priorisiert werden.
 - Feststellungen und Zusammenfassungen passend für Geschäftsleitung, Manager und technisches Personal verfassen.
 - Behebungsverfolgung, Nachtests und Service Levels erklären.
 - Ausnahmemanagement beschreiben: kompensierende Kontrollen, verantwortliche Freigabe und Ablaufdatum.
 - Ethische, koordinierte Offenlegung von Schwachstellen in Drittanbieterprodukten erklären.
+:::
 
 ## Zusammenfassung
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online travel agency's DR plan says its booking platform can fail over to a second cloud region in two hours. The plan has existed for three years and has never been tested beyond a review of the document. A new CTO asks for proof before peak season. The operations manager proposes switching off the primary region on a Saturday to see what happens. The CISO and the business continuity manager object: a full cut-over without any earlier testing could turn a test into a real outage at the worst time. They propose a test program that builds confidence step by step, from a document review to a full failover. This lesson covers those test types and how to choose among them.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,29 @@ Objective 3: customers notified within 30 min using the approved template
 Objective 4: all security controls (WAF, logging, MFA) active in DR region
 ```
 
-## Common pitfalls
+### Select a test that proves the missing claim
 
+The travel agency's plan says regional failover takes less than two hours. A read-through confirms that contact names and cloud account details are current, but it does not measure recovery. The team next runs a simulation in a staging copy and records that the application starts in 70 minutes while the database restore takes three hours. That result misses the target, so the team assigns a change to the recovery method and schedules a second simulation. After the simulation meets its timing criteria, a parallel test can verify that the alternate environment accepts replicated data while production remains active. Before any full interruption, management reviews the scope, customer impact, success criteria and rollback steps. Observers record the declaration time, service availability, data point and business validation. The after-action report names each gap, owner and due date. A later test checks whether the change worked. Each step answers a different question, so the team does not treat a current runbook or a successful staging startup as proof that a production cut-over is safe. The observer also records decisions and communication delays, since the exercise evaluates people and coordination as well as technical recovery. The report should distinguish a target missed during the exercise from a test that stopped early for safety. The distinction guides remediation and determines what the next exercise must prove.
+
+:::predict The travel agency's staging simulation starts the application in 70 minutes, but database restore takes three hours against a two-hour objective. What should the test lead recommend next?
+Record the missed target, assign an owner to change the recovery method, and repeat the simulation against the same criteria. Once the procedure is stable, use a parallel test to prove the alternate environment. Consider a full interruption only with approval, defined rollback and clear success measures.
+:::
+
+:::warning Common pitfalls
 - **Starting with a full interruption test.** Build confidence with lower-risk tests first.
 - **Only testing on paper.** Tabletops do not prove that systems can be restored.
 - **No success criteria.** Without targets, every test can be called a success.
 - **Testing without management approval.** Risky tests need explicit approval and rollback.
 - **Not fixing findings.** The value of a test is in the improvements that follow.
 - **Testing once.** Systems and people change; test regularly and after major changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order DR test types from least to most disruptive.
 - Choose a test type for a plan's maturity and the business's risk tolerance.
 - Distinguish tabletop (discussion-based) from functional or parallel tests.
 - Describe test planning, success criteria and after-action reporting.
+:::
 
 ## Summary
 

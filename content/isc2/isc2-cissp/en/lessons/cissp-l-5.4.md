@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A trading firm with 2,000 staff discovers that its role model has grown to 4,000 roles. Every exception became a new role: "Trader EU with read access to Asia research", "Trader EU with read access to Asia research, temporary". Access reviews take months, managers approve without reading, and auditors cannot tell who can do what. At the same time, the firm wants extra checks for high-value trades placed from unusual locations. The head of identity must propose a model that keeps roles for the common cases, handles edge cases without new roles, and adapts to live risk.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ The 4,000 roles shrink to about 120. Exceptions become attributes with end dates
 4. The policy allows it because the trader has an active Asia research entitlement and a managed device.
 5. The decision is logged with the attributes used.
 
-## Common pitfalls
+:::predict A trader has an active regional research entitlement, but the access request comes from an unmanaged device. The policy permits access based on the entitlement alone. What should the policy owner change?
+Require both the valid entitlement and an acceptable device state for this sensitive report. The policy should evaluate the subject, object, action, and relevant environment attributes, then deny or step up the request when the device is unmanaged. The entitlement should have an owner, a business reason, and an end date. The decision log should record the attributes and policy version used, while avoiding unnecessary sensitive values. The owner should test a permitted case and a denied case with representative identities before deployment. Review those results with the research data owner, because the technical policy cannot decide whether a business entitlement is appropriate. A broad role can be useful for ordinary access, but an exception should not silently bypass a device condition. If a business need requires access from an unmanaged device, document the exception and add a compensating control such as read-only access or an approved managed workspace. Recheck the exception at its expiry rather than carrying it forward by default.
+:::
 
+:::warning Common pitfalls
 - **Creating a role for every exception.** It leads to role explosion; use attributes for exceptions.
 - **Using DAC for sensitive data.** Owners overshare and malware inherits rights.
 - **Deploying ABAC with poor attribute data.** Wrong attributes give wrong decisions.
 - **Ignoring separation of duties in role design.** Conflicting roles on one person enable fraud.
 - **Making risk-based rules so strict that users find workarounds.** Tune with real data.
 - **Never reviewing policies.** Roles and rules drift away from the business.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify DAC, MAC, RBAC, rule-based, ABAC and risk-based models from a description.
 - Choose a model for a scenario and explain the trade-offs.
 - Explain role explosion and how ABAC reduces it.
 - Describe policy decision and enforcement points.
 - Apply separation of duties in authorization design.
+:::
 
 ## Summary
 

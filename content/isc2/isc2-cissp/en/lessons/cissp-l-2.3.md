@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer opens 40 stores in a year. Each new store receives point-of-sale terminals, a router, a wireless access point and a tablet for managers. Stores are set up by whoever is available: some with default passwords, some with remote access left open for the installer, some missing from the asset list. A card brand audit finds a terminal with a vendor default password and a router no one knows about. At the same time, the cloud team spins up development environments in several accounts with no tags or owners. The security manager is asked to define how any new asset, physical, virtual, data or service, is provisioned securely from the start.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,30 @@ Policy (conceptual):
 
 Network discovery finds the unrecognized router. The team identifies the store, confirms it was installed by a contractor, changes credentials, applies the baseline, adds it to the inventory and records a corrective action for the installer contract.
 
-## Common pitfalls
+### Acceptance record for the store router
 
+The store lead confirms the approved request and physical serial number. The systems team assigns the retail operations owner, records the device and location, applies the versioned router baseline, and stores the unique administrative credential in the approved vault. The team verifies management access, logging, network placement and baseline status before enabling production connectivity. Monitoring then reports the device against the same inventory identifier. Any failed check becomes an exception with an owner and due date, not an informal promise to fix it later.
+
+:::predict A new store router appears in discovery, but has no inventory record, named owner or approved baseline. Should operations connect it to the production network?
+No. Keep it isolated, identify the requester and owner, confirm approval and model, register its serial number, apply the approved hardened baseline, and verify configuration before acceptance. Then document its network placement and monitoring. Discovery is a signal to investigate, not authorization to use an unknown device.
+:::
+
+:::warning Common pitfalls
 - **Skipping the inventory.** Unknown assets cannot be patched or monitored.
 - **Default credentials.** They are the first thing attackers try.
 - **No named owner.** Nobody feels accountable, so nobody maintains.
 - **Copying production data into test.** Sensitive data in weaker environments creates breaches.
 - **Provisioning without verification.** A baseline that is never checked is only an intention.
 - **Treating cloud as separate.** The same rules apply with different tools.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify steps that make provisioning secure: approval, inventory, ownership, baseline, access, verification.
 - Know the roles of owner and custodian for assets and data.
 - Select hardening actions and recognize that default settings are risky.
 - Apply provisioning controls to cloud and SaaS as well as hardware.
 - Choose answers that automate and verify rather than rely on manual memory.
+:::
 
 ## Summary
 

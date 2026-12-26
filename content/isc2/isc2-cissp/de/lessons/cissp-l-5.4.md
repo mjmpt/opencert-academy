@@ -1,14 +1,38 @@
 ---
 id: cissp-l-5.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.4
 lang: de
-title: "Autorisierungsmechanismen implementieren und verwalten"
-summary: "Wie RBAC, regelbasierte Zugriffskontrolle, MAC, DAC, ABAC und risikobasierte Zugriffskontrolle funktionieren, wo jedes Modell passt und wie sich Autorisierung im großen Maßstab ohne Rollenexplosion verwalten lässt."
+title: Autorisierungsmechanismen implementieren und verwalten
+summary: Wie RBAC, regelbasierte Zugriffskontrolle, MAC, DAC, ABAC und risikobasierte Zugriffskontrolle funktionieren, wo jedes Modell passt und
+  wie sich Autorisierung im großen Maßstab ohne Rollenexplosion verwalten lässt.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+  title: SP 800-162, Guide to Attribute Based Access Control (NIST)
+  checked: 2026-11-25
+  expect:
+  - attribute based access control
+- url: https://csrc.nist.gov/glossary/term/role_based_access_control
+  title: Role-based access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Handelsunternehmen mit 2.000 Mitarbeitenden stellt fest, dass sein Rollenmodell auf 4.000 Rollen angewachsen ist. Jede Ausnahme wurde zu einer neuen Rolle: „Trader EU mit Lesezugriff auf Asien-Research“, „Trader EU mit Lesezugriff auf Asien-Research, befristet“. Zugriffsüberprüfungen dauern Monate, Führungskräfte genehmigen ohne zu lesen, und Prüfer können nicht mehr nachvollziehen, wer was tun darf. Gleichzeitig wünscht das Unternehmen zusätzliche Prüfungen für Trades mit hohem Volumen, die von ungewöhnlichen Standorten ausgelöst werden. Die Leitung für Identity Management muss ein Modell vorschlagen, das Rollen für den Regelfall beibehält, Ausnahmen ohne neue Rollen abbildet und sich an laufende Risiken anpasst.
+:::
 
 ## Was Sie wissen müssen
 
@@ -85,22 +109,26 @@ Die 4.000 Rollen schrumpfen auf rund 120. Ausnahmen werden zu Attributen mit End
 4. Die Richtlinie erlaubt den Zugriff, weil der Trader über eine aktive Asien-Research-Berechtigung und ein verwaltetes Gerät verfügt.
 5. Die Entscheidung wird zusammen mit den verwendeten Attributen protokolliert.
 
-## Häufige Fehler
+:::predict Eine Händlerin besitzt eine aktive regionale Berechtigung für Recherchen. Die Zugriffsanfrage kommt jedoch von einem nicht verwalteten Gerät. Die Richtlinie erlaubt den Zugriff allein aufgrund der Berechtigung. Was sollte die für die Richtlinie verantwortliche Person ändern?
+Verlangen Sie für diesen vertraulichen Bericht sowohl eine gültige Berechtigung als auch einen zulässigen Gerätestatus. Die Richtlinie sollte die Attribute des Subjekts, des Objekts, der Handlung und der relevanten Umgebung auswerten. Bei einem nicht verwalteten Gerät muss sie den Zugriff verweigern oder eine zusätzliche Prüfung verlangen. Für die Berechtigung müssen eine verantwortliche Person, ein geschäftlicher Grund und ein Enddatum festgelegt sein. Das Entscheidungsprotokoll sollte die verwendeten Attribute und die Richtlinienversion erfassen, unnötige sensible Werte jedoch auslassen. Vor der Einführung sollte die verantwortliche Person einen zulässigen und einen abgewiesenen Fall mit geeigneten Identitäten testen. Besprechen Sie die Ergebnisse mit der für Forschungsdaten verantwortlichen Person, denn die technische Richtlinie kann nicht entscheiden, ob eine geschäftliche Berechtigung angemessen ist. Eine weit gefasste Rolle kann für den üblichen Zugriff sinnvoll sein, doch eine Ausnahme darf eine Gerätebedingung nicht stillschweigend umgehen. Erfordert ein geschäftlicher Bedarf Zugriff von einem nicht verwalteten Gerät, dokumentieren Sie die Ausnahme und ergänzen Sie eine Ausgleichsmaßnahme, etwa Lesezugriff oder einen genehmigten verwalteten Arbeitsbereich. Prüfen Sie die Ausnahme bei ihrem Ablauf erneut, statt sie standardmäßig zu verlängern.
+:::
 
+:::warning Häufige Fehler
 - **Für jede Ausnahme eine neue Rolle anlegen.** Das führt zu Rollenexplosion; nutzen Sie Attribute für Ausnahmen.
 - **DAC für sensible Daten einsetzen.** Eigentümer geben zu breit frei und Schadsoftware erbt Rechte.
 - **ABAC mit schlechten Attributdaten einführen.** Falsche Attribute führen zu falschen Entscheidungen.
 - **Funktionstrennung beim Rollendesign ignorieren.** Widersprüchliche Rollen bei einer Person ermöglichen Betrug.
 - **Risikobasierte Regeln so streng einstellen, dass Benutzer Umgehungswege suchen.** Mit realen Daten feinjustieren.
 - **Richtlinien nie überprüfen.** Rollen und Regeln entfernen sich mit der Zeit vom Geschäftsbedarf.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - DAC, MAC, RBAC, regelbasierte, ABAC- und risikobasierte Modelle anhand einer Beschreibung erkennen.
 - Ein Modell für ein Szenario auswählen und die Abwägungen erklären.
 - Rollenexplosion erläutern und zeigen, wie ABAC sie eindämmt.
 - Policy Decision Point und Policy Enforcement Point beschreiben.
 - Funktionstrennung im Autorisierungsdesign anwenden.
+:::
 
 ## Zusammenfassung
 

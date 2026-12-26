@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.10
 lang: zh-hans
-title: "威胁建模：STRIDE、PASTA、攻击树以及何时建模"
-summary: "威胁建模是什么、主要方法，以及设计评审如何把威胁转化为需求。"
+title: 威胁建模：STRIDE、PASTA、攻击树以及何时建模
+summary: 威胁建模是什么、主要方法，以及设计评审如何把威胁转化为需求。
+origin: ai-draft
+sources:
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+  title: Threat Modeling Cheat Sheet (OWASP)
+  checked: 2026-11-23
+  expect:
+  - threat modeling
+  - stride
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: Threat Modeling (OWASP Community)
+  checked: 2026-11-23
+  expect:
+  - threat modeling
+- url: https://csrc.nist.gov/glossary/term/threat_modeling
+  title: Threat modeling (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - threat model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家金融科技团队即将开始开发一款移动应用，让客户关联银行账户并转移资金。产品负责人要求“上线前”进行一次安全评审。安全经理提议提前进行：在设计阶段安排一次为期一天的威胁建模研讨会，此时修改架构的成本还很低。开发人员持怀疑态度，因为他们以为建模就意味着要写很长的文档。经理必须证明，一次简短而有条理的会议就能发现真正的问题，产出一份简短的行动清单，并让模型保持更新。
+:::
 
 ## 核心知识
 
@@ -125,22 +154,72 @@ STRIDE 对应到各项安全属性。
 
 为每一项已接受的风险记录一位负责人。为缓解措施创建工单。为每一个高风险威胁添加测试。当设计发生变化，或新功能触及信任边界时，重新审视模型。会议应保持简短：针对一项功能约两小时，针对一个系统约一天。
 
-## 常见误区
+:::predict 证据：移动银行设计包含外部应用、身份服务、支付 API 和银行连接。支付 API 接受来自应用的请求并更改账户余额。应首先对哪条设计边界采取具体审查行动？
+团队应绘制应用与支付 API 之间的信任边界，确认余额变更属于高影响操作，并核实服务器会强制执行身份验证、针对特定账户的授权以及有效的交易状态。图示应标明数据从客户设备进入具有权限的服务时经过的位置。客户端界面可以引导用户，但不能成为资金转移的最终授权方。应将预期检查记录为需求，并在实施前指定负责人。流程或服务职责发生变化时，再次审查模型。威胁建模在此很有用，因为它能把具体流程转化为可测试的设计决策，而不是笼统地要求“让应用更安全”。
+:::
 
+```oca-lab
+{
+  "id": "cissp-110-model-branch",
+  "type": "branch",
+  "title": "审查资金转移流程",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "设计显示移动应用向支付 API 发送转账请求。客户端提供账户标识符和金额。团队应在此信任边界核实什么？",
+      "choices": [
+        {
+          "label": "只要用户已登录，客户端界面就足够了。",
+          "verdict": "avoid",
+          "outcome": "设计中有一项重要检查尚未核实。",
+          "explain": "客户端提供的数据和控制项需要经过服务器验证。"
+        },
+        {
+          "label": "要求服务在接受转账前验证用户身份，并授权其操作所请求的账户。",
+          "verdict": "best",
+          "outcome": "模型指出了应由服务端执行的检查。",
+          "explain": "此边界是服务必须执行决策的位置。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "服务会检查身份和账户访问权限。团队接下来应记录什么？",
+      "choices": [
+        {
+          "label": "由于 API 位于网络边界之后，因此结束建模。",
+          "verdict": "avoid",
+          "outcome": "业务流程仍未记录审查结果。",
+          "explain": "网络边界不能代替服务级授权。"
+        },
+        {
+          "label": "将预期的授权和交易状态检查记录为有负责人的需求。",
+          "verdict": "best",
+          "outcome": "模型变得可执行，也可供审查。",
+          "explain": "负责人可以实施并核验设计决策。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **建模太晚。** 发布之后再修改设计，成本很高。
 - **关注工具和图表，而不是威胁。** 目标是发现问题并落实行动。
 - **跳过信任边界。** 没有信任边界，分析就缺乏结构。
 - **排除开发人员。** 他们最了解真实的数据流。
 - **从不更新模型。** 过时的模型会带来虚假的安心感。
 - **把 STRIDE 类别当作评分。** 它们列出的是威胁类型，并不表示严重程度。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将描述的威胁与 STRIDE 类别及其被破坏的属性对应起来。
 - 了解 PASTA、DREAD、攻击树和 LINDDUN 各自的用途。
 - 将威胁建模放在设计的早期阶段，并说明它的输入和输出。
 - 在图表中识别信任边界、入口点和资产。
 - 选择能在设计中解决威胁的缓解措施，而不是事后附加的补丁。
+:::
 
 ## 总结
 

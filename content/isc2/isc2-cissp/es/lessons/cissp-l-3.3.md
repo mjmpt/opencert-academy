@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.3
 lang: es
-title: "Seleccionar controles según los requisitos de seguridad de los sistemas"
-summary: "De los requisitos a los controles: líneas base, criterios de evaluación, certificación y autorización."
+title: Seleccionar controles según los requisitos de seguridad de los sistemas
+summary: 'De los requisitos a los controles: líneas base, criterios de evaluación, certificación y autorización.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final
+  title: SP 800-53B, Control Baselines for Information Systems and Organizations (NIST)
+  checked: 2026-11-23
+  expect:
+  - control baselines
+- url: https://csrc.nist.gov/glossary/term/common_criteria
+  title: Common Criteria (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - common criteria
+- url: https://csrc.nist.gov/glossary/term/authorization_to_operate
+  title: Authorization to operate (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo hospitalario va a comprar una nueva plataforma de historiales de pacientes y un conjunto de pasarelas para dispositivos médicos. El equipo de compras tiene dos propuestas. Un proveedor ofrece un producto con un certificado de una evaluación independiente. El otro dice que su producto es de "calidad bancaria" y cita pruebas internas. El hospital debe cumplir la ley de privacidad sanitaria, y su evaluación de riesgos fija un impacto alto para la confidencialidad y la disponibilidad. La arquitecta de seguridad debe seleccionar los controles según los requisitos del sistema, decidir cuánta garantía se necesita y saber cómo se relaciona la aprobación interna para operar (autorización) con la evaluación externa del producto.
+:::
 
 ## Lo que necesita saber
 ### De los requisitos a los controles
@@ -97,22 +125,78 @@ Decisión:    Se prefiere A; confirmar que la configuración evaluada se puede d
 
 Tras la implementación, un evaluador independiente prueba los controles, y un informe enumera los hallazgos. El responsable autorizador (un directivo sénior del negocio) revisa el riesgo residual y firma una ATO, con un plan de acción e hitos (POA&M) para corregir los puntos abiertos. La monitorización continua mantiene el panorama actualizado.
 
-## Errores comunes
+:::predict Evidencia: Un certificado de proveedor cubre el servicio principal de una plataforma, pero el hospital planea una integración de identidad y una configuración de almacenamiento diferentes. ¿Qué evidencia debe comparar el equipo antes de seleccionar controles?
+Comparar el alcance y las suposiciones de la evaluación del certificado con la integración de identidad, el almacenamiento y las condiciones operativas previstos por el hospital. Solicitar evidencia sobre esos componentes y luego asociar los controles de referencia aplicables con la implementación real y probar la asignación de roles, la eliminación de cuentas y la atribución en auditoría. El certificado de la plataforma no demuestra que las integraciones locales cumplan los requisitos del hospital.
+:::
 
+### Ejemplo resuelto: Aplicar la decisión
+
+Leer el alcance del certificado y el objetivo de seguridad, y luego comparar la configuración evaluada con la implementación propuesta. Identificar qué componentes, interfaces, suposiciones y condiciones operativas se incluyeron. Un certificado respalda una afirmación de evaluación definida. No demuestra que la integración de identidad, el almacenamiento ni los controles heredados del hospital sean eficaces. Clasificar el sistema del hospital según su impacto, seleccionar una línea base de controles adecuada y adaptarla con motivos documentados. Asociar cada requisito con una implementación e indicar si lo proporciona el proveedor o el hospital. Para la integración de identidad, solicitar evidencia de configuración y probar la asignación de roles, la eliminación de cuentas y la atribución en auditoría. Para el almacenamiento, verificar las disposiciones aprobadas de cifrado y recuperación. Evaluar los controles implementados y documentar los hallazgos antes de que el funcionario autorizante revise el riesgo residual. Si falta un control obligatorio, decidir si se cambia el diseño, se agrega un control compensatorio o se rechaza la propuesta. El registro de decisión debe indicar el alcance, la evidencia, los propietarios, los hallazgos sin resolver y las tareas de supervisión. Comparar ambos proveedores con los mismos requisitos evita que una afirmación comercial o un nivel de evaluación sustituya una decisión de riesgo específica del sistema.
+
+
+
+```oca-lab
+{
+  "id": "cissp-branch-3-3-md",
+  "type": "branch",
+  "title": "Ajustar el alcance de la garantía a la implementación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El certificado de un producto cubre la plataforma principal, pero no la integración de identidad del hospital. ¿Qué debe solicitar compras?",
+      "choices": [
+        {
+          "label": "Tratar el certificado como prueba de que toda la implementación cumple los requisitos.",
+          "verdict": "avoid",
+          "outcome": "La integración y los controles de almacenamiento del hospital quedan fuera de la evidencia del certificado.",
+          "explain": "Un certificado respalda solo el alcance y las suposiciones de evaluación que declara."
+        },
+        {
+          "label": "Comparar el alcance evaluado con la configuración prevista y reunir evidencia de la integración.",
+          "verdict": "best",
+          "outcome": "Compras obtiene evidencia de la configuración prevista de identidad y almacenamiento.",
+          "explain": "Comparar los componentes locales con los requisitos en lugar de extender la afirmación sobre la plataforma.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Una prueba de control detecta que falta la atribución de auditoría. ¿Cuál es la siguiente decisión?",
+      "choices": [
+        {
+          "label": "Cerrar el hallazgo porque se superaron otras pruebas funcionales.",
+          "verdict": "avoid",
+          "outcome": "El cambio regulado sigue sin atribución aunque se superen las funciones generales.",
+          "explain": "El éxito funcional no satisface el requisito de auditoría que falta."
+        },
+        {
+          "label": "Registrar el hallazgo y resolverlo u obtener una decisión de riesgo documentada antes de la aprobación.",
+          "verdict": "best",
+          "outcome": "La aprobación espera hasta corregir la atribución o registrar una decisión de riesgo autorizada.",
+          "explain": "El hallazgo permanece abierto hasta que se registre un resultado de control específico o una excepción aprobada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Elegir controles desde un catálogo de productos.** Empiece por los requisitos y el riesgo.
 - **Leer un certificado de Common Criteria como una garantía de seguridad en su entorno.** Se aplica a una configuración y a un objetivo concretos.
 - **Confundir EAL con fortaleza.** Mide el rigor de la evaluación.
 - **Copiar una línea base sin adaptarla.** Paga por controles irrelevantes y pierde los específicos.
 - **Saltarse la autorización.** Operar sin una decisión formal de riesgo deja sin un responsable que responda.
 - **Ignorar los controles heredados.** La herencia ahorra esfuerzo, pero debe documentarse y verificarse.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Siga la secuencia categorizar, seleccionar, adaptar, implementar, evaluar, autorizar, monitorizar.
 - Explique los términos de Common Criteria: TOE, perfil de protección, objetivo de seguridad, EAL.
 - Diferencie la certificación (evaluación técnica) de la acreditación o autorización (aceptación por la dirección).
 - Seleccione controles según los niveles de impacto, el coste y beneficio y las restricciones operativas.
 - Reconoce la validación FIPS 140 como garantía de un módulo criptográfico, no de un sistema.
+:::
 
 ## Resumen
 

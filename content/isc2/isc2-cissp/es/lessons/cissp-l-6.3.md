@@ -1,14 +1,44 @@
 ---
 id: cissp-l-6.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.3
 lang: es
-title: "Recopilar datos de los procesos de seguridad"
-summary: "Qué datos técnicos y administrativos demuestran que los procesos de seguridad funcionan: gestión de cuentas, revisión y aprobación por la dirección, KPI y KRI, verificación de copias de seguridad, datos de formación y concienciación, y datos de recuperación ante desastres y de continuidad del negocio."
+title: Recopilar datos de los procesos de seguridad
+summary: 'Qué datos técnicos y administrativos demuestran que los procesos de seguridad funcionan: gestión de cuentas, revisión y aprobación por
+  la dirección, KPI y KRI, verificación de copias de seguridad, datos de formación y concienciación, y datos de recuperación ante desastres y
+  de continuidad del negocio.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/55/v1/final
+  title: SP 800-55 Vol. 1, Measurement Guide for Information Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - measurement
+- url: https://csrc.nist.gov/glossary/term/key_risk_indicator
+  title: Key risk indicator (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - risk indicator
+- url: https://csrc.nist.gov/pubs/sp/800/137/final
+  title: SP 800-137, Information Security Continuous Monitoring (NIST)
+  checked: 2026-11-25
+  expect:
+  - continuous monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un nuevo CISO de un grupo logístico hereda un informe mensual de seguridad de 40 páginas. En él aparecen el número de correos bloqueados, el número de reglas del cortafuegos y el número de actualizaciones del antivirus. El presidente del comité de auditoría hace tres preguntas a las que el informe no puede responder: "¿Se da de baja a las personas que se van a tiempo? ¿Podríamos restaurar nuestros sistemas si nos golpeara un ransomware esta noche? ¿El personal cae menos en el phishing que el año pasado?". El CISO decide rehacer el informe en torno a los datos de **procesos** de seguridad: las evidencias de que los controles funcionan, recopiladas según un calendario y convertidas en indicadores en los que los responsables puedan actuar.
+:::
 
 ## Lo que necesita saber
 ### Por qué los datos de procesos
@@ -96,21 +126,75 @@ Cada elemento en rojo tiene un responsable y una fecha. El informe de 40 página
 - La plataforma de concienciación aporta los datos de formación y de phishing.
 - El coordinador de DR registra los resultados de los ejercicios y las acciones en la herramienta GRC.
 
-## Errores comunes
+### Convertir una fila del panel en una decisión
 
+La exportación de identidades registra 44 bajas de personal durante el trimestre. La plataforma de cuentas indica que 39 se desactivaron en el plazo de un día hábil y que cinco se desactivaron más tarde. Antes de informar un porcentaje, la persona analista confirma que ambos sistemas usan la misma fecha de baja, que las cuentas de servicio se excluyen de forma uniforme y que el informe abarca el mismo trimestre. El resultado es 39 de 44 dentro del plazo, cerca del 89 por ciento. Esta cifra está por debajo de la meta indicada del 98 por ciento, por lo que la persona responsable revisa los cinco registros tardíos para encontrar una causa común. Tres tickets quedaron a la espera de la aprobación de un gerente después del aviso de RR. HH., y dos tenían registros de identidad desactualizados. El panel debe mostrar que no se alcanzó la meta y una medida correctiva con una persona responsable y una fecha límite. No debe mostrar el proceso en verde solo porque la mayoría de las cuentas se gestionó a tiempo. En el siguiente trimestre, la misma definición y los mismos sistemas de origen permitirán al comité determinar si la ruta de aprobación y la corrección de registros cambiaron el resultado.
+
+:::predict La exportación trimestral de identidades muestra que 39 de 44 personas dadas de baja se desactivaron en un día hábil, frente a una meta del 98 por ciento. ¿Qué debe informar y solicitar el CISO?
+Informe el resultado definido, cerca del 89 por ciento, como inferior a la meta. Valide los cinco registros tardíos, identifique sus causas y asigne medidas correctivas y una persona responsable. Mantenga visible el denominador, el período y la definición de las fuentes para poder comparar de forma coherente un informe posterior.
+:::
+
+```oca-lab
+{
+  "id": "cissp-63-process-measures-branch",
+  "type": "branch",
+  "title": "Interpretar un indicador de proceso de seguridad",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "El informe trimestral de identidades indica que 39 de 44 personas dadas de baja se desactivaron en un día hábil, frente a una meta del 98 por ciento. La exportación de origen y las fechas de baja corresponden al mismo trimestre. ¿Qué debe presentar el CISO?",
+      "choices": [
+        {
+          "label": "Informe el resultado medido como inferior a la meta, revise los cinco registros tardíos y asigne una persona responsable de las medidas correctivas.",
+          "verdict": "best",
+          "outcome": "El panel muestra la brecha de control y una respuesta cuyo avance se puede seguir.",
+          "explain": "La tasa observada es de cerca del 89 por ciento, inferior al umbral indicado. Revisar los casos tardíos puede revelar causas del proceso, y asignar una persona responsable permite actuar sobre el seguimiento.",
+          "next": "followup"
+        },
+        {
+          "label": "Marque el indicador en verde porque la mayoría de las cuentas se desactivó a tiempo y omita el denominador.",
+          "verdict": "avoid",
+          "outcome": "Se ocultan el incumplimiento de la meta y el alcance de la medición.",
+          "explain": "Un resultado inferior a la meta publicada sigue siendo inferior a la meta. Al quitar el denominador, también se impide que quienes leen el informe evalúen la población y comparen períodos."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "La revisión encuentra tres demoras por esperar la aprobación de un gerente y dos registros de RR. HH. desactualizados. ¿Cuál es el mejor paso siguiente para informar el resultado?",
+      "choices": [
+        {
+          "label": "Sustituya el indicador por la finalización de la capacitación porque la tasa de identidades resulta incómoda.",
+          "verdict": "avoid",
+          "outcome": "El riesgo original del ciclo de vida de acceso deja de ser visible.",
+          "explain": "Cambiar de tema no resuelve las demoras observadas. Mantenga definida la medición y siga los problemas de aprobación y de registros hasta resolverlos."
+        },
+        {
+          "label": "Asigne personas responsables y fechas límite para la ruta de aprobación y la corrección de registros. Vuelva a calcular el resultado el próximo trimestre con la misma definición.",
+          "verdict": "best",
+          "outcome": "El comité puede evaluar si las medidas correctivas cambian el resultado.",
+          "explain": "Las medidas concretas abordan ambas causas. Usar las mismas fuentes, período y definición del denominador conserva una tendencia significativa."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Informar de recuentos de actividad.** Los correos bloqueados y el número de reglas dicen poco sobre la eficacia de los controles.
 - **Contar copias de seguridad sin restauraciones.** Solo las restauraciones de prueba demuestran la capacidad de recuperación.
 - **Confiar solo en la finalización de la formación.** Mida la conducta, por ejemplo, las tasas de notificación.
 - **Indicadores sin objetivos ni responsables.** Los números que nadie posee no cambian nada.
 - **Cambiar la forma de recopilar los datos cada trimestre.** Las tendencias pierden su sentido.
 - **Recopilar una vez al año.** La monitorización continua detecta antes las desviaciones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los datos de procesos de gestión de cuentas, aprobaciones, copias de seguridad, formación y DR/BC.
 - Distingue los KPI de los KRI y da ejemplos de cada uno.
 - Explique por qué la verificación de copias de seguridad necesita restauraciones de prueba.
 - Relacione los datos de procesos con la monitorización continua y con las decisiones de la dirección.
+:::
 
 ## Resumen
 

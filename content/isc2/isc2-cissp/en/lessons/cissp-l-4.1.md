@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer runs one flat network. Office PCs, IP cameras, building controls, factory PLCs and the ERP database all share one VLAN and one address range. A contractor connects an infected laptop in a meeting room, and within an hour a worm has spread to every Windows host, including the HMI stations on the production line. The plant stops for two days. The board approves a network redesign with one instruction: "Make sure one infected device can never again reach everything." The security architect must design an architecture that separates traffic by trust and purpose, uses secure protocols and accounts for wireless, cloud and remote sites.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,71 @@ Each zone is a VLAN and subnet. A firewall enforces the rules between zones, wit
 - Management protocols (SSH, SNMPv3) work only from the MGMT zone.
 - IPv6 is either fully managed with the same rules or disabled on segments that do not use it.
 
-## Common pitfalls
+:::predict Evidence: a contractor laptop entered a shared VLAN, and factory HMIs were reachable from that network. What design change best limits a repeat?
+Place contractor devices in a restricted segment and remove routes from that segment to factory HMIs. Enforce only documented flows through a controlled OT boundary, then apply and test equivalent IPv6 policy or disable IPv6 where unused. Verify reachability from contractor, user, management, and wireless zones; a VLAN label alone does not prove isolation. Have the factory owner confirm that the approved maintenance path still works while the contractor network remains isolated from production equipment.
+:::
+```oca-lab
+{
+  "id": "cissp-4-1-network-zones-v1",
+  "type": "branch",
+  "title": "Review a network boundary",
+  "start": "contractor",
+  "nodes": {
+    "contractor": {
+      "prompt": "A contractor laptop needs internet access for a meeting, while the plant HMI network must remain protected. Where should it connect?",
+      "choices": [
+        {
+          "label": "Connect it to the shared office and plant VLAN for convenience.",
+          "verdict": "avoid",
+          "outcome": "The laptop receives unnecessary reachability to critical systems.",
+          "explain": "A shared segment removes the boundary the redesign needs."
+        },
+        {
+          "label": "Place it in a restricted guest segment with internet-only access.",
+          "verdict": "best",
+          "outcome": "The laptop can work online without a route to plant systems.",
+          "explain": "Access follows the device's limited trust and business need.",
+          "next": "ipv6"
+        }
+      ]
+    },
+    "ipv6": {
+      "prompt": "The IPv4 firewall blocks user traffic to OT, but IPv6 is enabled and has no reviewed rules. What should the team do?",
+      "choices": [
+        {
+          "label": "Apply equivalent IPv6 policy and test it, or disable IPv6 where it is not used.",
+          "verdict": "best",
+          "outcome": "The boundary has an explicit, verifiable policy for enabled traffic.",
+          "explain": "Managed coverage closes the gap without relying on assumptions."
+        },
+        {
+          "label": "Assume the IPv4 rules also cover IPv6 automatically.",
+          "verdict": "avoid",
+          "outcome": "The team leaves an unverified path outside its policy review.",
+          "explain": "Address families need deliberate, tested control coverage."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Segmenting without filtering.** VLANs alone do not stop traffic if routing between them is open.
 - **Ignoring east-west traffic.** Most worm spread is inside the network; micro-segmentation addresses it.
 - **Leaving IPv6 unmanaged.** Default-enabled IPv6 and tunnels can bypass IPv4 controls.
 - **Putting the SDN controller on a user network.** It is a high-value target and needs its own protected zone.
 - **Mixing IoT and OT with office systems.** Weak devices become entry points; isolate them.
 - **Keeping clear-text management protocols.** Telnet and SNMPv1 expose credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map protocols, attacks and controls to OSI and TCP/IP layers.
 - Explain IPv6 security considerations.
 - Choose secure replacements for clear-text protocols.
 - Compare physical, logical and micro-segmentation and air gaps.
 - Describe SDN, SD-WAN, wireless and CDN security considerations.
+:::
 
 ## Summary
 

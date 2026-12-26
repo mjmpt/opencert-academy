@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital group plans three software purchases in one quarter: a commercial radiology imaging system installed on site, an open source analytics library that its data team wants to use, and a SaaS scheduling platform for 20,000 patients. Last year, a vulnerability in a widely used logging library hit dozens of products the hospital owned, and it took weeks to find which ones were affected. The CISO wants a repeatable way to assess the security impact of acquired software before purchase and during its use, and to know what is inside each product.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,73 @@ Scheduling platform (SaaS)
 
 When a new flaw is announced in a common component, the security team searches the SBOM inventory and finds the affected products in minutes, then checks supplier advisories for fix status.
 
-## Common pitfalls
+:::predict The scheduling supplier provides a current audit report, but its scope excludes the tenant service that will hold patient data. Is the report sufficient evidence for approval?
+No. Request evidence that covers the tenant service and its relevant controls, such as a scoped independent report or specific control documentation. Verify customer responsibilities and contract commitments for access, incident notice, data return and deletion. Keep the scope gap open until evidence or an authorized risk decision addresses it.
+:::
+```oca-lab
+{
+  "id": "cissp-8-4-supplier-scope",
+  "type": "branch",
+  "title": "Assess supplier evidence",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A hospital is considering a scheduling SaaS service for patient records. The supplier's audit report excludes the tenant service. What should procurement request?",
+      "choices": [
+        {
+          "label": "Evidence covering the tenant service and its relevant controls",
+          "verdict": "best",
+          "outcome": "The assessment addresses the service and data in the proposed use.",
+          "explain": "Audit scope must match the service being evaluated.",
+          "next": "terms"
+        },
+        {
+          "label": "Approve based on the supplier's name and general report summary",
+          "verdict": "avoid",
+          "outcome": "A material evidence gap remains for the tenant service.",
+          "explain": "A report cannot support conclusions about a service it excludes."
+        }
+      ]
+    },
+    "terms": {
+      "prompt": "The supplier supplies a scoped report, but the draft contract says nothing about breach notice or patient data return. What should the hospital do?",
+      "choices": [
+        {
+          "label": "Proceed and negotiate data handling only if the service ends",
+          "verdict": "avoid",
+          "outcome": "The hospital may lack enforceable incident and exit obligations.",
+          "explain": "Exit and incident terms are more difficult to secure after signature."
+        },
+        {
+          "label": "Resolve notification, data return and deletion terms before approval",
+          "verdict": "best",
+          "outcome": "The contract defines key duties for incidents and service exit.",
+          "explain": "Contract terms make supplier expectations and responsibilities explicit."
+        }
+      ]
+    }
+  }
+}
+```
 
+The hospital should evaluate a supplier against the service it will actually use and the data that service will handle. An audit report is useful only after checking its period, scope, exceptions and any complementary customer controls. A security questionnaire can identify gaps, but answers should be supported by evidence such as policies, test summaries or contract terms. For the scheduling platform, the hospital must verify which identity settings it controls, how patient records are exported and what happens to backups at termination. For the imaging product, patch commitments matter alongside the supplier's ability to provide a safe update process for the installed environment. An SBOM supports component visibility, but the buyer also needs a way to receive updates and connect component findings to affected product versions. These checks should be proportionate to business impact and revisited when the supplier, product or use changes. Procurement, security, legal and service owners each contribute different evidence. The decision record should state unresolved gaps and who is accountable for accepting them.
+
+:::warning Common pitfalls
 - **Assuming vendors handle all security.** Shared responsibility leaves real work for the customer.
 - **Using open source without checking project health.** Unmaintained components stay vulnerable.
 - **Buying without security terms in the contract.** After signature, leverage is gone.
 - **Reading audit reports without checking scope.** The service you use may be excluded.
 - **No inventory of components.** Without SBOMs, impact analysis takes weeks.
 - **Forgetting end of support and exit.** Plan for the end before you begin.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the risks of COTS, open source, custom, managed and cloud software.
 - Explain shared responsibility for IaaS, PaaS and SaaS.
 - Describe SBOMs and how they support vulnerability response.
 - List assessment methods and contract terms for acquired software.
 - Explain ongoing monitoring of suppliers under supply chain risk management.
+:::
 
 ## Summary
 

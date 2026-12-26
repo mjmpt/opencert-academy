@@ -1,14 +1,48 @@
 ---
 id: cissp-l-3.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: es
-title: "Seleccionar y determinar soluciones criptográficas"
-summary: "Algoritmos simétricos, asimétricos, de curva elíptica y resistentes a la computación cuántica, funciones hash, firmas, PKI y el ciclo de vida de la gestión de claves."
+title: Seleccionar y determinar soluciones criptográficas
+summary: Algoritmos simétricos, asimétricos, de curva elíptica y resistentes a la computación cuántica, funciones hash, firmas, PKI y el ciclo
+  de vida de la gestión de claves.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/197/final
+  title: FIPS 197, Advanced Encryption Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - advanced encryption standard
+- url: https://csrc.nist.gov/pubs/fips/203/final
+  title: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - module-lattice
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software revisa cómo protege los datos de sus clientes. Las copias de seguridad se cifran con un esquema casero que aplica XOR a los datos con una contraseña repetida. Una aplicación móvil envía peticiones a la API con una "firma" que es solo un hash sin sal del mensaje. Un desarrollador nuevo pregunta por qué el equipo no puede usar sin más el mismo secreto compartido para todo. La arquitecta de seguridad debe elegir bloques criptográficos adecuados a cada propósito: confidencialidad de los datos almacenados, integridad y autenticidad de los mensajes, prueba de origen e intercambio seguro de claves. La elección debe basarse en algoritmos públicos y revisados, con longitudes de clave adecuadas, y no en invenciones propias.
+:::
 
 ## Lo que necesita saber
 ### Objetivos de la criptografía
@@ -111,8 +145,11 @@ Hash:         SHA-384 o SHA-512
 
 La estimación incluye el efecto del riesgo cuántico futuro, que importa para los datos con una vida larga de confidencialidad ("recolectar ahora, descifrar después").
 
-## Errores comunes
+:::predict Evidencia: la «firma» de la API es un hash sin sal y el diseño de copias de seguridad usa XOR con una contraseña repetida. ¿Qué debe reemplazar primero la persona arquitecta?
+Reemplace el hash sin sal por un MAC con clave o una firma digital adecuada al modelo de confianza de la API, y sustituya el XOR con contraseña repetida por cifrado autenticado. Gestione las claves, los valores nonce, la rotación y la recuperación como parte del diseño. Estos mecanismos atienden objetivos distintos: autenticidad de las solicitudes, además de confidencialidad e integridad de las copias de seguridad.
+:::
 
+:::warning Errores comunes
 - **Inventar algoritmos o modos.** Use estándares revisados.
 - **Modo ECB.** Revela la estructura de los datos.
 - **Tratar el cifrado como integridad.** Use modos autenticados o añada un MAC.
@@ -120,14 +157,15 @@ La estimación incluye el efecto del riesgo cuántico futuro, que importa para l
 - **Reutilizar nonces o claves para varios fines.** Rompe las demostraciones de seguridad.
 - **Aleatoriedad débil.** Las claves predecibles anulan el algoritmo.
 - **Claves cortas o algoritmos retirados.** Siga la guía vigente del NIST.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los objetivos (confidencialidad, integridad, autenticidad, no repudio) con las herramientas simétricas, asimétricas, hash, MAC y firma.
 - Reconozca las familias AES, RSA, ECC, DH y SHA, su uso típico y los tamaños de clave.
 - Explique el cifrado híbrido y por qué se usa.
 - Sepa que el MAC no ofrece no repudio y que las firmas sí.
 - Identifique opciones obsoletas como DES, MD5 y SHA-1, y la dirección poscuántica.
+:::
 
 ## Resumen
 

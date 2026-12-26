@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.2
 lang: de
-title: "Eine Identifikations- und Authentifizierungsstrategie entwerfen"
-summary: "Gruppen und Rollen, Authentifizierungsfaktoren und biometrische Fehler, MFA, NIST-Assurance-Levels, Sitzungsverwaltung, Registrierung und Proofing, Credential-Management, SSO, JIT-Zugriff sowie Identitäten für Geräte und Dienste."
+title: Eine Identifikations- und Authentifizierungsstrategie entwerfen
+summary: Gruppen und Rollen, Authentifizierungsfaktoren und biometrische Fehler, MFA, NIST-Assurance-Levels, Sitzungsverwaltung, Registrierung
+  und Proofing, Credential-Management, SSO, JIT-Zugriff sowie Identitäten für Geräte und Dienste.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: SP 800-63-4, Digital Identity Guidelines (NIST)
+  checked: 2026-11-25
+  expect:
+  - digital identity
+- url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+  title: SP 800-63B-4, Authentication and Authenticator Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - authenticator
+- url: https://csrc.nist.gov/glossary/term/biometrics
+  title: Biometrics (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - biometric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Privatbank setzt sich für das nächste Jahr drei Ziele. Kunden sollen sich ohne Passwörter anmelden können. Mitarbeitende sollen eine einzige Anmeldung für alle internen Anwendungen nutzen, mit strengeren Prüfungen bei Zahlungsfreigaben. Und die 300 Servicekonten für Batch-Jobs, von denen viele Passwörter in Skripten speichern, dürfen keine gemeinsamen statischen Geheimnisse mehr verwenden. Der CISO bittet die Identitätsarchitektin um eine einheitliche Strategie für Personen, Geräte und Dienste. Die Architektin beginnt mit den NIST Digital Identity Guidelines und baut die Strategie rund um Assurance-Levels, die Wahl geeigneter Authentifikatoren und das Lebenszyklusmanagement auf.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,22 +124,26 @@ Dienste und Geräte
 | Push mit Nummernvergleich | Teilweise | Gering | Verringert Push-Fatigue-Angriffe |
 | FIDO2-Schlüssel oder Passkey | Ja | Gering | Bevorzugt für Mitarbeitende und Admins |
 
-## Häufige Fehler
+:::predict Eine Lohnbuchhalterin erhält eine unerwartete Genehmigungsaufforderung, obwohl sie gerade keinen Vorgang ausführt. Danach meldet eine Führungskraft dieselbe Aufforderung auf einem zweiten Gerät. Was sollte das Identitätsteam empfehlen?
+Weisen Sie die Buchhalterin an, die Anfrage abzulehnen und über den genehmigten Meldeweg zu melden. Die Führungskraft sollte ebenso vorgehen. Das Identitätsteam sollte die Anmelde- und Genehmigungsprotokolle prüfen, bevor es Zugangsdaten zurücksetzt oder Berechtigungen ändert. Wiederholte Aufforderungen belegen einen von den Nutzenden nicht ausgelösten Authentifizierungsvorgang. Sie sind kein Grund, aus Bequemlichkeit eine Anfrage zu genehmigen. Zeigen die Protokolle eine erfolgreiche Anmeldung, widerrufen Sie die betreffenden Sitzungen und untersuchen Sie das Konto nach dem Vorfallsverfahren. Prüfen Sie, ob das Konto privilegierte Rechte oder Zahlungsfreigaben hat, denn die Auswirkung hängt sowohl von der Berechtigung als auch von der Authentifizierung ab. Bevorzugen Sie für Mitarbeitende und Administrierende phishingresistente Authentifikatoren wie Sicherheitsschlüssel oder Passkeys. Prüfen Sie Wiederherstellungswege ebenso streng, denn eine schwache Ausweichmethode kann eine starke Hauptmethode unterlaufen. Erklären Sie außerdem, wie Nutzende solche Aufforderungen melden, und stellen Sie sicher, dass der Helpdesk sie nie nach Einmalcodes fragt. Dokumentieren Sie das Ergebnis und passen Sie die Alarmbearbeitung so an, dass wiederholte, nicht angeforderte Aufforderungen zeitnah eine Fachkraft erreichen.
+:::
 
+:::warning Häufige Fehler
 - **Zwei Wissensfaktoren als MFA bezeichnen.** Ein Passwort und eine Sicherheitsfrage gehören zum selben Faktortyp.
 - **Häufige Passwortwechsel erzwingen.** Die NIST-Empfehlung bevorzugt lange Passphrasen, Prüfungen auf Datenlecks und eine Änderung bei Hinweisen auf eine Kompromittierung.
 - **SSO als Schwäche behandeln statt den IdP zu schützen.** SSO ist stark, wenn der Identity Provider über phishing-resistente MFA und Überwachung verfügt.
 - **Nicht-menschliche Identitäten ignorieren.** Servicekonten und API-Schlüssel übersteigen oft die Zahl menschlicher Konten und tragen hohe Berechtigungen.
 - **Proofing überspringen.** Ein starker Authenticator, der an die falsche Person ausgegeben wird, schützt nichts.
 - **Biometrie in Hochsicherheitsbereichen auf Komfort einstellen.** Optimieren Sie auf eine niedrige FAR, wenn das Asset es erfordert.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Identifikation, Authentifizierung und Identity Proofing unterscheiden.
 - Authentifikatoren nach Faktortyp klassifizieren und ihre Phishing-Resistenz bewerten.
 - FRR, FAR und CER interpretieren und eine biometrische Einstellung auswählen.
 - Sitzungsverwaltung und Step-up-Authentifizierung entwerfen.
 - Credential-Management für Personen, Geräte und Dienste empfehlen, einschließlich SSO und JIT-Zugriff.
+:::
 
 ## Zusammenfassung
 

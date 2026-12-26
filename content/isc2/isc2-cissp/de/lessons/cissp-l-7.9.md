@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.9
 lang: de
-title: "Change-Management-Prozesse verstehen und daran mitwirken"
-summary: "Wie Änderungen beantragt, bewertet, genehmigt, getestet, umgesetzt, dokumentiert und überprüft werden, die Arten von Änderungen, die Rolle des Change Advisory Board und wo Sicherheit in jedem Schritt eingebunden ist."
+title: Change-Management-Prozesse verstehen und daran mitwirken
+summary: Wie Änderungen beantragt, bewertet, genehmigt, getestet, umgesetzt, dokumentiert und überprüft werden, die Arten von Änderungen, die
+  Rolle des Change Advisory Board und wo Sicherheit in jedem Schritt eingebunden ist.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/configuration_control
+  title: Configuration control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - configuration control
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: SP 800-128, Guide for Security-Focused Configuration Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - configuration management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Ausfall am Freitagabend legt den Checkout eines Online-Händlers für drei Stunden lahm. Die Ursache: Ein Netzwerktechniker änderte eine Firewall-Regel, um einem Entwickler beim Testen eines neuen Zahlungsanbieters zu helfen. Die Änderung wurde nicht protokolliert, niemand sonst hat sie überprüft, sie wurde direkt in der Produktion vorgenommen, und die alte Regel zum Schutz der Datenbank wurde versehentlich entfernt. Als der Techniker versuchte, sie rückgängig zu machen, konnte er sich nicht an die genaue vorherige Einstellung erinnern. Am Montag bittet der CIO die Leitungen von Sicherheit und Betrieb zu erklären, wie Änderungen gehandhabt werden sollten und wie sich die Sicherheit einbringt. Die Antwort ist ein Change-Management-Prozess, der schnell genug für die Nutzung und streng genug ist, um wirksam zu sein.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,22 +105,28 @@ Rollback:   gespeicherte Konfiguration von vor der Änderung; Wiederherstellungs
 
 Der Händler ergänzt eine automatisierte Erkennung: Jede Firewall-Änderung ohne passendes Ticket löst innerhalb von Minuten einen Alarm im SOC aus. Standardänderungen werden erweitert, damit Routinearbeiten schnell ablaufen, was die wichtigste Ausrede für das Umgehen des Prozesses beseitigt.
 
-## Häufige Fehler
+:::predict Ein Firewall-Update stellte während eines Ausfalls den Dienst wieder her. Im Notfallticket fehlt jedoch der endgültige Regelsatz, und die üblicherweise prüfende Person war nicht verfügbar. Was sollte als Nächstes geschehen?
+Die umsetzende Person sollte die tatsächliche Konfiguration und Belege zum Ausfall anhängen, die betroffenen Dienste benennen und zeitnah eine nachträgliche Prüfung durch die befugte verantwortliche Person anfordern. Das Team sollte die aktive Regel mit dem erforderlichen Mindestzugriff vergleichen, überflüssige Zugriffe entfernen und Folgeaufgaben sowie Genehmigung dokumentieren.
+:::
 
+Ein Änderungsdatensatz ist nur dann nützlich, wenn er den tatsächlichen Umfang beschreibt und Prüfenden genügend Informationen für eine Entscheidung gibt. Beim Firewall-Wechsel sollte der Antrag den geschäftlichen Bedarf, Quelle und Ziel, Dienst, verantwortliche Person, Dauer und abhängige Systeme nennen. Bei der Sicherheitsprüfung ist festzustellen, ob der vorgeschlagene Zugriff weiter reicht als nötig und ob seine Nutzung protokolliert werden kann. Ein Testplan sollte das erwartete Ergebnis und die prüfende Person benennen. Ein Rollback-Plan muss im selben Änderungsfenster umsetzbar sein und eine bekannte Konfigurationsversion sowie die Befugnis zur Wiederherstellung festlegen. Nach der Umsetzung ist die aktive Konfiguration mit dem genehmigten Antrag abzugleichen und durch Belege zu ergänzen. Erzwingt ein Ausfall eine Notfallmaßnahme, sind der Grund und die tatsächlich vorgenommene Änderung so bald wie möglich zu dokumentieren. Eine spätere Prüfung sollte sowohl die Wiederherstellung des Dienstes als auch die Einhaltung der Richtlinien kontrollieren. So begrenzt das Änderungsmanagement Risiken und ermöglicht zugleich notwendige Arbeiten.
+
+:::warning Häufige Fehler
 - **Nicht dokumentierte Änderungen.** Sie verursachen Ausfälle und verbergen Angriffe.
 - **Kein Rollback-Plan.** Ohne den vorherigen Zustand dauert die Wiederherstellung Stunden.
 - **CAB für alles.** Langsame, bürokratische Prozesse werden umgangen; nutzen Sie Standardänderungen.
 - **Notfall als Ausrede.** Auch Notfalländerungen brauchen Aufzeichnungen und eine Überprüfung.
 - **Sicherheitsauswirkungen ignorieren.** Änderungen an Kontrollen, Zugriffen und Datenflüssen brauchen einen Sicherheitsblick.
 - **Baselines und Dokumentation nicht aktualisieren.** Drift-Erkennung meldet dann genehmigte Änderungen oder übersieht echte.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Die Schritte des Change Managements in die richtige Reihenfolge bringen und jeden erklären.
 - Standard-, normale und Notfalländerungen unterscheiden.
 - Die Rolle des CAB und die Rolle der Sicherheit im Change Management beschreiben.
 - Sicherheitsauswirkungsanalyse und Rollback-Planung erklären.
 - Change Management mit Konfigurationsmanagement und der Erkennung unautorisierter Änderungen verknüpfen.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.12
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.12
 lang: de
-title: "Disaster-Recovery-Pläne testen"
-summary: "Warum und wie DR-Pläne getestet werden: Read-Through, Walkthrough oder Tabletop, Simulation, Parallel- und Vollunterbrechungstests, wie man zwischen ihnen wählt und wie Ergebnisse gemessen und verbessert werden."
+title: Disaster-Recovery-Pläne testen
+summary: 'Warum und wie DR-Pläne getestet werden: Read-Through, Walkthrough oder Tabletop, Simulation, Parallel- und Vollunterbrechungstests,
+  wie man zwischen ihnen wählt und wie Ergebnisse gemessen und verbessert werden.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (NIST)
+  checked: 2026-11-25
+  expect:
+  - exercise
+- url: https://csrc.nist.gov/glossary/term/tabletop_exercise
+  title: Tabletop exercise (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - tabletop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der DR-Plan eines Online-Reisebüros besagt, dass seine Buchungsplattform innerhalb von zwei Stunden auf eine zweite Cloud-Region umschalten kann. Der Plan existiert seit drei Jahren und wurde nie über eine Dokumentenprüfung hinaus getestet. Ein neuer CTO verlangt vor der Hochsaison einen Nachweis. Der Betriebsleiter schlägt vor, die Primärregion an einem Samstag abzuschalten, um zu sehen, was passiert. Der CISO und der Business-Continuity-Manager widersprechen: Eine vollständige Umschaltung ohne vorherige Tests könnte einen Test zur ungünstigsten Zeit in einen echten Ausfall verwandeln. Sie schlagen ein Testprogramm vor, das schrittweise Vertrauen aufbaut, von der Dokumentenprüfung bis zum vollständigen Failover. Diese Lektion behandelt diese Testarten und wie man zwischen ihnen auswählt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -83,21 +107,29 @@ Ziel 3: Kunden innerhalb von 30 min mit der freigegebenen Vorlage benachrichtigt
 Ziel 4: alle Sicherheitskontrollen (WAF, Protokollierung, MFA) in der DR-Region aktiv
 ```
 
-## Häufige Fehler
+### Wählen Sie einen Test aus, der den fehlenden Nachweis erbringt
 
+Der Plan des Reisebüros sieht vor, dass die Umschaltung auf die regionale Ausweichumgebung weniger als zwei Stunden dauert. Eine Durchsicht bestätigt, dass die Kontaktpersonen und Angaben zu den Cloud-Konten aktuell sind, misst jedoch nicht die Wiederherstellungsdauer. Als Nächstes führt das Team eine Simulation in einer Kopie der Testumgebung durch und hält fest, dass die Anwendung in 70 Minuten startet, während die Wiederherstellung der Datenbank drei Stunden dauert. Damit wird das Ziel verfehlt. Das Team beauftragt daher eine Änderung des Wiederherstellungsverfahrens und setzt eine zweite Simulation an. Sobald die Simulation die Zeitvorgaben erfüllt, kann ein Paralleltest nachweisen, dass die alternative Umgebung replizierte Daten annimmt, während die Produktionsumgebung weiterhin in Betrieb ist. Vor einer vollständigen Unterbrechung prüft die Leitung den Umfang, die Auswirkungen auf Kunden, die Erfolgskriterien und die Schritte zur Rücknahme. Beobachtende halten den Zeitpunkt der Ausrufung, die Dienstverfügbarkeit, den Datenstand und die geschäftliche Validierung fest. Im Bericht nach der Übung werden jede Lücke, die verantwortliche Person und der Fälligkeitstermin genannt. Ein späterer Test prüft, ob die Änderung wirksam war. Jeder Schritt beantwortet eine andere Frage. Deshalb wertet das Team weder ein aktuelles Betriebshandbuch noch einen erfolgreichen Start in der Testumgebung als Nachweis dafür, dass eine Umschaltung der Produktionsumgebung sicher ist. Beobachtende halten auch Entscheidungen und Verzögerungen in der Kommunikation fest, da bei der Übung neben der technischen Wiederherstellung auch Personen und Abstimmung bewertet werden. Im Bericht sollte klar unterschieden werden, ob das Ziel während der Übung verfehlt wurde oder ob ein Test aus Sicherheitsgründen vorzeitig beendet wurde. Diese Unterscheidung gibt die Richtung für Abhilfemaßnahmen vor und bestimmt, was bei der nächsten Übung nachgewiesen werden muss.
+
+:::predict Bei der Simulationsübung des Reisebüros in der Testumgebung startet die Anwendung in 70 Minuten, die Wiederherstellung der Datenbank dauert jedoch drei Stunden, obwohl das Ziel bei zwei Stunden liegt. Was sollte die Testleitung als Nächstes empfehlen?
+Halten Sie die Zielverfehlung fest, benennen Sie eine verantwortliche Person für die Änderung des Wiederherstellungsverfahrens und wiederholen Sie die Simulation anhand derselben Kriterien. Sobald das Verfahren stabil ist, weisen Sie die Funktionsfähigkeit der alternativen Umgebung mit einem Paralleltest nach. Ziehen Sie eine vollständige Unterbrechung nur mit Genehmigung, festgelegtem Rücknahmeverfahren und klaren Erfolgskriterien in Betracht.
+:::
+
+:::warning Häufige Fehler
 - **Mit einem Vollunterbrechungstest beginnen.** Bauen Sie zuerst Vertrauen mit risikoärmeren Tests auf.
 - **Nur auf dem Papier testen.** Tabletops beweisen nicht, dass Systeme wiederhergestellt werden können.
 - **Keine Erfolgskriterien.** Ohne Zielwerte lässt sich jeder Test als Erfolg bezeichnen.
 - **Ohne Managementfreigabe testen.** Risikoreiche Tests benötigen eine ausdrückliche Freigabe und ein Rollback.
 - **Feststellungen nicht beheben.** Der Wert eines Tests liegt in den anschließenden Verbesserungen.
 - **Nur einmal testen.** Systeme und Personen ändern sich; testen Sie regelmäßig und nach größeren Änderungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - DR-Testarten von der geringsten bis zur stärksten Betriebsunterbrechung ordnen.
 - Eine Testart passend zum Reifegrad des Plans und zur Risikotoleranz des Unternehmens wählen.
 - Tabletop (diskussionsbasiert) von Funktions- oder Paralleltests unterscheiden.
 - Testplanung, Erfolgskriterien und After-Action-Berichterstattung beschreiben.
+:::
 
 ## Zusammenfassung
 

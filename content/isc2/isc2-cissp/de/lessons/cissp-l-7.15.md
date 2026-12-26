@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.15
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.15
 lang: de
-title: "Belange der Personensicherheit und des Schutzes von Mitarbeitenden adressieren"
-summary: "Menschen sicher und geschützt halten: Reisesicherheit, Sicherheits- und Schutzschulungen, Notfallmanagement, Bedrohungssysteme und Zwangscodes, Gewalt am Arbeitsplatz und Insider-Risiken, wobei der Schutz von Menschenleben stets an erster Stelle steht."
+title: Belange der Personensicherheit und des Schutzes von Mitarbeitenden adressieren
+summary: 'Menschen sicher und geschützt halten: Reisesicherheit, Sicherheits- und Schutzschulungen, Notfallmanagement, Bedrohungssysteme und Zwangscodes,
+  Gewalt am Arbeitsplatz und Insider-Risiken, wobei der Schutz von Menschenleben stets an erster Stelle steht.'
+origin: ai-draft
+sources:
+- url: https://www.cisa.gov/topics/physical-security
+  title: Physical Security (CISA)
+  checked: 2026-11-25
+  expect:
+  - physical security
+- url: https://csrc.nist.gov/glossary/term/insider_threat
+  title: Insider threat (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - insider threat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Energiedienstleistungsunternehmen entsendet Ingenieurinnen und Ingenieure an abgelegene Standorte sowie in Länder mit hoher Kriminalität und strengen Grenzkontrollen. In einem Quartal wird der Laptop einer Ingenieurin bei einer Grenzkontrolle kopiert, einem anderen Ingenieur wird ein Smartphone mit Zugangscodes zu Kundenstandorten gestohlen, und eine Regionalniederlassung erhält nach einem öffentlichen Streit mit einem Auftragnehmer einen Drohanruf. Der CEO beauftragt den CISO und die Leitung für Arbeitssicherheit, ein gemeinsames Programm für den Schutz und die Sicherheit von Menschen im In- und Ausland aufzubauen. Das Leitprinzip ist einfach und absolut: Menschliches Leben und körperliche Unversehrtheit stehen über jedem Sachwert und jedem Datum.
+:::
 
 ## Was Sie wissen müssen
 
@@ -101,22 +125,26 @@ Notfälle:   Evakuierungs- und Lockdown-Übungen zweimal jährlich; Massenbenach
 
 Die Ingenieurin meldet die Kontrolle wie geschult noch am selben Tag. Da sie einen Leih-Laptop mitführte, auf dem sich nur die Unterlagen für diesen Auftrag befanden, bleibt das Risiko gering. Das Gerät wird neu installiert, und die während der Reise genutzten Passwörter werden geändert.
 
-## Häufige Fehler
+:::predict Eine Ingenieurin ist mit einem Leihgerät unterwegs, das nur Reisedaten enthält. Das Gerät wird an einer Grenze untersucht, und die Reisende berichtet, dass es zeitweise außer Sicht war. Was sollte die Organisation zuerst tun, sobald die Reisende in Sicherheit ist?
+Die zuständige Kontaktperson für Reisesicherheit sollte den Vorfall dokumentieren, die Rückgabe des Leihgeräts zur Untersuchung und Neuinstallation veranlassen und der Reisenden helfen, während der Reise verwendete Zugangsdaten zu ändern. Die Organisation sollte prüfen, welche Informationen auf dem Gerät gespeichert waren und ob Konten oder Kundenzugänge gesperrt werden müssen. Sie sollte dem festgelegten Meldeweg und gegebenenfalls der geltenden Rechtsberatung folgen, statt die Reisende aufzufordern, Behörden gegenüberzutreten oder eine technische Untersuchung zu versuchen. Der Reiseplan sollte einen eindeutigen Kontaktweg und eine Möglichkeit enthalten, Zwang, Verlust oder Untersuchung unverzüglich zu melden. Eine spätere Überprüfung kann klären, ob mehr Daten als nötig auf dem Gerät waren und ob die Einweisung die Reisende auf örtliche Anforderungen vorbereitet hat. Die Reaktion schützt zuerst die Person, begrenzt dann eine mögliche Offenlegung und hält die Fakten fest, solange sie noch frisch sind.
+:::
 
+:::warning Häufige Fehler
 - **Vermögenswerte vor Menschen stellen.** Der Schutz von Menschenleben hat immer Vorrang.
 - **Mit voll ausgestatteten Firmen-Laptops in Hochrisikoländer reisen.** Nutzen Sie Leihgeräte mit minimalen Daten.
 - **Geräte nach Hochrisikoreisen nicht neu aufsetzen.** Behandeln Sie sie als potenziell kompromittiert.
 - **Nötigungskontrollen, die niemand kennt.** Schulen Sie Mitarbeitende und testen Sie die Signale.
 - **Übungen, die nie stattfinden.** Im Ernstfall handeln Menschen nach dem, was sie geübt haben.
 - **Warnsignale für Gewalt oder Insider-Risiken ignorieren.** Schaffen Sie Meldewege und ein Team, das Meldungen nachgeht.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Das Prinzip anwenden, dass der Schutz von Menschenleben Vorrang vor dem Schutz von Vermögenswerten hat.
 - Reisesicherheitsmaßnahmen vor, während und nach Reisen empfehlen.
 - Elemente des Notfallmanagements einschließlich der Personenerfassung beschreiben.
 - Überfallalarme und Zwangscodes sowie das richtige Verhalten von Mitarbeitenden erklären.
 - Beschreiben, wie Organisationen Gewalt am Arbeitsplatz und Insider-Risiken adressieren.
+:::
 
 ## Zusammenfassung
 

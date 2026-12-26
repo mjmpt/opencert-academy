@@ -1,14 +1,43 @@
 ---
 id: cissp-l-4.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.2
 lang: de
-title: "Netzwerkkomponenten absichern"
-summary: "Netzwerkhardware sicher betreiben, Übertragungsmedien auswählen und schützen, Netzwerkzugangskontrolle mit 802.1X und Posture-Prüfung, Endpunktsicherheit sowie Rolle und Platzierung von Netzwerksicherheitsgeräten."
+title: Netzwerkkomponenten absichern
+summary: Netzwerkhardware sicher betreiben, Übertragungsmedien auswählen und schützen, Netzwerkzugangskontrolle mit 802.1X und Posture-Prüfung,
+  Endpunktsicherheit sowie Rolle und Platzierung von Netzwerksicherheitsgeräten.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/network_access_control
+  title: Network access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - network access control
+- url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  title: SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy (NIST)
+  checked: 2026-11-25
+  expect:
+  - firewall
+- url: https://csrc.nist.gov/pubs/sp/800/94/final
+  title: SP 800-94, Guide to Intrusion Detection and Prevention Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - intrusion detection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Besucher, der auf ein Meeting wartet, steckt einen Laptop in eine Netzwerkdose im Konferenzraum. Der Laptop erhält sofort eine Adresse im Finanz-VLAN und kann die Buchhaltungsfreigabe durchsuchen. Niemand bemerkt es, bis ein für den jährlichen Test beauftragter Penetrationstester absichtlich dasselbe tut und es als schwerwiegende Feststellung in den Bericht aufnimmt. Der Bericht hält außerdem fest, dass Core-Switches von Benutzer-PCs aus per Telnet verwaltet werden, eine Firewall seit vier Jahren kein Firmware-Update erhalten hat und die Kupferverkabelung zwischen zwei Gebäuden durch einen gemeinsam genutzten öffentlichen Kabelschacht verläuft. Der Netzwerkmanager muss all dies im nächsten Quartal beheben. Diese Lektion behandelt die beteiligten Komponenten und wie jede einzelne abgesichert wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,21 +116,29 @@ Kupfer zwischen Gebäuden im öffentlichen Schacht  Ersatz durch Glasfaser auf g
 
 Das Team beginnt im **Monitor-Modus**: Ports authentifizieren zwar, lassen den Zugriff aber weiterhin zu, während Protokolle zeigen, welche Geräte scheitern würden. Nach zwei Wochen korrigiert das Team Zertifikate und profiliert die Geräte, die sich nicht authentifizieren können, und schaltet dann Gebäude für Gebäude auf Durchsetzung um. Ein Fallback-Gast-VLAN verhindert, dass echte Benutzer während der Umstellung ausgesperrt werden.
 
-## Häufige Fehler
+:::predict Nachweis: Jeder Anschluss in einem Konferenzraum weist einen Gast-Laptop dem Finanzbereich zu. Die Verwaltung verwendet Telnet von Arbeitsplatzrechnern der Nutzenden, und die kupferbasierte Verbindung zwischen Gebäuden liegt ungeschützt in einem gemeinsam genutzten Kabelkanal. Was sollte die Netzwerkleitung zuerst tun?
+Verhindern Sie zuerst, dass Gastanschlüsse unbekannte Geräte in das Finanznetz bringen: Stellen Sie sie auf eingeschränkten Zugriff um und führen Sie 802.1X mit einem überwachten Behebungsweg ein. Beschränken Sie danach die Verwaltung auf ein geschütztes Netzwerk und deaktivieren Sie Telnet. Planen Sie geschützte Glasfaser für die offengelegte Verbindung zwischen den Gebäuden. Prüfen Sie jede Änderung an einer Grenze und halten Sie einen Rückweg für berechtigte Geräte bereit.
+:::
 
+### Nachweise für Komponentenkontrollen
+
+Schließen Sie jeden Korrekturpunkt mit Nachweisen von der Komponente und der geschützten Grenze ab. Ein Export der Switchkonfiguration kann zeigen, dass 802.1X aktiviert ist. Ein Testgerät sollte zusätzlich nachweisen, dass es erwartungsgemäß dem Gast- oder Behebungsnetz zugewiesen wird. Ergänzen Sie einen Netzwerkplan für die Verwaltung durch einen Test, der bestätigt, dass ein Arbeitsplatzrechner der Nutzenden administrative Dienste nicht erreichen kann. Firmwareeinträge sollten Gerätemodell, genehmigte Version, Änderungsfenster und Zustandsprüfung nach der Änderung angeben. Bewahren Sie für Übertragungswege den Prüf- oder Installationsnachweis auf, der den geschützten Pfad und jeden behaupteten getrennten Leitungsweg belegt. So wird aus der beabsichtigten Konfiguration ein beobachtbares Verhalten. Planen Sie regelmäßige Prüfungen ein, denn Anschlussprofile, Firewallregeln und Hardwareunterstützung können sich nach Abschluss des ursprünglichen Vorhabens ändern.
+
+:::warning Häufige Fehler
 - **Einem Port vertrauen, nur weil er im Gebäude liegt.** Physischer Zugang ist keine Authentifizierung; nutzen Sie NAC.
 - **Sich allein auf MAC-Adressen verlassen.** Sie sind leicht zu fälschen; kombinieren Sie sie mit Profiling und eingeschränkten Segmenten.
 - **Geräte aus dem Benutzernetz verwalten.** Verwaltungsverkehr benötigt einen eigenen geschützten Pfad.
 - **Geräte-Firmware veralten lassen.** Netzwerkgeräte sind häufige Ziele veröffentlichter Exploits.
 - **Kupfer für lange oder exponierte Strecken wählen.** Glasfaser widersteht Abhören und Störungen.
 - **Ein IDS dort platzieren, wo es den Verkehr nicht sieht.** Planen Sie Taps und Span-Ports an den richtigen Grenzen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären Sie, wie NAC 802.1X-Authentifizierung und Posture-Prüfungen zur Einordnung von Geräten nutzt.
 - Vergleichen Sie Übertragungsmedien und ihre Sicherheitseigenschaften.
 - Beschreiben Sie den sicheren Betrieb von Netzwerkhardware: Stromversorgung, Support, Updates, Verwaltung.
 - Ordnen Sie Firewall-Typen, IDS, IPS, WAF und Proxys ihrem Zweck und ihrer Platzierung zu.
+:::
 
 ## Zusammenfassung
 

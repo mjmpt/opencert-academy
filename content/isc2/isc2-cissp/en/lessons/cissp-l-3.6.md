@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company is reviewing how it protects customer data. Backups are encrypted with a home-made scheme that XORs data with a repeating password. A mobile app sends API requests with a "signature" that is just an unsalted hash of the message. A new developer asks why the team cannot simply use the same shared secret for everything. The security architect has to select cryptographic building blocks that fit each purpose: confidentiality of stored data, integrity and authenticity of messages, proof of origin and safe exchange of keys. The choice must rely on public, vetted algorithms and sound key lengths, not invention.
+:::
 
 ## What you need to know
 
@@ -136,8 +136,11 @@ Hash:         SHA-384 or SHA-512
 
 The estimate includes the effect of future quantum risk, which matters for data with a long confidentiality life ("harvest now, decrypt later").
 
-## Common pitfalls
+:::predict Evidence: the API “signature” is an unsalted hash, and the backup design uses repeating-password XOR. What must the architect replace first?
+Replace the unsalted hash with a keyed MAC or digital signature appropriate to the API’s trust model, and replace repeating-password XOR with authenticated encryption. Manage keys, nonces, rotation, and recovery as part of the design. These mechanisms address different goals: request authenticity, plus confidentiality and integrity for backups.
+:::
 
+:::warning Common pitfalls
 - **Inventing algorithms or modes.** Use vetted standards.
 - **ECB mode.** It reveals structure in data.
 - **Treating encryption as integrity.** Use authenticated modes or add a MAC.
@@ -145,14 +148,15 @@ The estimate includes the effect of future quantum risk, which matters for data 
 - **Reusing nonces or keys across purposes.** It breaks security proofs.
 - **Weak randomness.** Predictable keys undo the algorithm.
 - **Short keys or retired algorithms.** Follow current NIST guidance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match goals (confidentiality, integrity, authenticity, nonrepudiation) to symmetric, asymmetric, hash, MAC and signature tools.
 - Recognize AES, RSA, ECC, DH and SHA families and their typical use and key sizes.
 - Explain hybrid encryption and why it is used.
 - Know that MAC lacks nonrepudiation and signatures provide it.
 - Identify obsolete choices such as DES, MD5 and SHA-1 and the post-quantum direction.
+:::
 
 ## Summary
 

@@ -1,14 +1,38 @@
 ---
 id: cissp-l-3.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.10
 lang: de
-title: "Den Lebenszyklus von Informationssystemen verwalten"
-summary: "Sicherheitsarbeit in jeder Lebenszyklusphase, von Stakeholder-Bedürfnissen und Anforderungen über Design, Entwicklung, Verifizierung, Transition, Betrieb und Außerbetriebnahme, verknüpft mit NIST Systems Engineering und dem Risk Management Framework."
+title: Den Lebenszyklus von Informationssystemen verwalten
+summary: Sicherheitsarbeit in jeder Lebenszyklusphase, von Stakeholder-Bedürfnissen und Anforderungen über Design, Entwicklung, Verifizierung,
+  Transition, Betrieb und Außerbetriebnahme, verknüpft mit NIST Systems Engineering und dem Risk Management Framework.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - systems security engineering
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-11-25
+  expect:
+  - risk management framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein vor zehn Jahren entwickeltes System zur Schadensbearbeitung läuft noch immer im Rechenzentrum eines regionalen Versicherers. Niemand findet mehr die ursprünglichen Sicherheitsanforderungen. Vier seiner Administratorkonten gehören Personen, die das Unternehmen vor Jahren verlassen haben. Das Betriebssystem hat das End of Support überschritten, und der Fachbereich möchte die Daten innerhalb eines Jahres auf eine neue Cloud-Plattform verlagern. Der neue CISO stellt im Lenkungsausschuss eine einfache Frage: „An welchem Punkt im Leben dieses Systems haben wir festgelegt, was ‚sicher genug‘ bedeutet, und wer hat es überprüft?“ Die ehrliche Antwort lautet „nie“. Diese Lektion führt durch den Lebenszyklus von Informationssystemen und zeigt die Sicherheitsarbeit, die in jede Phase gehört, damit das nächste System nicht genauso endet.
+:::
 
 ## Was Sie wissen müssen
 
@@ -112,21 +136,29 @@ Verifizierung: Automatisierter Test ändert einen Schaden und prüft den Protoko
 Validierung: Schadensprüfer bestätigen, dass das Protokoll ihren Ermittlungsbedarf deckt.
 ```
 
-## Häufige Fehler
+:::predict Nachweis: Eine Version besteht ihre Funktionstests, doch im Prüfprotokoll fehlt die Angabe, welcher Administrator einen regulierten Datensatz geändert hat. Kann das System genehmigt werden?
+Die Genehmigung zurückstellen, bis die Änderung am regulierten Datensatz im Prüfprotokoll einer Person zugeordnet werden kann oder ein befugter Risikoverantwortlicher eine dokumentierte Ausnahme genehmigt. Mit einem synthetischen Datensatz und einem benannten Testkonto prüfen, ob das Ereignis handelnde Person, Zeitpunkt, Datensatz, Aktion und Ergebnis in einem geschützten zentralen Speicher erfasst. Erfolgreiche Funktionstests schließen diese Kontrolllücke nicht.
+:::
 
+### Durchgearbeitetes Beispiel: Die Entscheidung anwenden
+
+Nein. Die Nachweise zeigen, dass eine Sicherheitsanforderung nicht erfüllt ist. Daher sollte das Team die Genehmigung zurückstellen, bis die Protokollierung korrigiert ist oder ein befugter Risikoverantwortlicher eine dokumentierte Ausnahme genehmigt. Die Anforderung bis zu Entwurf, Umsetzung und Testfall verfolgen. Prüfen, ob das Ereignis eine zuordenbare Identität, Zeitpunkt, betroffenen Datensatz, Aktion und Ergebnis enthält und ob der Zugriff auf das Protokoll kontrolliert wird. Für einen aussagekräftigen Test ein vorgesehenes Testkonto und einen synthetischen Datensatz verwenden und anschließend das Ereignis im zentralen Speicher prüfen. Der Test sollte außerdem bestätigen, dass gewöhnliche Anwendungsadministratoren die aufbewahrten Nachweise nicht umschreiben können. Bei der Validierung wird geprüft, ob der resultierende Datensatz die tatsächliche Untersuchung eines Prüfers unterstützt. Bei der Verifizierung wird geprüft, ob die Umsetzung die angegebene Anforderung erfüllt. Diese Aussagen getrennt halten. Stellt ein gemeinsamer Identitätsdienst den Namen der handelnden Person bereit, diese Abhängigkeit dokumentieren und sein Fehlerverhalten testen. Eine Freigabeentscheidung sollte offene Feststellungen, betroffene Anlagen, kompensierende Maßnahmen, zuständigen Genehmiger und Ablaufdatum nennen. Nach der Korrektur den Test wiederholen und sein Ergebnis dem Änderungsdatensatz beifügen. Allgemeine Funktionstests ersetzen nicht den Nachweis, dass eine bestimmte Kontrolle funktioniert.
+
+:::warning Häufige Fehler
 - **Sicherheit erst am Ende hinzufügen.** Anforderungen nach dem Design erzwingen teure Nacharbeiten oder schwache kompensierende Kontrollen.
 - **Nicht testbare Anforderungen schreiben.** „Sicher“ oder „robust“ lässt sich nicht verifizieren; formulieren Sie messbare Aussagen.
 - **Verifizierung und Validierung verwechseln.** Verifizierung prüft die Umsetzung gegen die Spezifikation; Validierung prüft die Eignung für den Zweck.
 - **Den Go-live als Ziellinie betrachten.** Der Betrieb ist die längste Phase und erfordert fortlaufende Sicherheitsarbeit.
 - **Hardware ausmustern, aber Konten und Zertifikate vergessen.** Übrig gebliebene Zugangsdaten und Regeln überdauern das System.
 - **Verlust der Verantwortlichkeit.** Jedes System braucht über seine gesamte Lebensdauer einen benannten Eigentümer.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie Sicherheitsaktivitäten der richtigen Lebenszyklusphase zu.
 - Unterscheiden Sie Verifizierung von Validierung.
 - Verknüpfen Sie RMF-Schritte mit Lebenszyklusphasen, einschließlich der Autorisierung vor dem Betrieb.
 - Beschreiben Sie, was eine sichere Außerbetriebnahme und Entsorgung abdecken muss.
+:::
 
 ## Zusammenfassung
 

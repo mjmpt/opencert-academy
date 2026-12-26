@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.5
 lang: de
-title: "Ressourcenschutz anwenden"
-summary: "Schutz von Datenträgern und anderen Ressourcen über ihren gesamten Lebenszyklus: Inventarisierung, Kennzeichnung, Handhabung, Transport, Lagerung sowie Bereinigung durch Clear, Purge oder Destroy einschließlich Cryptographic Erase."
+title: Ressourcenschutz anwenden
+summary: 'Schutz von Datenträgern und anderen Ressourcen über ihren gesamten Lebenszyklus: Inventarisierung, Kennzeichnung, Handhabung, Transport,
+  Lagerung sowie Bereinigung durch Clear, Purge oder Destroy einschließlich Cryptographic Erase.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-25
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+  title: Cryptographic erase (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - cryptographic erase
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Krankenhaus ersetzt 1.200 Desktop-PCs und 80 Storage-Arrays. Der Recycling-Anbieter bietet eine kostenlose Abholung an. Ein Journalist kauft später drei gebrauchte Festplatten online und findet auf einer davon Patientendaten, die zu einem PC zurückverfolgt werden, der durch Löschen der Dateien und Neuinstallation des Betriebssystems „gelöscht“ worden war. Das Krankenhaus stellt außerdem fest, dass Sicherungsbänder von einem gewöhnlichen Kurier in einer unverschlossenen Box an ein externes Lager transportiert werden. Der Datenschutzbeauftragte ordnet eine Überprüfung an, wie Datenträger von der Beschaffung bis zur Entsorgung gehandhabt werden. Genau darum geht es beim Ressourcenschutz: zu wissen, wo sich datentragende Medien befinden, sie im Einsatz und beim Transport zu schützen und die Daten unwiederbringlich zu entfernen, wenn die Medien die Organisation verlassen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -86,21 +110,71 @@ Ist es eine SSD oder Flash?                 ja   -> Sanitize-Befehl, Crypto Eras
 Sind die Daten hochsensibel oder das Gerät defekt?  ja -> Destroy
 ```
 
-## Häufige Fehler
+:::predict Ein Krankenhaus mustert verschlüsselte SSDs aus. Aus dem Anlagenverzeichnis geht jedoch nicht hervor, ob jedes Volume seit der ersten Bereitstellung denselben verwalteten Verschlüsselungsschlüssel verwendet hat. Der Recyclingdienstleister bietet eine Löschbescheinigung an. Welche Entsorgungsentscheidung lässt sich begründen?
+Das Krankenhaus sollte sich erst dann auf kryptografisches Löschen verlassen, wenn nachgewiesen ist, dass alle relevanten Daten mit dem zu vernichtenden Schlüssel verschlüsselt wurden und der Schlüssel vollständig entfernt werden kann. Bis zur Prüfung der Verschlüsselungs- und Schlüsselaufzeichnungen sollte es die Geräte unter kontrollierten Bedingungen lagern. Fehlen diese Belege, sollte es ein validiertes, vom Gerät unterstütztes Bereinigungsverfahren wählen oder die Datenträger nach dem genehmigten Verfahren des Krankenhauses vernichten. Die Bescheinigung des Dienstleisters sollte Geräte, Verfahren, Datum und Prüfergebnis aufführen. Eine allgemeine Aussage, die Geräte seien gelöscht worden, belegt kein geeignetes Verfahren. Das Krankenhaus sollte Seriennummern mit dem Bestand abgleichen und die Belege zusammen mit dem Entsorgungsnachweis aufbewahren. Bei dieser Entscheidung zählen Vertraulichkeit der Daten, Gerätetyp und Belege. Eine Zusicherung des Anbieters allein gilt nicht als Nachweis. Gleichen Sie die Bescheinigung des Dienstleisters mit der Seriennummer und dem für das jeweilige Gerät genehmigten Verfahren ab. Geräte mit fehlenden Belegen bleiben unter kontrollierter Verwahrung, bis die Abweichung geklärt ist.
+:::
 
+```oca-lab
+{
+  "id": "cissp-75-media-disposition",
+  "type": "branch",
+  "title": "Eine begründbare Entsorgung der SSD wählen",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Eine ausgemusterte Krankenhaus-SSD ist verschlüsselt, doch die Aufzeichnungen belegen nicht, ob alle Daten den verwalteten Schlüssel nutzten. Was sollte das Team tun?",
+      "choices": [
+        {
+          "label": "Kryptografisches Löschen genehmigen, weil die Verschlüsselung derzeit aktiviert ist.",
+          "verdict": "avoid",
+          "outcome": "Frühere oder verbliebene Daten könnten außerhalb des Schutzes durch diesen Schlüssel liegen.",
+          "explain": "Der aktuelle Zustand belegt nicht die vollständige Datenhistorie."
+        },
+        {
+          "label": "Das Gerät unter kontrollierter Verwahrung halten und Verschlüsselung sowie Schlüsselabdeckung prüfen, bevor ein Bereinigungsverfahren gewählt wird.",
+          "verdict": "best",
+          "outcome": "Die Entscheidung beruht auf Belegen zu Daten und Schlüssel.",
+          "explain": "Kryptografisches Löschen setzt vollständige Verschlüsselung und Schlüsselentfernung voraus.",
+          "next": "release"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "Das Krankenhaus entscheidet sich für die Vernichtung, weil die Schlüsselabdeckung nicht nachgewiesen werden kann. Welche Belege sollte es vom Dienstleister verlangen?",
+      "choices": [
+        {
+          "label": "Eine allgemeine Rechnung, laut der eine Charge bearbeitet wurde.",
+          "verdict": "avoid",
+          "outcome": "Einzelne Geräte und Verfahren lassen sich nicht bestätigen.",
+          "explain": "Eine Sammelbestätigung enthält nicht die nötigen Nachweise zur Rückverfolgbarkeit."
+        },
+        {
+          "label": "Einzelgerätebezogener Nachweis mit Kennungen, Vernichtungsverfahren, Datum und Prüfergebnis.",
+          "verdict": "best",
+          "outcome": "Das Krankenhaus kann jedes Anlagegut seiner Entsorgung zuordnen.",
+          "explain": "Konkrete Aufzeichnungen belegen Verantwortlichkeit und unterstützen Prüfungen."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Löschen oder Formatieren als Bereinigung betrachten.** Daten bleiben wiederherstellbar.
 - **SSDs degaussen.** Es hat keine Wirkung auf Flash-Speicher.
 - **SSDs überschreiben und als sauber bezeichnen.** Reservebereiche behalten Daten; nutzen Sie Purge-Methoden.
 - **Crypto Erase bei Daten, die nicht vollständig verschlüsselt waren.** Unverschlüsselte Reste bleiben erhalten.
 - **Kein Zertifikat vom Entsorgungsdienstleister.** Sie können nicht belegen, was mit den Medien geschehen ist.
 - **Kopierer, Telefone und Netzwerkgeräte vergessen.** Auch diese speichern Daten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Medienverwaltung beschreiben: Inventarisierung, Kennzeichnung, Handhabung, Lagerung und Transport.
 - Clear, Purge und Destroy unterscheiden und für ein Szenario auswählen.
 - Wissen, welche Methoden auf magnetischen Medien und welche auf SSDs und Flash wirken.
 - Cryptographic Erase, Datenremanenz und die Notwendigkeit von Verifizierungsnachweisen erklären.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,42 @@
 ---
 id: cissp-l-3.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.7
 lang: zh-hans
-title: "密码分析攻击的方法"
-summary: "暴力破解、密文与明文攻击、频率分析、实现与侧信道攻击、故障注入、计时攻击、中间人攻击、哈希传递、Kerberos 利用以及勒索软件。"
+title: 密码分析攻击的方法
+summary: 暴力破解、密文与明文攻击、频率分析、实现与侧信道攻击、故障注入、计时攻击、中间人攻击、哈希传递、Kerberos 利用以及勒索软件。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/side_channel_attack
+  title: Side-channel attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - side-channel
+- url: https://csrc.nist.gov/glossary/term/replay_attack
+  title: Replay attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - replay
+- url: https://datatracker.ietf.org/doc/html/rfc4120
+  title: RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)
+  checked: 2026-11-23
+  expect:
+  - kerberos
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家中型公司的安全团队在一周内收到三份报告。一名渗透测试人员通过登录函数中的计时差异，恢复了一个明文口令。一名研究人员演示了在公司仍然用于合同签署的一种旧签名方案下，两份不同的文件可以得到相同的哈希值。一条威胁情报显示，犯罪分子如今正在收集加密流量，希望将来借助量子计算机解密。架构师需要解释每种攻击如何运作、它针对密码系统的哪个部分，以及公司应当做出哪些改变。
+:::
 
 ## 核心知识
 
@@ -117,22 +145,71 @@ def check(secret, guess):
 - 使用随机数或计数器拒绝重复的消息。
 - 记录协商失败的情况，并对降级模式发出告警。
 
-## 常见误区
+:::predict 证据：登录比较会泄露时序差异，旧式签名接受容易产生碰撞的哈希，而且敏感流量可能需要保护多年。首先采取什么有充分依据的应对措施？
+首先用经过审查的恒定时间操作替换登录中的可变时间比较，并重新测试身份验证路径。另行制定迁移计划，逐步弃用容易产生碰撞的哈希，同时清点依赖项并测试兼容窗口。对需要长期保密的流量进行分类，并跟踪已批准的后量子迁移工作；这些步骤都不能代替修复当前实现中的泄漏。
+:::
+```oca-lab
+{
+  "id": "cissp-3-7-crypto-review-v1",
+  "type": "branch",
+  "title": "加密问题分级处置",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "评审发现，提交的秘密与实际秘密匹配的字符越多，登录响应时间就越长。团队应如何更改？",
+      "choices": [
+        {
+          "label": "只提高密码长度要求。",
+          "verdict": "avoid",
+          "outcome": "代码中的响应时间信号仍然存在。",
+          "explain": "用户使用更强的密码也无法修正可变时间比较。"
+        },
+        {
+          "label": "使用经过审查的恒定时间比较，并重新测试登录路径。",
+          "verdict": "best",
+          "outcome": "秘密比较不再通过时序泄露匹配进度。",
+          "explain": "该发现涉及实现行为，因此应修正比较操作并验证其用法。",
+          "next": "legacy"
+        }
+      ]
+    },
+    "legacy": {
+      "prompt": "一个合同服务仍接受使用容易产生碰撞的旧式哈希生成的签名。合理的迁移措施是什么？",
+      "choices": [
+        {
+          "label": "无限期继续接受旧式哈希。",
+          "verdict": "avoid",
+          "outcome": "已知弱点仍然是一条获准的信任路径。",
+          "explain": "兼容性需要受控的截止日期和风险负责人。"
+        },
+        {
+          "label": "清点依赖项，将验证方式迁移到已批准的更强哈希，并测试切换流程。",
+          "verdict": "best",
+          "outcome": "服务在保留受控过渡方案的同时弃用弱选项。",
+          "explain": "分阶段的兼容计划可以减少中断，并移除对弱选项的接受路径。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **只关注算法强度，忽视密钥处理。** 密钥通常才是攻击目标。
 - **相信专有算法更安全。** 设计保密并不构成保护。
 - **错误信息过于详细。** 这会为攻击者提供预言机。
 - **为了兼容性而接受旧算法。** 降级攻击正是利用这些算法。
 - **没有算法清单。** 您无法淘汰找不到的算法。
 - **忽视物理访问。** 侧信道攻击需要接近目标或共享硬件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据描述说出攻击名称：生日攻击、中途相遇攻击、重放攻击、中间人攻击、侧信道攻击、降级攻击。
 - 选择合适的防御手段，例如用随机数防御重放攻击，用长哈希防御碰撞，用双向身份认证防御中间人攻击。
 - 了解攻击模型：唯密文、已知明文、选择明文、选择密文。
 - 理解加盐和密钥拉伸如何抵御字典攻击和彩虹表攻击。
 - 认识量子风险以及“先截获、后解密”的担忧。
+:::
 
 ## 总结
 

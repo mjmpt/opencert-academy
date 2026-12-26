@@ -1,14 +1,42 @@
 ---
 id: cissp-l-5.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.3
 lang: zh-hans
-title: "与第三方服务的联合身份"
-summary: "身份提供者与依赖方之间联合身份的工作原理，SAML、OAuth 2.0 和 OpenID Connect 的区别，本地、云端和混合部署，使用 SCIM 进行账户预配，以及需要管理的风险。"
+title: 与第三方服务的联合身份
+summary: 身份提供者与依赖方之间联合身份的工作原理，SAML、OAuth 2.0 和 OpenID Connect 的区别，本地、云端和混合部署，使用 SCIM 进行账户预配，以及需要管理的风险。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/c/4/final
+  title: SP 800-63C-4, Federation and Assertions (NIST)
+  checked: 2026-11-25
+  expect:
+  - federation
+- url: https://csrc.nist.gov/glossary/term/security_assertion_markup_language
+  title: Security Assertion Markup Language (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - assertion
+- url: https://datatracker.ietf.org/doc/html/rfc6749
+  title: RFC 6749, The OAuth 2.0 Authorization Framework (IETF)
+  checked: 2026-11-25
+  expect:
+  - oauth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造公司将人力资源系统迁移到 SaaS 供应商。该供应商默认提供本地用户名和密码。人力资源总监很喜欢这个方案，理由是“第一天就能用”。CISO 却不同意：4,000 名员工将需要再记一套密码，SaaS 无法识别企业身份提供者的 MFA，而且员工离职后，其人力资源 SaaS 账户会一直保持有效，直到有人记得删除它为止。决策文件必须解释联合身份、选择正确的协议，并说明账户如何被自动创建和删除。
+:::
 
 ## 核心知识
 
@@ -83,22 +111,72 @@ IdP：       带抗钓鱼 MFA 的企业云 IdP
 4. IdP 返回针对人力资源 SaaS 受众的已签名断言。
 5. SaaS 验证签名、受众和时间，然后启动会话。
 
-## 常见误区
+:::predict SaaS 提供商更新产品后更改了 SAML 集成。首次测试登录时，出现了一条签名有效、但受众标识指向另一应用的断言。服务是否应接受该断言？
+不应接受。即使断言签名有效，受众标识未指向此 SaaS 应用，服务也必须拒绝它。应用负责人应暂停发布，对照已配置的实体标识符和提供商文档中的集成值，并使用没有管理权限的账户进行测试。在允许员工使用更改后的配置之前，验证签名、签发者、受众、目标地址、时间戳和预期的主体标识符。确认断言只包含应用所需的属性。若测试只确认能够打开落地页，却未验证身份和访问结果，就不足以证明集成正确。保留先前配置以便受控回滚，并记录批准变更的人员。发布后，检查登录失败和意外创建的账户。联合身份认证将身份验证交给身份提供商，但依赖该身份的应用仍须正确验证断言，并应用自身的授权规则。
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-3-fed-branch-v1",
+  "type": "branch",
+  "title": "审查联合身份认证变更",
+  "start": "audience",
+  "nodes": {
+    "audience": {
+      "prompt": "更新后，一条签名有效的 SAML 断言指向了另一个 SaaS 受众。应用负责人应怎么做？",
+      "choices": [
+        {
+          "label": "拒绝该断言，并在发布前核验已配置的受众。",
+          "verdict": "best",
+          "outcome": "受众不匹配的登录在完成验证前被阻止。",
+          "explain": "签名有效，并不代表面向其他服务的断言可以被接受。",
+          "next": "attributes"
+        },
+        {
+          "label": "签名有效，因此接受该断言。",
+          "verdict": "avoid",
+          "outcome": "服务可能会接受原本面向其他受众的断言。",
+          "explain": "签名验证和受众验证的作用不同。"
+        }
+      ]
+    },
+    "attributes": {
+      "prompt": "受众已更正。断言还包含该 SaaS 不使用的薪资和家庭住址字段。接下来应审查什么？",
+      "choices": [
+        {
+          "label": "移除不需要的属性，并使用低权限账户测试登录。",
+          "verdict": "best",
+          "outcome": "集成传输的数据更少，也确认了预期的访问结果。",
+          "explain": "受控测试同时检查了身份映射和数据最小化。"
+        },
+        {
+          "label": "保留额外字段，以备将来的功能使用。",
+          "verdict": "avoid",
+          "outcome": "不需要的个人数据仍在跨越信任边界传输。",
+          "explain": "属性应限于应用文档所列的必要范围。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **仅用 OAuth 进行身份验证。** OAuth 用于授权；登录应使用 OIDC。
 - **联合了登录，却没有取消预配。** 没有 SCIM 或其他流程，账户会在 SaaS 中长期残留。
 - **联合身份之后仍保留本地密码。** 用户和攻击者都可能绕过 IdP。
 - **发送过多属性。** 只共享服务所需的内容。
 - **忘记证书轮换。** 过期的签名证书会导致所有人都无法登录。
 - **对 IdP 保护不足。** 它会成为所有已连接服务的钥匙。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释联合身份中身份提供者和依赖方的角色。
 - 比较 SAML、OAuth 2.0 和 OpenID Connect，并为具体场景选择其中一种。
 - 描述本地、云端和混合联合身份模型。
 - 解释 SCIM 预配如何补充联合登录。
 - 识别联合身份的风险及其控制措施。
+:::
 
 ## 总结
 

@@ -1,14 +1,39 @@
 ---
 id: cissp-l-1.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.1
 lang: de
-title: "Berufsethik: der ISC2 Code of Ethics und der Verhaltenskodex Ihrer Organisation"
-summary: "Die vier Grundsätze in ihrer Rangfolge, wie Sie sie bei Konflikten anwenden und was geschieht, wenn ein Mitglied dagegen verstößt."
+title: 'Berufsethik: der ISC2 Code of Ethics und der Verhaltenskodex Ihrer Organisation'
+summary: Die vier Grundsätze in ihrer Rangfolge, wie Sie sie bei Konflikten anwenden und was geschieht, wenn ein Mitglied dagegen verstößt.
+origin: ai-draft
+sources:
+- url: https://www.isc2.org/ethics
+  title: ISC2 Code of Ethics
+  checked: 2026-11-23
+  expect:
+  - code of ethics
+  - protect society
+  - act honorably
+- url: https://www.isc2.org/about/governance/professional-conduct-committee
+  title: ISC2 Professional Conduct (Ethics) Committee
+  checked: 2026-12-12
+  expect:
+  - ethical misconduct
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine CISSP-Zertifizierte arbeitet als Sicherheitsleiterin bei einem Zahlungsdienstleister. Bei einer Designprüfung stellt sie fest, dass eine neue Funktion vollständige Kartennummern im Klartext in einer Datenbank speichert, auf die drei externe Auftragnehmer lesend zugreifen können. Der Vertriebsleiter erklärt, der Starttermin sei vertraglich mit einem Einzelhandelspartner festgelegt, und bittet sie, „das bis nach dem Start vertraulich zu behandeln“. Ihr eigener Vorgesetzter ist zwei Wochen im Urlaub. Sie hat keine schriftliche Befugnis, die Freigabe zu stoppen, weiß aber, welchen Wert die Daten für einen Angreifer haben und welchen Schaden die Karteninhaber erleiden könnten. Sie muss entscheiden, was sie der Gesellschaft, ihrem Arbeitgeber, dem Berufsstand und ihrer eigenen Integrität schuldet, und in welcher Reihenfolge.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,22 +112,26 @@ Eskalieren Sie in dieser Reihenfolge, sofern keine unmittelbare Gefahr besteht: 
 
 Ein Berater entdeckt bei der Reparatur eines Laptops private Fotos einer Führungskraft. Er schließt die Dateien, spricht mit niemandem darüber und vermerkt den Zugriff im Arbeitsauftrag: Das ist ehrlich, kompetent und respektiert den Auftraggeber. Eine Administratorin wird gebeten, die E-Mails eines ausscheidenden Mitarbeitenden zu lesen, „um zu sehen, mit wem er spricht“. Sie verlangt eine schriftliche Genehmigung von Rechtsabteilung und Personalabteilung, weil ihr Zugriff für den Betrieb besteht, nicht für Neugier. Ein Sicherheitsforscher findet eine Schwachstelle im Portal eines Zulieferers und meldet sie über dessen Offenlegungskanal, bevor er etwas öffentlich macht.
 
-## Häufige Fehler
+:::predict Nachweis: Die Zahlungsfunktion speichert vollständige Kartennummern unverschlüsselt, externe Auftragnehmer können sie abfragen, und der Vertriebsleiter bittet die Sicherheitsverantwortliche, bis nach der Einführung zu warten. Welche Pflicht bestimmt die nächste Entscheidung?
+Die Sicherheitsverantwortliche sollte die Offenlegung dokumentieren und über einen geeigneten internen Risiko- oder Führungskanal eskalieren. Sie sollte die Sicherheitsfreigabe zurückhalten, bis ein angemessener Schutz eingerichtet ist. Der geplante Einführungstermin ist ein geschäftliches Anliegen, beseitigt aber nicht den vorhersehbaren Schaden für Karteninhaber. Die Erfassung der Fakten, betroffenen Personen und Entscheidung sorgt für eine nachvollziehbare Reaktion. Die Verantwortliche sollte keine unbelegten Behauptungen zu gesetzlichen Meldepflichten aufstellen und die Rechtsberatung einbeziehen, wenn solche Pflichten gelten könnten. Diese Reaktion berücksichtigt das öffentliche Interesse und ehrliches Handeln und bietet dem Arbeitgeber zugleich einen praktikablen Weg zur Risikominderung.
+:::
 
+:::warning Häufige Fehler
 - **Loyalität zum Arbeitgeber als oberste Pflicht behandeln.** Grundsatz 3 steht an dritter Stelle. Wenn die Befolgung einer Anweisung der Öffentlichkeit schadet oder Unehrlichkeit verlangt, hat die Anweisung das Nachsehen.
 - **Sofort an die Presse oder in soziale Medien gehen.** Öffentliche Bekanntgabe kann eigenen Schaden anrichten. Nutzen Sie zuerst interne und formelle Kanäle und dokumentieren Sie diese.
 - **Das Problem still beheben und schweigen.** Verheimlichung verstößt gegen Grundsatz 2, selbst wenn das technische Ergebnis gut ist.
 - **Arbeit annehmen, für die Sie nicht kompetent sind.** Sprechen Sie es offen an, ziehen Sie eine Fachkraft hinzu oder lehnen Sie ab. Grundsatz 3 umfasst Kompetenz.
 - **Legal mit ethisch verwechseln.** Eine Handlung kann legal und dennoch unethisch sein, etwa die E-Mails einer ungeliebten Person zu lesen, weil Ihre Rolle dies technisch erlaubt. Denken Sie auch an das Umgekehrte: Brechen Sie kein Gesetz, um das Richtige zu tun.
 - **Annehmen, der ISC2-Kodex ersetze den Unternehmenskodex.** Beide gelten, und die strengere Regel bestimmt Ihr Verhalten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie die Grundsätze ein und lösen Sie Konflikte nach Rangfolge: zuerst die Gesellschaft, dann Ehrlichkeit und Rechtmäßigkeit, dann Auftraggeber, dann der Berufsstand.
 - Wählen Sie die Antwort, die über ordnungsgemäße interne Kanäle eskaliert und die Entscheidung dokumentiert, nicht jene, die das Problem verbirgt oder sofort an die Öffentlichkeit geht.
 - Erkennen Sie, dass die Anweisung eines Vorgesetzten, ein Termin oder eine Vertragsklausel weder Gesetzesverstöße noch eine Schädigung der Öffentlichkeit entschuldigt.
 - Unterscheiden Sie Probleme bei Kompetenz, Interessenkonflikten und Missbrauch von Privilegien und ordnen Sie sie dem jeweils betroffenen Grundsatz zu.
 - Wissen Sie, dass Mitglieder andere melden können, Verstöße zum Verlust der Zertifizierung führen können und Unternehmensrichtlinien den ISC2-Kodex sowie Gesetze ergänzen, aber niemals außer Kraft setzen.
+:::
 
 ## Zusammenfassung
 

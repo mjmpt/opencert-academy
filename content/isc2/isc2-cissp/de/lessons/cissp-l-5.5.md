@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.5
 lang: de
-title: "Den Lebenszyklus für Identitäts- und Zugriffsprovisionierung verwalten"
-summary: "Eintritte, Wechsel und Austritte gesteuert durch maßgebliche Quellen, Zugriffsüberprüfungen, Privilege Creep, Kontrolle von Rechteerweiterungen mit PAM und JIT, Servicekonten sowie Rollendefinitionen."
+title: Den Lebenszyklus für Identitäts- und Zugriffsprovisionierung verwalten
+summary: Eintritte, Wechsel und Austritte gesteuert durch maßgebliche Quellen, Zugriffsüberprüfungen, Privilege Creep, Kontrolle von Rechteerweiterungen
+  mit PAM und JIT, Servicekonten sowie Rollendefinitionen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/privileged_account
+  title: Privileged account (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - privileged
+- url: https://csrc.nist.gov/glossary/term/least_privilege
+  title: Least privilege (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - least privilege
+- url: https://csrc.nist.gov/glossary/term/just_in_time
+  title: Just-in-time (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - just
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine externe Prüferin testet die Funktionstrennung bei einem Distributionsunternehmen. Sie findet einen Mitarbeitenden, der vor zwei Jahren aus der Kreditorenbuchhaltung ins Treasury gewechselt ist. Der Mitarbeitende besitzt weiterhin die Kreditorenrolle, mit der Lieferanten angelegt und bearbeitet werden können, und hat nun zusätzlich die Treasury-Rolle zur Zahlungsfreigabe. Eine Person kann einen fiktiven Lieferanten anlegen und an ihn auszahlen. Niemand hat absichtlich falsch gehandelt: Der Wechselprozess hat den neuen Zugriff hinzugefügt und den alten nie entfernt. Die Prüferin findet außerdem 40 Servicekonten ohne Verantwortlichen sowie ein Domain-Admin-Konto, das sich drei Personen teilen. Der CIO verlangt eine Neugestaltung des Lebenszyklus, die alle drei Feststellungen behebt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -96,22 +125,26 @@ Service: 40 verwaisten Servicekonten Verantwortliche zugewiesen oder Konten deak
 | Servicekonten mit benanntem Verantwortlichen | 0 von 40 | 100% |
 | Offene SoD-Konflikte | 12 | 0, oder dokumentierte Ausnahme mit ausgleichender Kontrolle |
 
-## Häufige Fehler
+:::predict Eine beschäftigte Person wechselt von der Kreditorenbuchhaltung in die Finanzverwaltung. Die neue Rolle gewährt Zahlungsfreigaben, bevor die alte Rolle entfernt wird. Was sollte die für den Zugriff verantwortliche Person verlangen?
+Führen Sie vor Wirksamwerden der neuen Freigabe eine Prüfung auf Funktionstrennung durch und entfernen Sie die Berechtigungen der Kreditorenbuchhaltung im selben kontrollierten Wechsel. Bei einer üblichen Übergabe darf die Person nicht beide Fähigkeiten behalten, nur weil die Systeme zu unterschiedlichen Zeiten aktualisiert werden. Benötigt der Geschäftsbetrieb eine kurze Übergangszeit, müssen Führungskraft und Kontrollverantwortliche eine befristete Ausnahme mit benannter prüfender Person und ausgleichender Überwachung genehmigen. Der Identitätsablauf muss die Erledigung in jedem Zielsystem nachverfolgen, nicht nur die Änderung im zentralen Verzeichnis. Bewahren Sie Anfrage, Genehmigungen, Konfliktprüfung, Bereitstellungsergebnisse und Nachweise der Entfernung gemeinsam auf. Eine regelmäßige Berechtigungsprüfung kann veraltete Rechte aufdecken, ersetzt aber nicht die zeitnahe Bearbeitung eines Rollenwechsels. Verzögert sich die neue Rolle wegen eines Konflikts, leiten Sie den Fall an die verantwortliche Person weiter, die über eine Neugestaltung der Aufgaben oder eine eingeschränkte Ausnahme entscheiden kann. Entfernen Sie die Ausnahme automatisch zum Enddatum und prüfen Sie, ob die alte Berechtigung nicht mehr besteht. So bleibt die Verantwortlichkeit nachvollziehbar und die Ansammlung von Rechten bei Stellenwechseln wird verhindert.
+:::
 
+:::warning Häufige Fehler
 - **Bei einem Wechsel Zugriff hinzufügen, ohne alten Zugriff zu entfernen.** Das ist die Hauptursache für Privilege Creep.
 - **Konten beim Austritt sofort löschen.** Zuerst deaktivieren, damit Audit-Trails und Datenübergabe möglich bleiben.
 - **Durchwink-Überprüfungen.** Gestalten Sie Überprüfungen verständlich, fokussiert und verbindlich.
 - **Gemeinsam genutzte Admin-Konten.** Sie beseitigen Nachvollziehbarkeit; nutzen Sie namentliche Konten und PAM.
 - **Verwaiste Servicekonten.** Jedes Servicekonto braucht einen Verantwortlichen.
 - **Identitäten außerhalb des HR-Systems ignorieren.** Auch externe Kräfte, Lieferanten und Bots brauchen Lebenszyklusregeln.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Joiner-, Mover- und Leaver-Prozesse sowie ihre Kontrollen beschreiben.
 - Privilege Creep erklären und zeigen, wie Wechselprozesse und Überprüfungen ihn verhindern.
 - Zugriffsüberprüfungen für Benutzer-, privilegierte und Servicekonten gestalten.
 - PAM, JIT-Rechteerweiterung und Funktionstrennung auf privilegierte Zugriffe anwenden.
 - Servicekonten sicher verwalten.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.5
 lang: es
-title: "Tipos de investigación: administrativa, penal, civil, regulatoria y estándares del sector"
-summary: "Los cinco tipos de investigación, su carga de la prueba, quién los dirige y cómo cambia el tipo la forma de manejar las pruebas."
+title: 'Tipos de investigación: administrativa, penal, civil, regulatoria y estándares del sector'
+summary: Los cinco tipos de investigación, su carga de la prueba, quién los dirige y cómo cambia el tipo la forma de manejar las pruebas.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-23
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/glossary/term/digital_forensics
+  title: Digital forensics (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - forensics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un gerente de finanzas de una empresa manufacturera es sospechoso de aprobar pagos a un proveedor fantasma. El director financiero quiere respuestas para el viernes. Recursos Humanos quiere saber si debe suspenderlo. El auditor interno pide acceso a su buzón. El director jurídico advierte que, si la empresa quiere demandar o pasar el caso a la policía, cualquier prueba recogida sin cuidado puede ser descartada. Mientras tanto, un regulador sin relación con el caso ha pedido, mediante una solicitud formal, registros de otro sistema. Cuatro investigaciones distintas, cuatro niveles de prueba y cuatro públicos diferentes. La responsable de seguridad tiene que saber qué tipo de investigación está apoyando antes de que nadie toque un teclado.
+:::
 
 ## Lo que necesita saber
 ### Por qué importa el tipo de investigación
@@ -94,22 +122,30 @@ El hash registrado en la recogida permite a cualquiera demostrar más tarde que 
 
 Una solicitud regulatoria tiene un plazo y un alcance definidos. Confirme la autoridad con el abogado, recoja solo lo que esté dentro del alcance, entregue en el formato pedido y guarde una copia de lo entregado. No aporte datos no relacionados por iniciativa propia.
 
-## Errores comunes
+### Aplicar el límite de la evidencia
 
+La dirección de Finanzas pide a la persona analista que copie un buzón de correo completo antes de que el asesor jurídico haya definido las fechas o las personas pertinentes. La persona analista debe proteger el buzón contra la eliminación rutinaria, anotar la hora y el origen de la preservación, y pedir al asesor jurídico que apruebe una recopilación delimitada. Un registro contemporáneo debe identificar quién recopiló los datos, el método, cada transferencia y cada persona que accedió a la copia de trabajo. Recursos Humanos puede recibir el material seleccionado para su investigación de políticas, mientras que el regulador recibe solo los registros que responden a su solicitud formal. Si sigue adelante la remisión penal, la empresa debe coordinarse con el asesor jurídico y los investigadores, en vez de permitir que varios equipos alteren el mismo original. Esta secuencia protege la disponibilidad y la trazabilidad, y mantiene cada investigación dentro de sus atribuciones.
+
+:::predict El regulador solicita registros del buzón mientras Recursos Humanos evalúa medidas disciplinarias. ¿Quién debe dirigir cada investigación y cómo debe responder la persona analista de seguridad?
+El equipo autorizado del regulador dirige la investigación regulatoria, mientras que Recursos Humanos dirige la revisión laboral. La persona analista confirma con el asesor jurídico el alcance y la autoridad de la solicitud, preserva los registros pertinentes, documenta la recopilación y el acceso, y entrega únicamente el material aprobado. No combina las investigaciones ni determina la culpabilidad.
+:::
+
+:::warning Errores comunes
 - **Empezar sin saber el tipo de investigación.** El tipo controla la autoridad, los estándares de prueba y quién puede saber.
 - **Examinar el soporte original.** Arrancar un portátil incautado cambia las marcas de tiempo y puede destruir pruebas.
 - **Cadena de custodia débil.** Un traspaso sin registrar puede dejar inútil una buena prueba.
 - **Recoger demasiado tarde.** El borrado automático y la rotación de registros eliminan datos. Aplique una retención legal pronto.
 - **Ignorar las reglas de privacidad.** Leer correo personal o buscar en un teléfono personal sin autoridad puede generar responsabilidad.
 - **Tratar al personal de seguridad como si fuera la policía.** El personal conserva y apoya. Las fuerzas de seguridad realizan las investigaciones y las incautaciones penales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija el tipo de investigación correcto y el nivel de prueba a partir de un escenario.
 - Sabe que los casos penales exigen el manejo de pruebas más estricto y el nivel de prueba más alto.
 - Aplique los fundamentos forenses: preservar primero, trabajar con copias, calcular hash, cadena de custodia, orden de volatilidad.
 - Reconoce la retención legal y el eDiscovery como tareas de litigio civil.
 - Elija respuestas que incluyan al abogado y a RR. HH. y que protejan la admisibilidad.
+:::
 
 ## Resumen
 

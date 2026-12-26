@@ -1,14 +1,48 @@
 ---
 id: cissp-l-3.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.5
 lang: es
-title: "Vulnerabilidades de las arquitecturas de seguridad y de los elementos de solución"
-summary: "Puntos débiles de los sistemas cliente, servidor, de base de datos, criptográficos, ICS, en la nube, distribuidos, IoT, de microservicios, de contenedores, sin servidor, embebidos, de borde y virtualizados."
+title: Vulnerabilidades de las arquitecturas de seguridad y de los elementos de solución
+summary: Puntos débiles de los sistemas cliente, servidor, de base de datos, criptográficos, ICS, en la nube, distribuidos, IoT, de microservicios,
+  de contenedores, sin servidor, embebidos, de borde y virtualizados.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  title: SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - operational technology
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: SP 800-190, Application Container Security Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - container
+- url: https://csrc.nist.gov/pubs/sp/800/145/final
+  title: SP 800-145, The NIST Definition of Cloud Computing (NIST)
+  checked: 2026-11-23
+  expect:
+  - cloud computing
+- url: https://csrc.nist.gov/glossary/term/aggregation
+  title: Aggregation (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - aggregation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de suministro de agua conecta su red de control con la red corporativa para que los directivos vean los paneles de producción. Un proyecto de migración a la nube pasa la aplicación de facturación a contenedores y a una base de datos gestionada. Un grupo de producto incrusta una cámara con interfaz web en un producto de consumo. Durante una revisión de diseño, un evaluador dice que los tres comparten un tema: cada arquitectura introduce debilidades que no vienen de errores de código, sino de la forma del diseño. La arquitecta de seguridad tiene que encontrar y reducir esas debilidades según el tipo de arquitectura, y decidir qué corregir, qué compensar y qué aceptar.
+:::
 
 ## Lo que necesita saber
 ### Evaluar arquitecturas, no solo código
@@ -95,22 +129,30 @@ Los datos fluyen solo desde el control hacia el historiador de la DMZ. Los usuar
 
 Para la aplicación de facturación: escanear las imágenes en el pipeline, firmarlas, desplegarlas con un usuario no root y un sistema de archivos raíz de solo lectura, aplicar políticas de red para que los pods web solo accedan a los pods de la aplicación, guardar los secretos en la bóveda de la plataforma y restringir quién puede cambiar los ajustes del clúster. El acceso a la base de datos gestionada usa puntos finales privados y autenticación basada en identidad, no contraseñas compartidas.
 
-## Errores comunes
+### Comparación de hallazgos de arquitectura
 
+Una revisión de diseño debe registrar el activo afectado, el límite que se atravesó, la condición que permite la debilidad y la consecuencia para el negocio. «El almacenamiento en la nube es arriesgado» es demasiado general para orientar un cambio. «El bucket de exportación de facturación es accesible para una identidad que usan servicios no relacionados» identifica una ruta de acceso que una persona responsable puede probar. Distinga las limitaciones inherentes de los defectos de configuración. Puede que un controlador heredado no tenga una ruta segura para aplicar parches, mientras que una consola de administración expuesta quizá solo necesite una ruta restringida y una autenticación más sólida. El tratamiento puede variar, pero ambos hallazgos necesitan una persona responsable, una fecha límite y evidencia de que el control compensatorio funciona. Vuelva a evaluar después de cambios importantes, porque las nuevas integraciones pueden reabrir un límite que una revisión anterior había cerrado.
+
+:::predict Evidencia: el panel de la empresa de servicios públicos cruza desde TI corporativa a un entorno de control, mientras que el servicio de facturación incorpora contenedores y una base de datos administrada. ¿Qué debe verificar primero la persona evaluadora?
+Trace los flujos de datos y los límites de confianza de ambas arquitecturas antes de aceptar la configuración de los componentes como garantía. Para la empresa de servicios públicos, verifique la ruta del historiador, el límite OT y la independencia de las funciones de seguridad. Para facturación, revise la identidad del contenedor, la procedencia de la imagen, los privilegios de ejecución, el acceso a la base de datos y la cobertura de auditoría. Clasifique cada hallazgo según su impacto operativo y pruebe el control pertinente en el límite.
+:::
+
+:::warning Errores comunes
 - **Suponer que un buen código elimina el riesgo de arquitectura.** Los fallos de diseño persisten.
 - **Tratar la OT como si fuera TI.** El parcheo y el escaneo pueden romper procesos. La seguridad va primero.
 - **Confiar en el proveedor de nube para todo.** La configuración del cliente sigue siendo su responsabilidad.
 - **Ignorar la agregación y la inferencia.** Los elementos individuales parecen inofensivos.
 - **Lanzar dispositivos IoT con contraseñas compartidas por defecto.** Los atacantes construyen botnets con ellos.
 - **Pasar por alto los planos de gestión.** Las consolas y los orquestadores tienen mucho poder.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique debilidades arquitectónicas en un escenario de TI, OT, nube, contenedores o IoT.
 - Elija mitigaciones como la segmentación, la DMZ, el acceso remoto sólido, las actualizaciones firmadas y el escaneo de imágenes.
 - Explique la agregación, la inferencia y los canales encubiertos.
 - Conoce los modelos de servicio y de despliegue de la nube y el modelo de responsabilidad compartida.
 - Seleccione controles compensatorios para sistemas que no se pueden parchear.
+:::
 
 ## Resumen
 

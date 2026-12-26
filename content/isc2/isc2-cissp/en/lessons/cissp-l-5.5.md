@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An external auditor tests segregation of duties at a distribution company. She finds an employee who moved from accounts payable to treasury two years ago. The employee still holds the payables role, which can create and edit suppliers, and now also has the treasury role, which can release payments. One person can create a fake supplier and pay it. Nobody did anything wrong on purpose: the mover process added the new access and never removed the old. The auditor also finds 40 service accounts with no owner and a domain admin account shared by three people. The CIO asks for a lifecycle redesign that fixes all three findings.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,26 @@ Service: 40 orphaned service accounts assigned owners or disabled; secrets rotat
 | Service accounts with named owner | 0 of 40 | 100% |
 | SoD conflicts open | 12 | 0, or documented exception with compensating control |
 
-## Common pitfalls
+:::predict An employee changes from accounts payable to treasury, and the new role grants payment release before the old role is removed. What should the access owner require?
+Run the separation-of-duties check before the new grant becomes effective, and remove the accounts payable permissions as part of the same controlled move. The employee should not retain both capabilities during a routine handover simply because the systems update at different times. If business operations need a short transition, the manager and control owner should approve a dated exception with a named reviewer and compensating oversight. The identity workflow should track each target system’s completion, not just the central directory change. Keep the request, approvals, conflict check, provisioning results, and removal evidence together. A periodic access review can find stale rights, but it does not replace prompt mover processing. If the new role is delayed because of a conflict, route the case to the owner who can decide whether to redesign the duties or approve a constrained exception. At the end date, automatically remove the exception and verify the old permission is absent. This preserves accountability while preventing privilege accumulation across job changes.
+:::
 
+:::warning Common pitfalls
 - **Adding access on move without removing old access.** It is the main source of privilege creep.
 - **Deleting accounts immediately at leave.** Disable first so audit trails and data transfer are possible.
 - **Rubber-stamp reviews.** Make reviews readable, focused and enforced.
 - **Shared admin accounts.** They remove accountability; use named accounts and PAM.
 - **Orphaned service accounts.** Every service account needs an owner.
 - **Ignoring non-HR identities.** Contractors, vendors and bots need lifecycle rules too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe joiner, mover and leaver processes and their controls.
 - Explain privilege creep and how mover processes and reviews prevent it.
 - Design account access reviews for user, privileged and service accounts.
 - Apply PAM, JIT elevation and separation of duties to privileged access.
 - Manage service accounts securely.
+:::
 
 ## Summary
 

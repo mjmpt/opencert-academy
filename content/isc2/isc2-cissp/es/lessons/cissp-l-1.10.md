@@ -1,14 +1,43 @@
 ---
 id: cissp-l-1.10
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.10
 lang: es
-title: "Modelado de amenazas: STRIDE, PASTA, árboles de ataque y cuándo modelar"
-summary: "Qué es el modelado de amenazas, los métodos principales y cómo una revisión de diseño convierte las amenazas en requisitos."
+title: 'Modelado de amenazas: STRIDE, PASTA, árboles de ataque y cuándo modelar'
+summary: Qué es el modelado de amenazas, los métodos principales y cómo una revisión de diseño convierte las amenazas en requisitos.
+origin: ai-draft
+sources:
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+  title: Threat Modeling Cheat Sheet (OWASP)
+  checked: 2026-11-23
+  expect:
+  - threat modeling
+  - stride
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: Threat Modeling (OWASP Community)
+  checked: 2026-11-23
+  expect:
+  - threat modeling
+- url: https://csrc.nist.gov/glossary/term/threat_modeling
+  title: Threat modeling (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - threat model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de una empresa fintech está a punto de empezar a construir una aplicación móvil que permite a los clientes vincular cuentas bancarias y mover dinero. El responsable de producto pide una revisión de seguridad "antes del lanzamiento". La responsable de seguridad propone algo más temprano: un taller de modelado de amenazas de un día durante el diseño, cuando cambiar la arquitectura todavía cuesta poco. Los desarrolladores tienen dudas, porque suponen que modelar significa escribir documentos largos. La responsable tiene que demostrar cómo una sesión breve y estructurada encuentra problemas reales, produce una lista corta de acciones y mantiene el modelo actualizado.
+:::
 
 ## Lo que necesita saber
 ### Qué es el modelado de amenazas
@@ -124,22 +153,72 @@ La rama más barata para un atacante suele ser un fallo en la API. Eso indica qu
 
 Registre cada riesgo aceptado con su responsable. Cree tickets para las mitigaciones. Añada pruebas para cada amenaza alta. Revise el modelo cuando cambie el diseño o cuando una nueva función toque un límite de confianza. Mantenga la sesión breve, unas dos horas para una función y un día para un sistema.
 
-## Errores comunes
+:::predict Evidencia: el diseño de banca móvil incluye una aplicación externa, un servicio de identidad, una API de pagos y una conexión bancaria. La API de pagos acepta solicitudes de la aplicación y modifica saldos de cuentas. ¿Qué límite de diseño requiere primero una acción concreta de revisión?
+El equipo debe trazar el límite de confianza entre la aplicación y la API de pagos, identificar el cambio de saldo como una operación de alto impacto y verificar que el servidor aplique la autenticación de identidad, la autorización para la cuenta específica y un estado de transacción válido. El diagrama debe mostrar dónde los datos pasan del dispositivo del cliente a servicios con autoridad. La interfaz del cliente puede orientar a una persona, pero no puede ser la autoridad final para mover dinero. Registre las comprobaciones previstas como requisitos y asigne responsables antes de la implementación. Revise después el modelo cuando cambie el flujo o las responsabilidades del servicio. Aquí, un modelo de amenazas convierte un flujo concreto en decisiones de diseño comprobables, en lugar de una petición general de «proteger la aplicación».
+:::
 
+```oca-lab
+{
+  "id": "cissp-110-model-branch",
+  "type": "branch",
+  "title": "Revisar un flujo de movimiento de dinero",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El diseño muestra una aplicación móvil que envía una solicitud de transferencia a una API de pagos. El cliente proporciona un identificador de cuenta y un importe. ¿Qué debe verificar el equipo en este límite de confianza?",
+      "choices": [
+        {
+          "label": "La pantalla del cliente es suficiente porque la persona ya inició sesión.",
+          "verdict": "avoid",
+          "outcome": "El diseño deja sin verificar una comprobación importante.",
+          "explain": "Los datos y controles proporcionados por el cliente requieren validación en el servidor."
+        },
+        {
+          "label": "Exija al servicio que autentique a la persona y autorice la cuenta solicitada antes de aceptar una transferencia.",
+          "verdict": "best",
+          "outcome": "El modelo especifica comprobaciones que corresponden al lado del servicio.",
+          "explain": "El límite es el punto donde el servicio debe hacer cumplir la decisión.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El servicio comprueba la identidad y el acceso a la cuenta. ¿Qué debe registrar el equipo a continuación?",
+      "choices": [
+        {
+          "label": "Cerrar el modelo porque la API está detrás de un límite de red.",
+          "verdict": "avoid",
+          "outcome": "El flujo de negocio queda sin una revisión documentada.",
+          "explain": "Un límite de red no sustituye la autorización en el servicio."
+        },
+        {
+          "label": "Documente las comprobaciones de autorización y estado de transacción previstas como requisitos con responsables asignados.",
+          "verdict": "best",
+          "outcome": "El modelo se vuelve práctico y revisable.",
+          "explain": "Los responsables pueden implementar y verificar las decisiones de diseño."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Modelar demasiado tarde.** Una vez publicado, cambiar el diseño es caro.
 - **Centrarse en las herramientas y los diagramas en lugar de en las amenazas.** El objetivo son los hallazgos y las acciones.
 - **Omitir los límites de confianza.** Sin ellos, el análisis carece de estructura.
 - **Dejar fuera a los desarrolladores.** Ellos conocen los flujos reales.
 - **No actualizar nunca el modelo.** Un modelo desfasado da una falsa sensación de tranquilidad.
 - **Tratar las categorías de STRIDE como una puntuación.** Enumeran tipos de amenaza, no gravedad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocie una amenaza descrita con la categoría STRIDE y con la propiedad que vulnera.
 - Sabe para qué sirven PASTA, DREAD, los árboles de ataque y LINDDUN.
 - Sitúa el modelado de amenazas al principio del diseño y describe sus entradas y salidas.
 - Identifique en un diagrama los límites de confianza, los puntos de entrada y los activos.
 - Elija la mitigación que atiende la amenaza en el diseño, no un parche añadido al final.
+:::
 
 ## Resumen
 

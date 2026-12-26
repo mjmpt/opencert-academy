@@ -1,14 +1,38 @@
 ---
 id: cissp-l-5.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.4
 lang: es
-title: "Implementar y gestionar mecanismos de autorización"
-summary: "Cómo funcionan RBAC, el control de acceso basado en reglas, MAC, DAC, ABAC y el control de acceso basado en riesgo, dónde encaja cada uno y cómo gestionar la autorización a gran escala sin que los roles se multipliquen."
+title: Implementar y gestionar mecanismos de autorización
+summary: Cómo funcionan RBAC, el control de acceso basado en reglas, MAC, DAC, ABAC y el control de acceso basado en riesgo, dónde encaja cada
+  uno y cómo gestionar la autorización a gran escala sin que los roles se multipliquen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/162/upd2/final
+  title: SP 800-162, Guide to Attribute Based Access Control (NIST)
+  checked: 2026-11-25
+  expect:
+  - attribute based access control
+- url: https://csrc.nist.gov/glossary/term/role_based_access_control
+  title: Role-based access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de trading con 2.000 empleados descubre que su modelo de roles ha crecido hasta 4.000 roles. Cada excepción se convirtió en un rol nuevo: "Trader UE con lectura de investigación de Asia", "Trader UE con lectura de investigación de Asia, temporal". Las revisiones de acceso tardan meses, los responsables aprueban sin leer y los auditores no pueden saber quién puede hacer qué. Al mismo tiempo, la empresa quiere comprobaciones adicionales para las operaciones de alto valor que se realizan desde ubicaciones inusuales. El responsable de identidad debe proponer un modelo que mantenga roles para los casos habituales, resuelva los casos excepcionales sin crear roles nuevos y se adapte al riesgo en tiempo real.
+:::
 
 ## Lo que necesita saber
 ### La autorización en una frase
@@ -85,22 +109,26 @@ Los 4.000 roles se reducen a unos 120. Las excepciones se convierten en atributo
 4. La política lo permite porque el trader tiene un derecho activo de investigación de Asia y un dispositivo gestionado.
 5. La decisión se registra junto con los atributos utilizados.
 
-## Errores comunes
+:::predict Una persona operadora de bolsa tiene un derecho de acceso vigente a informes regionales de investigación, pero la solicitud de acceso procede de un dispositivo no administrado. La política permite el acceso basándose únicamente en ese derecho. ¿Qué debería cambiar la persona responsable de la política?
+Exija tanto un derecho de acceso válido como un estado de dispositivo aceptable para este informe sensible. La política debe evaluar el sujeto, el objeto, la acción y los atributos pertinentes del entorno; luego debe denegar la solicitud o exigir una verificación adicional si el dispositivo no está administrado. El derecho debe tener una persona responsable, una justificación de negocio y una fecha de vencimiento. El registro de decisión debe guardar los atributos y la versión de la política utilizados, sin incluir valores sensibles innecesarios. Antes del despliegue, la persona responsable debe probar un caso permitido y otro denegado con identidades representativas. Revise esos resultados con la persona responsable de los datos de investigación, porque la política técnica no puede decidir si un derecho de negocio es apropiado. Un rol amplio puede servir para el acceso habitual, pero una excepción no debe eludir silenciosamente la condición del dispositivo. Si una necesidad de negocio exige acceso desde un dispositivo no administrado, documente la excepción y añada un control compensatorio, como acceso de solo lectura o un entorno de trabajo administrado y aprobado. Vuelva a revisar la excepción cuando venza, en lugar de renovarla por defecto.
+:::
 
+:::warning Errores comunes
 - **Crear un rol para cada excepción.** Lleva a la proliferación de roles; use atributos para las excepciones.
 - **Usar DAC para datos sensibles.** Los propietarios comparten en exceso y el malware hereda los derechos.
 - **Desplegar ABAC con malos datos de atributos.** Los atributos erróneos dan decisiones erróneas.
 - **Ignorar la separación de funciones en el diseño de roles.** Los roles en conflicto en una sola persona facilitan el fraude.
 - **Crear reglas basadas en riesgo tan estrictas que los usuarios buscan atajos.** Ajústelas con datos reales.
 - **No revisar nunca las políticas.** Los roles y las reglas se alejan del negocio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique los modelos DAC, MAC, RBAC, basado en reglas, ABAC y basado en riesgo a partir de una descripción.
 - Elija un modelo para un escenario y explique las compensaciones.
 - Explique la proliferación de roles y cómo ABAC la reduce.
 - Describa los puntos de decisión y de aplicación de políticas.
 - Aplique la separación de funciones en el diseño de la autorización.
+:::
 
 ## Resumen
 

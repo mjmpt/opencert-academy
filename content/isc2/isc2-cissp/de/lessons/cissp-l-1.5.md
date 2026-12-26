@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.5
 lang: de
-title: "Untersuchungsarten: administrative, strafrechtliche, zivilrechtliche, behördliche und Industriestandard-Untersuchungen"
-summary: "Die fünf Untersuchungsarten, ihr Beweismaßstab, wer sie leitet und wie die Art der Untersuchung den Umgang mit Beweismitteln verändert."
+title: 'Untersuchungsarten: administrative, strafrechtliche, zivilrechtliche, behördliche und Industriestandard-Untersuchungen'
+summary: Die fünf Untersuchungsarten, ihr Beweismaßstab, wer sie leitet und wie die Art der Untersuchung den Umgang mit Beweismitteln verändert.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/86/final
+  title: SP 800-86, Integrating Forensic Techniques into Incident Response (NIST)
+  checked: 2026-11-23
+  expect:
+  - forensic
+- url: https://csrc.nist.gov/glossary/term/chain_of_custody
+  title: Chain of custody, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - chain of custody
+- url: https://csrc.nist.gov/glossary/term/digital_forensics
+  title: Digital forensics (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - forensics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Finanzmanager eines Fertigungsunternehmens steht im Verdacht, Zahlungen an eine Scheinfirma genehmigt zu haben. Der CFO will Antworten bis Freitag. Die Personalabteilung möchte wissen, ob sie ihn freistellen soll. Die interne Revision verlangt sein Postfach. Der Chefjustiziar warnt, dass bei einer späteren Zivilklage oder Übergabe an die Polizei nachlässig erhobene Daten verworfen werden könnten. Zugleich hat eine unbeteiligte Aufsichtsbehörde auf formellem Weg Protokolle zu einem anderen System angefordert. Vier verschiedene Untersuchungen, vier verschiedene Beweismaßstäbe, vier verschiedene Adressaten. Die Sicherheitsmanagerin muss wissen, welche Art von Untersuchung sie unterstützt, bevor jemand eine Tastatur berührt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,22 +123,30 @@ Der bei der Erhebung festgehaltene Hash ermöglicht es später jedem nachzuweise
 
 Eine behördliche Anfrage hat eine Frist und einen festgelegten Umfang. Bestätigen Sie die Zuständigkeit mit der Rechtsabteilung, erheben Sie nur das, was im Umfang liegt, liefern Sie im geforderten Format und bewahren Sie eine Kopie des Übermittelten auf. Geben Sie keine unbeteiligten Daten heraus.
 
-## Häufige Fehler
+### Die Beweisgrenze einhalten
 
+Der Finanzmanager bittet den Analysten, ein vollständiges Postfach zu kopieren, bevor die Rechtsberatung den relevanten Zeitraum oder die betroffenen Personen festgelegt hat. Der Analyst sollte das Postfach vor der routinemäßigen Löschung sichern, Sicherungszeitpunkt und Quelle vermerken und die Rechtsberatung um Freigabe einer eingegrenzten Erfassung bitten. Eine zeitnahe Dokumentation sollte festhalten, wer die Daten erfasst hat, mit welcher Methode, ob sie übertragen wurden und wer auf die Arbeitskopie zugegriffen hat. Die Personalabteilung kann das für ihre Richtlinienprüfung ausgewählte Material erhalten, während eine Aufsichtsbehörde nur Unterlagen bekommt, die ihrer formellen Anforderung entsprechen. Wird die Weiterleitung an die Strafverfolgung verfolgt, sollte das Unternehmen sich mit der Rechtsberatung und den Ermittlern abstimmen, statt mehrere Teams dasselbe Original verändern zu lassen. Diese Abfolge sichert Verfügbarkeit und Nachvollziehbarkeit und hält zugleich jede Untersuchung innerhalb ihrer Befugnisse.
+
+:::predict Die Aufsichtsbehörde fordert Postfachunterlagen an, während die Personalabteilung Disziplinarmaßnahmen erwägt. Wer sollte die jeweilige Untersuchung leiten, und wie sollte der Sicherheitsanalyst reagieren?
+Das zuständige Team der Aufsichtsbehörde leitet die aufsichtsrechtliche Untersuchung, während die Personalabteilung die arbeitsrechtliche Prüfung leitet. Der Analyst klärt Umfang und Befugnis der Anforderung mit der Rechtsberatung, sichert relevante Unterlagen, dokumentiert Erfassung und Zugriff und gibt nur freigegebenes Material heraus. Der Analyst führt die Untersuchungen nicht zusammen und stellt keine Schuld fest.
+:::
+
+:::warning Häufige Fehler
 - **Beginnen, bevor die Untersuchungsart feststeht.** Die Art bestimmt Befugnisse, Beweismaßstäbe und den Kreis der Eingeweihten.
 - **Originalmedien untersuchen.** Das Starten eines sichergestellten Laptops verändert Zeitstempel und kann Beweise zerstören.
 - **Lückenhafte Beweismittelkette.** Eine nicht protokollierte Übergabe kann gute Beweise unbrauchbar machen.
 - **Zu spät erheben.** Automatische Löschung und Log-Rotation vernichten Daten. Verhängen Sie frühzeitig einen Legal Hold.
 - **Datenschutzregeln ignorieren.** Das Lesen privater E-Mails oder Durchsuchen eines privaten Telefons ohne Befugnis kann Haftung auslösen.
 - **Sicherheitspersonal als Polizei behandeln.** Mitarbeitende sichern und unterstützen. Strafverfolgungsbehörden führen strafrechtliche Ermittlungen und Beschlagnahmen durch.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie anhand eines Szenarios die richtige Untersuchungsart und den passenden Beweismaßstab.
 - Wissen Sie, dass Strafverfahren die strengste Beweismittelbehandlung und den höchsten Beweismaßstab verlangen.
 - Wenden Sie forensische Grundlagen an: zuerst sichern, auf Kopien arbeiten, hashen, Beweismittelkette, Reihenfolge der Flüchtigkeit.
 - Ordnen Sie Legal Holds und eDiscovery zivilrechtlichen Verfahren zu.
 - Wählen Sie Antworten, die Rechts- und Personalabteilung einbinden und die Gerichtsverwertbarkeit schützen.
+:::
 
 ## Zusammenfassung
 

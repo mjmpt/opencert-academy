@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer lost its main data center to a flood for five days last year. The disruption cost sales, triggered penalty clauses with delivery partners and damaged trust. The board now asks for a continuity plan, but nobody can say how long each process can really be offline, which systems come back first, or how much data the company can afford to lose. The security manager is asked to lead the early stage: set the scope, run a business impact analysis and turn its results into measurable continuity requirements.
+:::
 
 ## What you need to know
 
@@ -130,22 +130,30 @@ An RPO of 15 minutes eliminates nightly tape backup as the only protection. It p
 
 The approved targets feed the recovery strategy choices, the disaster recovery plan, supplier agreements (service level agreements must match the RTO) and the test program. Review the BIA yearly and when processes change.
 
-## Common pitfalls
+### Turning impact into a recovery requirement
 
+The claims owner maps the payment workflow, its people, data, suppliers and supporting services. The six-hour limit is a business tolerance, so it becomes an RTO no greater than six hours. The fifteen-minute transaction limit becomes an RPO no greater than fifteen minutes. The team then checks dependencies: a payment service may be ready while identity, network connectivity or a settlement partner is not. A recovery exercise should measure the whole business process, record actual restoration time and data point, and assign corrective actions where either target is missed.
+
+:::predict The claims team can tolerate no more than six hours without its payment service, and can recreate at most fifteen minutes of transactions. Which recovery targets should the team record?
+Set the RTO at six hours or less and the RPO at fifteen minutes or less. Confirm that the business owner accepts both targets and that the recovery design can meet them. These values describe different limits: elapsed restoration time and the age of recoverable data.
+:::
+
+:::warning Common pitfalls
 - **Skipping the BIA and buying technology first.** You end up with a hot site for a payroll system and nothing for the order line.
 - **Confusing RTO with MTD.** RTO is a target set below the MTD to leave margin.
 - **Letting IT set the targets.** The business owns impact and tolerance. IT advises on feasibility.
 - **Ignoring dependencies.** A restored application with no identity service or DNS is still down.
 - **Forgetting people and premises.** A plan that restores servers but has no space or staff to use them fails.
 - **Treating the plan as finished.** Business changes make old BIAs wrong.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define BC, DR, BIA, MTD, RTO, RPO and WRT, and calculate with them.
 - Know that the BIA comes before strategy selection and that business owners set the targets.
 - Prioritize processes by impact and shortest tolerable downtime, with dependencies considered.
 - Recognize management commitment and scope as the first steps.
 - Choose answers that tie requirements to business impact, not to technology preferences.
+:::
 
 ## Summary
 

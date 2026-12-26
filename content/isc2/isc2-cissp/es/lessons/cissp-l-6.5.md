@@ -1,14 +1,38 @@
 ---
 id: cissp-l-6.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-6.5
 lang: es
-title: "Realizar o facilitar auditorías de seguridad"
-summary: "Auditorías internas, externas y de terceros, desde la planificación hasta el informe, evidencias de auditoría y muestreo, independencia del auditor, y cómo se usan los informes SOC 1, SOC 2 y SOC 3 y los exámenes Tipo I y Tipo II."
+title: Realizar o facilitar auditorías de seguridad
+summary: Auditorías internas, externas y de terceros, desde la planificación hasta el informe, evidencias de auditoría y muestreo, independencia
+  del auditor, y cómo se usan los informes SOC 1, SOC 2 y SOC 3 y los exámenes Tipo I y Tipo II.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/audit
+  title: Audit (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - audit
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: SP 800-53A Rev. 5, Assessing Security and Privacy Controls (NIST)
+  checked: 2026-11-25
+  expect:
+  - assessing security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software vende una plataforma de RR. HH. en la nube a grandes empleadores. Cada cliente empresarial envía un cuestionario de seguridad de 300 preguntas, y dos de ellos quieren enviar a sus propios auditores a las instalaciones. El director comercial calcula que la empresa dedica una persona a tiempo completo al año a responder cuestionarios. Al mismo tiempo, la propia empresa depende de un proveedor de alojamiento en la nube y de un procesador de nóminas, y nunca ha revisado sus informes de auditoría. El CISO propone dos cambios: encargar un examen SOC 2 Tipo II independiente para dar a los clientes un único informe de confianza, y empezar a revisar los informes SOC de los proveedores críticos de la empresa.
+:::
 
 ## Lo que necesita saber
 ### Qué es una auditoría
@@ -96,22 +120,76 @@ Subcontratada: la colocación del centro de datos queda excluida del alcance -> 
   informe de ese proveedor
 ```
 
-## Errores comunes
+### Comprobar si el informe de un proveedor abarca el servicio
 
+Un procesador de nómina envía a la empresa de la plataforma de RR. HH. un informe SOC 2 Type II. El título parece pertinente, pero la persona encargada de compras revisa la descripción del servicio y descubre que el informe abarca la plataforma nacional de nómina del procesador, no el servicio de identidad independiente que usa el personal de la empresa. El período del informe termina dos meses antes de la revisión actual. Una de las revisiones de acceso muestreadas también presenta una excepción, y el informe incluye MFA administrada por el cliente como un control complementario de la entidad usuaria. La persona revisora registra en la evaluación del proveedor la brecha de alcance, la diferencia de período, la excepción y la responsabilidad del cliente. La persona responsable de compras solicita al procesador evidencia de aseguramiento para el servicio de identidad y el estado de la excepción de la revisión de acceso. Dentro de la empresa, se verifica el proceso propio de MFA de la plataforma de RR. HH. Esta revisión no trata la opinión del auditor como garantía general para todos los servicios del proveedor. Relaciona la evidencia de aseguramiento con el servicio concreto en uso y con los controles que el cliente aún debe operar. La persona revisora guarda el informe y las notas de evaluación en el expediente del proveedor para que, en una renovación posterior, se puedan comparar los mismos límites del servicio y los asuntos pendientes.
+
+:::predict El informe Type II del procesador de nómina abarca su plataforma nacional, pero la plataforma de RR. HH. también depende de un servicio de identidad independiente que queda fuera del alcance. ¿Puede compras considerar que el informe ofrece aseguramiento para ambos servicios?
+No. Registre el alcance indicado en el informe y solicite evidencia adecuada para el servicio de identidad. Revise también el período, las excepciones y los controles complementarios de la entidad usuaria, y luego verifique internamente el control de MFA a cargo del cliente. Un informe independiente solo respalda conclusiones sobre los servicios y controles que realmente abarca.
+:::
+
+```oca-lab
+{
+  "id": "cissp-65-supplier-report-branch",
+  "type": "branch",
+  "title": "Revisar el alcance del aseguramiento de un proveedor",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Un procesador de nómina proporciona un informe SOC 2 Type II que abarca su plataforma nacional de nómina. La plataforma de RR. HH. también usa un servicio de identidad independiente que el informe omite. ¿Cuál es la evaluación adecuada?",
+      "choices": [
+        {
+          "label": "Considere que el informe cubre todos los servicios que vende el procesador porque ambos servicios tienen el mismo proveedor.",
+          "verdict": "avoid",
+          "outcome": "La evaluación afirma que existe aseguramiento más allá del alcance del informe.",
+          "explain": "La relación con un proveedor no demuestra que se haya examinado un servicio omitido. La conclusión debe basarse en la declaración de alcance."
+        },
+        {
+          "label": "Registre la brecha de alcance y solicite evidencia de aseguramiento para el servicio de identidad antes de ampliar la conclusión.",
+          "verdict": "best",
+          "outcome": "La revisión del proveedor relaciona la evidencia con los servicios que realmente se usan.",
+          "explain": "El alcance del informe limita lo que respalda su opinión. Se necesita evidencia del servicio de identidad independiente para evaluar esa dependencia.",
+          "next": "controls"
+        }
+      ]
+    },
+    "controls": {
+      "prompt": "El informe enumera MFA administrada por el cliente como control complementario de la entidad usuaria e incluye una excepción en una revisión de acceso. ¿Qué debe hacer el cliente a continuación?",
+      "choices": [
+        {
+          "label": "Suponga que el auditor probó la MFA del cliente y cierre la excepción porque la opinión general no contiene salvedades.",
+          "verdict": "avoid",
+          "outcome": "Un control a cargo del cliente y una excepción informada quedan sin examinar.",
+          "explain": "Los controles complementarios de la entidad usuaria siguen siendo responsabilidad del cliente. Una opinión general no elimina las excepciones de pruebas individuales."
+        },
+        {
+          "label": "Verifique su propio proceso de MFA y solicite al proveedor el estado de corrección de la excepción.",
+          "verdict": "best",
+          "outcome": "Se da seguimiento a las responsabilidades tanto del cliente como del proveedor.",
+          "explain": "El cliente debe operar los controles complementarios. Antes de completar la evaluación del proveedor, también se debe conocer el estado y el impacto de la excepción."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Tratar un informe Tipo I como prueba de funcionamiento.** Solo cubre el diseño en un momento concreto.
 - **Archivar los informes SOC de los proveedores sin leerlos.** Las excepciones y los controles de entidad usuaria importan.
 - **Ignorar las organizaciones subcontratadas excluidas del alcance.** Parte del servicio puede quedar fuera del informe.
 - **Auditores que auditan su propio trabajo.** La independencia es lo que da valor a la auditoría.
 - **Aportar declaraciones en lugar de evidencias del sistema.** Los auditores necesitan evidencias fiables y fechadas.
 - **No seguir los hallazgos de auditoría hasta su cierre.** El seguimiento forma parte del ciclo de auditoría.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue las auditorías internas, externas y de terceros, y quién depende de cada una.
 - Describa el proceso de auditoría, la calidad de las evidencias y el muestreo.
 - Compare SOC 1, SOC 2 y SOC 3, y Tipo I frente a Tipo II.
 - Explique cómo revisar el informe SOC de un proveedor, incluidos los controles de entidad usuaria y las organizaciones subcontratadas.
 - Describa cómo facilitar una auditoría de forma eficaz.
+:::
 
 ## Resumen
 

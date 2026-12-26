@@ -1,14 +1,57 @@
 ---
 id: cissp-l-4.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.3
 lang: zh-hans
-title: "实施安全通信通道"
-summary: "保护语音、视频和协作服务，借助 VPN、ZTNA 和堡垒机实现远程访问，使用 TLS 和 IPsec 保护数据通信，管理第三方连接，并保护虚拟化网络与云网络。"
+title: 实施安全通信通道
+summary: 保护语音、视频和协作服务，借助 VPN、ZTNA 和堡垒机实现远程访问，使用 TLS 和 IPsec 保护数据通信，管理第三方连接，并保护虚拟化网络与云网络。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4303.html
+  title: RFC 4303, IP Encapsulating Security Payload (IETF)
+  checked: 2026-12-12
+  expect:
+  - inner IP header
+- url: https://www.rfc-editor.org/rfc/rfc4302.html
+  title: RFC 4302, IP Authentication Header (IETF)
+  checked: 2026-12-12
+  expect:
+  - origin authentication
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: SP 800-52 Rev. 2, Guidelines for TLS Implementations (NIST)
+  checked: 2026-11-25
+  expect:
+  - transport layer security
+- url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+  title: SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)
+  checked: 2026-11-25
+  expect:
+  - ipsec
+- url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  title: SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - telework
+- url: https://csrc.nist.gov/pubs/sp/800/58/final
+  title: SP 800-58, Security Considerations for Voice Over IP Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - voice over ip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在一次险些酿成事故的事件后检查其通信通道。一家维护供应商通过一条长期存在的站点到站点 VPN 连接仓库传送带控制器，而该 VPN 使其能够访问整个内部网络。远程员工使用一台存在已知漏洞的旧版 SSL VPN 设备。董事会会议运行在一个安全团队从未审查过的视频服务上，而呼叫中心的 VoIP 流量与用户电脑共享同一个扁平网络。首席信息安全官要求安全架构师提交一份设计文档，覆盖每一条通道：谁使用它、它保护什么，以及它需要哪些控制措施。
+:::
 
 ## 核心知识
 
@@ -97,22 +140,26 @@ NIST SP 800-46 涵盖远程办公和远程访问，包括未受管理的个人�
 
 团队对其公共端点进行扫描，修复所有支持 TLS 1.0 或 1.1、使用弱密码套件或证书即将到期的端点，并将证书到期纳入监控。内部服务同样需要检查，因为攻击者一旦进入内部，往往会在管理接口和内部 API 上发现从未被扫描过的旧协议。每项发现都在整改跟踪表中指定负责人和期限，并且每季度重复一次扫描，以防止新服务逐渐退回到弱配置。
 
-## 常见误区
+:::predict 供应商维护工单申请在 四小时的维护时段内访问一台传送带控制器，但当前 VPN 也为供应商提供了通往办公系统的路由。架构师应批准哪种连接方式？
+批准通过 OT-DMZ 中的堡垒机或 ZTNA 网关建立限时应用连接。逐一登记供应商工程师姓名，要求使用 MFA，只允许访问控制器管理服务，并记录管理会话。工单应注明系统负责人、维护时段、允许执行的任务，以及有权终止访问的联系人。时段结束后，网关应自动撤销授权。单次维护任务不足以证明永久开放宽泛 VPN 路由是合理的。如果控制器不支持应用代理，则保留 VPN，但将其置于专用区域，并过滤目标地址和端口。工作完成后，检查路由和日志。此设计在连接边界落实最小权限，并留下证据，证明访问符合已批准的工作范围。
+:::
 
+:::warning 常见误区
 - **向供应商授予长期、覆盖整个网络的 VPN 访问权限。** 应将其限制在特定系统和时间窗口内。
 - **误以为 AH 会加密。** AH 验证完整性和来源。如需保密，应为 ESP 启用加密。
 - **将远程桌面直接暴露在互联网上。** 应使用带 MFA 的网关。
 - **VPN 设备未打补丁。** 它们面向互联网，是常见的攻击目标。
 - **忽视协作平台的设置。** 录制、留存和外部共享的默认设置会导致数据泄露。
 - **忘记虚拟网络。** 虚拟机之间的流量同样需要分段和日志记录。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 为 VoIP、视频和协作通道选择控制措施。
 - 比较远程访问方式：VPN、ZTNA、远程桌面网关和堡垒机。
 - 了解 IPsec 的组件和模式，以及 TLS 配置原则。
 - 设计最小权限、有时限、受监控的第三方访问方案。
 - 将分段和加密应用于虚拟化网络和云网络。
+:::
 
 ## 总结
 

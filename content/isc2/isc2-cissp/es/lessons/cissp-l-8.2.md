@@ -1,14 +1,43 @@
 ---
 id: cissp-l-8.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.2
 lang: es
-title: "Controles de seguridad en los ecosistemas de desarrollo de software"
-summary: "Proteger todo el ecosistema de desarrollo: lenguajes y bibliotecas, conjuntos de herramientas y IDE, entornos de ejecución, pipelines de CI/CD, gestión del código fuente y repositorios, integración con SOAR y pruebas de seguridad de aplicaciones como SAST, DAST, SCA e IAST."
+title: Controles de seguridad en los ecosistemas de desarrollo de software
+summary: 'Proteger todo el ecosistema de desarrollo: lenguajes y bibliotecas, conjuntos de herramientas y IDE, entornos de ejecución, pipelines
+  de CI/CD, gestión del código fuente y repositorios, integración con SOAR y pruebas de seguridad de aplicaciones como SAST, DAST, SCA e IAST.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/204/d/final
+  title: SP 800-204D, Software Supply Chain Security in DevSecOps CI/CD Pipelines (NIST)
+  checked: 2026-11-25
+  expect:
+  - software supply chain
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: Source Code Analysis Tools (OWASP)
+  checked: 2026-11-25
+  expect:
+  - source code analysis
+- url: https://csrc.nist.gov/glossary/term/software_composition_analysis
+  title: Software composition analysis (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - composition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software descubre que un atacante obtuvo acceso a su servidor de compilación a través de una cuenta de prueba olvidada, insertó unas cuantas líneas en el script de compilación y distribuyó a los clientes una actualización con una puerta trasera. El código de la aplicación estaba limpio; el pipeline no lo estaba. Un mes después, roban el portátil de un desarrollador que tenía un repositorio clonado y claves de nube guardadas. El CISO concluye que asegurar la aplicación no basta. Hay que proteger todo el ecosistema que la produce, desde el editor del portátil de un desarrollador hasta el despliegue en producción, porque los atacantes van al punto más débil.
+:::
 
 ## Lo que necesita saber
 ### El ecosistema de desarrollo
@@ -93,22 +122,28 @@ Automatización: SOAR revoca cualquier clave encontrada por el escaneo de secret
 
 La cuenta de prueba olvidada ya no existe, los servidores de compilación se reconstruyen con frecuencia y cualquier cambio en el script de compilación necesita una solicitud de incorporación de cambios revisada. Aunque un atacante alterara una compilación, producción rechazaría los artefactos sin una firma válida y sin una procedencia válida.
 
-## Errores comunes
+:::predict Un registro de compilación contiene el valor de una credencial después de un fallo de la canalización. ¿Cuál es la respuesta inmediata?
+Restrinja el acceso al registro expuesto, revoque o cambie la credencial mediante el proceso aprobado para secretos e investigue dónde se usó. Elimine el valor de los registros conservados cuando la política lo permita, corrija la canalización para evitar futuras divulgaciones y documente el incidente. Ocultar el valor en pantalla no lo vuelve seguro.
+:::
 
+Un ecosistema de desarrollo debe facilitar el camino confiable y hacer visible el camino riesgoso. La empresa puede definir qué repositorios, agentes de compilación y almacenes de artefactos están aprobados, y asignar personas responsables de mantener esos límites. Los permisos de los repositorios deben corresponder a las funciones laborales, y los cambios en las definiciones de canalización deben revisarse porque esos archivos controlan cómo se compila y publica el software. Los registros de compilación necesitan suficiente detalle para solucionar problemas e investigar, pero no deben incluir valores secretos. Un artefacto publicado debe poder rastrearse hasta su revisión de origen y su proceso de compilación, para que el personal de operaciones identifique qué está en ejecución. Las pruebas de seguridad deben ubicarse en etapas útiles de la canalización, con un tratamiento claro para los hallazgos que bloquean una publicación o requieren una excepción autorizada. La supervisión en ejecución sigue siendo necesaria, ya que las comprobaciones estáticas satisfactorias no permiten establecer cómo se comporta una aplicación en producción. Revise el ecosistema cuando cambien un equipo, una herramienta o el modelo de despliegue. Así se vincula la productividad de desarrollo con controles repetibles y se ofrece al personal de respuesta un registro confiable de la cadena de suministro de software.
+
+:::warning Errores comunes
 - **Proteger la aplicación pero no el pipeline.** Los atacantes van a los sistemas de compilación para llegar a todos los clientes.
 - **Secretos de larga duración en el código y en los pipelines.** Use gestores de secretos y credenciales de vida corta.
 - **Actualizaciones de dependencias sin revisar.** Los paquetes maliciosos o vulnerables entran en silencio.
 - **Confiar en una sola herramienta de pruebas.** SAST, DAST, SCA e IAST encuentran problemas distintos.
 - **Subidas directas a main.** La protección de ramas y las revisiones impiden los cambios de una sola persona.
 - **Ignorar los equipos de los desarrolladores y los complementos de IDE.** Contienen código y credenciales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique las partes del ecosistema de desarrollo y sus principales riesgos.
 - Elija controles para repositorios, pipelines de CI/CD, bibliotecas y entornos de ejecución.
 - Compare SAST, DAST, IAST y SCA.
 - Explique la firma de artefactos, la procedencia y la seguridad de la cadena de suministro de software.
 - Describa cómo la automatización de la seguridad y SOAR pueden apoyar el desarrollo.
+:::
 
 ## Resumen
 

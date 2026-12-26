@@ -1,14 +1,43 @@
 ---
 id: cissp-l-8.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.2
 lang: de
-title: "Sicherheitskontrollen in Softwareentwicklungs-Ökosystemen"
-summary: "Absicherung des gesamten Entwicklungsökosystems: Programmiersprachen und Bibliotheken, Toolsets und IDEs, Laufzeitumgebungen, CI/CD-Pipelines, Quellcodeverwaltung und Repositories, SOAR-Integration sowie Anwendungssicherheitstests wie SAST, DAST, SCA und IAST."
+title: Sicherheitskontrollen in Softwareentwicklungs-Ökosystemen
+summary: 'Absicherung des gesamten Entwicklungsökosystems: Programmiersprachen und Bibliotheken, Toolsets und IDEs, Laufzeitumgebungen, CI/CD-Pipelines,
+  Quellcodeverwaltung und Repositories, SOAR-Integration sowie Anwendungssicherheitstests wie SAST, DAST, SCA und IAST.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/204/d/final
+  title: SP 800-204D, Software Supply Chain Security in DevSecOps CI/CD Pipelines (NIST)
+  checked: 2026-11-25
+  expect:
+  - software supply chain
+- url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+  title: Source Code Analysis Tools (OWASP)
+  checked: 2026-11-25
+  expect:
+  - source code analysis
+- url: https://csrc.nist.gov/glossary/term/software_composition_analysis
+  title: Software composition analysis (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - composition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Softwareunternehmen erfährt, dass ein Angreifer über ein vergessenes Testkonto Zugriff auf den Build-Server erlangte, einige Zeilen in das Build-Skript einfügte und ein mit einer Backdoor versehenes Update an Kunden auslieferte. Der Anwendungscode war sauber; die Pipeline war es nicht. Einen Monat später wird der Laptop eines Entwicklers mit einem geklonten Repository und gespeicherten Cloud-Schlüsseln gestohlen. Der CISO kommt zu dem Schluss, dass die Absicherung der Anwendung allein nicht ausreicht. Das gesamte Ökosystem, das sie hervorbringt, vom Editor auf dem Entwickler-Laptop bis hin zur Produktionsbereitstellung, muss abgesichert werden, weil Angreifer den schwächsten Punkt ins Visier nehmen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,22 +122,28 @@ Automatisierung: SOAR widerruft jeden beim Secrets-Scanning gefundenen Schlüsse
 
 Das vergessene Testkonto existiert nicht mehr, Build-Server werden regelmäßig neu aufgebaut, und jede Änderung am Build-Skript erfordert einen geprüften Pull Request. Selbst wenn ein Angreifer einen Build verändern würde, würde die Produktion Artefakte ohne gültige Signatur und Provenance ablehnen.
 
-## Häufige Fehler
+:::predict Ein Build-Protokoll enthält nach einem Fehler in der Pipeline einen Zugangsdatenwert. Was ist sofort zu tun?
+Beschränken Sie den Zugriff auf das offengelegte Protokoll, widerrufen oder wechseln Sie die Zugangsdaten nach dem genehmigten Verfahren für Geheimnisse und untersuchen Sie, wo sie verwendet wurden. Entfernen Sie den Wert aus aufbewahrten Protokollen, soweit die Richtlinie dies zulässt, beheben Sie die Pipeline, damit es nicht erneut geschieht, und dokumentieren Sie den Vorfall. Eine maskierte Anzeige macht die Zugangsdaten allein nicht sicher.
+:::
 
+Eine Entwicklungsumgebung sollte den vertrauenswürdigen Weg leicht nutzbar und riskante Wege sichtbar machen. Das Unternehmen kann festlegen, welche Repositories, Build-Agenten und Artefaktspeicher genehmigt sind, und verantwortliche Personen für die Pflege dieser Grenzen benennen. Repository-Berechtigungen sollten zu den Aufgaben passen. Änderungen an Pipeline-Definitionen müssen geprüft werden, weil diese Dateien steuern, wie Software erstellt und veröffentlicht wird. Build-Protokolle brauchen genügend Details für Fehlersuche und Untersuchung, Zugangsdatenwerte dürfen darin aber nicht erscheinen. Ein Freigabeartefakt sollte auf seine Quellrevision und den Build-Prozess zurückführbar sein, damit der Betrieb feststellen kann, was ausgeführt wird. Sicherheitstests gehören an sinnvolle Stellen in der Pipeline. Für Befunde, die eine Veröffentlichung blockieren oder eine genehmigte Ausnahme benötigen, braucht es klare Verfahren. Laufzeitüberwachung bleibt nötig, denn erfolgreiche statische Prüfungen zeigen nicht, wie sich eine Anwendung in der Produktionsumgebung verhält. Prüfen Sie die Entwicklungsumgebung erneut, wenn sich Team, Werkzeug oder Bereitstellungsmodell ändern. So wird die Produktivität der Entwicklung mit wiederholbaren Kontrollen verbunden und Einsatzkräften steht ein verlässlicher Überblick über den Software-Lieferweg zur Verfügung.
+
+:::warning Häufige Fehler
 - **Die App absichern, aber nicht die Pipeline.** Angreifer zielen auf Build-Systeme, um jeden Kunden zu erreichen.
 - **Langlebige Secrets in Code und Pipelines.** Nutzen Sie Secret Manager und kurzlebige Zugangsdaten.
 - **Ungeprüfte Abhängigkeits-Updates.** Schädliche oder verwundbare Pakete gelangen unbemerkt hinein.
 - **Sich auf ein einziges Test-Tool verlassen.** SAST, DAST, SCA und IAST finden unterschiedliche Probleme.
 - **Direkte Pushes auf main.** Branch Protection und Reviews verhindern Änderungen durch Einzelpersonen.
 - **Entwickler-Endpunkte und IDE-Plugins ignorieren.** Sie enthalten Code und Zugangsdaten.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Die Bestandteile des Entwicklungsökosystems und ihre Hauptrisiken identifizieren.
 - Kontrollen für Repositories, CI/CD-Pipelines, Bibliotheken und Laufzeitumgebungen auswählen.
 - SAST, DAST, IAST und SCA vergleichen.
 - Artefaktsignierung, Provenance und Sicherheit der Software-Lieferkette erklären.
 - Beschreiben, wie Sicherheitsautomatisierung und SOAR die Entwicklung unterstützen können.
+:::
 
 ## Zusammenfassung
 

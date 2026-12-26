@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider launches a patient portal next month. The project manager asks the security team for "a pen test" before go-live. The security lead explains that one test cannot answer every question. A penetration test shows what an attacker could do in a few days, but it will not prove that logs are reviewed, that the portal stays up at night, that the code is free of injection flaws or that the configuration matches the hardening standard. She proposes a set of techniques, each chosen for what it can show, and a plan to run them in the four weeks left.
+:::
 
 ## What you need to know
 
@@ -113,21 +113,29 @@ Week 4  Log review: which test actions produced alerts? Fix gaps; retest finding
 | Did we test enough? | Coverage analysis |
 | Do we meet the standard? | Compliance checks |
 
-## Common pitfalls
+### Reading a mixed test result
 
+The portal team receives three results from the same release candidate. An authenticated scan reports an outdated component on the web tier. A synthetic sign-in succeeds every five minutes, and the code review finds that one API handler has no test covering its authorization decision. These results answer different questions. The scan identifies a known weakness that needs validation and prioritization. The synthetic transaction demonstrates that the monitored path is currently available, but it does not establish that every API operation is protected. The coverage gap means the team cannot use the review's clean result as evidence for that handler. The lead records the component finding for validation, adds an authorized test for the API decision, and keeps the sign-in monitor. No single result substitutes for the others. The release decision can then rely on distinct evidence for exposure, service health and test coverage rather than a broad claim that the portal was tested.
+
+:::predict The portal's scheduled sign-in succeeds, but the code coverage report shows that the patient-record API authorization branch was not exercised. Can the team conclude that the API is protected?
+No. The synthetic transaction proves that the monitored sign-in path worked at that time, not that every API authorization path rejects an unauthorized request. Add a scoped interface or misuse-case test for that branch, review the result, and retain the transaction monitor for availability evidence.
+:::
+
+:::warning Common pitfalls
 - **Treating a scan as a penetration test.** Scans find known issues; pen tests show impact.
 - **Testing only the user interface.** APIs behind it often lack checks.
 - **Ignoring detection.** A test nobody noticed is itself a finding.
 - **Reporting "no findings" without coverage data.** Low coverage hides problems.
 - **Running intrusive tests in production without approval.** Follow rules of engagement.
 - **Equating compliance with security.** Passing a checklist does not mean resisting attackers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish vulnerability assessment from penetration testing.
 - Know penetration test phases and black, gray and white box approaches.
 - Choose synthetic transactions, log review, code review, misuse cases or interface testing for a need.
 - Explain coverage analysis, breach and attack simulation and compliance checks.
+:::
 
 ## Summary
 

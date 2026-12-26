@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional energy supplier is about to move its customer billing platform to a cloud provider. The project sponsor wants a go-live date, the CFO wants to know the financial exposure, the compliance team worries about personal data and the operations lead worries about outages. The board risk committee asks the security manager for a one-page view: what could go wrong, how bad and how likely, what the options are, what each costs and what risk will remain. The manager must run a structured risk process rather than hand over a list of fears.
+:::
 
 ## What you need to know
 
@@ -150,22 +150,30 @@ The numbers are examples. In real work the inputs come from data, loss history a
 | Exit difficulty | Medium | Mitigate (export tested yearly) | Low | CFO | Approved |
 | Latency for rural users | Low | Accept | Low | COO | Accepted |
 
-## Common pitfalls
+### Documenting a migration decision
 
+The risk register entry names the billing service, outage scenario, affected customers and operational consequence. The assessment separates inherent exposure from residual exposure after rollback testing, recovery staffing and monitoring. Evidence includes test results, service dependencies and the person responsible for each treatment. If residual risk exceeds the approved tolerance, the release decision waits for further treatment or a formal decision by the authorized risk owner. A project schedule is not evidence that the risk is acceptable.
+
+:::predict The billing migration has a high outage impact, but a tested rollback and a staffed recovery plan reduce the likelihood of prolonged disruption. What belongs in the risk decision?
+Record the outage scenario, its inherent risk, the controls and evidence, then reassess residual risk. Compare that residual risk with approved tolerance and assign an accountable owner. The project sponsor can propose treatment, but acceptance belongs to the designated risk authority.
+:::
+
+:::warning Common pitfalls
 - **Confusing threat and risk.** A threat is a source of harm. Risk includes likelihood and impact on a specific asset.
 - **Doing math without an asset value.** Ratings must link to business impact.
 - **Spending more on the control than the loss it prevents.** Compare ALE reduction to cost.
 - **Treating acceptance as inaction.** Acceptance needs a named risk owner and a record.
 - **Thinking insurance removes risk.** It moves financial impact only.
 - **Assessing once.** Risk changes with technology, suppliers and the threat landscape.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compute SLE, ALE and cost-benefit from a short scenario.
 - Choose among mitigate, transfer, avoid and accept, and know who may accept risk.
 - Distinguish inherent, residual, appetite and tolerance.
 - Identify control types and functions, including compensating controls.
 - Follow the cycle of frame, identify, assess, respond and monitor, and know that senior management owns residual risk decisions.
+:::
 
 ## Summary
 

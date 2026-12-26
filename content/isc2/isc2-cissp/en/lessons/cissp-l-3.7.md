@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A security team at a mid-size company receives three reports in a week. A penetration tester recovered a plaintext password from timing differences in a login function. A researcher shows that two different documents can produce the same hash under a legacy signature scheme the company still accepts for contracts. A threat intelligence feed says criminals are collecting encrypted traffic today in the hope of decrypting it with quantum computers later. The architect has to explain how each attack works, which part of the cryptographic system it targets and what the company should change.
+:::
 
 ## What you need to know
 
@@ -137,22 +137,71 @@ This is why 128-bit hashes are no longer acceptable for signatures, while 256-bi
 - Reject repeated messages with nonces or counters.
 - Log negotiation failures and alert on downgrade patterns.
 
-## Common pitfalls
+:::predict Evidence: a login comparison leaks timing differences, a legacy signature accepts a collision-prone hash, and sensitive traffic may need protection for years. What is the first defensible response?
+First remove the variable-time login comparison with a vetted constant-time operation and retest the authentication path. Separately plan migration away from the collision-prone hash with dependency inventory and a tested compatibility window. Classify long-lived sensitive traffic and track the approved post-quantum migration; none of those steps substitutes for correcting the immediate implementation leak.
+:::
+```oca-lab
+{
+  "id": "cissp-3-7-crypto-review-v1",
+  "type": "branch",
+  "title": "Triage cryptographic findings",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "A review finds login response time varies when a submitted secret matches more characters. What should the team change?",
+      "choices": [
+        {
+          "label": "Increase the password length requirement only.",
+          "verdict": "avoid",
+          "outcome": "The response-time signal remains in the code.",
+          "explain": "A stronger user password does not correct a variable-time comparison."
+        },
+        {
+          "label": "Use a vetted constant-time comparison and retest the login path.",
+          "verdict": "best",
+          "outcome": "The secret comparison no longer exposes match progress through timing.",
+          "explain": "The finding concerns implementation behavior, so address the comparison and validate its use.",
+          "next": "legacy"
+        }
+      ]
+    },
+    "legacy": {
+      "prompt": "A contract service still accepts signatures made with a collision-prone legacy hash. What is the sound migration action?",
+      "choices": [
+        {
+          "label": "Keep accepting the legacy hash without an end date.",
+          "verdict": "avoid",
+          "outcome": "The known weakness remains an accepted trust path.",
+          "explain": "Compatibility needs a controlled deadline and risk owner."
+        },
+        {
+          "label": "Inventory dependencies and move verification to an approved stronger hash with a tested cutover.",
+          "verdict": "best",
+          "outcome": "The service retires the weak option while preserving a managed transition.",
+          "explain": "A staged compatibility plan limits disruption and removes the weak acceptance path."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Focusing on algorithm strength while ignoring key handling.** Keys are the usual target.
 - **Believing proprietary algorithms are safer.** Secrecy of design is not protection.
 - **Detailed error messages.** They give attackers oracles.
 - **Accepting legacy algorithms for compatibility.** Downgrade attacks exploit them.
 - **No algorithm inventory.** You cannot retire what you cannot find.
 - **Ignoring physical access.** Side channels need proximity or shared hardware.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the attack from its description: birthday, meet-in-the-middle, replay, man-in-the-middle, side channel, downgrade.
 - Choose the defense that fits, such as nonces for replay, long hashes for collisions, mutual authentication for man-in-the-middle.
 - Know the attack models: ciphertext-only, known plaintext, chosen plaintext, chosen ciphertext.
 - Understand salting and key stretching against dictionary and rainbow attacks.
 - Recognize the quantum risk and the harvest now, decrypt later concern.
+:::
 
 ## Summary
 

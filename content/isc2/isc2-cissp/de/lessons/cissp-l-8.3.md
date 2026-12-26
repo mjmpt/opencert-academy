@@ -1,14 +1,38 @@
 ---
 id: cissp-l-8.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.3
 lang: de
-title: "Die Wirksamkeit von Softwaresicherheit bewerten"
-summary: "Wie sich beurteilen lässt, ob Softwaresicherheit funktioniert: Verifizierung gegen Standards wie OWASP ASVS, Auditierung und Protokollierung von Änderungen, Risikoanalyse und Risikominderung sowie Kennzahlen, die Verbesserungen über die Zeit zeigen."
+title: Die Wirksamkeit von Softwaresicherheit bewerten
+summary: 'Wie sich beurteilen lässt, ob Softwaresicherheit funktioniert: Verifizierung gegen Standards wie OWASP ASVS, Auditierung und Protokollierung
+  von Änderungen, Risikoanalyse und Risikominderung sowie Kennzahlen, die Verbesserungen über die Zeit zeigen.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: Application Security Verification Standard (OWASP ASVS)
+  checked: 2026-11-25
+  expect:
+  - verification standard
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: SP 800-218, Secure Software Development Framework (SSDF) (NIST)
+  checked: 2026-11-25
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Behörde lagert die Entwicklung eines Bürgerportals für Sozialleistungen aus. Der Lieferant erklärt, die Anwendung sei "Secure by Design" und bestehe seine eigenen Scans. Die CISO der Behörde soll vor dem Start die Freigabe erteilen. Sie möchte sich nicht auf Zusicherungen verlassen. Sie braucht Nachweise: welche Sicherheitsanforderungen das Portal erfüllt, wie Code-Änderungen gesteuert und protokolliert werden, welche Risiken verbleiben und wer sie akzeptiert hat. Außerdem benötigt sie Kennzahlen, die nach dem Start zeigen, ob sich die Softwaresicherheit verbessert oder verschlechtert. Diese Lektion behandelt, wie die Wirksamkeit von Softwaresicherheit bewertet wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -95,22 +119,28 @@ Kennzahlen nach Launch: monatlicher Bericht zu offenen Befunden, Behebungszeit, 
 
 Das Team der CISO zieht eine Stichprobe von 25 Merges in den Main-Branch und bestätigt, dass jeder einen anderen Prüfer als den Autor, bestandene Checks und ein verknüpftes Ticket hatte. Ein Merge umging das Review während eines Ausfalls; er wird als Notfalländerung erfasst und nachträglich geprüft.
 
-## Häufige Fehler
+:::predict Das Vorteilsportal meldet, dass alle Sicherheitsscans ausgeführt wurden. In einer Stichprobe der Bewertung finden sich jedoch ungelöste schwerwiegende Befunde ohne verantwortliche Person oder Beleg für einen erneuten Test. Welche Schlussfolgerung ist belegt?
+Die Belege zeigen, dass Scans ausgeführt wurden, nicht aber, dass die Befunde wirksam bearbeitet wurden. Dokumentieren Sie die Lücken, weisen Sie verantwortliche Personen und Fristen zu, bewerten Sie das verbleibende Risiko und verlangen Sie nach der Behebung Belege für erneute Tests. Berichten Sie Scan-Aktivität getrennt von Behebung und überprüften Ergebnissen.
+:::
 
+Eine Bewertung sollte Belege für den Entwurf einer Kontrolle von Belegen für ihre wirksame Anwendung unterscheiden. Eine schriftliche Regel kann eine unabhängige Prüfung verlangen. Stichproben aus Zusammenführungsdatensätzen zeigen, ob diese Prüfungen tatsächlich stattfanden und Ausnahmen behandelt wurden. Ebenso kann ein Scannerbericht Befunde zu einem bestimmten Zeitpunkt zeigen, während Behebungstickets und Ergebnisse erneuter Tests belegen, wie die Organisation reagiert hat. Legen Sie Grundgesamtheit und Stichprobenverfahren so fest, dass eine andere prüfende Person die Bewertung wiederholen kann. Erfassen Sie die Belegtermine, denn ein Bericht von vor einer größeren Veröffentlichung beschreibt den aktuellen Dienst möglicherweise nicht mehr. Befunde sollten Zustand, stützende Belege, Auswirkungen und zuständige verantwortliche Person nennen. Empfehlungen sollten umsetzbar und mit einer Risikobehandlungsentscheidung verknüpft sein. Bei teilweise erfüllten Anforderungen können weitere Belege, eine Korrekturmaßnahme oder die formelle Annahme eines Restrisikos nötig sein. Kennzahlen helfen beim Periodenvergleich. Vor Schlussfolgerungen sollte das Team jedoch Änderungen von Umfang und Schweregrad berücksichtigen. Eine steigende Zahl kann auf bessere Erkennung hinweisen, eine sinkende auf fehlende Abdeckung. Der Bewertungsbericht sollte die Grundlage seiner Schlussfolgerungen erläutern.
+
+:::warning Häufige Fehler
 - **Behauptungen von Lieferanten ohne Nachweise akzeptieren.** Fordern Sie Rückverfolgbarkeit, Testergebnisse und Logs an.
 - **Scans statt Ergebnisse zählen.** Messen Sie Behebungen, Zeit und Wiederauftreten.
 - **Kein definierter Standard.** Ohne testbare Anforderungen lässt sich "sicher" nicht verifizieren.
 - **Nachweise zur Änderungskontrolle ignorieren.** Unkontrollierte Änderungen machen getestete Sicherheit zunichte.
 - **Geheimnisse oder zu viele personenbezogene Daten protokollieren.** Logs werden dann selbst zum Risiko.
 - **Risikoakzeptanz durch die falsche Person.** Der rechenschaftspflichtige Verantwortliche muss das Restrisiko akzeptieren.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären, wie ein Verifizierungsstandard wie ASVS die Bewertung unterstützt.
 - Nachweise identifizieren, die zeigen, dass Softwaresicherheit wirksam ist.
 - Auditierung und Protokollierung von Code- und Konfigurationsänderungen beschreiben.
 - Risikoanalyse und Risikobehandlung auf Softwarebefunde anwenden.
 - Kennzahlen auswählen, die Trends bei der Softwaresicherheit zeigen.
+:::
 
 ## Zusammenfassung
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company learns from a partner that its customer data is for sale on a criminal forum. The investigation shows the attackers were inside for 74 days. They logged in with a stolen VPN password, created a new admin account, compressed data on a file server and sent it out over HTTPS at night. Every one of those steps was logged somewhere. Nobody looked: the VPN logs stayed on the appliance, the domain controller logs rolled over after three days, and the SIEM received only firewall logs. The board asks how this can be prevented. The answer is a logging and monitoring program, not another tool.
+:::
 
 ## What you need to know
 
@@ -111,21 +111,71 @@ SOAR playbook for use case 2: enrich with ticket lookup; if no ticket, disable t
 
 The team runs simulated attacker steps each quarter and checks which use cases fired, how fast and whether an analyst acted.
 
-## Common pitfalls
+:::predict The SIEM receives firewall events, but directory audit records stop arriving each evening and the alert for new privileged accounts depends on both sources. What should the monitoring owner do before tuning the alert?
+The owner should restore and verify directory log collection, check time synchronization and retention, and alert on future source silence. The rule cannot correlate a privilege change with a boundary event when one source is missing. Analysts should test the complete path with an approved account change in a controlled window, confirm the event appears with the correct timestamp, and document who receives the alert. The team should preserve access controls on the central records so an administrator on the monitored system cannot quietly remove the only evidence. Only after data quality is established should analysts tune thresholds and review false positives. A useful service measure is the percentage of required sources reporting on schedule, paired with alert response time. This makes monitoring health visible instead of assuming that an installed connector is working. Compare the last directory event at the source with the last one received by the SIEM. Keep both timestamps with the incident record so that the next shift can confirm the gap has closed.
+:::
 
+```oca-lab
+{
+  "id": "cissp-72-log-triage",
+  "type": "branch",
+  "title": "Restore useful monitoring evidence",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "The privileged-account alert needs directory and firewall events, but directory logs stop arriving at 18:00. What is the first action?",
+      "choices": [
+        {
+          "label": "Lower the alert threshold to compensate for missing events.",
+          "verdict": "avoid",
+          "outcome": "The missing evidence remains unavailable.",
+          "explain": "Threshold changes cannot replace a silent source."
+        },
+        {
+          "label": "Check the directory collector and restore verified delivery.",
+          "verdict": "best",
+          "outcome": "The rule can use both required event sources.",
+          "explain": "Correlation depends on complete, timely input.",
+          "next": "alert"
+        }
+      ]
+    },
+    "alert": {
+      "prompt": "Collection is restored. How should the team confirm the alert works?",
+      "choices": [
+        {
+          "label": "Assume the connector status proves the alert is effective.",
+          "verdict": "avoid",
+          "outcome": "The team has no evidence that correlation or routing works.",
+          "explain": "A healthy connector alone does not test the use case."
+        },
+        {
+          "label": "Use an approved test change and verify event, timestamp, alert, and analyst routing.",
+          "verdict": "best",
+          "outcome": "The complete detection path is demonstrated.",
+          "explain": "A controlled test checks data and response together."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Buying a SIEM before deciding what to log.** Without the right sources, correlation finds nothing.
 - **Short retention.** Attackers often stay for weeks; logs must outlive them.
 - **Unsynchronized clocks.** Timelines become impossible to build.
 - **Alert floods without tuning.** Analysts ignore noisy rules; tune and prioritize.
 - **Ignoring outbound traffic.** Exfiltration is often the most visible step.
 - **No monitoring of the monitoring.** Silent log sources must raise alerts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe log management needs: sources, centralization, time sync, integrity, retention.
 - Explain SIEM correlation, SOAR automation and IDS/IPS detection methods.
 - Explain egress monitoring, DLP and UEBA for data theft and insider detection.
 - Describe types of threat intelligence and their use in detection and hunting.
+:::
 
 ## Summary
 

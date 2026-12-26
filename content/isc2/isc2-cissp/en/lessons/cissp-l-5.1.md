@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal audit at a logistics company tests leaver processing. It picks ten contractors who left in the last quarter. For seven of them, the VPN account was disabled on time. But four of the ten still have working badges for the data center, and two can still log in to the warehouse management application, which uses its own local accounts. The badge system belongs to facilities, the VPN to IT, and the application to the warehouse team. None of them compares lists. The CISO's response plan must cover access to every kind of asset and tie it to one identity lifecycle, so that "leaver" means the same thing in every system.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,51 @@ The audit scenario shows the decentralized risk: three teams, three lists, no si
 | Facilities | Data center | Badge plus PIN, vestibule | Facilities security |
 | Applications | Warehouse management | SSO roles, no local users | Application owner |
 
-## Common pitfalls
+:::predict HR records show that a warehouse supervisor left yesterday, but the badge system and warehouse application still show active access. What should the identity team do first?
+Treat the HR record as the authoritative leaver event and disable the person’s central identity immediately. Revoke active sessions and disable connected accounts, including the warehouse application and badge credential. Preserve the records needed for audit and follow the organization’s evidence retention process. Then reconcile the connected systems to learn why the normal workflow did not complete. The incident record should capture the event time, systems checked, actions taken, responsible operators, and any access observed after termination. Do not solve the mismatch by deleting all records or by assuming the badge reader is current. The identity platform can coordinate revocation, but each target needs a confirmed result because connectors can fail or accounts can exist locally. Assign an owner and due date to fix the failed connection, then test the leaver path with an approved test identity. A successful test should show both prompt disablement and a traceable result in each connected system.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-1-lifecycle-branch-v1",
+  "type": "branch",
+  "title": "Resolve an access lifecycle gap",
+  "start": "disable",
+  "nodes": {
+    "disable": {
+      "prompt": "HR confirms an employee left, but the warehouse app still shows an active account. What should the identity team do?",
+      "choices": [
+        {"label": "Disable the central identity, revoke sessions, and verify the app account is disabled.", "verdict": "best", "outcome": "Access is contained and the connector failure is traceable.", "explain": "The authoritative leaver event should trigger revocation across connected targets.", "next": "repair"},
+        {"label": "Wait for the next monthly access review.", "verdict": "avoid", "outcome": "The former employee keeps access while the review is pending.", "explain": "Periodic review does not replace prompt leaver processing."}
+      ]
+    },
+    "repair": {
+      "prompt": "The application connector failed to disable the account. What should the team do after manual containment?",
+      "choices": [
+        {"label": "Close the ticket because the central identity is disabled.", "verdict": "avoid", "outcome": "A local application account may remain active without an owner.", "explain": "Central status does not prove that every target completed revocation."},
+        {"label": "Assign an owner, correct the connector, and test the leaver workflow.", "verdict": "best", "outcome": "The underlying failure is addressed and checked with evidence.", "explain": "A controlled test confirms the lifecycle across connected systems."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Managing physical and logical access in separate silos.** Leavers keep badges or accounts; connect both to one identity source.
 - **Allowing shared accounts or badges.** They destroy accountability.
 - **Forgetting application-local accounts.** Apps outside SSO are where orphaned accounts hide.
 - **Granting access "just in case".** Excess rights violate least privilege and grow over time.
 - **Ignoring contractors' end dates.** Contractors need end dates in the identity system so access expires automatically.
 - **Logging without review.** Accountability needs someone to look at the logs and act.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain subjects, objects and the identification, authentication, authorization and accountability chain.
 - Choose access controls for information, systems, devices, facilities and applications.
 - Apply least privilege and need to know to physical and logical access.
 - Explain the benefit of converging physical and logical access on one identity lifecycle.
 - Compare centralized and decentralized access administration.
+:::
 
 ## Summary
 

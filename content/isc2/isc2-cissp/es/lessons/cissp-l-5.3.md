@@ -1,14 +1,43 @@
 ---
 id: cissp-l-5.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-5.3
 lang: es
-title: "Identidad federada con un servicio de terceros"
-summary: "Cómo funciona la federación entre un proveedor de identidad y una parte que confía, en qué se diferencian SAML, OAuth 2.0 y OpenID Connect, los modelos de despliegue local, en la nube e híbrido, el aprovisionamiento con SCIM y los riesgos que hay que gestionar."
+title: Identidad federada con un servicio de terceros
+summary: Cómo funciona la federación entre un proveedor de identidad y una parte que confía, en qué se diferencian SAML, OAuth 2.0 y OpenID Connect,
+  los modelos de despliegue local, en la nube e híbrido, el aprovisionamiento con SCIM y los riesgos que hay que gestionar.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/c/4/final
+  title: SP 800-63C-4, Federation and Assertions (NIST)
+  checked: 2026-11-25
+  expect:
+  - federation
+- url: https://csrc.nist.gov/glossary/term/security_assertion_markup_language
+  title: Security Assertion Markup Language (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - assertion
+- url: https://datatracker.ietf.org/doc/html/rfc6749
+  title: RFC 6749, The OAuth 2.0 Authorization Framework (IETF)
+  checked: 2026-11-25
+  expect:
+  - oauth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa manufacturera traslada su sistema de RR. HH. a un proveedor SaaS. El proveedor ofrece por defecto nombres de usuario y contraseñas locales. A la directora de RR. HH. le gusta la idea porque "funciona desde el primer día". El CISO no está de acuerdo: 4.000 empleados tendrían otra contraseña más, el SaaS no vería la MFA del proveedor de identidad corporativo y, cuando alguien se fuera, su cuenta del SaaS de RR. HH. seguiría activa hasta que alguien se acordara de borrarla. El documento de decisión tiene que explicar la federación, elegir el protocolo adecuado y describir cómo se crearán y eliminarán las cuentas de forma automática.
+:::
 
 ## Lo que necesita saber
 ### Qué es la federación
@@ -84,22 +113,72 @@ Revisión:     seguimiento de la caducidad del certificado de firma; revisión a
 4. El IdP devuelve una aserción firmada para la audiencia del SaaS de RR. HH.
 5. El SaaS valida la firma, la audiencia y la hora, y después inicia una sesión.
 
-## Errores comunes
+:::predict Un proveedor de SaaS cambia su integración SAML después de actualizar el producto, y el primer inicio de sesión de prueba presenta una aserción firmada para la audiencia de otra aplicación. ¿Debe el servicio aceptar la aserción?
+No. El servicio debe rechazarla porque la audiencia no identifica a esta aplicación SaaS, aunque la aserción tenga una firma válida. La persona responsable de la aplicación debe pausar el despliegue, comparar los identificadores de entidad configurados con los valores de integración documentados por el proveedor y probar con una cuenta sin permisos administrativos. Verifique la validación de la firma, el emisor, la audiencia, el destino, las marcas de tiempo y el identificador de sujeto previsto antes de habilitar el cambio para el personal. Confirme que la aserción incluya solo los atributos que la aplicación necesita. Una prueba que simplemente llega a una página de inicio no basta si no comprueba la identidad y el resultado del acceso. Mantenga disponible la configuración anterior para una reversión controlada y registre quién aprobó el cambio. Después del despliegue, revise los fallos de inicio de sesión y la creación inesperada de cuentas. La federación delega la autenticación en el proveedor de identidad, pero la aplicación que confía en él todavía debe validar correctamente la aserción y aplicar sus propias reglas de autorización.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-3-fed-branch-v1",
+  "type": "branch",
+  "title": "Revisar un cambio de federación",
+  "start": "audience",
+  "nodes": {
+    "audience": {
+      "prompt": "Después de una actualización, una aserción SAML firmada identifica a otra audiencia SaaS. ¿Qué debería hacer la persona responsable de la aplicación?",
+      "choices": [
+        {
+          "label": "Rechazar la aserción y verificar la audiencia configurada antes del despliegue.",
+          "verdict": "best",
+          "outcome": "Se bloquea el inicio de sesión con audiencia discrepante mientras se valida.",
+          "explain": "Una firma válida no hace aceptable una aserción destinada a otro servicio.",
+          "next": "attributes"
+        },
+        {
+          "label": "Aceptarla porque la firma es válida.",
+          "verdict": "avoid",
+          "outcome": "El servicio podría aceptar una aserción destinada a otra audiencia.",
+          "explain": "La validación de la firma y la de la audiencia cumplen funciones distintas."
+        }
+      ]
+    },
+    "attributes": {
+      "prompt": "Se corrige la audiencia. La aserción también incluye campos de nómina y domicilio que el SaaS no utiliza. ¿Cuál es la siguiente medida de revisión?",
+      "choices": [
+        {
+          "label": "Quitar los atributos innecesarios y probar el inicio de sesión con una cuenta de pocos privilegios.",
+          "verdict": "best",
+          "outcome": "La integración usa menos datos y confirma el resultado de acceso previsto.",
+          "explain": "Una prueba controlada comprueba tanto la correspondencia de identidad como la minimización de datos."
+        },
+        {
+          "label": "Conservar los campos adicionales por si hacen falta para funciones futuras.",
+          "verdict": "avoid",
+          "outcome": "Los datos personales innecesarios siguen cruzando el límite de confianza.",
+          "explain": "Los atributos deben limitarse a las necesidades documentadas de la aplicación."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar OAuth solo como autenticación.** OAuth sirve para la autorización; para el inicio de sesión usa OIDC.
 - **Federar el inicio de sesión sin desaprovisionar.** Sin SCIM u otro proceso, las cuentas siguen activas en el SaaS.
 - **Dejar activas las contraseñas locales tras la federación.** Los usuarios y los atacantes se saltan el IdP.
 - **Enviar demasiados atributos.** Comparte solo lo que necesita el servicio.
 - **Olvidar la rotación de certificados.** Los certificados de firma caducados rompen el inicio de sesión para todos.
 - **Proteger poco el IdP.** Se convierte en la llave de todos los servicios conectados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique los papeles del proveedor de identidad y de la parte que confía en la federación.
 - Compare SAML, OAuth 2.0 y OpenID Connect y elija uno para un escenario.
 - Describa los modelos de federación local, en la nube e híbrido.
 - Explique cómo el aprovisionamiento SCIM complementa el inicio de sesión federado.
 - Identifique los riesgos de la federación y sus controles.
+:::
 
 ## Resumen
 

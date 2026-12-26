@@ -1,14 +1,38 @@
 ---
 id: cissp-l-3.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.9
 lang: es
-title: "Diseñar controles de seguridad de sitios e instalaciones"
-summary: "Controles para armarios de cableado, salas de servidores, almacenamiento de soportes y de evidencias, áreas restringidas, suministros y energía, climatización y entorno, y prevención, detección y extinción de incendios."
+title: Diseñar controles de seguridad de sitios e instalaciones
+summary: Controles para armarios de cableado, salas de servidores, almacenamiento de soportes y de evidencias, áreas restringidas, suministros
+  y energía, climatización y entorno, y prevención, detección y extinción de incendios.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/physical_access_control
+  title: Physical access control (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - physical access
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: SP 800-53 Rev. 5, Security and Privacy Controls (NIST)
+  checked: 2026-11-25
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Durante una auditoría anual, el auditor recorre la sede central de una empresa mediana y escribe tres hallazgos antes de la comida. El armario de cableado de la segunda planta está abierto con una cuña y se usa para guardar productos de limpieza. La sala de servidores se refrigera con un único equipo de climatización de oficina que falló dos veces el verano pasado. Y en la oficina de seguridad, la llave de la caja de evidencias cuelga de un gancho al lado, sin ningún registro de quién la ha abierto. El CISO debe responder a cada hallazgo con un diseño, un responsable y una fecha. Cada hallazgo es un fallo de un control de instalaciones concreto, y cada uno tiene una respuesta estándar.
+:::
 
 ## Lo que necesita saber
 ### Armarios de cableado e instalaciones de distribución
@@ -101,22 +125,26 @@ Hallazgo 3: llave de la caja de evidencias junto a la caja, sin registro
 
 El equipo de instalaciones propone extender a la sala de servidores el sistema de tubería húmeda de la oficina. El CISO se opone: un cabezal dañado o un golpe accidental inundaría los racks. El diseño acordado es una detección muy temprana de humo, un sistema de gas de agente limpio para la sala y un sistema de rociadores de preacción como respaldo del código de edificación, de modo que el agua fluya solo cuando se producen a la vez la detección y el calor.
 
-## Errores comunes
+:::predict Evidencia: el armario de cableado está abierto, la refrigeración ha fallado dos veces y la llave de la sala de evidencias está sin registrar junto al casillero. ¿Qué acción correctiva debe programarse primero?
+Asegure de inmediato el armario de cableado abierto: restrinja y registre el acceso, y retire los materiales almacenados que no correspondan. Al mismo tiempo, asigne responsables para las fallas repetidas de refrigeración y la llave de la sala de evidencias sin registrar, con conmutación por error supervisada y custodia controlada de la llave. Cada solicitud de trabajo debe indicar por separado el modo de falla, la evidencia de verificación, la persona responsable y la fecha límite.
+:::
 
+:::warning Errores comunes
 - **Tratar los armarios de cableado como almacenes.** Transportan el tráfico de plantas enteras y necesitan el mismo cuidado que las pequeñas salas de servidores.
 - **Confiar solo en el acceso por tarjeta.** Sin vestíbulo ni monitorización, una sola tarjeta permite entrar a varias personas.
 - **Dimensionar un SAI para horas.** El SAI da el paso hasta el generador; el generador cubre los cortes largos.
 - **Usar tubería húmeda en las salas de informática por defecto.** La preacción reduce los daños accidentales por agua.
 - **Olvidar a las personas en las salas protegidas con gas.** La descarga necesita un aviso y tiempo de evacuación.
 - **Romper la cadena de custodia con un control débil de llaves.** Un solo acceso sin registro puede inutilizar una evidencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija controles para armarios de cableado, salas de servidores, y almacenamiento de soportes y de evidencias.
 - Nombre los problemas de energía según su duración y elija SAI, generador o protección contra sobretensiones.
 - Explique las necesidades de climatización: temperatura, humedad, presión positiva, redundancia.
 - Relacione las clases de fuego, los tipos de detector y los sistemas de extinción con cada situación.
 - Prefiera los rociadores de preacción y los sistemas de agente limpio para las salas de informática.
+:::
 
 ## Resumen
 

@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.15
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.15
 lang: es
-title: "Atender las preocupaciones de seguridad y protección del personal"
-summary: "Mantener a las personas seguras: seguridad en los viajes, formación y concienciación en seguridad personal, gestión de emergencias, sistemas de coacción y códigos, violencia en el trabajo y riesgos internos, siempre con la seguridad de la vida en primer lugar."
+title: Atender las preocupaciones de seguridad y protección del personal
+summary: 'Mantener a las personas seguras: seguridad en los viajes, formación y concienciación en seguridad personal, gestión de emergencias,
+  sistemas de coacción y códigos, violencia en el trabajo y riesgos internos, siempre con la seguridad de la vida en primer lugar.'
+origin: ai-draft
+sources:
+- url: https://www.cisa.gov/topics/physical-security
+  title: Physical Security (CISA)
+  checked: 2026-11-25
+  expect:
+  - physical security
+- url: https://csrc.nist.gov/glossary/term/insider_threat
+  title: Insider threat (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - insider threat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de servicios energéticos envía a sus ingenieros a emplazamientos remotos y a países con alta criminalidad y controles fronterizos estrictos. En un solo trimestre, copian el portátil de un ingeniero durante una inspección fronteriza, otro ingeniero sufre el robo de un teléfono que guarda los códigos de acceso a los emplazamientos de clientes y una oficina regional recibe una llamada amenazante tras una disputa pública con un contratista. El CEO pide al CISO y al responsable de seguridad laboral que creen un único programa para la seguridad de las personas, tanto en casa como en el extranjero. El principio rector es sencillo y absoluto: la vida y la seguridad humanas están antes que cualquier activo o dato.
+:::
 
 ## Lo que necesita saber
 ### La seguridad de la vida primero
@@ -101,22 +125,26 @@ Emergencias: simulacros de evacuación y de confinamiento dos veces al año; not
 
 La ingeniera informa de la inspección el mismo día, como se le había formado. Como llevaba un portátil de préstamo con solo los documentos de ese trabajo, la exposición es pequeña. El dispositivo se reinstala y se cambian las contraseñas que usó durante el viaje.
 
-## Errores comunes
+:::predict Un ingeniero viaja con un equipo prestado que solo contiene datos del viaje. En la frontera inspeccionan el dispositivo y el viajero informa que lo dejó fuera de su vista. ¿Cuál es la primera respuesta de la organización cuando el viajero ya está a salvo?
+El contacto de seguridad para viajes debe registrar el incidente, coordinar la devolución del equipo prestado para evaluarlo y volver a instalar su imagen, y ayudar al viajero a cambiar las credenciales utilizadas durante el viaje. La organización debe revisar qué información había en el dispositivo y si es necesario revocar el acceso a alguna cuenta o a datos de clientes. Debe seguir el proceso establecido de notificación y el asesoramiento jurídico aplicable, en vez de pedir al viajero que confronte a los funcionarios o intente una inspección técnica. El plan de viaje debe incluir un canal claro para comunicarse y una forma de informar cuanto antes sobre coacción, pérdida o inspección. Una revisión posterior puede determinar si el dispositivo contenía más datos de los necesarios y si la sesión informativa preparó al viajero para los requisitos locales. La respuesta protege primero a la persona, luego limita la posible exposición y registra los hechos mientras aún están frescos.
+:::
 
+:::warning Errores comunes
 - **Poner los activos por delante de las personas.** La seguridad de la vida va siempre primero.
 - **Viajar con portátiles corporativos completos a países de alto riesgo.** Use dispositivos de préstamo con datos mínimos.
 - **No reinstalar los dispositivos tras viajes de alto riesgo.** Trátelos como posiblemente comprometidos.
 - **Controles de coacción que nadie conoce.** Forme al personal y pruebe las señales.
 - **Simulacros que nunca se hacen.** La gente sigue lo que ha practicado.
 - **Ignorar las señales de alerta de violencia o de riesgo interno.** Ofrece canales y un equipo que actúe sobre los avisos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Aplique el principio de que la seguridad de la vida está antes que la protección de los activos.
 - Recomienda medidas de seguridad en los viajes antes, durante y después de los desplazamientos.
 - Describa los elementos de la gestión de emergencias, incluido el control de personas.
 - Explique los botones de coacción y los códigos de coacción y cómo debe responder el personal.
 - Describa cómo las organizaciones abordan la violencia en el trabajo y las amenazas internas.
+:::
 
 ## Resumen
 

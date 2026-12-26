@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance manager at a manufacturing company is suspected of approving payments to a shell supplier. The CFO wants answers by Friday. HR wants to know whether to suspend him. The internal auditor wants his mailbox. The general counsel warns that if the company wants to sue, or hand the case to police, anything collected carelessly may be thrown out. Meanwhile an unrelated regulator has asked for logs on a different system under a formal request. Four different investigations, four different standards of proof, four different audiences. The security manager has to know which kind of investigation she is supporting before anyone touches a keyboard.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,30 @@ The hash recorded at collection lets anyone later show that the image has not ch
 
 A regulatory request has a deadline and a defined scope. Confirm authority with counsel, collect only what is in scope, produce in the requested format and keep a copy of what was produced. Do not volunteer unrelated data.
 
-## Common pitfalls
+### Applying the evidence boundary
 
+The finance manager asks the analyst to copy an entire mailbox before counsel has defined the relevant dates or custodians. The analyst should preserve the mailbox against routine deletion, note the preservation time and source, and ask counsel to approve a scoped collection. A contemporaneous record should identify who collected the data, the method, any transfer, and each person who accessed the working copy. HR can receive the material selected for its policy inquiry, while a regulator receives only records responsive to its formal request. If the criminal referral proceeds, the company should coordinate with counsel and investigators rather than let several teams alter the same original. This sequence protects availability and traceability while keeping each inquiry within its authority.
+
+:::predict The regulator requests mailbox records while HR is considering discipline. Who should lead each inquiry, and how should the security analyst respond?
+The regulator's authorized team leads the regulatory inquiry, while HR leads the employment review. The analyst confirms the request's scope and authority with counsel, preserves relevant records, documents collection and access, and provides only approved material. The analyst does not merge the inquiries or make a finding about guilt.
+:::
+
+:::warning Common pitfalls
 - **Starting before knowing the investigation type.** The type controls authority, evidence standards and who may know.
 - **Examining original media.** Booting a seized laptop changes timestamps and may destroy evidence.
 - **Weak chain of custody.** An unlogged handoff can make good evidence useless.
 - **Collecting too late.** Auto-deletion and log rotation erase data. Apply a legal hold early.
 - **Ignoring privacy rules.** Reading personal mail or searching a personal phone without authority can create liability.
 - **Treating security staff as police.** Staff preserve and support. Law enforcement conducts criminal investigations and seizures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right investigation type and the standard of proof from a scenario.
 - Know that criminal cases need the strictest evidence handling and the highest proof standard.
 - Apply forensic basics: preserve first, work from copies, hash, chain of custody, order of volatility.
 - Recognize legal holds and eDiscovery as civil litigation tasks.
 - Pick answers that involve legal counsel and HR and that protect admissibility.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university's identity team maps its authentication systems before a security review. Students and staff sign in to Windows lab PCs and file servers. Thousands of laptops and phones join campus Wi-Fi every morning. Network engineers log in to 600 switches and routers. And everyone uses dozens of cloud applications. The reviewer asks why four different protocols are in use and whether each is configured safely. The identity lead needs to explain which system handles each job, how it works and where its weak points are.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,50 @@ Cloud applications                   SAML / OIDC   SSO through the cloud IdP wit
 4. The RADIUS server validates the certificate and returns accept, with a VLAN assignment.
 5. Accounting records start and stop of the session for audit.
 
-## Common pitfalls
+:::predict A campus laptop presents a certificate for Wi-Fi authentication, but the user reports that the laptop repeatedly asks to trust an unfamiliar RADIUS server certificate. Should the help desk tell the user to continue?
+No. Ask the user to stop and report the prompt through the approved support channel. The network team should confirm the expected server identity and certificate chain, then determine whether the device configuration is outdated or the connection is not the approved campus service. Do not instruct users to bypass certificate validation to restore convenience. Check the RADIUS logs and access point configuration, and compare the affected device with a known-good managed laptop. If the server certificate changed legitimately, update the managed profile through the controlled device management process and communicate the verified change. Record the affected network, time, device identifier, and resolution. EAP-TLS can authenticate a client certificate, but clients also need to validate the server so that they send credentials only to the intended service. The help desk should have a short escalation path for certificate prompts because an incorrect response can train users to accept untrusted infrastructure. Review the event for configuration drift and confirm that the profile enforces validation on all managed clients.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-6-radius-branch-v1",
+  "type": "branch",
+  "title": "Handle a Wi-Fi certificate prompt",
+  "start": "prompt",
+  "nodes": {
+    "prompt": {
+      "prompt": "A managed laptop asks whether to trust an unfamiliar campus RADIUS server certificate. What should the user do?",
+      "choices": [
+        {"label": "Stop and report the prompt through the approved support channel.", "verdict": "best", "outcome": "The connection is held for verification.", "explain": "Users should validate the intended authentication server before proceeding.", "next": "verify"},
+        {"label": "Accept the certificate to get online quickly.", "verdict": "avoid", "outcome": "The laptop may connect without verifying the expected server.", "explain": "Bypassing validation weakens the client side of the authentication exchange."}
+      ]
+    },
+    "verify": {
+      "prompt": "The network team confirms a legitimate certificate renewal. How should managed laptops receive the change?",
+      "choices": [
+        {"label": "Ask users to accept the prompt manually on each device.", "verdict": "avoid", "outcome": "Users are trained to accept certificate prompts without a reliable check.", "explain": "Manual trust decisions do not provide consistent managed configuration."},
+        {"label": "Deploy the verified server identity through device management and confirm enforcement.", "verdict": "best", "outcome": "Managed clients validate the intended RADIUS service consistently.", "explain": "A controlled profile update preserves server certificate validation."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Ignoring clock synchronization for Kerberos.** Skewed clocks cause authentication failures.
 - **Weak service account passwords in a Kerberos domain.** Service tickets can be cracked offline.
 - **Assuming RADIUS encrypts everything.** Only the password attribute is protected; rely on EAP methods and secure transport.
 - **Using RADIUS for device administration where per-command control is needed.** TACACS+ fits better.
 - **Plain LDAP binds.** Credentials travel in clear; use LDAPS or StartTLS.
 - **Not validating server certificates on Wi-Fi clients.** Users then connect to fake access points.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the Kerberos components and ticket flow and its main weaknesses.
 - Compare RADIUS and TACACS+ by transport, encryption and AAA separation.
 - Choose an authentication system for network access, device administration, directory lookups and cloud SSO.
 - Explain how SSO concentrates risk on the KDC or identity provider.
+:::
 
 ## Summary
 

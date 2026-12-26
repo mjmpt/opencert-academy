@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.3
 lang: es
-title: "Realizar la gestión de configuración"
-summary: "Gestión de configuración centrada en la seguridad: inventarios, aprovisionamiento desde imágenes aprobadas, líneas base seguras, detección de desviaciones de configuración, automatización con infraestructura como código y la relación con el control de cambios."
+title: Realizar la gestión de configuración
+summary: 'Gestión de configuración centrada en la seguridad: inventarios, aprovisionamiento desde imágenes aprobadas, líneas base seguras, detección
+  de desviaciones de configuración, automatización con infraestructura como código y la relación con el control de cambios.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  title: SP 800-128, Guide for Security-Focused Configuration Management (NIST)
+  checked: 2026-11-25
+  expect:
+  - configuration management
+- url: https://csrc.nist.gov/glossary/term/baseline_configuration
+  title: Baseline configuration (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - baseline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ataque de ransomware en una cadena de tiendas se extiende con más rapidez a través de 60 servidores de tienda que cada uno se construyó a mano a lo largo de ocho años. Algunos tienen el escritorio remoto abierto a Internet, otros tienen contraseñas antiguas de administrador local, y no hay dos configurados igual. Durante la recuperación, el equipo descubre que ni siquiera puede enumerar qué software se ejecutaba en cada servidor. El CIO pide un plan para que la próxima reconstrucción tarde horas, no semanas, y para que un ajuste peligroso no pueda reaparecer en silencio. La respuesta es la gestión de configuración centrada en la seguridad.
+:::
 
 ## Lo que necesita saber
 ### Qué es la gestión de configuración
@@ -102,22 +126,26 @@ La gestión de configuración necesita roles claros. Un comité de control de co
 | Tiempo para reconstruir un servidor de tienda | Días | 3 horas |
 | Eventos de desviación al mes | No medido | 14, la mayoría revertidos automáticamente |
 
-## Errores comunes
+:::predict Un servidor difiere de su configuración de referencia aprobada después de un cambio de emergencia. El responsable del servicio dice que el ajuste es necesario, pero no encuentra el registro de aprobación. ¿Qué debería registrar a continuación la gestión de la configuración?
+El responsable debe documentar el ajuste observado, el servicio afectado, la justificación empresarial, el riesgo, los controles compensatorios, la persona que lo aprobó y la fecha de vencimiento o revisión. El equipo no debe sobrescribir el ajuste en silencio ni tratar la ausencia de una solicitud como prueba de actividad maliciosa. La gestión de cambios determina si la excepción está autorizada; la gestión de la configuración conserva el estado en ejecución y lo compara con el estado aprobado. Si el ajuste no es seguro, el responsable del servicio y la autoridad de cambios deben planificar una ventana segura para corregirlo. La supervisión debe conservar la evidencia que reveló la desviación y alertar si la excepción vuelve a cambiar. Un límite de tiempo evita que una adaptación de emergencia se convierta en una configuración de referencia permanente y sin documentar. Cuando se apruebe el cambio, actualice la configuración de referencia y verifique el estado resultante del sistema comparándolo con ella.
+:::
 
+:::warning Errores comunes
 - **No tener inventario.** No puede proteger ni reconstruir lo que no puede enumerar.
 - **Líneas base que nadie mantiene.** Una línea base de cinco años aplica riesgos antiguos.
 - **Sistemas construidos a mano.** Cada uno es único y difícil de recuperar.
 - **Ignorar las desviaciones.** Pequeños cambios manuales se acumulan hasta crear estados desconocidos y puertas traseras ocultas.
 - **Considerar los pipelines de IaC de bajo riesgo.** Controlan todo; protéjalos como si fueran producción.
 - **Confundir la CM con la gestión de cambios.** Una registra y hace cumplir la configuración; la otra aprueba los cambios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique el inventario, los elementos de configuración y la CMDB.
 - Describa las líneas base de configuración y cómo se crean y mantienen.
 - Explique el aprovisionamiento desde imágenes y la automatización con infraestructura como código.
 - Describa la desviación de configuración y su detección.
 - Relacione la gestión de configuración con la gestión de cambios.
+:::
 
 ## Resumen
 

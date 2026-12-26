@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital buys infusion pumps from a manufacturer that uses a third-party firmware component. Three months after installation, a vulnerability is published in that component. The hospital cannot tell which of its devices contain it, the manufacturer is slow to answer, and the contract gives no right to ask. At the same time the hospital's cloud billing provider announces a change of subcontractor in another country. The risk committee asks the security manager to build a program so that supplier risk is understood before purchase, managed during the contract and handled cleanly at exit.
+:::
 
 ## What you need to know
 
@@ -126,22 +126,26 @@ With an SBOM in the asset system, the team searches for the vulnerable component
 
 The cloud provider's notice triggers a review: new location and law, data flows, certification of the new subcontractor, contract rights to object. The decision is documented. If the risk is not acceptable, the contract's exit clause is used.
 
-## Common pitfalls
+:::predict Evidence: an infusion pump maker cannot identify which delivered devices contain a newly reported third-party firmware component, and the hospital contract provides no right to request component details. What should procurement and security require for the next renewal?
+The hospital should classify the manufacturer as critical, require a usable component inventory such as an SBOM, and add contract terms for vulnerability notification, response commitments, evidence, and support through exit. Operations should record each device and firmware version so an advisory can be matched to deployed equipment. Until affected units are known, the team should ask the supplier for a scoped assessment and use clinically approved compensating safeguards where needed. A certificate alone cannot answer whether this exact product and version contain the component. The renewal should give the hospital a repeatable way to obtain that answer and coordinate safe updates without interrupting patient care.
+:::
 
+:::warning Common pitfalls
 - **Assessing only at purchase.** Suppliers change over time. Monitor and reassess.
 - **Accepting a certificate without checking scope.** An audit report may exclude the service you use.
 - **Ignoring fourth parties.** Subcontractors can hold your data too.
 - **No exit plan.** Dependence without a way out gives suppliers all the leverage.
 - **Questionnaires with no follow-up.** Answers need review and evidence for critical suppliers.
 - **Forgetting open source.** Free components are still part of the supply chain.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify supply chain risks in hardware, software and services, and select appropriate controls.
 - Know the purpose of SBOMs, right to audit, SLAs and independent assurance reports.
 - Choose due diligence proportional to supplier criticality.
 - Place security terms in contracts and plan for monitoring and exit.
 - Recognize that you stay accountable for data even when a supplier handles it.
+:::
 
 ## Summary
 

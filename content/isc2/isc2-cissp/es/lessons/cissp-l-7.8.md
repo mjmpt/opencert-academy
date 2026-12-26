@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.8
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.8
 lang: es
-title: "Implementar y dar soporte a la gestión de parches y de vulnerabilidades"
-summary: "La gestión de parches y de vulnerabilidades como proceso planificado, basado en el riesgo, probado y medido: inventario de activos, descubrimiento, priorización, pruebas, despliegue, verificación, excepciones y métricas."
+title: Implementar y dar soporte a la gestión de parches y de vulnerabilidades
+summary: 'La gestión de parches y de vulnerabilidades como proceso planificado, basado en el riesgo, probado y medido: inventario de activos,
+  descubrimiento, priorización, pruebas, despliegue, verificación, excepciones y métricas.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  title: SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (NIST)
+  checked: 2026-11-25
+  expect:
+  - patch management
+- url: https://csrc.nist.gov/glossary/term/vulnerability_management
+  title: Vulnerability management (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - vulnerability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El departamento de TI de una universidad parchea los equipos de sobremesa con Windows cada mes sin problemas. Pero una auditoría encuentra otra situación en el resto: el 30 por ciento de los servidores Linux llevan más de un año de retraso, el dispositivo VPN se quedó siete semanas sin una corrección crítica, los instrumentos de laboratorio ejecutan un sistema operativo que el fabricante ya no soporta, y nadie sabe quién es responsable de parchear las bases de datos en la nube que crean los grupos de investigación. Cuando una vulnerabilidad crítica de la VPN empieza a explotarse activamente en todo el mundo, el CIO pregunta con qué rapidez puede la universidad asegurarse de que todos los sistemas afectados están corregidos. Nadie puede responder. La tarea consiste en convertir el parcheado, de una rutina mensual de sobremesas, en un programa empresarial de gestión de parches y de vulnerabilidades.
+:::
 
 ## Lo que necesita saber
 ### Gestión de vulnerabilidades y gestión de parches
@@ -100,22 +124,73 @@ Verificación: reescaneos autenticados semanales; panel por propietario
 
 Cuando aparezca la próxima vulnerabilidad de VPN explotada activamente, el inventario enumera todos los dispositivos afectados en minutos, el proceso de emergencia aplica la corrección en 48 horas y un reescaneo confirma el cierre. El CIO recibe una única respuesta: todos los sistemas afectados están corregidos y verificados, a una hora indicada.
 
-## Errores comunes
+:::predict El escáner de la universidad señala un problema crítico en un dispositivo VPN, pero el inventario de activos muestra una versión antigua y el responsable del dispositivo informa que se actualizó recientemente. ¿Qué evidencia debe guiar la decisión sobre el parche?
+Confirme la versión en ejecución mediante la interfaz de administración aprobada del dispositivo, concilie el registro del inventario y luego relacione el aviso del proveedor con esa versión y su exposición. No implemente un paquete basándose en un registro de escaneo desactualizado. Registre la validación y vuelva a escanear cuando coincidan el inventario y el estado del dispositivo.
+:::
+```oca-lab
+{
+  "id": "cissp-7-8-patch-review",
+  "type": "branch",
+  "title": "Priorizar un parche",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Un parche crítico corresponde a un dispositivo VPN público que se usa para clases remotas. El responsable confirma que la versión actual está afectada. ¿Cuál es el siguiente paso adecuado?",
+      "choices": [
+        {
+          "label": "Consultar las indicaciones del proveedor y probar el parche en un grupo representativo",
+          "verdict": "best",
+          "outcome": "El equipo prepara una implementación basada en el riesgo y define una condición conocida para revertirla.",
+          "explain": "La exposición confirmada hace importante actuar pronto, mientras que las pruebas comprueban la compatibilidad del servicio.",
+          "next": "decision"
+        },
+        {
+          "label": "Esperar a la próxima ventana de mantenimiento habitual sin registrar el riesgo",
+          "verdict": "avoid",
+          "outcome": "El servicio expuesto sigue sin seguimiento ni mitigación.",
+          "explain": "Una debilidad crítica expuesta requiere una persona responsable, urgencia y una decisión explícita sobre su tratamiento."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "El grupo de prueba pasa la validación, pero el responsable del dispositivo no puede aprobar hoy un reinicio en producción. ¿Cómo debe gestionar el equipo la demora?",
+      "choices": [
+        {
+          "label": "Marcar la vulnerabilidad como cerrada porque las pruebas pasaron",
+          "verdict": "avoid",
+          "outcome": "Producción sigue siendo vulnerable mientras los registros dan a entender que se corrigió.",
+          "explain": "Una prueba satisfactoria no demuestra que se haya instalado el parche en producción."
+        },
+        {
+          "label": "Documentar la aprobación de la persona responsable, las salvaguardas temporales y un plan de implementación con fecha",
+          "verdict": "best",
+          "outcome": "La exposición restante tiene una persona responsable y una ruta de corrección que se puede revisar.",
+          "explain": "Una mitigación y una fecha de revisión ayudan a gestionar el riesgo hasta que la verificación en producción confirme la corrección."
+        }
+      ]
+    }
+  }
+}
+```
 
+Las decisiones sobre parches requieren contexto técnico y una persona responsable del servicio debidamente identificada. Un hallazgo del escáner señala una posible debilidad, pero el equipo aún debe confirmar el producto y la versión afectados, la exposición y la corrección disponible del proveedor. Luego, la universidad puede comparar el riesgo de dejar abierta la debilidad con el riesgo operativo de cambiar un servicio crítico. El grupo de prueba debe representar las configuraciones importantes, no solo los equipos más fáciles de probar. El registro de implementación debe identificar el paquete aprobado, los resultados de las pruebas, los activos afectados y la condición para revertir el cambio. Si se demora un parche, registre el motivo, las salvaguardas compensatorias, quién lo aprobó y la próxima fecha de revisión. Una mitigación como restringir el acceso puede reducir la exposición, pero no cierra la vulnerabilidad. Haga seguimiento hasta que la corrección se instale y verifique. Una comunicación clara permite que instructores y responsables del servicio se preparen para reinicios e interrupciones. El historial resultante ayuda a detectar demoras recurrentes, deficiencias en el inventario de activos y productos que necesitan otro plan de mantenimiento.
+
+:::warning Errores comunes
 - **Parchear solo lo fácil.** Los sobremesas se parchean; los servidores, los dispositivos de red y los equipos quedan atrasados.
 - **No tener inventario.** Los activos desconocidos nunca se parchean.
 - **Priorizar solo por la puntuación.** La explotación conocida y la exposición pesan más.
 - **Saltarse la verificación.** Las instalaciones fallidas dejan los sistemas vulnerables mientras los informes dicen "hecho".
 - **Tratar los sistemas que no se pueden parchear como un problema ajeno.** Aíslelos, monitorícelos y planifique su sustitución.
 - **Saltarse el control de cambios en las emergencias.** Use una vía de emergencia rápida y definida.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa los pasos de la gestión de vulnerabilidades y de parches.
 - Priorice las vulnerabilidades según el riesgo, incluidas la explotación conocida y la exposición.
 - Explique las pruebas, el despliegue por fases y la verificación.
 - Elija acciones compensatorias cuando no es posible parchear.
 - Identifique métricas útiles para el programa.
+:::
 
 ## Resumen
 

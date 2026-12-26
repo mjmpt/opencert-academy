@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.2
 lang: de
-title: "Anforderungen an die Handhabung von Informationen und Assets festlegen"
-summary: "Markierung, Kennzeichnung, Speicherung, Übertragung und Vernichtungsregeln, die sich aus der Klassifizierung ergeben."
+title: Anforderungen an die Handhabung von Informationen und Assets festlegen
+summary: Markierung, Kennzeichnung, Speicherung, Übertragung und Vernichtungsregeln, die sich aus der Klassifizierung ergeben.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_label
+  title: Security label (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - label
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/media_sanitization
+  title: Media sanitization (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - sanitization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Anwaltskanzlei schickt einen Kurier mit einem verschlüsselten Laptop zu einem Mandantenstandort. Der Kurier lässt ihn im Zug liegen. In einem weiteren Vorfall druckt eine Rechtsanwaltsfachangestellte Vergleichsdokumente aus und lässt sie über Nacht auf einem gemeinsam genutzten Drucker liegen, und ein Gebäudereiniger wirft einen Karton alter Fallakten in den Restmüll. Alle drei Ereignisse betreffen korrekt gekennzeichnete, aber falsch gehandhabte Informationen. Das Klassifizierungsschema der Kanzlei existiert, doch niemand hat festgelegt, was jede Stufe für Speicherung, Transport, Weitergabe, Drucken und Entsorgung bedeutet. Der Sicherheitsmanager wird beauftragt, diese Handhabungsanforderungen zu definieren und leicht umsetzbar zu machen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -96,22 +124,74 @@ Wäre das Laufwerk defekt und könnte keine Befehle mehr ausführen, wäre die M
 
 Testen Sie anhand einer Stichprobe: Wählen Sie zehn vertrauliche Dokumente aus und verfolgen Sie deren Lebenszyklus. Wo lagen sie, wer hatte Zugriff, wie wurden sie geteilt und was geschah mit alten Kopien? Dokumentieren Sie Lücken und passen Sie Prozesse oder Werkzeuge an.
 
-## Häufige Fehler
+:::predict Eine ausgemusterte SSD enthielt Kundendateien und verlässt den Einflussbereich des Unternehmens. Im Anlagenbestand steht, dass die Verschlüsselung aktiviert war, aber der Schlüsselverlauf fehlt. Welche Entscheidung zur Datenbereinigung ist vertretbar?
+Nicht auf kryptografisches Löschen vertrauen, solange es keine Nachweise für wirksame Verschlüsselung und Schlüsselverwaltung gibt. Die SSD bis zur Anwendung eines zugelassenen, für Datenträger und Sensibilität geeigneten Verfahrens zurückhalten, bei Bedarf einen qualifizierten Dienstleister beauftragen und Prüf- sowie Vernichtungsnachweise aufbewahren. Ein erfolgreich ausgeführter Befehl allein ist kein Beleg, wenn die Voraussetzung unbekannt ist.
+:::
+```oca-lab
+{
+  "id": "cissp-2-2-media-exit",
+  "type": "branch",
+  "title": "Ein vertretbares Verfahren für das Ausscheiden von Datenträgern wählen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Eine SSD mit Kundendaten verlässt das Unternehmen, doch der Anlagenbestand bestätigt weder die Verschlüsselung noch die Schlüsselkontrolle. Welche Maßnahme ist begründbar?",
+      "choices": [
+        {
+          "label": "Ein zugelassenes Bereinigungsverfahren passend zum Datenträger und seiner Sensibilität auswählen, es anschließend verifizieren und dokumentieren.",
+          "verdict": "best",
+          "outcome": "Die Entscheidung zum Ausscheiden beruht nicht auf einer ungeprüften Annahme zur Verschlüsselung.",
+          "explain": "Kryptografisches Löschen setzt Vertrauen in Verschlüsselung und Schlüsselverwaltung voraus.",
+          "next": "second"
+        },
+        {
+          "label": "Die Dateien löschen und die SSD an den Lieferanten zurückgeben.",
+          "verdict": "avoid",
+          "outcome": "Wiederherstellbare Daten können auf dem Gerät verbleiben.",
+          "explain": "Das Löschen von Dateien ist keine verifizierte Bereinigung des Datenträgers."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der ausgewählte Bereinigungsdienst stellt eine Abschlussbescheinigung aus, aber ohne Seriennummer des Geräts. Was sollte die verwahrende Person tun?",
+      "choices": [
+        {
+          "label": "Die Bescheinigung mit der Anlage abgleichen und einen Nachweis anfordern, der das bearbeitete Gerät eindeutig ausweist.",
+          "verdict": "best",
+          "outcome": "Aus der Dokumentation muss hervorgehen, welcher Datenträger wann bereinigt wurde.",
+          "explain": "Der Nachweis muss das genehmigte Verfahren mit der konkreten Anlage verknüpfen."
+        },
+        {
+          "label": "Den Anlagenbestand schließen, weil eine Bescheinigung ausgestellt wurde.",
+          "verdict": "avoid",
+          "outcome": "Die Bescheinigung belegt nicht, dass genau diese SSD bearbeitet wurde.",
+          "explain": "Eine Dokumentation ohne Anlagenbezug verifiziert die Aussonderung nicht."
+        }
+      ]
+    }
+  }
+}
+```
+### Die Entsorgungsdokumentation vervollständigen
 
+Die verwahrende Person verknüpft den Arbeitsauftrag mit der Anlagenkennung der SSD, der Seriennummer, der Datenklassifizierung, dem genehmigten Verfahren, der ausführenden Person und dem Datum. Der Dienstleister stellt eine Bescheinigung aus, die dasselbe Gerät und Verfahren nennt. Die verwahrende Person prüft das Ergebnis anhand der unternehmensinternen Verifizierungsanforderungen, dokumentiert etwaige Abweichungen und schließt die Anlage erst, wenn alle Nachweise vollständig sind. Kann der Datenträger nicht bearbeitet oder verifiziert werden, bleibt er unter Kontrolle, bis eine genehmigte Alternative organisiert ist. So erhält das Unternehmen einen nachvollziehbaren Aussonderungsnachweis statt einer Entsorgungsbehauptung, die sich nur auf eine Lieferantenrechnung stützt.
+
+:::warning Häufige Fehler
 - **Kennzeichnungen ohne Regeln.** Mitarbeitende müssen wissen, was sie konkret anders tun sollen.
 - **Regeln, die niemand befolgen kann.** Ist der sichere Weg langsam, nehmen Mitarbeitende Abkürzungen.
 - **Sich auf Löschen oder Formatieren verlassen.** Nutzen Sie zugelassene Bereinigungsverfahren und verifizieren Sie diese.
 - **Kopierer, Drucker und Telefone vergessen.** Auch diese Geräte speichern Daten.
 - **Für jeden Datenträger dieselbe Methode verwenden.** SSDs, Bänder und Papier erfordern unterschiedliche Verfahren.
 - **Fehlende Nachweise.** Bewahren Sie Zertifikate und Protokolle über die Vernichtung auf.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie Handhabungsanforderungen passend zur Klassifizierungsstufe und Lebenszyklusphase.
 - Entscheiden Sie zwischen Clear, Purge und Destroy anhand von Sensibilität und der Frage, ob Datenträger Ihre Kontrolle verlassen.
 - Erkennen Sie Datenremanenz und warum einfaches Löschen keine Bereinigung ist.
 - Wissen Sie, dass kryptografische Löschung eine saubere Verschlüsselung und Schlüsselvernichtung voraussetzt.
 - Wählen Sie Kontrollen, die sicheres Handeln zur einfachsten Option machen.
+:::
 
 ## Zusammenfassung
 

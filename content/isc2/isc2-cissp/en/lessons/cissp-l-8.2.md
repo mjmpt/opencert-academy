@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company learns that an attacker gained access to its build server through a forgotten test account, inserted a few lines into the build script and shipped a backdoored update to customers. The application code was clean; the pipeline was not. A month later, a developer's laptop with a cloned repository and stored cloud keys is stolen. The CISO concludes that securing the application is not enough. The whole ecosystem that produces it, from the editor on a developer's laptop to the production deployment, must be secured, because attackers target the weakest point.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,28 @@ Automation:   SOAR revokes any key found by secrets scanning and opens a ticket
 
 The forgotten test account no longer exists, build servers are rebuilt often, and any change to the build script needs a reviewed pull request. Even if an attacker altered a build, production would reject artifacts without a valid signature and provenance.
 
-## Common pitfalls
+:::predict A build log contains a credential value after a pipeline failure. What is the immediate response?
+Restrict access to the exposed log, revoke or rotate the credential through the approved secret process, and investigate where it was used. Remove the value from retained logs where policy permits, correct the pipeline to prevent future disclosure, and document the incident. A masked screen alone does not make the credential safe.
+:::
 
+A development ecosystem should make the trusted path easier to follow and the risky path visible. The company can define which repositories, build agents and artifact stores are approved, then assign owners to maintain those boundaries. Repository permissions should match job duties, and changes to pipeline definitions should receive review because those files control how software is built and released. Build logs need enough detail to support troubleshooting and investigation, while secret values must stay out of logs. A release artifact should be traceable to its source revision and build process so operators can identify what is running. Security testing belongs at useful points in the pipeline, with clear handling for findings that block a release or need an authorized exception. Runtime monitoring remains necessary because successful static checks cannot establish how an application behaves in production. Review the ecosystem after a team, tool or deployment model changes. This ties developer productivity to repeatable controls and gives responders a reliable account of the software supply path.
+
+:::warning Common pitfalls
 - **Securing the app but not the pipeline.** Attackers target build systems to reach every customer.
 - **Long-lived secrets in code and pipelines.** Use secret managers and short-lived credentials.
 - **Unreviewed dependency updates.** Malicious or vulnerable packages enter silently.
 - **Relying on one testing tool.** SAST, DAST, SCA and IAST find different problems.
 - **Direct pushes to main.** Branch protection and reviews stop single-person changes.
 - **Ignoring developer endpoints and IDE plugins.** They hold code and credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the parts of the development ecosystem and their main risks.
 - Choose controls for repositories, CI/CD pipelines, libraries and runtimes.
 - Compare SAST, DAST, IAST and SCA.
 - Explain artifact signing, provenance and software supply chain security.
 - Describe how security automation and SOAR can support development.
+:::
 
 ## Summary
 

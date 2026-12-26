@@ -1,14 +1,48 @@
 ---
 id: cissp-l-1.9
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.9
 lang: es
-title: "Gestión de riesgos: identificación, evaluación, respuesta, controles y monitorización"
-summary: "Análisis de riesgos cualitativo y cuantitativo, ALE, respuestas al riesgo, tipos y madurez de los controles, y los marcos de riesgo que espera el examen."
+title: 'Gestión de riesgos: identificación, evaluación, respuesta, controles y monitorización'
+summary: Análisis de riesgos cualitativo y cuantitativo, ALE, respuestas al riesgo, tipos y madurez de los controles, y los marcos de riesgo que
+  espera el examen.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk assessment
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: SP 800-37 Rev. 2, Risk Management Framework (NIST)
+  checked: 2026-11-23
+  expect:
+  - risk management framework
+- url: https://csrc.nist.gov/glossary/term/residual_risk
+  title: Residual risk, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - residual risk
+- url: https://csrc.nist.gov/glossary/term/risk_register
+  title: Risk register, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - risk register
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una distribuidora regional de energía está a punto de trasladar su plataforma de facturación de clientes a un proveedor de nube. El patrocinador del proyecto quiere una fecha de puesta en producción, el director financiero quiere conocer la exposición económica, el equipo de cumplimiento se preocupa por los datos personales y el responsable de operaciones se preocupa por las caídas del servicio. El comité de riesgos del consejo pide al responsable de seguridad una vista de una página: qué podría salir mal, cuán grave y cuán probable es, cuáles son las opciones, cuánto cuesta cada una y qué riesgo quedará. El responsable debe ejecutar un proceso de riesgo estructurado y no entregar una lista de temores.
+:::
 
 ## Lo que necesita saber
 ### Vocabulario básico
@@ -125,22 +159,30 @@ Los números son ejemplos. En el trabajo real, las entradas proceden de datos, d
 | Dificultad de salida | Media | Mitigar (exportación probada cada año) | Baja | CFO | Aprobado |
 | Latencia para usuarios rurales | Baja | Aceptar | Baja | COO | Aceptado |
 
-## Errores comunes
+### Documentar una decisión de migración
 
+La entrada del registro de riesgos identifica el servicio de facturación, el escenario de interrupción, los clientes afectados y la consecuencia operativa. La evaluación separa la exposición inherente de la exposición residual después de probar la reversión, el personal de recuperación y la supervisión. La evidencia incluye resultados de pruebas, dependencias del servicio y la persona responsable de cada tratamiento. Si el riesgo residual supera la tolerancia aprobada, la decisión de lanzamiento espera hasta que se aplique otro tratamiento o la tome formalmente la persona autorizada para asumir el riesgo. Un cronograma de proyecto no demuestra que el riesgo sea aceptable.
+
+:::predict La migración de facturación tendría un gran impacto si se interrumpiera el servicio, pero una reversión probada y un plan de recuperación con personal reducen la probabilidad de una interrupción prolongada. ¿Qué debe incluir la decisión sobre el riesgo?
+Registre el escenario de interrupción, su riesgo inherente, los controles y la evidencia; después, vuelva a evaluar el riesgo residual. Compare ese riesgo residual con la tolerancia aprobada y asigne una persona responsable. La persona patrocinadora del proyecto puede proponer un tratamiento, pero la aceptación corresponde a la autoridad de riesgos designada.
+:::
+
+:::warning Errores comunes
 - **Confundir amenaza con riesgo.** Una amenaza es una fuente de daño. El riesgo incluye la probabilidad y el impacto sobre un activo concreto.
 - **Hacer cálculos sin un valor de activo.** Las calificaciones deben vincularse con el impacto en el negocio.
 - **Gastar más en el control que en la pérdida que evita.** Compare la reducción del ALE con el coste.
 - **Tratar la aceptación como inacción.** Aceptar requiere un propietario del riesgo nombrado y un registro.
 - **Pensar que el seguro elimina el riesgo.** Solo traslada el impacto económico.
 - **Evaluar una sola vez.** El riesgo cambia con la tecnología, los proveedores y el panorama de amenazas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Calcule el SLE, el ALE y el coste-beneficio a partir de un escenario corto.
 - Elija entre mitigar, transferir, evitar y aceptar, y sepa quién puede aceptar el riesgo.
 - Distingue riesgo inherente, residual, apetito y tolerancia.
 - Identifique los tipos y funciones de los controles, incluidos los compensatorios.
 - Siga el ciclo de enmarcar, identificar, evaluar, responder y monitorizar, y sepa que la alta dirección es dueña de las decisiones sobre el riesgo residual.
+:::
 
 ## Resumen
 

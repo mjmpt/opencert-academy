@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank discovers that a long-serving IT administrator has been quietly reading executives' email for years. He was the only person who administered the mail system, never took more than two days of leave, approved his own changes and held domain admin rights "because it was easier". When he finally took a two-week holiday for a family wedding, his replacement noticed a forwarding rule that copied the CEO's inbox to a hidden mailbox. The board asks what basic operational controls were missing. The answer lists most of the foundational concepts of security operations.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,26 @@ Small organizations often say separation of duties is impossible with three IT s
 
 Internal audit samples changes to confirm different requester and approver, reviews leave records for mandatory vacation compliance, and checks that forwarding rule alerts reach the SOC.
 
-## Common pitfalls
+:::predict A small IT team has one mail administrator with broad standing rights, and the same administrator can request and approve changes. Which control should management implement first to reduce immediate exposure?
+Management should remove unnecessary standing privileges and require a separate approver for sensitive changes. The mail administrator can use a scoped role for routine work and request time-limited elevation for a task that needs more authority. A manager can approve the change even without deep technical expertise by checking its purpose, scope, timing, and rollback plan. Privileged actions should be logged where the administrator cannot alter the record, then reviewed by an independent person. Job rotation and mandatory leave help expose hidden dependencies over time, but they do not replace least privilege or independent approval today. The team should document an emergency path with a second reviewer after the event, so urgency does not become a routine bypass. For a weekend maintenance request, name a second manager who can approve the change and a reviewer who can compare the activity record with the ticket. Document the expiry of temporary access and confirm it after the window closes.
+:::
 
+:::warning Common pitfalls
 - **Granting broad admin rights for convenience.** Scope roles and raise rights only when needed.
 - **One person who knows and controls everything.** Creates both a fraud risk and an availability risk.
 - **Mandatory vacations without suspending access.** If the person still logs in daily, concealment continues.
 - **Separation of duties that the tools do not enforce.** Policy alone is easy to bypass.
 - **Admins reviewing their own activity.** Review must be independent.
 - **SLAs without security terms.** Include notification, response and evidence obligations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish need to know from least privilege.
 - Apply separation of duties and two-person control to a process.
 - Explain how job rotation and mandatory vacations detect fraud.
 - Describe privileged account management controls.
 - Explain SLAs, OLAs and the security terms they should include.
+:::
 
 ## Summary
 

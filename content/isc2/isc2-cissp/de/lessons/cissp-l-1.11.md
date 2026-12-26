@@ -1,14 +1,42 @@
 ---
 id: cissp-l-1.11
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.11
 lang: de
-title: "Lieferketten-Risikomanagement: Lieferanten, Hardware, Software und Dienstleister"
-summary: "Risiken durch Dritte und Komponenten, wie Sie Lieferanten prüfen und was Mindestsicherheitsanforderungen sowie SBOMs leisten."
+title: 'Lieferketten-Risikomanagement: Lieferanten, Hardware, Software und Dienstleister'
+summary: Risiken durch Dritte und Komponenten, wie Sie Lieferanten prüfen und was Mindestsicherheitsanforderungen sowie SBOMs leisten.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - supply chain
+- url: https://csrc.nist.gov/glossary/term/supply_chain_risk_management
+  title: Supply chain risk management, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - supply chain risk management
+- url: https://www.cisa.gov/sbom
+  title: Software Bill of Materials (CISA)
+  checked: 2026-11-23
+  expect:
+  - software bill of materials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Krankenhaus kauft Infusionspumpen eines Herstellers, der eine Firmware-Komponente eines Drittanbieters einsetzt. Drei Monate nach der Installation wird eine Schwachstelle in dieser Komponente veröffentlicht. Das Krankenhaus kann nicht feststellen, welche seiner Geräte sie enthalten, der Hersteller antwortet nur langsam und der Vertrag räumt kein Auskunftsrecht ein. Gleichzeitig kündigt der Cloud-Abrechnungsanbieter des Krankenhauses den Wechsel eines Unterauftragnehmers in einem anderen Land an. Der Risikoausschuss bittet den Sicherheitsmanager um ein Programm, mit dem Lieferantenrisiken vor dem Kauf verstanden, während der Vertragslaufzeit gesteuert und beim Vertragsende sauber gehandhabt werden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -106,22 +134,26 @@ Mit einer SBOM im Asset-System sucht das Team nach der verwundbaren Komponente, 
 
 Die Mitteilung des Cloud-Anbieters löst eine Prüfung aus: neuer Standort und geltendes Recht, Datenflüsse, Zertifizierung des neuen Unterauftragnehmers, vertragliche Einspruchsrechte. Die Entscheidung wird dokumentiert. Ist das Risiko nicht akzeptabel, greift die Ausstiegsklausel des Vertrags.
 
-## Häufige Fehler
+:::predict Nachweis: Ein Hersteller von Infusionspumpen kann nicht feststellen, welche ausgelieferten Geräte eine kürzlich gemeldete Firmwarekomponente eines Drittanbieters enthalten. Der Krankenhausvertrag berechtigt das Krankenhaus nicht dazu, Angaben zu Komponenten anzufordern. Was sollten Einkauf und Sicherheit für die nächste Vertragsverlängerung verlangen?
+Das Krankenhaus sollte den Hersteller als kritisch einstufen, ein nutzbares Komponentenverzeichnis wie eine SBOM verlangen und Vertragsbedingungen für Schwachstellenmeldungen, Reaktionszusagen, Nachweise und Unterstützung bis zum Ausstieg ergänzen. Der Betrieb sollte jedes Gerät und dessen Firmwareversion erfassen, damit sich eine Sicherheitsmeldung den eingesetzten Geräten zuordnen lässt. Solange die betroffenen Geräte unbekannt sind, sollte das Team vom Lieferanten eine begrenzte Bewertung anfordern und bei Bedarf klinisch genehmigte Ausgleichsmaßnahmen einsetzen. Ein Zertifikat allein beantwortet nicht, ob genau dieses Produkt und diese Version die Komponente enthalten. Der verlängerte Vertrag sollte dem Krankenhaus einen wiederholbaren Weg bieten, diese Antwort zu erhalten und sichere Aktualisierungen ohne Unterbrechung der Patientenversorgung abzustimmen.
+:::
 
+:::warning Häufige Fehler
 - **Nur beim Einkauf prüfen.** Lieferanten verändern sich über die Zeit. Überwachen und bewerten Sie regelmäßig neu.
 - **Ein Zertifikat akzeptieren, ohne den Geltungsbereich zu prüfen.** Ein Prüfbericht kann genau den Dienst ausschließen, den Sie nutzen.
 - **Vierte Parteien ignorieren.** Auch Unterauftragnehmer können Ihre Daten verarbeiten oder speichern.
 - **Kein Ausstiegsplan.** Abhängigkeit ohne Ausweg verschafft dem Lieferanten die gesamte Verhandlungsmacht.
 - **Fragebögen ohne Nachverfolgung.** Antworten benötigen bei kritischen Lieferanten Prüfung und Belege.
 - **Open Source vergessen.** Kostenlose Komponenten sind dennoch Teil der Lieferkette.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erkennen Sie Lieferkettenrisiken bei Hardware, Software und Diensten und wählen Sie geeignete Kontrollen.
 - Kennen Sie den Zweck von SBOMs, Prüfrechten, SLAs und unabhängigen Prüfberichten.
 - Wählen Sie eine Sorgfaltsprüfung im Verhältnis zur Kritikalität des Lieferanten.
 - Verankern Sie Sicherheitsklauseln in Verträgen und planen Sie für Überwachung und Ausstieg.
 - Bedenken Sie, dass Sie für Daten verantwortlich bleiben, auch wenn ein Lieferant sie verarbeitet.
+:::
 
 ## Zusammenfassung
 

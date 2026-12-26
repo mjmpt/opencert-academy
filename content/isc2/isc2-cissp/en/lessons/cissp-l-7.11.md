@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A burst water main floods the basement data center of a regional distribution company at 05:30 on a weekday. Power to the room is cut by the fire service. The company has a disaster recovery plan, a cloud recovery environment and recent backups. Yet the first two hours are lost: the person who could declare a disaster is on a flight, the call tree lists staff who left two years ago, nobody knows in which order to restore systems, and the warehouse keeps calling the helpdesk to ask whether they should start loading trucks. The systems come back eventually, but the board asks why a plan that existed did not work. The answer is that a DR plan is a process carried out by people, and every part of that process must be ready.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,77 @@ Plans work only if people know them. Training covers each team's tasks, the decl
 
 The team records the timeline, decisions, RTO and RPO achieved for each system, and gaps found: two runbooks referenced old server names, and one firewall rule at the recovery site was missing.
 
-## Common pitfalls
+### Decide whether to recover or wait
 
+After the basement flood, facilities reports that the room is unsafe and power restoration has no reliable estimate. The DR coordinator uses the documented declaration criteria and consults the alternate coordinator because the primary is unreachable. The damage assessment team does not enter the room until cleared by emergency services. Meanwhile, the recovery teams use the BIA order: restore network access, identity, DNS and security monitoring before starting the warehouse system. The warehouse manager asks to bring up the order portal first, but the portal depends on identity and shared network services. The coordinator explains the dependency and gives the warehouse a scheduled status update rather than promising a time unsupported by evidence. Once the warehouse system is available, its owner checks a representative workflow and confirms the recovered data point is within the RPO. The communications lead records the customer message and next update time. This sequence gives teams a safe basis to act while keeping business stakeholders informed about what is known, what remains blocked and which service will be validated next.
+
+:::predict The flood makes the primary data center unsafe, the primary coordinator is unreachable, and the warehouse requests its application before identity and network services are restored. What should the alternate coordinator do?
+Apply the documented declaration criteria, take the coordinator role, and restore shared dependencies in BIA priority order. Keep staff safe, communicate the next status time, and have the warehouse owner validate the application and recovered data before announcing service restoration.
+:::
+
+
+```oca-lab
+{
+  "id": "cissp-711-disaster-recovery-branch",
+  "type": "branch",
+  "title": "Coordinate disaster recovery",
+  "start": "declare",
+  "nodes": {
+    "declare": {
+      "prompt": "A flood makes the primary data center unsafe. The primary coordinator is unreachable, and the warehouse asks to restore its application before identity and network services. What should the alternate coordinator do?",
+      "choices": [
+        {
+          "label": "Apply the declaration criteria and restore shared dependencies in BIA priority order while sending the warehouse a scheduled status update.",
+          "verdict": "best",
+          "outcome": "Recovery starts under an authorized lead and follows service dependencies.",
+          "explain": "The alternate role and declaration criteria keep the response moving. Identity and network services support the warehouse application, so the BIA sequence and a clear update are appropriate.",
+          "next": "validate"
+        },
+        {
+          "label": "Wait for the primary coordinator and start the warehouse application first to satisfy the loudest request.",
+          "verdict": "avoid",
+          "outcome": "Declaration is delayed and the requested service may lack dependencies.",
+          "explain": "The plan names an alternate for coordinator absence, and restoration follows BIA priorities rather than request volume. Shared dependencies need to be restored first."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The warehouse application is running in the recovery environment, but the warehouse manager has not checked a representative workflow or the recovered data point. What should the team do before announcing restoration?",
+      "choices": [
+        {
+          "label": "Announce that recovery is complete because the application process is running.",
+          "verdict": "avoid",
+          "outcome": "A process start is mistaken for business recovery.",
+          "explain": "The plan requires data integrity and RPO checks plus business user validation. A running process does not establish that the workflow or recovered records are usable."
+        },
+        {
+          "label": "Have the warehouse manager validate a representative workflow, confirm the recovery point against the RPO, and record the result.",
+          "verdict": "best",
+          "outcome": "The recovery claim is supported by operational and data evidence.",
+          "explain": "Business validation confirms that the service supports the work, while the recovery point check demonstrates whether the data loss target was met."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **One person can declare a disaster.** Always name alternates and clear criteria.
 - **Contact lists stored only on company systems.** Keep current copies available offline.
 - **Restoring in the wrong order.** Follow BIA priorities, starting with shared infrastructure.
 - **Lowering security at the alternate site.** Recovery environments need the same controls.
 - **Skipping business validation.** A restored system is not recovered until users confirm it works.
 - **Forgetting the return to the primary site.** It is a planned, risky change of its own.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the DR process: response, declaration, assessment, restoration and return.
 - Identify DR roles and the need for alternates.
 - Plan communications for internal and external audiences.
 - Apply BIA priorities, RTO and RPO during restoration.
 - Explain why training and post-event updates are part of DR.
+:::
 
 ## Summary
 

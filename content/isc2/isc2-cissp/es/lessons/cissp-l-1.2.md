@@ -1,14 +1,47 @@
 ---
 id: cissp-l-1.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.2
 lang: es
-title: "Conceptos de seguridad: confidencialidad, integridad, disponibilidad, autenticidad y no repudio"
-summary: "La tríada CIA y sus extensiones, los controles que protegen cada propiedad y cómo saber qué propiedad dañó un incidente."
+title: 'Conceptos de seguridad: confidencialidad, integridad, disponibilidad, autenticidad y no repudio'
+summary: La tríada CIA y sus extensiones, los controles que protegen cada propiedad y cómo saber qué propiedad dañó un incidente.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/12/r1/final
+  title: SP 800-12 Rev. 1, An Introduction to Information Security (NIST)
+  checked: 2026-11-23
+  expect:
+  - information security
+- url: https://csrc.nist.gov/glossary/term/non_repudiation
+  title: Non-repudiation, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - non-repudiation
+- url: https://csrc.nist.gov/glossary/term/confidentiality
+  title: Confidentiality (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - confidentiality
+- url: https://csrc.nist.gov/glossary/term/availability
+  title: Availability (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - availability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo hospitalario regional sufre tres sucesos distintos en un mismo trimestre. Una enfermera consulta por curiosidad el historial de una vecina. Un script de facturación redondea en silencio las unidades de dosis de un informe que usa la farmacia. Un ataque de ransomware deja fuera de servicio, durante nueve horas, el sistema de citas de los pacientes. La junta directiva le hace una sola pregunta al nuevo responsable de seguridad: "¿Qué perdimos exactamente en cada caso?". Responder exige un vocabulario preciso. El primer suceso dañó la confidencialidad, el segundo la integridad y el tercero la disponibilidad, y el registro de auditoría que demuestra quién miró qué es una cuestión de rendición de cuentas y de no repudio.
+:::
 
 ## Lo que necesita saber
 ### La tríada CIA
@@ -81,22 +114,26 @@ La valoración de disponibilidad alta justifica un nodo de conmutación por erro
 
 Supongamos que un laboratorio de investigación quiere compartir archivos sin restricciones por velocidad (disponibilidad, facilidad de uso), y que el equipo jurídico exige un control de acceso estricto (confidencialidad). La responsable no elige a ojo. Pregunta qué son los datos, qué exige la ley, cuánto costaría una pérdida, y propone un diseño: uso compartido abierto para los conjuntos de datos públicos y un entorno controlado con registro para los datos regulados. El examen premia las respuestas que vinculan el control con el valor del activo y con el requisito declarado.
 
-## Errores comunes
+:::predict Evidencia: una enfermera del hospital abrió el expediente de un vecino sin relación asistencial, un informe de farmacia contiene unidades de dosis redondeadas sin aviso y el sistema de programación no estuvo disponible durante nueve horas. ¿Qué objetivo de seguridad falló en cada caso?
+El acceso al expediente es una falla de confidencialidad porque la información llegó a alguien que no la necesitaba para su trabajo. El cambio de dosis es una falla de integridad porque los valores usados para la atención ya no son fiables. La interrupción es una falla de disponibilidad porque el personal autorizado no pudo usar el sistema de programación cuando lo necesitó. El equipo debe conservar los registros pertinentes y evaluar cada caso según su propio impacto. Un incidente puede afectar a más de un objetivo, por lo que la clasificación inicial debe señalar el daño más claro en vez de forzar todas las consecuencias en una sola categoría. Por ejemplo, el acceso no autorizado también plantea cuestiones de rendición de cuentas, y una interrupción puede generar dudas de integridad si quedaron transacciones incompletas.
+:::
 
+:::warning Errores comunes
 - **Llamar confidencialidad a cualquier problema de datos.** Los datos corruptos o alterados son integridad. Una caída del servicio es disponibilidad.
 - **Suponer que el cifrado da integridad.** El cifrado simple oculta el contenido. Sin un MAC o un modo autenticado, un atacante puede seguir modificando el texto cifrado sin que se note.
 - **Pensar que un hash da no repudio.** Muestra un cambio, no un origen. Para probar quién lo hizo hace falta una firma vinculada a una clave controlada.
 - **Ignorar el coste de la disponibilidad.** La redundancia, las pruebas y el personal cuestan dinero. El nivel adecuado depende del impacto en el negocio.
 - **Tratar la tríada como una lista de comprobación para todos los activos.** Pondera los tres objetivos por activo. Una página pública de marketing necesita mucho más integridad y disponibilidad que confidencialidad.
 - **Olvidar la seguridad física.** En la tecnología operativa, la seguridad de las personas tiene prioridad sobre todos los demás objetivos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocie un incidente o un control descrito con la confidencialidad, la integridad, la disponibilidad, la autenticidad, el no repudio o la rendición de cuentas.
 - Explique por qué el no repudio necesita firmas digitales o una prueba equivalente, y no credenciales compartidas.
 - Sopese las compensaciones entre objetivos y elija el control que corresponde al impacto en el negocio, no el control más fuerte en abstracto.
 - Reconoce que la seguridad de las personas es la primera prioridad en caso de conflicto.
 - Use el vocabulario CIA y DAD para describir con precisión el efecto de un ataque.
+:::
 
 ## Resumen
 

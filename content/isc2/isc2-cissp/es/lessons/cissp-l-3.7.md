@@ -1,14 +1,43 @@
 ---
 id: cissp-l-3.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.7
 lang: es
-title: "Métodos de ataques criptoanalíticos"
-summary: "Fuerza bruta, ataques de texto cifrado y de texto plano, análisis de frecuencias, ataques de implementación y de canal lateral, inyección de fallos, temporización, MITM, pass the hash, explotación de Kerberos y ransomware."
+title: Métodos de ataques criptoanalíticos
+summary: Fuerza bruta, ataques de texto cifrado y de texto plano, análisis de frecuencias, ataques de implementación y de canal lateral, inyección
+  de fallos, temporización, MITM, pass the hash, explotación de Kerberos y ransomware.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/side_channel_attack
+  title: Side-channel attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - side-channel
+- url: https://csrc.nist.gov/glossary/term/replay_attack
+  title: Replay attack (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - replay
+- url: https://datatracker.ietf.org/doc/html/rfc4120
+  title: RFC 4120, The Kerberos Network Authentication Service (V5) (IETF)
+  checked: 2026-11-23
+  expect:
+  - kerberos
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo de seguridad de una empresa mediana recibe tres informes en una semana. Un pentester recuperó una contraseña en texto plano a partir de diferencias de tiempo en una función de inicio de sesión. Un investigador demuestra que dos documentos distintos pueden producir el mismo hash con un esquema de firma heredado que la empresa todavía acepta para los contratos. Un canal de inteligencia sobre amenazas dice que los delincuentes están recopilando hoy tráfico cifrado con la esperanza de descifrarlo más adelante con ordenadores cuánticos. La arquitecta debe explicar cómo funciona cada ataque, qué parte del sistema criptográfico ataca y qué debería cambiar la empresa.
+:::
 
 ## Lo que necesita saber
 ### Atacar el sistema, no solo las matemáticas
@@ -116,22 +145,71 @@ Por eso los hashes de 128 bits ya no son aceptables para firmas, mientras que la
 - Rechazar los mensajes repetidos con nonces o contadores.
 - Registrar los fallos de negociación y generar alertas ante patrones de degradación.
 
-## Errores comunes
+:::predict Evidencia: una comparación de inicio de sesión filtra diferencias de tiempo, una firma heredada acepta un hash propenso a colisiones y quizá sea necesario proteger el tráfico sensible durante años. ¿Cuál es la primera respuesta defendible?
+Primero elimine la comparación de inicio de sesión de tiempo variable mediante una operación de tiempo constante, debidamente evaluada, y vuelva a probar la ruta de autenticación. Por separado, planifique la migración para dejar de usar el hash propenso a colisiones, con un inventario de dependencias y un período de compatibilidad probado. Clasifique el tráfico sensible que deba conservarse durante mucho tiempo y dé seguimiento a la migración poscuántica aprobada; ninguno de esos pasos sustituye la corrección inmediata de la filtración en la implementación.
+:::
+```oca-lab
+{
+  "id": "cissp-3-7-crypto-review-v1",
+  "type": "branch",
+  "title": "Clasificación inicial de hallazgos criptográficos",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "En una revisión se observa que el tiempo de respuesta del inicio de sesión varía cuando el secreto enviado coincide en más caracteres. ¿Qué debe cambiar el equipo?",
+      "choices": [
+        {
+          "label": "Aumentar únicamente el requisito de longitud de la contraseña.",
+          "verdict": "avoid",
+          "outcome": "La señal basada en el tiempo de respuesta sigue presente en el código.",
+          "explain": "Una contraseña más sólida del usuario no corrige una comparación de tiempo variable."
+        },
+        {
+          "label": "Usar una comparación de tiempo constante, debidamente evaluada, y volver a probar la ruta de inicio de sesión.",
+          "verdict": "best",
+          "outcome": "La comparación del secreto ya no revela mediante el tiempo cuánto ha avanzado la coincidencia.",
+          "explain": "El hallazgo se refiere al comportamiento de la implementación, así que corrija la comparación y valide su uso.",
+          "next": "legacy"
+        }
+      ]
+    },
+    "legacy": {
+      "prompt": "Un servicio contractual todavía acepta firmas creadas con un hash heredado propenso a colisiones. ¿Cuál es la acción adecuada para la migración?",
+      "choices": [
+        {
+          "label": "Seguir aceptando el hash heredado sin fecha límite.",
+          "verdict": "avoid",
+          "outcome": "La debilidad conocida sigue siendo una ruta de confianza aceptada.",
+          "explain": "La compatibilidad requiere un plazo controlado y una persona responsable del riesgo."
+        },
+        {
+          "label": "Inventariar las dependencias y pasar la verificación a un hash más sólido aprobado, con una transición probada.",
+          "verdict": "best",
+          "outcome": "El servicio retira la opción débil y mantiene una transición gestionada.",
+          "explain": "Un plan de compatibilidad por etapas limita las interrupciones y elimina la ruta que acepta la opción débil."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - **Centrarse en la fortaleza del algoritmo y pasar por alto el manejo de claves.** Las claves son el objetivo habitual.
 - **Creer que los algoritmos propietarios son más seguros.** El secreto del diseño no es protección.
 - **Mensajes de error detallados.** Dan a los atacantes oráculos.
 - **Aceptar algoritmos heredados por compatibilidad.** Los ataques de degradación los explotan.
 - **No tener inventario de algoritmos.** No puede retirar lo que no encuentra.
 - **Ignorar el acceso físico.** Los canales laterales necesitan proximidad o hardware compartido.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Nombre el ataque a partir de su descripción: cumpleaños, encuentro en el medio, repetición, hombre en el medio, canal lateral, degradación.
 - Elija la defensa que encaja, como nonces contra la repetición, hashes largos contra las colisiones, autenticación mutua contra el hombre en el medio.
 - Conoce los modelos de ataque: solo texto cifrado, texto plano conocido, texto plano elegido, texto cifrado elegido.
 - Comprende el salado y el estiramiento de claves frente a los ataques de diccionario y de tablas arcoíris.
 - Reconoce el riesgo cuántico y la preocupación de "recolectar ahora, descifrar después".
+:::
 
 ## Resumen
 

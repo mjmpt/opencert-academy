@@ -1,14 +1,48 @@
 ---
 id: cissp-l-3.6
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-3.6
 lang: de
-title: "Kryptografische Lösungen auswählen und festlegen"
-summary: "Symmetrische, asymmetrische, elliptische Kurven- und quantenresistente Algorithmen, Hashing, Signaturen, PKI und der Lebenszyklus des Schlüsselmanagements."
+title: Kryptografische Lösungen auswählen und festlegen
+summary: Symmetrische, asymmetrische, elliptische Kurven- und quantenresistente Algorithmen, Hashing, Signaturen, PKI und der Lebenszyklus des
+  Schlüsselmanagements.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: SP 800-57 Part 1 Rev. 5, Recommendation for Key Management (NIST)
+  checked: 2026-11-23
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/197/final
+  title: FIPS 197, Advanced Encryption Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - advanced encryption standard
+- url: https://csrc.nist.gov/pubs/fips/203/final
+  title: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (NIST)
+  checked: 2026-11-23
+  expect:
+  - module-lattice
+- url: https://csrc.nist.gov/glossary/term/public_key_infrastructure
+  title: Public key infrastructure (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - public key infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Softwareunternehmen überprüft, wie es Kundendaten schützt. Backups werden mit einem selbst entwickelten Verfahren verschlüsselt, das Daten per XOR mit einem sich wiederholenden Passwort verknüpft. Eine mobile App sendet API-Anfragen mit einer „Signatur“, die lediglich ein ungesalzener Hash der Nachricht ist. Ein neuer Entwickler fragt, warum das Team nicht einfach dasselbe geteilte Geheimnis für alles verwenden kann. Der Sicherheitsarchitekt muss kryptografische Bausteine auswählen, die für jeden Zweck geeignet sind: Vertraulichkeit gespeicherter Daten, Integrität und Authentizität von Nachrichten, Herkunftsnachweis sowie sicherer Austausch von Schlüsseln. Die Auswahl muss auf öffentlichen, geprüften Algorithmen und soliden Schlüssellängen basieren, nicht auf Eigenentwicklungen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -113,8 +147,11 @@ Hash:         SHA-384 oder SHA-512
 
 Die Schätzung berücksichtigt künftige Quantenrisiken, was für Daten mit langer Vertraulichkeitsdauer („harvest now, decrypt later“) wichtig ist.
 
-## Häufige Fehler
+:::predict Nachweis: Die „Signatur“ der API ist ein ungesalzener Hash, und der Sicherungsentwurf verwendet XOR mit einem wiederholten Passwort. Was muss die Architekturperson zuerst ersetzen?
+Ersetzen Sie den ungesalzenen Hash durch einen passenden Schlüssel-MAC oder eine digitale Signatur, abgestimmt auf das Vertrauensmodell der API. Ersetzen Sie XOR mit wiederholtem Passwort durch authentifizierte Verschlüsselung. Beziehen Sie Schlüsselverwaltung, Nonces, Rotation und Wiederherstellung in den Entwurf ein. Diese Verfahren verfolgen unterschiedliche Ziele: Authentizität der Anfrage sowie Vertraulichkeit und Integrität der Sicherungen.
+:::
 
+:::warning Häufige Fehler
 - **Eigene Algorithmen oder Modi erfinden.** Verwenden Sie geprüfte Standards.
 - **ECB-Modus.** Er macht Strukturen in den Daten sichtbar.
 - **Verschlüsselung als Integrität behandeln.** Verwenden Sie authentifizierte Modi oder fügen Sie einen MAC hinzu.
@@ -122,14 +159,15 @@ Die Schätzung berücksichtigt künftige Quantenrisiken, was für Daten mit lang
 - **Nonces oder Schlüssel zweckübergreifend wiederverwenden.** Das zerstört Sicherheitsbeweise.
 - **Schwache Zufälligkeit.** Vorhersehbare Schlüssel machen den Algorithmus wirkungslos.
 - **Zu kurze Schlüssel oder veraltete Algorithmen.** Folgen Sie den aktuellen NIST-Empfehlungen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ordnen Sie Schutzziele (Vertraulichkeit, Integrität, Authentizität, Nichtabstreitbarkeit) symmetrischen, asymmetrischen Verfahren, Hashes, MACs und Signaturen zu.
 - Erkennen Sie die Familien AES, RSA, ECC, DH und SHA sowie deren typische Verwendung und Schlüssellängen.
 - Erklären Sie hybride Verschlüsselung und warum sie eingesetzt wird.
 - Wissen Sie, dass ein MAC keine Nichtabstreitbarkeit bietet, Signaturen hingegen schon.
 - Identifizieren Sie veraltete Verfahren wie DES, MD5 und SHA-1 sowie die Post-Quanten-Ausrichtung.
+:::
 
 ## Zusammenfassung
 

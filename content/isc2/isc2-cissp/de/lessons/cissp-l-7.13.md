@@ -1,14 +1,38 @@
 ---
 id: cissp-l-7.13
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.13
 lang: de
-title: "An Business-Continuity-Planung und -Übungen mitwirken"
-summary: "Wie Sicherheit Business Continuity unterstützt: Projektumfang und Governance, Business Impact Analysis, Wiederherstellungsstrategien, Planentwicklung, Übungen und Pflege sowie die Sicherheitskontrollen, die während einer Störung weiterlaufen müssen."
+title: An Business-Continuity-Planung und -Übungen mitwirken
+summary: 'Wie Sicherheit Business Continuity unterstützt: Projektumfang und Governance, Business Impact Analysis, Wiederherstellungsstrategien,
+  Planentwicklung, Übungen und Pflege sowie die Sicherheitskontrollen, die während einer Störung weiterlaufen müssen.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - business impact analysis
+- url: https://csrc.nist.gov/pubs/sp/800/84/final
+  title: SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities (NIST)
+  checked: 2026-11-25
+  expect:
+  - exercise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der Kontinuitätsplan eines landesweiten Lebensmittelhändlers wurde vom Facility-Team verfasst und deckt Brände und Überschwemmungen am Hauptsitz ab. Stattdessen tritt ein pandemieähnliches Szenario ein: 40 Prozent des Lagerpersonals sind krank oder drei Wochen in Isolation, ein wichtiger Verpackungslieferant schließt, und Büroangestellte arbeiten von zu Hause aus auf privaten Geräten, weil es nicht genug Laptops gibt. Bestellungen verzögern sich, und ein Angreifer nutzt die Verwirrung mit gefälschten Lieferantenrechnungen aus. Der Vorstand bittet den CISO, dem Business-Continuity-Programm beizutreten und sicherzustellen, dass der nächste Plan Menschen, Lieferanten und Technik abdeckt und die Sicherheit während der Störung aufrechterhält.
+:::
 
 ## Was Sie wissen müssen
 
@@ -100,22 +124,26 @@ zu zahlen, damit die Belieferung weiterläuft."
 Erwartete Reaktion: Rückrufverfahren befolgen; nicht zahlen; an Sicherheit melden.
 ```
 
-## Häufige Fehler
+:::predict Der Händler verfügt nur noch über einen Vorrat an verwalteten Laptops für zwei Wochen. Personalmangel und die Schließung eines Zulieferers könnten jedoch drei Wochen dauern. Welche Kontinuitätsmaßnahme sollte das Programm vor einer Aktivierung priorisieren?
+Das Programm sollte bestimmen, welche Lager- und Bestellfunktionen weiterlaufen müssen, verwaltete Geräte diesen Rollen zuweisen und eine sichere Ausweichlösung für das übrige Personal vereinbaren. Es sollte die Ausweichlösung mit Betrieb, Sicherheit und der zuständigen Person beim Zulieferer abstimmen. Private Geräte sollten nicht spontan zur Standardlösung werden, da ihnen möglicherweise genehmigte Identitäts-, Überwachungs- und Datenschutzkontrollen fehlen. Die BIA sollte Personal- und Geräteabhängigkeiten, die geschäftlichen Auswirkungen eines Ausfalls jeder Funktion sowie die Zeit bis zu einem nicht mehr tragbaren Schaden dokumentieren. Wiederherstellungsziele sollten diese geschäftlichen Entscheidungen widerspiegeln und nicht die Kapazität des Systems, das sich am einfachsten wiederherstellen lässt. Bei der nächsten Übung sollten Geräteknappheit und Ausfall des Zulieferers gemeinsam getestet werden. Dazu gehört auch, wer eine alternative Beschaffung genehmigen kann und wie das Personal verifizierte Anweisungen erhält. Eine erfolgreiche Übung führt zu Verantwortlichen und Fristen für Lücken. Bei der nächsten Überprüfung wird der Fortschritt kontrolliert. Zum Beispiel kann die Serviceverantwortliche die verbleibenden Geräte dem Versandpersonal vorbehalten und für die dritte Woche einen genehmigten Leihgerätepool organisieren. Halten Sie fest, wer jedes Leihgerät abholt, und prüfen Sie vor dem Aufbrauchen des Vorrats, ob darauf die Versandanwendung läuft. Kann ein Zulieferer diesen Termin nicht einhalten, eskalieren Sie den Engpass, solange noch eine andere Möglichkeit verfügbar ist.
+:::
 
+:::warning Häufige Fehler
 - **BC nur als IT- oder Facility-Projekt behandeln.** Es braucht jeden Geschäftsbereich.
 - **Die BIA überspringen.** Ohne sie sind Prioritäten und RTOs bloße Vermutungen.
 - **Nur für den Verlust des Standorts planen.** Personal-, Lieferanten- und Cyber-Szenarien sind ebenso wahrscheinlich.
 - **Sicherheitskontrollen in einer Krise fallen lassen.** Angreifer nutzen genau diese Lücken aus.
 - **Pläne, die niemand übt.** Übungen finden die Lücken, bevor es ein reales Ereignis tut.
 - **Veraltete Pläne.** Überprüfen Sie nach Änderungen und mindestens jährlich.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Business Continuity von Disaster Recovery unterscheiden.
 - Die Schritte und Ergebnisse einer BIA beschreiben, einschließlich MTD, RTO und RPO.
 - Wiederherstellungsstrategien für den Verlust von Standorten, Personal, IT und Lieferanten empfehlen.
 - Erklären, wie Sicherheit BC unterstützt und welche Kontrollen während einer Störung weiterlaufen müssen.
 - BC-Übungen und Planpflege beschreiben.
+:::
 
 ## Zusammenfassung
 

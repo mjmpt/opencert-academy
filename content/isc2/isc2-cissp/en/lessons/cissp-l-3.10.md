@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims-processing system built ten years ago still runs in a regional insurer's data center. Nobody can find its original security requirements. Four of its administrator accounts belong to people who left years ago. Its operating system is past end of support, and the business now wants to move the data to a new cloud platform within a year. The new CISO asks a simple question in the steering meeting: "At which point in this system's life did we decide what 'secure enough' meant, and who checked it?" The honest answer is "never". This lesson walks through the information system lifecycle and shows the security work that belongs in each stage, so the next system does not end up the same way.
+:::
 
 ## What you need to know
 
@@ -128,21 +128,31 @@ Verification: automated test changes a claim and checks the log entry.
 Validation: claims auditors confirm the log answers their investigation needs.
 ```
 
-## Common pitfalls
+:::predict Evidence: A release meets its functional tests, but the audit log omits the administrator who changed a regulated record. Is the system ready for approval?
+Hold approval until the regulated-record change is attributable in the audit log, or an authorized risk owner accepts a documented exception. Test with a synthetic record and named test account, and confirm the event captures actor, time, record, action, and result in protected central storage. Functional test success does not close this control gap.
+:::
 
+### Worked example: Applying the decision
+
+No. The evidence shows a security requirement is not met, so the team should hold approval until the logging behavior is corrected or an authorized risk owner accepts a documented exception. Trace the requirement to the design, implementation, and test case. Confirm that the event contains an attributable identity, time, affected record, action, and result, and that access to the log is controlled. A useful test uses a designated test account and synthetic record, then checks the event in the central repository. The test should also confirm that ordinary application administrators cannot rewrite the retained evidence. Validation asks whether the resulting record supports the auditor’s actual investigation task. Verification asks whether the implementation meets the stated requirement. Keep those claims distinct. If a shared identity service supplies the actor name, document that dependency and test its failure behavior. A release decision should state open findings, affected assets, compensating measures, accountable approver, and expiry date. After correction, rerun the test and attach its result to the change record. Passing general functional tests cannot substitute for evidence that a specific control works.
+
+
+
+:::warning Common pitfalls
 - **Adding security at the end.** Requirements set after design force expensive rework or weak compensating controls.
 - **Writing untestable requirements.** "Secure" or "robust" cannot be verified; write measurable statements.
 - **Confusing verification and validation.** Verification checks the build against the specification; validation checks fitness for purpose.
 - **Treating go-live as the finish line.** Operations is the longest stage and needs ongoing security work.
 - **Retiring hardware but not accounts and certificates.** Leftover credentials and rules outlive the system.
 - **Losing ownership.** Every system needs a named owner for its whole life.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place security activities in the correct lifecycle stage.
 - Distinguish verification from validation.
 - Relate RMF steps to lifecycle stages, including authorization before operation.
 - Describe what secure retirement and disposal must cover.
+:::
 
 ## Summary
 

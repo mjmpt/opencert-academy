@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer's checkout page throws certificate warnings on a Monday morning because a wildcard certificate expired over the weekend. Nobody owned the renewal, the certificate was installed manually on twelve load balancers, and the private key sits in a shared folder that eight engineers can read. A week earlier, a partner asked how the company would revoke a certificate if its private key leaked, and nobody could answer. The security architect is asked to build a certificate and key management practice that prevents outages, limits exposure and survives staff changes.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,26 @@ Audit:            all signing events logged and reviewed
 
 Keeping the root offline means a compromise of an issuing CA can be repaired by revoking it without replacing trust everywhere.
 
-## Common pitfalls
+:::predict Evidence: one wildcard certificate expired across twelve load balancers, and eight engineers can read its private key. What should the owner prioritize?
+Prioritize replacing the expired certificate and restricting access to its private key. Assign a service owner, inventory all twelve load balancers, deploy and validate the renewed chain, then remove broad engineer read access through a protected key store or service identity. Preserve endpoint and client checks so the owner can verify old credentials are no longer accepted.
+:::
 
+:::warning Common pitfalls
 - **No owner for renewal.** Expiry outages are management failures.
 - **Private keys in shared locations.** Keys must be unreadable to people who do not need them.
 - **Ignoring revocation checking.** If clients do not check status, revocation protects nothing.
 - **Long lifetimes without rotation.** A leak stays useful for years.
 - **Running an unprotected private CA.** Its compromise lets an attacker mint trusted certificates.
 - **Forgetting archival keys.** Data kept for years may need old keys to be read.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe a PKI: root and intermediate CAs, RA, CRL, OCSP, chain of trust.
 - Know what a certificate contains and how a client validates it.
 - Follow the key life cycle and apply split knowledge, dual control and separation of duties.
 - Choose to keep root CAs offline and issue through intermediates.
 - Plan revocation and rotation, and explain the role of automation.
+:::
 
 ## Summary
 

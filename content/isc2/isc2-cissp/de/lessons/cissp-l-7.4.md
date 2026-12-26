@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.4
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.4
 lang: de
-title: "Grundlegende Konzepte des Sicherheitsbetriebs anwenden"
-summary: "Need-to-Know, Least Privilege, Aufgabentrennung (Separation of Duties), Verwaltung privilegierter Konten, Jobrotation, Pflichturlaub und Service Level Agreements im täglichen Betrieb angewendet."
+title: Grundlegende Konzepte des Sicherheitsbetriebs anwenden
+summary: Need-to-Know, Least Privilege, Aufgabentrennung (Separation of Duties), Verwaltung privilegierter Konten, Jobrotation, Pflichturlaub
+  und Service Level Agreements im täglichen Betrieb angewendet.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/need_to_know
+  title: Need-to-know (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - need-to-know
+- url: https://csrc.nist.gov/glossary/term/separation_of_duty
+  title: Separation of duty (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - separation
+- url: https://csrc.nist.gov/glossary/term/service_level_agreement
+  title: Service level agreement (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - service level agreement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Regionalbank entdeckt, dass ein langjähriger IT-Administrator über Jahre hinweg stillschweigend die E-Mails von Führungskräften gelesen hat. Er war der Einzige, der das Mailsystem verwaltete, nahm nie länger als zwei Tage Urlaub, genehmigte seine eigenen Änderungen und besaß Domain-Admin-Rechte, „weil es einfacher war“. Als er schließlich für eine Familienhochzeit zwei Wochen Urlaub nahm, bemerkte seine Vertretung eine Weiterleitungsregel, die den Posteingang des CEO in ein verstecktes Postfach kopierte. Der Vorstand fragt, welche grundlegenden Betriebskontrollen gefehlt haben. Die Antwort listet die meisten Grundkonzepte des Sicherheitsbetriebs auf.
+:::
 
 ## Was Sie wissen müssen
 
@@ -76,22 +105,26 @@ Kleine Organisationen sagen oft, Aufgabentrennung sei mit drei IT-Mitarbeitenden
 
 Die interne Revision zieht Stichproben von Änderungen, um getrennte Antragsteller und Genehmiger zu bestätigen, prüft Urlaubsnachweise auf Einhaltung des Pflichturlaubs und kontrolliert, ob Alarme zu Weiterleitungsregeln im SOC eingehen.
 
-## Häufige Fehler
+:::predict Ein kleines IT-Team hat eine einzige Mailadministration mit weitreichenden dauerhaft geltenden Rechten. Dieselbe Person kann Änderungen beantragen und genehmigen. Welche Kontrolle sollte die Leitung zuerst einführen, um das unmittelbare Risiko zu verringern?
+Die Leitung sollte unnötige dauerhafte Berechtigungen entziehen und für sensible Änderungen eine separate Genehmigung verlangen. Die Mailadministration kann für Routineaufgaben eine begrenzte Rolle verwenden und für Aufgaben mit weitergehenden Rechten eine zeitlich befristete Erhöhung beantragen. Eine Führungskraft kann die Änderung auch ohne tiefgehende technische Kenntnisse genehmigen, indem sie Zweck, Umfang, Zeitpunkt und Rücksetzplan prüft. Privilegierte Aktionen sollten an einem Ort protokolliert werden, den die Mailadministration nicht verändern kann. Eine unabhängige Person sollte die Protokolle prüfen. Jobwechsel und verpflichtender Urlaub helfen mit der Zeit, verborgene Abhängigkeiten aufzudecken. Sie ersetzen jedoch weder das Prinzip der geringsten Rechte noch eine unabhängige Genehmigung im aktuellen Fall. Das Team sollte für Notfälle einen geregelten Ablauf mit nachträglicher Prüfung durch eine zweite Person dokumentieren, damit Dringlichkeit nicht zum routinemäßigen Umgehen der Kontrollen führt. Benennen Sie für einen Wartungsantrag am Wochenende eine zweite Führungskraft, die die Änderung genehmigen kann, sowie eine prüfende Person, die das Aktivitätsprotokoll mit dem Ticket abgleicht. Dokumentieren Sie das Ablaufdatum des vorübergehenden Zugriffs und bestätigen Sie nach Ende des Zeitfensters, dass er abgelaufen ist.
+:::
 
+:::warning Häufige Fehler
 - **Umfangreiche Admin-Rechte aus Bequemlichkeit vergeben.** Rollen eingrenzen und Rechte nur bei Bedarf erhöhen.
 - **Eine Person, die alles weiß und kontrolliert.** Schafft sowohl ein Betrugsrisiko als auch ein Verfügbarkeitsrisiko.
 - **Pflichturlaub ohne Aussetzung der Zugriffe.** Wenn die Person sich weiterhin täglich anmeldet, geht die Verschleierung weiter.
 - **Aufgabentrennung, die von Werkzeugen nicht erzwungen wird.** Richtlinien allein lassen sich leicht umgehen.
 - **Administratoren prüfen ihre eigenen Aktivitäten.** Die Prüfung muss unabhängig erfolgen.
 - **SLAs ohne Sicherheitsklauseln.** Nehmen Sie Benachrichtigungs-, Reaktions- und Nachweispflichten auf.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Need-to-Know von Least Privilege abgrenzen.
 - Aufgabentrennung und Vier-Augen-Prinzip auf einen Prozess anwenden.
 - Erklären, wie Jobrotation und Pflichturlaub Betrug aufdecken.
 - Kontrollen für die Verwaltung privilegierter Konten beschreiben.
 - SLAs, OLAs und die darin aufzunehmenden Sicherheitsvorgaben erläutern.
+:::
 
 ## Zusammenfassung
 

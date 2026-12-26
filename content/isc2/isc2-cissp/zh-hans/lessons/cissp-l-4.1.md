@@ -1,14 +1,47 @@
 ---
 id: cissp-l-4.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.1
 lang: zh-hans
-title: "网络架构中的安全设计原则"
-summary: "OSI 与 TCP/IP 模型、IPv4 与 IPv6、安全协议、分段与微分段、SDN 与 SD-WAN、无线与蜂窝网络、CDN 以及融合协议，并应用于一次真实的网络重新设计。"
+title: 网络架构中的安全设计原则
+summary: OSI 与 TCP/IP 模型、IPv4 与 IPv6、安全协议、分段与微分段、SDN 与 SD-WAN、无线与蜂窝网络、CDN 以及融合协议，并应用于一次真实的网络重新设计。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/215/final
+  title: SP 800-215, Guide to a Secure Enterprise Network Landscape (NIST)
+  checked: 2026-11-25
+  expect:
+  - enterprise network
+- url: https://csrc.nist.gov/glossary/term/software_defined_networking
+  title: Software-defined networking (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - software
+- url: https://csrc.nist.gov/pubs/sp/800/153/final
+  title: SP 800-153, Guidelines for Securing Wireless Local Area Networks (NIST)
+  checked: 2026-11-25
+  expect:
+  - wireless
+- url: https://datatracker.ietf.org/doc/html/rfc8200
+  title: RFC 8200, Internet Protocol, Version 6 (IPv6) Specification (IETF)
+  checked: 2026-11-25
+  expect:
+  - ipv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造企业运行着一个扁平网络。办公室电脑、网络摄像头、楼宇控制设备、工厂 PLC 和 ERP 数据库全部共享同一个 VLAN 和同一个地址段。一名承包商在会议室连接了一台感染病毒的笔记本电脑，不到一小时，蠕虫就已扩散到每一台 Windows 主机，包括生产线上的 HMI 工作站。工厂停工两天。董事会批准了网络重新设计，并下达了一项指令：“确保一台受感染的设备再也无法触及所有系统。”安全架构师必须设计一套按信任程度和用途隔离流量的架构，使用安全协议，并兼顾无线网络、云端和远程站点。
+:::
 
 ## 核心知识
 
@@ -83,22 +116,71 @@ GUEST           访客 Wi-Fi                       仅允许访问 INTERNET
 - 管理协议（SSH、SNMPv3）只能从 MGMT 区域访问。
 - IPv6 要么使用相同的规则进行完整管理，要么在不使用它的网段上被禁用。
 
-## 常见误区
+:::predict 证据：一台承包商笔记本电脑接入了共享 VLAN，而工厂 HMI 可从该网络访问。哪项设计变更最能防止问题重演？
+将承包商设备放入受限网段，并移除该网段到工厂 HMI 的路由。仅允许经受控 OT 边界传输有文档记录的流量，然后实施并测试等效的 IPv6 策略，或在未使用 IPv6 时将其关闭。从承包商、用户、管理和无线区域验证可达性；仅有 VLAN 标签并不能证明已隔离。请工厂负责人确认获准的维护路径仍可正常工作，同时承包商网络与生产设备保持隔离。
+:::
+```oca-lab
+{
+  "id": "cissp-4-1-network-zones-v1",
+  "type": "branch",
+  "title": "评审网络边界",
+  "start": "contractor",
+  "nodes": {
+    "contractor": {
+      "prompt": "承包商笔记本电脑需要联网参加会议，同时必须保护工厂 HMI 网络。它应接入哪里？",
+      "choices": [
+        {
+          "label": "为方便起见，将它接入办公和工厂共用的 VLAN。",
+          "verdict": "avoid",
+          "outcome": "笔记本电脑因此能够访问关键系统，超出实际需要。",
+          "explain": "共享网段会消除重新设计所需的边界。"
+        },
+        {
+          "label": "将它放入受限访客网段，只允许访问互联网。",
+          "verdict": "best",
+          "outcome": "笔记本电脑可以联网工作，同时没有通往工厂系统的路由。",
+          "explain": "访问权限应符合设备有限的信任级别和业务需要。",
+          "next": "ipv6"
+        }
+      ]
+    },
+    "ipv6": {
+      "prompt": "IPv4 防火墙会阻止用户流量进入 OT，但 IPv6 已启用且没有经过评审的规则。团队应如何处理？",
+      "choices": [
+        {
+          "label": "实施并测试等效的 IPv6 策略，或在未使用 IPv6 时将其关闭。",
+          "verdict": "best",
+          "outcome": "该边界对已启用的流量具有明确且可验证的策略。",
+          "explain": "通过受管控的覆盖措施弥补缺口，不依赖未经验证的假设。"
+        },
+        {
+          "label": "假设 IPv4 规则也会自动应用于 IPv6。",
+          "verdict": "avoid",
+          "outcome": "团队会让一条未经验证的路径处于策略评审范围之外。",
+          "explain": "每种地址族都需要经过审慎设计和测试的控制覆盖。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **只分段不过滤。** 如果各 VLAN 之间的路由是开放的，仅有 VLAN 无法阻止流量。
 - **忽视东西向流量。** 蠕虫大多在网络内部扩散，微分段正是针对这一点。
 - **放任 IPv6 不管。** 默认启用的 IPv6 和隧道可能绕过 IPv4 的控制措施。
 - **把 SDN 控制器放在用户网络中。** 它是高价值目标，需要受到保护的独立区域。
 - **把 IoT 和 OT 与办公系统混在一起。** 薄弱的设备会成为入口，应予以隔离。
 - **保留明文管理协议。** Telnet 和 SNMPv1 会暴露凭据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将协议、攻击和控制措施对应到 OSI 与 TCP/IP 各层。
 - 解释 IPv6 的安全注意事项。
 - 为明文协议选择安全的替代方案。
 - 比较物理分段、逻辑分段、微分段和空气隔离。
 - 描述 SDN、SD-WAN、无线网络和 CDN 的安全注意事项。
+:::
 
 ## 总结
 

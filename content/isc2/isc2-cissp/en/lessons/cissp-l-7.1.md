@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On a Friday afternoon, the finance director reports that a senior accountant may have copied customer bank details to a personal cloud account before resigning. HR wants to dismiss the employee immediately, legal says the case could end in court, and an eager IT technician has already logged in to the employee's laptop "to have a look". The CISO stops all further access and calls the incident lead. The investigation must establish what happened while keeping every piece of evidence usable, whether the case ends as an internal disciplinary matter, a civil claim or a criminal complaint.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,30 @@ Investigations involve legal counsel early, especially where privacy laws, emplo
 
 His login changed timestamps and may have overwritten deleted data. It does not destroy the case, but it must be documented honestly so that the defense cannot claim hidden tampering.
 
-## Common pitfalls
+### Resolve an evidence conflict without guessing
 
+The accountant's laptop image has a verified acquisition hash. The cloud audit export shows a large download at 16:42, while the proxy record shows a browser connection to a personal storage domain at 16:47. The employee says the files were moved for approved work. A witness recalls seeing a removable drive but cannot identify its owner. The investigator records each source and its limits, then builds a timeline using the original timestamps and documented time zones. The five-minute sequence supports a question for further examination, but it does not by itself prove who initiated the transfer or what the files contained. The team checks the approved work request, relevant file access records and device history on forensic copies. It documents the technician's earlier login because that action may affect endpoint timestamps. Legal and HR review the authorized scope before interviews or additional collection. The report separates directly observed events from interpretations and notes any missing records. This approach gives decision makers a traceable account without treating a plausible explanation as established fact.
+
+:::predict The cloud audit log records a large download at 16:42, and the proxy log records a personal storage connection five minutes later. A witness only recalls seeing a removable drive. What can the investigator conclude now?
+The records support a sequence of events that warrants examination, but they do not establish who moved which files or why. Preserve and correlate the authorized records, examine forensic copies, document the witness statement and its limits, and report observations separately from conclusions.
+:::
+
+:::warning Common pitfalls
 - **Investigating on the original device.** Every action changes evidence; work on verified copies.
 - **Pulling the plug by reflex.** Memory evidence is lost; decide based on the case.
 - **Gaps in the chain of custody.** Undocumented handling weakens or destroys evidence value.
 - **Forgetting cloud and SaaS logs.** Retention periods are short; preserve them quickly.
 - **Speculating in reports.** State facts, methods and limits.
 - **Leaving legal out.** Privacy, employment and criminal law shape what can be collected and how.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the collection, examination, analysis and reporting phases.
 - Apply order of volatility, write blockers and hashing to evidence collection.
 - Explain chain of custody and what breaks it.
 - Distinguish evidence types and the standards of proof for different investigations.
 - Identify forensic artifacts on endpoints, networks and cloud services.
+:::
 
 ## Summary
 

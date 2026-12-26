@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university IT department patches Windows desktops every month without trouble. But an audit finds a different picture elsewhere: 30 percent of Linux servers are more than a year behind, the VPN appliance missed a critical fix for seven weeks, laboratory instruments run an operating system that the vendor no longer supports, and nobody knows who is responsible for patching the cloud databases created by research groups. When a critical VPN vulnerability is actively exploited worldwide, the CIO asks how fast the university can be sure every affected system is fixed. Nobody can answer. The task is to turn patching from a monthly desktop routine into an enterprise patch and vulnerability management program.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,73 @@ Verification: weekly authenticated rescans; dashboard by owner
 
 When the next actively exploited VPN flaw appears, the inventory lists all affected appliances in minutes, the emergency process applies the fix within 48 hours, and a rescan confirms closure. The CIO gets a single answer: all affected systems fixed, verified, at a stated time.
 
-## Common pitfalls
+:::predict The university scanner lists a critical issue on a VPN appliance, but the asset inventory shows an old version and the appliance owner reports a recent upgrade. Which evidence should drive the patch decision?
+Confirm the running version from the appliance's approved management interface, reconcile the inventory record, then map the vendor advisory to that version and exposure. Do not deploy a package based on a stale scan record. Record the validation and rescan after the inventory and appliance state agree.
+:::
+```oca-lab
+{
+  "id": "cissp-7-8-patch-review",
+  "type": "branch",
+  "title": "Prioritize a patch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A critical patch applies to a public VPN appliance used for remote classes. The owner confirms the current version is affected. What is the next sound step?",
+      "choices": [
+        {
+          "label": "Check vendor guidance and test the patch in a representative ring",
+          "verdict": "best",
+          "outcome": "The team prepares a risk-based deployment with a known rollback trigger.",
+          "explain": "Confirmed exposure makes prompt action important, while testing checks service compatibility.",
+          "next": "decision"
+        },
+        {
+          "label": "Wait for the next routine maintenance window without recording the risk",
+          "verdict": "avoid",
+          "outcome": "The exposed service remains untracked and unmitigated.",
+          "explain": "A critical exposed weakness needs an owner, urgency and an explicit treatment decision."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The test ring passes, but the appliance owner cannot approve a production restart today. How should the team manage the delay?",
+      "choices": [
+        {
+          "label": "Mark the vulnerability closed because testing passed",
+          "verdict": "avoid",
+          "outcome": "Production remains vulnerable while records imply remediation.",
+          "explain": "A successful test does not show that the production patch was installed."
+        },
+        {
+          "label": "Document accountable approval, temporary safeguards and a dated deployment plan",
+          "verdict": "best",
+          "outcome": "The remaining exposure has an owner and a reviewable path to remediation.",
+          "explain": "A mitigation and review date support risk management until production verification confirms the fix."
+        }
+      ]
+    }
+  }
+}
+```
 
+Patch decisions need both technical context and a documented service owner. A scanner finding identifies a possible weakness, but the team still needs to confirm the affected product, version, exposure and available vendor fix. The university can then compare the risk of leaving the weakness open with the operational risk of changing a critical service. A test ring should represent the important configurations, not just the easiest machines. The deployment record should identify the approved package, test result, affected assets and rollback trigger. If a patch is delayed, record the reason, compensating safeguards, accountable approver and next review date. A mitigation such as restricting access can reduce exposure, but it does not close the vulnerability. Track the item until the fix is installed and verified. Clear communication lets instructors and service owners plan around restarts and outages. The resulting history helps identify recurring delays, weak asset inventory and products that need a different maintenance plan.
+
+:::warning Common pitfalls
 - **Patching only what is easy.** Desktops get patched; servers, network devices and appliances fall behind.
 - **No inventory.** Unknown assets stay unpatched forever.
 - **Prioritizing by score alone.** Known exploitation and exposure matter more.
 - **Skipping verification.** Failed installs leave systems vulnerable while reports say "done".
 - **Treating unpatchable systems as someone else's problem.** Isolate, monitor and plan replacement.
 - **Bypassing change control for emergencies.** Use a fast, defined emergency path instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the steps of vulnerability and patch management.
 - Prioritize vulnerabilities by risk, including known exploitation and exposure.
 - Explain testing, staged deployment and verification.
 - Choose compensating actions when patching is not possible.
 - Identify useful metrics for the program.
+:::
 
 ## Summary
 

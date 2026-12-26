@@ -1,14 +1,43 @@
 ---
 id: cissp-l-7.11
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.11
 lang: de
-title: "Disaster-Recovery-Prozesse umsetzen"
-summary: "Was geschieht, wenn ein Katastrophenfall ausgerufen wird: Reaktion und Ausrufung, Rollen und Personal, Kommunikation, Schadensbewertung, Wiederherstellung in Prioritätsreihenfolge, Rückkehr zum Normalbetrieb und die Schulung, die den Plan funktionsfähig macht."
+title: Disaster-Recovery-Prozesse umsetzen
+summary: 'Was geschieht, wenn ein Katastrophenfall ausgerufen wird: Reaktion und Ausrufung, Rollen und Personal, Kommunikation, Schadensbewertung,
+  Wiederherstellung in Prioritätsreihenfolge, Rückkehr zum Normalbetrieb und die Schulung, die den Plan funktionsfähig macht.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+  title: Recovery time objective (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - recovery time objective
+- url: https://csrc.nist.gov/glossary/term/recovery_point_objective
+  title: Recovery point objective (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - recovery point objective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Rohrbruch überflutet an einem Werktag um 05:30 Uhr das Rechenzentrum im Untergeschoss eines regionalen Distributionsunternehmens. Die Feuerwehr schaltet den Strom für den Raum ab. Das Unternehmen verfügt über einen Disaster-Recovery-Plan, eine Cloud-Wiederherstellungsumgebung und aktuelle Backups. Dennoch gehen die ersten zwei Stunden verloren: Die Person, die den Katastrophenfall ausrufen könnte, sitzt im Flugzeug, die Telefonliste enthält Mitarbeitende, die vor zwei Jahren ausgeschieden sind, niemand weiß, in welcher Reihenfolge die Systeme wiederhergestellt werden sollen, und das Lager ruft ständig beim Helpdesk an, ob es mit dem Beladen der Lkw beginnen soll. Die Systeme laufen irgendwann wieder, aber der Vorstand fragt, warum ein vorhandener Plan nicht funktioniert hat. Die Antwort lautet, dass ein DR-Plan ein von Menschen ausgeführter Prozess ist und jeder Teil dieses Prozesses einsatzbereit sein muss.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,22 +116,77 @@ Pläne funktionieren nur, wenn die Menschen sie kennen. Schulungen decken die Au
 
 Das Team dokumentiert die Zeitachse, Entscheidungen, erreichte RTO und RPO für jedes System sowie gefundene Lücken: Zwei Runbooks verwiesen auf alte Servernamen, und eine Firewall-Regel am Wiederherstellungsstandort fehlte.
 
-## Häufige Fehler
+### Entscheiden, ob die Wiederherstellung beginnt oder wartet
 
+Nach der Überschwemmung des Untergeschosses meldet das Gebäudemanagement, dass der Raum unsicher ist. Für die Wiederherstellung der Stromversorgung gibt es keine verlässliche Zeitschätzung. Die für die Notfallwiederherstellung verantwortliche Person wendet die dokumentierten Ausrufungskriterien an und stimmt sich mit der Stellvertretung ab, da die hauptverantwortliche Person nicht erreichbar ist. Das Team zur Schadensbewertung betritt den Raum erst, wenn die Einsatzkräfte ihn freigegeben haben. Währenddessen folgen die Wiederherstellungsteams der BIA-Reihenfolge: zuerst Netzwerkzugang, Identität, DNS und Sicherheitsüberwachung wiederherstellen, dann das Lagersystem starten. Die Lagerleitung bittet darum, zuerst das Bestellportal hochzufahren. Dieses ist jedoch von Identität und gemeinsam genutzten Netzwerkdiensten abhängig. Die koordinierende Person erläutert die Abhängigkeit und teilt dem Lager einen festen Zeitpunkt für die nächste Statusmeldung mit, statt eine unbelegte Zeitangabe zu versprechen. Sobald das Lagersystem verfügbar ist, prüft dessen verantwortliche Person einen repräsentativen Arbeitsablauf und bestätigt, dass der wiederhergestellte Datenstand innerhalb des RPO liegt. Die Kommunikationsleitung dokumentiert die Kundenmitteilung und den Zeitpunkt der nächsten Aktualisierung. So können die Teams sicher handeln und zugleich die geschäftlichen Beteiligten darüber informieren, was bekannt ist, was noch blockiert und welcher Dienst als Nächstes geprüft wird.
+
+:::predict Die Überschwemmung macht das primäre Rechenzentrum unsicher. Die hauptverantwortliche Koordinationsperson ist nicht erreichbar. Das Lager fordert seine Anwendung an, bevor Identitäts- und Netzwerkdienste wiederhergestellt sind. Was sollte die Stellvertretung tun?
+Die dokumentierten Ausrufungskriterien anwenden, die Koordination übernehmen und gemeinsam genutzte Abhängigkeiten nach BIA-Priorität wiederherstellen. Mitarbeitende schützen, den Zeitpunkt der nächsten Statusmeldung mitteilen und die Lagerverantwortung Anwendung und wiederhergestellte Daten prüfen lassen, bevor die Wiederherstellung des Dienstes gemeldet wird.
+:::
+
+
+```oca-lab
+{
+  "id": "cissp-711-disaster-recovery-branch",
+  "type": "branch",
+  "title": "Die Notfallwiederherstellung koordinieren",
+  "start": "declare",
+  "nodes": {
+    "declare": {
+      "prompt": "Eine Überschwemmung macht das primäre Rechenzentrum unsicher. Die hauptverantwortliche Koordinationsperson ist nicht erreichbar. Das Lager bittet um Wiederherstellung seiner Anwendung vor den Identitäts- und Netzwerkdiensten. Was sollte die Stellvertretung tun?",
+      "choices": [
+        {
+          "label": "Die Ausrufungskriterien anwenden und gemeinsam genutzte Abhängigkeiten nach BIA-Priorität wiederherstellen. Dem Lager dabei eine planmäßige Statusmeldung senden.",
+          "verdict": "best",
+          "outcome": "Die Wiederherstellung beginnt unter autorisierter Leitung und folgt den Dienstabhängigkeiten.",
+          "explain": "Die Stellvertretungsregelung und die Ausrufungskriterien halten die Reaktion in Gang. Identitäts- und Netzwerkdienste bilden die Grundlage für die Lageranwendung. Deshalb sind die BIA-Reihenfolge und eine klare Statusmeldung angemessen.",
+          "next": "validate"
+        },
+        {
+          "label": "Auf die hauptverantwortliche Koordinationsperson warten und zuerst die Lageranwendung starten, um der lautesten Forderung nachzukommen.",
+          "verdict": "avoid",
+          "outcome": "Die Ausrufung verzögert sich, und dem angeforderten Dienst könnten Abhängigkeiten fehlen.",
+          "explain": "Der Plan benennt eine Stellvertretung für den Fall, dass die Koordinationsperson fehlt. Die Wiederherstellung folgt den BIA-Prioritäten und nicht der Zahl oder Dringlichkeit der Forderungen. Gemeinsam genutzte Abhängigkeiten sind zuerst wiederherzustellen."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "Die Lageranwendung läuft in der Wiederherstellungsumgebung. Die Lagerleitung hat jedoch weder einen repräsentativen Arbeitsablauf noch den wiederhergestellten Datenstand geprüft. Was sollte das Team vor der Meldung der Wiederherstellung tun?",
+      "choices": [
+        {
+          "label": "Die Wiederherstellung für abgeschlossen erklären, weil der Anwendungsprozess läuft.",
+          "verdict": "avoid",
+          "outcome": "Ein gestarteter Prozess wird mit der Wiederherstellung des Geschäftsbetriebs verwechselt.",
+          "explain": "Der Plan verlangt Prüfungen der Datenintegrität und des RPO sowie die Bestätigung durch geschäftliche Nutzende. Ein laufender Prozess belegt nicht, dass der Arbeitsablauf oder die wiederhergestellten Datensätze verwendbar sind."
+        },
+        {
+          "label": "Die Lagerleitung einen repräsentativen Arbeitsablauf prüfen, den Wiederherstellungspunkt mit dem RPO abgleichen und das Ergebnis dokumentieren lassen.",
+          "verdict": "best",
+          "outcome": "Der Wiederherstellungsnachweis stützt sich auf betriebliche und datenbezogene Belege.",
+          "explain": "Die geschäftliche Prüfung bestätigt, dass der Dienst die Arbeit unterstützt. Der Abgleich des Wiederherstellungspunkts zeigt, ob das Ziel für den Datenverlust eingehalten wurde."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Nur eine Person kann den Katastrophenfall ausrufen.** Benennen Sie immer Stellvertreter und klare Kriterien.
 - **Kontaktlisten nur auf Unternehmenssystemen speichern.** Halten Sie aktuelle Kopien offline verfügbar.
 - **In der falschen Reihenfolge wiederherstellen.** Folgen Sie den BIA-Prioritäten, beginnend mit gemeinsam genutzter Infrastruktur.
 - **Die Sicherheit am Ausweichstandort absenken.** Wiederherstellungsumgebungen benötigen dieselben Kontrollen.
 - **Fachliche Validierung überspringen.** Ein wiederhergestelltes System gilt erst als wiederhergestellt, wenn Benutzer seine Funktion bestätigen.
 - **Die Rückkehr zum Primärstandort vergessen.** Sie ist selbst eine geplante, risikoreiche Änderung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Den DR-Prozess beschreiben: Reaktion, Ausrufung, Bewertung, Wiederherstellung und Rückkehr.
 - DR-Rollen und die Notwendigkeit von Stellvertretern benennen.
 - Kommunikation für interne und externe Zielgruppen planen.
 - BIA-Prioritäten, RTO und RPO während der Wiederherstellung anwenden.
 - Erklären, warum Schulungen und Aktualisierungen nach Ereignissen Teil von DR sind.
+:::
 
 ## Zusammenfassung
 

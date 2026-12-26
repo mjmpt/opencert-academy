@@ -1,14 +1,42 @@
 ---
 id: cissp-l-2.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-2.2
 lang: es
-title: "Establecer requisitos de manejo de información y activos"
-summary: "Reglas de marcado, etiquetado, almacenamiento, transferencia y destrucción que se derivan de la clasificación."
+title: Establecer requisitos de manejo de información y activos
+summary: Reglas de marcado, etiquetado, almacenamiento, transferencia y destrucción que se derivan de la clasificación.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/glossary/term/security_label
+  title: Security label (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - label
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: SP 800-88 Rev. 1, Guidelines for Media Sanitization (NIST)
+  checked: 2026-11-23
+  expect:
+  - media sanitization
+- url: https://csrc.nist.gov/glossary/term/media_sanitization
+  title: Media sanitization (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - sanitization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un despacho de abogados envía a un mensajero con un portátil cifrado a la sede de un cliente. El mensajero lo deja en un tren. En otro incidente, una auxiliar jurídica imprime documentos de un acuerdo y los deja en una impresora compartida durante la noche, y un contratista de mantenimiento tira una caja de expedientes antiguos a la basura general. Los tres hechos afectan a información que estaba bien etiquetada, pero se manejó mal. El esquema de clasificación del despacho existe, pero nadie había escrito qué significa cada etiqueta para el almacenamiento, el transporte, el intercambio, la impresión y la eliminación. Al responsable de seguridad se le pide definir esos requisitos de manejo y hacer que sean fáciles de seguir.
+:::
 
 ## Lo que necesita saber
 ### De la etiqueta a las reglas
@@ -95,22 +123,74 @@ Si el disco estuviera averiado y no pudiera ejecutar comandos, el método sería
 
 Pruébelo con una muestra: elija diez documentos Confidenciales y siga su ciclo de vida. ¿Dónde se almacenaron, quién tuvo acceso, cómo se compartieron y qué pasó con las copias antiguas? Registre los huecos y corrija el proceso o las herramientas.
 
-## Errores comunes
+:::predict Una unidad SSD retirada contenía archivos de clientes y va a salir del control de la empresa. El registro del activo indica que el cifrado estaba activado, pero falta el historial de claves. ¿Qué decisión de saneamiento es justificable?
+No dependa del borrado criptográfico sin pruebas de que el cifrado y la gestión de claves fueron eficaces. Retenga la unidad SSD hasta aplicar un método aprobado y adecuado para el medio y su sensibilidad; recurra a un proveedor cualificado si hace falta y conserve los registros de verificación y destrucción. Que un comando se haya ejecutado correctamente no es prueba suficiente cuando se desconoce si se cumplía el requisito previo.
+:::
+```oca-lab
+{
+  "id": "cissp-2-2-media-exit",
+  "type": "branch",
+  "title": "Elegir un proceso justificable para retirar un medio",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Se va a retirar una unidad SSD con datos de clientes, pero el registro del activo no puede confirmar el cifrado ni el control de claves. ¿Qué medida puede justificarse?",
+      "choices": [
+        {
+          "label": "Seleccione un método de saneamiento aprobado para el medio y su sensibilidad; después, verifíquelo y documéntelo.",
+          "verdict": "best",
+          "outcome": "La decisión de retirada no depende de una suposición no verificada sobre el cifrado.",
+          "explain": "El borrado criptográfico exige tener confianza en el cifrado y la gestión de claves.",
+          "next": "second"
+        },
+        {
+          "label": "Elimine los archivos y devuelva la unidad SSD al proveedor.",
+          "verdict": "avoid",
+          "outcome": "Podrían quedar datos recuperables en el dispositivo.",
+          "explain": "Eliminar archivos no equivale a un saneamiento verificado del medio."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El servicio de saneamiento seleccionado entrega un certificado de finalización, pero no incluye el número de serie del dispositivo. ¿Qué debe hacer la persona custodio?",
+      "choices": [
+        {
+          "label": "Concilie el certificado con el activo y obtenga evidencia que identifique el dispositivo procesado.",
+          "verdict": "best",
+          "outcome": "El registro puede demostrar qué medio se saneó y cuándo.",
+          "explain": "La evidencia debe vincular el método aprobado con el activo específico."
+        },
+        {
+          "label": "Cierre el registro del activo porque se emitió un certificado.",
+          "verdict": "avoid",
+          "outcome": "El certificado no demuestra que se haya procesado esta unidad SSD.",
+          "explain": "Un registro sin vínculo con el activo no verifica su disposición."
+        }
+      ]
+    }
+  }
+}
+```
+### Completar el registro de eliminación
 
+La persona encargada de la custodia vincula la orden de trabajo con el identificador del activo SSD, el número de serie, la clasificación de los datos, el método aprobado, la persona que realizó el trabajo y la fecha. El proveedor entrega un certificado que identifica el mismo dispositivo y método. La persona encargada de la custodia comprueba el resultado frente al requisito de verificación de la empresa, registra cualquier excepción y cierra el activo solo cuando la evidencia está completa. Si no se puede procesar ni verificar el medio, permanece bajo control hasta que se organice una alternativa aprobada. Así, la empresa dispone de un registro de disposición trazable, en vez de una afirmación de eliminación basada únicamente en una factura del proveedor.
+
+:::warning Errores comunes
 - **Etiquetas sin reglas.** La gente necesita saber qué debe hacer de otra manera.
 - **Reglas que nadie puede seguir.** Si el camino seguro es lento, el personal toma atajos.
 - **Confiar en borrar o formatear.** Use una sanitización aprobada y verifique.
 - **Olvidar fotocopiadoras, impresoras y teléfonos.** También guardan datos.
 - **Usar el mismo método para cada soporte.** Los SSD, las cintas y el papel necesitan métodos distintos.
 - **Sin evidencias.** Guarde los certificados y los registros de destrucción.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione requisitos de manejo adecuados para un nivel de clasificación y una etapa del ciclo de vida.
 - Elija entre borrado, purga y destrucción según la sensibilidad y según si el soporte sale de su control.
 - Reconoce la remanencia de datos y por qué borrar no es sanitizar.
 - Sabe que el borrado criptográfico depende de un cifrado correcto y de la destrucción de la clave.
 - Elija controles que hagan que el manejo seguro sea la opción fácil.
+:::
 
 ## Resumen
 

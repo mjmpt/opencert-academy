@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company moves its HR system to a SaaS provider. The vendor offers local usernames and passwords by default. The HR director likes the idea because "it works on day one". The CISO does not: 4,000 employees would get another password, the SaaS would not see MFA from the corporate identity provider, and when someone leaves, their HR SaaS account would stay active until someone remembers to delete it. The decision paper must explain federation, pick the right protocol, and describe how accounts will be created and removed automatically.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,72 @@ Review:       signing certificate expiry tracked; annual review of the trust set
 4. The IdP returns a signed assertion for the HR SaaS audience.
 5. The SaaS validates the signature, audience and time, then starts a session.
 
-## Common pitfalls
+:::predict A SaaS provider changes its SAML integration after a product update, and the first test sign-in presents a signed assertion for a different application audience. Should the service accept the assertion?
+No. The service must reject it because the audience does not identify this SaaS application, even though the assertion has a valid signature. The application owner should pause rollout, compare the configured entity identifiers and the provider’s documented integration values, and test with an account without administrative permissions. Verify signature validation, issuer, audience, destination, timestamps, and the intended subject identifier before enabling the change for staff. Confirm that the assertion contains only attributes the application needs. A test that merely reaches a landing page is insufficient if it does not verify the identity and access outcome. Keep the prior configuration available for controlled rollback and record who approved the change. After rollout, review sign-in failures and unexpected account creation. Federation moves authentication to the identity provider, but the relying application still has to validate the assertion correctly and apply its own authorization rules.
+:::
 
+```oca-lab
+{
+  "id": "cissp-5-3-fed-branch-v1",
+  "type": "branch",
+  "title": "Review a federation change",
+  "start": "audience",
+  "nodes": {
+    "audience": {
+      "prompt": "A signed SAML assertion names a different SaaS audience after an update. What should the application owner do?",
+      "choices": [
+        {
+          "label": "Reject the assertion and verify the configured audience before rollout.",
+          "verdict": "best",
+          "outcome": "The mismatched sign-in is blocked pending validation.",
+          "explain": "A valid signature does not make an assertion intended for another service acceptable.",
+          "next": "attributes"
+        },
+        {
+          "label": "Accept it because the signature is valid.",
+          "verdict": "avoid",
+          "outcome": "The service may accept an assertion meant for another audience.",
+          "explain": "Signature validation and audience validation serve different purposes."
+        }
+      ]
+    },
+    "attributes": {
+      "prompt": "The audience is corrected. The assertion also includes payroll and home address fields that the SaaS does not use. What is the next review action?",
+      "choices": [
+        {
+          "label": "Remove unneeded attributes and test sign-in with a low-privilege account.",
+          "verdict": "best",
+          "outcome": "The integration uses less data and confirms the intended access result.",
+          "explain": "A controlled test checks both identity mapping and data minimization."
+        },
+        {
+          "label": "Keep the extra fields for possible future features.",
+          "verdict": "avoid",
+          "outcome": "Unneeded personal data continues to cross the trust boundary.",
+          "explain": "Attributes should be limited to the application's documented need."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using OAuth alone as authentication.** OAuth is for authorization; use OIDC for sign-in.
 - **Federating sign-in but not deprovisioning.** Without SCIM or another process, accounts linger in the SaaS.
 - **Leaving local passwords enabled after federation.** Users and attackers bypass the IdP.
 - **Sending too many attributes.** Share only what the service needs.
 - **Forgetting certificate rotation.** Expired signing certificates break sign-in for everyone.
 - **Under-protecting the IdP.** It becomes the key to every connected service.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the roles of identity provider and relying party in federation.
 - Compare SAML, OAuth 2.0 and OpenID Connect and pick one for a scenario.
 - Describe on-premises, cloud and hybrid federation models.
 - Explain how SCIM provisioning complements federated sign-in.
 - Identify federation risks and their controls.
+:::
 
 ## Summary
 

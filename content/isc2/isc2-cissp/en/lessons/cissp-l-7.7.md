@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company had a good security stack on paper: next-generation firewalls, an IPS, an email sandbox and EDR on every laptop. A review after a phishing-led intrusion shows how it decayed in practice. The firewall had 3,800 rules, 900 of them "any any" from old projects. The IPS ran in detection-only mode because a rule once blocked a business application. The email sandbox was bypassed for a list of "trusted" partner domains, one of which was compromised. And EDR was disabled on 11 percent of laptops by users with local admin rights. The CISO's message to the operations team is short: "Buying controls is not the same as operating them."
+:::
 
 ## What you need to know
 
@@ -113,22 +113,28 @@ MDR:        provider contract updated with 15-minute escalation for critical ale
 | IPS signatures in block mode (high confidence) | 100% |
 | Sandbox bypass entries | 0 without documented exception |
 
-## Common pitfalls
+:::predict A warehouse endpoint agent reports healthy, but its last central check-in was four days ago. What should the analyst conclude?
+The endpoint's protection status is unverified. Check the management service and endpoint connectivity, confirm the local policy and signature status through approved health records, and raise an incident or maintenance ticket if the reporting gap persists. Do not count the device as monitored until fresh evidence confirms it.
+:::
 
+A control review should connect each tool to a defined security purpose and an owner. In the logistics company, a firewall rule may protect a warehouse service, while endpoint protection covers employee workstations. The team should record the system, expected behavior, alert destination and review date for each control. A dashboard showing that an agent is installed does not prove that it reports or blocks as intended. A safe validation uses approved test events, vendor health status and documented configuration checks. The analyst records the result and opens a change ticket when a control is stale or misconfigured. This evidence also helps distinguish a coverage gap from a monitoring gap. When a control fails, the response should restore the intended protection, assess the period of exposure and inform the owner. Repeating the check after remediation confirms the corrective change worked. The resulting record supports operational decisions without treating tool count as a measure of protection.
+
+:::warning Common pitfalls
 - **Rule sprawl.** Firewalls collect broad, unused rules; review and expire them.
 - **Leaving IPS in detect-only mode forever.** Tune and move to prevention step by step.
 - **Bypass lists for "trusted" partners.** Trusted parties get compromised too.
 - **Letting users disable endpoint protection.** Use tamper protection and remove local admin rights.
 - **Deploying honeypots that can attack others.** Isolate them carefully.
 - **Trusting machine learning output blindly.** Measure and review it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how to operate firewalls, IDS and IPS effectively.
 - Compare allow lists and deny lists.
 - Explain sandboxing, honeypots and honeytokens and their limits.
 - Describe the oversight needed for third-party security services.
 - Explain the role and limits of anti-malware and machine learning tools.
+:::
 
 ## Summary
 

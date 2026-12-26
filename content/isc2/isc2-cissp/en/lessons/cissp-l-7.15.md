@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An energy services company sends engineers to remote sites and to countries with high crime and strict border controls. In one quarter, an engineer's laptop is copied at a border inspection, another engineer is robbed of a phone that holds customer site access codes, and a regional office receives a threatening phone call after a public dispute with a contractor. The CEO asks the CISO and the head of safety to create one program for the safety and security of people, at home and abroad. The guiding principle is simple and absolute: human life and safety come before any asset or data.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,26 @@ Emergencies: evacuation and lockdown drills twice a year; mass notification test
 
 The engineer reports the inspection the same day, as trained. Because she carried a loaner laptop with only the documents for that job, the exposure is small. The device is reimaged, and the passwords she used during the trip are changed.
 
-## Common pitfalls
+:::predict An engineer is traveling with a loaner containing only trip data, but the device is inspected at a border and the traveler reports that it was out of sight. What is the first organizational response after the traveler is safe?
+The travel security contact should record the event, arrange return of the loaner for assessment and reimaging, and help the traveler change credentials that were used during the trip. The organization should review what information was on the device and whether any account or customer access needs to be revoked. It should follow the established reporting path and applicable legal advice rather than asking the traveler to confront officials or attempt a technical inspection. The travel plan should include a clear check-in channel and a way to report coercion, loss, or inspection promptly. A later review can determine whether the device carried more data than necessary and whether the briefing prepared the traveler for local requirements. The response protects the person first, then limits possible exposure and records facts while they are fresh.
+:::
 
+:::warning Common pitfalls
 - **Putting assets before people.** Life safety always comes first.
 - **Traveling with full corporate laptops to high-risk countries.** Use loaners with minimal data.
 - **Not reimaging devices after high-risk travel.** Treat them as possibly compromised.
 - **Duress controls nobody knows.** Train staff and test the signals.
 - **Drills that never happen.** People follow what they have practiced.
 - **Ignoring warning signs of violence or insider risk.** Provide channels and a team to act on reports.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the principle that life safety comes before asset protection.
 - Recommend travel security measures before, during and after trips.
 - Describe emergency management elements, including accounting for people.
 - Explain duress alarms and duress codes and how staff should respond.
 - Describe how organizations address workplace violence and insider threats.
+:::
 
 ## Summary
 

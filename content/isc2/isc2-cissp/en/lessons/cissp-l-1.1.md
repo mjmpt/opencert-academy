@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A CISSP holder works as security lead at a payments company. During a design review she finds that a new feature stores full card numbers in plain text in a database that three outside contractors can query. The sales director says the launch date is fixed by a contract with a retail partner and asks her to "keep this quiet until after launch". Her own manager is on leave for two weeks. She has no written authority to stop the release, but she knows what the data is worth to an attacker and what the card holders stand to lose. She has to decide what she owes to society, to her employer, to the profession and to her own integrity, and in which order.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,26 @@ Escalate in this order unless danger is immediate: your manager, the next level 
 
 A consultant finds personal photos of an executive on a laptop under repair. He closes the files, tells nobody, and notes the access in the work order: that is honest, competent and respects the principal. An administrator is asked to read a departing employee's mail "to see who they talk to". She asks for written authorization from legal and HR, because her access exists for operations, not for curiosity. A vulnerability researcher finds a flaw in a supplier's portal and tells the supplier through its disclosure channel before posting anything public.
 
-## Common pitfalls
+:::predict Evidence: the payments feature stores full card numbers in plain text, outside contractors can query them, and the sales director asks the security lead to wait until after launch. Which duty controls the next decision?
+The security lead should document the exposure and escalate it through an appropriate internal risk or executive channel, while withholding security approval until an adequate protection is in place. The stated launch date is a business concern, but it does not remove foreseeable harm to card holders. Recording the facts, affected parties, and decision keeps the response accountable. The lead should avoid making unsupported claims about legal notification duties and involve counsel where those duties may apply. This response addresses the public interest and honest conduct while still giving the employer a practical path to reduce risk.
+:::
 
+:::warning Common pitfalls
 - **Treating loyalty to the employer as the top duty.** Canon 3 is third. If following the instruction harms the public or requires dishonesty, the instruction loses.
 - **Jumping straight to the press or social media.** Public disclosure can cause harm of its own. Use internal and formal channels first, and document them.
 - **Fixing the problem quietly and saying nothing.** Concealment breaks canon 2 even when the technical outcome is good.
 - **Taking on work you are not competent to do.** Say so, bring in a specialist, or decline. Canon 3 includes competence.
 - **Confusing legal with ethical.** An action can be legal and still unethical, such as reading the mail of someone you dislike because your role technically allows it. Also remember the reverse: do not break a law to do the right thing.
 - **Assuming the ISC2 code replaces the company code.** Both apply, and the stricter rule governs your behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Rank the canons and settle conflicts by priority: society first, then honesty and legality, then principals, then the profession.
 - Choose the response that escalates through proper internal channels and documents the decision, not the one that hides the issue or goes public at once.
 - Recognize that a manager's order, a deadline or a contract term does not excuse breaking the law or harming the public.
 - Tell competence, conflict of interest and misuse of privilege problems apart and name the canon each one touches.
 - Know that members can report others, that violations can cost the credential, and that organizational codes support but never override the ISC2 code and the law.
+:::
 
 ## Summary
 

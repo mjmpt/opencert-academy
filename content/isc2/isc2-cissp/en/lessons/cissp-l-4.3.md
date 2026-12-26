@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company reviews its communication channels after a near miss. A maintenance vendor reaches the warehouse conveyor controllers through a permanent site-to-site VPN that gives it access to the whole internal network. Remote staff use an old SSL VPN appliance with a known vulnerability. Board meetings run on a video service that nobody in security has reviewed, and the call center's VoIP traffic shares a flat network with user PCs. The CISO asks the security architect for one design document that covers each channel: who uses it, what it protects and which controls it needs.
+:::
 
 ## What you need to know
 
@@ -130,22 +130,26 @@ Channel: call center VoIP
 
 The team scans its public endpoints and fixes any that offer TLS 1.0 or 1.1, weak ciphers or expiring certificates, and adds certificate expiry to monitoring. Internal services are checked too, because attackers who get inside often find old protocols on management interfaces and internal APIs that nobody scanned. Each finding gets an owner and a date in the remediation tracker, and the scan is repeated every quarter so that new services do not drift back to weak settings.
 
-## Common pitfalls
+:::predict A vendor maintenance ticket requests access to one conveyor controller for a four-hour window, while the current VPN grants the vendor a route to office systems too. Which channel should the architect approve?
+Approve a time-limited application path through a bastion or ZTNA gateway in the OT-DMZ. Name each vendor engineer, require MFA, allow only the controller management service, and record the administrative session. The ticket should identify the system owner, maintenance window, permitted task, and contact who can stop access. At the end of the window, the gateway should remove the grant automatically. A permanent broad VPN route is not justified by a single maintenance task. If the controller cannot support an application proxy, keep the VPN but place it in a dedicated zone and filter its destination and ports. Review the route and logs after the work. This design applies least privilege at the connection boundary and leaves evidence that access matched the approved work.
+:::
 
+:::warning Common pitfalls
 - **Giving vendors permanent, network-wide VPN access.** Limit them to specific systems and time windows.
 - **Assuming AH encrypts.** AH checks integrity and origin. For confidentiality, configure ESP with encryption.
 - **Exposing remote desktop directly to the internet.** Use a gateway with MFA.
 - **Leaving VPN appliances unpatched.** They face the internet and are common targets.
 - **Ignoring collaboration settings.** Recording, retention and external sharing defaults leak data.
 - **Forgetting virtual networks.** Traffic between virtual machines needs segmentation and logging too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose controls for VoIP, video and collaboration channels.
 - Compare remote access methods: VPN, ZTNA, remote desktop gateways and bastions.
 - Know IPsec components and modes and TLS configuration principles.
 - Design least-privilege, time-limited, monitored third-party access.
 - Apply segmentation and encryption to virtualized and cloud networks.
+:::
 
 ## Summary
 

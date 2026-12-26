@@ -1,14 +1,58 @@
 ---
 id: cissp-l-4.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.3
 lang: de
-title: "Sichere Kommunikationskanäle implementieren"
-summary: "Absicherung von Sprache, Video und Zusammenarbeit, Fernzugriff mit VPN, ZTNA und Bastions, Datenkommunikation mit TLS und IPsec, Drittanbieteranbindung sowie virtualisierte und Cloud-Netzwerke."
+title: Sichere Kommunikationskanäle implementieren
+summary: Absicherung von Sprache, Video und Zusammenarbeit, Fernzugriff mit VPN, ZTNA und Bastions, Datenkommunikation mit TLS und IPsec, Drittanbieteranbindung
+  sowie virtualisierte und Cloud-Netzwerke.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4303.html
+  title: RFC 4303, IP Encapsulating Security Payload (IETF)
+  checked: 2026-12-12
+  expect:
+  - inner IP header
+- url: https://www.rfc-editor.org/rfc/rfc4302.html
+  title: RFC 4302, IP Authentication Header (IETF)
+  checked: 2026-12-12
+  expect:
+  - origin authentication
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: SP 800-52 Rev. 2, Guidelines for TLS Implementations (NIST)
+  checked: 2026-11-25
+  expect:
+  - transport layer security
+- url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+  title: SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)
+  checked: 2026-11-25
+  expect:
+  - ipsec
+- url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  title: SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - telework
+- url: https://csrc.nist.gov/pubs/sp/800/58/final
+  title: SP 800-58, Security Considerations for Voice Over IP Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - voice over ip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Logistikunternehmen überprüft nach einem Beinahe-Vorfall seine Kommunikationskanäle. Ein Wartungsdienstleister erreicht die Förderbandsteuerungen im Lager über ein dauerhaftes Site-to-Site-VPN, das ihm Zugriff auf das gesamte interne Netzwerk gewährt. Mitarbeitende im Homeoffice nutzen eine alte SSL-VPN-Appliance mit einer bekannten Schwachstelle. Vorstandssitzungen laufen über einen Videodienst, den niemand aus der Sicherheit geprüft hat, und der VoIP-Verkehr des Callcenters teilt sich ein flaches Netz mit Benutzer-PCs. Der CISO bittet den Sicherheitsarchitekten um ein einheitliches Entwurfsdokument für jeden Kanal: wer ihn nutzt, was er schützt und welche Kontrollen er benötigt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -98,22 +142,26 @@ Kanal: Callcenter-VoIP
 
 Das Team scannt seine öffentlichen Endpunkte und behebt alle, die TLS 1.0 oder 1.1, schwache Chiffren oder ablaufende Zertifikate anbieten, und nimmt den Zertifikatsablauf ins Monitoring auf. Interne Dienste werden ebenfalls geprüft, weil Angreifer, die ins Innere gelangen, auf Verwaltungsschnittstellen und internen APIs häufig alte Protokolle finden, die niemand gescannt hat. Jede Feststellung erhält im Sanierungstracker einen Verantwortlichen und ein Datum, und der Scan wird jedes Quartal wiederholt, damit neue Dienste nicht auf schwache Einstellungen zurückfallen.
 
-## Häufige Fehler
+:::predict Ein Wartungsticket eines Anbieters beantragt für ein vierstündiges Zeitfenster Zugriff auf eine Förderbandsteuerung. Das aktuelle VPN gewährt dem Anbieter jedoch auch eine Route zu Bürosystemen. Welchen Zugangsweg sollte die verantwortliche Architekturperson genehmigen?
+Genehmigen Sie einen zeitlich begrenzten Anwendungszugang über ein Bastion-System oder ein ZTNA-Gateway in der OT-DMZ. Erfassen Sie jede technische Person des Anbieters namentlich, verlangen Sie MFA, erlauben Sie ausschließlich den Verwaltungsdienst der Steuerung und zeichnen Sie die administrative Sitzung auf. Im Ticket müssen die verantwortliche Person für das System, das Wartungsfenster, die erlaubte Aufgabe und die Kontaktperson stehen, die den Zugriff beenden kann. Nach Ablauf des Zeitfensters muss das Gateway die Freigabe automatisch entfernen. Eine dauerhafte, weitreichende VPN-Route lässt sich mit einer einzelnen Wartungsaufgabe nicht begründen. Unterstützt die Steuerung keinen Anwendungsproxy, behalten Sie das VPN bei, ordnen Sie es jedoch einer eigenen Zone zu und filtern Sie Ziel und Ports. Prüfen Sie Route und Protokolle nach Abschluss der Arbeit. Dieser Entwurf setzt das Prinzip der geringsten Rechte an der Verbindungsgrenze um und belegt, dass der Zugriff der genehmigten Arbeit entsprach.
+:::
 
+:::warning Häufige Fehler
 - **Dienstleistern dauerhaften, netzwerkweiten VPN-Zugang geben.** Begrenzen Sie sie auf bestimmte Systeme und Zeitfenster.
 - **Verschlüsselung durch AH erwarten.** AH prüft Integrität und Herkunft. Für Vertraulichkeit braucht ESP eine Verschlüsselung.
 - **Remote Desktop direkt im Internet freigeben.** Nutzen Sie ein Gateway mit MFA.
 - **VPN-Appliances ungepatcht lassen.** Sie stehen im Internet und sind häufige Angriffsziele.
 - **Kollaborationseinstellungen ignorieren.** Standardwerte für Aufzeichnung, Aufbewahrung und externe Freigabe geben Daten preis.
 - **Virtuelle Netzwerke vergessen.** Auch Verkehr zwischen virtuellen Maschinen benötigt Segmentierung und Protokollierung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wählen Sie Kontrollen für VoIP-, Video- und Kollaborationskanäle.
 - Vergleichen Sie Fernzugriffsmethoden: VPN, ZTNA, Remote Desktop Gateways und Bastions.
 - Kennen Sie IPsec-Komponenten und -Modi sowie Prinzipien der TLS-Konfiguration.
 - Entwerfen Sie Least-Privilege-, zeitlich begrenzten und protokollierten Zugriff für Dritte.
 - Wenden Sie Segmentierung und Verschlüsselung auf virtualisierte und Cloud-Netzwerke an.
+:::
 
 ## Zusammenfassung
 

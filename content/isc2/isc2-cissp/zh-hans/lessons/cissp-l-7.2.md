@@ -1,14 +1,42 @@
 ---
 id: cissp-l-7.2
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-7.2
 lang: zh-hans
-title: "开展日志记录和监控活动"
-summary: "日志管理、SIEM、SOAR、IDPS、持续监控、出口流量监控、威胁情报和 UEBA 如何协同工作以发现攻击，以及如何规划记录什么、保存多久和如何审查。"
+title: 开展日志记录和监控活动
+summary: 日志管理、SIEM、SOAR、IDPS、持续监控、出口流量监控、威胁情报和 UEBA 如何协同工作以发现攻击，以及如何规划记录什么、保存多久和如何审查。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+  title: SP 800-92 Rev. 1 (initial public draft), Cybersecurity Log Management Planning Guide (NIST)
+  checked: 2026-11-25
+  expect:
+  - log management
+- url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+  title: Security information and event management (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - event management
+- url: https://csrc.nist.gov/glossary/term/user_and_entity_behavior_analytics
+  title: User and entity behavior analytics (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家保险公司从合作伙伴处得知，其客户数据正在一个犯罪论坛上出售。调查显示，攻击者在公司内部潜伏了 74 天。他们使用被盗的 VPN 密码登录，创建了一个新的管理员账户，在文件服务器上压缩数据，并在夜间通过 HTTPS 将数据发送出去。这些步骤每一步都被记录在某处，但没有人去查看：VPN 日志只保存在设备本身上，域控制器的日志三天后就被覆盖，而 SIEM 只接收到了防火墙日志。董事会询问如何防止此类事件再次发生。答案是建立一套日志记录和监控计划，而不是再买一个工具。
+:::
 
 ## 核心知识
 
@@ -91,21 +119,71 @@ summary: "日志管理、SIEM、SOAR、IDPS、持续监控、出口流量监控�
 
 团队每个季度模拟攻击者的步骤，并检查哪些用例被触发、触发速度如何，以及分析人员是否采取了行动。
 
-## 常见误区
+:::predict SIEM 会接收防火墙事件，但目录审计记录每天傍晚停止到达，而新建特权账户的警报依赖这两个来源。调整警报前，监控负责人应采取什么措施？
+负责人应恢复并验证目录日志采集，检查时间同步和保留期限，并设置日志源今后停止发送时的警报。缺少一个来源时，规则无法关联权限变更与边界事件。分析人员应在受控时段使用获准的账户变更测试完整流程，确认事件以正确时间戳出现，并记录警报接收人。团队应保护中心日志的访问控制，避免被监控系统上的管理员悄悄删除唯一证据。只有在数据质量得到确认后，分析人员才应调整阈值并审查误报。可用的服务指标是按计划报告的必需来源所占比例，并结合警报响应时间。这样可以让监控运行状况清晰可见，而不是假定已安装的连接器一定正常工作。对比目录源上的最后一条事件时间与 SIEM 最后收到事件的时间。将这两个时间戳都保存在事件记录中，以便下一班确认中断已消除。
+:::
 
+```oca-lab
+{
+  "id": "cissp-72-log-triage",
+  "type": "branch",
+  "title": "恢复有效的监控证据",
+  "start": "source",
+  "nodes": {
+    "source": {
+      "prompt": "特权账户警报需要目录和防火墙事件，但目录日志在 18:00 后停止到达。首先应采取什么措施？",
+      "choices": [
+        {
+          "label": "降低警报阈值，以弥补事件缺失。",
+          "verdict": "avoid",
+          "outcome": "缺失的证据仍然无法获取。",
+          "explain": "更改阈值无法替代已停止发送数据的来源。"
+        },
+        {
+          "label": "检查目录采集器并恢复经验证的日志传送。",
+          "verdict": "best",
+          "outcome": "规则可以使用所需的两个事件来源。",
+          "explain": "关联分析依赖完整且及时的输入。",
+          "next": "alert"
+        }
+      ]
+    },
+    "alert": {
+      "prompt": "日志采集已恢复。团队应如何确认警报有效？",
+      "choices": [
+        {
+          "label": "认为连接器状态正常就能证明警报有效。",
+          "verdict": "avoid",
+          "outcome": "团队没有证据证明关联分析或路由正常。",
+          "explain": "仅连接器健康并不能验证使用场景。"
+        },
+        {
+          "label": "执行获准的测试变更，并验证事件、时间戳、警报和分析人员路由。",
+          "verdict": "best",
+          "outcome": "完整的检测链路得到验证。",
+          "explain": "受控测试会同时检查数据和响应。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在决定记录什么之前就购买 SIEM。** 没有正确的数据源，关联分析将一无所获。
 - **保留期过短。** 攻击者往往会潜伏数周，日志必须保存得比攻击者的潜伏时间更久。
 - **时钟不同步。** 这会导致无法构建完整的事件时间线。
 - **未经调优就产生大量告警。** 分析人员会忽略噪声过大的规则；应进行调优并确定优先级。
 - **忽视出站流量。** 数据外泄往往是最容易被察觉的一步。
 - **没有对监控本身进行监控。** 静默的日志源必须触发告警。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述日志管理的需求：数据源、集中化、时间同步、完整性和保留期。
 - 解释 SIEM 的关联分析、SOAR 的自动化以及 IDS/IPS 的检测方法。
 - 解释出口流量监控、DLP 和 UEBA 在数据窃取和内部人员检测中的作用。
 - 描述威胁情报的类型，以及它们在检测和威胁狩猎中的用途。
+:::
 
 ## 总结
 

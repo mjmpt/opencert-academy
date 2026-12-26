@@ -1,14 +1,43 @@
 ---
 id: cissp-l-8.5
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.5
 lang: de
-title: "Richtlinien und Standards für sicheres Programmieren definieren und anwenden"
-summary: "Häufige Quellcode-Schwächen, Praktiken für sicheres Programmieren wie Eingabevalidierung, Ausgabekodierung und parametrisierte Abfragen, sicheres API-Design sowie Software-Defined Security, umgesetzt in Standards, denen Entwickler folgen und die Tools prüfen können."
+title: Richtlinien und Standards für sicheres Programmieren definieren und anwenden
+summary: Häufige Quellcode-Schwächen, Praktiken für sicheres Programmieren wie Eingabevalidierung, Ausgabekodierung und parametrisierte Abfragen,
+  sicheres API-Design sowie Software-Defined Security, umgesetzt in Standards, denen Entwickler folgen und die Tools prüfen können.
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10 (OWASP)
+  checked: 2026-11-25
+  expect:
+  - web application security risks
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project (OWASP)
+  checked: 2026-11-25
+  expect:
+  - api security
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+  title: Input Validation Cheat Sheet (OWASP)
+  checked: 2026-11-25
+  expect:
+  - input validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die drei Entwicklungsteams eines Einzelhandelsunternehmens schreiben Code jeweils auf ihre eigene Weise. Eine Sicherheitsprüfung ihrer Anwendungen findet SQL-Befehle aus String-Verkettung im Code des einen Teams, ungefilterte Benutzereingaben direkt in Webseiten bei einem anderen und eine API, die die Bestellung jedes beliebigen Kunden zurückgibt, wenn man die Bestellnummer in der URL ändert. Die Entwicklungsleitung bittet den Sicherheitsarchitekten, einen gemeinsamen Standard für sicheres Programmieren für alle Teams zu verfassen, kurz genug zum Lesen, spezifisch genug für automatisierte Prüfungen und untermauert mit Beispielen. Diese Lektion behandelt die häufigen Schwächen, die Praktiken zu ihrer Vermeidung und wie daraus ein Standard entsteht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -99,22 +128,28 @@ Regel IAC-1: Infrastruktur-Templates müssen vor dem Merge Policy-Prüfungen bes
 
 Die SQL-Verkettung wird durch parametrisierte Abfragen ersetzt und durch eine neue SAST-Regel blockiert. Das XSS wird durch den Wechsel zu Auto-Escaping-Templates behoben. Die API-Lücke wird durch eine Autorisierungsprüfung auf Objektebene geschlossen, und ein benutzerübergreifender Test wird in die Testsuite aufgenommen, damit der Fehler nicht zurückkehrt.
 
-## Häufige Fehler
+:::predict Die statische Analyse der Einzelhandels-API ist erfolgreich. Für den neuen Endpunkt zur Auftragserstellung gibt es jedoch keinen Test, der zeigt, dass eine Kundin oder ein Kunde nicht den Auftrag einer anderen Person abrufen kann. Wie lautet das richtige Prüfergebnis?
+Die Autorisierungsanforderung ist noch nicht überprüft. Ergänzen und führen Sie einen Test für kundenübergreifenden Zugriff auf den Endpunkt aus, bestätigen Sie, dass der Server unbefugte Zugriffe verweigert, und dokumentieren Sie das Ergebnis für die Veröffentlichung. Ein sauberer statischer Scan belegt keine Autorisierung auf Objektebene.
+:::
 
+Eine Programmierregel sollte den unsicheren Zustand, das erforderliche sichere Vorgehen und die Prüfmöglichkeit beschreiben. Eine Regel zu Kundendatensätzen kann zum Beispiel eine Autorisierungsprüfung an der Dienstgrenze und einen Test mit dem Konto einer zweiten Person verlangen. Eine Regel zum Datenbankzugriff kann die genehmigte Abfrageschnittstelle benennen und unsichere Verkettung in der automatisierten Analyse verhindern. Teams sollten angeben, wann eine Ausnahme zulässig ist, wer sie genehmigt und welche ersetzende Kontrolle gilt. Andernfalls könnten Entwickelnde unter Termindruck informelle Umgehungen schaffen. Schulungen sollten Beispiele aus dem Framework des Teams verwenden, damit die sichere Vorgehensweise im Arbeitsalltag praktikabel ist. Automatisierte Prüfungen erkennen wiederkehrende Muster. Prüfungen durch Personen bleiben für Entwurf und Geschäftslogik wichtig. Ein erfolgreiches Werkzeugergebnis beweist nicht, dass die richtige Person auf einen bestimmten Datensatz zugreifen darf. Für den Standard braucht es außerdem eine verantwortliche Person, die Framework-Änderungen, wiederkehrende Fehler und die Wirksamkeit der Werkzeuge überprüft. So bleiben Regeln aktuell und eine Checkliste ersetzt nicht das fachliche Urteil.
+
+:::warning Häufige Fehler
 - **Sich allein auf Eingabefilterung verlassen.** Nutzen Sie zusätzlich parametrisierte Abfragen und Ausgabekodierung.
 - **Blocklisten für schädliche Zeichen.** Angreifer finden Umgehungen; nutzen Sie Allow-Listen.
 - **Autorisierung nur in der Benutzeroberfläche.** APIs müssen jede Anfrage serverseitig prüfen.
 - **Eigene Kryptografie schreiben.** Nutzen Sie geprüfte Bibliotheken und Standardalgorithmen.
 - **Standards, die niemand prüfen kann.** Machen Sie Regeln durch Tools und Reviews testbar.
 - **Infrastruktur- und Policy-Code vergessen.** Software-Defined Security erfordert dieselbe Disziplin.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Häufige Quellcode-Schwächen und ihre Prävention identifizieren.
 - Eingabevalidierung mit Allow-Listen, Ausgabekodierung und parametrisierte Abfragen erklären.
 - Sicheres API-Design beschreiben, insbesondere Autorisierung auf Objektebene.
 - Software-Defined Security und Policy as Code erklären.
 - Beschreiben, wie ein Standard für sicheres Programmieren erstellt, durchgesetzt und gepflegt wird.
+:::
 
 ## Zusammenfassung
 

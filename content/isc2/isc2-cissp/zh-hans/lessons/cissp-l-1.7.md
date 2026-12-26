@@ -1,14 +1,48 @@
 ---
 id: cissp-l-1.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.7
 lang: zh-hans
-title: "业务连续性要求：范围、业务影响分析、MTD、RTO 和 RPO"
-summary: "如何启动业务连续性计划、开展业务影响分析，并将其结果转化为恢复目标。"
+title: 业务连续性要求：范围、业务影响分析、MTD、RTO 和 RPO
+summary: 如何启动业务连续性计划、开展业务影响分析，并将其结果转化为恢复目标。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - contingency planning
+  - business impact analysis
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - business impact analysis
+- url: https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime
+  title: Maximum tolerable downtime, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - maximum tolerable downtime
+- url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+  title: Recovery time objective (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - recovery time objective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家网上零售商去年因洪水导致其主数据中心瘫痪了五天。这次中断造成了销售损失，触发了与配送合作伙伴之间的违约条款，也损害了客户的信任。董事会现在要求制定一份连续性计划，但没有人能说清每个流程真正可以停机多久、哪些系统应当最先恢复，或者公司能够承受多少数据丢失。安全经理被要求主导早期阶段的工作：确定范围，开展业务影响分析，并将结果转化为可衡量的连续性要求。
+:::
 
 ## 核心知识
 
@@ -106,22 +140,30 @@ RPO 15 min： 需要至少每 15 分钟进行一次复制或日志传送
 
 经批准的目标将用于恢复策略的选择、灾难恢复计划、供应商协议（服务水平协议必须与 RTO 相匹配）以及测试计划。每年以及流程发生变化时，都应审查 BIA。
 
-## 常见误区
+### 将影响转化为恢复要求
 
+索赔业务负责人梳理付款工作流程及其中的人员、数据、供应商和支持服务。六小时上限属于业务可接受的中断时长，因此恢复时间目标（RTO）不得超过六小时。十五分钟的交易上限对应恢复点目标（RPO），不得超过十五分钟。团队随后检查依赖关系：付款服务可能已经就绪，但身份服务、网络连接或结算合作方可能尚未恢复。恢复演练应衡量整个业务流程，记录实际恢复时间和可恢复数据时间点，并在任一目标未达成时指定整改措施。
+
+:::predict 索赔团队最多能容忍付款服务中断六小时，并且最多只能重建十五分钟的交易记录。团队应记录哪些恢复目标？
+将 RTO 设为六小时或更短，将 RPO 设为十五分钟或更短。确认业务负责人接受这两个目标，并确认恢复设计能够达到目标。这两个数值代表不同限制：恢复所需的经过时间，以及可恢复数据的时间跨度。
+:::
+
+:::warning 常见误区
 - **跳过 BIA，先采购技术。** 结果可能是为薪资系统配备了热备站点，而订单业务却毫无保护。
 - **混淆 RTO 与 MTD。** RTO 是设定在 MTD 之内的目标，以留出余量。
 - **让 IT 部门设定目标。** 业务部门负责影响程度和可容忍范围，IT 部门负责评估可行性并提供建议。
 - **忽视依赖关系。** 即使应用程序已恢复，如果没有身份服务或 DNS，它仍然处于停机状态。
 - **忘记人员和场所。** 只恢复服务器、却没有可用空间或人员来使用它们的计划，注定会失败。
 - **把计划视为已经完成。** 业务的变化会使旧的 BIA 失效。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 定义 BC、DR、BIA、MTD、RTO、RPO 和 WRT，并能用它们进行计算。
 - 知道 BIA 先于策略选择进行，并且目标由业务负责人设定。
 - 按影响程度和最短可容忍停机时间对流程排序，同时考虑依赖关系。
 - 认识到管理层承诺和范围界定是最先的步骤。
 - 选择那些将要求与业务影响相联系、而非与技术偏好相联系的答案。
+:::
 
 ## 总结
 

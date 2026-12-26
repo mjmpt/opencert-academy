@@ -1,14 +1,42 @@
 ---
 id: cissp-l-8.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-8.1
 lang: zh-hans
-title: "将安全集成到软件开发生命周期中"
-summary: "在每个 SDLC 阶段和开发方法（瀑布、螺旋、敏捷、DevOps 和 DevSecOps）中纳入安全，使用 CMMI 和 OWASP SAMM 等成熟度模型、NIST SSDF，以及安全运维、变更管理和集成产品团队。"
+title: 将安全集成到软件开发生命周期中
+summary: 在每个 SDLC 阶段和开发方法（瀑布、螺旋、敏捷、DevOps 和 DevSecOps）中纳入安全，使用 CMMI 和 OWASP SAMM 等成熟度模型、NIST SSDF，以及安全运维、变更管理和集成产品团队。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: SP 800-218, Secure Software Development Framework (SSDF) (NIST)
+  checked: 2026-11-25
+  expect:
+  - secure software development framework
+- url: https://owasp.org/www-project-samm/
+  title: Software Assurance Maturity Model (OWASP SAMM)
+  checked: 2026-11-25
+  expect:
+  - samm
+- url: https://csrc.nist.gov/glossary/term/devsecops
+  title: DevSecOps (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - devsecops
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家金融科技公司每周都通过自动化流水线发布新功能。安全是一个独立的团队，每年进行两次渗透测试。上一次测试发现了一个授权缺陷，使任何已登录的客户都能查看其他客户的对账单。该缺陷已在生产环境中存在五个月，是在一个团队仓促进行重新设计的迭代中引入的。首席技术官和首席信息安全官一致认为，每年两次的测试无法跟上每周的发布节奏。他们决定将安全直接纳入开发生命周期，衡量自身的成熟度，并为每个产品团队提供能力和工具，使其能够在发布前发现问题。
+:::
 
 ## 核心知识
 
@@ -80,22 +108,73 @@ NIST SP 800-218（即 **SSDF**）将安全开发实践分为四个领域：准�
 
 该授权缺陷会在授权验收标准、自动化的跨用户测试中被发现，而且很可能在重新设计时的威胁建模中就已被识别。这是三项相互独立的检查，并且都在发布之前完成。
 
-## 常见误区
+:::predict 金融科技团队按期完成了发布，但一项必需的账户授权测试没有记录结果。是否应接受此次发布？
+不应接受。团队应暂缓安全验收决定，针对发布候选版本运行规定的测试，并记录结果。如果测试失败，应修复后重新测试。如果无法完成测试，责任风险负责人必须评估这一缺口，并在发布前记录获授权的决定。
+:::
+```oca-lab
+{
+  "id": "cissp-8-1-sdlc-gate",
+  "type": "branch",
+  "title": "解决 SDLC 发布缺口",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "金融科技团队正在实现客户账户访问功能。需求规定，用户只能查看自己的账户。设计审查应要求什么？",
+      "choices": [
+        {
+          "label": "明确规定服务器端授权，并制定跨账户验收测试",
+          "verdict": "best",
+          "outcome": "设计中包含了与既定需求对应且可测试的控制措施。",
+          "explain": "仅限制界面无法证明服务会执行访问决策。",
+          "next": "release"
+        },
+        {
+          "label": "只需在界面中隐藏其他账户链接",
+          "verdict": "avoid",
+          "outcome": "该安全需求没有经过验证的服务器端执行措施。",
+          "explain": "服务器必须对每个账户请求执行授权检查。"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "发布候选版本已准备就绪，但证据中缺少跨账户测试结果。发布负责人应怎么做？",
+      "choices": [
+        {
+          "label": "在作出安全验收决定前运行测试并记录结果",
+          "verdict": "best",
+          "outcome": "发布决定依据的是针对实际候选版本的证据。",
+          "explain": "验收标准需要有记录的结果，并关联到发布版本。"
+        },
+        {
+          "label": "因为代码审查没有发现问题，就把缺失的结果视为通过",
+          "verdict": "avoid",
+          "outcome": "一项必需的验收条件仍未得到验证。",
+          "explain": "代码审查不能替代规定的测试证据。"
+        }
+      ]
+    }
+  }
+}
+```
 
+当 SDLC 一个阶段的成果成为下一阶段的输入时，安全工作最有效。例如，限制客户只能访问本人记录的需求，应导出设计决策、服务器端授权控制和测试用例。团队应为每项安全需求指定负责人，并在开始实施前定义验收证据。设计审查期间，团队可以在修改成本较低时检查信任边界、数据流和故障行为。开发期间，代码审查和自动化检查有助于发现偏离既定设计的情况。发布前，产品负责人应审查未解决的问题，并确认任何剩余风险都已由适当人员批准。部署后，监控和事件报告可以揭示需要修订的假设。成熟度模型有助于项目发现流程缺口，但成熟度评分不能证明某次发布安全。发布证据必须对应实际产品、版本和运行条件。
+
+:::warning 常见误区
 - **只在最后测试安全。** 发现问题越晚，代价越高，并会拖延发布。
 - **采用敏捷却不调整安全工作。** 安全必须通过故事、标准和自动化融入迭代之中。
 - **把 DevSecOps 当作购买工具的事情。** 它是一种工作方式，由工具来支持。
 - **只衡量一次成熟度，然后将结果归档。** 应利用模型来规划和跟踪改进。
 - **忘记发布后的工作。** 漏洞响应和组件更新也是 SDLC 的一部分。
 - **安全只作为外部关卡。** 集成的团队和安全冠军能更早发现问题。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将安全活动放入 SDLC 的每个阶段。
 - 从安全角度比较瀑布、螺旋、敏捷、DevOps 和 DevSecOps。
 - 描述 CMMI 等级、OWASP SAMM，以及成熟度模型的用途。
 - 描述 NIST SSDF 的实践领域。
 - 解释变更管理和集成产品团队在安全开发中的作用。
+:::
 
 ## 总结
 

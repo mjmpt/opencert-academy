@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company's three development teams each write code their own way. A security review of their applications finds SQL built by string concatenation in one team's code, user input written straight into web pages in another, and an API that returns any customer's order when you change the order number in the URL. The head of engineering asks the security architect to write one secure coding standard for all teams, short enough to be read, specific enough to be checked by tools, and backed by examples. This lesson covers the common weaknesses, the practices that prevent them and how to turn them into a standard.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,28 @@ Rule IAC-1: Infrastructure templates must pass policy checks (no public storage,
 
 The SQL concatenation is replaced with parameterized queries and blocked by a new SAST rule. The XSS is fixed by switching to auto-escaping templates. The API flaw is fixed with an object-level authorization check, and a cross-user test is added to the test suite so it cannot return.
 
-## Common pitfalls
+:::predict The retail API passes static analysis, but the new order endpoint has no test showing that one customer cannot retrieve another customer's order. What is the correct review result?
+The authorization requirement remains unverified. Add and run a cross-customer access test against the endpoint, confirm the server denies unauthorized access, and record the result for the release. A clean static scan does not establish object-level authorization.
+:::
 
+A coding rule should describe the unsafe condition, the required safe pattern and how a reviewer can verify it. For example, a rule about customer records can require an authorization check at the service boundary and a test using a second user's account. A rule about database access can name the approved query interface and block unsafe concatenation in automated analysis. Teams should state where an exception is allowed, who approves it and what compensating control applies. Otherwise developers may create informal bypasses under schedule pressure. Training should use examples from the team's framework so the safe approach is practical in daily work. Automated checks catch repeatable patterns, while review remains important for design and business logic. A passing tool result cannot prove that the correct user may access a particular record. The standard also needs a maintenance owner who reviews framework changes, recurring defects and tool effectiveness. This keeps rules current and prevents a checklist from becoming a substitute for engineering judgment.
+
+:::warning Common pitfalls
 - **Relying on input filtering alone.** Use parameterized queries and output encoding as well.
 - **Block lists of bad characters.** Attackers find bypasses; use allow lists.
 - **Authorization only in the user interface.** APIs must check every request server-side.
 - **Writing your own cryptography.** Use vetted libraries and standard algorithms.
 - **Standards nobody can check.** Make rules testable by tools and reviews.
 - **Forgetting infrastructure and policy code.** Software-defined security needs the same discipline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify common source code weaknesses and their prevention.
 - Explain input validation with allow lists, output encoding and parameterized queries.
 - Describe secure API design, especially object-level authorization.
 - Explain software-defined security and policy as code.
 - Describe how to create, enforce and maintain a secure coding standard.
+:::
 
 ## Summary
 

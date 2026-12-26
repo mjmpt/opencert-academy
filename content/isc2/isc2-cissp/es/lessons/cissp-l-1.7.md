@@ -1,14 +1,49 @@
 ---
 id: cissp-l-1.7
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.7
 lang: es
-title: "Requisitos de continuidad del negocio: alcance, análisis de impacto en el negocio, MTD, RTO y RPO"
-summary: "Cómo iniciar un programa de continuidad, realizar un análisis de impacto en el negocio (BIA) y convertir sus resultados en objetivos de recuperación."
+title: 'Requisitos de continuidad del negocio: alcance, análisis de impacto en el negocio, MTD, RTO y RPO'
+summary: Cómo iniciar un programa de continuidad, realizar un análisis de impacto en el negocio (BIA) y convertir sus resultados en objetivos
+  de recuperación.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: SP 800-34 Rev. 1, Contingency Planning Guide (NIST)
+  checked: 2026-11-23
+  expect:
+  - contingency planning
+  - business impact analysis
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - business impact analysis
+- url: https://csrc.nist.gov/glossary/term/maximum_tolerable_downtime
+  title: Maximum tolerable downtime, glossary (NIST CSRC)
+  checked: 2026-11-23
+  expect:
+  - maximum tolerable downtime
+- url: https://csrc.nist.gov/glossary/term/recovery_time_objective
+  title: Recovery time objective (NIST CSRC glossary)
+  checked: 2026-11-23
+  expect:
+  - recovery time objective
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista en línea perdió su centro de datos principal por una inundación durante cinco días el año pasado. La interrupción costó ventas, activó cláusulas de penalización con los socios de entrega y dañó la confianza. Ahora el consejo pide un plan de continuidad, pero nadie sabe decir cuánto tiempo puede estar fuera de servicio cada proceso, qué sistemas vuelven primero ni cuántos datos puede permitirse perder la empresa. Se le pide al responsable de seguridad que dirija la fase inicial: fijar el alcance, realizar un análisis de impacto en el negocio y convertir sus resultados en requisitos de continuidad medibles.
+:::
 
 ## Lo que necesita saber
 ### Términos que se confunden
@@ -105,22 +140,30 @@ Un RPO de 15 minutos hace que la copia nocturna en cinta deje de ser la única p
 
 Los objetivos aprobados alimentan la elección de estrategias de recuperación, el plan de recuperación ante desastres, los acuerdos con proveedores (los acuerdos de nivel de servicio deben coincidir con el RTO) y el programa de pruebas. Revise el BIA cada año y cuando cambien los procesos.
 
-## Errores comunes
+### Convertir el impacto en un requisito de recuperación
 
+La persona responsable de reclamaciones traza el flujo de pagos, su personal, datos, proveedores y servicios de soporte. El límite de seis horas es una tolerancia del negocio, por lo que se convierte en un RTO de seis horas como máximo. El límite de quince minutos para las transacciones se convierte en un RPO de quince minutos como máximo. Después, el equipo comprueba las dependencias: el servicio de pagos puede estar listo mientras que la identidad, la conectividad de red o un socio de liquidación aún no lo están. Un ejercicio de recuperación debe medir todo el proceso de negocio, registrar el tiempo real de restauración y el punto de recuperación de los datos, y asignar acciones correctivas si no se cumple alguno de los objetivos.
+
+:::predict El equipo de reclamaciones puede tolerar como máximo seis horas sin su servicio de pagos y puede recrear como máximo quince minutos de transacciones. ¿Qué objetivos de recuperación debe registrar el equipo?
+Establezca el RTO en seis horas o menos y el RPO en quince minutos o menos. Confirme que la persona propietaria del negocio acepta ambos objetivos y que el diseño de recuperación puede cumplirlos. Estos valores describen límites distintos: el tiempo transcurrido hasta la restauración y la antigüedad de los datos recuperables.
+:::
+
+:::warning Errores comunes
 - **Saltarse el BIA y comprar tecnología primero.** Acaba con un centro de respaldo en caliente para el sistema de nóminas y nada para la línea de pedidos.
 - **Confundir el RTO con el MTD.** El RTO es un objetivo fijado por debajo del MTD para dejar margen.
 - **Dejar que TI fije los objetivos.** El negocio es dueño del impacto y de la tolerancia. TI asesora sobre la viabilidad.
 - **Ignorar las dependencias.** Una aplicación restaurada sin servicio de identidad ni DNS sigue caída.
 - **Olvidar a las personas y las instalaciones.** Un plan que restaura servidores pero no tiene espacio ni personal para usarlos fracasa.
 - **Tratar el plan como terminado.** Los cambios en el negocio hacen que los BIA antiguos sean incorrectos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Defina BC, DR, BIA, MTD, RTO, RPO y WRT, y haga cálculos con ellos.
 - Sabe que el BIA va antes de la selección de estrategias y que los propietarios del negocio fijan los objetivos.
 - Priorice los procesos según el impacto y el tiempo máximo tolerable de interrupción más corto, teniendo en cuenta las dependencias.
 - Reconoce el compromiso de la dirección y el alcance como primeros pasos.
 - Elija respuestas que vinculen los requisitos con el impacto en el negocio, no con preferencias tecnológicas.
+:::
 
 ## Resumen
 

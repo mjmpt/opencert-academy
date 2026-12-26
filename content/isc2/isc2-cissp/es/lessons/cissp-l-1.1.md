@@ -1,14 +1,39 @@
 ---
 id: cissp-l-1.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-1.1
 lang: es
-title: "Ética profesional: el Código de Ética de ISC2 y el código de su organización"
-summary: "Los cuatro cánones en orden de prioridad, cómo aplicarlos cuando entran en conflicto y qué pasa cuando un miembro los incumple."
+title: 'Ética profesional: el Código de Ética de ISC2 y el código de su organización'
+summary: Los cuatro cánones en orden de prioridad, cómo aplicarlos cuando entran en conflicto y qué pasa cuando un miembro los incumple.
+origin: ai-draft
+sources:
+- url: https://www.isc2.org/ethics
+  title: ISC2 Code of Ethics
+  checked: 2026-11-23
+  expect:
+  - code of ethics
+  - protect society
+  - act honorably
+- url: https://www.isc2.org/about/governance/professional-conduct-committee
+  title: ISC2 Professional Conduct (Ethics) Committee
+  checked: 2026-12-12
+  expect:
+  - ethical misconduct
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una titular de CISSP trabaja como responsable de seguridad en una empresa de pagos. Durante una revisión de diseño descubre que una nueva función guarda números de tarjeta completos en texto plano, en una base de datos que pueden consultar tres contratistas externos. El director comercial dice que la fecha de lanzamiento está fijada por un contrato con un socio minorista y le pide que "lo mantenga en silencio hasta después del lanzamiento". Su propio jefe está de baja durante dos semanas. Ella no tiene autoridad por escrito para detener la publicación, pero sabe lo que esos datos valen para un atacante y lo que pueden perder los titulares de las tarjetas. Tiene que decidir qué le debe a la sociedad, a su empleador, a la profesión y a su propia integridad, y en qué orden.
+:::
 
 ## Lo que necesita saber
 ### Por qué la ética es un tema del examen
@@ -86,22 +111,26 @@ Escale en este orden, salvo que el peligro sea inmediato: su jefe directo, el si
 
 Un consultor encuentra fotos personales de un ejecutivo en un portátil que está en reparación. Cierra los archivos, no se lo cuenta a nadie y anota el acceso en la orden de trabajo: eso es honesto, competente y respeta al mandante. Un administrador recibe la petición de leer el correo de una persona que se va de la empresa "para ver con quién habla". Ella pide autorización por escrito a jurídico y a recursos humanos, porque su acceso existe para las operaciones, no para la curiosidad. Un investigador de vulnerabilidades encuentra una falla en el portal de un proveedor y se la comunica al proveedor por su canal de divulgación antes de publicar nada.
 
-## Errores comunes
+:::predict Evidencia: la función de pagos almacena números completos de tarjetas en texto sin cifrar, contratistas externos pueden consultarlos y el director de ventas pide a la responsable de seguridad que espere hasta después del lanzamiento. ¿Qué deber debe guiar la siguiente decisión?
+La responsable de seguridad debe documentar la exposición y escalarla por un canal interno adecuado de riesgos o de dirección, y retener la aprobación de seguridad hasta que haya una protección suficiente. La fecha de lanzamiento es una preocupación comercial, pero no elimina el daño previsible a los titulares de tarjetas. Registrar los hechos, las partes afectadas y la decisión permite rendir cuentas. La responsable debe evitar afirmaciones sin fundamento sobre obligaciones legales de notificación e involucrar al departamento jurídico cuando esas obligaciones puedan ser aplicables. Esta respuesta protege el interés público y la conducta honesta, y ofrece a la empresa una vía práctica para reducir el riesgo.
+:::
 
+:::warning Errores comunes
 - **Tratar la lealtad al empleador como el deber principal.** El canon 3 es el tercero. Si seguir la instrucción daña al público o exige deshonestidad, la instrucción pierde.
 - **Ir directamente a la prensa o a las redes sociales.** La divulgación pública puede causar un daño propio. Use primero los canales internos y formales, y documéntelos.
 - **Arreglar el problema en silencio y no decir nada.** Ocultar la falla rompe el canon 2, aunque el resultado técnico sea bueno.
 - **Aceptar trabajo para el que no está capacitado.** Dilo, trae a un especialista o rechaza el encargo. El canon 3 incluye la competencia.
 - **Confundir lo legal con lo ético.** Una acción puede ser legal y aun así poco ética, como leer el correo de alguien que no le cae bien porque su rol técnicamente lo permite. Y lo contrario también es cierto: no infrinja una ley para hacer lo correcto.
 - **Suponer que el código de ISC2 reemplaza el código de la empresa.** Ambos se aplican, y la regla más estricta rige su conducta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordene los cánones y resuelva los conflictos por prioridad: primero la sociedad, después la honestidad y la legalidad, luego los mandantes y por último la profesión.
 - Elija la respuesta que escala por los canales internos adecuados y documente la decisión, no la que oculta el problema ni la que lo hace público de inmediato.
 - Reconoce que la orden de un jefe, un plazo o una cláusula de contrato no justifican infringir la ley ni dañar al público.
 - Distinga los problemas de competencia, de conflicto de interés y de uso indebido de privilegios, y nombra el canon que afecta a cada uno.
 - Sabe que los miembros pueden denunciar a otros, que las infracciones pueden costar la certificación, y que los códigos organizativos complementan pero nunca anulan el código de ISC2 ni la ley.
+:::
 
 ## Resumen
 

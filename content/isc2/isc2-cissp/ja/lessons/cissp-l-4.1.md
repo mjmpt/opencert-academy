@@ -1,14 +1,47 @@
 ---
 id: cissp-l-4.1
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.1
 lang: ja
-title: "ネットワークアーキテクチャにおけるセキュア設計原則"
-summary: "OSI および TCP/IP モデル、IPv4 と IPv6、セキュアプロトコル、セグメンテーションとマイクロセグメンテーション、SDN と SD-WAN、無線およびセルラー、CDN、統合プロトコルを実際の再設計に適用する。"
+title: ネットワークアーキテクチャにおけるセキュア設計原則
+summary: OSI および TCP/IP モデル、IPv4 と IPv6、セキュアプロトコル、セグメンテーションとマイクロセグメンテーション、SDN と SD-WAN、無線およびセルラー、CDN、統合プロトコルを実際の再設計に適用する。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/215/final
+  title: SP 800-215, Guide to a Secure Enterprise Network Landscape (NIST)
+  checked: 2026-11-25
+  expect:
+  - enterprise network
+- url: https://csrc.nist.gov/glossary/term/software_defined_networking
+  title: Software-defined networking (NIST CSRC glossary)
+  checked: 2026-11-25
+  expect:
+  - software
+- url: https://csrc.nist.gov/pubs/sp/800/153/final
+  title: SP 800-153, Guidelines for Securing Wireless Local Area Networks (NIST)
+  checked: 2026-11-25
+  expect:
+  - wireless
+- url: https://datatracker.ietf.org/doc/html/rfc8200
+  title: RFC 8200, Internet Protocol, Version 6 (IPv6) Specification (IETF)
+  checked: 2026-11-25
+  expect:
+  - ipv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造会社が単一のフラットネットワークを運用しています。オフィス PC、IP カメラ、ビル制御システム、工場の PLC、そして ERP データベースがすべて 1 つの VLAN と 1 つのアドレス範囲を共有しています。協力会社の社員が会議室で感染したノート PC を接続したところ、1 時間以内にワームが生産ラインの HMI 端末を含むすべての Windows ホストに拡散しました。工場は 2 日間停止しました。取締役会は「感染した 1 台のデバイスが二度とすべてに到達できないようにすること」という 1 つの指示とともにネットワークの再設計を承認しました。セキュリティアーキテクトは、信頼度と目的に応じて通信を分離し、セキュアなプロトコルを使用し、無線、クラウド、遠隔拠点にも対応するアーキテクチャを設計しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -83,22 +116,71 @@ GUEST           来訪者 Wi-Fi                     INTERNET のみ
 - 管理プロトコル（SSH、SNMPv3）が MGMT ゾーンからのみ動作すること。
 - IPv6 が同じルールで完全に管理されているか、使用しないセグメントでは無効化されていること。
 
-## よくある落とし穴
+:::predict 証拠: 委託業者のノートPCが共有VLANに接続され、工場のHMIにそのネットワークから到達できた。再発を最も効果的に防ぐ設計変更は何か。
+委託業者の端末を制限されたセグメントに配置し、そのセグメントから工場のHMIへの経路を削除する。管理されたOT境界を通る、文書化済みの通信だけを許可する。次に、IPv6が未使用なら無効にし、使用する場合は同等のIPv6ポリシーを適用して試験する。委託業者、利用者、管理、無線の各ゾーンからの到達性を確認する。VLANの名前だけでは隔離の証明にならない。委託業者ネットワークを本番設備から隔離したまま、承認済みの保守経路が機能することを工場の担当者に確認してもらう。
+:::
+```oca-lab
+{
+  "id": "cissp-4-1-network-zones-v1",
+  "type": "branch",
+  "title": "ネットワーク境界を確認する",
+  "start": "contractor",
+  "nodes": {
+    "contractor": {
+      "prompt": "委託業者のノートPCは会議のためにインターネットへ接続する必要がある一方、工場のHMIネットワークは保護しなければならない。どこに接続すべきか。",
+      "choices": [
+        {
+          "label": "便宜を優先して、社内オフィスと工場で共有するVLANに接続する。",
+          "verdict": "avoid",
+          "outcome": "ノートPCから重要システムへ不必要に到達できるようになる。",
+          "explain": "共有セグメントでは、再設計で必要な境界が失われる。"
+        },
+        {
+          "label": "インターネットのみ利用できる、制限付きゲストセグメントに配置する。",
+          "verdict": "best",
+          "outcome": "工場システムへの経路を持たずに、ノートPCからオンライン作業ができる。",
+          "explain": "アクセス権は、端末への限定的な信頼と業務上の必要性に応じて付与する。",
+          "next": "ipv6"
+        }
+      ]
+    },
+    "ipv6": {
+      "prompt": "IPv4ファイアウォールは利用者からOTへの通信を遮断しているが、IPv6は有効で、ルールのレビューが行われていない。チームはどうすべきか。",
+      "choices": [
+        {
+          "label": "同等のIPv6ポリシーを適用して試験するか、使っていない場所ではIPv6を無効にする。",
+          "verdict": "best",
+          "outcome": "有効な通信に対する明示的で検証可能なポリシーが境界に設定される。",
+          "explain": "管理された統制範囲によって、想定に頼らずに不備を解消できる。"
+        },
+        {
+          "label": "IPv4のルールがIPv6も自動的に制御すると想定する。",
+          "verdict": "avoid",
+          "outcome": "チームは未検証の経路をポリシーレビューの対象外に残す。",
+          "explain": "アドレスファミリーごとに、意図的かつ試験済みの統制範囲が必要である。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **フィルタリングなしのセグメンテーション。** 間のルーティングが開いていれば、VLAN だけでは通信を止められません。
 - **東西（East-West）通信の無視。** ワームの拡散のほとんどはネットワーク内部で起きます。マイクロセグメンテーションがこれに対処します。
 - **IPv6 の放置。** デフォルト有効の IPv6 やトンネルは、IPv4 の統制をバイパスすることがあります。
 - **SDN コントローラをユーザーネットワークに置くこと。** 高価値な標的であるため、専用の保護ゾーンが必要です。
 - **IoT や OT をオフィスシステムと混在させること。** 脆弱なデバイスが侵入口になるため、分離してください。
 - **平文の管理プロトコルを残すこと。** Telnet や SNMPv1 は認証情報を露出させます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プロトコル、攻撃、統制を OSI モデルと TCP/IP モデルの各層に対応付ける。
 - IPv6 のセキュリティ上の考慮事項を説明する。
 - 平文プロトコルに対するセキュアな代替手段を選択する。
 - 物理セグメンテーション、論理セグメンテーション、マイクロセグメンテーション、エアギャップを比較する。
 - SDN、SD-WAN、無線、CDN のセキュリティ上の考慮事項を説明する。
+:::
 
 ## まとめ
 

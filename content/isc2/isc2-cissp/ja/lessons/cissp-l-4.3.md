@@ -1,14 +1,57 @@
 ---
 id: cissp-l-4.3
 exam: isc2-cissp
+exam_version: Exam outline effective 2024-04-15
+objective_ids:
+- cissp-4.3
 lang: ja
-title: "セキュアな通信チャネルの実装"
-summary: "音声・映像・コラボレーションの保護、VPN・ZTNA・踏み台によるリモートアクセス、TLS と IPsec によるデータ通信、サードパーティ接続、および仮想化・クラウドネットワーク。"
+title: セキュアな通信チャネルの実装
+summary: 音声・映像・コラボレーションの保護、VPN・ZTNA・踏み台によるリモートアクセス、TLS と IPsec によるデータ通信、サードパーティ接続、および仮想化・クラウドネットワーク。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4303.html
+  title: RFC 4303, IP Encapsulating Security Payload (IETF)
+  checked: 2026-12-12
+  expect:
+  - inner IP header
+- url: https://www.rfc-editor.org/rfc/rfc4302.html
+  title: RFC 4302, IP Authentication Header (IETF)
+  checked: 2026-12-12
+  expect:
+  - origin authentication
+- url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  title: SP 800-52 Rev. 2, Guidelines for TLS Implementations (NIST)
+  checked: 2026-11-25
+  expect:
+  - transport layer security
+- url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+  title: SP 800-77 Rev. 1, Guide to IPsec VPNs (NIST)
+  checked: 2026-11-25
+  expect:
+  - ipsec
+- url: https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  title: SP 800-46 Rev. 2, Enterprise Telework, Remote Access and BYOD Security (NIST)
+  checked: 2026-11-25
+  expect:
+  - telework
+- url: https://csrc.nist.gov/pubs/sp/800/58/final
+  title: SP 800-58, Security Considerations for Voice Over IP Systems (NIST)
+  checked: 2026-11-25
+  expect:
+  - voice over ip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社が、ヒヤリハット事象を受けて通信チャネルを見直しています。保守ベンダーは、社内ネットワーク全体へのアクセスを許す常設のサイト間 VPN を通じて倉庫のコンベアコントローラに到達しています。リモート勤務の職員は、既知の脆弱性を持つ古い SSL VPN アプライアンスを使用しています。取締役会の会議は、セキュリティ部門が誰も審査していないビデオサービス上で開催されており、コールセンターの VoIP 通信はユーザー PC と同じフラットネットワークを共有しています。CISO はセキュリティアーキテクトに対し、誰が使うのか、何を保護するのか、どの統制が必要かを網羅した、各チャネルに関する 1 つの設計書を作成するよう求めます。
+:::
 
 ## 押さえておくべきこと
 
@@ -98,22 +141,26 @@ NIST SP 800-77 で説明されている **IPsec** は、ホスト間およびネ
 
 チームは公開エンドポイントをスキャンし、TLS 1.0 や 1.1、弱い暗号スイート、有効期限間近の証明書を提供している箇所を修正するとともに、証明書有効期限を監視対象に追加します。内部サービスも同様に点検します。内部に侵入した攻撃者は、誰もスキャンしていない管理インターフェースや内部 API 上の古いプロトコルを発見することが多いためです。各指摘事項には是正管理表上で担当者と期限を割り当て、新しいサービスが弱い設定へ逆戻りしないよう四半期ごとにスキャンを繰り返します。
 
-## よくある落とし穴
+:::predict 保守業者からの保守チケットで、コンベヤー制御装置一台への四時間のアクセスが求められています。一方、現在のVPNでは業者がオフィスシステムにも接続できます。設計者はどの接続経路を承認すべきですか？
+OT-DMZ内の踏み台またはZTNAゲートウェイを経由する、期限付きのアプリケーション接続経路を承認します。業者の各技術者を個別に指定し、多要素認証を必須にして、制御装置の管理サービスだけを許可し、管理セッションを記録します。チケットにはシステム所有者、保守時間帯、許可する作業、アクセスを停止できる連絡担当者を明記します。時間帯の終了時に、ゲートウェイが許可を自動的に削除するようにします。一件の保守作業を理由に、広範なVPN経路を恒久的に許可する根拠はありません。制御装置がアプリケーションプロキシに対応できない場合は、VPNを専用ゾーンに配置し、接続先とポートをフィルタリングします。作業後に経路とログを確認します。この設計では接続境界で最小権限を適用し、アクセスが承認済み作業の範囲内だったことを示す証拠を残せます。
+:::
 
+:::warning よくある落とし穴
 - **ベンダーに常設かつネットワーク全体の VPN アクセスを与えること。** 特定のシステムと時間帯に限定してください。
 - **AH が暗号化すると考えること。** AH は完全性と送信元を確認します。機密性が必要なら ESP で暗号化を有効にします。
 - **リモートデスクトップをインターネットに直接公開すること。** MFA 付きのゲートウェイを使用してください。
 - **VPN アプライアンスにパッチを当てずに放置すること。** インターネットに面しており、頻繁な標的になります。
 - **コラボレーション設定を無視すること。** 録画、保持、外部共有のデフォルト設定がデータを漏えいさせます。
 - **仮想ネットワークを忘れること。** 仮想マシン間の通信にもセグメンテーションとログ記録が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VoIP、映像、コラボレーションチャネルの統制を選択する。
 - リモートアクセス方式（VPN、ZTNA、リモートデスクトップゲートウェイ、踏み台）を比較する。
 - IPsec の構成要素およびモードと、TLS 設定原則を理解する。
 - 最小権限、期間限定、監視付きのサードパーティアクセスを設計する。
 - 仮想化ネットワークおよびクラウドネットワークにセグメンテーションと暗号化を適用する。
+:::
 
 ## まとめ
 
