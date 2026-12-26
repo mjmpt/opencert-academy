@@ -182,7 +182,9 @@ CloudShell은 console session credential을 CLI에 전달합니다. 먼저 STS a
 }
 ```
 
-## CloudFormation template을 local 검증하고 change set 검토
+## CloudFormation 템플릿을 로컬에서 검증하고 변경 세트 검토하기
+
+이 실습은 AWS의 [CloudFormation IPv4 서브넷 예제](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-ec2-subnet.html#aws-resource-ec2-subnet--examples)를 응용합니다. 네트워크 팀은 한 파일에 VPC와 이를 참조하는 서브넷을 정의합니다. 주소 범위와 가용 영역은 예제와 다릅니다.
 
 ```oca-lab
 {
@@ -194,7 +196,7 @@ CloudShell은 console session credential을 CLI에 전달합니다. 먼저 STS a
   "prompt": "Resources 안에 Vpc와 AppSubnetA를 정의하고 정확한 subnet property를 입력하세요. comment를 property 대신 사용하지 마세요.",
   "trademark": "Simulated AWS CloudFormation Infrastructure-as-Code exercise. Amazon Web Services and AWS are trademarks of Amazon.com, Inc. or its affiliates. OpenCert Academy is not affiliated with or endorsed by Amazon Web Services.",
   "starter": "AWSTemplateFormatVersion: \"2010-09-09\"\nDescription: Repeatable inventory network\nResources:\n  Vpc:\n    Type: AWS::EC2::VPC\n    Properties:\n      CidrBlock: 10.20.0.0/16\n  AppSubnetA:\n    Type: AWS::EC2::Subnet\n    Properties:\n      VpcId: TODO\n      CidrBlock: TODO\n      AvailabilityZone: TODO\n",
-  "hint": "Inside Resources > AppSubnetA, use Type: AWS::EC2::Subnet and indent Properties with VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a.",
+  "hint": "Resources > AppSubnetA에 Type: AWS::EC2::Subnet을 지정하세요. Properties 아래에 VpcId: !Ref Vpc, CidrBlock: 10.20.1.0/24, AvailabilityZone: eu-west-1a를 들여써서 입력하세요.",
   "diagnostics": [
     {
       "match": "TODO",
@@ -257,6 +259,8 @@ Resources:
       CidrBlock: 10.20.1.0/24
       AvailabilityZone: eu-west-1a
 ```
+
+허가받은 AWS 테스트 계정에서 [AWS CLI 배포 예제](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html)를 응용해 변경 사항을 미리 확인하세요. 먼저 계정, 리전, 스택 이름을 확인하세요. `--no-execute-changeset` 옵션은 변경 세트만 만들고 리소스 변경은 적용하지 않습니다. 스택의 Change sets 탭에서 추가 사항뿐 아니라 기존 리소스의 교체나 삭제 여부도 확인하세요.
 
 ```bash
 aws cloudformation deploy --template-file network.yaml \
