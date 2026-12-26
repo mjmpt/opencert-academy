@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application security architect is reviewing how GitHub Copilot transforms a few lines of TypeScript in an open editor into a completion. She wants to know what happens before the prompt reaches the LLM (how prefix and suffix code are assembled, what stops prompt-extraction attacks, and whether PII or offensive text is scrubbed) and what happens after the LLM responds (how insecure code or public-repo duplicates are caught before reaching the developer's screen). You need to trace both the inbound and outbound pipelines accurately.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,25 @@ Trace how the inbound and outbound pipeline handles this completion request:
    - If the organization enforces **Suggestions matching public code = Block**, the ~150-character duplication detector verifies the snippet does not match a public GitHub file; if it matched, the suggestion is discarded.
 5. **Delivery**: Only the clean parameterized statement appears as ghost text right above `if (!row)`.
 
-## Common pitfalls
+:::predict A TypeScript completion includes the prefix and suffix around the cursor; the generated SQL uses a parameter placeholder, and the organization has public-code matching set to Block. What evidence describes the checks before code appears in the editor?
 
+**Answer:** The inbound pipeline gathers context and applies proxy and safety filtering before inference. Outbound processing checks the candidate for harmful content, common security patterns, and the configured public-code match; only a surviving suggestion is delivered.
+:::
+
+:::warning Common pitfalls
 - **Assuming Copilot only reads lines above the cursor**: Because Copilot uses Fill-in-the-Middle (FIM), code *below* the cursor strongly shapes completions; stale or contradictory code below the cursor degrades suggestions.
 - **Relying on outbound filters as a complete SAST replacement**: Outbound security checks catch common patterns like SQLi or XSS, yet they cannot replace CodeQL, Dependabot, or full integration testing.
 - **Expecting inbound PII filters to catch every internal secret or API key**: Content filters target common personal data formats, not every proprietary token or config string; use content exclusions and secret scanning.
 - **Leaving unrelated files open in adjacent editor tabs**: Because neighboring tabs feed context gathering, unrelated scripts pollute the prompt unless closed or excluded.
 - **Misunderstanding what happens when a suggestion fails outbound filtering**: Failed segments are truncated or discarded silently rather than shown with a warning banner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Sequence the **inbound** pipeline: HTTPS transmission and context gathering (before/after cursor, filename, open tabs, project structure) with **Fill-in-the-Middle (FIM)** -> **proxy filter** -> **toxicity and personal data filtering** -> **LLM code generation**.
 - Sequence the **outbound** pipeline: **post-processing** (toxicity removal, code quality/security checks for XSS/SQLi, optional ~150-character **matching public code** filter that discards or truncates matches) -> **delivery and feedback loop**.
 - Explain what **Fill-in-the-Middle (FIM)** solves (incorporating both prefix and suffix code around the cursor).
 - Recognize why prompt-hacking attempts are blocked at the Azure proxy layer before hitting the model.
+:::
 
 ## Summary
 

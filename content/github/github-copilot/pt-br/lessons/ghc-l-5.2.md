@@ -1,14 +1,49 @@
 ---
 id: ghc-l-5.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.2
 lang: pt-br
 title: Gerando testes unitários e de integração, casos extremos e assertions
-summary: Use o GitHub Copilot para estruturar testes unitários, de integração e end-to-end, revelar casos extremos ocultos, simular dependências e escrever assertions precisas.
+summary: Use o GitHub Copilot para estruturar testes unitários, de integração e end-to-end, revelar casos extremos ocultos, simular dependências
+  e escrever assertions precisas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/write-tests
+  title: Writing tests with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - unit and integration tests
+  - edge cases
+  - bankaccount
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests
+  title: Generating unit tests (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /tests
+  - success and failure
+  - edge cases
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects
+  title: Creating mock objects (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - mock object
+  - vitest
+  - /tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de pagamentos lança um novo serviço de checkout e `BankAccount`, mas a cobertura de código está em 32% e o CI não tem testes para valores zero, limites de saque a descoberto, falhas simuladas de banco de dados e renderização de erros na UI. Quando um desenvolvedor executa `/tests` sem fornecer detalhes, o Copilot gera três testes triviais de happy path que não cobrem nenhum dos caminhos de falha. Você precisa orientar a equipe a gerar testes unitários, de integração e end-to-end completos com o Copilot, incluindo casos extremos, mocks e assertions significativas.
+:::
 
 ## O que você precisa saber
 
@@ -112,20 +147,32 @@ Using Playwright and following #file:tests/e2e/cart.spec.ts, write an E2E test f
 
 Execute `pytest` e `npx playwright test` no terminal (ou permita que o Agent mode os execute após sua aprovação) e inspecione as lacunas de cobertura.
 
-## Armadilhas comuns
+### Diagnóstico guiado: transformar uma suíte de testes verde em evidência
 
+Uma suíte de testes gerada pode ser sintaticamente válida e ainda deixar ramificações importantes sem teste. No exemplo BankAccount, testes de depósitos positivos e saques abaixo do saldo não estabelecem o comportamento para zero, um valor negativo, o saque do saldo exato ou um saque a descoberto. Revise a implementação e liste cada condição que altera o resultado. Para cada condição, identifique um teste com uma asserção que falharia se o comportamento fosse invertido ou removido.
+
+Mantenha os resultados esperados independentes do código gerado pelo Copilot. As mensagens de exceção exatas mostradas na lição vêm da classe fornecida. Verifique essas mensagens apenas quando o texto fizer parte do contrato esperado; caso contrário, verificar o tipo da exceção pode ser menos frágil. Nos testes de integração, diferencie o limite simulado da lógica da aplicação exercitada. Uma falha simulada do banco de dados ainda deve verificar a resposta do serviço, enquanto um teste de integração precisa manter roteamento ou serialização reais suficientes para detectar problemas de conexão.
+
+Em TDD, revise as asserções antes de pedir ao Copilot que implemente a função. Um teste que apenas diz que um resultado não é None fornece pouca orientação. Especifique os saldos, códigos de status ou categorias de erro exatos quando forem importantes. Execute os novos testes primeiro contra a implementação atual; em seguida, verifique se cada falha aponta para um comportamento realmente ausente, e não para uma expectativa gerada incorretamente. O resultado do teste é uma evidência sobre o código e as asserções em conjunto, então ambos precisam ser revisados.
+
+:::predict Evidência: a suíte gerada para BankAccount tem três testes aprovados, todos para depósitos e saques positivos; não há asserções para deposit(0), sacar o saldo inteiro ou saque a descoberto. O resultado verde comprova a cobertura dos casos de limite solicitados?
+Não. Ele só comprova que as asserções do caminho feliz passaram. Adicione os casos de limite e de falha indicados, com asserções derivadas do contrato da classe, e verifique se cada teste detectaria uma alteração no limite.
+:::
+
+:::warning Armadilhas comuns
 - **Executar `/tests` sem informar o framework ou os cenários de falha**: Prompts `/tests` sem restrições muitas vezes usam outro test runner por padrão ou testam apenas entradas válidas.
 - **Aceitar assertions fracas (`assert result is not None`)**: Assertions fracas passam mesmo quando os valores estão incorretos; peça assertions exatas para valores, status codes e mensagens de exceção.
 - **Gerar testes com base em código com bugs e confiar em execuções verdes**: Se o Copilot derivar as assertions das linhas de uma implementação com bugs, os testes consolidam o bug; verifique as saídas esperadas de forma independente, com base nos requisitos.
 - **Usar mocks em excesso nos testes de integração**: Simular todas as camadas internas em um teste de integração oculta bugs reais de serialização, SQL ou roteamento; reserve mocks para as fronteiras externas.
 - **Esquecer de perguntar ao Copilot quais casos extremos estão faltando**: Depois de gerar os testes, faça um prompt de acompanhamento perguntando quais condições limite ou caminhos de falha ainda não foram testados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Use o Copilot (`/tests`, Chat, Agent mode, comentários inline) para gerar **unit tests**, **mock objects** e testes de integração / E2E (como Playwright).
 - Elabore prompts de teste que especifiquem o test framework, **caminhos de sucesso e falha**, **casos limite e extremos** (zero, negativos, máximo exato, null) e **assertions rigorosas para exceções e valores**.
 - Explique como funciona o **TDD com o Copilot** (escrever e revisar os unit tests primeiro como contexto executável antes de gerar a implementação).
 - Identifique por que os desenvolvedores ainda precisam revisar as assertions geradas por IA à luz dos requisitos de negócio.
+:::
 
 ## Resumo
 

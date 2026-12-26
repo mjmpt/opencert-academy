@@ -1,14 +1,48 @@
 ---
 id: ghc-l-2.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.2
 lang: ja
-title: "Copilot CLI でのインタラクティブ セッション、スクリプト生成、およびファイル管理"
-summary: "GitHub Copilot CLI で信頼されたインタラクティブ セッションを実行し、編集をロールバックし、プログラムでスクリプトを生成し、最小権限のツール承認を強制する方法を解説します。"
+title: Copilot CLI でのインタラクティブ セッション、スクリプト生成、およびファイル管理
+summary: GitHub Copilot CLI で信頼されたインタラクティブ セッションを実行し、編集をロールバックし、プログラムでスクリプトを生成し、最小権限のツール承認を強制する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview
+  title: Using GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - trust the files
+  - permission prompts
+  - copilot
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
+  title: Running GitHub Copilot CLI programmatically (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - --allow-tool
+  - --no-ask-user
+  - --assisted-approval
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
+  title: Rolling back changes in GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /undo
+  - /rewind
+  - esc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるリリース エンジニアは、GitHub Copilot CLI を使用して失敗した CI ビルドのトリアージ、ログ ローテーション シェル スクリプトの生成、およびリポジトリ全体でのデプロイ マニフェストの編集を行っています。昨日、複雑なリファクタリング中に Copilot が 3 つの YAML ファイルを誤った方向に変更してしまいました。また、エンジニアはビルド ランナー上で Copilot に無制限のシェル アクセスを与えることなく、シェル スクリプト内で夜間のリリース ノート要約を自動化したいと考えています。あなたは、インタラクティブ セッションの信頼、ロールバック制御、プログラムによるスクリプト生成、および安全な権限フラグを習得する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -91,20 +125,34 @@ printf "%s\n" "$NOTES" > RELEASE_NOTES_DRAFT.md
 
 bash の変数展開やバッククォート展開を防ぐためのプロンプト周囲のシングルクォート、きれいな標準出力キャプチャのための `-s` フラグ、CI が入力待ちでハングしないための `--no-ask-user`、そして最小権限を強制するための `--allow-tool='shell(git log)'` に注目してください。
 
-## よくある落とし穴
+### 信頼、キャンセル、ロールバックを別の制御として使う
 
+ディレクトリの信頼は、CLIがその場所以下のファイルを扱ってよいかを判断するものです。リポジトリが長期的に使う個人管理のワークスペースではない場合や、一度きりのレビューの場合は、セッション限定の信頼を選びます。自分が管理するリポジトリなら、信頼を記憶させる方が便利ですが、通常のファイルシステム権限を迂回するために使ってはいけません。エージェント タスクを始める前に現在のディレクトリとリポジトリ状態を確認し、対象範囲を把握します。
+
+キャンセルとロールバックは異なる問題を解決します。実行中の計画や提案されたコマンドが誤っている場合、処理をキャンセルします。CLIがアイドル状態なら、`/undo` または `/rewind` でCopilot自身が完了したファイル変更を戻せます。直後に結果の差分を確認してください。この機能は一般的なバージョン管理のバックアップではなく、人や別プロセスによる編集も復元しません。広い範囲の復旧が必要な作業では、クリーンなブランチと通常のGit履歴も有効な保護策です。
+
+プログラム モードの出力には明示的な契約が必要です。スケジュール済みジョブがMarkdownを必要とするなら、見出しと分類方法を指定し、生成結果をレビュー用の下書きファイルに出力します。生成された要約から直接リリースを公開したり、運用変更を実行したりしないでください。`-s` はターミナル装飾を減らし、`--no-ask-user` は無人実行時の質問を避けますが、どちらも回答を検証しません。`--allow-tool` はタスクに必要なコマンドだけを列挙し、周囲のスクリプトが行う書き込みは別のレビュー対象にします。
+
+セッション後にツール承認も確認します。記憶された承認は当初のコマンド後も残り、同じディレクトリでの後続プロンプトに適用される可能性があります。`/permissions show` で有効なルールを確認し、タスクが変わったら手動承認に戻します。CIジョブの待機を止めるためだけに `--allow-all` を使ってはいけません。狭い許可リストと監査可能な出力先でジョブを実行できない場合は、監督下で実行するか、自動化する前にタスクを再設計します。
+
+:::predict 根拠: 対話型セッションが無関係なYAMLファイルを3つ変更し、夜間ジョブには `git log` からMarkdown要約を作る作業だけが必要です。それぞれに適した復旧と権限の選択は何ですか？
+回答: Copilotが完了した変更には `/undo` または `/rewind` を使って差分を確認します。ジョブでは狭い `shell(git log)` 許可リストを使い、全面的な承認なしで下書き出力します。
+:::
+
+:::warning よくある落とし穴
 - **パイプされた標準入力と `-p` の両方を渡すこと**: 両方が指定されると、Copilot CLI はパイプされた入力を無視し、`-p` のみを読み取ります。
 - **共有ワークステーションで `--allow-all` (`--yolo`) を使用すること**: 一括承認はツール、パス、URL のチェックを無効にするため、分離されたサンドボックス内でのみ使用する必要があります。
 - **CI スクリプトで `-s` と `--no-ask-user` を省略すること**: `-s` がないとセッション バナーとメタデータが標準出力に混入し、`--no-ask-user` がないと無人の実行が明確化の質問で停止または失敗する可能性があります。
 - **`/undo` に Git が必要だと思い込むこと**: `/undo` (または `/rewind`) は Copilot 自身のファイル編集を追跡し、Git 以外のフォルダでも復元しますが、元に戻すのは Copilot が変更したファイルのみです。
 - **リポジトリに対してツールを承認した後に `/permissions show` の確認を忘れること**: 永続的なディレクトリ承認は、リセットされるまでそのフォルダ内の今後のセッション全体で有効なままになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `copilot` 起動時のディレクトリ信頼オプションと、ツール権限プロンプトの承認スコープ (1 回限り、セッション、またはディレクトリ/リポジトリ) を把握します。
 - アクティブなタスクのキャンセル (`Esc` 2 回または `Ctrl + C`) と、完了したファイル変更のロールバック (`/undo`、`/rewind`、またはアイドル時の `Esc` 2 回) を区別します。
 - プログラム用フラグ (`-p`/`--prompt`、`-s`、`--no-ask-user`、`--allow-tool`、`--allow-url`、`--assisted-approval`、`--add-dir`) と、なぜ `--allow-all` がサンドボックス専用であるかを認識します。
 - Copilot CLI がどのように最小権限のスクリプト生成とファイル管理を強制するかを理解します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,42 @@
 ---
 id: ghc-l-4.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.1
 lang: pt-br
-title: "Técnicas de prompt zero-shot e few-shot"
-summary: Escolha entre prompts zero-shot, one-shot e few-shot no GitHub Copilot para impor formatos personalizados, regras de domínio e padrões consistentes de testes.
+title: Técnicas de prompt zero-shot e few-shot
+summary: Escolha entre prompts zero-shot, one-shot e few-shot no GitHub Copilot para impor formatos personalizados, regras de domínio e padrões
+  consistentes de testes.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+  title: Prompt engineering for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - give examples
+  - example input data
+  - unit tests
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/
+  title: Introduction to prompt engineering with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - craft effective prompts
+  - prompt engineering
+  - copilot's responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um engenheiro de integração precisa que o Copilot faça o parsing de strings legadas de cobrança de telecomunicações para um esquema JSON interno rigoroso e, mais tarde, pede ao Copilot para gerar um helper padrão de verificação de integridade SQL. Para a verificação padrão, um prompt simples de uma linha produz código limpo imediatamente. Para o parser personalizado de cobrança, instruções simples classificam repetidamente de forma errada códigos de desconto opcionais e formatos de data. Você precisa explicar quando o **prompt zero-shot** é suficiente e como o **prompt one-shot** e o **prompt few-shot** resolvem ambiguidades de formato e casos extremos.
+:::
 
 ## O que você precisa saber
 
@@ -73,20 +101,91 @@ Da mesma forma, dentro de um arquivo de teste de unidade, escrever dois métodos
 
 Quando você padronizar posteriormente um prompt few-shot que toda a equipe repete entre sprints, salve-o dentro de `.github/prompts/` como um modelo `.prompt.md` em vez de digitar novamente os exemplos em cada nova sessão de chat. Isso preserva a consistência entre engenheiros enquanto mantém prompts individuais de chat curtos e rápidos.
 
-## Armadilhas comuns
+### Mantenha os exemplos representativos e dentro do escopo
 
+A utilidade do contexto one-shot ou few-shot depende de os exemplos corresponderem à regra, não de sua quantidade. No formato de cobrança, o campo final vazio e a nota de crédito negativa são casos materialmente diferentes de outra fatura positiva comum. Inclua esses casos junto com um exemplo normal e mantenha os mesmos nomes e tipos de campo em cada objeto esperado. Se dois exemplos discordarem sobre se um desconto ausente vira `null` ou uma string vazia, o prompt ensina comportamentos conflitantes.
+
+Use identificadores e valores sintéticos. Inclua a regra de quantidade inválida de delimitadores como um requisito direto, porque os exemplos talvez não demonstrem todas as formas inválidas. Depois da geração, mantenha os pares de entrada e saída como casos de teste ou transforme-os em um teste que verifique o objeto exato. Assim, o contexto do prompt se torna uma verificação repetível, em vez de depender de uma transcrição de chat. Para o handler de saúde padrão, uma instrução zero-shot concisa continua apropriada porque o status esperado e a resposta JSON já estão explícitos.
+
+:::predict Um prompt zero-shot continua interpretando incorretamente o campo opcional de desconto no fim das strings de cobrança, enquanto uma solicitação padrão de health check em Go já produz o handler esperado. Qual abordagem de prompting se encaixa em cada tarefa e que evidências os exemplos devem incluir?
+
+**Resposta:** Mantenha zero-shot para o padrão de health check. Use exemplos few-shot para o parser personalizado, mostrando casos normal, com campo opcional vazio e de nota de crédito negativa, com os formatos exatos de saída; depois, verifique o comportamento gerado com testes.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-4.1b-billing-prompt-shots",
+  "type": "branch",
+  "title": "Escolha exemplos para o parser de cobrança",
+  "prompt": "Use a ambiguidade conhecida da entrada para escolher um prompt e um conjunto de verificação.",
+  "trademark": "Exercício ilustrativo de administração e fluxo de trabalho do GitHub Copilot com evidências sintéticas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O handler de health check padrão em Go já corresponde à resposta esperada com uma solicitação direta. O parser de cobrança ainda confunde um campo opcional de desconto vazio com a ausência de um delimitador. Qual abordagem de prompting é adequada para o parser?",
+      "choices": [
+        {
+          "label": "Use um prompt few-shot conciso com pares de entrada e saída para um caso normal, um desconto vazio e uma nota de crédito negativa.",
+          "verdict": "best",
+          "outcome": "Os exemplos esclarecem a quantidade de delimitadores, o mapeamento para null e o comportamento de valores negativos.",
+          "explain": "Poucos casos representativos e diferentes reduzem a ambiguidade melhor do que uma explicação ampla.",
+          "next": "second"
+        },
+        {
+          "label": "Mantenha zero-shot para ambas as tarefas e repita “trate o formato com cuidado”.",
+          "verdict": "avoid",
+          "outcome": "A ambiguidade do parser é estrutural; repetir uma instrução geral não mostra a forma exata da saída.",
+          "explain": "Use uma instrução direta para um padrão comum e exemplos para o formato personalizado."
+        },
+        {
+          "label": "Forneça vinte faturas normais quase idênticas e nenhum caso de borda.",
+          "verdict": "avoid",
+          "outcome": "Um conjunto redundante de casos comuns pode ocupar o contexto e deixar sem especificação a ambiguidade exata.",
+          "explain": "Escolha um conjunto pequeno e variado que cubra o caso normal e os comportamentos de borda."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A saída do parser agora corresponde aos três exemplos. O que a equipe deve fazer antes de adotar a implementação?",
+      "choices": [
+        {
+          "label": "Considere a saída gerada correta porque os exemplos foram incluídos.",
+          "verdict": "avoid",
+          "outcome": "Um prompt não comprova que a implementação analisa corretamente todas as entradas relevantes.",
+          "explain": "Verifique o código resultante com verificações executáveis."
+        },
+        {
+          "label": "Substitua os exemplos sintéticos por linhas reais de cobrança de clientes para parecer mais realista.",
+          "verdict": "avoid",
+          "outcome": "Registros reais de clientes são desnecessários e aumentam a exposição de dados.",
+          "explain": "Mantenha no prompt exemplos sintéticos e representativos."
+        },
+        {
+          "label": "Adicione ou execute testes determinísticos para esses casos e inspecione o tratamento de erros para delimitadores malformados.",
+          "verdict": "best",
+          "outcome": "Os exemplos orientam a geração, enquanto os testes verificam o comportamento e expõem o tratamento de entradas malformadas.",
+          "explain": "Exemplos few-shot são contexto, não prova em tempo de execução."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Usar prompts few-shot com exemplos inconsistentes**: Se o Exemplo 1 retorna `undefined` para campos ausentes e o Exemplo 2 retorna `null`, o Copilot produz saída imprevisível.
 - **Colocar 20 exemplos quase idênticos em um prompt**: Exemplos redundantes consomem tokens e diluem a atenção sem ensinar novos casos extremos; prefira de 3 a 4 casos de limite distintos.
 - **Insistir em zero-shot após duas tentativas com falha**: Se o Copilot entender mal um formato personalizado de data ou CSV duas vezes, pare de reformular adjetivos e adicione exemplos concretos de entrada/saída.
 - **Esquecer de incluir exemplos negativos ou de erro**: Mostrar apenas entradas válidas faz o Copilot omitir validação ou inventar fallbacks silenciosos em dados malformados.
 - **Colocar registros reais de clientes como exemplos few-shot**: Sempre sintetize entradas de amostra anonimizadas ao demonstrar formatos em prompts.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Definir e diferenciar prompts **zero-shot** (sem exemplos, depende de padrões pré-treinados + contexto de código), **one-shot** (um único exemplo de referência) e **few-shot** (vários exemplos de entrada/saída).
 - Escolher a técnica adequada para um cenário: zero-shot para expressões idiomáticas padrão versus few-shot para esquemas rigorosos, parsing multiformato ou convenções personalizadas da equipe.
 - Reconhecer que fornecer **testes de unidade** ou anexar um `#file` exemplar serve como contexto few-shot/one-shot eficaz.
 - Entender o equilíbrio entre cobertura de exemplos (cobrindo limites válidos e de erro) e orçamento de contexto em tokens.
+:::
 
 ## Resumo
 

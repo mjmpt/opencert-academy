@@ -1,14 +1,48 @@
 ---
 id: ghc-l-4.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.1
 lang: ja
-title: "プロンプト構造、コンテキストの決定方法、作成のベストプラクティス"
-summary: "Copilot のプロンプトを効果的に構成し、エディターやワークスペースが自動的にコンテキストを決定する仕組みを理解して、プロンプト作成のベストプラクティスを適用します。"
+title: プロンプト構造、コンテキストの決定方法、作成のベストプラクティス
+summary: Copilot のプロンプトを効果的に構成し、エディターやワークスペースが自動的にコンテキストを決定する仕組みを理解して、プロンプト作成のベストプラクティスを適用します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+  title: Prompt engineering for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - start general, then get specific
+  - break complex tasks into simpler tasks
+  - context
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing
+  title: Repository indexing for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - index
+  - copilot
+  - context
+- url: https://docs.github.com/en/copilot/get-started/best-practices
+  title: Best practices for using GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - be specific about your requirements
+  - provide examples
+  - coding practices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ジュニア開発者がエディターで `README.md` だけを開いた状態で、Copilot Chat に「fix my data importer」と質問しました。対象プロジェクトは `encoding/csv` と閉じた 2 つのファイルに定義された独自リトライヘルパーを使う Go のマイクロサービスであるにもかかわらず、Copilot は `pandas` を使う汎用的な Python スクリプトを返しました。Copilot がどのように自動でコンテキストを決定するのか、大まかな意図から具体的な制約へとプロンプトをどう構成するのか、そして初回から正確なコードを引き出す日々のプロンプト作成習慣をチームに指導する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -80,19 +114,24 @@ Requirements:
 
 このプロンプトでは、冒頭で高レベルな目標を示し、`#file` で正確なファイルを固定し、制約を明確に列挙し、最後に依存関係に関する重要な境界条件を配置しています。
 
-## よくある落とし穴
+:::predict Copilot は `README.md` だけを見た状態で `pandas` を使うインポーターを提案しました。しかし、このリポジトリは Go の `encoding/csv` と、閉じたファイルにある独自の再試行ヘルパーを使います。この2つの不一致を解消するには、どのコンテキスト変更とプロンプト構成が必要ですか。
 
+**回答:** 関連する Go のインターフェースと再試行ヘルパーのファイルを開くか、Chat に明示的に添付します。次に目標を示し、入力、エラー処理、依存関係、戻り値の具体的な制約を続けます。必須の要件はプロンプトの冒頭と末尾に置き、インポーターをレビュー可能な段階に分けます。
+:::
+
+:::warning よくある落とし穴
 - **プロンプトを送る前に関連するインターフェースやスキーマのタブを閉じてしまう**: `types.go` や `schema.prisma` を閉じたままインライン補完に頼ると、Copilot は記憶からフィールド名を推測せざるを得なくなります。
 - **「make this better」のような曖昧な 1 行プロンプトを書く**: 目標指標 (レイテンシ、可読性、エラー処理) や言語制約がなければ、Copilot は任意のデフォルト値を採用してしまいます。
 - **1 つのプロンプトでサブシステム全体を要求する**: 巨大なプロンプトは脆く中途半端に統合されたコードを生み出します。連続するステップに分解する方がクリーンでテスト可能な単位になります。
 - **重要なセキュリティ制約や API 制約を長文の途中に埋もれさせる**: 必ず守るべき制約はプロンプトの冒頭と末尾に配置してください。
 - **`handleData(x)` のような汎用的な関数名を使う**: 貧弱な命名はモデルから意図の手がかりを奪います。明確な名前と型注釈によって補完は自動的に改善されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 各サーフェスで Copilot がコンテキストを決定する方法 (FIM によるカーソル前後のコード、ファイル名と拡張子、隣接する開いているタブ、プロジェクト構造、ワークスペース / リポジトリのインデックス化、`#file`/`@` 参照、custom instructions) を特定できるようにします。
 - 推奨されるプロンプト構造 (**全体から始めて具体的に落とし込む**、重要な要件を**冒頭と末尾**に置く、複雑なタスクを小さなサブタスクに分割する、具体例を提供する) を理解しておきます。
 - Chat の設定を変更しなくても、関連する隣接ファイルを開くことと説明的な識別子を使うことでインライン補完が改善する理由を認識します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,42 @@
 ---
 id: ghc-l-5.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.1
 lang: es
-title: "Generación de datos de muestra y modernización de código heredado"
-summary: Genere conjuntos de datos sintéticos de muestra de forma segura y modernice o traduzca bases de código heredadas de manera incremental con GitHub Copilot y controles de pruebas.
+title: Generación de datos de muestra y modernización de código heredado
+summary: Genere conjuntos de datos sintéticos de muestra de forma segura y modernice o traduzca bases de código heredadas de manera incremental
+  con GitHub Copilot y controles de pruebas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code
+  title: Rewrite a large app in a new language with AI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - rewrite_plan.md
+  - translate first, redesign later
+  - github actions tests
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code
+  title: Translating code to a different programming language (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - translate code
+  - perl
+  - typescript
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma minorista mantiene dos artefactos con mucha fricción: una utilidad CLI en Perl de hace 15 años que valida archivos de texto de inventario y un monolito heredado en Python 2 y Flask que debe migrar de forma incremental a TypeScript sin detener los lanzamientos semanales de funcionalidades. Al mismo tiempo, QA necesita conjuntos de datos semilla realistas en JSON y SQL que cubran direcciones internacionales, fechas en casos límite y totales de pedido extremos sin tocar jamás datos reales de clientes de producción. Usted necesita un flujo de trabajo seguro para generar datos de muestra y modernizar sistemas heredados con GitHub Copilot.
+:::
 
 ## Lo que necesita saber
 
@@ -80,19 +108,91 @@ Tercero, para una reescritura heredada multimódulo, confirme un archivo `REWRIT
 
 Al aislar cada pieza migrada detrás de un envoltorio ligero y ejecutar las pruebas de integración existentes en cada PR, el equipo lanza funcionalidades nuevas de forma continua mientras reduce el código heredado con seguridad.
 
-## Errores comunes
+### Diagnóstico guiado: mantener los datos de prueba generados dentro del esquema
 
+Los datos de ejemplo generados son útiles solo si prueban la interfaz prevista. La solicitud del ejemplo define una estructura, expectativas de moneda, categorías de pedidos y casos no válidos. Separa los registros válidos de los deliberadamente malformados para que una prueba no use accidentalmente una cantidad negativa como pedido normal. Asigna una función clara a cada fixture, por ejemplo, un pedido USD válido, uno EUR válido, un campo opcional ausente o una cadena de moneda no válida. Luego afirma qué registros deben aceptarse y cuáles deben producir un error de validación.
+
+Para traducir código heredado, crea un conjunto de referencia sintético pequeño antes de pedir una reescritura. Incluye entradas normales y vacías, una ruta inexistente y un caso de archivo binario si la utilidad actual procesa archivos. Compara el código de salida, la salida estándar, la salida de error estándar y los datos resultantes, no solo si el programa nuevo compila. Conserva las comprobaciones de rutas y el orden cuando los consumidores dependan de ellos. Si deben cambiar el formato de salida o el comportamiento de error, documenta el cambio y actualiza deliberadamente los fixtures esperados.
+
+La modernización es más fácil en pasos pequeños. Primero pide una traducción que conserve el comportamiento actual y luego ejecuta el conjunto de referencia. El equipo solo debería considerar una limpieza separada después de confirmar la equivalencia. Así es más fácil atribuir las regresiones. Mantén los fixtures sintéticos y evita copiar nombres de clientes, identificadores de cuentas o registros de producción en las solicitudes.
+
+:::predict Evidencia: un fixture generado y marcado como válido contiene quantity -2, pero la solicitud reserva las cantidades negativas para cubrir entradas malformadas. La prueba pasa porque solo comprueba que el JSON se pueda analizar. ¿Qué debe hacer quien revisa?
+No confundas el análisis sintáctico con la validación del esquema. Mueve la cantidad negativa a un fixture explícitamente no válido, afirma el resultado de validación previsto y agrega un registro verdaderamente válido con una cantidad positiva. Comprueba todo el esquema requerido y los resultados esperados antes de usar el fixture para evaluar una traducción o implementación.
+:::
+
+```oca-lab
+{
+  "id": "ghc-5-1b-legacy-parity",
+  "type": "branch",
+  "title": "Conservar el comportamiento heredado durante la traducción",
+  "prompt": "Evidencia sintética de migración: una utilidad heredada devuelve filas en el orden de entrada, informa de un archivo inexistente en la salida de error estándar con un código de salida distinto de cero y omite las entradas binarias. Su traducción compila, pero la prueba solo comprueba un archivo de texto normal. Elige el siguiente paso de revisión y luego la evidencia de equivalencia.",
+  "trademark": "Ejercicio ilustrativo del flujo de trabajo de GitHub Copilot con evidencia sintética del equipo.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La traducción compila, pero solo tiene una prueba con un archivo normal. ¿Qué debe hacerse antes de modernizar?",
+      "choices": [
+        {
+          "label": "Aprobarla porque compilar demuestra que el comportamiento es equivalente.",
+          "verdict": "avoid",
+          "outcome": "Compilar no compara los resultados observables ni los casos de error.",
+          "explain": "Usa evidencia de equivalencia, no solo la compilación."
+        },
+        {
+          "label": "Reescribir la interfaz y los mensajes de error antes de registrar el comportamiento anterior.",
+          "verdict": "avoid",
+          "outcome": "Cambiar primero el contrato dificulta determinar si la traducción conserva la equivalencia.",
+          "explain": "Separa la traducción de los cambios intencionales."
+        },
+        {
+          "label": "Crear un conjunto de referencia sintético para casos normales, vacíos, de ruta inexistente y binarios.",
+          "verdict": "best",
+          "outcome": "El conjunto ejercita los comportamientos indicados antes de empezar la limpieza.",
+          "explain": "Define primero el comportamiento esperado de cada caso.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El conjunto de referencia está listo. ¿Qué comparación aporta evidencia útil de equivalencia?",
+      "choices": [
+        {
+          "label": "Comparar solo que el archivo normal termine correctamente.",
+          "verdict": "avoid",
+          "outcome": "Eso pasa por alto el orden de salida, los errores y los casos de archivo inexistente y binario.",
+          "explain": "Un caso normal no basta para demostrar equivalencia."
+        },
+        {
+          "label": "Comparar la longitud del código fuente y los nombres de las variables.",
+          "verdict": "avoid",
+          "outcome": "La similitud textual no demuestra un comportamiento equivalente.",
+          "explain": "Compara resultados, no la apariencia del código."
+        },
+        {
+          "label": "Comparar el código de salida, stdout, stderr y los datos resultantes de cada caso.",
+          "verdict": "best",
+          "outcome": "La comparación cubre el comportamiento observable indicado en la evidencia sintética.",
+          "explain": "Usa los mismos fixtures para ambas versiones."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Pegar filas reales de producción para pedir "más datos de muestra como estos"**: Copiar PII de producción o registros financieros en el chat genera exposición de privacidad y cumplimiento; genere prompts a partir de esquemas y restricciones sintéticas.
 - **Intentar una reescritura big bang en un solo prompt o PR**: Las reescrituras gigantes mezclan cambios arquitectónicos con errores de traducción y resultan imposibles de revisar con seguridad para un humano.
 - **Mezclar rediseño con traducción**: Cambiar la lógica de negocio o la forma de las API mientras se traducen lenguajes rompe las pruebas de paridad y oculta regresiones.
 - **Olvidar comprobaciones de seguridad en casos límite durante la traducción heredada**: Los scripts antiguos suelen contener validaciones específicas contra traversal de rutas o binarios; verifique que cada salvaguarda defensiva sobreviva a la traducción.
 - **Modernizar sin pruebas integrales establecidas**: Sin pruebas de integración automatizadas que filtren las fusiones, las desviaciones sutiles de comportamiento llegan a producción sin ser detectadas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa cómo pedir a Copilot **datos de muestra sintéticos** usando esquemas y restricciones de frontera sin exponer PII real.
 - Comprenda las mejores prácticas para **traducción de código** (conservar funcionalidad exacta, semántica de errores y comprobaciones de seguridad; verificar con pruebas de paridad).
 - Recuerde los principios de GitHub para la **modernización incremental de código heredado**: `REWRITE_PLAN.md`, **"traducir primero, rediseñar después"**, PR pequeñas pieza por pieza con envoltorios ligeros, pruebas automatizadas de CI y reglas de rama.
+:::
 
 ## Resumen
 

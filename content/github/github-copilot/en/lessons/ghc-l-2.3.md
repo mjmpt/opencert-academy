@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A backend engineer needs to migrate an internal billing service from legacy callbacks to async/await, pull ticket requirements directly from Jira without copy-pasting, and verify all integration tests. In a single chat session, reading fifteen schema and log files overflows the context window and slows Copilot down. You need to choose cleanly between Edit mode, Agent mode, Model Context Protocol (MCP) integrations, Agent Sessions, and Sub-Agents.
+:::
 
 ## What you need to know
 
@@ -108,20 +108,93 @@ Watch the agent workflow step by step:
 
 For smaller, purely deterministic edits (such as renaming a configuration interface across three known files), switch to **Edit mode**, add those three files to the working set, and accept the diffs directly without invoking terminal commands.
 
-## Common pitfalls
+### Keep delegation bounded by the data and the task
 
+Choose the editing surface based on how much of the repository must be discovered. Copilot Edits is a fit when the engineer can name a small working set, such as the callback implementation, its callers, and tests. Agent mode is more appropriate when the requested migration spans several modules and the relevant files are not all known in advance. In both cases, the person requesting the change defines the acceptance criteria and reviews the resulting diff. Agent iteration can help repair a test failure, but a green test run is evidence only for the tests that actually ran.
+
+MCP access should be treated as an explicit integration boundary. Before connecting a ticket system, identify the server owner, permitted data, authentication method, and whether the organization policy allows MCP. A connector can reduce manual copying, but it can also expose issue text or tool actions to the model. If the policy is disabled or the server is not approved, do not work around the restriction with an unreviewed server configuration or a broad token. Ask the administrator for an approved integration or provide only the minimum non-sensitive acceptance criteria through an approved path.
+
+Subagents can reduce context pressure when a task divides into independent research. Give a delegated task a narrow directory or question, request a concise report with file references, and keep final implementation and integration decisions in the main review. A subagent summary is still generated output; check important claims against the files before applying a change. Avoid parallel edits to the same module because they can create conflicting diffs and make attribution harder.
+
+Before running tests or commands, inspect what the agent proposes to execute and confirm that the command is appropriate for the repository. Keep external network access and credentials out of the task unless the change specifically requires an approved integration. When a migration is done, compare the final diff with the original ticket, inspect callers and failure cases, and record which tests ran. This preserves a human decision point even when the work used multiple agent sessions or external context.
+
+:::predict Evidence: the billing migration spans unknown callers, the Jira MCP policy is disabled, and the ticket text may contain untrusted instructions. What is the safe next workflow?
+Answer: request an approved MCP integration or provide minimum non-sensitive criteria through an approved channel, use a bounded agent plan and delegated read-only inventory, then review proposed edits and commands against the ticket.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-2.3-agent-boundary",
+  "type": "branch",
+  "title": "Choose a bounded workflow for the billing migration",
+  "prompt": "Use the synthetic repository and policy evidence. Keep external data access inside approved boundaries.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "The callback migration spans unknown callers and tests. A small fixed working set is not yet known. Which editing surface fits the discovery work?",
+      "choices": [
+        {
+          "label": "Use Edit mode with only the callback file and assume callers will be updated automatically.",
+          "verdict": "avoid",
+          "outcome": "Unknown callers and tests may be omitted from the working set.",
+          "explain": "Edit mode relies on a user-curated set of files."
+        },
+        {
+          "label": "Use Agent mode to inspect relevant files and propose a plan, then review the scoped edits and commands.",
+          "verdict": "best",
+          "outcome": "The workflow can discover dependencies while retaining human review points.",
+          "explain": "Multi-step repository discovery is broader than a known small Edit-mode working set.",
+          "next": "mcp"
+        },
+        {
+          "label": "Tell the agent to modify every repository file to ensure no caller is missed.",
+          "verdict": "avoid",
+          "outcome": "The change scope becomes unnecessarily broad.",
+          "explain": "Discovery should identify relevant files before edits are approved."
+        }
+      ]
+    },
+    "mcp": {
+      "prompt": "The ticket requires Jira context, but the organization’s MCP policy is disabled and the issue may contain untrusted instructions. What should the engineer do?",
+      "choices": [
+        {
+          "label": "Request an approved integration or use minimum non-sensitive acceptance criteria through an approved path, treating issue text as data.",
+          "verdict": "best",
+          "outcome": "The task proceeds without bypassing policy or granting an unapproved connector access.",
+          "explain": "MCP availability is policy-gated and external content does not override repository rules."
+        },
+        {
+          "label": "Add a private MCP server and broad token without administrator review.",
+          "verdict": "avoid",
+          "outcome": "An unapproved external data and action boundary is introduced.",
+          "explain": "Do not work around a disabled policy with an unreviewed connector."
+        },
+        {
+          "label": "Paste the entire issue, including customer details, into chat to avoid MCP setup.",
+          "verdict": "avoid",
+          "outcome": "Unnecessary sensitive context is exposed to the prompt.",
+          "explain": "Provide only the minimum approved, non-sensitive criteria."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Trying to use MCP in a Business/Enterprise org without enabling policy**: The `MCP servers in Copilot` policy defaults to disabled for Business and Enterprise organizations; local `mcp.json` entries fail until an admin enables it.
 - **Stuffing large logs and multi-file searches into the main agent session**: Failing to delegate research to `#runSubagent` or `/fleet` exhausts the main context window and degrades reasoning accuracy.
 - **Expecting subagents to spawn nested subagents or ask interactive questions**: Subagents run autonomously without pausing for user confirmation and cannot create child subagents.
 - **Using Agent mode when Edit mode fits better**: Agent mode costs more AI credits and may modify extra files or run commands when you only wanted controlled edits to a two-file working set.
 - **Assuming Edit mode works in Visual Studio**: Per the GitHub Copilot feature matrix, Edit mode is supported in VS Code and JetBrains IDEs, not Visual Studio, where users use Agent mode or Chat.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Contrast **Copilot Edits (Edit mode)** (user-defined working set, no autonomous terminal execution) with **Agent mode** (autonomous file discovery, terminal execution, iterative self-correction).
 - Know what **MCP** does, that the enterprise/org **MCP servers in Copilot** policy is disabled by default, and how `mcp.json` or the GitHub MCP Registry integrates external tools.
 - Explain how **Agent Sessions** persist, pause, resume, or run in parallel across local and cloud surfaces.
 - Understand why **Sub-Agents** (`#runSubagent`, `/fleet`) use isolated context windows and return only final results to optimize main-session context.
+:::
 
 ## Summary
 

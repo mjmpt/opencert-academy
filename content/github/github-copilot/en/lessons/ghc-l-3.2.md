@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A senior developer notices that inline completions sometimes pause for half a second, occasionally disappear mid-typing, and behave differently when asking a complex architecture question in Chat versus completing a boilerplate loop. She asks how a single keystroke turns into ghost text on screen, how Copilot decides which model handles a request, and what telemetry loops back when she accepts or edits a suggestion. You need to walk through the complete code suggestion lifecycle.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,25 @@ Follow the lifecycle checkpoints if you want to verify behavior or diagnose late
 
 Developers can also inspect the **GitHub Copilot** output channel in VS Code (`View > Output > GitHub Copilot` or `GitHub Copilot Chat`) to observe request timing, cancellation logs when typing rapidly, and model selection details without exposing code outside the workstation.
 
-## Common pitfalls
+:::predict A Go completion pauses at the cursor and later appears as ghost text; typing a conflicting character cancels the suggestion, while a repository-excluded file sends no completion request. Which lifecycle stages explain these observations?
 
+**Answer:** The client debounces the trigger and stops locally for an excluded file. Otherwise it gathers context, sends a request for model processing, and renders an eligible response as ghost text; typing that diverges cancels the older suggestion and can trigger a new cycle.
+:::
+
+:::warning Common pitfalls
 - **Typing continuously without pausing and wondering why ghost text flashes**: Rapid typing cancels in-flight debounced requests before rendering completes; pause briefly after a function header or comment.
 - **Expecting inline suggestions to behave like Agent mode**: Inline completions perform a single-pass FIM prediction from open context and cannot run shell commands or search closed repositories.
 - **Ignoring model choice vs latency**: Selecting a heavy reasoning model for interactive coding raises response time and AI credit consumption compared to auto model selection or low-latency coding models.
 - **Forgetting that excluded files halt the lifecycle locally**: When a file matches content exclusion, no completion request is sent for that file and its content is omitted from other tabs' requests.
 - **Confusing cancellation telemetry with errors**: Fast typing generates normal request cancellations in IDE logs as older keystroke snapshots are superseded by newer ones.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace all steps of the **code suggestion lifecycle**: client trigger and exclusion check -> local context extraction (FIM, open tabs) -> HTTPS transport -> Azure proxy and inbound safety filters -> model selection/inference -> outbound post-processing -> editor rendering -> accept/reject feedback loop.
 - Explain how **model routing** works (`Auto` model selection, **Copilot Fusion**, low-latency completion models, reasoning models, utility models, and Business/Enterprise LTS models).
 - Contrast single-pass inline completion lifecycles with multi-turn Chat and iterative tool-calling Agent lifecycles.
 - Know why rapid typing cancels prior in-flight requests during debounce.
+:::
 
 ## Summary
 

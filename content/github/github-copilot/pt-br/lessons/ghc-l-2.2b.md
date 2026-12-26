@@ -1,14 +1,49 @@
 ---
 id: ghc-l-2.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.2
 lang: pt-br
-title: "Sessões interativas, geração de scripts e gerenciamento de arquivos na Copilot CLI"
-summary: "Execute sessões interativas confiáveis na GitHub Copilot CLI, reverta edições, gere scripts de forma programática e aplique aprovações de ferramentas com privilégio mínimo."
+title: Sessões interativas, geração de scripts e gerenciamento de arquivos na Copilot CLI
+summary: Execute sessões interativas confiáveis na GitHub Copilot CLI, reverta edições, gere scripts de forma programática e aplique aprovações
+  de ferramentas com privilégio mínimo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview
+  title: Using GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - trust the files
+  - permission prompts
+  - copilot
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
+  title: Running GitHub Copilot CLI programmatically (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - --allow-tool
+  - --no-ask-user
+  - --assisted-approval
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
+  title: Rolling back changes in GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /undo
+  - /rewind
+  - esc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um engenheiro de release usa a GitHub Copilot CLI para fazer triagem de builds de CI com falha, gerar scripts shell de rotação de logs e editar manifestos de implantação em um repositório. Ontem, o Copilot modificou três arquivos YAML na direção errada durante uma refatoração complexa, e o engenheiro também quer automatizar resumos noturnos de notas de lançamento em um shell script sem conceder ao Copilot acesso irrestrito de shell no runner de build. Você precisa dominar a confiança em sessões interativas, os controles de reversão, a geração programática de scripts e as flags seguras de permissão.
+:::
 
 ## O que você precisa saber
 
@@ -91,20 +126,34 @@ printf "%s\n" "$NOTES" > RELEASE_NOTES_DRAFT.md
 
 Observe as aspas simples ao redor do prompt para evitar expansão de variáveis ou crases do bash, a flag `-s` para captura limpa em stdout, `--no-ask-user` para o CI nunca travar esperando entrada e `--allow-tool='shell(git log)'` para impor privilégio mínimo.
 
-## Armadilhas comuns
+### Usar confiança, cancelamento e reversão como controles separados
 
+A confiança do diretório determina se a CLI pode trabalhar com os arquivos de uma localização e de suas subpastas. Escolha confiança somente para a sessão quando o repositório não for um espaço de trabalho pessoal duradouro ou quando a tarefa for uma revisão pontual. Lembrar a confiança é mais conveniente para um repositório controlado pelo operador, mas não deve ser usado para contornar permissões normais do sistema de arquivos. Antes de iniciar uma tarefa de agente, verifique o diretório atual e o estado do repositório para deixar o escopo claro.
+
+Cancelamento e reversão resolvem problemas diferentes. Cancele uma operação ainda em andamento quando o plano ou comando proposto estiver errado. Quando a CLI estiver ociosa, `/undo` ou `/rewind` pode reverter alterações de arquivos concluídas pelo próprio Copilot. Inspecione imediatamente o diff resultante. O recurso não é um backup geral de controle de versão e não restaura alterações feitas por uma pessoa ou outro processo. Uma branch limpa e o histórico normal do Git continuam sendo proteções úteis para trabalhos que precisem de uma recuperação mais ampla.
+
+A saída programática deve ter um contrato explícito. Se um trabalho agendado espera Markdown, especifique os títulos e agrupamentos e envie a resposta gerada para um arquivo de rascunho para revisão. Não permita que um resumo gerado publique diretamente uma versão ou faça uma alteração operacional. `-s` reduz a decoração do terminal, enquanto `--no-ask-user` evita perguntas interativas sem operador; nenhuma das opções valida a resposta. As permissões limitadas de `--allow-tool` devem nomear somente os comandos necessários para a tarefa, e uma etapa de gravação feita pelo script ao redor continua sendo uma ação separada que precisa de revisão.
+
+Revise as aprovações de ferramentas depois da sessão. Uma aprovação lembrada pode continuar ativa depois do comando imediato e se aplicar a prompts posteriores naquele diretório. Use `/permissions show` para inspecionar as regras efetivas e volte à aprovação manual se a tarefa mudar. Nunca use `--allow-all` sem restrições apenas para fazer um trabalho de CI parar de aguardar. Se um trabalho não puder operar com uma lista de permissões restrita e um caminho de saída auditável, mantenha-o supervisionado ou redesenhe a tarefa antes de automatizá-la.
+
+:::predict Evidência: uma sessão interativa alterou três arquivos YAML sem relação entre si, enquanto o trabalho noturno precisa apenas de um resumo Markdown de `git log`. Quais opções de recuperação e permissão são adequadas para essas tarefas?
+Resposta: use `/undo` ou `/rewind` para alterações concluídas pelo Copilot e inspecione o diff; no trabalho, use uma lista restrita `shell(git log)` e gere um rascunho sem aprovação ampla.
+:::
+
+:::warning Armadilhas comuns
 - **Passar tanto stdin via pipe quanto `-p`**: Quando ambos são fornecidos, a Copilot CLI ignora a entrada via pipe e lê apenas `-p`.
 - **Usar `--allow-all` (`--yolo`) em uma estação de trabalho compartilhada**: A aprovação ampla desabilita verificações de ferramentas, caminhos e URLs e só deve ser usada dentro de sandboxes isolados.
 - **Omitir `-s` e `--no-ask-user` em scripts de CI**: Sem `-s`, banners e metadados da sessão poluem o stdout; sem `--no-ask-user`, execuções sem supervisão podem travar ou falhar em perguntas de esclarecimento.
 - **Achar que `/undo` exige Git**: `/undo` (ou `/rewind`) rastreia as próprias edições de arquivo feitas pelo Copilot e as restaura mesmo em pastas sem Git, embora reverta apenas arquivos que o Copilot alterou.
 - **Esquecer de verificar `/permissions show` após aprovar ferramentas para um repositório**: Aprovações persistentes de diretório permanecem ativas nas sessões futuras naquela pasta até serem redefinidas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Conhecer as opções de confiança de diretório ao iniciar `copilot` e como os prompts de permissão de ferramentas delimitam aprovações (uma vez, sessão ou diretório/repositório).
 - Distinguir o cancelamento de uma tarefa ativa (`Esc` duas vezes ou `Ctrl + C`) da reversão de alterações de arquivos concluídas (`/undo`, `/rewind` ou `Esc` duas vezes quando ocioso).
 - Reconhecer flags programáticas: `-p`/`--prompt`, `-s`, `--no-ask-user`, `--allow-tool`, `--allow-url`, `--assisted-approval`, `--add-dir` e por que `--allow-all` pertence apenas a sandboxes.
 - Entender como a Copilot CLI impõe geração de scripts e gerenciamento de arquivos com privilégio mínimo.
+:::
 
 ## Resumo
 

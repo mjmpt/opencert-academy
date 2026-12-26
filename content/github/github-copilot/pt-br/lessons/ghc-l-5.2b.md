@@ -1,14 +1,42 @@
 ---
 id: ghc-l-5.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.2
 lang: pt-br
 title: Aprimoramentos de segurança e otimizações de desempenho
-summary: Use o GitHub Copilot para detectar e corrigir vulnerabilidades comuns, otimizar pontos críticos algorítmicos e combinar sugestões de IA com CodeQL e benchmarking.
+summary: Use o GitHub Copilot para detectar e corrigir vulnerabilidades comuns, otimizar pontos críticos algorítmicos e combinar sugestões de
+  IA com CodeQL e benchmarking.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities
+  title: Finding existing vulnerabilities in code (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - cross-site scripting
+  - sql injection
+  - code scanning
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization
+  title: Refactoring for performance optimization (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - performance bottlenecks
+  - hashmaps
+  - non-deterministic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Durante uma auditoria pré-lançamento de um portal interno de análise, os revisores identificam dois problemas: um handler de pesquisa monta uma string SQL concatenando parâmetros de consulta e renderiza nomes de usuário usando `innerHTML`; um endpoint de relatórios em lote leva 14 segundos para processar 10.000 registros devido a loops aninhados e consultas repetidas ao banco de dados. Você precisa usar o GitHub Copilot para detectar e corrigir vulnerabilidades comuns de segurança e otimizar gargalos de desempenho, respaldando cada alteração com verificações de segurança determinísticas e benchmarks.
+:::
 
 ## O que você precisa saber
 
@@ -94,19 +122,91 @@ Include a short timing harness using `time.perf_counter()` so I can verify speed
 
 O Copilot converte `flagged_list` em um `set` do Python (consulta via hashmap) ou em um dicionário, reduzindo a comparação de `O(n * m)` para `O(n + m)`. Execute o harness de benchmark antes e depois e compare a saída serializada em entradas de teste idênticas para comprovar que o código mais rápido produz resultados idênticos.
 
-## Armadilhas comuns
+### Diagnóstico guiado: separar a correção de segurança do desempenho
 
+O exemplo do portal tem dois alvos de revisão. Para displayUser, confirme que o texto não confiável é atribuído por textContent e que o resultado renderizado continua sendo texto comum. Para getUserInvoices, verifique se a consulta contém um placeholder e se userId é fornecido como valor vinculado. Um teste deve exercitar o limite alterado e verificar o comportamento; pedir ao Copilot que torne isso seguro não mostra qual vulnerabilidade foi corrigida. Use entradas de teste sintéticas.
+
+As evidências de desempenho são diferentes. O exemplo de busca em listas aninhadas sugere usar um set, mas o resultado precisa preservar a ordem de saída exigida e as duplicatas. Monte um fixture determinístico com IDs de conta repetidos e ordem conhecida, execute as implementações antiga e proposta com a mesma entrada e compare as saídas completas. Registre o tempo somente depois de confirmar resultados equivalentes. Uma saída mais rápida que elimina uma duplicata não é uma otimização aceitável. Se o problema medido forem consultas repetidas ao banco de dados, registre o padrão de consultas e compare a quantidade ou o plano fornecido, em vez de alterar um loop sem relação.
+
+A sugestão do Copilot é uma proposta, não o controle de segurança ou desempenho. Execute as verificações determinísticas indicadas na lição, incluindo CodeQL para análise de código e os testes de regressão relevantes. Revise alterações na validação ou no tratamento de erros porque elas podem mudar entradas legítimas. Mantenha o diff pequeno o bastante para associar cada teste a uma correção e registre o contexto da medição para que outra pessoa possa repetir a comparação.
+
+:::predict Evidência: uma reescrita baseada em set é mais rápida, mas sua saída omite a segunda ocorrência de um ID de conta que existe no resultado original. A equipe pode aceitá-la apenas com base na velocidade?
+Não. A duplicata é um comportamento observável e a lição exige equivalência da saída. Preserve a contagem de duplicatas e a ordem, compare as saídas completas com a mesma entrada e só então use o tempo como evidência. Execute separadamente a análise de segurança das alterações de XSS e SQL.
+:::
+
+```oca-lab
+{
+  "id": "ghc-5-2b-secure-measured-review",
+  "type": "branch",
+  "title": "Revisar as evidências de correção e otimização",
+  "prompt": "Revisão sintética: um renderizador DOM atribui um nome de usuário por meio de textContent, e uma consulta usa um placeholder vinculado. Uma otimização com set é mais rápida, mas remove um ID de conta duplicado e altera a ordem do resultado. Escolha a verificação de segurança e depois decida se a otimização é aceitável.",
+  "trademark": "Exercício ilustrativo de fluxo de trabalho do GitHub Copilot com evidências sintéticas da equipe.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Qual etapa verifica melhor as duas alterações de segurança?",
+      "choices": [
+        {
+          "label": "Inspecionar a atribuição segura ao DOM e o parâmetro vinculado; depois executar os testes pertinentes e a análise de código.",
+          "verdict": "best",
+          "outcome": "Isso verifica os dois padrões de correção e combina revisão com evidências determinísticas.",
+          "explain": "Verifique cada correção no limite afetado.",
+          "next": "second"
+        },
+        {
+          "label": "Aceitar a explicação do Copilot como prova de que os dois problemas foram corrigidos.",
+          "verdict": "avoid",
+          "outcome": "Uma explicação não testa os limites alterados do DOM e da consulta.",
+          "explain": "Revise o código e execute verificações determinísticas."
+        },
+        {
+          "label": "Medir as duas funções e usar a velocidade como evidência de segurança.",
+          "verdict": "avoid",
+          "outcome": "O tempo não verifica o tratamento de XSS nem a parametrização.",
+          "explain": "Mantenha separadas as evidências de segurança e desempenho."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A reescrita é mais rápida, mas remove duplicatas e altera a ordem. O que a pessoa revisora deve concluir?",
+      "choices": [
+        {
+          "label": "Aceitá-la porque a medição melhorou.",
+          "verdict": "avoid",
+          "outcome": "O resultado mais rápido não preserva a saída observável exigida.",
+          "explain": "A velocidade não pode prevalecer sobre a equivalência da saída."
+        },
+        {
+          "label": "Manter a saída alterada e excluir o teste de paridade.",
+          "verdict": "avoid",
+          "outcome": "Remover o teste oculta uma regressão em vez de corrigi-la.",
+          "explain": "Mantenha uma asserção para o comportamento exigido."
+        },
+        {
+          "label": "Revisá-la até restaurar a paridade completa da saída e então medir novamente.",
+          "verdict": "best",
+          "outcome": "A lição exige preservar a ordem e a cardinalidade ao medir a velocidade.",
+          "explain": "Compare as saídas completas com entradas idênticas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar a revisão de segurança do Copilot Chat como substituta do CodeQL**: O Chat pode não detectar fluxos de dados entre vários arquivos, passando por controllers, middleware e ORMs; sempre execute SAST dedicado e secret scanning.
 - **Aceitar código “otimizado” sem benchmarking**: Micro-otimizações propostas por um LLM podem, às vezes, alocar *mais* memória ou prejudicar a legibilidade sem ajudar o gargalo real; meça antes e depois.
 - **Alterar comportamentos sutis durante refatorações de desempenho**: Trocar uma lista por um `set` descarta duplicatas silenciosamente ou altera a ordem de iteração se você não pedir ao Copilot para preservar a ordem e a cardinalidade.
 - **Esquecer que correções geradas por IA podem ser não determinísticas**: Executar o mesmo prompt de segurança duas vezes pode gerar bibliotecas de validação diferentes; padronize os sanitizers preferidos em `.github/copilot-instructions.md`.
 - **Otimizar antes de fazer profiling**: Reescrever código de inicialização pouco usado enquanto ignora uma consulta SQL sem índice desperdiça esforço; inclua no prompt a saída do profiler ou de `EXPLAIN`.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique como o Copilot ajuda a detectar e corrigir vulnerabilidades comuns (**XSS**, **SQL injection**, **CSRF**, segredos codificados diretamente) usando consultas parametrizadas, APIs seguras do DOM e validação de entrada.
 - Conheça o limite das verificações de segurança do Copilot Chat: ele auxilia na correção, mas o **GitHub code scanning (CodeQL)** é necessário para uma análise de segurança completa.
 - Use o Copilot para **otimização de desempenho** (substituir loops aninhados por hashmaps/sets, eliminar computações redundantes, melhorar a eficiência algorítmica), com respaldo de benchmarks e testes de equivalência.
+:::
 
 ## Resumo
 

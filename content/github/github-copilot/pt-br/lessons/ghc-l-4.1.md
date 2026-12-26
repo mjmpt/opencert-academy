@@ -1,14 +1,49 @@
 ---
 id: ghc-l-4.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.1
 lang: pt-br
-title: "Estrutura de prompt, determinação de contexto e boas práticas"
-summary: Estruture prompts do Copilot de forma eficaz, entenda como editores e workspaces determinam contexto automaticamente e aplique boas práticas de criação de prompts.
+title: Estrutura de prompt, determinação de contexto e boas práticas
+summary: Estruture prompts do Copilot de forma eficaz, entenda como editores e workspaces determinam contexto automaticamente e aplique boas práticas
+  de criação de prompts.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+  title: Prompt engineering for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - start general, then get specific
+  - break complex tasks into simpler tasks
+  - context
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing
+  title: Repository indexing for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - index
+  - copilot
+  - context
+- url: https://docs.github.com/en/copilot/get-started/best-practices
+  title: Best practices for using GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - be specific about your requirements
+  - provide examples
+  - coding practices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um desenvolvedor júnior pede ao Copilot Chat para "fix my data importer" enquanto mantém apenas `README.md` aberto no editor. O Copilot responde com um script genérico em Python usando `pandas`, embora o projeto seja um microsserviço em Go que usa `encoding/csv` e helpers personalizados de nova tentativa definidos em dois arquivos fechados. Você precisa ensinar à equipe como o Copilot determina contexto automaticamente, como estruturar prompts da intenção ampla até restrições concretas e quais hábitos diários de criação de prompts geram código preciso já na primeira tentativa.
+:::
 
 ## O que você precisa saber
 
@@ -80,19 +115,30 @@ Requirements:
 
 Observe como o prompt abre com o objetivo de alto nível, fixa os arquivos exatos com `#file`, especifica restrições com clareza e repete limites críticos de dependência no final.
 
-## Armadilhas comuns
+### Torne a solicitação de contexto verificável
 
+Um prompt pode ser específico e ainda assim deixar o modelo sem os arquivos que definem o contrato do projeto. No cenário do importador, `README.md` pode explicar o serviço, mas não fornece a assinatura exata de um helper em um arquivo fechado nem os campos de `InvoiceRow`. Abra esses arquivos no IDE ou anexe-os explicitamente no Chat e depois indique qual comportamento existente deve ser reutilizado. Não peça ao Copilot que infira uma interface privada a partir do nome de um pacote ou de uma descrição ampla do recurso.
+
+Antes de aceitar uma alteração gerada, compare os imports e tipos com os arquivos de referência. Verifique se o comportamento de erro solicitado corresponde às convenções do repositório e se nenhuma dependência externa foi adicionada quando o prompt a proibia. Uma solicitação bem estruturada reduz a ambiguidade, mas o resultado ainda precisa de revisão e testes. Quando a tarefa envolve várias preocupações, solicite uma etapa por vez: identifique o contrato de dados, implemente o processamento das linhas, adicione casos de erro e, então, escreva ou execute os testes. Assim fica mais fácil localizar qual requisito deixou de ser preservado em uma alteração posterior.
+
+:::predict O Copilot propõe um importador com `pandas` depois de ver apenas `README.md`; o repositório usa Go `encoding/csv` e um helper de repetição em um arquivo fechado. Que alteração de contexto e estrutura de prompt resolveria as duas incompatibilidades?
+
+**Resposta:** Abra ou anexe explicitamente os arquivos relevantes da interface Go e do helper de repetição; em seguida, declare o objetivo e depois as restrições concretas de entrada, erro, dependência e retorno. Coloque os requisitos inegociáveis no início e no fim do prompt e divida o importador em etapas revisáveis.
+:::
+
+:::warning Armadilhas comuns
 - **Fechar guias relevantes de interface/esquema antes de enviar o prompt**: Depender de conclusões em linha enquanto `types.go` ou `schema.prisma` está fechado obriga o Copilot a adivinhar nomes de campos de memória.
 - **Escrever prompts vagos de uma linha como "make this better"**: Sem métricas alvo (latência, legibilidade, tratamento de erros) ou restrições de linguagem, o Copilot escolhe padrões arbitrários.
 - **Pedir um subsistema inteiro em um único prompt**: Prompts monolíticos produzem código frágil e mal integrado; decompor em etapas sequenciais produz unidades mais limpas e testáveis.
 - **Enterrar restrições críticas de segurança ou API no meio de um bloco de texto**: Posicione restrições obrigatórias no início e no fim do prompt.
 - **Usar nomes genéricos de função como `handleData(x)`**: Nomes fracos privam o modelo de pistas de intenção; nomes fortes e anotações de tipo orientam conclusões automaticamente.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar como o Copilot determina contexto entre superfícies (código antes/depois do cursor via FIM, nome/extensão do arquivo, guias abertas vizinhas, estrutura do projeto, indexação de workspace/repositório, referências `#file`/`@`, custom instructions).
 - Conhecer a estrutura de prompt recomendada: **começar geral e depois ser específico**, colocar requisitos principais no **início e no fim**, dividir tarefas complexas em subtarefas mais simples e fornecer exemplos.
 - Reconhecer por que abrir arquivos vizinhos relevantes e usar identificadores descritivos melhora conclusões em linha sem alterar configurações do Chat.
+:::
 
 ## Resumo
 

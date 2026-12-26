@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A newly hired full-stack engineer inherits an undocumented 4,000-line Python and TypeScript service with deeply nested `if/else` chains, cryptic single-letter parameters (`a`, `b`, `c`), and zero API docstrings. Every time she needs to understand an unfamiliar regex, trace a module, or draft a README section, she switches between ten browser tabs and loses momentum. You need to demonstrate how GitHub Copilot accelerates code generation, refactoring, documentation, and codebase learning while keeping developers in flow inside their workspace.
+:::
 
 ## What you need to know
 
@@ -127,19 +127,31 @@ def calculate_discounted_total(
 
 Next, run `grep -rn "calc(" src/ tests/` (or ask Agent mode / Edit mode to update callers in the working set) and re-run `pytest` to verify every caller and test passes.
 
-## Common pitfalls
+### Worked diagnostic: check behavior before accepting a refactor
 
+A refactor succeeds only when it improves structure without changing the contract. The example calc(a,b,c,d) has branches whose behavior depends on None, positive values, the vip category, and the fallback path. A generated calculate_discounted_total may look clearer while treating zero as missing, applying a discount to a non-vip customer, or changing the fallback return. Review the old branch conditions and write expected results before comparing versions.
+
+A behavior table makes the review concrete. Include a None input, zero, a positive VIP amount, a positive non-VIP amount, and any negative case accepted by the current function. Record the old output for each, then run both implementations on the same inputs. If negative amounts should be rejected, that is a separate behavior change and should be proposed and tested explicitly, not hidden inside cleanup. Search callers before renaming a function or changing parameter order.
+
+The same discipline applies to generated comments and docs. A docstring should describe what code does now, including exceptions and boundary behavior, rather than a proposed design. After a refactor, inspect the diff, run the existing suite, and add focused tests for branches that lacked coverage. A green suite is useful only to the extent that assertions encode requirements independently of the generated implementation.
+
+:::predict Evidence: calc returns 0 for a zero subtotal, while the proposed calculate_discounted_total treats zero as missing and returns None; existing tests omit zero. Is this a safe refactor, and what evidence should be added?
+It is not behavior preserving. Add a zero-subtotal case based on the existing contract, compare old and new results, and correct the implementation or obtain approval for an intentional contract change. The green suite does not cover this branch.
+:::
+
+:::warning Common pitfalls
 - **Refactoring without existing tests**: Letting Copilot rewrite nested conditionals before verifying behavior with tests can silently flip an edge case (such as `subtotal == 0` vs negative values).
 - **Applying heavy design patterns to simple code**: Asking Copilot to introduce Factories or Observers for two simple classes creates unnecessary boilerplate instead of clarity.
 - **Accepting generated documentation without verifying commands**: Copilot can invent plausible CLI flags or environment variable names in a README if `package.json` or `Makefile` was not in context.
 - **Using Copilot explanations blindly during incident triage**: When learning an unfamiliar codebase under pressure, treat Copilot's summary as a map and verify exact branch conditions directly in source files.
 - **Renaming public functions without updating callers across the repo**: Inline chat on a single function will not automatically rename call sites in closed files unless you use IDE rename refactoring or Edit/Agent mode across callers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize core productivity workflows in GH-300: **code generation** (boilerplate, comments-to-code, regex), **refactoring** (descriptive names, guard clauses, flattening `if/else` chains, design patterns), and **documentation** (docstrings, README templates, diagrams).
 - Explain how Copilot **accelerates learning** (summarizing unfamiliar code, explaining syntax/APIs in context) and **reduces context switching** inside the IDE and CLI.
 - Know why preserving behavior during refactoring requires existing tests and explicit constraints ("retain all return values").
+:::
 
 ## Summary
 

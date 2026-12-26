@@ -1,14 +1,49 @@
 ---
 id: ghc-l-3.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: es
-title: "Ciclo de vida de una sugerencia de código desde el activador hasta el editor"
-summary: Visualice el ciclo de vida completo de una sugerencia de GitHub Copilot desde el activador de pulsación y el ensamblado del contexto hasta el enrutamiento de modelos, el filtrado, la renderización y la telemetría.
+title: Ciclo de vida de una sugerencia de código desde el activador hasta el editor
+summary: Visualice el ciclo de vida completo de una sugerencia de GitHub Copilot desde el activador de pulsación y el ensamblado del contexto
+  hasta el enrutamiento de modelos, el filtrado, la renderización y la telemetría.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - suggestion delivery
+  - feedback loop
+  - outbound flow
+- url: https://docs.github.com/en/copilot/concepts/models/overview
+  title: Models in GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot fusion
+  - auto model selection
+  - low latency
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions
+  title: Getting code suggestions in your IDE with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - grayed text
+  - tab
+  - inline suggestions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una desarrolladora sénior observa que las completaciones en línea a veces hacen una pausa de medio segundo, desaparecen ocasionalmente mientras escribe y se comportan de forma distinta al hacer una pregunta compleja de arquitectura en Chat frente a completar un bucle repetitivo. Pregunta cómo una sola pulsación de tecla se convierte en texto fantasma en pantalla, cómo decide Copilot qué modelo atiende una solicitud y qué telemetría regresa cuando acepta o edita una sugerencia. Usted debe explicar el ciclo de vida completo de las sugerencias de código.
+:::
 
 ## Lo que necesita saber
 
@@ -65,20 +100,25 @@ Siga los puntos de control del ciclo de vida si desea verificar el comportamient
 
 Los desarrolladores también pueden inspeccionar el canal de salida **GitHub Copilot** en VS Code (`View > Output > GitHub Copilot` o `GitHub Copilot Chat`) para observar los tiempos de solicitud, los registros de cancelación al escribir rápido y los detalles de selección de modelo sin exponer código fuera de la estación de trabajo.
 
-## Errores comunes
+:::predict Una sugerencia de Go se pausa en el cursor y luego aparece como texto fantasma; al escribir un carácter que no coincide, la sugerencia se cancela, mientras que un archivo excluido del repositorio no envía ninguna solicitud de completado. ¿Qué etapas del ciclo de vida explican estas observaciones?
 
+**Respuesta:** El cliente aplica un debounce al disparador y detiene el proceso localmente para un archivo excluido. En los demás casos, recopila el contexto, envía una solicitud para el procesamiento del modelo y muestra como texto fantasma una respuesta permitida; al escribir algo distinto, cancela la sugerencia anterior y puede iniciar un nuevo ciclo.
+:::
+
+:::warning Errores comunes
 - **Escribir de forma continua sin pausar y preguntarse por qué parpadea el texto fantasma**: Escribir rápido cancela las solicitudes en vuelo con rebote antes de completar la renderización; haga una breve pausa después de una cabecera de función o un comentario.
 - **Esperar que las sugerencias en línea se comporten como el modo Agente**: Las completaciones en línea realizan una predicción FIM de una sola pasada a partir del contexto abierto y no pueden ejecutar comandos de shell ni buscar en repositorios cerrados.
 - **Ignorar la relación entre elección de modelo y latencia**: Seleccionar un modelo de razonamiento pesado para programación interactiva aumenta el tiempo de respuesta y el consumo de créditos de IA frente a la selección automática de modelos o los modelos de programación de baja latencia.
 - **Olvidar que los archivos excluidos detienen el ciclo de vida localmente**: Cuando un archivo coincide con una exclusión de contenido, no se envía ninguna solicitud de completación para ese archivo y su contenido se omite en las solicitudes de otras pestañas.
 - **Confundir la telemetría de cancelación con errores**: Escribir rápido genera cancelaciones normales de solicitudes en los registros del IDE a medida que instantáneas de pulsaciones anteriores son reemplazadas por otras más recientes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Trace todos los pasos del **ciclo de vida de las sugerencias de código**: activador y comprobación de exclusión en el cliente, extracción de contexto local (FIM, pestañas abiertas), transporte HTTPS, proxy de Azure y filtros de seguridad entrantes, selección e inferencia del modelo, posprocesamiento saliente, renderización en el editor y bucle de retroalimentación de aceptación o rechazo.
 - Explique cómo funciona el **enrutamiento de modelos** (selección `Auto` de modelos, **Copilot Fusion**, modelos de completación de baja latencia, modelos de razonamiento, modelos de utilidad y modelos LTS de Business/Enterprise).
 - Contraste los ciclos de vida de completación en línea de una sola pasada con los ciclos de Chat multiturno y los ciclos iterativos de Agente con llamadas a herramientas.
 - Sepa por qué escribir rápido cancela solicitudes en vuelo previas durante el intervalo de rebote.
+:::
 
 ## Resumen
 

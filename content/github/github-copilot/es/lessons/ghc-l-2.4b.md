@@ -1,14 +1,42 @@
 ---
 id: ghc-l-2.4b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.4
 lang: es
 title: Auditoría de la actividad de Copilot y gestión de suscripciones con la REST API
-summary: Seguimiento de cambios de políticas y licencias mediante los registros de auditoría de la empresa y la organización, y automatización de la gestión de licencias de Copilot con GitHub REST API.
+summary: Seguimiento de cambios de políticas y licencias mediante los registros de auditoría de la empresa y la organización, y automatización
+  de la gestión de licencias de Copilot con GitHub REST API.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs
+  title: Reviewing audit logs for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - action:copilot
+  - actor:copilot
+  - 180 days
+- url: https://docs.github.com/en/rest/copilot/copilot-user-management
+  title: REST API endpoints for Copilot user management (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - get copilot seat information and settings for an organization
+  - manage_billing:copilot
+  - github copilot business
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Tras una auditoría de cumplimiento, el equipo de seguridad quiere informes semanales que muestren cada vez que se asignó o revocó una licencia de Copilot, cada cambio de configuración de políticas y cualquier actividad agentic en GitHub.com. Mientras tanto, el equipo de operaciones de TI quiere un script automatizado de incorporación que compruebe el total de licencias y asigne o quite licencias de Copilot Business para los equipos de ingeniería mediante API, en lugar de hacerlo desde la interfaz de GitHub. Necesitas combinar consultas del registro de auditoría con GitHub Copilot REST API.
+:::
 
 ## Lo que debes saber
 
@@ -106,20 +134,91 @@ curl -L -X DELETE \
 
 Al automatizar la recuperación de licencias, consulta `last_activity_at` de `/billing/seats` antes de revocar licencias para que los desarrolladores con permisos temporales se gestionen de acuerdo con la política de RR. HH. Además, conserva los eventos de auditoría en tu SIEM durante más de 180 días.
 
-## Errores habituales
+### Conciliar los registros antes de actuar sobre la facturación
 
+Un informe semanal debe distinguir lo que demuestra el registro de auditoría de lo que describe el endpoint de licencias. Un evento `copilot` puede demostrar que se produjo un evento de política o asignación. Una asignación por equipo puede mostrar un actor automatizado, por lo que el evento no siempre basta para atribuir una acción a una persona. La respuesta de licencias añade campos de asignación y actividad actuales, pero una fecha de actividad antigua es una señal para revisar, no una decisión automática de recuperar la licencia.
+
+En un flujo de incorporación o limpieza, mantenga separadas las fases de lectura y escritura. Primero recopile el resumen de la suscripción, las licencias asignadas y los eventos de pertenencia pertinentes. Aplique la regla documentada de la organización sobre permisos y recuperación a un conjunto de revisión sintético o aprobado. Solo entonces realice un cambio de asignación autorizado y acotado. Conserve el resultado de la solicitud y el evento de auditoría resultante para que el informe explique tanto la decisión como su efecto. No considere que una llamada a la API exitosa demuestra que la decisión de política fue adecuada.
+
+:::predict El registro de auditoría muestra un evento de asignación de licencia cuyo actor es un sistema automatizado, mientras que el endpoint de licencias indica `last_activity_at` de hace 92 días para una persona. ¿Puede atribuir la asignación a una persona o revocar la licencia basándose únicamente en esta evidencia?
+
+**Respuesta:** No. Los eventos de asignación por equipo pueden identificar el sistema o el flujo automatizado, no a la persona que cambió la pertenencia, y la inactividad por sí sola no demuestra que la política de RR. HH. permita revocar la licencia. Antes de actuar, contraste la evidencia de pertenencia al equipo con las reglas de la organización sobre permisos y recuperación.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-2.4b-audit-seat-review",
+  "type": "branch",
+  "title": "Revise la evidencia de licencias antes de cambiar el acceso",
+  "prompt": "Use registros sintéticos de auditoría y licencias para tomar una decisión administrativa que pueda revisarse.",
+  "trademark": "Ejercicio ilustrativo de administración y flujo de trabajo de GitHub Copilot con evidencia sintética.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un evento de asignación por equipo para `backend-platform` tiene `actor: github-actions[bot]`. El endpoint de licencias muestra una fecha antigua en `last_activity_at` para una persona, pero no se adjuntan eventos de pertenencia al equipo ni información sobre permisos. ¿Cuál es el siguiente paso defendible?",
+      "choices": [
+        {
+          "label": "Revocar la licencia de inmediato porque la actividad es antigua.",
+          "verdict": "avoid",
+          "outcome": "La antigüedad de la actividad por sí sola no indica si la persona está de permiso ni si las reglas de RR. HH. permiten recuperar la licencia.",
+          "explain": "Use la actividad como señal para revisar y aplique las reglas de la organización sobre permisos y recuperación antes de revocar."
+        },
+        {
+          "label": "Informe que `github-actions[bot]` fue la persona que asignó la licencia.",
+          "verdict": "avoid",
+          "outcome": "El campo de actor no identifica a una persona responsable de la decisión en esta asignación por equipo.",
+          "explain": "El evento de auditoría puede mostrar un flujo automatizado; no deduzca que ese actor es una persona."
+        },
+        {
+          "label": "Relacione la asignación con el evento de auditoría de pertenencia al equipo y revise la política aprobada sobre permisos y recuperación antes de hacer cambios.",
+          "verdict": "best",
+          "outcome": "Así se evita atribuir erróneamente el actor del sistema a una persona y se determina si la licencia puede ser objeto de una acción.",
+          "explain": "Los eventos de asignación por equipo pueden reflejar un actor automatizado; revise la evidencia de pertenencia y la política.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La persona dejó el equipo. Una revisión nueva de licencias confirma una asignación directa independiente, que ya no hay acceso por pertenencia al equipo y que no existe una cancelación pendiente. La política permite recuperar esta licencia. ¿Qué debe hacer el administrador y qué debe conservar?",
+      "choices": [
+        {
+          "label": "Eliminar todas las licencias asignadas al equipo y comprobar después si alguien se queja.",
+          "verdict": "avoid",
+          "outcome": "Eliminar las licencias de todo el equipo excede la evidencia y puede quitar el acceso a personas activas.",
+          "explain": "Limite la escritura a la cuenta revisada y a la acción aprobada."
+        },
+        {
+          "label": "Use un token con solo acceso `repo` y suponga que la solicitud tuvo éxito si no devuelve texto.",
+          "verdict": "avoid",
+          "outcome": "La operación de facturación documentada requiere permiso de administración de facturación, y una respuesta vacía por sí sola no demuestra que haya tenido éxito.",
+          "explain": "Use la autorización requerida y revise la respuesta y el evento de auditoría."
+        },
+        {
+          "label": "Programar la cancelación para ese nombre de usuario con acceso de escritura aprobado y conservar el registro de auditoría y el resultado de la API.",
+          "verdict": "best",
+          "outcome": "La acción se limita a la licencia identificada y deja evidencia que vincula la decisión con el registro.",
+          "explain": "Al eliminar a un usuario seleccionado se programa la cancelación al final del ciclo de facturación. Compruebe el estado pendiente y registre la fecha efectiva. La pertenencia a un equipo puede mantener el acceso de manera independiente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Buscar en el registro de auditoría los prompts locales de IDE de un desarrollador**: Las completions locales y los prompts de chat del IDE no se almacenan en el registro de auditoría de la empresa. Allí solo aparecen eventos de planes, políticas, licencias y agentes de GitHub.com.
 - **Usar un token que solo tenga el ámbito `repo` para los endpoints de facturación de Copilot**: Los endpoints de gestión de usuarios de Copilot requieren `manage_billing:copilot` (o `read:org` para llamadas de solo lectura) en los tokens clásicos, o permisos de **GitHub Copilot Business** en los tokens de granularidad fina.
 - **Suponer que la facturación de una licencia empieza con el primer inicio de sesión en el IDE**: La facturación comienza cuando se asigna la licencia, aunque el usuario nunca abra Copilot.
 - **Depender del registro de auditoría de GitHub de 180 días para cumplir requisitos de varios años**: Si no se configura la transmisión al SIEM, los eventos de más de 180 días caducan y desaparecen del registro de auditoría de GitHub.
 - **Enviar un payload `selected_users` en lugar de `selected_usernames`**: El endpoint `selected_users` espera la clave JSON `selected_usernames`, mientras que `selected_teams` espera `selected_teams`.
+:::
 
-## En qué se centra el examen
-
+:::exam-lens En qué se centra el examen
 - Conoce los calificadores del registro de auditoría (`action:copilot`, `action:copilot.cfb_seat_assignment_created`, `actor:Copilot`), el período de retención de **180 días**, la recomendación de transmitir los registros al SIEM y el hecho de que los prompts locales no se registran.
 - Recuerda los endpoints principales de Copilot REST API en `/orgs/{org}/copilot/billing` (`/billing`, `/billing/seats`, `/billing/selected_teams`, `/billing/selected_users`) y sus métodos HTTP.
 - Identifica los permisos necesarios para los tokens (`manage_billing:copilot`, `read:org` o los permisos de organización de granularidad fina **GitHub Copilot Business**).
 - Comprende que la facturación de una licencia de Copilot comienza al asignarla y se prorratea a mitad del ciclo.
+:::
 
 ## Resumen
 

@@ -1,14 +1,56 @@
 ---
 id: ghc-l-2.3b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.3
 lang: pt-br
 title: Revisão de código, Spaces, Spark, instruções personalizadas e arquivos de prompt
-summary: Padronize a qualidade do repositório com Copilot code review, Spaces, resumos de PR, instruções personalizadas, arquivos de prompt e comandos de barra do Chat, entendendo o ciclo de vida do Spark.
+summary: Padronize a qualidade do repositório com Copilot code review, Spaces, resumos de PR, instruções personalizadas, arquivos de prompt e
+  comandos de barra do Chat, entendendo o ciclo de vida do Spark.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
+  title: Using GitHub Copilot code review (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot code review
+  - fix with copilot
+  - comment
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces
+  title: About GitHub Copilot Spaces (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot spaces
+  - evergreen expert
+  - copilot free
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions
+  title: Custom instructions for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - personal instructions
+  - repository custom instructions
+  - organization custom instructions
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files
+  title: Prompt files for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - .prompt.md
+  - .github/prompts/
+  - standalone markdown templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de engenharia quer padronizar as revisões de pull requests, acelerar a integração de novos funcionários que leem microsserviços legados e uniformizar prompts de geração de testes no VS Code e no GitHub.com. Atualmente, os desenvolvedores colam as mesmas regras de estilo no Copilot Chat todas as manhãs, escrevem descrições vagas de PR e perguntam como o Copilot Spaces difere do chat normal ou como o GitHub Spark se encaixa na prototipagem. Você precisa padronizar o fluxo de trabalho da equipe com Copilot usando code review, Spaces, resumos de PR, instruções personalizadas, arquivos de prompt e comandos do Chat.
+:::
 
 ## O que você precisa saber
 
@@ -82,20 +124,34 @@ Review the selected endpoint or #file for:
 
 Por fim, crie um **Copilot Space** de propriedade da organização chamado `Payments Architecture`, anexe os repositórios dos serviços principais e as notas do runbook de incidentes em Markdown e conceda acesso `viewer` à organização de engenharia. Assim, os novos funcionários poderão fazer perguntas fundamentadas em arquivos ativos e sincronizados, sem interromper os engenheiros seniores.
 
-## Erros comuns
+### Dar a cada superfície de colaboração uma função clara
 
+As instruções personalizadas do repositório são adequadas para regras estáveis que devem se aplicar repetidamente, como runtime compatível, comando de build, restrições de log e forma de adicionar dependências. Arquivos de instruções específicos de caminhos podem adaptar essas regras a um subconjunto de arquivos. Um arquivo de prompt é mais adequado para uma lista de verificação pontual, como revisar um endpoint de API ou gerar um plano de testes. Ele deve declarar claramente as entradas da tarefa e evitar exemplos sensíveis. Nenhum desses mecanismos deve ser tratado como aplicação obrigatória: proteção de branches, CI, permissões e revisão humana continuam sendo os controles que determinam o que pode ser mesclado.
+
+Um Copilot Space pode reunir repositórios e notas selecionados como contexto compartilhado sobre um tema. Para um Space de integração, escolha repositórios e runbooks que o público pretendido tenha permissão para ver; depois, verifique se as fontes anexadas estão atualizadas e se o compartilhamento está limitado aos visualizadores pretendidos. O Space facilita fundamentar perguntas recorrentes em materiais da equipe, mas não substitui a verificação de uma afirmação no arquivo-fonte nem a aprovação de uma alteração de produção.
+
+Comentários de revisão e resumos de pull request também são entradas para um fluxo humano. Um resumo gerado deve ser conferido com o diff real antes da publicação. Os comentários de revisão devem ser avaliados quanto à correção e relevância, inclusive para saber se identificam um defeito real ou apenas repetem uma preferência de estilo. Autores devem manter precisa a descrição final e revisores devem conservar a responsabilidade de aprovação exigida pelo repositório.
+
+Spark é mencionado nesta lição como tema do ciclo de vida de um produto. Ao ensinar um status do ciclo de vida, use as datas e o anúncio oficial já citados na fonte do curso em vez de apresentar, sem verificação, um status histórico como atual. Na prática cotidiana, concentre-se nas distinções duradouras abordadas aqui: um Space fornece contexto selecionado, instruções oferecem orientação recorrente, arquivos de prompt fornecem modelos reutilizáveis de tarefas e revisão de código ou resumos apoiam um fluxo de pull request. Mantenha essas funções separadas para que um recurso de conveniência não se torne silenciosamente o limite de segurança da equipe.
+
+:::predict Evidência: a equipe repete as mesmas regras de SQL no chat, quer uma lista de verificação sob demanda para endpoints e pergunta se um resumo de IA de pull request pode satisfazer uma aprovação obrigatória. Quais ferramentas correspondem a essas necessidades?
+Resposta: coloque regras recorrentes nas instruções personalizadas do repositório ou específicas de caminho, use um arquivo de prompt para a lista de verificação do endpoint e mantenha a aprovação humana, pois um resumo gerado ou comentário de revisão não a substitui.
+:::
+
+:::warning Erros comuns
 - **Colocar prompts específicos de tarefas em `.github/copilot-instructions.md`**: Reunir todos os modelos de uso único nas instruções sempre ativas aumenta cada prompt de chat e dilui as orientações. Mova as tarefas sob demanda para `.github/prompts/*.prompt.md`.
 - **Digitar parte da descrição do PR antes de clicar em Copilot Summary**: O Copilot ignora o texto existente no campo de descrição do PR ao gerar o resumo. Comece com o campo vazio ou gere o resumo primeiro e depois adicione observações.
 - **Misturar repositórios privados de várias organizações em um único Space**: Misturar dados de organizações diferentes ou de limites entre espaços privados e organizacionais em um Space pode prejudicar a compatibilidade do chat no Copilot na nuvem.
 - **Presumir que o Copilot code review bloqueia merges por padrão**: Como o Copilot publica revisões `Comment` por padrão, as proteções de branch do repositório ainda exigem regras de aprovação humana.
 - **Usar o Copilot Chat para curiosidades que não envolvem programação ou fatos não verificados**: O Chat é voltado para tarefas de programação e está sujeito a resultados não determinísticos e limites do modelo.
+:::
 
-## Foco da prova
-
+:::exam-lens Foco da prova
 - Diferencie **instruções personalizadas** (sempre ativas e automáticas: pessoais, para todo o repositório em `.github/copilot-instructions.md`, específicas de caminho em `.github/instructions/*.instructions.md`, `AGENTS.md` e da organização) de **arquivos de prompt** (`.github/prompts/*.prompt.md`, invocados manualmente).
 - Saiba como funciona o **Copilot code review** (rótulos de gravidade, estado padrão de revisão `Comment`, `Fix with Copilot`, suporte a instruções personalizadas) e como os **resumos de PR** ignoram o texto de descrição existente.
 - Entenda o **Copilot Spaces** (contêineres de contexto com várias fontes sincronizadas, disponíveis em todos os planos, incluindo Free, e funções de compartilhamento para organizações e espaços pessoais) e o **GitHub Spark** (conceito de prototipagem de aplicativos em linguagem natural e sua transição para os fluxos de trabalho do Copilot).
 - Identifique os mecanismos de contexto do Copilot Chat (menções `@`, comandos de barra `/`, seleção de modelo e coleta de feedback).
+:::
 
 ## Resumo
 

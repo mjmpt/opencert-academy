@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An integration engineer needs Copilot to parse legacy telecom billing strings into a strict internal JSON schema, and later asks Copilot to generate a standard SQL health-check helper. For the standard health check, a plain one-line prompt produces clean code immediately. For the custom billing parser, plain instructions repeatedly misclassify optional discount codes and date formats. You need to explain when **zero-shot prompting** is enough and how **one-shot** and **few-shot prompting** resolve format and edge-case ambiguity.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,91 @@ Similarly, inside a unit test file, writing two concrete test methods acts as fe
 
 When you later standardize a few-shot prompt that the whole team repeats across sprints, save it inside `.github/prompts/` as a `.prompt.md` template rather than retyping the examples in every new chat session. That preserves consistency across engineers while keeping individual chat prompts short and fast.
 
-## Common pitfalls
+### Keep examples representative and bounded
 
+The usefulness of one-shot or few-shot context depends on the examples matching the rule, not on their volume. For the billing format, the empty trailing field and negative credit memo are materially different from another ordinary positive invoice. Include those cases with one normal example, and make each expected object use the same field names and types. If two examples disagree about whether an absent discount becomes `null` or an empty string, the prompt teaches conflicting behavior.
+
+Use synthetic identifiers and amounts. Include the malformed delimiter rule as a direct requirement because examples alone may not demonstrate every invalid shape. After generation, retain the input/output pairs as test cases or convert them into a test that asserts the exact object. That turns prompt context into repeatable verification rather than relying on a chat transcript. For the standard health handler, a concise zero-shot instruction remains appropriate because its expected status and JSON response are already explicit.
+
+:::predict A zero-shot prompt keeps misreading the optional trailing discount field in billing strings, while a standard Go health-check request already produces the expected handler. Which prompting method fits each task, and what evidence should its examples include?
+
+**Answer:** Keep zero-shot for the standard health-check idiom. Use few-shot examples for the custom parser, showing normal, empty optional, and negative credit-memo cases with their exact output shapes; then verify the generated behavior with tests.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-4.1b-billing-prompt-shots",
+  "type": "branch",
+  "title": "Choose examples for the billing parser",
+  "prompt": "Use the known input ambiguity to select a prompt and a verification set.",
+  "trademark": "Illustrative GitHub Copilot administration and workflow exercise using synthetic evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The standard Go health-check handler already matches its expected response with a direct request. The billing parser still confuses an empty optional discount field with a missing delimiter. Which prompting approach fits the parser?",
+      "choices": [
+        {
+          "label": "Use a concise few-shot prompt with normal, empty-discount, and negative credit-memo input/output pairs.",
+          "verdict": "best",
+          "outcome": "The examples make delimiter count, null mapping, and negative amount behavior explicit.",
+          "explain": "Representative diverse cases reduce ambiguity better than broad prose.",
+          "next": "second"
+        },
+        {
+          "label": "Keep zero-shot for both tasks and repeat “handle the format carefully.”",
+          "verdict": "avoid",
+          "outcome": "The parser ambiguity is structural; repeating a general instruction does not show the exact output shape.",
+          "explain": "Use direct prompting for a standard idiom and examples for the custom format."
+        },
+        {
+          "label": "Provide twenty nearly identical normal invoices and no edge cases.",
+          "verdict": "avoid",
+          "outcome": "A redundant happy-path set can crowd context while leaving the exact ambiguous case unspecified.",
+          "explain": "Choose a small varied set that covers normal and boundary behavior."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The parser output now matches all three examples. What should the team do before adopting the implementation?",
+      "choices": [
+        {
+          "label": "Treat the generated output as correct because the examples were included.",
+          "verdict": "avoid",
+          "outcome": "A prompt does not prove that the implementation parses every relevant input correctly.",
+          "explain": "Verify the resulting code with executable checks."
+        },
+        {
+          "label": "Replace the synthetic examples with real customer billing lines for realism.",
+          "verdict": "avoid",
+          "outcome": "Real customer records are unnecessary and increase data exposure.",
+          "explain": "Keep the prompt examples synthetic and representative."
+        },
+        {
+          "label": "Add or run deterministic tests for those cases and inspect error handling for malformed delimiters.",
+          "verdict": "best",
+          "outcome": "The examples guide generation, while tests verify behavior and expose malformed-input handling.",
+          "explain": "Few-shot examples are context, not runtime proof."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using few-shot prompts with inconsistent examples**: If Example 1 returns `undefined` for missing fields and Example 2 returns `null`, Copilot produces unpredictable output.
 - **Stuffing 20 nearly identical examples into a prompt**: Redundant examples burn tokens and dilute attention without teaching new edge cases; prefer 3 to 4 distinct boundary cases.
 - **Sticking to zero-shot after two failed retries**: If Copilot misunderstands a custom date or CSV format twice, stop rephrasing adjectives and add concrete input/output examples.
 - **Forgetting to include negative or error examples**: Showing only valid inputs causes Copilot to omit validation or invent silent fallbacks on malformed data.
 - **Hardcoding real customer records as few-shot examples**: Always synthesize anonymized sample inputs when demonstrating formats in prompts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define and differentiate **zero-shot** (no examples, relies on pre-trained patterns + code context), **one-shot** (single reference example), and **few-shot** (multiple input/output examples) prompting.
 - Choose the appropriate technique for a scenario: zero-shot for standard idioms vs few-shot for strict schemas, multi-format parsing, or custom team conventions.
 - Recognize that providing **unit tests** or attaching an exemplar `#file` serves as effective few-shot/one-shot context.
 - Understand the balance between example coverage (covering valid and error boundaries) and token context budget.
+:::
 
 ## Summary
 

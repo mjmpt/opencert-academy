@@ -1,14 +1,49 @@
 ---
 id: ghc-l-5.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.2
 lang: es
-title: "Generación de pruebas unitarias e integración, casos límite y aserciones"
-summary: Use GitHub Copilot para crear pruebas unitarias, de integración y de extremo a extremo, detectar casos límite ocultos, simular dependencias y escribir aserciones precisas.
+title: Generación de pruebas unitarias e integración, casos límite y aserciones
+summary: Use GitHub Copilot para crear pruebas unitarias, de integración y de extremo a extremo, detectar casos límite ocultos, simular dependencias
+  y escribir aserciones precisas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/write-tests
+  title: Writing tests with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - unit and integration tests
+  - edge cases
+  - bankaccount
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests
+  title: Generating unit tests (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /tests
+  - success and failure
+  - edge cases
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects
+  title: Creating mock objects (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - mock object
+  - vitest
+  - /tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de pagos lanza un nuevo servicio `BankAccount` y de pago, pero la cobertura de código está en el 32% y la CI carece de pruebas para importes cero, límites de sobregiro, fallos simulados de base de datos y renderizado de errores en la interfaz. Cuando un desarrollador ejecuta `/tests` sin detalles, Copilot genera tres pruebas triviales de ruta feliz que omiten todas las ramas de fallo. Usted debe guiar al equipo para generar pruebas exhaustivas unitarias, de integración y de extremo a extremo con Copilot, incluyendo casos límite, mocks y aserciones significativas.
+:::
 
 ## Lo que necesita saber
 
@@ -112,20 +147,32 @@ Using Playwright and following #file:tests/e2e/cart.spec.ts, write an E2E test f
 
 Ejecute `pytest` y `npx playwright test` en el terminal (o deje que el modo Agente los ejecute tras su aprobación) e inspeccione las brechas de cobertura.
 
-## Errores comunes
+### Diagnóstico guiado: convertir una suite de pruebas en verde en evidencia
 
+Una suite de pruebas generada puede ser sintácticamente válida y aun así dejar ramas importantes sin probar. En el ejemplo de BankAccount, probar depósitos positivos y retiros por debajo del saldo no establece el comportamiento para cero, un importe negativo, un retiro del saldo exacto ni un sobregiro. Revisa la implementación y enumera cada condición que cambie el resultado. Para cada condición, identifica una prueba con una aserción que fallaría si se invirtiera o eliminara el comportamiento.
+
+Mantén los resultados esperados independientes del código generado por Copilot. Los mensajes de excepción exactos de la lección provienen de la clase proporcionada. Afirma esos mensajes solo cuando el texto forme parte del contrato previsto; de lo contrario, afirmar el tipo de excepción puede ser menos frágil. En las pruebas de integración, distingue el límite simulado de la lógica de la aplicación que se está ejercitando. Un fallo simulado de base de datos aún debe verificar la respuesta del servicio, mientras que una prueba de integración debe dejar suficiente enrutamiento o serialización real para detectar errores de conexión.
+
+En TDD, revisa las aserciones antes de pedirle a Copilot que implemente la función. Una prueba que solo dice que un resultado no es None ofrece poca orientación. Indica los saldos, códigos de estado o categorías de error exactos cuando sean importantes. Ejecuta primero las pruebas nuevas contra la implementación actual y luego comprueba si cada fallo señala un comportamiento realmente ausente, en lugar de una expectativa generada incorrecta. El resultado de la prueba es evidencia sobre el código y las aserciones en conjunto, así que hay que revisar ambos.
+
+:::predict Evidencia: la suite generada para BankAccount tiene tres pruebas aprobadas, todas de depósitos positivos y retiros; no afirma nada sobre deposit(0), el retiro del saldo completo ni el sobregiro. ¿El resultado en verde demuestra la cobertura de los casos límite solicitados?
+No. Solo demuestra que pasaron las aserciones del caso normal. Agrega los casos límite y de error indicados, con aserciones derivadas del contrato de la clase, y luego comprueba si cada prueba detectaría un cambio en el límite.
+:::
+
+:::warning Errores comunes
 - **Ejecutar `/tests` sin nombrar el framework ni escenarios de fallo**: Los prompts `/tests` sin restricciones suelen elegir por defecto otro ejecutor de pruebas o probar únicamente entradas válidas.
 - **Aceptar aserciones débiles (`assert result is not None`)**: Las aserciones débiles pasan incluso cuando los valores son erróneos; solicite aserciones exactas de valor, código de estado y mensaje de excepción.
 - **Generar pruebas contra código con errores y confiar en ejecuciones en verde**: Si Copilot deduce las aserciones a partir de líneas de implementación defectuosas, las pruebas consolidan el error; verifique las salidas esperadas de forma independiente según los requisitos.
 - **Abusar de los mocks dentro de pruebas de integración**: Simular cada capa interna en una prueba de integración oculta fallos reales de serialización, SQL o enrutamiento; reserve los mocks para los límites externos.
 - **Olvidar preguntar a Copilot qué casos límite *faltan***: Tras generar pruebas, lance un prompt de seguimiento preguntando qué condiciones de frontera o rutas de fallo siguen sin probarse.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Use Copilot (`/tests`, Chat, modo Agente, comentarios en línea) para generar **pruebas unitarias**, **objetos simulados (mocks)** y **pruebas de integración / E2E** (como Playwright).
 - Redacte prompts de prueba que especifiquen el framework de pruebas, **rutas de éxito y de fallo**, **casos límite y de frontera** (cero, negativo, máximo exacto, nulo) y **aserciones estrictas de excepciones y valores**.
 - Explique cómo funciona **TDD con Copilot** (escribir y revisar primero pruebas unitarias como contexto ejecutable antes de generar la implementación).
 - Identifique por qué las aserciones de prueba generadas por IA deben seguir siendo revisadas por los desarrolladores frente a los requisitos del negocio.
+:::
 
 ## Resumen
 

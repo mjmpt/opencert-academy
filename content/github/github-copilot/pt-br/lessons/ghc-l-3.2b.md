@@ -1,14 +1,49 @@
 ---
 id: ghc-l-3.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: pt-br
-title: "Limitações dos LLMs e do GitHub Copilot"
-summary: Entenda as limitações arquiteturais e práticas dos grandes modelos de linguagem e do GitHub Copilot, incluindo limites de contexto, datas de corte de treinamento, stacks raras e não determinismo.
+title: Limitações dos LLMs e do GitHub Copilot
+summary: Entenda as limitações arquiteturais e práticas dos grandes modelos de linguagem e do GitHub Copilot, incluindo limites de contexto, datas
+  de corte de treinamento, stacks raras e não determinismo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - context window
+  - measured in tokens
+  - accumulates
+- url: https://docs.github.com/en/copilot/responsible-use/chat
+  title: 'Application card: GitHub Copilot Chat (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - not designed to answer non-coding questions
+  - primary supported language
+  - english
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/5-github-copilot-large-language-models
+  title: GitHub Copilot Large Language Models (LLMs) (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - large language models
+  - fine-tuning
+  - training data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma implanta o GitHub Copilot para dois grupos: um squad de frontend web usando TypeScript e React e um squad de firmware embarcado usando um dialeto C proprietário interno além de um novo SDK de RTOS lançado no mês passado. O squad de frontend obtém boas sugestões, enquanto o squad de firmware relata funções de API inventadas, respostas inconsistentes entre execuções e o Copilot esquecendo requisitos mencionados 20 mensagens antes em uma longa conversa de depuração. Você precisa explicar as limitações técnicas concretas dos LLMs e do Copilot e como as equipes contornam essas limitações.
+:::
 
 ## O que você precisa saber
 
@@ -76,20 +111,91 @@ No VS Code, observe o pequeno círculo de janela de contexto próximo à caixa d
 
 Terceiro, lembre-se de que o Copilot Chat não é um oráculo de propósito geral fora do desenvolvimento de software e funciona com maior confiabilidade com prompts técnicos claros em inglês (preservando identificadores de produto e código com precisão).
 
-## Armadilhas comuns
+### Transforme uma limitação do modelo em um fluxo de trabalho revisável
 
+As equipes de frontend e firmware têm evidências diferentes disponíveis. Uma pilha TypeScript e React amplamente representada ainda pode receber sugestões incorretas, enquanto um dialeto C proprietário e um SDK RTOS recente dão ao modelo menos material conhecido para prever. Em ambos os casos, quem revisa deve comparar a sugestão com as interfaces e os testes do repositório, em vez de tratar fluência como evidência. Na tarefa de firmware, a fonte de verdade é a referência versionada do SDK e as regras documentadas do projeto para alocação e valores de retorno.
+
+Mantenha o prompt pequeno o suficiente para preservar essas regras. Anexe a função com falha, o cabeçalho relevante e o erro conciso do compilador ou teste. Se o indicador de contexto estiver quase cheio, resuma o estado relevante e inicie uma conversa focada, em vez de levar registros não relacionados adiante. Após a implementação, execute os testes determinísticos e as verificações estáticas do projeto. Esse fluxo aborda a perda de contexto e as lacunas de treinamento sem afirmar que o modelo possa certificar por conta própria a segurança de concorrência, a segurança de memória ou o comportamento de dispositivos em produção.
+
+:::predict Em uma longa conversa sobre firmware, o indicador de contexto está quase cheio após vários logs de compilação, e o Copilot esqueceu uma restrição RTOS inicial. O SDK foi lançado no mês passado e não aparece nos arquivos abertos. Quais duas limitações estão visíveis e o que a equipe deve fornecer?
+
+**Resposta:** A janela de contexto finita pode deixar de incluir restrições iniciais, e lacunas relacionadas ao corte de treinamento ou a APIs raras podem levar à invenção de chamadas do SDK. Inicie uma conversa focada com evidências mínimas e forneça as assinaturas atuais e autorizadas do SDK em um arquivo de instruções aplicável ou em uma referência aberta; depois, verifique o comportamento com testes.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-3.2b-firmware-context-recovery",
+  "type": "branch",
+  "title": "Recupere o contexto ausente do firmware",
+  "prompt": "Use as evidências da janela de contexto e do SDK para escolher a próxima etapa, com escopo limitado.",
+  "trademark": "Exercício ilustrativo de administração e fluxo de trabalho do GitHub Copilot com evidências sintéticas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O indicador de contexto está quase cheio depois de vários logs de compilação extensos. O Copilot deixou de fora o requisito inicial de não alocar heap em manipuladores de interrupção. Qual ação recupera melhor essa restrição antes da próxima solicitação?",
+      "choices": [
+        {
+          "label": "Continue acrescentando mais logs à mesma conversa para repetir o requisito antigo no histórico.",
+          "verdict": "avoid",
+          "outcome": "Mais histórico disputa o mesmo orçamento finito de contexto e não restaura de forma confiável a restrição ausente.",
+          "explain": "Reduza o contexto acumulado e reafirme o requisito importante na solicitação ativa."
+        },
+        {
+          "label": "Peça ao Copilot para inferir a restrição pelo nome do SDK proprietário.",
+          "verdict": "avoid",
+          "outcome": "As limitações de linguagens raras e bibliotecas privadas descritas nesta lição significam que o modelo pode não conhecer a regra apenas pelo nome.",
+          "explain": "Forneça explicitamente a restrição e a interface autorizadas."
+        },
+        {
+          "label": "Inicie uma conversa focada na função com falha e no cabeçalho de status relevante, e reafirme a restrição de não alocação.",
+          "verdict": "best",
+          "outcome": "A nova solicitação contém pouco contexto relevante e deixa explícita a regra crítica.",
+          "explain": "Um contexto novo e mínimo ajuda quando o histórico extenso deslocou uma restrição inicial.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A assinatura atual do novo SDK não está presente no snapshot de treinamento do modelo nem no contexto aberto. O que a equipe deve acrescentar antes de solicitar a implementação?",
+      "choices": [
+        {
+          "label": "Escreva uma solicitação mais longa afirmando que a API é óbvia.",
+          "verdict": "avoid",
+          "outcome": "Chamar de óbvia uma API indisponível ou proprietária não fornece sua assinatura nem seu contrato.",
+          "explain": "Anexe a referência real ou exemplos, em vez de confiar nessa afirmação."
+        },
+        {
+          "label": "Peça uma resposta confiante sem mencionar a versão do SDK.",
+          "verdict": "avoid",
+          "outcome": "Confiança não resolve a incerteza da versão nem comprova que a chamada presumida existe.",
+          "explain": "Indique o SDK de destino e forneça sua interface compatível atual."
+        },
+        {
+          "label": "A assinatura atual e autorizada da API e as instruções locais aplicáveis; depois, testes para o comportamento esperado.",
+          "verdict": "best",
+          "outcome": "O prompt fornece evidências atuais, e a implementação ainda precisa passar por verificações determinísticas.",
+          "explain": "Forneça referências atuais para compensar lacunas de corte de treinamento e verifique o comportamento em execução de forma independente."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Permanecer em uma única conversa de 50 turnos para vários recursos**: Logs de build acumulados e trechos de código antigos empurram regras iniciais para fora da janela de contexto e inflam o uso de créditos de IA.
 - **Presumir que o Copilot conhece automaticamente bibliotecas privadas da empresa em outros repositórios**: A menos que estejam conectados via Spaces, MCP ou guias abertas, o Copilot tem visibilidade zero sobre repositórios separados.
 - **Esperar respostas idênticas para prompts idênticos**: O não determinismo significa que arquivos de prompt e custom instructions orientam o estilo, enquanto testes automatizados devem verificar o comportamento todas as vezes.
 - **Usar o Copilot Chat para consultoria comercial ou jurídica fora de código**: O Copilot Chat é explicitamente limitado para fora de tópicos não relacionados a programação e não substitui especialistas jurídicos, de conformidade ou de domínio.
 - **Ignorar a seleção de modelo ao alternar entre raciocínio profundo e conclusão rápida**: Escolher um modelo pequeno e rápido de conclusão para raciocínio complexo de arquitetura entre vários arquivos aumenta erros, enquanto modelos pesados de raciocínio adicionam latência a edições simples.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar os componentes que competem dentro de uma **janela de contexto de tokens** (instruções do sistema, esquemas de ferramentas, prompts do usuário, respostas do modelo, saídas de ferramentas) e por que sessões longas degradam a precisão.
 - Explicar **cortes de dados de treinamento**, **inclinação por linguagem/framework**, **pontos cegos entre repositórios** e **não determinismo**.
 - Reconhecer o escopo pretendido do Copilot Chat (tarefas de programação, inglês como idioma principal suportado) e por que os LLMs não conseguem verificar o comportamento em tempo de execução sem executar testes ou ferramentas.
 - Selecionar a solução certa para cada limitação (`/new` ou `/context` para esgotamento da janela, exemplos few-shot ou custom instructions para SDKs raros, Spaces ou MCP para contexto externo).
+:::
 
 ## Resumo
 

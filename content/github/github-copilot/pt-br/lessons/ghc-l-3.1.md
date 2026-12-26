@@ -1,14 +1,48 @@
 ---
 id: ghc-l-3.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.1
 lang: pt-br
 title: Tratamento, fluxo e compartilhamento de dados nos planos do Copilot
-summary: Acompanhe como o GitHub Copilot transmite, armazena e retém prompts, contexto de código e histórico de sessões nos planos Individual, Business e Enterprise.
+summary: Acompanhe como o GitHub Copilot transmite, armazena e retém prompts, contexto de código e histórico de sessões nos planos Individual,
+  Business e Enterprise.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data
+  title: GitHub Copilot data (Microsoft Learn)
+  checked: 2026-12-23
+  expect:
+  - depends on your copilot plan and settings
+  - retention periods can change
+- url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
+  title: About GitHub Copilot session data (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - session-state
+  - ephemeral environment
+  - cloud sessions
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot free
+  - copilot business
+  - copilot enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Durante uma revisão de proteção de dados em um prestador de serviços de saúde europeu, o Encarregado de Proteção de Dados faz três perguntas antes de aprovar o GitHub Copilot Business: o GitHub mantém trechos de código-fonte proprietário enviados pelo VS Code para treinar futuros foundation models? Por que as conversas do Copilot Chat no GitHub.com continuam visíveis por vários dias, enquanto as conclusões no IDE não ficam visíveis? E onde o Copilot CLI armazena os registros locais das sessões nos laptops dos desenvolvedores? Você precisa de um mapa claro do fluxo e da retenção de dados nos diferentes planos e interfaces.
+:::
 
 ## O que você precisa saber
 
@@ -63,20 +97,85 @@ copilot config
 
 Terceiro, verifique a separação de endpoints nas redes corporativas. Como o Copilot separa endpoints por SKU, os administradores de rede podem consultar a referência da lista de permissões do Copilot e garantir que os firewalls corporativos encaminhem tráfego somente para licenças regidas por políticas empresariais, e não para contas pessoais.
 
-## Armadilhas comuns
+:::predict Uma conclusão de código IDE de Business não é mantida por padrão segundo a política descrita, mas `~/.copilot/session-state/` contém registros locais da CLI e um log de sessão na nuvem baseado em Actions continua visível para leitores do repositório. Qual dessas observações contradiz a declaração de que os dados não são usados para treinamento?
 
+**Resposta:** Nenhuma. O treinamento de modelos, a retenção de prompts pelo serviço, o armazenamento local de sessões e os logs de sessão na nuvem visíveis no repositório são categorias de dados distintas. Segundo a política padrão, os dados de Business e Enterprise não são usados para treinar modelos fundacionais, mas isso não significa que todos os registros de sessão estejam ausentes.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-3.1-session-retention-review",
+  "type": "branch",
+  "title": "Separe o treinamento de dados do armazenamento de sessões",
+  "prompt": "Classifique cada registro fornecido por categoria de dados antes de responder à análise de privacidade.",
+  "trademark": "Exercício ilustrativo de administração e fluxo de trabalho do GitHub Copilot com evidências sintéticas.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Uma pessoa usuária de Business tem uma conclusão IDE sem retenção padrão pelo serviço, um arquivo de sessão local da CLI em `~/.copilot/session-state/` e um log de sessão na nuvem baseado em GitHub Actions visível para leitores do repositório. O que a pessoa responsável pela análise deve declarar?",
+      "choices": [
+        {
+          "label": "Os registros de sessão locais e do Actions comprovam que os dados de Business são usados para treinar modelos fundacionais.",
+          "verdict": "avoid",
+          "outcome": "A persistência da sessão e o treinamento de modelos são questões de dados diferentes; portanto, esses registros não comprovam uso para treinamento.",
+          "explain": "Mantenha separados o treinamento, a retenção pelo serviço e os registros de sessão."
+        },
+        {
+          "label": "Não existe registro de sessão porque as conclusões IDE não são mantidas por padrão.",
+          "verdict": "avoid",
+          "outcome": "Essa afirmação aplica incorretamente uma regra de retenção de conclusões IDE ao armazenamento local e na nuvem de sessões.",
+          "explain": "Verifique a superfície e o tipo de registro de cada item."
+        },
+        {
+          "label": "Os registros podem existir conforme as regras de armazenamento descritas e, ao mesmo tempo, os dados de Business e Enterprise permanecerem fora do treinamento segundo a política padrão.",
+          "verdict": "best",
+          "outcome": "Essa conclusão mantém a distinção indicada sem afirmar que todos os dados de sessão estão ausentes.",
+          "explain": "A declaração de política diz respeito ao treinamento; a persistência local e na nuvem de sessões segue regras separadas.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O DPO pergunta se os prompts locais da CLI aparecerão no log de auditoria empresarial. O que a orientação de implantação deve dizer?",
+      "choices": [
+        {
+          "label": "Pesquise o texto do prompt no log de auditoria e trate a ausência de resultados como prova de que não existe arquivo local.",
+          "verdict": "avoid",
+          "outcome": "O log de auditoria não captura prompts locais; por isso, uma pesquisa não determina se há arquivos de sessão na estação de trabalho.",
+          "explain": "Use o local de armazenamento e os controles relevantes para a superfície."
+        },
+        {
+          "label": "Abra o arquivo de sessão e cole seu conteúdo no chamado de auditoria.",
+          "verdict": "avoid",
+          "outcome": "O conteúdo da sessão pode conter prompts e código; copiá-lo para um chamado cria exposição desnecessária.",
+          "explain": "Documente o local e os controles aplicáveis sem reproduzir conteúdo sensível da sessão."
+        },
+        {
+          "label": "Não espere encontrar prompts locais da CLI nesse log de auditoria; verifique separadamente o armazenamento local de sessões e aplique os controles indicados para as estações de trabalho.",
+          "verdict": "best",
+          "outcome": "Isso corresponde à separação entre arquivos de sessão locais e eventos de auditoria empresariais.",
+          "explain": "Logs de auditoria, estado local de sessões e histórico de sessões na nuvem são registros distintos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Aplicar a regra do IDE a todas as interfaces**. Confira o plano, o recurso e a categoria de dados antes de definir um prazo. Consulte a política vigente para histórico na Web e no celular.
 - **Supor que os arquivos locais em `~/.copilot/session-state/` aparecem no log de auditoria empresarial**: Os arquivos locais de sessão do CLI e do IDE permanecem na estação de trabalho do desenvolvedor (ou no armazenamento pessoal sincronizado) e não aparecem no log de auditoria empresarial.
 - **Permitir que desenvolvedores trabalhem com contas pessoais Copilot Free/Pro em repositórios da empresa**: Contas pessoais não herdam as garantias corporativas de não treinamento, as exclusões de conteúdo nem os bloqueios de políticas, a menos que sejam substituídas por licenças Business ou Enterprise.
 - **Confundir sessões em cloud sandboxes com sessões do GitHub Actions**: Sessões na nuvem executadas pelo Actions são compartilhadas por padrão com colaboradores do repositório, enquanto sessões em cloud sandboxes não são compartilhadas por padrão.
 - **Supor que a adesão a preview features mantém os mesmos SLAs de GA**: Preview features podem ter termos ou comportamentos diferentes; avalie-as antes de habilitá-las em toda a organização.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Distinga o tratamento padrão de entradas e saídas do IDE, das outras interfaces, do estado local da sessão e dos dados de uso em Business e Enterprise.
 - Saiba que prompts e trechos de código do Business e do Enterprise **não** são usados para treinar os foundation models do GitHub e que assinantes do Individual controlam o compartilhamento nas configurações pessoais de desativação.
 - Diferencie onde ficam os dados de sessão (`~/.copilot/session-state/` localmente, runners efêmeros do Actions ou cloud sandboxes retomáveis).
 - Entenda por que a governança corporativa combina licenças Business/Enterprise com controles de rede/firewall para bloquear planos pessoais do Copilot não gerenciados.
+:::
 
 ## Resumo
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise administrator manages three GitHub organizations under one GitHub Enterprise Cloud account: `core-payments`, `internal-tools`, and `sandbox-labs`. Compliance requires blocking suggestions matching public code everywhere, keeping MCP servers disabled in `core-payments` while allowing `sandbox-labs` to test them, enabling Copilot code review even for contractors without an individual Copilot seat, and preventing preview features from appearing in production teams' IDEs. You need to configure enterprise and organization policies accurately.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,25 @@ Second, configure `core-payments` (**Organization Settings > Copilot > Policies*
 
 Third, verify policy inheritance on a test account in `core-payments` by opening VS Code and checking that preview features and MCP tools remain unavailable while pull requests opened by an unlicensed teammate still trigger Copilot code review.
 
-## Common pitfalls
+:::predict `core-payments` is configured with enterprise-enforced public-code matching set to Disabled; `sandbox-labs` needs MCP testing, and production teams must not see editor previews. Which settings belong at enterprise level, and which remain organization choices?
 
+**Answer:** Keep public-code matching Disabled at enterprise level so organizations cannot relax it. Set MCP to Let organizations decide, then leave it Disabled in `core-payments` and enable it only for `sandbox-labs`. Keep editor previews disabled for production organizations.
+:::
+
+:::warning Common pitfalls
 - **Setting `Copilot in GitHub Mobile` to Enabled while `Copilot in the cloud` is Disabled**: Because Mobile is a child policy of `Copilot in the cloud`, users still lose mobile access unless both policies are enabled.
 - **Expecting org owners to override an enterprise `Enabled` or `Disabled` choice**: Only `Let organizations decide` permits organization-level customization.
 - **Assuming `Copilot CLI` policy also controls `The GitHub Copilot app`**: GitHub manages those two surfaces with separate policies.
 - **Leaving Copilot code review billing on individual licenses**: If members use personal credits or lack a Copilot license, reviews stop when credits deplete or skip unlicensed PR authors unless the organization pays and enables reviews without a license.
 - **Assuming two orgs in the same enterprise pick the strictest setting**: Within the same enterprise, conflicting org policies usually resolve to the *least* restrictive setting, whereas cross-enterprise conflicts resolve to the *most* restrictive setting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the three enterprise policy options (**Enabled**, **Disabled**, **Let organizations decide**) and conflict resolution rules (least restrictive across orgs in the same enterprise vs most restrictive across separate enterprises).
 - Sequence the steps to enable **Copilot code review** for all PRs, including enabling AI credit paid usage, billing to the organization, and turning on **Allow reviews without a Copilot license**.
 - Recognize surface-specific policies (`Copilot in GitHub.com`, `Opt in to preview features`, `Opt in to user feedback collection`, `Copilot in the cloud` and its `Copilot in GitHub Mobile` child policy, `MCP servers in Copilot`, separate CLI vs app policies).
 - Check the supported surfaces matrix when deciding where a policy applies (IDEs, cloud sandbox, GitHub Actions, CLI, Copilot app, code review).
+:::
 
 ## Summary
 

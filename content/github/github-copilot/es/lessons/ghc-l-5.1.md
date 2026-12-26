@@ -1,14 +1,49 @@
 ---
 id: ghc-l-5.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.1
 lang: es
-title: "Generación de código, refactorización, documentación y reducción de cambios de contexto"
-summary: Use GitHub Copilot para generar código repetitivo, refactorizar funciones ilegibles, redactar documentación y mantener el ritmo en bases de código desconocidas.
+title: Generación de código, refactorización, documentación y reducción de cambios de contexto
+summary: Use GitHub Copilot para generar código repetitivo, refactorizar funciones ilegibles, redactar documentación y mantener el ritmo en bases
+  de código desconocidas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability
+  title: Improving code readability and maintainability (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - descriptive variable names
+  - nested logic
+  - code readability
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-design-patterns
+  title: Refactoring code to use design patterns (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - design patterns
+  - maintainable
+  - factory
+- url: https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/
+  title: Developer use cases for AI with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - productivity
+  - software development lifecycle
+  - github copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una ingeniera full-stack recién contratada hereda un servicio sin documentar de 4,000 líneas en Python y TypeScript con cadenas `if/else` profundamente anidadas, parámetros crípticos de una sola letra (`a`, `b`, `c`) y cero docstrings de API. Cada vez que necesita entender una expresión regular desconocida, seguir la traza de un módulo o redactar una sección del README, alterna entre diez pestañas del navegador y pierde impulso. Usted debe demostrar cómo GitHub Copilot acelera la generación de código, la refactorización, la documentación y el aprendizaje de la base de código mientras mantiene a los desarrolladores concentrados dentro de su espacio de trabajo.
+:::
 
 ## Lo que necesita saber
 
@@ -107,19 +142,31 @@ def calculate_discounted_total(
 
 A continuación, ejecute `grep -rn "calc(" src/ tests/` (o pida al modo Agente o Edit que actualice los invocadores en el conjunto de trabajo) y vuelva a ejecutar `pytest` para verificar que cada invocador y prueba pasan.
 
-## Errores comunes
+### Diagnóstico guiado: comprobar el comportamiento antes de aceptar una refactorización
 
+Una refactorización tiene éxito solo si mejora la estructura sin cambiar el contrato. En el ejemplo, calc(a,b,c,d) tiene ramas cuyo comportamiento depende de None, valores positivos, la categoría vip y la ruta alternativa. Una función generada llamada calculate_discounted_total puede parecer más clara y, aun así, tratar cero como un valor ausente, aplicar un descuento a un cliente que no es vip o cambiar el valor devuelto en la ruta alternativa. Revisa las condiciones de las ramas antiguas y anota los resultados esperados antes de comparar las versiones.
+
+Una tabla de comportamiento vuelve concreta la revisión. Incluye una entrada None, cero, un importe positivo para un cliente VIP, un importe positivo para alguien que no sea VIP y cualquier caso negativo que acepte la función actual. Anota el resultado anterior para cada caso y luego ejecuta ambas implementaciones con las mismas entradas. Si se deben rechazar importes negativos, ese es un cambio de comportamiento distinto y debe proponerse y probarse de forma explícita, no ocultarse dentro de una limpieza. Busca los sitios que llaman a la función antes de renombrarla o cambiar el orden de los parámetros.
+
+La misma disciplina se aplica a los comentarios y la documentación generados. Un docstring debe describir lo que hace el código ahora, incluidas las excepciones y el comportamiento en los límites, no lo que se pretende que haga un diseño propuesto. Después de refactorizar, inspecciona el diff, ejecuta la suite existente y agrega pruebas específicas para las ramas que no tenían cobertura. Una suite en verde solo es evidencia útil en la medida en que sus aserciones codifiquen requisitos independientes de la implementación generada.
+
+:::predict Evidencia: calc devuelve 0 para un subtotal cero, mientras que calculate_discounted_total trata cero como valor ausente y devuelve None; las pruebas existentes no incluyen cero. ¿Es una refactorización segura y qué evidencia debe agregarse?
+No conserva el comportamiento. Agrega un caso con subtotal cero basado en el contrato actual, compara los resultados anterior y nuevo y corrige la implementación o solicita aprobación para un cambio intencional del contrato. La suite en verde no cubre esta rama.
+:::
+
+:::warning Errores comunes
 - **Refactorizar sin pruebas existentes**: Dejar que Copilot reescriba condicionales anidados antes de verificar el comportamiento con pruebas puede invertir silenciosamente un caso límite (como `subtotal == 0` frente a valores negativos).
 - **Aplicar patrones de diseño pesados a código sencillo**: Pedir a Copilot que introduzca Factory u Observer para dos clases simples crea código repetitivo innecesario en lugar de claridad.
 - **Aceptar documentación generada sin verificar los comandos**: Copilot puede inventar indicadores CLI o nombres de variables de entorno plausibles en un README si `package.json` o `Makefile` no estaban en contexto.
 - **Usar explicaciones de Copilot a ciegas durante la gestión de incidentes**: Al aprender una base de código desconocida bajo presión, trate el resumen de Copilot como un mapa y verifique las condiciones exactas de cada rama directamente en los archivos fuente.
 - **Renombrar funciones públicas sin actualizar los invocadores en todo el repositorio**: El chat en línea sobre una sola función no renombrará automáticamente los puntos de llamada en archivos cerrados salvo que use la refactorización de renombrado del IDE o el modo Edit/Agente sobre los invocadores.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca los flujos centrales de productividad en GH-300: **generación de código** (código repetitivo, comentarios a código, regex), **refactorización** (nombres descriptivos, cláusulas de guarda, aplanado de cadenas `if/else`, patrones de diseño) y **documentación** (docstrings, plantillas README, diagramas).
 - Explique cómo Copilot **acelera el aprendizaje** (resumiendo código desconocido, explicando sintaxis/API en contexto) y **reduce los cambios de contexto** dentro del IDE y la CLI.
 - Sepa por qué preservar el comportamiento durante la refactorización requiere pruebas existentes y restricciones explícitas ("conservar todos los valores de retorno").
+:::
 
 ## Resumen
 

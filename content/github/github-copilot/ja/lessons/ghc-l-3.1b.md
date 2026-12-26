@@ -1,14 +1,41 @@
 ---
 id: ghc-l-3.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.1
 lang: ja
 title: 入力処理、プロンプト構築、プロキシフィルタリング、ポストプロセッシング
 summary: コンテキスト収集とFIMプロンプト構築から、Azure proxy、toxicity、security、public-code filtersまで、GitHub Copilotのインバウンドおよびアウトバウンド処理パイプラインをたどります。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-23
+  expect:
+  - fill-in-the-middle
+  - proxy filter
+  - post-processing
+- url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  title: Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - 150 characters
+  - suggestions matching public code
+  - near match
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 アプリケーションセキュリティアーキテクトが、開いているエディター内の数行のTypeScriptが、GitHub Copilotによってどのようにcompletionへ変換されるかを確認しています。プロンプトがLLMに届く前に何が起こるのか（prefixとsuffixのコードがどのように組み立てられるか、prompt-extraction攻撃を何が防ぐか、PIIや攻撃的なテキストが除去されるか）と、LLMの応答後に何が起こるのか（安全でないコードやpublic repositoryとの重複が、開発者の画面に届く前にどう検出されるか）を知りたいと考えています。インバウンドとアウトバウンドの両方のパイプラインを正確にたどる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,20 +103,25 @@ export async function findOrderByCustomer(db: Database, customerId: string): Pro
    - 組織で**Suggestions matching public code = Block**を適用している場合、約150文字の重複検出機能が、そのスニペットがGitHub上のpublic fileと一致しないかを確認します。一致すれば、提案は破棄されます。
 5. **配信**: 安全なparameterized statementだけが`if (!row)`の直前にghost textとして表示されます。
 
-## よくある落とし穴
+:::predict TypeScript の補完にはカーソルの前後のコードが含まれ、生成されたSQLにはパラメーター用プレースホルダーがあります。また、組織では公開コード一致ポリシーを Block にしています。コードがエディターに表示される前の確認を、どのような証拠に基づいて説明できますか。
 
+**回答:** インバウンド処理ではコンテキストを収集し、推論前にプロキシと安全性フィルターを適用します。アウトバウンド処理では候補コードの有害な内容、一般的なセキュリティパターン、設定された公開コード一致を確認します。すべての確認を通過した提案だけが配信されます。
+:::
+
+:::warning よくある落とし穴
 - **Copilotはカーソルより上の行だけを読むと思い込む**: CopilotはFill-in-the-Middle (FIM)を使用するため、カーソル*より下*のコードもcompletionに大きく影響します。カーソルより下にある古いコードや矛盾したコードは、提案の品質を下げます。
 - **アウトバウンドfilterを完全なSASTの代わりにする**: アウトバウンドのsecurity checkはSQLiやXSSのような一般的なpatternを検出しますが、CodeQL、Dependabot、完全なintegration testの代わりにはなりません。
 - **インバウンドPII filterがすべての内部secretやAPI keyを検出すると期待する**: content filterが対象にするのは一般的な個人データの形式であり、すべての独自tokenやconfig stringではありません。content exclusionとsecret scanningを使用してください。
 - **無関係なファイルを隣接するeditor tabで開いたままにする**: 隣接tabもコンテキスト収集に使われるため、閉じるか除外しないと、無関係なscriptがプロンプトに混入します。
 - **提案がアウトバウンドfilterに失敗した場合の動作を誤解する**: 失敗した部分は、warning bannerを表示せずに、切り詰めるか破棄されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **インバウンド**パイプラインの順序を説明する: HTTPS送信とコンテキスト収集（カーソル前後、ファイル名、open tab、プロジェクト構造）と**Fill-in-the-Middle (FIM)** -> **proxy filter** -> **toxicityとpersonal dataのfiltering** -> **LLMによるコード生成**。
 - **アウトバウンド**パイプラインの順序を説明する: **ポストプロセッシング**（toxicityの除去、XSS/SQLiを対象とするコード品質/security check、任意の約150文字の**matching public code** filterによる一致箇所の破棄または切り詰め） -> **配信とフィードバックループ**。
 - **Fill-in-the-Middle (FIM)**が解決する問題、つまりカーソル前後のprefixとsuffixの両方を取り込むことを説明する。
 - prompt-hackingの試みがmodelに届く前にAzure proxy layerでブロックされる理由を理解する。
+:::
 
 ## まとめ
 

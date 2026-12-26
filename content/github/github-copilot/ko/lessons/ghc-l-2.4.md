@@ -1,14 +1,48 @@
 ---
 id: ghc-l-2.4
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.4
 lang: ko
 title: 조직 전체 정책 관리 및 기능 사용 가능성
 summary: 엔터프라이즈 및 조직 Copilot 정책을 구성하고, 라이선스가 없는 검토를 포함해 Copilot 코드 검토를 활성화하며, IDE와 GitHub.com 전반의 표면별 사용 가능성을 관리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - cannot override that setting at the organization level
+  - opt in to preview features
+  - copilot policies
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review
+  title: Enabling GitHub Copilot code review in your organization (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - allow reviews without a copilot license
+  - ai credit paid usage
+  - copilot code review
+- url: https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies
+  title: Supported surfaces for GitHub Copilot policies (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - supported surfaces
+  - copilot in github mobile
+  - mcp servers in copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔터프라이즈 관리자가 하나의 GitHub Enterprise Cloud 계정에서 세 개의 GitHub 조직인 `core-payments`, `internal-tools`, `sandbox-labs`를 관리합니다. 규정 준수를 위해 모든 곳에서 공개 코드와 일치하는 제안을 차단하고, `core-payments`에서는 MCP 서버를 비활성화한 채 `sandbox-labs`에서는 테스트할 수 있도록 허용해야 합니다. 또한 개별 Copilot 좌석이 없는 계약직 직원을 위해서도 Copilot 코드 검토를 활성화하고, 프로덕션 팀의 IDE에는 프리뷰 기능이 표시되지 않도록 해야 합니다. 엔터프라이즈 및 조직 정책을 정확하게 구성해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -65,20 +99,25 @@ Enterprise AI controls에서 조직 정책까지 순서대로 설정해 엔터�
 
 마지막으로 `core-payments`의 테스트 계정으로 정책 상속을 확인합니다. VS Code를 열어 프리뷰 기능과 MCP 도구를 사용할 수 없는지 확인하고, 라이선스가 없는 팀원이 작성한 pull request에도 Copilot 코드 검토가 실행되는지 확인합니다.
 
-## 일반적인 실수
+:::predict `core-payments`에서는 엔터프라이즈가 공개 코드 일치 설정을 Disabled로 강제하고 있습니다. `sandbox-labs`는 MCP를 테스트해야 하며, 프로덕션 팀에는 편집기 미리 보기 기능이 표시되면 안 됩니다. 엔터프라이즈 수준에서 설정할 항목과 조직별 선택으로 남길 항목은 무엇입니까?
 
+**답변:** 조직이 공개 코드 일치 제한을 완화할 수 없도록 엔터프라이즈 수준에서 Disabled로 유지합니다. MCP는 Let organizations decide로 설정한 다음, `core-payments`에서는 Disabled로 두고 `sandbox-labs`에서만 활성화합니다. 프로덕션 조직에서는 편집기 미리 보기 기능을 비활성화합니다.
+:::
+
+:::warning 일반적인 실수
 - **`Copilot in the cloud`가 Disabled인 상태에서 `Copilot in GitHub Mobile`을 Enabled로 설정**: Mobile은 `Copilot in the cloud`의 하위 정책이므로 두 정책을 모두 활성화하지 않으면 사용자는 모바일 액세스 권한을 잃습니다.
 - **조직 소유자가 엔터프라이즈의 `Enabled` 또는 `Disabled` 선택을 재정의할 수 있다고 예상**: `Let organizations decide`만 조직 수준에서 설정을 맞춤화할 수 있게 합니다.
 - **`Copilot CLI` 정책이 `The GitHub Copilot app`도 제어한다고 가정**: GitHub는 이 두 표면을 별도의 정책으로 관리합니다.
 - **Copilot 코드 검토 비용을 개인 라이선스에 청구하도록 설정**: 구성원이 개인 크레딧을 사용하거나 Copilot 라이선스가 없으면 크레딧 소진 시 검토가 중단되거나, 조직이 비용을 지불하고 라이선스 없는 검토를 활성화하지 않는 한 라이선스가 없는 작성자의 PR은 검토에서 제외됩니다.
 - **같은 엔터프라이즈의 두 조직에서 가장 엄격한 설정이 적용된다고 가정**: 같은 엔터프라이즈 내에서 충돌하는 조직 정책은 보통 *가장 제한이 적은* 설정으로 해결됩니다. 엔터프라이즈 간 충돌은 *가장 제한적인* 설정으로 해결됩니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 엔터프라이즈 정책 옵션 세 가지(**Enabled**, **Disabled**, **Let organizations decide**)와 충돌 해결 규칙을 알아둡니다. 같은 엔터프라이즈 내 조직 간에는 가장 제한이 적은 설정이 적용되고, 서로 다른 엔터프라이즈 간에는 가장 제한적인 설정이 적용됩니다.
 - 모든 PR에서 **Copilot code review**를 활성화하는 순서를 숙지합니다. 여기에는 AI credit paid usage 활성화, 조직에 비용 청구, **Allow reviews without a Copilot license** 켜기가 포함됩니다.
 - 표면별 정책을 구분합니다. 여기에는 `Copilot in GitHub.com`, `Opt in to preview features`, `Opt in to user feedback collection`, `Copilot in the cloud`와 그 하위 정책인 `Copilot in GitHub Mobile`, `MCP servers in Copilot`, 별도 정책으로 관리되는 CLI와 앱이 포함됩니다.
 - 정책이 적용되는 표면을 판단할 때 지원 표면 표를 확인합니다. IDE, 클라우드 샌드박스, GitHub Actions, CLI, Copilot 앱, 코드 검토를 확인합니다.
+:::
 
 ## 요약
 

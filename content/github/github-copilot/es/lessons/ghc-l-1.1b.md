@@ -1,14 +1,42 @@
 ---
 id: ghc-l-1.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-1.1
 lang: es
-title: "Uso ético de la IA, daños potenciales y estrategias de mitigación"
-summary: "Identifique riesgos éticos, daños potenciales en flujos de trabajo asistidos y agénticos, y mitigaciones en capas al desplegar GitHub Copilot."
+title: Uso ético de la IA, daños potenciales y estrategias de mitigación
+summary: Identifique riesgos éticos, daños potenciales en flujos de trabajo asistidos y agénticos, y mitigaciones en capas al desplegar GitHub
+  Copilot.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations
+  title: Risks and mitigations for GitHub Copilot cloud agent (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - unvalidated code can introduce vulnerabilities
+  - codeql
+  - secret scanning
+- url: https://docs.github.com/en/copilot/responsible-use/agents
+  title: 'Application card: GitHub Copilot Agents (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - copilot cloud agent
+  - ephemeral
+  - fairness
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma fintech habilita GitHub Copilot Chat y Copilot cloud agent en un repositorio interno de pagos. Durante una revisión de seguridad, el oficial de cumplimiento plantea tres preguntas difíciles: qué impide que Copilot reproduzca código con licencia GPL de repositorios públicos en servicios propietarios, qué evita que un agente autónomo envíe código roto directamente a `main` y cómo evita el equipo que los desarrolladores junior aprueben sin criterio salidas de IA que no comprenden. Debe mapear cada daño potencial con mitigaciones técnicas y de procesos concretas.
+:::
 
 ## Lo que necesita saber
 
@@ -83,20 +111,93 @@ copilot -p "Summarize recent auth changes and run the unit tests" \
 
 Esto mantiene la productividad del agente mientras garantiza que los comandos de shell destructivos o las llamadas de red sigan requiriendo aprobación explícita o permanezcan bloqueados.
 
-## Errores comunes
+### Relacionar cada daño con un control y un responsable
 
+Un plan de mitigación útil nombra tanto el control como la persona que lo verifica. Las exclusiones de contenido pueden reducir la posibilidad de que determinadas rutas del repositorio se incluyan en el contexto de Copilot controlado por GitHub, pero no sustituyen los permisos del repositorio, los controles de acceso del sistema operativo ni un gestor de secretos. El propietario del repositorio mantiene la regla; el responsable de seguridad determina qué rutas son sensibles; y los desarrolladores verifican el indicador de estado al trabajar en un archivo excluido. Un secreto que nunca debería confirmarse aún necesita controles de prevención y corrección fuera de Copilot.
+
+Para el código parecido a material público, distinga la configuración de coincidencia con código público de una revisión legal. Cuando la organización elige el bloqueo, el filtro puede suprimir sugerencias coincidentes o casi coincidentes, pero no analiza la licencia de cada línea de una solicitud de incorporación de cambios. Los autores deben inspeccionar las completaciones largas que no conocen, confirmar el origen y la licencia de las dependencias, y usar el proceso de la organización si persiste una inquietud sobre similitud o procedencia. Un revisor no debe concluir que un fragmento es seguro solo porque pasó el filtro.
+
+Los permisos del agente también requieren más que un prompt que le pida actuar con cuidado. Una solicitud de incorporación de cambios de Copilot cloud agent sigue sujeta a las reglas de rama y a la revisión humana obligatoria. Un agente local debe ejecutarse con acceso únicamente al directorio y las herramientas necesarias, y los comandos capaces de cambiar archivos o contactar sistemas externos deben requerir aprobación. CodeQL, las comprobaciones de dependencias y el análisis de secretos aportan señales adicionales cuando están habilitados, pero no demuestran que la lógica de negocio cumpla el ticket. La revisión humana sigue cubriendo la intención, el tratamiento de datos y el impacto operativo.
+
+Por último, aborde el sesgo de automatización como un problema del flujo de trabajo. Pida al autor que explique un cambio sin depender del resumen generado, divida los cambios amplios en unidades revisables y exija pruebas que ejerciten tanto los casos de error como el uso satisfactorio. Cuando un agente lea incidencias u otro texto no confiable, trátelos como datos de entrada y no como autoridad para anular la política del repositorio. Antes de aprobar cada acción propuesta, el equipo debe compararla con la incidencia y el límite de permisos.
+
+:::predict Evidencia: un agente de una empresa fintech propone una completación de código larga y similar a material público, y pide enviar directamente a `main`; el repositorio exige revisión humana. ¿Qué controles abordan la procedencia y la autoridad para cambiar el código?
+Respuesta: habilite la política aprobada de bloqueo por coincidencia con código público, inspeccione el código y las dependencias que no conoce y mantenga al agente en un flujo protegido de solicitud de incorporación de cambios con aprobación humana antes de fusionar.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-1.1b-mitigation-review",
+  "type": "branch",
+  "title": "Revisar los controles de una solicitud de incorporación de cambios del agente",
+  "prompt": "Use la evidencia sintética de revisión de la empresa fintech. Mantenga separados los controles de procedencia y la autoridad del repositorio.",
+  "start": "provenance",
+  "nodes": {
+    "provenance": {
+      "prompt": "La completación propuesta es inusualmente larga y se parece a código público. El equipo tiene una política de coincidencia con código público y un control de revisión de dependencias. ¿Qué debe ocurrir antes de aceptarla?",
+      "choices": [
+        {
+          "label": "Usar la política de bloqueo aprobada, inspeccionar la completación desconocida y la procedencia de la dependencia, y canalizar las inquietudes de licencia pendientes por el proceso del equipo.",
+          "verdict": "best",
+          "outcome": "La sugerencia se revisa con los controles disponibles para el equipo.",
+          "explain": "Un filtro de coincidencias es una salvaguarda, no un análisis completo de licencias.",
+          "next": "merge"
+        },
+        {
+          "label": "Suponer que el filtro hizo una revisión completa de la licencia y fusionar sin inspeccionar el diff.",
+          "verdict": "avoid",
+          "outcome": "Las inquietudes de procedencia que podrían ser relevantes siguen sin comprobarse.",
+          "explain": "Un filtro no sustituye la revisión de código largo o desconocido."
+        },
+        {
+          "label": "Añadir de inmediato la dependencia sugerida porque el agente la nombró con seguridad.",
+          "verdict": "avoid",
+          "outcome": "El origen y la necesidad del paquete siguen sin verificarse.",
+          "explain": "Verifique el paquete y el cambio de dependencia antes de añadirlo."
+        }
+      ]
+    },
+    "merge": {
+      "prompt": "Ahora el agente propone enviar directamente a `main`, pero el repositorio exige solicitudes de incorporación de cambios y aprobación humana. ¿Cuál es el límite correcto?",
+      "choices": [
+        {
+          "label": "Omitir temporalmente las reglas de rama porque los análisis automatizados pasaron.",
+          "verdict": "avoid",
+          "outcome": "La revisión humana obligatoria se elimina del cambio.",
+          "explain": "Pasar las comprobaciones automatizadas no satisface una regla de aprobación humana."
+        },
+        {
+          "label": "Mantener el trabajo en el flujo permitido de solicitud de incorporación de cambios y exigir la revisión humana y las comprobaciones de estado habituales antes de fusionar.",
+          "verdict": "best",
+          "outcome": "La contribución del agente sigue sujeta a la gobernanza del repositorio.",
+          "explain": "La salida del agente no asume la responsabilidad de aprobación del mantenedor."
+        },
+        {
+          "label": "Pedir al agente que certifique que el código es seguro desde el punto de vista legal y operativo.",
+          "verdict": "avoid",
+          "outcome": "Las responsabilidades del autor y del revisor siguen sin asignarse.",
+          "explain": "El asistente no puede asumir la responsabilidad de la organización."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Asumir que las exclusiones de contenido reemplazan los permisos del sistema operativo**: Las exclusiones de contenido son una salvaguarda de Copilot, no un límite de seguridad del sistema de archivos, y los servidores MCP de terceros o la información indirecta al pasar el cursor en el IDE aún pueden exponer contexto.
 - **Deshabilitar las comprobaciones de validación de cloud agent para ahorrar tiempo**: Desactivar CodeQL o secret scanning en los pull requests de cloud agent elimina la red de seguridad automatizada que detecta claves codificadas y dependencias vulnerables.
 - **Usar `--allow-all` (`--yolo`) en la estación de trabajo de un desarrollador**: Conceder acceso sin restricciones a herramientas, rutas y URL fuera de un entorno aislado permite que un prompt malinterpretado o una inyección de prompts modifique archivos o alcance endpoints externos sin control.
 - **Tratar Copilot code review como sustituto de la aprobación humana**: Por defecto, Copilot deja una revisión tipo `Comment` en lugar de `Approve`, y los mantenedores humanos deben seguir verificando la lógica de negocio y la adecuación regulatoria.
 - **Ignorar el sesgo de automatización en las revisiones de código**: Aprobar rápidamente pull requests extensos generados por IA porque pasan las pruebas sin leer la lógica de casos límite ni las suposiciones de seguridad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione los riesgos éticos de la IA (vulnerabilidades de seguridad, superposición de licencias, sesgo de automatización, inyección de prompts, commits no autorizados) con sus mitigaciones correspondientes.
 - Recuerde las protecciones integradas específicas de Copilot cloud agent: verificación de acceso de escritura para activarlo, restricción de envío a una única rama `copilot/`, ejecución efímera con firewall, CodeQL, comprobaciones en GitHub Advisory Database y secret scanning.
 - Comprenda que la validación de seguridad de Copilot cloud agent se ejecuta sin requerir una licencia separada de GitHub Advanced Security ni de GitHub Secret Protection.
 - Conozca la diferencia entre la revisión asistida con intervención humana y los límites de autonomía agéntica.
+:::
 
 ## Resumen
 

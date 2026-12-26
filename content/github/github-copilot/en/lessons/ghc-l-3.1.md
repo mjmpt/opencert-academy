@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a data-protection review at a European healthcare provider, the Data Protection Officer asks three questions before approving GitHub Copilot Business: does GitHub keep proprietary source snippets sent from VS Code to train future foundation models, why do chat threads on GitHub.com stay visible across days when IDE completions do not, and where does Copilot CLI store local session records on developer laptops. You need a clear data-flow and retention map across plans and surfaces.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,85 @@ copilot config
 
 Third, check endpoint separation on corporate networks. Because Copilot separates endpoints by SKU, network administrators can inspect the Copilot allowlist reference and ensure corporate firewalls route traffic only for enterprise-governed seats rather than personal accounts.
 
-## Common pitfalls
+:::predict A developer’s Business IDE completion is not retained by default under the stated policy, but `~/.copilot/session-state/` contains local CLI records and an Actions-backed cloud session log remains visible to repository readers. Which of these observations contradicts the no-training statement?
 
+**Answer:** None. Model training, service prompt retention, local session storage, and repository-visible cloud session logs are separate data categories. Business and Enterprise data is not used to train foundation models under the standard policy, but that does not mean every session record is absent.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-3.1-session-retention-review",
+  "type": "branch",
+  "title": "Separate data training from session storage",
+  "prompt": "Classify each supplied record by data category before answering the privacy review.",
+  "trademark": "Illustrative GitHub Copilot administration and workflow exercise using synthetic evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A Business user has an IDE completion with no default service retention, a local CLI session file under `~/.copilot/session-state/`, and a GitHub Actions-backed cloud session log visible to repository readers. Which statement should the reviewer make?",
+      "choices": [
+        {
+          "label": "The local and Actions session records prove Business data is used to train foundation models.",
+          "verdict": "avoid",
+          "outcome": "Session persistence and model training are different data questions, so these records do not establish training use.",
+          "explain": "Keep training, service retention, and session records as separate categories."
+        },
+        {
+          "label": "No session record exists because IDE completions are not retained by default.",
+          "verdict": "avoid",
+          "outcome": "That statement incorrectly applies an IDE completion retention rule to local and cloud session storage.",
+          "explain": "Check the surface and record type for each item."
+        },
+        {
+          "label": "The records can exist under the described storage rules while Business and Enterprise data remains outside training under the standard policy.",
+          "verdict": "best",
+          "outcome": "This conclusion preserves the stated distinction without claiming that all session data is absent.",
+          "explain": "The policy statement concerns training; local and cloud session persistence has separate rules.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The DPO asks whether local CLI prompts will appear in the enterprise audit log. What should the rollout guidance say?",
+      "choices": [
+        {
+          "label": "Search the audit log for the prompt text and treat no result as proof that no local file exists.",
+          "verdict": "avoid",
+          "outcome": "The audit log does not capture local prompts, so a search cannot establish whether workstation session files exist.",
+          "explain": "Use the storage location and controls relevant to the surface."
+        },
+        {
+          "label": "Open the session file and paste its contents into the audit ticket.",
+          "verdict": "avoid",
+          "outcome": "Session content can contain prompts and code; copying it into a ticket creates unnecessary exposure.",
+          "explain": "Document the location and applicable controls without reproducing sensitive session content."
+        },
+        {
+          "label": "Do not expect local CLI prompts in that audit log; inspect local session storage separately and apply the stated workstation controls.",
+          "verdict": "best",
+          "outcome": "This matches the boundary between local session files and enterprise audit events.",
+          "explain": "Audit logs, local session state, and cloud session history are distinct records."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Applying an IDE rule to all other surfaces**. Identify the plan, feature, and data category before assigning a retention rule. Check the current policy for web and mobile history.
 - **Assuming local `~/.copilot/session-state/` files are visible in the enterprise audit log**: Local CLI and IDE session files stay on the developer's workstation (or personal synced storage) and do not appear in the enterprise audit log.
 - **Letting developers work on personal Copilot Free/Pro accounts inside company repos**: Personal accounts do not inherit corporate zero-training guarantees, content exclusions, or policy locks unless replaced by Business or Enterprise seats.
 - **Confusing cloud sandbox sessions with GitHub Actions sessions**: Actions-backed cloud sessions are shared with repository collaborators by default, whereas cloud sandbox sessions are unshared by default.
 - **Assuming opting into preview features preserves identical GA SLAs**: Preview features may have distinct terms or behavior; evaluate them before enabling org-wide.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the default treatment of IDE inputs and outputs, other surfaces, local session state, and engagement data for Business and Enterprise.
 - Know that Business and Enterprise prompts and code snippets are **not** used to train GitHub's foundation models, and that Individual subscribers control sharing via personal opt-out settings.
 - Distinguish where session data lives (`~/.copilot/session-state/` locally vs ephemeral Actions runners vs resumable cloud sandboxes).
 - Understand why corporate governance pairs Business/Enterprise seats with network/firewall controls to block unmanaged personal Copilot plans.
+:::
 
 ## Summary
 

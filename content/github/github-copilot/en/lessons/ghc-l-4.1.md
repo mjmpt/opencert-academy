@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A junior developer asks Copilot Chat to "fix my data importer", while only having `README.md` open in the editor. Copilot responds with a generic Python script using `pandas`, even though the project is a Go microservice using `encoding/csv` and custom retry helpers defined in two closed files. You need to teach the team how Copilot determines context automatically, how to structure prompts from broad intent to concrete constraints, and which daily prompt-crafting habits yield accurate code on the first pass.
+:::
 
 ## What you need to know
 
@@ -100,19 +100,30 @@ Requirements:
 
 Notice how the prompt opens with the high-level goal, pins exact files with `#file`, specifies constraints clearly, and repeats critical dependency boundaries at the end.
 
-## Common pitfalls
+### Make the context request inspectable
 
+A prompt can be specific while still leaving the model without the files that define the project contract. In the importer scenario, `README.md` may explain the service but cannot supply a closed helper’s exact signature or the `InvoiceRow` fields. Open those files in the IDE or attach them explicitly in Chat, then state which existing behavior should be reused. Avoid asking Copilot to infer a private interface from a package name or a broad description of the feature.
+
+Before accepting a generated change, compare its imports and types with the referenced files. Check that the requested error behavior matches repository conventions and that no external dependency appeared when the prompt prohibited one. A well-structured request reduces ambiguity, but the result still needs review and tests. When the task spans multiple concerns, ask for one stage at a time: identify the data contract, implement row processing, add error cases, then write or run tests. This makes it easier to locate which requirement a later edit failed to preserve.
+
+:::predict Copilot proposes a `pandas` importer after seeing only `README.md`; the repository uses Go `encoding/csv` and a retry helper in a closed file. What context change and prompt structure would address both mismatches?
+
+**Answer:** Open or explicitly attach the relevant Go interface and retry-helper files, then state the goal followed by concrete input, error, dependency, and return constraints. Keep non-negotiable requirements at the prompt boundaries and decompose the importer into reviewable steps.
+:::
+
+:::warning Common pitfalls
 - **Closing relevant interface/schema tabs before prompting**: Relying on inline completions while `types.go` or `schema.prisma` is closed forces Copilot to guess field names from memory.
 - **Writing vague one-line prompts like "make this better"**: Without target metrics (latency, readability, error handling) or language constraints, Copilot picks arbitrary defaults.
 - **Asking for an entire subsystem in one prompt**: Monolithic prompts produce brittle, half-integrated code; decomposing into sequential steps produces cleaner, testable units.
 - **Burying critical security or API constraints in the middle of a wall of text**: Place must-follow constraints at the start and end of the prompt.
 - **Using generic function names like `handleData(x)`**: Poor naming starves the model of intent cues; strong names and type annotations guide completions automatically.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify how Copilot determines context across surfaces (code before/after cursor via FIM, filename/extension, neighboring open tabs, project structure, workspace/repository indexing, `#file`/`@` references, custom instructions).
 - Know the recommended prompt structure: **start general, then get specific**, place key requirements at the **beginning and end**, break complex tasks into simpler sub-tasks, and provide examples.
 - Recognize why opening relevant neighbor files and using descriptive identifiers improve inline completions without changing Chat settings.
+:::
 
 ## Summary
 

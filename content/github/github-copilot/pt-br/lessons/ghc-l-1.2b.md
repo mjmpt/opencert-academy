@@ -1,14 +1,42 @@
 ---
 id: ghc-l-1.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-1.2
 lang: pt-br
-title: "Operando o GitHub Copilot com responsabilidade em fluxos de equipe"
-summary: "Estabeleça governança de equipe, responsabilidade de revisão com humano no circuito, limites de aprovação de agentes e práticas de transparência para operações com o Copilot."
+title: Operando o GitHub Copilot com responsabilidade em fluxos de equipe
+summary: Estabeleça governança de equipe, responsabilidade de revisão com humano no circuito, limites de aprovação de agentes e práticas de transparência
+  para operações com o Copilot.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/review-ai-generated-code
+  title: Review AI-generated code (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - human expertise
+  - pull requests
+  - best practices
+- url: https://docs.github.com/en/copilot/get-started/enterprise-ai-governance
+  title: Adopting GitHub Copilot in your enterprise (GitHub Docs)
+  checked: 2026-12-26
+  expect:
+  - governance controls
+  - audit logs
+  - getting approval of GitHub Copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Seis meses após implantar o GitHub Copilot Business, uma empresa de SaaS vê o volume de pull requests dobrar, enquanto os revisores reclamam de pull requests gigantes de 1.500 linhas assistidos por IA que misturam refatoração, novos recursos e testes gerados em um único commit. Um engenheiro também pergunta se o Copilot code review pode satisfazer a regra de conformidade de dois revisores do repositório para que revisores humanos não precisem olhar mudanças rotineiras. Você precisa definir práticas responsáveis de operação para a organização de engenharia.
+:::
 
 ## O que você precisa saber
 
@@ -72,20 +100,93 @@ actor:Copilot
 
 Filtrar por `action:copilot` revela alterações de políticas ou assentos (como `copilot.cfb_seat_assignment_created`), enquanto `actor:Copilot` rastreia ações agênticas no GitHub.com. Enviar esses eventos em streaming para o seu SIEM preserva o histórico além da janela de retenção de 180 dias do log de auditoria do GitHub.
 
-## Armadilhas comuns
+### Tornar a governança visível em cada transferência
 
+O autor, o revisor, o responsável pelo repositório e o administrador da organização têm responsabilidades diferentes. O autor entende e explica cada linha enviada. Os revisores avaliam o design e os testes. Os responsáveis pelo repositório configuram a proteção de branches e mantêm as instruções do repositório. Os administradores da organização decidem quais recursos do Copilot e configurações de feedback estão disponíveis. Um fluxo claro atribui cada verificação a um desses papéis, em vez de presumir que uma revisão de IA ou um status aprovado assumiu a responsabilidade.
+
+Uma alteração de 1,500 linhas que mistura refatoração, recursos e testes gerados deve ser dividida, quando for prático, em pull requests que possam ser revisadas de forma independente. A divisão ajuda os revisores a relacionar cada alteração a um requisito e facilita localizar uma regressão. Se não for seguro separar o trabalho, o autor ainda pode agrupar commits relacionados, fornecer um resumo preciso e identificar os arquivos e testes de maior risco. Os testes gerados devem ser inspecionados para confirmar que verificam resultados importantes, e não apenas a saída atual do código.
+
+Use instruções do repositório para manter expectativas estáveis, como versões de runtime compatíveis, bibliotecas aprovadas, comandos de build e registros proibidos. Use arquivos de instruções específicos por caminho quando diretórios diferentes precisarem de regras diferentes. Esses arquivos fornecem contexto ao Copilot, mas não substituem verificações do compilador, regras de branch ou controles de acesso. Um modelo de pull request pode pedir ao autor que confirme a leitura do diff, a execução das verificações relevantes e a declaração de novas dependências. Mantenha a lista curta o bastante para ser preenchida, não copiada mecanicamente.
+
+Um registro de auditoria pode ajudar o administrador a revisar alterações de políticas, eventos de atribuição de licenças e atividade de agentes no GitHub.com. Ele não fornece uma transcrição de todos os prompts do IDE local. Evite definir um objetivo de monitoramento que presuma que esses prompts são capturados. Combine eventos de auditoria disponíveis com registros de revisão de pull request, resultados de CI, relatórios de defeitos e achados de segurança. As métricas devem ajudar a equipe a descobrir controles fracos, não recompensar mais linhas geradas ou mesclagens mais rápidas em detrimento de uma revisão cuidadosa.
+
+:::predict Evidência: uma pull request de 1,500 linhas mistura refatoração e recursos, e o repositório exige duas aprovações humanas; a revisão do Copilot publica por padrão uma revisão `Comment`. O que a equipe deve fazer?
+Resposta: divida o trabalho em alterações de escopo limitado sempre que prático, mantenha as aprovações humanas exigidas e peça ao autor e aos revisores que inspecionem o diff e as evidências de teste relevantes.
+:::
+
+```oca-lab
+{
+  "id": "ghc-l-1.2b-review-governance",
+  "type": "branch",
+  "title": "Manter revisáveis as alterações assistidas por IA",
+  "prompt": "Use as evidências sintéticas da pull request e das aprovações do repositório para escolher um fluxo revisável.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Uma pull request de 1,500 linhas mistura uma refatoração, um novo recurso e testes gerados. Os revisores não conseguem identificar rapidamente a alteração de comportamento. O que o autor deve fazer?",
+      "choices": [
+        {
+          "label": "Manter o diff completo e pedir ao Copilot que o resuma como único material de revisão.",
+          "verdict": "avoid",
+          "outcome": "A lógica subjacente e as asserções de teste continuam sem exame.",
+          "explain": "Um resumo ajuda na navegação, mas não substitui a leitura do diff."
+        },
+        {
+          "label": "Dividir em pull requests de escopo limitado quando for seguro e explicar na descrição os arquivos e testes que não puderem ser separados.",
+          "verdict": "best",
+          "outcome": "Os revisores conseguem relacionar cada alteração ao requisito e às evidências.",
+          "explain": "Um escopo menor ajuda os revisores a inspecionar o comportamento em vez de passar rapidamente por um diff sem relação.",
+          "next": "approval"
+        },
+        {
+          "label": "Remover os testes gerados para encurtar o diff sem verificar sua finalidade.",
+          "verdict": "avoid",
+          "outcome": "Uma cobertura útil pode ser perdida e o código continua sem verificação.",
+          "explain": "Inspecione as asserções e mantenha testes que validem requisitos relevantes."
+        }
+      ]
+    },
+    "approval": {
+      "prompt": "A revisão do Copilot publicou uma revisão `Comment`, mas as regras de branch exigem duas aprovações humanas. A pull request pode ser mesclada apenas com essa revisão?",
+      "choices": [
+        {
+          "label": "Sim. Trate qualquer comentário automatizado de revisão como uma das aprovações humanas exigidas.",
+          "verdict": "avoid",
+          "outcome": "O requisito de aprovação configurado não foi atendido.",
+          "explain": "O estado da revisão e a identidade do revisor são importantes para a regra de branch."
+        },
+        {
+          "label": "Sim, se o CI estiver verde, pois as verificações automatizadas substituem a revisão.",
+          "verdict": "avoid",
+          "outcome": "A segunda revisão humana ainda está faltando.",
+          "explain": "As evidências do CI e a aprovação humana cumprem funções diferentes."
+        },
+        {
+          "label": "Não. Mantenha as duas aprovações humanas exigidas e verifique as checagens e a explicação do autor antes da mesclagem.",
+          "verdict": "best",
+          "outcome": "O limite de aprovação declarado pelo repositório é mantido.",
+          "explain": "Uma revisão Comment padrão não satisfaz o requisito de aprovação humana."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Medir o sucesso do Copilot apenas por linhas de código aceitas**: Alto volume de aceitação sem acompanhar bugs escapados, achados de segurança ou latência de revisão recompensa diffs inchados e não revisados.
 - **Deixar o Copilot code review substituir a revisão humana por pares**: Revisões automatizadas por IA encontram muitos bugs rapidamente, mas não entendem o apetite a risco organizacional nem trade-offs de negócio.
 - **Permitir que agentes rodem sem controle em arquivos não relacionados**: Pular `/plan` ou deixar de limitar conjuntos de trabalho produz diffs espalhados que esgotam a atenção do revisor.
 - **Presumir que o log de auditoria corporativo captura prompts locais da IDE**: O log de auditoria registra mudanças de políticas, eventos de assentos e ações de agentes no GitHub.com, não os prompts individuais digitados no editor local do desenvolvedor.
 - **Habilitar recursos em preview em repositórios regulados sem avaliação**: Recursos em preview podem mudar de comportamento ou não ter cobertura completa de políticas; teste-os primeiro em repositórios fora de produção.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Saber que desenvolvedores humanos mantêm a responsabilidade pelo código assistido por IA e que o Copilot code review publica por padrão revisões `Comment` que não contornam aprovações humanas obrigatórias.
 - Identificar como as equipes operam o Copilot com segurança: PRs pequenos e com escopo definido, custom instructions compartilhadas, rulesets de branch, aprovações de agente com humano no circuito e logs de auditoria apoiados por SIEM.
 - Distinguir o que o log de auditoria do GitHub registra (mudanças de políticas, atribuições de assentos, atividade de agentes no GitHub.com por 180 dias) do que ele exclui (texto de prompts locais na IDE).
 - Entender por que planejar antes da execução do agente e manter proteções do repositório no controle de versão evita desvios na equipe.
+:::
 
 ## Resumo
 

@@ -1,14 +1,48 @@
 ---
 id: ghc-l-3.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: ko
-title: "트리거에서 에디터 전달까지의 코드 제안 수명 주기"
+title: 트리거에서 에디터 전달까지의 코드 제안 수명 주기
 summary: 키 입력 트리거와 컨텍스트 조합에서 모델 라우팅, 필터링, 렌더링, 텔레메트리까지 GitHub Copilot 제안의 엔드투엔드 수명 주기를 이해합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - suggestion delivery
+  - feedback loop
+  - outbound flow
+- url: https://docs.github.com/en/copilot/concepts/models/overview
+  title: Models in GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot fusion
+  - auto model selection
+  - low latency
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions
+  title: Getting code suggestions in your IDE with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - grayed text
+  - tab
+  - inline suggestions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 시니어 개발자가 인라인 자동 완성이 가끔 0.5초 정도 멈추거나 입력 도중 사라지는 현상을 발견하고, Chat에서 복잡한 아키텍처 질문을 할 때와 상용구 반복문을 자동 완성할 때 동작이 다른 이유를 궁금해합니다. 이 개발자는 단 한 번의 키 입력이 어떻게 화면의 고스트 텍스트로 변환되는지, Copilot이 요청을 처리할 모델을 어떻게 결정하는지, 제안을 수락하거나 수정할 때 어떤 텔레메트리가 피드백으로 전달되는지 알고 싶어 합니다. 이제 코드 제안의 전체 수명 주기를 단계별로 설명해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -65,20 +99,25 @@ func RetryWithBackoff(maxAttempts int, baseDelay time.Duration, fn func() error)
 
 개발자는 VS Code의 **GitHub Copilot** 출력 채널(`View > Output > GitHub Copilot` 또는 `GitHub Copilot Chat`)을 열어 요청 타이밍, 빠른 입력 시 발생하는 취소 로그, 모델 선택 세부 정보를 워크스테이션 외부로 코드를 노출하지 않고 직접 확인할 수도 있습니다.
 
-## 흔한 실수
+:::predict Go 완성 제안은 커서에서 잠시 멈춘 뒤 고스트 텍스트로 표시됩니다. 다른 문자를 입력하면 제안이 취소되고, 저장소에서 제외된 파일은 완성 요청을 보내지 않습니다. 어떤 라이프사이클 단계가 이러한 관찰을 설명합니까?
 
+**답변:** 클라이언트는 트리거를 디바운스하고 제외된 파일에서는 로컬에서 중지합니다. 그 외에는 컨텍스트를 수집하고 모델 처리 요청을 보내며, 허용된 응답을 고스트 텍스트로 표시합니다. 제안과 다른 문자를 입력하면 이전 제안이 취소되고 새 주기가 시작될 수 있습니다.
+:::
+
+:::warning 흔한 실수
 - **멈추지 않고 계속 입력하면서 고스트 텍스트가 깜빡이는 이유를 의아해하기**: 빠르게 연속 입력하면 렌더링이 완료되기 전에 진행 중이던 디바운스 요청이 취소되므로, 함수 헤더나 주석 뒤에서 잠시 멈추어야 합니다.
 - **인라인 제안이 Agent mode처럼 동작할 것으로 기대하기**: 인라인 자동 완성은 열린 컨텍스트를 기반으로 단일 패스 FIM 예측을 수행하므로, 셸 명령을 실행하거나 닫힌 리포지토리를 검색할 수 없습니다.
 - **모델 선택과 지연 시간의 관계를 간과하기**: 대화형 코딩에 무거운 추론 모델을 선택하면 Auto model selection이나 저지연 코딩 모델에 비해 응답 시간이 길어지고 AI credit 소모량이 증가합니다.
 - **제외된 파일이 로컬에서 수명 주기를 중단시킨다는 점을 잊기**: 파일이 콘텐츠 제외 규칙에 해당하면 해당 파일에 대한 자동 완성 요청이 전송되지 않을 뿐 아니라 다른 탭의 요청에서도 해당 파일 내용이 제외됩니다.
 - **취소 텔레메트리를 오류로 오해하기**: 빠른 입력 중에는 최신 키 입력 스냅샷이 이전 스냅샷을 대체하면서 IDE 로그에 정상적인 요청 취소 기록이 남습니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - **코드 제안 수명 주기**의 모든 단계를 추적하십시오: 클라이언트 트리거 및 제외 확인 -> 로컬 컨텍스트 추출(FIM, 열린 탭) -> HTTPS 전송 -> Azure 프록시 및 인바운드 안전 필터 -> 모델 선택/추론 -> 아웃바운드 후처리 -> 에디터 렌더링 -> 수락/거부 피드백 루프.
 - **모델 라우팅** 작동 방식을 설명할 수 있어야 합니다(`Auto` model selection, **Copilot Fusion**, 저지연 자동 완성 모델, 추론 모델, 유틸리티 모델, Business/Enterprise LTS 모델).
 - 단일 패스 인라인 자동 완성 수명 주기와 다중 턴 Chat 및 반복 도구 호출 Agent 수명 주기의 차이를 비교하십시오.
 - 빠른 입력이 디바운스 도중 이전 진행 중 요청을 취소하는 이유를 이해하십시오.
+:::
 
 ## 요약
 

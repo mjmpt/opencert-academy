@@ -1,14 +1,48 @@
 ---
 id: ghc-l-6.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.1
 lang: ko
 title: 출력물의 소유권, 계약상 보호 및 제한 사항
 summary: GitHub Copilot 제안의 소유권, 생성된 코드에 대한 고객의 책임, Copilot Copyright Commitment의 적용 요건을 알아봅니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/
+  title: Management and customization considerations with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - contractual protections in github copilot
+  - disabling matching public code
+  - github copilot plans
+- url: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+  title: GitHub Terms for Additional Products and Features (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - github generative ai services terms
+  - microsoft's product terms
+  - section j
+- url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+  title: 'Application card: GitHub Copilot inline suggestions (GitHub Docs)'
+  checked: 2026-12-18
+  expect:
+  - public code matching
+  - limitations
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 엔터프라이즈 소프트웨어 공급업체의 법률 고문이 회사 전체에 Copilot Business를 도입하기 전에 배포 내용을 검토하고 있습니다. 고문은 다음 세 가지를 직접 묻습니다. GitHub가 Copilot 제안을 사용해 만든 코드에 대해 저작권이나 라이선스 소유권을 주장하는지, 오픈소스 작성자가 Copilot이 자신의 저장소와 유사한 코드를 생성했다고 주장하면 어떻게 되는지, 조직이 계약상 IP 보호를 유지하려면 어떤 기술 설정을 계속 켜 두어야 하는지입니다. 출력물의 소유권, 고객의 책임, 계약상 보호를 정확히 설명해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,19 +87,31 @@ Microsoft와 GitHub의 **Copilot Copyright Commitment**는 상용 Copilot 서비
 
 보안 및 법무 승인 메모에 이 네 가지 통제를 기록하고, 청구 경로에 따라 적용되는 정확한 약관 링크(`GitHub Generative AI Services Terms` 또는 `Microsoft Product Terms`)와 엔터프라이즈 정책 감사 스냅샷(`action:copilot`)을 함께 참조합니다.
 
-## 흔히 저지르는 실수
+### 진단 예시: 출력물 소유권과 검토 책임 구분하기
 
+Copilot이 변경에 기여할 때 팀은 두 가지를 구분해야 한다. 적용되는 약관에 따라 수락한 코드를 누가 소유하는지, 배포 전에 누가 검증할 책임이 있는지다. 출력물 소유권과 개발자 책임은 별개의 원칙이다. 사용자가 출력물을 소유한다고 해서 코드가 정확하거나 안전하고 프로젝트 라이선스와 호환되거나 배포에 적합한 것은 아니다. 검토가 도구로 소유권을 이전하지도 않는다.
+
+상업용 플랜 관련 질문에는 Copyright Commitment를 적용하기 전에 플랜과 적용 약관을 확인한다. 공개 코드 일치 완화 조치 및 명시된 다른 안전 장치가 계속 활성화되어 있는지 확인하고 법률 해석은 지정된 조직 법률 자문에게 전달한다. 이 약정이 모든 출력, 플랜, 관할 지역, 분쟁을 보장한다고 약속하지 않는다. 플랜 유형, 정책 상태, 검토 근거, 약관 참조 등 운영 기록을 사실에 기반해 작성한다. 추정을 계약상 보장처럼 기록하지 않는다.
+
+그다음 코드 검토는 산출물에 집중할 수 있다. diff, 생성된 테스트, 종속성, 공개 코드 참조(제공되는 경우), 보안 결과를 검사한다. 테스트로 뒷받침되지 않는 동작은 작성자에게 설명을 요청한다. 오픈 소스 샌드박스에서 Allow를 의도적으로 실험한다면 해당 활동을 독점 코드 작업과 분리하고 라이선스 검토 절차를 따른다. 계약상 제어와 사람의 엔지니어링 확인을 연결하되 어느 하나도 다른 하나의 대체물로 취급하지 않는다.
+
+:::predict 근거: 상업용 좌석에서 공개 코드 필터를 차단했지만 diff에는 권한 부여 분기 테스트가 없다. 작성자는 회사가 코드를 소유하므로 준비가 끝났다고 말한다. 어떤 결론이 근거로 뒷받침되는가?
+정책 근거는 명시된 완화 조치를 다루지만 정확성이나 준비 완료를 입증하지 않는다. 병합 전에 권한 부여 동작과 테스트를 검토한다. 소유권과 계약상 보호가 개발자의 코드 검증 책임을 대신하지 않는다.
+:::
+
+:::warning 흔히 저지르는 실수
 - **상용 Business/Enterprise 조직에서 `Suggestions matching public code`를 `Allow`로 설정하면서 IP 면책이 무조건 적용된다고 가정**: 필수 공개 코드 필터를 비활성화하면 Copilot Copyright Commitment의 핵심 조건을 충족하지 못합니다.
 - **상용 제품 작업에 Copilot Free 또는 개인용 Pro 좌석을 사용**: 무료 및 소비자 플랜에는 엔터프라이즈 관리 제어 기능과 상용 계약상 IP 면책이 없습니다.
 - **GitHub가 Copilot 생성 코드를 소유한다고 생각**: GitHub는 생성된 제안에 대한 소유권을 명시적으로 부인합니다. 테스트, 라이선스 확인, 배포에 대한 책임은 고객에게 있습니다.
 - **Copilot Copyright Commitment가 고의적 침해까지 보호한다고 가정**: Copilot에 특정 저작권 보호 코드베이스를 복사하도록 프롬프트하거나 라이선스가 없는 입력을 제공하면 보호 대상에서 제외됩니다.
 - **`Allow`가 활성화된 환경에서 라이선스 인용을 무시**: 표시된 GPL-3.0 일치 코드를 독점 비공개 저장소에 수락하면 피할 수 있는 라이선스 오염이 발생합니다.
+:::
 
-## 시험 대비 핵심 내용
-
+:::exam-lens 시험 대비 핵심 내용
 - **고객은** Copilot 생성 코드의 **소유권**을 유지하며, 해당 코드를 검증하고 테스트하고 배포할 **전적인 책임**을 부담한다는 점을 알아둡니다.
 - **Copilot Copyright Commitment** 및 계약상 IP 보호를 이해합니다. 이 보호는 유료 상용 플랜(**Copilot Business** 및 **Copilot Enterprise**)에 적용되며 무료/소비자 플랜에는 적용되지 않습니다. 내장 안전 완화 조치, 특히 공개 코드 일치 제안을 차단하는 설정을 유지하고 의도적인 오용을 하지 않아야 합니다.
 - 플랜별로 어떤 약관이 적용되는지 파악합니다(`GitHub Generative AI Services Terms`, `Microsoft Product Terms`, GitHub Terms of Service의 `Section J`).
+:::
 
 ## 요약
 

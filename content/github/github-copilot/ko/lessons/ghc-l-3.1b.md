@@ -1,14 +1,41 @@
 ---
 id: ghc-l-3.1b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.1
 lang: ko
 title: 입력 처리, 프롬프트 구성, 프록시 필터링 및 후처리
 summary: GitHub Copilot의 입력 및 출력 처리 파이프라인을 살펴봅니다. 컨텍스트 수집과 FIM 프롬프트 구성부터 Azure 프록시, 유해성, 보안 및 공개 코드 필터까지 추적합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-23
+  expect:
+  - fill-in-the-middle
+  - proxy filter
+  - post-processing
+- url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+  title: Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - 150 characters
+  - suggestions matching public code
+  - near match
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 애플리케이션 보안 설계자가 편집기에서 열려 있는 TypeScript 코드 몇 줄이 GitHub Copilot의 완성 제안으로 바뀌는 과정을 검토하고 있습니다. 프롬프트가 LLM에 도달하기 전에 어떤 일이 일어나는지, 즉 접두 코드와 접미 코드가 어떻게 조합되는지, 프롬프트 추출 공격을 무엇이 막는지, PII나 공격적인 텍스트가 제거되는지 알고 싶어 합니다. 또한 LLM이 응답한 뒤 안전하지 않은 코드나 공개 저장소의 중복 코드가 개발자의 화면에 표시되기 전에 어떻게 걸러지는지도 알고 싶어 합니다. 입력 및 출력 파이프라인을 정확히 추적해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -76,20 +103,25 @@ export async function findOrderByCustomer(db: Database, customerId: string): Pro
    - 조직에서 **공개 코드와 일치하는 제안 = Block**을 적용하면 약 150자 중복 탐지기가 이 코드 조각이 공개 GitHub 파일과 일치하지 않는지 확인합니다. 일치하는 경우 제안은 폐기됩니다.
 5. **전달**: 검사를 통과한 매개변수화된 문장만 `if (!row)` 바로 위에 고스트 텍스트로 표시됩니다.
 
-## 일반적인 실수
+:::predict TypeScript 완성 제안에는 커서 앞뒤의 접두 코드와 접미 코드가 포함됩니다. 생성된 SQL은 매개변수 자리 표시자를 사용하며 조직의 공개 코드 일치 정책은 Block입니다. 코드가 편집기에 나타나기 전에 수행되는 검사를 어떤 증거로 설명할 수 있습니까?
 
+**답변:** 인바운드 파이프라인은 컨텍스트를 수집하고 추론 전에 프록시 및 안전 필터를 적용합니다. 아웃바운드 처리는 후보 코드에 유해한 내용, 일반적인 보안 패턴, 설정된 공개 코드 일치가 있는지 확인하며, 검사를 통과한 제안만 전달됩니다.
+:::
+
+:::warning 일반적인 실수
 - **Copilot이 커서 위쪽 줄만 읽는다고 가정하기**: Copilot은 Fill-in-the-Middle (FIM)을 사용하므로 커서 *아래의* 코드가 완성 제안에 큰 영향을 줍니다. 커서 아래에 오래되었거나 모순되는 코드가 있으면 제안 품질이 떨어집니다.
 - **출력 필터를 완전한 SAST 대체재로 믿기**: 출력 보안 검사는 SQLi나 XSS 같은 일반적인 패턴을 탐지하지만 CodeQL, Dependabot 또는 전체 통합 테스트를 대체할 수는 없습니다.
 - **입력 PII 필터가 모든 내부 비밀이나 API 키를 잡아낼 것으로 기대하기**: 콘텐츠 필터는 일반적인 개인 데이터 형식을 대상으로 하며 모든 독점 토큰이나 설정 문자열을 탐지하지는 않습니다. 콘텐츠 제외와 비밀 정보 검사를 사용하세요.
 - **인접한 편집기 탭에 관계없는 파일을 열어 두기**: 인접 탭이 컨텍스트 수집에 포함되므로, 관계없는 스크립트는 닫거나 제외하지 않으면 프롬프트를 오염시킵니다.
 - **출력 필터링에 실패한 제안이 어떻게 처리되는지 잘못 이해하기**: 실패한 부분은 경고 배너와 함께 표시되지 않고 조용히 잘리거나 폐기됩니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - **입력** 파이프라인 순서를 설명합니다. HTTPS 전송 및 컨텍스트 수집(커서 앞뒤 코드, 파일 이름, 열린 탭, 프로젝트 구조)과 **Fill-in-the-Middle (FIM)** -> **프록시 필터** -> **유해성 및 개인 데이터 필터링** -> **LLM 코드 생성** 순입니다.
 - **출력** 파이프라인 순서를 설명합니다. **후처리**(유해성 제거, XSS/SQLi 코드 품질 및 보안 검사, 일치 항목을 폐기하거나 자르는 선택적 약 150자 **공개 코드 일치** 필터) -> **전달 및 피드백 루프** 순입니다.
 - **Fill-in-the-Middle (FIM)**이 해결하는 문제, 즉 커서 주변의 접두 코드와 접미 코드를 모두 반영한다는 점을 설명합니다.
 - 모델에 도달하기 전에 Azure 프록시 계층에서 프롬프트 해킹 시도를 차단하는 이유를 파악합니다.
+:::
 
 ## 요약
 

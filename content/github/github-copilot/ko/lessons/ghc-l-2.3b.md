@@ -1,14 +1,55 @@
 ---
 id: ghc-l-2.3b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.3
 lang: ko
 title: 코드 리뷰, Spaces, Spark, 사용자 지정 지침 및 프롬프트 파일
 summary: Copilot code review, Spaces, PR 요약, custom instructions, prompt files 및 채팅 슬래시 명령으로 저장소 품질을 표준화하고 Spark의 수명 주기를 이해합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
+  title: Using GitHub Copilot code review (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot code review
+  - fix with copilot
+  - comment
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces
+  title: About GitHub Copilot Spaces (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot spaces
+  - evergreen expert
+  - copilot free
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions
+  title: Custom instructions for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - personal instructions
+  - repository custom instructions
+  - organization custom instructions
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files
+  title: Prompt files for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - .prompt.md
+  - .github/prompts/
+  - standalone markdown templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 엔지니어링 팀은 일관된 pull request 리뷰, 레거시 마이크로서비스를 읽는 신입 직원을 위한 더 빠른 온보딩, VS Code와 GitHub.com 전반에서 표준화된 테스트 생성 프롬프트를 원합니다. 현재 개발자들은 매일 아침 Copilot Chat에 같은 스타일 규칙을 붙여 넣고, 모호한 PR 설명을 작성하며, Copilot Spaces가 일반 채팅과 어떻게 다른지 또는 GitHub Spark가 프로토타이핑에 어떻게 활용되는지 묻습니다. code review, Spaces, PR 요약, custom instructions, prompt files 및 Chat 명령을 사용해 팀의 Copilot 워크플로를 표준화해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -82,20 +123,34 @@ Review the selected endpoint or #file for:
 
 마지막으로 조직 소유 **Copilot Space**를 `Payments Architecture`라는 이름으로 만들고, 핵심 서비스 저장소와 인시던트 런북 Markdown 메모를 추가합니다. 엔지니어링 조직에 `viewer` 권한을 부여하면 신입 직원이 선임 엔지니어에게 질문해 업무를 중단시키지 않고, 실시간 동기화되는 파일을 바탕으로 답변을 얻을 수 있습니다.
 
-## 흔히 발생하는 문제
+### 각 협업 표면에 명확한 역할 부여하기
 
+저장소 사용자 지정 지침은 지원 런타임, 빌드 명령, 로깅 제한, 종속성 추가 방법과 같이 반복 적용해야 하는 안정적인 규칙에 적합합니다. 경로별 지침 파일은 일부 파일에 규칙을 맞출 수 있습니다. 프롬프트 파일은 API 엔드포인트 검토나 테스트 계획 생성처럼 필요할 때 사용하는 체크리스트에 적합합니다. 작업 입력을 분명히 선언하고 민감한 예시를 포함하지 않아야 합니다. 어느 메커니즘도 강제 통제로 취급해서는 안 됩니다. 병합 가능 여부를 결정하는 통제는 브랜치 보호, CI, 권한, 사람 검토입니다.
+
+Copilot Space는 선택한 저장소와 메모를 주제별 공유 컨텍스트로 모을 수 있습니다. 온보딩용 Space를 만들 때는 대상 사용자가 볼 권한이 있는 원본 저장소와 런북을 선택한 뒤 연결된 원본이 최신인지, 공유 범위가 의도한 열람자로 제한되는지 확인하세요. Space는 팀 자료를 바탕으로 반복 질문을 처리하는 데 도움이 되지만, 원본 파일에서 주장을 확인하거나 운영 변경을 승인하는 일을 대체하지 않습니다.
+
+검토 댓글과 풀 리퀘스트 요약도 사람 워크플로의 입력입니다. 생성된 요약은 게시하기 전에 실제 diff와 대조해야 합니다. 검토 댓글이 정확하고 관련성이 있는지, 실제 결함을 지적하는지 아니면 스타일 선호를 반복하는지 평가해야 합니다. 작성자는 최종 설명을 정확하게 유지하고 검토자는 저장소에서 요구하는 승인 책임을 유지해야 합니다.
+
+Spark는 이 레슨에서 제품 수명 주제에 관한 내용으로 언급됩니다. 수명 주기 상태를 가르칠 때는 역사적 상태를 확인 없이 현재 상태처럼 제시하지 말고 과정 자료에 이미 인용된 날짜와 공식 발표를 사용하세요. 일반적인 실습에서는 여기서 다루는 지속적인 차이에 집중하세요. Space는 선별된 컨텍스트를 제공하고, 지침은 반복 적용되는 가이드를 제공하며, 프롬프트 파일은 재사용 가능한 작업 템플릿을 제공하고, 코드 검토와 요약은 풀 리퀘스트 워크플로를 지원합니다. 편의 기능이 팀의 보안 경계가 되지 않도록 각 역할을 분리하세요.
+
+:::predict 근거: 팀은 같은 SQL 규칙을 채팅에 반복해서 입력하고, 필요할 때 사용할 엔드포인트 체크리스트를 원하며, AI 풀 리퀘스트 요약이 필수 승인을 충족할 수 있는지 묻습니다. 각 요구에 맞는 도구는 무엇인가요?
+답변: 반복 규칙은 저장소 또는 경로별 사용자 지정 지침에 넣고, 엔드포인트 체크리스트에는 프롬프트 파일을 사용하세요. 생성된 요약이나 검토 댓글은 사람 승인을 대체하지 않으므로 사람 승인을 유지하세요.
+:::
+
+:::warning 흔히 발생하는 문제
 - **작업별 프롬프트를 `.github/copilot-instructions.md`에 넣기**: 일회성 템플릿을 항상 적용되는 지침에 모두 넣으면 매 채팅 프롬프트가 불필요하게 길어지고 핵심 지침의 비중이 줄어듭니다. 필요할 때 실행할 작업은 `.github/prompts/*.prompt.md`로 옮기세요.
 - **Copilot Summary를 클릭하기 전에 PR 설명 일부를 입력하기**: 요약을 생성할 때 Copilot은 PR 설명 필드에 이미 입력된 텍스트를 무시합니다. 빈 필드에서 시작하거나 요약을 먼저 생성한 다음 메모를 추가하세요.
 - **여러 조직의 비공개 저장소를 하나의 Space에 혼합하기**: 서로 다른 조직이나 비공개/조직 경계의 데이터를 Space에서 혼합하면 클라우드의 Copilot에서 채팅 호환성 문제가 발생할 수 있습니다.
 - **Copilot code review가 기본적으로 병합을 차단한다고 가정하기**: Copilot은 기본적으로 `Comment` 리뷰를 게시하므로, 저장소의 branch protection에는 여전히 사람의 승인 규칙이 필요합니다.
 - **Copilot Chat으로 코딩과 관련 없는 상식이나 검증되지 않은 사실을 묻기**: Chat은 코딩 작업에 초점을 맞추며, 비결정성과 모델 한계의 영향을 받습니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - **Custom instructions**(항상 자동 적용: 개인, 저장소 전체 `.github/copilot-instructions.md`, 경로별 `.github/instructions/*.instructions.md`, `AGENTS.md`, 조직)과 **prompt files**(`.github/prompts/*.prompt.md`, 수동 호출)의 차이를 구분합니다.
 - **Copilot code review**의 작동 방식(심각도 레이블, 기본 `Comment` 리뷰 상태, `Fix with Copilot`, custom instructions 지원)과 **PR 요약**이 기존 설명 텍스트를 무시한다는 점을 알아둡니다.
 - **Copilot Spaces**(Free를 포함한 모든 요금제에서 사용할 수 있는 다중 소스 동기화 컨텍스트 컨테이너, 조직 및 개인 공유 역할)와 **GitHub Spark**(자연어 앱 프로토타이핑 개념과 Copilot 워크플로로의 전환)를 이해합니다.
 - Copilot Chat의 컨텍스트 메커니즘인 `@` 멘션, `/` 슬래시 명령, 모델 선택, 피드백 수집을 파악합니다.
+:::
 
 ## 요약
 

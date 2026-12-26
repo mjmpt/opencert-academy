@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Monday morning brings three urgent support tickets to your platform helpdesk: Developer A sees no inline completions inside `config/billing.ts` while Python files in another repo work fine; Developer B cannot get Copilot Chat or completions to connect at all behind the corporate VPN; Developer C updated repository content exclusions twenty minutes ago, yet a teammate still receives completions in an excluded file. You need a systematic troubleshooting playbook for suggestions, content exclusions, and corporate network connectivity.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,32 @@ If `curl` reports `unable to get local issuer certificate` or a certificate revo
 
 For **Developer C** (exclusion not applying): check that the repo is owned by the Copilot-enabled organization (not a personal fork), verify the developer is using a supported IDE (not Neovim), inspect the `fnmatch` rule syntax, and reload the IDE window.
 
-## Common pitfalls
+### Worked diagnostic: isolate the failing endpoint
 
+Treat the two documented ping endpoints as separate tests. In the support scenario, inline completions work while Chat does not. A successful response from copilot-proxy.githubusercontent.com/_ping proves reachability to that tested endpoint only; it does not prove api.githubcopilot.com/_ping is reachable through the same proxy, allowlist, or TLS path. Capture each command's status and certificate error separately, with time and network context, before asking networking staff to change a rule.
+
+For Developer A, the diagonal slash and tooltip are stronger evidence of an exclusion than absence of suggestions alone. Confirm whether the named rule is intended for that path and whether the file is in scope. For Developer C, distinguish propagation or client support from a pattern mismatch: verify repository ownership, supported editor, path pattern, extension version, and reload before editing the exclusion. These checks avoid removing a control merely to make one person's completion reappear.
+
+If a verbose request fails certificate validation and succeeds only when checking is disabled, use that result to identify a trust-chain issue for escalation. Do not leave insecure mode or disabled strict-SSL as the fix. Have the responsible network administrator provide the approved corporate CA and confirm it is trusted by the relevant OS, IDE, or Node-based component; then repeat endpoint checks with normal validation. Keep logs free of credentials and tokens when sharing them in a ticket.
+
+:::predict Evidence: Developer B gets HTTP 200 from copilot-proxy.githubusercontent.com/_ping, but api.githubcopilot.com/_ping reports an untrusted issuer and succeeds only with insecure certificate checking. What does this establish, and what is the safe next step?
+It establishes that the tested completions endpoint is reachable and that Chat has a certificate-trust problem on this path. It does not establish that disabling verification is safe. Have networking staff correct the approved CA trust configuration, then retest the Chat endpoint with certificate validation enabled.
+:::
+
+:::warning Common pitfalls
 - **Disabling SSL verification permanently (`--insecure` or `http.proxyStrictSSL: false`)**: Leaving TLS validation off exposes OAuth tokens and proprietary source code to interception; always install the proper CA certificate instead.
 - **Testing only `github.com` reachability when troubleshooting Copilot**: Copilot uses dedicated endpoints (`copilot-proxy.githubusercontent.com` and `api.githubcopilot.com`); `github.com` working does not prove firewall allowlists cover Copilot.
 - **Expecting content exclusions to work on a personal fork of an org repo**: Forking an organization repository to a personal namespace removes repository-level content exclusions.
 - **Forgetting to update old IDE extensions before debugging**: Outdated extension builds lose server protocol compatibility and trigger misleading connection errors.
 - **Confusing per-language completion disablement with content exclusions**: Per-language disablement turns off completions for a language (e.g., all `.md` files) without showing the content-exclusion diagonal slash tooltip.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the **diagonal slash** on the IDE Copilot status icon and tooltip as the indicator of an active **content exclusion**.
 - Know why **content exclusions** might not apply (personal repo instead of org-owned repo, unsupported client like Vim/Neovim, wrong `fnmatch` pattern, outdated extension).
 - Recall the diagnostic endpoints **`https://copilot-proxy.githubusercontent.com/_ping`** (completions) and **`https://api.githubcopilot.com/_ping`** (Chat), and how `curl --verbose` with `-x` proxy flags isolates firewall, proxy, and TLS certificate issues.
 - Know the initial triage steps for missing suggestions: GitHub Status page, updating outdated extensions, checking per-language toggles, and verifying org policies.
+:::
 
 ## Summary
 

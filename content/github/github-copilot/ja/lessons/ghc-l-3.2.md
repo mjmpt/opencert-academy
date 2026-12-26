@@ -1,14 +1,48 @@
 ---
 id: ghc-l-3.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-3.2
 lang: ja
-title: "トリガーからエディター配信までのコード提案ライフサイクル"
-summary: "キーストロークのトリガーとコンテキスト収集から、モデルルーティング、フィルタリング、レンダリング、テレメトリまでの GitHub Copilot 提案のエンドツーエンドのライフサイクルを把握します。"
+title: トリガーからエディター配信までのコード提案ライフサイクル
+summary: キーストロークのトリガーとコンテキスト収集から、モデルルーティング、フィルタリング、レンダリング、テレメトリまでの GitHub Copilot 提案のエンドツーエンドのライフサイクルを把握します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+  title: GitHub Copilot user prompt process flow (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - suggestion delivery
+  - feedback loop
+  - outbound flow
+- url: https://docs.github.com/en/copilot/concepts/models/overview
+  title: Models in GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot fusion
+  - auto model selection
+  - low latency
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions
+  title: Getting code suggestions in your IDE with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - grayed text
+  - tab
+  - inline suggestions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 シニア開発者は、インライン補完がときどき 0.5 秒ほど停止したり、入力途中で消えたり、定型的なループを補完する場合と Chat で複雑なアーキテクチャの質問をする場合とで挙動が異なることに気づきました。彼女は、1 回のキーストロークがどのように画面上のゴーストテキストになるのか、Copilot がリクエストを処理するモデルをどのように選択するのか、そして提案を受け入れたり編集したりしたときにどのようなテレメトリが戻るのかを尋ねています。コード提案ライフサイクルの全体像を順を追って説明する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,20 +99,25 @@ func RetryWithBackoff(maxAttempts int, baseDelay time.Duration, fn func() error)
 
 開発者は VS Code の **GitHub Copilot** 出力チャンネル (`View > Output > GitHub Copilot` または `GitHub Copilot Chat`) を確認することで、ワークステーションの外部にコードを公開せずに、リクエストのタイミング、高速入力時のキャンセルログ、モデル選択の詳細を観察できます。
 
-## よくある落とし穴
+:::predict Go の補完はカーソル位置で一時停止した後、ゴーストテキストとして表示されます。異なる文字を入力すると提案がキャンセルされ、リポジトリで除外されたファイルでは補完リクエストが送信されません。これらの観察を説明するライフサイクルの段階はどれですか。
 
+**回答:** クライアントはトリガーをデバウンスし、除外対象ファイルではローカルで処理を停止します。それ以外ではコンテキストを収集してモデル処理のリクエストを送信し、対象となる応答をゴーストテキストで表示します。提案と異なる文字を入力すると古い提案がキャンセルされ、新しいサイクルが始まることがあります。
+:::
+
+:::warning よくある落とし穴
 - **間を置かずに入力し続けてゴーストテキストがちらつく理由に戸惑う**: 高速な連続入力は、描画が完了する前に進行中のデバウンスされたリクエストをキャンセルします。関数ヘッダーやコメントの後で一拍置いてください。
 - **インライン提案が Agent mode のように動作すると期待する**: インライン補完は開いているコンテキストから単一パスの FIM 予測を行うため、シェルコマンドを実行したり閉じたリポジトリを検索したりすることはできません。
 - **モデル選択とレイテンシのトレードオフを無視する**: インタラクティブなコーディングに重い推論モデルを選択すると、Auto model selection や低遅延コーディングモデルに比べて応答時間が長くなり、AI クレジットの消費も増えます。
 - **除外されたファイルがローカルでライフサイクルを停止することを忘れる**: ファイルが content exclusion に一致すると、そのファイルに対する補完リクエストは送信されず、その内容も他のタブのリクエストから除外されます。
 - **キャンセルのテレメトリをエラーと混同する**: 高速に入力すると、古いキーストロークのスナップショットが新しいものに置き換わるため、IDE ログに通常のリクエストキャンセルが記録されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **コード提案ライフサイクル**の全ステップをたどれるようにします。クライアントでのトリガーと除外チェック → ローカルコンテキスト抽出 (FIM、開いているタブ) → HTTPS 転送 → Azure プロキシとインバウンド安全性フィルター → モデル選択と推論 → アウトバウンド後処理 → エディターでのレンダリング → 受け入れ/拒否のフィードバックループの順です。
 - **モデルルーティング**の仕組み (`Auto` model selection、**Copilot Fusion**、低遅延補完モデル、推論モデル、ユーティリティモデル、Business/Enterprise 向け LTS モデル) を説明できるようにします。
 - 単一パスのインライン補完ライフサイクルと、マルチターンの Chat や反復的なツール呼び出しを行う Agent のライフサイクルを対比できるようにします。
 - 高速な入力中にデバウンスによって先行する進行中リクエストがキャンセルされる理由を理解しておきます。
+:::
 
 ## まとめ
 

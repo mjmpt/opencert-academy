@@ -1,14 +1,48 @@
 ---
 id: ghc-l-6.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-6.2
 lang: ko
 title: 문제 해결 제안, 예상치 못한 콘텐츠 제외, 네트워크 문제
 summary: GitHub Copilot 제안 누락, 예상치 못한 콘텐츠 제외, 오래된 클라이언트, TLS 프록시 오류, 방화벽 차단을 진단하고 해결합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues
+  title: Troubleshooting common issues with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - diagonal line through it
+  - older clients cannot communicate
+  - status page
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-network-errors
+  title: Troubleshooting network errors for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - copilot-proxy.githubusercontent.com/_ping
+  - api.githubcopilot.com/_ping
+  - --verbose
+- url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-firewall-settings
+  title: Troubleshooting firewall settings for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - firewall
+  - allowlist
+  - urls, ports, and protocols
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 월요일 아침, 플랫폼 헬프데스크에 긴급 지원 티켓 세 건이 접수됩니다. Developer A는 다른 저장소의 Python 파일에서는 잘 작동하지만 `config/billing.ts`에서는 인라인 완성이 표시되지 않습니다. Developer B는 회사 VPN 뒤에서 Copilot Chat이나 완성 기능에 전혀 연결할 수 없습니다. Developer C는 저장소 콘텐츠 제외 설정을 20분 전에 업데이트했지만, 팀원이 제외된 파일에서 여전히 완성 기능을 받고 있습니다. 제안 기능, 콘텐츠 제외, 기업 네트워크 연결 문제를 체계적으로 해결할 수 있는 플레이북이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -78,20 +112,32 @@ curl --verbose -x http://proxy.corp.example.com:8080 -i -L https://copilot-proxy
 
 **Developer C**의 경우(제외 규칙이 적용되지 않음): 저장소가 Copilot이 활성화된 조직 소유인지(개인 fork가 아닌지) 확인하고, 개발자가 지원되는 IDE를 사용 중인지(Neovim이 아닌지) 확인합니다. `fnmatch` 규칙 구문을 살펴본 다음 IDE 창을 다시 불러옵니다.
 
-## 자주 발생하는 문제
+### 진단 예시: 실패하는 엔드포인트 분리하기
 
+문서에 나온 두 ping 엔드포인트를 서로 다른 테스트로 취급한다. 지원 시나리오에서는 인라인 완성이 동작하지만 Chat은 동작하지 않는다. copilot-proxy.githubusercontent.com/_ping에서 성공한 응답은 해당 테스트 엔드포인트에 접근할 수 있음을 보여 줄 뿐이다. api.githubcopilot.com/_ping도 동일한 프록시, 허용 목록, TLS 경로를 통해 연결된다는 뜻은 아니다. 네트워크 담당자에게 규칙 변경을 요청하기 전에 각 명령의 상태와 인증서 오류를 네트워크 상황 및 시간과 함께 따로 기록한다.
+
+Developer A의 경우 대각선 표시와 도구 설명은 단순히 제안이 없다는 사실보다 제외 규칙의 더 강한 근거다. 표시된 규칙이 해당 경로에 적용되어야 하는지, 파일이 범위에 포함되는지 확인한다. Developer C의 경우 전파 또는 클라이언트 지원 문제와 패턴 불일치를 구분한다. 리포지토리 소유권, 지원되는 편집기인지 여부, 경로 패턴, 확장 버전을 확인하고 제외 규칙을 수정하기 전에 다시 로드한다. 이런 확인은 한 사람에게 완성이 다시 보이도록 제어를 제거하는 일을 막는다.
+
+자세한 요청이 인증서 검증에 실패하고 검증을 끄는 경우에만 성공한다면 신뢰 체인 문제의 근거로 삼아 담당자에게 전달한다. insecure 모드나 strict-SSL 비활성화를 해결책으로 남겨 두지 않는다. 네트워크 관리자에게 승인된 기업 CA를 요청하고 관련 OS, IDE, Node 기반 구성 요소가 이를 신뢰하는지 확인한 다음 정상적인 인증서 검증 상태에서 엔드포인트 테스트를 반복한다. 티켓에 로그를 공유할 때 자격 증명과 토큰은 제거한다.
+
+:::predict 근거: Developer B는 copilot-proxy.githubusercontent.com/_ping에서 HTTP 200을 받지만 api.githubcopilot.com/_ping은 신뢰할 수 없는 발급자를 보고하며 인증서 검사를 insecure 방식으로 할 때만 성공한다. 무엇을 확인할 수 있으며 다음 안전한 단계는 무엇인가?
+테스트한 완성 엔드포인트에는 연결할 수 있지만 이 경로에서 Chat 인증서 신뢰 문제가 있음을 확인할 수 있다. 검증을 비활성화해도 안전하다는 뜻은 아니다. 네트워크 담당자에게 승인된 CA 신뢰 구성을 수정하도록 요청한 뒤 인증서 검증을 활성화한 상태로 Chat 엔드포인트를 다시 테스트한다.
+:::
+
+:::warning 자주 발생하는 문제
 - **SSL 검증을 영구적으로 비활성화함(`--insecure` 또는 `http.proxyStrictSSL: false`)**: TLS 검증을 끄면 OAuth token과 독점 소스 코드가 가로채기에 노출됩니다. 적절한 CA 인증서를 설치해야 합니다.
 - **Copilot 문제를 해결하면서 `github.com` 연결만 테스트함**: Copilot은 전용 endpoint(`copilot-proxy.githubusercontent.com` 및 `api.githubcopilot.com`)를 사용합니다. `github.com`에 연결된다고 해서 방화벽 허용 목록에 Copilot이 포함된 것은 아닙니다.
 - **조직 저장소의 개인 fork에서도 콘텐츠 제외가 적용될 것으로 예상함**: 조직 저장소를 개인 namespace로 fork하면 저장소 수준 콘텐츠 제외가 사라집니다.
 - **문제를 진단하기 전에 오래된 IDE extension 업데이트를 잊음**: 오래된 extension 빌드는 서버 프로토콜 호환성을 잃어 오해를 부르는 연결 오류를 일으킵니다.
 - **언어별 완성 기능 비활성화와 콘텐츠 제외를 혼동함**: 언어별 비활성화는 콘텐츠 제외 대각선 표시 툴팁 없이 해당 언어의 완성 기능을 모두 끕니다(예: 모든 `.md` 파일).
+:::
 
-## 시험 대비 핵심 내용
-
+:::exam-lens 시험 대비 핵심 내용
 - IDE Copilot 상태 아이콘의 **대각선**과 툴팁이 활성 **콘텐츠 제외**를 나타내는 표시임을 알아둡니다.
 - **콘텐츠 제외**가 적용되지 않는 이유(조직 소유가 아닌 개인 저장소, Vim/Neovim과 같은 미지원 클라이언트, 잘못된 `fnmatch` 패턴, 오래된 extension)를 알아둡니다.
 - 진단 endpoint **`https://copilot-proxy.githubusercontent.com/_ping`**(완성 기능)과 **`https://api.githubcopilot.com/_ping`**(Chat), 그리고 방화벽, 프록시, TLS 인증서 문제를 구분하는 `curl --verbose` 및 `-x` 프록시 옵션의 사용법을 기억합니다.
 - 제안 기능이 누락되었을 때의 초기 분류 절차인 GitHub Status 페이지 확인, 오래된 extension 업데이트, 언어별 토글 확인, 조직 정책 확인을 알아둡니다.
+:::
 
 ## 요약
 

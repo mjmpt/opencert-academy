@@ -1,14 +1,49 @@
 ---
 id: ghc-l-5.1
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.1
 lang: pt-br
 title: Geração de código, refatoração, documentação e redução da alternância de contexto
-summary: Use o GitHub Copilot para gerar código boilerplate, refatorar funções difíceis de ler, criar documentação e manter o fluxo de trabalho em bases de código desconhecidas.
+summary: Use o GitHub Copilot para gerar código boilerplate, refatorar funções difíceis de ler, criar documentação e manter o fluxo de trabalho
+  em bases de código desconhecidas.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability
+  title: Improving code readability and maintainability (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - descriptive variable names
+  - nested logic
+  - code readability
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-design-patterns
+  title: Refactoring code to use design patterns (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - design patterns
+  - maintainable
+  - factory
+- url: https://learn.microsoft.com/en-us/training/modules/developer-use-cases-for-ai-with-github-copilot/
+  title: Developer use cases for AI with GitHub Copilot (Microsoft Learn)
+  checked: 2026-12-18
+  expect:
+  - productivity
+  - software development lifecycle
+  - github copilot
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma engenheira full-stack recém-contratada herda um serviço Python e TypeScript de 4.000 linhas, sem documentação, com cadeias `if/else` profundamente aninhadas, parâmetros obscuros de uma única letra (`a`, `b`, `c`) e nenhuma docstring de API. Sempre que precisa entender uma regex desconhecida, rastrear um módulo ou redigir uma seção do README, ela alterna entre dez abas do navegador e perde o ritmo. Você precisa demonstrar como o GitHub Copilot acelera a geração de código, a refatoração, a documentação e o aprendizado da base de código, mantendo os desenvolvedores no fluxo de trabalho dentro do espaço de trabalho.
+:::
 
 ## O que você precisa saber
 
@@ -107,19 +142,31 @@ def calculate_discounted_total(
 
 Em seguida, execute `grep -rn "calc(" src/ tests/` (ou peça ao modo Agent / modo Edit para atualizar os chamadores no conjunto de trabalho) e execute `pytest` novamente para verificar se todos os chamadores e testes passam.
 
-## Armadilhas comuns
+### Diagnóstico guiado: verificar o comportamento antes de aceitar uma refatoração
 
+Uma refatoração só tem êxito quando melhora a estrutura sem alterar o contrato. No exemplo, calc(a,b,c,d) tem ramificações cujo comportamento depende de None, valores positivos, da categoria vip e do caminho alternativo. Uma função gerada chamada calculate_discounted_total pode parecer mais clara e, ainda assim, tratar zero como valor ausente, aplicar um desconto a um cliente que não é vip ou alterar o retorno do caminho alternativo. Revise as condições das ramificações antigas e anote os resultados esperados antes de comparar as versões.
+
+Uma tabela de comportamento torna a revisão concreta. Inclua uma entrada None, zero, um valor positivo para cliente VIP, um valor positivo para cliente que não é VIP e qualquer caso negativo aceito pela função atual. Anote a saída antiga para cada caso e execute as duas implementações com as mesmas entradas. Se valores negativos devem ser rejeitados, isso é uma alteração de comportamento separada e deve ser proposta e testada explicitamente, não escondida em uma limpeza. Procure os locais que chamam a função antes de renomeá-la ou mudar a ordem dos parâmetros.
+
+A mesma disciplina se aplica aos comentários e à documentação gerados. Um docstring deve descrever o que o código faz agora, incluindo exceções e comportamento nos limites, e não o que um design proposto deveria fazer. Após a refatoração, inspecione o diff, execute a suíte existente e adicione testes específicos para as ramificações sem cobertura. Uma suíte verde só é uma evidência útil na medida em que as asserções codificam requisitos independentes da implementação gerada.
+
+:::predict Evidência: calc retorna 0 para um subtotal zero, enquanto a proposta calculate_discounted_total trata zero como ausente e retorna None; os testes existentes não incluem zero. Essa refatoração é segura? Que evidência deve ser acrescentada?
+Não preserva o comportamento. Adicione um caso de subtotal zero com base no contrato existente, compare os resultados antigo e novo e corrija a implementação ou obtenha aprovação para uma alteração intencional de contrato. A suíte verde não cobre essa ramificação.
+:::
+
+:::warning Armadilhas comuns
 - **Refatorar sem testes existentes**: Deixar o Copilot reescrever condicionais aninhadas antes de verificar o comportamento com testes pode alterar silenciosamente um caso extremo (como `subtotal == 0` versus valores negativos).
 - **Aplicar padrões de projeto complexos a código simples**: Pedir ao Copilot para introduzir Factories ou Observers para duas classes simples cria código boilerplate desnecessário em vez de clareza.
 - **Aceitar documentação gerada sem verificar comandos**: O Copilot pode inventar flags CLI ou nomes de variáveis de ambiente plausíveis em um README se `package.json` ou `Makefile` não estiver no contexto.
 - **Usar explicações do Copilot cegamente durante a triagem de incidentes**: Ao aprender uma base de código desconhecida sob pressão, trate o resumo do Copilot como um mapa e verifique diretamente as condições exatas das ramificações nos arquivos de origem.
 - **Renomear funções públicas sem atualizar os chamadores em todo o repositório**: O chat inline em uma única função não renomeará automaticamente os locais de chamada em arquivos fechados, a menos que você use a refatoração de renomeação do IDE ou o modo Edit/Agent em todos os chamadores.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Reconheça os principais fluxos de produtividade no GH-300: **geração de código** (código boilerplate, comentários para código, regex), **refatoração** (nomes descritivos, cláusulas de guarda, simplificação de cadeias `if/else`, padrões de projeto) e **documentação** (docstrings, templates de README, diagramas).
 - Explique como o Copilot **acelera o aprendizado** (resumindo código desconhecido, explicando sintaxe/APIs no contexto) e **reduz a alternância de contexto** dentro do IDE e da CLI.
 - Saiba por que preservar o comportamento durante a refatoração exige testes existentes e restrições explícitas ("mantenha todos os valores de retorno").
+:::
 
 ## Resumo
 

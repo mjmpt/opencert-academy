@@ -1,14 +1,48 @@
 ---
 id: ghc-l-4.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-4.2
 lang: ja
 title: プロンプトの処理フローとチャット履歴の管理
 summary: 関連性を高め、AI credit の使用量を管理するために、GitHub Copilot で会話スレッド、context window の使用量、チャット履歴、context variables を管理します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/optimize-chat-usage
+  title: Optimize GitHub Copilot Chat context to reduce AI credit usage (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - continue a conversation
+  - start a new conversation
+  - ai credits usage
+- url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+  title: Managing context for GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /context
+  - context window
+  - conversation history
+- url: https://docs.github.com/en/copilot/reference/chat-cheat-sheet
+  title: GitHub Copilot Chat cheat sheet (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /clear
+  - /new
+  - '@ mentions'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある開発者は月曜日の朝、Copilot Chat のウィンドウを1つ開いて Redis のタイムアウトをデバッグします。午後も同じスレッドを使い続けて Terraform の IAM ポリシーを作成し、火曜日の朝には Copilot に React のテーブルコンポーネントをリファクタリングするよう依頼します。火曜日になると、Copilot の回答に Redis の retry 用語が React コンポーネント名として不自然に含まれるようになり、動作も遅く、月間 AI credit の消費量がチームメイトのセッションの2倍になります。チャット履歴を使うプロンプト処理フローと、スレッドを適切に管理する方法を説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -85,20 +119,92 @@ Propose the minimal IAM permissions needed for read-only S3 artifact downloads, 
 
 `/context` の表示から、詳細なコンパイラーログで window が埋まりつつあると分かったら、確認済みの調査結果を短いチェックリストにまとめるよう Copilot に依頼します。その後 `/new` を開始し、その簡潔なチェックリストを貼り付けるか参照して、整理された状態から作業を始めます。
 
-## よくある落とし穴
+### 実例診断: タスク切り替え後にコンテキストを復元する
 
+スレッドは有用な作業コンテキストですが、開発者がプロジェクトを切り替えた後は、履歴が誤解を招くことがあります。ここでは最後のプロンプトはReactコンポーネントについてですが、それ以前のメッセージはRedisのタイムアウトとTerraformの権限についてです。現在の依頼にそうした詳細がないのに、新しい回答で再試行ポリシーやIAMロールが言及されたら、古いコンテキストが回答に影響している手掛かりと考えてください。流暢だからという理由で提案をコピーしないでください。
+
+現在のタスクと必要な証拠を特定します。別のタスクなら、/new または /clear を使い、新しい質問に必要なファイルだけを提示します。同じReact変更の続きであれば、現在の目的を言い直し、コンポーネントまたは関連する選択範囲を #file とともに添付します。現在渡されている内容の確認には /context が役立ちます。新しいスレッドにしても回答のレビューは必要です。無関係な履歴を減らし、進行中の依頼を確認しやすくします。
+
+有用なプロンプトには、維持すべきコンポーネント動作、求める変更、期待される境界ケースを記録します。古いRedisの議論から製品要件を推測するようCopilotに求めてはいけません。新しいスレッドでも無関係なインフラが回答に出る場合は、添付コンテキストの範囲をさらに絞ります。これは依頼の範囲が適切かを検証するもので、分離が保証されることを意味しません。
+
+:::predict 証拠: Reactコンポーネントの依頼に対し、Redisの再試行タイミングと以前のメッセージにあったTerraformロールに関する草案が返されました。この回答を元に編集を続けるべきですか。次に取るべき最善の手順は何ですか。
+いいえ。この無関係な内容は、現在のコンテキストがコンポーネント作業に合っていないことを示しています。別のタスクなら新しいスレッドを開始します。同じタスクの続きなら、コンポーネントの目的を言い直して関連するコンポーネントのコンテキストだけを添付します。その後、提案を求めた動作と照合してレビューします。
+:::
+
+```oca-lab
+{
+  "id": "ghc-4-2b-context-triage",
+  "type": "branch",
+  "title": "タスク切り替え後に関連コンテキストを選ぶ",
+  "prompt": "合成レポート: 開いているチャットにはRedisのタイムアウトとTerraformロールの議論があります。現在のチケットはReactコンポーネントの変更を求めており、最初の草案にはIAM権限が記載されています。安全なコンテキスト操作を選び、次に何を提示するか答えてください。",
+  "trademark": "合成したチーム証拠を使うGitHub Copilotワークフロー学習用の例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "履歴にはRedisとTerraformの詳細があり、現在のチケットはReactに関するものです。最初に何をすべきですか。",
+      "choices": [
+        {
+          "label": "別のReactタスク用に新しいスレッドを開始する。",
+          "verdict": "best",
+          "outcome": "タスクが変わったため、新しいスレッドで進行中の依頼から無関係な履歴を除きます。",
+          "explain": "独立したタスクには新しい会話を使う。",
+          "next": "second"
+        },
+        {
+          "label": "同じチャットを続け、詳しく書かれているのでIAMの提案を受け入れる。",
+          "verdict": "avoid",
+          "outcome": "無関係なIAMの記述は、古いタスクのコンテキストが回答に影響している可能性を示します。",
+          "explain": "詳しい説明でも、提案が関連しているとは限りません。"
+        },
+        {
+          "label": "RedisとTerraformの履歴をすべてコンポーネントのプロンプトに貼り付ける。",
+          "verdict": "avoid",
+          "outcome": "これでは無関係なコンテキストが増え、依頼の評価が難しくなります。",
+          "explain": "タスクに必要な証拠だけにコンテキストを絞る。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "新しいスレッドを開きました。開発者は何を提示すべきですか。",
+      "choices": [
+        {
+          "label": "コンポーネントを #file で添付し、望む動作と制約を明記する。",
+          "verdict": "best",
+          "outcome": "現在のファイルに対象を絞り、変更で維持すべき動作を説明しています。",
+          "explain": "関連コンテキストと明示的な要件を提示する。"
+        },
+        {
+          "label": "前のスレッドから要件を推測するようCopilotに頼む。",
+          "verdict": "avoid",
+          "outcome": "新しいスレッドにはその履歴がなく、推測する要件も明示されていません。",
+          "explain": "現在の依頼を直接説明する。"
+        },
+        {
+          "label": "Copilotに重要なファイルを判断させるため、すべてのファイルを添付する。",
+          "verdict": "avoid",
+          "outcome": "広すぎるコンテキストは無関係なファイルを加え、レビューの焦点をぼかします。",
+          "explain": "役に立つ最小限のファイルだけを添付する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **1週間ずっと同じチャットスレッドを使い続ける**: 関連しないタスクを混ぜると、分野をまたいで注意が散り、関係のないコード提案が増え、ターンごとの AI credit 消費量も膨らみます。
 - **500行のログファイルを何度もチャット履歴に貼り付ける**: 大きなログを貼ると、後続のプロンプトごとに数千トークンを消費します。失敗に関係する行だけを添付するか、subagent に任せます。
 - **ファイルを編集した後も、古いコードスニペットが履歴に残ることを忘れる**: エディターでファイルを手動でリファクタリングしても、更新された `#file` を参照するか新しいスレッドを開始しない限り、チャット内の過去のターンには古いバージョンが残ります。
 - **反復的なデバッグの途中で `/new` を開始する**: 前の手順で発生したエラーを Copilot に直してもらいたいのにスレッドを中断すると、以前の context をすべて一から説明し直す必要があります。
 - **Copilot が制約を「忘れる」まで `/context` の指標を無視する**: 指示が消えるまで待つと、気づきにくい不具合につながります。フェーズを切り替えるときに、あらかじめスレッドをリセットします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **チャット履歴**が、システム指示、カスタム指示、ツールの結果とともに、後続の各ターンでプロンプト処理フローに加わる仕組みを理解する。
 - 長く複数のトピックを含むスレッドで、処理するトークンと**AI credit の使用量**が増え、context pollution も起こる理由を説明する。
 - 1つの問題を反復的に改善またはデバッグする場合は**会話を続ける**、タスクを切り替える場合は**新しい会話を開始する**（`/new` または `/clear`）と正しく判断する。
 - context の確認と切り分けに使うツール（`/context`、IDE の context window インジケーター、`#file` / `@` メンション、`#runSubagent`）を特定する。
+:::
 
 ## まとめ
 

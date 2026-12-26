@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics startup speeds up feature delivery by adopting GitHub Copilot across its Python and TypeScript services. Two sprints later, an outage hits production: a Copilot-generated pagination helper compiles and passes basic happy-path tests, yet silently drops the last item when a page boundary aligns with an exact multiple of 25, and introduces a transitive dependency with a known vulnerability. The engineering lead asks you to establish a repeatable validation workflow that every developer must run before opening a pull request.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,34 @@ Review the diff in #file:src/pagination.ts against our API conventions in #file:
 
 Once Copilot lists missing boundary cases, write or inspect the corresponding test assertions yourself and confirm the test fails if you deliberately break the off-by-one boundary. That proves the test actually verifies the invariant rather than rubber-stamping a bug.
 
-## Common pitfalls
+### Make each validation layer answer a different question
 
+A reliable review starts with the requirement, not with the generated diff. In the pagination incident, write down the intended invariant: for a page size of 25, each item in the result appears exactly once across all pages, including when the total count is an exact multiple of 25. Then inspect the helper's boundary arithmetic and the caller's interpretation of page numbers. This prevents a test from merely repeating the implementation's assumptions. A concrete test should include an empty result, one item, 24 items, 25 items, 26 items, and a later page where the total is divisible by 25.
+
+The compiler and linter answer whether the code is syntactically valid and consistent with declared types and local style. They do not prove that an item is not dropped. A unit test can verify the pagination invariant, while an integration test can check that the API response and continuation behavior match the service contract. Review the assertions as carefully as the implementation: a test that checks only the returned count may miss a duplicate item or an omitted final record.
+
+Dependency review is a separate gate. Compare the package manifest and lockfile before and after the change, identify direct and transitive additions, and use the configured dependency scanner to assess known advisories. If the helper can use a library already present, avoid adding a new package without a requirement. A passing test suite does not establish that a newly introduced dependency is maintained or free of known vulnerabilities.
+
+Static analysis and human review cover additional classes of risk. Use CodeQL and repository security checks where configured, then trace how untrusted input reaches the query or response. A fresh Copilot review can suggest missing cases, but it is advisory because it may repeat the same mistaken assumption. A human reviewer should compare the diff to the ticket, architecture notes, and test evidence. Record which checks ran and what they established. This gives future maintainers a reproducible basis for the approval instead of a general statement that the AI output looked correct.
+
+:::predict Evidence: the generated paginator drops the final item when the total is exactly 25, and the diff adds a transitive package with a known advisory. Which independent validation checks should block the pull request?
+Answer: add boundary tests that assert item identity across pages, inspect the manifest and lockfile, run dependency scanning, and have a human compare behavior with the API contract.
+:::
+
+:::warning Common pitfalls
 - **Trusting AI-generated tests without reading assertions**: If Copilot writes both a buggy function and unit tests that assert the buggy behavior, the test suite passes while production breaks. Always verify expected outputs from first principles.
 - **Skipping CodeQL or dependency review for small diffs**: Even a five-line helper can introduce a regex denial-of-service pattern, an unescaped template, or an unvetted npm package.
 - **Validating in the same cluttered chat thread**: Asking Copilot "did you make any mistakes?" inside the thread that just generated the code encourages confirmation bias. Open a clean session or use Copilot code review.
 - **Checking only syntax and happy-path execution**: Code that runs cleanly on three sample records can fail on empty arrays, Unicode input, timezone shifts, or exact batch boundaries.
 - **Confusing Copilot Chat security hints with full SAST**: Copilot Chat spots common patterns like `innerHTML` XSS, yet GitHub explicitly warns not to rely on chat alone for comprehensive security analysis.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why generative AI output must be validated even when it compiles and looks idiomatic.
 - Sequence the validation workflow: start with functional checks (build, tests, static analysis with CodeQL and Dependabot), then verify context, business intent, and architectural alignment.
 - Recognize the limitation of validating AI code solely with AI-generated tests or in the same conversational thread.
 - Identify which automated GitHub tools complement human review (CodeQL, Dependabot, secret scanning, GitHub Code Quality).
+:::
 
 ## Summary
 

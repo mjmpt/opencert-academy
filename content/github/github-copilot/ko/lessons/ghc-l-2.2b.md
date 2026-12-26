@@ -1,14 +1,48 @@
 ---
 id: ghc-l-2.2b
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-2.2
 lang: ko
-title: "Copilot CLI의 대화형 세션, 스크립트 생성 및 파일 관리"
-summary: "GitHub Copilot CLI에서 신뢰할 수 있는 대화형 세션을 실행하고, 편집을 롤백하며, 프로그래밍 방식으로 스크립트를 생성하고, 최소 권한 도구 승인을 적용합니다."
+title: Copilot CLI의 대화형 세션, 스크립트 생성 및 파일 관리
+summary: GitHub Copilot CLI에서 신뢰할 수 있는 대화형 세션을 실행하고, 편집을 롤백하며, 프로그래밍 방식으로 스크립트를 생성하고, 최소 권한 도구 승인을 적용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview
+  title: Using GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - trust the files
+  - permission prompts
+  - copilot
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
+  title: Running GitHub Copilot CLI programmatically (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - --allow-tool
+  - --no-ask-user
+  - --assisted-approval
+- url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
+  title: Rolling back changes in GitHub Copilot CLI (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /undo
+  - /rewind
+  - esc
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 릴리스 엔지니어가 GitHub Copilot CLI를 사용해 실패한 CI 빌드를 트리아지하고, 로그 순환 셸 스크립트를 생성하며, 리포지토리 전반의 배포 매니페스트를 편집합니다. 어제 복잡한 리팩터링 도중 Copilot이 세 개의 YAML 파일을 잘못된 방향으로 수정했으며, 엔지니어는 또한 빌드 러너에서 Copilot에게 무제한 셸 액세스를 부여하지 않고 셸 스크립트로 야간 릴리스 노트 요약을 자동화하려고 합니다. 대화형 세션 신뢰, 롤백 제어, 프로그래밍 방식 스크립트 생성 및 안전한 권한 플래그를 숙달해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -91,20 +125,34 @@ printf "%s\n" "$NOTES" > RELEASE_NOTES_DRAFT.md
 
 bash 변수나 백틱 확장을 방지하기 위해 프롬프트 주위에 작은따옴표를 사용하고, 깔끔한 stdout 캡처를 위해 `-s` 플래그를 사용하며, CI가 입력을 기다리며 멈추지 않도록 `--no-ask-user`를 사용하고, 최소 권한을 적용하기 위해 `--allow-tool='shell(git log)'`를 사용한 점에 주목하십시오.
 
-## 흔한 실수
+### 신뢰, 취소, 되돌리기를 별개의 통제로 사용하기
 
+디렉터리 신뢰는 CLI가 특정 위치와 그 아래 파일을 다룰 수 있는지를 결정합니다. 저장소가 지속적으로 사용하는 개인 작업 공간이 아니거나 작업이 일회성 검토인 경우 세션에만 신뢰를 부여하세요. 운영자가 제어하는 저장소라면 신뢰를 기억하는 것이 편리하지만 일반 파일 시스템 권한을 우회하는 데 사용해서는 안 됩니다. 에이전트 작업을 시작하기 전에 현재 디렉터리와 저장소 상태를 확인해 범위를 분명히 하세요.
+
+취소와 되돌리기는 서로 다른 문제를 해결합니다. 계획이나 제안된 명령이 잘못되었을 때 아직 진행 중인 작업을 취소하세요. CLI가 유휴 상태일 때 `/undo` 또는 `/rewind`를 사용하면 Copilot이 완료한 파일 변경을 되돌릴 수 있습니다. 결과 diff를 즉시 살펴보세요. 이 기능은 일반적인 버전 제어 백업이 아니며 사람이나 다른 프로세스가 수정한 내용은 복원하지 않습니다. 더 넓은 복구 경로가 필요한 작업에는 깨끗한 브랜치와 일반 Git 기록이 여전히 유용한 보호 장치입니다.
+
+프로그래밍 방식 출력에는 명시적인 계약이 있어야 합니다. 예약 작업이 Markdown을 기대한다면 제목과 그룹화를 지정하고 생성된 응답을 검토용 초안 파일로 보내세요. 생성된 요약이 릴리스를 직접 게시하거나 운영 변경을 수행하게 하지 마세요. `-s`는 터미널 장식을 줄이고 `--no-ask-user`는 운영자 없는 상태에서 질문하는 일을 막지만, 어느 플래그도 답변을 검증하지는 않습니다. 범위가 제한된 `--allow-tool` 권한에는 작업에 필요한 명령만 지정해야 하며, 주변 스크립트가 수행하는 쓰기 단계는 별도로 검토해야 합니다.
+
+세션이 끝난 뒤 도구 승인을 검토하세요. 기억된 승인은 현재 명령이 끝난 뒤에도 남아 해당 디렉터리의 이후 프롬프트에 적용될 수 있습니다. `/permissions show`로 유효한 규칙을 확인하고 작업이 바뀌면 수동 승인으로 되돌리세요. CI 작업이 대기하지 않게 하려고 무조건 `--allow-all`을 사용하지 마세요. 좁은 허용 목록과 감사 가능한 출력 경로로 실행할 수 없다면 작업을 감독하에 유지하거나 자동화하기 전에 재설계하세요.
+
+:::predict 근거: 대화형 세션이 관련 없는 YAML 파일 세 개를 변경했지만 야간 작업에는 `git log`에서 Markdown 요약을 만드는 일만 필요합니다. 이 작업에 적합한 복구 및 권한 선택은 무엇인가요?
+답변: Copilot이 완료한 변경에는 `/undo` 또는 `/rewind`를 사용하고 diff를 확인하세요. 작업에서는 좁은 `shell(git log)` 허용 목록을 사용하고 광범위한 승인 없이 초안을 생성하세요.
+:::
+
+:::warning 흔한 실수
 - **파이프된 stdin과 `-p`를 모두 전달하기**: 둘 다 제공되면 Copilot CLI는 파이프된 입력을 무시하고 `-p`만 읽습니다.
 - **공유 워크스테이션에서 `--allow-all`(`--yolo`) 사용하기**: 일괄 승인은 도구, 경로 및 URL 검사를 비활성화하므로 격리된 샌드박스 내부에서만 사용해야 합니다.
 - **CI 스크립트에서 `-s`와 `--no-ask-user` 생략하기**: `-s`가 없으면 세션 배너와 메타데이터가 stdout을 오염시키고, `--no-ask-user`가 없으면 무인 실행이 확인 질문에서 멈추거나 실패할 수 있습니다.
 - **`/undo`에 Git이 필요하다고 생각하기**: `/undo`(또는 `/rewind`)는 Copilot 자체의 파일 편집을 추적하여 Git이 아닌 폴더에서도 복원하지만, Copilot이 변경한 파일만 되돌립니다.
 - **리포지토리에 대해 도구를 승인한 후 `/permissions show` 확인 잊기**: 영구 디렉터리 승인은 재설정할 때까지 해당 폴더의 향후 세션 전반에서 활성 상태로 유지됩니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - `copilot`을 시작할 때의 디렉터리 신뢰 옵션과 도구 권한 프롬프트가 승인의 범위를 지정하는 방식(한 번, 세션 또는 디렉터리/리포지토리)을 숙지합니다.
 - 활성 작업 취소(`Esc` 두 번 또는 `Ctrl + C`)와 완료된 파일 변경 사항 롤백(`/undo`, `/rewind` 또는 유휴 상태에서 `Esc` 두 번)을 구분합니다.
 - 프로그래밍 방식 플래그(`-p`/`--prompt`, `-s`, `--no-ask-user`, `--allow-tool`, `--allow-url`, `--assisted-approval`, `--add-dir`)와 `--allow-all`이 샌드박스에만 속하는 이유를 파악합니다.
 - Copilot CLI가 최소 권한 스크립트 생성 및 파일 관리를 어떻게 적용하는지 이해합니다.
+:::
 
 ## 요약
 

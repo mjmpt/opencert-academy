@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a pre-release audit of an internal analytics portal, reviewers spot two problems: a search handler constructs a SQL string by concatenating query parameters and renders usernames via `innerHTML`, and a batch reporting endpoint takes 14 seconds on 10,000 records because of nested loops and repeated database lookups. You need to use GitHub Copilot to spot and fix common security vulnerabilities and optimize performance bottlenecks while backing every change with deterministic security scans and benchmarks.
+:::
 
 ## What you need to know
 
@@ -110,19 +110,91 @@ Include a short timing harness using `time.perf_counter()` so I can verify speed
 
 Copilot converts `flagged_list` into a Python `set` (hashmap lookup) or dictionary, reducing matching from `O(n * m)` to `O(n + m)`. Run the benchmark harness before and after, and diff the serialized output on identical test inputs so you prove the faster code produces identical results.
 
-## Common pitfalls
+### Worked diagnostic: separate security correctness from speed
 
+The portal example has two review targets. For displayUser, confirm that untrusted text is assigned through textContent and the rendered result remains ordinary text. For getUserInvoices, verify that the query contains a placeholder and userId is supplied as a bound value. A test should exercise the changed boundary and assert behavior; asking Copilot to make this secure does not show which weakness was addressed. Keep test inputs synthetic.
+
+Performance evidence differs. The nested membership example invites a set lookup, but the result must preserve required output order and duplicates. Build a deterministic fixture with repeated account IDs and known ordering, run old and proposed implementations on the same input, and compare complete outputs. Record timing only after confirming equivalent results. A faster output that drops a duplicate is not an acceptable optimization. If repeated database lookups are the measured problem, capture the query pattern and compare query counts or the supplied plan rather than changing an unrelated loop.
+
+Copilot's suggestion is a proposal, not the security or performance gate. Run deterministic checks named in the lesson, including CodeQL for code scanning and relevant regression tests. Review changes to validation or error handling because they can alter legitimate inputs. Keep the diff small enough to connect each test to a remediation, and record measurement context so another reviewer can reproduce the comparison.
+
+:::predict Evidence: a set-based rewrite is faster, but its output omits the second occurrence of an account ID present in the original result. Can the team accept it based on speed alone?
+No. The duplicate is observable behavior and the lesson requires output equivalence. Preserve duplicate count and ordering, compare full outputs on identical input, and then use timing as evidence. Run the security scan separately for the XSS and SQL changes.
+:::
+
+```oca-lab
+{
+  "id": "ghc-5-2b-secure-measured-review",
+  "type": "branch",
+  "title": "Review remediation and optimization evidence",
+  "prompt": "Synthetic review: a DOM renderer assigns a username through textContent, and a query uses a bound placeholder. A set-based optimization is faster but drops a duplicate account ID and changes result order. Choose the security check, then decide whether the optimization is acceptable.",
+  "trademark": "Illustrative GitHub Copilot workflow exercise using synthetic team evidence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Which step best verifies the two security changes?",
+      "choices": [
+        {
+          "label": "Inspect the safe DOM assignment and bound parameter, then run relevant tests and code scan.",
+          "verdict": "best",
+          "outcome": "This checks both remediation patterns and pairs review with deterministic evidence.",
+          "explain": "Verify each fix at its affected boundary.",
+          "next": "second"
+        },
+        {
+          "label": "Accept Copilot explanation as proof that both issues are fixed.",
+          "verdict": "avoid",
+          "outcome": "An explanation does not test the changed DOM and query boundaries.",
+          "explain": "Review code and run deterministic checks."
+        },
+        {
+          "label": "Benchmark both functions and use speed as the security result.",
+          "verdict": "avoid",
+          "outcome": "Timing does not verify XSS handling or parameterization.",
+          "explain": "Keep security and performance evidence distinct."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The rewrite is faster but drops duplicates and changes order. What should the reviewer conclude?",
+      "choices": [
+        {
+          "label": "Accept it because the benchmark improved.",
+          "verdict": "avoid",
+          "outcome": "The faster result does not preserve required observable output.",
+          "explain": "Speed cannot override output equivalence."
+        },
+        {
+          "label": "Keep changed output and delete the parity test.",
+          "verdict": "avoid",
+          "outcome": "Removing the test hides a regression instead of addressing it.",
+          "explain": "Maintain an assertion for required behavior."
+        },
+        {
+          "label": "Revise it until full output parity is restored, then benchmark again.",
+          "verdict": "best",
+          "outcome": "The lesson requires preserving order and cardinality while measuring speed.",
+          "explain": "Compare complete outputs on identical input."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating Copilot Chat security review as a substitute for CodeQL**: Chat can miss multi-file taint flows across controllers, middleware, and ORMs; always run dedicated SAST and secret scanning.
 - **Accepting "optimized" code without benchmarking**: Micro-optimizations proposed by an LLM can occasionally allocate *more* memory or hurt readability without helping the real bottleneck; measure before and after.
 - **Breaking subtle behavior during performance refactors**: Switching a list to a `set` silently drops duplicates or changes iteration order if you did not ask Copilot to preserve order and cardinality.
 - **Forgetting that AI-generated fixes can be non-deterministic**: Running the same security prompt twice may yield different validation libraries; standardize preferred sanitizers in `.github/copilot-instructions.md`.
 - **Optimizing before profiling**: Rewriting cold startup code while ignoring an unindexed SQL query wastes effort; paste profiler or `EXPLAIN` output into your prompt first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify how Copilot helps detect and fix common security vulnerabilities (**XSS**, **SQL injection**, **CSRF**, hardcoded secrets) using parameterized queries, safe DOM APIs, and input validation.
 - Know the boundary of Copilot Chat security checks: it assists remediation, yet **GitHub code scanning (CodeQL)** is required for thorough security analysis.
 - Apply Copilot to **performance optimization** (replacing nested loops with hashmaps/sets, eliminating redundant computations, improving algorithmic efficiency) backed by benchmarking and equivalence tests.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
 id: ghc-l-5.2
 exam: github-copilot
+exam_version: skills measured as of August 7, 2026
+objective_ids:
+- ghc-5.2
 lang: ko
-title: "단위 및 통합 테스트, 엣지 케이스, 단언 생성"
+title: 단위 및 통합 테스트, 엣지 케이스, 단언 생성
 summary: GitHub Copilot을 사용하여 단위, 통합 및 엔드투엔드 테스트를 스캐폴딩하고, 숨겨진 엣지 케이스를 찾아내며, 의존성을 모의(mock) 처리하고, 정확한 단언을 작성합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/tutorials/write-tests
+  title: Writing tests with GitHub Copilot (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - unit and integration tests
+  - edge cases
+  - bankaccount
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests
+  title: Generating unit tests (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - /tests
+  - success and failure
+  - edge cases
+- url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-mock-objects
+  title: Creating mock objects (GitHub Docs)
+  checked: 2026-12-18
+  expect:
+  - mock object
+  - vitest
+  - /tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 결제 팀이 새로운 `BankAccount`와 체크아웃 서비스를 배포했지만, 코드 커버리지가 32%에 머물러 있고 CI에는 0원 금액, 초과 인출 경계, 모의 데이터베이스 오류, UI 오류 렌더링에 대한 테스트가 빠져 있습니다. 개발자가 세부 정보 없이 `/tests`만 실행하자 Copilot은 모든 실패 분기를 놓치는 사소한 정상 경로 테스트 세 개만 생성합니다. 여러분은 엣지 케이스, 모의 객체(mock), 의미 있는 단언(assertion)을 포함해 Copilot으로 철저한 단위, 통합, 엔드투엔드 테스트를 생성하는 방법을 팀에 안내해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -112,20 +146,32 @@ Using Playwright and following #file:tests/e2e/cart.spec.ts, write an E2E test f
 
 터미널에서 `pytest`와 `npx playwright test`를 실행하거나(또는 승인 후 Agent mode가 실행하도록 하고) 커버리지 공백을 점검하십시오.
 
-## 흔한 실수
+### 진단 예시: 통과한 테스트 파일을 의미 있는 근거로 만들기
 
+생성된 테스트 모음은 문법적으로 유효해도 중요한 분기를 테스트하지 않을 수 있다. BankAccount 예제에서 양수 입금과 잔액보다 적은 출금 테스트는 0, 음수 금액, 잔액 전액 출금, 초과 인출의 동작을 입증하지 않는다. 구현을 검토하고 결과를 바꾸는 각 조건을 나열한다. 각 조건에 대해 동작이 반전되거나 제거될 경우 실패하는 어서션을 포함한 테스트를 만든다.
+
+예상 결과는 Copilot이 생성한 코드와 독립적으로 유지한다. 수업에 나온 정확한 예외 메시지는 제공된 클래스에서 가져온다. 메시지 문구가 계약의 일부일 때만 정확한 텍스트를 확인하고, 그렇지 않으면 예외 유형을 확인하는 편이 덜 취약할 수 있다. 통합 테스트에서는 모의 처리 대상과 실제로 검증하는 애플리케이션 로직을 구분한다. 모의 데이터베이스 오류에서도 서비스 응답을 확인해야 하며, 통합 테스트에는 연결 오류를 찾을 수 있도록 실제 라우팅이나 직렬화 과정이 충분히 남아 있어야 한다.
+
+TDD에서는 Copilot에 함수를 구현하도록 요청하기 전에 어서션을 검토한다. 결과가 None이 아니라고만 확인하는 테스트는 요구 사항을 거의 설명하지 못한다. 중요하다면 정확한 잔액, 상태 코드, 오류 범주를 명시한다. 새 테스트를 먼저 현재 구현에 실행하고 각 실패가 잘못 생성된 기대값이 아니라 실제 누락 동작을 가리키는지 살핀다. 테스트 결과는 코드와 어서션을 함께 평가하는 근거이므로 둘 다 검토해야 한다.
+
+:::predict 근거: BankAccount 생성 테스트 세 개가 모두 통과했고 양수 입금과 출금만 다룬다. deposit(0), 잔액 전액 출금, 초과 인출에 대한 어서션은 없다. 통과 결과가 요청된 경계 사례의 커버리지를 입증하는가?
+아니다. 정상 경로 어서션 세 개가 통과했다는 것만 보여 준다. 클래스 계약에서 도출한 어서션으로 명시된 경계 및 실패 사례를 추가하고 각 테스트가 경계 변경을 감지하는지 확인한다.
+:::
+
+:::warning 흔한 실수
 - **프레임워크나 실패 시나리오를 명시하지 않고 `/tests` 실행하기**: 제약 없는 `/tests` 프롬프트는 다른 테스트 러너를 기본값으로 선택하거나 정상 입력만 테스트하는 경우가 많습니다.
 - **느슨한 단언(`assert result is not None`)을 그대로 수락하기**: 느슨한 단언은 값이 틀려도 통과하므로 정확한 값, 상태 코드, 예외 메시지 단언을 요청해야 합니다.
 - **버그가 있는 코드에 맞춰 테스트를 생성하고 통과 결과만 믿기**: Copilot이 버그가 있는 구현 코드에서 단언을 도출하면 테스트가 오히려 버그를 고착화하므로, 예상 출력은 요구사항을 기준으로 독립적으로 검증해야 합니다.
 - **통합 테스트 내부를 과도하게 모의 처리하기**: 통합 테스트에서 모든 내부 계층을 모의 객체로 바꾸면 실제 직렬화, SQL, 라우팅 버그가 가려지므로 모의 처리는 외부 경계에만 사용하십시오.
 - **Copilot에게 어떤 엣지 케이스가 *빠졌는지* 물어보는 단계를 잊기**: 테스트를 생성한 뒤 아직 테스트되지 않은 경계 조건이나 실패 경로가 무엇인지 묻는 후속 프롬프트를 실행하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - Copilot(`/tests`, Chat, Agent mode, 인라인 주석)을 사용해 **단위 테스트**, **모의 객체**, **통합 / E2E 테스트**(예: Playwright)를 생성하는 방법을 파악하십시오.
 - 테스트 프레임워크, **성공 및 실패 경로**, **경계/엣지 케이스**(0, 음수, 정확한 최댓값, null), 엄격한 **예외/값 단언**을 지정하는 테스트 프롬프트를 작성할 수 있어야 합니다.
 - **Copilot을 활용한 TDD** 작동 방식(구현 생성 전에 실행 가능한 컨텍스트로 단위 테스트를 먼저 작성하고 검토)을 설명하십시오.
 - AI가 생성한 테스트 단언도 개발자가 비즈니스 요구사항에 비추어 반드시 검토해야 하는 이유를 이해하십시오.
+:::
 
 ## 요약
 
