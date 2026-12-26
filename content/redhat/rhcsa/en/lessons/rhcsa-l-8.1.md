@@ -16,9 +16,9 @@ sources:
     title: "firewalld.zone manual (firewalld.org)"
     checked: 2026-12-11
     expect: ["A firewalld zone configuration file contains", "firewalld.zone"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_firewalls_and_packet_filters/using-and-configuring-firewalld
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-firewalld_zones
     title: "RHEL 10 firewalld zone and service administration"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "review the default zone configuration"
 review:

@@ -16,9 +16,9 @@ sources:
     title: "useradd manual page (man7.org)"
     checked: 2026-12-11
     expect: ["user account", "shell"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/security_hardening/managing-sudo-access
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-user_authorizations_in_sudoers
     title: "RHEL 10 scoped sudo policy"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "specific options and arguments"
 review:

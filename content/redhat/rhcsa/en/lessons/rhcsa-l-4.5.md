@@ -16,9 +16,9 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/mounting-file-systems-on-demand
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/storage-the_autofs_configuration_files
     title: "RHEL 10 automount maps and NFS"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "Mount point, host name, exported directory"
 review:

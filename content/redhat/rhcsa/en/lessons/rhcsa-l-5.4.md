@@ -16,9 +16,9 @@ sources:
     title: "systemctl manual page (man7.org)"
     checked: 2026-12-11
     expect: ["systemctl", "unit"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_monitoring_and_updating_the_kernel/configuring-kernel-command-line-parameters
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_kernel_command_line_parameters_for_all_boot_entries
     title: "RHEL 10 kernel command-line management"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "grubby"
   - url: https://www.freedesktop.org/software/systemd/man/257/kernel-command-line.html

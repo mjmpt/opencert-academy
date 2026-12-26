@@ -21,9 +21,9 @@ sources:
     checked: 2026-12-23
     expect:
       - "Show information about an application or runtime in a remote"
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/administering_rhel_by_using_the_gnome_desktop_environment/restricting-the-desktop-session
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-enabling_the_red_hat_flatpak_remote_on_an_unsubscribed_system
     title: "Red Hat Enterprise Linux 10 Flatpak administration"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "redhat-flatpak-repo"
 review:

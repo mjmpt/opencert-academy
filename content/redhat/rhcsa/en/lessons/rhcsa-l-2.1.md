@@ -16,14 +16,14 @@ sources:
     title: "dnf manual page (man7.org)"
     checked: 2026-12-11
     expect: ["DNF", "package"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_software_with_the_dnf_tool/dnf-commands-list
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-commands_for_listing_content_in_rhel
     title: "Red Hat Enterprise Linux 10 DNF command reference"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "dnf repoquery"
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_software_with_the_dnf_tool/managing-custom-software-repositories
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-add_and_configure_custom_software_repositories
     title: "Red Hat Enterprise Linux 10 custom DNF repositories"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "dnf config-manager --add-repo"
 review:

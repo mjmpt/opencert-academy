@@ -16,9 +16,9 @@ sources:
     title: "systemctl manual page (man7.org)"
     checked: 2026-12-11
     expect: ["systemctl", "unit"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/monitoring_and_managing_system_status_and_performance/setting-the-disk-scheduler
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/optimize-setting_the_disk_scheduler_using_tuned
     title: "RHEL 10 TuneD profile verification"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "tuned-adm verify"
   - url: https://www.freedesktop.org/software/systemd/man/257/journald.conf.html

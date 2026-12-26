@@ -16,9 +16,9 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/managing_file_systems/partition-operations-with-parted
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/storage-creating_a_partition_with_parted
     title: "RHEL 10 GNU Parted partition operations"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "mkpart"
   - url: https://manpages.ubuntu.com/manpages/noble/man8/parted.8.html

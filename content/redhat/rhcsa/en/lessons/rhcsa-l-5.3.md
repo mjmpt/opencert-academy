@@ -16,9 +16,9 @@ sources:
     title: "journalctl manual page (man7.org)"
     checked: 2026-12-11
     expect: ["journal", "messages"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_time_synchronization/using-chrony
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-checking_if_chrony_is_synchronized
     title: "RHEL 10 chrony synchronization guide"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "sourcestats"
   - url: https://chrony-project.org/doc/4.6/chronyc.html

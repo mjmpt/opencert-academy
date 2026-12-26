@@ -16,9 +16,9 @@ sources:
     title: "RHCSA exam EX200 (Red Hat)"
     checked: 2026-12-11
     expect: ["performance-based", "configurations must persist after reboot"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_networking/configuring-the-order-of-dns-servers
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/network-configuring_the_order_of_dns_servers
     title: "RHEL 10 DNS ordering guide"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "127.0.0.53"
   - url: https://man7.org/linux/man-pages/man1/getent.1.html

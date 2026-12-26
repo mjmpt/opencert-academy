@@ -16,9 +16,9 @@ sources:
     title: "ip manual page (man7.org)"
     checked: 2026-12-11
     expect: ["address", "show"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/configuring_and_managing_networking/systemd-network-targets-and-services
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/network-systemd_network_targets_and_services
     title: "RHEL 10 systemd network targets and services"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "NetworkManager-wait-online"
 review:
