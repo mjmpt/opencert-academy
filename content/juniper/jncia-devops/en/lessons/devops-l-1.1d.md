@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network architect is selecting a method to collect interface state and update descriptions on Junos devices. The team already uses Python and a job platform, but engineers use the words tool, API, and framework as if they mean the same thing. This causes a proposal to replace NETCONF with PyEZ, even though PyEZ uses NETCONF under the hood. You must explain how the pieces fit together and help the team choose a manageable design.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,78 @@ The framework handles shared inventory and job status. The Python role contains 
 
 If the team later adopts REST for an inventory integration, it can replace the API client for that boundary without changing how the job validates its targets or records outcomes. If it changes frameworks, it can reuse the tested Junos operation logic if the new framework still runs the same library. Good boundaries reduce the effect of replacing one component.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling PyEZ a protocol. It is a Python library that uses Junos management interfaces.
 - Calling NETCONF a serialization format. It is a management protocol.
 - Expecting a framework to provide change approval automatically. Configure the required controls.
 - Adding a framework to a one-off task without an owner for its dependencies and operation.
 - Mixing inventory, credentials, device logic, and reporting into one unreviewable script.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish tools, frameworks, APIs, protocols, libraries, and data formats.
 - Explain how PyEZ fits above NETCONF and Junos XML APIs.
 - Identify when an orchestration framework can help structure fleet operations.
 - Recognize that frameworks still require validation, permissions, and verification.
+:::
+
+## Evidence from the interface collection job
+
+A design review asks why the existing job has four components. A Python script reads a device list and decides which interfaces to inspect. PyEZ opens Junos sessions and exposes device operations to the Python code. NETCONF carries structured management messages. A job framework schedules the run and stores per-device results. The architect proposes replacing NETCONF with PyEZ after seeing a timeout. That proposal confuses layers: PyEZ is a library that uses NETCONF and Junos XML APIs; replacing the library does not automatically repair the underlying transport or service.
+
+The team has two competing explanations for the failure. One is that the XPath used to select interface nodes is wrong. The other is that the management session never reached the stage where an RPC response could be examined. The log records connection refusal before an operation identifier or XML response exists. That evidence supports a transport or service availability investigation, not an XPath rewrite. Check the authorized device address, NETCONF over SSH availability, and connection error details. Once a session succeeds, inspect a representative XML response and validate the selection separately. This sequence keeps each fault in the layer where the evidence places it.
+
+The framework should report connection, operation, parsing, and verification outcomes distinctly. It should not turn a failed session into an empty interface list, because empty data could be misread as a device with no interfaces. The script owns the task logic, PyEZ packages client behavior, NETCONF provides the protocol, and the framework coordinates execution. Each has a separate maintenance and failure boundary. The decision is to retain the current client design while testing service reachability first, then evaluate the XML selection only after a valid response is available.
+
+:::predict The log shows connection refusal before an RPC or XML reply. Which layer should be investigated first?
+Investigate the NETCONF connection path and service availability. XPath cannot explain a request that never produced an XML response.
+:::
+
+```oca-lab
+{
+  "id": "jncia-devops-tools-layers-branch",
+  "type": "branch",
+  "title": "Locate the failing automation layer",
+  "start": "refusal",
+  "nodes": {
+    "refusal": {
+      "prompt": "The client log ends with connection refused before an RPC is sent. Which diagnostic step fits the evidence?",
+      "choices": [
+        {
+          "label": "Check the approved device address and NETCONF over SSH service availability",
+          "verdict": "best",
+          "outcome": "The investigation starts at session establishment.",
+          "explain": "No protocol operation or XML response exists yet, so service and connection evidence comes before data selection.",
+          "next": "response"
+        },
+        {
+          "label": "Rewrite the XPath expression",
+          "verdict": "avoid",
+          "outcome": "A later processing layer is changed without evidence it ran.",
+          "explain": "XPath selects nodes from received XML. The log shows that no response reached that stage."
+        }
+      ]
+    },
+    "response": {
+      "prompt": "A later run connects and receives XML, but the expected interface selection is empty. What should the operator inspect?",
+      "choices": [
+        {
+          "label": "Increase framework concurrency to make the interface appear",
+          "verdict": "avoid",
+          "outcome": "Scheduling behavior is altered without addressing selection evidence.",
+          "explain": "Concurrency cannot make a node match an incorrect path or missing target. Preserve the response and inspect its structure."
+        },
+        {
+          "label": "Inspect the response structure, namespace, and exact target name before changing the selector",
+          "verdict": "best",
+          "outcome": "The data shape is compared with the query assumptions.",
+          "explain": "An empty selection after a valid response can reflect namespace, schema shape, or target mismatch. The response provides evidence to distinguish them."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

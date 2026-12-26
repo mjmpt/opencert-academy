@@ -27,9 +27,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A monitoring service checks physical interface status on a fleet of Junos devices. The first implementation runs a text command and searches for `up`. It reports a device as unhealthy when output spacing changes and marks a failed RPC as an interface outage. The team needs a structured request and a result model that distinguishes device state from data collection errors.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,24 @@ A monitor should not send an alert for every parsing failure as though the link 
 
 If the job uses a Table definition, version that definition with the parser code. A code revision without its corresponding Table can produce a different set of fields. Add a saved response fixture when the Table or XPath changes, and compare the old and new selected values. This makes changes to parser logic reviewable and helps detect when a response field disappeared or moved.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating an RPC as a text command or protocol. It is a named device operation.
 - Treating an RPC failure as proof that an interface is down. The device state is unknown.
 - Pairing names and statuses from independent lists. Keep values grouped by their interface element.
 - Reusing one Table mapping without testing the response on each platform family.
 - Collecting and storing full configuration for a report that needs only operational status.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify RPCs as Junos operations callable by automation clients.
 - Explain how PyEZ operational Tables and Views map structured output.
 - Distinguish an operational finding from an RPC, session, or parsing error.
 - Recognize the value of narrow queries and explicit missing-data handling.
+:::
+
+:::predict The report shows a successful RPC response for `ge-0/0/4`, while the structured result records `oper-status` as `down` and the peer device returns the expected interface fields. Which conclusion should the report record?
+The RPC completed successfully, and the interface is down. Keep operation status separate from device state: a down interface is a valid result, while an RPC exception or missing response would indicate a failed request. Compare the interface name and returned fields with the intended query before escalating a service outage.
+:::
 
 ## Summary
 

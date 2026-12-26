@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nightly automation report says that 12 of 70 Junos devices failed. The current program catches every Python exception and writes `failed`, with no useful detail. The network team cannot tell whether the devices were unreachable, NETCONF was unavailable, credentials were rejected, or a candidate configuration was invalid. You need to make the error handling useful without exposing credentials or turning recoverable failures into silent success.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,28 @@ The batch report should include one row per target. An example status summary mi
 
 When processing the report, start with the error category and target, then examine the relevant device or management path. Do not retry the whole fleet because a few targets failed. A batch retry can reopen sessions on devices that already succeeded, making the result harder to interpret. Retry only after checking current state and addressing the failure cause.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Catching every exception and reporting the same vague message. Preserve the failed stage and sanitized cause.
 - Treating a timeout after commit as proof that no change occurred. Read active state before retrying.
 - Retrying permission failures repeatedly. Correct account rights or request approval.
 - Logging raw credentials or configuration payloads to simplify debugging. Sanitize records.
 - Marking every device complete when the overall batch exits successfully. Track per-device verification.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify common reasons for PyEZ connection refusal, including NETCONF availability and session capacity.
 - Distinguish transport, authentication, authorization, RPC, validation, and commit failures.
 - Explain why uncertain commit outcomes need a readback before retry.
 - Recognize the need for exception handling and session cleanup in PyEZ automation.
+:::
+
+### Case review: resolve competing explanations
+
+The job submits a commit to edge-12 and then loses its management connection. The client records a timeout after sending the request. An operator console later shows the new description active, while the job database says failed. The timeout alone proves neither success nor failure. Reconnect with the approved read-only account, inspect the target hierarchy, and compare active state with intended state before retrying. On edge-13 the session failed before the load call and device logs show no matching request. That supports a pre-operation connectivity failure. Report the first device as uncertain until readback verifies it; report the second as failed before load. Bound retries to transient conditions and avoid repeated attempts that consume session slots. Keep logs useful but sanitized, because response text and tracebacks can contain sensitive context. Per-target status should distinguish committed, verified, unresolved, and not started rather than collapsing all exceptions into failed.
+
+:::predict A client times out after sending a commit and active state has not been checked. Is the change confirmed failed?
+No. Its outcome is unknown. Reconnect, read active configuration, and compare it with the intended value before deciding whether a retry is needed.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An on-call engineer receives an alert that a software inventory request failed on a Junos device. The REST API Explorer works from an operator's browser, but the scheduled integration times out from a Linux management host. The team needs to reproduce the request from that host while preserving the original method, body, and response format. Credentials must not appear in the ticket or shell history.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,72 @@ If the command succeeds from the shell but the scheduled job fails, compare the 
 
 When the team updates the integration, it implements the same request in a maintained HTTP library or job framework. It removes secrets from code, parses the response structure, classifies transport and RPC errors separately, and records only required fields. The cURL command remains a useful reproduction case but not the only evidence for runtime correctness.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Copying an Explorer command with a literal password into a ticket or script. Remove secrets and use approved credential handling.
 - Assuming an HTTP success code means the RPC operation succeeded. Inspect the Junos response body.
 - Changing the method or body while reproducing a failure. Match the original request first.
 - Disabling certificate verification to bypass a trust error. Fix certificate trust instead.
 - Treating a successful shell command as proof that the scheduled job has the same environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify cURL as a command-line client for URL requests.
 - Explain that the REST API Explorer can display equivalent cURL.
 - Distinguish HTTP transport outcome from the RPC result in the response body.
 - Recognize the security and troubleshooting risks of copying commands with credentials.
+:::
+
+:::predict The Explorer request succeeds in a browser, but cURL from the scheduled job host times out. The job host uses a different route and proxy, while the RPC, method, and device are unchanged. What is the next diagnostic comparison?
+Compare the management host’s route, firewall path, proxy settings, DNS result, timeout, and REST service reachability with the browser environment. Preserve the RPC, method, and payload while isolating the path difference. Do not change certificate validation or rewrite the RPC to address a connection timeout. Keep credentials out of the ticket and record only sanitized request and error details.
+:::
+
+```oca-lab
+{
+  "id": "jncia-devops-51b-curl-isolation",
+  "type": "branch",
+  "title": "Reproduce a REST request safely",
+  "prompt": "Use the Explorer trace and management-host evidence to isolate the failure.",
+  "start": "protect-request",
+  "nodes": {
+    "protect-request": {
+      "prompt": "The Explorer generated cURL with a password embedded in its command. The request is read-only and must be reproduced for a ticket. What should the engineer do first?",
+      "choices": [
+        {
+          "label": "Remove the literal secret, use the approved protected credential method, and preserve the documented method, RPC, and response format.",
+          "next": "compare-path",
+          "verdict": "best",
+          "outcome": "The reproduction retains useful evidence without copying a credential into records",
+          "explain": "The command should preserve request semantics while moving authentication to the approved secret handling path. Sanitized evidence can then be attached to the incident."
+        },
+        {
+          "label": "Paste the Explorer command into the ticket so another engineer can run it exactly as shown.",
+          "verdict": "avoid",
+          "outcome": "The incident record would retain a credential",
+          "explain": "Ticket access and retention can expose command text beyond the intended operator. Remove the secret before sharing the reproduction."
+        }
+      ]
+    },
+    "compare-path": {
+      "prompt": "The sanitized command still times out only from the job host. A browser on the operator workstation succeeds. The RPC and method match. What evidence should be compared next?",
+      "choices": [
+        {
+          "label": "Compare job-host DNS, route, firewall, proxy, and REST service reachability while keeping the request unchanged.",
+          "verdict": "best",
+          "outcome": "The investigation tests the execution-path difference",
+          "explain": "The timeout is specific to one client environment. Comparing its network and proxy path isolates that evidence without changing the known request."
+        },
+        {
+          "label": "Disable TLS certificate validation and change the RPC until one request returns a response.",
+          "verdict": "avoid",
+          "outcome": "Unrelated changes would obscure the cause and weaken identity checks",
+          "explain": "A timeout does not establish a certificate problem or an incorrect RPC. Keep certificate validation enabled and investigate the differing path first."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos REST API exercise. Juniper and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```
 
 ## Summary
 

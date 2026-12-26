@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A controller system exports a JSON document with device names, interface settings, and descriptions. A PyEZ job reads the document and uses the values to prepare candidate configuration. The job fails on one device because the controller encoded an interface list as a string, while the script expected an array. You need to understand JSON's structure and explain how to validate it before using it as configuration input.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,75 @@ For accepted input, the program maps values into its internal configuration mode
 
 If the job exports results to another service, it uses a JSON serializer to produce the report. It includes a status for each device and escapes values correctly. The report does not include credentials or full configuration. A separate schema check confirms that downstream consumers receive the expected object and field types.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating valid JSON syntax as proof that the data has the expected schema. Validate types and required fields.
 - Assuming an array and a single value are interchangeable. Normalize only documented variations.
 - Building JSON through string concatenation. Use a serializer for escaping.
 - Expecting standard JSON to accept comments. Keep annotations in documentation or use another format.
 - Assuming JSON input makes a broad configuration load safer. Review its scope and candidate diff.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+A JSON document can be syntactically valid and operationally unsuitable. The distinction matters when an upstream service changes a field from an array to a string, or sends `null` when the consumer expects a list. A permissive loop may iterate over characters in a string and produce several invalid interface names. A permissive default may turn `null` into an empty list and make the job report success with no work performed. These behaviors hide the producer change. Validate top-level object shape, required keys, exact types, allowed values, and target scope before PyEZ loads configuration. A competing explanation for a failed load is that the JSON configuration syntax is wrong for the target release. Resolve it by validating the API contract first, then testing the accepted configuration document with the documented PyEZ format and a representative device. Keep these stages separate so a schema mismatch is not misreported as a Junos load failure. The generated plan should identify the device and each interface statement. Review the candidate diff after loading and before committing. A successful parse and a successful load are separate evidence points, and neither replaces the approved commit process. For exported results, use a serializer and parse the output again so quotes and line breaks in descriptions do not corrupt the report.
+
+```oca-lab
+{
+  "id": "devops-l-3.1b-branch",
+  "type": "branch",
+  "title": "Validate the JSON boundary",
+  "prompt": "Use the case evidence to select a safe administrative decision at each step.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A producer sends a string for the interfaces field. The JSON parses, but the approved schema requires an array. The deployment window has opened. What should the consumer do?",
+      "choices": [
+        {
+          "label": "Coerce the string to an array and load configuration during the active window.",
+          "verdict": "avoid",
+          "outcome": "A silent conversion masks producer drift",
+          "explain": "The schema explicitly requires an array, and an unreviewed load can broaden or misdirect the change."
+        },
+        {
+          "label": "Reject the record, report the field path, and request a contract correction or approved versioned rule.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The device boundary remains closed",
+          "explain": "Schema failure is actionable before a device session; preserve the source record and rerun validation after correction."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The producer corrects the type. The record now names two interfaces, and the change ticket covers only the branch uplink. What checks are still needed?",
+      "choices": [
+        {
+          "label": "Accept any valid JSON object because parsing succeeded.",
+          "verdict": "avoid",
+          "outcome": "Syntax does not establish operation scope",
+          "explain": "The consumer still needs required keys, types, allowed values, and a reviewed target plan."
+        },
+        {
+          "label": "Stop on the scope mismatch. After correction, validate the approved object, render the statements, and inspect the candidate diff before activation.",
+          "verdict": "best",
+          "outcome": "Each stage has reviewable evidence",
+          "explain": "Schema and semantic checks precede loading; the candidate diff verifies the resulting scope before commit."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The API returns valid JSON with `interfaces` set to the string `"ge-0/0/7"`; the job schema requires an array, and the deployment window is active. Should the job coerce the string into a one-item list and load it?
+No. Reject the record as a schema mismatch and keep the device session closed. Ask the API owner to restore the documented array shape or approve a versioned compatibility rule, then rerun validation and inspect the rendered plan before loading any configuration.
+:::
+
+:::exam-lens Exam focus
 - Recognize JSON as a data serialization format alongside YAML.
 - Distinguish objects, arrays, strings, numbers, Booleans, and null values.
 - Explain why parsing and schema validation are different checks.
 - Identify JSON as one supported Junos PyEZ configuration data format.
+:::
 
 ## Summary
 

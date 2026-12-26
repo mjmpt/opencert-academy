@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network inventory team runs a weekly report that needs the model and Junos version for every device. During a maintenance review, another team asks for interface details from only the routers in one region. The first script runs several broad commands on every device and stores complete responses. This creates slow jobs and retains data the report does not need. You need to choose an appropriate PyEZ query method for each requirement and explain how structured tables and RPCs help shape results.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,75 @@ Develop with one device first. Save a representative structured response as a fi
 
 If the report later needs a new property, add a focused query and test rather than expanding every collection call to retrieve all configuration. This keeps the data contract clear. Document why the query is needed, how to interpret an absent value, and which device families support it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating facts as a complete snapshot of device state. Use an RPC or Table for data not included in the required facts.
 - Calling a broad RPC for every device when only a subset needs detail. Filter targets and query narrowly.
 - Assuming an empty response means success. Validate expected data elements.
 - Using a configuration Table with `set` for a report-only task without considering its write capability.
 - Storing complete device responses when the report only needs a few fields.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish device facts from RPC results and Table-based data.
 - Explain how Junos PyEZ Tables and Views structure selected information.
 - Identify `get` as retrieval scope and `set` as retrieval plus configuration scope.
 - Recognize the value of querying and retaining only needed data.
+:::
+
+### Case review: resolve competing explanations
+
+The weekly inventory needs model and Junos version for every approved device. Facts return both for 48 devices, while a legacy script also runs a broad operational command and stores the full response. Two older devices return a different output shape, and the report never reads those extra fields. Use facts for the common inventory fields and retain only required values with timestamp and collection status. A regional request then asks whether one named interface is operationally up. Facts cannot answer that specific question. Use a documented RPC or operational Table for only the regional targets. An empty parsed result is ambiguous: the interface may be absent, the selection may be wrong, or the platform may expose a different response structure. Inspect representative structured output, validate expected nodes, and test across supported device families. The report contract determines the query. Common properties fit facts; specific operational state needs a focused query and explicit missing-data handling.
+
+:::predict The fleet report needs model and version, while a regional follow-up needs one interface state. Which queries fit?
+Use facts for fleet model and version. Use a documented focused RPC or operational Table for the regional interface state, and validate the expected node.
+:::
+
+```oca-lab
+{
+  "id": "devops-l-4.1e-branch",
+  "type": "branch",
+  "title": "Choose the PyEZ query",
+  "prompt": "A report has a fleet inventory requirement and a separate regional interface-state request. Choose queries that match each data need.",
+  "start": "query",
+  "nodes": {
+    "query": {
+      "prompt": "Every device needs only model and Junos version. Which collection should be used?",
+      "choices": [
+        {
+          "label": "Run a broad RPC everywhere and retain complete responses for possible future use.",
+          "verdict": "avoid",
+          "outcome": "Broad collection avoided",
+          "explain": "This adds unneeded data, runtime, and parser variation. Facts cover the requested common properties."
+        },
+        {
+          "label": "Read model and version from device facts and record collection status.",
+          "verdict": "best",
+          "outcome": "Fleet inventory method selected",
+          "explain": "Facts provide the common device properties needed by the report.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The regional team needs the state of one named interface. What should the job do?",
+      "choices": [
+        {
+          "label": "Use a focused documented RPC or operational Table on regional targets and validate the expected node.",
+          "verdict": "best",
+          "outcome": "Focused query selected",
+          "explain": "Interface state is a specific operational need. Limit targets and validate structured output."
+        },
+        {
+          "label": "Assume model and version facts establish interface state.",
+          "verdict": "avoid",
+          "outcome": "Unsupported inference avoided",
+          "explain": "Facts do not establish per-interface operational state. Query that state directly."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

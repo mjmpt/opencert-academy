@@ -27,9 +27,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service assurance platform queries Junos device software information every hour. That operation uses one RPC and returns JSON. A later maintenance workflow must submit XML input and run more than one RPC as part of a request. The developer assumes GET is always for reads and POST is always for configuration writes. You need to correct that assumption and map each request to the documented Junos REST behavior.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,24 @@ For a batch request, keep the RPC list as explicit data rather than constructing
 
 When a client selects XML, JSON, or plain text, preserve enough metadata to interpret the response later. Record the format requested, RPC name, device, and API status. Do not let a downstream parser assume that every device returns the same fields without checking. This is especially important when the job reports to a shared dashboard that treats missing data as a blank value.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating GET as universally read-only and POST as universally configuration-changing. Inspect the RPC and input.
 - Sending multiple RPCs or XML body data with a method that does not support the request form.
 - Equating HTTP success with Junos RPC success. Inspect the body.
 - Retrying a timed-out POST without checking whether the operation already completed.
 - Assuming a JSON response determines which HTTP method is required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when Juniper documents GET for RPC requests.
 - Identify cases that require POST, including multiple RPCs and XML in the body.
 - Distinguish the HTTP method from the operation's configuration impact.
 - Interpret HTTP and Junos RPC results as separate status layers.
+:::
+
+:::predict A collection request contains one software-information RPC and no body. A maintenance request contains two RPCs and an XML payload. Which HTTP methods fit the documented request requirements?
+Use GET for the single RPC without a request body when the endpoint supports it. Use POST for the request containing multiple RPCs and XML body data. Select the method from the request shape and documented endpoint behavior, not from an assumption that GET is always harmless or POST always changes configuration. Inspect the Junos response body and verify state before any retry after a timeout.
+:::
 
 ## Summary
 

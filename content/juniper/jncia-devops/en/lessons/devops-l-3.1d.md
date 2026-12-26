@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network team receives change requests in YAML files from engineers and a controller sends JSON for automated jobs. Both sources describe device names, interfaces, and descriptions. The existing job has one code path for each format, and the checks differ. A blank description is rejected in YAML but accepted in JSON. The team needs a common model so both sources receive the same validation before a Junos device is contacted.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,28 @@ Keep the raw source available with its provenance when the change record require
 
 The normalized object should contain only values the task actually needs. Avoid carrying an entire controller response into a template because it might include irrelevant or sensitive fields. A narrow model limits the data that can influence the candidate configuration. It also simplifies approval: the rendered plan shows only devices, interfaces, and values that the change owner intended to review.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Applying different validation rules to YAML and JSON because they use separate code paths.
 - Treating valid serialization syntax as proof that the input matches the job schema.
 - Silently accepting unknown or misspelled keys in a change request.
 - Converting formats repeatedly throughout the device workflow.
 - Generating output with manual string concatenation instead of a serializer.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize YAML and JSON as serialization formats, not application schemas.
 - Explain why parsing and validation are separate stages.
 - Identify normalization as the step that maps different formats to one model.
 - Connect validated serialization data to Junos PyEZ configuration input.
+:::
+
+### Case review: resolve competing explanations
+
+Two change records reach the job before the maintenance window. YAML for edge-03 contains an empty description. JSON for the same target contains null. The YAML adapter rejects the first value, while the JSON adapter converts null to the text “None.” That difference points to inconsistent normalization, not a trustworthy distinction between formats. Both records violate the shared model because the field requires non-empty text. A team member suggests null may mean “leave unchanged.” That is plausible only if the producer contract says so. Check the schema version and field definition. Without a documented rule, reject both before opening a device session. With a documented partial-update rule, normalize null to absence and apply that rule consistently. Preserve provenance for the rejected record, report the exact field, and do not infer intended device state from syntax.
+
+:::predict Which record should reach planning when the description is empty text in YAML and null in JSON, and the contract defines no null-as-omission rule?
+Neither. Both fail the common model validation. Reject the empty string and the undefined null value with field-specific reasons before device access.
+:::
 
 ## Summary
 

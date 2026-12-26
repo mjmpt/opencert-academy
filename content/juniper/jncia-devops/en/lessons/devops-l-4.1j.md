@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network team receives configuration snippets from three sources. One file uses Junos `set` commands, another service sends JSON, and a local template produces text. A PyEZ job tries to load each file with the same format setting. The first file works, while the other two fail or produce an unexpected candidate. You need to identify the supported formats and decide how to make format handling explicit.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,72 @@ Keep one format per input artifact and identify it in the job configuration. Thi
 
 For a template, retain the variable input used for rendering along with the template revision. Re-rendering the same inputs should produce the same candidate data. If a template variable changes after review, regenerate the diff and review the new output before commit. This ties the selected format to a reproducible change plan.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming every file loads as text. Use the actual format or identify it explicitly.
 - Omitting the XML top-level configuration element when the XML input requires it.
 - Passing a Jinja2 Template object through `template_path`. Use the parameter matching the object type.
 - Combining `set` format with unsupported overwrite or update options.
 - Assuming JSON configuration works on every release without checking platform support.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify data sources and formats accepted by the PyEZ Config utility.
 - Explain when a format parameter is needed.
 - Recognize the distinct inputs for Jinja2 template files and objects.
 - Identify compatibility constraints between formats, load options, and Junos releases.
+:::
+
+:::predict A reviewed change file contains Junos `set` statements, while an API payload is JSON and a third input is rendered by Jinja2 into text configuration. The loader currently sets `format="xml"` for every input. What should the engineer change before loading?
+Select an explicit format that matches each actual representation, and validate the rendered template output before loading it. Use the documented PyEZ format value for set commands, JSON, and text or template output as appropriate. Do not label JSON or set syntax as XML. Inspect the candidate configuration after load so a parser success is not mistaken for the intended configuration effect.
+:::
+
+```oca-lab
+{
+  "id": "jncia-devops-41j-format-triage",
+  "type": "branch",
+  "title": "Match PyEZ input formats",
+  "prompt": "Inspect each source representation before loading the candidate configuration.",
+  "start": "set-file",
+  "nodes": {
+    "set-file": {
+      "prompt": "The approved file contains lines beginning with `set system services`. Which format should the loader use?",
+      "choices": [
+        {
+          "label": "Set the PyEZ load format to `set` and inspect the resulting candidate before proceeding.",
+          "next": "rendered-output",
+          "verdict": "best",
+          "outcome": "The declared format matches the file syntax",
+          "explain": "The input is Junos set command text. Declaring that representation lets the loader parse the intended hierarchy before the operator reviews the candidate."
+        },
+        {
+          "label": "Keep the XML format because the destination device stores configuration as XML internally.",
+          "verdict": "avoid",
+          "outcome": "The loader is told to parse a representation the file does not use",
+          "explain": "The device’s internal representation does not change the syntax of this input file. The format option must describe the supplied data."
+        }
+      ]
+    },
+    "rendered-output": {
+      "prompt": "A Jinja2 template renders to text configuration, but the loader reports a parse error when the source is labeled JSON. What is the corrective step?",
+      "choices": [
+        {
+          "label": "Keep the JSON label and add braces around the rendered text so the parser can infer the template variables.",
+          "verdict": "avoid",
+          "outcome": "Template output is still not JSON merely because braces were added",
+          "explain": "The rendered configuration must be checked as the actual output. Wrapping unrelated text does not convert it into valid JSON or correct its meaning."
+        },
+        {
+          "label": "Render the template, inspect the result, and load it using the documented text format for that output.",
+          "verdict": "best",
+          "outcome": "The parser receives the format produced by the template",
+          "explain": "Jinja2 generates content; it is not itself the final data format. Inspecting the rendered text and declaring its real format makes the load behavior reviewable."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos configuration exercise. Juniper and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```
 
 ## Summary
 

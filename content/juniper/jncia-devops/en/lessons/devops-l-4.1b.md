@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional team plans Junos software maintenance on a group of routers. The change plan requires proof that selected routing adjacencies are present before the window and return after the upgrade. Engineers currently compare terminal output by eye, so a missed neighbor can go unnoticed. You need to describe how Junos Snapshot Administrator in Python, known as JSNAPy, can capture data and evaluate test conditions in a repeatable way.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,28 @@ Test operator selection should match the question. An `exists` check can confirm
 
 Snapshot naming and retention also affect operations. Use names that identify the phase, such as a pre-maintenance and post-maintenance marker, and store files with the change evidence. Avoid relying on file modification time alone when jobs may be rerun. If multiple devices are tested, keep the target identity part of the output naming so results cannot be confused. Protect snapshots if they include internal addresses or configuration details, and define how long the team needs them for audit and troubleshooting.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a snapshot diff as a pass/fail decision. Diff shows differences; test conditions define acceptance.
 - Checking that any neighbor exists instead of checking the required peer.
 - Ignoring absent XPath nodes when they indicate missing service state.
 - Comparing snapshots collected with different commands or from different devices.
 - Treating NETCONF collection failure as proof that the network protocol is down.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify JSNAPy as a Python tool for capturing and verifying Junos state.
 - Explain the difference between snap, check, snapcheck, and diff operations.
 - Recognize that YAML configuration and test files define collection and test criteria.
 - Interpret missing XPath data carefully and distinguish it from a failed operational check.
+:::
+
+### Case review: resolve competing explanations
+
+Before a line-card replacement, JSNAPy captures interface state on core-7. The post-change test reports one interface node missing. Device output shows the card disabled, and the approved change record says that port was retired. One explanation is failed restoration; another is a stale test expectation. Compare selected test nodes with approved scope and current device output. If retirement is confirmed, update the baseline and test expectation through review. Do not suppress every missing-node result. A separate peer appears in the snapshot but its adjacency differs from the earlier state. The peer is in an approved maintenance window. A difference alone does not establish a fault, and it does not prove recovery. Correlate timestamps with both change records, run the defined check after the window, and report pending status until the expected state is observed. Snapshot output is evidence for a defined condition, not a substitute for operational context.
+
+:::predict The snapshot lacks a port that the approved change retired. Is restoration confirmed failed?
+No. Verify device output and change scope, then revise the reviewed expectation for that port. Keep the finding visible until the baseline update is approved.
+:::
 
 ## Summary
 
