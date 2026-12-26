@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The senior engineer assigns you a script that chunks policy documents for the retrieval index and writes a nightly run summary. The task looks small, which is precisely why it needs discipline: a quiet bug in chunking poisons retrieval for weeks, and an undocumented script becomes folklore nobody dares to edit. Your deliverable is the script plus the evidence that it behaves: contract, tests, logs, and a handover note.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,36 @@ print('kept:', len(kept), 'skipped:', skipped)
 | Safe reruns | Nightly jobs get run twice by accident | Idempotent or versioned output, synthetic fixtures only |
 | Documented handover | The script survives its author leaving | Run instructions, success signals, and owner recorded in the repository |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Coding before agreeing the contract: Unpinned purpose produces code that solves a nearby problem. Write inputs, outputs, and failure policy first.
 - Secrets and settings buried in code: Credentials in scripts leak through repositories and screenshots. Configuration arrives as arguments or environment values.
 - Silent skipping of bad records: Outputs look complete while content vanished. Log every skip with a reason and count it in the summary.
 - Tests that need production data: Real data in fixtures creates privacy risk and fragile tests. Use small synthetic records that mimic the shape.
 - One giant change for review: Large diffs get skimmed, not reviewed. Ship small explainable changes with checks stated in the message.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the supervised coding sequence: contract, small components, edge tests, review, documented handover.
 - Explain configuration and secrets handling, logging at boundaries, and comments that record reasons.
 - Define error policy choices: stop loudly for structural failure, logged skips for single bad records.
 - Require idempotent or versioned outputs so reruns are safe, with synthetic test fixtures.
+:::
+
+### Review a utility before it becomes a scheduled job
+
+A teammate asks for a script that reads a daily export, normalizes fields, and writes records for a downstream evaluation. The initial request says only “clean the file.” That phrase leaves important behavior undefined. Ask which columns are required, how timestamps and empty values are represented, whether duplicate identifiers are possible, and what should happen when a row is malformed. Agree whether the output replaces a dated file or appends to a store. These answers form the component contract. A reviewer can then judge whether the implementation meets the request instead of guessing at intent from code.
+
+Competing implementation proposals may both sound reasonable. One developer wants to skip malformed rows so one bad record does not stop the batch. Another wants the entire run to fail to prevent partial data from reaching evaluation. Resolve the choice against downstream risk. If partial output is allowed, record each skipped row with a reason and count, write a run summary, and ensure the consumer knows the file is incomplete. If completeness is required, validate before publishing and leave the prior approved output intact on failure. The safest behavior is the one the contract states and the tests demonstrate.
+
+Make inputs explicit and keep configuration separate from logic. Paths, thresholds, and destination names should be passed in or read from approved configuration, not hidden in a function. Do not place credentials in source files or sample data. Use the organization's approved secret handling and grant only the needed access. A small function that validates a row, transforms it, and returns a clear result is easier to inspect than one large routine that reads files, changes records, prints status, and silently continues after exceptions.
+
+Reruns require special thought. A scheduled job may repeat after a timeout even when the first run partly completed. Write to a temporary or versioned destination, validate the result, and publish it only after the agreed checks pass. If the process must append, use a stable record key and a documented duplicate policy. Test an empty input, a valid input, a malformed row, a missing required field, and a repeated run. Verify not only the expected output but also the exit status, diagnostic message, and whether an existing approved artifact remains safe.
+
+The handover should let another administrator operate the component without asking its author to interpret undocumented assumptions. Include the input and output contract, supported configuration, run instructions, test evidence, known limitations, and the responsible owner in version control. Ask the senior engineer to review changes before scheduling them. A review is most useful when the diff is small and the evidence is attached. If an edge case changes the contract, update the tests and documentation together so future maintainers can see why the behavior exists.
+
+:::predict A daily transformation job may be retried after a timeout. It writes directly into the approved output file and silently skips malformed rows. What two changes should be agreed before scheduling it?
+Define and record the malformed-row policy, including visible counts and reasons or a fail-before-publish rule, then make publication safe to rerun through a validated temporary or versioned output. Test that a repeated run does not corrupt or duplicate the approved result.
+:::
 
 ## Summary
 

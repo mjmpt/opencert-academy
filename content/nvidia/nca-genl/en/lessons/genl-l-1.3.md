@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three product teams request LLM features in the same quarter. Support wants answers grounded in current manuals. Sales wants a chat assistant that holds a conversation. Operations wants long meeting transcripts compressed into decisions and actions. The senior architect asks you to sketch which application shape fits each request, what each shape needs, and how each one fails.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,72 @@ print(prompt)
 | Summarizer | Long document or transcript | Dropped decisions, numbers, or owners |
 | Combined product | Chat plus retrieval plus compression | Compounded errors across stages |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "genl-1-3-rag-shape-triage",
+  "type": "branch",
+  "title": "Triage the support assistant request",
+  "prompt": "Use the request and pilot evidence to choose an application design and the next validation step.",
+  "start": "shape",
+  "nodes": {
+    "shape": {
+      "prompt": "Support needs answers grounded in current manuals. The pilot returned an expired policy for 7 of 20 questions, although the generated wording was fluent. What should the team prioritize?",
+      "choices": [
+        {
+          "label": "Keep the RAG shape, repair corpus freshness and metadata, then measure retrieval on the same question set before judging generation.",
+          "verdict": "best",
+          "next": "acceptance",
+          "outcome": "The failure is localized to evidence selection",
+          "explain": "The answer followed the retrieved passage. Correcting source status and measuring retrieval isolates the known failure before prompt changes."
+        },
+        {
+          "label": "Replace retrieval with a longer system prompt that tells the model to prefer current policies.",
+          "verdict": "avoid",
+          "outcome": "The system still lacks reliable current evidence",
+          "explain": "A prompt cannot reliably identify which of two retrieved documents is current when the corpus has weak freshness signals. Fix source metadata and retrieval first."
+        }
+      ]
+    },
+    "acceptance": {
+      "prompt": "The refreshed corpus now returns current passages for 19 of 20 questions. What acceptance check should follow before release?",
+      "choices": [
+        {
+          "label": "Release because retrieval is above 90 percent and the pilot answers sound natural.",
+          "verdict": "avoid",
+          "outcome": "A known retrieval gap is left unexplained",
+          "explain": "The remaining missed question may concern a high-impact policy. Natural phrasing does not prove factual grounding, so inspect it and test answer behavior before release."
+        },
+        {
+          "label": "Review the remaining miss, test answer grounding and abstention on a fixed set, and record separate retrieval and answer results.",
+          "verdict": "best",
+          "outcome": "The release decision uses stage-specific evidence",
+          "explain": "A single aggregate score can hide retrieval misses or unsupported wording. Separate checks show whether evidence selection and response behavior meet the support requirement."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Building RAG on stale documents: Retrieval can only ground answers in what the corpus contains. Expired manuals produce confident, well cited, wrong answers.
 - Letting the model answer from memory: If the prompt does not restrict answers to retrieved context, the model fills gaps from training data and the grounding is fictional.
 - Chatbot history without a budget: Unmanaged history eventually exceeds the context window and truncates instructions or recent turns. Summarise old turns on purpose.
 - Summarizer with no schema: Free form summaries drop owners and deadlines unpredictably. Define required fields and test for their presence.
 - Judging by fluency: Readable output hides missing facts. Evaluate retrieval accuracy, faithfulness, and required element coverage separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the three shapes by input contract: retrieved chunks for RAG, conversation history for chatbots, long input for summarizers.
 - Recall RAG stages in order: chunk, embed, store, retrieve, rerank optionally, then generate from context.
 - Explain why chatbot history needs summarization or truncation policy inside the context window.
 - State summarizer evaluation criteria: faithfulness, coverage of decisions and numbers, and length discipline.
+:::
+
+:::predict A support RAG pilot returns an obsolete refund policy above the current policy for 7 of 20 test questions, while the generated answers accurately paraphrase whichever passage ranks first. Should the team tune the generation prompt first?
+
+No. Retrieval is already selecting stale evidence, and generation is faithfully using the first-ranked passage. Correct corpus freshness and metadata, then retest retrieval recall and ranking on the same questions before evaluating answer generation.
+:::
 
 ## Summary
 

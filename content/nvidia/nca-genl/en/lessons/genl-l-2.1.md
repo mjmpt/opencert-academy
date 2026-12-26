@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two candidate models summarise the same evaluation set. Model A wins on average score, Model B wins on the metric the business actually pays for, and each sponsor quotes the number that favours their preferred model. The senior scientist asks you to define the comparison properly: metrics matched to error costs, computed identically, with uncertainty stated.
+:::
+
+:::predict In a support classifier comparison, the new model raises overall accuracy from 88% to 90% on 500 tickets. The error table shows that 18 urgent tickets were mislabeled as routine, while the old model missed 7 urgent tickets. Which metric and decision evidence should guide the review?
+Prioritize the cost of urgent false negatives and compare urgent-class recall and the confusion matrix, with uncertainty across the 500-ticket sample. The two-point accuracy gain can conceal a serious operational regression. Keep the new model out of the workflow until the urgent-ticket risk meets the agreed threshold.
+:::
 
 ## What you need to know
 
@@ -70,20 +74,68 @@ print(f"precision {precision:.3f} recall {recall:.3f} F1 {f1:.3f}")
 | F1 score | Balance of precision and recall | Hides which error dominates |
 | Explained variance | Improvement over predicting the mean | Negative values are real findings, not bugs |
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "genl-2-1-urgent-class-metrics-branch",
+  "type": "branch",
+  "title": "Review the classifier change",
+  "prompt": "Use ticket impact and comparison evidence to decide whether a model is ready for operational use.",
+  "start": "headline",
+  "nodes": {
+    "headline": {
+      "prompt": "A new support classifier scores 90% accuracy versus 88% for the existing model on 500 tickets. It misses 18 urgent tickets, while the existing model misses 7. What should lead the review?",
+      "choices": [
+        {
+          "label": "Compare urgent-class recall and false-negative counts against the agreed risk threshold, with the confusion matrix and sample uncertainty visible.",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "The review reflects the cost of urgent errors",
+          "explain": "Overall accuracy weights each ticket equally and hides the operational cost of an urgent ticket labeled routine. The class-specific errors and uncertainty are directly relevant to readiness."
+        },
+        {
+          "label": "Approve the new model because the overall accuracy increased by two percentage points.",
+          "verdict": "avoid",
+          "outcome": "A headline metric masks a high-impact regression",
+          "explain": "The new model misses more than twice as many urgent tickets in this sample. Approval based on accuracy alone ignores the error type that can delay escalation."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "Urgent recall is below the team's threshold, and the sample contains only 500 tickets from one month. What is the responsible next action?",
+      "choices": [
+        {
+          "label": "Deploy broadly and monitor the weekly accuracy dashboard for movement.",
+          "verdict": "avoid",
+          "outcome": "The known urgent-ticket risk reaches production",
+          "explain": "A broad rollout exposes users to a measured failure that already breaches the agreed threshold. Overall weekly accuracy may not surface a rare but costly urgent miss quickly."
+        },
+        {
+          "label": "Keep the existing workflow, investigate urgent-ticket examples, and collect a larger time-spanning evaluation before reconsidering deployment.",
+          "verdict": "best",
+          "outcome": "The decision is bounded by the unresolved risk",
+          "explain": "The current evidence does not meet the urgent-class requirement, and one month may not cover shifts in ticket mix. Reviewing errors and extending the sample address both gaps before a deployment decision."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Picking the metric after results: Post hoc metric shopping makes every model a winner. Agree the primary metric and selection rule before scoring.
 - Accuracy on imbalanced data: Always predicting the majority class inflates accuracy while catching nothing. Use precision, recall, and counts.
 - Means without spreads: Average scores hide catastrophic segments. Report distributions and per segment results.
 - Ignoring judge variance: Model scored evaluations drift with the judge. Fix the judge, measure agreement, and state noise levels.
 - Hiding negative results: Explained variance below zero or a losing baseline comparison is a finding. Report it; suppression destroys trust.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define loss functions and explained variance, and state what each punishes or compares against.
 - Separate precision, recall, and F1 by which error each one prices.
 - Explain honest comparison: frozen inputs, identical scoring, distributions, sample sizes, recorded configurations.
 - Apply a pre-agreed selection rule that includes cost and latency ceilings beside the primary metric.
+:::
 
 ## Summary
 

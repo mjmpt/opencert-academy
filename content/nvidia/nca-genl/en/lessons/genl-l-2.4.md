@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A dashboard shows summarizer satisfaction rising after a prompt change, and the product lead credits the prompt. Your senior analyst notes that a marketing campaign launched the same week and changed the user mix. You are asked to work out which factors could explain the trend and what evidence would separate them.
+:::
+
+:::predict After a prompt release, satisfaction moves from 3.8 to 4.1. During the same week a campaign doubles new-user share from 20% to 40%; returning-user satisfaction remains 4.2 and new-user satisfaction rises from 2.2 to 2.3. What conclusion is supported, and what test would separate the prompt effect from audience mix?
+The aggregate increase cannot be credited to the prompt from this evidence. The mix shifted substantially while within-group changes were small. Compare the same user cohorts over the same window and use a staged prompt rollout across comparable groups while the campaign continues, with metric and stopping rules set in advance.
+:::
 
 ## What you need to know
 
@@ -71,20 +75,20 @@ print("after aggregate:", round(after, 3))
 | Instrumentation change | Measurement itself moved | Logging changelog and definition diff |
 | Selection effect | Measured population changed | Denominator and eligibility audit |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Crediting the favourite change: The change you shipped is the easiest explanation to reach for and often the wrong one. List rivals before crediting.
 - Aggregate only reporting: Mix shifts can move aggregates while every segment stands still. Always inspect segment rates.
 - Ignoring the event timeline: Launches, campaigns, and logging changes are analytical evidence. Keep the timeline beside the chart.
 - Confusing points with percent: Mixing percentage points and percent change inflates claims. State which measure moved and by how much.
 - Verdicts without discriminating tests: When rivals remain live, recommend the test that separates them instead of declaring a winner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define trend, association, and correlation, and state that none alone proves causation.
 - Explain confounding and mix shift, including aggregate trends that reverse inside segments.
 - List standard rival factors: concurrent launches, seasonality, audience mix, pricing, instrumentation, selection.
 - Require segment checks, timeline overlays, and a stated discriminating test for unresolved rivals.
+:::
 
 ## Summary
 

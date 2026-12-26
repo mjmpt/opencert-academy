@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A legal team wants contract clauses grouped by topic before they reach an LLM pipeline. The proposed stack mentions spaCy for language tasks, NumPy for array maths, and a vector database for search. Your senior engineer asks you to explain what each component does well, where each one stops, and how they fit together without overlapping.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,25 @@ print("refund vs warranty:", round(cosine(refund, warranty), 3))
 | Vector database | Indexed nearest neighbour search with metadata filters | Creating embeddings or writing answers |
 | Embedding model | Encoding text and queries into comparable vectors | Storing or governing the corpus |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Asking spaCy to generate: spaCy annotates language; it does not write answers. Generation belongs to the LLM, informed by retrieved and annotated content.
 - Comparing vectors from different models: Embeddings from different models are not comparable. One model encodes corpus and queries, and changes require re-embedding.
 - Exact search at production scale: Brute force comparison against every vector collapses latency as the corpus grows. Indexed approximate search is the production answer.
 - Skipping NumPy sanity checks: Shape mismatches and invalid values surface late without cheap numeric checks. Verify dimensions and finiteness in tests.
 - Forgetting metadata in the index: Vectors without dates, owners, and permissions cannot be filtered safely. Store metadata beside every vector from day one.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State what spaCy contributes: tokenisation, parts of speech, entities, and sentence structure for preparation and routing.
 - Explain NumPy roles in LLM work: embedding arrays, cosine similarity, and evaluation statistics.
 - Describe vector database duties: indexed nearest neighbour search, metadata filtering, and lifecycle management.
 - Compose the pipeline so each component handles its own failure class: annotation, encoding, search, generation.
+:::
+
+:::predict A retrieval test suddenly ranks unrelated clauses as close matches after an index refresh. Stored vectors have 768 values, while query vectors have 1024, and the query encoder was upgraded last week. What should the engineer verify first?
+
+Stop mixing vector spaces. Confirm the corpus and query use the same embedding model and compatible dimensions. If the encoder changed, re-embed the corpus with the selected model and rebuild or validate the index before interpreting similarity scores.
+:::
 
 ## Summary
 

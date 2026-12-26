@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three serving options compete for the support copilot: a hosted API, self-hosted NIM containers on company GPUs, and a smaller open model on existing servers. Each vendor deck claims victory on a different chart. The senior engineer asks you to build the evaluation that settles the choice on cost, portability, and measured quality.
+:::
+
+:::predict A hosted service looks cheaper at average volume, while self-hosting must reserve capacity for a monthly peak. What comparison resolves the cost claim?
+Recompute both options across low, expected, and peak volume with idle capacity, retry costs, support, and engineering time included under shared assumptions.
+:::
 
 ## What you need to know
 
@@ -76,20 +80,76 @@ for volume in [100000, 1000000]:
 | Operations burden | Vendor runs the stack | Team owns scaling and upgrades |
 | Data control | Data leaves the building | Data stays, compliance simplifies |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Comparing vendor decks: Each deck chooses friendly dimensions. Internal trials on identical inputs replace brochure arithmetic.
 - Token price without volume: Unit cost flips between low and high volume. Model both scenarios with measured token counts.
 - Ignoring idle capacity: Self-hosted GPUs charge around the clock, including nights and weekends. Utilisation belongs in every cost model.
 - Unpriced lock in: Proprietary features and locked weights bill later at migration time. List lock in points per option up front.
 - Weights set after results: Post hoc weighting rationalises a preferred winner. Agree dimensions and weights before trials run.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List evaluation dimensions: quality, cost, portability, operability, latency, and compliance, weighted in advance.
 - Explain portability through interfaces, packaging, export formats, and priced lock in points.
 - Describe whole cost modelling: tokens, idle capacity, licences, engineering time, and volume sensitivity.
 - State trial fairness rules: identical internal inputs, declared rubric, recorded operational observations.
+:::
+
+### Vendor comparison: a workload with a quiet baseline and a sharp peak
+
+A team must serve an internal document assistant. Traffic is low overnight, rises sharply during monthly reporting, and includes confidential material that must stay in an approved boundary. One hosted service offers a quick pilot with metered pricing. A self-managed option offers more control but needs GPU capacity, on-call coverage, upgrades, and a tested recovery plan. Do not choose from list price alone. Agree scorecard weights before the trial, then use the same representative prompts, quality rubric, request mix, and measurement window for each candidate. Include a baseline and record who operated each system so human effort is visible.
+
+The cost model should include request volume by hour, input and output token distributions, retries, idle capacity, storage, network transfer, support, and engineering time. For self-hosting, include the capacity needed for the peak even when it sits idle for much of the month. For hosted use, include the bill under realistic peak and retry patterns, not only the average day. A claim that one choice is cheaper may be explained by excluding operations labor or by comparing different quality levels. Resolve that by publishing assumptions and recomputing both options at low, expected, and peak volumes. Do not present uncertain future traffic as a precise forecast; show a range and identify the break-even point.
+
+Portability is also an operational cost. Check whether the application uses a documented API shape, whether prompts and evaluation assets are owned and exportable, how model-specific features are called, and whether logs and user data can be retrieved or deleted. A container image alone does not make a system portable if the application depends on proprietary extensions or inaccessible state. Conversely, an open interface does not remove the cost of validating a replacement. Run a small migration rehearsal on a non-sensitive test set and record engineering hours, behaviour differences, and missing features.
+
+Fit includes security boundary, regional availability, latency, throughput, observability, support response, and the team's ability to operate the service. A hosted option can fit a bursty workload if data controls and costs pass review. Self-managed capacity can fit steady demand if staffing and resilience are real. A hybrid can separate sensitive tasks, but adds routing and monitoring complexity. The final recommendation should state the evidence, unresolved assumptions, sensitivity to volume, and conditions that would change the decision. The senior owner approves the choice; the evaluation record makes that approval reviewable.
+
+```oca-lab
+{
+  "id": "nca-genl-platform-fit-review",
+  "type": "branch",
+  "title": "Compare platform fit under real workload",
+  "start": "fit-scorecard",
+  "nodes": {
+    "fit-scorecard": {
+      "prompt": "The hosted option wins on average monthly price, but its peak estimate omits retries and support. What evidence should be added?",
+      "choices": [
+        {
+          "label": "Recalculate low, expected, and peak cases with shared cost assumptions.",
+          "outcome": "Recalculate low, expected, and peak cases with shared cost assumptions.",
+          "verdict": "best",
+          "explain": "Use the same workload and include retries, support, and engineering effort before scoring the candidates.",
+          "next": "fit-portability-check"
+        },
+        {
+          "label": "Use the published average as the decision because it is measured.",
+          "outcome": "Use the published average as the decision because it is measured.",
+          "verdict": "avoid",
+          "explain": "Averages hide the known reporting peak, and omitted operating costs make the options incomparable."
+        }
+      ]
+    },
+    "fit-portability-check": {
+      "prompt": "The revised scorecard favors hosted service. The team has not checked export of prompts, logs, or evaluation data. What closes the review?",
+      "choices": [
+        {
+          "label": "Treat the documented API as proof that migration is easy.",
+          "outcome": "Treat the documented API as proof that migration is easy.",
+          "verdict": "avoid",
+          "explain": "An API does not prove that state, evaluation assets, or behaviour can be moved. Verify the actual migration path."
+        },
+        {
+          "label": "Run a bounded migration rehearsal and record export gaps and effort.",
+          "outcome": "Run a bounded migration rehearsal and record export gaps and effort.",
+          "verdict": "best",
+          "explain": "A small rehearsal tests practical portability and makes switching cost visible before approval."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

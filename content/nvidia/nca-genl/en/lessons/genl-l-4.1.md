@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support team asks for a chatbot that answers from current manuals for up to 300 staff during business hours. The senior engineer asks you to list the components required before anyone buys hardware: which data must be indexed and refreshed, what serving capacity the peak load needs, and which software pieces connect users to the model. A shopping list assembled from vendor brochures will not survive the first design review.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,34 @@ print('headroom GB:', gpu_memory_gb-needed_gb)
 | Serving software | How does a request reach the model and return? | No version control, no queueing, unreproducible behaviour |
 | Observability and recovery | How will faults be seen and the service rebuilt? | Silent degradation and multi-day rebuilds |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Starting from a product list: Brochure components may be powerful and still irrelevant. Every component must trace to a line in the workload profile.
 - Sizing for the demo: One friendly user fits anywhere. Size memory and concurrency for the peak in the profile, then prove it with a load test.
 - Forgetting the data lifecycle: Indexes without owners, refresh rules, and deletion paths become stale and unauditable within months.
 - Treating redundancy as optional: A single accelerator with no fallback fails the service level on its first hardware fault, however fast it is.
 - No verification per component: A list without a check for each line is a wish. Name how each component will be tested before purchase or build.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive components from a workload profile: users, concurrency, sequence lengths, latency targets, freshness, and constraints.
 - Name data components with owners, refresh triggers, metadata, retention, and deletion paths.
 - Size hardware around GPU memory for weights plus key value cache at peak, with storage, network, power, and redundancy stated.
 - List software components from serving container to observability, each traced to a requirement and a verification step.
+:::
+
+### Resolve the sizing disagreement with workload evidence
+
+During a design review, the infrastructure owner argues that a single GPU server is enough because the demonstration used little memory. The service owner points to a launch plan with a fourfold increase in simultaneous users. These are competing explanations of capacity, not a disagreement that can be settled by choosing the more senior speaker. Ask for the same workload definition from both parties: model and precision, prompt and generated token lengths, retrieval payload, concurrent requests, and latency target. Then measure memory and throughput under that definition. A low-load demonstration can establish that the stack starts. It cannot establish peak capacity. If the measured peak misses the target, reduce concurrency, split workloads, or revise hardware and cost estimates before approval.
+
+Keep the resulting trace concrete. For every requirement, record the component, its owner, the evidence, and the acceptance check. A requirement for current internal answers maps to a source collection, refresh schedule, metadata, access filter, and retrieval evaluation. A response-time objective maps to the serving configuration, expected concurrency, and a load measurement. A deletion requirement maps to retention settings and a test that follows records through indexes and caches. This structure makes a missing owner visible before the service is built. It also distinguishes a real constraint from a preferred product choice.
+
+Do not treat GPU count as a complete hardware specification. Memory pressure depends on the selected model, serving configuration, context length, and simultaneous requests. Storage must include model artifacts, indexes, logs within their retention policy, and operational headroom. Network capacity matters when documents are ingested or model artifacts are staged. Software dependencies include drivers, containers, serving components, retrieval services, identity integration, and monitoring. Each adds an upgrade or support obligation. A component list is useful only when it describes the relationships and the team that maintains each part.
+
+If the evidence is incomplete, state the uncertainty and set a bounded pilot. Capture a representative workload, define stop conditions, and avoid using real sensitive data unless its approved purpose and handling are documented. The pilot should compare observed latency, memory, retrieval quality, and failure recovery with the proposed service levels. A small successful test narrows uncertainty; it does not prove that a larger population will behave identically. Use the result to revise assumptions and record what remains unverified.
+
+:::predict A team has a low-load demo that fits in GPU memory, but the approved launch estimate has four times as many simultaneous users and longer prompts. What evidence should decide whether the proposed hardware is sufficient?
+Measure the documented model and serving configuration under representative peak concurrency, prompt and response lengths, and the required latency target. Compare observed GPU memory, throughput, and failure behavior with the service objective. The demo proves only that the stack starts at low load; it does not validate peak capacity.
+:::
 
 ## Summary
 

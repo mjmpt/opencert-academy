@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support RAG system answers refund questions from a document folder that nobody has curated for two years. Retrieval returns an expired policy page ranked above the current one, and engineers blame the LLM. The senior engineer asks you to own the dataset side: decide what belongs in the corpus, how documents are chunked, and which embedding model and metadata the pipeline uses.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,25 @@ for i, para in enumerate(document["paragraphs"]):
 | Metadata | Date, owner, permission, source on every chunk | Retrieval of forbidden or stale content |
 | Lifecycle | Re-embed on model change, delete on request | Ghost content answering after takedown |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Indexing everything in the folder: Uncurated corpora retrieve expired and restricted text with the same confidence as current policy. Curate before embedding.
 - Mixing embedding models: Vectors from different models live in different spaces. Corpus and queries must use one model, and a model change means re-embedding.
 - Chunks without context: A lone sentence may be meaningless without its heading or product name. Prepend title and section to every chunk.
 - No metadata filters: Permission and date filters protect users from seeing content they must not see. Similarity alone is not access control.
 - Forgetting deletion: Content removed from the source folder must also leave the index. Test takedown end to end, including cached vectors.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List curation steps: inventory, owner and date checks, removal of expired or restricted content, and a change log.
 - Explain chunking trade-offs: too large dilutes relevance, too small loses context, headings and titles preserve meaning.
 - State the embedding rule: one model encodes corpus and queries, and changing models requires re-embedding the corpus.
 - Describe metadata and lifecycle duties: permission filters, expiry, deletion, and corpus versioning.
+:::
+
+:::predict A RAG query retrieves an expired installation guide ahead of the current guide. Both chunks have similar text, but only the old record lacks an owner and review date. What dataset correction should happen before changing the prompt?
+
+Repair corpus governance first: assign an owner and review date, mark the expired guide as superseded or remove it according to retention rules, and ensure the current guide carries version and effective-date metadata. Re-run retrieval with a freshness-aware filter before adjusting generation.
+:::
 
 ## Summary
 

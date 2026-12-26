@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Your analysis finds that retrieval errors concentrate in one document type, but the draft slide uses a truncated axis that makes a two percent gap look like a collapse. The senior analyst stops the review and asks you to rebuild the visualisation honestly. The numbers are fine. The picture is the problem, and pictures are what the room remembers.
+:::
+
+:::predict A draft chart shows completion increasing from 42% to 45% with bars that start at 40%. The first week has 2,000 starts and the second has 180; the title says “Completion is surging.” What specific corrections make the figure support a fair review?
+Use a zero baseline for the bars, replace the promotional title with a descriptive claim that names the population and dates, and show counts alongside rates. Add uncertainty or a clear small-sample caveat for the 180-start week, and attach the exact values and filter definitions.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,68 @@ for row in channels:
 | Histogram | How are values distributed? | State bin width, show the tails |
 | Table | What are the exact values? | Include counts and definitions |
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "genl-2-3-chart-review-branch",
+  "type": "branch",
+  "title": "Repair the completion chart",
+  "prompt": "Check the chart encoding and then decide what evidence belongs beside the result.",
+  "start": "axis",
+  "nodes": {
+    "axis": {
+      "prompt": "A completion chart shows 42% and 45% as tall bars because the axis begins at 40%. Which revision should be made first?",
+      "choices": [
+        {
+          "label": "Keep the truncated axis and add a note that the bars are magnified for readability.",
+          "verdict": "avoid",
+          "outcome": "The visual exaggeration remains",
+          "explain": "A note does not undo the length encoding. A bar chart should start at zero so apparent bar size does not overstate a three-point difference."
+        },
+        {
+          "label": "Set the bar axis to zero and use a descriptive title that states the population and reporting dates.",
+          "next": "sample",
+          "verdict": "best",
+          "outcome": "The chart communicates scale and scope honestly",
+          "explain": "A zero baseline preserves the meaning of bar length. A title naming population and dates prevents the result from being read as a timeless or universal claim."
+        }
+      ]
+    },
+    "sample": {
+      "prompt": "The second week has 180 starts, compared with 2,000 in the first week. What should accompany the rates before the slide is reviewed?",
+      "choices": [
+        {
+          "label": "Show only percentages so the chart stays uncluttered and the comparison looks consistent.",
+          "verdict": "avoid",
+          "outcome": "The small denominator is hidden",
+          "explain": "A percentage without its count conceals how much evidence supports it. The two weeks do not have comparable precision when their start counts differ so sharply."
+        },
+        {
+          "label": "Show the start and completion counts, state the smaller sample, and include uncertainty or a clear caveat for the weekly estimate.",
+          "verdict": "best",
+          "outcome": "Readers can judge the estimate's support",
+          "explain": "The second rate is based on far fewer observations. Counts and uncertainty make the sample difference visible and discourage treating a noisy estimate as a firm trend."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Truncated bar axes: Starting bars above zero manufactures differences. Bars encode length from zero, always.
 - Percent versus percentage points: A rise from two to four percent is two points and a doubling. Label which claim the chart makes.
 - Titles that hide the window: Charts without population and date get quoted as timeless truths. Put both in the title.
 - Averages without distributions: A mean bar hides skew, tails, and sample size. Add counts, intervals, or a distribution view.
 - Screenshots without lineage: A pasted picture cannot be regenerated or audited. Save chart code, filters, and source note together.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match chart types to questions: bars for category comparison, lines for time, scatter for relationships, histograms for distributions.
 - State honesty rules: zero baselines for bars, labelled units and windows, declared transformations.
 - Design for the decision: titles carrying the claim, counts beside rates, uncertainty shown on estimates.
 - Require reproducible artefacts: chart code, source note, and underlying numbers filed together.
+:::
 
 ## Summary
 

@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team must decide whether to trial a new attention variant, a smaller distilled model, and a new evaluation method that three blog posts praise. The senior engineer assigns you a research reading task: find the primary papers, identify what each one actually demonstrated, and report which trends deserve a prototype and which deserve watchful waiting.
+:::
+
+:::predict A vendor blog claims a 38% quality gain for a new attention method on a 12,000-example benchmark; the linked paper reports one run, compares against a two-year-old baseline, uses four times the compute, and has no independent replication. What should the team record as the evidence-based next step?
+Record the result as an early, compute-confounded claim and place it on the watchlist. Find a current baseline, inspect the task and evaluation protocol, and run a small controlled comparison only if the expected value justifies the cost. One paper and one run do not establish a trend.
+:::
 
 ## What you need to know
 
@@ -69,20 +73,20 @@ Decision: [prototype now | watchlist | ignore]
 | Vendor technical report | Fast | Production detail, partial disclosure, commercial interest |
 | Blog or social summary | Fastest | Compression loss; trace every claim to the primary source |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Trusting the summary layer: Blog posts drop baselines, variance, and limitations. Read the primary paper before repeating any number.
 - Confusing one result with a trend: A single striking score is a claim, not a trend. Look for independent convergence before committing budget.
 - Ignoring compute cost: A result needing ten times the hardware may be scientifically real and commercially useless. Note scale beside every claim.
 - Skipping the limitations section: Authors state their own weaknesses there. Summaries rarely do. The limitations section defines what the result cannot support.
 - Collecting papers without decisions: A reading list changes nothing. Each trend needs a brief, a cheapest test, and a قرار explicit decision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name primary source types and their credibility profiles: peer reviewed conferences, preprints, technical reports, summaries.
 - Explain efficient reading order: abstract, figures, tables, setup, then limitations and artefacts.
 - Define a trend as convergence across independent results, with replication status recorded.
 - Convert awareness into a brief: claim, evidence, caveat, cheapest test, and an explicit decision.
+:::
 
 ## Summary
 

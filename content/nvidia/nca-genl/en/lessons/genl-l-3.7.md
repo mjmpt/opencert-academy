@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The team wants to know whether a reranker improves RAG answers, whether a smaller model suffices for classification, and whether a new chunk size helps recall. Each question tempts a quick trial, and the senior engineer insists on experiments instead: stated hypotheses, single variable changes, and recorded verdicts.
+:::
+
+:::predict A reranker trial changes chunk size and generator version along with the reranker. Can its measured gain be attributed to the reranker?
+No. The cell changes multiple independent variables, so rerun with a control and a candidate differing only by the reranker.
+:::
 
 ## What you need to know
 
@@ -76,20 +80,30 @@ for cell in cells[1:]:
 | Fresh sample replication | Was it benchmark luck? | Overfit winners deployed confidently |
 | Cost and latency cells | Can we afford the win? | Quality gains that break unit economics |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Two variables per cell: Attribution dies when chunk size and reranker change together. One variable per cell, interactions only by design.
 - Thresholds invented after results: Any positive result becomes a win. Pre-state effect sizes and adoption criteria with the senior engineer.
 - Optional stopping on peeks: Checking until significance appears manufactures false wins. Fix sample sizes and stopping rules in advance.
 - No replication sample: Benchmark tuned winners often regress on fresh data. Replicate winners before adoption.
 - Quality without cost cells: Adopted gains that triple unit cost fail in production economics. Measure cost and latency in every cell.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define experiment elements: hypothesis with effect size, variables, control baseline, thresholds, and sample sizing.
 - Explain pipeline experimentation: stage metrics, single variable cells, and full configuration logging.
 - State execution discipline: frozen artefacts, recorded seeds, repetitions, failure logging, and replication.
 - Close with adopt, iterate, or abandon verdicts priced against cost and latency evidence.
+:::
+
+### Reranker trial: isolate the claimed gain
+
+The product team claims a reranker will improve grounded answer quality. Before running it, write a hypothesis with a minimum useful effect, such as a three point increase on the agreed grounding rubric without breaching the latency budget. Freeze the question set, source corpus, embedding model, retrieval depth, prompt, generator version, and scoring procedure. The control uses the current pipeline; the candidate differs only by adding the reranker. Record cell IDs and configuration hashes so the result can be replayed. A pilot that changes chunk size and model at the same time cannot attribute an observed gain to the reranker.
+
+Measure retrieval quality and answer quality separately. If the reranker improves relevant-document recall but answer scores stay flat, generation may not use the better context. If answer quality rises while retrieval recall remains unchanged, inspect whether the judge is rewarding presentation or whether the reranker changes context ordering. Latency and cost per request matter alongside quality. Repeat runs when scoring or generation is nondeterministic, and report distributions and sample counts rather than only the best run. Predeclare sample size and stopping conditions so repeated peeking does not turn random fluctuation into a win.
+
+Suppose the first run shows a four point gain, but most of it comes from six near-duplicate questions in one topic. The result has competing explanations: a real domain-specific benefit, or accidental overrepresentation in the frozen set. Segment the results, inspect the affected queries, then replicate on a fresh sample with the same rubric. If the gain repeats across relevant segments and remains within the cost and latency limits, recommend a supervised adoption decision. If it appears only in one narrow domain, consider routing or a scoped trial rather than claiming a general improvement. If the fresh sample is inconclusive, report uncertainty and design the next experiment instead of moving the threshold after seeing results.
+
+Keep failed cells and aborted runs in the registry. A timeout may signal a deployment constraint, while a parser failure may mean the candidate output violated the expected interface. Those are different findings and should not disappear from the report. The final record links the hypothesis, baseline, candidate configuration, datasets, seeds if available, metrics, uncertainty, operational cost, and verdict. Adoption remains reversible: version the pipeline, monitor the same stage metrics after release, and retain a rollback path. This makes the experiment useful even when its answer is “no measurable benefit.”
 
 ## Summary
 

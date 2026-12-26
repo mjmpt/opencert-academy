@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer wants to know why repeat orders dropped last quarter. The data warehouse holds two years of orders, clicks, returns, and support tickets, but nobody has looked at them together. Your senior analyst assigns you an awareness level task: describe how the team would mine this data for patterns, what preparation the data needs first, and which findings are strong enough to act on.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,25 @@ print("Repeat rate after late delivery:", 1-return_rate)
 | Anomaly detection | What breaks the normal pattern? | Usually no |
 | Trend analysis | How is behaviour changing over time? | No, needs ordered time data |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Mining unprepared data: Duplicates, test accounts, and mixed timezones manufacture patterns that vanish after cleaning. Prepare and document first.
 - Confusing correlation with cause: Late delivery and fewer repeat orders can share a third cause, such as a stock shortage. Test confounders before recommending action.
 - Using classification without labels: Classification needs labelled examples. Without them, clustering or rules are the honest choice.
 - Reporting significance without size: A statistically real pattern affecting a handful of records may not deserve budget. Report counts and effect size.
 - Hiding the filters: A result nobody can reproduce is an opinion. Record every exclusion and transformation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define data mining as pattern discovery in large datasets, and place it between collection and decision making.
 - Match techniques to questions: classification for labelled categories, clustering for similarity groups, association rules for co-occurrence, anomaly detection for breakage.
 - Recall that preparation (deduplication, merged labels, timezone and unit consistency) determines whether mined patterns are real.
 - Explain validation: holdout checks, confounder checks, and reporting effect size next to any pattern.
+:::
+
+:::predict A retailer reports that repeat orders fell 18 percent after a new loyalty campaign. The extracted dataset contains duplicate order IDs, a changed currency unit in one region, and a holiday week absent from the prior comparison period. Is the 18 percent change ready to present as a campaign effect?
+
+No. The observed difference is not yet attributable to the campaign. Deduplicate orders, normalize currency, and compare equivalent calendar periods that account for the holiday mix. Then validate the pattern on a holdout period and report the effect size with the remaining confounders.
+:::
 
 ## Summary
 

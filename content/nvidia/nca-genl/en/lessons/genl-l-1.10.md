@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A churn analysis request lands on your desk: predict which subscribers are likely to cancel, using account features in a spreadsheet and support tickets in text form. The senior data scientist expects a small, honest analysis: clean features with standard tools, train a modest model, and report performance with its limits. No LLM is required for this task, and reaching for one would be the first error.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,72 @@ print("train means after scaling:", train_scaled.mean(axis=0).round(3))
 | Keras | Neural networks for nonlinear patterns | Data and compute hungry, weaker explanations |
 | Tree models and logistic regression | Strong tabular baselines | Feature engineering still required |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "genl-1-10-churn-analysis-review",
+  "type": "branch",
+  "title": "Review the churn analysis",
+  "prompt": "Use the data timing and contact capacity to decide whether the analysis supports a controlled recommendation.",
+  "start": "features",
+  "nodes": {
+    "features": {
+      "prompt": "The churn notebook includes a support-ticket count measured during the 30 days after its prediction date. What should the analyst do before evaluating the model?",
+      "choices": [
+        {
+          "label": "Keep the feature because it improves accuracy, then mention the timing issue as a limitation after rollout.",
+          "verdict": "avoid",
+          "outcome": "The reported performance cannot be reproduced in production",
+          "explain": "The model cannot use future ticket activity when scoring accounts today. A caveat does not repair a feature that invalidates the evaluation."
+        },
+        {
+          "label": "Remove or redefine the post-date feature, document when each remaining feature becomes available, and rebuild the time-based evaluation.",
+          "verdict": "best",
+          "next": "decision",
+          "outcome": "The prediction uses only information available at decision time",
+          "explain": "A later ticket count leaks future information into a prediction made earlier. Feature timing must match the real workflow before scores are meaningful."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "After removing leakage, the model beats the baseline modestly. The team can contact 40 accounts each week. What should the summary emphasize?",
+      "choices": [
+        {
+          "label": "Recommend immediate broad use based on the improved overall accuracy and leave monitoring details for later.",
+          "verdict": "avoid",
+          "outcome": "The metric does not answer the staffing question",
+          "explain": "Overall accuracy does not show how many likely churners appear among 40 calls. The modest gain also needs monitored, capacity-matched evidence before expansion."
+        },
+        {
+          "label": "Show precision and recall at the top 40, segment errors, the baseline, the time window, and conditions that would trigger another review.",
+          "verdict": "best",
+          "outcome": "The score is tied to actual team capacity and limits",
+          "explain": "The contact limit defines the useful ranking depth. Segment errors and data timing make the recommendation actionable and expose where the result may not transfer."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Leakage through preprocessing: Scaling or encoding fitted on all data leaks test information into training. Fit transforms on training data only.
 - Random splits on temporal data: Random splits let future patterns inform past predictions. Split by time for anything deployed over time.
 - Largest tool first: A deep network on two thousand tabular rows adds cost without insight. Start with strong simple baselines.
 - Global accuracy as the goal: Teams act on top ranked lists, not global scores. Report precision at the operationally reachable depth.
 - Undocumented snapshot logic: Feature availability dates decide honesty. If reviewers cannot see them, the analysis is not defensible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match tools to data shape: spaCy for text features, NumPy for arrays and statistics, Keras for neural models when justified.
 - Recite the workflow: target definition, leakage safe features, temporal splits, baselines, decision matched metrics.
 - Explain leakage safe preprocessing: fit scaling and encodings on training data only.
 - Translate scores into operational terms: precision at the contactable depth, segment failures, stated limitations.
+:::
+
+:::predict A churn notebook reports 91 percent accuracy, but churn occurs in only 7 percent of accounts. The retention team can call 40 accounts weekly, and the notebook does not report how many actual churners appear in its top 40. Is accuracy enough to recommend rollout?
+
+No. With a 7 percent positive rate, accuracy can look high while missing most churners. Measure precision and recall at the top 40, compare with a simple baseline, inspect errors by segment, and document the time split and feature availability before making an operational recommendation.
+:::
 
 ## Summary
 
