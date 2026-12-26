@@ -21,9 +21,9 @@ sources:
     checked: 2026-12-23
     expect:
       - "does not pull in other services or mounts"
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/risk_reduction_and_recovery_operations/troubleshooting-problems-by-using-log-files
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/observe-commands_for_viewing_logs
     title: "RHEL 10 system journal troubleshooting"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "journalctl"
 review:

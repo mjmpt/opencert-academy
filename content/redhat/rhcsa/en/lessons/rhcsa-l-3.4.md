@@ -16,9 +16,9 @@ sources:
     title: "ssh manual page (man7.org)"
     checked: 2026-12-11
     expect: ["Secure Shell", "remote"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/deploying_web_servers_and_reverse_proxies/setting-up-the-apache-http-web-server
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-the_apache_configuration_files
     title: "RHEL 10 Apache HTTP Server guide"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "/etc/httpd/conf.modules.d/"
   - url: https://man7.org/linux/man-pages/man8/ss.8.html

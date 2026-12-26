@@ -16,9 +16,9 @@ sources:
     title: "semanage manual page (man7.org)"
     checked: 2026-12-11
     expect: ["SELinux Policy Management", "semanage"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/troubleshooting-problems-related-to-selinux
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-fixing_analyzed_selinux_denials
     title: "RHEL 10 SELinux denial troubleshooting"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "matchpathcon"
 review:

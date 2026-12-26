@@ -16,9 +16,9 @@ sources:
     title: "ss manual page (man7.org)"
     checked: 2026-12-11
     expect: ["socket", "statistics"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/configuring_and_managing_networking/index
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/network-configuring_an_ethernet_connection
     title: "RHEL 10 NetworkManager profile administration"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "nmcli"
 review:

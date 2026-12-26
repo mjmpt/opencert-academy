@@ -16,9 +16,9 @@ sources:
     title: "pvcreate manual page (man7.org)"
     checked: 2026-12-11
     expect: ["Physical Volume name", "Initialize physical volume(s) for use by LVM"]
-  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_managing_logical_volumes/basic-logical-volume-management
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/storage-extending_a_linear_logical_volume
     title: "RHEL 10 logical volume growth and maintenance"
-    checked: 2026-12-23
+    checked: 2026-12-26
     expect:
       - "lvextend"
   - url: https://man7.org/linux/man-pages/man8/resize2fs.8.html
