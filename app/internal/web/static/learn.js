@@ -407,7 +407,7 @@
     var histPos = -1;
     var initFiles = spec.files || {};
     var commands = Object.keys(spec.commands || {}).map(function (key) {
-      return { key: tokenizeShell(key).join(" "), output: spec.commands[key] };
+      return { key: tokenizeShell(key).join(" "), source: key };
     });
     var fs = {};
     var resetFS = function () {
@@ -707,12 +707,19 @@
         var best = null;
         commands.forEach(function (fixture) {
           var key = fixture.key;
-          if (key && (fullLine === key || fullLine.indexOf(key + " ") === 0)) {
+          if (key && (fullLine === key || (!isCiscoIOSXETerminal && fullLine.indexOf(key + " ") === 0))) {
             if (!best || key.length > best.key.length) best = fixture;
           }
         });
         if (best) {
-          out = best.output;
+          // A completed task can advance the lab to a later capture.
+          // Replaying the completed steps keeps reset and repeat reads consistent.
+          out = spec.commands[best.source];
+          tasks.forEach(function (step, index) {
+            if (done[index] && step.afterCommands && Object.prototype.hasOwnProperty.call(step.afterCommands, best.source)) {
+              out = step.afterCommands[best.source];
+            }
+          });
         } else if (spec.scripts && Object.prototype.hasOwnProperty.call(spec.scripts, cmd)) {
           var sc = spec.scripts[cmd];
           out = sc.stdout || "";

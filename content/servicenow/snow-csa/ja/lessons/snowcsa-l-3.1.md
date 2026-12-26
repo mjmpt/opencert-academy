@@ -16,6 +16,10 @@ sources:
     title: "Save and use filters in a list view (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["apply saved filters and edit or delete them"]
+  - url: https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html
+    title: "GlideRecord (Global, ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["setLimit", "addEncodedQuery"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -88,6 +92,16 @@ CSA 試験では次の 3 つのリスト フィルターの罠が頻繁に登場
 
 同僚が `p1_filter.js` で未解決の P1 インシデント（`priority=1` かつ `state!=6` かつ `state!=7`）を取得しようとしましたが、状態チェックの間に誤って `^` ではなく `^OR` を書いてしまい、Resolved/Closed チケットまで拾ってしまいました。3 つの条件すべてが `^`（`AND`）で結合されるように Encoded Query 文字列を修正してください。
 
+次の架空のインシデント 3 件だけを使います。ブラウザ内でサーバー側スクリプトを検査する演習であり、ServiceNow にはログインしません。ここでは優先度と除外する二つの状態で対象を決めます。カスタマイズ済みの環境で `active=true` と同じ結果になるとは限りません。
+
+| Incident | Priority | State | 該当 |
+| --- | --- | --- | --- |
+| INC001 | 1 | 2 | はい |
+| INC002 | 1 | 6 | いいえ |
+| INC003 | 4 | 2 | いいえ |
+
+`query()` の前の `setLimit(3)` は残します。修正後のログは `Open P1 count: 1` です。元の OR 条件では 3 件すべてが該当します。上限を設けた標本の件数は本番キューの総数ではありません。
+
 ```oca-lab
 {
   "id": "snowcsa-l-3-1-encoded-query",
@@ -97,17 +111,26 @@ CSA 試験では次の 3 つのリスト フィルターの罠が頻繁に登場
   "title": "GlideRecord における未解決 P1 インシデント用 Encoded Query の修正",
   "prompt": "p1_filter.js の gr.addEncodedQuery(...) に渡す Encoded Query 文字列を修正し、AND (^) 区切りを使って、Resolved (6) でも Closed (7) でもない Priority 1 インシデントを選択するようにしてください。",
   "trademark": "Simulated ServiceNow GlideRecord encoded query exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with ServiceNow, Inc.",
-  "starter": "var gr = new GlideRecord('incident');\ngr.addEncodedQuery('priority=1^ORstate!=6^ORstate!=7');\ngr.query();\ngs.info('Open P1 count: ' + gr.getRowCount());",
+  "starter": "var gr = new GlideRecord('incident');\ngr.addEncodedQuery('priority=1^ORstate!=6^ORstate!=7');\ngr.setLimit(3);\ngr.query();\ngs.info('Open P1 count: ' + gr.getRowCount());",
   "hint": "^OR を ^ に置き換えて、3 つの条件すべてを AND で結合します: 'priority=1^state!=6^state!=7'",
   "diagnostics": [
-    { "match": "\\^OR", "why": "^OR は OR 条件を作成するため、P1 以外やクローズ済みのインシデントまで含まれてしまいます。3 つの条件すべてに厳密な AND ロジックを適用するには ^ を使用してください。" }
+    {
+      "match": "\\^OR",
+      "why": "^OR は OR 条件を作成するため、P1 以外やクローズ済みのインシデントまで含まれてしまいます。3 つの条件すべてに厳密な AND ロジックを適用するには ^ を使用してください。"
+    }
   ],
   "tests": [
     {
       "name": "AND (^)区切りのEncoded Query priority=1^state!=6^state!=7を使用",
-      "mustMatch": "addEncodedQuery\\(\\s*['\"]priority=1\\^state!=6\\^state!=7['\"]\\s*\\)",
+      "mustMatch": "^\\s*gr\\.addEncodedQuery\\(\\s*['\"]priority=1\\^state!=6\\^state!=7['\"]\\s*\\)",
       "okMsg": "正確な AND Encoded Query を確認しました: priority=1 AND state!=6 AND state!=7。",
       "failMsg": "^ (AND) 区切りを使って addEncodedQuery を 'priority=1^state!=6^state!=7' に更新してください。"
+    },
+    {
+      "name": "検索前にインシデントの取得件数を制限",
+      "mustMatch": "^\\s*gr\\.setLimit\\(\\s*3\\s*\\)\\s*;\\s*gr\\.query\\(\\s*\\)\\s*;",
+      "okMsg": "修正した条件に該当するのは INC001 です。想定ログ：Open P1 count: 1",
+      "failMsg": "サンプルの gr.query(); の直前に gr.setLimit(3); を残してください。"
     }
   ]
 }

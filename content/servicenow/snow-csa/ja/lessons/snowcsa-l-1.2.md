@@ -16,6 +16,10 @@ sources:
     title: "Next Experience UI (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/managing-your-favorites.html
+    title: "Managing your favorites (ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["Favorites menu", "star icon"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -94,8 +98,14 @@ status: draft
 5. End Impersonationを選び、原因の層（個人のfavorite/preferenceかgroup roleか）だけを直します。
 ```
 
+### テストアカウントでショートカットを検証する
+
+研修用インスタンスで許可された担当者アカウントを使います。**All** から **Incident > Open** を開き、リストのパンくずに表示される条件とインシデント番号を一つ記録します。ページ上部のコンテキスト表示領域にある星を選び、**Open incidents** と名付けて **Done** を押します。別のモジュールに移動してから **Favorites > Open incidents** を開き、テーブル名と条件を照合します。途中でチケットが解決されれば、同じ条件でも行数は変わります。
+
+**History** からも直前に開いたリストを探します。History は閲覧履歴で、Favorites は自分で保存したショートカットです。条件が違う場合は、ロールの変更を依頼する前に保存したページを確認してください。
+
 :::predict メニューを編集する前に原因を診断してください: Favorites から `Incident > Open` を見つけられない担当者が、Global Search で `INC0012345` を検索するとレコードが表示されるのはなぜでしょうか。
-その担当者は `incident` テーブルに対する **`itil`** 読み取りアクセス権を依然として保持しています（Global Search がレコードを返したことで証明されています）。失われているのは削除されたアプリケーション メニューや壊れたテーブル ACL ではなく、単なる**個人の Favorites またはピン留め設定**です。共有設定を触らずに、該当アカウントでお気に入りを登録し直せば解決します。
+レコードが検索できても、どのロールでアクセスできたかは特定できません。担当者の権限で **All > Incident > Open** を確認します。開ける場合は個人のお気に入りを登録し直します。All にも表示されない場合は、権限を変更する前にインスタンスとモジュールの必要ロールを確認します。
 :::
 
 :::warning Next Experience ナビゲーションとサポートにおけるよくある落とし穴

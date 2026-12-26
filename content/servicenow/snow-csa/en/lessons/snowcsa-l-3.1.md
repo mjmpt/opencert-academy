@@ -16,6 +16,10 @@ sources:
     title: "Save and use filters in a list view (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["apply saved filters and edit or delete them"]
+  - url: https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html
+    title: "GlideRecord (Global, ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["setLimit", "addEncodedQuery"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -88,6 +92,16 @@ Before pasting an encoded query into a team filter, scheduled report, or Busines
 
 A colleague tried to query open P1 incidents (`priority=1` AND `state!=6` AND `state!=7`) in `p1_filter.js`, yet accidentally used `^OR` instead of `^` between the state checks, pulling in Resolved/Closed tickets. Fix the encoded query string so all three conditions combine with `^` (`AND`):
 
+Use only the three simulated incidents below. This browser exercise validates a server-side script locally. It does not sign in to a ServiceNow instance. The exercise defines its queue by priority and two excluded state values. Do not equate that filter with `active=true` on a customized instance.
+
+| Incident | Priority | State | Expected match |
+| --- | --- | --- | --- |
+| INC001 | 1 | 2 | Yes |
+| INC002 | 1 | 6 | No |
+| INC003 | 4 | 2 | No |
+
+Keep `setLimit(3)` before `query()`. With the corrected filter the sample logs `Open P1 count: 1`. The original OR conditions admit all three records. A capped sample is not a production queue total.
+
 ```oca-lab
 {
   "id": "snowcsa-l-3-1-encoded-query",
@@ -97,17 +111,26 @@ A colleague tried to query open P1 incidents (`priority=1` AND `state!=6` AND `s
   "title": "Fix an Encoded Query for Open P1 Incidents in GlideRecord",
   "prompt": "Fix the encoded query string passed to gr.addEncodedQuery(...) in p1_filter.js so it selects Priority 1 incidents that are neither Resolved (6) nor Closed (7) using AND (^) separators.",
   "trademark": "Simulated ServiceNow GlideRecord encoded query exercise. ServiceNow is a proprietary product and trademark of ServiceNow, Inc. OpenCert Academy is not affiliated with ServiceNow, Inc.",
-  "starter": "var gr = new GlideRecord('incident');\ngr.addEncodedQuery('priority=1^ORstate!=6^ORstate!=7');\ngr.query();\ngs.info('Open P1 count: ' + gr.getRowCount());",
+  "starter": "var gr = new GlideRecord('incident');\ngr.addEncodedQuery('priority=1^ORstate!=6^ORstate!=7');\ngr.setLimit(3);\ngr.query();\ngs.info('Open P1 count: ' + gr.getRowCount());",
   "hint": "Replace ^OR with ^ so all three conditions are joined by AND: 'priority=1^state!=6^state!=7'",
   "diagnostics": [
-    { "match": "\\^OR", "why": "^OR creates an OR condition, admitting non-P1 or closed incidents. Use ^ for strict AND logic across all three conditions." }
+    {
+      "match": "\\^OR",
+      "why": "^OR creates an OR condition, admitting non-P1 or closed incidents. Use ^ for strict AND logic across all three conditions."
+    }
   ],
   "tests": [
     {
       "name": "Uses AND (^) encoded query priority=1^state!=6^state!=7",
-      "mustMatch": "addEncodedQuery\\(\\s*['\"]priority=1\\^state!=6\\^state!=7['\"]\\s*\\)",
+      "mustMatch": "^\\s*gr\\.addEncodedQuery\\(\\s*['\"]priority=1\\^state!=6\\^state!=7['\"]\\s*\\)",
       "okMsg": "Exact AND encoded query confirmed: priority=1 AND state!=6 AND state!=7.",
       "failMsg": "Update addEncodedQuery to 'priority=1^state!=6^state!=7' using ^ (AND) separators."
+    },
+    {
+      "name": "Limit the incident sample before querying",
+      "mustMatch": "^\\s*gr\\.setLimit\\(\\s*3\\s*\\)\\s*;\\s*gr\\.query\\(\\s*\\)\\s*;",
+      "okMsg": "The corrected filter selects INC001. Expected sample log: Open P1 count: 1",
+      "failMsg": "Keep gr.setLimit(3); immediately before gr.query(); in the supplied script."
     }
   ]
 }

@@ -63,10 +63,11 @@ type diagRuleSpec struct {
 }
 
 type termTaskSpec struct {
-	ID          string         `json:"id"`
-	Prompt      string         `json:"prompt"`
-	Accept      []string       `json:"accept"`
-	Diagnostics []diagRuleSpec `json:"diagnostics,omitempty"`
+	AfterCommands map[string]string `json:"afterCommands,omitempty"`
+	ID            string            `json:"id"`
+	Prompt        string            `json:"prompt"`
+	Accept        []string          `json:"accept"`
+	Diagnostics   []diagRuleSpec    `json:"diagnostics,omitempty"`
 }
 
 type codeTestSpec struct {
@@ -101,6 +102,7 @@ type branchNodeSpec struct {
 }
 
 type labSpec struct {
+	Commands    map[string]string         `json:"commands,omitempty"`
 	ID          string                    `json:"id"`
 	Type        string                    `json:"type"` // "terminal", "code", "policy", "subnet", "branch"
 	Title       string                    `json:"title"`
@@ -559,6 +561,11 @@ func buildLab(raw string) (string, string, string, []string) {
 			probs = append(probs, fmt.Sprintf("oca-lab %q terminal needs at least one task", spec.ID))
 		}
 		for i, t := range spec.Tasks {
+			for command, output := range t.AfterCommands {
+				if _, ok := spec.Commands[command]; !ok || strings.TrimSpace(output) == "" {
+					probs = append(probs, fmt.Sprintf("oca-lab %q task %d invalid replacement output for %q", spec.ID, i+1, command))
+				}
+			}
 			if strings.TrimSpace(t.Prompt) == "" || len(t.Accept) == 0 {
 				probs = append(probs, fmt.Sprintf("oca-lab %q task %d needs prompt and accept patterns", spec.ID, i+1))
 			}

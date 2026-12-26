@@ -28,6 +28,10 @@ sources:
     title: "Access Control Lists (ACLs) (ServiceNow Docs)"
     checked: 2026-12-25
     expect: ["restrict access to data by requiring users to pass a set of requirements"]
+  - url: https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html
+    title: "GlideRecord (Global, ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["setLimit", "addEncodedQuery"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -108,17 +112,18 @@ ServiceNow は割り当て可能なすべての IT 作業を、親テーブル�
 
 権限の確認は二段階です。申請者はこの Incident レコードを読めますか。さらに `incident.work_notes` フィールドを読めますか。`incident` のレコード ACL と `incident.work_notes` のフィールド ACL では保護対象が異なります。`incident.*` はフィールドに対するワイルドカードです。テスト環境で、申請者が公開コメントを読めても内部の調査記録は見えないことを確認します。通知の宛先は別途プレビューで確認してください。宛先リストはアクセス権を付与する仕組みではありません。
 
-## 1 つのクエリで全子テーブルの孤立タスクを監査する
+## 担当者がいて担当グループがないタスクを抽出する
 
-すべての子テーブルが `task` を継承しているため、`'task'` に対する 1 回の読み取り専用クエリだけで、Incident、Change、Problem、Catalog Task の中から `Assignment group` が欠落しているものをまとめて検出できます。
+許可された管理者が研修用インスタンスで確認するサーバー側の例です。担当者がいて担当グループが未設定のアクティブなタスクを最大 10 件読み取ります。架空のデータとして、条件を満たす Incident、非アクティブな Change、グループが設定済みの Catalog Task が各 1 件なら、該当するのは Incident だけです。出力は `Sampled tasks without a group: 1` です。上限の 10 件に達した場合は総数を確定できません。
 
 ```javascript
 var gr = new GlideRecord('task');
 gr.addQuery('active', true);
 gr.addNullQuery('assignment_group');
 gr.addNotNullQuery('assigned_to');
+gr.setLimit(10);
 gr.query();
-gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCount());
+gs.info('Sampled tasks without a group: ' + gr.getRowCount());
 ```
 
 `task.list` を開き（`Assigned to is (dynamic) Me` または `Assignment group is (dynamic) One of My Groups` でフィルター）、エンジニアやチーム リーダーへ Incident、Change、Problem、Catalog Task を横断する 1 つの統合キューを提供できます。

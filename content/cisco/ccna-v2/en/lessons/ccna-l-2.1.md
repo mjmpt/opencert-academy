@@ -23,6 +23,10 @@ sources:
     title: "RFC 791, Internet Protocol"
     checked: 2026-11-23
     expect: ["Internet Protocol"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9300_cg/configuring_ip_unicast_routing.html
+    title: "Configuring IP Unicast Routing (Cisco Catalyst 9300, IOS XE 17.18)"
+    checked: 2026-12-25
+    expect: ["no switchport", "show ip route"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -67,13 +71,15 @@ Even when both SVIs are `up/up`, the switch will **not forward packets between V
 
 Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed uplink `Gi1/0/48`, and `ip routing`:
 
+This lab uses a dedicated routed uplink. Only `Gi1/0/48` connects to the upstream router. On that port, `no switchport` removes Layer 2 switching and VLAN membership. Do not apply it to the printer access port `Gi1/0/15`. The console shows selected rows from a working post-change capture.
+
 ```oca-lab
 {
   "id": "ccna-l-2-1-mls-cli",
   "type": "terminal",
   "title": "Verify Multilayer Switch SVIs, Routed Port, and Routing Table on DS1",
   "prompt": "DS1#",
-  "welcome": "Catalyst 9300 Multilayer Switch DS1 (lab console)\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), Routed uplink Gi1/0/48 (10.1.255.1/30).\nTry real IOS XE commands: show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20",
+  "welcome": "Catalyst 9300 Multilayer Switch DS1 (lab console)\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), Routed uplink Gi1/0/48 (10.1.255.1/30).\nTry real IOS XE commands: show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20, show vlan brief, show spanning-tree vlan 20",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
@@ -83,9 +89,27 @@ Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed 
     "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20",
-    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled"
+    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n10   STAFF                            active    Gi1/0/4\n20   PRINTERS                         active    Gi1/0/15",
+    "show spanning-tree vlan 20": "VLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    32788\n             Address     0050.56a0.0114\n             This bridge is the root\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi1/0/15            Desg FWD 4         128.15   P2p Edge"
   },
   "tasks": [
+    {
+      "prompt": "Check whether VLAN 20 is active and identify the printer port.",
+      "accept": [
+        "^show\\s+vlan\\s+brief$"
+      ],
+      "hint": "Run: show vlan brief",
+      "success": "PRINTERS is active on Gi1/0/15. VLAN membership alone does not establish forwarding."
+    },
+    {
+      "prompt": "Verify the spanning-tree state of the VLAN 20 access port.",
+      "accept": [
+        "^show\\s+spanning-tree\\s+vlan\\s+20$"
+      ],
+      "hint": "Run: show spanning-tree vlan 20",
+      "success": "Gi1/0/15 is designated and forwarding (Desg FWD). Check the SVI next."
+    },
     {
       "prompt": "Confirm Vlan10, Vlan20, and routed uplink Gi1/0/48 are all up/up with show ip interface brief",
       "accept": [
@@ -109,6 +133,14 @@ Inspect multilayer switch `DS1#` after deploying SVIs `Vlan10`/`Vlan20`, routed 
       ],
       "hint": "Run: show interfaces Gi1/0/48 switchport",
       "success": "Confirmed Switchport: Disabled, proving Gi1/0/48 operates purely at Layer 3 with no VLAN or STP."
+    },
+    {
+      "prompt": "Check the VLAN 20 ARP entry for printer 10.1.20.15 after test traffic.",
+      "accept": [
+        "^show\\s+ip\\s+arp\\s+vlan\\s+20$"
+      ],
+      "hint": "Run: show ip arp vlan 20",
+      "success": "10.1.20.15 maps to 0021.5a3c.7788 on Vlan20. This confirms address resolution, not that the printer accepted a job."
     }
   ]
 }

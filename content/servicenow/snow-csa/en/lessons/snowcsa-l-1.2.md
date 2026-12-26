@@ -16,6 +16,10 @@ sources:
     title: "Next Experience UI (ServiceNow Docs)"
     checked: 2026-12-11
     expect: ["personalized experience to drive productivity"]
+  - url: https://www.servicenow.com/docs/r/platform-user-interface/managing-your-favorites.html
+    title: "Managing your favorites (ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["Favorites menu", "star icon"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -94,8 +98,14 @@ When a Service Desk team lead files a ticket saying "our new tier-1 analyst cann
 5. End Impersonation and fix ONLY the responsible layer (personal favorite/preference vs group role).
 ```
 
+### Verify the shortcut with a test account
+
+Use an authorized analyst account in a training instance. Open **All**, find **Incident > Open** and run the list. Record its filter breadcrumbs and one incident number. Select the star in the contextual app pill for this page, name it **Open incidents** and select **Done**. Open a different module, then use **Favorites > Open incidents**. Compare the table and filters with the original list. A newly resolved ticket can change the rows without changing the filter.
+
+Use **History** to find the recently visited list. History records a visit. The favorite is the shortcut you chose to keep. If the filters differ, check which page you bookmarked before asking for a role change.
+
 :::predict Diagnose before editing menus: why does Global Search return `INC0012345` for an analyst who cannot find `Incident > Open` in Favorites?
-The analyst still holds **`itil`** read access on the `incident` table (proven because Global Search returned the record). The missing shortcut is simply a **personal Favorites or pinned-menu setting**, not a deleted application menu or broken table ACL. Re-adding the favorite under their account fixes it without touching shared configuration.
+Finding one record does not identify the role that allowed access. Test **All > Incident > Open** as the analyst. If the module opens, restore the personal favorite. If it is absent from All, check the instance and module roles before changing permissions.
 :::
 
 :::warning Common Next Experience navigation & support pitfalls

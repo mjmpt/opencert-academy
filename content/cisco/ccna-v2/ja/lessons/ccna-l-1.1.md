@@ -19,6 +19,10 @@ sources:
     title: "RFC 826, An Ethernet Address Resolution Protocol"
     checked: 2026-11-23
     expect: ["Address Resolution"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html
+    title: "Configuring Interface Characteristics (Cisco Catalyst 9300, IOS XE 17.18)"
+    checked: 2026-12-25
+    expect: ["show interfaces", "Displays speed and duplex on the interface"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -74,7 +78,7 @@ Catalyst スイッチでは **`show interfaces status`** を使うと、ポー�
 
 ## インタラクティブ Cisco IOS XE CLI コンソール：`Gi1/0/5` の診断と修復
 
-`SW1#` 上で直接トリアージを進めましょう。ポート状態の一覧を確認し、`GigabitEthernet1/0/5` の詳細カウンタを読んでデュプレックス不一致を特定したうえで、設定一致後の再検証用にカウンタをクリアします。
+プリンタ担当者は NIC が 100/full 固定であることを確認しました。`SW1#` で最初の測定値を記録してください。演習では次に、承認済みのスイッチ設定変更と大きな PDF の印刷テストを終えた時点の記録に進みます。表示コマンドで実機の設定は変わりません。カウンタを消去せずに前後の値を比較します。
 
 ```oca-lab
 {
@@ -82,18 +86,16 @@ Catalyst スイッチでは **`show interfaces status`** を使うと、ポー�
   "type": "terminal",
   "title": "SW1 での Cisco IOS XE インターフェイスカウンタ切り分け",
   "prompt": "SW1#",
-  "welcome": "Catalyst 9300 IOS XE 17.9（ラボコンソール）\nチケット：Gi1/0/5 接続の経理プリンタが大容量 PDF 印刷時に停止。プリンタ側は 100/full に固定設定。\n実行できる IOS XE コマンド：show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled, clear counters Gi1/0/5",
+  "welcome": "Catalyst 9300 IOS XE 17.9（ラボコンソール）\nチケット：Gi1/0/5 接続の経理プリンタが大容量 PDF 印刷時に停止。プリンタ側は 100/full に固定設定。\n実行できる IOS XE コマンド：show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show interfaces status err-disabled": "Port      Name               Status       Reason               Err-disabled Vlans\n(none currently err-disabled)",
     "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
     "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
-    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred"
+    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns"
   },
   "tasks": [
     {
@@ -110,15 +112,31 @@ Catalyst スイッチでは **`show interfaces status`** を使うと、ポー�
         "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
       ],
       "hint": "実行コマンド：show interfaces Gi1/0/5",
-      "success": "Half-duplex 100Mb/s ポート上で 1867 件の CRC エラーと 812 件の late collision を確認しました。典型的なデュプレックス不一致です。"
+      "success": "09:00 の基準値は送信 26,400 パケット、CRC 1,867 件、遅延衝突 812 件です。スイッチは半二重、プリンタは全二重です。担当者がスイッチを 100/full に変更し、PDF を印刷した 09:05 の記録に進みます。",
+      "afterCommands": {
+        "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20           full    100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+        "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20           full    100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+        "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns"
+      }
     },
     {
-      "prompt": "デュプレックス一致後のエラーゼロを確認するため clear counters Gi1/0/5 でカウンタをリセットしてください",
+      "prompt": "スイッチ側もプリンタと同じ 100/full になったことを確認します。",
       "accept": [
-        "^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"
+        "^show\\s+int(erfaces)?\\s+status$"
       ],
-      "hint": "実行コマンド：clear counters Gi1/0/5",
-      "success": "カウンタをリセットしました。Gi1/0/5 に speed 100 と duplex full を設定する（またはプリンタ側を auto に戻す）後、再読込して新たな CRC や late collision が 0 であることを確認します。"
+      "hint": "実行コマンド：show interfaces status",
+      "success": "Gi1/0/5 は全二重、100 Mb/s です。実際に通信があったか調べてください。"
+    },
+    {
+      "prompt": "Gi1/0/5 を再度確認し、送信パケット数、CRC、遅延衝突を 09:00 の記録と比較します。",
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
+      "hint": "実行コマンド：show interfaces Gi1/0/5",
+      "success": "送信パケットは 26,400 から 28,600 に 2,200 増えました。CRC は 1,867 件、遅延衝突は 812 件のままです。試験中にどちらのエラーも増えていません。"
     }
   ]
 }
@@ -126,7 +144,7 @@ Catalyst スイッチでは **`show interfaces status`** を使うと、ポー�
 
 ## 不一致の解消とエラー再発ゼロの検証
 
-対向機器をオートネゴシエーションへ戻せない場合は、スイッチポート側でスピードとデュプレックスを明示的に一致させ、カウンタをクリアした上でテストトラフィックを流し、カウンタが `0` のまま増えないことを確認します。
+プリンタを 100/full 固定のまま使う場合は、作業時間帯を確認し、承認された対象ポートだけを変更します。印刷テスト後にパケット数が増え、CRC と遅延衝突の累積値が変わっていないことを確認します。
 
 ```text
 SW1# configure terminal
@@ -134,7 +152,7 @@ SW1(config)# interface GigabitEthernet1/0/5
 SW1(config-if)# speed 100
 SW1(config-if)# duplex full
 SW1(config-if)# end
-SW1# clear counters GigabitEthernet1/0/5
+SW1# show interfaces GigabitEthernet1/0/5
 ```
 
 両端が full duplex で一致（かつ collisions がゼロ）になった**後でも** CRC エラーが増え続ける場合は、レイヤ 1 に降りて調査します。配線距離（`<= 100 m`）の点検、パッチケーブル交換、SFP トランシーバの清掃／交換、さらに `show logging` によるリンクフラップ確認を実施してください。`err-disabled` 状態のポートは、`shutdown` からの `no shutdown` で再起動する前に、必ず `show interfaces status err-disabled` で発動原因を特定して根本解消します。
@@ -155,7 +173,7 @@ full-duplex リンク上で collisions と late collisions がともに **`0`** 
 
 :::warning レイヤ 1／レイヤ 2 インターフェイス切り分けのよくある落とし穴
 - **片側だけスピード／デュプレックスを固定する**：auto 側がパラレル検出で `a-half` にフォールバックし、防ぎたかったはずのデュプレックス不一致を自ら作ってしまいます。
-- **過去の古い累積値だけで現在の障害と断定する**：必ず `clear counters` 後にトラフィックを通し、現在も増加しているかを確かめてください。
+- **過去の累積値で現在の障害を判断する**：時刻を記録し、負荷をかけて前後の値を比較します。試験通信がなければ差分がゼロでも復旧の証拠にはなりません。
 - **「CRC＋late collisions」と「CRC 単独」を混同する**：衝突を伴う場合はデュプレックス不一致または 100 m 超過、衝突ゼロの CRC は不良ケーブル・EMI・光モジュール故障です。
 - **原因を直さずに `err-disabled` ポートをバウンスさせる**：根本原因がそのままでは、ポートセキュリティや BPDU Guard が直ちにポートを再度遮断します。
 - **`giants` が MTU 不一致のサインであることを見落とす**：スイッチ間のジャンボフレーム設定不整合により giants カウンタが増加します。
@@ -164,5 +182,5 @@ full-duplex リンク上で collisions と late collisions がともに **`0`** 
 :::exam-lens CCNA 200-301 v2.0 試験範囲 1.1 インターフェイス診断チェックリスト
 - レイヤ 1 およびレイヤ 2 における `up/up`、`up/down`、`down/down`、`administratively down`、`err-disabled` の各状態を正しく解釈する。
 - `show interfaces status`（`a-half`、`a-100`）と `show interfaces <id>` のカウンタ（CRC、runts、giants、collisions、late collisions、output drops）を読み分け、デュプレックス不一致、物理ケーブル／光モジュール障害、MTU 不一致を特定する。
-- 安全な復旧手順（両端 auto または両端一致、ベースライン記録後のカウンタクリアと再計測、復旧前の `show interfaces status err-disabled` 確認）を実行する。
+- 両端の設定を一致させ、変更前の値を保存して負荷試験中のエラー増分を確認します。
 :::

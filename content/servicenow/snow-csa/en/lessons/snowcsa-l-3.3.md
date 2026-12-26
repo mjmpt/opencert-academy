@@ -28,6 +28,10 @@ sources:
     title: "Access Control Lists (ACLs) (ServiceNow Docs)"
     checked: 2026-12-25
     expect: ["restrict access to data by requiring users to pass a set of requirements"]
+  - url: https://www.servicenow.com/docs/r/api-reference/server-api-reference/c_GlideRecordAPI.html
+    title: "GlideRecord (Global, ServiceNow Docs)"
+    checked: 2026-12-26
+    expect: ["setLimit", "addEncodedQuery"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -108,17 +112,18 @@ Understanding the `task` inheritance tree prevents subtle cross-table mistakes o
 
 Check two permissions separately. Can the caller read this Incident record? Can the caller read the `incident.work_notes` field? A record-level rule on `incident` and a field-level rule on `incident.work_notes` protect different objects. A wildcard such as `incident.*` applies to fields. In a test instance, verify that a caller can read the public update without seeing the internal investigation. Then preview the notification separately. A list of recipients is not an access rule.
 
-## Auditing orphaned tasks across every child table in one query
+## Sample tasks with an assignee but no group
 
-Because every child table extends `task`, a single read-only query against `'task'` catches Incidents, Changes, Problems, and Catalog Tasks missing an `Assignment group` in one pass:
+An authorized administrator can review this server-side example in a training instance. It reads up to 10 active tasks that have an assignee and no assignment group. In a synthetic sample with one matching Incident, one inactive Change and one Catalog Task already assigned to a group, only the Incident qualifies. Expect `Sampled tasks without a group: 1`. A full sample of 10 would leave the total unknown.
 
 ```javascript
 var gr = new GlideRecord('task');
 gr.addQuery('active', true);
 gr.addNullQuery('assignment_group');
 gr.addNotNullQuery('assigned_to');
+gr.setLimit(10);
 gr.query();
-gs.info('Active tasks with an assignee but NO assignment group: ' + gr.getRowCount());
+gs.info('Sampled tasks without a group: ' + gr.getRowCount());
 ```
 
 Opening `task.list` (filtered by `Assigned to is (dynamic) Me` or `Assignment group is (dynamic) One of My Groups`) gives engineers and team leads a single unified queue spanning Incidents, Changes, Problems, and Catalog Tasks.
