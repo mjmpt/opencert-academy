@@ -44,9 +44,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector platform team has a catalog plugin that shows service metadata, but its entity pages lack deployment ownership and a support action. The team wants a reusable card for all services, a configurable route to the support system, and a backend enrichment that adds an operational field. The changes must survive upgrades and avoid forking the upstream plugin.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,90 @@ For catalog enrichment, a backend module is appropriate only if the catalog plug
 
 Before rollout, the team tests the card against entities with complete, missing, and malformed operational metadata. It tests the support action’s destination and access behavior. It verifies the module is loaded with the intended backend plugin and that the backend service connections work. The deployment plan includes a rollback to the previous app composition. A plugin customization is production code, so it needs normal review, access controls, and an owner.
 
-## Common pitfalls
+:::predict A request asks for one extra field on a catalog entity and a new support URL. The plugin documents a frontend extension point but no setting for that URL. Which part can use the extension point, and what must be verified before treating the URL as configuration?
+Use the documented extension point for the field presentation if its inputs fit. Treat the URL separately: inspect the installed plugin configuration schema for an actual supported key. A frontend extension does not create backend behavior or undocumented configuration.
+:::
 
+
+```oca-lab
+{
+  "id": "cba-026-extension-selection",
+  "type": "branch",
+  "title": "Choose a supported customization path",
+  "start": "card",
+  "nodes": {
+    "card": {
+      "prompt": "Evidence: the installed catalog page exposes a documented additive frontend extension for entity cards. The request adds an owner contact card. What is the best first decision?",
+      "choices": [
+        {
+          "label": "Use the documented additive extension and verify its supported inputs",
+          "next": "support-url",
+          "outcome": "The requested UI addition fits an exposed frontend surface.",
+          "verdict": "best",
+          "explain": "Additive behavior should remain additive when the installed version supports it."
+        },
+        {
+          "label": "Fork the full catalog plugin",
+          "next": "fork",
+          "outcome": "A broad fork creates upgrade work for a small UI addition.",
+          "verdict": "avoid",
+          "explain": "Check narrow documented extension surfaces before replacing plugin implementation."
+        }
+      ]
+    },
+    "support-url": {
+      "prompt": "Evidence: the support plugin has no documented base URL setting in the installed schema. What should happen to the requested URL?",
+      "choices": [
+        {
+          "label": "Add support.baseUrl and assume the plugin will read it",
+          "outcome": "The value may be silently ignored and the action remains unchanged.",
+          "verdict": "avoid",
+          "explain": "An illustrative shape is not proof of a real configuration contract."
+        },
+        {
+          "label": "Do not invent a key; confirm a supported extension or raise the capability gap",
+          "outcome": "The team avoids shipping configuration that the plugin does not own.",
+          "verdict": "best",
+          "explain": "Configuration is valid only when the installed plugin defines and consumes it."
+        }
+      ]
+    },
+    "fork": {
+      "prompt": "The need is one card and an undocumented URL. What evidence should guide the next step?",
+      "choices": [
+        {
+          "label": "Check extension inputs and the installed configuration schema",
+          "outcome": "The team can separate supported UI customization from a missing URL capability.",
+          "verdict": "best",
+          "explain": "Inspect the actual version contract before implementing either change."
+        },
+        {
+          "label": "Patch private plugin internals immediately",
+          "outcome": "The change depends on unsupported implementation details.",
+          "verdict": "avoid",
+          "explain": "Private patches increase compatibility risk and obscure ownership."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Forking a plugin for one small change.** Check whether an extension contribution or override provides a narrower path.
 - **Using an override to add rather than replace.** Additive functionality should remain additive when the architecture supports it.
 - **Assuming every backend behavior has an extension point.** Confirm the plugin exposes the required point in the installed version.
 - **Deploying a module without its target plugin.** A backend module must be deployed together with the plugin it extends.
 - **Inventing configuration keys.** Use only keys defined by the installed plugin’s schema and documentation.
 - **Changing a shared service without tracing consumers.** Assess all plugins that use the service implementation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a customization request to a frontend extension, extension override, backend module, service, or configuration setting.
 - Explain the role and deployment relationship of backend modules and extension points.
 - Distinguish adding a feature from replacing an existing extension.
 - Identify compatibility and ownership risks when customizing plugin behavior.
+:::
 
 ## Summary
 

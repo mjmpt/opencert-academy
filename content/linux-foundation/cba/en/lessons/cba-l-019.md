@@ -32,9 +32,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank has hundreds of APIs, batch jobs, and customer-facing services owned by different teams. During an incident, responders find a repository but cannot tell who supports the service or which system depends on it. The platform team needs a shared inventory that ties software identity to accountable owners and useful operational context.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,35 @@ After the descriptor is ingested, responders browse `/catalog`, search for `bill
 
 For a broader rollout, the platform team first samples different kinds of software and owners. It checks that lifecycle and type values are applied consistently, that references resolve, and that descriptors have useful descriptions. It tracks missing or stale records as catalog quality work. A count of entities alone is not evidence that responders can use the catalog. Search results should lead to the right owner and current context.
 
-## Common pitfalls
+### Worked review: the owner field is valid but sends tickets nowhere
 
+A service team reports that incidents for `invoice-api` are being routed to a retired group. The entity page displays `group:payments-platform`, and the descriptor passes schema validation. One explanation is stale browser cache. Another is that the catalog has not processed the latest descriptor. The repository history shows the owner change merged yesterday, and the catalog entity response still contains the old group. A separate team directory lookup confirms that `payments-platform` is inactive. These observations distinguish a syntactically valid descriptor from a current, useful ownership record.
+
+The catalog maintainer checks the entity’s source location and the descriptor at that exact revision. The file still names the retired group; the change that the service team expected updated a README, not the catalog descriptor. The responsible service team confirms that the active owner is `group:payments`. The maintainer updates the descriptor, verifies that the referenced Group entity exists, and checks the catalog API after ingestion. The service page now shows the active owner, and a test ownership lookup resolves to the current team.
+
+The team records the repository path, descriptor revision, owner reference before and after, and ingestion result. It does not treat the display label as proof that the group is active. It also avoids editing the entity directly in a way that would be overwritten by its source. Catalog metadata is useful because it points people toward an accountable source and owner, but its value depends on maintenance and relationships being checked.
+
+This incident has three separate questions: Is the YAML valid? Did the catalog ingest the expected source revision? Does the referenced owner represent an active team? A “yes” to the first does not answer the other two. Entity identity and metadata should be reviewed in the context of the source of truth. If ownership changes during a reorganization, update the descriptor and related group data through their owned workflows, then confirm the resulting entity rather than relying on a successful merge alone.
+
+:::predict The descriptor is valid, but the catalog still shows a retired owner and the repository’s current descriptor names that same retired group. What is the next useful action?
+Confirm the active owner with the service’s accountable team, update the source descriptor through review, and verify that the referenced Group exists after catalog ingestion. Cache clearing cannot correct an unchanged source record.
+:::
+
+:::warning Common pitfalls
 - **Treating the catalog as live monitoring.** Link to the operational source and use that source for current health.
 - **Using free-text ownership.** Reference a real team entity so ownership can be navigated and validated.
 - **Putting every detail in one entity.** Model components, APIs, teams, systems, and resources as distinct related entities where appropriate.
 - **Changing entity names casually.** Check references and integration dependencies before renaming a stable identifier.
 - **Using arbitrary annotations.** Confirm the exact key and expected value with the consuming plugin documentation.
 - **Assuming ingestion means correctness.** Review missing owners, stale links, duplicates, and inconsistent vocabulary over time.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how the catalog supports software ownership and discovery.
 - Recognize the entity envelope and the roles of metadata and specification fields.
 - Distinguish a catalog relationship from the operational function of a linked system.
 - Identify why stable names and resolvable owner references matter.
+:::
 
 ## Summary
 

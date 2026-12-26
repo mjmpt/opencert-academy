@@ -37,9 +37,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team adds a token for a source control integration to its Backstage configuration. The backend starts, but a review finds the token in a config value that is exposed to the browser. At the same time, a misspelled plugin key is silently ignored in a developer's local run. The team needs a safe way to validate settings and to keep server credentials out of frontend configuration.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,32 @@ The team adds a test deployment using a token with only the required repository 
 | Canary connection test | Connectivity and whether the integration can perform its task | That every permission is necessary or narrowly scoped |
 | Browser response review | Values actually exposed to frontend users | That backend logs or deployment records contain no secrets |
 
-## Common pitfalls
+### Worked case: a passing schema check with an exposed token
 
+A plugin integration works in a test deployment, and `config:check` passes. A security reviewer then sees the integration token in a browser-delivered configuration response. The development team argues that the value comes from a deployment secret and that validation accepted it. Those facts answer different questions. Secret injection describes where the process obtained the value. Schema validation describes whether the configuration matches constraints known to the app. Neither proves that the configured key is hidden from the frontend.
+
+The team first identifies the exact key and the package schema that defines it. It then traces whether the key is marked for frontend visibility and inspects the actual response served to the browser. The evidence confirms that the credential was placed under a frontend-visible path. The team moves the credential to the backend integration configuration supported by the installed plugin, leaves only the public endpoint information in frontend-visible configuration, and repeats schema validation. A protected canary verifies the backend integration with a least-privilege token. A browser response review confirms the secret is absent. Logs are checked without printing process environment values. If the schema check had failed, the key name or type would need correction first. Here, the schema was satisfied, but the security boundary was wrong. The resolution combines structural validation, visibility review, and a runtime test because each catches a different class of failure.
+
+:::predict Schema validation passes, but a token appears in browser configuration. What does the passing check establish?
+It establishes only that known schema constraints passed. Trace frontend visibility and inspect the browser response to find and remove the exposure.
+:::
+
+:::warning Common pitfalls
 - **Treating a generic example as the app's schema.** Generate config docs or inspect the installed plugin schema for the target app.
 - **Putting a credential in a frontend-visible key.** Trace visibility metadata and inspect browser-delivered configuration.
 - **Assuming environment injection makes every value private.** A value can still be forwarded to the browser by its configuration path.
 - **Using `config:check` as an end-to-end test.** Follow schema validation with controlled connectivity and authorization checks.
 - **Printing all environment variables while debugging.** Log variable names or presence safely, never secret contents.
 - **Using a permissive fallback for a missing production secret.** Fail deployment clearly and provision the required value through the secret store.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why configuration schema depends on the installed packages.
 - Choose the CLI schema check to find invalid or missing configuration keys.
 - Distinguish a structural check from a live connectivity and authorization test.
 - Identify frontend-visible settings as public values.
 - Select environment substitution and deployment secret handling for backend credentials.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network has a Backstage app that works on developer laptops, but its release pipeline produces an image that cannot start in staging. The backend bundle is missing because the pipeline runs the Dockerfile from the wrong directory. The platform engineer needs a repeatable build that includes production dependencies and configuration without copying the entire source tree into the runtime image.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,32 @@ After building, the team runs the image in a controlled environment and checks s
 
 A multi-stage build can make the build environment self-contained, but Backstage describes it as typically slower than host builds. It uses separate stages for dependency skeleton, application compilation, and final runtime packaging. It requires a different `.dockerignore` because source files are needed during compilation. The host-build ignore rules cannot simply be reused without checking what the build stage copies.
 
-## Common pitfalls
+### Worked case: the image builds but the backend cannot start
 
+A release ticket asks for a backend image after a successful local compile. The build log shows that `yarn build:backend` completed, and Docker reports that the image was created. In the deployment environment, the container exits during startup. The team has three plausible explanations: the image omitted runtime files, the container cannot reach a required service, or the deployment supplied invalid configuration. The image build success proves only that the build steps completed. It does not prove that the runtime bundle contains every required file or that the deployment environment is ready.
+
+The engineer compares the Dockerfile copy instructions with the generated backend output and checks the container’s startup error. A missing file error supports the packaging explanation. A connection refusal after the backend begins listening points toward the configured dependency endpoint or network path. A configuration parse error points toward the supplied config values. In this case, startup reports a missing generated backend bundle. The Dockerfile copied source package files but not the prepared output expected by its runtime command. The team corrects the build sequence and copy paths, rebuilds with the repository root as the intended context, and checks the image’s startup command against the generated artifact. The deployment then gets a fresh image reference. They do not “fix” the issue by adding unrelated host paths to the image, because that would make the build depend on files outside the declared context and conceal the missing preparation step.
+
+:::predict The image builds, then exits with a missing generated bundle error. Which boundary should be inspected first?
+Inspect the preparation sequence and Dockerfile copy paths for the expected runtime artifact. A successful image build does not prove the runtime bundle was included.
+:::
+
+:::warning Common pitfalls
 - **Using the Dockerfile directory as context.** The backend Dockerfile needs root-level files. Keep the repository root as the context.
 - **Skipping type generation.** Run `yarn tsc` before the backend build so generated definitions are available.
 - **Building with a mismatched Node version.** Align the host runtime with the Docker base image to avoid native module incompatibility.
 - **Copying local dependencies into the image.** Use the generated skeleton and production dependency workflow rather than assuming a developer's `node_modules` is portable.
 - **Treating a successful image build as deployment validation.** Test auth, database connectivity, and runtime configuration in staging.
 - **Embedding production credentials.** Inject secrets at deployment time and limit registry access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the Dockerfile location from the build context and select the repository root for the documented backend image.
 - Put dependency installation, type generation, and backend bundling in the correct host-build sequence.
 - Explain why host and image Node versions must agree when native modules are present.
 - Compare host and multi-stage builds by where compilation occurs and how source files enter the build.
 - Identify authentication and database setup as prerequisites that image creation alone does not satisfy.
+:::
 
 ## Summary
 

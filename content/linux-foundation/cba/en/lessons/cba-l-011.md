@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is consolidating several internal developer tools into a Backstage portal. Its service catalog and documentation pages load, but a team assumes that installing a frontend plugin also creates its data service. During a pilot, a dashboard renders without the expected ownership information. The platform administrator needs to identify which framework component belongs to each responsibility before changing deployment topology.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,31 @@ Next, the platform lead considers whether to split the backend. The status integ
 
 The deployment review records three boundaries: what the app assembles, what each backend serves, and which databases or external services each feature needs. That boundary map gives on-call staff a practical starting point. When the dashboard fails, they can test the frontend route, API, backend plugin, external API, and data store independently. They can then make a narrow change rather than restarting every component in the portal.
 
-## Common pitfalls
+### Worked case: locate the failing boundary in a catalog page
 
+A developer reports that a component page loads, but its ownership panel is empty. The page itself proves that the frontend route and some app composition are working. It does not prove that the catalog entity contains an owner, that the frontend plugin can read it, or that the backend catalog has the expected entity. The team lists evidence before assigning blame. The entity detail shows a missing owner field. A catalog API response also lacks the owner relation. Other entities render ownership correctly, and the backend process is healthy.
+
+One explanation is a frontend rendering defect. Another is that the source metadata never declared ownership. A third is that a backend plugin or integration failed to ingest the field. The first two observations weigh against a page-only rendering defect because the API response is already missing the data. The team traces the entity from its source descriptor through catalog processing and finds that the descriptor omitted the ownership metadata. They update the source record using the project’s established catalog conventions, then verify the entity data and the page. The resolution belongs at the data boundary, not in a custom frontend workaround. This case illustrates the architecture layers: the app composes the page, the frontend plugin presents catalog data, the backend catalog processes entities, and the source provides metadata. A healthy layer cannot compensate reliably for missing input from another layer.
+
+:::predict An ownership panel is blank and the catalog API response also lacks the owner. Which layer is the strongest first lead?
+Trace the entity source and backend catalog processing. The missing field in the API response makes a frontend-only rendering defect less likely.
+:::
+
+:::warning Common pitfalls
 - **Treating the app as the backend.** The app composes the frontend. Identify the backend deployment and API involved in the symptom.
 - **Assuming a frontend plugin creates its server service.** Confirm which packages and backend capabilities the feature requires.
 - **Splitting every plugin into a separate deployment.** Start from scale and isolation needs, then account for service boundaries and operational overhead.
 - **Blaming the database for every blank panel.** Check the request, API response, plugin logs, and entity data in sequence.
 - **Using a browser workaround for a server-side integration.** Trace whether requests should pass through a backend proxy before changing cross-origin policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish core, an organization’s app, and plugins.
 - Explain what frontend and backend components do.
 - Recognize that plugins can depend on services and databases.
 - Relate backend separation to scale and feature isolation.
 - Trace a user-visible symptom across framework boundaries.
+:::
 
 ## Summary
 

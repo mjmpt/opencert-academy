@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A growing engineering organization has hundreds of repositories and cannot ask each team to register every catalog descriptor by hand. The platform group wants new services to appear when their repositories are created, while ensuring a repository removal does not unexpectedly erase entities owned by another source. It must choose between static locations and an automated provider, configure source access, and define an operational process for discovery changes.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,26 @@ The production rollout records the expected source of truth, scope filters, and 
 | Discovery integration | Repositories following common conventions | Scope filters and source credentials | Scan scope and failures affect completeness |
 | Custom entity provider | Existing inventory system | Provider logic and stable identity | Must correctly report updates and removals |
 
-## Common pitfalls
+:::predict A repository location responds successfully, but the catalog entity status reports a processor error and the expected owner relation is missing. Should you begin by changing repository permissions, or inspect the processing error and referenced entity?
+Inspect the processing error and referenced entity first. Successful retrieval weakens the access hypothesis, while the status and missing relation point toward descriptor content, policy, or processing. Preserve the event timestamp and entity reference so the correction can be checked against the same failure.
+:::
 
+:::warning Common pitfalls
 - **Treating a GitHub integration as the discovery engine.** Confirm which catalog processor or provider performs discovery and how it is configured.
 - **Scanning every repository without an ownership model.** Define scope and entity identity before enabling broad discovery.
 - **Letting two providers claim one entity.** Assign a single authoritative source for each identity.
 - **Removing entities after an incomplete scan.** Distinguish an authoritative empty result from an access or API failure.
 - **Adding catalog rules without preserving existing kinds.** Remember that explicit rules replace the defaults.
 - **Enabling readonly mode without checking dependent plugins.** Validate catalog-import and other location-writing workflows first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a URL location, integration, processor, and entity provider.
 - Choose an automated ingestion approach based on source scale and ownership.
 - Explain stable provider identity and why two providers must not own the same entity.
 - Evaluate the consequences of provider additions, updates, and removals.
 - Recognize that explicit catalog rules replace default allowed kinds.
+:::
 
 ## Summary
 

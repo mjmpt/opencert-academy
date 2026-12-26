@@ -33,9 +33,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 The platform group has four developers working on Backstage changes in the same week. One fixes a catalog page, another adds a backend integration, and a third proposes a framework package upgrade. Their local builds pass, but the integration branch fails because two pull requests changed shared dependencies differently. The release manager needs a development workflow that keeps each change reviewable, catches package mismatches early, and gives the team a clear upgrade and rollback path.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,26 @@ The command above is only appropriate if the repository has the Backstage CLI av
 
 After CI succeeds, the release manager confirms that the artifact came from the reviewed revision and retains the prior known-good release. A successful local `yarn start` does not validate production credentials, integrations, or deployment configuration. For stateful changes, define recovery steps before deployment because reverting application files may not reverse data operations.
 
-## Common pitfalls
+:::predict CI reports a bundle failure after the full type check and package build pass. Which evidence points to bundling rather than a type contract defect?
+Use the first failed command and its unresolved module or transformation message. Passing earlier stages narrows the issue to artifact assembly for the selected runtime scope. Check package dependencies and the bundle configuration involved before changing types that already passed the complete check.
+:::
 
+:::warning Common pitfalls
 - **Bumping a single Backstage package without checking its peers.** Use the project's coordinated update method and inspect the resulting package set.
 - **Adding every dependency at the repository root.** Place it in the workspace that consumes it, following the project's package layout.
 - **Treating a local compile as the entire quality gate.** Run affected tests and rely on CI for the full merge checks.
 - **Resolving a lockfile conflict without rerunning checks.** Validate the final merged tree because earlier results covered different files.
 - **Replacing customized packages with fresh template output.** Compare documented template changes and migrate only intentional changes.
 - **Assuming a code revert reverses data changes.** Plan recovery for migrations and external effects separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why related Backstage packages should be upgraded together.
 - Identify workspace boundaries when changing a dependency.
 - Choose checks that correspond to the frontend, backend, or configuration changed.
 - Describe why merge conflict resolution requires validation of the final revision.
 - Distinguish package upgrades from changes to the original app template.
+:::
 
 ## Summary
 

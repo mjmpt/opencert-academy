@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives a request to add a concise ownership note to its internal service page. The current page is assembled from Backstage plugins, and the engineer must find the right React extension without changing catalog ingestion or backend behavior. The change needs to remain small enough for code review and must work with the app's existing routing and theme.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,89 @@ The team then runs its package's type check and tests. In a browser preview, it 
 
 A useful local workflow is to make the smallest edit, start the app with the repository's documented development command, and inspect the actual route. Avoid assuming that a green TypeScript check proves the route loaded or the browser rendered correctly. If a custom component is reused, a focused component test can assert both the owner and fallback cases. Integration checks remain necessary when the change affects app composition.
 
-## Common pitfalls
+:::predict The owner label is missing for one service, but other services render correctly. The route already receives the catalog entity and its owner field is absent. Should the display component add a new catalog request?
+No. The evidence says the existing entity has no owner value, so a second request in a display component would duplicate data access without fixing the source. Keep a clear fallback and raise the missing metadata with the owning catalog source.
+:::
 
+
+```oca-lab
+{
+  "id": "cba-027-owner-note-review",
+  "type": "branch",
+  "title": "Trace and review the owner note",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "Evidence: the route renders the service page, the parent already has the catalog entity, and the request is a text note. Where should the change begin?",
+      "choices": [
+        {
+          "label": "Replace app routing and add a second catalog fetch",
+          "next": "route-rewrite",
+          "outcome": "The change expands scope and duplicates data access.",
+          "verdict": "avoid",
+          "explain": "A local display request does not justify replacing the app shell."
+        },
+        {
+          "label": "Trace the owning page extension and pass the existing owner value to a focused component",
+          "next": "missing",
+          "outcome": "The change stays near the UI that owns the visible result.",
+          "verdict": "best",
+          "explain": "Use existing data flow and confirm the app's frontend generation before editing."
+        }
+      ]
+    },
+    "missing": {
+      "prompt": "Evidence: one test entity has no spec.owner, while another has group:default/payments. How should the component handle both?",
+      "choices": [
+        {
+          "label": "Render the owner when present and a clear fallback when absent",
+          "outcome": "Both real data conditions remain understandable without fabricating ownership.",
+          "verdict": "best",
+          "explain": "Keep the display component deterministic and test present and missing values."
+        },
+        {
+          "label": "Show an empty heading or invent a default team",
+          "outcome": "The interface hides missing data or asserts an unverified owner.",
+          "verdict": "avoid",
+          "explain": "A fallback should disclose absence, not manufacture catalog facts."
+        }
+      ]
+    },
+    "route-rewrite": {
+      "prompt": "Review finds the existing route already supplies the entity. What correction narrows the change?",
+      "choices": [
+        {
+          "label": "Keep both route changes and requests",
+          "outcome": "Duplicate behavior makes the result harder to review and maintain.",
+          "verdict": "avoid",
+          "explain": "Remove changes unsupported by the original requirement."
+        },
+        {
+          "label": "Return to the owning extension and use its supplied entity",
+          "outcome": "The change avoids unrelated routing and network behavior.",
+          "verdict": "best",
+          "explain": "Follow current app composition and reuse the established boundary."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Editing the first component named in a search result.** Trace the route and determine which extension owns the visible area before changing code.
 - **Assuming every app uses the same generation.** Inspect the current app structure and follow its extension or route composition model.
 - **Fetching catalog data inside a display-only component.** Pass data from the existing owning layer unless the component truly owns that query.
 - **Replacing a page for a small request.** Compose one focused component so unrelated routes and plugin behavior remain stable.
 - **Treating a successful compile as browser verification.** Open the affected route and check real data, missing data, keyboard use, and theme behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the React layer responsible for a requested app UI change.
 - Explain why a local component can be safer than replacing shared app composition.
 - Distinguish parent supplied props from local interactive state.
 - Recognize that current Backstage apps may use extension based customization.
+:::
 
 ## Summary
 

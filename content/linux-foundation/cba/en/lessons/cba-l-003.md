@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public CBA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 An internal developer portal team receives a ticket: the service catalog page shows an empty owner field for a newly registered component. The component descriptor appears valid to its author, and production is still serving normally. The on-call developer needs to reproduce the symptom locally, distinguish a frontend display issue from a catalog ingestion issue, and give the reviewer evidence that the fix works. The team has a standard Backstage app with separate app and backend packages, plus a local demo catalog. The developer must avoid changing production data while investigating.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,25 @@ The developer tests the entity again and verifies the owner is rendered. They al
 
 If the backend fails during startup, capture the first meaningful error and check dependencies and configuration before interpreting the page. Repeated restarts with the same error add no evidence. For an integration failure, confirm the local profile and test credential scope. Do not disable authorization broadly.
 
-## Common pitfalls
+:::predict A shared type change passes the edited package's local check, but full CI reports a missing property in a downstream plugin. What evidence should determine whether the contract or the consumer needs adjustment?
+Trace the changed declaration, the downstream import, and the actual value contract. A local package check did not cover the consumer. If the property can be absent, handle that case at the consumer; if every valid producer must supply it, correct the shared contract and its producers. Avoid suppressing the error before resolving that distinction.
+:::
 
+:::warning Common pitfalls
 - **Treating a demo install as production-like.** It uses demo content and an in-memory database. Validate production-specific behavior in an approved test environment.
 - **Changing multiple layers at once.** Isolate the frontend, backend, descriptor, or configuration hypothesis and record each observation.
 - **Trusting the rendered page alone.** Inspect the request and response when a value might originate from backend data.
 - **Copying production credentials locally.** Use approved test credentials and keep secrets outside tracked files and logs.
 - **Assuming successful startup means the feature works.** Exercise the exact route and data path from the ticket.
 - **Committing machine-specific configuration.** Review the diff and remove local overrides before creating the change request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a local workflow that safely reproduces a development issue.
 - Distinguish frontend behavior from backend or catalog data behavior using evidence.
 - Explain why demo startup is suitable for evaluation but not a production deployment.
 - Use a small, repeatable test case to check a proposed code correction.
+:::
 
 ## Summary
 
