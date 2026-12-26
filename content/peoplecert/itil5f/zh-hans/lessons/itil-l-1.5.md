@@ -2,9 +2,38 @@
 id: itil-l-1.5
 exam: itil5f
 lang: zh-hans
-title: "服务关系与相关方角色"
-summary: "解释服务关系，以及在其中承担责任的角色。"
+title: 服务关系与相关方角色
+summary: 解释服务关系，以及在其中承担责任的角色。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.5
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Digital product and service management concepts
+  - value creation
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - A shared understanding of how value is defined and delivered
+  - Measurable performance and informed decision-making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个医院集团将三个诊所信息技术团队合并为一个服务组织。每位诊所超级用户仍打电话给偏好的技术人员，财务合作伙伴询问谁接受了一项有风险的周末变更，供应商客户经理坚称是合同经理造成了延误，而该延误无人能追溯。新的服务总监需要能够经受压力的角色清晰度：在一项决策同时跨越所有群体时，谁提供、谁消费、谁发起、谁供应，以及谁负责成果。
+:::
 
 ## 场景
 
@@ -50,11 +79,14 @@ summary: "解释服务关系，以及在其中承担责任的角色。"
 6. 将角色图发布在服务记录中，并将有争议的变更决策链接到它。
 
 ```text
-service: clinic workplace and scheduling support
-consumer: clinic users and managers
-provider: merged IT service organisation
-supplier: device and network vendors
-owner: named service owner accepts risk
+诊所合并后的排班服务职责表
+- 服务：诊所办公环境与患者预约支持。
+- 服务消费者：区域诊所员工及诊所运营经理。
+- 服务提供方：合并后的医院 IT 服务部门。
+- 供应商：网络运营商和医用工作站供应商。
+- 赞助人：首席运营官，负责批准年度经费。
+- 服务负责人：临床系统服务负责人，只有该负责人有权接受运营变更风险。
+- 复核安排：每两周共同评估服务成果，记录周末变更的审批情况。
 ```
 
 该角色图通过使负责路径可见，终结了偏好技术人员模式。私下谈话仍可用于征询建议，但决策通过具名角色传递。财务部门关于周末变更的问题得到了可追溯的答案，因为风险接受归属于一个角色，而不是归属于当时在场的人。
@@ -81,6 +113,11 @@ owner: named service owner accepts risk
 - 将关系记录视为受管理的资产，带有评审节奏和共同衡量指标。
 - 当场景强调可追溯性时，拒绝旁路渠道决策。
 
+
+:::predict 预测后再查看：客户提出目标，赞助人批准预算，用户每天使用服务。发生服务问题时，能把这三种角色视为同一个责任人吗？
+不能。客户、赞助人和用户承担不同职责。记录各自角色和服务提供方的责任，才能让关系和决定清晰可查。
+:::
+
 ## 摘要
 
 - 合并诊所角色图：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +126,14 @@ owner: named service owner accepts risk
 - **关系管理平衡不同的利益**：提供方优化利润和投入。
 - **关系管理是主动的工作**：良好关系需要明确的协议、定期评审、诚实的升级和共同的衡量指标。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 客户、用户、赞助人、提供方和合作伙伴承担不同角色。职责应写清，避免把所有责任推给一个角色。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.5
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

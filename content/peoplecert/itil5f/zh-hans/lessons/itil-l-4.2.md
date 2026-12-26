@@ -2,9 +2,38 @@
 id: itil-l-4.2
 exam: itil5f
 lang: zh-hans
-title: "七项指导原则"
-summary: "解释七项指导原则，以及它们在决策中的相互作用。"
+title: 七项指导原则
+summary: 解释七项指导原则，以及它们在决策中的相互作用。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Guiding Principles
+  - make better decisions
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The guiding principles that inform practical decision-making
+  - The practices that enable digital product and service delivery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个财务共享服务引入自动化发票匹配。一个团队引用专注于价值的原则来证明更快流程的合理性，另一个团队引用保持简单来捍卫旧的手工检查，第三个团队警告说，在审计人员接受节省之前，进展必须可见。服务负责人需要以简明方式说明全部七项原则，并指明在何种情形下哪项原则居首，以及如何解决问题冲突，而不将原则变成心爱项目的口号。
+:::
 
 ## 场景
 
@@ -50,12 +79,11 @@ summary: "解释七项指导原则，以及它们在决策中的相互作用。"
 6. 保持简单与实用，然后仅对已证明稳定的步骤优化和自动化。
 
 ```text
-focus on value: trusted saved effort
-start where you are: current checks inventoried
-iterate: pilot one family, feedback first
-visibility: measures shared with audit and suppliers
-holistic: payment risk and month end included
-simple then automate: stable steps only
+发票匹配试点记录（应用 7 项原则）：
+- 聚焦价值：目标为缩短供应商付款周期并实现零审计例外
+- 从现状出发：观察到 19 个步骤，保留 6 项法定检查，删减 7 项重复签字
+- 迭代并提高可见性：选择 1 类供应商试点 14 天；每日例外日志向审计开放
+- 整体思考并优化：配置 RPA 匹配规则前，先统一供应商 PDF 接收流程
 ```
 
 理由说明了排序，而不是口号交易。价值聚焦不能抹除控制需要，因此试点在审计可见性下运行。自动化要等到简化后的流程证明稳定。该顺序尊重每项原则，同时在推广不确定性期间让迭代居首。
@@ -85,6 +113,11 @@ simple then automate: stable steps only
 - 在效率场景中，先排序简化再自动化。
 - 使用可见性和反馈解决原则冲突。
 
+
+:::predict 预测后再查看：团队面对一项复杂变更，只背诵七项指导原则，却不检查实际约束和反馈。这样能否可靠地作决定？
+不能。指导原则要结合具体情境使用，检查证据、价值、整体影响、简化空间、迭代反馈与协作可见性。
+:::
+
 ## 摘要
 
 - 发票匹配原则排序：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -93,3 +126,14 @@ simple then automate: stable steps only
 - **原则通过惯例成为习惯**：指导原则作为海报几乎改变不了什么。
 - **原则与价值体系相连**：原则位于治理和实践之上，作为决策指导。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 原则不是固定清单。结合当前情境、风险和证据使用，记录冲突和取舍。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

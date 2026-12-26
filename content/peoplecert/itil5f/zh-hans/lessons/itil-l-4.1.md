@@ -2,9 +2,39 @@
 id: itil-l-4.1
 exam: itil5f
 lang: zh-hans
-title: "ITIL 价值体系"
-summary: "解释 ITIL 价值体系的组成部分及其目的。"
+title: ITIL 价值体系
+summary: 解释 ITIL 价值体系的组成部分及其目的。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Value System
+  - value chain activities
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The ITIL Value System and its role in translating opportunity and demand into
+    value
+  - The four dimensions shaping digital product and service management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家全国性零售商在门店、电子商务和供应链系统多年各自制定战略后，正在重组支持工作。每个领域都优化自身衡量指标，供应商收到相互冲突的变更通知，改进项目争抢相同专家。首席运营官要求用一张体系图说明机会和需求如何转化为价值，治理在哪里引导，日常价值链工作在哪里发生，以及实践和改进在哪里使整个安排保持连贯。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ ITIL 价值体系（ITIL value system）描述组织如何通过协调一致的�
 6. 发布这页一纸体系，并退役绕过治理的冲突通知路径。
 
 ```text
-triggers: demand and opportunity recorded
-governance: direction, limits, accountability
-value chain: activities that create and deliver value
-practices: proven recurring ways of work
-improvement: evidence routed to owners
+零售商价值系统协调记录
+- 统一入口：收银系统、网站和仓库数据库团队共用按优先级排列的待办清单。
+- 治理：统一供应商变更窗口，按风险分级，避免向供应商发出相互矛盾的通知。
+- 价值链：互动 -> 计划 -> 获取或构建 -> 过渡 -> 交付与支持。
+- 实践：统一调整变更实施、事件管理、问题管理和供应商管理指南。
+- 改进：每周跨渠道复核收银及库存故障，逐项指定责任人。
 ```
 
 这页一纸体系为零售商提供了一张共同地图。相互冲突的通知变得可见，它们是治理绕行而非性格冲突。改进证据现在可以在门店、电子商务和供应系统之间传递，因为每个组成部分在图中都有位置，并附有负责人。
@@ -81,6 +112,128 @@ improvement: evidence routed to owners
 - 在判断局部行动之前，先确定治理限额和问责。
 - 将绩效证据跨组成部分路由至改进工作中。
 
+
+:::predict 预测后再查看：一个团队批准了目标，却没有检查治理、价值链活动、实践和持续改进是否一致。价值系统是否完整运作？
+不完整。价值系统需要指导原则、治理、价值链、实践和持续改进协同，把机会和需求转化为成果。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "通过价值系统的五个组成部分，将机会与需求转化为价值",
+  "caption": "机会与需求进入价值系统后，由指导原则、治理、价值链、实践和持续改进协同创造价值。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "in",
+      "role": "输入",
+      "label": "机会与需求"
+    },
+    {
+      "id": "gov",
+      "role": "指导",
+      "label": "指导原则与治理"
+    },
+    {
+      "id": "vc",
+      "role": "执行",
+      "label": "价值链与实践"
+    },
+    {
+      "id": "ci",
+      "role": "学习",
+      "label": "持续改进"
+    },
+    {
+      "id": "val",
+      "role": "输出",
+      "label": "价值"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "gov",
+      "label": "筛选并确定优先级"
+    },
+    {
+      "from": "gov",
+      "to": "vc",
+      "label": "方向与限制"
+    },
+    {
+      "from": "vc",
+      "to": "ci",
+      "label": "线上证据"
+    },
+    {
+      "from": "ci",
+      "to": "val",
+      "label": "持续成果"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 机会与需求触发系统",
+      "note": "只有出现真实消费者需求、法规义务、绩效差距或战略机会时，工作才会进入系统。筛选输入可避免低价值噪声挤占稀缺专家资源。",
+      "activeNodes": [
+        "in"
+      ],
+      "states": {
+        "in": "触发项已审查"
+      },
+      "badge": "无触发依据的忙碌会浪费稀缺产能"
+    },
+    {
+      "label": "2. 指导原则和治理引导选择",
+      "note": "指导原则帮助各团队作出一致决策，治理则为门店、电商和供应链设定权限边界、合规要求和问责机制。",
+      "activeNodes": [
+        "in",
+        "gov"
+      ],
+      "activeEdge": "in->gov",
+      "states": {
+        "gov": "限制与优先级已确定"
+      },
+      "badge": "消除相互矛盾的供应商变更通知"
+    },
+    {
+      "label": "3. 价值链和管理实践执行工作",
+      "note": "价值链活动协调端到端流动，包括参与、计划、设计、构建、交付和支持，并借助事件、变更、供应商和问题等成熟管理实践保持执行一致。",
+      "activeNodes": [
+        "gov",
+        "vc"
+      ],
+      "activeEdge": "gov->vc",
+      "states": {
+        "vc": "协同交付"
+      },
+      "badge": "实践为价值链流动提供成熟能力"
+    },
+    {
+      "label": "4. 持续改进将反馈转化为持久价值",
+      "note": "门店、电商和仓库的绩效证据会反馈到各组成部分的持续改进中，推动已实现的价值不断提升。",
+      "activeNodes": [
+        "vc",
+        "ci",
+        "val"
+      ],
+      "activeEdge": "ci->val",
+      "states": {
+        "ci": "跨团队学习",
+        "val": "一致的价值"
+      },
+      "badge": "价值系统是运行体系，不是组织结构图"
+    }
+  ]
+}
+```
+
 ## 摘要
 
 - 零售商价值体系图：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +242,14 @@ improvement: evidence routed to owners
 - **机会和需求触发体系**：价值体系不会以无目的的活动开始。
 - **机会和需求作为触发因素进入**：价值创造始于机会或需求出现之时：市场机会、消费者需求、监管义务或绩效差距。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 价值系统的组成部分需要协同。不要把指导原则、治理、价值链、实践或持续改进孤立使用。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

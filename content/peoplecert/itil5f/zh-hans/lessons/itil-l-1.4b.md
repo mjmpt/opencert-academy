@@ -2,9 +2,39 @@
 id: itil-l-1.4b
 exam: itil5f
 lang: zh-hans
-title: "实际工作中的价值共创"
-summary: "将价值共创应用于服务使用、反馈和联合改进决策。"
+title: 实际工作中的价值共创
+summary: 将价值共创应用于服务使用、反馈和联合改进决策。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Discover how value is co-created
+  - Value co-creation
+  - Digital product and service management concepts
+  - value creation
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (ITIL)
+  checked: 2026-12-12
+  expect:
+  - product and service lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一项福利管理服务为一家大型雇主处理登记和工资扣款。错误集中在每次活动的第一周，出现在人力资源员工粘贴旧数据、经理迟迟批准以及员工无法判断哪份确认是最终确认的时候。提供方每月微调应用，但错误率几乎不动。服务负责人提议改用联合运营节奏：商定的投入截止日期、更清晰的确认、每周缺陷碰头会，以及一项一次正确登记的共同衡量指标。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ summary: "将价值共创应用于服务使用、反馈和联合改进决策。"
 6. 以退役新节奏所取代的电子表格变通办法来结束活动。
 
 ```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+福利登记共创运行记录（第 1 周检查）：
+- 共同成果：首次正确登记率从 86% 提升至 97%
+- 提供方修复：第 3 天前上线唯一最终确认标记和生效日期
+- 消费者修复：T-48 小时人力资源预检在导入前发现 22 行过期表格数据
+- 信任指标：员工重复提交减少 70%
+- 下次评审：活动结束后 5 个工作日内进行复盘
 ```
 
 该节奏使共创可见。各方都负责对方可以观察到的行动，共同指标避免了仅因错误投入处理更快而宣称胜利。确认信息改写在员工判断整个服务的那一刻保护了信任。
@@ -80,6 +111,62 @@ proof: error rate falls, duplicates retire
 - 在员工实际判断的确认时刻保护信任。
 - 根据同一缺陷证据改变双方的实践。
 
+
+:::predict 预测后再查看：试点缩短了平均处理时间，但某个用户群的失败率明显上升。是否应仅凭总体平均值扩大试点？
+不应。按用户群检查成果、成本、风险和体验，公开权衡，并依据分组证据调整试点范围。
+:::
+
+
+## 交互练习
+
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "在福利登记中落实价值共创",
+  "prompt": "连续作出两项服务管理决策，将单方面技术调优转变为有效的提供方与消费者共同创造价值。",
+  "trademark": "治理练习示例。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "第 1 步：IT 调优服务器两个月后，首周登记错误率仍为 14%。缺陷记录显示，一半问题源自过时的人力资源表格和经理审批延迟，另一半源自令人困惑的确认页面。服务负责人下一步应提出什么？",
+      "choices": [
+        {
+          "label": "建立联合活动运行节奏：明确 HR 提交截止时间和核对负责人，重写最终确认信息，并每周共同评审首次正确登记率",
+          "outcome": "真正的联合共创节奏",
+          "verdict": "best",
+          "explain": "价值共创要求提供方和消费者都作出可观察的贡献，并用共同成果指标和快速反馈回路来管理。",
+          "next": "s2"
+        },
+        {
+          "label": "要求 IT 工程团队增加服务器容量，并将 IT 工单关闭 SLA 从 8 小时缩短到 4 小时",
+          "outcome": "单方面的局部优化",
+          "verdict": "avoid",
+          "explain": "服务器更快、工单关闭更快，都无法阻止消费者上传过时文件或员工看不懂确认信息；登记准确率仍不会提高。"
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "第 2 步：活动周期间，开发人员建议移除最终确认摘要，以便后台批处理节省 90 秒，即使员工将无法清楚判断哪次提交才是最终版本。服务负责人应如何决定？",
+      "choices": [
+        {
+          "label": "批准移除该步骤，以最大化后台处理吞吐量",
+          "outcome": "损害消费者信任并引发重复工作",
+          "verdict": "avoid",
+          "explain": "信任是感知价值的重要组成部分。发薪周压力较大，含糊的确认信息会让员工重复提交并联系支持团队。"
+        },
+        {
+          "label": "保留清楚的最终确认状态，并衡量重复提交是否减少",
+          "outcome": "在使用环节保护信任",
+          "verdict": "best",
+          "explain": "在高风险时刻，清晰可信的最终状态比后台任务节省 90 秒更能保护感知价值并避免重复工单。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 登记活动运营节奏：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +175,11 @@ proof: error rate falls, duplicates retire
 - **价值泄漏在变通办法中可见**：当消费者制作电子表格、重复记录，或打电话给偏好的技术人员而不是走官方路径时，价值正在泄漏。
 - **信任是价值的组成部分**：当确认清晰、错误被及时认领、承诺与观察到的行为一致时，信任便会增长。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

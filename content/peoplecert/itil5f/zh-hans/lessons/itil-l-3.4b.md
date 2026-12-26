@@ -2,9 +2,39 @@
 id: itil-l-3.4b
 exam: itil5f
 lang: zh-hans
-title: "运营、交付与支持活动"
-summary: "解释移交后运营、交付和支持服务。"
+title: 运营、交付与支持活动
+summary: 解释移交后运营、交付和支持服务。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-3.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - The product and service lifecycle
+  - operation, delivery and support
+  - management practices
+  - official practice guides support consistent
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (ITIL)
+  checked: 2026-12-12
+  expect:
+  - product and service lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家自来水公司通过一个平台运营泄漏警报、客户消息和外勤班组协调。在风暴周，警报量增加了三倍，消息模板使居民困惑，班组从两个队列收到重复任务。平台本身保持可用，但客户按错过的访问和含糊的消息来判断服务。值班经理必须将运营平台与交付成果，以及支持依赖这两者的人区分开来。
+:::
 
 ## 场景
 
@@ -56,11 +86,11 @@ summary: "解释移交后运营、交付和支持服务。"
 6. 设定峰值模式触发器，使人员、模板和队列规则在下次风暴前同步改变。
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+水务风暴模式触发条件（告警率超过基线 2 倍）：
+- 运营：验证自动扩缩容能力和供应商短信网关吞吐量
+- 交付：启用带去重规则的统一维修人员派工队列
+- 支持：启用通俗易懂的风暴短信模板（下一步和预计到达时间），并安排高峰电话轮值
+- 证据：首次上门维修准确率保持稳定；重复查询状态的电话减少一半
 ```
 
 评审尊重运营，但不让它独占整个结论。交付证据指出了消费者损害，支持证据指出了信任损害。同时修复队列和模板说明了为什么三项活动在峰值事件期间需要一位值班经理，而不是三份单独报告。
@@ -86,6 +116,11 @@ proof: visits completed once, messages understood
 - 将沟通质量视为有就绪需求的支持工作。
 - 使用能同时调整运营、交付和支持的峰值触发器。
 
+
+:::predict 预测后再查看：服务恢复时间变长，重复事件仍停留在服务台队列。团队应如何连接日常支持和改进？
+维持有效运营与支持，同时把重复原因、指标和用户反馈交给问题管理和持续改进的负责人。
+:::
+
 ## 摘要
 
 - 风暴周服务评审：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -95,3 +130,14 @@ proof: visits completed once, messages understood
 - **支持洞察必须触达设计**：支持团队听到每项服务最诚实的第一个版本。
 - **支持恢复并引导人们**：支持在某件事失败或令消费者困惑时，帮助消费者恢复价值。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 不要把重复事件当成孤立工单。支持数据应反馈到原因分析、产品改进和服务目标。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-3.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

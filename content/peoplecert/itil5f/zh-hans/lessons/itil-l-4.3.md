@@ -2,9 +2,38 @@
 id: itil-l-4.3
 exam: itil5f
 lang: zh-hans
-title: "治理及其促成活动"
-summary: "解释治理、其目的，以及促成治理的活动。"
+title: 治理及其促成活动
+summary: 解释治理、其目的，以及促成治理的活动。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.3
+origin: ai-draft
+sources:
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - Alignment between governance, practices and continual improvement
+  - Holistic thinking across people, technology and partners
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Value System
+  - value chain activities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家能源零售商发现，区域团队在两年中自行批准了供应商合同、数据保留例外和周末系统变更。每个决策在本地都合理，但组织无法回答谁接受了总体风险，或监管机构是否会看到一个连贯的立场。董事会要求治理既能指导和监督，又不将每个运营选择都变成委员会事项，并要求使方向落地的促成活动：政策、决策权、绩效评审和审计证据。
+:::
 
 ## 场景
 
@@ -56,11 +85,10 @@ summary: "解释治理、其目的，以及促成治理的活动。"
 6. 在治理登记册中记录每个保留决策，连同理由和评审日期。
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+能源零售商治理重设：
+- 决策等级：区域（标准运营）| 中央（账单或供应商金额超过 50k）| 董事会（法定事项或数据）
+- 例外规则：指定例外负责人、记录风险，并强制在 90 天到期时复审
+- 阈值维护：每半年审计并废止过期限制，同时加入新的监管规则
 ```
 
 该重置在不将每个选择都国有化的情况下恢复了方向。区域在已发布限额内保持速度。例外获得负责人和证据。反复出现的例外会教给政策现实已经移动到何处，这使治理保持合法而非表演性。
@@ -87,6 +115,11 @@ review rhythm: monthly, policy learning included
 - 在清晰限额内使用按风险升级。
 - 从监控证据到政策学习的回路闭合。
 
+
+:::predict 预测后再查看：治理委员会设定规则，却没有确认谁监测绩效、谁处理偏差、谁能授权纠正行动。缺少了什么？
+治理需要明确授权与问责，并建立评估、指导和监测机制，使决定、执行与监督相互衔接。
+:::
+
 ## 摘要
 
 - 零售商治理重置：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -96,3 +129,14 @@ review rhythm: monthly, policy learning included
 - **治理评审自身的阈值**：阈值会老化。
 - **治理平衡自由与控制**：良好治理在明确限度内授予运营自由，并将例外保留给负责的决策者。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 治理必须明确授权、问责和监督。没有负责人、例外期限与绩效监测，规则难以执行。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.3
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

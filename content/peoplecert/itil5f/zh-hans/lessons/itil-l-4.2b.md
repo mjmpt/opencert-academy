@@ -2,9 +2,38 @@
 id: itil-l-4.2b
 exam: itil5f
 lang: zh-hans
-title: "将指导原则应用于冲突"
-summary: "当指导原则将决策拉向不同方向时应用它们。"
+title: 将指导原则应用于冲突
+summary: 当指导原则将决策拉向不同方向时应用它们。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Guiding Principles
+  - make better decisions
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - Alignment between governance, practices and continual improvement
+  - Holistic thinking across people, technology and partners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一项社区健康服务必须减少预约错误，同时不失去数字访问不稳定的贫困社区的信任。一家供应商提议全面自动化并关闭电话渠道。临床医生引用从现状出发和保持简单，经理引用价值和可见性，患者群体要求在任何渠道关闭前先协作。服务负责人必须公开解决原则冲突，用一个能证明进展的试点，而不是一场重复口号的辩论。
+:::
 
 ## 场景
 
@@ -56,11 +85,12 @@ summary: "当指导原则将决策拉向不同方向时应用它们。"
 6. 只有在试点成果为每个受影响群体证明价值后，才决定渠道的未来。
 
 ```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+社区医疗预约决议记录：
+- 已解决冲突：自动网页预约与 14 个地区的电话预约服务之间的冲突
+- 试点证据：网页错误减少 60%；2 个网络较差地区仍有 65% 的用户依赖电话
+- 采用的平衡：简化网页表单作为主要渠道；在 2 个地区保留专门电话服务台
+- 责任负责人：社区医疗可及性服务负责人
+- 重新评估触发条件：宽带接入率超过 85%，或失约差距低于 2%，并持续 2 个季度
 ```
 
 该试点尊重相互竞争的原则，却不向任何一项投降。简单性和起点关切塑造设计。价值和可见性塑造衡量指标。整体分析保护了会被平均数掩盖的居民。自动化只有在简化后的路径用真实预约证明自己之后，才赢得位置。
@@ -86,6 +116,62 @@ decision: evidence published, groups included
 - 在接受效率主张之前先检查被排除群体。
 - 在自动化之前先排序简化和已证明的起点。
 
+
+:::predict 预测后再查看：网站预约平均成本下降 25%，但两个网络条件较差的地区漏诊预约翻倍。总体平均值足以证明改进成功吗？
+不够。按地区检查成果和风险，保留必要渠道，并用有期限的试点和公开证据解决原则之间的冲突。
+:::
+
+
+## 交互练习
+
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "解决社区医疗预约中的指导原则冲突",
+  "prompt": "连续作出两项治理决策，平衡效率、服务可及性、公平、迭代证据和决策闭环。",
+  "trademark": "治理练习示例。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "第 1 步：供应商的表格预测，如果上线当天关闭电话预约台并让所有患者改用自动化网页表单，可节省 32% 成本。患者权益倡导者警告，网络条件较差的社区会错过预约。服务负责人应如何决定？",
+      "choices": [
+        {
+          "label": "与患者群体和临床人员开展范围有限且结果公开的试点：先简化网页表单，保留电话渠道，并按社区公布预约错误、失约率和可及性差距",
+          "outcome": "平衡整体可及性、迭代、透明度与简洁性",
+          "verdict": "best",
+          "explain": "整体思考可以揭示关闭电话渠道的隐性成本由谁承担，例如错过预约和现场就诊激增。通过公开社区数据开展迭代试点，可用证据解决冲突，而非依赖预测平均值。",
+          "next": "c2"
+        },
+        {
+          "label": "根据供应商预测的 32% 平均节省立即关闭电话渠道，以便更快全面自动化",
+          "outcome": "局部降低成本却伤害被排除的患者",
+          "verdict": "avoid",
+          "explain": "平均节省掩盖了被排除群体遭受的严重损害，并把更高的下游成本转移到错失预约和急诊现场就诊上，违背“聚焦价值”和“整体思考并工作”。"
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "第 2 步：六周试点数据显示，简化网页提示后线上错误减少了 60%，但两个社区仍高度依赖电话预约。临床人员和经理达成折中方案，保留有针对性的电话服务，同时简化线上提醒。服务负责人应如何结束这场原则冲突？",
+      "choices": [
+        {
+          "label": "只把折中方案随意记在会议纪要中，让团队保持灵活，不增加额外文档",
+          "outcome": "未记录的决议会逐渐变成重复争论",
+          "verdict": "avoid",
+          "explain": "非正式约定会演变成互相矛盾的记忆，并在下次预算评审或事件发生时重新引发争论。"
+        },
+        {
+          "label": "记录已选的平衡方案、社区试点证据、承担责任的决策负责人，以及日后重新评估渠道组合的具体触发条件",
+          "outcome": "可审计的治理决议",
+          "verdict": "best",
+          "explain": "只有记录取舍、支持证据、具名负责人和重新评估触发条件，原则冲突才算真正解决，执行才能顺畅，后续也能通过持续改进检验决议。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 健康预约试点：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -95,3 +181,11 @@ decision: evidence published, groups included
 - **用记录在案的决策结束冲突**：原则冲突很少靠更多辩论解决。
 - **整体思考守护被排除者**：整体应用会问当一个局部高效的选择获胜时谁承担成本。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

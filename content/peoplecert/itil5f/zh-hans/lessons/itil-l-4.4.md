@@ -2,9 +2,39 @@
 id: itil-l-4.4
 exam: itil5f
 lang: zh-hans
-title: "价值链术语与活动"
-summary: "解释价值链术语，以及将需求转化为价值的活动。"
+title: 价值链术语与活动
+summary: 解释价值链术语，以及将需求转化为价值的活动。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.4
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - ITIL Value System
+  - value chain activities
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The ITIL Value System and its role in translating opportunity and demand into
+    value
+  - The four dimensions shaping digital product and service management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个包裹网络因客户承诺的扩展速度超过分拣、运输和配送规划而丧失晚间容量。销售团队承诺次日升级，仓库非正式地吸收例外，财务看不到利润在哪里泄漏。运营总监要求用价值链语言在一个流程中映射需求投入、转化活动、产出和反馈，使容量决策不再是部门间用不完整数字争论。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ summary: "解释价值链术语，以及将需求转化为价值的活动。"
 6. 发布价值链图，每当销售承诺发生重大变化时评审它。
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+包裹配送价值链交接审查
+- 输入：按邮区统计晚间售出的优先配送升级服务。
+- 薄弱环节：互动阶段的销售承诺超过交付阶段分拣站的处理能力。
+- 隐性成本：晚间临时加班和人工调整快递员路线。
+- 修正：确认截单时间之前，必须核对枢纽的实时处理能力。
+- 反馈：每周将实际准时率和异常处理成本反馈给互动和计划环节。
 ```
 
 该图以流动证据取代部门争论。销售承诺现在在利润泄漏的交接环节与容量事实相遇。非正式例外工作成为可见成本，使总监能睁开眼睛为分拣容量提供资金或收紧承诺。已交付成果的反馈返回到参与质量中。
@@ -81,6 +112,11 @@ proof: flow time and exception cost by segment
 - 区分系统层面的价值链答案与价值流层面的流动答案。
 - 将非正式的补偿性工作计作价值链成本的一部分。
 
+
+:::predict 预测后再查看：团队把所有价值链活动都按固定顺序执行，即使用户需求和风险不同。这样使用价值链合适吗？
+不合适。根据需求选择和组合活动，建立能交付目标成果的价值流，并在端到端层面管理交接。
+:::
+
 ## 摘要
 
 - 包裹价值链图：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +125,14 @@ proof: flow time and exception cost by segment
 - **每项价值链活动都需要进入和退出标准**：当每项活动都知道好的投入是什么样，以及它欠下一项活动什么产出时，价值链才能运作。
 - **价值流在价值链内部运行**：价值流是针对特定类型需求，贯穿价值链活动的一条端到端路径。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 价值链活动可按需求组合，不是每次都机械地按同一路径执行。关注端到端价值流和交接。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.4
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

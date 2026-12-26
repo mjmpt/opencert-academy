@@ -2,9 +2,38 @@
 id: itil-l-4.6
 exam: itil5f
 lang: zh-hans
-title: "持续改进模型"
-summary: "解释持续改进模型及其在价值体系中的作用。"
+title: 持续改进模型
+summary: 解释持续改进模型及其在价值体系中的作用。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.6
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - continual improvement model's step-by-step approach
+  - Continual improvement
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - Alignment between governance, practices and continual improvement
+  - Holistic thinking across people, technology and partners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家电信零售商通过年度项目突击改进服务。团队修复最响亮的投诉，庆祝一次上线，然后看着相同失败在六个月后重现，因为衡量指标、负责人和后续评审从未建立。服务总监希望持续改进成为一项永久的体系组成部分，并采用一个模型：从愿景和当前现实出发，定义目标状态，规划行动，执行它们，并按一个从不宣布工作完成的回路检查结果。
+:::
 
 ## 场景
 
@@ -49,13 +78,11 @@ summary: "解释持续改进模型及其在价值体系中的作用。"
 5. 通过正常治理执行，并在稳定后在实际条件下再次衡量。
 6. 对比基线与新结果，修订目标，并将存续的行动滚动进入下一周期。
 
-```text
-intent: vision and goals recorded
-baseline: outcome, cost, risk, experience measured
-target state: measurable levels and horizon
-actions: prioritised, owned, resourced
-execution and check: live measures compared to baseline
-```
+- **意图**：记录愿景与目标
+- **基线**：衡量成果、成本、风险和体验
+- **目标状态**：设定可衡量的水平和时间范围
+- **行动**：确定优先级、负责人和资源
+- **执行与检查**：将线上指标与基线进行比较
 
 该回路将改进从突击转变为运营现实。基线纪律终结了关于情况是否改善的争论。当条件移动时，目标修订使抱负保持诚实。在实践中，相同顺序既适用于修复工单队列，也适用于投资组合转变，这就是为什么考试场景检验顺序而不是变更的规模。
 
@@ -81,6 +108,139 @@ execution and check: live measures compared to baseline
 - 为每项改进行动指定负责人、资源和评审节奏。
 - 通过比较实际结果和修订目标来闭合回路。
 
+
+:::predict 预测后再查看：一个季度目标未达成，管理层立刻采购新工具，却没有先界定当前状态或检查原因。改进模型的下一步是什么？
+先明确愿景和当前状态，说明可测量目标，再制定、执行和评估行动，并把学习反馈到下一轮改进。
+:::
+
+
+## 交互练习
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-6-ci-model",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Continual Improvement Model",
+  "title": "从愿景到持续推进的七步持续改进循环",
+  "caption": "改进从战略愿景和真实基线开始，按目标验证实际进展，并将成效融入日常工作，然后再开始下一轮。",
+  "trademark": "服务管理示意图。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "nodes": [
+    {
+      "id": "vis",
+      "role": "步骤 1",
+      "label": "愿景是什么？"
+    },
+    {
+      "id": "now",
+      "role": "步骤 2",
+      "label": "我们目前在哪里？"
+    },
+    {
+      "id": "tgt",
+      "role": "步骤 3",
+      "label": "我们希望达到什么状态？"
+    },
+    {
+      "id": "plan",
+      "role": "步骤 4 至 5",
+      "label": "计划并采取行动"
+    },
+    {
+      "id": "chk",
+      "role": "步骤 6 至 7",
+      "label": "验证并保持势头"
+    }
+  ],
+  "edges": [
+    {
+      "from": "vis",
+      "to": "now",
+      "label": "对齐目标"
+    },
+    {
+      "from": "now",
+      "to": "tgt",
+      "label": "基线差距"
+    },
+    {
+      "from": "tgt",
+      "to": "plan",
+      "label": "有负责人的行动"
+    },
+    {
+      "from": "plan",
+      "to": "chk",
+      "label": "线上检查并重复"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. 明确战略意图（愿景是什么？）",
+      "note": "将改进直接关联到业务愿景、使命、目标和相关方价值，避免局部调整损害整体战略。",
+      "activeNodes": [
+        "vis"
+      ],
+      "states": {
+        "vis": "愿景已对齐"
+      },
+      "badge": "避免盲目追逐声音最大的投诉"
+    },
+    {
+      "label": "2. 衡量真实基线（我们目前在哪里？）",
+      "note": "变更前，客观评估当前成果、成本、风险和体验；没有基线就无法证明进展。",
+      "activeNodes": [
+        "vis",
+        "now"
+      ],
+      "activeEdge": "vis->now",
+      "states": {
+        "now": "基线已记录"
+      },
+      "badge": "没有基线的意见无法验证改进"
+    },
+    {
+      "label": "3. 设定可衡量的目标状态（我们希望达到什么状态？）",
+      "note": "定义具体、可衡量的目标，包括 CSF 和 KPI，并设定体现真实价值改进的合理时间范围。",
+      "activeNodes": [
+        "now",
+        "tgt"
+      ],
+      "activeEdge": "now->tgt",
+      "states": {
+        "tgt": "可衡量的目标"
+      },
+      "badge": "目标是需要检验的明确假设"
+    },
+    {
+      "label": "4. 制定计划并采取行动（步骤 4 和 5）",
+      "note": "确定具体行动的优先级、负责人和经费，再通过常规治理与变更实践迭代执行。",
+      "activeNodes": [
+        "tgt",
+        "plan"
+      ],
+      "activeEdge": "tgt->plan",
+      "states": {
+        "plan": "已迭代执行"
+      },
+      "badge": "仅凭上线日期无法证明改进"
+    },
+    {
+      "label": "5. 验证结果并保持势头（步骤 6 和 7）",
+      "note": "将变更后的线上指标与基线对比（我们达成目标了吗？）。认可已验证的成效并纳入日常流程，或修订目标和行动并开启下一轮（如何保持势头？）。",
+      "activeNodes": [
+        "plan",
+        "chk"
+      ],
+      "activeEdge": "plan->chk",
+      "states": {
+        "chk": "已验证并持续保持"
+      },
+      "badge": "闭合循环，避免旧问题卷土重来"
+    }
+  ]
+}
+```
+
 ## 摘要
 
 - 电信改进回路：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +249,11 @@ execution and check: live measures compared to baseline
 - **检查可以修订目标，而不仅仅是计划**：改进模型的检查阶段将实际结果与基线和目标进行比较。
 - **行动、执行和检查闭合回路**：目标状态之后，改进规划选择附带负责人和资源的优先行动。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.6
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

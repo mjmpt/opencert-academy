@@ -2,9 +2,39 @@
 id: itil-l-2.1
 exam: itil5f
 lang: zh-hans
-title: "四个维度与整体管理"
-summary: "解释产品与服务管理的四个维度以及整体方法。"
+title: 四个维度与整体管理
+summary: 解释产品与服务管理的四个维度以及整体方法。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-2.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - four dimensions
+  - Organizations and People
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The ITIL Value System and its role in translating opportunity and demand into
+    value
+  - The four dimensions shaping digital product and service management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家零售连锁企业通过一款新应用推出自助收银维修，但各门店仍排队填写纸质表格，技术人员缺件，供应商服务台使用不同的工单代码。销售改善了一周，然后投诉又回来了。运营总监询问为什么一款健全的应用在门店失败，改进负责人则坚持答案同时涉及人员、工作流、技术和合作伙伴，而不是再修补一次应用。评审需要将四个维度作为下次事件的实用清单。
+:::
 
 ## 场景
 
@@ -50,11 +80,12 @@ summary: "解释产品与服务管理的四个维度以及整体方法。"
 6. 为每个薄弱维度商定一项联合修复，并设定共同成果衡量指标和评审日期。
 
 ```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+四维度结账恢复记录：
+- 组织与人员：高峰班次进行 15 分钟复训，每班指定门店分诊负责人
+- 信息与技术：技术人员移动视图显示最近 3 次门店故障和实时资产 ID
+- 合作伙伴与供应商：统一 12 种故障代码映射，并在区域枢纽预置备用扫描器
+- 价值流与流程：工单分诊时自动触发从受理到备件派送的单一流程
+- 共同成果证据：首次上门修复率不低于 85%，并停止使用纸质绕行表单
 ```
 
 评审终结了仅围绕应用的叙述。每个维度都贡献一个可检验的弱点和一项修复，全部与首次访问完成挂钩。这一共同成果避免了某个维度负责人在排队仍存在于门店时就宣称胜利。
@@ -81,6 +112,62 @@ partners: parts and help desk commitments checked
 - 让成果所有权在各维度之间仍归服务负责人。
 - 将维度孤岛视为错误答案模式。
 
+
+:::predict 预测后再查看：团队把招聘短缺、供应商中断、数据缺陷和过时系统都归为“人员问题”。这种分类足以支持完整评估吗？
+不够。用四个维度检查组织与人员、信息与技术、合作伙伴与供应商、价值流与流程之间的相互影响。
+:::
+
+
+## 交互练习
+
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "平衡零售结账故障恢复中的四个维度",
+  "prompt": "连续作出两项管理决策，将门店自助结账维修作为一个相互关联的系统来处理。",
+  "trademark": "服务管理练习示例。ITIL 是 PeopleCert 的注册商标。OpenCert Academy 与 PeopleCert 无关联，也未获其认可。",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "第 1 步：投诉激增后，应用产品团队建议下周发布更快的移动界面，让门店员工提交工单快 30 秒。但技术人员仍缺少备件，供应商故障代码仍遭退回。运营总监应如何回应？",
+      "choices": [
+        {
+          "label": "召集门店运营、应用工程、派工流程负责人和备件供应商，以首次上门修复成功为共同成果，一起修复四个维度中的薄弱环节",
+          "outcome": "跨维度平衡恢复",
+          "verdict": "best",
+          "explain": "只优化一个维度（更快的界面），却忽略人员、派工流程和供应商代码不匹配，属于局部优化。共同优化四个维度才能改善门店的实际成果。",
+          "next": "d2"
+        },
+        {
+          "label": "先为更快的移动界面发布拨款，并要求门店立即停止使用纸质表单",
+          "outcome": "局部技术优化",
+          "verdict": "avoid",
+          "explain": "如果备件迟到且供应商代码遭退回，工单录入快 30 秒也无济于事；其他三个维度没有修复前，门店仍会绕行。"
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "第 2 步：有人建议设立四个独立的“维度部门”，分别由高管长期负责，以便各部门独立优化自己的维度。总监应采用这种结构吗？",
+      "choices": [
+        {
+          "label": "是，设立独立的维度部门可以确保每个维度都有自己的 KPI 目标",
+          "outcome": "重新制造组织孤岛",
+          "verdict": "avoid",
+          "explain": "四个维度是诊断视角，不是新建的四个孤岛。按维度划分部门会为了局部指标牺牲消费者成果。"
+        },
+        {
+          "label": "不。由服务负责人继续承担成果责任，并让各团队共同使用四个维度进行评审；当维度之间发生冲突时，明确记录取舍",
+          "outcome": "维持整体系统治理",
+          "verdict": "best",
+          "explain": "统一成果责任并共同检查四个维度，可确保安全与速度、供应商成本与控制等取舍都为整体价值作出明确决定。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 摘要
 
 - 零售四维度评审：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +176,11 @@ partners: parts and help desk commitments checked
 - **维度权衡必须明确决策**：当各维度相互拉扯时，整体管理便接受考验。
 - **维度指导诊断，而不是形成孤岛**：这些维度是思维辅助工具，而不是四个新的部门帝国。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-2.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

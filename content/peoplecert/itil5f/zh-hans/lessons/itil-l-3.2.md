@@ -2,9 +2,38 @@
 id: itil-l-3.2
 exam: itil5f
 lang: zh-hans
-title: "发现与设计活动"
-summary: "解释如何发现需求，并设计契合成果的产品和服务。"
+title: 发现与设计活动
+summary: 解释如何发现需求，并设计契合成果的产品和服务。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-3.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - The product and service lifecycle
+  - operation, delivery and support
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - A shared understanding of how value is defined and delivered
+  - Measurable performance and informed decision-making
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+市议会在居民使用六个网站、电子邮件收件箱和电话队列办理常规许可证后，希望建立一个统一的许可门户。开发商几天内就报出构建价格，而业务团队警告法律规则因许可证类型而异，一线员工预期选举后需求激增。发起人询问采购前发现和设计必须确定什么，以免议会买到一套精美的表格系统，却在遇到的第一个法定期限时崩溃。
+:::
 
 ## 场景
 
@@ -56,11 +85,12 @@ summary: "解释如何发现需求，并设计契合成果的产品和服务。"
 6. 发布设计决策记录，包含衡量指标、负责人和未解决风险，供发起人阅读。
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+采购前发现与设计决策记录：
+- 发现证据：过去 12 个月的许可量、失败原因、选举后的高峰情况
+- 证据可信度：法定截止时间高（已由法务验证）；线上办理比例中等
+- 设计边界：建筑、活动和停车许可纳入；遗产申诉排除（第 2 阶段）
+- 原型证据：与居民、办事员及屏幕阅读器一起测试 2 个最困难的许可流程
+- 获取关卡：记录具名负责人、运营模式、无障碍测试通过情况及未解决风险
 ```
 
 该冲刺颠倒了先报价的习惯。采购现在为一个定义明确的产品定价，而不是猜测。一线变通办法成为设计输入，这保护构建免于在移交期间重新发现它们。发起人可以自信地为发现结论提供资金，因为每项主张都追溯到观察到的需求或义务。
@@ -86,6 +116,11 @@ decision record: measures, owners, risks
 - 早期让受影响角色参与，并在记录中保留异议。
 - 在承诺采购资金之前，用原型检验困难旅程。
 
+
+:::predict 预测后再查看：团队在设计前就购买工具，却没有确认用户需求、服务约束或运行要求。下一步应先做什么？
+先发现并设计：确认目标成果、用户情境、约束和运营需求，再比较方案并记录决策依据。
+:::
+
 ## 摘要
 
 - 许可证发现与设计冲刺：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -95,3 +130,14 @@ decision record: measures, owners, risks
 - **发现，在设计之后仍继续**：理解需求不是设计开始就结束的阶段。
 - **相关方参与改善两个阶段**：消费者、一线员工、风险负责人和供应商会揭示文档隐藏的事实。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 没有发现真实需求就开始采购，容易把错误假设固化。先确认成果、用户情境、约束和运营条件。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-3.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

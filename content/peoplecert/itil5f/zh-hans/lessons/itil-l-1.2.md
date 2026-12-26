@@ -2,9 +2,38 @@
 id: itil-l-1.2
 exam: itil5f
 lang: zh-hans
-title: "体验、战略与转型术语"
-summary: "解释体验、战略和转型，并说明每个术语如何改变管理决策。"
+title: 体验、战略与转型术语
+summary: 解释体验、战略和转型，并说明每个术语如何改变管理决策。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Digital product and service management concepts
+  - value creation
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - What is ITIL Foundation (Version 5) and who is it for?
+  - value system and guiding principles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个数字工作场所项目委员会评审一次门户网站重新上线。使用量上升，培训出席率下降，两个部门悄悄保留了旧电子表格，因为新界面在压力下感觉更慢。委员会主席要求先用简明的定义说明体验、战略和转型，再批准更多资金。一位高管将转型用来指任何变更，另一位将战略用来指预算，支持负责人则希望讨论与员工在月底完成任务时的实际感受挂钩。主席还要求每个术语都与委员会本季度必须做出的决策挂钩，因为松散的词汇已经为同一次门户工作产生了三份相互竞争的商业案例。
+:::
 
 ## 场景
 
@@ -44,11 +73,12 @@ summary: "解释体验、战略和转型，并说明每个术语如何改变管�
 6. 记录决策和不同意见证据，使下一届委员会能看到资金为何转移。
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+董事会决策记录（工作场所评审，第 Q2 季度）：
+- 体验证据：  仍有 2 个部门并行使用月末电子表格，尽管可用率达到 99.9%
+- 战略成果：  在 2 个季度内建立一条可信的月末结账门户路径
+- 资助优先项：引导式任务验证和月末实时支持轮值
+- 明确排除：  在核心路径获得信任前，暂缓定制部门入门门户
+- 转型证据：  连续 3 个周期不再使用并行电子表格，且月末任务零放弃
 ```
 
 该备注迫使每个术语都携带证据。体验不仅仅是一个心情评分，因为已完成的任务和已退役的变通办法都可以被观察到。战略在排除项一行中可见。转型通过数月行为变化来检验，这可以保护委员会不在上线时就宣称成功。
@@ -74,6 +104,11 @@ transformation proof: retire spreadsheets, stable outcomes
 - 在接受转型主张之前，要求行为持续发生变化。
 - 使用变通办法和任务放弃作为体验证据。
 
+
+:::predict 预测后再查看：组织六周内把旧工单系统换成云平台，却保留同样的审批瓶颈、部门交接和工单量指标。上线当天就宣布转型完成，证据充分吗？
+不充分。更换工具只证明技术发生变化。只有人员、流程、结构和衡量方式持续改变，且旧有绕行办法逐步消失，才能证明转型。
+:::
+
 ## 摘要
 
 - 门户重新上线委员会评审：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -81,3 +116,14 @@ transformation proof: retire spreadsheets, stable outcomes
 - **战略将意图与选择联系起来**：战略是一组选择，它在特定时期内将资源引导至选定的成果。
 - **转型改变运营模式**：转型是价值创造和交付方式的重大变革，它同时影响结构、技能、技术、合作伙伴或衡量指标。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 可用率不等于用户体验，预算不等于战略，工具上线也不等于转型。检查真实任务、取舍和持续行为变化。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

@@ -2,9 +2,38 @@
 id: itil-l-2.2
 exam: itil5f
 lang: zh-hans
-title: "各维度中的内部与外部因素"
-summary: "分析影响四个维度的内部和外部因素。"
+title: 各维度中的内部与外部因素
+summary: 分析影响四个维度的内部和外部因素。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-2.2
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - four dimensions
+  - Organizations and People
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - Alignment between governance, practices and continual improvement
+  - Holistic thinking across people, technology and partners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家地区银行在竞争对手推出快速开户后，计划为小企业银行业务提供晚间支持。在内部，该银行面临人员短缺、遗留身份核查，以及为网点营业时间编写的风险政策。在外部，触及小企业的法规变化、主要软件供应商涨价，以及客户对移动优先旅程的期望。规划负责人必须区分银行能控制什么、什么对其施压，然后在投入资金之前说明每个因素如何落在人员、流程、技术和合作伙伴身上。
+:::
 
 ## 场景
 
@@ -50,11 +79,10 @@ summary: "分析影响四个维度的内部和外部因素。"
 6. 每季度评审该图，使新的外部压力在成为事件之前进入规划。
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+晚间银行服务因素登记摘录：
+- 内部责任项：人员覆盖（运营负责人）、旧版身份检查（技术负责人）、政策时段（风险负责人）
+- 外部跟踪项：法规通知（法务，第 Q3 季度评审）、供应商续约涨幅 18%（供应商经理，提前 T-120 天）
+- 规则：只有为四个维度的内部响应提供资金后，才能确定上线日期
 ```
 
 该图将焦虑转化为有负责人负责的回应。外部压力保持可见，同时不假装银行能控制它。内部负责人获得与维度挂钩的资金支持行动，这正是考试场景在询问下一步该做什么时奖励的分析。
@@ -81,6 +109,11 @@ review: quarterly factor and dimension check
 - 以有负责人负责的内部回应和应急措施应对外部压力。
 - 按节奏更新因素图，而不仅仅在事件后更新。
 
+
+:::predict 预测后再查看：供应商延迟、人员短缺、法规变化和数据质量问题同时影响一次服务变更。只检查技术配置是否正确够吗？
+不够。结合四个维度和内外部因素评估整体影响，并记录依赖关系、风险、负责人及缓解措施。
+:::
+
 ## 摘要
 
 - 晚间支持因素图：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +122,14 @@ review: quarterly factor and dimension check
 - **环境扫描是一种持续习惯**：内部和外部因素持续变化，因此一次性 PESTLE 研讨会很快会过时。
 - **因素落在维度上，而非抽象层面**：每个重大因素都至少影响一个维度，往往影响多个。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 内部因素和外部因素都会改变服务风险。不要只记录已发生的问题，也要为变化、依赖和负责人留证据。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-2.2
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

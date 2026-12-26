@@ -2,9 +2,38 @@
 id: itil-l-4.5
 exam: itil5f
 lang: zh-hans
-title: "管理实践与实践指南"
-summary: "解释管理实践、实践指南，以及如何在本地采用它们。"
+title: 管理实践与实践指南
+summary: 解释管理实践、实践指南，以及如何在本地采用它们。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-4.5
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - management practices
+  - official practice guides support consistent
+- url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+  title: ITIL Foundation (Version 5) (itil.com)
+  checked: 2026-12-11
+  expect:
+  - The guiding principles that inform practical decision-making
+  - The practices that enable digital product and service delivery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一个设施集团运行事件处理、问题评审和变更批准，靠备受尊敬却无人写下的本地习惯。当一位资深协调员离职时，响应质量因仓库而异，新员工自创步骤，审计人员询问每个团队遵循哪种已证明的实践。运营负责人希望通过官方指南采用管理实践，使其适应本地环境，并按成果而非文档持有情况来衡量。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ summary: "解释管理实践、实践指南，以及如何在本地采用它们�
 6. 每月评审成果，并在指南步骤在仓库现实中失败之处修订本地程序。
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+设施服务实践分阶段采用计划：
+- 第 1 波（以痛点为导向）：事件管理、问题管理、变更赋能
+- 责任：每项实践指定一名实践负责人，并关联正式实践指南
+- 本地流程：简明的 1 页车场步骤，以及必填工单证据字段
+- 成果指标：服务恢复时间 | 重复事件消除率 | 变更成功率
+- 评审节奏：每月评审成果，并在车场实际情况变化时改进本地流程
 ```
 
 采用将个人技艺转化为组织能力。各仓库在重要之处保留本地改编，而证据和衡量指标变得可比较。一位专家离职不再是服务风险，因为程序、培训和衡量指标承载了实践。审计人员获得了从指南到本地程序再到成果记录的追溯链。
@@ -81,6 +111,11 @@ measures: outcome success, repeats removed, change success
 - 为每项已采用实践指定负责人和成果衡量指标。
 - 将实践映射到价值链流动中，以闭合所有权缺口。
 
+
+:::predict 预测后再查看：团队按实践名称机械套用清单，却没有查阅实践指南或结合本地风险调整。这样能保证实践有效吗？
+不能。实践指南提供可适配的资源与活动，应根据目标、约束和证据选择并持续调整。
+:::
+
 ## 摘要
 
 - 设施实践采用计划：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +124,14 @@ measures: outcome success, repeats removed, change success
 - **实践采用应从痛点开始**：组织很少需要一次性采用全部实践。
 - **实践在价值体系中相互契合**：实践在价值链活动内部运作，受原则指导，并受治理约束。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 实践不是照抄模板。依据实践指南和本地情境适配活动、角色、信息与指标。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-4.5
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

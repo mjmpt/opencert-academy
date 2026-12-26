@@ -2,9 +2,38 @@
 id: itil-l-1.5b
 exam: itil5f
 lang: zh-hans
-title: "客户、用户、发起人和合作伙伴"
-summary: "在服务关系决策中区分客户、用户、发起人和合作伙伴。"
+title: 客户、用户、发起人和合作伙伴
+summary: 在服务关系决策中区分客户、用户、发起人和合作伙伴。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-1.5
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Who is ITIL (Version 5) aimed at overall
+  - continual improvement
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - Digital product and service management concepts
+  - value creation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一所大学推出一项研究计算服务，使用者为博士候选人，由院系预算采购，由副校长发起，并与一家外部云合作伙伴共同运营。存储配额变更使发起人高兴，使重度用户愤怒，并违反了一项无人宣读的合作伙伴支持条款。服务负责人必须区分谁付款、谁使用、谁决策、谁供应，因为事件评审不断将这些声音混入一场愤怒的会议，却没有可问责的决策。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ summary: "在服务关系决策中区分客户、用户、发起人和合作伙�
 6. 发布记录，使后续评审能看到是哪项角色判断促成了该决定。
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+相关方取舍记录（研究存储配额变更）：
+- 用户（博士研究人员）：正在运行的作业会中断，需要 30 天归档迁移路径
+- 客户（各学院）：需要可预测的实验室存储分摊收费等级
+- 赞助人（副校长）：要求季度存储成本降低 12%
+- 合作伙伴（云供应商）：最低承诺条款要求在降低等级前 45 天通知
+- 责任负责人：研究服务负责人协调分阶段推出，确保作业零丢失
 ```
 
 该记录避免了在激烈评审中角色混杂。发起人的高兴仍是真实证据，但它不能以数量抵消用户任务失败。合作伙伴条款在承诺固化之前被阅读。负责人现在可以公开权衡，并在用户仍信任服务时出资缓解影响。
@@ -81,6 +111,11 @@ decision owner: research service owner
 - 明确呈现发起人和用户之间的冲突，并指定权衡负责人。
 - 在承诺变更日期之前先检查合作伙伴或供应商条款。
 
+
+:::predict 预测后再查看：一位赞助人批准采购，却不使用服务；一线员工每天使用服务，却无权批准预算。谁提供资金、谁使用服务应如何记录？
+分别记录赞助人和用户角色。不要把预算批准、需求表达、日常使用与服务责任混为一谈。
+:::
+
 ## 摘要
 
 - 研究计算相关方记录：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -89,3 +124,14 @@ decision owner: research service owner
 - **角色侧重点随生命周期变化**：同一批人同时担任发起人、客户和用户角色，但侧重点随时间变化。
 - **购买影响力不是使用体验**：发起人和客户塑造需求、资金和验收标准。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 不要混淆谁提出需求、谁使用服务、谁批准资金以及谁承担运营责任。按关系记录责任和约束。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-1.5
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::

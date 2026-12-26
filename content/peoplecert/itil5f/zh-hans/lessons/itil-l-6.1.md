@@ -2,9 +2,38 @@
 id: itil-l-6.1
 exam: itil5f
 lang: zh-hans
-title: "AI 与产品和服务生命周期"
-summary: "定义 AI、AI 成熟度、GenAI 和智能体 AI，并解释 AI 如何协助生命周期工作和自动化。"
+title: AI 与产品和服务生命周期
+summary: 定义 AI、AI 成熟度、GenAI 和智能体 AI，并解释 AI 如何协助生命周期工作和自动化。
+exam_version: syllabus version 5.0 (February 2026), exam launched 12 February 2026
+objective_ids:
+- itil-6.1
+origin: ai-draft
+sources:
+- url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+  title: ITIL Foundation (Version 5) (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - AI-enabled environments
+  - manage digital products and services
+- url: https://www.peoplecert.org/help-and-support/faq-itil
+  title: ITIL FAQ (PeopleCert)
+  checked: 2026-12-11
+  expect:
+  - automate work, enhance decision-making
+  - designing, delivering, managing, and improving
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
+
+:::brief 案例重点
+一家零售商试点了一个支持副驾驶，它总结事件、起草知识文章，并根据历史记录建议可能的原因。早期结果提升了首次响应质量，但当底层记录稀薄时，同一工具也会将自信的错误答案写入工单。服务负责人制定规则，规定 AI 可以在哪里起草、可以在哪里行动、以及必须由人决定的地方。教训是实际的：AI 在特定环节协助生命周期活动，其价值取决于数据质量、监督设计和使用成熟度，而不仅仅取决于模型本身。
+:::
 
 ## 场景
 
@@ -50,11 +79,12 @@ AI 可以通过聚类需求并在工单和反馈中发现新兴模式，来协�
 6. 为副驾驶指定负责人、事件路径和由具名人负责的停用开关。
 
 ```text
-assist: ticket summary draft (source linked)
-auto-accept: low risk, high confidence, reversible
-review queue: low confidence or consumer affecting
-measure: accuracy sample, minutes saved, error causes
-guardrail: owner, audit log, kill switch
+零售支持团队 AI 助手使用规则
+- 范围：仅起草内部工单摘要和知识库条目，必须附上来源链接。
+- 自动操作：仅显示只读草稿，不得直接修改已关闭工单的字段。
+- 审核：客服人员核查每条面向客户的回复及每次正式记录的更新。
+- 质量指标：每周抽样检查准确率、节省的分钟数及数据缺失的根因。
+- 控制：指定服务负责人，完整记录提示词和操作，写明紧急停用步骤。
 ```
 
 需要记住的模式是协助、阈值、证据。AI 通过在护栏内经测量的表现，逐项活动赢得更广的范围。这一模式还保护了价值链：运营和支持从总结和分诊中获得速度，而对改变记录、承诺或消费者成果的决策，问责仍归具名人。
@@ -80,6 +110,11 @@ guardrail: owner, audit log, kill switch
 - 选择护栏：阈值、评审队列、来源链接和审计跟踪。
 - 按受治理的常规使用和已测量结果判断成熟度，而不是按工具采购判断。
 
+
+:::predict 预测后再查看：AI 助手自动关闭工单，平均处理时间下降，但错误答案造成更多升级。只看速度可以批准扩展吗？
+不可以。检查准确性、风险、用户体验、人工监督和完整生命周期影响，再以受控试点证据决定扩展。
+:::
+
 ## 摘要
 
 - 零售支持副驾驶：从所陈述的成果出发，明确负责人，并检查证明结果的记录。
@@ -88,3 +123,14 @@ guardrail: owner, audit log, kill switch
 - **带护栏的自动化，而不是放弃责任**：在价值链中利用 AI 时，在设计护栏内效果最佳：已批准的数据源、置信阈值、针对低置信度输出的评审队列，以及提示、来源和行动的审计跟踪。
 - **AI 成熟度通过受治理的常规使用而成长**：不成熟的 AI 使用逐个工具实验，没有共同数据规则、没有质量衡量指标、没有负责人。
 - 只有当新检查与目标一致且证据已写入记录时，才关闭工单。
+
+
+:::warning 常见管理误区
+- 自动化节省时间不代表 AI 安全有效。先控制范围、保留人工检查并评估错误影响。
+:::
+
+:::exam-lens ITIL Foundation Version 5，目标 itil-6.1
+- 先识别场景中的责任人、目标成果、约束和证据。
+- 选择能端到端管理价值、风险和资源的方案。
+- 区分可观察的输出指标与消费者实际实现的成果。
+:::
