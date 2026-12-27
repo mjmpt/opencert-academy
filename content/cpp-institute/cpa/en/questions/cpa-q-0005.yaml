@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A reorder check guards a division with a nonzero test in the same condition."
-question: "With denom equal to 0, what happens when this condition is evaluated?\n\n```cpp\nbool ok = (denom != 0 && total / denom > 2);\n```"
+question: "With denom equal to 0, what happens when this condition is evaluated?\n\nbool ok = (denom != 0 && total / denom > 2);"
 options:
   - { id: a, text: "The program prints 1 for ok" }
   - { id: b, text: "The condition is true because division by zero yields a large value" }

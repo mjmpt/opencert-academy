@@ -24,6 +24,14 @@ sources:
     title: "Creating Objects (Oracle)"
     checked: 2026-12-23
     expect: ["class provides the blueprint", "allocating memory for a new object"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-7.html
+    title: "Java SE 8 Language Specification, 7 Packages (Oracle)"
+    checked: 2026-12-27
+    expect: ["implicitly imports"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-12.html
+    title: "Java SE 8 Language Specification, 12.1.4 Invoking main (Oracle)"
+    checked: 2026-12-27
+    expect: ["either of the following declarations"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -40,7 +48,7 @@ During a code review of a small billing prototype, you notice two issues. First,
 
 A **class** provides the blueprint from which objects are created. A typical class declaration contains fields (variables that hold state), constructors (which initialize new objects), and methods (which define behavior).
 
-An application entry point lives in a `main` method with the signature `public static void main(String[] args)`. A Java source file can contain helper classes alongside the class holding `main`, as long as at most one top-level class is marked `public` and the file name matches that `public` class name (such as `Main.java`).
+A Java 8 application can declare its entry point as `public static void main(String[] args)`. A Java source file can contain helper classes alongside the class holding `main`, as long as at most one top-level class is marked `public` and the file name matches that `public` class name (such as `Main.java`).
 
 ```java
 public class Ledger {

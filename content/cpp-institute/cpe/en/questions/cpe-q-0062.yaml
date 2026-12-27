@@ -7,14 +7,12 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   Assume `sizeof(int)` is `4` bytes. Trace the following code:
-  ```cpp
   int arr[4] = {10, 20, 30, 40};
   int* p = arr;
   int* q = p + 3;
   std::cout << *(p + 2) << " " << (q-arr) << '\n';
-  ```
 question: What does this code print?
 options:
   - { id: a, text: "`12 3`" }

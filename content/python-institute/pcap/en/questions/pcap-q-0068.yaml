@@ -6,17 +6,16 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A developer runs this code:
-```
-class Base:
-    __secret = 1
+scenario: |
+  A developer runs this code:
+  class Base:
+      __secret = 1
 
-class Child(Base):
-    def get(self):
-        return self.__secret
+  class Child(Base):
+      def get(self):
+          return self.__secret
 
-print(Child().get())
-```"
+  print(Child().get())
 question: "What happens when the program runs?"
 options:
   - { id: a, text: "It prints 1" }

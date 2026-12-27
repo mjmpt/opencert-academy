@@ -7,14 +7,12 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   Look at the following function and call:
-  ```cpp
   int truncateSum(double a, double b) {
       return a + b;
   }
   int result = truncateSum(2.6, 3.8);
-  ```
 question: >
   What value is stored in result?
 options:

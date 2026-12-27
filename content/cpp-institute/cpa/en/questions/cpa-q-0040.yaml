@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A void reporter prints a word and returns early on one path."
-question: "What sequence prints from these calls?\n\n```cpp\nvoid report(int count) {\n    if (count == 0) {\n        std::cout << \"empty \";\n        return;\n    }\n    std::cout << \"full \";\n}\nreport(0);\nreport(2);\n```"
+question: "What sequence prints from these calls?\n\nvoid report(int count) {\n    if (count == 0) {\n        std::cout << \"empty \";\n        return;\n    }\n    std::cout << \"full \";\n}\nreport(0);\nreport(2);"
 options:
   - { id: a, text: "empty full " }
   - { id: b, text: "empty empty " }

@@ -15,7 +15,7 @@ options:
   - { id: d, text: "The error is ignored" }
 answer: [b]
 explanation:
-  correct: "A handler catches only the exception type it names."
+  correct: "A handler matches the named type and its subclasses. ValueError is not a subclass of ZeroDivisionError, so this handler does not run."
   wrong:
     a: "The exception type does not match."
     c: "It never converts exceptions."

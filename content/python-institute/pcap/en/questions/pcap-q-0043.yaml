@@ -6,12 +6,11 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A teammate writes this code to store text as numbers and then restore it:
-```
-codes = [ord(c) for c in 'abc']
-text = ''.join(chr(n) for n in codes)
-print(text)
-```"
+scenario: |
+  A teammate writes this code to store text as numbers and then restore it:
+  codes = [ord(c) for c in 'abc']
+  text = ''.join(chr(n) for n in codes)
+  print(text)
 question: "What does the program print?"
 options:
   - { id: a, text: "abc" }

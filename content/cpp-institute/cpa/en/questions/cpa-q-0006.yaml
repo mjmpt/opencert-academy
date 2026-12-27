@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A device packs status flags into one integer and clears one flag with compound assignment."
-question: "What value does flags hold after this code runs?\n\n```cpp\nint flags = 0;\nflags |= 4;\nflags |= 1;\nflags &= ~4;\n```"
+question: "What value does flags hold after this code runs?\n\nint flags = 0;\nflags |= 4;\nflags |= 1;\nflags &= ~4;"
 options:
   - { id: a, text: "5" }
   - { id: b, text: "1" }

@@ -20,6 +20,14 @@ sources:
     title: "Expressions, Statements, and Blocks (Oracle)"
     checked: 2026-12-23
     expect: ["that evaluates to a single value", "A statement forms a complete unit", "between balanced braces", "a higher precedence get evaluated first"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html
+    title: "Java SE 8 Language Specification, 8.4.2 Method Signature (Oracle)"
+    checked: 2026-12-27
+    expect: ["same type parameters"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-12.html
+    title: "Java SE 8 Language Specification, 12.1.4 Invoking main (Oracle)"
+    checked: 2026-12-27
+    expect: ["either of the following declarations"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -38,7 +46,7 @@ The tutorial takes the classic first program and says it consists of three prima
 
 The class definition is the outer box. The keyword `class` begins the class definition for a class named `name`, and the code for each class appears between the opening and closing curly braces. Every application begins with a class definition.
 
-The main method is where execution starts. Every application must contain a main method whose signature is `public static void main(String[] args)`. The modifiers public and static can be written in either order, but the convention is to use public static. You can name the argument anything you want, and most programmers choose args or argv. The main method is the entry point for your application and will subsequently invoke all the other methods required by your program.
+The Java 8 launcher looks for a `public static void` method named `main` with one `String[]` parameter. A common declaration is `public static void main(String[] args)`. The equivalent varargs form `public static void main(String... args)` also works. Both have the signature `main(String[])`. The parameter name is up to you.
 
 ### The main method takes one argument
 
@@ -125,11 +133,11 @@ sum = 15
 7
 ```
 
-Walk through it part by part. The doc comment describes the class and is ignored by the compiler; the javadoc tool would use it. The class declaration starts with `class` and the code sits between the braces. The main method has the required signature, and the trailing comment on its line is shifted away from the statement. Inside, `int first = 10;` is a declaration statement, `sum = first + second;` is an assignment statement, and `System.out.println("sum = " + sum);` is a method invocation statement. The if statement has two blocks between balanced braces, and only one of them runs.
+Walk through it part by part. The doc comment describes the class and is ignored by the compiler; the javadoc tool would use it. The class declaration starts with `class` and the code sits between the braces. The main method meets the Java 8 launcher requirements, and the trailing comment on its line is shifted away from the statement. Inside, `int first = 10;` is a declaration statement, `sum = first + second;` is an assignment statement, and `System.out.println("sum = " + sum);` is a method invocation statement. The if statement has two blocks between balanced braces, and only one of them runs.
 
 The last two lines are the point of the exercise. With `first` at 10 and `second` at 5, the expression `first + second / 2` divides first, because division has a higher precedence than addition, so it prints 10 + 2, which is 12. The expression `(first + second) / 2` forces the addition first, so it prints 15 / 2, and integer division truncates, giving 7. Same numbers, same operators, different answer. The reviewer merges the file and adds one line to the team notes: when the order matters, write the parentheses.
 
-## Pass one argument through the documented main signature
+## Pass one argument to main
 
 Oracle's [Hello World application tour](https://docs.oracle.com/javase/tutorial/getStarted/application/) shows the class declaration, main method, and `System.out.println` call. The [Java 8 launcher reference](https://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html) specifies the public static void entry point and argument array. Save the adaptation as `QueueEntry.java`.
 
@@ -180,7 +188,7 @@ The command `java QueueEntry east` prints `queue:east`; running without the argu
 ## Recognize program components for the exam
 
 - Name the three primary components of a first program: comments, the class definition and the main method.
-- Recall the exact main method signature and the meaning of its String array argument.
+- Identify a valid Java 8 entry point and explain the String array argument.
 - Distinguish the three comment forms and say which tool reads doc comments.
 - Define an expression, a statement and a block, and give one example of each.
 - Predict the value of a compound expression with and without parentheses.
@@ -188,7 +196,7 @@ The command `java QueueEntry east` prints `queue:east`; running without the argu
 ## Check the class and callable entry point
 
 - A program begins with a class definition, and the code for the class sits between balanced braces.
-- Every application must contain a main method with the signature `public static void main(String[] args)`.
+- The Java 8 launcher accepts `public static void main(String[] args)` and the equivalent varargs declaration.
 - The main method is the entry point and takes an array of command-line arguments.
 - Comments are ignored by the compiler; doc comments are the ones the javadoc tool uses.
 - An expression evaluates to a single value, and a statement is an expression plus a semicolon, a declaration, or control flow.

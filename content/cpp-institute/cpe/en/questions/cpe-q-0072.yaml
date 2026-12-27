@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "You initialize a C++17 structure partially using a braced initializer list when the structure has default member initializers."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n\nstruct Config {\n    int port = 8080;\n    int retries = 3;\n    bool tls = true;\n};\n\nint main() {\n    Config cfg{9000};\n    std::cout << cfg.port << \" \" << cfg.retries << \" \" << cfg.tls << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n\nstruct Config {\n    int port = 8080;\n    int retries = 3;\n    bool tls = true;\n};\n\nint main() {\n    Config cfg{9000};\n    std::cout << cfg.port << \" \" << cfg.retries << \" \" << cfg.tls << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "9000 0 0" }
   - { id: b, text: "8080 3 1" }

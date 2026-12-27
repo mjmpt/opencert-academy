@@ -7,15 +7,13 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   A retry routine uses the following loop:
-  ```cpp
   int count = 5;
   int runs = 0;
   do {
       ++runs;
   } while (count < 3);
-  ```
 question: >
   What is the value of runs after the loop finishes?
 options:

@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A fee label chooses between two values from one stock test."
-question: "What fee is stored by this code when stock is 6?\n\n```cpp\nint stock = 6;\nint fee = stock >= 10 ? 2 : 5;\n```"
+question: "What fee is stored by this code when stock is 6?\n\nint stock = 6;\nint fee = stock >= 10 ? 2 : 5;"
 options:
   - { id: a, text: "7" }
   - { id: b, text: "5" }

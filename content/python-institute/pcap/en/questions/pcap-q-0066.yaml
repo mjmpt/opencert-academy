@@ -6,15 +6,14 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class A:
-    x = 1
+scenario: |
+  A reviewer reads this code:
+  class A:
+      x = 1
 
-a = A()
-a.x = 5
-print(A.x, a.x)
-```"
+  a = A()
+  a.x = 5
+  print(A.x, a.x)
 question: "What does the program print?"
 options:
   - { id: a, text: "5 5" }

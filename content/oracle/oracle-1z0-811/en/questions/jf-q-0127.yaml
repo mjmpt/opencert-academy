@@ -7,15 +7,15 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "Elena checks a new project's `Main.java` file that holds both a helper class and the application entry point."
-question: "Select the TWO statements about Java classes and the `main` method that are true."
+question: "Select the TWO true statements for a Java 8 application compiled with `javac` and started with the `java` launcher."
 options:
   - { id: a, text: "A `.java` source file may contain only one class declaration" }
   - { id: b, text: "At most one top-level class in a `.java` file may be `public`, and the file name must match it" }
-  - { id: c, text: "The `main` method signature is `public void main(String[] args)`" }
-  - { id: d, text: "The application entry point signature is `public static void main(String[] args)`" }
+  - { id: c, text: "A valid entry point declaration is `public void main(String[] args)`" }
+  - { id: d, text: "A valid entry point declaration is `public static void main(String[] args)`" }
 answer: [b, d]
 explanation:
-  correct: "A Java source file can hold multiple classes if at most one top-level class is public (matching the file name), and the entry point is public static void main(String[] args)."
+  correct: "A Java source file can hold multiple classes if at most one top-level class is public (matching the file name), and a valid entry point declaration is public static void main(String[] args)."
   wrong:
     a: "A file can hold helper classes alongside the main class."
     c: "The main entry point must also include the static modifier."
@@ -24,6 +24,14 @@ sources:
     title: "Classes (Oracle)"
     checked: 2026-12-06
     expect: ["overview of a class declaration"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-7.html
+    title: "Java SE 8 Language Specification, 7 Packages (Oracle)"
+    checked: 2026-12-27
+    expect: ["implicitly imports"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-12.html
+    title: "Java SE 8 Language Specification, 12.1.4 Invoking main (Oracle)"
+    checked: 2026-12-27
+    expect: ["either of the following declarations"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

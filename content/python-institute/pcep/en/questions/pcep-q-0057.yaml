@@ -6,8 +6,12 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A script runs: for n in range(10): if n == 3: break, and then print(n)."
-question: "What is printed for the values that pass the test?"
+scenario: |
+  for n in range(10):
+      if n == 3:
+          break
+      print(n)
+question: "What does the loop print before it stops?"
 options:
   - { id: a, text: "0 1 2 3" }
   - { id: b, text: "1 2 3" }

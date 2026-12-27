@@ -15,7 +15,7 @@ options:
   - { id: d, text: "pip show requests" }
 answer: [a]
 explanation:
-  correct: "python -m pip install installs the latest version of the package and its dependencies into the interpreter's environment."
+  correct: "python -m pip runs pip with the active interpreter. The install command adds requests and its required dependencies if needed. It does not force an upgrade."
   wrong:
     b: "pip download fetches the package files without installing them."
     c: "venv creates a virtual environment in a directory. It does not install packages."

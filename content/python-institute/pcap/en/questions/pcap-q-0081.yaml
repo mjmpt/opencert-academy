@@ -6,14 +6,13 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer runs this code:
-```
-class A:
-    pass
+scenario: |
+  A reviewer runs this code:
+  class A:
+      pass
 
-print(A.__bases__)
-```"
-question: "What does the print call show?"
+  bases = A.__bases__
+question: "Which value does bases hold?"
 options:
   - { id: a, text: "()" }
   - { id: b, text: "(object,)" }

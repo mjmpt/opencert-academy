@@ -6,15 +6,14 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-def add(item, bucket=[]):
-    bucket.append(item)
-    return bucket
+scenario: |
+  A reviewer reads this code:
+  def add(item, bucket=[]):
+      bucket.append(item)
+      return bucket
 
-add(1)
-print(add(2))
-```"
+  add(1)
+  print(add(2))
 question: "What does the program print?"
 options:
   - { id: a, text: "[1, 2]" }

@@ -7,7 +7,7 @@ accept: ["true"]
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "An interface payload needs the enabled boolean set to yes in JSON text. The Python source dictionary uses True, and the encoder will emit the wire spelling during serialization."
+scenario: "An interface must be enabled. A Python dictionary sets the enabled field to True. A JSON encoder serializes the dictionary for an API that requires a boolean, not a string."
 question: "Type the JSON literal that represents boolean true on the wire."
 options:
   - { id: a, text: "true" }
@@ -20,12 +20,16 @@ explanation:
   wrong:
     b: "Capitalized True is a Python literal spelling, not valid JSON text."
     c: "Uppercase TRUE is not a JSON literal."
-    d: "Yes is a string concept in this context, not the boolean literal required by the schema field."
+    d: "Bare yes is not a JSON value. Quoting it would produce a string, not a boolean."
 sources:
   - url: https://www.rfc-editor.org/rfc/rfc8259.txt
     title: "RFC 8259, The JavaScript Object Notation Data Interchange Format (IETF)"
-    checked: 2026-12-10
-    expect: ["JavaScript Object Notation"]
+    checked: 2026-12-27
+    expect: ["literal names MUST be lowercase"]
+  - url: https://docs.python.org/3/library/json.html
+    title: "Python JSON encoder and decoder"
+    checked: 2026-12-27
+    expect: ["JSONEncoder"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

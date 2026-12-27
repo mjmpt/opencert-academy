@@ -119,6 +119,9 @@ func build(lib *content.Library, report, links string) Queue {
 		if v.Status == "retired" {
 			continue
 		}
+		if strings.Contains(v.Scenario, "```") || strings.Contains(v.Question, "```") {
+			add(v.Exam, "high", "question-format", "Question text is plain text. Check for visible Markdown fences and folded code lines. Use a YAML literal block for code.", v.Path)
+		}
 		r := record{exam: v.Exam, id: v.ID, lang: v.Lang, path: v.Path, kind: "question", body: v.Scenario + " " + v.Question, objectives: v.ObjectiveIDs, answers: v.Answer}
 		for _, opt := range v.Options {
 			r.options = append(r.options, opt.ID)

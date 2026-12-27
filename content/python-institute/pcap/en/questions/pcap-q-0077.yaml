@@ -6,17 +6,16 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A test script checks a class hierarchy with this code:
-```
-class A:
-    pass
+scenario: |
+  A test script checks a class hierarchy with this code:
+  class A:
+      pass
 
-class B(A):
-    pass
+  class B(A):
+      pass
 
-b = B()
-print(isinstance(b, A), issubclass(B, A))
-```"
+  b = B()
+  print(isinstance(b, A), issubclass(B, A))
 question: "What does the program print?"
 options:
   - { id: a, text: "True True" }

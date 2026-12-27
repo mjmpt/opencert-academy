@@ -8,7 +8,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "You are reading a user's full name (which may contain spaces) from std::cin into a std::string variable."
-question: "Fill in the blank to read an entire line, including spaces, up to the newline character:\n\n```cpp\nstd::string fullName;\nstd::____(std::cin, fullName);\n```"
+question: "Fill in the blank to read an entire line, including spaces, up to the newline character:\n\nstd::string fullName;\nstd::____(std::cin, fullName);"
 options:
   - { id: a, text: "read" }
   - { id: b, text: "getline" }

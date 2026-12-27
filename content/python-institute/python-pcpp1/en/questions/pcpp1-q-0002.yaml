@@ -9,7 +9,7 @@ origin: ai-draft
 lang: en
 scenario: A ticketing tool receives a valid Ticket instance in a helper function. The helper calls ticket.close('sensor
   replaced'), and the close method needs to update that same ticket.
-question: Which method signature lets the instance call bind itself while accepting the note?
+question: Which signature accepts the note and uses the conventional parameter name for the instance?
 options:
 - id: a
   text: 'def close(note):'
@@ -26,8 +26,7 @@ explanation:
     supplies ticket automatically, and the caller supplies the note.
   wrong:
     a: The bound call supplies the instance in addition to the note, so this signature has too few parameters.
-    c: cls is the conventional first parameter name for a class method, but no classmethod behavior was requested
-      here.
+    c: The call would work, but cls conventionally names the class in a class method. The name alone does not change binding.
     d: The bound call supplies one instance, not both a self parameter and a second ticket parameter.
 sources:
 - url: https://docs.python.org/3/tutorial/classes.html

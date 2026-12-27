@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: |
-  A cleanup script lists the entries in a folder named tmp. It must keep only the .log files.
+  A cleanup script lists the entries in a folder named tmp. The folder contains only regular files. The script must keep those with the .log suffix.
   from pathlib import Path
   folder = Path('tmp')
 question: "Which expression returns only the .log entries?"

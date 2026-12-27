@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A configuration routine assigns one input value to two settings in a single statement."
-question: "What are the values of a and b after this statement runs?\n\n```cpp\nint a = 0;\nint b = 0;\na = b = 7;\n```"
+question: "What are the values of a and b after this statement runs?\n\nint a = 0;\nint b = 0;\na = b = 7;"
 options:
   - { id: a, text: "Both a and b are 7" }
   - { id: b, text: "a is 0 and b is 7" }

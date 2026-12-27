@@ -7,7 +7,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "A retry log stores the yielded value of a postfix increment in a named variable."
-question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    int count = 3;\n    int shown = count++;\n    std::cout << shown << std::endl;\n    std::cout << count << std::endl;\n    return 0;\n}\n```"
+question: "What does this program print?\n\n#include <iostream>\nint main() {\n    int count = 3;\n    int shown = count++;\n    std::cout << shown << std::endl;\n    std::cout << count << std::endl;\n    return 0;\n}"
 options:
   - { id: a, text: "3 then 3" }
   - { id: b, text: "3 then 4" }

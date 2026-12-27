@@ -7,14 +7,12 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   Trace the following C++ snippet:
-  ```cpp
   int limit = 10;
   int* ptr = &limit;
   *ptr = 25;
   std::cout << limit << '\n';
-  ```
 question: What value is printed to standard output?
 options:
   - { id: a, text: "`10`" }

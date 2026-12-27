@@ -8,6 +8,10 @@ title: "Optimizing applications: caching, Lambda memory and concurrency, and mes
 summary: "Make applications faster and cheaper: API Gateway and CloudFront caching, Lambda memory tuning and provisioned concurrency, DynamoDB and ElastiCache read paths, batching and asynchronous processing with SQS."
 origin: ai-draft
 sources:
+  - url: https://aws.amazon.com/lambda/pricing/
+    title: "AWS Lambda Pricing"
+    checked: 2026-12-27
+    expect: ["GB-seconds", "duration"]
   - url: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html
     title: "Cache settings for REST APIs in API Gateway"
     checked: 2026-11-24
@@ -62,7 +66,7 @@ API Gateway caching applies to `GET` methods by default when you enable it on a 
 
 ### Lambda memory and CPU
 
-Lambda gives a function CPU in proportion to its memory setting (128 MB to 10,240 MB). A CPU-bound function that runs for 1,000 ms at 512 MB may run for 400 ms at 1,536 MB, which can cost the same or less, because you pay for memory multiplied by duration. Tune with real tests or Compute Optimizer. The `arm64` architecture (AWS Graviton) often gives better price-performance for the same code.
+Lambda gives a function CPU in proportion to its memory setting (128 MB to 10,240 MB). A CPU-bound function that runs for 1,000 ms at 512 MB may run for 300 ms at 1,536 MB, which can cost the same or less, because you pay for memory multiplied by duration. Tune with real tests or Compute Optimizer. The `arm64` architecture (AWS Graviton) often gives better price-performance for the same code.
 
 ### Cold starts and concurrency
 

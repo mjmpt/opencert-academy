@@ -6,13 +6,12 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A batch job runs this code:
-```
-s = 'cat'
-t = s
-s += 's'
-print(s, t)
-```"
+scenario: |
+  A batch job runs this code:
+  s = 'cat'
+  t = s
+  s += 's'
+  print(s, t)
 question: "What does the program print?"
 options:
   - { id: a, text: "cats cats" }

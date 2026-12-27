@@ -9,6 +9,10 @@ title: 元数据框架与保持知识库内容最新
 summary: 准备文档和 CSV 元数据，管理 S3 对象元数据，同步数据源，并借助 AWS Lambda 自定义摄取流程。
 origin: ai-draft
 sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html
+  title: "Annotating your objects"
+  checked: 2026-12-27
+  expect: ["1 MiB", "1,000 annotations"]
 - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
   title: Include metadata in a data source to improve knowledge base query
   checked: 2026-12-06
@@ -61,9 +65,9 @@ status: draft
 
 - **用户定义的元数据。** 在 `PUT` 或 `POST` 上传时，使用 `x-amz-meta-` 前缀附加的键值对。键会以小写形式存储；用户定义的元数据在 8 KB 的 PUT 请求标头中限制为 2 KB；上传后若要修改值，必须复制对象。使用 `HeadObject` 可在不下载对象正文的情况下读取元数据。
 - **对象标签。** 每个对象最多 10 个可变键值对，用于组织文件，并驱动 IAM 策略、存储桶策略、S3 生命周期规则和成本分配报告。
-- **注释。** 命名的 UTF-8 文本载荷，最大 1 MB（例如分类结果或 AI 生成的摘要），可在上传后附加、列出或删除，而无需修改底层对象。
+- **注释。** 每个对象版本最多可附加 1,000 条注释。每条注释是命名的 UTF-8 文本载荷，最大 1 MiB（例如分类结果或 AI 生成的摘要），可在上传后附加、列出或删除，而无需修改底层对象。
 
-要在大型存储桶中清点和查询元数据，**S3 Metadata** 会自动将系统定义的元数据、自定义元数据（标签、用户定义的标头、注释）以及对象更新/删除事件元数据捕获到 S3 表存储桶中的只读、托管 Apache Iceberg 元数据表中，并可通过 Amazon Athena、Amazon Redshift 和 AWS Quick 进行查询。
+要在大型存储桶中清点和查询元数据，**S3 Metadata** 会自动将系统定义的元数据、自定义元数据（标签、用户定义的标头）以及对象更新/删除事件元数据捕获到 S3 表存储桶中的只读、托管 Apache Iceberg 元数据表中，并可通过 Amazon Athena、Amazon Redshift 和 AWS Quick 进行查询。要查询注释，请单独启用注释表。
 
 ### 用于 CSV 和非结构化文档的知识库元数据文件
 
@@ -159,7 +163,7 @@ Bedrock 知识库支持的非结构化数据源包括 Amazon S3、Confluence、C
 || 机制 | 范围 | 可变性或行为 | 最佳使用场景 |
 ||---|---|---|---|
 || S3 用户定义元数据（`x-amz-meta-`） | 对象上传标头（最多 2 KB） | 复制对象之前不可变 | 轻量的上传时文件属性 |
-|| S3 对象标签和注释 | 最多 10 个标签；1 MB UTF-8 注释 | 上传后无需复制即可修改 | 访问控制、生命周期、丰富的 AI 输出载荷 |
+|| S3 对象标签和注释 | 最多 10 个标签；1 MiB UTF-8 注释 | 上传后无需复制即可修改 | 访问控制、生命周期、丰富的 AI 输出载荷 |
 || 边车 `.metadata.json` | 单个 S3 文档 | 支持 `STRING`、`NUMBER`、`BOOLEAN`、`STRING_LIST`、`includeForEmbedding` | PDF、HTML 和文本文件的带类型元数据 |
 || `fileName.csv.metadata.json` | 多行 CSV 文件（`RECORD_BASED_STRUCTURE_METADATA`） | 一个 `contentFields` 列；列元数据存储为字符串 | 大型表格列表，无需数千个边车文件 |
 || 自定义转换 Lambda | 经由中间 S3 的 `POST_CHUNKING` 批次 | 自定义分块（`no chunking`）或块级元数据覆盖 | 专门的切分，或每个块的章节级属性 |
@@ -227,7 +231,7 @@ Bedrock 知识库支持的非结构化数据源包括 Amazon S3、Confluence、C
 :::
 
 :::exam-lens 考试重点
-- 掌握 S3 元数据的区别：不可变的 `x-amz-meta-` 用户定义元数据（2 KB 限制）、最多 10 个对象标签、1 MB 注释，以及用于分析查询的 S3 Metadata Iceberg 表。
+- 掌握 S3 元数据的区别：不可变的 `x-amz-meta-` 用户定义元数据（2 KB 限制）、最多 10 个对象标签、1 MiB 注释，以及用于分析查询的 S3 Metadata Iceberg 表。
 - 掌握 `RECORD_BASED_STRUCTURE_METADATA` 的规则：符合 RFC4180 标准的 UTF-8 CSV（带标题行）、单个 `contentFields` 列、`fieldsToInclude` 与 `fieldsToExclude` 的冲突行为，以及 CSV 元数据列以字符串形式存储。
 - 了解何时使用直接文件摄取/删除，何时使用完整的数据源同步，以保持向量存储的最新状态。
 - 掌握两种 `customTransformationConfiguration`（`POST_CHUNKING`）Lambda 模式：配合 `no chunking` 的自定义分块，与配合原生分块的块级 `contentMetadata` 增强。
@@ -235,7 +239,7 @@ Bedrock 知识库支持的非结构化数据源包括 Amazon S3、Confluence、C
 
 ## 总结
 
-- Amazon S3 提供 `x-amz-meta-` 用户定义标头、可变的对象标签、1 MB UTF-8 注释，以及 S3 Metadata Iceberg 表，用于组织和发现源文件。
+- Amazon S3 提供 `x-amz-meta-` 用户定义标头、可变的对象标签、1 MiB UTF-8 注释，以及 S3 Metadata Iceberg 表，用于组织和发现源文件。
 - Bedrock 知识库通过边车 `.metadata.json` 文件（支持四种带类型格式）或 `fileName.csv.metadata.json`（`RECORD_BASED_STRUCTURE_METADATA`，适用于单内容列 CSV）附加可筛选的元数据。
 - 通过同步数据源的新增、修改和删除，或在受支持的数据源上使用直接文件摄取与删除，保持向量存储的准确性。
 - 结合中间 S3 存储的 `POST_CHUNKING` 自定义转换 Lambda，可以实现自定义文档切分，或覆盖文件级属性的块级元数据。

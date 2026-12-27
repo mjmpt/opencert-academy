@@ -21,7 +21,7 @@ explanation:
   wrong:
     a: "row is the inner loop variable, so it cannot select the column."
     b: "matrix is the list being read, not a loop index."
-    d: "j is never defined in this expression, so Python cannot evaluate it."
+    d: "Using j binds the column index to j but leaves i undefined in row[i]."
 sources:
   - url: https://docs.python.org/3/tutorial/datastructures.html
     title: "Data Structures (Python tutorial)"

@@ -6,14 +6,12 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer examines a diamond hierarchy:
-```
-class A: pass
-class B(A): pass
-class C(A): pass
-class D(B, C): pass
-```
-The team wants the lookup order that D.__mro__ reports."
+scenario: |
+  A reviewer examines a diamond hierarchy: The team wants the lookup order that D.__mro__ reports.
+  class A: pass
+  class B(A): pass
+  class C(A): pass
+  class D(B, C): pass
 question: "Which tuple does D.__mro__ report?"
 options:
   - { id: a, text: "(D, B, C, A, object)" }

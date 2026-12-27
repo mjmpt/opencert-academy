@@ -7,14 +7,12 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   You inspect a range-based for loop intended to double every element of an array:
-  ```cpp
   int nums[3] = {2, 4, 6};
   for (int x : nums) {
       x *= 2;
   }
-  ```
 question: >
   What are the contents of nums after this loop completes?
 options:

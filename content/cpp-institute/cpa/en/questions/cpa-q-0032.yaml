@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A sentinel loop adds readings until a zero value appears in the array."
-question: "What total and final index result from this loop?\n\n```cpp\nint values[4] = {4, 0, 9, 9};\nint index = 0;\nint total = 0;\nwhile (index < 4 && values[index] != 0) {\n    total += values[index];\n    ++index;\n}\n```"
+question: "What total and final index result from this loop?\n\nint values[4] = {4, 0, 9, 9};\nint index = 0;\nint total = 0;\nwhile (index < 4 && values[index] != 0) {\n    total += values[index];\n    ++index;\n}"
 options:
   - { id: a, text: "Total 0, index 1" }
   - { id: b, text: "Total 4, index 1" }

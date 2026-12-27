@@ -7,13 +7,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   A helper function receives a vector by const reference:
-  ```cpp
   void inspect_buffer(const std::vector<int>& values) {
       auto ptr = values.data();
   }
-  ```
 question: What is the deduced type of `ptr`?
 options:
   - { id: a, text: "`std::vector<int>::iterator`" }

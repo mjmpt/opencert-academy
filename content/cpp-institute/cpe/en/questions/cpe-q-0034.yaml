@@ -7,9 +7,8 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   A teammate writes the following function using goto:
-  ```cpp
   void check(bool flag) {
       if (flag) {
           goto finish;
@@ -18,7 +17,6 @@ scenario: >
   finish:
       std::cout << "Done\n";
   }
-  ```
 question: >
   What happens when you compile this function with a C++17 compiler?
 options:

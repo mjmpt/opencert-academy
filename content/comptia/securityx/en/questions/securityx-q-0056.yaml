@@ -6,19 +6,19 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "In a training example using IPv6 documentation addresses, an edge router evaluates an approved `2001:db8:1234::/48` route under a covering `2001:db8:1200::/40` VRP. The VRP lists `maxLength: 40`, so the router assigns the route an `Invalid` state and its configured route policy rejects it."
+scenario: "An edge router evaluates the approved IPv6 route `2001:db8:1234::/48`. The only covering VRP lists the correct origin ASN but specifies `2001:db8:1200::/40` with `maxLength: 40`. Local policy rejects the route as `Invalid`. Only this one more-specific route is planned. The prefixes are for documentation only."
 question: "Which action restores routing without weakening BGP origin validation?"
 options:
   - { id: a, text: "Disable RPKI validation permanently on all edge BGP peers" }
-  - { id: b, text: "Announce the `/24` from a different unapproved Autonomous System Number" }
+  - { id: b, text: "Announce the same `/48` from a different unapproved Autonomous System Number" }
   - { id: c, text: "Stop publishing Route Origin Authorizations for the company's address space" }
-  - { id: d, text: "Update the published ROA to authorize the planned `/48` prefix length for the legitimate ASN" }
+  - { id: d, text: "Publish a ROA for the exact approved `/48` and its legitimate origin ASN" }
 answer: [d]
 explanation:
-  correct: "The covering `/40` VRP does not permit this `/48`, so it cannot match. If the prefix and origin ASN are approved, updating the ROA to authorize the planned prefix length allows the route to match a VRP. RPKI supplies a validation state; the configured route policy determines whether to accept or reject it."
+  correct: "A `/40` with `maxLength: 40` covers the `/48` but cannot match it. A ROA for that exact `/48` and ASN supplies a matching VRP after validation and cache refresh. This avoids authorizing every `/48` under the aggregate. Local policy still decides which routes to accept."
   wrong:
     a: "Disabling validation removes useful origin state from the configured route policy and weakens the operator's protection."
-    b: "The covering VRP still does not match an unauthorized ASN, so the state remains `Invalid`."
+    b: "The `/48` would still exceed the permitted length, and the new ASN would not match either. The route remains `Invalid`."
     c: "With no covering VRP, the route becomes `NotFound`, and configured policy decides how to handle that state."
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/189/final
@@ -37,6 +37,10 @@ sources:
     title: "RFC 3849, IPv6 Address Prefix Reserved for Documentation"
     checked: 2026-12-22
     expect: ["2001:DB8::/32", "reserved prefix for use in documentation"]
+  - url: https://www.rfc-editor.org/rfc/rfc9319.html
+    title: "RFC 9319, The Use of maxLength in the Resource Public Key Infrastructure (RPKI)"
+    checked: 2026-12-27
+    expect: ["minimal ROAs"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

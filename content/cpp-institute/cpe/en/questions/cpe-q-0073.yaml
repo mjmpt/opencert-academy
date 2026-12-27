@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A colleague wrote two helper functions to update a Counter structure, one taking the structure by value and the other by reference."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n\nstruct Counter {\n    int value;\n};\n\nvoid addByValue(Counter c, int delta) {\n    c.value += delta;\n}\n\nvoid addByRef(Counter& c, int delta) {\n    c.value += delta;\n}\n\nint main() {\n    Counter cnt{10};\n    addByValue(cnt, 5);\n    addByRef(cnt, 3);\n    std::cout << cnt.value << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n\nstruct Counter {\n    int value;\n};\n\nvoid addByValue(Counter c, int delta) {\n    c.value += delta;\n}\n\nvoid addByRef(Counter& c, int delta) {\n    c.value += delta;\n}\n\nint main() {\n    Counter cnt{10};\n    addByValue(cnt, 5);\n    addByRef(cnt, 3);\n    std::cout << cnt.value << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "18" }
   - { id: b, text: "10" }

@@ -9,6 +9,10 @@ title: 메타데이터 프레임워크와 Knowledge Base의 최신 상태 유지
 summary: 문서와 CSV 메타데이터 준비, S3 객체 메타데이터 관리, 데이터 소스 동기화, AWS Lambda로 수집 사용자 지정하기를 다룹니다.
 origin: ai-draft
 sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html
+  title: "Annotating your objects"
+  checked: 2026-12-27
+  expect: ["1 MiB", "1,000 annotations"]
 - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
   title: Include metadata in a data source to improve knowledge base query
   checked: 2026-12-06
@@ -61,9 +65,9 @@ status: draft
 
 - **사용자 정의 메타데이터.** `PUT` 또는 `POST` 업로드 시 `x-amz-meta-` 접두사를 사용하여 첨부되는 키-값 쌍입니다. 키는 소문자로 저장되며, 사용자 정의 메타데이터는 8KB PUT 요청 헤더 안에서 2KB로 제한됩니다. 업로드 후에는 객체를 복사하지 않고 값을 편집할 수 없습니다. 객체 본문을 다운로드하지 않고 메타데이터를 읽으려면 `HeadObject`를 사용하십시오.
 - **객체 태그.** 파일을 정리하고 IAM 정책, 버킷 정책, S3 수명 주기 규칙, 비용 할당 보고서를 구동하기 위해 객체당 최대 10개의 변경 가능한 키-값 쌍을 사용합니다.
-- **주석.** 기본 객체를 수정하지 않고도 업로드 후에 첨부, 나열, 삭제할 수 있는, 최대 1MB의 UTF-8 텍스트로 된 이름 있는 페이로드입니다(분류 결과나 AI 생성 요약 등).
+- **주석.** 기본 객체를 수정하지 않고도 업로드 후에 첨부, 나열, 삭제할 수 있는, 주석 하나에 최대 1 MiB의 UTF-8 텍스트로 된 이름 있는 페이로드입니다(분류 결과나 AI 생성 요약 등). 객체 버전당 주석을 최대 1,000개까지 추가할 수 있습니다.
 
-대형 버킷 전체에서 메타데이터를 목록화하고 쿼리하기 위해, **S3 Metadata**는 시스템 정의 메타데이터, 사용자 지정 메타데이터(태그, 사용자 정의 헤더, 주석), 객체 업데이트/삭제 이벤트 메타데이터를 S3 테이블 버킷 안의 읽기 전용 관리형 Apache Iceberg 메타데이터 테이블로 자동 수집합니다. 이 테이블은 Amazon Athena, Amazon Redshift, AWS Quick으로 쿼리할 수 있습니다.
+대형 버킷 전체에서 메타데이터를 목록화하고 쿼리하기 위해, **S3 Metadata**는 시스템 정의 메타데이터, 사용자 지정 메타데이터(태그, 사용자 정의 헤더), 객체 업데이트/삭제 이벤트 메타데이터를 S3 테이블 버킷 안의 읽기 전용 관리형 Apache Iceberg 메타데이터 테이블로 자동 수집합니다. 이 테이블은 Amazon Athena, Amazon Redshift, AWS Quick으로 쿼리할 수 있습니다. 주석을 쿼리하려면 주석 테이블을 별도로 활성화합니다.
 
 ### CSV와 비정형 문서를 위한 Knowledge Base 메타데이터 파일
 
@@ -159,7 +163,7 @@ Bedrock Knowledge Base가 지원하는 비정형 데이터 소스에는 Amazon S
 | 메커니즘 | 범위 | 변경 가능성 또는 동작 | 가장 적합한 사용 사례 |
 |---|---|---|---|
 | S3 사용자 정의 메타데이터(`x-amz-meta-`) | 객체 업로드 헤더(최대 2KB) | 객체를 복사하지 않으면 변경 불가 | 업로드 시점의 가벼운 파일 속성 |
-| S3 객체 태그와 주석 | 최대 태그 10개, 1MB UTF-8 주석 | 복사 없이 업로드 후 변경 가능 | 접근 제어, 수명 주기, 풍부한 AI 출력 페이로드 |
+| S3 객체 태그와 주석 | 최대 태그 10개, 1 MiB UTF-8 주석 | 복사 없이 업로드 후 변경 가능 | 접근 제어, 수명 주기, 풍부한 AI 출력 페이로드 |
 | 사이드카 `.metadata.json` | 단일 S3 문서 | `STRING`, `NUMBER`, `BOOLEAN`, `STRING_LIST`, `includeForEmbedding` 지원 | PDF, HTML, 텍스트 파일의 타입이 지정된 메타데이터 |
 | `fileName.csv.metadata.json` | 여러 행으로 이루어진 CSV 파일(`RECORD_BASED_STRUCTURE_METADATA`) | `contentFields` 열 하나, 열 메타데이터는 문자열로 저장 | 수천 개의 사이드카 파일 없이 대규모 표 형식 목록 관리 |
 | 사용자 지정 변환 Lambda | 중간 S3를 통한 `POST_CHUNKING` 배치 | 사용자 지정 청킹(`no chunking`) 또는 청크 수준 메타데이터 덮어쓰기 | 청크별 특수 분할이나 섹션 수준 속성 |
@@ -227,7 +231,7 @@ Lambda 변환에서는 입력 및 출력 계약을 명확히 하고 변환을 �
 :::
 
 :::exam-lens 시험 핵심 포인트
-- S3 메타데이터의 차이를 알아야 합니다. 변경 불가능한 `x-amz-meta-` 사용자 정의 메타데이터(2KB 한도), 최대 10개의 객체 태그, 1MB 주석, 분석 쿼리를 위한 S3 Metadata Iceberg 테이블이 여기에 해당합니다.
+- S3 메타데이터의 차이를 알아야 합니다. 변경 불가능한 `x-amz-meta-` 사용자 정의 메타데이터(2KB 한도), 최대 10개의 객체 태그, 1 MiB 주석, 분석 쿼리를 위한 S3 Metadata Iceberg 테이블이 여기에 해당합니다.
 - `RECORD_BASED_STRUCTURE_METADATA` 규칙을 알아야 합니다. 헤더 행이 있는 RFC4180 UTF-8 CSV, 단일 `contentFields` 열, `fieldsToInclude`와 `fieldsToExclude` 충돌 동작, CSV 메타데이터 열의 문자열 저장이 해당합니다.
 - 벡터 스토어를 최신 상태로 유지하기 위해 파일 직접 수집/삭제를 사용할 때와 전체 데이터 소스 동기화를 사용할 때를 구별해야 합니다.
 - 두 가지 `customTransformationConfiguration`(`POST_CHUNKING`) Lambda 패턴을 알아야 합니다. `no chunking`을 사용하는 사용자 지정 청킹과, 네이티브 청킹과 함께 청크 수준 `contentMetadata`를 보강하는 방식의 차이가 여기에 해당합니다.
@@ -235,7 +239,7 @@ Lambda 변환에서는 입력 및 출력 계약을 명확히 하고 변환을 �
 
 ## 요약
 
-- Amazon S3는 `x-amz-meta-` 사용자 정의 헤더, 변경 가능한 객체 태그, 1MB UTF-8 주석, S3 Metadata Iceberg 테이블을 제공하여 원본 파일을 정리하고 찾을 수 있게 합니다.
+- Amazon S3는 `x-amz-meta-` 사용자 정의 헤더, 변경 가능한 객체 태그, 1 MiB UTF-8 주석, S3 Metadata Iceberg 테이블을 제공하여 원본 파일을 정리하고 찾을 수 있게 합니다.
 - Bedrock Knowledge Base는 사이드카 `.metadata.json` 파일(네 가지 타입 지원) 또는 단일 콘텐츠 열 CSV용 `fileName.csv.metadata.json`(`RECORD_BASED_STRUCTURE_METADATA`)을 사용하여 필터링 가능한 메타데이터를 첨부합니다.
 - 데이터 소스의 추가, 수정, 삭제를 동기화하거나, 지원되는 소스에서 파일 직접 수집과 삭제를 사용하여 벡터 스토어를 정확하게 유지하십시오.
 - 중간 S3 저장소를 사용하는 `POST_CHUNKING` 사용자 지정 변환 Lambda는 사용자 지정 문서 분할이나, 파일 수준 속성을 덮어쓰는 청크별 메타데이터를 가능하게 합니다.

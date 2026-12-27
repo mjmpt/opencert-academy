@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A status enumeration assigns an explicit starting value and then jumps."
-question: "What integer value does Level::mid hold in this definition?\n\n```cpp\nenum class Level : int { low = 2, mid, high = 9 };\n```"
+question: "What integer value does Level::mid hold in this definition?\n\nenum class Level : int { low = 2, mid, high = 9 };"
 options:
   - { id: a, text: "9" }
   - { id: b, text: "2" }

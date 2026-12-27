@@ -16,7 +16,7 @@ sources:
   - timeout
 - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
   title: Lambda quotas
-  checked: 2026-12-13
+  checked: 2026-12-27
   expect:
   - 10,240
   - environment variables
@@ -57,8 +57,8 @@ Uma função AWS Lambda é o seu código mais a sua configuração. As principai
 - **Runtime**: o ambiente de linguagem, por exemplo Python, Node.js, Java, .NET, Ruby ou um runtime personalizado. Escolha uma versão suportada e atual.
 - **Handler**: o ponto de entrada que o Lambda chama, escrito como arquivo e função, por exemplo `app.handler` (arquivo `app.py`, função `handler`). Um texto de handler errado gera o erro "unable to import module" ou "handler not found".
 - **Arquitetura**: `x86_64` ou `arm64`. A arquitetura Arm (Graviton) costuma ser mais barata por unidade de trabalho, se as suas dependências a suportarem.
-- **Memória**: de 128 MB a 10.240 MB, em passos de 1 MB. O Lambda fornece poder de CPU proporcional à memória, e uma função com 1.769 MB tem o equivalente a uma vCPU. Não existe uma configuração separada de CPU, então mais memória também significa mais CPU e mais largura de banda de rede.
-- **Timeout**: por quanto tempo uma invocação pode rodar. A página de cotas lista um máximo de 1.800 segundos (30 minutos) para uma função. O padrão de uma função nova é curto (3 segundos no console), por isso jobs longos falham até que você aumente o valor. Defina apenas o necessário. Um limite protege você de pagar por uma chamada travada.
+- **Memória**: de 128 MB a 10.240 MB, em passos de 1 MB. O Lambda fornece poder de CPU proporcional à memória, e uma função com 1.769 MB tem o equivalente a uma vCPU. Aumentar a memória por si só não garante mais largura de banda de rede.
+- **Timeout**: por quanto tempo uma invocação pode rodar. A página de cotas lista um máximo de 1.800 segundos (30 minutos) por invocação de uma Lambda Event Function sob demanda. O padrão de uma função nova é curto (3 segundos no console), por isso jobs longos falham até que você aumente o valor. Defina apenas o necessário. Um limite protege você de pagar por uma chamada travada.
 - **Armazenamento efêmero (`/tmp`)**: 512 MB por padrão, configurável até 10.240 MB. Ele é local a um ambiente de execução, não é compartilhado nem durável.
 - **Papel de execução (execution role)**: o papel do IAM que a função assume. Ele dá à função as permissões para chamar serviços da AWS. Ele também precisa da permissão para gravar logs no CloudWatch Logs, que a política básica de execução fornece.
 - **Política baseada em recurso**: controla **quem pode invocar** a função (por exemplo o S3 ou o API Gateway). Não a confunda com o papel de execução, que controla **o que a função pode fazer**.
@@ -193,12 +193,12 @@ O objeto `context` expõe o nome da função, a versão, o id da requisição e 
 
 | Configuração | Limite ou padrão a lembrar | Efeito |
 |---|---|---|
-| Memória | 128 a 10.240 MB | Define também a CPU e a rede |
-| Timeout | Até 1.800 segundos | Parada forçada de uma invocação |
+| Memória | 128 a 10.240 MB | A CPU aumenta com a memória |
+| Timeout | Até 1.800 segundos | Invocação sob demanda |
 | Variáveis de ambiente | 4 KB no total | Configuração, não é cofre de segredos |
 | Layers | Até 5 por função | Dependências compartilhadas em `/opt` |
 | `/tmp` | 512 a 10.240 MB | Não durável, não compartilhado |
-| Pacote zip | 50 MB compactado, 250 MB descompactado | Use imagem ou S3 acima disso |
+| Pacote zip | 50 MB compactado, 250 MB descompactado | Use o S3 para enviar arquivos ZIP maiores. O limite após a descompactação continua valendo. |
 | Imagem de contêiner | Até 10 GB | Enviada para o ECR |
 
 :::predict No AWS Lambda, qual outro recurso escala proporcionalmente quando você aumenta a memória configurada?

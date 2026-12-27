@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "You want to double the score of every Player stored in a std::vector<Player> using a range-based for loop."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <vector>\n\nstruct Player {\n    int score;\n};\n\nint main() {\n    std::vector<Player> team{{10}, {20}};\n    for (auto p : team) {\n        p.score *= 2;\n    }\n    std::cout << team[0].score << \" \" << team[1].score << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n#include <vector>\n\nstruct Player {\n    int score;\n};\n\nint main() {\n    std::vector<Player> team{{10}, {20}};\n    for (auto p : team) {\n        p.score *= 2;\n    }\n    std::cout << team[0].score << \" \" << team[1].score << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "10 20" }
   - { id: b, text: "20 20" }

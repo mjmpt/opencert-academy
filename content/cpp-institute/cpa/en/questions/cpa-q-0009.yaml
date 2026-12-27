@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A stock label has three bands decided by two threshold tests."
-question: "What label is selected when stock is 6?\n\n```cpp\nstd::string label = stock < 3 ? \"Low\" : (stock < 15 ? \"Ready\" : \"Bulk\");\n```"
+question: "What label is selected when stock is 6?\n\nstd::string label = stock < 3 ? \"Low\" : (stock < 15 ? \"Ready\" : \"Bulk\");"
 options:
   - { id: a, text: "Bulk" }
   - { id: b, text: "Ready" }

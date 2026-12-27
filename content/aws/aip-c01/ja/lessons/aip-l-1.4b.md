@@ -9,6 +9,10 @@ title: メタデータの仕組みと Knowledge Base を最新に保つこと
 summary: ドキュメントと CSV のメタデータを準備し、S3 オブジェクトのメタデータを管理し、データソースを同期して、AWS Lambda で取り込みをカスタマイズします。
 origin: ai-draft
 sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html
+  title: "Annotating your objects"
+  checked: 2026-12-27
+  expect: ["1 MiB", "1,000 annotations"]
 - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
   title: Include metadata in a data source to improve knowledge base query
   checked: 2026-12-06
@@ -61,9 +65,9 @@ status: draft
 
 - **ユーザー定義メタデータ。** `x-amz-meta-` のプレフィックスを使い、`PUT` または `POST` のアップロード時に付与されるキーと値のペアです。キーは小文字で保存され、ユーザー定義のメタデータは 8 KB の PUT リクエストヘッダー内で 2 KB に制限されます。また、オブジェクトをコピーしない限り、アップロード後に値を編集することはできません。オブジェクトの本体をダウンロードせずにメタデータを読むには `HeadObject` を使います。
 - **オブジェクトタグ。** オブジェクトごとに最大 10 組の変更可能なキーと値のペアを持ち、ファイルを整理したり、IAM ポリシー、バケットポリシー、S3 ライフサイクルのルール、コスト配分レポートを動かしたりするために使います。
-- **アノテーション。** 最大 1 MB の UTF-8 テキストの名前付きペイロード（分類結果や AI が生成した要約など）です。基盤となるオブジェクトを変更せずに、アップロード後に付与、一覧表示、または削除できます。
+- **アノテーション。** オブジェクトの各バージョンに最大 1,000 個まで付けられます。1 個につき最大 1 MiB の UTF-8 テキストの名前付きペイロード（分類結果や AI が生成した要約など）です。基盤となるオブジェクトを変更せずに、アップロード後に付与、一覧表示、または削除できます。
 
-大規模なバケット全体のメタデータを一覧化してクエリするため、**S3 Metadata** は、システム定義のメタデータ、カスタムメタデータ（タグ、ユーザー定義のヘッダー、アノテーション）、オブジェクトの更新と削除のイベントのメタデータを、S3 テーブルバケット内の読み取り専用のマネージド Apache Iceberg メタデータテーブルに自動的に取り込みます。これらは Amazon Athena、Amazon Redshift、AWS Quick を通じてクエリできます。
+大規模なバケット全体のメタデータを一覧化してクエリするため、**S3 Metadata** は、システム定義のメタデータ、カスタムメタデータ（タグ、ユーザー定義のヘッダー）、オブジェクトの更新と削除のイベントのメタデータを、S3 テーブルバケット内の読み取り専用のマネージド Apache Iceberg メタデータテーブルに自動的に取り込みます。これらは Amazon Athena、Amazon Redshift、AWS Quick を通じてクエリできます。アノテーションを検索するには、アノテーションテーブルを別途有効にします。
 
 ### CSV と非構造化ドキュメントのための Knowledge Base メタデータファイル
 
@@ -159,7 +163,7 @@ Bedrock Knowledge Base がサポートする非構造化データソースには
 | 仕組み | 範囲 | 可変性または挙動 | 最適な用途 |
 |---|---|---|---|
 | S3 のユーザー定義メタデータ（`x-amz-meta-`） | オブジェクトのアップロードヘッダー（最大 2 KB） | オブジェクトをコピーしない限り変更不可 | 軽量なアップロード時のファイル属性 |
-| S3 のオブジェクトタグとアノテーション | 最大 10 個のタグ。1 MB の UTF-8 アノテーション | アップロード後、コピーせずに変更可能 | アクセス制御、ライフサイクル、リッチな AI 出力のペイロード |
+| S3 のオブジェクトタグとアノテーション | 最大 10 個のタグ。1 MiB の UTF-8 アノテーション | アップロード後、コピーせずに変更可能 | アクセス制御、ライフサイクル、リッチな AI 出力のペイロード |
 | サイドカーの `.metadata.json` | 単一の S3 ドキュメント | `STRING`、`NUMBER`、`BOOLEAN`、`STRING_LIST`、`includeForEmbedding` をサポート | PDF、HTML、テキストファイルの型付きメタデータ |
 | `fileName.csv.metadata.json` | 複数行の CSV ファイル（`RECORD_BASED_STRUCTURE_METADATA`） | 1 つの `contentFields` 列。列のメタデータは文字列として保存 | 何千ものサイドカーファイルなしで、大規模な表形式の掲載情報を扱う |
 | カスタム変換の Lambda | 中間の S3 を経由する `POST_CHUNKING` のバッチ | カスタムのチャンク化（`no chunking`）またはチャンクレベルのメタデータによる上書き | 特殊な分割、またはチャンクごとのセクションレベルの属性 |
@@ -227,7 +231,7 @@ Lambda の変換処理では、入力と出力の契約を明確にし、同じ�
 :::
 
 :::exam-lens 試験のポイント
-- S3 のメタデータの違いを知る。変更不可の `x-amz-meta-` ユーザー定義メタデータ（2 KB の上限）、最大 10 個のオブジェクトタグ、1 MB のアノテーション、分析クエリ用の S3 Metadata の Iceberg テーブル。
+- S3 のメタデータの違いを知る。変更不可の `x-amz-meta-` ユーザー定義メタデータ（2 KB の上限）、最大 10 個のオブジェクトタグ、1 MiB のアノテーション、分析クエリ用の S3 Metadata の Iceberg テーブル。
 - `RECORD_BASED_STRUCTURE_METADATA` のルールを知る。ヘッダー行を持つ RFC4180 準拠の UTF-8 CSV、単一の `contentFields` 列、`fieldsToInclude` と `fieldsToExclude` の競合時の挙動、CSV のメタデータ列における文字列の保存。
 - ベクトルストアを最新に保つため、ファイルの直接の取り込みや削除と、データソースの完全な同期のどちらを使うべきかを知る。
 - 2 つの `customTransformationConfiguration`（`POST_CHUNKING`）の Lambda パターンを知る。`no chunking` によるカスタムのチャンク化と、ネイティブのチャンク化によるチャンクレベルの `contentMetadata` の拡張。
@@ -235,7 +239,7 @@ Lambda の変換処理では、入力と出力の契約を明確にし、同じ�
 
 ## まとめ
 
-- Amazon S3 は、ソースファイルを整理して見つけるために、`x-amz-meta-` のユーザー定義ヘッダー、変更可能なオブジェクトタグ、1 MB の UTF-8 アノテーション、S3 Metadata の Iceberg テーブルを提供します。
+- Amazon S3 は、ソースファイルを整理して見つけるために、`x-amz-meta-` のユーザー定義ヘッダー、変更可能なオブジェクトタグ、1 MiB の UTF-8 アノテーション、S3 Metadata の Iceberg テーブルを提供します。
 - Bedrock Knowledge Base は、サイドカーの `.metadata.json` ファイル（4 種類の型付き形式をサポート）、または単一のコンテンツ列を持つ CSV 用の `fileName.csv.metadata.json`（`RECORD_BASED_STRUCTURE_METADATA`）を使って、フィルタリング可能なメタデータを付与します。
 - データソースの追加、変更、削除を同期するか、サポートされているソースでファイルの直接の取り込みと削除を使うことで、ベクトルストアを正確に保ちます。
 - 中間の S3 ストレージを伴う `POST_CHUNKING` のカスタム変換 Lambda により、ファイルレベルの属性を上書きする、カスタムのドキュメント分割やチャンクごとのメタデータが可能になります。

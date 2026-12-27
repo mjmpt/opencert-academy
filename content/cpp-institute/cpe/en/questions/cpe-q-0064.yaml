@@ -7,13 +7,11 @@ type: fill
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   `Device` is a polymorphic base class with a `virtual` destructor, and `Sensor` inherits publicly from `Device`. You want to perform a runtime-checked downcast from `Device* dev` that returns `nullptr` if `dev` does not actually point to a `Sensor`:
-  ```cpp
   if (Sensor* sp = ____<Sensor*>(dev)) {
       std::cout << sp->read_celsius() << '\n';
   }
-  ```
 question: Fill in the blank with the C++ cast operator that performs a runtime-checked polymorphic downcast.
 options:
   - { id: a, text: "static_cast" }

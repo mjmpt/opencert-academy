@@ -7,11 +7,9 @@ type: fill
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   A C library function has the signature `void process_samples(const double* buf, std::size_t count);`. You want to pass the contiguous buffer of `std::vector<double> readings` directly to this function without copying:
-  ```cpp
   process_samples(readings.____(), readings.size());
-  ```
 question: Fill in the blank with the `std::vector` member function name that returns a pointer to the underlying array.
 options:
   - { id: a, text: "begin" }

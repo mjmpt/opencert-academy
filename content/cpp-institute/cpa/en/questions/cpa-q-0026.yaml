@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A mixed signed and unsigned comparison is traced for a report."
-question: "What bool value does this comparison produce?\n\n```cpp\nbool result = (-1 < 1u);\n```"
+question: "What bool value does this comparison produce?\n\nbool result = (-1 < 1u);"
 options:
   - { id: a, text: "true" }
   - { id: b, text: "Implementation defined true" }

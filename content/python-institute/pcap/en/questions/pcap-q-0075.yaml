@@ -6,15 +6,14 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class P:
-    def __init__(self):
-        self.a = 1
+scenario: |
+  A reviewer reads this code:
+  class P:
+      def __init__(self):
+          self.a = 1
 
-p = P()
-print(vars(p))
-```"
+  p = P()
+  print(vars(p))
 question: "What does the program print?"
 options:
   - { id: a, text: "{'a': 1}" }

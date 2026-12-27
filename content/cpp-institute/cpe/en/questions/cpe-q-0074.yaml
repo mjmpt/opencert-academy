@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "You hold a pointer to a Rectangle structure that contains a nested Point structure named origin."
-question: "Fill in the blank to print the x coordinate of the nested origin member through the pointer ptr:\n\n```cpp\nstruct Point {\n    int x;\n    int y;\n};\n\nstruct Rectangle {\n    Point origin;\n    int width;\n};\n\nRectangle rect{{12, 20}, 50};\nRectangle* ptr = &rect;\nstd::cout << ptr->____ << \"\\n\";\n```"
+question: "Fill in the blank to print the x coordinate of the nested origin member through the pointer ptr:\n\nstruct Point {\n    int x;\n    int y;\n};\n\nstruct Rectangle {\n    Point origin;\n    int width;\n};\n\nRectangle rect{{12, 20}, 50};\nRectangle* ptr = &rect;\nstd::cout << ptr->____ << \"\\n\";"
 options:
   - { id: a, text: "origin.x" }
   - { id: b, text: "*origin.x" }

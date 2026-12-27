@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A readings list starts empty and receives three appended values."
-question: "What does readings.size() return after this code?\n\n```cpp\nstd::vector<int> readings;\nreadings.push_back(5);\nreadings.push_back(9);\nreadings.push_back(2);\n```"
+question: "What does readings.size() return after this code?\n\nstd::vector<int> readings;\nreadings.push_back(5);\nreadings.push_back(9);\nreadings.push_back(2);"
 options:
   - { id: a, text: "0" }
   - { id: b, text: "3" }

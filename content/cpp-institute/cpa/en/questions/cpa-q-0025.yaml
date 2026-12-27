@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "An average is computed from a double total and an int count, then stored into an int."
-question: "What value lands in stored by this code?\n\n```cpp\ndouble total = 9.0;\nint count = 2;\nint stored = total / count;\n```"
+question: "What value lands in stored by this code?\n\ndouble total = 9.0;\nint count = 2;\nint stored = total / count;"
 options:
   - { id: a, text: "4.5" }
   - { id: b, text: "4" }

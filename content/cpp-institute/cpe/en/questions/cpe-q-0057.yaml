@@ -7,16 +7,14 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: |
-  Review the following code snippet:
-  ```cpp
+scenario: |-
+  Assume at least one push_back call in this loop reallocates the vector's storage:
   std::vector<int> v = {1, 2};
   int* p = v.data();
   for (int i = 0; i < 50; ++i) {
       v.push_back(i);
   }
   std::cout << *p << '\n';
-  ```
 question: What is the problem with reading `*p` after the `for` loop?
 options:
   - { id: a, text: "Reallocation during `push_back()` invalidated `p`, so `*p` dereferences a dangling pointer and causes undefined behavior." }
@@ -26,7 +24,7 @@ options:
 answer:
   - a
 explanation:
-  correct: "When `push_back()` causes `v.size()` to exceed `v.capacity()`, the vector allocates a new heap buffer, moves the elements, and frees the old buffer. The saved pointer `p` still points to the freed buffer, making `*p` undefined behavior."
+  correct: "An insertion that would exceed the current capacity forces reallocation. That invalidates the saved pointer `p`, so dereferencing it has undefined behavior. Without reallocation, appending elements would leave the pointer to the first element valid."
   wrong:
     b: "`std::vector` has no awareness of saved raw pointers and does not throw `std::length_error` on normal growth."
     c: "On a non-empty vector `{1, 2}`, `v.data()` returns a valid pointer to `v[0]`, not `nullptr`."
@@ -34,9 +32,9 @@ explanation:
 sources:
   - url: https://learn.microsoft.com/en-us/cpp/standard-library/vector-class
     title: Microsoft Learn vector class reference
-    checked: 2026-12-08
+    checked: 2026-12-27
     expect:
-      - vector
+      - Vector reallocation
       - data
 review:
   expert:

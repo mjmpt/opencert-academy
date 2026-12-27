@@ -6,16 +6,15 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Dog:
-    kind = 'canine'
-    def __init__(self, name):
-        self.name = name
+scenario: |
+  A reviewer reads this code:
+  class Dog:
+      kind = 'canine'
+      def __init__(self, name):
+          self.name = name
 
-d = Dog('Rex')
-print(type(d).__name__)
-```"
+  d = Dog('Rex')
+  print(type(d).__name__)
 question: "What does the print call show?"
 options:
   - { id: a, text: "Rex" }

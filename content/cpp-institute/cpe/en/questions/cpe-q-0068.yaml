@@ -7,12 +7,10 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   A code reviewer recommends writing:
-  ```cpp
   delete item;
   item = nullptr;
-  ```
 question: Why is setting `item = nullptr;` after `delete item;` a good defensive practice?
 options:
   - { id: a, text: "Without `item = nullptr;`, `delete item;` throws a `std::runtime_error`." }

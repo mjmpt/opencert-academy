@@ -6,7 +6,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A script counts passes: for i in range(3): for j in range(2): count += 1, with count starting at 0."
+scenario: |
+  count = 0
+  for i in range(3):
+      for j in range(2):
+          count += 1
 question: "What is count at the end?"
 options:
   - { id: a, text: "2" }

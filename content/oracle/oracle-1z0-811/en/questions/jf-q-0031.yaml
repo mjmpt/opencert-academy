@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "Priya notices her new file compiles with `String`, `Math`, and `System` even though she wrote zero `import` statements."
-question: "Which two packages does the Java compiler automatically import for every source file?"
+question: "Which pair of packages can supply unambiguous top-level type names without an explicit import or a qualified name in this Java 8 file?"
 options:
   - { id: a, text: "`java.util` and `java.io`" }
   - { id: b, text: "`java.lang` and `java.awt`" }
@@ -15,16 +15,24 @@ options:
   - { id: d, text: "`java.lang` and the current package" }
 answer: [d]
 explanation:
-  correct: "For convenience, the compiler automatically imports both the java.lang package and the current package containing the source file."
+  correct: "Public types in java.lang are implicitly imported. Top-level types in the current package are already in scope. All three examples come from java.lang."
   wrong:
-    a: "Both java.util and java.io must be explicitly imported when used."
-    b: "java.awt is not imported automatically; only java.lang and the current package are."
-    c: "java.math must be imported explicitly; Math itself is in java.lang."
+    a: "Neither package is automatically available here. Use an import or a qualified name such as java.io.File."
+    b: "The implicit import covers java.lang, not java.awt."
+    c: "Math is in java.lang. To use java.math.BigDecimal here, import it or qualify its name."
 sources:
   - url: https://docs.oracle.com/javase/tutorial/java/package/usepkgs.html
     title: "Using Package Members (Oracle)"
     checked: 2026-12-06
     expect: ["automatically imports two entire packages"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-6.html
+    title: "Java SE 8 Language Specification, 6.3 Scope of a Declaration (Oracle)"
+    checked: 2026-12-27
+    expect: ["scope of a top level type"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-7.html
+    title: "Java SE 8 Language Specification, 7 Packages (Oracle)"
+    checked: 2026-12-27
+    expect: ["implicitly imports"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

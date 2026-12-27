@@ -6,7 +6,7 @@ type: multi
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A team discusses global variables in functions."
+scenario: "A team discusses a function defined at module level. It has no nested functions."
 question: "Which TWO statements are true?"
 options:
   - { id: a, text: "A function can read a global variable without any declaration" }
@@ -15,9 +15,9 @@ options:
   - { id: d, text: "Using many globals makes functions easier to test" }
 answer: [a, b]
 explanation:
-  correct: "Reading needs no declaration, and assignment is local by default. Locals vanish after the call."
+  correct: "Reading needs no declaration, and assignment is local by default. The caller cannot access a local by its name in the function."
   wrong:
-    c: "Local names disappear when the call ends."
+    c: "A local name is not added to the caller’s scope."
     d: "It makes functions depend on hidden state."
 sources:
   - url: https://docs.python.org/3/reference/executionmodel.html

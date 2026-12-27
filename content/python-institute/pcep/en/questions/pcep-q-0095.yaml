@@ -15,7 +15,7 @@ options:
   - { id: d, text: "disk" }
 answer: [d]
 explanation:
-  correct: "String methods return new strings and never change the original. The result must be assigned."
+  correct: "upper() returns an uppercase copy. The script discards that copy, so word still holds the original string."
   wrong:
     a: "The result of upper() was not stored."
     b: "upper does not capitalize only the first letter."

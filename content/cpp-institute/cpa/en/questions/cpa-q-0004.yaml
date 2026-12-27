@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A sensor average uses integer division and remainder on a negative correction value."
-question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    std::cout << -7 / 2 << std::endl;\n    std::cout << -7 % 2 << std::endl;\n    return 0;\n}\n```"
+question: "What does this program print?\n\n#include <iostream>\nint main() {\n    std::cout << -7 / 2 << std::endl;\n    std::cout << -7 % 2 << std::endl;\n    return 0;\n}"
 options:
   - { id: a, text: "-3 and -1" }
   - { id: b, text: "-4 and 1" }

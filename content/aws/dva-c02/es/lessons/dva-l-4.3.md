@@ -29,7 +29,7 @@ La caché de API Gateway se aplica por defecto a los métodos `GET` cuando la ac
 
 ### Memoria y CPU de Lambda
 
-Lambda asigna a una función CPU en proporción a su ajuste de memoria (de 128 MB a 10.240 MB). Una función limitada por CPU que tarda 1.000 ms con 512 MB puede tardar 400 ms con 1.536 MB, lo que puede costar lo mismo o menos, porque paga memoria multiplicada por duración. Ajuste con pruebas reales o con Compute Optimizer. La arquitectura `arm64` (AWS Graviton) suele dar mejor relación precio-rendimiento para el mismo código.
+Lambda asigna a una función CPU en proporción a su ajuste de memoria (de 128 MB a 10.240 MB). Una función limitada por CPU que tarda 1.000 ms con 512 MB puede tardar 300 ms con 1.536 MB, lo que puede costar lo mismo o menos, porque paga memoria multiplicada por duración. Ajuste con pruebas reales o con Compute Optimizer. La arquitectura `arm64` (AWS Graviton) suele dar mejor relación precio-rendimiento para el mismo código.
 
 ### Arranques en frío y concurrencia
 

@@ -6,13 +6,12 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A script runs this code:
-```
-class Account:
-    pass
-x = Account()
-y = x
-```"
+scenario: |
+  A script runs this code:
+  class Account:
+      pass
+  x = Account()
+  y = x
 question: "How many instance objects of Account exist after these lines run?"
 options:
   - { id: a, text: "1" }

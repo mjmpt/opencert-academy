@@ -6,13 +6,12 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-def make(name, size=1):
-    return name, size
+scenario: |
+  A reviewer reads this code:
+  def make(name, size=1):
+      return name, size
 
-print(make(size=3, name='a'))
-```"
+  print(make(size=3, name='a'))
 question: "What does the program print?"
 options:
   - { id: a, text: "('a', 3)" }

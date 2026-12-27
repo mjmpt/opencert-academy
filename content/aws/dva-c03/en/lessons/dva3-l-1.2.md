@@ -14,7 +14,7 @@ sources:
     expect: ["memory", "timeout"]
   - url: https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html
     title: "Lambda quotas"
-    checked: 2026-12-13
+    checked: 2026-12-27
     expect: ["10,240", "environment variables"]
   - url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html
     title: "Using Lambda environment variables"
@@ -51,8 +51,8 @@ An AWS Lambda function is your code plus its configuration. The main settings:
 - **Runtime**: the language environment, for example Python, Node.js, Java, .NET, Ruby, or a custom runtime. Choose a supported, current version.
 - **Handler**: the entry point Lambda calls, written as file and function, for example `app.handler` (file `app.py`, function `handler`). A wrong handler string gives an "unable to import module" or "handler not found" error.
 - **Architecture**: `x86_64` or `arm64`. Arm (Graviton) is usually cheaper per unit of work if your dependencies support it.
-- **Memory**: 128 MB to 10,240 MB in 1 MB steps. Lambda gives CPU power in proportion to memory, and a function with 1,769 MB has the equivalent of one vCPU. There is no separate CPU setting, so more memory also means more CPU and more network throughput.
-- **Timeout**: how long one invocation may run. The quotas page lists a maximum of 1,800 seconds (30 minutes) for a standard function invocation. The default for a new function is short (3 seconds in the console), which is why long jobs fail until you raise it. Set it only as high as needed. A bound protects you from paying for a stuck call.
+- **Memory**: 128 MB to 10,240 MB in 1 MB steps. Lambda gives CPU power in proportion to memory, and a function with 1,769 MB has the equivalent of one vCPU. More memory alone does not guarantee more network bandwidth.
+- **Timeout**: how long one invocation may run. The quotas page lists a maximum of 1,800 seconds (30 minutes) for an on-demand Lambda Event Function invocation. The default for a new function is short (3 seconds in the console), which is why long jobs fail until you raise it. Set it only as high as needed. A bound protects you from paying for a stuck call.
 - **Ephemeral storage (`/tmp`)**: 512 MB by default, configurable up to 10,240 MB. It is local to one execution environment and is not shared or durable.
 - **Execution role**: the IAM role that the function assumes. It gives the function its permissions to call AWS services. It also needs the permission to write logs to CloudWatch Logs, which the basic execution policy provides.
 - **Resource-based policy**: controls **who may invoke** the function (for example S3 or API Gateway). Do not confuse it with the execution role, which controls **what the function may do**.
@@ -187,12 +187,12 @@ The `context` object exposes the function name, version, request id and `get_rem
 
 | Setting | Limit or default to remember | Effect |
 |---|---|---|
-| Memory | 128 to 10,240 MB | Sets CPU and network too |
-| Timeout | Up to 1,800 seconds | Hard stop of one invocation |
+| Memory | 128 to 10,240 MB | CPU scales with memory |
+| Timeout | Up to 1,800 seconds | On-demand invocation |
 | Environment variables | 4 KB in total | Configuration, not a secret store |
 | Layers | Up to 5 per function | Shared dependencies in `/opt` |
 | `/tmp` | 512 to 10,240 MB | Not durable, not shared |
-| Zip package | 50 MB zipped, 250 MB unzipped | Use an image or S3 above that |
+| Zip package | 50 MB zipped, 250 MB unzipped | Use S3 for larger ZIP uploads. The unzipped limit still applies. |
 | Container image | Up to 10 GB | Pushed to ECR |
 
 :::predict In AWS Lambda, what resource also scales proportionally when you increase configured memory?

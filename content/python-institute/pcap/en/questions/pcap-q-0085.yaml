@@ -6,17 +6,16 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class A:
-    kind = 'base'
+scenario: |
+  A reviewer reads this code:
+  class A:
+      kind = 'base'
 
-class B(A):
-    pass
+  class B(A):
+      pass
 
-B.kind = 'child'
-print(A.kind, B.kind)
-```"
+  B.kind = 'child'
+  print(A.kind, B.kind)
 question: "What does the program print?"
 options:
   - { id: a, text: "base child" }

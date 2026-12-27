@@ -53,7 +53,7 @@ Each module has a `__name__` attribute. When Python imports the file, `__name__`
 
 ```python
 if __name__ == "__main__":
-    # code that runs only when the file is run as a script
+    print("Running sizes.py as a script")
 ```
 
 The block runs for direct execution and does not run when another file imports the module. This lets one file act as a library and as a tool.

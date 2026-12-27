@@ -7,9 +7,8 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   Examine the following switch statement where break is omitted on some cases:
-  ```cpp
   int code = 2;
   switch (code) {
       case 1:
@@ -22,7 +21,6 @@ scenario: >
       default:
           std::cout << "D";
   }
-  ```
 question: >
   What does this code print?
 options:

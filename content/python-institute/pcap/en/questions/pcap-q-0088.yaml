@@ -6,26 +6,25 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer studies a diamond hierarchy where each class calls super():
-```
-class A:
-    def hi(self):
-        return ['A']
+scenario: |
+  A reviewer studies a diamond hierarchy where each class calls super():
+  class A:
+      def hi(self):
+          return ['A']
 
-class B(A):
-    def hi(self):
-        return ['B'] + super().hi()
+  class B(A):
+      def hi(self):
+          return ['B'] + super().hi()
 
-class C(A):
-    def hi(self):
-        return ['C'] + super().hi()
+  class C(A):
+      def hi(self):
+          return ['C'] + super().hi()
 
-class D(B, C):
-    def hi(self):
-        return ['D'] + super().hi()
+  class D(B, C):
+      def hi(self):
+          return ['D'] + super().hi()
 
-print(D().hi())
-```"
+  print(D().hi())
 question: "What does the program print?"
 options:
   - { id: a, text: "['D', 'B', 'C', 'A']" }

@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A billing helper computes a fee in one expression and a reviewer questions the result."
-question: "What does this program print?\n\n```cpp\n#include <iostream>\nint main() {\n    int r = 2 + 3 * 4;\n    std::cout << r << std::endl;\n    return 0;\n}\n```"
+question: "What does this program print?\n\n#include <iostream>\nint main() {\n    int r = 2 + 3 * 4;\n    std::cout << r << std::endl;\n    return 0;\n}"
 options:
   - { id: a, text: "24" }
   - { id: b, text: "20" }
@@ -17,7 +17,7 @@ answer: [d]
 explanation:
   correct: "Multiplication binds tighter, so the expression is 2 plus 12, which is 14."
   wrong:
-    a: "24 would require multiplying the sum by 4, which no precedence rule here produces."
+    a: "Multiplication gives 12. Doubling that would give 24, but the expression adds 2 instead."
     b: "20 would follow from grouping the addition first, but multiplication binds tighter than addition."
     c: "9 would come from adding 2 and 3 and then adding 4, an operation sequence the expression does not contain."
 sources:

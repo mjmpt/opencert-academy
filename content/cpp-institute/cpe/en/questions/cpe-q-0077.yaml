@@ -8,7 +8,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "You store product records in a std::vector<Product> and update the second element's price by index."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Product {\n    std::string name;\n    int price;\n};\n\nint main() {\n    std::vector<Product> items;\n    items.push_back({\"Pen\", 2});\n    items.push_back({\"Book\", 15});\n    items[1].price += 5;\n    std::cout << items.size() << \" \" << items[1].name << \" \" << items[1].price << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Product {\n    std::string name;\n    int price;\n};\n\nint main() {\n    std::vector<Product> items;\n    items.push_back({\"Pen\", 2});\n    items.push_back({\"Book\", 15});\n    items[1].price += 5;\n    std::cout << items.size() << \" \" << items[1].name << \" \" << items[1].price << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "2 Pen 7" }
   - { id: b, text: "2 Book 15" }

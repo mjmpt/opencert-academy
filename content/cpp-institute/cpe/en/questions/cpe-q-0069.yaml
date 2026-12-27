@@ -7,16 +7,14 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   Examine the following function:
-  ```cpp
   void run_step() {
       int* p = new int(10);
       p = new int(20);
       delete p;
       p = nullptr;
   }
-  ```
 question: What memory defect occurs when `run_step()` executes?
 options:
   - { id: a, text: "A memory leak occurs because the first `int(10)` allocation is overwritten and never freed." }

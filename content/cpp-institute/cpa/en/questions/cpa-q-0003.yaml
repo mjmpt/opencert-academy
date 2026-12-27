@@ -7,7 +7,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "A trace exercise mixes subtraction, multiplication and addition in one stored expression."
-question: "What value is stored in result by this code?\n\n```cpp\nint result = 10-4 * 2 + 1;\n```"
+question: "What value is stored in result by this code?\n\nint result = 10-4 * 2 + 1;"
 options:
   - { id: a, text: "9" }
   - { id: b, text: "3" }

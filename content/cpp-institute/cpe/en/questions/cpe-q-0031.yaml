@@ -7,9 +7,8 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   Consider the following nested loop:
-  ```cpp
   int count = 0;
   for (int i = 0; i < 3; ++i) {
       for (int j = 0; j < 4; ++j) {
@@ -19,7 +18,6 @@ scenario: >
           ++count;
       }
   }
-  ```
 question: >
   What is the final value of count?
 options:

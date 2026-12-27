@@ -7,9 +7,8 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   A junior developer writes nested conditional checks without curly braces to control a cooling fan:
-  ```cpp
   int temp = 80;
   bool armed = false;
   if (armed)
@@ -17,7 +16,6 @@ scenario: >
           std::cout << "Fan ON";
   else
       std::cout << "System Disarmed";
-  ```
 question: >
   What is the output when this code executes?
 options:

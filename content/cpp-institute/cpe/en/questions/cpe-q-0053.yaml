@@ -7,11 +7,9 @@ type: fill
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   You want to read element `idx` from `std::vector<int> scores` inside a `try` block so that an invalid index throws `std::out_of_range` instead of causing undefined behavior:
-  ```cpp
   int value = scores.____(idx);
-  ```
 question: Fill in the blank with the `std::vector` member function name that performs bounds checking.
 options:
   - { id: a, text: "at" }

@@ -6,11 +6,10 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A validator reads this code:
-```
-code = 'A1'
-print(code.isalpha(), code.isalnum())
-```"
+scenario: |
+  A validator reads this code:
+  code = 'A1'
+  print(code.isalpha(), code.isalnum())
 question: "What does the program print?"
 options:
   - { id: a, text: "True True" }

@@ -7,9 +7,8 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   Consider the following function:
-  ```cpp
   int maxPositive(int a, int b) {
       if (a > 0 && a >= b) {
           return a;
@@ -18,7 +17,6 @@ scenario: >
           return b;
       }
   }
-  ```
 question: >
   What happens according to the C++ standard if `maxPositive(-2, -5)` is called?
 options:

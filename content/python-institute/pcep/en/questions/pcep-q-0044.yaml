@@ -6,7 +6,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A script runs: count = 3, then while count > 0: print(count) and count -= 1."
+scenario: |
+  count = 3
+  while count > 0:
+      print(count)
+      count -= 1
 question: "What is printed?"
 options:
   - { id: a, text: "3, 2, 1, each on its own line" }

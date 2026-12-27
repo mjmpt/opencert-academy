@@ -6,12 +6,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code in a pull request:
-```
-name = 'alpha'
-name.upper()
-print(name)
-```"
+scenario: |
+  A reviewer reads this code in a pull request:
+  name = 'alpha'
+  name.upper()
+  print(name)
 question: "What does the print call show?"
 options:
   - { id: a, text: "ALPHA" }

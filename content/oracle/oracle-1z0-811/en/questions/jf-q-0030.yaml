@@ -6,7 +6,7 @@ type: fill
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Priya simplifies repeated calls to `Math.PI` by using a static import for that member."
+scenario: "Priya simplifies repeated references to `Math.PI` by using a static import for that member."
 question: "To statically import `PI` from `Math`, the keyword after `import` is ____."
 options:
   - { id: a, text: "final" }

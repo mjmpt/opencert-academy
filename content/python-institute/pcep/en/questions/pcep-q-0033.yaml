@@ -6,7 +6,13 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A script has x = 5, then if x > 3: print(\"A\") else: print(\"B\"), then a last line print(\"C\") that is not indented."
+scenario: |
+  x = 5
+  if x > 3:
+      print("A")
+  else:
+      print("B")
+  print("C")
 question: "What does it print?"
 options:
   - { id: a, text: "A only" }

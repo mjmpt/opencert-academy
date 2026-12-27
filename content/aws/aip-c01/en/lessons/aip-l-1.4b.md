@@ -8,6 +8,10 @@ title: "Metadata frameworks and keeping Knowledge Bases current"
 summary: "Preparing document and CSV metadata, managing S3 object metadata, syncing data sources, and customizing ingestion with AWS Lambda."
 origin: ai-draft
 sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html
+    title: "Annotating your objects"
+    checked: 2026-12-27
+    expect: ["1 MiB", "1,000 annotations"]
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-metadata.html
     title: "Include metadata in a data source to improve knowledge base query"
     checked: 2026-12-06
@@ -46,9 +50,9 @@ Before documents reach a Knowledge Base, Amazon S3 provides three custom object 
 
 - **User-defined metadata.** Key-value pairs attached during `PUT` or `POST` uploads using the `x-amz-meta-` prefix. Keys are stored in lowercase, user-defined metadata is limited to 2 KB within an 8 KB PUT request header, and values cannot be edited after upload without copying the object. Use `HeadObject` to read metadata without downloading object bodies.
 - **Object tags.** Up to 10 mutable key-value pairs per object used to organize files and drive IAM policies, bucket policies, S3 Lifecycle rules, and cost allocation reports.
-- **Annotations.** Named payloads of up to 1 MB of UTF-8 text (such as classification results or AI-generated summaries) that you can attach, list, or delete after upload without modifying the underlying object.
+- **Annotations.** Each object version supports up to 1,000 annotations. Each holds up to 1 MiB of UTF-8 text (such as classification results or AI-generated summaries) that you can attach, list, or delete after upload without modifying the underlying object.
 
-To inventory and query metadata across large buckets, **S3 Metadata** automatically captures system-defined metadata, custom metadata (tags, user-defined headers, annotations), and object update/delete event metadata into read-only, managed Apache Iceberg metadata tables in S3 table buckets, queryable through Amazon Athena, Amazon Redshift, and AWS Quick.
+To inventory and query metadata across large buckets, **S3 Metadata** automatically captures system-defined metadata, custom metadata (tags and user-defined headers), and object update/delete event metadata into read-only, managed Apache Iceberg metadata tables in S3 table buckets, queryable through Amazon Athena, Amazon Redshift, and AWS Quick. Enable the annotation table separately to query annotations.
 
 ### Knowledge Base metadata files for CSV and unstructured documents
 
@@ -144,7 +148,7 @@ For the neighborhood PDF guides, the Knowledge Base ingestion configuration rout
 | Mechanism | Scope | Mutability or behavior | Best use case |
 |---|---|---|---|
 | S3 user-defined metadata (`x-amz-meta-`) | Object upload header (2 KB max) | Immutable without copying object | Lightweight upload-time file attributes |
-| S3 object tags and annotations | Up to 10 tags; 1 MB UTF-8 annotations | Mutable after upload without copying | Access control, lifecycle, rich AI output payloads |
+| S3 object tags and annotations | Up to 10 tags; 1 MiB UTF-8 annotations | Mutable after upload without copying | Access control, lifecycle, rich AI output payloads |
 | Sidecar `.metadata.json` | Single S3 document | Supports `STRING`, `NUMBER`, `BOOLEAN`, `STRING_LIST`, `includeForEmbedding` | Typed metadata on PDFs, HTML, and text files |
 | `fileName.csv.metadata.json` | Multi-row CSV file (`RECORD_BASED_STRUCTURE_METADATA`) | One `contentFields` column; column metadata stored as strings | Large tabular listings without thousands of sidecar files |
 | Custom transformation Lambda | `POST_CHUNKING` batch via intermediate S3 | Custom chunking (`no chunking`) or chunk-level metadata override | Specialized splits or section-level attributes per chunk |
@@ -212,7 +216,7 @@ For Lambda transformations, keep the input and output contract explicit and make
 :::
 
 :::exam-lens Exam focus
-- Know S3 metadata distinctions: immutable `x-amz-meta-` user-defined metadata (2 KB limit), up to 10 object tags, 1 MB annotations, and S3 Metadata Iceberg tables for analytics queries.
+- Know S3 metadata distinctions: immutable `x-amz-meta-` user-defined metadata (2 KB limit), up to 10 object tags, 1 MiB annotations, and S3 Metadata Iceberg tables for analytics queries.
 - Know `RECORD_BASED_STRUCTURE_METADATA` rules: RFC4180 UTF-8 CSV with header row, single `contentFields` column, `fieldsToInclude` versus `fieldsToExclude` conflict behavior, and string storage for CSV metadata columns.
 - Know when to use direct file ingestion/deletion versus full data source syncs to keep vector stores current.
 - Know the two `customTransformationConfiguration` (`POST_CHUNKING`) Lambda patterns: custom chunking with `no chunking` versus chunk-level `contentMetadata` enrichment with native chunking.
@@ -220,7 +224,7 @@ For Lambda transformations, keep the input and output contract explicit and make
 
 ## Summary
 
-- Amazon S3 provides `x-amz-meta-` user-defined headers, mutable object tags, 1 MB UTF-8 annotations, and S3 Metadata Iceberg tables to organize and discover source files.
+- Amazon S3 provides `x-amz-meta-` user-defined headers, mutable object tags, 1 MiB UTF-8 annotations, and S3 Metadata Iceberg tables to organize and discover source files.
 - Bedrock Knowledge Bases attach filterable metadata using sidecar `.metadata.json` files (supporting four typed formats) or `fileName.csv.metadata.json` (`RECORD_BASED_STRUCTURE_METADATA`) for single-content-column CSVs.
 - Keep vector stores accurate by syncing data source additions, modifications, and deletions, or by using direct file ingestion and deletion on supported sources.
 - A `POST_CHUNKING` custom transformation Lambda with intermediate S3 storage enables custom document splitting or per-chunk metadata that overrides file-level attributes.

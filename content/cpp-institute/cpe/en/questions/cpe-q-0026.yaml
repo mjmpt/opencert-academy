@@ -7,16 +7,14 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   While reviewing an access-control check, you spot the following snippet:
-  ```cpp
   int level = 1;
   if (level = 0) {
       std::cout << "Denied";
   } else {
       std::cout << "Granted";
   }
-  ```
 question: >
   What does this code print, and what is the final value of level?
 options:

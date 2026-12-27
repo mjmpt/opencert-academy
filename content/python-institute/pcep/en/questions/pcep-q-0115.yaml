@@ -18,7 +18,7 @@ explanation:
   correct: "The order is required parameters, defaults, *args, then **kwargs."
   wrong:
     a: "The order is wrong."
-    c: "A required parameter cannot follow a default."
+    c: "A required positional parameter cannot follow a positional parameter with a default."
     d: "**kwargs must be last."
 sources:
   - url: https://docs.python.org/3/tutorial/controlflow.html

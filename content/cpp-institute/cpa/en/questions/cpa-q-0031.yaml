@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A reading classifier assigns a level from three exclusive ranges."
-question: "What level is stored when reading is 7?\n\n```cpp\nint level = 0;\nif (reading >= 10) {\n    level = 3;\n} else if (reading >= 5) {\n    level = 2;\n} else {\n    level = 1;\n}\n```"
+question: "What level is stored when reading is 7?\n\nint level = 0;\nif (reading >= 10) {\n    level = 3;\n} else if (reading >= 5) {\n    level = 2;\n} else {\n    level = 1;\n}"
 options:
   - { id: a, text: "3" }
   - { id: b, text: "2" }

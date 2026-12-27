@@ -9,7 +9,7 @@ options:
   - { id: c, text: "요약을 S3 Metadata Iceberg 테이블에 저장하고 Athena 쿼리로 OpenSearch의 벡터를 덮어씁니다" }
   - { id: d, text: "Amazon S3 annotations로 500 KB 페이로드를 붙이고, 직접 수집이나 삭제로 지식 기반의 개별 문서를 업데이트합니다" }
 explanation:
-  correct: "Amazon S3 annotations는 객체를 복사하지 않고도 객체당 최대 1 MB의 변경 가능한 UTF-8 텍스트를 저장합니다. Bedrock 지식 기반의 직접 수집은 전체 동기화 없이 개별 파일을 업데이트하거나 삭제합니다."
+  correct: "Amazon S3 annotations는 객체를 복사하지 않고도 주석 하나당 최대 1 MiB의 변경 가능한 UTF-8 텍스트를 저장합니다. Bedrock 지식 기반의 직접 수집은 전체 동기화 없이 개별 파일을 업데이트하거나 삭제합니다."
   wrong:
     a: "사용자 정의 메타데이터는 2 KB로 제한되며, 업로드 후에는 객체를 복사하지 않고 수정할 수 없습니다."
     b: "S3는 객체당 짧은 태그를 최대 10개까지 지원하며, S3 객체를 수정해도 동기화나 직접 수집 없이는 Bedrock 벡터 저장소가 업데이트되지 않습니다."

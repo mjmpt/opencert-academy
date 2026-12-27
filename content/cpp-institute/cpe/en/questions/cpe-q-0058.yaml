@@ -7,11 +7,9 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   Consider the following declaration inside `main()`:
-  ```cpp
   int* p1, p2;
-  ```
 question: What are the exact C++ types of `p1` and `p2`?
 options:
   - { id: a, text: "Both `p1` and `p2` have type `int*`." }

@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A formatter writes a tab escape between two letters and a checker counts stored characters."
-question: "What is the size of the string built by this code?\n\n```cpp\nstd::string text = \"a\\tb\";\n```"
+question: "What is the size of the string built by this code?\n\nstd::string text = \"a\\tb\";"
 options:
   - { id: a, text: "The literal does not compile" }
   - { id: b, text: "2" }

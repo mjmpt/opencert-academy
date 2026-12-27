@@ -30,7 +30,7 @@ summary: "让应用程序更快且更经济：API Gateway 和 CloudFront 缓存�
 
 ### Lambda 内存与 CPU
 
-Lambda 按内存设置（128 MB 到 10,240 MB）成比例地分配 CPU。一个受 CPU 限制的函数在 512 MB 时运行 1,000 毫秒，在 1,536 MB 时可能只需 400 毫秒，成本可能持平甚至更低，因为计费依据是内存乘以持续时间。请通过实际测试或 Compute Optimizer 进行调优。对于相同的代码，`arm64` 架构（AWS Graviton）通常能提供更高的性价比。
+Lambda 按内存设置（128 MB 到 10,240 MB）成比例地分配 CPU。一个受 CPU 限制的函数在 512 MB 时运行 1,000 毫秒，在 1,536 MB 时可能只需 300 毫秒，成本可能持平甚至更低，因为计费依据是内存乘以持续时间。请通过实际测试或 Compute Optimizer 进行调优。对于相同的代码，`arm64` 架构（AWS Graviton）通常能提供更高的性价比。
 
 ### 冷启动与并发
 

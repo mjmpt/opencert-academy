@@ -40,6 +40,10 @@ sources:
     title: "RFC 3849, IPv6 Address Prefix Reserved for Documentation"
     checked: 2026-12-22
     expect: ["2001:DB8::/32", "reserved prefix for use in documentation"]
+  - url: https://www.rfc-editor.org/rfc/rfc9319.html
+    title: "RFC 9319, The Use of maxLength in the Resource Public Key Infrastructure (RPKI)"
+    checked: 2026-12-27
+    expect: ["minimal ROAs"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -128,7 +132,7 @@ Second, on the access switch and RADIUS logs, conference phones fail EAP-TLS bec
 
 Third, IPS alert correlation identifies a single signature firing on legitimate ERP batch exports between two internal application hosts. The engineer adds a scoped suppression rule limited solely to that exact source IP, destination IP, port, and signature ID rather than turning off the entire rule set.
 
-Fourth, consider a documentation example where a locally configured route policy rejects a missing `/48`. The router assigns it the `Invalid` state because the covering VRP is for `2001:db8:1200::/40` with `maxLength: 40`, so it does not authorize a more-specific `2001:db8:1234::/48`. RFC 3849 reserves these addresses for documentation. They must not be used for actual traffic or advertised globally. In a real change, the engineer first confirms the production prefix and origin ASN are approved. The resource holder then updates the ROA through its registry process to authorize that planned prefix length. The route can then match a VRP and the configured policy can accept it while continuing to reject unauthorized origins.
+Fourth, trace a rejected announcement using documentation prefixes. The only covering VRP lists `2001:db8:1200::/40` with `maxLength: 40`. Even with the correct origin ASN, `2001:db8:1234::/48` is `Invalid`. The local policy rejects it. Never advertise these RFC 3849 examples globally. For a real change, confirm the approved prefix and origin ASN. If this is the only more-specific announcement, publish a ROA for that exact `/48` and ASN. Raising the aggregate limit to 48 would also authorize unplanned prefixes. After the cache refreshes, verify that the route is `Valid` and that the configured policy accepts it.
 
 :::predict A validating resolver returns SERVFAIL for one partner zone, while a checking-disabled diagnostic query returns an address. The parent DS key tag differs from the active child DNSKEY, and other domains resolve normally. What should the operator do?
 Ask the partner zone owner to correct the parent DS record so it matches the active DNSKEY, then verify normal validation. The evidence isolates a broken DNSSEC chain for that zone. Keep resolver validation enabled and avoid masking the mismatch with a global policy change.

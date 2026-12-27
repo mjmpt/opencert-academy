@@ -6,17 +6,16 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Shape:
-    pass
+scenario: |
+  A reviewer reads this code:
+  class Shape:
+      pass
 
-class Circle(Shape):
-    pass
+  class Circle(Shape):
+      pass
 
-c = Circle()
-print(type(c) is Shape, isinstance(c, Shape))
-```"
+  c = Circle()
+  print(type(c) is Shape, isinstance(c, Shape))
 question: "What does the program print?"
 options:
   - { id: a, text: "True True" }

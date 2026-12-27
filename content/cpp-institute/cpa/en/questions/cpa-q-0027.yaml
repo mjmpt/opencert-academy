@@ -7,7 +7,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "A probe expression mentions an increment inside sizeof and the variable is printed afterwards."
-question: "What does probe print after this code runs?\n\n```cpp\nint probe = 7;\nstd::size_t s = sizeof(probe++);\nstd::cout << probe;\n```"
+question: "What does probe print after this code runs?\n\nint probe = 7;\nstd::size_t s = sizeof(probe++);\nstd::cout << probe;"
 options:
   - { id: a, text: "It prints a size value" }
   - { id: b, text: "7" }

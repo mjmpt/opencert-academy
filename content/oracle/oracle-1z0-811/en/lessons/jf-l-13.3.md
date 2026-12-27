@@ -16,6 +16,10 @@ sources:
     title: "Understanding Class Members (Oracle)"
     checked: 2026-12-23
     expect: ["invoked with the class name", "access static fields", "cannot use the this keyword"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html
+    title: "Java SE 8 Language Specification, 8.4.2 Method Signature (Oracle)"
+    checked: 2026-12-27
+    expect: ["same type parameters"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -61,7 +65,7 @@ Oracle notes that overloaded methods should be used thoughtfully so code remains
 
 ### Why return type alone does not overload a method
 
-Remember from Lesson 13.1 that a method's signature consists of its **name and parameter types**. The **compiler does not consider return type** when differentiating overloaded methods. You cannot declare two methods in the same class with the same name and the exact same parameter types even if they return different types.
+For the non-generic methods in this example, compare the **method name and ordered parameter types**. Generic methods also require comparing type parameters. Changing only the return type cannot create a new overload. Declaring both `int size()` and `double size()` in the same class causes a compile-time error.
 
 ```java
 public class BadOverload {

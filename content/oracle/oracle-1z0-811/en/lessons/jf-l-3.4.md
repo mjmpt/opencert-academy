@@ -20,6 +20,18 @@ sources:
     title: "Package java.lang (Oracle)"
     checked: 2026-12-23
     expect: ["fundamental to the design", "represents character strings", "root of the class hierarchy"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html
+    title: "Java SE 8 Language Specification, 5.1.7 Boxing Conversion (Oracle)"
+    checked: 2026-12-27
+    expect: ["Boxing Conversion"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-6.html
+    title: "Java SE 8 Language Specification, 6.3 Scope of a Declaration (Oracle)"
+    checked: 2026-12-27
+    expect: ["scope of a top level type"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-7.html
+    title: "Java SE 8 Language Specification, 7 Packages (Oracle)"
+    checked: 2026-12-27
+    expect: ["implicitly imports"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -46,17 +58,17 @@ The fully qualified name is the package name followed by the member name, as in 
 
 An import statement for a single member goes at the beginning of the source file, before any type definitions and after the package statement if the file has one. `import graphics.Rectangle;` lets you write `Rectangle myRectangle = new Rectangle();`. This works well if you use just a few members of the package.
 
-The third form imports every type in the package with an asterisk wildcard, `import graphics.*;`. After that, any class or interface in the package can be used by its simple name. The asterisk can only specify all the classes within a package; it cannot match a subset of them, so `import graphics.A*;` does not work and generates a compiler error.
+The third form, `import graphics.*;`, makes accessible types available by simple name as needed. It does not expose package-private classes outside their package. You cannot match a subset by spelling a name prefix, so `import graphics.A*;` is a compile-time error.
 
 ### java.lang is imported for you
 
-For convenience, the Java compiler automatically imports two entire packages for each source file: the java.lang package and the current package, the package that holds the file you are compiling. That is the whole answer to Priya's question. `String`, `Math` and `System` are in java.lang, so they need no import, while a class in another package does.
+Priya can use `String`, `Math` and `System` because Java implicitly imports the public types in `java.lang`. Top-level types in her own package are already in scope. For a public type in another package, she can usually choose between an explicit import and a qualified name.
 
-java.lang provides classes that are fundamental to the design of the Java programming language. The most important classes are `Object`, which is the root of the class hierarchy, and `Class`. The wrapper classes `Boolean`, `Character`, `Integer`, `Long`, `Float` and `Double` serve to represent a value of a primitive type as if it were an object. The `String` class represents character strings. The `Math` class contains methods for performing basic numeric operations, such as exponential, logarithmic, square root and trigonometric methods. The `System` class contains several useful class fields and methods, including standard input, standard output and standard error. The `ClassLoader`, `Process`, `ProcessBuilder`, `Runtime`, `SecurityManager` and `System` classes provide system operations.
+`Object` is the root of the class hierarchy. `Class` represents a type at runtime. The eight primitive wrapper classes are `Boolean`, `Byte`, `Short`, `Character`, `Integer`, `Long`, `Float` and `Double`. For example, an `int` can be boxed as an `Integer`. `String` represents text, `Math` supplies functions such as `sqrt`, and `System` exposes the standard input, output and error streams.
 
 ### Package names are not a hierarchy
 
-Package names use dots, so they look like a folder tree, but the prefix only makes a relationship evident, it does not show inclusion. The package `java.awt.color` is not included in `java.awt`, and `java.awt.font` is not included in `java.awt` either. Importing `java.awt.*` therefore imports all the types in `java.awt`, and it does not import `java.awt.color` or `java.awt.font`. If your code needs types from all three packages, you import all three packages.
+Package names use dots, so they look like a folder tree, but the prefix only makes a relationship evident, it does not show inclusion. The package `java.awt.color` is not included in `java.awt`, and `java.awt.font` is not included in `java.awt` either. Importing `java.awt.*` therefore imports all the types in `java.awt`, and it does not import `java.awt.color` or `java.awt.font`. Import the types you need from each package or use their qualified names.
 
 ### Two names that collide, and a static import
 
@@ -71,11 +83,11 @@ A static import is a short cut for members that belong to the class instead of t
 | Fully qualified name | none | `graphics.Rectangle myRect = new graphics.Rectangle();` | the name is used once or twice |
 | One member | `import graphics.Rectangle;` | `Rectangle myRectangle = new Rectangle();` | you use a few members of one package |
 | Whole package | `import graphics.*;` | `Circle myCircle = new Circle();` | you use many types from one package |
-| Anything in java.lang | none, it is automatic | `String text = "press";` | the member is in java.lang or in your own package |
+| Public type in java.lang | none | `String text = "press";` | the name resolves unambiguously |
 
 ## Resolve types from java.lang and explicit imports
 
-The program below stays inside java.lang on purpose. It shows the two automatic imports at work, one static import and one fully qualified name, all in a single class, so nothing depends on a package you do not have.
+The next example uses `java.lang` types. Compare the simple name `Math`, the statically imported field `PI` and the qualified call to `java.lang.Math.sqrt`.
 
 ```java
 import static java.lang.Math.PI;
@@ -136,17 +148,17 @@ The import lets the class use the simple name ArrayList. The fully qualified Lis
 ## Make collisions between simple names visible
 
 - **A short name the compiler cannot find.** A class that is not in java.lang and not in your own package needs an import statement or a qualified name, and the error message only says the symbol cannot be found.
-- **Believing the asterisk reaches subpackages.** `import java.awt.*;` does not import `java.awt.color`, so a type from that package still needs its own import line.
+- **Believing the asterisk reaches subpackages.** `import java.awt.*;` does not import `java.awt.color`, so a type from that package needs a separate import or a qualified name.
 - **Trying to import part of a package.** The asterisk matches all the classes in a package or nothing at all, so `import graphics.A*;` is a compiler error.
-- **Two packages with the same member name.** When both are imported, the simple name is ambiguous and only a qualified name works.
+- **Two wildcard imports expose the same name.** Qualify the reference or add a single-type import for the one you want to use by simple name.
 - **Static import everywhere.** It hides the class that defines the member, and the tutorial advises using it very sparingly.
 - **The import line in the wrong place.** An import statement belongs at the beginning of the file, before any type definitions and after the package statement when there is one.
 
 ## Predict which type is available for the exam
 
 - Name the three ways to use a public member of another package: fully qualified name, import the member, import the package.
-- Name the two packages the compiler imports for every source file: java.lang and the current package.
-- Know what java.lang holds: `Object` and `Class`, the six wrapper classes, `String`, `Math`, `System` and the system operation classes.
+- Explain how types in your own package are in scope and how Java implicitly imports public types from `java.lang`.
+- Know what java.lang holds: `Object` and `Class`, the eight primitive wrapper classes, `String`, `Math`, `System` and the system operation classes.
 - Know that a package prefix does not show inclusion, so a wildcard import never reaches a nested package.
 - Know that an asterisk imports all the types of one package, and that a static import brings in static members of a class.
 
@@ -154,7 +166,7 @@ The import lets the class use the simple name ArrayList. The fully qualified Lis
 
 - A package is a namespace that groups related classes and interfaces, and its members are those classes and interfaces.
 - Three ways to reach a public member: qualified name, import the member, import the package with an asterisk.
-- java.lang and the current package are imported automatically, which is why `String`, `Math` and `System` need no import line.
-- java.lang holds `Object`, `Class`, `String`, `Math`, `System`, the six wrapper classes and the classes for system operations.
-- A wildcard import stops at the package it names, and a name shared by two imported packages must be written with its qualified form.
+- Types in the current package are in scope. The implicit `java.lang.*` import makes `String`, `Math` and `System` available without an explicit import.
+- java.lang holds `Object`, `Class`, `String`, `Math`, `System`, the eight primitive wrapper classes and the classes for system operations.
+- A wildcard import stops at the package it names. Use a single-type import or a qualified reference to resolve a conflict between two wildcard imports.
 - A static import drops the class name for static members and should be used very sparingly.

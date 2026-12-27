@@ -7,13 +7,11 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   `Device` has a `virtual ~Device() = default;` destructor. Both `Sensor` and `Actuator` inherit publicly from `Device`.
-  ```cpp
   Actuator act;
   Device* dev = &act;
   Sensor* sp = dynamic_cast<Sensor*>(dev);
-  ```
 question: What is the value of `sp` after the `dynamic_cast` executes?
 options:
   - { id: a, text: "It throws `std::bad_cast`." }

@@ -6,7 +6,11 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A function is def total(*args). Inside it the code checks type(args)."
+scenario: |
+  def total(*args):
+      print(type(args))
+
+  total(2, 3)
 question: "What type does args have?"
 options:
   - { id: a, text: "tuple" }

@@ -6,23 +6,22 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Animal:
-    def sound(self):
-        return '...'
+scenario: |
+  A reviewer reads this code:
+  class Animal:
+      def sound(self):
+          return '...'
 
-class Cat(Animal):
-    def sound(self):
-        return 'meow'
+  class Cat(Animal):
+      def sound(self):
+          return 'meow'
 
-class Dog(Animal):
-    def sound(self):
-        return 'woof'
+  class Dog(Animal):
+      def sound(self):
+          return 'woof'
 
-pets = [Cat(), Dog(), Animal()]
-print([p.sound() for p in pets if isinstance(p, Cat) or isinstance(p, Dog)])
-```"
+  pets = [Cat(), Dog(), Animal()]
+  print([p.sound() for p in pets if isinstance(p, Cat) or isinstance(p, Dog)])
 question: "What does the program print?"
 options:
   - { id: a, text: "['meow', 'woof']" }

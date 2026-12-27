@@ -8,7 +8,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "You parse an integer from a string, increment it, convert it back to a string, and compare two strings using compare()."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string raw = \"41\";\n    int n = std::stoi(raw) + 1;\n    std::string updated = std::to_string(n);\n    std::cout << updated << \" \" << (updated.compare(\"42\") == 0) << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string raw = \"41\";\n    int n = std::stoi(raw) + 1;\n    std::string updated = std::to_string(n);\n    std::cout << updated << \" \" << (updated.compare(\"42\") == 0) << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "42 true" }
   - { id: b, text: "42 0" }

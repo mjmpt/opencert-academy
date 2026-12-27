@@ -6,18 +6,17 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Animal:
-    def speak(self):
-        return 'sound'
+scenario: |
+  A reviewer reads this code:
+  class Animal:
+      def speak(self):
+          return 'sound'
 
-class Dog(Animal):
-    def speak(self):
-        return 'woof ' + super().speak()
+  class Dog(Animal):
+      def speak(self):
+          return 'woof ' + super().speak()
 
-print(Dog().speak())
-```"
+  print(Dog().speak())
 question: "What does the program print?"
 options:
   - { id: a, text: "woof sound" }

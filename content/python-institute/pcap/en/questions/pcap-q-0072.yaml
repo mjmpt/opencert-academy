@@ -6,18 +6,17 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Box:
-    def __init__(self, size):
-        self.size = size
-    def grow(self, n):
-        self.size += n
+scenario: |
+  A reviewer reads this code:
+  class Box:
+      def __init__(self, size):
+          self.size = size
+      def grow(self, n):
+          self.size += n
 
-b = Box(2)
-b.grow(3)
-print(b.size)
-```"
+  b = Box(2)
+  b.grow(3)
+  print(b.size)
 question: "What does the program print?"
 options:
   - { id: a, text: "2" }

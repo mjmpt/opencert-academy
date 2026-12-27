@@ -7,17 +7,13 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   Given these two function overloads:
-  ```cpp
   void inspect(int v) { std::cout << "A"; }
   void inspect(int* p) { std::cout << "B"; }
-  ```
   `main()` executes:
-  ```cpp
   inspect(0);
   inspect(nullptr);
-  ```
 question: What does this code print?
 options:
   - { id: a, text: "`BB`" }

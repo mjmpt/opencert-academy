@@ -24,6 +24,23 @@ func TestBuildCoverageAndReportSignals(t *testing.T) {
 	}
 }
 
+func TestQuestionFormatWarnings(t *testing.T) {
+	lib := &content.Library{Registry: content.Registry{Exams: []content.Exam{{ID: "ex"}}}, Questions: []*content.Question{
+		{Exam: "ex", ID: "ok", Lang: "en", Path: "ok", Scenario: "if ready:\n    run()"},
+		{Exam: "ex", ID: "folded", Lang: "en", Path: "folded", Scenario: "```cpp int n; ```"},
+		{Exam: "ex", ID: "stem", Lang: "en", Path: "stem", Question: "Example:\n```\nhi\n```"},
+	}}
+	var paths []string
+	for _, item := range build(lib, "", "").Exams[0].Items {
+		if item.Kind == "question-format" && item.Priority == "high" {
+			paths = append(paths, item.Evidence...)
+		}
+	}
+	if strings.Join(paths, ",") != "folded,stem" {
+		t.Fatalf("unexpected format warnings: %v", paths)
+	}
+}
+
 func TestHTMLTemplateEscapesContent(t *testing.T) {
 	var b strings.Builder
 	err := page.Execute(&b, Queue{Exams: []ExamQueue{{Exam: "<x>", Name: "A & B", Items: []Item{{Priority: "low", Reason: "<script>", Evidence: []string{"a&b"}, Kind: "structural"}}}}})

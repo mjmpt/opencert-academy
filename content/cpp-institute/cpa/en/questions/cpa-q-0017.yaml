@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A log formatter extracts a two character field from a short code string."
-question: "What string does substr return for this code?\n\n```cpp\nstd::string code = \"abcdef\";\nstd::string field = code.substr(2, 2);\n```"
+question: "What string does substr return for this code?\n\nstd::string code = \"abcdef\";\nstd::string field = code.substr(2, 2);"
 options:
   - { id: a, text: "bc" }
   - { id: b, text: "cdef" }

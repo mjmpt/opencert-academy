@@ -8,7 +8,11 @@ origin: ai-draft
 lang: en
 scenario: |
   Two tests share one list. The first test adds an item, and the second test fails because the list is not empty.
+  import unittest
+
   class TestQueue(unittest.TestCase):
+      queue = []
+
       def test_add(self):
           self.queue.append('job')
           self.assertEqual(len(self.queue), 1)

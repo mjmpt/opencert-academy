@@ -6,7 +6,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A student runs the command python -m venv tutorial-env in an empty folder."
+scenario: "A student runs the command python -m venv --copies tutorial-env in an empty folder."
 question: "What does the command do?"
 options:
   - { id: a, text: "It installs a package named tutorial-env from PyPI." }
@@ -15,12 +15,16 @@ options:
   - { id: d, text: "It deletes the environment tutorial-env if it already exists." }
 answer: [c]
 explanation:
-  correct: "venv creates the directory and fills it with a copy of the interpreter and support files, which is the environment."
+  correct: "The --copies option requests a copy of the executable instead of a symbolic link. The directory also holds the environment configuration and supporting files."
   wrong:
     a: "venv does not install packages from PyPI."
     b: "venv does not start an interpreter session."
     d: "venv creates the directory if it is missing. It does not delete an existing environment."
 sources:
+  - url: https://docs.python.org/3/library/venv.html
+    title: "venv: Creation of virtual environments"
+    checked: 2026-12-27
+    expect: ["--copies"]
   - url: https://docs.python.org/3/tutorial/venv.html
     title: "12. Virtual Environments and Packages (Python tutorial)"
     checked: 2026-12-08

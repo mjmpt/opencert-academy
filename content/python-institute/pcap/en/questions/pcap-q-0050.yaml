@@ -6,10 +6,9 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A tester runs this code while checking a product code:
-```
-print('abc1'.isalpha(), 'abc'.isalpha())
-```"
+scenario: |
+  A tester runs this code while checking a product code:
+  print('abc1'.isalpha(), 'abc'.isalpha())
 question: "What does the program print?"
 options:
   - { id: a, text: "True True" }

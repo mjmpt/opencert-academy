@@ -7,12 +7,10 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   A developer initializes two `std::vector<int>` objects to store calibration values:
-  ```cpp
   std::vector<int> a(4, 7);
   std::vector<int> b{4, 7};
-  ```
 question: What are the sizes of `a` and `b` after initialization?
 options:
   - { id: a, text: "`a.size()` is `2` (elements `4` and `7`), and `b.size()` is `4` (all elements are `7`)." }

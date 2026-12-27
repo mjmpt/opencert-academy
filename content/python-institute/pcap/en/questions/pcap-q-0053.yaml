@@ -6,11 +6,10 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "A log parser runs this code on the line 'banana split':
-```
-pos = 'banana'.find('an')
-print(pos)
-```"
+scenario: |
+  A log parser searches for a substring in a label:
+  pos = 'banana'.find('an')
+  print(pos)
 question: "What does the program print?"
 options:
   - { id: a, text: "1" }

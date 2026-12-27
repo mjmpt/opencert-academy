@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A tool reads its first user argument only after checking the count."
-question: "With no user arguments, what does this guard do?\n\n```cpp\nif (argc > 1) {\n    shown = argv[1][0];\n}\n```"
+question: "With no user arguments, what does this guard do?\n\nif (argc > 1) {\n    shown = argv[1][0];\n}"
 options:
   - { id: a, text: "It terminates with an exception" }
   - { id: b, text: "It reads the program name as the argument" }

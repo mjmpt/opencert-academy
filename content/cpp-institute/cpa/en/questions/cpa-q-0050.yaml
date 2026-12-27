@@ -7,7 +7,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "A helper declared to take int receives a double argument at a call."
-question: "What argument value does the callee parameter hold for this call?\n\n```cpp\nint scaledSum(int a, int b);\nscaledSum(9.9, 1);\n```"
+question: "What argument value does the callee parameter hold for this call?\n\nint scaledSum(int a, int b);\nscaledSum(9.9, 1);"
 options:
   - { id: a, text: "9.9 as a double parameter" }
   - { id: b, text: "A compile error in every case" }

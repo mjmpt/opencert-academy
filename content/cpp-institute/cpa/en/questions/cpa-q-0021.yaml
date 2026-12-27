@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A traversal tries to raise every stored reading through its loop variable."
-question: "What value is stored in readings[0] after this loop when readings starts as {1, 2}?\n\n```cpp\nfor (int value : readings) {\n    value += 10;\n}\n```"
+question: "What value is stored in readings[0] after this loop when readings starts as {1, 2}?\n\nfor (int value : readings) {\n    value += 10;\n}"
 options:
   - { id: a, text: "The loop does not compile" }
   - { id: b, text: "1" }

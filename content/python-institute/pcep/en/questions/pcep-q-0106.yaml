@@ -6,7 +6,10 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A function is def f(): return 1, and the next line inside the function body is print(\"x\")."
+scenario: |
+  def f():
+      return 1
+      print("x")
 question: "What does calling f() display and return?"
 options:
   - { id: a, text: "It prints x, then returns 1" }

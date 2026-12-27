@@ -6,15 +6,14 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Dog:
-    pass
+scenario: |
+  A reviewer reads this code:
+  class Dog:
+      pass
 
-Dog.kind = 'canine'
-dog1 = Dog()
-print('kind' in dog1.__dict__)
-```"
+  Dog.kind = 'canine'
+  dog1 = Dog()
+  print('kind' in dog1.__dict__)
 question: "What does the program print?"
 options:
   - { id: a, text: "False" }

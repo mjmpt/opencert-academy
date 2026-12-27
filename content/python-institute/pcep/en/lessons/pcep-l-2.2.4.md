@@ -57,8 +57,8 @@ Notice the clock-hand rhythm: `outer` ticks slowly (`0`, then `1`), while `inner
 | Nested structure | How to count executions | Total inner runs |
 |---|---|---|
 | Independent bounds (`range(3)` x `range(4)`) | Multiply: `3 * 4` | `12` |
-| Dependent inner bound (`for i in range(5): for j in range(i):`) | **Sum** each outer pass: `0 + 1 + 2 + 3 + 4` | `10` |
-| Empty inner bound (`for i in range(2): for j in range(0):`) | `0 + 0` | `0` |
+| Dependent inner bound (outer `range(5)`, inner `range(i)` for outer index `i`) | **Sum** each outer pass: `0 + 1 + 2 + 3 + 4` | `10` |
+| Empty inner bound (outer `range(2)`, inner `range(0)`) | `0 + 0` | `0` |
 | Large nested loops (`1,000` x `1,000`) | Multiply: `1,000 * 1,000` | `1,000,000` (watch performance) |
 
 ## Reading indentation to locate per-row vs per-cell statements
@@ -166,7 +166,7 @@ Try moving the subtotal initialization before both loops. Rack B would inherit t
 When a rack has a header even if it is empty, the header belongs to the outer body. When each device has its own output, that line belongs to the inner body. A rack summary can have both kinds of lines. Count them separately during review so that duplicated headers do not look like additional devices.
 
 :::warning Common nested-loop pitfalls on PCEP-30-03
-- **Reusing the same loop variable name (`for i in ...: for i in ...:`)**: the inner loop overwrites the outer variable on every pass, corrupting subsequent outer logic. Use descriptive pairs (`row`/`col`, `server`/`port`).
+- **Reusing the same loop variable name (`i` in both loops)**: the inner loop overwrites the outer variable on every pass, corrupting subsequent outer logic. Use descriptive pairs (`row`/`col`, `server`/`port`).
 - **Multiplying instead of summing when the inner bound depends on the outer variable**: always trace row by row (`0 + 1 + 2 + ...`).
 - **Misplacing the row-ending `print()`**: align it with the inner `for`, not inside it and not outside the outer `for`.
 - **Nesting unnecessarily over huge lists**: two 10,000-item lists require 100 million passes; consider a `set` or `dict` lookup instead when checking membership.

@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A code review spots an application class whose `main` method returns an `int` instead of `void`."
-question: "Which method signature is required for the entry point of a Java application?"
+question: "Which declaration can the Java 8 launcher use as the application entry point?"
 options:
   - { id: a, text: "`public int main(String[] args)`" }
   - { id: b, text: "`private static void main(String[] args)`" }
@@ -15,9 +15,9 @@ options:
   - { id: d, text: "`public static void main(String[] args)`" }
 answer: [d]
 explanation:
-  correct: "Every Java application needs an entry point with the signature public static void main(String[] args), though public and static may appear in either order."
+  correct: "All four methods have the signature main(String[]). Only the public static void declaration shown meets the Java 8 launcher requirements. A String varargs parameter also works."
   wrong:
-    a: "The main method must not return a value; its return type must be void."
+    a: "This method returns int and is not static. The launcher requires a static method returning void."
     b: "The main method must be public so the launcher can call it."
     c: "The main method must be static so the runtime can call it without creating an instance."
 sources:
@@ -25,6 +25,14 @@ sources:
     title: "A Closer Look at the Hello World Application (Oracle)"
     checked: 2026-12-06
     expect: ["the entry point for your application"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html
+    title: "Java SE 8 Language Specification, 8.4.2 Method Signature (Oracle)"
+    checked: 2026-12-27
+    expect: ["same type parameters"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-12.html
+    title: "Java SE 8 Language Specification, 12.1.4 Invoking main (Oracle)"
+    checked: 2026-12-27
+    expect: ["either of the following declarations"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

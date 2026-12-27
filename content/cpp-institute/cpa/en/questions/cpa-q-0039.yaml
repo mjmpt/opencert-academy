@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A verdict helper returns at the first failed guard."
-question: "What value does verdict(4, 0) return?\n\n```cpp\nint verdict(int first, int second) {\n    if (first <= 0) return -1;\n    if (second <= 0) return -2;\n    return 7;\n}\n```"
+question: "What value does verdict(4, 0) return?\n\nint verdict(int first, int second) {\n    if (first <= 0) return -1;\n    if (second <= 0) return -2;\n    return 7;\n}"
 options:
   - { id: a, text: "-2" }
   - { id: b, text: "0" }

@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A dispatch switch omits the break after the first group during an edit."
-question: "What final code results when action is p and the break after code = 1 is missing, while the later groups keep their breaks?\n\n```cpp\nswitch (action) {\ncase 'p':\n    code = 1;\ncase 's':\n    code = 2;\n    break;\ndefault:\n    code = 9;\n    break;\n}\n```"
+question: "What final code results when action is p and the break after code = 1 is missing, while the later groups keep their breaks?\n\nswitch (action) {\ncase 'p':\n    code = 1;\ncase 's':\n    code = 2;\n    break;\ndefault:\n    code = 9;\n    break;\n}"
 options:
   - { id: a, text: "1" }
   - { id: b, text: "2" }

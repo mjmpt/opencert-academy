@@ -7,7 +7,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: "A struct record is initialised in field order and then updated through a pointer."
-question: "What port value prints after this code?\n\n```cpp\nstruct Config { int port; int retries; bool enabled; };\nConfig cfg{9000, 2, false};\nConfig* ptr = &cfg;\nptr->port = 9001;\nstd::cout << cfg.port;\n```"
+question: "What port value prints after this code?\n\nstruct Config { int port; int retries; bool enabled; };\nConfig cfg{9000, 2, false};\nConfig* ptr = &cfg;\nptr->port = 9001;\nstd::cout << cfg.port;"
 options:
   - { id: a, text: "9000" }
   - { id: b, text: "0" }

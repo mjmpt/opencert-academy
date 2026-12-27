@@ -6,13 +6,13 @@ scenario: Une équipe dimensionne un sous-réseau IPv4 pour un ensemble défini 
 question: Combien d’adresses peuvent être attribuées après les réservations d’Azure pour le sous-réseau ?
 options:
 - id: a
-  text: 32 addresses
+  text: 32 adresses
 - id: b
-  text: 27 addresses
+  text: 27 adresses
 - id: c
-  text: 29 addresses
+  text: 29 adresses
 - id: d
-  text: 27 addresses plus the first and last addresses
+  text: 27 adresses plus la première et la dernière adresse
 explanation:
   correct: Un préfixe /27 contient 32 adresses IPv4. Azure en réserve cinq dans chaque sous-réseau, ce qui laisse
     27 adresses attribuables.

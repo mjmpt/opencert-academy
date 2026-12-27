@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A typed helper has returns inside two guards and a final return after them."
-question: "What value does score(9) deliver in this helper?\n\n```cpp\nint score(int raw) {\n    if (raw < 0) return 0;\n    return raw / 2;\n}\n```"
+question: "What value does score(9) deliver in this helper?\n\nint score(int raw) {\n    if (raw < 0) return 0;\n    return raw / 2;\n}"
 options:
   - { id: a, text: "0" }
   - { id: b, text: "9" }

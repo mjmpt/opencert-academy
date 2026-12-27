@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "You extract a substring, then replace and erase characters on a std::string in place."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string s = \"abcdef\";\n    std::string sub = s.substr(1, 3);\n    s.replace(2, 2, \"XY\");\n    s.erase(4, 2);\n    std::cout << sub << \" \" << s << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string s = \"abcdef\";\n    std::string sub = s.substr(1, 3);\n    s.replace(2, 2, \"XY\");\n    s.erase(4, 2);\n    std::cout << sub << \" \" << s << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "bcd abXY" }
   - { id: b, text: "bc abXYef" }

@@ -10,6 +10,10 @@ To reproduce the queue from the repository root, run the following command. Repl
 
 Review high-priority items first. Check vendor changes against the cited source and compare localized answers, objectives and interactive elements against English. A source access warning can be temporary. Similar wording can be intentional. Investigate the evidence before changing material. The queue also identifies gaps in lessons, questions, labs and projects. Record unresolved findings and continue the rotating review. The report grants no approval for publication.
 
+## Code in questions
+
+Scenarios and question stems render as plain text, including in checkpoints and mistake review. Use a YAML literal block (`|-`) for multiline code. Preserve indentation and blank lines. Do not wrap the example in Markdown fences. A `question-format` finding identifies visible fences, including examples that YAML folded onto one line. Compare the rendered code with the intended program before approving the question.
+
 ## Adding projects and roadmaps
 
 For each current course, add six projects per native language under `data/workshops/<exam>/<lang>.json`. Keep project order stable across editions and releases. Each project is an array containing a title, a brief and a list of settings. Settings contain seven strings in order.

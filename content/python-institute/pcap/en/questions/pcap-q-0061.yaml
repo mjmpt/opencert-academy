@@ -6,13 +6,12 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Account:
-    interest = 0.02
-    def __init__(self, owner):
-        self.owner = owner
-```"
+scenario: |
+  A reviewer reads this code:
+  class Account:
+      interest = 0.02
+      def __init__(self, owner):
+          self.owner = owner
 question: "Which name is defined in the class body as a class attribute?"
 options:
   - { id: a, text: "owner" }

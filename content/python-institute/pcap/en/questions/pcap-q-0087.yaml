@@ -6,21 +6,20 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class A:
-    def who(self):
-        return 'A'
+scenario: |
+  A reviewer reads this code:
+  class A:
+      def who(self):
+          return 'A'
 
-class B:
-    def who(self):
-        return 'B'
+  class B:
+      def who(self):
+          return 'B'
 
-class C(A, B):
-    pass
+  class C(A, B):
+      pass
 
-print(C().who())
-```"
+  print(C().who())
 question: "What does the program print?"
 options:
   - { id: a, text: "A" }

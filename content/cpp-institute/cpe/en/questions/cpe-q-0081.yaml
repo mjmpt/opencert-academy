@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "You construct a std::string using the fill constructor, append a suffix, and check its length and last character."
-question: "What does the following C++17 program print?\n\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string s(4, 'x');\n    s.append(\"yz\");\n    std::cout << s.length() << \" \" << s.at(4) << \" \" << std::boolalpha << s.empty() << \"\\n\";\n    return 0;\n}\n```"
+question: "What does the following C++17 program print?\n\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string s(4, 'x');\n    s.append(\"yz\");\n    std::cout << s.length() << \" \" << s.at(4) << \" \" << std::boolalpha << s.empty() << \"\\n\";\n    return 0;\n}"
 options:
   - { id: a, text: "6 y false" }
   - { id: b, text: "5 y false" }

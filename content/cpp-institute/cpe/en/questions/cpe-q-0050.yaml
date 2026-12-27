@@ -7,9 +7,8 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 
-scenario: >
+scenario: |-
   Trace the following recursive function when called as `trace(3)`:
-  ```cpp
   void trace(int n) {
       if (n <= 0) {
           return;
@@ -17,7 +16,6 @@ scenario: >
       trace(n-1);
       std::cout << n;
   }
-  ```
 question: >
   What is printed by `trace(3)`?
 options:

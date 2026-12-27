@@ -8,7 +8,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "You are defining a lightweight data record in C++ whose members should be publicly accessible by default."
-question: "Complete the type definition by filling in the missing C++ keyword:\n\n```cpp\n____ Packet {\n    int id;\n    double size;\n};\n```"
+question: "Complete the type definition by filling in the missing C++ keyword:\n\n____ Packet {\n    int id;\n    double size;\n};"
 options:
   - { id: a, text: "record" }
   - { id: b, text: "type" }

@@ -7,14 +7,12 @@ type: fill
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: |
+scenario: |-
   A function allocates a dynamic array on the heap and must release it cleanly before returning:
-  ```cpp
   int* buf = new int[count];
   // ... use buf ...
   ____ buf;
   buf = nullptr;
-  ```
 question: Fill in the blank with the C++ operator that frees an array allocated with `new[]`.
 options:
   - { id: a, text: "remove[]" }

@@ -20,6 +20,10 @@ sources:
     title: "Returning a Value from a Method (Oracle)"
     checked: 2026-12-23
     expect: ["method declared void", "must contain a return statement", "declared return type"]
+  - url: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html
+    title: "Java SE 8 Language Specification, 8.4.2 Method Signature (Oracle)"
+    checked: 2026-12-27
+    expect: ["same type parameters"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -43,7 +47,7 @@ A method declaration in Java has up to six components, written in a fixed order:
 5. **An exception list**, an optional `throws` clause for exceptions the method can throw.
 6. **The method body**, the code enclosed in braces `{}` that declares local variables and runs statements.
 
-Only four parts are strictly required on every concrete method: the return type, the method name, the pair of parentheses `()`, and the body in braces `{}`. Two of those parts, the **method name and the parameter types**, comprise the **method signature**. For example, the method `public double calculateRate(int tier, double weight)` has the signature `calculateRate(int, double)`. Notice that modifiers, parameter names, and the return type are not part of the method signature.
+A method such as `public double calculateRate(int tier, double weight)` has the signature `calculateRate(int, double)`. For a non-generic method, use the method name and the ordered parameter types. Generic methods also have type parameters to compare. Modifiers, parameter names and the return type do not belong to the signature.
 
 ### Parameters, arguments, and pass by value
 
@@ -232,7 +236,7 @@ The method receives a copy of the object reference. Reassigning its parameter bi
 
 ## Read parameter and return types for the exam
 
-- List the components of a method declaration in order and recognize that only the name and parameter types form the method signature.
+- Identify the name and ordered parameter types in the signature of a non-generic method.
 - Distinguish parameters (variables in the declaration) from arguments (values passed at the call site).
 - Trace pass-by-value behavior for both primitive arguments and object reference arguments, including field mutation vs. parameter reassignment.
 - Verify that non-void methods always return a compatible type and that `void` methods may use a bare `return;` to exit early.
@@ -241,7 +245,7 @@ The method receives a copy of the object reference. Reassigning its parameter bi
 ## Check caller state after a method returns
 
 - A method declaration has modifiers, a return type, a name, a parameter list in `()`, an optional `throws` list, and a `{}` body.
-- Method signatures consist of the method name and parameter types, not the return type or modifiers.
+- A non-generic method signature consists of the name and ordered parameter types, not the return type or modifiers.
 - Java passes all arguments by value: primitive values are copied directly, and object references are copied so fields can change while parameter reassignment stays local.
 - Non-void methods must return a value matching the declared return type; `void` methods return nothing and may exit early with `return;`.
 - Accessors (`get...`, `is...`) read `private` fields and mutators (`set...`) validate and update them safely.

@@ -6,16 +6,15 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "A reviewer reads this code:
-```
-class Counter:
-    items = []
+scenario: |
+  A reviewer reads this code:
+  class Counter:
+      items = []
 
-a = Counter()
-b = Counter()
-a.items.append(1)
-print(b.items)
-```"
+  a = Counter()
+  b = Counter()
+  a.items.append(1)
+  print(b.items)
 question: "What does the program print?"
 options:
   - { id: a, text: "[1]" }

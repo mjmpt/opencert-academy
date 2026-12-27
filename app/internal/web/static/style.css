@@ -833,6 +833,8 @@ em.cp .i { width: .9em; height: .9em; vertical-align: -.1em; }
 .q legend { padding: 0; }
 .qn { color: var(--muted); font-size: .74rem; font-family: var(--mono); font-weight: 600; letter-spacing: .06em; }
 .scenario { margin: .2em 0 .5em; color: var(--muted); }
+/* Practice, results, lesson checks and mistake review share plain-text code examples. */
+.scenario, .stem, .kq .scen, .kq legend, .adapt-mistake h3 { white-space: pre-wrap; overflow-wrap: anywhere; }
 .stem { font-weight: 650; margin: .3em 0 .7em; font-size: 1.04rem; color: var(--ink); }
 .score { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; margin: .2em 0; }
 .domains th { font-weight: 600; }

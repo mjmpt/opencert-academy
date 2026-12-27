@@ -9,7 +9,7 @@ options:
   - { id: c, text: "将摘要保存在 S3 Metadata Iceberg 表中，并使用 Athena 查询覆盖 OpenSearch 中的向量" }
   - { id: d, text: "使用 Amazon S3 annotations 附加 500 KB 负载，并通过直接摄取或删除来更新 Knowledge Base 中的单个文档" }
 explanation:
-  correct: "Amazon S3 annotations 可为每个对象存储最多 1 MB 的可变 UTF-8 文本，且无需复制对象；Bedrock Knowledge Bases 的直接摄取可更新或删除单个文件，无需完整同步。"
+  correct: "Amazon S3 annotations 中的每条注释可存储最多 1 MiB 的可变 UTF-8 文本，且无需复制对象；Bedrock Knowledge Bases 的直接摄取可更新或删除单个文件，无需完整同步。"
   wrong:
     a: "用户自定义元数据限制为 2 KB，并且上传后若不复制对象则无法修改。"
     b: "S3 最多支持 10 个简短的对象标签；修改 S3 对象不会更新 Bedrock 向量存储，除非进行同步或直接摄取。"

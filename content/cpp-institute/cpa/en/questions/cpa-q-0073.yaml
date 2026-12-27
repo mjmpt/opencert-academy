@@ -7,7 +7,7 @@ difficulty_target: easy
 origin: ai-draft
 lang: en
 scenario: "A pointer is bound to a stored int at declaration."
-question: "What prints from dereferencing the pointer?\n\n```cpp\nint stored = 8;\nint* ptr = &stored;\nstd::cout << *ptr;\n```"
+question: "What prints from dereferencing the pointer?\n\nint stored = 8;\nint* ptr = &stored;\nstd::cout << *ptr;"
 options:
   - { id: a, text: "An indeterminate value" }
   - { id: b, text: "A compile error" }
