@@ -147,36 +147,11 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 	return p
 }
 
-// Match the illustrations to the skills taught, using the same subject as
-// the catalog filters unless the course has a more specific focus.
+// Keep the subject drawing available while a new certification is being
+// written. Once its own cover ships, the catalog and study pages share it.
 func (s *Server) scene(id string) string {
-	switch id {
-	case "ab-900", "sc-300", "github-admin", "sf-admin":
-		return "identity"
-	case "ai-103", "aip-c01", "ai-200", "dbx-genai", "dva-c03", "dva-c02", "gcp-pcd", "ckad", "lpi-web", "pl-900":
-		return "applications"
-	case "ai-300", "gcp-pmle", "databricks-machine-learning-professional":
-		return "models"
-	case "ccna-auto", "jncia-devops", "github-actions", "gitops-cgoa", "aws-devops-pro", "google-cloud-devops-pro", "lpi-devops-200", "cba":
-		return "automation"
-	case "juniper-jncis-sec", "sc-500", "aws-security-specialty", "gcp-pcse", "isc2-ccsp", "securityx", "sc-100", "cilium-cca":
-		return "firewall"
-	case "pcep", "pcap", "python-pcet", "python-pcpp1":
-		return "python"
-	case "linuxplus", "rhcsa", "lfcs", "az-802":
-		return "systems"
-	case "dp-900", "dp-700", "redis-associate", "gcp-pcdb", "gcp-pde", "aws-data-engineer", "google-data-practitioner", "databricks-data-engineer-associate", "nutanix-ncp-us":
-		return "data"
-	case "az-104", "soa-c03", "gcp-ace", "nutanix-nca", "nutanix-ncp-mci", "vmware-vvf-admin", "vmware-vcf-admin", "aplus":
-		return "servers"
-	case "kubernetes-kcsa":
-		return "security"
-	case "clf-c02", "gcp-cdl", "saa-c03", "az-305", "sap-c03", "gcp-pca", "vmware-vcf-architect":
-		return "architecture"
-	case "cka", "kcna", "cnpa", "cnpe", "terraform-004", "terraform-advanced":
-		return "cluster"
-	case "sc-200", "cbrops", "cysa", "pca-prom", "cncf-otca", "pl-300":
-		return "monitor"
+	if s.assets["cover-"+id+".svg"] != "" {
+		return id
 	}
 	if s.lib.Paths != nil {
 		if cert := s.lib.Paths.ForExam(id); cert != nil && len(cert.Domains) > 0 {
@@ -186,10 +161,19 @@ func (s *Server) scene(id string) string {
 	return "workbench"
 }
 
+func (s *Server) cover(id string) string {
+	name := "cover-" + id + ".svg"
+	if s.assets[name] == "" {
+		name = "field-" + s.scene(id) + ".svg"
+	}
+	return s.asset(name)
+}
+
 func (s *Server) parseTemplates() error {
 	funcs := template.FuncMap{
 		"asset":    s.asset,
 		"scene":    s.scene,
+		"cover":    s.cover,
 		"browser":  func() bool { return s.cfg.Static },
 		"objName":  s.lib.ObjectiveName,
 		"examFact": i18n.ExamFact,

@@ -7,6 +7,7 @@
       {{$info := .D.info}}
       {{with index $e.ArchivedLanguages .Lang}}<p class="notice" data-archived-lang>{{$.T "course.archived" .}}</p>{{end}}
       <div class="course-top scene-{{scene $e.ID}}">
+        <img class="course-art" alt="" src="{{cover $e.ID}}">
         <div>
           <p class="eyebrow">{{$e.Vendor}} · {{$info.Level}}{{if known $e.Code}} · <bdi>{{$e.Code}}</bdi>{{end}}</p>
           <h1>{{$e.Name}}</h1>

@@ -54,39 +54,59 @@ func TestSummitAccountNavigation(t *testing.T) {
 	}
 }
 
-// A translated course, dashboard and search result should identify a course
-// by the same drawing. A new domain needs an asset before it can be used.
+// The hosted templates and offline index must use the same versioned
+// cover. Subject cards also need drawings before there is a specific exam.
 func TestCourseIllustrations(t *testing.T) {
 	lib, err := testLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
 	s := &Server{lib: lib}
-	for id, want := range map[string]string{
-		"az-900": "cloud", "az-104": "servers", "ccna-v2": "networking",
-		"secplus-v8": "security", "rhcsa": "systems", "pcep": "python",
-		"dp-900": "data", "pmp": "business", "ai-300": "models",
-		"no-path": "workbench",
-	} {
-		if got := s.scene(id); got != want {
-			t.Errorf("%s drawing = %s, want %s", id, got, want)
-		}
+	if err := s.loadAssets(); err != nil {
+		t.Fatal(err)
 	}
-	css, err := staticFS.ReadFile("static/summit.css")
+	styles, err := staticFS.ReadFile("static/summit.css")
 	if err != nil {
 		t.Fatal(err)
 	}
-	drawings := map[string]bool{"workbench": true}
-	for _, exam := range lib.Registry.Exams {
-		drawings[s.scene(exam.ID)] = true
-	}
-	for name := range drawings {
-		filename := "field-" + name + ".svg"
-		if _, err := staticFS.ReadFile("static/" + filename); err != nil {
-			t.Error(err)
+	css := string(styles)
+	for _, domain := range []string{"workbench", "cloud", "security", "networking", "ai", "development", "business", "monitor", "achievement", "rank"} {
+		file := "field-" + domain + ".svg"
+		if s.assets[file] == "" || !strings.Contains(css, file) {
+			t.Errorf("missing subject drawing %s", file)
 		}
-		if !strings.Contains(string(css), ".scene-"+name+" ") || !strings.Contains(string(css), filename) {
-			t.Errorf("missing artwork rule for %s", name)
+	}
+	discovery, err := staticFS.ReadFile("static/discovery.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, role := range []string{"cloud", "security", "networking", "ai", "development", "business"} {
+		file := "field-role-" + role + ".svg"
+		if s.assets[file] == "" || !strings.Contains(string(discovery), file) {
+			t.Errorf("missing career drawing %s", file)
+		}
+	}
+	seen := map[string]string{}
+	for _, exam := range lib.Registry.Exams {
+		id := exam.ID
+		name := "cover-" + id + ".svg"
+		hash := s.assets[name]
+		if hash == "" || s.cover(id) != "/static/"+name+"?v="+hash {
+			t.Errorf("missing versioned cover for %s", id)
+			continue
+		}
+		if prev := seen[hash]; prev != "" {
+			t.Errorf("%s and %s share the same drawing", id, prev)
+		}
+		seen[hash] = id
+		if s.scene(id) != id || !strings.Contains(css, ".scene-"+id+",") && !strings.Contains(css, ".scene-"+id+" ") {
+			t.Errorf("missing tint for %s", id)
+		}
+	}
+	delete(s.assets, "cover-az-900.svg")
+	for id, want := range map[string]string{"az-900": "cloud", "no-path": "workbench"} {
+		if got := s.cover(id); got != s.asset("field-"+want+".svg") {
+			t.Errorf("%s fallback = %s, want %s", id, got, want)
 		}
 	}
 }

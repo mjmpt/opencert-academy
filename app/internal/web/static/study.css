@@ -136,7 +136,7 @@
 }
 @media (max-width: 760px) {
   .course-top > div { max-width: none; width: 100%; }
-  .course-top::after { width: calc(100% - 66px); inset-inline-end: 33px; }
+  .course-card .course-top > .course-art { width: calc(100% - 56px); inset-inline-end: clamp(28px, 210px - 47vw, 48px); }
   .course-actions .btn { flex: 1 1 auto; }
   .course-top h1 { font-size: clamp(1.48rem, 6.4vw, 1.94rem); }
   .course-top .lead { font-size: .945rem; }

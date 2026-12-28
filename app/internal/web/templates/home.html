@@ -3,6 +3,7 @@
 <section class="studio-hero">
   <div class="wrap">
     <div class="welcome-cover scene-{{if .D.resume}}{{scene .D.resume.Exam.ID}}{{else}}workbench{{end}}">
+      {{with .D.resume}}<img class="course-art" alt="" src="{{cover .Exam.ID}}">{{end}}
       <div class="welcome-copy">
         <p class="hero-eyebrow">{{.T "nav.catalog"}}</p>
         <h1 class="display">{{.T "home.h1a"}}</h1>
@@ -281,6 +282,7 @@
      .P is the page, .X a catalogEntry. */}}
 {{define "ixrow"}}{{$p := .P}}{{$x := .X}}<div class="ix-row">
   <div class="ix-top scene-{{scene $x.Exam.ID}}">
+    <img class="course-art" alt="" loading="lazy" src="{{cover $x.Exam.ID}}">
     <span class="ix-code" dir="ltr">{{if known $x.Exam.Code}}{{$x.Exam.Code}}{{else}}{{upper $x.Exam.ID}}{{end}}</span>
     <span class="ix-level lv-{{if $x.Info.LevelBand}}{{$x.Info.LevelBand}}{{else}}intermediate{{end}}">{{$x.Info.Level}}</span>
   </div>

@@ -256,18 +256,29 @@ progress { accent-color: var(--brand) }
 .progress-page [data-clear] { color: var(--err); border-color: color-mix(in srgb, currentColor 32%, transparent) }
 [data-load]:focus-visible + label { outline: 2px solid var(--link); outline-offset: 3px }
 .medal-banner {
-  background: var(--hero-bg);
-  border-radius: 12px; padding: clamp(22px, 3vw, 46px); color: #fff;
+  position: relative;
+  background: radial-gradient(#8db6eb29 .8px, transparent .95px) center / 16px 16px, var(--hero-bg);
+  border-radius: 12px; padding: clamp(22px, 3vw, 46px); padding-inline-end: 35%; color: #fff;
+}
+.medal-banner::after {
+  content: ""; position: absolute; inset-block: 4%; inset-inline-end: 3%; width: 31%;
+  background: url("field-achievement.svg") center / contain no-repeat;
+}
+@media (max-width: 580px) {
+  .medal-banner { padding-inline-end: 22px; }
+  .medal-banner::after { inset-block: 8px auto; height: 70px; width: 34%; }
+  .medal-banner strong { display: block; padding-inline-end: 36%; overflow-wrap: anywhere; }
 }
 .medal-banner strong { font: 800 2.2rem/1.2 var(--display) }
 .medal-banner p { margin: .6em 0 0; max-width: 56ch }
 .medal-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 24px 0; list-style: none }
 .medal-grid li { display: flex; align-items: center; flex-direction: column; text-align: center; padding-inline: 8px }
 .medal-grid li > .i {
-  width: 68px; height: 74px; padding: 18px; color: var(--muted);
-  background: var(--surface-2); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: 68px; height: 74px; padding: 18px; color: var(--ink-2);
+  background: linear-gradient(145deg, var(--brand-soft), var(--surface-2) 53%, color-mix(in srgb, var(--brand) 22%, var(--surface)));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
-.medal-grid li.earned > .i { color: white; background: #225cdb }
+.medal-grid li.earned > .i { color: white; background: linear-gradient(150deg,#589bff,#1b50c2 55%,#143a84) }
 .medal-grid .earned { border-color: var(--brand); background: var(--brand-soft) }
 .medal-grid li h2 { border: 0; padding: 0; font-size: 1rem; margin: 14px 0 8px }
 .medal-score { color: var(--muted); font: 550 .9rem var(--font); display: inline-flex; gap: 6px; align-items: center; margin-top: auto }
@@ -351,28 +362,145 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
   .progress-overview a:nth-child(3) { border: none }
 }
 
-/* Each subject keeps the same drawing from discovery through study. */
+/* Subject artwork remains independent of the certification covers. */
 .scene-workbench { --drawing: url("field-workbench.svg"); --tint: #518fe8 }
-.scene-identity { --drawing: url("field-identity.svg"); --tint: #3a93aa }
-.scene-applications { --drawing: url("field-applications.svg"); --tint: #3877d2 }
-.scene-models { --drawing: url("field-models.svg"); --tint: #7164b2 }
-.scene-automation { --drawing: url("field-automation.svg"); --tint: #278b7d }
-.scene-firewall { --drawing: url("field-firewall.svg"); --tint: #de742f }
 .scene-cloud { --drawing: url("field-cloud.svg"); --tint: #398cea }
-.scene-architecture { --drawing: url("field-architecture.svg"); --tint: #c79239 }
-.scene-servers { --drawing: url("field-servers.svg"); --tint: #397fcd }
 .scene-security { --drawing: url("field-security.svg"); --tint: #149779 }
 .scene-networking { --drawing: url("field-networking.svg"); --tint: #dd8635 }
 .scene-ai { --drawing: url("field-ai.svg"); --tint: #7669bd }
 .scene-development { --drawing: url("field-development.svg"); --tint: #4677aa }
-.scene-python { --drawing: url("field-python.svg"); --tint: #4677aa }
 .scene-business { --drawing: url("field-business.svg"); --tint: #b89a56 }
-.scene-data { --drawing: url("field-data.svg"); --tint: #438899 }
-.scene-systems { --drawing: url("field-systems.svg"); --tint: #5f8399 }
-.scene-cluster { --drawing: url("field-cluster.svg"); --tint: #3574c6 }
 .scene-monitor { --drawing: url("field-monitor.svg"); --tint: #338d94 }
+/* Begin course tints */
+.scene-aip-c01,
+.scene-aws-data-engineer,
+.scene-aws-devops-pro,
+.scene-cbrops,
+.scene-ccna-auto,
+.scene-ccna-v2,
+.scene-clf-c02,
+.scene-dva-c02,
+.scene-dva-c03,
+.scene-encor,
+.scene-hpe3-u01,
+.scene-jsa,
+.scene-juniper-jncis-sec,
+.scene-netplus,
+.scene-sap-c03,
+.scene-soa-c03 { --tint: #e28639 }
+.scene-ai-200,
+.scene-az-104,
+.scene-az-700,
+.scene-cpe,
+.scene-gcp-pde,
+.scene-github-actions,
+.scene-hpe6-a85,
+.scene-kcna,
+.scene-lfcs,
+.scene-lpi-web,
+.scene-pcap,
+.scene-sc-200 { --tint: #3295cd }
+.scene-ai-103,
+.scene-az-305,
+.scene-az-900,
+.scene-cka,
+.scene-cnpa,
+.scene-gcp-ace,
+.scene-gcp-pca,
+.scene-gcp-pcd,
+.scene-google-cloud-network-engineer,
+.scene-google-data-practitioner,
+.scene-kca,
+.scene-pcep,
+.scene-sf-admin,
+.scene-vmware-vcf-admin { --tint: #4889ee }
+.scene-oracle-1z0-811,
+.scene-pca-prom,
+.scene-redis-associate,
+.scene-rhcsa { --tint: #d97573 }
+.scene-ccst-net,
+.scene-cts4fi,
+.scene-isc2-cgrc,
+.scene-jse,
+.scene-pl-300,
+.scene-pmp,
+.scene-saa-c03 { --tint: #d99532 }
+.scene-ai-901,
+.scene-aif-c01,
+.scene-ckad,
+.scene-cpa,
+.scene-databricks-machine-learning-professional,
+.scene-gcp-gail,
+.scene-github-foundations,
+.scene-istio-ica,
+.scene-itil5f,
+.scene-pl-900,
+.scene-sc-500,
+.scene-terraform-004 { --tint: #7872cf }
+.scene-az-802,
+.scene-cnpe,
+.scene-databricks-data-engineer-associate,
+.scene-isc2-cissp,
+.scene-jncia-junos,
+.scene-jncis-ent,
+.scene-kubernetes-kcsa,
+.scene-nutanix-nca,
+.scene-oracle-1z0-831,
+.scene-python-pcpp1,
+.scene-sc-100,
+.scene-securityx,
+.scene-vmware-vcf-architect { --tint: #4c78bd }
+.scene-ab-900,
+.scene-cilium-cca,
+.scene-cncf-otca,
+.scene-cysa,
+.scene-dp-900,
+.scene-gcp-cdl,
+.scene-gcp-pcdb,
+.scene-gcp-pcse,
+.scene-google-cloud-devops-pro,
+.scene-hpe6-a86,
+.scene-jncia-mistai,
+.scene-nutanix-ncp-mci,
+.scene-nutanix-ncp-us,
+.scene-psm-i,
+.scene-sc-300 { --tint: #299caf }
+.scene-aplus,
+.scene-github-admin,
+.scene-linuxplus,
+.scene-lpi-devops-200,
+.scene-pentestplus,
+.scene-vault-advanced,
+.scene-vmware-vvf-admin { --tint: #5c8ca7 }
+.scene-aws-security-specialty,
+.scene-cks,
+.scene-dp-700,
+.scene-gitops-cgoa,
+.scene-isc2-cc,
+.scene-isc2-ccsp,
+.scene-isc2-sscp,
+.scene-jncia-devops,
+.scene-nca-genl,
+.scene-python-pcet,
+.scene-sc-900,
+.scene-secplus-v8,
+.scene-snow-csa,
+.scene-vault-associate { --tint: #12a889 }
+.scene-ai-300,
+.scene-cba,
+.scene-dbx-genai,
+.scene-gcp-pmle,
+.scene-github-copilot,
+.scene-nca-aiio,
+.scene-secaiplus,
+.scene-terraform-advanced { --tint: #9663cb }
+/* End course tints */
+.course-art { display: block; object-fit: contain; pointer-events: none; width: 100%; }
+:is(.ix-top, .result-view, .study-cover):has(.course-art) { --drawing: none; }
+.result-view { position: relative; }
+.result-view > .course-art { position: absolute; inset: 0; height: 100%; }
 :is(.sc-art, .ix-top, .result-view, .role-art, .study-cover) {
-  --dots: color-mix(in srgb, var(--tint) 27%, transparent);
+  --dots: color-mix(in srgb, var(--tint) 21%, transparent);
   background:
     var(--drawing, none) center / var(--art-size, auto 89%) no-repeat,
     radial-gradient(var(--dots) .8px, transparent .9px) center / 14px 14px,
@@ -402,12 +530,14 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
   mask-image: linear-gradient(90deg, transparent 32%, black 92%);
 }
 [dir=rtl] :is(.course-top, .welcome-cover, .study-hero)::before { transform: scaleX(-1) }
-:is(.course-top, .welcome-cover, .study-hero)::after {
-  content: ""; z-index: -1; pointer-events: none; position: absolute; inset-block: 4%;
-  width: 41%; inset-inline-end: 1%;
-  background: var(--drawing) center / contain no-repeat;
+:is(.course-top, .welcome-cover, .study-hero) > .course-art,
+:is(.welcome-cover, .study-hero).scene-workbench::after {
+  z-index: -1; pointer-events: none; position: absolute; inset-block: 4%;
+  width: 39%; inset-inline-end: 1%;
+  height: 92%;
 }
-:is(.welcome-cover, .study-hero).scene-workbench::after { width: 48%; inset-inline-end: 0 }
+:is(.welcome-cover, .study-hero).scene-workbench::after { content: ""; width: 48%; inset-inline-end: 0; background: var(--drawing) center / contain no-repeat; }
+.scene-workbench:has(> .course-art)::after { content: none; }
 @media (max-width: 760px) {
   :is(.course-top, .welcome-cover, .study-hero) {
     --art-height: clamp(155px, 42vw, 195px);
@@ -416,8 +546,8 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
   :is(.welcome-cover, .course-top, .study-hero)::before {
     mask-image: linear-gradient(0deg, transparent 48%, black);
   }
-  :is(.course-top, .welcome-cover, .study-hero)::after,
+  :is(.welcome-cover, .course-top, .study-hero) > .course-art,
   :is(.welcome-cover, .study-hero).scene-workbench::after {
-    width: 100%; height: var(--art-height); inset-block-start: 5px;
+    width: 100%; height: var(--art-height); inset-block-start: 5px; inset-inline-end: 0;
   }
 }

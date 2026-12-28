@@ -29,7 +29,7 @@
 .study-home .dash-row > a { color: var(--link); font-weight: 570; }
 .study-home .dash-date { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .study-summary { width: 57%; min-width: 0; }
-.study-hero:has(.study-slides)::after { inset-block-end: 60px; }
+@media (min-width: 761px) { .study-hero:has(.study-slides) > .course-art { height: calc(96% - 60px); } }
 .study-home .study-kicker { color: var(--link); font-family: var(--mono); font-size: .77rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 13px; gap: 9px; }
 .study-kicker .i { width: 18px; height: 18px; }
 .page .study-summary h2 { font-size: clamp(1.72rem,2.45vw,2.48rem); color: var(--ink); line-height: 1.18; letter-spacing: -.038em; }
@@ -194,7 +194,12 @@
   transition: border-color .2s, transform .2s;
 }
 .study-home .mycourses li:hover { border-color: color-mix(in srgb,var(--link) 60%,var(--line)); transform: translateY(-2px); }
-.study-cover { min-height: 112px; aspect-ratio: 2.56; padding: 12px; }
+.study-cover {
+  display: grid; grid-template-rows: minmax(27px, auto) auto; align-items: start;
+  justify-items: start; padding: 10px 12px 8px; overflow-wrap: anywhere;
+}
+.study-cover .course-art { grid-row: 2; height: clamp(101px, 7.6vw, 124px); }
+.study-cover .course-art:only-child { transform: translateY(-13px); }
 .study-cover bdi { font: 590 .77rem/1.26 var(--mono); border-radius: 4px; padding: 4px 7px; }
 .study-home .mc-body { display: flex; flex-direction: column; flex: 1; padding: 18px 19px; min-width: 0; }
 .page .study-home .mc-body :is(h2,h3) { font-size: 1.1rem; margin: 5px 0 17px; }
@@ -268,6 +273,8 @@
   .study-home .study-actions { margin-top: 17px; }
   .study-home .study-actions a { font-size: .86rem; }
   .study-home .study-actions .btn { min-height: 44px; padding: 11px 14px; }
+  .study-home .study-hero:has(.study-slides) { padding-block-start: calc(var(--art-height) + 52px); }
+  .study-home .study-hero:has(.study-slides) > .course-art { inset-block-start: 49px; }
   .study-home .study-slides { inset-inline-start: 13px; inset-inline-end: auto; top: 12px; bottom: auto; }
   .study-home .dash-task { gap: 10px; }
   .study-home .dash-task .study-tile { width: 38px; height: 38px; font-size: 1.15rem; }

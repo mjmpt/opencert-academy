@@ -403,9 +403,10 @@
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
         ["inter-var.woff2", "jbmono-var.woff2", "jakarta.woff2", "icon.svg", "field-rank.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
         // The dashboard and catalog use the full set, even when just one course is saved.
-        var drawings = new Set(["workbench", "cloud", "security", "networking", "ai", "development", "business", "monitor"]);
+        var topics = ["cloud", "security", "networking", "ai", "development", "business"];
+        var drawings = ["workbench", "monitor", "achievement"].concat(topics, topics.map(function (key) { return "role-" + key; }));
         Object.values(idx).forEach(function (item) {
-          if (typeof item.scene === "string") drawings.add(item.scene);
+          if (item.art) assets.push(item.art);
         });
         drawings.forEach(function (key) { assets.push(base + "/static/field-" + key + ".svg"); });
         urls.push(base + "/data/c/" + pageLang + ".json");
@@ -416,7 +417,13 @@
             if (offOut) offOut.textContent = fmt(tr(null, "static.offline_busy"), i + 1, urls.length);
             return cs[0].add(urls[i]).then(function () { done++; }, function () { bad++; }).then(function () { return next(i + 1); });
           };
-          return Promise.all(assets.map(function (u) { return cs[1].add(u).catch(function () { bad++; }); })).then(function () { return next(0); });
+          // Keep concurrent requests bounded even when the catalog grows.
+          var queue = Array.from(new Set(assets));
+          function cacheAsset() {
+            if (!queue.length) return;
+            return cs[1].add(queue.pop()).catch(function () { bad++; }).then(cacheAsset);
+          }
+          return Promise.all(Array.from({ length: 6 }, cacheAsset)).then(function () { return next(0); });
         }).then(function () {
           if (offOut) offOut.textContent = tr(null, bad ? "static.offline_fail" : "static.offline_done");
           offBtn.disabled = false;
@@ -594,6 +601,15 @@
     });
   }
 
+  function showCover(parent, c, lazy) {
+    if (!c.art) return;
+    var img = el("img", "course-art");
+    img.alt = "";
+    if (lazy) img.loading = "lazy";
+    img.src = c.art;
+    parent.appendChild(img);
+  }
+
   // ---------- landing page: pick up where you left off ----------
   var nextLesson = function (c, ex) {
     var d = P.done[ex] || {};
@@ -609,6 +625,7 @@
       resume.querySelector("[data-resume-exam]").textContent = c.n;
       resume.querySelector("[data-resume-lesson]").textContent = l[1];
       if (typeof c.scene === "string") resume.parentElement.classList.replace("scene-workbench", "scene-" + c.scene);
+      showCover(resume.parentElement, c);
       resume.hidden = false;
     }).catch(function () { /* offline and not saved */ });
   }
@@ -743,6 +760,7 @@
     var li = el("li"), body = el("div", "mc-body"), tool = mode === "tests" || mode === "labs";
     var cover = el("div", "study-cover scene-" + (typeof c.scene === "string" ? c.scene : "workbench"));
     if (c.code && c.code !== c.n) cover.appendChild(el("bdi", null, c.code));
+    showCover(cover, c, true);
     var target = mode === "tests" ? c.h + "#practice" : mode === "labs" ? "?course=" + encodeURIComponent(id) + "#labs" : c.h;
     var heading = el(tool ? "h2" : "h3");
     heading.appendChild(linkTo(c.n, target, "study-card-link"));
@@ -937,6 +955,7 @@
     actions.append(go, linkTo(t("course.content"), c.h));
     body.append(label, header, title, dashboardProgress(summary.read, c.l.length), actions);
     hero.appendChild(body);
+    showCover(hero, c);
     if (order.length > 1 && order.includes(id)) {
       var controls = el("div", "study-slides"), pos = order.indexOf(id);
       function move(direction, glyph, key) {

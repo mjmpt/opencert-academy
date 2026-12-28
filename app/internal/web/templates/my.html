@@ -34,6 +34,7 @@
 {{if .D.courses}}
 {{with index .D.courses 0}}
 <section class="study-hero scene-{{scene .Exam.ID}}">
+  <img class="course-art" alt="" src="{{cover .Exam.ID}}">
   <div class="study-summary">
     <p class="study-kicker">{{template "icon" "open-book"}}{{$.T "home.final_continue"}}</p>
     <h2 class="dash-course"><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a>{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}} <bdi>{{.Exam.Code}}</bdi>{{end}}</h2>
@@ -51,7 +52,7 @@
 <ul class="mycourses">
 {{range .D.courses}}
   <li>
-    <div class="study-cover scene-{{scene .Exam.ID}}">{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}}<bdi>{{.Exam.Code}}</bdi>{{end}}</div>
+    <div class="study-cover scene-{{scene .Exam.ID}}">{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}}<bdi>{{.Exam.Code}}</bdi>{{end}}<img class="course-art" alt="" loading="lazy" src="{{cover .Exam.ID}}"></div>
     <div class="mc-body">
       <p class="vendor">{{.Exam.Vendor}} · {{.Info.Level}}</p>
       <h3><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a></h3>

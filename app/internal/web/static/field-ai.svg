@@ -1,31 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#302757" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-  <title>A processor with a neural network diagram</title>
-  <defs>
-    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
-      <path d="M0 6 6 0" stroke="#736db2" stroke-width="1.45"/>
-    </pattern>
-    <path id="pins" d="M0 0h19M0 10h19M0 20h19M0 30h19M0 40h19M0 50h19M0 60h19M0 70h19M0 80h19M0 90h19M0 100h19M0 110h19M0 120h19M0 130h19" stroke-width="4"/>
-  </defs>
-  <g stroke="#736db2" stroke-width="1.25" opacity=".7">
-    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
-    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
-  </g>
-  <path d="M28 144l58 28 59-30M0 123l39-19 60 29m88 66-59 30m120-55 67 34 71-35M187 63l53-27 53 24 72-36M51 35l115 56M368 128l-83 42M27 109l-34-17M266 52l123 58" stroke="#736db2" stroke-width="1.8"/>
-  <g stroke="#736db2" fill="white"><circle cx="28" cy="144" r="4"/><circle cx="315" cy="208" r="4"/><circle cx="128" cy="229" r="4"/><circle cx="51" cy="35" r="4"/><circle cx="365" cy="24" r="4"/></g>
-  <path d="M73 151 204 82l138 71-129 66Z" fill="#736db2" stroke="none" opacity=".22"/>
-  <g transform="matrix(.86 -.45 .86 .45 66 138)">
-    <use href="#pins" x="-14" y="12"/><use href="#pins" x="146" y="12"/>
-    <use href="#pins" transform="translate(12 5) rotate(-90)"/><use href="#pins" transform="translate(12 167) rotate(-90)"/>
-  </g>
-  <path d="M65 111v22l134 70 134-70v-22Z" fill="#9e9aff"/>
-  <path d="M199 181v22l134-70v-22Z" fill="#5a4ec1"/>
-  <path d="M65 111 199 41l134 70-134 70Z" fill="#e9e5ff"/>
-  <path d="M83 112 199 51l116 61-116 60Z" fill="url(#hatch)" stroke="#736db2"/>
-  <path d="M102 97v19l97 50 96-50V97Z" fill="#9e9aff"/>
-  <path d="M199 147v19l96-50V97Z" fill="#5a4ec1"/>
-  <path d="m102 97 97-50 96 50-96 50Z" fill="#302757"/>
-  <g stroke="#9e9aff" stroke-width="1.8">
-    <path d="m148 99 40-35 58 26-98 9 36 27 62-36m-98 9 51-6 28 24-43 9 15-33-11-29m11 29 47-3"/>
-  </g>
-  <g fill="#fff"><circle cx="148" cy="99" r="7"/><circle cx="188" cy="64" r="7"/><circle cx="246" cy="90" r="7"/><circle cx="184" cy="126" r="7"/><circle cx="227" cy="117" r="7"/><circle cx="199" cy="93" r="9" fill="#ffb751"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#242d60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title>Neural network processor</title>
+<defs><linearGradient id="enamel" x2="0.35" y2="1"><stop offset="0" stop-color="#8288fd"/><stop offset="0.5" stop-color="#434abf"/><stop offset="1" stop-color="#242d60"/></linearGradient></defs>
+<g opacity=".62"><path d="M36 138 302 58M95 191l261-78M55 84l223 112M164 39l184 92" stroke="#8288fd" stroke-width="1.1" stroke-dasharray="3 6"/><path d="M38 102h8m-4-4v8" stroke="#8288fd" stroke-width="1.5"/><path d="M292 32h8m-4-4v8" stroke="#8288fd" stroke-width="1.5"/><path d="M351 172h8m-4-4v8" stroke="#8288fd" stroke-width="1.5"/><path d="M129 207h8m-4-4v8" stroke="#8288fd" stroke-width="1.5"/></g><g opacity=".85"><path d="M18 146l59-18 25 12 35-10M42 169l32-10 26 13 53-16M266 99l41-12 22 11 51-15m-75 38 29 14 29-9" stroke="#8288fd" stroke-width="1.65"/><circle cx="18" cy="146" r="3.8" fill="white" stroke="#8288fd" stroke-width="1.7"/><circle cx="42" cy="169" r="3.8" fill="white" stroke="#8288fd" stroke-width="1.7"/><circle cx="380" cy="83" r="3.8" fill="white" stroke="#8288fd" stroke-width="1.7"/><circle cx="363" cy="126" r="3.8" fill="white" stroke="#8288fd" stroke-width="1.7"/></g>
+<g opacity=".16"><path d="M52 157 218 107 351 174 185 224Z" fill="#434abf" stroke="none" stroke-width="2.2"/></g><g transform="translate(202 118) scale(1.22)"><g transform="translate(0 12) scale(1)"><g transform="translate(-2.5 34.45) scale(1)"><g transform="matrix(1 .5 0 1 -108 -54)"><rect x="0" y="0" width="108" height="19" rx="0" fill="#434abf" stroke="#242d60" stroke-width="2.2"/><path d="M8 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M18 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M28 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M38 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M48 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M58 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M68 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M78 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M88 5v8l-16 5" stroke="#e7941d" stroke-width="4"/><path d="M98 5v8l-16 5" stroke="#e7941d" stroke-width="4"/></g><g transform="matrix(1 -.3 -1 -.5 0 0)"><rect x="0" y="0" width="113" height="108" rx="0" fill="#c4caff" stroke="#242d60" stroke-width="2.2"/><rect x="6" y="6" width="101" height="96" rx="0" fill="none" stroke="#8288fd" stroke-width="2"/></g><g transform="matrix(1 -.3 0 1 0 0)"><rect x="0" y="0" width="113" height="19" rx="0" fill="#242d60" stroke="#242d60" stroke-width="2.2"/><path d="M6 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M16 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M26 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M36 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M46 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M56 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M66 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M76 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M86 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M96 5v8l16 8" stroke="#cb751a" stroke-width="4"/><path d="M106 5v8l16 8" stroke="#cb751a" stroke-width="4"/></g></g></g><g transform="translate(0 -6) scale(1)"><g transform="translate(-2 23.7) scale(1)"><g transform="matrix(1 .5 0 1 -84 -42)"><rect x="0" y="0" width="84" height="21" rx="0" fill="#8288fd" stroke="#242d60" stroke-width="2.2"/></g><g transform="matrix(1 -.3 -1 -.5 0 0)"><rect x="0" y="0" width="88" height="84" rx="0" fill="url(#enamel)" stroke="#242d60" stroke-width="2.2"/><path d="M14 42 39 15 71 27 76 58 51 72 14 42 76 58 39 15 51 72 71 27 14 42" stroke="#c4caff" stroke-width="2.8"/><circle cx="14" cy="42" r="6" fill="white" stroke="none" stroke-width="2"/><circle cx="39" cy="15" r="6" fill="white" stroke="none" stroke-width="2"/><circle cx="71" cy="27" r="6" fill="white" stroke="none" stroke-width="2"/><circle cx="76" cy="58" r="6" fill="white" stroke="none" stroke-width="2"/><circle cx="51" cy="72" r="6" fill="white" stroke="none" stroke-width="2"/><circle cx="47" cy="43" r="9" fill="#ffb331" stroke="#242d60" stroke-width="2"/></g><g transform="matrix(1 -.3 0 1 0 0)"><rect x="0" y="0" width="88" height="21" rx="0" fill="#434abf" stroke="#242d60" stroke-width="2.2"/></g></g></g></g>
 </svg>

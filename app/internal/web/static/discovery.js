@@ -62,6 +62,12 @@
       var link = template.content.firstElementChild.cloneNode(true);
       var description = course.n + " · " + text + " · " + labels["road.progress"] +
           " " + stage.done + "/" + course.l.length;
+      if (course.art) {
+        var art = document.createElement("img");
+        art.src = course.art;
+        art.alt = "";
+        link.querySelector(".route-pin").appendChild(art);
+      }
       link.href = course.h;
       link.title = description;
       link.setAttribute("aria-label", description);

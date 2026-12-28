@@ -382,6 +382,7 @@ type coverageSummary struct {
 type staticCourse struct {
 	Code     string          `json:"code,omitempty"`
 	Scene    string          `json:"scene"`
+	Art      string          `json:"art"`
 	Coverage coverageSummary `json:"coverage"`
 	Minutes  int             `json:"minutes"`
 	Labs     []string        `json:"labs,omitempty"`
@@ -632,7 +633,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				continue
 			}
 			info := s.courseInfo(e.ID, l)
-			sc := staticCourse{Scene: s.scene(e.ID), Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
+			sc := staticCourse{Scene: s.scene(e.ID), Art: base + s.cover(e.ID), Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
 				Langs: s.lib.ActiveCourseLangs(e.ID)}
 			if Known(e.Code) {
 				sc.Code = e.Code.String()
