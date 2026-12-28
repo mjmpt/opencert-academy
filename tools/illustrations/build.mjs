@@ -1,7 +1,8 @@
 // Rebuild the static vectors from the repository root with
 // node tools/illustrations/build.mjs. No generator is shipped to the browser.
+import { trunk, wireless, core, operations, automation, wifiEdge } from './wiring.mjs'
 import { studio, achievement } from './studio.mjs'
-import { server, portsBox, cable, brick, deck, chip, cylinder, bucket, container, tower, ap, antenna, gateway, wall, cloud, upload, globe } from './devices.mjs'
+import { server, portsBox, brick, deck, chip, cylinder, bucket, container, tower, ap, antenna, gateway, wall, cloud, upload, globe } from './devices.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { svg, at, group, guides, traces, shade, path, line, dot, shield, lock, front, tick, repeat, box, label } from './art.mjs'
 import { pane, badge, browser, monitor, laptop, code, terminal, activity, performance, values, tracesChart, alarm, radar, topology, releases, branches, net, dialog, layout, dbtable, editor, grid, report, roadmap, backlog, diff } from './panels.mjs'
@@ -28,7 +29,9 @@ draw('secplus-v8','Secured connections and verified access','teal',
   shade('M107 206l130-39 62 31-122 36Z')+at(142,125,1,lock())+
   at(267,161,.86,shield(undefined,'url(#gold)')),board)
 const ground=shade('M52 157 218 107 351 174 185 224Z')
-const lead=(d)=>line(d,'MAIN',2.8,' stroke-dasharray="6 5"')
+// The fine outline keeps a routed link visible in either theme.
+const dashed=' stroke-dasharray="6 6"'
+const lead=d=>line(d,'INK',3.9,dashed)+line(d,'MID',2.2,dashed)
 // Each placement gives the center, scale and object, from back to front.
 const pair=(x,y,s,a,u,v,t,b)=>ground+at(x,y,s,a)+at(u,v,t,b)
 const node=(x,y)=>dot(x,y,5,'#ffb63f','INK')
@@ -36,35 +39,34 @@ const node=(x,y)=>dot(x,y,5,'#ffb63f','INK')
 draw('field-security','Security controls and access checks','teal',
   ground+at(200,118,1.6,shield()),board)
 draw('field-networking','Ethernet access switch with wireless access point','amber',
-  pair(136,114,.89,portsBox(),292,165,.85,ap)+at(292,151,.89,antenna))
+  pair(128,107,.84,portsBox(),299,162,.84,ap)+at(299,143,.85,antenna),guides)
 draw('field-ai','Neural network processor','indigo',ground+at(202,118,1.22,chip))
-draw('field-cloud','Cloud services and compute','blue',ground+
-  lead('M192 101v60m0-37-67-35m67 35 74-23')+at(117,149,.66,server(2))+at(269,136,.7,server(3))+
-  at(201,78,.97,cloud(upload)))
+draw('field-cloud','Cloud services and compute','blue',
+  ground+lead('M193 100V194L117 169M193 194 258 173')+at(112,149,.61,server(2))+
+  at(278,136,.655,server(3))+at(201,78,.97,cloud(upload))+node(193,194),'')
 
-draw('ccna-v2','Patched Ethernet switches','amber',ground+at(181,110,1.03,portsBox(true)))
-draw('ccst-net','Access point and cable connections','gold',pair(244,111,.93,portsBox(),105,159,.83,ap)+at(105,144,.74,antenna))
-draw('encor','Enterprise core with redundant connections','amber',
-  ground+cable('M100 149 199 92 299 143 191 191Z','white',7)+
-  at(199,79,.78,gateway)+at(112,155,.61,portsBox())+at(286,138,.62,portsBox())+node(191,191))
+draw('ccna-v2','One Ethernet trunk between two switches','amber',trunk,guides)
+draw('ccst-net','An access point wired to a switch','gold',wireless,guides)
+draw('encor','Two access switches with redundant uplinks to the core','amber',core,'')
 draw('az-900','Cloud compute and storage services','blue',
-  ground+lead('M97 128l103-66 89 60M151 191l41 20 57-17')+
-  at(195,83,1.16,cloud(upload))+at(117,161,.73,server(2))+at(282,147,.88,cylinder(2))+node(192,211))
+  ground+lead('M196 91V129H106V174M196 129H297V165')+
+  at(196,74,1.02,cloud(upload))+at(106,165,.77,server(2))+at(297,161,.86,cylinder(2))+node(196,129),guides)
 draw('az-700','Cloud gateway and network routes','azure',
-  ground+lead('M93 131 231 75l58 104')+at(225,85,1.12,cloud(line('M-25-3h42m-9-9 9 9-9 9','MAIN',5)))+at(111,153,.82,gateway)+
-  at(267,162,.95,globe)+cable('M148 161Q193 200 225 173','#ffab33',8))
+  ground+lead('M95 151 204 79 302 151M95 151H302')+
+  at(205,80,1.02,cloud(line('M-25-3h42m-9-9 9 9-9 9','MAIN',5)))+at(96,154,.91,gateway)+
+  at(303,151,1.02,globe),guides)
 draw('az-802','Server management and storage','navy',pair(147,119,.89,tower,263,164,.75,server(2,'storage')))
 draw('nca-aiio','GPU servers and accelerator','violet',pair(146,107,.95,server(3,'gpu'),266,162,.73,chip))
 draw('nutanix-ncp-us','File, block and object storage','ocean',pair(240,111,.92,server(3,'storage'),119,154,.8,bucket))
-draw('netplus','Wireless network and edge router','amber',
-  ground+cable('M105 159Q188 252 277 151','white',8)+at(116,151,.88,ap)+at(116,130,.97,antenna)+at(265,131,1.12,gateway))
+draw('netplus','Wireless network and edge router','amber',ground+wifiEdge,guides)
 draw('hpe6-a85','Wireless campus access','azure',
-  ground+lead('M95 158 200 197 287 159')+at(93,147,.65,ap)+at(305,147,.65,ap)+at(196,112,.93,ap)+at(196,96,.86,antenna)+node(200,197))
-draw('isc2-ccsp','Protection of cloud resources','teal',pair(166,102,1.38,cloud(),268,146,1.24,shield()))
+  ground+lead('M79 164 200 199 321 164M200 199V124')+at(80,161,.68,ap)+at(320,161,.68,ap)+
+  at(200,117,.93,ap)+at(200,99,.82,antenna)+node(200,199),'')
+draw('isc2-ccsp','Protection of cloud resources','teal',pair(184,104,1.4,cloud(),288,150,1.26,shield()))
 draw('juniper-jncis-sec','Gateway traffic filtering','amber',pair(227,108,1.02,wall,140,164,.98,gateway))
 draw('gcp-pcse','Cloud firewall policies','ocean',pair(254,83,1.11,cloud(tick(12,-5,1.1,'MAIN')),150,146,.92,wall))
 draw('aws-security-specialty','Securing object storage','teal',pair(162,104,1.35,bucket,262,142,1.3,shield()))
-draw('secaiplus','Protecting machine learning infrastructure','violet',pair(165,119,1.09,chip,274,139,1.3,shield()))
+draw('secaiplus','Protecting machine learning infrastructure','violet',pair(179,102,1.16,chip,295,123,1.39,shield()))
 draw('cks','Container security and workload isolation','teal',pair(175,114,1.11,container,273,158,1.1,shield()))
 draw('securityx','Enterprise defense across network tiers','navy',
   ground+at(255,97,.85,server(3))+at(135,130,.94,wall)+at(235,162,.98,shield(undefined,'url(#gold)')))
@@ -76,7 +78,8 @@ const portable=(body,prop,scale=.89)=>pair(178,132,1.02,laptop(body),292,141,sca
 const identity=(extra)=>pair(165,109,1.13,idcard,271,158,.94,extra)
 const check=dot(0,0,38,'url(#enamel)','INK',2.4)+tick(0,0,1.6)
 const approved=clipboard+at(53,26,.76,check)
-const network=ground+lead('M94 133 189 73 305 114 193 197Z')
+// Topology diagrams use one junction or a direct link between each pair.
+const fork=ground+lead('M200 86V136M94 174 200 136 304 174')+node(200,136)
 const join=(x,y,n=3)=>repeat(n,i=>at(x+40*i,y-12*i,.83,brick))
 const conversation=pane(178,105,'url(#glass)',at(9,8,1,dialog))
 const mesh=at(0,28,1,deck)+line('M-80 32 0-5 80 32 0 64Z M0-5V-42','MAIN',3)+
@@ -95,14 +98,15 @@ draw('isc2-cissp','Enterprise security policy and oversight','navy',ground+
   at(230,110,1.16,paper)+at(160,134,1.43,shield())+at(253,172,.92,key))
 draw('isc2-sscp','Administering protected infrastructure','teal',pair(160,116,.99,server(3),262,163,1.04,passkey))
 draw('kca','Cluster policy checks','blue',pair(156,132,.8,mesh,277,111,1.07,clipboard))
-draw('kubernetes-kcsa','Isolation of cloud native workloads','navy',pair(187,121,1.04,mesh,280,149,1.13,shield()))
+draw('kubernetes-kcsa','Isolation of cloud native workloads','navy',pair(200,101,1.11,mesh,300,132,1.21,shield()))
 draw('cilium-cca','Network policy between workloads','ocean',
-  network+at(100,125,.9,brick)+at(289,87,1,brick)+at(199,131,1.05,wall)+at(276,170,.94,brick))
+  ground+lead('M66 137 165 107M237 100 333 71M237 127 324 172')+
+  at(63,137,.92,brick)+at(334,72,.92,brick)+at(199,116,.765,wall)+at(334,175,.93,brick),'')
 draw('cysa','Correlating suspicious activity','ocean',pair(175,122,1.02,monitor(activity),213,79,1.16,lens))
-draw('cbrops','Monitoring events at the network edge','amber',workstation(tracesChart,portsBox(),.66)+at(288,87,.66,alarm))
+draw('cbrops','Investigating an alert in a network event log','amber',ground+operations,guides)
 draw('pentestplus','Scope and assessment findings','slate',pair(164,114,1.21,clipboard,206,123,1.12,magnifier))
 draw('vault-associate','A secure store for application secrets','teal',pair(171,120,1.01,vault,264,165,.97,key))
-draw('vault-advanced','Replicated secret stores','slate',network+
+draw('vault-advanced','Replicated secret stores','slate',ground+
   at(248,94,.78,vault)+at(139,140,.86,vault)+at(269,171,.72,gear))
 
 // Connectivity, operating systems and support.
@@ -110,21 +114,23 @@ draw('aplus','Workstation setup and hardware repair','slate',pair(143,120,.89,to
 draw('linuxplus','System packages and shell administration','slate',portable(terminal('ls -l','/home'),gear,.96))
 draw('rhcsa','Managing services on an enterprise Linux host','coral',workstation(terminal('systemctl','active'),server(2),.75))
 draw('lfcs','Managing mounted file systems','azure',windowAnd(terminal('df -h','/data'),folder,.89))
-draw('ccna-auto','Network automation with API calls','amber',windowAnd(terminal('curl','HTTP 200'),portsBox(),.74))
-draw('jncia-junos','Router configuration in a terminal','navy',pair(147,114,1.14,gateway,247,139,.94,browser(terminal('cli','> show'))))
+draw('ccna-auto','Querying a device inventory through an API','amber',ground+automation,guides)
+draw('jncia-junos','Router configuration in a terminal','navy',pair(144,96,1.22,gateway,254,123,1.03,browser(terminal('cli','> show'))))
 draw('jncia-devops','Versioned network configurations','teal',portable(branches,gateway,.92))
-draw('jncia-mistai','Wireless experience monitoring','ocean',workstation(activity,ap,.86)+at(285,140,.76,antenna))
-draw('jncis-ent','Enterprise routing paths','navy',network+
-  at(188,83,.93,gateway)+at(103,154,.8,gateway)+at(288,159,.78,gateway)+node(193,197))
-draw('hpe3-u01','Switch installation and service','amber',pair(174,123,1.07,portsBox(),273,143,1.04,wrench))
+draw('jncia-mistai','Wireless experience monitoring','ocean',pair(135,116,.95,monitor(activity),294,159,.87,ap)+at(294,137,.82,antenna),guides)
+draw('jncis-ent','Enterprise routing paths','navy',
+  ground+lead('M100 169 200 67 300 169Z')+
+  at(200,66,.96,gateway)+at(100,169,.89,gateway)+at(300,169,.89,gateway),'')
+draw('hpe3-u01','Switch installation and service','amber',pair(181,106,1.1,portsBox(),284,127,1.08,wrench))
 draw('hpe6-a86','Managed switching and uplinks','ocean',
   ground+at(187,119,1.12,portsBox())+at(276,150,.84,badge('VLAN',26)))
-draw('google-cloud-network-engineer','Global cloud connectivity','blue',network+
-  at(186,102,1.3,globe)+at(106,161,.78,cloud())+at(294,140,.83,gateway))
-draw('istio-ica','Routing requests through a service mesh','indigo',network+
-  line('M118 96 295 133M106 149 264 86M194 183V85','MAIN',2.8)+
-  [[109,91],[190,68],[264,82],[307,134],[197,177],[98,150]].map(([x,y])=>at(x,y,.73,brick)).join('')+
-  at(195,122,.78,gateway))
+draw('google-cloud-network-engineer','Global cloud connectivity','blue',
+  ground+lead('M95 165 200 82 308 165 200 195Z')+
+  at(200,75,1.1,globe)+at(90,169,.8,cloud())+at(312,169,.92,gateway)+node(200,195),'')
+draw('istio-ica','Routing requests through a service mesh','indigo',
+  ground+[[88,75],[200,41],[312,75],[322,157],[200,199],[78,157]].map(([x,y])=>
+    line('M200 119L'+x+' '+y,'MID',3.6)+at(x,y,.75,brick)).join('')+
+  at(200,119,.73,gateway),'')
 
 // Account administration and project coordination.
 draw('ab-900','Agent access and user administration','ocean',identity(conversation))
@@ -149,7 +155,7 @@ const prediction=front(-64,16,box(0,-29,128,58,8,'url(#glass)')+
 const funnel=front(0,0,path('M-51-45H51L13 8V43L-13 57V8Z','url(#edge)')+
   line('M-37-35h74','white',3)+line('M-21-13h42','INK',2))
 const labelRows=(text,color='white')=>pane(145,62,'url(#glass)',label(12,39,22,text,color))
-draw('ai-901','Image, speech and neural processing','indigo',pair(164,117,1.04,chip,277,148,1.07,prediction))
+draw('ai-901','Image, speech and neural processing','indigo',pair(166,104,1.14,chip,277,148,1.21,prediction))
 draw('ai-103','Connecting an agent to a tool','blue',windowAnd(dialog,editor('{ }'),1.08)+at(185,168,.48,gear))
 draw('ai-200','Deploying containerized cloud applications','azure',pair(152,115,1.12,cloud(),248,137,.93,container))
 draw('ai-300','Training runs and deployment checks','violet',workstation(performance,pane(170,98,'url(#glass)',at(6,5,1,releases())),.92))
@@ -163,15 +169,22 @@ draw('databricks-machine-learning-professional','Tracking model metrics across r
 draw('dbx-genai','Retrieving indexed documents for generation','violet',ground+at(129,122,1.13,cylinder(3))+
   at(239,92,.93,paper)+at(257,157,.91,conversation))
 draw('dp-900','Relational storage and records','ocean',pair(129,115,1.22,cylinder(3),246,145,1.09,grid))
-draw('dp-700','Filtering and transforming data in a pipeline','teal',network+at(98,135,.81,cylinder(3))+
-  at(195,114,1.16,funnel)+at(284,146,.78,grid)+node(193,197))
-draw('aws-data-engineer','Processing object data into a warehouse','amber',network+
-  at(108,150,.86,bucket)+at(194,86,1.07,gear)+at(289,139,.95,cylinder(3))+node(193,197))
+// Show the direction of data movement at each side of the transformation.
+const pipelineArrow=(x,length)=>{
+  const d='M'+x+' 130h'+length+'l-8-7m8 7-8 7'
+  return line(d,'#ffffffaa',7)+line(d,'MAIN',4)
+}
+draw('dp-700','Filtering and transforming data in a pipeline','teal',
+  ground+pipelineArrow(126,46)+pipelineArrow(226,43)+
+  at(67,134,.83,cylinder(3))+at(200,97,1.16,funnel)+at(332,140,.615,grid),'')
+draw('aws-data-engineer','Processing object data into a warehouse','amber',
+  ground+pipelineArrow(122,18)+pipelineArrow(257,18)+
+  at(67,137,.88,bucket)+at(200,103,.87,gear)+at(333,135,.81,cylinder(3)),'')
 draw('google-data-practitioner','Query results and category chart','blue',pair(164,101,1.04,browser(dbtable,true),262,162,.89,pane(161,99,'url(#glass)',values)))
 draw('gcp-pde','Data processing jobs and staged output','azure',ground+
   at(129,127,.97,bucket)+at(242,101,.97,browser(tracesChart))+join(224,188))
-draw('gcp-pcdb','Cloud database replication','ocean',network+at(191,85,1,cloud())+
-  at(109,147,.88,cylinder(3))+at(283,139,.86,cylinder(3))+node(193,197))
+draw('gcp-pcdb','Cloud database replication','ocean',fork+at(200,75,.99,cloud())+
+  at(94,157,.94,cylinder(3))+at(304,157,.94,cylinder(3)),guides)
 draw('redis-associate','Key and value storage','coral',pair(169,115,1.23,cylinder(3),254,154,1.09,key))
 draw('databricks-data-engineer-associate','Layered data tables and notebook queries','navy',
   ground+at(196,132,1.02,laptop(code))+repeat(3,i=>at(286+i*5,170-27*i,.63,grid)))
@@ -183,7 +196,7 @@ const prompt=label(7,24,19,'>>> 2**3','#ffbd48')+label(7,51,19,'8')+
   label(7,78,19,'>>>','#ffbd48')+line('M60 63v15','white',8)
 const objectTree=pane(144,98,'white',box(46,8,52,22,4,'SOFT')+line('M72 30v17M33 65V47h78v18','INK',2.7)+
   [11,88].map(x=>box(x,64,45,24,4,'MAIN')+line('M'+(x+10)+' 76h22','white',2.4)).join(''))
-const devBooks=(s)=>pair(155,133,1.15,books,266,132,1.12,editor(s))
+const devBooks=(s)=>pair(174,121,1.18,books,288,120,1.16,editor(s))
 const source=pane(148,90,'url(#glass)',at(8,5,.85,code))
 const git=front(0,0,line('M-28-43V42M-28 15Q29 15 29-19V-37','MAIN',10)+
   [[-28,-43],[-28,42],[29,-37]].map(([x,y])=>dot(x,y,13,'white','INK',3)+dot(x,y,6,'#ffb333')).join(''))
@@ -200,15 +213,15 @@ draw('jsa','JavaScript program flow and tests','amber',workstation(testRun,edito
 draw('lpi-web','HTML markup and page layout','azure',pair(208,114,1.14,browser(layout,true),128,162,.96,editor('</>')))
 draw('oracle-1z0-811','Java source and compilation','coral',windowAnd(code,editor('Java'),1.03))
 draw('oracle-1z0-831','Running Java applications on the virtual machine','navy',pair(151,115,1.03,server(3),253,136,.99,browser(terminal('java','Main'))))
-draw('github-foundations','Branching and committing source code','indigo',pair(151,135,1.06,folder,267,102,1.22,git))
+draw('github-foundations','Branching and committing source code','indigo',pair(123,127,1.14,folder,296,111,1.34,git),guides)
 draw('github-admin','Organization membership and repository access','slate',identity(git))
 draw('github-actions','Workflow stages and job automation','azure',windowAnd(releases(),gear,.98))
 draw('github-copilot','Suggested changes in the code editor','violet',portable(diff,pane(144,90,'url(#glass)',at(3,3,.87,dialog)),.91))
 draw('gitops-cgoa','Desired state in source control and live resources','teal',pair(144,98,1.02,browser(branches),249,146,.73,mesh))
 draw('lpi-devops-200','Automated build and container packaging','slate',pair(148,109,.9,monitor(releases()),255,154,.75,container))
-draw('dva-c02','Cloud development tools and code editor','amber',pair(148,112,1.18,cloud(),257,146,.88,source))
+draw('dva-c02','Cloud development tools and code editor','amber',pair(164,110,1.27,cloud(),281,147,.95,source))
 draw('dva-c03','Event driven cloud applications','amber',pair(169,129,.97,laptop(topology),273,139,.94,cloud(at(-5,-1,.49,editor('{}')))))
-draw('gcp-pcd','Building and testing cloud applications','blue',pair(236,111,1.09,browser(testRun),131,151,1.08,cloud()))
+draw('gcp-pcd','Building and testing cloud applications','blue',pair(153,110,1.08,browser(testRun),273,152,1.13,cloud()))
 
 // Infrastructure, observability and cloud architecture.
 const blueprint=pane(199,133,'url(#glass)',repeat(8,i=>line('M'+(12+i*25)+' 9v114','#ffffff26',1))+
@@ -224,21 +237,21 @@ const catalog=browser(repeat(3,i=>box(5,6+i*29,21,21,3,i==1?'#ffb232':'MID')+
 const region=at(0,20,.89,deck)+at(-38,14,.62,server(2))+at(52,21,.76,cylinder(2))
 draw('az-104','Managing compute resources and settings','azure',pair(152,113,1.02,server(3),267,146,.88,configuration))
 draw('az-305','An architecture plan for cloud infrastructure','blue',pair(157,111,1.02,blueprint,259,144,.72,region))
-draw('clf-c02','Cloud services and cost estimates','amber',pair(147,114,1.25,cloud(),262,123,1.1,calculator))
-draw('saa-c03','Connecting cloud services to compute and data','gold',ground+at(172,146,1.07,region)+at(248,72,.97,cloud()))
-draw('sap-c03','Traffic across multiple regions','amber',network+
-  at(195,83,1.06,globe)+at(114,139,.68,region)+at(287,140,.67,region)+node(193,197))
+draw('clf-c02','Cloud services and cost estimates','amber',pair(166,110,1.3,cloud(),285,119,1.14,calculator))
+draw('saa-c03','Connecting cloud services to compute and data','gold',ground+at(192,146,1.05,region)+at(267,72,.95,cloud()))
+draw('sap-c03','Traffic across multiple regions','amber',fork+
+  at(200,69,1,globe)+at(111,143,.67,region)+at(291,143,.67,region),'')
 draw('soa-c03','Resource performance and health','amber',workstation(activity,gauge,1.02))
 draw('aws-devops-pro','Delivery pipelines and provisioned instances','amber',
   ground+at(161,99,1.04,browser(releases()))+at(268,129,.8,cloud())+join(228,187))
 draw('gcp-ace','Provisioning and administering cloud resources','blue',pair(164,114,1.3,cloud(),270,143,1.1,gear))
-draw('gcp-cdl','Business metrics for cloud adoption','ocean',pair(238,99,1.04,cloud(),157,142,1.05,browser(report,true)))
+draw('gcp-cdl','Business metrics for cloud adoption','ocean',pair(251,85,1.06,cloud(),168,128,1.07,browser(report,true)))
 draw('gcp-pca','Planning geographically distributed services','blue',pair(154,111,1,blueprint,266,143,1.26,globe))
 draw('google-cloud-devops-pro','Measuring reliability across software releases','ocean',
   pair(171,136,1.05,laptop(activity),275,149,.85,pane(160,94,'url(#glass)',releases())))
 draw('cba','Developer portal and software catalog','violet',pair(153,107,1.03,catalog,261,155,1,folder))
-draw('kcna','Cloud native building blocks','azure',pair(221,84,1.06,cloud(),168,135,.91,mesh))
-draw('cka','Administering a cluster from the terminal','blue',pair(158,112,.93,mesh,273,142,.76,browser(terminal('kubectl','get pods'))))
+draw('kcna','Cloud native building blocks','azure',pair(250,84,1.08,cloud(),196,137,.93,mesh))
+draw('cka','Administering a cluster from the terminal','blue',pair(172,103,.96,mesh,290,134,.8,browser(terminal('kubectl','get pods'))))
 draw('ckad','Packaging application code for containers','indigo',pair(173,117,1.09,container,267,163,1.04,editor('</>')))
 draw('cnpa','Self service catalog and deployment targets','blue',pair(166,99,1.04,catalog,258,146,.72,mesh))
 draw('cnpe','Provisioning a platform with automated checks','navy',
@@ -251,7 +264,8 @@ draw('terraform-advanced','Reusable infrastructure modules and state','violet',p
 draw('nutanix-nca','Compute and storage in a single cluster','navy',
   ground+at(200,121,1.15,region)+at(200,67,.86,brick))
 draw('nutanix-ncp-mci','Managing a multicloud deployment','ocean',
-  network+at(115,89,.85,cloud())+at(276,82,.89,cloud())+at(198,151,.86,server(2)))
+  ground+lead('M96 60 200 98 304 60M200 98V175')+node(200,98)+
+  at(96,65,.84,cloud())+at(304,65,.84,cloud())+at(200,169,.83,server(2)),'')
 draw('vmware-vcf-admin','Operating a private cloud foundation','blue',
   pair(148,116,.98,server(3),264,135,.93,cloud(at(0,-3,.46,gear))))
 draw('vmware-vcf-architect','Planning virtualized layers and networks','navy',pair(142,111,.91,blueprint,250,142,.72,volumes))
@@ -260,7 +274,7 @@ draw('vmware-vvf-admin','Managing virtual machines on a host','slate',ground+
 
 // The roles illustrate a work task, distinct from a subject or exam.
 draw('field-role-cloud','Configuring cloud workloads','blue',workstation(topology,cloud(),.94))
-draw('field-role-networking','Configuring an edge switch','amber',pair(156,109,.95,monitor(topology),265,156,.7,portsBox()))
+draw('field-role-networking','Configuring an edge switch','amber',pair(148,119,.95,monitor(topology),268,158,.74,portsBox()))
 draw('field-role-security','Designing controls for a network','teal',pair(168,117,1.12,blueprint,273,143,1.39,shield()))
 draw('field-role-ai','Exploring a dataset with a model','violet',pair(157,111,1.12,browser(net),276,152,.79,cylinder(3)))
 draw('field-role-development','Working in a shared code repository','azure',portable(code,git,1.07))

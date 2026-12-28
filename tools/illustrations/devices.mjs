@@ -34,18 +34,23 @@ const unit=chassis(172,74,38,ports+line('M154 11h10m-10 6h10m-10 6h10','#05806b'
 export function cable(d,col='#ff922d',size=10){
   return line(d,'INK',size)+line(d,col,size-3.6)+group('transform="translate(0 -1.6)"',line(d,'#ffffff95',1.8))
 }
-function plug(x,y,f){
-  return at(x,y,1,path('M-6-3 6-7 21 0 9 4Z','white')+path('M-6-3V6L9 13V4Z',f)+
-    path('M9 4 21 0v9L9 13Z',f)+line('M0-2l8 4m-9 4 4 2','INK',1.2))
+export function portsBox(){ return unit }
+
+// The switch sockets and plugs share a pitch and the same front projection.
+// The gold boot exits along the depth axis, with the cord under its collar.
+export function jack(x,y,scale,index) {
+  const pos=17+23*index
+  return [x+scale*(pos-49), y+scale*(25.3+16.5-.3*pos), scale]
 }
-export function portsBox(connected=false){
-  if(!connected)return unit
-  // Two patch leads terminate at two different pairs of switch ports.
-  return at(0,20,1,unit)+at(0,-20,1,unit)+
-    cable('M98-10C154 17 176 29 159 52S102 67 83 58L52 43','#ff922d',11.5)+
-    cable('M-17 26C32 51 115 81 64 105 27 122-23 96-3 86S39 78 6 59','#f6fbff',10.5)+
-    plug(83,-18,'#ff922d')+plug(37,36,'#ff922d')+plug(-32,18,'SOFT')+plug(-9,52,'SOFT')
+export function plug([x,y,s]){
+  return at(x,y,s,
+    path('M-7-3 7-7 23 1 9 5Z','#ffe7a4','INK',1.8)+
+    path('M-7-3V6L9 14V5Z','#ffb336','INK',1.8)+
+    path('M9 5 23 1v9L9 14Z','#ec8120','INK',1.8)+
+    line('M-1-2l8 4m-9 0v5m5-2v5','INK',1.4)+
+    line('M16 8l6 3','INK',10)+line('M16 8l6 3','#ff9e25',6.5))
 }
+export const cordEnd=([x,y,s])=>[x+22*s,y+11*s].map(v=>+v.toFixed(2)).join(' ')
 
 export const brick=chassis(43,38,43,
   line('M10 15h22m-22 8h13','white',2.8),'',line('M7 32h20','MAIN',2),['white','SOFT','MAIN'])

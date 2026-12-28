@@ -1,7 +1,7 @@
 // The academy illustrations share the same perspective and materials as
 // the course covers. Keep the seal and page legible at phone width.
 import { at, repeat, group, front, top, line, path, box, dot, shade, tick, guides, traces } from './art.mjs'
-import { chassis, portsBox, cable } from './devices.mjs'
+import { chassis, portsBox, cable, cordEnd, jack, plug } from './devices.mjs'
 import { books } from './props.mjs'
 
 const ribbon=path('M-16 7L-28 54L-13 47L-5 60L4 13Z','MAIN')+
@@ -46,10 +46,9 @@ const deck=chassis(276,142,12,
   line('M8 62v44m259-44v44','MAIN',3,' stroke-dasharray="1 5"'),
   line('M20 6h13m7 0h13m9 0h8','INK',4),['url(#sky)','MID','url(#silver)'])
 const terminal=group('transform="matrix(1 -.3 .16 1 137 105)"',shell+editor+lab)+at(374.96,286.1,1,deck)
+const uplink=jack(531,151,1,5)
 const equipment=at(531,151,1,portsBox())+at(531,111,1,portsBox())+
-  cable('M626 159C706 197 661 239 598 237Q551 234 463 262','#ff9e25',10.5)+
-  at(614,154,1,path('M-7-3 6-7 24 2 11 6Z','white')+path('M-7-3V6L11 15V6Z','#ffba49')+
-    path('M11 6 24 2v9L11 15Z','#f49521')+line('M0-2 9 2','INK',1.5))
+  cable('M'+cordEnd(uplink)+'C695 194 656 239 598 237Q551 234 463 262','#ff9e25',10.5)+plug(uplink)
 const benchLines=group('opacity=".75"',line('M24 242l525-158M125 350l491-148M320 377l341-102M143 222 437 369M24 180l236 118M385 38l271 136','MID',1.3,' stroke-dasharray="5 7"')+
   line('M41 142l44-13 37 18 42-13M94 111l-31-16M544 75l72-22 39 19m-145 249 65-19 42 21 51-15M326 345l-74 23-38-19','MID',2)+
   [[41,142],[63,95],[655,72],[668,308],[214,349]].map(([x,y])=>dot(x,y,4.7,'white','MID',2)).join('')+

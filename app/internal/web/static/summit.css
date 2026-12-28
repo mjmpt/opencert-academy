@@ -536,7 +536,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
   width: 39%; inset-inline-end: 1%;
   height: 92%;
 }
-:is(.welcome-cover, .study-hero).scene-workbench::after { content: ""; width: 48%; inset-inline-end: 0; background: var(--drawing) center / contain no-repeat; }
+:is(.welcome-cover, .study-hero).scene-workbench::after { content: ""; width: 42%; inset-inline-end: 0; background: var(--drawing) center / contain no-repeat; }
 .scene-workbench:has(> .course-art)::after { content: none; }
 @media (max-width: 760px) {
   :is(.course-top, .welcome-cover, .study-hero) {
