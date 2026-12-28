@@ -2,13 +2,14 @@
 {{define "content"}}
 <section class="studio-hero">
   <div class="wrap">
-    <div class="welcome-cover">
+    <div class="welcome-cover scene-{{if .D.resume}}{{scene .D.resume.Exam.ID}}{{else}}workbench{{end}}">
       <div class="welcome-copy">
-        <p class="hero-eyebrow"><span class="hero-badge">{{.T "home.kicker_tag"}}</span><span>{{.T "home.kicker" .D.examCount}}</span></p>
-        <h1 class="display">{{.T "home.h1a"}} <em>{{.T "home.h1b"}}</em></h1>
+        <p class="hero-eyebrow">{{.T "nav.catalog"}}</p>
+        <h1 class="display">{{.T "home.h1a"}}</h1>
+        <p class="hero-intro">{{.T "home.h1b"}}</p>
         <div class="hero-actions">
-          <a class="btn" href="#catalog">{{template "icon" "book"}} {{.T "home.cta_explore"}}</a>
-          <a class="hero-link" href="{{.L "/paths/"}}">{{template "icon" "route"}} {{.T "home.paths_eyebrow"}}</a>
+          <a class="btn" href="#catalog">{{.T "home.cta_explore"}} {{template "icon" "arrow"}}</a>
+          <a class="btn ghost" href="{{.L "/paths/"}}">{{template "icon" "route"}} {{.T "home.paths_eyebrow"}}</a>
         </div>
       </div>
       {{if or .D.resume .Static}}
@@ -30,26 +31,10 @@
       {{end}}
     </div>
     <div class="hero-metrics">
-      <div><strong data-count="{{.D.examCount}}">{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
-      <div><strong data-count="{{.D.lessonCount}}">{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
-      <div><strong data-count="{{.D.questionCount}}">{{.D.questionCount}}</strong><span>{{.T "home.stat_questions"}}</span></div>
-      <div><strong>0</strong><span>{{.T "home.stat_dumps"}}</span></div>
-    </div>
-    <div class="intro-tools">
-      <details class="checkpoint">
-        <summary><span>{{template "icon" "play"}} {{.T "home.try_eyebrow"}}</span></summary>
-        <div class="hero-try" data-tryquiz data-t-right="{{.T "home.try_right"}}" data-t-wrong="{{.T "home.try_wrong"}}">
-          <p class="ht-q">{{.T "home.try_q"}}</p>
-          <div class="opts">
-            <button type="button" class="try-opt" data-tryopt><b>A</b><span>{{.T "home.try_a"}}</span></button>
-            <button type="button" class="try-opt" data-tryopt data-correct="1"><b>B</b><span>{{.T "home.try_b"}}</span></button>
-            <button type="button" class="try-opt" data-tryopt><b>C</b><span>{{.T "home.try_c"}}</span></button>
-          </div>
-          <p class="try-fb" data-tryfb aria-live="polite"></p>
-        </div>
-      </details>
-      <a class="textlink" href="#how">{{.T "nav.how"}}</a>
-      <a class="textlink" href="#faq">{{.T "home.faq_h"}}</a>
+      <div>{{template "icon" "certificate"}}<strong data-count="{{.D.examCount}}">{{.D.examCount}}</strong><span>{{.T "home.stat_exams"}}</span></div>
+      <div>{{template "icon" "open-book"}}<strong data-count="{{.D.lessonCount}}">{{.D.lessonCount}}</strong><span>{{.T "home.stat_lessons"}}</span></div>
+      <div>{{template "icon" "checklist"}}<strong data-count="{{.D.questionCount}}">{{.D.questionCount}}</strong><span>{{.T "home.stat_questions"}}</span></div>
+      <div>{{template "icon" "globe"}}<strong data-count="{{.D.langCount}}">{{.D.langCount}}</strong><span>{{.T "home.stat_langs"}}</span></div>
     </div>
   </div>
 </section>
@@ -57,52 +42,66 @@
 <section class="band start-sec" id="start">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">{{.T "home.start_eyebrow"}}</p>
       <h2>{{.T "home.start_h"}}</h2>
-      <p>{{.T "home.start_p"}}</p>
+      <div class="intro-tools">
+        <details class="checkpoint">
+          <summary><span>{{template "icon" "play"}} {{.T "home.try_eyebrow"}}</span></summary>
+          <div class="hero-try" data-tryquiz data-t-right="{{.T "home.try_right"}}" data-t-wrong="{{.T "home.try_wrong"}}">
+            <p class="ht-q">{{.T "home.try_q"}}</p>
+            <div class="opts">
+              <button type="button" class="try-opt" data-tryopt><b>A</b><span>{{.T "home.try_a"}}</span></button>
+              <button type="button" class="try-opt" data-tryopt data-correct="1"><b>B</b><span>{{.T "home.try_b"}}</span></button>
+              <button type="button" class="try-opt" data-tryopt><b>C</b><span>{{.T "home.try_c"}}</span></button>
+            </div>
+            <p class="try-fb" data-tryfb aria-live="polite"></p>
+          </div>
+        </details>
+        <a class="textlink" href="#how">{{.T "nav.how"}}</a>
+        <a class="textlink" href="#faq">{{.T "home.faq_h"}}</a>
+      </div>
     </div>
     <div class="startgrid">
       <div class="startcard" data-start="cloud" data-dname="{{.T "domain.cloud"}}">
-        <div class="sc-landscape view-0" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-cloud">{{template "icon" "globe"}}</span><div class="sc-titles"><h3>{{.T "home.start_cloud_h"}}</h3>{{with index .D.domainCounts "cloud"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-cloud" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "home.start_cloud_h"}}</h3>{{with index .D.domainCounts "cloud"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_cloud_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/az-900/"}}">AZ-900</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/clf-c02/"}}">CLF-C02</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/az-104/"}}">AZ-104</a></span>
-        <button type="button" class="go" data-dfilter="cloud" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="cloud" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
       <div class="startcard" data-start="security" data-dname="{{.T "domain.security"}}">
-        <div class="sc-landscape view-2" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-sec">{{template "icon" "shield"}}</span><div class="sc-titles"><h3>{{.T "home.start_sec_h"}}</h3>{{with index .D.domainCounts "security"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-security" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "home.start_sec_h"}}</h3>{{with index .D.domainCounts "security"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_sec_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/isc2-cc/"}}">ISC2 CC</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/secplus-v8/"}}">Security+</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/cysa/"}}">CySA+</a></span>
-        <button type="button" class="go" data-dfilter="security" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="security" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
       <div class="startcard" data-start="networking" data-dname="{{.T "domain.networking"}}">
-        <div class="sc-landscape view-5" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-net">{{template "icon" "chart"}}</span><div class="sc-titles"><h3>{{.T "home.start_net_h"}}</h3>{{with index .D.domainCounts "networking"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-networking" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "home.start_net_h"}}</h3>{{with index .D.domainCounts "networking"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_net_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/ccst-net/"}}">CCST</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/ccna-v2/"}}">CCNA</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/linuxplus/"}}">Linux+</a></span>
-        <button type="button" class="go" data-dfilter="networking" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="networking" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
       <div class="startcard" data-start="ai" data-dname="{{.T "domain.ai"}}">
-        <div class="sc-landscape view-3" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-ai">{{template "icon" "spark"}}</span><div class="sc-titles"><h3>{{.T "domain.ai"}}</h3>{{with index .D.domainCounts "ai"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-ai" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "domain.ai"}}</h3>{{with index .D.domainCounts "ai"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_ai_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/ai-901/"}}">AI-901</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/aif-c01/"}}">AIF-C01</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/ai-103/"}}">AI-103</a></span>
-        <button type="button" class="go" data-dfilter="ai" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="ai" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
       <div class="startcard" data-start="development" data-dname="{{.T "domain.development"}}">
-        <div class="sc-landscape view-4" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-dev">{{template "icon" "code"}}</span><div class="sc-titles"><h3>{{.T "domain.development"}}</h3>{{with index .D.domainCounts "development"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-development" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "domain.development"}}</h3>{{with index .D.domainCounts "development"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_dev_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/pcep/"}}">PCEP</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/pcap/"}}">PCAP</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/cka/"}}">CKA</a></span>
-        <button type="button" class="go" data-dfilter="development" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="development" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
       <div class="startcard" data-start="business" data-dname="{{.T "domain.business"}}">
-        <div class="sc-landscape view-7" aria-hidden="true"></div>
-        <div class="sc-head"><span class="sc-ico sc-biz">{{template "icon" "users"}}</span><div class="sc-titles"><h3>{{.T "domain.business"}}</h3>{{with index .D.domainCounts "business"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
+        <div class="sc-art scene-business" aria-hidden="true"></div>
+        <div class="sc-head"><div class="sc-titles"><h3>{{.T "domain.business"}}</h3>{{with index .D.domainCounts "business"}}<span class="sc-n">{{$.T "home.courses_n" .}}</span>{{end}}</div></div>
         <p>{{.T "home.start_biz_p"}}</p>
         <span class="chain"><a class="mono" href="{{.L "/exams/itil5f/"}}">ITIL 5</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/snow-csa/"}}">ServiceNow CSA</a><span class="arr" aria-hidden="true">›</span><a class="mono" href="{{.L "/exams/pmp/"}}">PMP</a></span>
-        <button type="button" class="go" data-dfilter="business" aria-pressed="false">{{.T "home.start_go"}}</button>
+        <button type="button" class="go" data-dfilter="business" aria-pressed="false">{{.T "home.start_go"}} {{template "icon" "arrow"}}</button>
       </div>
     </div>
   </div>
@@ -281,7 +280,7 @@
 {{/* One card/row of the course index (catalog and most popular). Takes dict2:
      .P is the page, .X a catalogEntry. */}}
 {{define "ixrow"}}{{$p := .P}}{{$x := .X}}<div class="ix-row">
-  <div class="ix-top view-{{scene $x.Exam.ID}}">
+  <div class="ix-top scene-{{scene $x.Exam.ID}}">
     <span class="ix-code" dir="ltr">{{if known $x.Exam.Code}}{{$x.Exam.Code}}{{else}}{{upper $x.Exam.ID}}{{end}}</span>
     <span class="ix-level lv-{{if $x.Info.LevelBand}}{{$x.Info.LevelBand}}{{else}}intermediate{{end}}">{{$x.Info.Level}}</span>
   </div>

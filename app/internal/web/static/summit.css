@@ -5,7 +5,7 @@
   --rail: 238px;
   --gutter: clamp(28px, 3vw, 56px);
   --summit-width: calc(1340px + 2 * var(--gutter));
-  --rail-bg: color-mix(in srgb, var(--surface) 48%, var(--paper));
+  --rail-bg: var(--surface);
 }
 body {
   padding-inline-start: var(--rail);
@@ -23,15 +23,15 @@ h2 { font-size: 1.29rem; font-weight: 720 }
 h3 { font-weight: 690 }
 .eyebrow, .label, .tag.brand, .mark { color: var(--link) }
 :focus-visible { outline-color: var(--link) }
-::selection { background: #6646bc; color: white }
-.btn { min-height: 43px; border-radius: 10px; font-size: .92rem }
+::selection { background: #2459c1; color: white }
+.btn { min-height: 43px; border-radius: 7px; font-size: .92rem }
 .btn:not(.ghost, .danger, .warn, .err, .ok, :disabled) {
-  background: linear-gradient(112deg,#7853ec,#6b41df);
-  border-color: #916dff;
+  background: #1d55cf;
+  border-color: #1c50c0;
   color: #fff;
-  box-shadow: inset 0 1px 0 #ffffff25, 0 3px 12px #5a32aa22;
+  box-shadow: 0 1px 2px #14367815;
 }
-.btn:not(.ghost, .danger, :disabled):hover { filter: brightness(1.07) }
+.btn:not(.ghost, .danger, .warn, .err, .ok, :disabled):hover { background: #1645ae }
 .btn.ghost { border-color: var(--line-2); background: var(--surface); color: var(--ink) }
 .btn.ghost:hover { background: var(--brand-soft); border-color: var(--brand) }
 .btn.small { min-height: 36px }
@@ -40,10 +40,10 @@ select { text-overflow: ellipsis }
 progress { accent-color: var(--brand) }
 :where(a, button, summary) { touch-action: manipulation }
 .brand { display: inline-flex; gap: 10px; align-items: center; color: var(--ink); text-decoration: none }
-.logo { display: block; width: 43px; height: 42px; flex: none }
+.logo { display: block; width: 40px; height: 40px; flex: none }
 .wordmark { display: flex; flex-direction: column; line-height: 1; text-align: start }
-.wordmark b { font: 800 1.405rem/1 "Jakarta OCA", var(--font); letter-spacing: -.05em }
-.wordmark span { font: 640 .68rem/1.25 "Inter OCA", sans-serif; letter-spacing: .327em; text-transform: uppercase; margin: 6px 0 0 2px; color: var(--muted) }
+.wordmark b { font: 745 1.375rem/1 var(--font); letter-spacing: -.05em }
+.wordmark span { font: 600 .68rem/1.15 var(--font); letter-spacing: .325em; text-transform: uppercase; margin: 5px 0 0 1px; color: var(--muted) }
 .rail-state { position: fixed; top: 0; inset-inline-start: 0 }
 .rail-state:focus-visible ~ .top .rail-toggle { outline: 2px solid var(--link) }
 .summit-side {
@@ -61,7 +61,7 @@ progress { accent-color: var(--brand) }
   scrollbar-width: thin;
   scrollbar-color: var(--line-2) transparent;
 }
-.rail-logo { padding: 0 9px 5px; min-height: 96px; display: flex; align-items: center; justify-content: space-between }
+.rail-logo { padding: 0 9px 5px; min-height: 88px; display: flex; align-items: center; justify-content: space-between }
 .rail-links a {
   display: flex;
   align-items: center;
@@ -70,11 +70,11 @@ progress { accent-color: var(--brand) }
   gap: 14px;
   margin: 4px 0;
   padding: 8px 15px;
-  min-height: 45px;
+  min-height: 43px;
   line-height: 1.4;
   color: var(--ink-2);
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: 7px;
   transition: background .16s, color .16s;
 }
 .rail-links a > span { min-width: 0; overflow-wrap: anywhere }
@@ -83,27 +83,27 @@ progress { accent-color: var(--brand) }
 .rail-links p {
   margin: 28px 15px 10px;
   color: var(--muted);
-  font-size: .75rem;
-  font-weight: 650;
+  font-size: .69rem;
+  font-weight: 640;
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.rail-links a[aria-current] { color: var(--link); background: var(--brand-soft); font-weight: 630 }
+.rail-links a[aria-current] { color: var(--link); background: var(--brand-soft); font-weight: 610 }
 .rail-links a[aria-current] .i { color: inherit; stroke-width: 2 }
 .rail-end { margin-top: auto; padding-top: 26px }
 .rail-end .summit-level {
   gap: 7px;
-  background: linear-gradient(125deg,var(--brand-soft),var(--surface) 85%);
+  background: var(--paper);
   color: var(--ink);
   padding: 16px 11px 16px 8px;
   margin-bottom: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 9px;
 }
 .summit-level::before {
   content: "";
-  background: url("medal-peak.svg") center/contain no-repeat;
-  width: 44px; height: 44px; flex: none;
+  background: url("field-rank.svg") center/contain no-repeat;
+  width: 38px; height: 38px; flex: none;
 }
 .summit-level > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px; flex: 1; font-size: .84rem }
 .summit-level small { color: var(--muted); font-size: .75rem }
@@ -112,13 +112,13 @@ progress { accent-color: var(--brand) }
   border: 0; border-radius: 8px; overflow: hidden; background: var(--line-2); appearance: none;
 }
 .summit-level progress::-webkit-progress-bar { background: var(--line-2) }
-.summit-level progress::-webkit-progress-value { background: linear-gradient(90deg, #8965ff, #ba9bff); border-radius: inherit }
-.summit-level progress::-moz-progress-bar { background: linear-gradient(90deg, #8965ff, #ba9bff) }
+.summit-level progress::-webkit-progress-value { background: var(--brand); border-radius: inherit }
+.summit-level progress::-moz-progress-bar { background: var(--brand) }
 .rail-links .nav-donate .i { color: var(--warn) }
 .rail-overlay, .rail-close, .top .brand, .rail-toggle .i:last-child { display: none }
 
-.top { position: relative; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line) }
-.bar { min-height: 76px; gap: 14px; display: flex; align-items: center }
+.top { position: relative; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--line) }
+.bar { min-height: 71px; gap: 14px; display: flex; align-items: center }
 .rail-toggle, .rail-close { color: var(--muted); align-items: center; justify-content: center; width: 36px; height: 38px; flex: none; cursor: pointer; border-radius: 10px }
 .rail-toggle { margin-inline: -8px 6px; display: flex }
 .rail-toggle .i, .rail-close .i { width: 21px; height: 21px }
@@ -126,14 +126,14 @@ progress { accent-color: var(--brand) }
 .nav-search {
   display: flex; align-items: center; gap: 11px;
   margin-inline-end: auto; height: 42px; width: clamp(240px, 32vw, 460px); min-width: 0;
-  background: var(--surface); border-radius: 11px; border: 1px solid var(--line);
+  background: var(--paper); border-radius: 7px; border: 1px solid var(--line);
   padding-inline: 14px 11px; color: var(--muted); font-size: .875rem;
   text-decoration: none; white-space: nowrap;
 }
 .nav-search:hover { border-color: var(--muted) }
 .nav-search .i { height: 19px; width: 19px }
 .nav-search span { overflow: hidden; text-overflow: ellipsis }
-.nav-search kbd { font: 500 .76rem var(--font); border: 1px solid var(--line-2); padding: 2px 6px; border-radius: 5px; margin-inline-start: auto }
+.nav-search kbd { background: var(--surface); font: 500 .73rem var(--font); border: 1px solid var(--line-2); padding: 2px 6px; border-radius: 5px; margin-inline-start: auto }
 .summit-streak { display: flex; align-items: center; gap: 6px; line-height: 1.25; color: var(--ink-2); font-weight: 620; font-size: .875rem; text-decoration: none }
 .summit-streak .i { width: 23px; height: 25px }
 .summit-streak:hover { color: var(--warn) }
@@ -142,14 +142,15 @@ progress { accent-color: var(--brand) }
 .top .thememenu .i { width: 19px; height: 19px }
 .top .langmenu { flex: none }
 .top .langmenu > summary { display: flex }
-.top .langlist { font-size: .92rem; max-width: min(85vw, 360px); min-width: min(245px, 84vw); border-radius: 15px; padding: 8px }
+.top .langlist { font-size: .92rem; max-width: min(85vw, 360px); min-width: min(245px, 84vw); border-radius: 10px; padding: 8px }
 .langlist-h { font: 650 .82rem var(--font); letter-spacing: 0; text-transform: none }
 .langlist a { font-size: .9rem; padding: .65em .8em; min-width: 0; overflow-wrap: anywhere }
 .langlist a[aria-current] { color: var(--link) }
 .profile-menu { order: 6; border-inline-start: 1px solid var(--line); padding-inline-start: 14px }
 .top .profile-menu summary { padding: 0; gap: 9px; border: none; border-radius: 30px }
 .profile-menu summary .i { color: var(--muted); width: 16px; height: 16px }
-.summit-portrait { display: block; background: url("avatar.webp") center/cover; width: 38px; height: 38px; border: 2px solid #8066b6; border-radius: 50% }
+.summit-portrait { display: grid; place-items: center; background: var(--brand-soft); width: 35px; height: 35px; border-radius: 50% }
+.top .profile-menu .summit-portrait .i { display: block; color: var(--link); width: 19px; height: 19px; stroke-width: 1.9 }
 .profile-menu form.inline { margin: 0; padding: .5em .8em }
 .profile-menu .langlist a .i { color: var(--link) }
 .profile-menu .langlist a bdi { min-width: 0; overflow-wrap: anywhere }
@@ -224,7 +225,7 @@ progress { accent-color: var(--brand) }
   .top .wordmark span { font-size: .49rem }
   .top .logo { width: 30px }
   .top .rail-toggle { margin-inline-end: 1px }
-  .top .langmenu .lcode, .top summary .chev-d, .profile-menu summary .i { display: none }
+  .top .langmenu .lcode, .top summary .chev-d, .profile-menu summary > .i { display: none }
   .top .langmenu:not(.profile-menu) { position: static }
   .top .langlist { inset-inline-end: 14px; top: calc(100% + 4px) }
   .top .profile-menu .langlist { inset-inline-end: 0 }
@@ -246,7 +247,7 @@ progress { accent-color: var(--brand) }
 /* Private study space, progress and settings */
 [data-shelf] > h1 { margin: 0 0 .65em }
 [data-shelf] .box, .medal-grid li, .auth-card, body[data-view="account"] .box {
-  border-radius: 18px; border: 1px solid var(--line); padding: clamp(18px, 2.2vw, 36px);
+  border-radius: 12px; border: 1px solid var(--line); padding: clamp(18px, 2.2vw, 36px);
   background: var(--surface); overflow-wrap: anywhere;
 }
 .progress-page { align-items: stretch }
@@ -255,19 +256,20 @@ progress { accent-color: var(--brand) }
 .progress-page [data-clear] { color: var(--err); border-color: color-mix(in srgb, currentColor 32%, transparent) }
 [data-load]:focus-visible + label { outline: 2px solid var(--link); outline-offset: 3px }
 .medal-banner {
-  background: linear-gradient(90deg, #1b153a 4%, #211844cf 54%, #1b153a10), url(night.webp) center 58%/cover;
-  border-radius: 20px; padding: clamp(22px, 3vw, 46px); color: #fff;
+  background: var(--hero-bg);
+  border-radius: 12px; padding: clamp(22px, 3vw, 46px); color: #fff;
 }
-[dir=rtl] .medal-banner { background-image: linear-gradient(-90deg, #1b153a 4%, #211844cf 54%, #1b153a10), url(night.webp) }
 .medal-banner strong { font: 800 2.2rem/1.2 var(--display) }
-.medal-banner p { margin: .6em 0 0; max-width: 46ch; text-shadow: 0 1px 5px #090421 }
+.medal-banner p { margin: .6em 0 0; max-width: 56ch }
 .medal-grid { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 24px 0; list-style: none }
 .medal-grid li { display: flex; align-items: center; flex-direction: column; text-align: center; padding-inline: 8px }
-.medal-grid img { width: min(105px, 84%); filter: saturate(.62); transition: transform .18s ease-out }
-.medal-grid li:hover img { transform: translateY(-4px) }
-.medal-grid .earned img { filter: drop-shadow(0 5px 16px #8552ff55) }
-.medal-grid .earned { border-color: var(--brand); background: linear-gradient(160deg, var(--brand-soft), var(--surface)) }
-.medal-grid h2 { font-size: 1rem; margin: 14px 0 8px }
+.medal-grid li > .i {
+  width: 68px; height: 74px; padding: 18px; color: var(--muted);
+  background: var(--surface-2); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.medal-grid li.earned > .i { color: white; background: #225cdb }
+.medal-grid .earned { border-color: var(--brand); background: var(--brand-soft) }
+.medal-grid li h2 { border: 0; padding: 0; font-size: 1rem; margin: 14px 0 8px }
 .medal-score { color: var(--muted); font: 550 .9rem var(--font); display: inline-flex; gap: 6px; align-items: center; margin-top: auto }
 .earned .medal-score { color: var(--link) }
 .preference-panel { max-width: 760px }
@@ -287,35 +289,32 @@ progress { accent-color: var(--brand) }
 .library-star[aria-pressed=true] .i, [data-summit-save][aria-pressed=true] .i { fill: currentColor }
 .saved-tip {
   position: fixed; inset-inline-end: 4vw; bottom: 30px; z-index: 75; background: var(--surface);
-  color: var(--link); border: 1px solid var(--brand); border-radius: 14px; padding: 14px 18px;
+  color: var(--link); border: 1px solid var(--brand); border-radius: 9px; padding: 14px 18px;
   box-shadow: 0 10px 40px #03021744; text-decoration: none; font-weight: 600; max-width: 90vw;
 }
 .saved-tip .i { margin-inline-start: 10px }
 @media (max-width: 1050px) {
   .medal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 }
-@media (max-width: 600px) {
-  .medal-banner p { padding: .5em; border-radius: 8px; background: #19112d99 }
-}
-@media (prefers-reduced-motion: reduce) { .medal-grid li:hover img { transform: none } }
+
 
 
 /* Account, profile and reference pages */
 .auth { min-height: calc(100dvh - 76px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
 .auth-side.feature {
-  background: linear-gradient(0deg, #0d0e1bee 8%, #19142fc9 68%, #23184066), url(night.webp) center/cover;
-  color: #fff; --ink: #fff; --ink-2: #f1eefa; --muted: #d7d4ee; --line: #ffffff33; --link: #d2bdff;
+  background: var(--hero-bg);
+  color: #fff; --ink: #fff; --ink-2: #e5eefc; --muted: #cfdcef; --line: #ffffff33; --link: #abceff;
 }
 .auth-list .ico { background: none; color: var(--link) }
 .auth-quote { font-family: var(--font); font-style: normal }
 .auth-quote .profile-dir { color: var(--code-ink) }
 .auth-card { max-width: 485px; box-shadow: 0 12px 64px #0e03350b }
-.auth-card .stack input:not([type=checkbox]) { border-radius: 10px; background: var(--paper) }
+.auth-card .stack input:not([type=checkbox]) { border-radius: 7px; background: var(--paper) }
 body:is([data-view="account"], [data-view^="admin_"]) main { overflow-wrap: anywhere }
 body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_reports"]) main > h1 { margin-top: 0 }
 .page > .narrow, .page > .legal { margin-inline: auto; max-width: 810px; overflow-wrap: anywhere }
 .page > .narrow:not(.support-page), .page > .legal, .support-card {
-  background: var(--surface); padding: clamp(20px, 3.2vw, 52px); border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface); padding: clamp(20px, 3.2vw, 52px); border: 1px solid var(--line); border-radius: 12px;
 }
 .page > :is(.legal, .narrow) h1 { line-height: 1.28; margin-top: 0 }
 .page > .narrow:not(.support-page) p { line-height: 1.75; color: var(--ink-2) }
@@ -330,16 +329,16 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 
 .progress-overview {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
-  margin-block: 0 24px; border-radius: 18px; overflow: hidden;
-  background: linear-gradient(90deg, #171331dd, #1713318c), url(night.webp) center 46%/cover;
+  margin-block: 0 24px; border-radius: 12px; overflow: hidden;
+  background: var(--hero-bg);
 }
 .progress-overview a {
   display: grid; justify-items: start; align-content: start; gap: 6px; padding: clamp(16px, 2.2vw, 36px);
-  text-decoration: none; color: #f3edff; font-size: .92rem; font-weight: 500; overflow-wrap: anywhere;
+  text-decoration: none; color: #e5ecfb; font-size: .92rem; font-weight: 500; overflow-wrap: anywhere;
 }
 .progress-overview a + a { border-inline-start: 1px solid #ffffff20 }
-.progress-overview a:hover, .progress-overview a:focus-visible { background: #281c5380; outline-offset: -4px; outline-color: white }
-.progress-overview a .i { width: 23px; height: 23px; color: #dfcfff; margin-block-end: 8px }
+.progress-overview a:hover, .progress-overview a:focus-visible { background: #224474; outline-offset: -4px; outline-color: white }
+.progress-overview a .i { width: 23px; height: 23px; color: #9dc6ff; margin-block-end: 8px }
 .progress-overview b { font: 760 clamp(1.55rem,2.1vw,2.1rem)/1.3 var(--display); color: white; letter-spacing: -.025em }
 [data-shelf] .box h2 { font: 730 1.14rem/1.35 var(--display); text-transform: none; letter-spacing: -.02em; color: var(--ink); margin-bottom: .65em }
 [data-shelf] .box h2:first-child { margin-top: 0; border-top: 0; padding-top: 0 }
@@ -350,4 +349,75 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 @media (max-width: 780px) {
   .progress-overview { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .progress-overview a:nth-child(3) { border: none }
+}
+
+/* Each subject keeps the same drawing from discovery through study. */
+.scene-workbench { --drawing: url("field-workbench.svg"); --tint: #518fe8 }
+.scene-identity { --drawing: url("field-identity.svg"); --tint: #3a93aa }
+.scene-applications { --drawing: url("field-applications.svg"); --tint: #3877d2 }
+.scene-models { --drawing: url("field-models.svg"); --tint: #7164b2 }
+.scene-automation { --drawing: url("field-automation.svg"); --tint: #278b7d }
+.scene-firewall { --drawing: url("field-firewall.svg"); --tint: #de742f }
+.scene-cloud { --drawing: url("field-cloud.svg"); --tint: #398cea }
+.scene-architecture { --drawing: url("field-architecture.svg"); --tint: #c79239 }
+.scene-servers { --drawing: url("field-servers.svg"); --tint: #397fcd }
+.scene-security { --drawing: url("field-security.svg"); --tint: #149779 }
+.scene-networking { --drawing: url("field-networking.svg"); --tint: #dd8635 }
+.scene-ai { --drawing: url("field-ai.svg"); --tint: #7669bd }
+.scene-development { --drawing: url("field-development.svg"); --tint: #4677aa }
+.scene-python { --drawing: url("field-python.svg"); --tint: #4677aa }
+.scene-business { --drawing: url("field-business.svg"); --tint: #b89a56 }
+.scene-data { --drawing: url("field-data.svg"); --tint: #438899 }
+.scene-systems { --drawing: url("field-systems.svg"); --tint: #5f8399 }
+.scene-cluster { --drawing: url("field-cluster.svg"); --tint: #3574c6 }
+.scene-monitor { --drawing: url("field-monitor.svg"); --tint: #338d94 }
+:is(.sc-art, .ix-top, .result-view, .role-art, .study-cover) {
+  --dots: color-mix(in srgb, var(--tint) 27%, transparent);
+  background:
+    var(--drawing, none) center / var(--art-size, auto 89%) no-repeat,
+    radial-gradient(var(--dots) .8px, transparent .9px) center / 14px 14px,
+    color-mix(in srgb, var(--tint) 14%, var(--surface));
+}
+:is(.course-top, .welcome-cover, .study-hero) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(270px, 21.3vw, 354px);
+  padding: clamp(28px, 2.85vw, 46px);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background-color: color-mix(in srgb, var(--tint) 8%, var(--surface));
+  color: var(--ink);
+  --gridline: color-mix(in srgb, var(--tint) 15%, transparent);
+}
+.welcome-cover { border-end-start-radius: 0; border-end-end-radius: 0 }
+:is(.course-top, .welcome-cover, .study-hero)::before {
+  content: ""; z-index: -2; pointer-events: none; position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--gridline) 1px, transparent 1px) center / 24px 24px,
+    linear-gradient(90deg, var(--gridline) 1px, transparent 1px) center / 24px 24px,
+    color-mix(in srgb, var(--tint) 7%, transparent);
+  mask-image: linear-gradient(90deg, transparent 32%, black 92%);
+}
+[dir=rtl] :is(.course-top, .welcome-cover, .study-hero)::before { transform: scaleX(-1) }
+:is(.course-top, .welcome-cover, .study-hero)::after {
+  content: ""; z-index: -1; pointer-events: none; position: absolute; inset-block: 4%;
+  width: 41%; inset-inline-end: 1%;
+  background: var(--drawing) center / contain no-repeat;
+}
+:is(.welcome-cover, .study-hero).scene-workbench::after { width: 48%; inset-inline-end: 0 }
+@media (max-width: 760px) {
+  :is(.course-top, .welcome-cover, .study-hero) {
+    --art-height: clamp(155px, 42vw, 195px);
+    padding: calc(var(--art-height) + 10px) 20px 23px;
+  }
+  :is(.welcome-cover, .course-top, .study-hero)::before {
+    mask-image: linear-gradient(0deg, transparent 48%, black);
+  }
+  :is(.course-top, .welcome-cover, .study-hero)::after,
+  :is(.welcome-cover, .study-hero).scene-workbench::after {
+    width: 100%; height: var(--art-height); inset-block-start: 5px;
+  }
 }

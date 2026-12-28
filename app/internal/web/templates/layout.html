@@ -7,7 +7,7 @@
 <title>{{if .Title}}{{.T "site.name"}} · {{.Title}}{{else}}{{.T "site.name"}} · {{.T "site.title_tail"}}{{end}}</title>
 <meta name="description" content="{{.T "site.tagline"}}">
 <meta property="og:site_name" content="{{.T "site.name"}}"><meta property="og:type" content="website"><meta property="og:title" content="{{if .Title}}{{.Title}}{{else}}{{.T "site.name"}}{{end}}"><meta property="og:description" content="{{.T "site.tagline"}}">
-{{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#f6f6fc">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0f15">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e0f15" media="(prefers-color-scheme: dark)">{{end}}
+{{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f9fc">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#10151d">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#10151d" media="(prefers-color-scheme: dark)">{{end}}
 {{if .Static}}<meta http-equiv="Content-Security-Policy" content="{{.StaticCSP}}">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{{asset "boot.js"}}"></script>
@@ -99,7 +99,7 @@
     </details>
     <details class="langmenu profile-menu">
       {{$menu := .T "nav.account"}}{{if .Static}}{{$menu = .T "summit.settings"}}{{end}}
-      <summary aria-label="{{$menu}}" title="{{$menu}}"><span class="summit-portrait"></span>{{template "icon" "down"}}</summary>
+      <summary aria-label="{{$menu}}" title="{{$menu}}"><span class="summit-portrait">{{template "icon" "user"}}</span>{{template "icon" "down"}}</summary>
       <div class="langlist">
       {{if .Static}}
         <a href="{{.L "/progress/"}}#settings">{{template "icon" "settings"}}{{.T "summit.settings"}}</a>
@@ -202,14 +202,18 @@
 {{define "summitBrand"}}<a class="brand" href="{{.L "/"}}" aria-label="{{.T "site.name"}}">{{template "logo"}}<span class="wordmark" dir="ltr"><b>OpenCert</b><span>Academy</span></span></a>{{end}}
 {{define "logo"}}<svg class="logo" viewBox="0 0 52 48" width="43" height="42" aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#logo"></use>{{else}}{{template "logoPaths" false}}{{end}}</svg>{{end}}
 {{define "logoPaths"}}
-<path fill="#8c68fa" d="M1 34 19 4q1-2 3 0l6 10-6 10-2-4-10 17Z"/>
-<path fill="#c1a6ff" d="M14 39 32 9q1-2 3 0l16 27-9 3-9-15-10 18Z"/>
-<path fill="#8c68fa" d="m27 43 6-11 5 8z"/>
+<path fill="#3777ff" d="M25 14 6 4v24l19 10z"/>
+<path fill="#1e56d7" d="M27 14 46 4v24L27 38z"/>
+<path fill="#80b7ff" d="M25 14 6 4l11-2 17 9z"/>
+<path fill="#3777ff" d="M1 11 4 13v17l21 11v5L1 34z"/>
+<path fill="#1e56d7" d="M51 11 48 13v17L27 41v5l24-12z"/>
 {{end}}
 
 {{define "icon"}}<svg class="i{{if or (eq . "arrow") (eq . "back") (eq . "play")}} flip-rtl{{end}}" {{if not browser}}viewBox="0 0 24 24" width="20" height="20" {{end}}aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#{{.}}"></use>{{else}}{{template "glyph" .}}{{end}}</svg>{{end}}
 {{define "glyph"}}{{/* New navigation glyphs from Lucide. License in static/LUCIDE-LICENSE.txt. */}}
-{{if eq . "dashboard"}}<rect width="7" height="9" x="3" y="3" rx="1" />
+{{if eq . "certificate"}}<path d="m8 14-1 8 5-3 5 3-1-8"/><circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4"/>
+{{else if eq . "checklist"}}<rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--surface)"/><path d="m8 14 2.5 2.5 5.5-6"/>
+{{else if eq . "dashboard"}}<rect width="7" height="9" x="3" y="3" rx="1" />
   <rect width="7" height="5" x="14" y="3" rx="1" />
   <rect width="7" height="9" x="14" y="12" rx="1" />
   <rect width="7" height="5" x="3" y="16" rx="1" />{{else if eq . "open-book"}}<path d="M12 5v16" />

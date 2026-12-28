@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#302757" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>A processor with a neural network diagram</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#736db2" stroke-width="1.45"/>
+    </pattern>
+    <path id="pins" d="M0 0h19M0 10h19M0 20h19M0 30h19M0 40h19M0 50h19M0 60h19M0 70h19M0 80h19M0 90h19M0 100h19M0 110h19M0 120h19M0 130h19" stroke-width="4"/>
+  </defs>
+  <g stroke="#736db2" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <path d="M28 144l58 28 59-30M0 123l39-19 60 29m88 66-59 30m120-55 67 34 71-35M187 63l53-27 53 24 72-36M51 35l115 56M368 128l-83 42M27 109l-34-17M266 52l123 58" stroke="#736db2" stroke-width="1.8"/>
+  <g stroke="#736db2" fill="white"><circle cx="28" cy="144" r="4"/><circle cx="315" cy="208" r="4"/><circle cx="128" cy="229" r="4"/><circle cx="51" cy="35" r="4"/><circle cx="365" cy="24" r="4"/></g>
+  <path d="M73 151 204 82l138 71-129 66Z" fill="#736db2" stroke="none" opacity=".22"/>
+  <g transform="matrix(.86 -.45 .86 .45 66 138)">
+    <use href="#pins" x="-14" y="12"/><use href="#pins" x="146" y="12"/>
+    <use href="#pins" transform="translate(12 5) rotate(-90)"/><use href="#pins" transform="translate(12 167) rotate(-90)"/>
+  </g>
+  <path d="M65 111v22l134 70 134-70v-22Z" fill="#9e9aff"/>
+  <path d="M199 181v22l134-70v-22Z" fill="#5a4ec1"/>
+  <path d="M65 111 199 41l134 70-134 70Z" fill="#e9e5ff"/>
+  <path d="M83 112 199 51l116 61-116 60Z" fill="url(#hatch)" stroke="#736db2"/>
+  <path d="M102 97v19l97 50 96-50V97Z" fill="#9e9aff"/>
+  <path d="M199 147v19l96-50V97Z" fill="#5a4ec1"/>
+  <path d="m102 97 97-50 96 50-96 50Z" fill="#302757"/>
+  <g stroke="#9e9aff" stroke-width="1.8">
+    <path d="m148 99 40-35 58 26-98 9 36 27 62-36m-98 9 51-6 28 24-43 9 15-33-11-29m11 29 47-3"/>
+  </g>
+  <g fill="#fff"><circle cx="148" cy="99" r="7"/><circle cx="188" cy="64" r="7"/><circle cx="246" cy="90" r="7"/><circle cx="184" cy="126" r="7"/><circle cx="227" cy="117" r="7"/><circle cx="199" cy="93" r="9" fill="#ffb751"/></g>
+</svg>

@@ -53,3 +53,40 @@ func TestSummitAccountNavigation(t *testing.T) {
 		}
 	}
 }
+
+// A translated course, dashboard and search result should identify a course
+// by the same drawing. A new domain needs an asset before it can be used.
+func TestCourseIllustrations(t *testing.T) {
+	lib, err := testLibrary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &Server{lib: lib}
+	for id, want := range map[string]string{
+		"az-900": "cloud", "az-104": "servers", "ccna-v2": "networking",
+		"secplus-v8": "security", "rhcsa": "systems", "pcep": "python",
+		"dp-900": "data", "pmp": "business", "ai-300": "models",
+		"no-path": "workbench",
+	} {
+		if got := s.scene(id); got != want {
+			t.Errorf("%s drawing = %s, want %s", id, got, want)
+		}
+	}
+	css, err := staticFS.ReadFile("static/summit.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	drawings := map[string]bool{"workbench": true}
+	for _, exam := range lib.Registry.Exams {
+		drawings[s.scene(exam.ID)] = true
+	}
+	for name := range drawings {
+		filename := "field-" + name + ".svg"
+		if _, err := staticFS.ReadFile("static/" + filename); err != nil {
+			t.Error(err)
+		}
+		if !strings.Contains(string(css), ".scene-"+name+" ") || !strings.Contains(string(css), filename) {
+			t.Errorf("missing artwork rule for %s", name)
+		}
+	}
+}

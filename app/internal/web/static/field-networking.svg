@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#502d1e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Patch cables connected to Ethernet switches</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#b06939" stroke-width="1.45"/>
+    </pattern>
+    <g id="port">
+      <rect width="17" height="18" rx="1.8" fill="#1d3043" stroke="none"/>
+      <path d="M2 3h13v9h-3v3H5v-3H2z" stroke="white" stroke-width="1.25"/>
+      <path d="M5 5h7" stroke="#ffb048" stroke-width="2"/>
+    </g>
+    <g id="switch">
+      <path d="M0 0 161-67 77-104-85-39Z" fill="#fdfcf8"/>
+      <path d="M0-6 146-67 76-97-70-39Z" stroke="#d3ad89" stroke-width="1.4"/>
+      <path d="M-36-40 67-82m-95 45L75-79m-95 45L83-76" stroke-width="3" stroke-dasharray="1 5"/>
+      <path d="M0 0v38l-85-39v-38Z" fill="#e2bb98"/>
+      <path d="M0 0v38l-85-39v-38Z" fill="url(#hatch)"/>
+      <path d="M-75-26v19m6-16v19m6-16v19m6-16V1m6-16V4m6-16V7m6-16v19" stroke-width="2.5"/>
+      <g transform="skewY(-22.6)">
+        <rect width="161" height="38" fill="#ffe8d1"/>
+        <use href="#port" x="8" y="9"/><use href="#port" x="31" y="9"/><use href="#port" x="54" y="9"/>
+        <use href="#port" x="77" y="9"/><use href="#port" x="100" y="9"/><use href="#port" x="123" y="9"/>
+        <path d="M10 31h5m18 0h5m18 0h5m18 0h5m18 0h5m18 0h5" stroke="#e77826" stroke-width="2.6"/>
+        <path d="M148 12h6m-6 6h6m-6 6h6" stroke="#0f7564" stroke-width="3"/>
+      </g>
+    </g>
+    <path id="cord" d="M288 74c44 21 91 33 72 65-19 31-58 28-86 14l-42-18"/>
+    <path id="cord2" d="M173 121q50 29 78 43c39 19 27 36-2 47-31 13-70 3-76-9-9-23 87-18 25-47"/>
+    <g id="jack">
+      <path d="M0 0 12-5l14 7-13 5L0 1Z" fill="white"/>
+      <path d="M0 0v10l13 7 13-6V2L13 7Z" fill="#e77826"/>
+      <path d="M13 7v9m4-8 7-3" stroke="#502d1e" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g stroke="#b06939" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#b06939" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="m56 146 181-80 122 58-181 86z" fill="#b06939" stroke="none" opacity=".22"/>
+  <use href="#switch" x="157" y="154"/>
+  <use href="#switch" x="157" y="111"/>
+  <use href="#cord" stroke="#502d1e" stroke-width="12"/>
+  <use href="#cord" stroke="#fd8a24" stroke-width="8"/>
+  <use href="#cord" transform="translate(0 -2)" stroke="#ffca7b" stroke-width="2"/>
+  <use href="#cord2" stroke="#502d1e" stroke-width="10"/>
+  <use href="#cord2" stroke="#f8fcff" stroke-width="6"/>
+  <use href="#jack" x="279" y="68"/><use href="#jack" x="225" y="137"/>
+  <use href="#jack" x="177" y="114"/><use href="#jack" x="201" y="146"/>
+</svg>

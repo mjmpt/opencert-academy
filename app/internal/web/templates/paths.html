@@ -39,8 +39,8 @@
 <nav class="pchoose" aria-labelledby="pc-role">
   <h2 class="pc-h" id="pc-role">{{.T "paths.pick_role"}}</h2>
   <ul class="proles">
-    {{range $n, $choice := .D.roles}}<li><a class="prole{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>
-      <span class="role-art view-{{$n}}" aria-hidden="true"></span>
+    {{range .D.roles}}<li><a class="prole{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>
+      <span class="role-art scene-{{if eq .ID "soc"}}monitor{{else if .Domains}}{{index .Domains 0}}{{else}}workbench{{end}}" aria-hidden="true"></span>
       <b>{{if .ID}}{{$.T (print "role." .ID)}}{{else}}{{$.T "paths.role_any"}}{{end}}</b>
       <span class="pr-doms">{{if .ID}}{{range $i, $d := .Domains}}{{if $i}} · {{end}}{{$.T (print "domain." $d)}}{{end}}{{else}}{{$.T "paths.all_doms"}}{{end}}</span>
     </a></li>{{end}}

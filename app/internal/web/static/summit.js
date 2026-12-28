@@ -117,14 +117,12 @@
         ["compass", "dash.lessons", lessons, 1], ["book", "dash.lessons", lessons, 20],
         ["terminal", "dash.labs", labs, 3], ["target", "quality.question", reviewed.size, 50],
         ["bolt", "work.title", projects, 1], ["flame", "summit.streak", run, 7],
-        ["gem", "home.level_label", level, 5], ["peak", "dash.lessons", lessons, 100]
+        ["certificate", "home.level_label", level, 5], ["trophy", "dash.lessons", lessons, 100]
       ]) {
-        const card = el("li", count >= goal ? "earned" : ""), img = el("img");
-        img.alt = "";
-        img.src = doc.documentElement.dataset.base + "/static/medal-" + name + ".svg";
+        const card = el("li", count >= goal ? "earned" : "");
         const mark = el("span", "medal-score", text(Math.min(count, goal)) + " / " + text(goal));
         if (count >= goal) mark.prepend(icon("check"));
-        card.append(img, el("h2", null, T[title]), mark);
+        card.append(icon(name), el("h2", null, T[title]), mark);
         grid.append(card);
       }
     }

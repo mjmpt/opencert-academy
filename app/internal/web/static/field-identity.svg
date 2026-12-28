@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#123052" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>A user identity card and a security key</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#427bac" stroke-width="1.45"/>
+    </pattern>
+
+  </defs>
+  <g stroke="#427bac" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#427bac" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="m75 168 84-41 161 40-114 54Z" fill="#427bac" opacity=".21" stroke="none"/>
+  <g transform="matrix(1 -.35 0 1 77 91)">
+    <rect x="-7" y="-4" width="191" height="120" rx="8" fill="#79b6ed"/>
+    <rect width="191" height="120" rx="8" fill="white"/>
+    <path d="M1 22V8q0-7 7-7h175q7 0 7 7v14Z" fill="#256299" stroke="none"/>
+    <path d="M12 12h38m100 0h27" stroke="white" stroke-width="4"/>
+    <rect x="14" y="35" width="62" height="71" rx="5" fill="#d5edff"/>
+    <circle cx="45" cy="58" r="13" fill="#256299"/>
+    <path d="M23 95c0-27 44-27 44 0Z" fill="#256299"/>
+    <path d="M91 46h70M91 58h50m-50 13h63" stroke="#427bac" stroke-width="4"/>
+    <path d="M91 91h51" stroke="#123052" stroke-dasharray="1 5" stroke-width="7"/>
+  </g>
+  <g transform="matrix(1 -.35 0 1 229 155)">
+    <path d="M0 5h84v16h-9v11H62V21h-9v9H39v-9H0Z" fill="#e08b29"/>
+    <path d="M0-6h84v16h-9v11H62V10h-9v9H39v-9H0Z" fill="#ffd375"/>
+    <circle cy="10" r="33" fill="#e6952b"/><circle r="33" fill="#ffbf3e"/>
+    <circle r="12" cx="-7" fill="white"/><path d="M32 1h45" stroke="white"/>
+  </g>
+</svg>

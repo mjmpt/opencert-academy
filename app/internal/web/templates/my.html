@@ -33,7 +33,7 @@
 <header class="dash-heading"><h1>{{.T "my.title"}}</h1>{{template "study-date" .}}</header>
 {{if .D.courses}}
 {{with index .D.courses 0}}
-<section class="study-hero">
+<section class="study-hero scene-{{scene .Exam.ID}}">
   <div class="study-summary">
     <p class="study-kicker">{{template "icon" "open-book"}}{{$.T "home.final_continue"}}</p>
     <h2 class="dash-course"><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a>{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}} <bdi>{{.Exam.Code}}</bdi>{{end}}</h2>
@@ -99,7 +99,7 @@
 {{end}}
 
 {{define "study-start"}}
-<section class="study-hero study-intro">
+<section class="study-hero study-intro scene-workbench">
   <div class="study-summary">
     <p class="study-kicker">{{template "icon" "open-book"}}{{.T "home.start_eyebrow"}}</p>
     <h2>{{.T "summit.start"}}</h2>

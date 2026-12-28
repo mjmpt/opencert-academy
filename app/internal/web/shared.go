@@ -80,7 +80,7 @@ func (s *Server) sharedAssets() error {
 		"check", "clock", "book", "layers", "target", "shield", "globe", "timer", "chart",
 		"users", "lock", "arrow", "back", "spark", "link", "flag", "menu", "user", "play", "feather",
 		"bolt", "list", "sun", "moon", "monitor", "search", "github",
-		"dashboard", "open-book", "compass", "route", "terminal", "bookmark", "bars", "trophy", "settings", "help", "info", "mail", "down", "panel", "flame",
+		"certificate", "checklist", "dashboard", "open-book", "compass", "route", "terminal", "bookmark", "bars", "trophy", "settings", "help", "info", "mail", "down", "panel", "flame",
 		"coffee", "x", "heart", "download", "code", "trash",
 	} {
 		sprite.WriteString(`<symbol viewBox="0 0 24 24" id="` + key + `">`)

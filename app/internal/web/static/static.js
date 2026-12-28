@@ -401,11 +401,13 @@
         if (c.ui) assets.push(c.ui);
         if (Array.isArray(c.assets)) c.assets.forEach(function (a) { assets.push(a); });
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
-        ["peak", "book", "flame", "target", "terminal", "bolt", "compass", "gem"].forEach(function (name) {
-          assets.push(base + "/static/medal-" + name + ".svg");
+        ["inter-var.woff2", "jbmono-var.woff2", "jakarta.woff2", "icon.svg", "field-rank.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
+        // The dashboard and catalog use the full set, even when just one course is saved.
+        var drawings = new Set(["workbench", "cloud", "security", "networking", "ai", "development", "business", "monitor"]);
+        Object.values(idx).forEach(function (item) {
+          if (typeof item.scene === "string") drawings.add(item.scene);
         });
-        ["inter-var.woff2", "jbmono-var.woff2", "jakarta.woff2", "icon.svg", "avatar.webp", "ascent.webp", "night.webp",
-          "view0.webp", "view1.webp", "view2.webp", "view3.webp", "view4.webp", "view5.webp", "view6.webp", "view7.webp"].forEach(function (f) { assets.push(base + "/static/" + f); });
+        drawings.forEach(function (key) { assets.push(base + "/static/field-" + key + ".svg"); });
         urls.push(base + "/data/c/" + pageLang + ".json");
         var done = 0, bad = 0;
         return Promise.all([caches.open("oca-pages"), caches.open("oca-assets")]).then(function (cs) {
@@ -606,6 +608,7 @@
       resume.querySelector("a").href = l[2];
       resume.querySelector("[data-resume-exam]").textContent = c.n;
       resume.querySelector("[data-resume-lesson]").textContent = l[1];
+      if (typeof c.scene === "string") resume.parentElement.classList.replace("scene-workbench", "scene-" + c.scene);
       resume.hidden = false;
     }).catch(function () { /* offline and not saved */ });
   }
@@ -738,7 +741,7 @@
 
   function dashboardCard(id, c, mode) {
     var li = el("li"), body = el("div", "mc-body"), tool = mode === "tests" || mode === "labs";
-    var cover = el("div", "study-cover scene-" + (c.scene || 0));
+    var cover = el("div", "study-cover scene-" + (typeof c.scene === "string" ? c.scene : "workbench"));
     if (c.code && c.code !== c.n) cover.appendChild(el("bdi", null, c.code));
     var target = mode === "tests" ? c.h + "#practice" : mode === "labs" ? "?course=" + encodeURIComponent(id) + "#labs" : c.h;
     var heading = el(tool ? "h2" : "h3");
@@ -823,13 +826,10 @@
     var details = host.querySelector("[data-study-details]"), library = my.querySelector("[data-library]");
     var ids = Object.keys(idx).sort(function (a, b) { return idx[a].n.localeCompare(idx[b].n, html.lang); });
     if (order.length) {
-      var wave = el("span", "study-wave", "👋");
-      wave.setAttribute("aria-hidden", "true");
       var nickname = store && store.getItem("oca:nickname");
       var heading = top.querySelector("h1");
       heading.replaceChildren(t("summit.welcome"));
       if (nickname) heading.append(pageLang === "en" ? ", " : " ", el("bdi", null, nickname.slice(0, 40)));
-      heading.appendChild(wave);
     }
     function renderCourses() {
       var list = my.querySelector("[data-my-list]");
@@ -921,7 +921,7 @@
   }
 
   function dashboardHero(c, id, summary, t, order, choose) {
-    var hero = el("section", "study-hero"), body = el("div", "study-summary");
+    var hero = el("section", "study-hero scene-" + (typeof c.scene === "string" ? c.scene : "workbench")), body = el("div", "study-summary");
     var label = el("p", "study-kicker", t(summary.read ? "home.final_continue" : "summit.start"));
     label.prepend(icon("open-book"));
     var header = el("h2", "dash-course");

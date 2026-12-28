@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" fill="none" stroke="#142f58" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <title>Study desk with reference books, a network lab and a terminal</title>
+  <defs>
+    <pattern id="screen" width="13" height="13" patternUnits="userSpaceOnUse">
+      <path d="M13 0H0V13" stroke="#fff" opacity=".16" stroke-width="1"/>
+    </pattern>
+    <pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5 5 0" stroke="#3167c8" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="air" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" stroke="none" fill="#162e52"/>
+    </pattern>
+    <pattern id="key" width="14" height="11" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="12" height="9" rx="1.4" fill="#172f54" stroke="none"/>
+      <path d="M3 9h8" stroke="#7899ce" stroke-width=".8"/>
+    </pattern>
+    <path id="socket" d="M0 0h12v8H9v2H3V8H0z" fill="#0c264e" stroke="#94b7eb" stroke-width="1.2"/>
+    <g id="bank">
+      <use href="#socket"/><use href="#socket" x="14"/><use href="#socket" x="28"/><use href="#socket" x="42"/>
+      <path d="M3 2h6m8 0h6m8 0h6m8 0h6" stroke="#ffba51" stroke-width="1.4"/>
+    </g>
+    <g id="unit">
+      <path d="m0 0 147-56-74-36L-74-36Z" fill="#fcfdff"/>
+      <path d="m0 0-74-36v30L0 30Z" fill="#a5c1f4"/>
+      <path d="m0 0-74-36v30L0 30Z" fill="url(#shade)" opacity=".68"/>
+      <g transform="matrix(1 .486 0 1 -74 -36)">
+        <path d="M7 8v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14m4-14v14" stroke-width="2.2"/>
+        <path d="M46 7h20v16H46z" fill="url(#air)" stroke="none"/>
+      </g>
+      <g transform="skewY(-20.85)">
+        <path d="M0 0h147v30H0z" fill="#e1edff"/>
+        <rect x="5" y="4" width="137" height="22" rx="2" fill="#203f70"/>
+        <use href="#bank" x="11" y="10"/><use href="#bank" x="68" y="10"/>
+        <path d="M128 10h7m-7 5h7" stroke="#63d9fa" stroke-width="2.4"/>
+        <path d="M128 20h7" stroke="#ffab42" stroke-width="2.4"/>
+        <path d="M1 28h145" stroke="#7b9cd3" stroke-width="1"/>
+      </g>
+    </g>
+    <path id="cord" d="M548 175c19 10 69 25 64 46-5 24-57 27-85 12l-49-24"/>
+    <g id="book">
+      <path d="M0 0l124-47 99 48-124 47z" fill="#f3f8ff"/>
+      <path d="M99 48 223 1v22L99 70Z" fill="#fff"/>
+      <path d="m101 54 121-46m-121 57 121-46M105 59l65-25" stroke="#85a6da" stroke-width="1.1"/>
+      <path d="M99 48 223 1m-124 69 124-47" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M99 48 0 0Q-7 10 0 22l99 48z" fill="currentColor"/>
+      <path d="M5 5l87 42" stroke="white" opacity=".45"/>
+      <path d="M9 10v10m4-8v10m65 21v10m4-8v10m4-8v10" stroke="white"/>
+    </g>
+    <g id="node" stroke="#c6deff" stroke-width="1.3">
+      <path d="m0 0 10-5 10 5-10 5z" fill="#88b9ff"/>
+      <path d="m0 0 10 5 10-5v12l-10 5-10-5z" fill="#2056b3"/>
+      <path d="M10 5v12"/>
+    </g>
+  </defs>
+  <!-- Bench coordinates and wiring -->
+  <g stroke="#648cbe" stroke-width="1.15">
+    <path d="M-25 256 531 45M49 361l574-218M145 375l516-196M15 197l355 172M298 31l340 165M58 148l354 172" stroke-dasharray="4 6" opacity=".58"/>
+    <path d="M19 226v120m81-66v92m477-349v177m26-162v164M376 30V0M96 97l246-94M94 118 46 95M263 350 593 225M280 369 605 246" opacity=".52"/>
+    <path d="m26 172 49-18 25 12 70-26m135 207 67 32 166-63 65 31 98-37M0 279l51 24M562 111l75-29 48 23" stroke-width="1.8"/>
+    <path d="M0 83h47l38 39h60M505 299h87l42-42h65M400 49l24-24h52" stroke-dasharray="4 5"/>
+    <g fill="#e9f4ff">
+      <circle cx="26" cy="172" r="4"/><circle cx="538" cy="316" r="5"/><circle cx="603" cy="347" r="4"/><circle cx="637" cy="82" r="4"/>
+    </g>
+    <path d="M65 70h12m-6-6v12m536 26h12m-6-6v12M50 326h12m-6-6v12m567-20h12m-6-6v12M392 28h12m-6-6v12" stroke-width="2"/>
+  </g>
+  <path d="m146 272 272-103 134 67L281 342ZM360 201l153-59 96 46-153 59Z" fill="#2551a3" stroke="none" opacity=".18"/>
+  <path d="m103 271 248 68 180-74-31-15-207 79-132-66Z" stroke="none" fill="url(#shade)" opacity=".65"/>
+  <!-- A three-unit switch stack -->
+  <g transform="translate(434 128)">
+    <use href="#unit" y="68"/><use href="#unit" y="34"/><use href="#unit"/>
+    <path d="m-65-36 138-52 65 32L0-4z" stroke="#9ebbeb" stroke-width="1.2"/>
+    <path d="m28-62 45-17 37 18-45 17Z" fill="url(#air)" stroke="none"/>
+    <path d="m-18-28 33-13 18 9-33 13Z" fill="#225fe0" stroke="none"/>
+    <path d="m-9-28 12-5m1 5 12-5" stroke="white" stroke-width="2"/>
+    <path d="m-25-47 32-12m-27 14 32-12m-27 14 32-12" stroke-width="1.1"/>
+  </g>
+  <use href="#cord" stroke="#142f58" stroke-width="10"/>
+  <use href="#cord" stroke="#ff922d" stroke-width="6.8"/>
+  <use href="#cord" transform="translate(0 -1.4)" stroke="#ffcc7c" stroke-width="1.7"/>
+  <path d="m543 168 17 8-11 5-11-6v-8l9-4v8m2 10v7l11-5v-7m-22-1v6l11 7" fill="#ffb14d"/>
+  <!-- Notebook shell and terminal -->
+  <g transform="matrix(1 -.38 .18 1 128 107)">
+    <rect x="-5" y="-3" width="234" height="154" rx="7" fill="#8cafe7"/>
+    <rect width="234" height="154" rx="7" fill="#102b55" stroke-width="2.5"/>
+    <rect x="7.5" y="8" width="219" height="135" rx="2" fill="#1d5ccd" stroke="#6b9fff" stroke-width="1.3"/>
+    <path d="M8 9h218v15H8z" fill="#edf5ff" stroke="none"/>
+    <g stroke-width="0"><circle cx="16" cy="16.5" r="2.3" fill="#ff853e"/><circle cx="24" cy="16.5" r="2.3" fill="#a2c2f4"/><circle cx="32" cy="16.5" r="2.3" fill="#336cce"/><circle cx="117" cy="4" r="1.3" fill="#80b8ff"/></g>
+    <path d="M44 16h48m121 0h6" stroke="#7499d3" stroke-width="2.8"/>
+    <path d="M8 24h105v119H8z" fill="#102d5c" stroke="none"/>
+    <path d="M113 24h113v119H113z" fill="url(#screen)" stroke="#80b8ff" stroke-width="1"/>
+    <g stroke="#fff" stroke-width="5.2"><path d="m23 40 11 10-11 10m18-1h14"/></g>
+    <g stroke-width="3.3">
+      <path d="M22 76h11m7 0h26m-36 17h10m0 8h32m-50 17h12" stroke="#6db9ff"/>
+      <path d="M22 85h4m19 8h15m-38 17h4m44 8h15m-63 9h9" stroke="#ffb560"/>
+      <path d="M73 76h18m-59 9h24m6 0h17m-11 8h29m-65 17h20m-10 8h18" stroke="#edf6ff"/>
+    </g>
+    <g stroke="white" stroke-width="1.8">
+      <path d="M154 65c-15-1-15-20 1-20 5-15 26-11 27 3 12-3 17 15 3 17z" fill="#3378fc"/>
+      <path d="M169 66v13m-33 16V79h66v16m-33-16v27" stroke-linecap="square"/>
+      <circle cx="169" cy="79" r="3" fill="#ff9b37"/>
+    </g>
+    <use href="#node" x="126" y="96"/><use href="#node" x="159" y="107"/><use href="#node" x="192" y="96"/>
+    <path d="M97 149h39" stroke="#446997" stroke-width="2.5"/>
+  </g>
+  <path d="m155 261 234-89 135 65v7l-234 89-135-65z" fill="#91b3e8" stroke-width="2.3"/>
+  <path d="m290 326 234-89v7l-234 89z" fill="#d2e3ff"/>
+  <path d="m155 261 234-89 135 65-234 89Z" fill="#eef5ff" stroke-width="2.2"/>
+  <g transform="matrix(1 -.38 1 .48 155 261)">
+    <rect x="8" y="2" width="217" height="8" rx="2" fill="#799bd1"/>
+    <rect x="17" y="14" width="200" height="68" rx="4" fill="#9eb9e1" stroke-width="1.3"/>
+    <path d="M19 16h196v53H19zM19 71h39v9H19zM171 71h44v9h-44z" fill="url(#key)" stroke="none"/>
+    <rect x="59" y="71" width="109" height="9" rx="1" fill="#142e55" stroke="none"/>
+    <rect x="76" y="89" width="81" height="38" rx="3" fill="#d4e5fc" stroke="#678aba" stroke-width="1.2"/>
+    <path d="M7 20v58m4-58v58m211-58v58m4-58v58" stroke-dasharray="1 3" stroke-width="1.3"/>
+  </g>
+  <path d="m382 293 45-17-2 4-41 16Z" fill="#29497c"/>
+  <path d="m512 246 5-2" stroke="#3063c8" stroke-width="3"/>
+  <!-- Two study manuals and a page marker -->
+  <g transform="translate(22 247) scale(.93)">
+    <path d="M-9 24 118-24l135 67-128 48Z" fill="#24519a" opacity=".21" stroke="none"/>
+    <use href="#book" transform="translate(7 5)" color="#1c395e"/>
+    <use href="#book" transform="translate(0 -22)" color="#245dca"/>
+    <path d="m0-22 124-47 99 48-124 47z" fill="#326fed"/>
+    <path d="m8-22 115-43 92 44-116 43z" stroke="#8ebdff" stroke-width="1.2"/>
+    <path d="m19-20 82 40m3-4 93-36m-99 31 92-35" stroke="#b6d6ff" stroke-width="1.5"/>
+    <path d="m136 24 17-6 28 13-9 1-3 7z" fill="#ff9a30"/>
+    <g transform="matrix(.95 -.36 1 .49 62 -22)" fill="white" stroke="none">
+      <path d="M0 0 23 10v32L0 32zm26 10L50 0v32L26 42z"/>
+      <path d="M-5 5h2v30l26 11v4L-5 38zM55 5h-2v30L26 46v4l29-12z"/>
+    </g>
+  </g>
+</svg>

@@ -381,7 +381,7 @@ type coverageSummary struct {
 // static.js needs for "My courses", the resume link and offline saving.
 type staticCourse struct {
 	Code     string          `json:"code,omitempty"`
-	Scene    int             `json:"scene"`
+	Scene    string          `json:"scene"`
 	Coverage coverageSummary `json:"coverage"`
 	Minutes  int             `json:"minutes"`
 	Labs     []string        `json:"labs,omitempty"`
@@ -632,7 +632,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				continue
 			}
 			info := s.courseInfo(e.ID, l)
-			sc := staticCourse{Scene: scene(e.ID), Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
+			sc := staticCourse{Scene: s.scene(e.ID), Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
 				Langs: s.lib.ActiveCourseLangs(e.ID)}
 			if Known(e.Code) {
 				sc.Code = e.Code.String()
@@ -755,8 +755,8 @@ func (s *Server) manifest(base string) []byte {
 		"start_url":        base + "/",
 		"scope":            base + "/",
 		"display":          "standalone",
-		"background_color": "#0e0f15",
-		"theme_color":      "#0e0f15",
+		"background_color": "#10151d",
+		"theme_color":      "#10151d",
 		"icons": []map[string]string{
 			{"src": base + "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"},
 			{"src": base + "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},

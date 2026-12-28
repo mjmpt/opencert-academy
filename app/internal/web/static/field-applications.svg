@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#163665" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>An application connected to a service through an API</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#376db6" stroke-width="1.45"/>
+    </pattern>
+    <g id="block">
+      <path d="M-22 0 0-11 22 0 0 11Z" fill="white"/>
+      <path d="M-22 0 0 11V37l-22-11Z" fill="#87b6ff"/>
+      <path d="M0 11 22 0v26L0 37Z" fill="#2163dc"/>
+      <path d="M6 17l10-5m-10 11 10-5" stroke="white" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g stroke="#376db6" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#376db6" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="m60 176 129-63 146 56-94 50Z" fill="#376db6" opacity=".19" stroke="none"/>
+  <g transform="matrix(1 -.37 0 1 120 86)">
+    <rect x="-6" y="-4" width="180" height="115" rx="6" fill="#87b6ff"/>
+    <rect width="180" height="115" rx="6" fill="white"/>
+    <path d="M0 19h180M12 9h48M80 9h10" stroke-width="2.8"/>
+    <rect x="13" y="30" width="154" height="67" rx="6" fill="#deedff"/>
+    <path d="M60 66h27m29 0h19" stroke="#376db6" stroke-width="3.5" stroke-dasharray="5 6"/>
+    <rect x="25" y="44" width="37" height="40" rx="5" fill="white"/>
+    <path d="M33 53h21m-21 8h17m-17 8h21" stroke="#2163dc"/>
+    <path d="m98 40 22 13v25L98 91 76 78V53Z" fill="#2163dc"/>
+    <path d="M90 69l8 6 9-17" stroke="white" stroke-width="4"/>
+    <circle r="11" cx="148" cy="66" fill="#ffb143"/>
+  </g>
+  <g transform="matrix(.8 -.3 0 .76 64 134)">
+    <rect x="-6" y="-4" width="132" height="103" rx="6" fill="#87b6ff"/>
+    <rect width="132" height="103" rx="6" fill="#163665"/>
+    <path d="M30 22q-9 0-9 8v14q0 7-8 7 8 0 8 7v15q0 8 9 8m72-59q9 0 9 8v14q0 7 8 7-8 0-8 7v15q0 8-9 8" stroke="white" stroke-width="4"/>
+    <path d="M40 38h24M50 51h42M40 64h41" stroke="#87b6ff" stroke-width="5"/>
+  </g>
+  <use href="#block" x="262" y="161"/><use href="#block" x="308" y="139"/>
+</svg>

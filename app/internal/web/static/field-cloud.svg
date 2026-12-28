@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#163665" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Cloud services linked to compute nodes</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#376db6" stroke-width="1.45"/>
+    </pattern>
+    <g id="rack">
+      <path d="m0 0 63-28-42-21-63 28Z" fill="white"/>
+      <path d="M0 0v24l-42-21v-24Z" fill="#87b6ff"/>
+      <path d="M0 0v24l-42-21v-24Z" fill="url(#hatch)"/>
+      <g transform="skewY(-24)">
+        <path d="M0 0h63v24H0z" fill="#deedff"/>
+        <rect x="4" y="4" width="55" height="16" rx="1" fill="#163665" stroke="none"/>
+        <path d="M10 10h17m-17 4h9" stroke="#87b6ff" stroke-width="2"/>
+        <circle cx="45" cy="12" r="2.3" stroke="none" fill="#ffb342"/>
+        <circle cx="53" cy="12" r="2.3" stroke="none" fill="white"/>
+      </g>
+      <path d="m-24-20 37-17m-32 19 37-17m-32 19 37-17" stroke="#376db6" stroke-width="1.5"/>
+      <path d="M-34-10V1m5-9V3m5-9V5" stroke-width="2"/>
+    </g>
+    <path id="cloud" d="M0 58C-27 56-23 13 3 15 11-27 69-26 77 13c37-6 39 45 9 45Z"/>
+    <g id="cumulus">
+      <use href="#cloud" transform="translate(-12 -5)" fill="#87b6ff"/>
+      <use href="#cloud" transform="translate(-12 -5)" fill="url(#hatch)"/>
+      <path d="m-20 50 11 6M28-21l14 5M80 10l13 6" stroke="#163665"/>
+      <use href="#cloud" fill="white"/>
+      <path d="M-5 24C3 20 9 24 11 29M66 14C61-9 31-13 22 3" stroke="#87b6ff" stroke-width="3.5"/>
+    </g>
+  </defs>
+  <g stroke="#376db6" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#376db6" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="m74 176 95-42 55 27-94 44ZM198 173l101-43 50 25-97 46Z" fill="#376db6" opacity=".21" stroke="none"/>
+  <path d="M196 113v61m-2-26 68-32v-14m-66 46-73-36V90" stroke="#2163dc" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="m127 178 69 34 71-35" stroke="#163665" stroke-width="2.8"/>
+  <circle cx="196" cy="212" r="5" fill="#ffab31"/>
+  <g transform="translate(122 143)">
+    <use href="#rack" y="22"/><use href="#rack"/>
+  </g>
+  <g transform="translate(264 118)">
+    <use href="#rack" y="44"/><use href="#rack" y="22"/><use href="#rack"/>
+  </g>
+  <g transform="matrix(1.07 -.25 0 1.07 153 61)">
+    <use href="#cumulus"/>
+    <path d="M42 45V9L29 22M42 9l13 13" stroke="#2163dc" stroke-width="5.8"/>
+  </g>
+</svg>

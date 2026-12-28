@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#123052" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>A shell session and a server</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#427bac" stroke-width="1.45"/>
+    </pattern>
+    <g id="display">
+      <path d="M47 165v7l53 21 63-24v-7Z" fill="#79b6ed"/>
+      <path d="M47 165l63-24 53 21-63 24Z" fill="#d5edff"/>
+      <path d="m77 162 12 5 35-13v-57H77Z" fill="#79b6ed"/>
+      <path d="m89 167 35-13v-57H89Z" fill="#d5edff"/>
+      <g transform="skewY(-20)">
+        <rect x="-7" y="-6" width="216" height="140" rx="6" fill="#79b6ed"/>
+        <rect width="216" height="140" rx="6" fill="#123052"/>
+        <rect x="7" y="7" width="202" height="119" rx="3" fill="#122843" stroke="#427bac" stroke-width="1.4"/>
+        <path d="M100 133h17" stroke="#79b6ed" stroke-width="2.5"/>
+      </g>
+    </g>
+    <g id="rack">
+      <path d="m0 0 63-28-42-21-63 28Z" fill="white"/>
+      <path d="M0 0v24l-42-21v-24Z" fill="#79b6ed"/>
+      <path d="M0 0v24l-42-21v-24Z" fill="url(#hatch)"/>
+      <g transform="skewY(-24)">
+        <path d="M0 0h63v24H0z" fill="#d5edff"/>
+        <rect x="4" y="4" width="55" height="16" rx="1" fill="#123052" stroke="none"/>
+        <path d="M10 10h17m-17 4h9" stroke="#79b6ed" stroke-width="2"/>
+        <circle cx="45" cy="12" r="2.3" stroke="none" fill="#ffb342"/>
+        <circle cx="53" cy="12" r="2.3" stroke="none" fill="white"/>
+      </g>
+      <path d="m-24-20 37-17m-32 19 37-17m-32 19 37-17" stroke="#427bac" stroke-width="1.5"/>
+      <path d="M-34-10V1m5-9V3m5-9V5" stroke-width="2"/>
+    </g>
+    <g id="header">
+      <rect width="180" height="125" rx="4" fill="white"/>
+      <rect x="1" y="17" width="178" height="107" rx="2" fill="#123052"/>
+      <path d="M9 8h1m8 0h1m8 0h1" stroke="#256299" stroke-width="5"/>
+      <path d="M42 8h39m79 0h12" stroke="#79b6ed" stroke-width="3"/>
+    </g>
+    <g id="lines" stroke-width="3.3">
+      <path d="M0 0h19m11 10h39m-50 10h26M0 30h15" stroke="#ffac46"/>
+      <path d="M27 0h54M7 10h15m30 10h35M8 40h23" stroke="white"/>
+      <path d="M90 0h24m-37 10h34m-16 10h42M22 30h15m10 0h19M38 40h55" stroke="#79b6ed"/>
+    </g>
+  </defs>
+  <g stroke="#427bac" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#427bac" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="M71 176 227 91l106 59-142 67z" fill="#427bac" stroke="none" opacity=".19"/>
+  <use href="#display" transform="translate(106 81) scale(.745)"/>
+  <g transform="matrix(.745 -.271 0 .745 106 81)">
+    <path d="m25 26 13 10-13 12m21-1h14" stroke="white" stroke-width="5"/>
+    <use href="#lines" x="24" y="64"/>
+    <path d="M155 20h40m-40 7h40m-40 7h16" stroke="#427bac" stroke-width="2"/>
+  </g>
+  <use href="#rack" x="281" y="161"/><use href="#rack" x="281" y="139"/>
+</svg>

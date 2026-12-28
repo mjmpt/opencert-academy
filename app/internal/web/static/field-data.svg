@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none" stroke="#123c4d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <title>Stored data and a table of records</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#30879e" stroke-width="1.45"/>
+    </pattern>
+    <g id="cylinder">
+      <path d="M-59 0v34a59 23 0 0 0 118 0V0Z" fill="#4dc0d2"/>
+      <path d="M-59 0v34a59 23 0 0 0 58 23V11Z" fill="url(#hatch)" stroke="none"/>
+      <ellipse rx="59" ry="23" fill="#d5faff"/>
+      <ellipse rx="44" ry="15" fill="white" stroke="#30879e" stroke-width="1.3"/>
+      <path d="M14 37q21-2 32-9" stroke="#123c4d" stroke-width="4"/>
+      <circle cx="10" cy="45" r="2" fill="white" stroke="none"/>
+      <circle cx="18" cy="44" r="2" fill="white" stroke="none"/>
+    </g>
+  </defs>
+  <g stroke="#30879e" stroke-width="1.25" opacity=".7">
+    <path d="M66 70h12m-6-6v12m229 121h12m-6-6v12m-27-171h9m-4.5-4v8M39 172h8m-4-4v8M349 58h9m-4-4v8"/>
+    <path d="M55 150 309 25m-210 188L371 79M78 104l202 100M146 41l209 104" stroke-dasharray="4 7" opacity=".64"/>
+  </g>
+  <g stroke="#30879e" stroke-width="1.55">
+    <path d="m22 112 39 19 44-22M2 142l85 42m228-74 41-20 42 21m-5 34-65 32-32-16M166 204l36 17 74-36"/>
+    <g fill="white"><circle cx="22" cy="112" r="4"/><circle cx="61" cy="131" r="4"/><circle cx="356" cy="90" r="4"/><circle cx="393" cy="145" r="4"/><circle cx="202" cy="221" r="4"/></g>
+  </g>
+  <path d="M75 162 189 99l133 70-107 49Z" fill="#30879e" opacity=".21" stroke="none"/>
+  <g transform="translate(148 62)">
+    <use href="#cylinder" y="66"/><use href="#cylinder" y="33"/><use href="#cylinder"/>
+  </g>
+  <g transform="matrix(1 -.37 0 1 198 120)">
+    <rect x="-7" y="-4" width="123" height="94" rx="4" fill="#4dc0d2"/>
+    <rect width="123" height="94" rx="4" fill="white"/>
+    <path d="M1 1h121v21H1Z" fill="#086988"/>
+    <path d="M0 40h123M0 58h123M0 76h123M26 0v94M85 0v94" stroke="#123c4d" stroke-width="1.4"/>
+    <path d="M35 31h34m-34 18h19m-19 18h39m-39 18h27m29-54h18M91 49h10m-10 18h22m-22 18h14" stroke="#30879e" stroke-width="3"/>
+    <path d="M13 31v1m0 16v1m0 17v1m0 17v1" stroke="#ff9650" stroke-width="5"/>
+  </g>
+</svg>
