@@ -483,7 +483,7 @@ func allowedHost(h string) bool {
 	return false
 }
 
-// CheckLinks requests every distinct source URL once. It reports pages that do
+// CheckLinks groups citations by source URL before requesting each page. It reports pages that do
 // not answer 200 and pages missing a phrase listed in the source's expect
 // field. A few requests run at a time to stay polite to vendor sites.
 func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Problem {
@@ -562,6 +562,8 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 				found = append(found, Problem{Path: uses[0].path, Msg: fmt.Sprintf("source %s %s (references: %d)", u, msg, len(uses)), Warn: true})
 			}
 			switch {
+			case errors.Is(err, errDevNetHome):
+				warn("returned the Cisco DevNet homepage again, verify the article and expected phrases in a browser")
 			case challenge && status != http.StatusOK:
 				warn(fmt.Sprintf("answered %d with an access challenge, check in a browser", status))
 			case err == nil && status == http.StatusOK && host == "help.salesforce.com" &&
@@ -627,12 +629,35 @@ func isTimeout(err error) bool {
 // usable Retry-After header. Tests shorten it.
 var retryWait = 20 * time.Second
 
+var errDevNetHome = errors.New("Cisco DevNet returned its homepage instead of the requested article")
+
+// DevNet can serve its landing page with HTTP 200 for unrelated articles.
+// Require both homepage markers. An actual article missing an expected
+// phrase must still fail, as must an ordinary HTTP error.
+func devNetHome(u string, body string) bool {
+	const root = "https://developer.cisco.com/"
+	return u != root && strings.HasPrefix(u, root) &&
+		strings.Contains(body, `<link rel="canonical" href="`+root+`">`) &&
+		strings.Contains(body, "<title>Cisco DevNet:")
+}
+
 // fetchPageInfo fetches u. A 429 answer is retried up to three times, waiting
 // for Retry-After (capped at one minute). challenge is true when the site
 // answered with a bot challenge page (Cloudflare marks these with the
 // cf-mitigated header), so the link could not be checked automatically.
 func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status int, text string, challenge bool, err error) {
 	status, body, challenge, err := fetchRaw(ctx, client, u)
+	if err == nil && status == http.StatusOK && devNetHome(u, body) {
+		select {
+		case <-ctx.Done():
+			return 0, "", false, ctx.Err()
+		case <-time.After(min(retryWait, 3*time.Second)):
+		}
+		status, body, challenge, err = fetchRaw(ctx, client, u)
+		if err == nil && status == http.StatusOK && devNetHome(u, body) {
+			return status, "", false, errDevNetHome
+		}
+	}
 	if err != nil {
 		return status, "", challenge, err
 	}

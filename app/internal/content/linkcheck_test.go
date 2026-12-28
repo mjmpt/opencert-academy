@@ -202,3 +202,52 @@ func TestCheckLinksCancelledDuringFetch(t *testing.T) {
 		t.Fatalf("expected one cancellation error: %+v", probs)
 	}
 }
+
+func TestCheckLinksDevNetHome(t *testing.T) {
+	old := retryWait
+	retryWait = time.Millisecond
+	defer func() { retryWait = old }()
+	const root = "https://developer.cisco.com/"
+	const doc = root + "docs/catalyst-center/quickstart/"
+	const home = `<link rel="canonical" href="https://developer.cisco.com/"><title>Cisco DevNet: APIs, SDKs</title>`
+	const article = "<title>Quickstart</title><p>Device inventory</p>"
+	for _, tc := range []struct {
+		name, url, first, second string
+		status, calls, problems  int
+		warn                     bool
+	}{
+		{"article on retry", doc, home, article, 200, 2, 0, false},
+		{"homepage twice", doc, home, home, 200, 2, 1, true},
+		{"wrong article after retry", doc, home, "<p>Other content</p>", 200, 2, 2, false},
+		{"not found on retry", doc, home, home, 404, 2, 2, false},
+		{"missing phrase", doc, "<p>Other content</p>", "", 200, 1, 2, false},
+		{"same title on an article", doc, strings.Replace(home, root, doc, 1), "", 200, 1, 2, false},
+		{"requested homepage", root, home, "", 200, 1, 2, false},
+		{"unrelated domain", "https://example.com/docs/", home, "", 200, 1, 2, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var calls atomic.Int32
+			client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
+				if req.URL.String() != tc.url {
+					t.Errorf("unexpected retry URL %s", req.URL)
+				}
+				body, status := tc.first, http.StatusOK
+				if calls.Add(1) > 1 {
+					body, status = tc.second, tc.status
+				}
+				return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(body))}, nil
+			})}
+			src := []Source{{URL: tc.url, Expect: []string{"device inventory"}}}
+			lib := &Library{Lessons: []*Lesson{{Path: "en", Sources: src}, {Path: "ja", Sources: src}}}
+			got := lib.CheckLinks(context.Background(), client)
+			if int(calls.Load()) != tc.calls || len(got) != tc.problems {
+				t.Fatalf("got %d requests, findings %+v", calls.Load(), got)
+			}
+			for _, p := range got {
+				if p.Warn != tc.warn || (p.Warn && !strings.Contains(p.Msg, "references: 2")) {
+					t.Errorf("unexpected finding %+v", p)
+				}
+			}
+		})
+	}
+}
