@@ -14,6 +14,6 @@ explanation:
   correct: >
     Azure Functions adalah layanan komputasi serverless. Kode berjalan sebagai respons terhadap suatu peristiwa, seperti blob baru, dan pada paket konsumsi Anda membayar eksekusi alih-alih server yang menganggur.
   wrong:
-    a: Scale sets menambah dan menghapus VM, tetapi masih ada setidaknya satu VM yang harus dibayar dan dikelola.
+    a: "Scale set menyesuaikan jumlah VM. Tim masih harus mengatur cara setiap unggahan memicu skrip di VM."
     c: ExpressRoute adalah koneksi jaringan privat, bukan tempat untuk menjalankan kode.
     d: VM yang berjalan sepanjang hari mengenakan biaya komputasi bahkan ketika tidak ada formulir yang tiba.

@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Azure Functions ist ein serverloser Computerdienst. Code wird als Reaktion auf ein Ereignis wie ein neues Blob ausgeführt, und im Verbrauchsplan bezahlen Sie für Ausführungen statt für im Leerlauf befindliche Server."
   wrong:
-    a: Skalierungsgruppe fügen virtuelle Computer hinzu und entfernen sie, aber es gibt immer noch mindestens einen virtuellen Computer zu bezahlen und zu verwalten.
+    a: "Eine Skalierungsgruppe passt die Anzahl der VMs an. Das Team müsste zusätzlich einrichten, wie jeder Upload das Skript auf einer VM startet."
     c: ExpressRoute ist eine private Netzwerkverbindung und kein Ort zum Ausführen von Code.
     d: Ein den ganzen Tag laufender virtueller Computer berechnet Rechenleistung, auch wenn keine Formulare eingehen.

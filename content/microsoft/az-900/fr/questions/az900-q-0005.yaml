@@ -14,6 +14,6 @@ explanation:
   correct: >
     Azure Functions est un service de calcul sans serveur (serverless). Le code s'exécute en réaction à un événement, tel qu'un nouveau blob, et sur le plan de consommation, vous payez pour les exécutions plutôt que pour des serveurs inactifs.
   wrong:
-    a: Les groupes de machines virtuelles identiques ajoutent et suppriment des machines virtuelles, mais il y a toujours au moins une machine virtuelle à payer et à gérer.
+    a: "Un groupe de machines virtuelles identiques ajuste le nombre de machines. Il faudrait aussi configurer le déclenchement du script sur une machine à chaque dépôt de fichier."
     c: ExpressRoute est une connexion réseau privée, et non un environnement d'exécution de code.
     d: Une machine virtuelle qui s'exécute toute la journée facture la puissance de calcul même lorsqu'aucun formulaire n'arrive.

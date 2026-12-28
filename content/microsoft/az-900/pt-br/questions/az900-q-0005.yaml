@@ -19,6 +19,6 @@ explanation:
     resposta a um evento, como um novo blob, e no plano de consumo você paga pelas
     execuções, não por servidores ociosos.
   wrong:
-    a: "Os scale sets adicionam e removem VMs, mas ainda há pelo menos uma VM para pagar e gerenciar."
+    a: "Um conjunto de dimensionamento ajusta o número de VMs. A equipe ainda teria de configurar o disparo do script em uma VM a cada envio de arquivo."
     c: "O ExpressRoute é uma conexão de rede privada, não um lugar para rodar código."
     d: "Uma VM ligada o dia todo cobra computação mesmo quando não chega nenhum formulário."

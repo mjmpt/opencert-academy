@@ -25,7 +25,7 @@ explanation:
     event, such as a new blob, and on the consumption plan you pay for executions
     rather than for idle servers.
   wrong:
-    a: Scale sets add and remove VMs, but there is still at least one VM to pay for and manage.
+    a: "A scale set adjusts the number of VMs. The team would still need to configure how each upload starts the script on a VM."
     c: ExpressRoute is a private network connection, not a place to run code.
     d: A VM that runs all day bills for compute even when no forms arrive.
 
@@ -35,6 +35,14 @@ sources:
     checked: 2026-11-21
     expect: ["serverless"]
 
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview
+    title: "Azure Virtual Machine Scale Sets overview (Microsoft Learn)"
+    checked: 2026-12-28
+    expect: ["VM instances"]
+  - url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-blob-trigger
+    title: "Azure Blob storage trigger for Azure Functions (Microsoft Learn)"
+    checked: 2026-12-28
+    expect: ["blob trigger"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

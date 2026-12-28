@@ -11,6 +11,6 @@ options:
 explanation:
   correct: "Azure Functions è un servizio di calcolo serverless. Il codice viene eseguito in risposta a un evento, come un nuovo blob, e nel piano a consumo si pagano le esecuzioni anziché i server inattivi."
   wrong:
-    a: I set di scala aggiungono e rimuovono VM, ma c'è comunque almeno una VM da pagare e gestire.
+    a: "Un set di scalabilità regola il numero di VM. Il team dovrebbe anche configurare l’avvio dello script su una VM a ogni caricamento."
     c: ExpressRoute è una connessione di rete privata, non un luogo in cui eseguire codice.
     d: Una VM eseguita tutto il giorno fattura il calcolo anche quando non arrivano moduli.

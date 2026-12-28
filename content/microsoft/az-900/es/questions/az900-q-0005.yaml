@@ -18,6 +18,6 @@ explanation:
     respuesta a un evento, como un blob nuevo, y en el plan de consumo paga por
     ejecución y no por servidores ociosos.
   wrong:
-    a: "Los conjuntos de escalado añaden y quitan VM, pero sigue habiendo al menos una VM que pagar y gestionar."
+    a: "Un conjunto de escalado ajusta el número de máquinas virtuales. El equipo aún tendría que configurar cómo se inicia el script en una máquina virtual con cada carga."
     c: "ExpressRoute es una conexión de red privada, no un lugar donde ejecutar código."
     d: "Una VM encendida todo el día factura proceso aunque no llegue ningún formulario."
