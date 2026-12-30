@@ -16,14 +16,15 @@ permissions:
   contents: read
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # A newer main push includes earlier changes and must be able to replace a stalled build.
+  cancel-in-progress: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
 jobs:
   # Run the same checks for the exact revision being deployed, including
   # manual builds. A failed scan must prevent publication.
   verify:
     uses: ./.github/workflows/ci.yml
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,7 +48,7 @@ jobs:
           include-hidden-files: true
   deploy:
     needs: [build, verify]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       pages: write
       id-token: write

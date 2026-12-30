@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Scheduled runs also check the full source catalog (one hour plus setup and scans).
     timeout-minutes: ${{ github.event_name == 'schedule' && 80 || 15 }}
     steps:
