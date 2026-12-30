@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um pipeline de CI executa um analisador estático de código em cada pull request de um serviço de faturamento em Python, sinalizando um ramo de exceção inalcançável e uma consulta SQL não parametrizada sem executar a aplicação."
+question: "Como essa verificação é classificada e como ela se compara ao teste dinâmico?"
+options:
+  - { id: a, text: "É teste dinâmico porque é executada automaticamente no pipeline de CI." }
+  - { id: b, text: "É teste estático que encontra anomalias diretamente no código sem executá-lo, complementando o teste dinâmico." }
+  - { id: c, text: "É teste de usabilidade que avalia a satisfação do usuário final com as telas de faturamento." }
+  - { id: d, text: "Substitui completamente o teste dinâmico, de modo que os testes de integração não são mais necessários." }
+answer: [b]
+explanation:
+  correct: "O teste estático examina produtos de trabalho (por meio de revisões ou ferramentas de análise estática) sem executar o código. Ele descobre defeitos diretamente, como código inalcançável ou riscos de injeção de SQL, complementando o teste dinâmico que detecta falhas durante a execução."
+  wrong:
+    a: "A automação por si só não torna uma verificação dinâmica; executar o próprio objeto de teste é o que distingue o teste dinâmico do estático."
+    c: "O teste de usabilidade avalia quão fácil é usar uma interface em execução, não padrões no código-fonte."
+    d: "O teste estático não consegue observar comportamentos em tempo de execução, como timeouts de rede ou desempenho sob carga, portanto o teste dinâmico continua essencial."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Ferramentas de análise de código-fonte"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Capacidade de Integração Contínua"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Na página pública de preços da empresa, o sobrenome do CEO está escrito incorretamente no rodapé. Enquanto isso, um raro deadlock no banco de dados derruba o fechamento noturno de 2% das contas corporativas, embora uma reexecução manual resolva o problema."
+question: "Como a prioridade do defeito (urgência de negócio) e a severidade (impacto técnico) costumam ser diferenciadas aqui?"
+options:
+  - { id: a, text: "O erro de digitação no rodapé tem alta severidade e baixa prioridade; o deadlock tem baixa severidade e alta prioridade." }
+  - { id: b, text: "O erro de digitação no rodapé pode ter baixa severidade, porém alta prioridade por questões de marca; o deadlock tem alta severidade e requer avaliação de prioridade conforme o risco operacional." }
+  - { id: c, text: "Severidade e prioridade são sempre números idênticos atribuídos pelo servidor de CI." }
+  - { id: d, text: "Apenas testadores podem definir a prioridade de negócio e apenas executivos podem medir a severidade técnica de falhas." }
+answer: [b]
+explanation:
+  correct: "A severidade mede o impacto técnico no sistema (um erro de digitação é baixo; uma falha no fechamento é alta). A prioridade reflete a urgência de negócio para corrigir (um erro no nome de um executivo em página pública pode ser priorizado apesar da baixa severidade técnica, enquanto a prioridade do deadlock considera a exposição de clientes e o custo da solução alternativa)."
+  wrong:
+    a: "Um erro de digitação no rodapé não causa uma falha técnica grave no sistema, enquanto uma falha no fechamento tem alta severidade técnica."
+    c: "Severidade e prioridade representam dimensões independentes e frequentemente divergem."
+    d: "Testadores costumam avaliar a severidade técnica, enquanto partes interessadas de negócio/product owners determinam a prioridade de forma colaborativa."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "Glossário NIST CSRC: Defeito"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

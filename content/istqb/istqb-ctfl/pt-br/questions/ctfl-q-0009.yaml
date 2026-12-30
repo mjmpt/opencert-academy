@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Um sistema de sinistros de seguros possui 18 microsserviços. Dados históricos de incidentes em produção mostram que 78% de todos os defeitos de alta severidade do último ano se originaram em apenas dois serviços: precificação de apólices e transferência de franquia."
+question: "Como o gerente de testes deve aplicar o princípio 'os defeitos se agrupam' ao planejar a próxima versão?"
+options:
+  - { id: a, text: "Pular completamente o teste dos outros 16 microsserviços porque eles raramente falham." }
+  - { id: b, text: "Alocar exatamente as mesmas horas fixas de teste para todos os 18 microsserviços por equidade." }
+  - { id: c, text: "Aumentar o foco de teste e a cobertura baseada em riscos em precificação e transferência de franquia, mantendo verificações básicas nos demais." }
+  - { id: d, text: "Congelar a suíte de regressão desses dois serviços para que os testes existentes permaneçam inalterados." }
+answer: [c]
+explanation:
+  correct: "Como os defeitos tendem a se agrupar em um pequeno número de módulos complexos ou alterados com frequência, o esforço de teste deve ser concentrado proporcionalmente nesses serviços de maior risco, mantendo ainda uma cobertura básica adequada no restante do sistema."
+  wrong:
+    a: "Ignorar os outros 16 serviços deixa riscos sem monitoramento; o agrupamento orienta a priorização, não a omissão completa."
+    b: "Esforço igual ignora a concentração conhecida de defeitos e testa insuficientemente as áreas de maior risco."
+    d: "Congelar a suíte viola o princípio 'os testes se desgastam' e deixa de investigar defeitos em evolução nos serviços críticos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos (Risk Management)"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

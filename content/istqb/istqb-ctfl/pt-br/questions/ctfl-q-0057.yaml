@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe Ágil classifica testes usando os quatro quadrantes de teste. Eles desejam posicionar testes exploratórios de usabilidade executados manualmente sob a perspectiva do cliente, juntamente com testes de carga automatizados executados contra o gateway de API."
+question: "Quais atribuições de quadrante correspondem ao modelo de quadrantes de teste do CTFL v4.0?"
+options:
+  - { id: a, text: "Usabilidade exploratória no Q1; testes de carga automatizados no Q2." }
+  - { id: b, text: "Usabilidade exploratória no Q2; testes de carga automatizados no Q3." }
+  - { id: c, text: "Usabilidade exploratória no Q3; testes de carga automatizados no Q4." }
+  - { id: d, text: "Ambos pertencem ao Q1 porque ambos envolvem testar o produto." }
+answer: [c]
+explanation:
+  correct: "O Q3 é voltado ao negócio e critica o produto (teste exploratório, teste de usabilidade, UAT). O Q4 é voltado à tecnologia e critica o produto (testes de desempenho, carga, segurança e confiabilidade)."
+  wrong:
+    a: "O Q1 (voltado à tecnologia, apoia a equipe) contém testes unitários e de integração de componentes; o Q2 (voltado ao negócio, apoia a equipe) contém testes funcionais e exemplos."
+    b: "O Q2 apoia a equipe com exemplos funcionais em vez de criticar a usabilidade, e o Q3 é voltado ao negócio em vez de testes técnicos de carga."
+    d: "O Q1 contém testes unitários e de componentes voltados a desenvolvedores que apoiam o desenvolvimento, não testes de usabilidade ou carga."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto para Desenvolvimento Ágil de Software"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testando para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

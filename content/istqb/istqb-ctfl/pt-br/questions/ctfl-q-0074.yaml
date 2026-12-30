@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um vice-presidente de engenharia pede um benefício de negócio realista para automatizar as verificações repetitivas de fumaça e regressão de um serviço de faturamento SaaS que realiza duas liberações por dia."
+question: "Qual afirmação representa um benefício genuíno da automação de testes?"
+options:
+  - { id: a, text: "Eliminar permanentemente todos os testes exploratórios e de usabilidade." }
+  - { id: b, text: "Garantir esforço zero de manutenção mesmo quando os layouts de UI mudam semanalmente." }
+  - { id: c, text: "Economizar tempo gasto em execuções manuais repetitivas e fornecer feedback mais rápido e consistente sobre regressões." }
+  - { id: d, text: "Impedir que os desenvolvedores escrevam novos defeitos." }
+answer: [c]
+explanation:
+  correct: "A automação de testes se destaca ao executar verificações repetitivas de regressão de maneira consistente e rápida dentro de pipelines, liberando testadores para atividades de maior valor, como testes exploratórios, análise de riscos e usabilidade."
+  wrong:
+    a: "Testes exploratórios e de usabilidade baseados em julgamento humano permanecem vitais ao lado da automação."
+    b: "Suítes automatizadas de UI frequentemente exigem manutenção contínua significativa quando as interfaces evoluem."
+    d: "A automação detecta regressões rapidamente após a existência de defeitos; ela não impede magicamente que humanos cometam erros."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Capacidade de Automação de Testes"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

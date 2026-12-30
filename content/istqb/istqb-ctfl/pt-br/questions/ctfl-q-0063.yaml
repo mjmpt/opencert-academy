@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Depois que o monitoramento revela que um sandbox de pagamentos instável atrasou o teste de sistema em três dias inteiros, o gerente de teste reprioriza os testes de faturamento de alto risco para rodarem primeiro, ativa um sandbox simulado alternativo e solicita aprovação de fim de semana para um engenheiro de QA."
+question: "Qual atividade de gerenciamento de teste esses ajustes corretivos representam?"
+options:
+  - { id: a, text: "Análise de teste" }
+  - { id: b, text: "Planejamento de revisão estática" }
+  - { id: c, text: "Transferência de risco" }
+  - { id: d, text: "Controle de teste" }
+answer: [d]
+explanation:
+  correct: "O controle de teste adota ações corretivas ou diretivas concretas (repriorização de testes, troca de ambientes, realocação de equipe ou cronograma) com base nos dados de monitoramento para manter os testes alinhados aos objetivos."
+  wrong:
+    a: "A análise de teste identifica condições de teste a partir da base de teste."
+    b: "O planejamento de revisão estática agenda revisões de documentos ou código, e não responde a atrasos em execuções ativas."
+    c: "Repriorizar testes e adicionar ambientes alternativos mitiga o risco em vez de transferi-lo externamente."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe de folha de pagamento em nuvem prepara seu plano de teste de sistema. O gerente de teste documenta que os testes só podem começar depois que todos os testes de fumaça automatizados passarem, os bancos de dados de homologação forem populados e as histórias de usuário tiverem critérios de aceitação aprovados."
+question: "Como essas pré-condições são classificadas no planejamento de teste do CTFL v4.0?"
+options:
+  - { id: a, text: "Critérios de entrada" }
+  - { id: b, text: "Critérios de saída" }
+  - { id: c, text: "Prioridades de defeito" }
+  - { id: d, text: "Lições aprendidas" }
+answer: [a]
+explanation:
+  correct: "Os critérios de entrada especificam as pré-condições necessárias para iniciar uma determinada atividade de teste (como testes de fumaça aprovados, ambientes prontos, dados carregados e requisitos testáveis). No Ágil, assemelham-se à Definição de Pronto (Definition of Ready)."
+  wrong:
+    b: "Os critérios de saída especificam o que deve ser alcançado para declarar uma atividade de teste concluída (semelhantes à Definição de Concluído)."
+    c: "A prioridade do defeito define a urgência de negócio para corrigir um defeito já relatado."
+    d: "As lições aprendidas são registradas na conclusão dos testes, não como pré-condições para iniciá-los."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "Guia do Scrum"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

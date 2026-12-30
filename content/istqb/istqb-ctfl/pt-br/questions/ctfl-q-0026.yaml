@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Uma plataforma SaaS migra seu banco de dados principal de clientes de uma região de nuvem e versão de mecanismo para outra. Nenhuma funcionalidade de negócio foi modificada no código da aplicação, mas o driver de banco de dados e o formato de armazenamento mudaram."
+question: "Qual deve ser o foco principal do teste de manutenção para essa migração?"
+options:
+  - { id: a, text: "Testar a integridade da conversão de dados, a conectividade no novo ambiente e a regressão dos fluxos críticos." }
+  - { id: b, text: "Pular completamente os testes porque o código de funcionalidades da aplicação permaneceu inalterado." }
+  - { id: c, text: "Executar apenas testes de unidade recém-criados direcionados a classes auxiliares não utilizadas." }
+  - { id: d, text: "Realizar apenas um walkthrough de código dos modelos do site de marketing." }
+answer: [a]
+explanation:
+  correct: "Uma migração de plataforma ou banco de dados aciona testes de manutenção que verificam tanto a compatibilidade operacional no novo ambiente quanto a conversão e integridade dos dados migrados, além de verificações de regressão nos principais fluxos de negócio."
+  wrong:
+    b: "Alterações de ambiente e de camada de armazenamento frequentemente expõem defeitos de compatibilidade, latência ou truncamento de dados mesmo sem edições na lógica da aplicação."
+    c: "Testar classes auxiliares não utilizadas ignora os riscos reais de migração relacionados à integridade de dados e conectividade em tempo de execução."
+    d: "Os modelos de marketing não têm relação com o banco de dados de clientes migrado nem com as alterações de driver."
+sources:
+  - url: https://dora.dev/capabilities/deployment-automation/
+    title: "DORA: Capacidade de Automação de Implantação"
+    checked: '2026-12-30'
+    expect: ["deployment automation", "automated"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Livro Google SRE: Testes para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

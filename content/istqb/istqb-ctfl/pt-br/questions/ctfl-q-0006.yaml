@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "O CTO de uma startup de logística propõe renomear o departamento de garantia da qualidade para departamento de testes, argumentando que teste e garantia da qualidade são termos intercambiáveis."
+question: "Qual explicação esclarece melhor a diferença entre teste e garantia da qualidade (QA)?"
+options:
+  - { id: a, text: "O teste concentra-se na aderência ao processo, enquanto QA apenas executa scripts automatizados de regressão." }
+  - { id: b, text: "QA é uma atividade corretiva orientada ao produto, ao passo que o teste é puramente preventivo." }
+  - { id: c, text: "O teste é uma forma de controle de qualidade orientada ao produto, enquanto QA é uma abordagem preventiva orientada ao processo." }
+  - { id: d, text: "QA se aplica apenas à fabricação de hardware, enquanto o teste se aplica apenas a lançamentos de software." }
+answer: [c]
+explanation:
+  correct: "A garantia da qualidade (QA) é orientada ao processo e preventiva, buscando melhorar os processos de desenvolvimento e de teste para que menos defeitos sejam criados. O teste é uma forma de controle de qualidade orientada ao produto que avalia o software para detectar defeitos e relatar a qualidade."
+  wrong:
+    a: "Isso inverte os dois papéis; QA concentra-se nos processos, enquanto o teste avalia o produto."
+    b: "Novamente os papéis estão invertidos: QA é preventiva e orientada ao processo, ao passo que o teste é controle de qualidade orientado ao produto."
+    d: "Tanto QA quanto o teste são essenciais para a engenharia de software, e QA sustenta a qualidade em toda a organização."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/quality_assurance
+    title: "Glossário NIST CSRC: Garantia da Qualidade (Quality Assurance)"
+    checked: '2026-12-30'
+    expect: ["quality assurance", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

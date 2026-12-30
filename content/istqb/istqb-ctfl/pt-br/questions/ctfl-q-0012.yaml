@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma organização desenvolve tanto um jogo casual de quebra-cabeça quanto um aplicativo complementar para um monitor cardíaco implantável. A diretoria pergunta por que as duas equipes seguem processos de teste marcadamente diferentes."
+question: "Quais DOIS fatores contextuais listados no CTFL v4.0 explicam diretamente por que seus processos de teste diferem? Selecione DUAS."
+options:
+  - { id: a, text: "A exigência de que todo projeto use níveis de teste idênticos independentemente do risco do produto." }
+  - { id: b, text: "Características do domínio de negócio, incluindo criticidade, riscos identificados e regulamentações legais." }
+  - { id: c, text: "Uma determinação global do ISTQB que atribui durações fixas de sprint às equipes de software." }
+  - { id: d, text: "Restrições do projeto, como orçamento, cronograma e disponibilidade da equipe." }
+answer: [b, d]
+explanation:
+  correct: "O CTFL v4.0 destaca fatores contextuais como o domínio de negócio (criticidade, riscos, regulamentações) e as restrições do projeto (orçamento, tempo, recursos) que moldam a forma como o processo de teste é executado."
+  wrong:
+    a: "Aplicar níveis de teste idênticos em todos os projetos ignora a dependência do contexto e as diferenças de risco."
+    c: "O ISTQB não determina durações fixas de sprint nem uma cadência única de SDLC."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "Glossário NIST CSRC: Ciclo de Vida de Desenvolvimento de Software"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

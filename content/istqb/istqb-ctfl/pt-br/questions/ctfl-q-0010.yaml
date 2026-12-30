@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um testador analisa o contrato de uma API para um endpoint de rastreamento de carga e identifica as condições testáveis específicas, como códigos de rastreamento expirados e diferenças de fuso horário, antes de projetar valores concretos de entrada."
+question: "Qual atividade de teste o testador está executando?"
+options:
+  - { id: a, text: "Implementação de teste" }
+  - { id: b, text: "Execução de teste" }
+  - { id: c, text: "Conclusão de teste" }
+  - { id: d, text: "Análise de teste" }
+answer: [d]
+explanation:
+  correct: "A análise de teste examina a base de teste (como um contrato de API) para identificar funcionalidades testáveis e definir condições de teste priorizadas ('o que testar')."
+  wrong:
+    a: "A implementação de teste constrói o testware, como dados de teste, scripts de teste e cronogramas de execução de teste, após o projeto."
+    b: "A execução de teste executa os casos de teste preparados contra o objeto de teste e compara os resultados reais com os esperados."
+    c: "A conclusão de teste arquiva o testware, registra lições aprendidas e produz o relatório de conclusão de teste após o encerramento dos testes."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "Glossário NIST CSRC: Rastreabilidade (Traceability)"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Ao final de uma migração de core bancário, a equipe de QA arquiva conjuntos reutilizáveis de dados sintéticos de contas, registra defeitos menores não resolvidos como problemas conhecidos, documenta lições aprendidas e entrega um resumo formal aos executivos."
+question: "Qual conjunto de testware é produzido especificamente pela atividade de conclusão de teste?"
+options:
+  - { id: a, text: "Cartas de teste, listas de condições de teste e planos de teste iniciais." }
+  - { id: b, text: "Matrizes de rastreabilidade construídas exclusivamente durante a execução de testes de unidade." }
+  - { id: c, text: "Relatório de conclusão de teste, lições aprendidas, itens de ação para melhoria e solicitações de mudança." }
+  - { id: d, text: "Geradores de dados de teste, suítes de teste e configurações de stubs para integração." }
+answer: [c]
+explanation:
+  correct: "A conclusão de teste coleta dados das atividades de teste encerradas e produz o relatório de conclusão de teste, lições aprendidas documentadas, itens de ação para melhoria e solicitações de mudança ou itens de backlog do produto para trabalhos não resolvidos."
+  wrong:
+    a: "Condições de teste pertencem à análise de teste, cartas de teste ao projeto de teste e trabalho exploratório, e planos iniciais ao planejamento de teste."
+    b: "A rastreabilidade abrange múltiplas atividades desde a análise em diante e não é criada exclusivamente durante a conclusão de teste."
+    d: "Suítes de teste, geradores e stubs são produtos de trabalho da implementação de teste."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Glossário NIST CSRC: Gerenciamento de Configuração"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

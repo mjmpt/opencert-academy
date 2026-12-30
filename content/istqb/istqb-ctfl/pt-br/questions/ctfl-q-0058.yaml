@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um projeto de rastreamento de frete identifica duas preocupações: (1) o algoritmo de roteamento de remessas pode calcular incorretamente os tributos alfandegários para cargas internacionais, e (2) o único arquiteto de banco de dados vai sair duas semanas antes da migração de pico."
+question: "Como esses dois riscos devem ser categorizados?"
+options:
+  - { id: a, text: "Ambos são riscos de produto." }
+  - { id: b, text: "(1) é um risco de projeto; (2) é um risco de produto." }
+  - { id: c, text: "Ambos são riscos de projeto." }
+  - { id: d, text: "(1) é um risco de produto; (2) é um risco de projeto." }
+answer: [d]
+explanation:
+  correct: "Um risco de produto refere-se às características de qualidade do software (o cálculo incorreto de tributos alfandegários prejudica a correção funcional do produto). Um risco de projeto afeta cronograma, equipe, orçamento ou capacidade de entrega (a saída do único arquiteto de banco de dados)."
+  wrong:
+    a: "Perder um membro-chave da equipe ameaça a entrega e o cronograma do projeto, caracterizando risco de projeto e não um defeito de qualidade do software."
+    b: "Esta opção inverte as duas definições."
+    c: "O cálculo incorreto de tributos é diretamente um risco de qualidade do produto."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

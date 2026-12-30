@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um squad de fintech que adota o Desenvolvimento Orientado a Testes de Aceitação (ATDD) realiza uma oficina de especificação antes de iniciar a implementação de uma nova história de reembolso instantâneo."
+question: "Em qual sequência as atividades normalmente ocorrem no ATDD?"
+options:
+  - { id: a, text: "Implantar em produção, aguardar chamados de suporte, escrever testes de aceitação e corrigir o código." }
+  - { id: b, text: "Escrever todo o backend, congelar as APIs, repassar para QA no próximo trimestre e excluir testes unitários." }
+  - { id: c, text: "Pular a discussão da história de usuário e gerar testes exclusivamente a partir de métricas estáticas de código." }
+  - { id: d, text: "Discutir exemplos de forma colaborativa, definir e automatizar testes de aceitação antes da codificação e, em seguida, implementar o software até que esses testes passem." }
+answer: [d]
+explanation:
+  correct: "O ATDD é uma abordagem colaborativa que prioriza os testes: a equipe discute exemplos, transforma-os em testes de aceitação acordados (frequentemente automatizados) antes do desenvolvimento e, então, escreve apenas o código de produção necessário para que esses testes passem."
+  wrong:
+    a: "Aguardar chamados em produção inverte o propósito de prevenção de defeitos do ATDD."
+    b: "Repasses tardios em silos e exclusão de testes unitários contradizem as práticas colaborativas orientadas a testes."
+    c: "Métricas estáticas não definem o comportamento de aceitação do negócio."
+sources:
+  - url: https://agilemanifesto.org/principles.html
+    title: "Princípios por Trás do Manifesto Ágil"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Capacidade de Automação de Testes"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

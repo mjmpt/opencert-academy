@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Uma agência tributária municipal adquire um pacote de software comercial. Antes de pagar o marco final, os auditores da agência verificam se a aplicação emite assinaturas digitais em conformidade com as regras legais estaduais, enquanto a equipe de operações de TI verifica os procedimentos de restauração de backup e failover."
+question: "Quais duas formas de teste de aceitação estão representadas aqui?"
+options:
+  - { id: a, text: "Teste beta por cidadãos e teste de componente por fabricantes." }
+  - { id: b, text: "Teste de aceitação regulatória por auditores e teste de aceitação operacional pela equipe de operações de TI." }
+  - { id: c, text: "Teste de unidade contratual e teste de integração de sistema." }
+  - { id: d, text: "Teste alfa e teste de regressão de manutenção." }
+answer: [b]
+explanation:
+  correct: "Auditores que verificam conformidade legal executam teste de aceitação regulatória. Equipes de operações que verificam prontidão de backup, recuperação e failover executam teste de aceitação operacional (OAT)."
+  wrong:
+    a: "Nem auditores internos nem operações de TI realizando verificações legais e de failover representam teste beta por cidadãos ou teste de unidade por fabricantes."
+    c: "Testes de unidade e de integração de sistema ocorrem mais cedo no ciclo de vida e não têm foco em aprovação legal ou prontidão operacional."
+    d: "O teste alfa é o uso experimental nas instalações do fabricante, e o teste de manutenção ocorre após a implantação para alterações, migrações ou desativações."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "Glossário NIST CSRC: Validação (Validation)"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

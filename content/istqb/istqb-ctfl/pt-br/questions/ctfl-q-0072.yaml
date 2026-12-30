@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe de API Python integra `pytest`, `coverage.py` e GitHub Actions para que todo pull request execute testes unitários automaticamente e publique quais linhas e ramos foram exercitados."
+question: "A qual categoria de ferramentas de teste pertencem `pytest` e `coverage.py`, e qual categoria descreve o GitHub Actions?"
+options:
+  - { id: a, text: "Ferramentas de execução de teste e cobertura; ferramenta de pipeline CI/CD de DevOps." }
+  - { id: b, text: "Ferramentas de colaboração; ferramentas de revisão estática de requisitos." }
+  - { id: c, text: "Ferramentas de geração de dados de teste; varredores de teste de penetração." }
+  - { id: d, text: "Ferramentas de gerenciamento de defeitos; editores de planilha." }
+answer: [a]
+explanation:
+  correct: "`pytest` executa testes automatizados e `coverage.py` mede a cobertura de instruções/ramos (ferramentas de execução de teste e cobertura). O GitHub Actions orquestra etapas automatizadas de build, teste e fluxo de trabalho (ferramenta de CI/CD de DevOps)."
+  wrong:
+    b: "Nenhuma dessas ferramentas é um utilitário de revisão estática de requisitos."
+    c: "Nem `pytest` nem `coverage.py` é um varredor de penetração ou gerador de dados sintéticos."
+    d: "Rastreadores de defeitos gerenciam fluxos de bugs, enquanto essas ferramentas executam testes, medem cobertura e automatizam pipelines."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Documentação do Coverage.py"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+    title: "GitHub Actions: Construção e Teste em Python"
+    checked: '2026-12-30'
+    expect: ["workflow", "test"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

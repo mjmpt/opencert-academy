@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um desenvolvedor corrige o defeito #418, no qual uma sinalização de isenção de imposto (VAT) era ignorada em faturas B2B. Antes de aprovar a versão candidata à liberação, o engenheiro de QA executa novamente o cenário exato de fatura que falhou e também executa uma suíte direcionada cobrindo faturamento, lançamento no razão contábil e geração de recibos em PDF."
+question: "Qual par de tipos de teste o engenheiro de QA está executando?"
+options:
+  - { id: a, text: "Teste de regressão para o defeito #418 e teste estático para os recibos em PDF." }
+  - { id: b, text: "Teste de desempenho para o defeito #418 e teste de portabilidade para o lançamento no razão contábil." }
+  - { id: c, text: "Teste de fumaça para o defeito #418 e teste alfa para o faturamento." }
+  - { id: d, text: "Teste de confirmação para o defeito #418 e teste de regressão para faturamento, lançamento no razão contábil e recibos em PDF." }
+answer: [d]
+explanation:
+  correct: "Executar novamente o teste que falhou anteriormente confirma que o defeito #418 foi corrigido corretamente (teste de confirmação). Executar testes em funcionalidades adjacentes de faturamento, razão contábil e recibos verifica que a alteração não quebrou funcionalidades inalteradas (teste de regressão)."
+  wrong:
+    a: "Isso inverte a definição de teste de confirmação e classifica incorretamente verificações dinâmicas de PDF como teste estático."
+    b: "Nenhuma das atividades mede carga/vazão ou portabilidade entre plataformas."
+    c: "O teste de fumaça verifica a saúde básica de inicialização, e o teste alfa envolve usuários potenciais validando a prontidão de negócio."
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Livro Google SRE: Testes para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Capacidade de Automação de Testes"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

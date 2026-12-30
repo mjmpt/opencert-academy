@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Dois microsserviços em uma plataforma de entrega de encomendas trocam eventos de envio por meio de um message broker. O esquema da carga útil corresponde aos mocks de teste de unidade, mas a integração em tempo real falha porque um serviço serializa carimbos de data/hora em milissegundos epoch enquanto o outro espera strings ISO 8601."
+question: "Qual nível de teste é projetado especificamente para detectar defeitos na interação e na interface entre esses dois microsserviços?"
+options:
+  - { id: a, text: "Teste de componente" }
+  - { id: b, text: "Teste de aceitação do usuário" }
+  - { id: c, text: "Teste de integração de componentes" }
+  - { id: d, text: "Teste alfa" }
+answer: [c]
+explanation:
+  correct: "O teste de integração de componentes concentra-se nas interfaces, formatos de dados, protocolos e interações entre componentes de software ou microsserviços integrados, capturando incompatibilidades que testes de unidade isolados com mocks não detectam."
+  wrong:
+    a: "O teste de componente (unidade) isola um único componente usando stubs ou mocks, permitindo que contratos reais incompatíveis escapem."
+    b: "O teste de aceitação do usuário valida a adequação ponta a ponta para o negócio sob a perspectiva do usuário final, não contratos internos de serialização entre microsserviços."
+    d: "O teste alfa é um teste de aceitação realizado por usuários em potencial ou pela equipe interna nas instalações do fabricante antes de uma liberação mais ampla."
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Livro Google SRE: Testes para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "Documentação do framework unittest do Python"
+    checked: '2026-12-30'
+    expect: ["test case", "test suite"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

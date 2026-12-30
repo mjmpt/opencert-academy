@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um product owner escreve um item de backlog: 'Como despachante de frota, quero filtrar entregas atrasadas para poder redirecionar motoristas mais cedo.' Durante o refinamento, a equipe verifica se a história é Independente, Negociável, Valiosa, Estimável, Pequena e Testável (INVEST)."
+question: "Qual finalidade o mnemônico INVEST atende nas abordagens de teste baseadas em colaboração?"
+options:
+  - { id: a, text: "Ele verifica se o código-fonte passa em varreduras estáticas de segurança." }
+  - { id: b, text: "Ele avalia a qualidade de uma história de usuário para que a equipe confirme que ela está clara e testável antes de codificar." }
+  - { id: c, text: "Ele calcula percentuais de cobertura de ramos a partir de relatórios JUnit." }
+  - { id: d, text: "Ele substitui os critérios de aceitação por scripts automatizados de carga." }
+answer: [b]
+explanation:
+  correct: "Os critérios INVEST (Independente, Negociável, Valiosa, Estimável, Pequena, Testável) ajudam as equipes a escrever histórias de usuário colaborativas que entregam valor claro e podem ser verificadas concretamente durante a sprint."
+  wrong:
+    a: "INVEST avalia histórias de usuário no backlog, não varreduras estáticas de segurança de código."
+    c: "Relatórios XML do JUnit acompanham resultados de testes unitários automatizados, não atributos INVEST de histórias."
+    d: "Boas histórias de usuário são acompanhadas de critérios de aceitação explícitos, em vez de substituí-los por scripts de carga."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "Guia do Scrum"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto para Desenvolvimento Ágil de Software"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

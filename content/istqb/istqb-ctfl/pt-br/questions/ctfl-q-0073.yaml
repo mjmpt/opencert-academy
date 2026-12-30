@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma plataforma de saúde deseja verificar se suporta 5.000 logins simultâneos de telemedicina por vídeo com tempo de resposta p95 abaixo de 400 ms, algo que testadores manuais não conseguem reproduzir na prática."
+question: "Qual categoria de ferramentas de teste apoia diretamente esse objetivo?"
+options:
+  - { id: a, text: "Ferramentas de análise estática de código (linting)" }
+  - { id: b, text: "Ferramentas de teste não funcional (teste de desempenho/carga)" }
+  - { id: c, text: "Ferramentas wiki de levantamento de requisitos" }
+  - { id: d, text: "Bibliotecas de mock para testes unitários" }
+answer: [b]
+explanation:
+  correct: "Ferramentas de teste não funcional (como geradores de carga e estresse) permitem que as equipes meçam desempenho, escalabilidade e confiabilidade sob alta concorrência, o que não pode ser executado manualmente na prática."
+  wrong:
+    a: "Linters estáticos examinam padrões de qualidade de código sem gerar carga de usuários em tempo de execução."
+    c: "Wikis apoiam colaboração e documentação, não simulação de carga simultânea."
+    d: "Bibliotecas de mock isolam componentes individuais em testes unitários em vez de exercitar a concorrência em todo o sistema."
+sources:
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Ferramentas de Varredura de Vulnerabilidades"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

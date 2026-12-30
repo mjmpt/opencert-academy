@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Antes de aprovar uma nova versão de um aplicativo bancário móvel, a equipe de segurança testa se um invasor com um token de sessão válido de baixo privilégio consegue ler o histórico da conta de outro cliente, e a equipe de desempenho mede os tempos de resposta com 10.000 logins simultâneos."
+question: "Como ambos os testes são classificados segundo os tipos de teste do CTFL v4.0?"
+options:
+  - { id: a, text: "Testes não funcionais" }
+  - { id: b, text: "Testes de unidade de caixa-branca" }
+  - { id: c, text: "Testes funcionais" }
+  - { id: d, text: "Testes de confirmação" }
+answer: [a]
+explanation:
+  correct: "Segurança (prevenir acesso não autorizado) e eficiência de desempenho (tempos de resposta sob carga) avaliam quão bem o sistema se comporta, e não apenas qual função de negócio ele oferece, classificando ambos como teste não funcional."
+  wrong:
+    b: "Ambos avaliam o comportamento em nível de sistema, e não módulos de código isolados."
+    c: "O teste funcional verifica o que o sistema faz (como transferir fundos), enquanto segurança e eficiência sob carga são atributos de qualidade avaliados por testes não funcionais."
+    d: "O teste de confirmação verifica correções específicas de defeitos, em vez de avaliar características amplas de qualidade de segurança ou carga."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Glossário NIST CSRC: Teste de Intrusão (Penetration Testing)"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Ferramentas de varredura de vulnerabilidades"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

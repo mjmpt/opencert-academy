@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Uma arquiteta de produto agenda uma reunião estruturada para percorrer uma nova especificação de limitação de taxa de API com desenvolvedores, testadores e engenheiros de suporte. Seu objetivo principal é capacitar os participantes, coletar feedback sobre cenários e chegar a um acordo sobre a abordagem."
+question: "Qual tipo de revisão corresponde melhor a este cenário?"
+options:
+  - { id: a, text: "Revisão informal" }
+  - { id: b, text: "Inspeção" }
+  - { id: c, text: "Teste de intrusão" }
+  - { id: d, text: "Walkthrough" }
+answer: [d]
+explanation:
+  correct: "Um walkthrough é normalmente conduzido pelo autor do produto de trabalho e foca em explicar o conteúdo, obter entendimento compartilhado, avaliar a qualidade e coletar ideias de melhoria por meio de cenários e discussão."
+  wrong:
+    a: "Uma revisão informal não possui um processo estruturado e formato de reunião definidos, como uma verificação rápida entre colegas."
+    b: "Uma inspeção é o tipo de revisão mais formal, com critérios de entrada e saída definidos, checklists, coleta de métricas e um moderador treinado distinto, em vez de ser conduzida pelo autor."
+    c: "Um teste de intrusão é uma atividade dinâmica de teste de segurança, não um tipo de revisão estática."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "Documentação do GitHub: Sobre revisões de pull requests"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

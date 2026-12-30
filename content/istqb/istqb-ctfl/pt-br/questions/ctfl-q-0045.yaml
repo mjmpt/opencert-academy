@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma função de desconto de fatura contém duas instruções `if` sequenciais (4 resultados de ramo no total): `if (is_vip) { discount += 10; } if (amount > 500) { discount += 5; } apply(discount);`. Os testes existentes executam `(is_vip=true, amount=600)` e `(is_vip=true, amount=200)`."
+question: "Qual cobertura de ramos os dois testes existentes atingem?"
+options:
+  - { id: a, text: "50% (2 de 4 resultados de ramo)" }
+  - { id: b, text: "75% (3 de 4 resultados de ramo)" }
+  - { id: c, text: "100% (4 de 4 resultados de ramo)" }
+  - { id: d, text: "25% (1 de 4 resultados de ramo)" }
+answer: [b]
+explanation:
+  correct: "O primeiro teste atinge D1-Verdadeiro e D2-Verdadeiro. O segundo teste atinge D1-Verdadeiro e D2-Falso. Combinados, 3 de 4 resultados são cobertos (75%); D1-Falso (`is_vip=false`) não foi executado."
+  wrong:
+    a: "Ambos os resultados do segundo `if` são executados junto com D1-Verdadeiro, totalizando 3 resultados em vez de 2."
+    c: "D1-Falso nunca é exercitado porque ambas as entradas de teste definem `is_vip=true`."
+    d: "Três resultados de ramo são executados entre as duas entradas, bem mais do que 1."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py: Medição de Cobertura de Ramos"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Documentação do Coverage.py"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

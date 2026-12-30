@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Uma testadora abre uma nova compilação de um aplicativo de calendário SaaS, define um charter de 90 minutos focado em convites recorrentes no horário de verão e, simultaneamente, aprende sobre a funcionalidade, projeta sondagens, executa-as e registra descobertas."
+question: "Qual técnica de teste ela está praticando?"
+options:
+  - { id: a, text: "Teste de tabela de decisão" }
+  - { id: b, text: "Inspeção formal" }
+  - { id: c, text: "Teste de cobertura de instruções" }
+  - { id: d, text: "Teste exploratório" }
+answer: [d]
+explanation:
+  correct: "O teste exploratório baseado em sessão combina projeto de teste, execução e aprendizado de forma simultânea, guiado por um charter de teste com tempo delimitado que define a missão e a área de foco."
+  wrong:
+    a: "O teste de tabela de decisão mapeia sistematicamente combinações de regras de negócio em uma tabela previamente."
+    b: "A inspeção formal é uma revisão estática estruturada, e não uma execução interativa."
+    c: "A cobertura de instruções mede linhas de código executadas no teste caixa-branca."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Preta"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um fabricante de software de faturamento médico decide aplicar uma estratégia de 'shift left' depois que falhas recorrentes de integração tardia atrasaram três lançamentos consecutivos."
+question: "Quais DUAS práticas exemplificam genuinamente o teste shift-left? Selecione DUAS."
+options:
+  - { id: a, text: "Revisar histórias de usuário e especificações de API quanto à testabilidade antes do início do desenvolvimento." }
+  - { id: b, text: "Esperar até o teste de aceitação do usuário para começar a escrever casos de teste do zero." }
+  - { id: c, text: "Remover os testes de unidade dos desenvolvedores para que o QA independente tenha mais tempo no congelamento da versão." }
+  - { id: d, text: "Escrever testes automatizados de componente e de API em paralelo às alterações de código durante a implementação." }
+answer: [a, d]
+explanation:
+  correct: "Shift left significa executar atividades de teste mais cedo no SDLC, como revisar especificações antes da codificação e automatizar testes de unidade, de componente ou de API simultaneamente à implementação."
+  wrong:
+    b: "Adiar o projeto de teste até o UAT desloca o teste para a direita, atrasando o feedback e aumentando o custo de retrabalho."
+    c: "Remover testes de unidade elimina a detecção rápida e precoce de defeitos e contradiz os princípios de shift left."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Princípios por trás do Manifesto Ágil"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

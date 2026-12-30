@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe de QA que audita o controlador embarcado de um termostato IoT precisa testar um código complexo de controle de temperatura cujos requisitos são de alto nível, mas a certificação regulatória exige demonstrar que os ramos internos foram exercitados."
+question: "Qual categoria de técnicas de teste utiliza especificamente a estrutura interna do código para derivar testes e medir cobertura?"
+options:
+  - { id: a, text: "Técnicas de teste baseadas em experiência" }
+  - { id: b, text: "Abordagens de teste baseadas em colaboração" }
+  - { id: c, text: "Teste de transição de estados" }
+  - { id: d, text: "Técnicas de teste de caixa-branca" }
+answer: [d]
+explanation:
+  correct: "As técnicas de teste de caixa-branca (baseadas na estrutura) inspecionam a estrutura interna do código, da arquitetura ou dos fluxos de dados para derivar testes e medir coberturas como cobertura de instruções e de ramos."
+  wrong:
+    a: "Técnicas baseadas em experiência dependem da intuição do testador, checklists e conhecimento de defeitos anteriores, em vez da estrutura do código."
+    b: "Abordagens baseadas em colaboração alinham equipes em torno de histórias de usuário e critérios de aceitação compartilhados antes ou durante a codificação."
+    c: "O teste de transição de estados é uma técnica de caixa-preta que modela estados, eventos e transições."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "Glossário NIST CSRC: Teste de Caixa-Branca (White Box Testing)"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py: Medição de cobertura de ramos"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

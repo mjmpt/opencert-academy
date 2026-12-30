@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Uma API de faturamento SaaS aceita contagens inteiras de licenças: abaixo de 5 é rejeitado; de 5 a 19 é o plano Padrão; de 20 a 100 é o plano Prioritário; acima de 100 é rejeitado. Os testes automatizados já executam as contagens 4, 5, 20 e 101."
+question: "Quais valores de teste adicionais são necessários para atingir 100% de cobertura de BVA de 2 valores?"
+options:
+  - { id: a, text: "6 e 99" }
+  - { id: b, text: "18, 19, 99 e 100" }
+  - { id: c, text: "19 e 100" }
+  - { id: d, text: "Nenhum valor adicional é necessário, pois a cobertura já é de 100%." }
+answer: [c]
+explanation:
+  correct: "Na BVA de 2 valores, os pares de limite são (4, 5) entre rejeitado e Padrão, (19, 20) entre Padrão e Prioritário e (100, 101) entre Prioritário e rejeitado. Como {4, 5, 20, 101} já foram executados, faltam 19 e 100 (atualmente 4/6 = 66,7%)."
+  wrong:
+    a: "6 e 99 são vizinhos internos usados na BVA de 3 valores, não os valores limite ausentes da BVA de 2 valores."
+    b: "18 e 99 são valores extras fora da BVA de 2 valores, embora 19 e 100 sejam necessários."
+    d: "Tanto o limite superior do plano Padrão (19) quanto o limite superior do plano Prioritário (100) estão ausentes."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Preta"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

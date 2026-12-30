@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Antes de lançar uma atualização do checkout de pagamentos, um testador sênior consulta uma lista de ataques de falha derivada de indisponibilidades passadas em produção: mês de validade do cartão 12/26, fatura com valor zero, emoji Unicode no endereço e duplo clique em Pagar."
+question: "Qual técnica baseada em experiência usa erros previstos de desenvolvedores e padrões de falhas passadas para criar testes direcionados?"
+options:
+  - { id: a, text: "Suposição de erro" }
+  - { id: b, text: "Teste de transição de estados" }
+  - { id: c, text: "Análise de cobertura de ramos" }
+  - { id: d, text: "Desenvolvimento Orientado a Testes de Aceitação (ATDD)" }
+answer: [a]
+explanation:
+  correct: "A suposição de erro antecipa sistematicamente erros, defeitos e falhas comuns com base na experiência em aplicações semelhantes e em dados históricos de defeitos, frequentemente estruturada por meio de listas de ataques de falha."
+  wrong:
+    b: "O teste de transição de estados deriva sequências a partir de um diagrama ou tabela de estados."
+    c: "A cobertura de ramos é uma métrica de código caixa-branca."
+    d: "O ATDD é uma abordagem baseada em colaboração que transforma testes de aceitação acordados em especificações executáveis antes da codificação."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "Glossário NIST CSRC: Defeito"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

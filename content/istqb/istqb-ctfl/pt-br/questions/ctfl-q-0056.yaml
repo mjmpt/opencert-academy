@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Restam apenas quatro horas antes do encerramento da janela de correção emergencial de um e-commerce. O líder de teste ordena as verificações automatizadas e manuais para que o cálculo de impostos no checkout e a autorização de cartão rodem primeiro, enquanto o alinhamento do banner da newsletter fica por último."
+question: "Qual estratégia de priorização de casos de teste o líder de teste está aplicando?"
+options:
+  - { id: a, text: "Priorização baseada em cobertura" }
+  - { id: b, text: "Priorização baseada em risco" }
+  - { id: c, text: "Priorização alfabética" }
+  - { id: d, text: "Priorização por embaralhamento aleatório" }
+answer: [b]
+explanation:
+  correct: "A priorização baseada em risco executa primeiro os testes que cobrem as funções de negócio de maior risco (impostos no checkout e autorização de pagamento), para que defeitos graves sejam detectados o quanto antes quando o tempo é limitado."
+  wrong:
+    a: "A priorização baseada em cobertura ordena os testes estritamente pela cobertura de código ou requisitos obtida, em vez da exposição ao risco de negócio."
+    c: "A ordem alfabética ignora completamente a probabilidade de defeito e o impacto no negócio."
+    d: "A ordem aleatória não oferece proteção contra a perda de falhas financeiras críticas no início."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

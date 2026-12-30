@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Passadas duas semanas de uma fase de teste de sistema de quatro semanas, o gerente de teste coleta métricas que mostram 35% dos testes planejados executados contra 55% agendados, 12 defeitos de alta prioridade ainda abertos e tempo médio de correção de quatro dias."
+question: "Qual atividade compara o progresso real dos testes com o plano de teste para detectar desvios?"
+options:
+  - { id: a, text: "Implementação de teste" }
+  - { id: b, text: "Projeto de teste" }
+  - { id: c, text: "Monitoramento de teste" }
+  - { id: d, text: "Auditoria de configuração" }
+answer: [c]
+explanation:
+  correct: "O monitoramento de teste coleta e verifica continuamente informações sobre as atividades de teste e compara o progresso real e as métricas de qualidade com as metas planejadas."
+  wrong:
+    a: "A implementação de teste constrói scripts, dados e cronogramas de execução."
+    b: "O projeto de teste deriva casos de teste e itens de cobertura a partir das condições de teste."
+    d: "A auditoria de configuração verifica a completude e a consistência dos itens de configuração versionados."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Relatórios de Testes Unitários"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

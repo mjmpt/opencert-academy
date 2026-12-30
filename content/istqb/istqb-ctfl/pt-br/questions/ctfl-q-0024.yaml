@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um provedor de ERP corporativo anuncia o fim de vida de um módulo antigo de folha de pagamento. Os clientes precisam arquivar sete anos de contracheques criptografados em um cofre de conformidade separado e verificar se os relatórios históricos permanecem legíveis após a desativação do módulo."
+question: "Qual gatilho de teste de manutenção se aplica a este cenário?"
+options:
+  - { id: a, text: "Modificação de correção emergencial (hotfix)" }
+  - { id: b, text: "Desenvolvimento a partir do zero (greenfield)" }
+  - { id: c, text: "Desativação (retirement)" }
+  - { id: d, text: "Teste de aceitação alfa" }
+answer: [c]
+explanation:
+  correct: "A desativação de um sistema ou módulo aciona testes de manutenção focados em migração de dados, arquivamento de longo prazo, verificação de restauração e confirmação de que interfaces mantidas ou relatórios históricos continuam funcionando."
+  wrong:
+    a: "Trata-se de uma desativação planejada de módulo, não de uma correção urgente e não planejada de código."
+    b: "O desenvolvimento greenfield constrói um novo sistema do zero em vez de manter um existente."
+    d: "O teste alfa avalia internamente um produto antes do lançamento, não o arquivamento e desligamento de um módulo desativado."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "Glossário NIST CSRC: Ciclo de Vida de Desenvolvimento de Software"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

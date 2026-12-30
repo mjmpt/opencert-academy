@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um portal de fidelidade de varejo aceita resgates inteiros de pontos com estas partições: menos de 100 (rejeitado), de 100 a 499 (vale de 5%), de 500 a 999 (vale de 10%), de 1000 a 5000 (vale de 15%) e acima de 5000 (rejeitado). Os testes existentes executam os valores: 50, 250, 750 e 1200."
+question: "Qual entrada de teste deve ser adicionada para elevar a cobertura de particionamento de equivalência para 100%?"
+options:
+  - { id: a, text: "100" }
+  - { id: b, text: "5001" }
+  - { id: c, text: "600" }
+  - { id: d, text: "999" }
+answer: [b]
+explanation:
+  correct: "Os testes existentes cobrem <100 (via 50), 100..499 (via 250), 500..999 (via 750) e 1000..5000 (via 1200). Apenas a partição inválida alta (>5000) permanece descoberta, portanto adicionar 5001 atinge 5/5 (100%) de cobertura de EP."
+  wrong:
+    a: "100 está dentro da partição 100..499, que já foi coberta."
+    c: "600 está dentro da partição 500..999, que já foi coberta."
+    d: "999 está dentro da partição 500..999, que já foi coberta."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste de Caixa-Preta (Black Box Testing)"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

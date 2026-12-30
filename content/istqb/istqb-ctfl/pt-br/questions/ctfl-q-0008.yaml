@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um painel de análise de telemetria passa em todos os testes de requisitos funcionais com zero defeitos críticos abertos. Após o lançamento, técnicos de campo abandonam a ferramenta porque o layout de alertas exige cinco cliques para reconhecer uma interrupção urgente."
+question: "Qual princípio de teste é ilustrado mais diretamente por esse resultado?"
+options:
+  - { id: a, text: "Falácia da ausência de defeitos." }
+  - { id: b, text: "Testes antecipados economizam tempo e dinheiro." }
+  - { id: c, text: "O teste mostra a presença, não a ausência de defeitos." }
+  - { id: d, text: "O teste depende do contexto." }
+answer: [a]
+explanation:
+  correct: "A falácia da ausência de defeitos afirma que encontrar e corrigir defeitos não garante o sucesso se o sistema entregue for inutilizável ou deixar de atender às necessidades das partes interessadas e dos usuários."
+  wrong:
+    b: "O teste antecipado aborda o custo dos defeitos ao longo das etapas do ciclo de vida, e não a rejeição por usabilidade após passar em verificações funcionais."
+    c: "Embora o teste não possa provar zero defeitos, o problema central aqui é deixar de atender às necessidades práticas do usuário apesar dos testes aprovados."
+    d: "A dependência do contexto explica por que abordagens de teste diferem entre domínios como jogos e dispositivos médicos, não por que um produto tecnicamente limpo é abandonado."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "Glossário NIST CSRC: Validação (Validation)"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

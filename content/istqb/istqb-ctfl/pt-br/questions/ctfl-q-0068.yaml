@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um testador descobre um travamento no checkout do Android 14 e abre um chamado de defeito contendo apenas o título 'Checkout quebrado' e o comentário de uma linha 'Corrigir urgente.' Os desenvolvedores devolvem o chamado pedindo mais detalhes."
+question: "Qual combinação de detalhes é mais essencial adicionar para que os desenvolvedores consigam diagnosticar e corrigir o defeito com eficiência?"
+options:
+  - { id: a, text: "Passos exatos para reproduzir, resultados reais versus esperados, detalhes de ambiente/versão e logs ou capturas de tela relevantes." }
+  - { id: b, text: "O endereço residencial do desenvolvedor, a velocidade da sprint e o orçamento de almoço da equipe." }
+  - { id: c, text: "Apenas uma classificação de severidade Crítica, sem detalhes de reprodução." }
+  - { id: d, text: "Uma exigência para reescrever todo o serviço de checkout do zero." }
+answer: [a]
+explanation:
+  correct: "Um relatório de defeito acionável inclui passos claros para reproduzir, resultados esperados e reais, metadados de ambiente/build (dispositivo, sistema operacional, versão do aplicativo), evidências como logs/capturas de tela e classificação objetiva de severidade/prioridade."
+  wrong:
+    b: "Detalhes pessoais ou administrativos sem relação não ajudam ninguém a reproduzir uma falha técnica."
+    c: "Apenas um rótulo de severidade não fornece aos desenvolvedores nenhuma informação para isolar ou corrigir a falha."
+    d: "Exigir uma reescrita total é prematuro e pouco profissional antes da análise de causa raiz."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "Glossário NIST CSRC: Defeito"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

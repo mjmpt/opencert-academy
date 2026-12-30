@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Considere este trecho de reposição de estoque com duas decisões: `read stock; if (stock < 10) { send_alert('low'); if (stock == 0) { block_orders(); } } log_check();`. Suponha que cada `if` tenha dois resultados de ramo (Verdadeiro e Falso), resultando em 4 resultados de ramo no total."
+question: "Qual é o número mínimo de casos de teste necessários para atingir 100% de cobertura de instruções e 100% de cobertura de ramos, respectivamente?"
+options:
+  - { id: a, text: "1 para cobertura de instruções; 2 para cobertura de ramos." }
+  - { id: b, text: "1 para cobertura de instruções; 3 para cobertura de ramos." }
+  - { id: c, text: "2 para cobertura de instruções; 3 para cobertura de ramos." }
+  - { id: d, text: "3 para cobertura de instruções; 4 para cobertura de ramos." }
+answer: [b]
+explanation:
+  correct: "Um teste (`stock=0`) executa todas as instruções (100% de cobertura de instruções) porque os corpos de ambos os `if` são executados. No entanto, `stock=0` cobre apenas D1-Verdadeiro e D2-Verdadeiro (2/4 = 50% de cobertura de ramos). Adicionar `stock=5` (D1-Verdadeiro, D2-Falso) e `stock=15` (D1-Falso) cobre todos os 4 resultados de ramo, exigindo 3 testes para 100% de cobertura de ramos."
+  wrong:
+    a: "Nenhum par de testes consegue cobrir os três caminhos mutuamente exclusivos (D1-Falso, D1-Verdadeiro/D2-Falso e D1-Verdadeiro/D2-Verdadeiro)."
+    c: "Apenas 1 teste (`stock=0`) é necessário para 100% de cobertura de instruções, não 2."
+    d: "Nem a cobertura de instruções nem a de ramos exigem 3 ou 4 testes respectivamente; 1 e 3 são os mínimos."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py: Medição de Cobertura de Ramos"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Branca"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

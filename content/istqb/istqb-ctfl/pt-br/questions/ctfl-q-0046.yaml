@@ -1,0 +1,39 @@
+---
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um desenvolvedor informa que os testes unitários atingiram 100% de cobertura de instruções em uma calculadora de taxas de pagamento e argumenta que verificar resultados condicionais é desnecessário."
+question: "No teste caixa-branca do CTFL v4.0, atingir 100% de cobertura de ____ (termo em inglês) garante 100% de cobertura de instruções, enquanto 100% de cobertura de instruções não garante o inverso."
+options:
+  - { id: a, text: "smoke" }
+  - { id: b, text: "branch" }
+  - { id: c, text: "checklist" }
+  - { id: d, text: "boundary" }
+answer: [b]
+explanation:
+  correct: "A cobertura de ramos (branch coverage) é estritamente mais forte do que a cobertura de instruções (ela a engloba): exercitar todos os resultados de ramos condicionais obriga a execução de cada instrução alcançável, enquanto executar todas as instruções pode deixar de fora ramos Falsos vazios ou implícitos."
+  wrong:
+    a: "O teste de fumaça (smoke) verifica a integridade básica do build e não engloba a cobertura de instruções."
+    c: "O teste baseado em checklist é uma técnica baseada em experiência, não uma métrica de cobertura de código."
+    d: "A análise de valor limite (boundary) é uma técnica caixa-preta que opera sobre intervalos de entrada em vez de instruções de código."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py: Medição de Cobertura de Ramos"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Branca"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "branch"
+fold_case: true

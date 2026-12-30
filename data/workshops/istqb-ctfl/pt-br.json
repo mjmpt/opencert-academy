@@ -1,0 +1,137 @@
+[
+  [
+    "Esclarecer a passagem de triagem no checkout",
+    "Uma daily da sprint trava porque os engenheiros misturam descoberta de falhas com correção da causa raiz nas notas de status. Separe teste de depuração para manter as responsabilidades claras.",
+    [
+      [
+        "ctfl-q-0001",
+        "Fronteira de atividades",
+        "Classificar a localização e a correção do código defeituoso como teste",
+        "Manter a detecção de falhas no teste e a correção da causa raiz na depuração",
+        "Fundir teste e depuração em uma única etapa de aprovação",
+        "Observe qual atividade identifica falhas e qual atividade corrige o código-fonte.",
+        "O teste identifica falhas e avalia a qualidade, enquanto a depuração localiza, analisa e corrige o defeito subjacente."
+      ]
+    ]
+  ],
+  [
+    "Atualizar uma suíte de regressão desatualizada",
+    "Uma suíte de smoke inalterada passou sem falhas por seis releases enquanto novos defeitos em produção continuam chegando aos clientes. Diagnostique por que testes repetidos deixam de capturar defeitos.",
+    [
+      [
+        "ctfl-q-0007",
+        "Desgaste da suíte",
+        "Executar exatamente os mesmos testes duas vezes mais por sprint",
+        "Atualizar e rotacionar testes porque suítes inalteradas perdem eficácia",
+        "Remover completamente os testes de regressão das verificações de release",
+        "Lembre-se do princípio de teste que explica por que testes idênticos deixam de encontrar novos defeitos.",
+        "O princípio de que os testes se desgastam afirma que repetir os mesmos testes deixa de descobrir novos defeitos a menos que os casos evoluam junto com o software."
+      ]
+    ]
+  ],
+  [
+    "Separar reteste de regressão",
+    "Após a chegada de um hotfix para um defeito de arredondamento de impostos, o líder de release precisa verificar a correção e proteger os fluxos de faturamento próximos antes da promoção.",
+    [
+      [
+        "ctfl-q-0021",
+        "Verificação pós-correção",
+        "Executar apenas testes exploratórios em telas administrativas sem relação",
+        "Combinar teste de confirmação na correção com teste de regressão nas áreas próximas",
+        "Repetir apenas o benchmark completo de desempenho antes da publicação",
+        "Relacione um tipo de teste ao defeito corrigido e outro às áreas que não mudaram.",
+        "O teste de confirmação verifica se o defeito original foi resolvido, enquanto o teste de regressão verifica se a mudança não quebrou o comportamento existente."
+      ]
+    ]
+  ],
+  [
+    "Padronizar o ciclo de revisão por pares",
+    "Uma equipe de faturamento adota revisões estruturadas de especificações após publicar regras conflitantes de desconto. Alinhe o tipo de revisão ao objetivo da equipe e mantenha intacta a sequência do processo.",
+    [
+      [
+        "ctfl-q-0030",
+        "Seleção da revisão",
+        "Pular a preparação e fazer apenas uma conversa sem moderação no chat",
+        "Selecionar um tipo formal de revisão alinhado ao risco e ao propósito do documento",
+        "Executar testes dinâmicos de carga em vez de ler o rascunho da especificação",
+        "Escolha uma abordagem estruturada de revisão estática antes que qualquer código exista.",
+        "Ajustar a formalidade da revisão, da revisão informal à inspeção, alinha o esforço de detecção de defeitos ao risco da especificação."
+      ],
+      [
+        "ctfl-q-0033",
+        "Sequência do processo",
+        "Pular diretamente do planejamento para a correção dos defeitos",
+        "Seguir planejamento e início com revisão individual antes da análise em grupo",
+        "Publicar métricas de conclusão antes que os revisores leiam o produto de trabalho",
+        "Cada revisor deve inspecionar o produto de trabalho sozinho antes da reunião em grupo.",
+        "No processo de revisão do CTFL v4.0, a revisão individual precede a comunicação e análise para que os revisores identifiquem anomalias de forma independente."
+      ]
+    ]
+  ],
+  [
+    "Fortalecer o projeto caixa-preta e caixa-branca",
+    "Um módulo de limitação de taxa deixou passar um erro de deslocamento por um e deixou um caminho de erro sem teste. Reforce as verificações de limite e meça corretamente a cobertura de ramos.",
+    [
+      [
+        "ctfl-q-0039",
+        "Projeto de limites",
+        "Testar apenas um valor central dentro da faixa permitida",
+        "Aplicar BVA de 3 valores usando o limite e ambos os vizinhos imediatos",
+        "Escolher três valores arbitrários bem dentro da faixa válida",
+        "A análise de valor limite de 3 valores avalia mais do que apenas o valor exato da borda.",
+        "A BVA de 3 valores testa cada valor limite junto com os valores adjacentes imediatamente abaixo e acima para capturar erros de deslocamento por um e defeitos em operadores relacionais."
+      ],
+      [
+        "ctfl-q-0045",
+        "Métrica de cobertura",
+        "Assumir que 100% de cobertura de instruções prova que todos os resultados de ramo executaram",
+        "Medir a cobertura de ramos em todos os resultados verdadeiro e falso de decisão",
+        "Contar apenas casos de teste de caminho feliz na cobertura total de ramos",
+        "Cada decisão condicional cria resultados distintos que precisam ser executados.",
+        "A cobertura de ramos acompanha a porcentagem de resultados de decisão exercitados, e atingir 100% de cobertura de ramos garante 100% de cobertura de instruções."
+      ]
+    ]
+  ],
+  [
+    "Preparar uma aprovação de prontidão de release",
+    "Coordene a prontidão final para um release de faturamento SaaS envolvendo várias equipes, abrangendo rastreabilidade, priorização por risco, triagem de defeitos e manutenção da automação de testes.",
+    [
+      [
+        "ctfl-q-0011",
+        "Vínculo de rastreabilidade",
+        "Armazenar casos de teste sem referências a requisitos ou riscos",
+        "Manter rastreabilidade bidirecional entre a base de teste e o testware",
+        "Excluir resultados históricos de teste após o encerramento de cada sprint",
+        "Pense na análise de impacto quando um requisito muda tarde na semana de release.",
+        "A rastreabilidade bidirecional conecta requisitos, testes, defeitos e riscos para que as equipes avaliem com precisão a cobertura e o impacto das mudanças."
+      ],
+      [
+        "ctfl-q-0058",
+        "Classificação de riscos",
+        "Tratar atrasos de cronograma e corrupção de banco de dados como riscos idênticos",
+        "Separar riscos de projeto de riscos de qualidade do produto antes de planejar",
+        "Rastrear apenas riscos técnicos e ignorar falta de pessoal",
+        "Diferencie ameaças à capacidade de entrega de ameaças à qualidade do software.",
+        "Riscos de projeto afetam cronograma, orçamento ou recursos, enquanto riscos de produto ameaçam diretamente a qualidade ou o comportamento do sistema entregue."
+      ],
+      [
+        "ctfl-q-0068",
+        "Qualidade do relatório de defeito",
+        "Abrir um chamado de uma linha dizendo que o checkout parece quebrado",
+        "Incluir passos de reprodução, resultados esperado e real e dados do ambiente",
+        "Anexar apenas uma captura de tela sem versão de build nem logs",
+        "Pergunte do que um desenvolvedor precisa para reproduzir e isolar a falha imediatamente.",
+        "Relatórios de defeito acionáveis registram passos de reprodução, resultados esperado e real, versão do build, detalhes do ambiente e evidências de apoio."
+      ],
+      [
+        "ctfl-q-0076",
+        "Sustentabilidade da automação",
+        "Congelar os testes automatizados para sempre após a criação inicial",
+        "Reservar orçamento para manutenção contínua conforme requisitos e interfaces mudam",
+        "Desabilitar verificações automatizadas com falha sempre que uma sprint atrasar",
+        "Lembre-se do risco de longo prazo de tratar testware automatizado como trabalho único.",
+        "Alocar capacidade de manutenção evita a deterioração da suíte de testes e falsos positivos conforme o sistema sob teste evolui."
+      ]
+    ]
+  ]
+]

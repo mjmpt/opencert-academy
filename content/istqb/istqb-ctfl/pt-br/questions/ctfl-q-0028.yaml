@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma líder de QA deseja introduzir testes estáticos em uma plataforma de logística que atualmente espera até os builds de homologação para testar qualquer coisa."
+question: "Qual produto de trabalho NÃO pode ser avaliado diretamente usando teste estático?"
+options:
+  - { id: a, text: "Uma especificação de requisitos descrevendo regras de carga perigosa." }
+  - { id: b, text: "Um script de migração de banco de dados e um diagrama de arquitetura." }
+  - { id: c, text: "Firmware criptografado de terceiros disponível apenas como um dispositivo opaco em execução, sem especificações ou código legíveis." }
+  - { id: d, text: "Uma suíte de testes automatizados escrita em Python." }
+answer: [c]
+explanation:
+  correct: "Praticamente qualquer produto de trabalho legível por humanos pode ser testado estaticamente (requisitos, diagramas, código, scripts de teste, contratos). No entanto, um binário caixa-preta fechado e ilegível ou um dispositivo em execução sem artefatos inspecionáveis só pode ser exercitado dinamicamente."
+  wrong:
+    a: "Especificações de requisitos são alvos iniciais ideais para revisões e análise estática de ambiguidades."
+    b: "Tanto scripts de migração SQL quanto diagramas de arquitetura podem ser revisados e verificados estaticamente."
+    d: "Scripts de teste são artefatos de código ou texto adequados para revisão por pares e linting estático."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Ferramentas de análise de código-fonte"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

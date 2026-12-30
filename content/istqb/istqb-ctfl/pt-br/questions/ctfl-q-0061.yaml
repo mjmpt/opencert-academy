@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Depois que uma revisão de segurança aponta uma vulnerabilidade crítica na API de pagamentos, a equipe de QA projeta testes negativos de autorização, solicita um teste de penetração independente e executa varreduras DAST automatizadas todas as noites em homologação."
+question: "Qual estratégia de controle de risco a execução desses testes direcionados exemplifica?"
+options:
+  - { id: a, text: "Aceitação de risco sem nenhuma ação adicional" }
+  - { id: b, text: "Mitigação de risco reduzindo a probabilidade de defeitos de segurança chegarem à produção" }
+  - { id: c, text: "Transferência de risco para o provedor de hospedagem" }
+  - { id: d, text: "Exclusão de risco removendo-o do registro" }
+answer: [b]
+explanation:
+  correct: "Testes direcionados (testes negativos de autorização, teste de penetração, DAST) são um controle de mitigação de risco voltado a descobrir e corrigir defeitos antes da liberação, reduzindo a probabilidade de uma falha de segurança em produção."
+  wrong:
+    a: "A aceitação não toma nenhuma ação corretiva ou de teste porque o risco é considerado tolerável."
+    c: "A transferência repassa a responsabilidade financeira ou legal a terceiros (como um seguro cibernético)."
+    d: "Remover um risco do registro ignora uma vulnerabilidade ativa em vez de controlá-la."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "Glossário NIST CSRC: Teste de Penetração"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Ferramentas de Varredura de Vulnerabilidades"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

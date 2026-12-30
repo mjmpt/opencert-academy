@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe de dispositivos médicos regulamentados prepara a liberação v2.4. Para passar em uma auditoria ISO, eles precisam comprovar exatamente qual versão de cada requisito, binário de firmware, script de teste automatizado e conjunto de dados de teste produziu os resultados aprovados registrados."
+question: "Qual conceito de gerenciamento de configuração trava em conjunto esse retrato exato e aprovado para liberação e auditoria?"
+options:
+  - { id: a, text: "Um charter de teste" }
+  - { id: b, text: "Uma partição de equivalência" }
+  - { id: c, text: "Uma linha de base" }
+  - { id: d, text: "Um item de ação de retrospectiva" }
+answer: [c]
+explanation:
+  correct: "Uma linha de base (baseline) é um retrato formalmente revisado e acordado dos itens de configuração em um marco do projeto, servindo como base estável para testes, auditoria, reprodução de resultados e mudanças futuras controladas."
+  wrong:
+    a: "Um charter de teste orienta uma sessão de teste exploratório em vez de congelar versões de artefatos."
+    b: "Uma partição de equivalência agrupa valores de entrada equivalentes no projeto de teste caixa-preta."
+    d: "Itens de ação de retrospectiva registram melhorias de processo em vez de retratos bloqueados de artefatos."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Glossário NIST CSRC: Gerenciamento de Configuração"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Capacidade de Controle de Versão"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

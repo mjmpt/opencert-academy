@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um portal de saúde regulamentado está preparando uma grande versão que adiciona renovações eletrônicas de receitas médicas. As partes interessadas perguntam ao líder de testes por que testar vai além de clicar pela interface do usuário em busca de travamentos."
+question: "Quais DUAS das alternativas a seguir são objetivos de teste válidos segundo o CTFL v4.0? Selecione DUAS."
+options:
+  - { id: a, text: "Verificar a conformidade com as regulamentações de saúde aplicáveis e obrigações contratuais." }
+  - { id: b, text: "Provar matematicamente que o módulo de renovação de receitas contém zero defeitos remanescentes." }
+  - { id: c, text: "Fornecer às partes interessadas informações sobre a qualidade da versão para que tomem decisões fundamentadas." }
+  - { id: d, text: "Garantir que futuras mudanças nos fluxos clínicos não exigirão nenhum esforço de manutenção." }
+answer: [a, c]
+explanation:
+  correct: "Os objetivos típicos de teste do CTFL v4.0 incluem verificar a conformidade com requisitos legais, regulatórios e contratuais e fornecer às partes interessadas informações suficientes sobre a qualidade para que tomem decisões fundamentadas de liberação."
+  wrong:
+    b: "O teste pode demonstrar a presença de defeitos, nunca provar sua ausência completa em softwares do mundo real."
+    d: "Mudanças futuras de requisitos sempre exigirão testes de manutenção; o teste atual não pode eliminar necessidades futuras de manutenção."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "Glossário NIST CSRC: Verificação (Verification)"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

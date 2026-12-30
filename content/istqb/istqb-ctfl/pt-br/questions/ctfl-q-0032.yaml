@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "As revisões de código e de projeto de uma equipe de fintech continuam estourando o tempo, tornando-se tensas e deixando passar defeitos óbvios de limite nas fórmulas de liquidação."
+question: "Quais DUAS práticas são fatores de sucesso reconhecidos pelo CTFL v4.0 para tornar as revisões eficazes? Selecione DUAS."
+options:
+  - { id: a, text: "Definir objetivos claros de revisão e critérios de saída mensuráveis antes de começar." }
+  - { id: b, text: "Dividir produtos de trabalho grandes em partes pequenas e alocar tempo adequado de preparação com checklists." }
+  - { id: c, text: "Agrupar especificações de 800 páginas em uma única sessão à tarde para evitar reuniões extras." }
+  - { id: d, text: "Fazer com que a gerência use a contagem de anomalias para classificar os salários individuais dos desenvolvedores." }
+answer: [a, b]
+explanation:
+  correct: "Revisões eficazes definem objetivos e critérios de saída claros, dividem produtos de trabalho em partes gerenciáveis, permitem tempo suficiente de preparação individual e aplicam checklists focadas em tipos relevantes de defeito."
+  wrong:
+    c: "Sobrecarregar os revisores com documentos enormes em uma única sessão causa fadiga e reduz drasticamente a eficácia na detecção de defeitos."
+    d: "Usar a contagem de defeitos de revisão de forma punitiva destrói a confiança e desestimula relatos honestos e minuciosos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "Documentação do GitHub: Sobre revisões de pull requests"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

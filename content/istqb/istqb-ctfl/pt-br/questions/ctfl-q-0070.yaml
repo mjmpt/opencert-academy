@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um desenvolvedor marca o defeito #902 como 'Corrigido' após enviar um patch para um erro de arredondamento no faturamento SaaS. Antes de alterar o status do defeito para 'Fechado', o engenheiro de QA precisa verificar o comportamento."
+question: "Qual etapa deve ser concluída com sucesso no fluxo padrão de defeitos antes que o defeito #902 seja fechado?"
+options:
+  - { id: a, text: "Excluir o relatório de defeito original para que as métricas pareçam mais limpas." }
+  - { id: b, text: "Aguardar a próxima auditoria financeira anual." }
+  - { id: c, text: "Aprovação no teste de confirmação no build que contém a correção." }
+  - { id: d, text: "Atribuir o chamado de volta ao product owner para reescrever a história de usuário." }
+answer: [c]
+explanation:
+  correct: "Assim que um desenvolvedor corrige um defeito, o teste de confirmação (reexecução do cenário que falhava anteriormente no novo build) deve verificar se a correção realmente resolveu a falha antes de mover o relatório para Fechado."
+  wrong:
+    a: "Excluir relatórios de defeito corrompe o histórico de auditoria e destrói dados de análise de tendências."
+    b: "O fechamento do defeito ocorre durante o ciclo de liberação após o reteste, não um ano depois."
+    d: "Reescrever a história só faz sentido se o requisito em si estivesse errado, não para uma correção normal de arredondamento confirmada."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "Glossário NIST CSRC: Análise de Causa Raiz"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

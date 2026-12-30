@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Um projeto de portal de seguros descobre que um fabricante terceirizado de assinatura de PDF entregará seu SDK com três semanas de atraso. Para manter a liberação no prazo, o gerente de projeto reorganiza o escopo da sprint e inclui um protótipo com uma biblioteca de código aberto alternativa."
+question: "Que tipo de risco está sendo controlado e qual é o objetivo principal dessa ação?"
+options:
+  - { id: a, text: "Um risco de projeto controlado por meio de ajuste de cronograma e um plano técnico alternativo." }
+  - { id: b, text: "Um risco de produto mitigado pela adição de mais testes exploratórios de usabilidade." }
+  - { id: c, text: "Um erro de linha de base de configuração corrigido por análise estática de código." }
+  - { id: d, text: "Um defeito de ramo caixa-branca resolvido pela refatoração da lógica de laços." }
+answer: [a]
+explanation:
+  correct: "Um atraso na entrega do fabricante é um risco de projeto (de fornecedor) que ameaça o cronograma e os objetivos. Reorganizar o escopo e preparar uma biblioteca alternativa mitigam o risco de projeto para a entrega."
+  wrong:
+    b: "O atraso no cronograma do fornecedor é um risco de projeto, não uma característica de usabilidade do software."
+    c: "Não há divergência de linha de base de configuração nem problema de código estático descrito."
+    d: "Trata-se de um atraso de entrega de um fabricante, não de um erro em laço no código-fonte."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

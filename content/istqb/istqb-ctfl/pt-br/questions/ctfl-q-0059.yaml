@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Durante a análise de riscos para uma liberação de aplicativo bancário, uma equipe pontua os riscos por probabilidade (1 a 5) e impacto (1 a 5). O Risco X (espaçamento de fontes na UI em tablets antigos) tem probabilidade 4 e impacto 1 (pontuação 4). O Risco Y (débito duplicado em queda de rede) tem probabilidade 2 e impacto 5 (pontuação 10)."
+question: "Quais DUAS afirmações sobre análise e controle de riscos estão corretas? Selecione DUAS."
+options:
+  - { id: a, text: "O nível de risco é determinado combinando a probabilidade e o impacto do risco, portanto o Risco Y apresenta maior exposição ao risco do que o Risco X." }
+  - { id: b, text: "A mitigação de riscos por meio de testes direcionados elimina toda chance de impacto caso o defeito passe." }
+  - { id: c, text: "Riscos de baixa probabilidade com impacto financeiro catastrófico devem sempre ser ignorados durante o planejamento de teste." }
+  - { id: d, text: "As equipes podem aplicar ações de controle de risco como mitigação (testes), aceitação, transferência ou planos de contingência proporcionalmente ao nível de risco." }
+answer: [a, d]
+explanation:
+  correct: "O nível de risco combina probabilidade e impacto (aqui Risco Y=10 vs Risco X=4). O controle de risco utiliza respostas adequadas, como mitigação via testes, aceitação, transferência (por exemplo, seguro) ou planos de contingência dimensionados conforme o nível de cada risco."
+  wrong:
+    b: "Os testes normalmente reduzem a probabilidade de um defeito chegar à produção; eles não alteram diretamente o impacto de negócio se a falha ocorrer."
+    c: "Riscos de impacto catastrófico exigem forte mitigação e monitoramento mesmo quando sua probabilidade parece baixa."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "Glossário NIST CSRC: Gerenciamento de Riscos"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

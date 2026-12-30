@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Durante uma auditoria de processo, um diretor de entregas pede motivos concretos para financiar ferramentas de teste estático e revisões por pares em vez de depender exclusivamente de testes dinâmicos ponta a ponta."
+question: "Quais DUAS vantagens são características do teste estático em comparação ao teste dinâmico? Selecione DUAS."
+options:
+  - { id: a, text: "Medir a latência exata do sistema sob 20.000 requisições simultâneas em produção." }
+  - { id: b, text: "Detectar defeitos diretamente em requisitos ou código antes mesmo de a execução dinâmica ser possível." }
+  - { id: c, text: "Descobrir anomalias como código morto, antipadrões de segurança ou contradições em requisitos que testes dinâmicos podem facilmente deixar passar." }
+  - { id: d, text: "Eliminar automaticamente todo falso positivo sem triagem humana." }
+answer: [b, c]
+explanation:
+  correct: "O teste estático detecta defeitos mais cedo (mesmo antes de existir software executável) e encontra diretamente problemas como código inalcançável, violações de padrões de codificação e especificações ambíguas, em vez de esperar que se manifestem como falhas em tempo de execução."
+  wrong:
+    a: "Medir latência em tempo de execução sob carga exige teste dinâmico de desempenho do software em execução."
+    d: "Ferramentas de análise estática rotineiramente emitem falsos positivos que exigem revisão por desenvolvedores ou testadores."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Ferramentas de análise de código-fonte"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

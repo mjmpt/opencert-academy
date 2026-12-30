@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe multifuncional que desenvolve um aplicativo de fidelidade aérea adota a abordagem de equipe inteira. Desenvolvedores, testadores e um analista de negócios refinam juntos histórias de usuário, trabalham em par na automação de testes e compartilham a responsabilidade pela qualidade."
+question: "Qual afirmação reflete com precisão a abordagem de equipe inteira?"
+options:
+  - { id: a, text: "Ela elimina a necessidade de conhecimento especializado em testes na equipe." }
+  - { id: b, text: "Apenas testadores dedicados têm permissão para escrever verificações automatizadas ou relatar defeitos." }
+  - { id: c, text: "Ela proíbe envolver especialistas externos de segurança durante a prontidão para liberação." }
+  - { id: d, text: "Qualquer membro da equipe com as habilidades necessárias pode executar qualquer tarefa, e todos compartilham a responsabilidade pela qualidade." }
+answer: [d]
+explanation:
+  correct: "Na abordagem de equipe inteira, a qualidade pertence coletivamente a toda a equipe, e os membros colaboram entre papéis para que qualquer pessoa com as habilidades necessárias possa contribuir em qualquer tarefa."
+  wrong:
+    a: "O conhecimento especializado em testes continua valioso para orientar a estratégia baseada em riscos, técnicas de teste e mentoria de qualidade."
+    b: "Restringir tarefas de teste exclusivamente a testadores dedicados cria silos e contradiz a abordagem de equipe inteira."
+    c: "Especialistas independentes, como testadores de intrusão, ainda podem ser acionados quando alta independência agrega valor."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto para o Desenvolvimento Ágil de Software"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "Guia do Scrum (The Scrum Guide)"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

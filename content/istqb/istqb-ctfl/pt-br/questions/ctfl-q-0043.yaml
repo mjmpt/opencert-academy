@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Um diagrama de estados de atendimento de pedidos tem 6 transições válidas: Criado para Pago, Criado para Cancelado, Pago para Embalado, Pago para Cancelado, Embalado para Enviado e Enviado para Entregue. O Caso de Teste 1 executa Criado para Pago para Embalado para Enviado para Entregue. O Caso de Teste 2 executa Criado para Cancelado."
+question: "Qual cobertura de transições válidas foi atingida e qual transição válida ainda está faltando?"
+options:
+  - { id: a, text: "83,3% (5 de 6); falta Pago para Cancelado." }
+  - { id: b, text: "66,7% (4 de 6); faltam Criado para Cancelado e Pago para Cancelado." }
+  - { id: c, text: "100% (6 de 6); todas as transições válidas foram exercitadas." }
+  - { id: d, text: "80,0% (4 de 5); falta Enviado para Entregue." }
+answer: [a]
+explanation:
+  correct: "O Caso de Teste 1 cobre 4 transições válidas (Criado->Pago, Pago->Embalado, Embalado->Enviado, Enviado->Entregue). O Caso de Teste 2 adiciona 1 transição válida (Criado->Cancelado). Isso equivale a 5 de 6 transições válidas (83,3%), deixando apenas Pago->Cancelado sem cobertura."
+  wrong:
+    b: "O Caso de Teste 2 cobre explicitamente Criado para Cancelado, portanto 5 de 6 transições estão cobertas, não 4."
+    c: "Pago para Cancelado não foi executada por nenhum dos dois casos de teste."
+    d: "Há 6 transições válidas no total, e o Caso de Teste 1 termina em Entregue, cobrindo Enviado para Entregue."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Preta"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

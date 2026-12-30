@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma ferramenta de cobertura relata 100% de cobertura de ramos nos testes unitários de um serviço de roteamento de frota. Uma semana após o lançamento, surge um defeito grave porque toda uma regra obrigatória de preço dinâmico nunca foi codificada."
+question: "Qual limitação fundamental da cobertura caixa-branca esse incidente evidencia?"
+options:
+  - { id: a, text: "Ferramentas de cobertura de ramos não conseguem medir instruções `if` em linguagens compiladas." }
+  - { id: b, text: "100% de cobertura de ramos faz com que os testes rodem lentamente em pipelines de CI." }
+  - { id: c, text: "A cobertura de ramos só detecta defeitos no código implementado e não revela funcionalidades ausentes ou requisitos omitidos." }
+  - { id: d, text: "O teste caixa-branca exige desativar todos os testes de aceitação caixa-preta." }
+answer: [c]
+explanation:
+  correct: "As técnicas caixa-branca analisam apenas o código que realmente existe. Elas não detectam defeitos de omissão, como um requisito que nunca foi implementado; o teste caixa-preta baseado em especificações é necessário para identificar lógica ausente."
+  wrong:
+    a: "Ferramentas de cobertura tratam ramos condicionais tanto em linguagens interpretadas quanto compiladas."
+    b: "A medição de cobertura não explica uma regra de negócio omitida."
+    d: "As técnicas caixa-branca e caixa-preta se complementam e devem ser combinadas."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Documentação do Coverage.py"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Branca"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

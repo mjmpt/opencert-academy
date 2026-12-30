@@ -1,0 +1,39 @@
+---
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Antes de atualizar uma biblioteca compartilhada de conversão de moedas no backend de um comércio eletrônico em produção, a líder de testes avalia quais módulos posteriores de checkout, reembolso e relatórios podem ser afetados para definir o escopo dos testes de regressão."
+question: "Avaliar quais partes de um sistema podem ser afetadas por uma mudança planejada para determinar o escopo do teste de manutenção é chamado de análise de ____ (termo em inglês)."
+options:
+  - { id: a, text: "mutation" }
+  - { id: b, text: "syntax" }
+  - { id: c, text: "burnout" }
+  - { id: d, text: "impact" }
+answer: [d]
+explanation:
+  correct: "A análise de impacto identifica as áreas do sistema, integrações e testware potencialmente afetadas por uma mudança, ajudando as equipes a direcionar os testes de regressão com eficiência e decidir se a mudança vale a pena."
+  wrong:
+    a: "A análise de mutação injeta falhas artificiais para medir a força de uma suíte de testes de unidade."
+    b: "A análise sintática analisa a gramática do código-fonte durante a compilação ou linting estático."
+    c: "Burnout (esgotamento) não é uma técnica de análise para testes de manutenção."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "Glossário NIST CSRC: Rastreabilidade (Traceability)"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "impact"
+fold_case: true

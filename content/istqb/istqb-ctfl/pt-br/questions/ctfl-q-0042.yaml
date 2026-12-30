@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma tabela de decisão de transferências em um aplicativo bancário aplica estas regras priorizadas: se Conta Verificada for Falso, bloquear e solicitar KYC (ignorando limite e país). Se Conta Verificada for Verdadeiro e País Aprovado for Falso, bloquear como jurisdição restrita (ignorando limite). Se Conta Verificada for Verdadeiro, País Aprovado for Verdadeiro e Limite Diário Suficiente for Falso, colocar na fila para revisão manual de limite. Caso contrário, executar imediatamente."
+question: "Qual resultado deve ocorrer para um cliente verificado que envia recursos para um país aprovado quando a transferência excede o limite diário?"
+options:
+  - { id: a, text: "Bloquear e solicitar KYC" }
+  - { id: b, text: "Bloquear como jurisdição restrita" }
+  - { id: c, text: "Executar imediatamente" }
+  - { id: d, text: "Colocar na fila para revisão manual de limite" }
+answer: [d]
+explanation:
+  correct: "Avaliando as condições: Conta Verificada = Verdadeiro, País Aprovado = Verdadeiro, Limite Diário Suficiente = Falso. Isso corresponde à regra que exige colocar a transferência na fila para revisão manual de limite."
+  wrong:
+    a: "A solicitação de KYC aplica-se apenas quando Conta Verificada é Falso."
+    b: "O bloqueio por jurisdição restrita aplica-se apenas quando País Aprovado é Falso."
+    c: "A execução imediata exige que as três condições sejam Verdadeiras."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste Caixa-Preta"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Nas últimas quatro versões de uma plataforma de comércio eletrônico, exatamente o mesmo pacote noturno de regressão foi executado sem alterações. Nenhum defeito novo foi encontrado nas últimas seis semanas, mas os clientes continuam relatando problemas no checkout em fluxos de cupons recém-adicionados."
+question: "Qual princípio de teste explica melhor por que a suíte de regressão existente parou de encontrar novos defeitos?"
+options:
+  - { id: a, text: "O teste exaustivo é impossível." }
+  - { id: b, text: "Falácia da ausência de defeitos." }
+  - { id: c, text: "Os defeitos se agrupam." }
+  - { id: d, text: "Os testes se desgastam." }
+answer: [d]
+explanation:
+  correct: "O princípio 'os testes se desgastam' (anteriormente chamado de paradoxo do pesticida) afirma que repetir os mesmos testes sem alterações acaba deixando de descobrir novos defeitos. Os testes precisam ser revisados, atualizados e ampliados para cobrir o código alterado e os novos riscos."
+  wrong:
+    a: "O teste exaustivo trata da impossibilidade de testar todas as combinações de entrada, não do motivo pelo qual uma suíte inalterada perde eficácia ao longo do tempo."
+    b: "A falácia da ausência de defeitos alerta que um software sem bugs ainda é inútil se não atender às necessidades do usuário."
+    c: "O agrupamento de defeitos refere-se ao fato de que a maioria dos defeitos se concentra em um pequeno subconjunto de módulos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Livro Google SRE: Testes para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

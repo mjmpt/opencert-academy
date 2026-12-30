@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe ágil herda uma calculadora legada de frete sem documentação atual de requisitos e com tempo mínimo antes de uma grande venda de fim de ano. Testadores experientes combinam rapidamente sessões estruturadas de busca de bugs com uma checklist curada de erros tributários de feriados passados."
+question: "Qual categoria de técnicas de teste a equipe está usando principalmente?"
+options:
+  - { id: a, text: "Técnicas de teste baseadas em experiência" }
+  - { id: b, text: "Teste de ramos de caixa-branca" }
+  - { id: c, text: "Particionamento de equivalência baseado em especificações formais" }
+  - { id: d, text: "Teste estático baseado em inspeção" }
+answer: [a]
+explanation:
+  correct: "As técnicas baseadas em experiência (como teste exploratório, suposição de erro e teste baseado em checklist) aproveitam o conhecimento do domínio e a intuição do testador, tornando-se especialmente valiosas quando as especificações estão incompletas ou o prazo é apertado."
+  wrong:
+    b: "O cenário descreve exploração e uso de checklists de defeitos passados, não derivação de testes a partir de ramos internos de código."
+    c: "O particionamento de equivalência formal baseado em especificação exige especificações confiáveis, que estão ausentes aqui."
+    d: "Inspeções estáticas revisam documentos ou código sem executar a calculadora de frete."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "Glossário NIST CSRC: Teste de Caixa-Preta (Black Box Testing)"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

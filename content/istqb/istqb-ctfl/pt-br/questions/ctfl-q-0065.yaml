@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um build de CI falha inesperadamente mesmo sem nenhuma alteração nos scripts de teste. A investigação mostra que um colega atualizou silenciosamente um arquivo JSON compartilhado de alíquotas fiscais em homologação sem controle de versão, quebrando a reprodutibilidade da execução de regressão."
+question: "Qual disciplina existe especificamente para evitar alterações não gerenciadas e preservar a integridade de versões entre testware e ambientes?"
+options:
+  - { id: a, text: "Suposição de erro" }
+  - { id: b, text: "Gerenciamento de configuração" }
+  - { id: c, text: "Teste baseado em checklist" }
+  - { id: d, text: "Teste alfa" }
+answer: [b]
+explanation:
+  correct: "O gerenciamento de configuração identifica de forma única, versiona, controla alterações e estabelece linhas de base dos itens de configuração (código, scripts de teste, dados de teste, arquivos de configuração, ambientes) para que os resultados de teste permaneçam reproduzíveis e rastreáveis."
+  wrong:
+    a: "A suposição de erro prevê defeitos prováveis com base na experiência; ela não versiona arquivos compartilhados."
+    c: "Checklists orientam lembretes de cobertura de teste em vez de rastrear revisões de arquivos."
+    d: "O teste alfa valida funcionalidades de pré-lançamento internamente com usuários."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "Glossário NIST CSRC: Gerenciamento de Configuração"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: Sobre Controle de Versão"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

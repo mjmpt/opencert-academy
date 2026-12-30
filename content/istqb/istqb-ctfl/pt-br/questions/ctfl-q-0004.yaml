@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Um serviço de roteamento de armazém classifica incorretamente paletes refrigerados como carga ambiente. A investigação mostra que um engenheiro cansado após um turno duplo trocou duas constantes de enum durante a codificação e, mais tarde, o sistema enviou produtos congelados para um caminhão sem refrigeração."
+question: "Como as constantes de enum trocadas no código-fonte devem ser classificadas?"
+options:
+  - { id: a, text: "Uma falha" }
+  - { id: b, text: "Um erro (engano)" }
+  - { id: c, text: "Uma causa raiz" }
+  - { id: d, text: "Um defeito (bug)" }
+answer: [d]
+explanation:
+  correct: "As constantes de enum trocadas armazenadas no código são um defeito (anomalia/bug). O deslize do engenheiro cansado é o erro (engano), a fadiga é a causa raiz e o roteamento incorreto dos produtos em produção é a falha."
+  wrong:
+    a: "A falha é o comportamento incorreto observável durante a execução, ou seja, direcionar o palete para um caminhão sem refrigeração."
+    b: "O erro é o engano humano cometido pelo engenheiro ao trocar acidentalmente as constantes."
+    c: "A causa raiz é o motivo subjacente que contribuiu para o erro, como a fadiga excessiva causada por um turno duplo."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "Glossário NIST CSRC: Defeito (Defect)"
+    checked: '2026-12-30'
+    expect: ["defect"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "Glossário NIST CSRC: Análise de Causa Raiz (Root Cause Analysis)"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

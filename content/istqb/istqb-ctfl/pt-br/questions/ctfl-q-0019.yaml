@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Após uma sprint caótica em que três correções emergenciais chegaram à produção, um Scrum Team se reúne para sua Retrospectiva da Sprint. Os testadores compartilham métricas mostrando que ambientes de teste instáveis consumiram 40% do tempo de verificação."
+question: "Qual é o principal objetivo de discutir problemas de teste durante uma retrospectiva?"
+options:
+  - { id: a, text: "Identificar causas raiz de ineficiências de processo e acordar melhorias concretas para futuras sprints." }
+  - { id: b, text: "Atribuir culpa individual aos engenheiros que causaram as correções emergenciais." }
+  - { id: c, text: "Substituir a Definição de Pronto por aprovações verbais improvisadas." }
+  - { id: d, text: "Executar testes exploratórios de regressão ao vivo durante a reunião de retrospectiva." }
+answer: [a]
+explanation:
+  correct: "As retrospectivas permitem que a equipe reflita sobre o que funcionou bem e o que não funcionou, diagnostique causas raiz de problemas recorrentes (como ambientes instáveis) e se comprometa com melhorias acionáveis de processo."
+  wrong:
+    b: "Culpar indivíduos prejudica a segurança psicológica e impede o aprendizado honesto sobre as causas raiz."
+    c: "As retrospectivas fortalecem padrões compartilhados, como a Definição de Pronto, em vez de descartá-los."
+    d: "Uma retrospectiva é uma discussão de inspeção e adaptação, não uma sessão de execução de testes."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "Guia do Scrum (The Scrum Guide)"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Princípios por trás do Manifesto Ágil"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

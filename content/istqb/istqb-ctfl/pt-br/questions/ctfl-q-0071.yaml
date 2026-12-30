@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: "Uma equipe de engenharia de QA deseja uma plataforma única para vincular requisitos a casos de teste, acompanhar o status de execução, registrar defeitos e exportar relatórios de rastreabilidade para auditores externos."
+question: "Qual categoria de ferramenta de teste atende melhor a essas necessidades?"
+options:
+  - { id: a, text: "Ferramenta não funcional de geração de carga" }
+  - { id: b, text: "Analisador estático de código" }
+  - { id: c, text: "Analisador de pacotes de rede" }
+  - { id: d, text: "Ferramenta de gerenciamento de teste" }
+answer: [d]
+explanation:
+  correct: "Ferramentas de gerenciamento de teste organizam requisitos, casos de teste, cronogramas, resultados de execução, defeitos e relatórios de rastreabilidade ao longo do ciclo de vida de teste."
+  wrong:
+    a: "Geradores de carga simulam tráfego simultâneo para testes não funcionais de desempenho."
+    b: "Analisadores estáticos inspecionam o código-fonte diretamente sem executar fluxos de gerenciamento de teste."
+    c: "Analisadores de pacotes capturam tráfego de rede em vez de acompanhar rastreabilidade de testes ou ciclos de vida de defeitos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "Glossário NIST CSRC: Rastreabilidade"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

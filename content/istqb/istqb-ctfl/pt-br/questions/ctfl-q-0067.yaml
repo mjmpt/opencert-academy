@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Um desenvolvedor faz merge de um pull request que modifica os limites de taxa de API em um repositório de microsserviços, enquanto os testes de contrato Playwright correspondentes ficam em uma pasta compartilhada separada e sem controle de versão. Dois dias depois, os builds da branch principal falham com asserções contraditórias."
+question: "Qual prática alinha melhor o gerenciamento de configuração com a integração contínua?"
+options:
+  - { id: a, text: "Manter os scripts de teste no notebook local de um único testador para evitar edições acidentais." }
+  - { id: b, text: "Desativar as verificações automatizadas de contrato sempre que os parâmetros da API mudarem." }
+  - { id: c, text: "Enviar arquivos de teste atualizados manualmente por e-mail ao final de cada trimestre." }
+  - { id: d, text: "Armazenar scripts de teste, configuração e dados de teste em controle de versão junto ao código da aplicação para que as mudanças permaneçam sincronizadas e rastreáveis." }
+answer: [d]
+explanation:
+  correct: "Armazenar testware, configuração de ambiente e código da aplicação em controle de versão permite atualizações atômicas, histórico completo de revisões, rastreabilidade e execução reproduzível em CI por toda a equipe."
+  wrong:
+    a: "O armazenamento apenas local cria pontos únicos de falha e compromete a reprodutibilidade em CI."
+    b: "Desativar verificações oculta quebras reais de contrato em vez de sincronizar o testware."
+    c: "E-mails trimestrais manuais não acompanham o ritmo dos commits em integração contínua."
+sources:
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Capacidade de Controle de Versão"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: Sobre Controle de Versão"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

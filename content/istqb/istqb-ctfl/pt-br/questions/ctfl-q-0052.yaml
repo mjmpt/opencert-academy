@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Durante uma sessão de 'três amigos', um desenvolvedor, um testador e um analista de negócios escrevem o seguinte cenário: 'Dado que um cliente possui um passe anual ativo, Quando ele reserva um adicional de bagagem doméstica, Então a taxa é calculada como $0.'"
+question: "Qual estilo de critérios de aceitação esse exemplo ilustra?"
+options:
+  - { id: a, text: "Formato de checklist orientado a regras" }
+  - { id: b, text: "Grafo de fluxo de controle caixa-branca" }
+  - { id: c, text: "Formato orientado a cenários (Dado/Quando/Então)" }
+  - { id: d, text: "Estimativa PERT de três pontos" }
+answer: [c]
+explanation:
+  correct: "A sintaxe Dado/Quando/Então (pré-condição, ação, resultado esperado) é o formato orientado a cenários usado no Desenvolvimento Orientado a Comportamento (BDD) e em critérios de aceitação de ATDD."
+  wrong:
+    a: "O formato orientado a regras lista regras de negócio ou restrições em tópicos, sem a estrutura de cenário Dado/Quando/Então."
+    b: "Grafos de fluxo de controle modelam caminhos de código no teste caixa-branca."
+    d: "PERT de três pontos é uma técnica de estimativa de esforço de teste."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto para Desenvolvimento Ágil de Software"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

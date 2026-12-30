@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: "Uma empresa de logística adota um framework de testes automatizados de código aberto para seu aplicativo de leitura no armazém. Para evitar uma implantação arriscada de uma só vez, o líder de QA cria uma pequena prova de conceito e reserva tempo dedicado de dois engenheiros para manter os testes instáveis funcionando."
+question: "Qual risco contínuo a reserva de tempo dedicado de manutenção aborda principalmente?"
+options:
+  - { id: a, text: "O risco de que analisadores estáticos de código não consigam interpretar documentos de requisitos." }
+  - { id: b, text: "O risco de que os testadores manuais fiquem sem IDs de relatório de defeito." }
+  - { id: c, text: "O risco de que o controle de versão git remova o histórico de commits após 30 dias." }
+  - { id: d, text: "O risco de que os scripts de teste automatizados fiquem desalinhados com a evolução do aplicativo, disparando alarmes falsos e minando a confiança da equipe." }
+answer: [d]
+explanation:
+  correct: "Suítes automatizadas se degradam rapidamente quando ficam sem manutenção: mudanças no aplicativo causam falsos positivos e falhas instáveis, levando as equipes a ignorar os resultados do pipeline e abandonar a suíte. A manutenção dedicada mantém os testes confiáveis e valiosos."
+  wrong:
+    a: "Analisadores estáticos atuam sobre código-fonte, não sobre leitura de requisitos por uma estrutura de GUI automatizada."
+    b: "Sistemas de rastreamento de chamados não esgotam IDs de defeito por causa de práticas de manutenção de testes."
+    c: "O controle de versão mantém o histórico de commits de forma persistente; isso não tem relação com manutenção de testes automatizados instáveis."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Capacidade de Automação de Testes"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testando para Confiabilidade"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

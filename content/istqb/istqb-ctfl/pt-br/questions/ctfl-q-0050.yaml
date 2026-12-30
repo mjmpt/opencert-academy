@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: "Uma guilda de QA mobile mantém um checklist conciso de verificações de liberação para atualizações iOS e Android (contraste no modo escuro, recuperação offline, permissões de notificação, alternativa biométrica)."
+question: "Quais DUAS afirmações caracterizam corretamente o teste baseado em checklist? Selecione DUAS."
+options:
+  - { id: a, text: "Cada item do checklist deve especificar cliques e teclas de baixo nível idênticos aos procedimentos de teste rígidos e roteirizados." }
+  - { id: b, text: "Checklists garantem permanentemente 100% de cobertura de ramos do código de backend." }
+  - { id: c, text: "Os checklists devem ser atualizados periodicamente com base na análise recente de defeitos, removendo verificações obsoletas." }
+  - { id: d, text: "O teste baseado em checklist pode oferecer cobertura mais ampla com rapidez, embora os resultados possam variar mais em repetibilidade do que roteiros detalhados." }
+answer: [c, d]
+explanation:
+  correct: "Checklists eficazes evoluem com o tempo à medida que novos defeitos surgem e antigos desaparecem. Eles oferecem orientação rápida e flexível que incentiva a cobertura de áreas de risco conhecidas, tendo como contrapartida uma repetibilidade ligeiramente menor do que passos fortemente roteirizados."
+  wrong:
+    a: "Checklists permanecem deliberadamente concisos e de alto nível (muitas vezes formulados como perguntas), em vez de codificar roteiros rígidos clique a clique."
+    b: "Checklists são lembretes caixa-preta baseados em experiência e não medem a cobertura de ramos do código."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Visão Geral do Certified Tester Foundation Level (CTFL) v4.0 (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto para Desenvolvimento Ágil de Software"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
