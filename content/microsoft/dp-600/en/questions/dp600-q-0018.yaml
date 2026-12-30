@@ -1,0 +1,48 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data engineer plans to retire an external SQL Server database used as a data source in Microsoft Fabric. When opening Impact analysis directly on that data source, the pane displays two dataflows but does not show the downstream semantic models or Power BI reports.
+question: How should the engineer identify all downstream semantic models and reports affected by retiring that data source?
+options:
+- id: a
+  text: Open Impact analysis on each direct child dataflow and inspect all downstream items.
+- id: b
+  text: Enable XMLA endpoint Read Write mode so Impact analysis expands recursively on data sources.
+- id: c
+  text: Ask a Viewer user to open Lineage view in the workspace to see the full cross-workspace graph.
+- id: d
+  text: Apply a Certified endorsement badge to the data source to enable recursive impact scanning.
+answer:
+- a
+explanation:
+  correct: When inspecting an external data source, Impact analysis displays only direct children (one step downstream). Opening Impact analysis on each direct child item (such as the dataflows) lets you view all downstream semantic models, reports, and workspaces.
+  wrong:
+    b: XMLA endpoint mode controls tabular model connectivity, not data source Impact analysis depth.
+    c: Viewers cannot see external data sources in Lineage view, and Lineage view covers one workspace rather than full downstream impact across the tenant.
+    d: Endorsement badges mark item quality and do not change Impact analysis traversal behavior.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

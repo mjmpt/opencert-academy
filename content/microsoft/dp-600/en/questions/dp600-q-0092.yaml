@@ -1,0 +1,48 @@
+id: dp600-q-0092
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Fabric architect evaluates whether to build a new enterprise semantic model using **Direct Lake on OneLake** or **Direct Lake on SQL analytics endpoint** on an F64 capacity.
+question: Which two capabilities apply specifically to **Direct Lake on OneLake** rather than **Direct Lake on SQL analytics endpoint**? (Choose two.)
+options:
+- id: a
+  text: Combine Delta tables from multiple separate Fabric data sources (and add Import tables in web modeling) inside the same semantic model.
+- id: b
+  text: Connect directly to SQL views defined inside a Fabric Warehouse SQL analytics endpoint with automatic DirectQuery fallback.
+- id: c
+  text: Avoid falling back to DirectQuery mode via the SQL analytics endpoint of the data source.
+- id: d
+  text: Enforce existing SQL-based Row-Level Security (RLS) policies defined on a Lakehouse SQL analytics endpoint.
+answer:
+- a
+- c
+explanation:
+  correct: Direct Lake on OneLake can reference Delta tables across one or more Fabric items (natively or via shortcuts), supports composite models combining Import tables in Power BI web modeling (and DirectQuery via XMLA), and does not fall back to DirectQuery via the SQL analytics endpoint.
+  wrong:
+    b: Only Direct Lake on SQL analytics endpoint supports connecting to SQL views (by automatically falling back to DirectQuery).
+    d: Only Direct Lake on SQL analytics endpoint reads and enforces SQL analytics endpoint RLS/CLS/OLS policies; Direct Lake on OneLake bypasses the SQL endpoint.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake can use data from one or more fabric data sources
+  - direct lake on onelake doesn't fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

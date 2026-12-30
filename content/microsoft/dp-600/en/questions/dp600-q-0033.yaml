@@ -1,0 +1,51 @@
+---
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer creates a OneLake shortcut inside a Lakehouse `Tables` section pointing to an ADLS Gen2 folder containing valid Delta Parquet files. The engineer names the shortcut `Regional Sales`. After refreshing, it does not appear as a queryable table.
+question: Why did automatic Delta table discovery skip this shortcut?
+options:
+- id: a
+  text: Shortcuts inside Tables cannot reference ADLS Gen2 storage.
+- id: b
+  text: The shortcut name contains a space character, which Delta Lake table naming forbids.
+- id: c
+  text: Delta shortcuts require turning off OneLake shortcut caching first.
+- id: d
+  text: OneLake shortcuts can only be created inside the Files folder.
+answer:
+- b
+explanation:
+  correct: Delta format does not support table names containing spaces. OneLake will not register a shortcut containing a space as a Delta table; renaming it without spaces (such as `regional_sales`) fixes discovery.
+  wrong:
+    a: ADLS Gen2 is a primary supported external target for OneLake shortcuts in both Files and Tables.
+    c: Shortcut caching affects egress and latency, not Delta table discovery.
+    d: Shortcuts are supported in both the Tables and Files sections of a Lakehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

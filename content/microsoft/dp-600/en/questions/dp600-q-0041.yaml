@@ -1,0 +1,51 @@
+---
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer opens the SQL analytics endpoint of a Fabric Lakehouse and needs to package reusable T-SQL business logic over curated Delta tables.
+question: Which statement accurately describes what the engineer can create on the Lakehouse SQL analytics endpoint?
+options:
+- id: a
+  text: Views, functions, and stored procedures for read-only queries over Delta tables, but no base-table DML (`INSERT`, `UPDATE`, `DELETE`) or `CREATE TABLE`.
+- id: b
+  text: Full DML stored procedures that insert and delete rows directly in Delta Lake tables.
+- id: c
+  text: Only standard views; functions and stored procedures are blocked.
+- id: d
+  text: Materialized views and database triggers.
+answer:
+- a
+explanation:
+  correct: The SQL analytics endpoint supports creating T-SQL views, functions, and procedures over Delta tables for read-only analytics, while restricting CREATE/ALTER/DROP TABLE and INSERT/UPDATE/DELETE to Fabric Data Warehouse.
+  wrong:
+    b: Base-table DML writes are supported only in Fabric Data Warehouse, not in the Lakehouse SQL analytics endpoint.
+    c: Inline functions and read-only procedures are supported alongside views on the SQL analytics endpoint.
+    d: Materialized views and triggers are unsupported in both the SQL analytics endpoint and Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

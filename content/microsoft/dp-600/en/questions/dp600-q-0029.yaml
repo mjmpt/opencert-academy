@@ -1,0 +1,51 @@
+---
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A healthcare research team needs to store scanned PDF lab reports, raw nested JSON device exports, and curated Delta tables for Python machine learning notebooks in a single Fabric item.
+question: Which Fabric data store best fits this workload?
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Power BI Import semantic model
+- id: d
+  text: SQL analytics endpoint without a lakehouse
+answer:
+- b
+explanation:
+  correct: A Fabric Lakehouse provides both a Files area for unstructured/semi-structured formats (PDFs, JSON, images) and a Tables area for Delta tables with full Spark/Python support.
+  wrong:
+    a: Fabric Data Warehouse stores structured relational tables only and has no Files area for raw PDFs or arbitrary binary dumps.
+    c: A semantic model stores curated analytical tables in VertiPaq for BI reporting, not raw PDFs or ML training files.
+    d: A SQL analytics endpoint is auto-provisioned alongside another store and cannot store unstructured PDFs independently.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

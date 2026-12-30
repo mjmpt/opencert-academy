@@ -1,0 +1,48 @@
+id: dp600-q-0091
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Lakehouse receives hourly Spark streaming micro-batches into a Delta table backing a Direct Lake semantic model. Over several weeks, query latency degrades sharply and the table exceeds the Fabric capacity's Parquet file and row-group guardrails.
+question: Which maintenance operation directly fixes the small-file problem and prepares the Delta table for fast Direct Lake column transcoding?
+options:
+- id: a
+  text: Run `OPTIMIZE` with V-Order (`OPTIMIZE table_name VORDER`) regularly to compact small Parquet files and optimize row-group encoding for VertiPaq reads.
+- id: b
+  text: Partition the Delta table by `EventTimestamp` at the hourly level so every micro-batch creates its own folder.
+- id: c
+  text: Disable V-Order during writes to make Parquet files smaller and force more row groups per table.
+- id: d
+  text: Configure Power BI incremental refresh with `RangeStart` and `RangeEnd` on the Direct Lake table.
+answer:
+- a
+explanation:
+  correct: Running Spark `OPTIMIZE` compacts thousands of tiny Parquet files into fewer, properly sized files within SKU file and row-group guardrails, while applying V-Order optimizes sorting and compression specifically for fast Direct Lake transcoding into VertiPaq.
+  wrong:
+    b: Granular hourly partitioning multiplies the number of small Parquet files and worsens guardrail breaches.
+    c: Disabling V-Order hurts Direct Lake transcoding speed and compression, and creating more row groups pushes the table further past guardrails.
+    d: Direct Lake does not support Power BI model table partitions or `RangeStart`/`RangeEnd` incremental refresh; optimization happens at the Delta table level.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - v-order optimization
+  - run spark optimize regularly
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order
+  title: Optimize Delta Lake tables with V-order (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimize delta lake tables with v-order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

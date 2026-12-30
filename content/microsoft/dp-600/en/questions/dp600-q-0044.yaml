@@ -1,0 +1,51 @@
+---
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A sales organization reassigns a customer from the Midwest territory to the West territory on July 1. Executive reports must continue showing Q1 and Q2 revenue under Midwest while Q3 and Q4 revenue appear under West.
+question: Which dimension design pattern meets this historical reporting requirement?
+options:
+- id: a
+  text: SCD Type 1 overwriting the customer's territory in place
+- id: b
+  text: SCD Type 2 inserting a new row with a new surrogate key, `effective_start_date`, `effective_end_date`, and `is_current`
+- id: c
+  text: Deleting the customer's prior-quarter sales rows from the fact table
+- id: d
+  text: Using a natural key join without storing historical rows
+answer:
+- b
+explanation:
+  correct: Slowly Changing Dimension (SCD) Type 2 preserves history by closing the old row and inserting a new row with a distinct surrogate key so older facts stay linked to Midwest.
+  wrong:
+    a: SCD Type 1 overwrites historical attribution, retroactively shifting Q1 and Q2 sales to West.
+    c: Deleting historical facts destroys auditable financial totals.
+    d: Joining solely on the natural key cannot distinguish which territory applied at the time of each historical sale.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

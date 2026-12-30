@@ -1,0 +1,50 @@
+---
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team manages a shared Azure SQL Database connection in Fabric. Junior pipeline developers must select the connection inside their Data Factory pipelines, but they must not view stored credentials, rotate passwords, or grant access to other colleagues.
+question: Which connection permission role should the platform team assign to the junior developers?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: User with resharing
+- id: c
+  text: User
+- id: d
+  text: Workspace Viewer
+answer:
+- c
+explanation:
+  correct: The User role lets developers bind the shared connection inside authorized items (pipelines, Dataflow Gen2, Copy jobs) without viewing credentials, editing endpoints, or resharing it.
+  wrong:
+    a: Owner allows editing endpoint settings, rotating secrets, resharing, and deleting the connection.
+    b: User with resharing allows granting connection access to additional colleagues, violating the restriction.
+    d: Workspace roles do not automatically grant access to separately governed Fabric data connections.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

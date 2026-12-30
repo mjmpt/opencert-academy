@@ -1,0 +1,47 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Import semantic model covering 60 million sales rows consumes 8.5 GB of memory in VertiPaq. Inspection reveals three issues: Auto date/time is enabled across 12 date columns, an unused 38-character `TransactionGUID` column is imported into the fact table, and `OrderDateTime` stores millisecond precision even though reports only analyze dates and hours."
+question: Which set of data reduction actions will produce the largest drop in model memory footprint with zero impact on required reporting?
+options:
+- id: a
+  text: Convert all numeric columns to text so VertiPaq uses hash encoding uniformly, and enable Auto date/time per table.
+- id: b
+  text: Remove `TransactionGUID`, split `OrderDateTime` into separate `Date` and rounded `Hour` columns, and disable Auto date/time in favor of a single marked `Date` table.
+- id: c
+  text: Add calculated columns duplicating `OrderDateTime` as formatted strings, and increase scheduled refresh frequency to four times daily.
+- id: d
+  text: Replace the single `Date` dimension with twelve separate local date tables linked to each fact date column.
+answer:
+- b
+explanation:
+  correct: VertiPaq memory scales strongly with column cardinality and table count. Dropping an unused high-cardinality GUID column, splitting high-precision `DateTime` values into low-cardinality `Date` and `Hour` columns, and disabling Auto date/time (removing 12 hidden calendar tables) delivers massive dictionary and segment compression savings without affecting analytical requirements.
+  wrong:
+    a: Converting numbers to text increases dictionary size and breaks numeric math, and Auto date/time increases hidden table bloat.
+    c: Calculated string columns consume additional RAM and typically compress worse than source-imported integer/date columns; refresh frequency does not reduce model size.
+    d: Building twelve separate date tables duplicates the exact Auto date/time bloat that should be removed.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

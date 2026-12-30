@@ -1,0 +1,51 @@
+---
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analytics engineer joins a large Fabric tenant and wants to locate an existing Certified customer lakehouse and inspect items across three workspaces side by side before creating any new ingestion jobs.
+question: Where in the OneLake catalog should the engineer perform this discovery?
+options:
+- id: a
+  text: The Explore tab using search filters and the object explorer
+- id: b
+  text: The Secure tab filtering by capacity SKU
+- id: c
+  text: The Real-Time hub Microsoft sources list
+- id: d
+  text: The Manage connections and gateways page
+answer:
+- a
+explanation:
+  correct: The Explore tab is the default OneLake catalog experience for searching, filtering by endorsement, inspecting item details, and browsing multiple workspaces side by side in the object explorer.
+  wrong:
+    b: The Secure tab focuses on access management and data protection, not cross-workspace item discovery.
+    c: The Real-Time hub catalogs streaming data and event feeds rather than batch lakehouses.
+    d: Manage connections and gateways lists source connectivity credentials, not curated Fabric lakehouses.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

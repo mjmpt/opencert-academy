@@ -1,0 +1,50 @@
+---
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analytics team needs a continuously synchronized, near-real-time Delta Parquet replica of an operational Azure SQL Database in OneLake for Power BI Direct Lake reporting and Spark joins, without authoring watermark columns or scheduled ETL pipelines.
+question: Which Fabric capability minimizes maintenance effort while delivering continuous replication?
+options:
+- id: a
+  text: Mirroring in Fabric
+- id: b
+  text: A daily Dataflow Gen2 performing full overwrites
+- id: c
+  text: A OneLake shortcut directly targeting the Azure SQL Database IP
+- id: d
+  text: Exporting CSV files manually from SSMS each morning
+answer:
+- a
+explanation:
+  correct: Mirroring in Fabric continuously replicates supported operational databases (including Azure SQL Database) into read-only Delta Parquet tables in OneLake with minimal manual ETL.
+  wrong:
+    b: Daily full-overwrite Dataflow Gen2 jobs add high latency, heavy source load, and manual maintenance.
+    c: OneLake shortcuts target storage accounts and table formats, not transactional Azure SQL Database engines.
+    d: Manual CSV exports violate automation and near-real-time requirements.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

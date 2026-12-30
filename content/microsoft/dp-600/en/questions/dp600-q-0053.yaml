@@ -1,0 +1,52 @@
+---
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A SQL Server architect designs table DDL for a new Fabric Data Warehouse that will be cross-joined against tables exposed through a Lakehouse SQL analytics endpoint.
+question: Which TWO Fabric Data Warehouse data-type rules must the architect account for? (Choose two.)
+options:
+- id: a
+  text: '`uniqueidentifier` columns cannot be read on the SQL analytics endpoint and break cross-joins (use `VARCHAR(36)` or integer keys instead).'
+- id: b
+  text: '`datetime2` and `time` precision are limited to 6 fractional digits (microseconds).'
+- id: c
+  text: '`varchar(max)` supports unlimited 2 GB strings inside Warehouse tables.'
+- id: d
+  text: '`nvarchar` and `money` are the recommended persisted Warehouse column types.'
+answer:
+- a
+- b
+explanation:
+  correct: In Fabric Data Warehouse, `uniqueidentifier` is stored as binary in Delta Parquet and cannot be read via the SQL analytics endpoint, and `datetime2`/`time` support up to 6 digits of fractional seconds.
+  wrong:
+    c: '`varchar(max)` and `varbinary(max)` persisted table storage are capped at 16 MB in Fabric Data Warehouse.'
+    d: '`nvarchar` and `money` are unsupported table types in Fabric Data Warehouse; use `varchar` and `decimal` instead.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

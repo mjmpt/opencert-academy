@@ -1,0 +1,48 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two semantic model developers edit different tables simultaneously in a `.pbip` project stored in Git. They want modular plain-text files per table so pull requests show clean diffs without merge conflicts in a single giant JSON file.
+question: Which semantic model serialization format and folder structure should the team save in their `.pbip` project?
+options:
+- id: a
+  text: TMDL format using the `definition\` folder
+- id: b
+  text: TMSL format using a single `model.bim` file
+- id: c
+  text: Binary `.pbix` format stored inside `.pbi\cache.abf`
+- id: d
+  text: A `.pbids` connection file with multiple table definitions embedded
+answer:
+- a
+explanation:
+  correct: Saving a `.pbip` semantic model in TMDL format creates the `definition\` folder containing modular human-readable `.tmdl` files per object, dramatically simplifying code review and parallel team editing.
+  wrong:
+    b: TMSL writes the entire semantic model definition into a single `model.bim` JSON file, increasing merge-conflict friction when multiple developers edit simultaneously.
+    c: '`.pbi\cache.abf` is a local binary data backup that must be ignored in Git, not a source-control model format.'
+    d: '`.pbids` stores a single data source connection pointer and cannot store tables or semantic model definitions.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

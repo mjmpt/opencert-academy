@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A governance team wants to designate a lakehouse containing authoritative product codes and customer lists as the organization's single source of truth so analysts immediately recognize it in OneLake catalog.
+question: Which endorsement badge should an administrator-authorized reviewer apply to that lakehouse?
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: The Master data endorsement badge applies exclusively to items that contain data (such as lakehouses and semantic models) and identifies core organizational single-source-of-truth entities like product codes or customer lists. Only users designated by a Fabric administrator can apply it.
+  wrong:
+    a: Promoted signals that a creator considers an item ready for sharing and reuse, not an administrator-reviewed core master data source.
+    c: Confidential is a Microsoft Purview sensitivity label for information protection, not an endorsement badge.
+    d: Verified dashboard is not a Fabric endorsement badge, and Power BI dashboards cannot be endorsed as Promoted or Certified.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

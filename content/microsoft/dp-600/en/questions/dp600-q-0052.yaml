@@ -1,0 +1,51 @@
+---
+id: dp600-q-0052
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analyst runs `SELECT COUNT(*) FROM silver.customers WHERE country_code <> 'CA';` expecting all non-Canadian customers including 1,200 newly imported leads whose `country_code` is `NULL`. The query count is short by exactly 1,200 rows.
+question: Why were those 1,200 rows excluded, and how should the filter be written?
+options:
+- id: a
+  text: In SQL three-valued logic, `NULL <> 'CA'` evaluates to UNKNOWN; use `WHERE country_code <> 'CA' OR country_code IS NULL` (or `COALESCE(country_code, '') <> 'CA'`).
+- id: b
+  text: Fabric SQL ignores `<>` on string columns; replace it with `HAVING`.
+- id: c
+  text: Delta Lake automatically deletes rows containing NULL values during `COUNT(*)`.
+- id: d
+  text: Use `WHERE country_code = NULL` to include the missing values.
+answer:
+- a
+explanation:
+  correct: Comparisons with NULL evaluate to UNKNOWN rather than TRUE in SQL three-valued logic, so `<> 'CA'` filters out NULLs unless handled explicitly with `IS NULL` or `COALESCE`.
+  wrong:
+    b: '`<>` works normally on string columns; HAVING filters post-aggregation groups.'
+    c: Delta Lake retains rows with NULL values normally.
+    d: '`country_code = NULL` always evaluates to UNKNOWN and returns zero rows; use `IS NULL`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

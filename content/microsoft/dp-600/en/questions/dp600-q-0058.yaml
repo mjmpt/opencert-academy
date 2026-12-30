@@ -1,0 +1,51 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team migrates legacy SQL Server reporting scripts into a Microsoft Fabric Data Warehouse. Some constructs deploy successfully while others fail validation because they fall outside the Fabric Data Warehouse T-SQL surface area.
+question: Which TWO constructs are NOT supported in Fabric Data Warehouse and must be redesigned? (Select two.)
+options:
+- id: a
+  text: Recursive queries (recursive CTEs)
+- id: b
+  text: "`MERGE` statements for incremental upserts"
+- id: c
+  text: Database triggers and synonyms
+- id: d
+  text: "`IDENTITY` columns on dimension tables"
+answer:
+- a
+- c
+explanation:
+  correct: Recursive queries (recursive CTEs) and triggers/synonyms are listed as unsupported in Fabric Data Warehouse T-SQL surface area, so hierarchy traversal must move to ETL/Spark and audit logic must use pipelines or stored procedures.
+  wrong:
+    b: '`MERGE` syntax is supported and generally available in Fabric Data Warehouse.'
+    d: '`IDENTITY` columns are supported in Fabric Data Warehouse for surrogate key generation.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

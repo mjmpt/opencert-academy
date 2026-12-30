@@ -1,0 +1,49 @@
+id: dp600-q-0073
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A semantic model tracks `fact_orders` containing both `OrderDateKey` and `ShipDateKey`. Business users want a single Power BI matrix visual displaying `Order Year` on rows, `Ship Year` on columns, and `Order Count` in values simultaneously.
+question: Which modeling design supports slicing both dates independently on the same visual?
+options:
+- id: a
+  text: Create one `dim_date` table with an active relationship to `OrderDateKey` and an inactive relationship to `ShipDateKey`, and drop `dim_date[Year]` onto both rows and columns.
+- id: b
+  text: Expose role-playing date dimension tables (`Order Date` and `Ship Date`) connected separately to `OrderDateKey` and `ShipDateKey` with active `1:*` relationships.
+- id: c
+  text: Enable Auto Date/Time and remove all explicit date tables from the model.
+- id: d
+  text: Combine `OrderDateKey` and `ShipDateKey` into a single concatenated string column and link it to `dim_date`.
+answer:
+- b
+explanation:
+  correct: Separate role-playing dimension tables (`Order Date` and `Ship Date`) allow independent filter contexts on rows and columns simultaneously in one visual.
+  wrong:
+    a: One physical `dim_date` table cannot hold two separate filter contexts on rows and columns of the same matrix simultaneously, even if a measure uses `USERELATIONSHIP()`.
+    c: Auto Date/Time creates hidden per-column date hierarchies unsuitable for shared enterprise modeling, fiscal calendars, or clean cross-filtering.
+    d: Concatenating two date keys destroys standard integer-key joins and breaks date hierarchy slicing and time-intelligence functions.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - role-playing dimensions
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - active
+  - one-to-many
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

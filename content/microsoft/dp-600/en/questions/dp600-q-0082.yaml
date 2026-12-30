@@ -1,0 +1,47 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Business users viewing a single Power BI bar chart want a slicer that lets them dynamically switch the chart's X-axis between `Product[Category]`, `Store[Region]`, and `Channel[SalesChannel]` without duplicating the report page or creating bookmarks.
+question: Which semantic model feature should you create to meet this requirement with minimal maintenance?
+options:
+- id: a
+  text: A field parameter built with `NAMEOF()` references and placed in the visual's axis well and a slicer.
+- id: b
+  text: A calculation group with three calculation items calling `SELECTEDMEASURE()`.
+- id: c
+  text: A dynamic format string returning the selected column name.
+- id: d
+  text: A composite model setting the three dimension tables to DirectQuery mode.
+answer:
+- a
+explanation:
+  correct: Field parameters generate a calculated table using `NAMEOF()` references so report readers can dynamically switch columns (dimensions) or measures on visual axes, legends, or values through a slicer without bookmarks or duplicate pages.
+  wrong:
+    b: Calculation groups transform measure expressions rather than swapping dimension columns on a chart axis.
+    c: Dynamic format strings change only how measure values are formatted visually.
+    d: Changing storage mode to DirectQuery affects where data is queried from and does not enable dynamic axis switching in a slicer.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

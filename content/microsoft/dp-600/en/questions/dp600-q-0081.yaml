@@ -1,0 +1,47 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A multinational sales model displays `[Total Revenue]` using a dynamic format string that switches currency symbols (`$`, `€`, `¥`) based on a currency slicer. The model also includes a `Time Intelligence` calculation group with a `YoY %` calculation item that defines its own format string expression.
+question: Which two statements accurately describe how dynamic format strings behave in this semantic model? (Choose two.)
+options:
+- id: a
+  text: The dynamic format string DAX expression must return a format pattern string (such as `"$#,0.0"`), leaving the underlying measure value numeric for sorting and calculations.
+- id: b
+  text: Wrapping the returned expression in `FORMAT(SELECTEDMEASURE(), "$#,0")` converts the measure to text while preserving numeric chart axis sorting.
+- id: c
+  text: When both a measure and an active calculation item define a dynamic format string, the calculation item's format string overrides the measure's format string unless it explicitly incorporates `SELECTEDMEASUREFORMATSTRING()`.
+- id: d
+  text: Dynamic format strings modify the physical data stored inside VertiPaq column dictionaries during scheduled refresh.
+answer:
+- a
+- c
+explanation:
+  correct: Dynamic format strings evaluate a DAX expression returning a format pattern text string (not an already-formatted value), keeping the underlying measure value numeric for charts, sorting, and downstream math. In addition, an active calculation item's `formatStringDefinition` overrides a measure's format string unless the calculation item returns or references `SELECTEDMEASUREFORMATSTRING()`.
+  wrong:
+    b: Using `FORMAT()` inside a measure returns a text string instead of a numeric value, which breaks numeric axis scaling and sorting; dynamic format strings should return a pattern string, not `FORMAT()` output.
+    d: Dynamic format strings apply purely at query display time and never rewrite VertiPaq column dictionaries or stored data.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

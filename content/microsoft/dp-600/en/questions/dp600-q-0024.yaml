@@ -1,0 +1,48 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform engineering team plans to expose a Fabric semantic model's XMLA endpoint directly to a public multi-user web portal backend so thousands of end users run ad hoc queries using a single shared service principal account.
+question: How does Microsoft's XMLA endpoint terms of use classify supported XMLA client applications?
+options:
+- id: a
+  text: XMLA endpoint usage is designed for single-user applications such as developer tools, admin scripts, and automated CI/CD processes.
+- id: b
+  text: XMLA endpoint usage is intended exclusively for unauthenticated public web portals sharing one account across concurrent end users.
+- id: c
+  text: XMLA endpoint usage disables encryption automatically when accessed by automated processes.
+- id: d
+  text: XMLA endpoint usage replaces Power BI Apps as the recommended distribution channel for external consumers.
+answer:
+- a
+explanation:
+  correct: Microsoft's XMLA terms of use scope XMLA connectivity to single-user applications (developer tools, admin scripts, and automated processes altering metadata or executing backup/restore operations), and all data transmitted over XMLA is fully encrypted.
+  wrong:
+    b: Sharing a single identity across unauthenticated multi-user portals violates single-user XMLA design and security boundaries.
+    c: XMLA traffic is always fully encrypted regardless of whether a user or automated script connects.
+    d: Power BI Apps and embedded reporting remain the recommended channels for broad multi-user consumption, not raw XMLA endpoints.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

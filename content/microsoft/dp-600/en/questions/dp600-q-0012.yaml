@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric platform owner wants one centralized place to inspect endorsement coverage, act on governance recommendations, and manage Fabric domains for all items they own across multiple workspaces.
+question: Which experience inside OneLake catalog should the platform owner open?
+options:
+- id: a
+  text: Explore tab
+- id: b
+  text: Govern tab
+- id: c
+  text: Secure tab
+- id: d
+  text: Lineage view toolbar
+answer:
+- b
+explanation:
+  correct: The Govern tab inside OneLake catalog is the centralized experience for understanding governance status, acting on recommendations, and managing domains, endorsement coverage, and governance settings for owned data.
+  wrong:
+    a: Explore focuses on discovering and searching Fabric items to reuse.
+    c: Secure focuses on managing security posture and access controls rather than governance recommendations and domain settings.
+    d: Lineage view visualizes item-to-item connections within a single workspace rather than centralized catalog governance health.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

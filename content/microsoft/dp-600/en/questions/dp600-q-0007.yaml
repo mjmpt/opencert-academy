@@ -1,0 +1,47 @@
+id: dp600-q-0007
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A BI team builds a Direct Lake semantic model on top of a Fabric Data Warehouse where column-level security (CLS) restricts access to `TaxId` and `BaseSalary` via `GRANT SELECT` statements. After rollout, users notice Power BI queries execute noticeably slower than expected.
+question: What is happening to the Direct Lake queries when they hit the CLS-protected warehouse table?
+options:
+- id: a
+  text: Direct Lake silently switches the entire semantic model storage mode permanently to Import.
+- id: b
+  text: Direct Lake blocks all queries to the warehouse and returns empty visuals for every user.
+- id: c
+  text: Direct Lake queries fall back to DirectQuery mode so the warehouse enforces column-level security.
+- id: d
+  text: Direct Lake strips the CLS protection and reads the Parquet columns directly using the owner account.
+answer:
+- c
+explanation:
+  correct: To honor column-level security defined on a Fabric warehouse or SQL analytics endpoint, Power BI queries running in Direct Lake mode automatically fall back to DirectQuery mode, trading pure in-memory speed for SQL security enforcement.
+  wrong:
+    a: Direct Lake does not convert the semantic model permanently into an Import model.
+    b: Authorized columns remain queryable; Direct Lake falls back to DirectQuery instead of blanking out all visuals.
+    d: Direct Lake with SSO does not bypass SQL CLS by impersonating the model owner.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake mode will fall back to direct query mode to abide by column-level security
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake uses sso (microsoft entra id) and uses the identity of the current user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

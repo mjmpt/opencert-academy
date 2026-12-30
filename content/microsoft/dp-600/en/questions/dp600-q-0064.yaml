@@ -1,0 +1,49 @@
+id: dp600-q-0064
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A KQL queryset dashboard built over a multi-billion-row Eventhouse table takes over 25 seconds per refresh. The team reviews the query against Microsoft KQL performance best practices.
+question: Which TWO practices help reduce KQL query latency? (Select two.)
+options:
+- id: a
+  text: Filter the amount of data early with `where` clauses on time ranges and indexed columns before joins or aggregations.
+- id: b
+  text: Always qualify local table names with full `cluster(...).database(...).TableName` syntax even within the active database.
+- id: c
+  text: Use unqualified local table names and avoid redundant qualified references when querying entities in the current database.
+- id: d
+  text: Replace `has` with `contains` everywhere to leverage KQL's inverted token index.
+answer:
+- a
+- c
+explanation:
+  correct: Microsoft KQL best practices explicitly recommend reducing the data being processed early using `where` filters and avoiding redundant qualified references when targeting local entities in the active database.
+  wrong:
+    b: Redundant fully qualified cluster and database references are explicitly discouraged for local tables.
+    d: The inverted token index accelerates `has`, not `contains`; replacing `has` with `contains` degrades string filtering performance.
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - avoid using redundant qualified references
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

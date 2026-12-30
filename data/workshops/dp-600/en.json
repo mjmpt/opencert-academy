@@ -1,0 +1,137 @@
+[
+  [
+    "Fix frozen DAX share calculation",
+    "A product profitability matrix shows 100% on every row after an engineer stored [Total Revenue] in a DAX variable before passing it into CALCULATE(..., REMOVEFILTERS('Product')). Restore the true share of total revenue.",
+    [
+      [
+        "dp600-q-0077",
+        "Share-of-total DAX expression",
+        "CALCULATE(ProductRev, REMOVEFILTERS('Product'))",
+        "CALCULATE([Total Revenue], REMOVEFILTERS('Product'))",
+        "DIVIDE(ProductRev, ALLEXCEPT('Sales', 'Product'))",
+        "A DAX variable locks its evaluated value before CALCULATE modifies the filter context.",
+        "Calling the measure directly inside CALCULATE lets REMOVEFILTERS('Product') evaluate against the cleared context."
+      ]
+    ]
+  ],
+  [
+    "Eliminate silent Direct Lake fallback",
+    "Executive dashboards connected to a Fabric Warehouse slow down sharply because queries on CLS-protected columns silently fall back from Direct Lake to DirectQuery. Make fallback behavior visible during testing and address the query slowdown.",
+    [
+      [
+        "dp600-q-0090",
+        "DirectLakeBehavior property",
+        "Automatic",
+        "DirectLakeOnly",
+        "DirectQueryOnly",
+        "Pick the setting that raises explicit errors instead of hiding fallback to DirectQuery.",
+        "DirectLakeOnly surfaces unsupported features or SQL security fallback triggers immediately during validation."
+      ]
+    ]
+  ],
+  [
+    "Repair slowed incremental refresh",
+    "After enabling a 3-year archive and 10-day rolling refresh policy on a SQL Server Import table, scheduled refreshes now run slower than before. Restore partition pruning and detect edited rows safely.",
+    [
+      [
+        "dp600-q-0095",
+        "Detect data changes column",
+        "Reuse the OrderDate partition column",
+        "Use a separate LastModifiedDateTime audit column",
+        "Use the integer OrderID primary key",
+        "Choose a date/time column distinct from RangeStart and RangeEnd to detect updates inside existing partitions.",
+        "A separate modified timestamp column detects row changes while preserving RangeStart/RangeEnd query folding."
+      ]
+    ]
+  ],
+  [
+    "Automate semantic model lifecycle safely",
+    "A BI team manages semantic models with Power BI Desktop projects (.pbip) in Git and must promote changes through Dev, Test, and Prod without breaking downstream executive reports.",
+    [
+      [
+        "dp600-q-0013",
+        "Git integration scope",
+        "Sync only one report per Git repository",
+        "Bind the workspace to a repo branch and folder with supported item definitions",
+        "Store OneLake Parquet data rows directly in Git",
+        "Git tracks item metadata and definitions, not raw table rows.",
+        "Workspace Git integration maps a branch and subfolder to supported Fabric item definitions."
+      ],
+      [
+        "dp600-q-0016",
+        "Deployment validation",
+        "Skip Test and overwrite Production directly",
+        "Configure deployment rules for stage-specific data sources and inspect downstream impact",
+        "Edit Production connection strings by hand after every release",
+        "Preserve stage isolation and check dependents before promoting.",
+        "Deployment rules rebind connections per stage while impact analysis flags downstream reports."
+      ]
+    ]
+  ],
+  [
+    "Refactor slow page and VertiPaq footprint",
+    "A 26-visual finance report lags for five seconds per interaction and its 60-million-row Import model consumes 8.5 GB of RAM due to unused GUIDs, millisecond timestamps, and Auto date/time bloat. Optimize both layers.",
+    [
+      [
+        "dp600-q-0084",
+        "Performance Analyzer Other duration",
+        "Rewrite every DAX measure first",
+        "Consolidate visuals on the page to reduce thread contention",
+        "Disable custom report themes",
+        "Other measures queueing time behind competing visuals on the same page.",
+        "Trimming redundant visuals clears the execution queue and immediately lowers visual wait times."
+      ],
+      [
+        "dp600-q-0085",
+        "VertiPaq reduction actions",
+        "Convert numbers to text and keep Auto date/time enabled",
+        "Drop unused GUID, split Date and Hour, and use one marked Date table",
+        "Add formatted string calculated columns for every timestamp",
+        "Reduce high-cardinality columns and hidden per-column calendar tables.",
+        "Removing GUIDs, lowering timestamp precision, and disabling Auto date/time cuts dictionary and segment RAM sharply."
+      ]
+    ]
+  ],
+  [
+    "Deliver an enterprise Direct Lake analytics platform",
+    "You are rolling out a cross-domain Fabric analytics solution: analysts need least-privilege Spark and Lakehouse access, raw warehouse data must be cleaned safely, KQL telemetry must stay fast, and the serving model must combine multi-source Delta tables without SQL endpoint fallback.",
+    [
+      [
+        "dp600-q-0001",
+        "Minimum workspace role",
+        "Viewer",
+        "Contributor",
+        "Admin",
+        "Select the lowest role that allows creating and running notebooks and Lakehouse items without managing workspace permissions.",
+        "Contributor grants item authoring and execution without exposing Admin permission management."
+      ],
+      [
+        "dp600-q-0062",
+        "KQL time-series filtering",
+        "Search across all columns before filtering timestamps",
+        "Apply strict time-range and indexed column where filters before summarizing",
+        "Project all raw columns into a single string first",
+        "Push selective filters as early as possible in the KQL pipe.",
+        "Filtering timestamp and key columns first shrinks the scanned extent set before aggregation."
+      ],
+      [
+        "dp600-q-0086",
+        "Storage Engine DAX predicate",
+        "CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))",
+        "CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))",
+        "SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])",
+        "Avoid iterating the full expanded fact table and preserve active slicers.",
+        "KEEPFILTERS on a direct column predicate scans one dictionary and intersects with user slicers."
+      ],
+      [
+        "dp600-q-0092",
+        "Multi-source Direct Lake mode",
+        "Direct Lake on SQL analytics endpoint",
+        "Direct Lake on OneLake",
+        "Import with Auto date/time",
+        "Choose the Direct Lake mode that spans multiple Fabric items and avoids SQL endpoint DirectQuery fallback.",
+        "Direct Lake on OneLake reads Delta tables directly across Fabric items without SQL endpoint fallback."
+      ]
+    ]
+  ]
+]

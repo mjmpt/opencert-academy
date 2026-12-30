@@ -1,0 +1,51 @@
+---
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Fabric administrator disables the tenant setting `Users can create Fabric items` for a specific F64 capacity during a governance audit. Shortly afterward, a Lakehouse shortcut reading an exported Finance Import semantic model stops receiving updated rows even though scheduled refreshes succeed.
+question: Why did Delta exports stop updating?
+options:
+- id: a
+  text: Disabling `Users can create Fabric items` stops both new and currently configured semantic models from exporting Import tables to OneLake.
+- id: b
+  text: OneLake shortcuts expire automatically after 24 hours when linked to semantic models.
+- id: c
+  text: Finance must switch the capacity from F64 to Power BI Pro for exports to resume.
+- id: d
+  text: Scheduled refreshes never update OneLake exports; only XMLA script runs trigger them.
+answer:
+- a
+explanation:
+  correct: The `Users can create Fabric items` setting governs production Fabric features including OneLake integration at organization or capacity scope. Disabling it stops already-configured models from exporting.
+  wrong:
+    b: OneLake shortcuts do not expire after 24 hours.
+    c: Power BI Pro does not support semantic model OneLake integration.
+    d: Both manual and scheduled semantic model refreshes trigger OneLake Delta exports.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

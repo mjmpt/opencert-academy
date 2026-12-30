@@ -1,0 +1,50 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A semantic modeler wants to test a revised version of an existing measure `'Sales'[Gross Margin %]` against the current production formula across all product categories before saving the change into the Power BI semantic model.
+question: What is the cleanest approach using DAX query view?
+options:
+- id: a
+  text: Overwrite the measure in the model first, refresh all tables, and manually compare screenshots of a report matrix.
+- id: b
+  text: Declare the candidate formula inside a `DEFINE MEASURE` block, compare both side-by-side inside `EVALUATE SUMMARIZECOLUMNS(...)`, and update the model only after values reconcile.
+- id: c
+  text: Create a calculated table containing duplicated fact rows for every product category and run a SQL query against it.
+- id: d
+  text: Run `EVALUATE [Gross Margin %]` directly without any table constructor or `DEFINE` block.
+answer:
+- b
+explanation:
+  correct: A query-scoped `DEFINE MEASURE` block lets the modeler test candidate DAX logic without altering the live model until verified, and `SUMMARIZECOLUMNS` displays old and candidate outputs together for exact row-level reconciliation.
+  wrong:
+    a: Modifying the production measure before validating risks breaking live reports and requires no table refresh.
+    c: Duplicating fact rows into a calculated table wastes memory and does not compare candidate versus production measure syntax.
+    d: '`EVALUATE` requires a table expression, so passing a bare scalar measure name fails with a syntax error.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

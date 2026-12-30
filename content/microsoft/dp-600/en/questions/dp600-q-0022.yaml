@@ -1,0 +1,48 @@
+id: dp600-q-0022
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data architect edits a `.pbids` file manually in a text editor to help junior report authors connect Power BI Desktop to both a Fabric Warehouse and a SharePoint list in a single launch. When an author opens the file, Power BI Desktop throws an error.
+question: Why did opening the edited `.pbids` file fail?
+options:
+- id: a
+  text: A `.pbids` file supports only a single data source; defining multiple data sources results in an error.
+- id: b
+  text: A `.pbids` file requires plaintext user passwords to be hardcoded inside the JSON file.
+- id: c
+  text: A `.pbids` file cannot specify `mode` as `DirectQuery` or `Import`.
+- id: d
+  text: A `.pbids` file can only be exported from Fabric notebooks, never edited in a text editor.
+answer:
+- a
+explanation:
+  correct: Power BI `.pbids` connection files support strictly one data source per file; specifying two or more data sources in the connections array triggers an error.
+  wrong:
+    b: '`.pbids` files never store authentication credentials; users authenticate interactively when opening the file.'
+    c: '`.pbids` files optionally accept `mode` set to `DirectQuery` or `Import` (prompting the user if omitted).'
+    d: Exporting from Power BI Desktop is recommended, though editing or creating valid `.pbids` JSON in a text editor is supported.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+  - the pbids file doesn't include authentication information
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

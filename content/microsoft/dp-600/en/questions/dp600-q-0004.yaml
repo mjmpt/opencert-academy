@@ -1,0 +1,48 @@
+id: dp600-q-0004
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization secures a Fabric lakehouse using OneLake security roles that restrict access to specific folders and Delta tables. A security reviewer audits how workspace role membership interacts with those data-plane roles.
+question: Which two statements accurately describe OneLake security role enforcement? (Choose two.)
+options:
+- id: a
+  text: OneLake security roles primarily restrict users in the Viewer role or users granted item-level Read permission.
+- id: b
+  text: OneLake security roles override workspace Admin and Member roles and block them from reading restricted tables.
+- id: c
+  text: Workspace Admins and Members can define granular OneLake security roles scoped to folders, tables, rows, and columns.
+- id: d
+  text: Users who belong to a Viewer group and a Contributor group simultaneously are downgraded to the Viewer role for least privilege.
+answer:
+- a
+- c
+explanation:
+  correct: OneLake security acts on the data plane to govern Viewers and users with explicit Read permissions, while workspace Admins and Members define those roles scoped down to folders, tables, rows, and columns.
+  wrong:
+    b: Admins, Members, and Contributors already hold data access across the workspace and are not restricted by OneLake security roles.
+    d: Workspace role evaluation grants the highest permission across all groups a user belongs to, so the user acts as a Contributor, not a Viewer.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - mainly viewers or users with read permission
+  - scoped to folders, tables, rows, and columns
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake security lets members of the workspace admin and workspace member roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

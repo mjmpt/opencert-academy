@@ -1,0 +1,51 @@
+---
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance team wants to expose curated tables from an existing Power BI Import semantic model as Delta tables in OneLake so data scientists can read them from a PySpark notebook.
+question: Which TWO requirements must be satisfied for OneLake integration to export those Delta tables? (Choose two.)
+options:
+- id: a
+  text: The workspace must run on a Power BI Premium (P) or Microsoft Fabric (F) capacity SKU.
+- id: b
+  text: At least one manual or scheduled semantic model refresh must run after toggling OneLake integration On.
+- id: c
+  text: All tables in the semantic model must use DirectQuery storage mode.
+- id: d
+  text: The workspace must be assigned to a Premium Per User (PPU) license.
+answer:
+- a
+- b
+explanation:
+  correct: Semantic model OneLake integration requires a Power BI Premium P or Fabric F SKU (not Pro, PPU, or A/EM) and exports Import tables as Delta files only when a manual or scheduled refresh executes.
+  wrong:
+    c: OneLake integration exports Import model tables loaded into memory, not DirectQuery-only tables.
+    d: Premium Per User (PPU) does not support semantic model OneLake integration.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

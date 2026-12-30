@@ -1,0 +1,49 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analytics engineer works inside a Fabric workspace monitoring application telemetry stored in an Eventhouse KQL database alongside error logs stored in an Azure Monitor Log Analytics workspace.
+question: Which Fabric Real-Time Intelligence item lets the engineer execute cross-service KQL queries across both the Eventhouse and the Azure Monitor Log Analytics workspace?
+options:
+- id: a
+  text: Visual query editor
+- id: b
+  text: KQL queryset
+- id: c
+  text: Semantic model XMLA endpoint
+- id: d
+  text: DAX query view
+answer:
+- b
+explanation:
+  correct: A KQL queryset in Fabric Real-Time Intelligence runs KQL queries against Eventhouse/KQL databases and directly supports cross-service queries against Azure Monitor Log Analytics workspaces and Application Insights resources.
+  wrong:
+    a: The visual query editor connects to Fabric Warehouses, SQL analytics endpoints, and mirrored databases using Power Query diagram view, not Azure Monitor Log Analytics.
+    c: The XMLA endpoint serves Power BI semantic model queries and metadata management, not KQL cross-service queries.
+    d: DAX query view executes DAX queries against a Power BI semantic model, not Azure Monitor Log Analytics.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

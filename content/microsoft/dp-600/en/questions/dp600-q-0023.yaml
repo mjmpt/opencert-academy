@@ -1,0 +1,48 @@
+id: dp600-q-0023
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central BI team maintains one standardized `GlobalSales` semantic model in a Core BI workspace and wants report authors across Finance, Marketing, and Operations workspaces to build their own reports on top of it as a single source of truth.
+question: Which two controls help govern and enable safe reuse of that shared semantic model across workspaces? (Choose two.)
+options:
+- id: a
+  text: Grant the `Build` permission on `GlobalSales` to authorized report authors so they can create new reports against it.
+- id: b
+  text: Certify or promote `GlobalSales` so report creators can discover it as a trustworthy, authoritative model.
+- id: c
+  text: Copy the semantic model's `.pbix` file into every department workspace and schedule independent refreshes.
+- id: d
+  text: Embed shared admin credentials inside a `.pbids` file and email it to all department analysts.
+answer:
+- a
+- b
+explanation:
+  correct: Shared semantic models rely on the `Build` permission to control who can author new reports against the model, and on endorsement (Certified or Promoted) so report authors can identify high-quality authoritative models across workspaces.
+  wrong:
+    c: Duplicating `.pbix` models across workspaces creates drift, duplicate KPI definitions, and redundant refresh load.
+    d: '`.pbids` files cannot store credentials and do not expose centralized enterprise semantic models across workspaces.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces
+  title: Introduction to semantic models across workspaces (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model creators can control who has access to their data by using the build permission
+  - certify or promote semantic models so others can discover them
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

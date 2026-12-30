@@ -1,0 +1,49 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: In a single Fabric workspace, `dw_sales` is a Data Warehouse holding `dbo.fact_sales`, and `lh_crm` is a Lakehouse whose SQL analytics endpoint exposes `dbo.dim_customer`. An analyst wants one T-SQL query returning customer segments joined with sales totals without copying `dim_customer` into `dw_sales`.
+question: How should the analyst reference both tables in a T-SQL query executed in `dw_sales`?
+options:
+- id: a
+  text: Create a SQL Server synonym in `dw_sales` pointing to `lh_crm.dbo.dim_customer`.
+- id: b
+  text: Use three-part naming (`lh_crm.dbo.dim_customer`) in a cross-database `JOIN`, ensuring the caller has read permission on both items.
+- id: c
+  text: Enable a linked server between `dw_sales` and `lh_crm` using `sp_addlinkedserver`.
+- id: d
+  text: Use `OPENROWSET` with the OneLake HTTPS URL of the Lakehouse Delta folder inside `dw_sales`.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse and SQL analytics endpoints in the same workspace support cross-database T-SQL queries using standard three-part naming (`database.schema.table`) when the caller holds read permissions on both items.
+  wrong:
+    a: Synonyms are not supported in Fabric Data Warehouse.
+    c: Linked servers (`sp_addlinkedserver`) are SQL Server constructs not required or supported for same-workspace Fabric cross-database queries.
+    d: While `OPENROWSET` targets external files in specific scenarios, direct cross-database querying between same-workspace items uses three-part naming against the SQL analytics endpoint.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

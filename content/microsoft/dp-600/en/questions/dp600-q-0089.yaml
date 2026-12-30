@@ -1,0 +1,47 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric analytics engineer configures a Direct Lake semantic model over a 500-million-row Lakehouse Delta table. Management asks how refreshing the Direct Lake model differs from a scheduled Import refresh and when column data actually enters memory.
+question: Which statement accurately describes framing and transcoding in Direct Lake?
+options:
+- id: a
+  text: A Direct Lake refresh (framing) updates only metadata pointers to Delta table versions in seconds, and columns are loaded into VertiPaq memory on demand (transcoding) when queried.
+- id: b
+  text: Framing copies every row from OneLake into a permanent Import cache during the scheduled refresh window so no queries touch Parquet files afterward.
+- id: c
+  text: Transcoding converts every DAX measure into T-SQL and stores query results inside the SQL analytics endpoint warehouse.
+- id: d
+  text: Direct Lake requires full `ProcessFull` row reloads nightly because columns cannot be evicted or reloaded from OneLake automatically.
+answer:
+- a
+explanation:
+  correct: In Direct Lake, framing is a fast, low-cost metadata operation that points the semantic model at the latest Delta Lake transaction log version without copying table rows. Transcoding loads only the specific columns requested by queries from Delta Parquet files into VertiPaq memory on demand, and idle columns can be evicted and reloaded later under memory pressure.
+  wrong:
+    b: Copying every row during refresh describes Import mode, not Direct Lake framing.
+    c: Transcoding reads Delta Parquet columns directly into VertiPaq in-memory structures rather than translating DAX to T-SQL.
+    d: Direct Lake supports automatic or programmatic metadata framing and automatic eviction/re-loading of columns without nightly full row reloads.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

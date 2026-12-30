@@ -1,0 +1,47 @@
+id: dp600-q-0096
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A telecom company manages a 15 GB Import semantic model with incremental refresh (`Archive: 5 Years`, `Refresh: 3 Days`, and `Detect data changes` on `ModifiedUTC`). Finance posts a retroactive correction to 200 invoices dated **18 months ago** (`InvoiceDate` is 18 months old; `ModifiedUTC` is today). The team needs to load those corrected invoices without reloading all 5 years of history."
+question: Why will the next scheduled incremental refresh miss the corrected invoices, and what is the most efficient way to refresh them?
+options:
+- id: a
+  text: Scheduled incremental refresh checks `Detect data changes` only across the 3-day rolling refresh window, not archived partitions; trigger a targeted XMLA or Enhanced Refresh REST API refresh for only the affected historical partition (for example, `2025Q2`).
+- id: b
+  text: '`Detect data changes` ignores updates after 10 GB; download the `.pbix` file from the service, refresh locally in Desktop, and re-publish over the model.'
+- id: c
+  text: Run a full `ProcessFull` refresh on the entire model nightly so archived partitions remain synchronized automatically.
+- id: d
+  text: Convert the table to Direct Lake on OneLake and keep the Power BI `RangeStart`/`RangeEnd` policy attached so Power BI updates the single quarter automatically.
+answer:
+- a
+explanation:
+  correct: Scheduled incremental refresh (including `Detect data changes`) evaluates only partitions inside the rolling refresh window (`3 Days`), leaving the 5-year historical archive untouched. Using the **XMLA write endpoint** (SSMS/Tabular Editor) or **Power BI Enhanced Refresh REST API** lets you target and refresh just the single historical partition containing the corrected invoices (`2025Q2`) without touching the rest of the 15 GB model.
+  wrong:
+    b: Once an incremental refresh model exceeds 10 GB or uses service-managed partitions, downloading the `.pbix` is unsupported, and re-publishing overwrites service partitions.
+    c: Running a full reload on all 5 years wastes capacity compute and risks refresh timeouts when only one historical partition changed.
+    d: Direct Lake semantic models do not use Power BI incremental refresh policies or model table partitions (`RangeStart`/`RangeEnd`).
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - xml for analysis (xmla) endpoint
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model connectivity and management with the xmla endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+---
+id: dp600-q-0031
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analyst connects SQL Server Management Studio (SSMS) to the SQL analytics endpoint of a Fabric Lakehouse and executes `UPDATE dbo.DimCustomer SET Segment = 'Enterprise' WHERE CustomerId = 4021;`. The statement fails.
+question: What is the root cause of the failure, and how should the team resolve it?
+options:
+- id: a
+  text: The SQL analytics endpoint is read-only for base Delta table data; perform writes via Spark, Dataflow Gen2, a pipeline, or move the table to a Warehouse.
+- id: b
+  text: SSMS cannot connect to any Fabric SQL endpoint; only the web editor allows UPDATE statements on lakehouses.
+- id: c
+  text: Delta Lake tables do not support updating existing rows in any Fabric compute engine.
+- id: d
+  text: The analyst needs to create a second OneLake instance for writable tables.
+answer:
+- a
+explanation:
+  correct: A Lakehouse SQL analytics endpoint exposes a read-only T-SQL surface over Delta tables. Write modifications must run in Spark, pipelines, Dataflow Gen2, or inside a Fabric Data Warehouse.
+  wrong:
+    b: The web query editor enforces the exact same read-only restriction on a Lakehouse SQL analytics endpoint.
+    c: Delta Lake supports ACID updates natively via Spark (and Fabric Warehouse supports T-SQL UPDATE/MERGE).
+    d: Every Fabric tenant has exactly one OneLake instance; you cannot create a second OneLake.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

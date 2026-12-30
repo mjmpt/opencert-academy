@@ -1,0 +1,47 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance team maintains 25 base KPIs and plans to add a calculation group named `Time Intelligence` containing `Current`, `YTD`, `PY`, and `YoY %` calculation items. Several legacy Power BI reports built on the same semantic model currently display visuals created by dragging raw numeric columns into chart wells without explicit measures.
+question: Which model change occurs automatically when the first calculation group is added, and which DAX function serves as the placeholder inside each calculation item?
+options:
+- id: a
+  text: DirectQuery fallback is disabled, and `SELECTEDVALUE()` acts as the measure placeholder.
+- id: b
+  text: Implicit measures are discouraged (`discourageImplicitMeasures = true`), and `SELECTEDMEASURE()` acts as the measure placeholder.
+- id: c
+  text: Auto date/time is turned off automatically, and `SELECTEDMEASURENAME()` returns the numeric measure value.
+- id: d
+  text: Row-level security is bypassed for calculation items, and `CALCULATE()` replaces the base measure automatically without a placeholder.
+answer:
+- b
+explanation:
+  correct: Adding the first calculation group automatically sets `discourageImplicitMeasures = true` on the semantic model so users must use explicit measures instead of raw dragged numeric columns (which can break legacy visuals using implicit sums). Inside each calculation item, `SELECTEDMEASURE()` acts as the placeholder referencing whichever measure is evaluated in context.
+  wrong:
+    a: Calculation groups do not control DirectQuery fallback, and `SELECTEDVALUE()` returns a column value rather than intercepting a measure.
+    c: Adding a calculation group does not modify Auto date/time settings, and `SELECTEDMEASURENAME()` returns the measure's text name rather than its value.
+    d: Calculation groups respect RLS rules, and calculation items require `SELECTEDMEASURE()` to reference the active measure dynamically.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0013
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analytics team organizes lakehouses, notebooks, and semantic models inside nested folders in a Microsoft Fabric workspace and connects that workspace to a Git repository.
+question: How does Microsoft Fabric Git integration handle workspace scope and subfolder structure inside the repository?
+options:
+- id: a
+  text: Git integration operates at the workspace level and preserves workspace subfolders in the Git repository.
+- id: b
+  text: Git integration binds separately to each individual notebook and flattens all subfolders into the repository root.
+- id: c
+  text: Git integration tracks table data rows inside Delta tables while ignoring notebook definitions.
+- id: d
+  text: Git integration supports exporting changes to Git but cannot update a workspace back from a Git branch.
+answer:
+- a
+explanation:
+  correct: Fabric Git integration operates at the workspace level so developers version supported workspace items together in one process, preserving workspace subfolders inside the connected Git repository.
+  wrong:
+    b: Integration is scoped to the workspace, not individual notebooks, and preserves subfolder hierarchy.
+    c: Git versions item definitions and metadata, not table row data stored in OneLake Delta tables.
+    d: Git sync supports both committing workspace changes to Git and updating a workspace from Git.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+  - preserved in the git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - git sync supports both committing workspace changes to git and updating a workspace from git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

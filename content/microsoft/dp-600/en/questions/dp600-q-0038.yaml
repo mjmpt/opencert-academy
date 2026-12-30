@@ -1,0 +1,57 @@
+---
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team streams 50,000 events per second into an Eventhouse KQL database. Data scientists want only the aggregated `HourlyAlerts` table available in OneLake as a Delta table for PySpark training, without exposing raw high-volume debug logs.
+question: How should the engineer configure OneLake availability, and what latency behavior should the team expect?
+options:
+- id: a
+  text: Enable OneLake availability at the table level on `HourlyAlerts` only; expect slight adaptive batching delay compared with live KQL queries.
+- id: b
+  text: Enable OneLake availability across the entire tenant and expect zero latency difference from live KQL extents.
+- id: c
+  text: Write a daily CSV export from the KQL queryset into the Eventhouse Files folder.
+- id: d
+  text: Disable KQL retention policies so OneLake keeps Delta data permanently without billing.
+answer:
+- a
+explanation:
+  correct: OneLake availability can be enabled at either database or table level. Adaptive batching groups streaming data into optimized Parquet/Delta files, so OneLake reads trail sub-second KQL queries slightly.
+  wrong:
+    b: OneLake availability is configured per KQL database or table (not tenant-wide) and uses adaptive batching rather than synchronous zero-delay writes.
+    c: Manual or scripted CSV exports duplicate storage management and bypass native Delta OneLake integration.
+    d: OneLake availability honors the KQL database retention policy automatically; disabling retention unnecessarily bloats operational storage.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

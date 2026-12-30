@@ -1,0 +1,47 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Server Timings for a slow matrix breaking down 2,500 SKUs across 400 stores reveal two issues in a measure written as `SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount] * 0.95, 'Sales'[Amount])) + 0`. Multiple `CallbackDataID` annotations appear in the Storage Engine query plan, and memory spikes sharply during visual rendering.
+question: Which combined refactor eliminates both the `CallbackDataID` callbacks and the unnecessary matrix cell explosion?
+options:
+- id: a
+  text: Replace `IF` with `SWITCH` inside `SUMX` and replace `+ 0` with `COALESCE(..., 0)`.
+- id: b
+  text: Split the measure into two pure Storage Engine `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` variables combined after aggregation, and remove `+ 0` so empty combinations remain `BLANK()`.
+- id: c
+  text: Wrap the entire `SUMX` expression inside `FILTER('Sales', ...)` and keep `+ 0` to stabilize row counts.
+- id: d
+  text: Convert `'Sales'[Amount]` to a calculated column and add `DISTINCTCOUNT('Sales'[Channel])` to the outer return expression.
+answer:
+- b
+explanation:
+  correct: Moving conditional branching out of the row-level `SUMX` into two separate `CALCULATE(SUM(...), KEEPFILTERS(...))` variables lets the parallel Storage Engine compute each bucket natively without triggering single-threaded Formula Engine callbacks (`CallbackDataID`). Removing `+ 0` restores VertiPaq's non-empty optimization so empty `(SKU, Store)` pairs are skipped instead of materializing 1,000,000 cells.
+  wrong:
+    a: '`SWITCH` inside `SUMX` still triggers row-level Formula Engine callbacks, and `COALESCE(..., 0)` has the same non-empty explosion problem as `+ 0`.'
+    c: Wrapping with `FILTER('Sales', ...)` adds expanded-table materialization overhead while `+ 0` continues forcing empty cell generation.'
+    d: Moving the calculation to a calculated column wastes RAM without addressing the `+ 0` sparse matrix explosion, and `DISTINCTCOUNT` adds unrelated deduplication work.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

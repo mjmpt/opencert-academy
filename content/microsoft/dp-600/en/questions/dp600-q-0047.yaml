@@ -1,0 +1,51 @@
+---
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer writing T-SQL inside `FinanceWH` needs to enrich orders stored in `SalesLakehouse.dbo.raw_orders` with wholesale costs in `FinanceWH.dbo.dim_product_cost`. New SKUs occasionally arrive in orders before Finance adds their cost record, and those orders must NOT disappear from revenue totals.
+question: Which query pattern should the engineer use?
+options:
+- id: a
+  text: A `LEFT JOIN` referencing `SalesLakehouse.dbo.raw_orders` via three-part naming so unmatched SKUs remain with `NULL` cost.
+- id: b
+  text: An `INNER JOIN` after duplicating `raw_orders` manually into CSV files.
+- id: c
+  text: A `CROSS JOIN` filtering where `sku IS NULL`.
+- id: d
+  text: A `UNION` combining order IDs and cost amounts vertically.
+answer:
+- a
+explanation:
+  correct: Three-part naming queries the Lakehouse directly inside OneLake with no duplicate copy, and LEFT JOIN keeps every order row even when a matching wholesale cost is not yet populated.
+  wrong:
+    b: INNER JOIN silently drops orders for newly launched SKUs missing from `dim_product_cost`, understating revenue.
+    c: CROSS JOIN creates a Cartesian product and does not match orders to costs.
+    d: UNION stacks rows vertically rather than enriching order columns horizontally with cost lookups.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

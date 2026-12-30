@@ -1,0 +1,51 @@
+---
+id: dp600-q-0039
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analytics engineer wants to create a reusable T-SQL object in Fabric Data Warehouse that accepts `@StartDate` and `@RegionCode` parameters and can be joined directly inside a caller's `FROM` clause or `CROSS APPLY`.
+question: Which SQL object should the engineer create?
+options:
+- id: a
+  text: A standard view
+- id: b
+  text: An inline table-valued function (iTVF)
+- id: c
+  text: A stored procedure
+- id: d
+  text: A synonym
+answer:
+- b
+explanation:
+  correct: An inline table-valued function accepts parameters and returns a table expression that callers can reference directly in FROM, JOIN, or CROSS APPLY clauses.
+  wrong:
+    a: Standard SQL views cannot accept runtime parameters.
+    c: Stored procedures are invoked with EXEC and cannot be joined directly inside a FROM clause.
+    d: Synonyms are not supported in Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql?view=fabric
+  title: CREATE FUNCTION (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create function
+  - table-valued
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=fabric
+  title: CREATE VIEW (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create view
+  - virtual table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

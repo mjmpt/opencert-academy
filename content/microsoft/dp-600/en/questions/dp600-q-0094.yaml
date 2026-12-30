@@ -1,0 +1,47 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are setting up incremental refresh on an Import fact table `FactSales` in Power BI Desktop. When you open the Incremental refresh dialog, Power BI displays a message stating that parameters must be set up before you can define the policy.
+question: Which parameter names, data type, and filter boundary logic must you create in Power Query Editor?
+options:
+- id: a
+  text: '`StartDate` and `EndDate` as `Date` type, filtering with `>= StartDate and <= EndDate`.'
+- id: b
+  text: '`RangeStart` and `RangeEnd` (case-sensitive) as `Date/Time` type, filtering with one inclusive and one exclusive bound (such as `>= RangeStart and < RangeEnd`).'
+- id: c
+  text: '`rangestart` and `rangeend` (all lowercase) as `Text` type, filtering with `<> rangestart`.'
+- id: d
+  text: '`PartitionStart` and `PartitionEnd` as `Whole Number` type, filtering by year integer.'
+answer:
+- b
+explanation:
+  correct: Power BI incremental refresh requires two Power Query parameters with the exact case-sensitive names `RangeStart` and `RangeEnd` of data type `Date/Time`. To prevent double-counting or skipping boundary midnight timestamps across adjacent partitions, filter with one inclusive bound and one exclusive bound (for example, `>= RangeStart and < RangeEnd`).
+  wrong:
+    a: '`StartDate`/`EndDate` are not recognized parameter names, and using both `>=` and `<=` duplicates midnight boundary rows across adjacent partitions.'
+    c: The parameter names are strictly case-sensitive (`RangeStart` and `RangeEnd`) and must use `Date/Time`, not `Text`.
+    d: '`PartitionStart`/`PartitionEnd` integer parameters are not recognized by Power BI incremental refresh.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

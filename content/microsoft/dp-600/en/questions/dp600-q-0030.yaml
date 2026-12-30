@@ -1,0 +1,57 @@
+---
+id: dp600-q-0030
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance engineering team is migrating 250 T-SQL stored procedures from SQL Server. Their nightly close must update a ledger header table, insert line items, and update a watermark control table atomically using T-SQL.
+question: Which TWO requirements justify choosing a Fabric Data Warehouse instead of a Lakehouse SQL analytics endpoint? (Choose two.)
+options:
+- id: a
+  text: Full T-SQL DML support including INSERT, UPDATE, DELETE, and MERGE
+- id: b
+  text: Multi-table, cross-query ACID transaction support
+- id: c
+  text: Storing raw unstructured PDF receipts inside a Files folder
+- id: d
+  text: Native Kusto Query Language (KQL) time-series ingestion
+answer:
+- a
+- b
+explanation:
+  correct: Fabric Data Warehouse delivers full read/write T-SQL DDL/DML and multi-table ACID transactions, whereas a Lakehouse SQL analytics endpoint is read-only for base Delta tables.
+  wrong:
+    c: Only a Lakehouse provides a Files folder for raw unstructured files like PDFs.
+    d: Native KQL streaming ingestion belongs to an Eventhouse KQL database, not a Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - fabric data warehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

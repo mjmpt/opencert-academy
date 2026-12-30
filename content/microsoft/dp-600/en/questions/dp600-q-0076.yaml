@@ -1,0 +1,50 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analytics engineer optimizes a slow DirectQuery semantic model whose `dim_product` table connects `1:*` to `fact_sales` over an Azure SQL database that enforces foreign key constraints guaranteeing zero orphaned `ProductKey` rows. Meanwhile, a separate modeler reports that enabling `Both` cross-filtering across two fact tables caused Power BI to mark a relationship inactive.
+question: Which statement correctly explains both situations?
+options:
+- id: a
+  text: Enabling Assume referential integrity on the DirectQuery `1:*` relationship switches SQL joins to `INNER JOIN` for faster queries; Power BI marked the second relationship inactive because bidirectional filtering created ambiguous competing filter paths.
+- id: b
+  text: Enabling Assume referential integrity only speeds up Import models; Power BI marked the relationship inactive because DirectQuery allows only one table per model.
+- id: c
+  text: Enabling Assume referential integrity automatically adds a virtual `(Blank)` row for orphan keys; Power BI marked the relationship inactive because `Single` direction is invalid on star schemas.
+- id: d
+  text: Enabling Assume referential integrity converts `1:*` relationships into `*:*`; Power BI marked the relationship inactive because `dim_product` lacks a surrogate key.
+answer:
+- a
+explanation:
+  correct: In DirectQuery `1:*` or `1:1` relationships with enforced source integrity, Assume referential integrity allows the engine to issue `INNER JOIN` instead of `LEFT OUTER JOIN`. Power BI requires deterministic filter propagation and marks a relationship inactive whenever bidirectional links introduce ambiguous competing paths between tables.
+  wrong:
+    b: Assume referential integrity is exclusively a DirectQuery setting, not an Import setting, and DirectQuery supports multi-table star schemas.
+    c: Assume referential integrity actually suppresses blank-row tolerance by using `INNER JOIN` (dropping unmatched keys if they existed), and `Single` cross-filtering is the recommended default in star schemas.
+    d: Assume referential integrity never changes cardinality to `*:*`, and inactive relationships are triggered by multiple/ambiguous paths rather than missing surrogate keys.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

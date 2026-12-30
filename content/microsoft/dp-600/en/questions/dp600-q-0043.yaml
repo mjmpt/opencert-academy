@@ -1,0 +1,51 @@
+---
+id: dp600-q-0043
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail BI team currently joins `FactSales` to `DimProduct`, which chains to `DimSubcategory`, `DimCategory`, and `DimDepartment`. Reports run slowly and business users struggle to navigate four product tables.
+question: Which dimensional modeling change best follows star schema best practices for Fabric and Power BI?
+options:
+- id: a
+  text: Denormalize subcategory, category, and department attributes into a single flat `DimProduct` dimension table.
+- id: b
+  text: Split `DimProduct` further into separate tables for color, size, and brand.
+- id: c
+  text: Merge all customer addresses and product descriptions directly into a 5-billion-row `FactSales` table.
+- id: d
+  text: Convert every column in `FactSales` to `VARCHAR(MAX)` to reduce join complexity.
+answer:
+- a
+explanation:
+  correct: Flattening snowflake hierarchies into one denormalized `DimProduct` table reduces joins, improves columnar compression/usability, and preserves star schema clarity.
+  wrong:
+    b: Adding more snowflake hops slows queries and worsens report authoring usability.
+    c: Packing wide descriptive text directly into massive fact tables bloats scans and breaks conformed dimension reuse.
+    d: Storing numeric measures and keys as VARCHAR(MAX) severely degrades storage and query performance.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,48 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team deploys a Direct Lake on SQL analytics endpoint semantic model in an F64 Fabric workspace. During user acceptance testing, queries feel slower than expected and Server Timings show `SQL` queries instead of `VertiScan`. The team wants to confirm immediately whether any table or security setting is silently triggering DirectQuery fallback.
+question: Which configuration change surfaces hidden fallback triggers as explicit errors during testing, and which object type always forces fallback on Direct Lake on SQL analytics endpoint?
+options:
+- id: a
+  text: Set `Direct Lake behavior` to `DirectQueryOnly`; semantic model OLS always forces fallback.
+- id: b
+  text: Set `Direct Lake behavior` to `DirectLakeOnly`; SQL views (or SQL-based RLS on the SQL analytics endpoint) force fallback.
+- id: c
+  text: Disable automatic framing refresh; calculated measures always force fallback to DirectQuery.
+- id: d
+  text: Enable Large semantic model storage format; V-Ordered Delta tables force fallback to SQL.
+answer:
+- b
+explanation:
+  correct: Setting the semantic model's `Direct Lake behavior` (`directLakeBehavior`) property to `DirectLakeOnly` disables silent fallback to DirectQuery so any fallback condition raises an explicit error during testing. On Direct Lake on SQL analytics endpoint, tables referencing SQL views and tables protected by SQL-based Row-Level Security (RLS) on the SQL analytics endpoint always fall back to DirectQuery.
+  wrong:
+    a: '`DirectQueryOnly` forces *every* query into DirectQuery rather than failing on fallback, and semantic model OLS works in Direct Lake without causing fallback.'
+    c: Disabling automatic framing controls when metadata snapshots update, and DAX measures evaluate in VertiPaq without forcing fallback.
+    d: V-Order accelerates Direct Lake transcoding rather than causing fallback, and Large semantic model storage format is for Import models exceeding 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

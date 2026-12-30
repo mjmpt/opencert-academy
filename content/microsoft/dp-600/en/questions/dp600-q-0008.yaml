@@ -1,0 +1,48 @@
+id: dp600-q-0008
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A semantic model architect designs object-level security (OLS) alongside row-level security (RLS) in a Power BI tabular model with relationship chain `FactSales -> DimProduct -> DimCategory`.
+question: Which two statements represent valid OLS restrictions you must honor in this semantic model? (Choose two.)
+options:
+- id: a
+  text: You cannot configure table-level OLS on `DimProduct` if doing so breaks the relationship chain between `FactSales` and `DimCategory`.
+- id: b
+  text: Assigning the same user to one role with RLS and a different role with OLS causes a query-time error.
+- id: c
+  text: 'Securing a column with `metadataPermission: "none"` still allows measures referencing that column to display values freely.'
+- id: d
+  text: OLS hides sensitive column data values while always keeping the column name visible in the field list.
+answer:
+- a
+- b
+explanation:
+  correct: Table-level OLS cannot break a relationship chain (design-time error), and combining RLS and OLS from separate roles for the same user generates a query-time error to prevent unintended data exposure.
+  wrong:
+    c: Dynamic calculations such as measures, KPIs, and detailRows that reference a secured table or column are automatically restricted.
+    d: Setting metadataPermission to none hides both the data values and the sensitive table or column name metadata.
+sources:
+- url: https://learn.microsoft.com/en-us/analysis-services/tabular-models/object-level-security?view=asallproducts-allversions
+  title: Object-level security in tabular models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - table-level security cannot be set for a model if it breaks a relationship chain
+  - row-level security and object-level security cannot be combined from different roles
+- url: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
+  title: Row-level security (RLS) with Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - define roles and rules in power bi desktop using dax filter expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

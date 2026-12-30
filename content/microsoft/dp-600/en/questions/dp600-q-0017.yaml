@@ -1,0 +1,48 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analytics organization wants developers to isolate changes in feature branches, review pull requests in Azure DevOps, merge into a shared `dev` branch connected to a Development workspace, and then promote selected items visually through Test and Production workspaces with minimal scripting.
+question: Which Fabric CI/CD release pattern directly matches those requirements?
+options:
+- id: a
+  text: Combine Git integration on the Development workspace with Fabric deployment pipelines promoting to Test and Production.
+- id: b
+  text: Export `.pbix` files weekly from Development and upload them manually into Test and Production workspaces.
+- id: c
+  text: Give every developer Admin rights in Production so they can edit notebooks directly and skip pull requests.
+- id: d
+  text: Connect all three workspaces (Development, Test, and Production) to the exact same `feature` branch simultaneously.
+answer:
+- a
+explanation:
+  correct: Option 3 in Microsoft's Fabric CI/CD guidance pairs Git integration for isolated branching and PR review in Development with Fabric deployment pipelines for visual stage comparison, selective promotion, and rule-based rollout into Test and Production.
+  wrong:
+    b: Manual `.pbix` uploads lose automated stage comparisons, deployment rules, and reliable traceability.
+    c: Direct Production editing violates change control and bypasses pull requests and staged testing.
+    d: Connecting every environment to one unmerged feature branch exposes untested developer edits directly to Production users.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,51 @@
+---
+id: dp600-q-0054
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly silver load parses string prices like `'$1,249.50'` and ISO dates from a vendor CSV file. Occasionally a corrupt row contains `'N/A'` in the price column or `'2026-13-40'` in the date column, which caused yesterday's `CAST` job to abort.
+question: Which approach prevents pipeline aborts while preserving visibility into corrupt source rows?
+options:
+- id: a
+  text: Strip `$` and `,`, convert using `TRY_CAST`/`TRY_CONVERT` (in SQL) or safe Spark casting, and route resulting `NULL` failures to a quarantine table with a reject reason.
+- id: b
+  text: Use plain `CAST` with `IGNORE ERRORS` on the CSV header.
+- id: c
+  text: Replace every malformed date silently with `1900-01-01` and drop no audit logs.
+- id: d
+  text: Leave all prices and dates stored permanently as `VARCHAR(MAX)`.
+answer:
+- a
+explanation:
+  correct: Cleaning formatting characters first and applying `TRY_CAST`/`TRY_CONVERT` (or Spark `.cast()` with null checks) avoids pipeline aborts while quarantining bad records for upstream remediation.
+  wrong:
+    b: Plain CAST fails on invalid strings when converting to typed numeric/date columns.
+    c: Silently fabricating `1900-01-01` masks upstream corruption and skews time-series analyses.
+    d: Leaving measures and dates as VARCHAR(MAX) prevents proper aggregation, sorting, and time intelligence.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - subset of t-sql data types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

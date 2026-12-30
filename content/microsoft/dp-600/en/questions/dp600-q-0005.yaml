@@ -1,0 +1,48 @@
+id: dp600-q-0005
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database engineer migrates a permission script from SQL Server into a Fabric Data Warehouse. The script fails on the line `CREATE USER [analyst@contoso.com] FROM EXTERNAL PROVIDER;`.
+question: How should the engineer provision the Microsoft Entra user's granular SQL permissions in the Fabric Data Warehouse?
+options:
+- id: a
+  text: Remove `CREATE USER` and run `GRANT` or `DENY` directly, which creates the database user automatically, then ensure the user also has workspace or item Read access to connect.
+- id: b
+  text: Switch to the master system database and run `CREATE LOGIN` before executing `CREATE USER`.
+- id: c
+  text: Execute `CREATE USER` inside a PySpark notebook attached to the warehouse instead of the SQL query editor.
+- id: d
+  text: Run `ALTER DATABASE` to enable legacy SQL authentication mode so `CREATE USER` is accepted.
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse and SQL analytics endpoints do not support explicit CREATE USER statements. Executing GRANT or DENY creates the database user automatically, though the principal still needs a workspace role or item Read permission to connect.
+  wrong:
+    b: Fabric Data Warehouse does not use SQL Server CREATE LOGIN provisioning in master for Entra users.
+    c: Spark notebooks do not bypass the T-SQL surface area restriction on warehouse database users.
+    d: Legacy SQL authentication is not supported for enabling CREATE USER in Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you can't explicitly run create user in a fabric warehouse or sql analytics endpoint
+  - fabric creates the database user automatically
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you must be an admin or member in your workspace to share an item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

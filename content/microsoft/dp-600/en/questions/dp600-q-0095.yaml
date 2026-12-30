@@ -1,0 +1,49 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After enabling incremental refresh (`Archive: 3 Years`, `Refresh: 10 Days`) on an Import table pulling from SQL Server, an engineer notices scheduled refreshes actually take *longer* than before. Meanwhile, the team wants to enable **Detect data changes** so partitions inside the 10-day window are skipped when upstream rows have not been modified."
+question: What is the most likely cause of the slower refresh, and which column must be selected for **Detect data changes**?
+options:
+- id: a
+  text: Query folding broke before the `RangeStart`/`RangeEnd` filter step, causing the full table to download for every partition; configure **Detect data changes** using a separate modified timestamp column (such as `LastModifiedDateTime`).
+- id: b
+  text: Large semantic model storage format was enabled; configure **Detect data changes** using the exact same `OrderDate` column bound to `RangeStart`/`RangeEnd`.
+- id: c
+  text: The rolling refresh window is too small (10 days); configure **Detect data changes** on an integer primary key `OrderID`.
+- id: d
+  text: Query folding is unsupported on SQL Server; disable `RangeEnd` filtering in Power Query so Power BI handles it purely in VertiPaq.
+answer:
+- a
+explanation:
+  correct: If a non-foldable Power Query step breaks query folding before the `RangeStart`/`RangeEnd` filter, Power BI pulls the entire 3-year table from SQL Server for *each* partition and filters locally, making refresh dramatically slower than a full refresh. For **Detect data changes**, select a separate date/time audit column (`LastModifiedDateTime`) distinct from the partition key column so Power BI can detect edits via `MAX(LastModifiedDateTime)`.
+  wrong:
+    b: Large semantic model storage format improves incremental refresh performance rather than slowing it, and reusing the partitioning column (`OrderDate`) cannot detect edits to existing rows inside a partition.
+    c: A 10-day refresh window is efficient, and **Detect data changes** requires a date/time column, not an integer primary key.
+    d: SQL Server fully supports query folding, and removing `RangeEnd` breaks incremental refresh partitioning.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

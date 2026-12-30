@@ -1,0 +1,51 @@
+---
+id: dp600-q-0048
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineer maintains a nightly Fabric Data Warehouse pipeline that executes `MERGE INTO gold.FactOrders` from `stg.order_updates`.
+question: Which TWO practices prevent runtime failures and unnecessary Delta file rewrites? (Choose two.)
+options:
+- id: a
+  text: Deduplicate `stg.order_updates` on the match key (`order_id`) before running `MERGE`.
+- id: b
+  text: Add a change-detection predicate on `WHEN MATCHED` so unchanged rows are not rewritten.
+- id: c
+  text: Remove the `ON` match condition so all rows update together.
+- id: d
+  text: Drop `gold.FactOrders` and recreate it as a materialized view.
+answer:
+- a
+- b
+explanation:
+  correct: Multiple source rows matching one target row cause `MERGE` to fail, so staging keys must be unique. Guarding `WHEN MATCHED` avoids rewriting identical Parquet rows, saving Fabric capacity units.
+  wrong:
+    c: T-SQL MERGE requires a valid ON predicate matching source and target rows.
+    d: Materialized views are unsupported in Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - synchronize new and changed rows
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - materialized views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

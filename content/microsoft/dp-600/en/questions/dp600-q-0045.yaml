@@ -1,0 +1,51 @@
+---
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer creates `gold.FactSales` in Fabric Data Warehouse with `PRIMARY KEY NOT ENFORCED (sales_line_id)`. A pipeline bug later executes the same daily `INSERT INTO gold.FactSales SELECT ...` batch twice.
+question: What happens when the second identical batch executes?
+options:
+- id: a
+  text: Fabric Data Warehouse rolls back the second insert with a primary key violation error.
+- id: b
+  text: The duplicate rows are inserted silently because `PRIMARY KEY` constraints are `NOT ENFORCED` metadata only.
+- id: c
+  text: The warehouse automatically converts the `INSERT` into a `MERGE` upsert.
+- id: d
+  text: The table switches automatically into read-only mode until deduplicated.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse accepts PRIMARY KEY, UNIQUE, and FOREIGN KEY constraints only with `NOT ENFORCED`. Uniqueness is not blocked at write time and must be enforced by ETL logic (such as MERGE or transactional delete-and-insert).
+  wrong:
+    a: Because constraints are NOT ENFORCED, the engine does not throw a primary key violation error.
+    c: INSERT does not implicitly convert into MERGE.
+    d: Fabric does not lock or switch tables to read-only on duplicate inserts.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

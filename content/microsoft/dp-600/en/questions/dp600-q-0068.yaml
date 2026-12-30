@@ -1,0 +1,49 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data scientist working in a Fabric Python notebook needs to pull certified monthly revenue metrics from an existing Power BI semantic model (`SalesModel`) so a forecasting script uses the exact same DAX measures as executive reports. Another engineer also needs to inspect the exact DAX query emitted by a slow card visual in Power BI Desktop.
+question: Which pair of capabilities satisfies both tasks?
+options:
+- id: a
+  text: Use Semantic Link (`evaluate_dax`) in the Fabric notebook, and use Performance Analyzer Copy query in Power BI Desktop.
+- id: b
+  text: Use the visual query editor in the Fabric notebook, and export the card visual to PDF in Power BI Desktop.
+- id: c
+  text: Query the semantic model over a KQL queryset, and enable Auto Date/Time in Power BI Desktop.
+- id: d
+  text: Use `FOR TIMESTAMP AS OF` inside the Fabric notebook, and switch the card visual to DirectQuery mode.
+answer:
+- a
+explanation:
+  correct: Semantic Link lets Fabric notebooks execute DAX queries directly against governed semantic models (`evaluate_dax`), and Performance Analyzer records report visual timings and exposes Copy query to retrieve the exact `EVALUATE` DAX query sent by the visual.
+  wrong:
+    b: The visual query editor runs against warehouses and SQL endpoints rather than Power BI semantic models, and PDF exports do not expose DAX query text.
+    c: KQL querysets target Eventhouse/KQL databases and Azure Monitor, not Power BI semantic model measures; Auto Date/Time adds hidden date tables and degrades model size.
+    d: '`FOR TIMESTAMP AS OF` is Warehouse/SQL endpoint time travel syntax, not a method to read DAX measures.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

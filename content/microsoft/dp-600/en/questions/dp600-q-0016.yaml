@@ -1,0 +1,48 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A BI engineering team deploys a warehouse, a semantic model, and four reports across Development, Test, and Production workspaces using Fabric deployment pipelines. The release requires items to deploy in a specific sequence and execute a validation action immediately after deployment.
+question: What feature should the team attach to their Fabric deployment pipeline to enforce item ordering and pre/post actions?
+options:
+- id: a
+  text: A deployment plan
+- id: b
+  text: A `.pbit` report template
+- id: c
+  text: A sensitivity label policy
+- id: d
+  text: An OneLake catalog endorsement rule
+answer:
+- a
+explanation:
+  correct: In Fabric deployment pipelines (and supported Git operations), an optional deployment plan adds explicit item deployment ordering and pre/post action steps while keeping the selected items as the deployment scope.
+  wrong:
+    b: '`.pbit` templates distribute starter report layouts without data rows, not deployment ordering inside pipelines.'
+    c: Sensitivity labels classify and protect content exports rather than controlling CI/CD execution sequences.
+    d: Endorsement badges mark item trustworthiness in discovery catalogs and do not orchestrate pipeline deployments.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0003
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workspace Admin shares a Fabric Warehouse with an external auditing group using the Share dialog and leaves all additional permission checkboxes unselected. The auditors can connect to the SQL analytics endpoint but receive permission errors when querying any table or view.
+question: Which action gives the auditors read access exclusively to `dbo.vw_AuditSummary` without exposing any other table in the warehouse?
+options:
+- id: a
+  text: Edit the Share dialog and enable ReadAll on the warehouse.
+- id: b
+  text: Keep default Read permission on the warehouse and execute `GRANT SELECT ON dbo.vw_AuditSummary` for the auditing group in T-SQL.
+- id: c
+  text: Add the auditing group to the workspace as Contributors so they can run SQL queries.
+- id: d
+  text: Edit the Share dialog and enable ReadData on the warehouse so all views become queryable.
+answer:
+- b
+explanation:
+  correct: Sharing a warehouse with no extra boxes grants default Read permission (equivalent to SQL CONNECT), allowing connection only. Granting SELECT on dbo.vw_AuditSummary in T-SQL gives least-privilege access solely to that approved view.
+  wrong:
+    a: ReadAll exposes raw Delta files and data through OneLake APIs and Spark rather than restricting access to one SQL view.
+    c: Contributor grants full authoring and read access across every item in the workspace.
+    d: ReadData grants read access to all tables and views in the warehouse via T-SQL, exposing more than dbo.vw_AuditSummary.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the equivalent of connect permissions in sql server
+  - grant access
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - manage object-level security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations engineer searches a 90-day Eventhouse table `AppLogs` for entries where the `Message` column contains the whole word `"timeout"` (regardless of capitalization) during the last 2 hours.
+question: Which KQL query returns the matching rows with the best query performance?
+options:
+- id: a
+  text: "`AppLogs | where Message contains \"timeout\" | where Timestamp >= ago(2h)`"
+- id: b
+  text: "`AppLogs | where Timestamp >= ago(2h) | where Message has \"timeout\"`"
+- id: c
+  text: "`AppLogs | where Timestamp >= ago(2h) | where Message == \"timeout\"`"
+- id: d
+  text: "`AppLogs | where Message has_cs \"Timeout\" | where Timestamp >= ago(2h)`"
+answer:
+- b
+explanation:
+  correct: Applying `Timestamp >= ago(2h)` first prunes nearly 90 days of historical data extents immediately, and `has` uses the inverted term index for case-insensitive whole-word matching on `"timeout"`.
+  wrong:
+    a: Running `contains` across 90 days before filtering time performs an expensive non-indexed substring scan over unnecessary rows.
+    c: '`==` performs a case-sensitive exact match for the entire `Message` string, missing messages that contain `"timeout"` as one word inside a sentence.'
+    d: '`has_cs` is case-sensitive (missing lowercase `"timeout"`), and filtering text before time scans excess historical data.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

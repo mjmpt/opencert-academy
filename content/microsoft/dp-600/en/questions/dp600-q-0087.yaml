@@ -1,0 +1,50 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A semantic model counts total order lines in an Import fact table where every row represents one order line with no blanks to exclude. Currently the measure reads `COUNT('Sales'[OrderLineID])`, and you want to follow Microsoft's DAX best practice and drop the unused `OrderLineID` column.
+question: Which DAX function name should replace the blank in `____('Sales')` to count table rows efficiently?
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''Sales'')` counts the rows of a table directly without scanning a specific column for blank values, following Microsoft''s DAX best practice and enabling removal of high-cardinality ID columns kept solely for counting.'
+  wrong:
+    a: '`COUNT` takes a column reference, checks each row for blanks, and does not accept a table name directly.'
+    c: '`COUNTA` counts non-blank values in a column rather than rows of a table.'
+    d: '`DISTINCTCOUNT` counts unique non-blank values inside a single column using hash deduplication, which is more expensive than counting rows.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

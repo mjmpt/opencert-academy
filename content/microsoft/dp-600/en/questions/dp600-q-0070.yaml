@@ -1,0 +1,50 @@
+id: dp600-q-0070
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analytics architect designs a semantic model in Microsoft Fabric that must combine Delta tables from TWO separate Fabric Lakehouses alongside one small Import table sourced from an external SQL Server, while ensuring queries never fall back to DirectQuery through a SQL analytics endpoint.
+question: Which Direct Lake option satisfies all three requirements?
+options:
+- id: a
+  text: Direct Lake on SQL analytics endpoint
+- id: b
+  text: Direct Lake on OneLake
+- id: c
+  text: DirectQuery with Assume referential integrity
+- id: d
+  text: Pure Import mode with framing disabled
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake supports combining Delta tables from one or more Fabric data sources, allows companion Import tables from other data sources, and does not fall back to DirectQuery via the SQL analytics endpoint.
+  wrong:
+    a: Direct Lake on SQL binds to a single SQL analytics endpoint, cannot directly add Import tables from unrelated sources in the same model, and supports fallback to DirectQuery.
+    c: DirectQuery does not meet the requirement to read OneLake Delta tables directly in Direct Lake mode without SQL analytics endpoint query pushdown.
+    d: Pure Import copies all data into VertiPaq rather than using Direct Lake, and framing applies to Direct Lake rather than Import.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake
+  - direct lake on sql
+  - fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

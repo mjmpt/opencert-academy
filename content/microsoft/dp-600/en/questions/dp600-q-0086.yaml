@@ -1,0 +1,47 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer wrote a measure over a 70-million-row Import `Sales` table as `CALCULATE([Total Sales], FILTER('Sales', 'Sales'[DiscountPct] > 0.2))`. The measure runs slowly and unexpectedly overrides an active slicer on `Product[Color]`.
+question: Which rewrite maximizes Storage Engine efficiency while preserving existing slicers on the same column and related tables?
+options:
+- id: a
+  text: '`CALCULATE([Total Sales], FILTER(ALL(''Sales''), ''Sales''[DiscountPct] > 0.2))`'
+- id: b
+  text: '`CALCULATE([Total Sales], KEEPFILTERS(''Sales''[DiscountPct] > 0.2))`'
+- id: c
+  text: '`SUMX(FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2), [Total Sales])`'
+- id: d
+  text: '`CALCULATE([Total Sales], ''Sales''[DiscountPct] > 0.2, REMOVEFILTERS(''Product''))`'
+answer:
+- b
+explanation:
+  correct: Replacing a full-table `FILTER('Sales', ...)` argument with a direct Boolean column predicate wrapped in `KEEPFILTERS('Sales'[DiscountPct] > 0.2)` avoids expanding the entire fact table (and its related dimension tables), scans only one compressed column dictionary in the Storage Engine, and intersects cleanly with any existing slicers.
+  wrong:
+    a: Passing `FILTER(ALL('Sales'), ...)` still iterates the entire expanded fact table and clears all existing filters on `'Sales'` and related dimensions.
+    c: Wrapping `[Total Sales]` inside `SUMX(FILTER('Sales', ...))` forces row-by-row context transition across millions of rows and severely degrades performance.
+    d: Adding `REMOVEFILTERS('Product')` explicitly wipes out the user's `Product[Color]` slicer instead of preserving it.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

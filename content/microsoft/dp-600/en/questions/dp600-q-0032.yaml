@@ -1,0 +1,51 @@
+---
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An industrial manufacturer collects 180,000 sensor telemetry JSON events per second from factory robots and needs sub-second interactive filtering, anomaly alerts, and free-text log search across recent operational windows.
+question: Which Fabric data store should serve as the primary destination for these events?
+options:
+- id: a
+  text: Eventhouse (KQL database)
+- id: b
+  text: Fabric Data Warehouse using hourly COPY INTO
+- id: c
+  text: Power BI Import semantic model with DirectQuery disabled
+- id: d
+  text: Dataflow Gen2 staging table
+answer:
+- a
+explanation:
+  correct: An Eventhouse with KQL databases is purpose-built for high-velocity streaming telemetry, nested JSON, free-text indexing, and sub-second interactive time-series analytics.
+  wrong:
+    b: Hourly batch Warehouse loads introduce excessive latency and lack KQL streaming ingestion and indexing.
+    c: An Import semantic model refreshes on schedules and cannot ingest 180,000 JSON events per second in real time.
+    d: Dataflow Gen2 is designed for batch Power Query transformations rather than high-throughput event ingestion.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

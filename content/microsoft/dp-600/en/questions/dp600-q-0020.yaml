@@ -1,0 +1,48 @@
+id: dp600-q-0020
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A semantic model engineer on a brand-new Fabric F64 capacity successfully queries model measures and DMVs using DAX Studio through the XMLA endpoint, but receives an error when attempting to deploy a new calculation group from Tabular Editor.
+question: Which capacity-level setting change is required to allow Tabular Editor deployments over the XMLA endpoint?
+options:
+- id: a
+  text: Change the XMLA Endpoint workload setting from the default Read Only mode to Read Write.
+- id: b
+  text: Change the XMLA Endpoint workload setting from Off to Read Only.
+- id: c
+  text: Disable TLS encryption on the XMLA endpoint connection string.
+- id: d
+  text: Convert the workspace semantic model into a `.pbids` connection file before deploying.
+answer:
+- a
+explanation:
+  correct: By default, Fabric enables Read Only XMLA connectivity, permitting queries against data, metadata, events, and schema. Deploying calculation groups or modifying metadata via Tabular Editor requires changing the capacity XMLA Endpoint setting to Read Write.
+  wrong:
+    b: Read Only is already the default (allowing DAX Studio queries) and blocks metadata writes.
+    c: Data sent over the XMLA protocol is always fully encrypted; disabling encryption is neither supported nor needed.
+    d: '`.pbids` files point Power BI Desktop to a single data source and cannot enable XMLA writes.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - by default, read-only connectivity using the endpoint is enabled
+  - read-write operations using the endpoint can be enabled
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - release process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

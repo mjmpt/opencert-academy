@@ -1,0 +1,51 @@
+---
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supply chain team wants a Fabric pipeline to execute immediately whenever an external supplier uploads a new Parquet file into a OneLake Files folder, instead of running on a polling schedule every 10 minutes.
+question: Which capability provides the native file-creation event stream inside Fabric without custom polling code?
+options:
+- id: a
+  text: OneLake events listed under Microsoft sources in the Real-Time hub
+- id: b
+  text: Endorsement badges under the OneLake catalog Govern tab
+- id: c
+  text: A Dataflow Gen2 scheduled every minute
+- id: d
+  text: Cross-database T-SQL polling in a Warehouse stored procedure
+answer:
+- a
+explanation:
+  correct: The Real-Time hub automatically surfaces first-party Microsoft sources including OneLake events (such as file created, renamed, or deleted), enabling event-driven pipeline triggers.
+  wrong:
+    b: Endorsements label trusted items for governance and do not emit file-arrival events.
+    c: A one-minute scheduled dataflow still polls unnecessarily and wastes capacity units.
+    d: A stored procedure scheduled or looped to poll storage does not provide native event-driven activation.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,50 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An Import semantic model has grown to 9 GB because a fact table contains a high-cardinality millisecond `EventTimestamp` column and six unused ETL audit hash columns.
+question: Which TWO actions actually reduce VertiPaq memory consumption inside the semantic model? (Select two.)
+options:
+- id: a
+  text: Remove the six unused ETL audit hash columns in the source view or Power Query before loading.
+- id: b
+  text: Hide the six unused ETL audit hash columns in Power BI Desktop Report view.
+- id: c
+  text: Split `EventTimestamp` into separate `Date` and rounded `Time` columns (or drop time precision if not required).
+- id: d
+  text: Enable Auto Date/Time so Power BI compresses `EventTimestamp` into hidden local date tables automatically.
+answer:
+- a
+- c
+explanation:
+  correct: Removing unused columns completely drops them from VertiPaq dictionaries and RAM, and splitting high-cardinality `DateTime` columns into separate low-cardinality `Date` and `Time` columns sharply reduces distinct-value storage cost.
+  wrong:
+    b: Hiding columns in Report view only cleans up the UI field list; hidden columns still consume memory and refresh time.
+    d: Auto Date/Time actually increases model memory by generating extra hidden date tables for every date/time column in the model.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

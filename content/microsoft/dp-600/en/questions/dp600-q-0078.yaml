@@ -1,0 +1,47 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An analytics team reports revenue against a custom 4-4-5 retail fiscal calendar stored in a `FiscalDate` table containing `FiscalPeriod` and an integer sort column `FiscalPeriodSeq`. Some retail stores temporarily close for entire fiscal periods, leaving gaps in sales history. The team needs a trailing three-active-period rolling average per store.
+question: Which DAX approach accurately returns the trailing three-period rolling average using the `FiscalPeriodSeq` order?
+options:
+- id: a
+  text: Use `DATESINPERIOD('FiscalDate'[FiscalPeriod], MAX('FiscalDate'[FiscalPeriod]), -3, MONTH)`.
+- id: b
+  text: Use `SAMEPERIODLASTYEAR('FiscalDate'[FiscalPeriodSeq])` inside `AVERAGEX`.
+- id: c
+  text: Use `WINDOW(-2, REL, 0, REL, ALLSELECTED('FiscalDate'[FiscalPeriod], 'FiscalDate'[FiscalPeriodSeq]), ORDERBY('FiscalDate'[FiscalPeriodSeq], ASC))` inside `AVERAGEX`.
+- id: d
+  text: Use `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))` to return all three prior rows.
+answer:
+- c
+explanation:
+  correct: '`WINDOW` returns multiple rows spanning a relative or absolute interval against any ordered relation, making it ideal for non-calendar fiscal sequences without requiring contiguous Gregorian dates. Passing `-2, REL` to `0, REL` ordered by `FiscalPeriodSeq` selects the current period and two preceding periods accurately.'
+  wrong:
+    a: '`DATESINPERIOD` requires a date column with contiguous calendar dates rather than a custom fiscal period key.'
+    b: '`SAMEPERIODLASTYEAR` shifts a Gregorian date column back one year and does not accept an integer sequence or compute a rolling three-period window.'
+    d: '`OFFSET` returns a single shifted row (or tied rows), not a three-row interval, and sorting alphabetically by text `FiscalPeriod` breaks chronological order.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

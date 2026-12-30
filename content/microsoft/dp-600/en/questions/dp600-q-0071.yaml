@@ -1,0 +1,50 @@
+id: dp600-q-0071
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A composite Power BI semantic model includes an Import historical table (`fact_sales_archive`), a DirectQuery live order table (`fact_orders_live`), and a shared `dim_store` table related to both facts. Visuals querying `fact_sales_archive` should stay entirely in memory, while visuals querying `fact_orders_live` should push joins down to the source SQL database.
+question: Which storage mode should be configured on `dim_store`?
+options:
+- id: a
+  text: Import
+- id: b
+  text: DirectQuery
+- id: c
+  text: Dual
+- id: d
+  text: Direct Lake on SQL
+answer:
+- c
+explanation:
+  correct: Dual storage mode keeps a cached in-memory copy of `dim_store` and also supports live DirectQuery pushdown, letting the engine pick the fastest execution path based on whichever fact table a visual queries.
+  wrong:
+    a: Setting `dim_store` to Import forces inefficient cross-mode limited relationships when joined to the DirectQuery `fact_orders_live` table.
+    b: Setting `dim_store` to DirectQuery triggers unnecessary SQL round-trips even when visuals only query the cached Import `fact_sales_archive` table.
+    d: Direct Lake on SQL binds to a single Fabric SQL analytics endpoint rather than balancing an Import-plus-DirectQuery composite model over an external SQL source.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dual
+  - import mode
+  - directquery
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - composite semantic model
+  - table storage modes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

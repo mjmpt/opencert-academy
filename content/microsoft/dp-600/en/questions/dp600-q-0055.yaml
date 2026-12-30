@@ -1,0 +1,49 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A business analyst uses the visual query editor in the Fabric portal to join `fact_sales` with `dim_store` and filter returns for the current quarter. The analyst wants to inspect the generated T-SQL and publish the query as a reusable object in the `analytics` schema without copying rows into a new table.
+question: Which pair of visual query editor toolbar actions meets both requirements?
+options:
+- id: a
+  text: Download Excel file and Visualize results
+- id: b
+  text: View SQL and Save as view
+- id: c
+  text: New visual query and Data preview
+- id: d
+  text: Edit SQL script and Clone table
+answer:
+- b
+explanation:
+  correct: View SQL (`View query`) displays the T-SQL translated from the diagram steps, and Save as view registers a persistent SQL view definition in the chosen schema without duplicating underlying table rows.
+  wrong:
+    a: Download Excel file exports results to a spreadsheet, and Visualize results creates a quick Power BI report; neither publishes a SQL view nor shows the generated T-SQL.
+    c: New visual query starts an empty query canvas, and Data preview displays sample rows from one table.
+    d: Clone table creates a table-level copy in T-SQL and is not a visual query editor toolbar action for publishing a view.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

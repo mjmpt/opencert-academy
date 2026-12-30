@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data analyst needs to browse raw Parquet files in Lakehouse explorer and query Delta tables directly using Apache Spark notebooks in a Microsoft Fabric workspace. The analyst does not need to delete the workspace or manage Git connections.
+question: Which minimum workspace role should be assigned to grant this analyst Spark and Lakehouse explorer read access to the lakehouse?
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: Workspace Contributor grants ReadAll permissions for OneLake APIs, Apache Spark, and Lakehouse explorer, plus authoring capabilities for notebooks and pipelines, without granting Member or Admin management actions.
+  wrong:
+    a: Viewer only grants T-SQL read capability through the TDS endpoint (ReadData); it does not grant ReadAll access to browse Lakehouse explorer files or read via Spark.
+    c: Member includes extra sharing and role-assignment rights that exceed the minimum workspace role needed here.
+    d: Admin grants full workspace deletion, Git connection, and Admin management permissions far beyond least privilege.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You run Performance Analyzer in Power BI Desktop on a slow report page containing 26 visuals. One table visual reports `DAX query: 180 ms`, `Visual display: 120 ms`, and `Other: 4,900 ms`."
+question: What does the high `Other` duration indicate, and what is the most effective first remediation?
+options:
+- id: a
+  text: The visual's DAX query is missing a `REMOVEFILTERS` call; rewrite its measures immediately.
+- id: b
+  text: The visual waited in queue behind other page visuals competing for execution threads; reduce or consolidate the number of visuals on the page.
+- id: c
+  text: The browser failed to cache the visual JSON theme file; disable custom report themes.
+- id: d
+  text: The semantic model exceeded the 10 GB standard storage format limit; move the report to a Paginated Report.
+answer:
+- b
+explanation:
+  correct: In Performance Analyzer, the `Other` category records time the visual spent waiting while other visuals executed queries or occupied threads, plus background preparation. A 4.9-second `Other` value on a 26-visual page strongly points to page-level visual contention, best fixed by consolidating cards, trimming unnecessary visuals, and moving secondary details to drill-through pages.
+  wrong:
+    a: The DAX query itself completed in only 180 ms, so rewriting its measure alone will not eliminate the 4.9-second queue wait.
+    c: Report theme JSON loading is negligible and does not cause multi-second per-visual `Other` wait times.
+    d: Performance Analyzer timing buckets diagnose visual execution contention, not a 10 GB storage format violation.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

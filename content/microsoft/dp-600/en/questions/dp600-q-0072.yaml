@@ -1,0 +1,50 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Power BI modeler refactors a wide flat table into a star schema inside a Fabric Data Warehouse before loading an Import semantic model.
+question: Which TWO characteristics accurately describe a well-designed star schema for Power BI and Fabric? (Select two.)
+options:
+- id: a
+  text: Fact tables stay tall and narrow, storing numeric measures and integer foreign keys at a single declared grain.
+- id: b
+  text: Dimension tables contain descriptive filtering attributes and flattened hierarchies linked directly to facts via single-hop relationships.
+- id: c
+  text: Fact tables duplicate full customer email addresses and street addresses on every row to avoid relationships.
+- id: d
+  text: Mixing daily store targets and individual receipt lines inside the same fact table simplifies SUM calculations.
+answer:
+- a
+- b
+explanation:
+  correct: Star schemas pair tall, narrow single-grain fact tables (foreign keys plus measures) with wide, denormalized dimension tables connected via single-hop relationships, maximizing VertiPaq compression and simplifying DAX.
+  wrong:
+    c: Duplicating descriptive text onto every fact row describes a bloated flat table rather than a star schema and degrades memory efficiency.
+    d: Mixing multiple grains in one fact table causes double-counting when users aggregate higher-grain target values across finer receipt rows.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

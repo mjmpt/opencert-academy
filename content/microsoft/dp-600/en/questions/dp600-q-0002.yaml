@@ -1,0 +1,48 @@
+id: dp600-q-0002
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analytics lead holds the Member role in a Microsoft Fabric workspace. The lead tries to connect the workspace to an Azure DevOps Git repository and create a workspace identity, but both options are unavailable.
+question: Why can the analytics lead not perform those two actions?
+options:
+- id: a
+  text: Only a workspace Admin can connect a workspace to a Git repository and create a workspace identity.
+- id: b
+  text: Only a workspace Contributor can connect a workspace to Git because Git sync is an authoring task.
+- id: c
+  text: Members must first be granted item-level Reshare permission before enabling Git integration.
+- id: d
+  text: Workspace identities require Microsoft Purview sensitivity labels to be enabled on the tenant first.
+answer:
+- a
+explanation:
+  correct: In Microsoft Fabric, connecting a workspace to a Git repository and creating a workspace identity are exclusive to the Admin workspace role, alongside deleting the workspace and managing other Admins.
+  wrong:
+    b: Contributor has fewer permissions than Member and cannot configure Git integration or workspace identities.
+    c: Reshare permission controls whether users can share items with others; it does not grant Git integration rights.
+    d: Purview sensitivity labels govern information protection and export encryption, not workspace identity creation.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create workspace identity
+  - connect workspace to a git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

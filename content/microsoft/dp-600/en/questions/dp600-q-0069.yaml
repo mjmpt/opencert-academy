@@ -1,0 +1,50 @@
+id: dp600-q-0069
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail enterprise stores a 2.5-billion-row sales Delta table in a Microsoft Fabric Lakehouse. Replicating the entire table into an Import semantic model exceeds scheduled refresh windows, yet analysts demand VertiPaq-level interactive speed and rapid visibility after each Lakehouse load completes.
+question: Which table storage mode best fits this requirement?
+options:
+- id: a
+  text: DirectQuery
+- id: b
+  text: Direct Lake
+- id: c
+  text: Import with Auto Date/Time enabled
+- id: d
+  text: Dual mode targeting an external CSV folder
+answer:
+- b
+explanation:
+  correct: Direct Lake loads Delta Parquet columns directly from OneLake into VertiPaq memory on demand without copying the entire dataset during scheduled refresh, combining fast interactive performance with rapid framing updates.
+  wrong:
+    a: DirectQuery pushes live SQL queries on every visual interaction, adding latency and compute load instead of VertiPaq-level in-memory execution.
+    c: Import requires copying and compressing the full 2.5-billion-row table during refresh, which violates the scenario's refresh-window constraint, and Auto Date/Time further bloats memory.
+    d: Dual applies only to composite models combining Import and DirectQuery tables against queryable sources, not raw CSV folders.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - onelake
+  - vertipaq
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - import mode
+  - directquery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

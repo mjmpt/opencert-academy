@@ -1,0 +1,47 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Power BI matrix displays a `Region > Store` hierarchy. A custom measure computes each store's share of its parent region, but executives complain that the Region subtotal rows and Grand Total row display misleading repeated percentages. You also want to simplify a slicer-label measure that currently writes `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")`.
+question: Which pair of DAX functions cleanly solves both the hierarchy-level check and the slicer-label simplification?
+options:
+- id: a
+  text: '`ISINSCOPE` for checking the matrix grouping level, and `SELECTEDVALUE` for the single-selection slicer label.'
+- id: b
+  text: '`ISCROSSFILTERED` for the hierarchy level, and `CONTAINSROW` for returning the slicer text.'
+- id: c
+  text: '`ISBLANK` for detecting the matrix subtotal, and `REMOVEFILTERS` for returning the slicer label.'
+- id: d
+  text: '`ISERROR` for hiding subtotal rows, and `SUMX` for concatenating the selected region name.'
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''Store''[StoreName])` returns `TRUE` only when that column is actively grouped at the current matrix row level, letting you return blank or a regional share on subtotal rows. `SELECTEDVALUE(''Store''[Region], "Multiple")` is the concise, idiomatic replacement for `IF(HASONEVALUE(...), VALUES(...), "Multiple")`.'
+  wrong:
+    b: '`ISCROSSFILTERED` checks whether a column is affected by cross-filtering, not whether it is a hierarchy axis level, and `CONTAINSROW` returns a boolean rather than the selected text value.'
+    c: '`ISBLANK` tests whether an expression evaluates to blank, not hierarchy scope, and `REMOVEFILTERS` only clears filters inside `CALCULATE`.'
+    d: '`ISERROR` catches evaluation errors rather than subtotal context, and `SUMX` aggregates numeric expressions rather than returning a selected string label.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

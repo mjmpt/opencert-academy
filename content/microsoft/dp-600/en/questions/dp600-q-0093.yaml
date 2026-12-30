@@ -1,0 +1,48 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineer moves a semantic model reading a Fabric Warehouse to **Direct Lake on OneLake**. Previously, regional managers relied on T-SQL Row-Level Security (RLS) configured on the Warehouse's SQL analytics endpoint to restrict rows. After migration, managers using SSO see unauthorized rows or permission errors.
+question: Why did the T-SQL RLS stop applying, and how should the team govern row access on Direct Lake on OneLake?
+options:
+- id: a
+  text: Direct Lake on OneLake ignores automatic framing updates; schedule a nightly full Import refresh instead.
+- id: b
+  text: Direct Lake on OneLake bypasses the SQL analytics endpoint and does not evaluate SQL endpoint RLS; configure semantic model RLS (strongly recommended with a fixed identity cloud connection) or switch to Direct Lake on SQL analytics endpoint.
+- id: c
+  text: Direct Lake on OneLake only supports RLS inside Power BI Pro shared workspaces without a Fabric capacity SKU.
+- id: d
+  text: T-SQL RLS requires setting `directLakeBehavior` to `DirectQueryOnly` on Direct Lake on OneLake models.
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake reads Delta Parquet files directly from OneLake storage and does not invoke the SQL analytics endpoint, so SQL endpoint RLS, CLS, and OLS are not enforced. To govern row-level access properly, implement semantic model RLS (paired with a fixed identity cloud connection) or use Direct Lake on SQL analytics endpoint if SQL RLS must be honored directly via DirectQuery fallback.
+  wrong:
+    a: Framing schedules control metadata snapshot freshness, not SQL RLS enforcement.
+    c: Direct Lake requires a Fabric capacity subscription (F SKU) and is not available in Power BI Pro shared workspaces.
+    d: Direct Lake on OneLake does not fall back to DirectQuery through the SQL analytics endpoint, so `DirectQueryOnly` cannot route it through T-SQL RLS.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

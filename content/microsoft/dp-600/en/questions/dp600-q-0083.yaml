@@ -1,0 +1,47 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise logistics team plans to deploy a 13 GB semantic model on an F64 Fabric capacity. The model combines an Import historical shipment table (from Azure SQL), a DirectQuery live dock status table (from the same Azure SQL database), and a shared `DimDate` table. The team also automates partition deployments through the XMLA write endpoint.
+question: Which two design choices are required or recommended for optimal performance and XMLA write operations? (Choose two.)
+options:
+- id: a
+  text: Enable the large semantic model storage format on the semantic model settings in the F64 workspace.
+- id: b
+  text: Set `DimDate` storage mode to `Dual` so joins to `FactLiveDock` remain regular native SQL relationships while joins to historical Import data use VertiPaq.
+- id: c
+  text: Keep `DimDate` in `Import` mode so Power BI avoids creating any relationship inside the DirectQuery source group.
+- id: d
+  text: Deploy the model to a Power BI Pro shared workspace to avoid Fabric capacity memory limits.
+answer:
+- a
+- b
+explanation:
+  correct: Enabling the large semantic model storage format is required for semantic models exceeding 10 GB and is recommended whenever performing XMLA write operations. Setting the conformed `DimDate` dimension (from the same Azure SQL source as the DirectQuery fact) to `Dual` converts the cross-group limited relationship into a regular relationship for DirectQuery while retaining in-memory VertiPaq speed for Import queries.
+  wrong:
+    c: Leaving `DimDate` in Import mode forces a cross-source limited relationship with `FactLiveDock`, slowing SQL queries and omitting unmatched-key blank row behavior.
+    d: Shared Power BI Pro workspaces do not support models beyond 1 GB/standard limits or XMLA write operations and cannot host large semantic models.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

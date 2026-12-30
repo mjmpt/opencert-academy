@@ -1,0 +1,51 @@
+---
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Webhook retries delivered multiple versions of the same `order_id` into a bronze Lakehouse table, each with a newer `updated_at` timestamp. A PySpark notebook must retain strictly the most recent row per `order_id`.
+question: Which PySpark transformation guarantees deterministic deduplication?
+options:
+- id: a
+  text: Call `raw_df.dropDuplicates(['order_id'])` with no ordering.
+- id: b
+  text: Partition a `Window` by `order_id`, order by `F.col('updated_at').desc_nulls_last()`, assign `F.row_number()`, and filter to `== 1`.
+- id: c
+  text: Call `raw_df.distinct()` across all columns.
+- id: d
+  text: Call `raw_df.na.drop()` before writing to Delta.
+answer:
+- b
+explanation:
+  correct: Using `Window.partitionBy('order_id').orderBy(F.col('updated_at').desc_nulls_last())` with `row_number() == 1` deterministically selects the newest authoritative version of each order.
+  wrong:
+    a: '`dropDuplicates([''order_id''])` without ordering retains an arbitrary survivor row.'
+    c: '`distinct()` removes only exact full-row duplicates and keeps older versions of the same `order_id`.'
+    d: '`na.drop()` removes rows with null values rather than resolving duplicate keys.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

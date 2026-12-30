@@ -1,0 +1,48 @@
+id: dp600-q-0006
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric Data Warehouse contains a multi-region `dbo.Orders` table. You must ensure regional sales managers querying `dbo.Orders` only retrieve rows for their own region, silently returning an empty result set when no rows match.
+question: Which T-SQL mechanism implements row-level security (RLS) on `dbo.Orders`?
+options:
+- id: a
+  text: A `GRANT SELECT` statement with a column list referencing only the `Region` column.
+- id: b
+  text: A `CREATE SECURITY POLICY` statement invoking an inline table-valued function as a filter predicate on `dbo.Orders`.
+- id: c
+  text: A `DENY SELECT` statement applied to a custom database role for unauthorized rows.
+- id: d
+  text: A TMSL script setting `metadataPermission` to `none` on the `Orders` table.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse implements predicate-based RLS by defining an inline table-valued function and binding it to a table with CREATE SECURITY POLICY and a filter predicate, which silently filters rows on SELECT, UPDATE, and DELETE operations.
+  wrong:
+    a: GRANT SELECT with a column list implements column-level security (CLS), not row-level filtering.
+    c: DENY SELECT blocks access to the entire table or specified columns rather than filtering individual rows dynamically.
+    d: Setting metadataPermission to none configures semantic model object-level security (OLS), not warehouse RLS.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security
+  title: Row-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement rls by using the create security policy transact-sql statement
+  - filter predicates silently filter the rows available to read operations
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement column-level security with the grant t-sql statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

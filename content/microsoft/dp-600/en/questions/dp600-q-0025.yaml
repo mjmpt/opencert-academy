@@ -1,0 +1,51 @@
+---
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail analytics team needs to ingest nightly sales tables from a SQL Server instance hosted in a corporate data center behind an outbound-only firewall. The source has no public IP address and no Azure ExpressRoute or VNet integration.
+question: Which Fabric connection option should the engineer configure so pipelines and Dataflow Gen2 can reach the SQL Server instance?
+options:
+- id: a
+  text: A cloud connection using Anonymous authentication
+- id: b
+  text: An on-premises data gateway (OPDG) connection
+- id: c
+  text: A OneLake shortcut directly pointing to the SQL Server port
+- id: d
+  text: A workspace domain binding
+answer:
+- b
+explanation:
+  correct: An on-premises data gateway (OPDG) relays requests securely over outbound HTTPS from a host inside the corporate network without exposing SQL Server publicly.
+  wrong:
+    a: Cloud connections cannot reach private corporate networks lacking public or trusted routing, and SQL Server requires authenticated access.
+    c: OneLake shortcuts point to file and table storage services (such as ADLS Gen2, S3, or OneLake), not private SQL Server TDS endpoints.
+    d: Domains organize governance ownership across workspaces and do not provide network connectivity.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

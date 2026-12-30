@@ -1,0 +1,57 @@
+---
+id: dp600-q-0040
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer migrating from another cloud warehouse attempts to create a materialized view in Fabric Data Warehouse to precompute and physically cache daily revenue aggregates automatically.
+question: What should the developer do in Fabric Data Warehouse?
+options:
+- id: a
+  text: Persist the precomputed aggregates into a physical table refreshed by a stored procedure using CTAS or DELETE/INSERT inside a pipeline.
+- id: b
+  text: Add `WITH SCHEMABINDING` to a standard view and create a clustered index on it.
+- id: c
+  text: Enable a trigger on the fact table to recalculate the view on every row insert.
+- id: d
+  text: Create a recursive CTE view to cache the results permanently.
+answer:
+- a
+explanation:
+  correct: Materialized views (and triggers) are not supported in Fabric Data Warehouse. Materialize precomputed summaries into a physical table and refresh it via a stored procedure or Spark notebook.
+  wrong:
+    b: Indexed/materialized views are not supported in Fabric Data Warehouse.
+    c: Database triggers are listed as unsupported in Fabric Data Warehouse.
+    d: Recursive queries are not supported in Fabric Data Warehouse, and CTEs do not persist cached results.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - materialized views
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql?view=fabric
+  title: CREATE PROCEDURE (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create procedure
+  - stored procedure
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/stored-procedure-activity
+  title: Use the stored procedure activity (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - stored procedure activity
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

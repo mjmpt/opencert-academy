@@ -1,0 +1,49 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analytics engineer queries a Fabric Data Warehouse table `dbo.fact_orders` containing 3.5 billion rows. Some `OrderId` entries were ingested twice with different `LoadedAtUtc` timestamps, and downstream revenue totals must count only the newest version of each order.
+question: Which T-SQL pattern reliably deduplicates `fact_orders` before summing `NetAmount` while avoiding integer overflow on the row count?
+options:
+- id: a
+  text: Use `SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` and wrap the count with `COUNT(*)`.
+- id: b
+  text: Compute `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` in a CTE, filter `WHERE rn = 1`, and use `COUNT_BIG(*)`.
+- id: c
+  text: Apply `SET ROWCOUNT 1` before querying `dbo.fact_orders` grouped by `OrderId`.
+- id: d
+  text: Add an `AFTER INSERT` trigger that deletes duplicate rows whenever new orders arrive.
+answer:
+- b
+explanation:
+  correct: Partitioning by `OrderId` and ordering by `LoadedAtUtc DESC` with `ROW_NUMBER()` assigns `rn = 1` strictly to the latest row per order. Filtering `WHERE rn = 1` removes duplicates before summing, and `COUNT_BIG(*)` prevents 32-bit `INT` overflow above 2.14 billion rows.
+  wrong:
+    a: '`SELECT DISTINCT` across `LoadedAtUtc` keeps multiple rows whenever timestamps differ, and `COUNT(*)` returns `INT`, which overflows at 3.5 billion rows.'
+    c: '`SET ROWCOUNT` is not supported in Fabric Data Warehouse and would not deduplicate per `OrderId` anyway.'
+    d: Triggers are not supported in Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

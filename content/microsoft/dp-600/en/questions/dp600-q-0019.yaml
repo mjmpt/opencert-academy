@@ -1,0 +1,48 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance analyst assigned the Viewer role opens the Lineage view in a Fabric workspace to audit which upstream external SQL servers feed the monthly reporting semantic model. The reports and semantic model appear, but the external data sources are missing.
+question: Why are the external data sources hidden from this analyst in Lineage view?
+options:
+- id: a
+  text: Lineage view never displays data sources for any workspace role in Fabric.
+- id: b
+  text: Users assigned the Viewer role cannot see data sources in Lineage view.
+- id: c
+  text: Data sources appear only after a workspace is connected to a Git repository.
+- id: d
+  text: External data sources appear only if the semantic model has a Master data endorsement badge.
+answer:
+- b
+explanation:
+  correct: Any user with a workspace role can open Lineage view to inspect items inside the workspace, but Fabric intentionally hides external data sources from users assigned the Viewer role.
+  wrong:
+    a: Higher roles (Contributor, Member, and Admin) do see upstream data sources one level outside the workspace in Lineage view.
+    c: Every Fabric workspace automatically has a Lineage view regardless of Git integration status.
+    d: Endorsement badges do not control visibility of external data sources in Lineage view.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

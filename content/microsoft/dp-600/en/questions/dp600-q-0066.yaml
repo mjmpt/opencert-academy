@@ -1,0 +1,53 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analytics engineer opens DAX query view in Power BI Desktop and wants to execute a `SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` table expression as a standalone query.
+question: Which mandatory keyword must replace the blank in `____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` to return the result table?
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: Every valid DAX query requires an `EVALUATE` statement followed by a table expression that specifies the data returned by the query.
+  wrong:
+    a: '`DEFINE` is optional and declares query-scoped measures, variables, tables, or columns before `EVALUATE`.'
+    c: '`ORDER BY` is optional and sorts the output of a preceding `EVALUATE` statement.'
+    d: '`RETURN` pairs with `VAR` inside a DAX expression rather than initiating a top-level query result table.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

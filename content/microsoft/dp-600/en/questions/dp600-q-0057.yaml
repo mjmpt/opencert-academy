@@ -1,0 +1,49 @@
+id: dp600-q-0057
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analytics engineer connects SSMS to a Lakehouse SQL analytics endpoint and attempts to execute a `DELETE` statement to remove 14 test rows from a Delta table created by a Spark notebook. The command fails.
+question: Why did the `DELETE` statement fail, and how should the engineer remove those rows?
+options:
+- id: a
+  text: The SQL analytics endpoint is read-only for Delta table data; remove the rows using Spark, Dataflow Gen2, or a pipeline against the Lakehouse.
+- id: b
+  text: SSMS cannot run DML against Fabric items; rerun the `DELETE` statement inside the Fabric portal SQL query editor.
+- id: c
+  text: The Lakehouse lacks V-Order optimization; run `OPTIMIZE` in SSMS before deleting rows.
+- id: d
+  text: Only the visual query editor supports deleting individual rows from Lakehouse Delta tables.
+answer:
+- a
+explanation:
+  correct: The SQL analytics endpoint exposes Lakehouse Delta tables strictly as a read-only analytical surface for T-SQL queries, views, functions, and procedures. Row modifications must run via Lakehouse engines such as Spark notebooks, Dataflow Gen2, or pipelines.
+  wrong:
+    b: The restriction applies to the SQL analytics endpoint itself regardless of client tool, so the portal SQL query editor also blocks DML writes to Delta tables.
+    c: V-Order affects Parquet read compression and performance, not DML write permissions on a SQL analytics endpoint.
+    d: The visual query editor is a no-code read query designer and cannot delete Delta rows.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - read-only
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

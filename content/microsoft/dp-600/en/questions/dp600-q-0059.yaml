@@ -1,0 +1,49 @@
+id: dp600-q-0059
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An ETL job ran at 09:00 UTC and accidentally overwrote values in `dbo.dimension_customer` inside a Fabric Data Warehouse. Finance wants to inspect the table exactly as it existed at 08:30 UTC without restoring a separate database backup.
+question: Which T-SQL query retrieves the historical state of `dbo.dimension_customer` at 08:30 UTC on March 31, 2026?
+options:
+- id: a
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (FOR TIMESTAMP AS OF '2026-03-31T08:30:00.000');`"
+- id: b
+  text: "`SELECT * FROM dbo.dimension_customer WHERE UpdatedAt <= '2026-03-31T08:30:00.000' WITH NOLOCK;`"
+- id: c
+  text: "`SELECT * FROM dbo.dimension_customer FOR SYSTEM_TIME ALL;`"
+- id: d
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (SNAPSHOT_RESTORE = '2026-03-31T08:30:00');`"
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse supports statement-level time travel using the query hint `OPTION (FOR TIMESTAMP AS OF 'YYYY-MM-DDTHH:MM:SS[.fff]')` interpreted in UTC.
+  wrong:
+    b: A `WHERE UpdatedAt <= ...` filter still reads the latest committed version, where the overwritten rows already contain the bad values.
+    c: '`FOR SYSTEM_TIME ALL` is SQL Server temporal table syntax rather than Fabric Data Warehouse Delta time travel syntax.'
+    d: '`SNAPSHOT_RESTORE` is not a valid T-SQL query hint in Fabric Data Warehouse.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel
+  title: Time travel in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for timestamp as of
+  - utc
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - t-sql surface area
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

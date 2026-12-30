@@ -1,0 +1,50 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A banking semantic model has `dim_customer` (unique `CustomerKey`), `dim_account` (unique `AccountKey`), and `fact_balances` (referencing `AccountKey`). Because customers share joint accounts, one customer can own multiple accounts and one account can belong to multiple customers.
+question: Which schema pattern resolves this many-to-many dimension scenario cleanly while keeping grand totals deduplicated per account?
+options:
+- id: a
+  text: Insert a bridging (factless fact) table storing unique `(CustomerKey, AccountKey)` pairs between `dim_customer` and `dim_account`, and allow filter propagation to `dim_account` via bidirectional filtering on the bridge-to-account leg (or DAX `CROSSFILTER`).
+- id: b
+  text: Add ten nullable columns (`Owner1Key` through `Owner10Key`) inside `fact_balances` and leave them unrelated to `dim_customer`.
+- id: c
+  text: Merge `dim_customer` directly into `fact_balances` as a flat table so every joint account balance repeats once per owner inside `fact_balances`.
+- id: d
+  text: Enable Assume referential integrity on an Import `*:*` relationship directly between `dim_customer` and `fact_balances`.
+answer:
+- a
+explanation:
+  correct: A bridging (factless fact) table stores each valid `(CustomerKey, AccountKey)` association while preserving unique keys in both dimensions and keeping `fact_balances` at one row per account balance event, so grand totals deduplicate accurately across distinct accounts.
+  wrong:
+    b: Hard-coded owner columns cannot scale cleanly, break when accounts exceed ten owners, and lose relational filtering from `dim_customer`.
+    c: Repeating balance rows inside `fact_balances` per owner causes grand totals to double-count joint accounts unless carefully deduplicated everywhere.
+    d: Assume referential integrity is supported only on DirectQuery `1:*` and `1:1` relationships, not Import or `*:*` links.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

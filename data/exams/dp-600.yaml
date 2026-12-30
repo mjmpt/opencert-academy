@@ -1,0 +1,102 @@
+# Microsoft DP-600. Certification and study guide checked on 2026-12-30.
+checked: 2026-12-30
+
+exams:
+  - id: dp-600
+    vendor: Microsoft
+    name: "Microsoft Certified: Fabric Analytics Engineer Associate"
+    code: DP-600
+    version: "skills measured as of October 19, 2026"
+    target_for_content: true
+    archetype: data-ai
+    exam_languages: [en, ja, zh-Hans, de, fr, es, pt-BR]
+    language_notes: "Languages as listed on Microsoft's certification page on 2026-12-30. Localized versions generally follow English updates by about eight weeks, but schedules can vary."
+    question_count: not stated
+    question_types: ["interactive components may appear"]
+    duration_minutes: 100
+    passing_score: "700 (scaled)"
+    aliases: [DP600, "Fabric Analytics Engineer", "Fabric Analytics Engineer Associate", "Microsoft Fabric Analytics Engineer", "Implementing Analytics Solutions Using Microsoft Fabric"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "The 100-minute timed practice draws 50 questions from the course bank. Microsoft does not publish a fixed question count. The exam uses a scaled score, with 700 required to pass." }
+    price_usd: "to confirm (depends on country or region)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    level: associate
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
+    domains:
+      - id: dp600-1
+        name: Maintain a data analytics solution
+        weight: "25-30%"
+        objectives:
+          - id: dp600-1.1
+            name: Implement security and governance
+            skills:
+              - { id: dp600-1.1.1, name: Implement workspace-level access controls }
+              - { id: dp600-1.1.2, name: Implement item-level access controls }
+              - { id: dp600-1.1.3, name: Implement row-level, column-level, object-level, and file-level access control }
+              - { id: dp600-1.1.4, name: Apply sensitivity labels to items }
+              - { id: dp600-1.1.5, name: Endorse items }
+          - id: dp600-1.2
+            name: Maintain the analytics development lifecycle
+            skills:
+              - { id: dp600-1.2.1, name: Configure version control for a workspace }
+              - { id: dp600-1.2.2, name: Create and manage a Power BI Desktop project (.pbip) }
+              - { id: dp600-1.2.3, name: Create and configure deployment pipelines }
+              - { id: dp600-1.2.4, name: Perform impact analysis of downstream dependencies from lakehouses, warehouses, dataflows, and semantic models }
+              - { id: dp600-1.2.5, name: Deploy and manage semantic models by using the XMLA endpoint }
+              - { id: dp600-1.2.6, name: Create and update reusable assets, including Power BI template (.pbit) files, Power BI data source (.pbids) files, and shared semantic models }
+      - id: dp600-2
+        name: Prepare data
+        weight: "45-50%"
+        objectives:
+          - id: dp600-2.1
+            name: Get data
+            skills:
+              - { id: dp600-2.1.1, name: Create a data connection }
+              - { id: dp600-2.1.2, name: Discover data by using OneLake catalog and Real-Time hub }
+              - { id: dp600-2.1.3, name: Ingest or access data as needed }
+              - { id: dp600-2.1.4, name: Choose between different data stores }
+              - { id: dp600-2.1.5, name: Implement OneLake integration for Eventhouse and semantic models }
+          - id: dp600-2.2
+            name: Transform data
+            skills:
+              - { id: dp600-2.2.1, name: Create views, functions, and stored procedures }
+              - { id: dp600-2.2.2, name: Enrich data by adding new columns or tables }
+              - { id: dp600-2.2.3, name: Implement a star schema for a lakehouse or warehouse }
+              - { id: dp600-2.2.4, name: Denormalize data }
+              - { id: dp600-2.2.5, name: Aggregate data }
+              - { id: dp600-2.2.6, name: Merge or join data }
+              - { id: dp600-2.2.7, name: Identify and resolve duplicate data, missing data, or null values }
+              - { id: dp600-2.2.8, name: Convert column data types }
+              - { id: dp600-2.2.9, name: Filter data }
+          - id: dp600-2.3
+            name: Query and analyze data
+            skills:
+              - { id: dp600-2.3.1, name: Select, filter, and aggregate data by using the Visual query editor }
+              - { id: dp600-2.3.2, name: Select, filter, and aggregate data by using SQL }
+              - { id: dp600-2.3.3, name: Select, filter, and aggregate data by using KQL }
+              - { id: dp600-2.3.4, name: Select, filter, and aggregate data by using DAX }
+      - id: dp600-3
+        name: Implement and manage semantic models
+        weight: "25-30%"
+        objectives:
+          - id: dp600-3.1
+            name: Design and build semantic models
+            skills:
+              - { id: dp600-3.1.1, name: Choose a storage mode }
+              - { id: dp600-3.1.2, name: Implement a star schema for a semantic model }
+              - { id: dp600-3.1.3, name: Implement relationships, such as bridge tables and many-to-many relationships }
+              - { id: dp600-3.1.4, name: Write calculations that use DAX variables and functions, such as iterators, table filtering, windowing, and information functions }
+              - { id: dp600-3.1.5, name: Implement calculation groups, dynamic format strings, and field parameters }
+              - { id: dp600-3.1.6, name: Identify use cases for and configure large semantic model storage format }
+              - { id: dp600-3.1.7, name: Design and build composite models }
+          - id: dp600-3.2
+            name: Optimize enterprise-scale semantic models
+            skills:
+              - { id: dp600-3.2.1, name: Implement performance improvements in queries and report visuals }
+              - { id: dp600-3.2.2, name: Improve DAX performance }
+              - { id: dp600-3.2.3, name: Configure Direct Lake, including default fallback and refresh behavior }
+              - { id: dp600-3.2.4, name: Choose between Direct Lake on OneLake and Direct Lake on SQL analytics endpoint }
+              - { id: dp600-3.2.5, name: Implement incremental refresh for semantic models }

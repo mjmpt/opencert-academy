@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization configures Microsoft Purview Information Protection sensitivity labels in Microsoft Fabric. Data owners want sensitivity labels applied automatically to Fabric items when those items ingest data from an already-labeled external data source.
+question: Which Fabric item type currently supports automatic sensitivity label inheritance directly from external data sources?
+options:
+- id: a
+  text: Lakehouses only
+- id: b
+  text: Power BI semantic models only
+- id: c
+  text: Fabric Data Factory pipelines only
+- id: d
+  text: KQL databases only
+answer:
+- b
+explanation:
+  correct: While downstream inheritance propagates labels from labeled Fabric items to dependent child items across Fabric, automatic inheritance directly from labeled external data sources is currently supported for Power BI semantic models only (which then propagate labels downstream to their children).
+  wrong:
+    a: Lakehouses participate in downstream inheritance within Fabric, not direct inheritance from external data sources.
+    c: Data Factory pipelines do not currently support automatic sensitivity label inheritance from external sources.
+    d: KQL databases are not currently listed as supporting inheritance directly from external labeled data sources.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

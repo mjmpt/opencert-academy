@@ -1,0 +1,47 @@
+id: dp600-q-0077
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Fabric analytics engineer writes a DAX measure to compute each product's share of total company revenue using `VAR ProductRev = [Total Revenue]` before returning `DIVIDE(ProductRev, CALCULATE(ProductRev, REMOVEFILTERS('Product')))`. When placed on a product matrix, every row evaluates to 100%.
+question: Why does every row display 100% and how should the engineer fix the measure?
+options:
+- id: a
+  text: '`REMOVEFILTERS` cannot clear filters on dimension tables; replace it with `ALLEXCEPT` on the fact table.'
+- id: b
+  text: '`VAR ProductRev` freezes its value in the row''s filter context before `CALCULATE` runs; call `[Total Revenue]` directly inside `CALCULATE`.'
+- id: c
+  text: '`DIVIDE` automatically ignores `CALCULATE` modifiers when both arguments share the same variable name.'
+- id: d
+  text: 'Variables inside measures can only store text values; switch `ProductRev` to a calculated column instead.'
+answer:
+- b
+explanation:
+  correct: A DAX `VAR` is evaluated once in the filter context where it is defined and behaves as an immutable scalar afterward. Passing `ProductRev` inside `CALCULATE(..., REMOVEFILTERS('Product'))` never recalculates `[Total Revenue]`, so both numerator and denominator remain equal and yield 100%. Calling `[Total Revenue]` directly inside `CALCULATE` lets `REMOVEFILTERS('Product')` modify the filter context properly.
+  wrong:
+    a: '`REMOVEFILTERS(''Product'')` clears filters on `''Product''` properly; the bug is calling a pre-evaluated variable inside `CALCULATE`.'
+    c: '`DIVIDE` performs safe scalar division only and does not override `CALCULATE` filter modifiers.'
+    d: 'DAX variables support scalars, tables, and numeric measure results; they are not restricted to text.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/calculate-function-dax
+  title: CALCULATE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluates an expression in a modified filter context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

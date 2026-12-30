@@ -1,0 +1,49 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance analyst finishes building a multi-step merge and group-by exploration in the Fabric visual query editor, which uses the Power Query diagram view experience. Now an analytics engineer needs to add a rolling `SUM(...) OVER (...)` window function to the exact same query logic.
+question: How should the team move from the visual query prototype to the window function query with minimal rework?
+options:
+- id: a
+  text: Export the preview grid to Excel and import it back into a Lakehouse notebook.
+- id: b
+  text: Select View SQL and choose Edit SQL script to open the translated T-SQL in the SQL query editor.
+- id: c
+  text: Change the warehouse mode to DirectQuery so the diagram canvas accepts window functions directly.
+- id: d
+  text: Create a second visual query and use Append queries as new to calculate running totals.
+answer:
+- b
+explanation:
+  correct: Choosing Edit SQL script from the View SQL experience hands the translated T-SQL directly into the SQL query editor, where the engineer can add window functions such as `SUM(...) OVER (...)` and simplify aliases.
+  wrong:
+    a: Exporting preview results to Excel drops rows beyond preview limits and breaks direct lineage to the live warehouse query logic.
+    c: Fabric Data Warehouse does not have a DirectQuery mode switch that adds window function authoring to the visual diagram canvas.
+    d: Append queries as new performs a vertical union of tables and cannot compute running window totals across rows.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
