@@ -1,0 +1,47 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 単一の Power BI 横棒グラフを閲覧するビジネス ユーザーが、レポート ページの複製やブックマークの作成を行わずに、スライサーを使ってグラフの X 軸を `Product[Category]`、`Store[Region]`、`Channel[SalesChannel]` の間で動的に切り替えられるようにしたいと考えています。
+question: 最小限のメンテナンスでこの要件を満たすために作成すべきセマンティック モデル機能はどれですか？
+options:
+- id: a
+  text: '`NAMEOF()` 参照で構築されたフィールド パラメーターを作成し、ビジュアルの軸ウェルとスライサーに配置する。'
+- id: b
+  text: '`SELECTEDMEASURE()` を呼び出す 3 つの計算アイテムを持つ計算グループ。'
+- id: c
+  text: 選択された列名を返す動的書式指定文字列。
+- id: d
+  text: 3 つのディメンション テーブルを DirectQuery モードに設定した複合モデル。
+answer:
+- a
+explanation:
+  correct: フィールド パラメーターは `NAMEOF()` 参照を使って計算テーブルを生成するため、レポート閲覧者はブックマークやページの複製なしで、スライサーを通じてビジュアルの軸、凡例、値の列（ディメンション）やメジャーを動的に切り替えられます。
+  wrong:
+    b: 計算グループはチャート軸のディメンション列を切り替えるのではなく、メジャー式を変換する機能です。
+    c: 動的書式指定文字列は、メジャー値が視覚的にどのように書式設定されるかだけを変更します。
+    d: ストレージ モードを DirectQuery に変更するとデータのクエリ元が変わるだけで、スライサーでの動的な軸の切り替えは有効になりません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

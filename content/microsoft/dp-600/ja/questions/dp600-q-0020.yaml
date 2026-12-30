@@ -1,0 +1,48 @@
+id: dp600-q-0020
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 新規の Fabric F64 容量上のセマンティック モデル エンジニアが、XMLA エンドポイント経由で DAX Studio を使用してモデル メジャーと DMV を正常にクエリできましたが、Tabular Editor から新しい計算グループをデプロイしようとするとエラーが発生します。
+question: XMLA エンドポイント経由での Tabular Editor によるデプロイを許可するために必要な容量レベルの設定変更はどれですか？
+options:
+- id: a
+  text: XMLA Endpoint ワークロード設定を、既定の Read Only モードから Read Write に変更する。
+- id: b
+  text: XMLA Endpoint ワークロード設定を Off から Read Only に変更する。
+- id: c
+  text: XMLA エンドポイント接続文字列の TLS 暗号化を無効にする。
+- id: d
+  text: デプロイ前にワークスペースのセマンティック モデルを `.pbids` 接続ファイルに変換する。
+answer:
+- a
+explanation:
+  correct: 既定では、Fabric は Read Only の XMLA 接続を有効にしており、データ、メタデータ、イベント、スキーマに対するクエリを許可します。計算グループのデプロイや Tabular Editor によるメタデータの変更を行うには、容量の XMLA Endpoint 設定を Read Write に変更する必要があります。
+  wrong:
+    b: Read Only はすでに既定値であり (DAX Studio のクエリを許可)、メタデータの書き込みはブロックします。
+    c: XMLA プロトコル経由で送信されるデータは常に完全に暗号化されます。暗号化の無効化はサポートされておらず、必要もありません。
+    d: '`.pbids` ファイルは Power BI Desktop を単一のデータ ソースに向けるものであり、XMLA 書き込みを有効にすることはできません。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - by default, read-only connectivity using the endpoint is enabled
+  - read-write operations using the endpoint can be enabled
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - release process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

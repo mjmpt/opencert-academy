@@ -1,0 +1,48 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Viewer ロールが割り当てられた財務アナリストが、月次レポート用セマンティック モデルにどのアップストリーム外部 SQL サーバーがデータを提供しているかを監査するために、Fabric ワークスペースで Lineage view を開きました。レポートとセマンティック モデルは表示されますが、外部データ ソースが表示されません。
+question: Lineage view でこのアナリストに外部データ ソースが表示されない理由はどれですか？
+options:
+- id: a
+  text: Lineage view は、Fabric のどのワークスペース ロールに対してもデータ ソースを表示しません。
+- id: b
+  text: Viewer ロールが割り当てられたユーザーは、Lineage view でデータ ソースを表示できません。
+- id: c
+  text: データ ソースは、ワークスペースが Git リポジトリに接続された後にのみ表示されます。
+- id: d
+  text: 外部データ ソースは、セマンティック モデルに Master data 推奨バッジが付いている場合にのみ表示されます。
+answer:
+- b
+explanation:
+  correct: ワークスペース ロールを持つユーザーであれば誰でも Lineage view を開いてワークスペース内の項目を検査できますが、Fabric では Viewer ロールが割り当てられたユーザーに対して外部データ ソースを意図的に非表示にします。
+  wrong:
+    a: 上位ロール (Contributor、Member、Admin) では、Lineage view にワークスペース外の 1 階層上のアップストリーム データ ソースが表示されます。
+    c: Git 統合の状態に関係なく、すべての Fabric ワークスペースに自動的に Lineage view が用意されています。
+    d: 推奨バッジは Lineage view における外部データ ソースの表示可否を制御しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

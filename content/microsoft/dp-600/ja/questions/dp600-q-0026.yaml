@@ -1,0 +1,48 @@
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: プラットフォーム チームが Fabric で共有 Azure SQL Database 接続を管理しています。ジュニア パイプライン開発者は Data Factory パイプライン内でその接続を選択できる必要がありますが、保存された資格情報の表示、パスワードのローテーション、他の同僚へのアクセス権の付与はできません。
+question: プラットフォーム チームはジュニア開発者にどの接続アクセス許可ロールを割り当てるべきですか？
+options:
+- id: a
+  text: Owner
+- id: b
+  text: User with resharing
+- id: c
+  text: User
+- id: d
+  text: Workspace Viewer
+answer:
+- c
+explanation:
+  correct: User ロールを使用すると、開発者は資格情報の表示、エンドポイントの編集、再共有を行うことなく、承認済み項目 (パイプライン、Dataflow Gen2、Copy job) 内に共有接続をバインドできます。
+  wrong:
+    a: Owner は、エンドポイント設定の編集、シークレットのローテーション、再共有、および接続の削除を許可します。
+    b: User with resharing は他の同僚への接続アクセス権付与を許可するため、要件の制限に違反します。
+    d: ワークスペース ロールは、個別に管理される Fabric データ接続へのアクセス権を自動的には付与しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

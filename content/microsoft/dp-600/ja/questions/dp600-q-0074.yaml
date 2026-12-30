@@ -1,0 +1,50 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ファクト テーブルにカーディナリティの高いミリ秒単位の `EventTimestamp` 列と、未使用の 6 つの ETL 監査ハッシュ列が含まれているため、ある Import セマンティック モデルが 9 GB に肥大化しています。
+question: セマンティック モデル内の VertiPaq メモリ消費量を実際に削減するアクションはどれですか？（2 つ選択）
+options:
+- id: a
+  text: 読み込み前にソース ビューまたは Power Query で、未使用の 6 つの ETL 監査ハッシュ列を削除する。
+- id: b
+  text: Power BI Desktop のレポート ビューで、未使用の 6 つの ETL 監査ハッシュ列を非表示にする。
+- id: c
+  text: '`EventTimestamp` を別々の `Date` 列と丸められた `Time` 列に分割する（または時刻の精度が不要であれば削除する）。'
+- id: d
+  text: Power BI が `EventTimestamp` を非表示のローカル日付テーブルへ自動的に圧縮するように、Auto Date/Time を有効にする。
+answer:
+- a
+- c
+explanation:
+  correct: 未使用の列を削除すると VertiPaq のディクショナリと RAM から完全に除外され、カーディナリティの高い `DateTime` 列を別々の低カーディナリティの `Date` 列と `Time` 列に分割すると、一意の値のストレージ コストが大幅に削減されます。
+  wrong:
+    b: レポート ビューで列を非表示にするのは UI のフィールド一覧を整理するだけであり、非表示の列も引き続きメモリと更新時間を消費します。
+    d: Auto Date/Time はモデル内のすべての日付/時刻列に対して追加の非表示日付テーブルを生成するため、実際にはモデルのメモリ使用量が増加します。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 運用エンジニアが、90 日分のデータを保持する Eventhouse テーブル `AppLogs` から、過去 2 時間以内に `Message` 列に単語全体として `"timeout"`（大文字と小文字を区別しない）を含むエントリを検索しています。
+question: 最も高いクエリ パフォーマンスで一致する行を返す KQL クエリはどれですか？
+options:
+- id: a
+  text: '`AppLogs | where Message contains "timeout" | where Timestamp >= ago(2h)`'
+- id: b
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message has "timeout"`'
+- id: c
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message == "timeout"`'
+- id: d
+  text: '`AppLogs | where Message has_cs "Timeout" | where Timestamp >= ago(2h)`'
+answer:
+- b
+explanation:
+  correct: 最初に `Timestamp >= ago(2h)` を適用すると約 90 日分の履歴データ エクステントが即座に絞り込まれ、`has` は転置用語インデックスを使って大文字と小文字を区別せずに単語全体で `"timeout"` に一致させます。
+  wrong:
+    a: 時刻でフィルターする前に 90 日分に対して `contains` を実行すると、不要な行に対してインデックスを使用しないコストの高い部分文字列スキャンが発生します。
+    c: '`==` は `Message` 文字列全体に対して大文字と小文字を区別する完全一致を行うため、文中の 1 単語として `"timeout"` を含むメッセージが漏れます。'
+    d: '`has_cs` は大文字と小文字を区別するため小文字の `"timeout"` を取りこぼし、さらに時刻より先にテキストをフィルターするため過剰な履歴データをスキャンします。'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

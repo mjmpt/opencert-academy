@@ -1,0 +1,48 @@
+id: dp600-q-0022
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: データ アーキテクトが、ジュニア レポート作成者が 1 回の起動で Power BI Desktop から Fabric Warehouse と SharePoint リストの両方に接続できるよう、テキスト エディターで `.pbids` ファイルを手動編集しました。作成者がそのファイルを開くと、Power BI Desktop でエラーが発生します。
+question: 編集された `.pbids` ファイルを開く際に失敗した理由はどれですか？
+options:
+- id: a
+  text: '`.pbids` ファイルがサポートするのは単一のデータ ソースのみであり、複数のデータ ソースを定義するとエラーになります。'
+- id: b
+  text: '`.pbids` ファイルには、JSON ファイル内に平文のユーザー パスワードをハードコードする必要があります。'
+- id: c
+  text: '`.pbids` ファイルでは、`mode` を `DirectQuery` または `Import` に指定できません。'
+- id: d
+  text: '`.pbids` ファイルは Fabric ノートブックからのみエクスポートでき、テキスト エディターで編集することはできません。'
+answer:
+- a
+explanation:
+  correct: Power BI の `.pbids` 接続ファイルは 1 ファイルにつき単一のデータ ソースのみを厳密にサポートしており、connections 配列に 2 つ以上のデータ ソースを指定するとエラーが発生します。
+  wrong:
+    b: '`.pbids` ファイルには認証資格情報は一切保存されません。ユーザーはファイルを開くときに対話形式で認証を行います。'
+    c: '`.pbids` ファイルでは、オプションで `mode` を `DirectQuery` または `Import` に設定できます (省略時はユーザーに確認が表示されます)。'
+    d: Power BI Desktop からのエクスポートが推奨されますが、テキスト エディターで有効な `.pbids` JSON を作成または編集することもサポートされています。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+  - the pbids file doesn't include authentication information
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: dp600-q-0007
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: BI チームが、`GRANT SELECT` ステートメントによって `TaxId` と `BaseSalary` へのアクセスが制限された列レベル セキュリティ (CLS) を持つ Fabric Data Warehouse 上に Direct Lake セマンティック モデルを構築しました。ロールアウト後、Power BI クエリの実行が予想よりも著しく遅くなっていることにユーザーが気付きました。
+question: Direct Lake クエリが CLS で保護されたウェアハウス テーブルにアクセスしたとき、何が起きていますか？
+options:
+- id: a
+  text: Direct Lake は、セマンティック モデル全体のストレージ モードを永続的に Import へ自動的に切り替えます。
+- id: b
+  text: Direct Lake はウェアハウスへのすべてのクエリをブロックし、すべてのユーザーに空のビジュアルを返します。
+- id: c
+  text: ウェアハウスが列レベル セキュリティを適用できるよう、Direct Lake クエリは DirectQuery モードにフォールバックします。
+- id: d
+  text: Direct Lake は CLS 保護を解除し、所有者アカウントを使用して Parquet 列を直接読み取ります。
+answer:
+- c
+explanation:
+  correct: Fabric ウェアハウスまたは SQL 分析エンドポイントで定義された列レベル セキュリティを遵守するため、Direct Lake モードで実行される Power BI クエリは自動的に DirectQuery モードへフォールバックし、メモリ内の高速処理の代わりに SQL セキュリティの適用を優先します。
+  wrong:
+    a: Direct Lake はセマンティック モデルを永続的に Import モデルへ変換しません。
+    b: 許可された列は引き続きクエリ可能です。Direct Lake はすべてのビジュアルを空にするのではなく、DirectQuery にフォールバックします。
+    d: SSO を使用する Direct Lake は、モデル所有者を偽装して SQL CLS をバイパスすることはありません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake mode will fall back to direct query mode to abide by column-level security
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake uses sso (microsoft entra id) and uses the identity of the current user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

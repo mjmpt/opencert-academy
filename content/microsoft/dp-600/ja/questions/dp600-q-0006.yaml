@@ -1,0 +1,48 @@
+id: dp600-q-0006
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Fabric Data Warehouse に複数地域の `dbo.Orders` テーブルが含まれています。地域の営業マネージャーが `dbo.Orders` をクエリしたときに自分の地域の行のみを取得し、一致する行がない場合は空の結果セットが自動的に返されるようにする必要があります。
+question: '`dbo.Orders` に行レベル セキュリティ (RLS) を実装する T-SQL メカニズムはどれですか？'
+options:
+- id: a
+  text: '`Region` 列のみを参照する列リストを指定した `GRANT SELECT` ステートメント。'
+- id: b
+  text: インライン テーブル値関数を `dbo.Orders` のフィルター述語として呼び出す `CREATE SECURITY POLICY` ステートメント。
+- id: c
+  text: 許可されていない行に対してカスタム データベース ロールへ適用される `DENY SELECT` ステートメント。
+- id: d
+  text: '`Orders` テーブルの `metadataPermission` を `none` に設定する TMSL スクリプト。'
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse は、インライン テーブル値関数を定義し、それを `CREATE SECURITY POLICY` とフィルター述語でテーブルにバインドすることで述語ベースの RLS を実装します。これにより、SELECT、UPDATE、DELETE 操作で行が自動的にフィルター処理されます。
+  wrong:
+    a: 列リスト付きの `GRANT SELECT` は行レベルのフィルター処理ではなく、列レベル セキュリティ (CLS) を実装します。
+    c: '`DENY SELECT` は個別の行を動的にフィルター処理するのではなく、テーブル全体または指定された列へのアクセスをブロックします。'
+    d: '`metadataPermission` を `none` に設定すると、ウェアハウスの RLS ではなく、セマンティック モデルのオブジェクト レベル セキュリティ (OLS) が構成されます。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security
+  title: Row-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement rls by using the create security policy transact-sql statement
+  - filter predicates silently filter the rows available to read operations
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement column-level security with the grant t-sql statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

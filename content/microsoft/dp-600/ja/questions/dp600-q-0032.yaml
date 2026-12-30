@@ -1,0 +1,49 @@
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 産業メーカーが工場ロボットから毎秒 180,000 件のセンサー テレメトリ JSON イベントを収集しており、直近の運用ウィンドウ全体に対してサブ秒単位の対話型フィルター処理、異常アラート、およびフリーテキスト ログ検索を必要としています。
+question: これらのイベントのプライマリ格納先として採用すべき Fabric データ ストアはどれですか？
+options:
+- id: a
+  text: Eventhouse (KQL データベース)
+- id: b
+  text: 毎時間の COPY INTO を使用する Fabric Data Warehouse
+- id: c
+  text: DirectQuery を無効にした Power BI Import セマンティック モデル
+- id: d
+  text: Dataflow Gen2 ステージング テーブル
+answer:
+- a
+explanation:
+  correct: KQL データベースを備えた Eventhouse は、高スループットのストリーミング テレメトリ、入れ子になった JSON、フリーテキスト インデックス作成、およびサブ秒単位の対話型時系列分析専用に設計されています。
+  wrong:
+    b: 毎時間のバッチ Warehouse 読み込みは過度な遅延を招き、KQL ストリーミング取り込みやインデックス作成の機能もありません。
+    c: Import セマンティック モデルはスケジュールに従って更新されるため、毎秒 180,000 件の JSON イベントをリアルタイムで取り込むことはできません。
+    d: Dataflow Gen2 は高スループットのイベント取り込みではなく、バッチ Power Query 変換向けに設計されています。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ガバナンス チームは、信頼できる製品コードと顧客リストを含むレイクハウスを組織の信頼できる唯一の情報源 (single source of truth) として指定し、アナリストが OneLake catalog で即座に認識できるようにしたいと考えています。
+question: 管理者が承認したレビュアーがそのレイクハウスに適用すべき推奨バッジ (endorsement badge) はどれですか？
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: Master data 推奨バッジはデータを含む項目 (レイクハウスやセマンティック モデルなど) にのみ適用され、製品コードや顧客リストといった組織の中核的な信頼できる唯一の情報源エンティティを識別します。適用できるのは Fabric 管理者によって指定されたユーザーのみです。
+  wrong:
+    a: Promoted は作成者が項目を共有・再利用できる状態と判断したことを示すものであり、管理者がレビューした中核のマスター データ ソースを示すものではありません。
+    c: Confidential は情報保護のための Microsoft Purview 秘密度ラベルであり、推奨バッジではありません。
+    d: Verified dashboard は Fabric の推奨バッジではなく、Power BI ダッシュボードは Promoted や Certified として推奨設定できません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

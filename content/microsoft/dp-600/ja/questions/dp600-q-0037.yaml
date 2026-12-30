@@ -1,0 +1,49 @@
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Fabric 管理者がガバナンス監査中に、特定の F64 容量に対してテナント設定 `Users can create Fabric items` を無効にしました。その直後、スケジュールされた更新は成功しているにもかかわらず、エクスポートされた財務 Import セマンティック モデルを読み取る Lakehouse ショートカットで更新行を受信しなくなりました。
+question: Delta エクスポートの更新が停止した理由はどれですか？
+options:
+- id: a
+  text: '`Users can create Fabric items` を無効にすると、新規および構成済みの両方のセマンティック モデルから OneLake への Import テーブルのエクスポートが停止します。'
+- id: b
+  text: セマンティック モデルにリンクされた OneLake ショートカットは 24 時間後に自動的に期限切れになります。
+- id: c
+  text: エクスポートを再開するには、財務チームが容量を F64 から Power BI Pro に切り替える必要があります。
+- id: d
+  text: スケジュールされた更新は OneLake エクスポートを更新しません。XMLA スクリプトの実行のみが更新をトリガーします。
+answer:
+- a
+explanation:
+  correct: '`Users can create Fabric items` 設定は、組織または容量スコープで OneLake 統合を含む本番 Fabric 機能を制御します。これを無効にすると、すでに構成済みのモデルでもエクスポートが停止します。'
+  wrong:
+    b: OneLake ショートカットは 24 時間後に期限切れにはなりません。
+    c: Power BI Pro はセマンティック モデルの OneLake 統合をサポートしていません。
+    d: 手動とスケジュール済みのどちらのセマンティック モデル更新も、OneLake Delta エクスポートをトリガーします。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

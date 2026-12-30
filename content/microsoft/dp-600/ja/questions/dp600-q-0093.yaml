@@ -1,0 +1,48 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: セキュリティ エンジニアが、Fabric Warehouse を読み取るセマンティック モデルを **Direct Lake on OneLake** に移行しました。以前は、地域マネージャーへの行アクセス制限に Warehouse の SQL analytics endpoint で構成された T-SQL 行レベル セキュリティ（RLS）を使用していました。移行後、SSO を使用するマネージャーに不正な行や権限エラーが表示されるようになりました。
+question: T-SQL RLS が適用されなくなった理由は何ですか。また、Direct Lake on OneLake 上で行アクセスをどのように制御すべきですか？
+options:
+- id: a
+  text: Direct Lake on OneLake は自動フレーミング更新を無視するため、代わりに毎晩フルの Import 更新をスケジュールする。
+- id: b
+  text: Direct Lake on OneLake は SQL analytics endpoint をバイパスし、SQL endpoint の RLS を評価しない。セマンティック モデル RLS を構成する（固定 ID クラウド接続との併用を強く推奨）か、Direct Lake on SQL analytics endpoint に切り替える。
+- id: c
+  text: Direct Lake on OneLake は、Fabric 容量 SKU のない Power BI Pro 共有ワークスペース内でのみ RLS をサポートする。
+- id: d
+  text: T-SQL RLS を使用するには、Direct Lake on OneLake モデルで `directLakeBehavior` を `DirectQueryOnly` に設定する必要がある。
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake は OneLake ストレージから Delta Parquet ファイルを直接読み取り、SQL analytics endpoint を呼び出さないため、SQL endpoint の RLS、CLS、OLS は適用されません。行レベル アクセスを適切に制御するには、セマンティック モデル RLS（固定 ID クラウド接続と組み合わせる）を実装するか、DirectQuery フォールバック経由で SQL RLS を直接尊重する必要がある場合は Direct Lake on SQL analytics endpoint を使用してください。
+  wrong:
+    a: フレーミング スケジュールはメタデータ スナップショットの鮮度を制御するものであり、SQL RLS の適用には関係ありません。
+    c: Direct Lake には Fabric 容量サブスクリプション（F SKU）が必要であり、Power BI Pro 共有ワークスペースでは利用できません。
+    d: Direct Lake on OneLake は SQL analytics endpoint 経由の DirectQuery にフォールバックしないため、`DirectQueryOnly` によって T-SQL RLS を経由させることはできません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

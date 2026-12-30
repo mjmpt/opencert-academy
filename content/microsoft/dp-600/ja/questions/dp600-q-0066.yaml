@@ -1,0 +1,53 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: アナリティクス エンジニアが Power BI Desktop で DAX query view を開き、`SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` というテーブル式をスタンドアロン クエリとして実行したいと考えています。
+question: 結果テーブルを返すために、`____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` の空欄に入る必須キーワードはどれですか？
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: すべての有効な DAX クエリには、返すデータを指定するテーブル式が続く `EVALUATE` ステートメントが必要です。
+  wrong:
+    a: '`DEFINE` はオプションであり、`EVALUATE` の前にクエリ スコープのメジャー、変数、テーブル、または列を宣言します。'
+    c: '`ORDER BY` はオプションであり、直前の `EVALUATE` ステートメントの出力を並べ替えます。'
+    d: '`RETURN` はトップレベルのクエリ結果テーブルを開始するものではなく、DAX 式内で `VAR` と組み合わせて使用します。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

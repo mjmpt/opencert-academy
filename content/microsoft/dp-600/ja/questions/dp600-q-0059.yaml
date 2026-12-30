@@ -1,0 +1,49 @@
+id: dp600-q-0059
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 09:00 UTC に実行された ETL ジョブが、Fabric Data Warehouse 内の `dbo.dimension_customer` の値を誤って上書きしてしまいました。財務部門は、別のデータベース バックアップを復元することなく、08:30 UTC 時点のテーブルを正確に確認したいと考えています。
+question: 2026 年 3 月 31 日 08:30 UTC 時点の `dbo.dimension_customer` の履歴状態を取得する T-SQL クエリはどれですか？
+options:
+- id: a
+  text: '`SELECT * FROM dbo.dimension_customer OPTION (FOR TIMESTAMP AS OF ''2026-03-31T08:30:00.000'');`'
+- id: b
+  text: '`SELECT * FROM dbo.dimension_customer WHERE UpdatedAt <= ''2026-03-31T08:30:00.000'' WITH NOLOCK;`'
+- id: c
+  text: '`SELECT * FROM dbo.dimension_customer FOR SYSTEM_TIME ALL;`'
+- id: d
+  text: '`SELECT * FROM dbo.dimension_customer OPTION (SNAPSHOT_RESTORE = ''2026-03-31T08:30:00'');`'
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse は、UTC として解釈されるクエリ ヒント `OPTION (FOR TIMESTAMP AS OF 'YYYY-MM-DDTHH:MM:SS[.fff]')` を使用したステートメント レベルのタイム トラベルをサポートしています。
+  wrong:
+    b: '`WHERE UpdatedAt <= ...` フィルターは引き続き最新のコミット済みバージョンを読み取るため、上書きされた行にはすでに誤った値が入っています。'
+    c: '`FOR SYSTEM_TIME ALL` は SQL Server テンポラル テーブルの構文であり、Fabric Data Warehouse の Delta タイム トラベル構文ではありません。'
+    d: '`SNAPSHOT_RESTORE` は Fabric Data Warehouse の有効な T-SQL クエリ ヒントではありません。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel
+  title: Time travel in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for timestamp as of
+  - utc
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - t-sql surface area
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

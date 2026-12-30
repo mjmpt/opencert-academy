@@ -1,0 +1,49 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 単一の Fabric ワークスペース内で、`dw_sales` は `dbo.fact_sales` を保持する Data Warehouse であり、`lh_crm` は SQL analytics endpoint が `dbo.dim_customer` を公開している Lakehouse です。アナリストは、`dim_customer` を `dw_sales` にコピーすることなく、顧客セグメントと売上合計を結合して返す単一の T-SQL クエリを実行したいと考えています。
+question: '`dw_sales` で実行する T-SQL クエリ内で、アナリストは両方のテーブルをどのように参照すべきですか？'
+options:
+- id: a
+  text: '`dw_sales` 内に `lh_crm.dbo.dim_customer` を指す SQL Server シノニムを作成する。'
+- id: b
+  text: クロスデータベース `JOIN` で 3 部構成の名前（`lh_crm.dbo.dim_customer`）を使用し、呼び出し元が両方の項目に対する読み取り権限を持っていることを確認する。
+- id: c
+  text: '`sp_addlinkedserver` を使って、`dw_sales` と `lh_crm` の間でリンク サーバーを有効にする。'
+- id: d
+  text: '`dw_sales` 内で、Lakehouse の Delta フォルダーの OneLake HTTPS URL を指定して `OPENROWSET` を使用する。'
+answer:
+- b
+explanation:
+  correct: 同じワークスペース内の Fabric Data Warehouse と SQL analytics endpoint は、呼び出し元が両方の項目に対する読み取り権限を持っていれば、標準的な 3 部構成の名前（`database.schema.table`）を使ったクロスデータベース T-SQL クエリをサポートします。
+  wrong:
+    a: Fabric Data Warehouse ではシノニムはサポートされていません。
+    c: リンク サーバー（`sp_addlinkedserver`）は SQL Server の構成要素であり、同一ワークスペース内の Fabric クロスデータベース クエリでは不要かつ非サポートです。
+    d: '`OPENROWSET` は特定のシナリオで外部ファイルを対象としますが、同一ワークスペース項目間の直接のクロスデータベース クエリには SQL analytics endpoint に対する 3 部構成の名前を使用します。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

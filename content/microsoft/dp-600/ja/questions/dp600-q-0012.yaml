@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Fabric プラットフォーム所有者が、複数ワークスペースにまたがって自身が所有するすべての項目について、推奨カバレッジの確認、ガバナンス推奨事項への対応、Fabric ドメインの管理を 1 か所に集約して行いたいと考えています。
+question: プラットフォーム所有者は OneLake catalog 内のどのエクスペリエンスを開くべきですか？
+options:
+- id: a
+  text: Explore タブ
+- id: b
+  text: Govern タブ
+- id: c
+  text: Secure タブ
+- id: d
+  text: Lineage view ツールバー
+answer:
+- b
+explanation:
+  correct: OneLake catalog 内の Govern タブは、ガバナンス状況の把握、推奨事項への対応、および所有データに対するドメイン、推奨カバレッジ、ガバナンス設定の管理を一元的に行うエクスペリエンスです。
+  wrong:
+    a: Explore は、再利用する Fabric 項目の検出と検索に焦点を当てています。
+    c: Secure は、ガバナンス推奨事項やドメイン設定ではなく、セキュリティ体制やアクセス制御の管理に焦点を当てています。
+    d: Lineage view は、一元的なカタログ ガバナンスの健全性ではなく、単一ワークスペース内の項目間の接続を視覚化します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0005
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: データベース エンジニアが、SQL Server から Fabric Data Warehouse へアクセス許可スクリプトを移行しています。このスクリプトは `CREATE USER [analyst@contoso.com] FROM EXTERNAL PROVIDER;` の行で失敗します。
+question: エンジニアは Fabric Data Warehouse で Microsoft Entra ユーザーのきめ細かな SQL アクセス許可をどのようにプロビジョニングすべきですか？
+options:
+- id: a
+  text: '`CREATE USER` を削除して `GRANT` または `DENY` を直接実行するとデータベース ユーザーが自動的に作成されるため、その後、接続用のワークスペースまたは項目の Read アクセス権もユーザーに確保する。'
+- id: b
+  text: master システム データベースに切り替え、`CREATE USER` を実行する前に `CREATE LOGIN` を実行する。
+- id: c
+  text: SQL クエリ エディターではなく、ウェアハウスにアタッチされた PySpark ノートブック内で `CREATE USER` を実行する。
+- id: d
+  text: '`CREATE USER` が受け入れられるように、`ALTER DATABASE` を実行してレガシー SQL 認証モードを有効にする。'
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse および SQL 分析エンドポイントは明示的な `CREATE USER` ステートメントをサポートしていません。`GRANT` または `DENY` を実行するとデータベース ユーザーが自動的に作成されますが、プリンシパルは接続のためにワークスペース ロールまたは項目の Read アクセス許可を引き続き必要とします。
+  wrong:
+    b: Fabric Data Warehouse では、Entra ユーザーに対して master での SQL Server の `CREATE LOGIN` プロビジョニングを使用しません。
+    c: Spark ノートブックを使用しても、ウェアハウスのデータベース ユーザーに関する T-SQL 機能の制限は回避できません。
+    d: Fabric Data Warehouse で `CREATE USER` を有効にするためのレガシー SQL 認証はサポートされていません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you can't explicitly run create user in a fabric warehouse or sql analytics endpoint
+  - fabric creates the database user automatically
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you must be an admin or member in your workspace to share an item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

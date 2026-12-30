@@ -1,0 +1,50 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: あるセマンティック モデルでは、すべての行が 1 つの注文明細を表し、除外すべき空白がない Import ファクト テーブル内の総注文明細行数をカウントしています。現在、メジャーは `COUNT('Sales'[OrderLineID])` と書かれていますが、Microsoft の DAX ベスト プラクティスに従って未使用の `OrderLineID` 列を削除したいと考えています。
+question: テーブルの行数を効率的にカウントするために、`____('Sales')` の空欄に入る DAX 関数名はどれですか？
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''Sales'')` は特定の列の空白値チェックを行わずにテーブルの行数を直接カウントします。これは Microsoft の DAX ベスト プラクティスに沿っており、カウント目的だけで保持されていた高カーディナリティの ID 列を削除できるようになります。'
+  wrong:
+    a: '`COUNT` は列参照を引数に取り、各行が空白でないか確認する関数であり、テーブル名を直接受け取りません。'
+    c: '`COUNTA` はテーブルの行数ではなく、列内の空白以外の値をカウントします。'
+    d: '`DISTINCTCOUNT` はハッシュ重複排除を使って単一列内の一意の非空白値をカウントするため、行数のカウントよりも負荷が高くなります。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

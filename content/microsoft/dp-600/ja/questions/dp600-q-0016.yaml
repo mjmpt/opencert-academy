@@ -1,0 +1,48 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: BI エンジニアリング チームが、Fabric デプロイ パイプラインを使用して、開発、テスト、運用ワークスペース間でウェアハウス、セマンティック モデル、および 4 つのレポートをデプロイしています。このリリースでは、項目を特定の順序でデプロイし、デプロイ直後に検証アクションを実行する必要があります。
+question: 項目の順序付けと事前/事後アクションを適用するために、チームは Fabric デプロイ パイプラインにどの機能をアタッチすべきですか？
+options:
+- id: a
+  text: デプロイ プラン (deployment plan)
+- id: b
+  text: '`.pbit` レポート テンプレート'
+- id: c
+  text: 秘密度ラベル ポリシー
+- id: d
+  text: OneLake catalog の推奨ルール
+answer:
+- a
+explanation:
+  correct: Fabric デプロイ パイプライン (およびサポート対象の Git 操作) では、オプションのデプロイ プランを使用すると、選択した項目をデプロイ スコープとして維持しつつ、明示的な項目デプロイ順序と事前/事後アクション ステップを追加できます。
+  wrong:
+    b: '`.pbit` テンプレートはデータ行を含まないスターター レポート レイアウトを配布するためのものであり、パイプライン内のデプロイ順序を制御するものではありません。'
+    c: 秘密度ラベルは、CI/CD 実行順序を制御するのではなく、コンテンツ エクスポートの分類と保護を行います。
+    d: 推奨バッジは検出カタログ内で項目の信頼性を示すものであり、パイプラインのデプロイをオーケストレーションしません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

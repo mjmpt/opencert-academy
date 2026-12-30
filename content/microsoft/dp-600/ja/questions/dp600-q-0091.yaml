@@ -1,0 +1,48 @@
+id: dp600-q-0091
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ある Lakehouse は、Direct Lake セマンティック モデルの基盤となる Delta テーブルに対して、1 時間ごとに Spark ストリーミングのマイクロバッチを受け入れています。数週間のうちにクエリの待機時間が大幅に悪化し、テーブルが Fabric 容量の Parquet ファイル数および行グループ数のガードレールを超えてしまいました。
+question: 小ファイル問題を直接解消し、高速な Direct Lake 列トランスコードに向けて Delta テーブルを最適化するメンテナンス操作はどれですか？
+options:
+- id: a
+  text: V-Order を指定した `OPTIMIZE`（`OPTIMIZE table_name VORDER`）を定期的に実行し、小さな Parquet ファイルを圧縮して VertiPaq 読み取り向けに行グループ エンコードを最適化する。
+- id: b
+  text: すべてのマイクロバッチが独自のフォルダーを作成するよう、`EventTimestamp` の時間単位で Delta テーブルをパーティション化する。
+- id: c
+  text: Parquet ファイルを小さくしてテーブルあたりの行グループを増やすため、書き込み時に V-Order を無効にする。
+- id: d
+  text: Direct Lake テーブルに対して `RangeStart` と `RangeEnd` を使った Power BI の増分更新を構成する。
+answer:
+- a
+explanation:
+  correct: Spark の `OPTIMIZE` を実行すると、数千個の小さな Parquet ファイルが SKU のファイル数および行グループ数のガードレール内に収まる適切なサイズの少ないファイルへ圧縮されます。同時に V-Order を適用すると、VertiPaq への高速な Direct Lake トランスコードに特化して並べ替えと圧縮が最適化されます。
+  wrong:
+    b: 細かすぎる時間単位のパーティション化は小さな Parquet ファイル数を増やし、ガードレール超過を悪化させます。
+    c: V-Order を無効にすると Direct Lake のトランスコード速度と圧縮率が低下し、行グループ数を増やすとガードレールからさらに逸脱します。
+    d: Direct Lake は Power BI モデル テーブル パーティションや `RangeStart`/`RangeEnd` の増分更新をサポートしていません。最適化は Delta テーブル レベルで実行します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - v-order optimization
+  - run spark optimize regularly
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order
+  title: Optimize Delta Lake tables with V-order (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimize delta lake tables with v-order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 小売分析チームが、送信専用ファイアウォールの背後にある企業データ センターでホストされた SQL Server インスタンスから、夜間の売上テーブルを取り込む必要があります。このソースにはパブリック IP アドレスがなく、Azure ExpressRoute や VNet 統合もありません。
+question: パイプラインと Dataflow Gen2 が SQL Server インスタンスに到達できるよう、エンジニアはどの Fabric 接続オプションを構成すべきですか？
+options:
+- id: a
+  text: 匿名認証を使用するクラウド接続
+- id: b
+  text: オンプレミス データ ゲートウェイ (OPDG) 接続
+- id: c
+  text: SQL Server ポートを直接指す OneLake ショートカット
+- id: d
+  text: ワークスペース ドメイン バインディング
+answer:
+- b
+explanation:
+  correct: オンプレミス データ ゲートウェイ (OPDG) は、SQL Server をパブリックに公開することなく、企業ネットワーク内のホストから送信 HTTPS 経由でリクエストを安全に中継します。
+  wrong:
+    a: クラウド接続はパブリック ルーティングや信頼されたルーティングのないプライベート企業ネットワークに到達できず、SQL Server には認証済みアクセスが必要です。
+    c: OneLake ショートカットはファイルおよびテーブル ストレージ サービス (ADLS Gen2、S3、OneLake など) を指すものであり、プライベート SQL Server TDS エンドポイントには対応していません。
+    d: ドメインはワークスペース全体のガバナンス所有権を整理するものであり、ネットワーク接続は提供しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

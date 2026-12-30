@@ -1,0 +1,51 @@
+id: dp600-q-0042
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: アーキテクトが、Fabric Data Warehouse へデプロイする前に提案された T-SQL スクリプト ライブラリをレビューしています。
+question: Fabric Data Warehouse でサポートされている 2 つの T-SQL 機能はどれですか？ (2 つ選択)
+options:
+- id: a
+  text: ウィンドウ関数の結果を直接フィルター処理する `SELECT ... QUALIFY`
+- id: b
+  text: すべての非集計列リストを繰り返さない `GROUP BY ALL`
+- id: c
+  text: '`AFTER INSERT` で自動的に起動するデータベース トリガー'
+- id: d
+  text: クロスデータベース ビューを指すシノニム
+answer:
+- a
+- b
+explanation:
+  correct: Fabric Data Warehouse は、`SELECT ... QUALIFY` と `GROUP BY ALL` の両方 (`ORDER BY ALL` および `MERGE` と同様) をサポートしています。
+  wrong:
+    c: トリガーは Fabric Data Warehouse で明示的に非サポートです。
+    d: シノニムは Fabric Data Warehouse で明示的に非サポートです。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - group by all
+  - triggers
+  - synonyms
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

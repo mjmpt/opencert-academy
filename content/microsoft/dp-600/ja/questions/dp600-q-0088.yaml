@@ -1,0 +1,47 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 400 店舗にわたる 2,500 SKU を内訳表示する動作の遅いマトリックスについて Server Timings を確認したところ、`SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount] * 0.95, 'Sales'[Amount])) + 0` と記述されたメジャーに 2 つの問題が見つかりました。Storage Engine のクエリ プランに複数の `CallbackDataID` 注釈が現れ、ビジュアルのレンダリング中にメモリ使用量が急上昇しています。
+question: '`CallbackDataID` コールバックと不要なマトリックス セルの膨張の両方を解消するリファクタリングの組み合わせはどれですか？'
+options:
+- id: a
+  text: '`SUMX` 内の `IF` を `SWITCH` に置き換え、`+ 0` を `COALESCE(..., 0)` に置き換える。'
+- id: b
+  text: メジャーを 2 つの純粋な Storage Engine 用の `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` 変数に分割して集計後に結合し、空の組み合わせが `BLANK()` のままになるよう `+ 0` を削除する。
+- id: c
+  text: '`SUMX` 式全体を `FILTER(''Sales'', ...)` 内にラップし、行数を安定させるために `+ 0` は維持する。'
+- id: d
+  text: '`''Sales''[Amount]` を計算列に変換し、外側の返り値式に `DISTINCTCOUNT(''Sales''[Channel])` を追加する。'
+answer:
+- b
+explanation:
+  correct: 条件分岐を行レベルの `SUMX` から 2 つの独立した `CALCULATE(SUM(...), KEEPFILTERS(...))` 変数へ移動すると、並列処理される Storage Engine がシングルスレッドの Formula Engine コールバック（`CallbackDataID`）を発生させずに各区分をネイティブに計算できます。また、`+ 0` を削除すると VertiPaq の非空最適化が復活し、1,000,000 セルを実体化する代わりに空の `(SKU, Store)` ペアがスキップされます。
+  wrong:
+    a: '`SUMX` 内の `SWITCH` は引き続き行レベルの Formula Engine コールバックを発生させ、`COALESCE(..., 0)` も `+ 0` と同じ非空最適化の無効化によるセル膨張の問題を引き起こします。'
+    c: '`FILTER(''Sales'', ...)` でラップすると展開テーブルの実体化オーバーヘッドが追加され、`+ 0` により引き続き空セルが生成され続けます。'
+    d: 計算列へ移動すると `+ 0` による疎マトリックスの膨張を解決せずに RAM を浪費し、`DISTINCTCOUNT` は無関係な重複排除処理を追加します。
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

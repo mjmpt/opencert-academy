@@ -1,0 +1,49 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Fabric Python ノートブックで作業するデータ サイエンティストは、予測スクリプトが経営層向けレポートと完全に同じ DAX メジャーを使用できるように、既存の Power BI セマンティック モデル（`SalesModel`）から認定済みの月次収益メトリックを取得する必要があります。さらに別のエンジニアは、Power BI Desktop で動作の遅いカード ビジュアルが発行する正確な DAX クエリを確認する必要があります。
+question: 両方のタスクを満たす機能の組み合わせはどれですか？
+options:
+- id: a
+  text: Fabric ノートブックでは Semantic Link（`evaluate_dax`）を使用し、Power BI Desktop では Performance Analyzer の Copy query を使用する。
+- id: b
+  text: Fabric ノートブックでは visual query editor を使用し、Power BI Desktop ではカード ビジュアルを PDF にエクスポートする。
+- id: c
+  text: KQL queryset 経由でセマンティック モデルをクエリし、Power BI Desktop で Auto Date/Time を有効にする。
+- id: d
+  text: Fabric ノートブック内で `FOR TIMESTAMP AS OF` を使用し、カード ビジュアルを DirectQuery モードに切り替える。
+answer:
+- a
+explanation:
+  correct: Semantic Link を使用すると、Fabric ノートブックから管理されたセマンティック モデルに対して直接 DAX クエリ（`evaluate_dax`）を実行できます。また、Performance Analyzer はレポート ビジュアルのタイミングを記録し、Copy query を通じてビジュアルが送信した正確な `EVALUATE` DAX クエリを取得できます。
+  wrong:
+    b: visual query editor は Power BI セマンティック モデルではなく Warehouse や SQL endpoint に対して動作し、PDF エクスポートでは DAX クエリ テキストは取得できません。
+    c: KQL queryset は Power BI セマンティック モデルのメジャーではなく Eventhouse/KQL データベースや Azure Monitor を対象とします。また Auto Date/Time は非表示の日付テーブルを追加してモデル サイズを肥大化させます。
+    d: '`FOR TIMESTAMP AS OF` は Warehouse/SQL endpoint のタイム トラベル構文であり、DAX メジャーを読み取る方法ではありません。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

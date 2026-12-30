@@ -1,0 +1,47 @@
+id: dp600-q-0096
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 'ある通信会社は、増分更新（`Archive: 5 Years`、`Refresh: 3 Days`、`ModifiedUTC` での `Detect data changes`）を設定した 15 GB の Import セマンティック モデルを管理しています。財務部門が **18 か月前** の日付の請求書 200 件に対して遡及修正を行いました（`InvoiceDate` は 18 か月前、`ModifiedUTC` は本日）。チームは、5 年間の履歴をすべて再読み込みすることなく、これらの修正された請求書を取り込む必要があります。'
+question: 次回のスケジュール増分更新で修正された請求書が反映されない理由は何ですか。また、それらを更新する最も効率的な方法は何ですか？
+options:
+- id: a
+  text: スケジュール増分更新の `Detect data changes` は、アーカイブ済みパーティションではなく 3 日間のローリング更新ウィンドウ内のみをチェックする。影響を受ける履歴パーティション（たとえば `2025Q2`）のみを対象に、XMLA または Enhanced Refresh REST API で更新をトリガーする。
+- id: b
+  text: '`Detect data changes` は 10 GB を超えると更新を無視するため、サービスから `.pbix` ファイルをダウンロードし、Desktop でローカル更新してモデルに上書き再発行する。'
+- id: c
+  text: アーカイブ済みパーティションが自動的に同期されたままになるよう、毎晩モデル全体で `ProcessFull` 更新を実行する。
+- id: d
+  text: テーブルを Direct Lake on OneLake に変換し、Power BI の `RangeStart`/`RangeEnd` ポリシーを適用したままにして、単一の四半期を自動的に更新させる。
+answer:
+- a
+explanation:
+  correct: スケジュール増分更新（`Detect data changes` を含む）は、ローリング更新ウィンドウ（`3 Days`）内のパーティションのみを評価するため、5 年間の履歴アーカイブは更新されません。**XMLA 書き込みエンドポイント**（SSMS/Tabular Editor）または **Power BI Enhanced Refresh REST API** を使用すると、15 GB モデルの他の部分に触れることなく、修正された請求書が含まれる単一の履歴パーティション（`2025Q2`）のみを対象にして更新できます。
+  wrong:
+    b: 増分更新モデルが 10 GB を超えるかサービス管理パーティションを使用するようになると、`.pbix` のダウンロードはサポートされなくなり、再発行はサービス パーティションを上書きします。
+    c: 1 つの履歴パーティションしか変更されていないのに 5 年間分の完全再読み込みを実行すると、容量コンピューティングを浪費し更新タイムアウトのリスクが生じます。
+    d: Direct Lake セマンティック モデルは Power BI の増分更新ポリシーやモデル テーブル パーティション（`RangeStart`/`RangeEnd`）を使用しません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - xml for analysis (xmla) endpoint
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model connectivity and management with the xmla endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

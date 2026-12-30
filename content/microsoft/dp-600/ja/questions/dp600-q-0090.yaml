@@ -1,0 +1,48 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: あるチームが、F64 Fabric ワークスペースに Direct Lake on SQL analytics endpoint のセマンティック モデルをデプロイしました。ユーザー受け入れテスト中にクエリが想定より遅く感じられ、Server Timings には `VertiScan` ではなく `SQL` クエリが表示されています。チームは、いずれかのテーブルやセキュリティ設定が暗黙的に DirectQuery フォールバックを引き起こしていないか直ちに確認したいと考えています。
+question: テスト中に隠れたフォールバック トリガーを明示的なエラーとして表面化させる構成変更はどれですか。また、Direct Lake on SQL analytics endpoint で常にフォールバックを強制するオブジェクトの種類はどれですか？
+options:
+- id: a
+  text: '`Direct Lake behavior` を `DirectQueryOnly` に設定する。セマンティック モデルの OLS は常にフォールバックを強制する。'
+- id: b
+  text: '`Direct Lake behavior` を `DirectLakeOnly` に設定する。SQL ビュー（または SQL analytics endpoint 上の SQL ベース RLS）はフォールバックを強制する。'
+- id: c
+  text: 自動フレーミング更新を無効にする。計算メジャーは常に DirectQuery へのフォールバックを強制する。
+- id: d
+  text: 大規模セマンティック モデル ストレージ形式を有効にする。V-Order 済みの Delta テーブルは SQL へのフォールバックを強制する。
+answer:
+- b
+explanation:
+  correct: セマンティック モデルの `Direct Lake behavior`（`directLakeBehavior`）プロパティを `DirectLakeOnly` に設定すると、DirectQuery への暗黙的なフォールバックが無効になり、フォールバック条件が発生した際にテスト中に明示的なエラーが発生します。Direct Lake on SQL analytics endpoint では、SQL ビューを参照するテーブルや、SQL analytics endpoint 上の SQL ベースの行レベル セキュリティ（RLS）で保護されたテーブルは常に DirectQuery にフォールバックします。
+  wrong:
+    a: '`DirectQueryOnly` はフォールバック時にエラーにするのではなく *すべての* クエリを DirectQuery に強制し、セマンティック モデルの OLS はフォールバックを起こさず Direct Lake で動作します。'
+    c: 自動フレーミングの無効化はメタデータ スナップショットの更新タイミングを制御するだけで、DAX メジャーはフォールバックを起こさずに VertiPaq で評価されます。
+    d: V-Order はフォールバックを引き起こすどころか Direct Lake のトランスコードを高速化し、大規模セマンティック モデル ストレージ形式は 10 GB を超える Import モデル向けです。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

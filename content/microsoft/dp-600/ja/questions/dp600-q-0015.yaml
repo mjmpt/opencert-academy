@@ -1,0 +1,48 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 2 人のセマンティック モデル開発者が、Git に保存された `.pbip` プロジェクト内の異なるテーブルを同時に編集しています。1 つの巨大な JSON ファイルでマージ競合を起こさずにプル リクエストできれいな差分を表示できるよう、テーブルごとのモジュール化されたプレーン テキスト ファイルを望んでいます。
+question: チームは `.pbip` プロジェクトをどのセマンティック モデル シリアル化形式とフォルダー構造で保存すべきですか？
+options:
+- id: a
+  text: '`definition\` フォルダーを使用する TMDL 形式'
+- id: b
+  text: 単一の `model.bim` ファイルを使用する TMSL 形式
+- id: c
+  text: '`.pbi\cache.abf` 内に格納されたバイナリ `.pbix` 形式'
+- id: d
+  text: 複数のテーブル定義が埋め込まれた `.pbids` 接続ファイル
+answer:
+- a
+explanation:
+  correct: '`.pbip` セマンティック モデルを TMDL 形式で保存すると、オブジェクトごとにモジュール化された可読性の高い `.tmdl` ファイルを含む `definition\` フォルダーが作成され、コード レビューとチームでの並行編集が大幅に簡単になります。'
+  wrong:
+    b: TMSL はセマンティック モデル定義全体を単一の `model.bim` JSON ファイルに書き込むため、複数の開発者が同時に編集するとマージ競合の摩擦が高まります。
+    c: '`.pbi\cache.abf` は Git で無視すべきローカル バイナリ データ バックアップであり、ソース管理用のモデル形式ではありません。'
+    d: '`.pbids` は単一のデータ ソース接続ポインターを格納するものであり、テーブルやセマンティック モデル定義は格納できません。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

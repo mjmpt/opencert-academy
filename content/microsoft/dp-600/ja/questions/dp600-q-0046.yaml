@@ -1,0 +1,52 @@
+id: dp600-q-0046
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 分析エンジニアが、`ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC)` を使用して顧客ごとに注文をランク付けし、クエリを CTE やサブクエリでラップすることなくランク `1` のみを保持する Fabric Data Warehouse クエリを記述しています。
+question: '`____ ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1;` の空欄に入る T-SQL 句はどれですか？'
+options:
+- id: a
+  text: HAVING
+- id: b
+  text: WHERE
+- id: c
+  text: QUALIFY
+- id: d
+  text: OPTION
+answer:
+- c
+explanation:
+  correct: Fabric Data Warehouse および SQL 分析エンドポイントは、追加のサブクエリや CTE なしでウィンドウ関数の結果を直接フィルター処理するための `QUALIFY` 句をサポートしています。
+  wrong:
+    a: '`HAVING` はウィンドウ関数の出力ではなく、グループ化された集計値をフィルター処理します。'
+    b: '`WHERE` はウィンドウ関数が評価される前に実行されるため、`ROW_NUMBER()` をフィルター処理できません。'
+    d: '`OPTION` は行をフィルター処理するのではなく、クエリ ヒントを指定します。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- QUALIFY
+fold_case: true

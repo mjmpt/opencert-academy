@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: データ アナリストが、Microsoft Fabric ワークスペース内の Lakehouse explorer で生の Parquet ファイルを閲覧し、Apache Spark ノートブックを使って Delta テーブルを直接クエリする必要があります。ワークスペースの削除や Git 接続の管理を行う必要はありません。
+question: このアナリストにレイクハウスへの Spark および Lakehouse explorer 読み取りアクセス権を付与するために割り当てるべき、最小限のワークスペース ロールはどれですか？
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: ワークスペースの Contributor ロールは、OneLake API、Apache Spark、および Lakehouse explorer に対する ReadAll アクセス許可に加え、ノートブックやパイプラインの作成機能も付与します。Member や Admin の管理操作は付与されません。
+  wrong:
+    a: Viewer が付与するのは TDS エンドポイント経由の T-SQL 読み取り機能 (ReadData) のみです。Lakehouse explorer でのファイル閲覧や Spark 経由での読み取りに必要な ReadAll アクセス権は付与されません。
+    c: Member には共有やロール割り当ての追加権限が含まれるため、ここで必要な最小限のワークスペース ロールを超えます。
+    d: Admin はワークスペース全体の削除、Git 接続、Admin 管理権限を付与するため、最小権限の原則を大きく超えます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: アナリティクス エンジニアが、孤立した `ProductKey` 行が 0 件であることを外部キー制約で保証する Azure SQL データベース上の `dim_product` テーブル（`fact_sales` に `1:*` 接続）を持つ、動作の遅い DirectQuery セマンティック モデルを最適化しています。一方、別のモデラーは、2 つのファクト テーブル間で `Both` のクロスフィルターを有効にしたところ、Power BI がリレーションシップを非アクティブにしたと報告しています。
+question: 両方の状況を正しく説明している記述はどれですか？
+options:
+- id: a
+  text: DirectQuery の `1:*` リレーションシップで Assume referential integrity を有効にすると、SQL 結合が `INNER JOIN` に切り替わってクエリが高速化される。2 つ目のリレーションシップが非アクティブになったのは、双方向フィルターによって曖昧な競合フィルター パスが発生したためである。
+- id: b
+  text: Assume referential integrity は Import モデルのみを高速化する。リレーションシップが非アクティブになったのは、DirectQuery ではモデルごとに 1 テーブルしか許可されないためである。
+- id: c
+  text: Assume referential integrity を有効にすると、孤立キー用の仮想 `(Blank)` 行が自動的に追加される。リレーションシップが非アクティブになったのは、スター スキーマでは `Single` 方向が無効であるためである。
+- id: d
+  text: Assume referential integrity を有効にすると、`1:*` リレーションシップが `*:*` に変換される。リレーションシップが非アクティブになったのは、`dim_product` にサロゲート キーがないためである。
+answer:
+- a
+explanation:
+  correct: ソースの整合性が強制された DirectQuery の `1:*` または `1:1` リレーションシップでは、Assume referential integrity によりエンジンは `LEFT OUTER JOIN` の代わりに `INNER JOIN` を発行できます。また、Power BI は決定論的なフィルター伝達を必要とするため、双方向リンクがテーブル間に曖昧な競合パスを導入すると、リレーションシップを非アクティブとしてマークします。
+  wrong:
+    b: Assume referential integrity は Import ではなく DirectQuery 専用の設定であり、DirectQuery は複数テーブルのスター スキーマをサポートします。
+    c: Assume referential integrity は実際には `INNER JOIN` を使うことで空白行の許容を抑制します（一致しないキーが存在すれば除外される）。また、`Single` クロスフィルターはスター スキーマの推奨既定値です。
+    d: Assume referential integrity がカーディナリティを `*:*` に変更することはなく、非アクティブなリレーションシップはサロゲート キーの欠如ではなく複数または曖昧なパスによって引き起こされます。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

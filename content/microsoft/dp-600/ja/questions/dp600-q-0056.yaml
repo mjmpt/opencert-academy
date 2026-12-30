@@ -1,0 +1,49 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 財務アナリストが、Power Query ダイアグラム ビューを使用する Fabric の visual query editor で、複数ステップのマージとグループ化の探索を完了しました。今度はアナリティクス エンジニアが、まったく同じクエリ ロジックにローリング集計の `SUM(...) OVER (...)` ウィンドウ関数を追加する必要があります。
+question: 手戻りを最小限に抑えながら、visual query のプロトタイプからウィンドウ関数のクエリへ移行するにはどうすればよいですか？
+options:
+- id: a
+  text: プレビュー グリッドを Excel にエクスポートし、Lakehouse ノートブックに再インポートする。
+- id: b
+  text: View SQL を選択してから Edit SQL script を選び、変換された T-SQL を SQL クエリ エディターで開く。
+- id: c
+  text: ダイアグラム キャンバスがウィンドウ関数を直接受け付けられるよう、ウェアハウス モードを DirectQuery に変更する。
+- id: d
+  text: 2 つ目の visual query を作成し、Append queries as new を使って累計を計算する。
+answer:
+- b
+explanation:
+  correct: View SQL の画面から Edit SQL script を選ぶと、変換された T-SQL が SQL クエリ エディターに直接渡されるため、エンジニアはそこで `SUM(...) OVER (...)` などのウィンドウ関数を追加し、エイリアスを整理できます。
+  wrong:
+    a: プレビュー結果を Excel にエクスポートすると、プレビュー上限を超える行が失われ、ライブのウェアハウス クエリ ロジックとの直接的なリネージが途切れます。
+    c: Fabric Data Warehouse には、ビジュアル ダイアグラム キャンバスにウィンドウ関数作成機能を追加する DirectQuery モードの切り替えはありません。
+    d: Append queries as new はテーブルの縦方向の結合を行うものであり、行をまたぐローリング ウィンドウ合計は計算できません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

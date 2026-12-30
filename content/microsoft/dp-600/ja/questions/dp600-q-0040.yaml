@@ -1,0 +1,55 @@
+id: dp600-q-0040
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 別のクラウド ウェアハウスから移行している開発者が、日次収益集計を事前に計算して物理的に自動キャッシュするため、Fabric Data Warehouse でマテリアライズド ビューを作成しようとしています。
+question: 開発者は Fabric Data Warehouse で何をすべきですか？
+options:
+- id: a
+  text: 事前計算された集計を物理テーブルに永続化し、パイプライン内の CTAS または DELETE/INSERT を使用するストアド プロシージャで更新する。
+- id: b
+  text: 標準ビューに `WITH SCHEMABINDING` を追加し、そのビューにクラスター化インデックスを作成する。
+- id: c
+  text: 行が挿入されるたびにビューを再計算するよう、ファクト テーブルでトリガーを有効にする。
+- id: d
+  text: 結果を永続的にキャッシュするための再帰 CTE ビューを作成する。
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse ではマテリアライズド ビュー (およびトリガー) はサポートされていません。事前計算されたサマリーは物理テーブルに実体化し、ストアド プロシージャまたは Spark ノートブック経由で更新してください。
+  wrong:
+    b: Fabric Data Warehouse ではインデックス付きビュー/マテリアライズド ビューはサポートされていません。
+    c: データベース トリガーは Fabric Data Warehouse で非サポートとして一覧に記載されています。
+    d: 再帰クエリは Fabric Data Warehouse でサポートされておらず、CTE はキャッシュされた結果を永続化しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - materialized views
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql?view=fabric
+  title: CREATE PROCEDURE (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create procedure
+  - stored procedure
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/stored-procedure-activity
+  title: Use the stored procedure activity (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - stored procedure activity
+  - pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

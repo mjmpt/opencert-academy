@@ -1,0 +1,49 @@
+id: dp600-q-0043
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 小売 BI チームは現在、`FactSales` を `DimProduct` に結合し、そこから `DimSubcategory`、`DimCategory`、`DimDepartment` へと連鎖させています。レポートの実行が遅く、ビジネス ユーザーも 4 つの製品テーブルを扱うのに苦労しています。
+question: Fabric および Power BI のスター スキーマのベスト プラクティスに最も適合するディメンショナル モデリングの変更はどれですか？
+options:
+- id: a
+  text: サブカテゴリ、カテゴリ、部門の属性を単一のフラットな `DimProduct` ディメンション テーブルに非正規化する。
+- id: b
+  text: '`DimProduct` を色、サイズ、ブランドごとに別々のテーブルへさらに分割する。'
+- id: c
+  text: すべての顧客住所と製品説明を 50 億行の `FactSales` テーブルに直接マージする。
+- id: d
+  text: 結合の複雑さを減らすため、`FactSales` のすべての列を `VARCHAR(MAX)` に変換する。
+answer:
+- a
+explanation:
+  correct: スノーフレーク階層を 1 つの非正規化された `DimProduct` テーブルにフラット化すると、結合が減り、列指向の圧縮と使い勝手が向上し、スター スキーマの明確さが維持されます。
+  wrong:
+    b: スノーフレークのホップ数を増やすと、クエリが遅くなり、レポート作成の使いやすさが悪化します。
+    c: 大規模なファクト テーブルに幅広い説明テキストを直接詰め込むと、スキャンが肥大化し、適合ディメンションの再利用が損なわれます。
+    d: 数値メジャーやキーを VARCHAR(MAX) として格納すると、ストレージ効率とクエリ パフォーマンスが著しく低下します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

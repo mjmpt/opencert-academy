@@ -1,0 +1,47 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: '26 個のビジュアルを含む動作の遅いレポート ページで Power BI Desktop の Performance Analyzer を実行したところ、あるテーブル ビジュアルが `DAX query: 180 ms`、`Visual display: 120 ms`、`Other: 4,900 ms` と報告しました。'
+question: '`Other` の時間が長いことは何を示していますか。また、最初の対策として最も効果的なものはどれですか？'
+options:
+- id: a
+  text: ビジュアルの DAX クエリに `REMOVEFILTERS` 呼び出しが欠けているため、直ちにメジャーを書き換える。
+- id: b
+  text: 実行スレッドを奪い合う他のページ ビジュアルの後ろでキュー待ちが発生している。ページ上のビジュアル数を削減または統合する。
+- id: c
+  text: ブラウザーがビジュアルの JSON テーマ ファイルをキャッシュできなかったため、カスタム レポート テーマを無効にする。
+- id: d
+  text: セマンティック モデルが 10 GB の標準ストレージ形式の上限を超えたため、レポートを Paginated Report に移行する。
+answer:
+- b
+explanation:
+  correct: Performance Analyzer の `Other` カテゴリは、他のビジュアルがクエリを実行したりスレッドを占有したりしている間にビジュアルが待機した時間と、バックグラウンドの準備時間を記録します。26 個のビジュアルがあるページで `Other` が 4.9 秒に達している場合、ページ レベルのビジュアル競合を強く示しており、カードの統合、不要なビジュアルの削除、補助的詳細のドリルスルー ページへの移動が最も効果的な対策です。
+  wrong:
+    a: DAX クエリ自体は 180 ms で完了しているため、メジャーを書き換えるだけでは 4.9 秒のキュー待ち時間は解消されません。
+    c: レポート テーマ JSON の読み込み時間はごくわずかであり、ビジュアルごとに数秒の `Other` 待機時間を引き起こすことはありません。
+    d: Performance Analyzer のタイミング項目はビジュアル実行の競合を診断するものであり、10 GB ストレージ形式制限違反を示すものではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

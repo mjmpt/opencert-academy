@@ -1,0 +1,47 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: Power BI Desktop で Import ファクト テーブル `FactSales` に増分更新を設定しています。増分更新ダイアログを開くと、ポリシーを定義する前にパラメーターを設定する必要があるというメッセージが Power BI に表示されます。
+question: Power Query エディターで作成しなければならないパラメーター名、データ型、およびフィルター境界ロジックはどれですか？
+options:
+- id: a
+  text: '`Date` 型の `StartDate` と `EndDate` を作成し、`>= StartDate and <= EndDate` でフィルターする。'
+- id: b
+  text: '`Date/Time` 型の `RangeStart` と `RangeEnd`（大文字と小文字を区別）を作成し、片方を包含、もう片方を排他にした境界（例: `>= RangeStart and < RangeEnd`）でフィルターする。'
+- id: c
+  text: '`Text` 型の `rangestart` と `rangeend`（すべて小文字）を作成し、`<> rangestart` でフィルターする。'
+- id: d
+  text: '`Whole Number` 型の `PartitionStart` と `PartitionEnd` を作成し、年の整数でフィルターする。'
+answer:
+- b
+explanation:
+  correct: 'Power BI の増分更新には、大文字と小文字を区別する予約名 `RangeStart` および `RangeEnd` を持つ `Date/Time` 型の 2 つの Power Query パラメーターが必要です。隣接するパーティション間で午前 0 時の境界タイムスタンプが二重計上されたり欠落したりするのを防ぐため、片方を包含、もう片方を排他にした境界（例: `>= RangeStart and < RangeEnd`）でフィルターします。'
+  wrong:
+    a: '`StartDate`/`EndDate` は認識されるパラメーター名ではなく、`>=` と `<=` の両方を使用すると隣接パーティション間で午前 0 時の境界行が重複します。'
+    c: パラメーター名は大文字と小文字を厳密に区別する（`RangeStart` と `RangeEnd`）必要があり、`Text` ではなく `Date/Time` 型を使用する必要があります。
+    d: '`PartitionStart`/`PartitionEnd` の整数パラメーターは Power BI の増分更新では認識されません。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

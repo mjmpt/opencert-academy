@@ -1,0 +1,48 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 分析組織は、開発者が機能ブランチで変更を分離し、Azure DevOps でプル リクエストをレビューし、開発ワークスペースに接続された共有 `dev` ブランチにマージした後、最小限のスクリプトで選択した項目を視覚的にテストおよび運用ワークスペースへ昇格させることを望んでいます。
+question: これらの要件に直接一致する Fabric CI/CD リリース パターンはどれですか？
+options:
+- id: a
+  text: 開発ワークスペースでの Git 統合と、テストおよび運用へ昇格させる Fabric デプロイ パイプラインを組み合わせる。
+- id: b
+  text: 開発から毎週 `.pbix` ファイルをエクスポートし、テストおよび運用ワークスペースに手動でアップロードする。
+- id: c
+  text: プル リクエストをスキップしてノートブックを直接編集できるよう、すべての開発者に運用環境の Admin 権限を付与する。
+- id: d
+  text: 3 つのワークスペース (開発、テスト、運用) をすべて同じ `feature` ブランチに同時に接続する。
+answer:
+- a
+explanation:
+  correct: Microsoft の Fabric CI/CD ガイダンスにおける Option 3 では、開発環境でブランチ分離と PR レビューを行う Git 統合と、テストおよび運用環境への視覚的なステージ比較、選択的昇格、ルールベースのロールアウトを行う Fabric デプロイ パイプラインを組み合わせています。
+  wrong:
+    b: 手動の `.pbix` アップロードでは、自動ステージ比較、デプロイ ルール、および信頼できる追跡性が失われます。
+    c: 運用環境での直接編集は変更管理に違反し、プル リクエストや段階的テストをバイパスします。
+    d: すべての環境を 1 つの未マージの機能ブランチに接続すると、未テストの開発者の変更が運用ユーザーに直接公開されます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

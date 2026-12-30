@@ -1,0 +1,49 @@
+id: dp600-q-0039
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 分析エンジニアが Fabric Data Warehouse で、`@StartDate` および `@RegionCode` パラメーターを受け取り、呼び出し元の `FROM` 句や `CROSS APPLY` 内で直接結合できる再利用可能な T-SQL オブジェクトを作成したいと考えています。
+question: エンジニアはどの SQL オブジェクトを作成すべきですか？
+options:
+- id: a
+  text: 標準ビュー
+- id: b
+  text: インライン テーブル値関数 (iTVF)
+- id: c
+  text: ストアド プロシージャ
+- id: d
+  text: シノニム
+answer:
+- b
+explanation:
+  correct: インライン テーブル値関数はパラメーターを受け取り、呼び出し元が FROM、JOIN、または CROSS APPLY 句内で直接参照できるテーブル式を返します。
+  wrong:
+    a: 標準 SQL ビューは実行時パラメーターを受け取ることができません。
+    c: ストアド プロシージャは EXEC で呼び出され、FROM 句内で直接結合することはできません。
+    d: シノニムは Fabric Data Warehouse ではサポートされていません。
+sources:
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql?view=fabric
+  title: CREATE FUNCTION (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create function
+  - table-valued
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=fabric
+  title: CREATE VIEW (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create view
+  - virtual table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

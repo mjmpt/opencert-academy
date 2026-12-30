@@ -1,0 +1,49 @@
+id: dp600-q-0064
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 数十億行の Eventhouse テーブル上に構築された KQL queryset ダッシュボードの更新に毎回 25 秒以上かかっています。チームは Microsoft の KQL パフォーマンスのベスト プラクティスに照らしてクエリを確認しています。
+question: KQL クエリの待機時間を短縮するのに役立つベスト プラクティスはどれですか？（2 つ選択）
+options:
+- id: a
+  text: 結合や集計の前に、時間範囲やインデックス付き列に対する `where` 句で処理データ量を早期にフィルターする。
+- id: b
+  text: アクティブなデータベース内であっても、ローカル テーブル名を常に `cluster(...).database(...).TableName` の完全修飾構文で指定する。
+- id: c
+  text: 現在のデータベース内のエンティティをクエリする際は、修飾されていないローカル テーブル名を使用し、冗長な修飾参照を避ける。
+- id: d
+  text: KQL の転置トークン インデックスを活用するため、すべての `has` を `contains` に置き換える。
+answer:
+- a
+- c
+explanation:
+  correct: Microsoft の KQL ベスト プラクティスでは、`where` フィルターを使用して処理対象データ量を早期に削減することと、アクティブなデータベース内のローカル エンティティを対象にする際に冗長な修飾参照を避けることが明示的に推奨されています。
+  wrong:
+    b: ローカル テーブルに対する冗長なクラスター名およびデータベース名の完全修飾参照は、明示的に非推奨とされています。
+    d: 転置トークン インデックスが高速化するのは `contains` ではなく `has` です。`has` を `contains` に置き換えると、文字列フィルターのパフォーマンスが低下します。
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reduce the amount of data being processed
+  - avoid using redundant qualified references
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

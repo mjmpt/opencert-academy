@@ -1,0 +1,48 @@
+id: dp600-q-0013
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 分析チームが、Microsoft Fabric ワークスペース内の入れ子になったフォルダーにレイクハウス、ノートブック、セマンティック モデルを整理し、そのワークスペースを Git リポジトリに接続します。
+question: Microsoft Fabric Git 統合では、リポジトリ内のワークスペース スコープとサブフォルダー構造はどのように処理されますか？
+options:
+- id: a
+  text: Git 統合はワークスペース レベルで動作し、Git リポジトリ内でワークスペースのサブフォルダーを保持します。
+- id: b
+  text: Git 統合は個々のノートブックに個別にバインドされ、すべてのサブフォルダーをリポジトリ ルートにフラット化します。
+- id: c
+  text: Git 統合はノートブック定義を無視しながら、Delta テーブル内のテーブル データ行を追跡します。
+- id: d
+  text: Git 統合は Git への変更のエクスポートをサポートしますが、Git ブランチからワークスペースを更新し直すことはできません。
+answer:
+- a
+explanation:
+  correct: Fabric Git 統合はワークスペース レベルで動作するため、開発者はサポート対象のワークスペース項目を 1 つのプロセスでまとめてバージョン管理でき、接続された Git リポジトリ内でワークスペースのサブフォルダーが保持されます。
+  wrong:
+    b: 統合は個々のノートブックではなくワークスペースがスコープであり、サブフォルダー階層も保持されます。
+    c: Git がバージョン管理するのは項目の定義とメタデータであり、OneLake Delta テーブルに格納されたテーブル行データではありません。
+    d: Git 同期は、ワークスペースの変更を Git にコミットすることと、Git からワークスペースを更新することの両方をサポートします。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+  - preserved in the git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - git sync supports both committing workspace changes to git and updating a workspace from git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

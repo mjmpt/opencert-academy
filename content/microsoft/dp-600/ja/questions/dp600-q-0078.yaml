@@ -1,0 +1,47 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: ある分析チームは、`FiscalPeriod` と整数の並べ替え列 `FiscalPeriodSeq` を含む `FiscalDate` テーブルに保存されたカスタムの 4-4-5 小売会計カレンダーに基づいて収益をレポートしています。一部の小売店は会計期間全体にわたって一時休業するため、売上履歴にギャップが生じます。チームは店舗ごとに直近 3 アクティブ期間の移動平均を必要としています。
+question: '`FiscalPeriodSeq` の順序を使用して、直近 3 期間の移動平均を正確に返す DAX アプローチはどれですか？'
+options:
+- id: a
+  text: '`DATESINPERIOD(''FiscalDate''[FiscalPeriod], MAX(''FiscalDate''[FiscalPeriod]), -3, MONTH)` を使用する。'
+- id: b
+  text: '`AVERAGEX` 内で `SAMEPERIODLASTYEAR(''FiscalDate''[FiscalPeriodSeq])` を使用する。'
+- id: c
+  text: '`AVERAGEX` 内で `WINDOW(-2, REL, 0, REL, ALLSELECTED(''FiscalDate''[FiscalPeriod], ''FiscalDate''[FiscalPeriodSeq]), ORDERBY(''FiscalDate''[FiscalPeriodSeq], ASC))` を使用する。'
+- id: d
+  text: '`OFFSET(-3, ALLSELECTED(''FiscalDate''[FiscalPeriod]), ORDERBY(''FiscalDate''[FiscalPeriod], ASC))` を使用して直前の 3 行すべてを返す。'
+answer:
+- c
+explanation:
+  correct: '`WINDOW` は、並べ替えられた任意のリレーションに対して相対または絶対の間隔にわたる複数行を返すため、連続したグレゴリオ暦の日付を必要としないカスタム会計シーケンスに最適です。`FiscalPeriodSeq` で並べ替えて `-2, REL` から `0, REL` を渡すことで、当期間と直前 2 期間を正確に選択できます。'
+  wrong:
+    a: '`DATESINPERIOD` には、カスタム会計期間キーではなく、連続したカレンダー日付を持つ日付列が必要です。'
+    b: '`SAMEPERIODLASTYEAR` はグレゴリオ暦の日付列を 1 年前にずらす関数であり、整数シーケンスを受け取ったり直近 3 期間のウィンドウを計算したりすることはできません。'
+    d: '`OFFSET` は 3 行の間隔ではなく単一のシフトされた行（または同順位の行）を返します。さらに、テキストの `FiscalPeriod` をアルファベット順に並べ替えると時系列順が崩れます。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

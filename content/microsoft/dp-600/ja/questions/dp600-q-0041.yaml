@@ -1,0 +1,49 @@
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: エンジニアが Fabric Lakehouse の SQL 分析エンドポイントを開き、キュレーションされた Delta テーブル上に再利用可能な T-SQL ビジネス ロジックをパッケージ化する必要があります。
+question: Lakehouse の SQL 分析エンドポイント上でエンジニアが作成できるものを正確に説明している記述はどれですか？
+options:
+- id: a
+  text: Delta テーブルに対する読み取り専用クエリ用のビュー、関数、ストアド プロシージャは作成できるが、ベース テーブルの DML (`INSERT`、`UPDATE`、`DELETE`) や `CREATE TABLE` は作成できない。
+- id: b
+  text: Delta Lake テーブルの行を直接挿入および削除する完全な DML ストアド プロシージャ。
+- id: c
+  text: 標準ビューのみ。関数とストアド プロシージャはブロックされます。
+- id: d
+  text: マテリアライズド ビューおよびデータベース トリガー。
+answer:
+- a
+explanation:
+  correct: SQL 分析エンドポイントは読み取り専用分析のために Delta テーブル上で T-SQL のビュー、関数、プロシージャを作成できますが、CREATE/ALTER/DROP TABLE および INSERT/UPDATE/DELETE は Fabric Data Warehouse に制限されています。
+  wrong:
+    b: ベース テーブルへの DML 書き込みは Fabric Data Warehouse でのみサポートされており、Lakehouse の SQL 分析エンドポイントではサポートされていません。
+    c: SQL 分析エンドポイントでは、ビューに加えてインライン関数および読み取り専用プロシージャがサポートされています。
+    d: マテリアライズド ビューとトリガーは、SQL 分析エンドポイントと Warehouse の両方で非サポートです。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

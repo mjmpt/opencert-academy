@@ -1,0 +1,49 @@
+id: dp600-q-0057
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: アナリティクス エンジニアが SSMS から Lakehouse の SQL analytics endpoint に接続し、Spark ノートブックで作成された Delta テーブルから 14 件のテスト行を削除する `DELETE` ステートメントを実行しようとしましたが、コマンドが失敗しました。
+question: '`DELETE` ステートメントが失敗した理由は何ですか。また、エンジニアはどのようにこれらの行を削除すべきですか？'
+options:
+- id: a
+  text: SQL analytics endpoint は Delta テーブル データに対して読み取り専用である。Lakehouse に対して Spark、Dataflow Gen2、またはパイプラインを使って行を削除する。
+- id: b
+  text: SSMS は Fabric 項目に対して DML を実行できない。Fabric ポータルの SQL クエリ エディター内で `DELETE` ステートメントを再実行する。
+- id: c
+  text: Lakehouse で V-Order 最適化が有効になっていない。行を削除する前に SSMS で `OPTIMIZE` を実行する。
+- id: d
+  text: Lakehouse の Delta テーブルから個別の行を削除できるのは visual query editor のみである。
+answer:
+- a
+explanation:
+  correct: SQL analytics endpoint は、T-SQL クエリ、ビュー、関数、プロシージャ向けの厳密な読み取り専用の分析サーフェスとして Lakehouse の Delta テーブルを公開します。行の変更は、Spark ノートブック、Dataflow Gen2、パイプラインなどの Lakehouse エンジン経由で実行する必要があります。
+  wrong:
+    b: この制限はクライアント ツールに関係なく SQL analytics endpoint 自体に適用されるため、ポータルの SQL クエリ エディターでも Delta テーブルへの DML 書き込みはブロックされます。
+    c: V-Order は Parquet の読み取り圧縮とパフォーマンスに影響するものであり、SQL analytics endpoint の DML 書き込み権限には関係ありません。
+    d: visual query editor はノーコードの読み取りクエリ デザイナーであり、Delta の行は削除できません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - read-only
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

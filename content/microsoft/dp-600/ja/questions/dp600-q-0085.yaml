@@ -1,0 +1,47 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 6,000 万行の売上データを対象とする Import セマンティック モデルが、VertiPaq で 8.5 GB のメモリを消費しています。調査の結果、3 つの問題が判明しました。12 個の日付列で Auto date/time が有効になっており、未使用の 38 文字の `TransactionGUID` 列がファクト テーブルにインポートされ、さらにレポートでは日付と時間（時）しか分析しないにもかかわらず `OrderDateTime` がミリ秒精度で格納されています。
+question: 必要なレポートに影響を与えることなく、モデルのメモリ フットプリントを最も大きく削減できるデータ削減アクションの組み合わせはどれですか？
+options:
+- id: a
+  text: VertiPaq が一律にハッシュ エンコードを使用するようにすべての数値列をテキストに変換し、テーブルごとに Auto date/time を有効にする。
+- id: b
+  text: '`TransactionGUID` を削除し、`OrderDateTime` を別々の `Date` 列と丸められた `Hour` 列に分割し、Auto date/time を無効にして単一のマーク済み `Date` テーブルを使用する。'
+- id: c
+  text: '`OrderDateTime` を書式付き文字列として複製する計算列を追加し、スケジュール更新の頻度を 1 日 4 回に増やす。'
+- id: d
+  text: 単一の `Date` ディメンションを、ファクトの各日付列にリンクした 12 個の別々のローカル日付テーブルに置き換える。
+answer:
+- b
+explanation:
+  correct: VertiPaq のメモリ使用量は列のカーディナリティとテーブル数に大きく依存します。未使用で高カーディナリティの GUID 列を削除し、高精度の `DateTime` 値を低カーディナリティの `Date` 列と `Hour` 列に分割し、Auto date/time を無効化して 12 個の非表示カレンダー テーブルを取り除くことで、分析要件に影響を与えずにディクショナリとセグメントの圧縮効率を大幅に改善できます。
+  wrong:
+    a: 数値をテキストに変換するとディクショナリ サイズが増大して数値計算も壊れ、Auto date/time は非表示テーブルの肥大化を招きます。
+    c: 文字列の計算列は追加の RAM を消費し、通常はソースからインポートした整数/日付列より圧縮率が低下します。また、更新頻度を変えてもモデル サイズは減りません。
+    d: 12 個の別々の日付テーブルを構築することは、取り除くべき Auto date/time の肥大化をそのまま再現するだけです。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

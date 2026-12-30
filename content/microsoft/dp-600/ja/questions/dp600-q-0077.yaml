@@ -1,0 +1,47 @@
+id: dp600-q-0077
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Fabric のアナリティクス エンジニアが、`VAR ProductRev = [Total Revenue]` を使って `DIVIDE(ProductRev, CALCULATE(ProductRev, REMOVEFILTERS('Product')))` を返すことで、会社全体の売上に対する各製品の構成比を計算する DAX メジャーを記述しました。製品マトリックスに配置すると、すべての行が 100% と評価されます。
+question: すべての行が 100% と表示される理由は何ですか。また、エンジニアはこのメジャーをどのように修正すべきですか？
+options:
+- id: a
+  text: '`REMOVEFILTERS` はディメンション テーブルのフィルターをクリアできないため、ファクト テーブル上の `ALLEXCEPT` に置き換える。'
+- id: b
+  text: '`VAR ProductRev` は `CALCULATE` の実行前にその行のフィルター コンテキストで値を固定するため、`CALCULATE` 内で `[Total Revenue]` を直接呼び出す。'
+- id: c
+  text: 両方の引数が同じ変数名を共有すると、`DIVIDE` は `CALCULATE` 修飾子を自動的に無視する。
+- id: d
+  text: メジャー内の変数はテキスト値しか格納できないため、`ProductRev` を計算列に切り替える。
+answer:
+- b
+explanation:
+  correct: DAX の `VAR` は定義されたフィルター コンテキストで 1 回だけ評価され、その後は不変のスカラー値として振る舞います。`CALCULATE(..., REMOVEFILTERS('Product'))` 内に `ProductRev` を渡しても `[Total Revenue]` は再計算されないため、分子と分母が同じ値のままとなり 100% になります。`CALCULATE` 内で `[Total Revenue]` を直接呼び出すことで、`REMOVEFILTERS('Product')` が適切にフィルター コンテキストを変更できます。
+  wrong:
+    a: '`REMOVEFILTERS(''Product'')` は `''Product''` 上のフィルターを正しくクリアします。不具合の原因は、`CALCULATE` 内で事前評価済みの変数を参照していることです。'
+    c: '`DIVIDE` は安全なスカラー除算のみを行い、`CALCULATE` のフィルター修飾子を上書きすることはありません。'
+    d: DAX 変数はスカラー、テーブル、および数値メジャーの結果をサポートしており、テキストに限定されません。
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/calculate-function-dax
+  title: CALCULATE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluates an expression in a modified filter context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

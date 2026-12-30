@@ -1,0 +1,49 @@
+id: dp600-q-0052
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: アナリストは、`country_code` が `NULL` の新規インポート見込み客 1,200 件を含むカナダ以外のすべての顧客を取得するつもりで、`SELECT COUNT(*) FROM silver.customers WHERE country_code <> 'CA';` を実行しました。しかし、クエリの件数はちょうど 1,200 行不足しています。
+question: なぜこれら 1,200 行が除外されたのでしょうか。また、フィルターはどのように記述すべきですか？
+options:
+- id: a
+  text: SQL の 3 値論理では、`NULL <> 'CA'` が UNKNOWN と評価されます。`WHERE country_code <> 'CA' OR country_code IS NULL`（または `COALESCE(country_code, '') <> 'CA'`）を使用する。
+- id: b
+  text: Fabric SQL は文字列列の `<>` を無視するため、`HAVING` に置き換える。
+- id: c
+  text: Delta Lake は `COUNT(*)` の実行中に NULL 値を含む行を自動的に削除する。
+- id: d
+  text: 欠損値を含めるために `WHERE country_code = NULL` を使用する。
+answer:
+- a
+explanation:
+  correct: SQL の 3 値論理では、NULL との比較は TRUE ではなく UNKNOWN と評価されるため、`IS NULL` や `COALESCE` で明示的に処理しない限り `<> 'CA'` は NULL を除外します。
+  wrong:
+    b: '`<>` は文字列列でも通常どおり動作します。HAVING は集計後のグループをフィルターするために使います。'
+    c: Delta Lake は NULL 値を含む行を通常どおり保持します。
+    d: '`country_code = NULL` は常に UNKNOWN と評価されて 0 行を返します。`IS NULL` を使用してください。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

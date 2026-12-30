@@ -1,0 +1,50 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 銀行業務のセマンティック モデルには、`dim_customer`（一意の `CustomerKey`）、`dim_account`（一意の `AccountKey`）、および `fact_balances`（`AccountKey` を参照）があります。顧客は共同口座を共有するため、1 人の顧客が複数の口座を所有でき、1 つの口座が複数の顧客に属することができます。
+question: 総計を口座ごとに重複排除したまま、この多対多ディメンションのシナリオをきれいに解決するスキーマ パターンはどれですか？
+options:
+- id: a
+  text: '`dim_customer` と `dim_account` の間に一意の `(CustomerKey, AccountKey)` ペアを格納するブリッジ テーブル（ファクトレス ファクト テーブル）を挿入し、ブリッジから口座への経路での双方向フィルター（または DAX の `CROSSFILTER`）によって `dim_account` へのフィルター伝達を許可する。'
+- id: b
+  text: '`fact_balances` 内に null 許容の 10 列（`Owner1Key` から `Owner10Key`）を追加し、`dim_customer` とはリレーションシップを結ばない。'
+- id: c
+  text: '`dim_customer` をフラット テーブルとして `fact_balances` に直接マージし、すべての共同口座残高を所有者ごとに 1 回ずつ `fact_balances` 内で繰り返す。'
+- id: d
+  text: '`dim_customer` と `fact_balances` の間の Import `*:*` リレーションシップで Assume referential integrity を有効にする。'
+answer:
+- a
+explanation:
+  correct: ブリッジ テーブル（ファクトレス ファクト テーブル）は、両ディメンションの一意キーを保持しつつ有効な各 `(CustomerKey, AccountKey)` の関連付けを保存し、`fact_balances` を口座残高イベントごとに 1 行に維持するため、総計が異なる口座全体で正確に重複排除されます。
+  wrong:
+    b: ハードコードされた所有者列は適切にスケールせず、所有者が 10 人を超える口座で破綻するうえ、`dim_customer` からのリレーショナル フィルターも失われます。
+    c: '`fact_balances` 内で所有者ごとに残高行を繰り返すと、あらゆる場所で慎重に重複排除しない限り、総計で共同口座が二重計上されます。'
+    d: Assume referential integrity は DirectQuery の `1:*` および `1:1` リレーションシップでのみサポートされ、Import や `*:*` のリンクではサポートされていません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

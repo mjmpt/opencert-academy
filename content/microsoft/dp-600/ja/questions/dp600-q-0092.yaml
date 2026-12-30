@@ -1,0 +1,48 @@
+id: dp600-q-0092
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: Fabric アーキテクトが、F64 容量上で新しいエンタープライズ セマンティック モデルを **Direct Lake on OneLake** と **Direct Lake on SQL analytics endpoint** のどちらで構築するか評価しています。
+question: '**Direct Lake on SQL analytics endpoint** ではなく **Direct Lake on OneLake** に固有の機能はどれですか？（2 つ選択）'
+options:
+- id: a
+  text: 同じセマンティック モデル内で、複数の異なる Fabric データ ソースからの Delta テーブルを組み合わせる（および Web モデリングで Import テーブルを追加する）。
+- id: b
+  text: 自動的な DirectQuery フォールバックを利用して、Fabric Warehouse の SQL analytics endpoint 内で定義された SQL ビューに直接接続する。
+- id: c
+  text: データ ソースの SQL analytics endpoint を経由した DirectQuery モードへのフォールバックを回避する。
+- id: d
+  text: Lakehouse の SQL analytics endpoint で定義された既存の SQL ベース行レベル セキュリティ（RLS）ポリシーを適用する。
+answer:
+- a
+- c
+explanation:
+  correct: Direct Lake on OneLake は、1 つ以上の Fabric 項目（ネイティブまたはショートカット経由）の Delta テーブルを参照でき、Power BI Web モデリングでの Import テーブル（および XMLA 経由の DirectQuery）を組み合わせた複合モデルをサポートし、SQL analytics endpoint 経由の DirectQuery へフォールバックしません。
+  wrong:
+    b: SQL ビューへの接続（自動的に DirectQuery へフォールバックすることによる）をサポートするのは Direct Lake on SQL analytics endpoint のみです。
+    d: SQL analytics endpoint の RLS/CLS/OLS ポリシーを読み取って適用するのは Direct Lake on SQL analytics endpoint のみであり、Direct Lake on OneLake は SQL endpoint をバイパスします。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake can use data from one or more fabric data sources
+  - direct lake on onelake doesn't fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

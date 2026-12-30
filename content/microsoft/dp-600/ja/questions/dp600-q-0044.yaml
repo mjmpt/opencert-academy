@@ -1,0 +1,49 @@
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 営業組織が 7 月 1 日に顧客の担当地域を Midwest から West に変更します。経営陣向けレポートでは、第 1 四半期と第 2 四半期の収益を引き続き Midwest に表示し、第 3 四半期と第 4 四半期の収益を West に表示する必要があります。
+question: この履歴レポート要件を満たすディメンション設計パターンはどれですか？
+options:
+- id: a
+  text: 顧客の担当地域をその場で上書きする SCD Type 1
+- id: b
+  text: 新しい代理キー、`effective_start_date`、`effective_end_date`、`is_current` を持つ新しい行を挿入する SCD Type 2
+- id: c
+  text: ファクト テーブルから顧客の前四半期の売上行を削除する
+- id: d
+  text: 履歴行を保存せずにナチュラル キー結合を使用する
+answer:
+- b
+explanation:
+  correct: Slowly Changing Dimension (SCD) Type 2 は、古い行を閉じて別の代理キーを持つ新しい行を挿入することで履歴を保持するため、古いファクトは引き続き Midwest にリンクされます。
+  wrong:
+    a: SCD Type 1 は履歴の帰属を上書きするため、第 1 四半期と第 2 四半期の売上も遡及的に West に移動してしまいます。
+    c: 履歴ファクトを削除すると、監査可能な財務合計値が破壊されます。
+    d: ナチュラル キーのみで結合すると、過去の各売上時点でどの担当地域が適用されていたかを区別できません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

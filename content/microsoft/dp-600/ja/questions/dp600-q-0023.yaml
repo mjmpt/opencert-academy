@@ -1,0 +1,48 @@
+id: dp600-q-0023
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 中央 BI チームが Core BI ワークスペースで 1 つの標準化セマンティック モデル `GlobalSales` を管理しており、Finance、Marketing、Operations の各ワークスペースのレポート作成者が、信頼できる唯一の情報源としてそのモデル上に独自のレポートを構築できるようにしたいと考えています。
+question: ワークスペース間でのその共有セマンティック モデルの安全な再利用を管理・可能にする制御はどれですか？ (2 つ選択)
+options:
+- id: a
+  text: 承認されたレポート作成者に `GlobalSales` に対する `Build` アクセス許可を付与し、そのモデルに対して新しいレポートを作成できるようにする。
+- id: b
+  text: レポート作成者が信頼できる権威あるモデルとして発見できるよう、`GlobalSales` を認定 (Certified) または昇格 (Promoted) する。
+- id: c
+  text: セマンティック モデルの `.pbix` ファイルを各部門のワークスペースにコピーし、個別の更新をスケジュールする。
+- id: d
+  text: 共有管理者資格情報を `.pbids` ファイル内に埋め込み、すべての部門アナリストにメールで送信する。
+answer:
+- a
+- b
+explanation:
+  correct: 共有セマンティック モデルでは、`Build` アクセス許可でモデルに対して新しいレポートを作成できるユーザーを制御し、推奨設定 (Certified または Promoted) によってレポート作成者がワークスペース間で高品質な権威あるモデルを識別できるようにします。
+  wrong:
+    c: ワークスペース間で `.pbix` モデルを複製すると、構成のずれ、KPI 定義の重複、および冗長な更新負荷が生じます。
+    d: '`.pbids` ファイルには資格情報を格納できず、ワークスペース間で一元化されたエンタープライズ セマンティック モデルを公開することもできません。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces
+  title: Introduction to semantic models across workspaces (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model creators can control who has access to their data by using the build permission
+  - certify or promote semantic models so others can discover them
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

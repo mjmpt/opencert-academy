@@ -1,0 +1,48 @@
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 分析チームが、ウォーターマーク列の作成やスケジュールされた ETL パイプラインなしに、Power BI Direct Lake レポートや Spark 結合で使用するため、運用中の Azure SQL Database の継続的に同期される準リアルタイムの Delta Parquet レプリカを OneLake 内に必要としています。
+question: 継続的なレプリケーションを提供しながら保守作業を最小限に抑える Fabric 機能はどれですか？
+options:
+- id: a
+  text: Fabric のミラーリング (Mirroring in Fabric)
+- id: b
+  text: 完全上書きを実行する日次 Dataflow Gen2
+- id: c
+  text: Azure SQL Database の IP を直接ターゲットにする OneLake ショートカット
+- id: d
+  text: 毎朝 SSMS から CSV ファイルを手動エクスポートする
+answer:
+- a
+explanation:
+  correct: Mirroring in Fabric は、サポート対象の運用データベース (Azure SQL Database を含む) を最小限の手動 ETL で OneLake 内の読み取り専用 Delta Parquet テーブルに継続的にレプリケートします。
+  wrong:
+    b: 日次の完全上書き Dataflow Gen2 ジョブは、高いレイテンシ、重いソース負荷、および手動保守を発生させます。
+    c: OneLake ショートカットがターゲットにできるのはストレージ アカウントやテーブル形式であり、トランザクション型 Azure SQL Database エンジンではありません。
+    d: 手動の CSV エクスポートは、自動化と準リアルタイムの要件に違反します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

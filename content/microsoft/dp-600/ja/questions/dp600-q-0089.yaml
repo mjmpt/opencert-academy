@@ -1,0 +1,47 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Fabric のアナリティクス エンジニアが、5 億行の Lakehouse Delta テーブル上に Direct Lake セマンティック モデルを構成しました。経営陣から、Direct Lake モデルの更新がスケジュール済みの Import 更新とどう異なるのか、また列データが実際にいつメモリに読み込まれるのかと質問されています。
+question: Direct Lake におけるフレーミング（framing）とトランスコード（transcoding）を正確に説明している記述はどれですか？
+options:
+- id: a
+  text: Direct Lake の更新（フレーミング）は Delta テーブル バージョンへのメタデータ ポインターを数秒で更新するだけであり、列はクエリ時にオンデマンドで VertiPaq メモリに読み込まれる（トランスコード）。
+- id: b
+  text: フレーミングは、その後のクエリが Parquet ファイルに触れないよう、スケジュール更新ウィンドウ中に OneLake からすべての行を永続的な Import キャッシュにコピーする。
+- id: c
+  text: トランスコードは、すべての DAX メジャーを T-SQL に変換し、クエリ結果を SQL analytics endpoint ウェアハウス内に保存する。
+- id: d
+  text: 列は OneLake から自動的に退避または再読み込みできないため、Direct Lake では毎晩完全な `ProcessFull` の行再読み込みが必要である。
+answer:
+- a
+explanation:
+  correct: Direct Lake では、フレーミングはテーブル行をコピーせずにセマンティック モデルを最新の Delta Lake トランザクション ログ バージョンに向ける高速かつ低コストなメタデータ操作です。トランスコードは、クエリで要求された特定の列だけを Delta Parquet ファイルからオンデマンドで VertiPaq メモリに読み込み、使用されない列はメモリ圧迫時に退避されて後で再読み込みできます。
+  wrong:
+    b: 更新中にすべての行をコピーするのは Direct Lake のフレーミングではなく Import モードの説明です。
+    c: トランスコードは DAX を T-SQL に変換するのではなく、Delta Parquet 列を VertiPaq のインメモリ構造へ直接読み込みます。
+    d: Direct Lake は自動またはプログラムによるメタデータ フレーミングと、列の自動退避/再読み込みをサポートしており、毎晩の完全な行再読み込みは不要です。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

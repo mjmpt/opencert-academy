@@ -1,0 +1,49 @@
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: '`FinanceWH` 内で T-SQL を記述しているエンジニアが、`SalesLakehouse.dbo.raw_orders` に格納された注文に `FinanceWH.dbo.dim_product_cost` の卸売原価を付与する必要があります。新しい SKU の原価レコードを財務チームが追加する前に注文が届く場合があり、それらの注文を収益合計から欠落させてはなりません。'
+question: エンジニアはどのクエリ パターンを使用すべきですか？
+options:
+- id: a
+  text: 3 部構成の名前付けを使用して `SalesLakehouse.dbo.raw_orders` を参照する `LEFT JOIN`。一致しない SKU も原価 `NULL` で保持される。
+- id: b
+  text: '`raw_orders` を CSV ファイルに手動で複製した後の `INNER JOIN`。'
+- id: c
+  text: '`sku IS NULL` でフィルター処理する `CROSS JOIN`。'
+- id: d
+  text: 注文 ID と原価金額を縦方向に結合する `UNION`。
+answer:
+- a
+explanation:
+  correct: 3 部構成の名前付けではデータを重複コピーせずに OneLake 内の Lakehouse を直接クエリでき、LEFT JOIN では一致する卸売原価がまだ登録されていない場合でもすべての注文行が保持されます。
+  wrong:
+    b: INNER JOIN では `dim_product_cost` にまだ存在しない新規 SKU の注文がそのまま除外され、収益が過少計上されます。
+    c: CROSS JOIN は直積を作成するため、注文と原価を対応付けません。
+    d: UNION は原価ルックアップで注文列を横方向に拡張するのではなく、行を縦方向に積み上げます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: データ エンジニアが、Microsoft Fabric でデータ ソースとして使用されている外部 SQL Server データベースの廃止を計画しています。そのデータ ソース上で直接 Impact analysis を開くと、2 つのデータフローは表示されますが、ダウンストリームのセマンティック モデルや Power BI レポートは表示されません。
+question: そのデータ ソースの廃止による影響を受ける、すべてのダウンストリームのセマンティック モデルとレポートを特定するにはどうすればよいですか？
+options:
+- id: a
+  text: 直接の子データフローそれぞれで Impact analysis を開き、すべてのダウンストリーム項目を検査する。
+- id: b
+  text: データ ソースで Impact analysis が再帰的に展開されるよう、XMLA エンドポイントの Read Write モードを有効にする。
+- id: c
+  text: Viewer ユーザーに、ワークスペース内の Lineage view を開いてワークスペース横断の完全なグラフを確認するよう依頼する。
+- id: d
+  text: 再帰的な影響スキャンを有効にするため、データ ソースに Certified 推奨バッジを適用する。
+answer:
+- a
+explanation:
+  correct: 外部データ ソースを検査する場合、Impact analysis には直接の子項目 (ダウンストリームの 1 ステップ先) のみが表示されます。直接の子項目 (データフローなど) それぞれで Impact analysis を開くことで、影響を受けるすべてのダウンストリーム セマンティック モデル、レポート、およびワークスペースを確認できます。
+  wrong:
+    b: XMLA エンドポイントのモードはテーブル モデルの接続性を制御するものであり、データ ソースの Impact analysis の深さは変更しません。
+    c: Viewer は Lineage view で外部データ ソースを表示できません。また、Lineage view の対象はテナント全体のダウンストリーム影響ではなく 1 つのワークスペースです。
+    d: 推奨バッジは項目の品質を示すものであり、Impact analysis の探索動作は変更しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

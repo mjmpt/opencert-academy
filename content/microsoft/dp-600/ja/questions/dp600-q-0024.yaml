@@ -1,0 +1,48 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: プラットフォーム エンジニアリング チームが、Fabric セマンティック モデルの XMLA エンドポイントをパブリックなマルチユーザー Web ポータルのバックエンドに直接公開し、何千人ものエンド ユーザーが単一の共有サービス プリンシパル アカウントでアドホック クエリを実行できるように計画しています。
+question: Microsoft の XMLA エンドポイント使用条件では、サポートされる XMLA クライアント アプリケーションをどのように分類していますか？
+options:
+- id: a
+  text: XMLA エンドポイントの使用は、開発者ツール、管理スクリプト、自動化された CI/CD プロセスなどのシングルユーザー アプリケーション向けに設計されています。
+- id: b
+  text: XMLA エンドポイントの使用は、同時接続するエンド ユーザー間で 1 つのアカウントを共有する未認証のパブリック Web ポータル専用です。
+- id: c
+  text: 自動化されたプロセスからアクセスされた場合、XMLA エンドポイントの使用では暗号化が自動的に無効になります。
+- id: d
+  text: XMLA エンドポイントの使用は、外部コンシューマー向けの推奨配布チャネルとして Power BI Apps を置き換えます。
+answer:
+- a
+explanation:
+  correct: Microsoft の XMLA 使用条件では、XMLA 接続の対象をシングルユーザー アプリケーション (開発者ツール、管理スクリプト、およびメタデータ変更やバックアップ/復元操作を実行する自動化プロセス) に限定しています。また、XMLA 経由で送信されるデータはすべて完全に暗号化されます。
+  wrong:
+    b: 未認証のマルチユーザー ポータルで単一の ID を共有すると、シングルユーザー XMLA 設計およびセキュリティ境界に違反します。
+    c: ユーザーと自動化スクリプトのどちらが接続する場合でも、XMLA トラフィックは常に完全に暗号化されます。
+    d: 大規模なマルチユーザー利用向けの推奨チャネルは引き続き Power BI Apps および埋め込みレポートであり、生の XMLA エンドポイントではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

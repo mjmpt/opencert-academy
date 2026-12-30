@@ -1,0 +1,49 @@
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: エンジニアが Lakehouse の `Tables` セクション内に、有効な Delta Parquet ファイルを含む ADLS Gen2 フォルダーを指す OneLake ショートカットを作成しました。ショートカット名を `Regional Sales` に設定しましたが、更新後もクエリ可能なテーブルとして表示されません。
+question: 自動の Delta テーブル検出でこのショートカットがスキップされた理由はどれですか？
+options:
+- id: a
+  text: Tables 内のショートカットは ADLS Gen2 ストレージを参照できません。
+- id: b
+  text: ショートカット名にスペース文字が含まれており、Delta Lake のテーブル命名規則で禁止されています。
+- id: c
+  text: Delta ショートカットでは、先に OneLake ショートカット キャッシュをオフにする必要があります。
+- id: d
+  text: OneLake ショートカットは Files フォルダー内にのみ作成できます。
+answer:
+- b
+explanation:
+  correct: Delta 形式はスペースを含むテーブル名をサポートしていません。OneLake はスペースを含むショートカットを Delta テーブルとして登録しないため、スペースを含まない名前 (`regional_sales` など) に変更すると検出が修正されます。
+  wrong:
+    a: ADLS Gen2 は Files と Tables の両方で OneLake ショートカットの主要なサポート対象外部ターゲットです。
+    c: ショートカット キャッシュはエグレスとレイテンシに影響するものであり、Delta テーブル検出には影響しません。
+    d: ショートカットは Lakehouse の Tables セクションと Files セクションの両方でサポートされています。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

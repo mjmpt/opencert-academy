@@ -1,0 +1,47 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: エンタープライズ物流チームが、F64 Fabric 容量上に 13 GB のセマンティック モデルをデプロイする計画です。このモデルは、Import の履歴出荷テーブル（Azure SQL から取得）、DirectQuery のライブ ドック ステータス テーブル（同じ Azure SQL データベースから取得）、および共有の `DimDate` テーブルを組み合わせています。チームはまた、XMLA 書き込みエンドポイントを通じてパーティション デプロイを自動化しています。
+question: 最適なパフォーマンスと XMLA 書き込み操作のために必須または推奨される設計選択はどれですか？（2 つ選択）
+options:
+- id: a
+  text: F64 ワークスペースのセマンティック モデル設定で、大規模セマンティック モデル ストレージ形式（large semantic model storage format）を有効にする。
+- id: b
+  text: '`FactLiveDock` への結合が通常のネイティブ SQL リレーションシップとして維持され、履歴 Import データへの結合が VertiPaq を使用するように、`DimDate` のストレージ モードを `Dual` に設定する。'
+- id: c
+  text: DirectQuery ソース グループ内にリレーションシップを作成しないよう、`DimDate` を `Import` モードのままにする。
+- id: d
+  text: Fabric 容量のメモリ制限を回避するため、モデルを Power BI Pro 共有ワークスペースにデプロイする。
+answer:
+- a
+- b
+explanation:
+  correct: 大規模セマンティック モデル ストレージ形式の有効化は 10 GB を超えるセマンティック モデルで必須であり、XMLA 書き込み操作を行う場合にも常に推奨されます。また、適合ディメンション `DimDate`（DirectQuery ファクトと同じ Azure SQL ソース）を `Dual` に設定すると、グループ間をまたぐ制限付きリレーションシップが DirectQuery 向けの通常のリレーションシップに変換され、Import クエリでもインメモリ VertiPaq の速度が維持されます。
+  wrong:
+    c: '`DimDate` を Import モードのままにすると `FactLiveDock` との間でクロスソースの制限付きリレーションシップが強制され、SQL クエリが低速になり、不一致キーの空白行動作も失われます。'
+    d: 共有 Power BI Pro ワークスペースは 1 GB や標準制限を超えるモデルおよび XMLA 書き込み操作をサポートしておらず、大規模セマンティック モデルをホストできません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

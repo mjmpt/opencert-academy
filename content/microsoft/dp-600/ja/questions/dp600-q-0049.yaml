@@ -1,0 +1,49 @@
+id: dp600-q-0049
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ある企業は、スキーマが同一で注文 ID の重複がない互いに素な 2 つのアーカイブ テーブル（`orders_2025` と `orders_2026`）に完了済みの注文を保存しています。アナリストは、コンピューティング オーバーヘッドを最小限に抑えながら、両者を 1 つのクエリに統合する必要があります。
+question: アナリストはどの演算子を使用すべきですか？
+options:
+- id: a
+  text: '`UNION ALL`'
+- id: b
+  text: '`UNION`'
+- id: c
+  text: '`FULL OUTER JOIN`'
+- id: d
+  text: '`INTERSECT`'
+answer:
+- a
+explanation:
+  correct: '`UNION ALL` は、重複排除のためのコストの高いグローバル ソートやハッシュ処理を行わずに、結果セットを縦方向に連結します。'
+  wrong:
+    b: '`UNION` は、両パーティションが互いに素であることが保証されているにもかかわらず、不要な重複排除を実行します。'
+    c: '`FULL OUTER JOIN` は、同一スキーマを縦に積み上げるのではなく、列を横方向に結合します。'
+    d: '`INTERSECT` は両方のテーブルに存在する行のみを返すため、互いに素な年次パーティションでは空になります。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0048
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: データ エンジニアが、`stg.order_updates` から `MERGE INTO gold.FactOrders` を実行する夜間の Fabric Data Warehouse パイプラインを保守しています。
+question: 実行時エラーと不要な Delta ファイルの書き換えを防止する 2 つのプラクティスはどれですか？ (2 つ選択)
+options:
+- id: a
+  text: '`MERGE` を実行する前に、一致キー (`order_id`) で `stg.order_updates` の重複を排除する。'
+- id: b
+  text: 変更のない行が書き換えられないよう、`WHEN MATCHED` に変更検出の述語を追加する。
+- id: c
+  text: すべての行をまとめて更新できるよう、`ON` の一致条件を削除する。
+- id: d
+  text: '`gold.FactOrders` を削除し、マテリアライズド ビューとして再作成する。'
+answer:
+- a
+- b
+explanation:
+  correct: 複数のソース行が 1 つのターゲット行に一致すると `MERGE` が失敗するため、ステージング キーは一意である必要があります。`WHEN MATCHED` にガード条件を付けることで同一 Parquet 行の書き換えを回避でき、Fabric の容量ユニットを節約できます。
+  wrong:
+    c: T-SQL の MERGE にはソース行とターゲット行を照合する有効な ON 述語が必要です。
+    d: マテリアライズド ビューは Fabric Data Warehouse ではサポートされていません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - synchronize new and changed rows
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - merge
+  - materialized views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

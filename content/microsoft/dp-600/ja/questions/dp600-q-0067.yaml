@@ -1,0 +1,50 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: セマンティック モデラーが、変更を Power BI セマンティック モデルに保存する前に、既存のメジャー `'Sales'[Gross Margin %]` の改訂版を全製品カテゴリにわたって現行の本番数式と比較検証したいと考えています。
+question: DAX query view を使用した最もクリーンなアプローチはどれですか？
+options:
+- id: a
+  text: 先にモデル内のメジャーを上書きして全テーブルを更新し、レポート マトリックスのスクリーンショットを手作業で比較する。
+- id: b
+  text: '`DEFINE MEASURE` ブロック内で候補の数式を宣言し、`EVALUATE SUMMARIZECOLUMNS(...)` 内で両者を並べて比較し、値が一致することを確認してからモデルを更新する。'
+- id: c
+  text: すべての製品カテゴリのファクト行を複製した計算テーブルを作成し、それに対して SQL クエリを実行する。
+- id: d
+  text: テーブル コンストラクターや `DEFINE` ブロックなしで、`EVALUATE [Gross Margin %]` を直接実行する。
+answer:
+- b
+explanation:
+  correct: クエリ スコープの `DEFINE MEASURE` ブロックを使うと、検証が済むまでライブ モデルを変更せずに候補の DAX ロジックをテストでき、`SUMMARIZECOLUMNS` で旧出力と候補出力を並べて表示することで行レベルの厳密な照合が行えます。
+  wrong:
+    a: 検証前に本番メジャーを変更するとライブ レポートが破損するリスクがあり、しかもテーブルの更新は不要です。
+    c: ファクト行を計算テーブルに複製するとメモリを浪費するうえ、候補と本番のメジャー構文を比較できません。
+    d: '`EVALUATE` にはテーブル式が必要なため、単一のスカラー メジャー名を直接渡すと構文エラーになります。'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

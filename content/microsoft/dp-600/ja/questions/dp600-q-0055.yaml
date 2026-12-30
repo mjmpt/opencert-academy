@@ -1,0 +1,49 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: ビジネス アナリストは Fabric ポータルの visual query editor を使って、`fact_sales` と `dim_store` を結合し、当四半期の返品をフィルターしています。アナリストは、生成された T-SQL を確認したうえで、行を新しいテーブルにコピーせずに `analytics` スキーマ内の再利用可能なオブジェクトとしてクエリを公開したいと考えています。
+question: 両方の要件を満たす visual query editor のツールバー アクションの組み合わせはどれですか？
+options:
+- id: a
+  text: Download Excel file と Visualize results
+- id: b
+  text: View SQL と Save as view
+- id: c
+  text: New visual query と Data preview
+- id: d
+  text: Edit SQL script と Clone table
+answer:
+- b
+explanation:
+  correct: View SQL（`View query`）はダイアグラムのステップから変換された T-SQL を表示し、Save as view は基になるテーブル行を複製することなく、選択したスキーマに永続的な SQL ビュー定義を登録します。
+  wrong:
+    a: Download Excel file は結果をスプレッドシートにエクスポートし、Visualize results は簡易 Power BI レポートを作成します。どちらも SQL ビューを公開せず、生成された T-SQL も表示しません。
+    c: New visual query は空のクエリ キャンバスを開始し、Data preview は 1 つのテーブルのサンプル行を表示します。
+    d: Clone table は T-SQL でテーブル レベルのコピーを作成する操作であり、ビューを公開するための visual query editor ツールバー アクションではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

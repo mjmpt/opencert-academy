@@ -1,0 +1,49 @@
+id: dp600-q-0031
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: アナリストが SQL Server Management Studio (SSMS) を Fabric Lakehouse の SQL 分析エンドポイントに接続し、`UPDATE dbo.DimCustomer SET Segment = 'Enterprise' WHERE CustomerId = 4021;` を実行したところ、ステートメントが失敗しました。
+question: 失敗の根本原因と、チームがとるべき解決策はどれですか？
+options:
+- id: a
+  text: SQL 分析エンドポイントはベースの Delta テーブル データに対して読み取り専用であるため、Spark、Dataflow Gen2、パイプライン経由で書き込みを実行するか、テーブルを Warehouse に移動する。
+- id: b
+  text: SSMS は Fabric SQL エンドポイントに接続できないため、レイクハウスでの UPDATE ステートメントは Web エディターでのみ許可される。
+- id: c
+  text: Delta Lake テーブルは、どの Fabric コンピューティング エンジンでも既存行の更新をサポートしていない。
+- id: d
+  text: アナリストは書き込み可能なテーブル用に 2 つ目の OneLake インスタンスを作成する必要がある。
+answer:
+- a
+explanation:
+  correct: Lakehouse の SQL 分析エンドポイントは、Delta テーブルに対する読み取り専用の T-SQL サーフェスを公開します。書き込みによる変更は、Spark、パイプライン、Dataflow Gen2、または Fabric Data Warehouse 内で実行する必要があります。
+  wrong:
+    b: Web クエリ エディターも、Lakehouse の SQL 分析エンドポイントに対してまったく同じ読み取り専用制限を適用します。
+    c: Delta Lake は Spark 経由で ACID 更新をネイティブにサポートしています (Fabric Warehouse も T-SQL の UPDATE/MERGE をサポートしています)。
+    d: すべての Fabric テナントには OneLake インスタンスが厳密に 1 つしかなく、2 つ目の OneLake を作成することはできません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

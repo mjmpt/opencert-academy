@@ -1,0 +1,49 @@
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 分析エンジニアが大規模な Fabric テナントに参加し、新しい取り込みジョブを作成する前に、既存の Certified 顧客レイクハウスを見つけて 3 つのワークスペースにまたがる項目を並べて検査したいと考えています。
+question: エンジニアは OneLake catalog のどこでこの検出を実行すべきですか？
+options:
+- id: a
+  text: 検索フィルターとオブジェクト エクスプローラーを使用した Explore タブ
+- id: b
+  text: 容量 SKU でフィルター処理する Secure タブ
+- id: c
+  text: Real-Time hub の Microsoft sources リスト
+- id: d
+  text: Manage connections and gateways ページ
+answer:
+- a
+explanation:
+  correct: Explore タブは、検索、推奨設定によるフィルター処理、項目詳細の検査、およびオブジェクト エクスプローラーでの複数ワークスペースの並列参照を行うための既定の OneLake catalog エクスペリエンスです。
+  wrong:
+    b: Secure タブはワークスペース横断の項目検出ではなく、アクセス管理とデータ保護に焦点を当てています。
+    c: Real-Time hub はバッチ レイクハウスではなく、ストリーミング データとイベント フィードをカタログ化します。
+    d: Manage connections and gateways は、キュレーションされた Fabric レイクハウスではなく、ソース接続の資格情報を一覧表示します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

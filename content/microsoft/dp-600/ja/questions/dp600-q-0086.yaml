@@ -1,0 +1,47 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ある開発者が、7,000 万行の Import `Sales` テーブルに対するメジャーを `CALCULATE([Total Sales], FILTER('Sales', 'Sales'[DiscountPct] > 0.2))` と記述しました。このメジャーは処理が遅く、さらに `Product[Color]` で有効なスライサーを意図せず上書きしてしまいます。
+question: 同じ列や関連テーブル上の既存のスライサーを保持しながら、Storage Engine の効率を最大化する書き換えはどれですか？
+options:
+- id: a
+  text: '`CALCULATE([Total Sales], FILTER(ALL(''Sales''), ''Sales''[DiscountPct] > 0.2))`'
+- id: b
+  text: '`CALCULATE([Total Sales], KEEPFILTERS(''Sales''[DiscountPct] > 0.2))`'
+- id: c
+  text: '`SUMX(FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2), [Total Sales])`'
+- id: d
+  text: '`CALCULATE([Total Sales], ''Sales''[DiscountPct] > 0.2, REMOVEFILTERS(''Product''))`'
+answer:
+- b
+explanation:
+  correct: テーブル全体を対象とする `FILTER('Sales', ...)` 引数を、`KEEPFILTERS('Sales'[DiscountPct] > 0.2)` でラップした直接的なブール列述語に置き換えると、ファクト テーブル全体（および関連ディメンション テーブル）の展開を回避し、Storage Engine 内で圧縮された単一の列ディクショナリのみをスキャンし、既存のスライサーとも適切に交差できます。
+  wrong:
+    a: '`FILTER(ALL(''Sales''), ...)` を渡すと、引き続き展開されたファクト テーブル全体を反復処理するうえ、`''Sales''` と関連ディメンション上の既存フィルターがすべてクリアされます。'
+    c: '`SUMX(FILTER(''Sales'', ...))` 内に `[Total Sales]` をラップすると、数百万行にわたって行ごとのコンテキスト遷移が強制され、パフォーマンスが大幅に悪化します。'
+    d: '`REMOVEFILTERS(''Product'')` を追加すると、ユーザーの `Product[Color]` スライサーを保持するどころか明示的に消去してしまいます。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

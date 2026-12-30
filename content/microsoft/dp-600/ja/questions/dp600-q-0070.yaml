@@ -1,0 +1,50 @@
+id: dp600-q-0070
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: アナリティクス アーキテクトが、Microsoft Fabric 上で 2 つの異なる Fabric Lakehouse の Delta テーブルと、外部 SQL Server から取得する 1 つの小規模 Import テーブルを組み合わせるセマンティック モデルを設計しています。同時に、クエリが SQL analytics endpoint 経由で DirectQuery にフォールバックしないようにする必要があります。
+question: 3 つすべての要件を満たす Direct Lake オプションはどれですか？
+options:
+- id: a
+  text: Direct Lake on SQL analytics endpoint
+- id: b
+  text: Direct Lake on OneLake
+- id: c
+  text: Assume referential integrity を有効にした DirectQuery
+- id: d
+  text: フレーミングを無効にした純粋な Import モード
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake は、1 つ以上の Fabric データ ソースからの Delta テーブルの組み合わせをサポートし、他のデータ ソースからの Import テーブルの併用も可能で、SQL analytics endpoint 経由の DirectQuery へのフォールバックを行いません。
+  wrong:
+    a: Direct Lake on SQL は単一の SQL analytics endpoint にバインドされるため、無関係なソースからの Import テーブルを同じモデルに直接追加できず、DirectQuery へのフォールバックもサポートされます。
+    c: DirectQuery は、SQL analytics endpoint へのクエリ プッシュダウンを行わずに OneLake の Delta テーブルを Direct Lake モードで直接読み取る要件を満たしません。
+    d: 純粋な Import は Direct Lake を使用せずに全データを VertiPaq にコピーします。また、フレーミングは Import ではなく Direct Lake に適用される概念です。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake
+  - direct lake on sql
+  - fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

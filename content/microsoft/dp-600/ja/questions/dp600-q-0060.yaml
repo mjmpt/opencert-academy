@@ -1,0 +1,49 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: アナリティクス エンジニアが、35 億行を含む Fabric Data Warehouse テーブル `dbo.fact_orders` をクエリしています。一部の `OrderId` エントリは異なる `LoadedAtUtc` タイムスタンプで 2 回取り込まれており、下流の収益合計では各注文の最新バージョンのみを集計する必要があります。
+question: 行数の整数オーバーフローを回避しながら、`NetAmount` を合計する前に `fact_orders` の重複を確実に排除する T-SQL パターンはどれですか？
+options:
+- id: a
+  text: '`SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` を使用し、件数は `COUNT(*)` で取得する。'
+- id: b
+  text: CTE 内で `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` を計算し、`WHERE rn = 1` でフィルターしたうえで、`COUNT_BIG(*)` を使用する。
+- id: c
+  text: '`OrderId` でグループ化して `dbo.fact_orders` をクエリする前に、`SET ROWCOUNT 1` を適用する。'
+- id: d
+  text: 新しい注文が到着するたびに重複行を削除する `AFTER INSERT` トリガーを追加する。
+answer:
+- b
+explanation:
+  correct: '`ROW_NUMBER()` で `OrderId` ごとにパーティション化し、`LoadedAtUtc DESC` で並べ替えると、各注文の最新の行に厳密に `rn = 1` が割り当てられます。合計前に `WHERE rn = 1` でフィルターすることで重複が除去され、`COUNT_BIG(*)` により 21.4 億行を超える場合の 32 ビット `INT` オーバーフローを防げます。'
+  wrong:
+    a: '`LoadedAtUtc` を含む `SELECT DISTINCT` ではタイムスタンプが異なる場合に複数行が残り、`COUNT(*)` は `INT` を返すため 35 億行でオーバーフローします。'
+    c: '`SET ROWCOUNT` は Fabric Data Warehouse でサポートされておらず、そもそも `OrderId` ごとの重複排除も行えません。'
+    d: トリガーは Fabric Data Warehouse ではサポートされていません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

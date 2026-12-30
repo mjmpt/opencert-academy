@@ -1,0 +1,49 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Webhook の再試行により、同じ `order_id` の複数バージョンが、それぞれ新しい `updated_at` タイムスタンプとともに bronze Lakehouse テーブルに取り込まれました。PySpark ノートブックは、`order_id` ごとに厳密に最新の行のみを保持する必要があります。
+question: どの PySpark 変換であれば決定論的な重複排除が保証されますか？
+options:
+- id: a
+  text: 並べ替えを指定せずに `raw_df.dropDuplicates(['order_id'])` を呼び出す。
+- id: b
+  text: '`Window` を `order_id` でパーティション化し、`F.col(''updated_at'').desc_nulls_last()` で並べ替え、`F.row_number()` を割り当てて `== 1` でフィルターする。'
+- id: c
+  text: 全列に対して `raw_df.distinct()` を呼び出す。
+- id: d
+  text: Delta に書き込む前に `raw_df.na.drop()` を呼び出す。
+answer:
+- b
+explanation:
+  correct: '`Window.partitionBy(''order_id'').orderBy(F.col(''updated_at'').desc_nulls_last())` と `row_number() == 1` を組み合わせることで、各注文の最新かつ正規のバージョンを決定論的に選択できます。'
+  wrong:
+    a: 並べ替えのない `dropDuplicates(['order_id'])` は、どの行が残るかが任意になります。
+    c: '`distinct()` は全列が完全に一致する重複行のみを削除し、同じ `order_id` の古いバージョンを残します。'
+    d: '`na.drop()` は重複キーを解決するのではなく、NULL 値を含む行を削除します。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

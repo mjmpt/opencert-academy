@@ -1,0 +1,47 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 多国籍営業モデルでは、通貨スライサーに応じて通貨記号（`$`、`€`、`¥`）を切り替える動的書式指定文字列を使って `[Total Revenue]` を表示しています。また、このモデルには、独自の書式指定文字列式を定義する `YoY %` 計算アイテムを備えた `Time Intelligence` 計算グループも含まれています。
+question: このセマンティック モデルにおける動的書式指定文字列の動作を正確に説明している記述はどれですか？（2 つ選択）
+options:
+- id: a
+  text: 動的書式指定文字列の DAX 式は書式パターン文字列（`"$#,0.0"` など）を返す必要があり、基になるメジャーの値は並べ替えや計算のために数値のまま保持される。
+- id: b
+  text: 返される式を `FORMAT(SELECTEDMEASURE(), "$#,0")` でラップすると、メジャーはテキストに変換されるが、チャート軸の数値的な並べ替えは維持される。
+- id: c
+  text: メジャーとアクティブな計算アイテムの両方が動的書式指定文字列を定義している場合、計算アイテム側で `SELECTEDMEASUREFORMATSTRING()` を明示的に組み込まない限り、計算アイテムの書式指定文字列がメジャーの書式指定文字列を上書きする。
+- id: d
+  text: 動的書式指定文字列は、スケジュール更新時に VertiPaq 列ディクショナリ内に保存されている物理データを変更する。
+answer:
+- a
+- c
+explanation:
+  correct: 動的書式指定文字列は、書式設定済みの値ではなく書式パターン文字列を返す DAX 式を評価するため、基になるメジャーの値はチャート、並べ替え、下流計算のために数値のまま保たれます。また、アクティブな計算アイテムの `formatStringDefinition` は、`SELECTEDMEASUREFORMATSTRING()` を返すか参照しない限り、メジャーの書式指定文字列を上書きします。
+  wrong:
+    b: メジャー内で `FORMAT()` を使用すると数値ではなくテキスト文字列が返されるため、数値軸のスケーリングや並べ替えが壊れます。動的書式指定文字列は `FORMAT()` の出力ではなくパターン文字列を返す必要があります。
+    d: 動的書式指定文字列はクエリの表示時にのみ適用され、VertiPaq の列ディクショナリや保存データを書き換えることはありません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

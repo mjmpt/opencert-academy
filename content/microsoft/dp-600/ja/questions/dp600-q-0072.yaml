@@ -1,0 +1,50 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Power BI モデラーが、Import セマンティック モデルに読み込む前に、Fabric Data Warehouse 内の横長のフラット テーブルをスター スキーマにリファクタリングしています。
+question: Power BI と Fabric 向けに適切に設計されたスター スキーマを正確に説明している特徴はどれですか？（2 つ選択）
+options:
+- id: a
+  text: ファクト テーブルは縦長かつスリムに保たれ、単一の定義された粒度で数値メジャーと整数の外部キーを格納する。
+- id: b
+  text: ディメンション テーブルはフィルター用の記述的属性とフラット化された階層を含み、単一ホップのリレーションシップでファクト テーブルに直接リンクされる。
+- id: c
+  text: リレーションシップを回避するため、ファクト テーブルの全行に顧客のメールアドレスや住所を重複して保存する。
+- id: d
+  text: 日次の店舗目標と個別のレシート明細を同じファクト テーブルに混在させることで、SUM 計算が簡素化される。
+answer:
+- a
+- b
+explanation:
+  correct: スター スキーマは、縦長かつスリムな単一粒度のファクト テーブル（外部キーとメジャー）と、単一ホップのリレーションシップで接続された横長の非正規化ディメンション テーブルを組み合わせることで、VertiPaq の圧縮率を最大化し DAX を簡素化します。
+  wrong:
+    c: 記述的テキストを全ファクト行に複製するのはスター スキーマではなく肥大化したフラット テーブルであり、メモリ効率が低下します。
+    d: 1 つのファクト テーブルに複数の粒度を混在させると、より細かいレシート行にわたって粗い粒度の目標値を集計した際に二重計上が発生します。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

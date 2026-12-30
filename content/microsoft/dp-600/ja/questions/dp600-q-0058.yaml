@@ -1,0 +1,51 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: あるチームが、レガシーの SQL Server レポート スクリプトを Microsoft Fabric Data Warehouse に移行しています。一部の構文は正常にデプロイされますが、Fabric Data Warehouse の T-SQL サーフェス エリア外にある構文は検証に失敗します。
+question: Fabric Data Warehouse でサポートされておらず、再設計が必要な構文はどれですか？（2 つ選択）
+options:
+- id: a
+  text: 再帰クエリ（再帰 CTE）
+- id: b
+  text: 増分アップサート用の `MERGE` ステートメント
+- id: c
+  text: データベース トリガーおよびシノニム
+- id: d
+  text: ディメンション テーブルの `IDENTITY` 列
+answer:
+- a
+- c
+explanation:
+  correct: 再帰クエリ（再帰 CTE）とトリガー/シノニムは、Fabric Data Warehouse の T-SQL サーフェス エリアで非サポートとして記載されています。そのため、階層トラバーサルは ETL/Spark に移行し、監査ロジックはパイプラインまたはストアド プロシージャで実装する必要があります。
+  wrong:
+    b: '`MERGE` 構文は Fabric Data Warehouse でサポートされており、一般提供されています。'
+    d: '`IDENTITY` 列は、サロゲート キー生成用に Fabric Data Warehouse でサポートされています。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

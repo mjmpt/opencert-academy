@@ -1,0 +1,49 @@
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 財務チームが、データ サイエンティストが PySpark ノートブックから読み取れるよう、既存の Power BI Import セマンティック モデル内のキュレーションされたテーブルを OneLake の Delta テーブルとして公開したいと考えています。
+question: OneLake 統合によってそれらの Delta テーブルをエクスポートするために満たす必要がある 2 つの要件はどれですか？ (2 つ選択)
+options:
+- id: a
+  text: ワークスペースが Power BI Premium (P) または Microsoft Fabric (F) 容量 SKU 上で実行されていること。
+- id: b
+  text: OneLake 統合をオンに切り替えた後、少なくとも 1 回の手動またはスケジュールされたセマンティック モデル更新を実行すること。
+- id: c
+  text: セマンティック モデル内のすべてのテーブルが DirectQuery ストレージ モードを使用していること。
+- id: d
+  text: ワークスペースが Premium Per User (PPU) ライセンスに割り当てられていること。
+answer:
+- a
+- b
+explanation:
+  correct: セマンティック モデルの OneLake 統合には Power BI Premium P または Fabric F SKU (Pro、PPU、A/EM は不可) が必要であり、手動またはスケジュールされた更新が実行されたときにのみ Import テーブルが Delta ファイルとしてエクスポートされます。
+  wrong:
+    c: OneLake 統合は DirectQuery 専用テーブルではなく、メモリに読み込まれた Import モデル テーブルをエクスポートします。
+    d: Premium Per User (PPU) はセマンティック モデルの OneLake 統合をサポートしていません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

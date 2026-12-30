@@ -1,0 +1,49 @@
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: エンジニアが Fabric Data Warehouse で `PRIMARY KEY NOT ENFORCED (sales_line_id)` を指定して `gold.FactSales` を作成しました。その後、パイプラインのバグによって同じ日次の `INSERT INTO gold.FactSales SELECT ...` バッチが 2 回実行されました。
+question: 2 回目の同一バッチが実行されるとどうなりますか？
+options:
+- id: a
+  text: Fabric Data Warehouse は主キー違反エラーで 2 回目の挿入をロールバックします。
+- id: b
+  text: '`PRIMARY KEY` 制約は `NOT ENFORCED` のメタデータのみであるため、重複行がそのまま静かに挿入されます。'
+- id: c
+  text: ウェアハウスは `INSERT` を自動的に `MERGE` アップサートに変換します。
+- id: d
+  text: 重複排除されるまで、テーブルは自動的に読み取り専用モードに切り替わります。
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse は PRIMARY KEY、UNIQUE、および FOREIGN KEY 制約を `NOT ENFORCED` 付きでのみ受け付けます。一意性は書き込み時にブロックされないため、ETL ロジック (MERGE やトランザクションによる削除と挿入など) で強制する必要があります。
+  wrong:
+    a: 制約が NOT ENFORCED であるため、エンジンは主キー違反エラーをスローしません。
+    c: INSERT は暗黙的に MERGE に変換されません。
+    d: Fabric は重複挿入時にテーブルをロックしたり読み取り専用に切り替えたりしません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

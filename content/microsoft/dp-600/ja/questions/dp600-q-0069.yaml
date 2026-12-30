@@ -1,0 +1,50 @@
+id: dp600-q-0069
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ある小売企業は、Microsoft Fabric Lakehouse に 25 億行の売上 Delta テーブルを保存しています。テーブル全体を Import セマンティック モデルに複製するとスケジュールされた更新ウィンドウを超えてしまいますが、アナリストは VertiPaq レベルの対話型レスポンス速度と、各 Lakehouse ロード完了後の迅速な可視化を求めています。
+question: この要件に最も適したテーブル ストレージ モードはどれですか？
+options:
+- id: a
+  text: DirectQuery
+- id: b
+  text: Direct Lake
+- id: c
+  text: Auto Date/Time を有効にした Import
+- id: d
+  text: 外部 CSV フォルダーを対象とした Dual モード
+answer:
+- b
+explanation:
+  correct: Direct Lake は、スケジュール更新中にデータセット全体をコピーすることなく、OneLake から Delta Parquet 列をオンデマンドで VertiPaq メモリに直接読み込みます。これにより、高速な対話型パフォーマンスと迅速なフレーミング更新を両立できます。
+  wrong:
+    a: DirectQuery はビジュアル操作のたびにライブ SQL クエリをプッシュするため、VertiPaq レベルのインメモリ実行ではなく待機時間とコンピューティング負荷が増加します。
+    c: Import では更新時に 25 億行のテーブル全体をコピーおよび圧縮する必要があり、更新ウィンドウの制約に違反します。また Auto Date/Time はメモリ使用量をさらに膨張させます。
+    d: Dual は、クエリ可能なソースに対する Import テーブルと DirectQuery テーブルを組み合わせた複合モデルにのみ適用され、生の CSV フォルダーには適用されません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - onelake
+  - vertipaq
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - import mode
+  - directquery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

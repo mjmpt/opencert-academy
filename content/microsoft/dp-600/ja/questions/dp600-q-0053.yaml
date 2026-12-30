@@ -1,0 +1,50 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: SQL Server アーキテクトが、Lakehouse の SQL analytics endpoint を通じて公開されるテーブルとクロス結合される新しい Fabric Data Warehouse のテーブル DDL を設計しています。
+question: アーキテクトが考慮すべき Fabric Data Warehouse のデータ型ルールはどれですか？（2 つ選択）
+options:
+- id: a
+  text: '`uniqueidentifier` 列は SQL analytics endpoint で読み取れず、クロス結合が失敗する（代わりに `VARCHAR(36)` または整数キーを使用する）。'
+- id: b
+  text: '`datetime2` と `time` の精度は、小数部 6 桁（マイクロ秒）までに制限される。'
+- id: c
+  text: '`varchar(max)` は Warehouse テーブル内で無制限の 2 GB 文字列をサポートする。'
+- id: d
+  text: '`nvarchar` と `money` は永続化される Warehouse 列として推奨されるデータ型である。'
+answer:
+- a
+- b
+explanation:
+  correct: Fabric Data Warehouse では、`uniqueidentifier` は Delta Parquet 内にバイナリとして格納され、SQL analytics endpoint から読み取ることができません。また、`datetime2` と `time` は小数点以下最大 6 桁までをサポートします。
+  wrong:
+    c: Fabric Data Warehouse では、`varchar(max)` と `varbinary(max)` の永続化テーブル ストレージは 16 MB が上限です。
+    d: '`nvarchar` と `money` は Fabric Data Warehouse ではサポートされていないテーブル型です。代わりに `varchar` と `decimal` を使用してください。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

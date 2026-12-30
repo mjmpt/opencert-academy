@@ -1,0 +1,48 @@
+id: dp600-q-0008
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: セマンティック モデル アーキテクトが、`FactSales -> DimProduct -> DimCategory` というリレーションシップ チェーンを持つ Power BI テーブル モデルで、行レベル セキュリティ (RLS) とともにオブジェクト レベル セキュリティ (OLS) を設計しています。
+question: このセマンティック モデルで遵守する必要がある有効な OLS 制限を示している記述はどれですか？ (2 つ選択)
+options:
+- id: a
+  text: '`FactSales` と `DimCategory` の間のリレーションシップ チェーンが壊れる場合、`DimProduct` にテーブルレベルの OLS を構成することはできません。'
+- id: b
+  text: 同じユーザーを RLS のロールと別の OLS のロールの両方に割り当てると、クエリ時にエラーが発生します。
+- id: c
+  text: '`metadataPermission: "none"` で列を保護しても、その列を参照するメジャーは値を自由に表示できます。'
+- id: d
+  text: OLS は機密列のデータ値を非表示にしますが、フィールド リストには常に列名を表示したままにします。
+answer:
+- a
+- b
+explanation:
+  correct: テーブルレベルの OLS はリレーションシップ チェーンを破壊することはできません (設計時エラー)。また、同じユーザーに対して別々のロールから RLS と OLS を組み合わせると、意図しないデータ公開を防ぐためクエリ時エラーが発生します。
+  wrong:
+    c: 保護されたテーブルや列を参照するメジャー、KPI、detailRows などの動的計算は自動的に制限されます。
+    d: '`metadataPermission` を `none` に設定すると、データ値と機密テーブルまたは列名のメタデータの両方が非表示になります。'
+sources:
+- url: https://learn.microsoft.com/en-us/analysis-services/tabular-models/object-level-security?view=asallproducts-allversions
+  title: Object-level security in tabular models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - table-level security cannot be set for a model if it breaks a relationship chain
+  - row-level security and object-level security cannot be combined from different roles
+- url: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
+  title: Row-level security (RLS) with Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - define roles and rules in power bi desktop using dax filter expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

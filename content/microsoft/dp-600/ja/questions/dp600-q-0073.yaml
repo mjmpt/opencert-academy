@@ -1,0 +1,49 @@
+id: dp600-q-0073
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: あるセマンティック モデルは、`OrderDateKey` と `ShipDateKey` の両方を含む `fact_orders` を追跡しています。ビジネス ユーザーは、1 つの Power BI マトリックス ビジュアルで、行に `Order Year`、列に `Ship Year`、値に `Order Count` を同時に表示したいと考えています。
+question: 同じビジュアル上で両方の年を独立してスライスできるモデリング設計はどれですか？
+options:
+- id: a
+  text: 1 つの `dim_date` テーブルを作成し、`OrderDateKey` にアクティブなリレーションシップ、`ShipDateKey` に非アクティブなリレーションシップを設定し、行と列の両方に `dim_date[Year]` を配置する。
+- id: b
+  text: ロールプレイング日付ディメンション テーブル（`Order Date` と `Ship Date`）を公開し、それぞれを `OrderDateKey` と `ShipDateKey` にアクティブな `1:*` リレーションシップで接続する。
+- id: c
+  text: Auto Date/Time を有効にし、モデルから明示的な日付テーブルをすべて削除する。
+- id: d
+  text: '`OrderDateKey` と `ShipDateKey` を 1 つの連結文字列列にまとめ、`dim_date` にリンクする。'
+answer:
+- b
+explanation:
+  correct: 別々のロールプレイング ディメンション テーブル（`Order Date` と `Ship Date`）を使用すると、1 つのビジュアル内の行と列に同時に独立したフィルター コンテキストを持たせることができます。
+  wrong:
+    a: 1 つの物理的な `dim_date` テーブルは、メジャーで `USERELATIONSHIP()` を使っていても、同じマトリックスの行と列に同時に 2 つの異なるフィルター コンテキストを保持できません。
+    c: Auto Date/Time は列ごとに非表示の日付階層を作成するため、共有のエンタープライズ モデリング、会計カレンダー、クリーンなクロスフィルターには適しません。
+    d: 2 つの日付キーを連結すると標準の整数キー結合が失われ、日付階層のスライスやタイム インテリジェンス関数が機能しなくなります。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - role-playing dimensions
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - active
+  - one-to-many
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

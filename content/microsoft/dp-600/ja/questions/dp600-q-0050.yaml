@@ -1,0 +1,49 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ある小売業者のサマリー テーブルは、1 日平均 20 件の注文がある小型キオスクと 1 日平均 8,000 件の注文がある旗艦店について、店舗ごとに `avg_order_value` を保存しています。地域ディレクターが全店舗の `avg_order_value` を平均したところ、不正確な地域数値が報告されました。
+question: アナリティクス エンジニアはサマリー テーブルをどのように再設計すべきですか？
+options:
+- id: a
+  text: 加法的な構成要素（`total_order_revenue` と `order_count`）を保存し、クエリ時に `SUM(total_order_revenue) / SUM(order_count)` を計算する。
+- id: b
+  text: 標準ビュー内で `avg_order_value` を `AVG(avg_order_value)` に置き換える。
+- id: c
+  text: 保存する前に `avg_order_value` を最も近い整数に丸める。
+- id: d
+  text: 平均する前に `avg_order_value` に `DISTINCT` を適用する。
+answer:
+- a
+explanation:
+  correct: 平均値は、規模の異なるグループ間では非加法的です。加法的な分子と分母（`total_order_revenue`、`order_count`）を永続化することで、あらゆる集計レベルで正確な加重比率を算出できます。
+  wrong:
+    b: 事前計算された平均値をさらに平均すると、小型キオスクと大規模な旗艦店に等しい重みが与えられ、数学的な誤りがそのまま残ります。
+    c: 丸め処理は重み付けの欠陥を解消せず、余分なバイアスを導入します。
+    d: DISTINCT を適用すると、たまたま同じ平均値を持つ有効な店舗が除外されてしまいます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

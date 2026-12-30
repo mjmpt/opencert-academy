@@ -1,0 +1,48 @@
+id: dp600-q-0002
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 分析リードが Microsoft Fabric ワークスペースで Member ロールを持っています。このリードがワークスペースを Azure DevOps Git リポジトリに接続し、ワークスペース ID を作成しようとしましたが、どちらのオプションも利用できません。
+question: 分析リードがこれら 2 つの操作を実行できない理由はどれですか？
+options:
+- id: a
+  text: ワークスペースを Git リポジトリに接続し、ワークスペース ID を作成できるのは、ワークスペース Admin のみです。
+- id: b
+  text: Git 同期は作成作業であるため、ワークスペースを Git に接続できるのはワークスペース Contributor のみです。
+- id: c
+  text: Git 統合を有効にする前に、まず Member に項目レベルの Reshare アクセス許可を付与する必要があります。
+- id: d
+  text: ワークスペース ID の作成には、先にテナント上で Microsoft Purview の秘密度ラベルを有効にする必要があります。
+answer:
+- a
+explanation:
+  correct: Microsoft Fabric では、ワークスペースを Git リポジトリに接続する操作やワークスペース ID を作成する操作は、ワークスペースの削除や他の Admin の管理と同様に、Admin ワークスペース ロール専用の権限です。
+  wrong:
+    b: Contributor は Member より権限が少なく、Git 統合やワークスペース ID を構成できません。
+    c: Reshare アクセス許可はユーザーが他のユーザーと項目を共有できるかどうかを制御するものであり、Git 統合の権限を付与しません。
+    d: Purview の秘密度ラベルは情報保護とエクスポートの暗号化を管理するものであり、ワークスペース ID の作成には関係ありません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create workspace identity
+  - connect workspace to a git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

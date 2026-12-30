@@ -1,0 +1,50 @@
+id: dp600-q-0071
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 複合 Power BI セマンティック モデルには、Import の履歴テーブル（`fact_sales_archive`）、DirectQuery のライブ注文テーブル（`fact_orders_live`）、および両方のファクト テーブルに関連付けられた共有の `dim_store` テーブルが含まれています。`fact_sales_archive` をクエリするビジュアルは完全にメモリ内で処理し、`fact_orders_live` をクエリするビジュアルはソース SQL データベースに結合をプッシュダウンしたいと考えています。
+question: '`dim_store` に構成すべきストレージ モードはどれですか？'
+options:
+- id: a
+  text: Import
+- id: b
+  text: DirectQuery
+- id: c
+  text: Dual
+- id: d
+  text: Direct Lake on SQL
+answer:
+- c
+explanation:
+  correct: Dual ストレージ モードは、`dim_store` のキャッシュ済みインメモリ コピーを保持しつつライブの DirectQuery プッシュダウンもサポートします。これにより、エンジンはビジュアルがクエリするファクト テーブルに応じて最速の実行パスを選択できます。
+  wrong:
+    a: '`dim_store` を Import に設定すると、DirectQuery の `fact_orders_live` テーブルと結合する際に非効率なクロスモードの制限付きリレーションシップが強制されます。'
+    b: '`dim_store` を DirectQuery に設定すると、ビジュアルがキャッシュ済みの Import テーブル `fact_sales_archive` のみをクエリする場合でも不要な SQL ラウンドトリップが発生します。'
+    d: Direct Lake on SQL は単一の Fabric SQL analytics endpoint にバインドされるものであり、外部 SQL ソース上で Import と DirectQuery の複合モデルを最適化する用途ではありません。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dual
+  - import mode
+  - directquery
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - composite semantic model
+  - table storage modes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

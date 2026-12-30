@@ -1,0 +1,49 @@
+id: dp600-q-0054
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 毎晩実行される silver ロード処理は、ベンダーの CSV ファイルから `'$1,249.50'` のような文字列形式の価格と ISO 日付を解析します。まれに、価格列に `'N/A'`、日付列に `'2026-13-40'` を含む破損行が混入しており、昨日はそのせいで `CAST` ジョブが異常終了しました。
+question: 破損したソース行を可視化したまま、パイプラインの異常終了を防ぐアプローチはどれですか？
+options:
+- id: a
+  text: '`$` と `,` を除去し、SQL では `TRY_CAST`/`TRY_CONVERT`（または安全な Spark キャスト）で変換し、失敗して `NULL` になった行を拒否理由とともに検疫（quarantine）テーブルへ振り分ける。'
+- id: b
+  text: CSV ヘッダーに `IGNORE ERRORS` を指定して通常の `CAST` を使用する。
+- id: c
+  text: 監査ログを残さずに、不正な日付をすべて暗黙的に `1900-01-01` に置き換える。
+- id: d
+  text: すべての価格と日付を `VARCHAR(MAX)` のまま恒久的に保存する。
+answer:
+- a
+explanation:
+  correct: まず書式文字を取り除き、`TRY_CAST`/`TRY_CONVERT`（または NULL チェック付きの Spark の `.cast()`）を適用することで、パイプラインの異常終了を避けつつ、上流での是正のために不正レコードを検疫できます。
+  wrong:
+    b: 通常の CAST は、不正な文字列を数値型や日付型の列に変換しようとすると失敗します。
+    c: 暗黙的に `1900-01-01` を生成すると、上流のデータ破損が隠蔽され、時系列分析が歪められます。
+    d: メジャーや日付を VARCHAR(MAX) のままにすると、適切な集計、並べ替え、タイム インテリジェンスが行えなくなります。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - subset of t-sql data types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

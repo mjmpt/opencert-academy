@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 組織が Microsoft Fabric で Microsoft Purview Information Protection の秘密度ラベルを構成しています。データ所有者は、すでにラベルが付与されている外部データ ソースからデータを取り込む際に、Fabric 項目へ自動的に秘密度ラベルが適用されることを望んでいます。
+question: 現在、外部データ ソースからの秘密度ラベルの自動継承を直接サポートしている Fabric 項目の種類はどれですか？
+options:
+- id: a
+  text: Lakehouses のみ
+- id: b
+  text: Power BI セマンティック モデルのみ
+- id: c
+  text: Fabric Data Factory パイプラインのみ
+- id: d
+  text: KQL データベースのみ
+answer:
+- b
+explanation:
+  correct: ダウンストリーム継承ではラベル付きの Fabric 項目から依存する子項目へ Fabric 全体でラベルが伝播されますが、ラベル付きの外部データ ソースからの直接の自動継承は、現在 Power BI セマンティック モデルのみがサポートしています (その後、子項目へラベルが伝播されます)。
+  wrong:
+    a: Lakehouse は Fabric 内のダウンストリーム継承には参加しますが、外部データ ソースからの直接継承には対応していません。
+    c: Data Factory パイプラインは現在、外部ソースからの秘密度ラベルの自動継承をサポートしていません。
+    d: KQL データベースは現在、外部のラベル付きデータ ソースからの直接継承をサポートする項目として一覧に記載されていません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

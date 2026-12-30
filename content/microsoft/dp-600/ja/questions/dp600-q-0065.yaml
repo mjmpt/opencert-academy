@@ -1,0 +1,49 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: アナリティクス エンジニアが Fabric ワークスペース内で、Eventhouse の KQL データベースに保存されたアプリケーション テレメトリと、Azure Monitor Log Analytics ワークスペースに保存されたエラー ログの両方を監視しています。
+question: Eventhouse と Azure Monitor Log Analytics ワークスペースの両方にまたがるクロスサービスの KQL クエリを実行できる Fabric Real-Time Intelligence 項目はどれですか？
+options:
+- id: a
+  text: Visual query editor
+- id: b
+  text: KQL queryset
+- id: c
+  text: Semantic model XMLA endpoint
+- id: d
+  text: DAX query view
+answer:
+- b
+explanation:
+  correct: Fabric Real-Time Intelligence の KQL queryset は、Eventhouse/KQL データベースに対して KQL クエリを実行できるだけでなく、Azure Monitor Log Analytics ワークスペースや Application Insights リソースに対するクロスサービス クエリも直接サポートします。
+  wrong:
+    a: visual query editor は Power Query ダイアグラム ビューを使って Fabric Warehouse、SQL analytics endpoint、ミラー化データベースに接続するもので、Azure Monitor Log Analytics には対応していません。
+    c: XMLA endpoint は Power BI セマンティック モデルのクエリとメタデータ管理を提供するものであり、KQL クロスサービス クエリ用ではありません。
+    d: DAX query view は Power BI セマンティック モデルに対して DAX クエリを実行するものであり、Azure Monitor Log Analytics には対応していません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

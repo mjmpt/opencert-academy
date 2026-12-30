@@ -1,0 +1,49 @@
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: サプライ チェーン チームは、10 分ごとのポーリング スケジュールで実行する代わりに、外部サプライヤーが OneLake の Files フォルダーに新しい Parquet ファイルをアップロードするたびに Fabric パイプラインを即座に実行したいと考えています。
+question: カスタムのポーリング コードなしで、Fabric 内にネイティブのファイル作成イベント ストリームを提供する機能はどれですか？
+options:
+- id: a
+  text: Real-Time hub の Microsoft sources に一覧表示される OneLake イベント
+- id: b
+  text: OneLake catalog の Govern タブにある推奨バッジ
+- id: c
+  text: 1 分ごとにスケジュールされた Dataflow Gen2
+- id: d
+  text: Warehouse ストアド プロシージャ内のクロスデータベース T-SQL ポーリング
+answer:
+- a
+explanation:
+  correct: Real-Time hub は、OneLake イベント (ファイルの作成、名前変更、削除など) を含むファーストパーティの Microsoft ソースを自動的に表示し、イベント駆動型のパイプライン トリガーを可能にします。
+  wrong:
+    b: 推奨バッジはガバナンスのために信頼できる項目にラベルを付けるものであり、ファイル到着イベントは発行しません。
+    c: 1 分間隔でスケジュールされたデータフローは引き続き不要なポーリングを行い、容量ユニットを浪費します。
+    d: ストレージをポーリングするようにスケジュールまたはループされたストアド プロシージャは、ネイティブのイベント駆動型アクティブ化を提供しません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

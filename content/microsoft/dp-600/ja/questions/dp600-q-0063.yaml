@@ -1,0 +1,49 @@
+id: dp600-q-0063
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: フリート テレメトリ用の KQL データベースは、`DeviceId`、`EventTime`、`TempC`、`BatteryPct` 列を持つ継続的なイベントを受信しています。ディスパッチャーは、5 分間隔ごとの各 `DeviceId` について、その間隔内で最新のイベントの正確な `TempC` と `BatteryPct` の値を 1 行で表示したいと考えています。
+question: その結果を生成する KQL の `summarize` 句はどれですか？
+options:
+- id: a
+  text: '`| summarize max(EventTime), max(TempC), max(BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: b
+  text: '`| summarize arg_max(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: c
+  text: '`| summarize count(), dcount(TempC) by DeviceId, bin(EventTime, 5m)`'
+- id: d
+  text: '`| summarize arg_min(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+answer:
+- b
+explanation:
+  correct: '`arg_max(EventTime, TempC, BatteryPct)` は、各 `(DeviceId, 5m bin)` グループ内で最大の `EventTime` を検出し、まさにその最新行から対応する `TempC` と `BatteryPct` の値を返します。'
+  wrong:
+    a: '`max()` を個別に呼び出すと、同じ 5 分ビン内の別のタイムスタンプの `TempC` と `BatteryPct` が組み合わされてしまう可能性があります。'
+    c: '`count()` と `dcount()` は最新のセンサー値ではなく、イベント数や一意の温度の件数を返します。'
+    d: '`arg_min()` は、各 5 分ビン内の最新イベントではなく最古のイベントを返します。'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/summarize-operator
+  title: summarize operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - arg_max
+  - bin(
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

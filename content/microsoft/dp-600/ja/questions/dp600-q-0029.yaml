@@ -1,0 +1,49 @@
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 医療研究チームが、スキャンされた PDF の検査レポート、入れ子になった生の JSON デバイス エクスポート、および Python 機械学習ノートブック用のキュレーション済み Delta テーブルを、1 つの Fabric 項目内に格納する必要があります。
+question: このワークロードに最適な Fabric データ ストアはどれですか？
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Power BI Import セマンティック モデル
+- id: d
+  text: レイクハウスを含まない SQL 分析エンドポイント
+answer:
+- b
+explanation:
+  correct: Fabric Lakehouse は、非構造化/半構造化形式 (PDF、JSON、画像) 用の Files エリアと、Spark/Python をフル サポートする Delta テーブル用の Tables エリアの両方を提供します。
+  wrong:
+    a: Fabric Data Warehouse は構造化されたリレーショナル テーブルのみを格納し、生の PDF や任意のバイナリ ダンプを保存する Files エリアを持ちません。
+    c: セマンティック モデルは BI レポート作成用に VertiPaq 内にキュレーションされた分析テーブルを格納するものであり、生の PDF や ML トレーニング ファイル用ではありません。
+    d: SQL 分析エンドポイントは別のストアと併せて自動的にプロビジョニングされるため、非構造化 PDF を単独で格納することはできません。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

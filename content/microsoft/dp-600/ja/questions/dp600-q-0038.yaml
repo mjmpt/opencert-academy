@@ -1,0 +1,55 @@
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 運用チームが Eventhouse KQL データベースに毎秒 50,000 件のイベントをストリーミングしています。データ サイエンティストは、生の大量のデバッグ ログを公開することなく、PySpark トレーニング用に集計された `HourlyAlerts` テーブルのみを Delta テーブルとして OneLake で利用できるようにしたいと考えています。
+question: エンジニアは OneLake availability をどのように構成すべきで、チームはどのレイテンシ動作を予期すべきですか？
+options:
+- id: a
+  text: '`HourlyAlerts` のみのテーブル レベルで OneLake availability を有効にする。ライブ KQL クエリと比較して、アダプティブ バッチ処理によるわずかな遅延が発生することを予期する。'
+- id: b
+  text: テナント全体で OneLake availability を有効にし、ライブ KQL エクステントとのレイテンシ差がゼロであることを予期する。
+- id: c
+  text: KQL クエリセットから Eventhouse の Files フォルダーへ日次 CSV エクスポートを作成する。
+- id: d
+  text: 課金なしで OneLake が Delta データを永続的に保持するよう、KQL 保持ポリシーを無効にする。
+answer:
+- a
+explanation:
+  correct: OneLake availability はデータベース レベルまたはテーブル レベルで有効にできます。アダプティブ バッチ処理によってストリーミング データが最適化された Parquet/Delta ファイルにグループ化されるため、OneLake からの読み取りはサブ秒単位の KQL クエリよりわずかに遅れます。
+  wrong:
+    b: OneLake availability はテナント全体ではなく KQL データベースまたはテーブルごとに構成され、同期的な遅延ゼロ書き込みではなくアダプティブ バッチ処理を使用します。
+    c: 手動またはスクリプト化された CSV エクスポートはストレージ管理を重複させ、ネイティブの Delta OneLake 統合をバイパスします。
+    d: OneLake availability は KQL データベースの保持ポリシーを自動的に遵守します。保持ポリシーを無効にすると、運用ストレージが不要に肥大化します。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

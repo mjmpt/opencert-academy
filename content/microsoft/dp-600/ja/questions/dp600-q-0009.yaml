@@ -1,0 +1,52 @@
+id: dp600-q-0009
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: 分析エンジニアが Fabric ワークスペース ロールの機能を確認しており、OneLake API、Apache Spark、および Lakehouse explorer を通じてレイクハウスとウェアハウスのデータを読み取ることを可能にするアクセス許可を特定する必要があります。
+question: 「`____` grants access to read lakehouse and warehouse data through OneLake APIs and Spark」(「`____` は OneLake API と Spark を通じてレイクハウスとウェアハウスのデータを読み取るアクセス権を付与します」) の空欄に入る Fabric アクセス許可名はどれですか？
+options:
+- id: a
+  text: ReadData
+- id: b
+  text: ReadAll
+- id: c
+  text: Build
+- id: d
+  text: Reshare
+answer:
+- b
+explanation:
+  correct: '`ReadAll` は、OneLake API、Apache Spark、および Lakehouse explorer を通じてレイクハウスやウェアハウスのファイルとテーブルを読み取ることを許可します。Viewer には `ReadAll` が自動的には付与されません。'
+  wrong:
+    a: '`ReadData` は OneLake API や Spark ではなく、TDS エンドポイント経由の T-SQL 読み取りアクセスを付与します。'
+    c: '`Build` は、レポート作成者が Power BI セマンティック モデル上に新しいコンテンツを構築できるようにします。'
+    d: '`Reshare` は、ユーザーが他の受信者に対して同レベルの項目アクセス権を付与できるようにします。'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake enforces security on two planes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- ReadAll
+- readall
+fold_case: true

@@ -1,0 +1,49 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 'SQL Server からデータを取得する Import テーブルで増分更新（`Archive: 3 Years`、`Refresh: 10 Days`）を有効にしたところ、エンジニアはスケジュール更新が以前よりも*長く*かかることに気づきました。同時にチームは、上流の行が変更されていない場合に 10 日間ウィンドウ内のパーティションをスキップできるよう、**Detect data changes** を有効にしたいと考えています。'
+question: 更新が遅くなった最も可能性の高い原因は何ですか。また、**Detect data changes** で選択すべき列はどれですか？
+options:
+- id: a
+  text: '`RangeStart`/`RangeEnd` フィルター ステップの前にクエリ フォールディングが崩れたため、パーティションごとにテーブル全体がダウンロードされている。**Detect data changes** には別の更新タイムスタンプ列（`LastModifiedDateTime` など）を使用する。'
+- id: b
+  text: 大規模セマンティック モデル ストレージ形式が有効になった。**Detect data changes** には `RangeStart`/`RangeEnd` にバインドされたのとまったく同じ `OrderDate` 列を使用する。
+- id: c
+  text: ローリング更新ウィンドウ（10 日間）が小さすぎる。**Detect data changes** には整数型の主キー `OrderID` を構成する。
+- id: d
+  text: SQL Server ではクエリ フォールディングがサポートされていない。Power BI が VertiPaq 内で純粋に処理できるよう、Power Query の `RangeEnd` フィルターを無効にする。
+answer:
+- a
+explanation:
+  correct: フォールディングできない Power Query ステップによって `RangeStart`/`RangeEnd` フィルターより前でクエリ フォールディングが崩れると、Power BI は *パーティションごとに* SQL Server から 3 年分のテーブル全体を取得してローカルでフィルターするため、フル更新より劇的に遅くなります。**Detect data changes** では、Power BI が `MAX(LastModifiedDateTime)` で編集を検出できるよう、パーティション キー列とは別の監査用日付/時刻列（`LastModifiedDateTime`）を選択します。
+  wrong:
+    b: 大規模セマンティック モデル ストレージ形式は増分更新を遅くするのではなく改善します。また、パーティション化列（`OrderDate`）を再利用すると、パーティション内の既存行の編集を検出できません。
+    c: 10 日間の更新ウィンドウは効率的であり、**Detect data changes** には整数型の主キーではなく日付/時刻列が必要です。
+    d: SQL Server はクエリ フォールディングを完全にサポートしており、`RangeEnd` を削除すると増分更新のパーティション化が壊れます。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

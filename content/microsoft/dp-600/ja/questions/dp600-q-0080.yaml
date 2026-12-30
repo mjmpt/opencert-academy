@@ -1,0 +1,47 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: 財務チームは 25 個の基本 KPI を管理しており、`Current`、`YTD`、`PY`、`YoY %` の計算アイテムを含む `Time Intelligence` という計算グループを追加する計画です。同じセマンティック モデル上に構築された複数のレガシー Power BI レポートでは、現在、明示的なメジャーを使わずに生の数値列をチャート ウェルにドラッグして作成したビジュアルが表示されています。
+question: 最初の計算グループを追加したときに自動的に発生するモデル変更はどれですか。また、各計算アイテム内でプレースホルダーとして機能する DAX 関数はどれですか？
+options:
+- id: a
+  text: DirectQuery のフォールバックが無効になり、`SELECTEDVALUE()` がメジャーのプレースホルダーとして機能する。
+- id: b
+  text: 暗黙的なメジャーが非推奨になり（`discourageImplicitMeasures = true`）、`SELECTEDMEASURE()` がメジャーのプレースホルダーとして機能する。
+- id: c
+  text: Auto date/time が自動的にオフになり、`SELECTEDMEASURENAME()` がメジャーの数値を返す。
+- id: d
+  text: 計算アイテムでは行レベル セキュリティがバイパスされ、プレースホルダーなしで `CALCULATE()` が基本メジャーを自動的に置き換える。
+answer:
+- b
+explanation:
+  correct: 最初の計算グループを追加すると、セマンティック モデルで `discourageImplicitMeasures = true` が自動的に設定されるため、ユーザーは生の数値列のドラッグ（暗黙的な合計を使うレガシー ビジュアルに影響する場合がある）ではなく明示的なメジャーを使用する必要があります。各計算アイテム内では、`SELECTEDMEASURE()` がコンテキスト内で評価されるメジャーを参照するプレースホルダーとして機能します。
+  wrong:
+    a: 計算グループは DirectQuery のフォールバックを制御せず、`SELECTEDVALUE()` はメジャーをインターセプトするのではなく列の値を返します。
+    c: 計算グループを追加しても Auto date/time 設定は変更されず、`SELECTEDMEASURENAME()` は値ではなくメジャーのテキスト名を返します。
+    d: 計算グループは RLS ルールを尊重し、計算アイテムではアクティブなメジャーを動的に参照するために `SELECTEDMEASURE()` が必要です。
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

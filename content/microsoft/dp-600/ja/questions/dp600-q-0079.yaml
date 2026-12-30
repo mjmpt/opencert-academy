@@ -1,0 +1,47 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: Power BI マトリックスが `Region > Store` 階層を表示しています。カスタム メジャーは親リージョンに対する各店舗の構成比を計算しますが、経営陣から Region 小計行と Grand Total 行に誤解を招く繰り返しパーセンテージが表示されると指摘されています。また、現在 `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")` と書かれているスライサー ラベルのメジャーも簡素化したいと考えています。
+question: 階層レベルのチェックとスライサー ラベルの簡素化の両方をきれいに解決する DAX 関数の組み合わせはどれですか？
+options:
+- id: a
+  text: マトリックスのグループ化レベルのチェックに `ISINSCOPE` を、単一選択スライサー ラベルに `SELECTEDVALUE` を使用する。
+- id: b
+  text: 階層レベルに `ISCROSSFILTERED` を、スライサー テキストを返すために `CONTAINSROW` を使用する。
+- id: c
+  text: マトリックス小計の検出に `ISBLANK` を、スライサー ラベルを返すために `REMOVEFILTERS` を使用する。
+- id: d
+  text: 小計行を非表示にするために `ISERROR` を、選択された地域名を連結するために `SUMX` を使用する。
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''Store''[StoreName])` は、その列が現在のマトリックス行レベルでアクティブにグループ化されている場合にのみ `TRUE` を返すため、小計行で空白や地域別構成比を返すことができます。`SELECTEDVALUE(''Store''[Region], "Multiple")` は `IF(HASONEVALUE(...), VALUES(...), "Multiple")` を簡潔に置き換える標準的な記述です。'
+  wrong:
+    b: '`ISCROSSFILTERED` は列がクロスフィルターの影響を受けているかどうかを確認するものであり、階層軸レベルかどうかを判定するものではありません。また、`CONTAINSROW` は選択されたテキスト値ではなくブール値を返します。'
+    c: '`ISBLANK` は式が空白と評価されるかどうかをテストするもので、階層のスコープは判定しません。また、`REMOVEFILTERS` は `CALCULATE` 内でフィルターをクリアするだけです。'
+    d: '`ISERROR` は小計コンテキストではなく評価エラーを捕捉し、`SUMX` は選択された文字列ラベルを返すのではなく数値式を集計します。'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

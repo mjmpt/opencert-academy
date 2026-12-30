@@ -1,0 +1,48 @@
+id: dp600-q-0003
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: ワークスペース Admin が、共有ダイアログを使用して Fabric Warehouse を外部監査グループと共有し、追加のアクセス許可チェックボックスはすべて未選択のままにしました。監査担当者は SQL 分析エンドポイントに接続できますが、テーブルやビューをクエリするとアクセス許可エラーが発生します。
+question: ウェアハウス内の他のテーブルを公開せず、`dbo.vw_AuditSummary` のみに対する読み取りアクセス権を監査担当者に付与する操作はどれですか？
+options:
+- id: a
+  text: 共有ダイアログを編集し、ウェアハウスで ReadAll を有効にする。
+- id: b
+  text: ウェアハウスの既定の Read アクセス許可を維持し、T-SQL で監査グループに対して `GRANT SELECT ON dbo.vw_AuditSummary` を実行する。
+- id: c
+  text: SQL クエリを実行できるよう、監査グループを Contributor としてワークスペースに追加する。
+- id: d
+  text: すべてのビューをクエリ可能にするため、共有ダイアログを編集してウェアハウスで ReadData を有効にする。
+answer:
+- b
+explanation:
+  correct: 追加のチェックボックスをオンにせずにウェアハウスを共有すると、既定の Read アクセス許可 (SQL の CONNECT に相当) が付与され、接続のみが許可されます。T-SQL で `dbo.vw_AuditSummary` に SELECT を付与することで、承認済みのビューのみに対する最小権限のアクセスを実現できます。
+  wrong:
+    a: ReadAll は、単一の SQL ビューにアクセスを制限するのではなく、OneLake API と Spark を通じて生の Delta ファイルやデータを公開します。
+    c: Contributor はワークスペース内のすべての項目に対する完全な作成権限と読み取りアクセス権を付与します。
+    d: ReadData は T-SQL 経由でウェアハウス内のすべてのテーブルおよびビューへの読み取りアクセス権を付与するため、`dbo.vw_AuditSummary` 以外も公開されます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the equivalent of connect permissions in sql server
+  - grant access
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - manage object-level security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

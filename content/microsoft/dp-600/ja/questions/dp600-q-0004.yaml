@@ -1,0 +1,48 @@
+id: dp600-q-0004
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: 組織は、特定のフォルダーと Delta テーブルへのアクセスを制限する OneLake セキュリティ ロールを使用して Fabric レイクハウスを保護しています。セキュリティ レビュアーは、ワークスペース ロールのメンバーシップがこれらのデータ プレーン ロールとどのように相互作用するかを監査しています。
+question: OneLake セキュリティ ロールの適用を正確に説明している記述はどれですか？ (2 つ選択)
+options:
+- id: a
+  text: OneLake セキュリティ ロールは、主に Viewer ロールのユーザーまたは項目レベルの Read アクセス許可が付与されたユーザーを制限します。
+- id: b
+  text: OneLake セキュリティ ロールはワークスペースの Admin および Member ロールより優先され、制限されたテーブルの読み取りをブロックします。
+- id: c
+  text: ワークスペースの Admin および Member は、フォルダー、テーブル、行、および列をスコープとするきめ細かな OneLake セキュリティ ロールを定義できます。
+- id: d
+  text: Viewer グループと Contributor グループの両方に同時に所属するユーザーは、最小権限のために Viewer ロールにダウングレードされます。
+answer:
+- a
+- c
+explanation:
+  correct: OneLake セキュリティはデータ プレーン上で動作し、Viewer および明示的な Read アクセス許可を持つユーザーを管理します。一方、ワークスペースの Admin および Member は、フォルダー、テーブル、行、列をスコープとするロールを定義できます。
+  wrong:
+    b: Admin、Member、および Contributor はすでにワークスペース全体へのデータ アクセス権を保持しており、OneLake セキュリティ ロールによって制限されません。
+    d: ワークスペース ロールの評価では、ユーザーが所属するすべてのグループの中で最も高い権限が付与されるため、そのユーザーは Viewer ではなく Contributor として扱われます。
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - mainly viewers or users with read permission
+  - scoped to folders, tables, rows, and columns
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-manage
+  title: Integrate Direct Lake security (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake security lets members of the workspace admin and workspace member roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
