@@ -1,0 +1,47 @@
+id: dp600-q-0096
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: 'Uma empresa de telecomunicações gerencia um modelo semântico Import de 15 GB com atualização incremental (`Archive: 5 Years`, `Refresh: 3 Days` e `Detect data changes` em `ModifiedUTC`). A equipe financeira lança uma correção retroativa em 200 faturas datadas de **18 meses atrás** (`InvoiceDate` tem 18 meses; `ModifiedUTC` é hoje). A equipe precisa carregar essas faturas corrigidas sem recarregar todos os 5 anos de histórico.'
+question: Por que a próxima atualização incremental agendada perderá as faturas corrigidas e qual é a forma mais eficiente de atualizá-las?
+options:
+- id: a
+  text: A atualização incremental agendada verifica `Detect data changes` apenas na janela móvel de atualização de 3 dias, não nas partições arquivadas; acione uma atualização direcionada via XMLA ou Enhanced Refresh REST API apenas para a partição histórica afetada (por exemplo, `2025Q2`).
+- id: b
+  text: '`Detect data changes` ignora atualizações após 10 GB; baixe o arquivo `.pbix` do serviço, atualize localmente no Desktop e publique novamente sobre o modelo.'
+- id: c
+  text: Execute uma atualização completa `ProcessFull` em todo o modelo todas as noites para que as partições arquivadas permaneçam sincronizadas automaticamente.
+- id: d
+  text: Converta a tabela para Direct Lake on OneLake e mantenha a política `RangeStart`/`RangeEnd` do Power BI anexada para que o Power BI atualize o único trimestre automaticamente.
+answer:
+- a
+explanation:
+  correct: A atualização incremental agendada (incluindo `Detect data changes`) avalia apenas partições dentro da janela móvel de atualização (`3 Days`), deixando intacto o arquivo histórico de 5 anos. Usar o **endpoint de gravação XMLA** (SSMS/Tabular Editor) ou a **Power BI Enhanced Refresh REST API** permite direcionar e atualizar apenas a única partição histórica que contém as faturas corrigidas (`2025Q2`) sem mexer no restante do modelo de 15 GB.
+  wrong:
+    b: Depois que um modelo de atualização incremental ultrapassa 10 GB ou usa partições gerenciadas pelo serviço, o download do `.pbix` não é suportado e republicar sobrescreve as partições do serviço.
+    c: Executar uma recarga completa de todos os 5 anos desperdiça computação da capacidade e corre risco de tempo limite na atualização quando apenas uma partição histórica mudou.
+    d: Modelos semânticos Direct Lake não usam políticas de atualização incremental do Power BI nem partições de tabela de modelo (`RangeStart`/`RangeEnd`).
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - xml for analysis (xmla) endpoint
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - semantic model connectivity and management with the xmla endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

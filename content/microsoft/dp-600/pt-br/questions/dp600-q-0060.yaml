@@ -1,0 +1,49 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de análise consulta uma tabela `dbo.fact_orders` do Fabric Data Warehouse com 3,5 bilhões de linhas. Algumas entradas de `OrderId` foram ingeridas duas vezes com diferentes carimbos de data/hora `LoadedAtUtc`, e os totais de receita posteriores devem contar apenas a versão mais recente de cada pedido.
+question: Qual padrão T-SQL desduplica `fact_orders` de forma confiável antes de somar `NetAmount`, evitando estouro de inteiro na contagem de linhas?
+options:
+- id: a
+  text: Usar `SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` e envolver a contagem com `COUNT(*)`.
+- id: b
+  text: Calcular `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` em uma CTE, filtrar `WHERE rn = 1` e usar `COUNT_BIG(*)`.
+- id: c
+  text: Aplicar `SET ROWCOUNT 1` antes de consultar `dbo.fact_orders` agrupado por `OrderId`.
+- id: d
+  text: Adicionar um trigger `AFTER INSERT` que exclui linhas duplicadas sempre que novos pedidos chegam.
+answer:
+- b
+explanation:
+  correct: Particionar por `OrderId` e ordenar por `LoadedAtUtc DESC` com `ROW_NUMBER()` atribui `rn = 1` estritamente à linha mais recente de cada pedido. Filtrar `WHERE rn = 1` remove duplicatas antes da soma, e `COUNT_BIG(*)` evita estouro de `INT` de 32 bits acima de 2,14 bilhões de linhas.
+  wrong:
+    a: '`SELECT DISTINCT` incluindo `LoadedAtUtc` mantém várias linhas sempre que os carimbos de data/hora diferem, e `COUNT(*)` retorna `INT`, que sofre estouro em 3,5 bilhões de linhas.'
+    c: '`SET ROWCOUNT` não é suportado no Fabric Data Warehouse e tampouco desduplicaria por `OrderId`.'
+    d: Triggers não são suportados no Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

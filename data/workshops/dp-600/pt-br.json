@@ -1,0 +1,137 @@
+[
+  [
+    "Corrigir cálculo de participação congelado em DAX",
+    "Uma matriz de rentabilidade de produtos exibe 100% em todas as linhas depois que um engenheiro armazenou [Total Revenue] em uma variável DAX antes de passá-la para CALCULATE(..., REMOVEFILTERS('Product')). Restaure a participação real na receita total.",
+    [
+      [
+        "dp600-q-0077",
+        "Expressão DAX de participação no total",
+        "CALCULATE(ProductRev, REMOVEFILTERS('Product'))",
+        "CALCULATE([Total Revenue], REMOVEFILTERS('Product'))",
+        "DIVIDE(ProductRev, ALLEXCEPT('Sales', 'Product'))",
+        "Uma variável DAX fixa o valor avaliado antes que CALCULATE modifique o contexto de filtro.",
+        "Chamar a medida diretamente dentro de CALCULATE permite que REMOVEFILTERS('Product') avalie a expressão no contexto limpo."
+      ]
+    ]
+  ],
+  [
+    "Eliminar fallback silencioso do Direct Lake",
+    "Painéis executivos conectados a um Fabric Warehouse ficam muito lentos porque consultas em colunas protegidas por CLS fazem fallback silencioso de Direct Lake para DirectQuery. Torne o comportamento de fallback visível durante os testes e trate a lentidão.",
+    [
+      [
+        "dp600-q-0090",
+        "Propriedade DirectLakeBehavior",
+        "Automatic",
+        "DirectLakeOnly",
+        "DirectQueryOnly",
+        "Escolha a configuração que gera erros explícitos em vez de ocultar o fallback para DirectQuery.",
+        "DirectLakeOnly expõe recursos não suportados ou gatilhos de fallback de segurança SQL imediatamente durante a validação."
+      ]
+    ]
+  ],
+  [
+    "Reparar atualização incremental lenta",
+    "Após habilitar uma política de arquivamento de 3 anos e atualização móvel de 10 dias em uma tabela Import do SQL Server, as atualizações agendadas ficaram mais lentas do que antes. Restaure a poda de partições e detecte linhas editadas com segurança.",
+    [
+      [
+        "dp600-q-0095",
+        "Coluna para detectar alterações de dados",
+        "Reutilizar a coluna de partição OrderDate",
+        "Usar uma coluna de auditoria LastModifiedDateTime separada",
+        "Usar a chave primária inteira OrderID",
+        "Escolha uma coluna de data e hora distinta de RangeStart e RangeEnd para detectar atualizações dentro das partições existentes.",
+        "Uma coluna separada de carimbo de data/hora de modificação detecta alterações de linhas preservando o query folding de RangeStart/RangeEnd."
+      ]
+    ]
+  ],
+  [
+    "Automatizar o ciclo de vida do modelo semântico com segurança",
+    "Uma equipe de BI gerencia modelos semânticos com projetos do Power BI Desktop (.pbip) no Git e precisa promover alterações por Dev, Test e Prod sem quebrar relatórios executivos dependentes.",
+    [
+      [
+        "dp600-q-0013",
+        "Escopo da integração com Git",
+        "Sincronizar apenas um relatório por repositório Git",
+        "Vincular o workspace a uma branch e pasta do repositório com definições de itens suportados",
+        "Armazenar linhas de dados Parquet do OneLake diretamente no Git",
+        "O Git rastreia metadados e definições de itens, não linhas brutas de tabelas.",
+        "A integração do workspace com Git mapeia uma branch e subpasta para as definições de itens suportados do Fabric."
+      ],
+      [
+        "dp600-q-0016",
+        "Validação de implantação",
+        "Ignorar Test e sobrescrever Production diretamente",
+        "Configurar regras de implantação para fontes de dados de cada estágio e inspecionar o impacto downstream",
+        "Editar manualmente as cadeias de conexão de Production após cada liberação",
+        "Preserve o isolamento entre estágios e verifique os dependentes antes de promover.",
+        "As regras de implantação revinculam conexões por estágio, enquanto a análise de impacto sinaliza relatórios downstream."
+      ]
+    ]
+  ],
+  [
+    "Refatorar página lenta e pegada de memória VertiPaq",
+    "Um relatório financeiro com 26 visuais leva cinco segundos a cada interação e seu modelo Import de 60 milhões de linhas consome 8,5 GB de RAM devido a GUIDs não usados, carimbos de data/hora em milissegundos e excesso de Auto date/time. Otimize ambas as camadas.",
+    [
+      [
+        "dp600-q-0084",
+        "Duração Other no Performance Analyzer",
+        "Reescrever todas as medidas DAX primeiro",
+        "Consolidar visuais na página para reduzir contenção de threads",
+        "Desabilitar temas personalizados de relatório",
+        "Other mede o tempo em fila atrás de outros visuais concorrentes na mesma página.",
+        "Reduzir visuais redundantes alivia a fila de execução e diminui imediatamente o tempo de espera."
+      ],
+      [
+        "dp600-q-0085",
+        "Ações de redução no VertiPaq",
+        "Converter números em texto e manter Auto date/time habilitado",
+        "Remover GUID não usado, separar Date e Hour e usar uma tabela Date marcada",
+        "Adicionar colunas calculadas em texto formatado para cada carimbo de data/hora",
+        "Reduza colunas de alta cardinalidade e tabelas de calendário ocultas por coluna.",
+        "Remover GUIDs, reduzir a precisão de data/hora e desabilitar Auto date/time reduz bastante a RAM de dicionários e segmentos."
+      ]
+    ]
+  ],
+  [
+    "Entregar uma plataforma corporativa de análise Direct Lake",
+    "Você está implantando uma solução analítica do Fabric entre domínios: analistas precisam de acesso Spark e Lakehouse com menor privilégio, dados brutos de warehouse devem ser limpos com segurança, a telemetria KQL precisa continuar rápida e o modelo de consumo deve combinar tabelas Delta de múltiplas fontes sem fallback para o SQL endpoint.",
+    [
+      [
+        "dp600-q-0001",
+        "Função mínima no workspace",
+        "Viewer",
+        "Contributor",
+        "Admin",
+        "Selecione a menor função que permite criar e executar notebooks e itens Lakehouse sem gerenciar permissões do workspace.",
+        "Contributor concede criação e execução de itens sem expor o gerenciamento administrativo de permissões."
+      ],
+      [
+        "dp600-q-0062",
+        "Filtragem de séries temporais em KQL",
+        "Pesquisar em todas as colunas antes de filtrar carimbos de data/hora",
+        "Aplicar filtros where restritos por intervalo de tempo e colunas indexadas antes de summarize",
+        "Projetar todas as colunas brutas em uma única string primeiro",
+        "Empurre filtros seletivos o mais cedo possível no pipeline KQL.",
+        "Filtrar primeiro o carimbo de data/hora e colunas-chave reduz o conjunto de extents verificados antes da agregação."
+      ],
+      [
+        "dp600-q-0086",
+        "Predicado DAX no Storage Engine",
+        "CALCULATE([Total Sales], FILTER(ALL('Sales'), 'Sales'[DiscountPct] > 0.2))",
+        "CALCULATE([Total Sales], KEEPFILTERS('Sales'[DiscountPct] > 0.2))",
+        "SUMX(FILTER('Sales', 'Sales'[DiscountPct] > 0.2), [Total Sales])",
+        "Evite iterar toda a tabela fato expandida e preserve as segmentações ativas.",
+        "KEEPFILTERS em um predicado direto de coluna percorre um único dicionário e faz interseção com as segmentações do usuário."
+      ],
+      [
+        "dp600-q-0092",
+        "Modo Direct Lake multifonte",
+        "Direct Lake on SQL analytics endpoint",
+        "Direct Lake on OneLake",
+        "Import with Auto date/time",
+        "Escolha o modo Direct Lake que abrange múltiplos itens Fabric e evita fallback DirectQuery do SQL endpoint.",
+        "Direct Lake on OneLake lê tabelas Delta diretamente entre itens Fabric sem fallback para o SQL endpoint."
+      ]
+    ]
+  ]
+]

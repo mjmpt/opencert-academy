@@ -1,0 +1,51 @@
+---
+id: dp600-q-0025
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de analytics de varejo precisa ingerir tabelas de vendas noturnas de uma instância do SQL Server hospedada em um datacenter corporativo atrás de um firewall somente de saída. A fonte não tem endereço IP público e não usa Azure ExpressRoute nem integração VNet.
+question: Qual opção de conexão do Fabric o engenheiro deve configurar para que pipelines e Dataflow Gen2 acessem a instância do SQL Server?
+options:
+- id: a
+  text: Uma conexão em nuvem usando autenticação Anonymous
+- id: b
+  text: Uma conexão de gateway de dados local (OPDG)
+- id: c
+  text: Um atalho do OneLake apontando diretamente para a porta do SQL Server
+- id: d
+  text: Uma associação de domínio de workspace
+answer:
+- b
+explanation:
+  correct: Um gateway de dados local (OPDG) retransmite solicitações com segurança via HTTPS de saída a partir de um host dentro da rede corporativa sem expor o SQL Server publicamente.
+  wrong:
+    a: Conexões em nuvem não alcançam redes corporativas privadas sem roteamento público ou confiável, e o SQL Server exige acesso autenticado.
+    c: Atalhos do OneLake apontam para serviços de armazenamento de arquivos e tabelas (como ADLS Gen2, S3 ou OneLake), não para endpoints TDS privados do SQL Server.
+    d: Domínios organizam a propriedade de governança entre workspaces e não fornecem conectividade de rede.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
+  title: What is Dataflow Gen2? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dataflow gen2
+  - power query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

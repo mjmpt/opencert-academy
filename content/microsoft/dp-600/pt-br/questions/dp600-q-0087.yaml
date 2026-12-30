@@ -1,0 +1,50 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um modelo semântico conta o total de linhas de pedido em uma tabela de fatos Import onde cada linha representa um item de pedido sem valores em branco a excluir. Atualmente a medida é `COUNT('Sales'[OrderLineID])`, e você deseja seguir a prática recomendada de DAX da Microsoft e remover a coluna `OrderLineID` não utilizada.
+question: Qual nome de função DAX deve substituir a lacuna em `____('Sales')` para contar as linhas da tabela com eficiência?
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''Sales'')` conta diretamente as linhas de uma tabela sem verificar uma coluna específica em busca de valores em branco, seguindo a prática recomendada de DAX da Microsoft e permitindo remover colunas de ID de alta cardinalidade mantidas apenas para contagem.'
+  wrong:
+    a: '`COUNT` recebe uma referência de coluna, verifica cada linha em busca de valores em branco e não aceita um nome de tabela diretamente.'
+    c: '`COUNTA` conta valores não vazios em uma coluna em vez de linhas de uma tabela.'
+    d: '`DISTINCTCOUNT` conta valores únicos não vazios dentro de uma única coluna usando desduplicação por hash, o que é mais custoso do que contar linhas.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

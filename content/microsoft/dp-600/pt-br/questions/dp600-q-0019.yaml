@@ -1,0 +1,48 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um analista financeiro com a função Viewer abre a exibição Lineage em um workspace do Fabric para auditar quais servidores SQL externos upstream alimentam o modelo semântico de relatórios mensais. Os relatórios e o modelo semântico aparecem, mas as fontes de dados externas estão ausentes.
+question: Por que as fontes de dados externas ficam ocultas para esse analista na exibição Lineage?
+options:
+- id: a
+  text: A exibição Lineage nunca exibe fontes de dados para nenhuma função de workspace no Fabric.
+- id: b
+  text: Usuários atribuídos à função Viewer não conseguem ver fontes de dados na exibição Lineage.
+- id: c
+  text: Fontes de dados aparecem somente depois que um workspace é conectado a um repositório Git.
+- id: d
+  text: Fontes de dados externas aparecem somente se o modelo semântico tiver um selo de endosso Master data.
+answer:
+- b
+explanation:
+  correct: Qualquer usuário com uma função de workspace pode abrir a exibição Lineage para inspecionar itens dentro do workspace, mas o Fabric oculta intencionalmente as fontes de dados externas de usuários com a função Viewer.
+  wrong:
+    a: Funções mais altas (Contributor, Member e Admin) veem as fontes de dados upstream um nível fora do workspace na exibição Lineage.
+    c: Todo workspace do Fabric possui automaticamente uma exibição Lineage, independentemente do status da integração com Git.
+    d: Selos de endosso não controlam a visibilidade de fontes de dados externas na exibição Lineage.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

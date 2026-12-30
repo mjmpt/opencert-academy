@@ -1,0 +1,49 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um analista de negócios usa o editor de consulta visual no portal do Fabric para unir `fact_sales` com `dim_store` e filtrar devoluções do trimestre atual. O analista deseja inspecionar o T-SQL gerado e publicar a consulta como um objeto reutilizável no esquema `analytics` sem copiar linhas para uma nova tabela.
+question: Qual par de ações da barra de ferramentas do editor de consulta visual atende a ambos os requisitos?
+options:
+- id: a
+  text: Download Excel file e Visualize results
+- id: b
+  text: View SQL e Save as view
+- id: c
+  text: New visual query e Data preview
+- id: d
+  text: Edit SQL script e Clone table
+answer:
+- b
+explanation:
+  correct: View SQL (`View query`) exibe o T-SQL traduzido a partir das etapas do diagrama, e Save as view registra uma definição persistente de view SQL no esquema escolhido sem duplicar as linhas da tabela subjacente.
+  wrong:
+    a: Download Excel file exporta os resultados para uma planilha e Visualize results cria um relatório rápido do Power BI; nenhuma das opções publica uma view SQL nem exibe o T-SQL gerado.
+    c: New visual query inicia uma tela de consulta vazia e Data preview mostra linhas de amostra de uma tabela.
+    d: Clone table cria uma cópia no nível da tabela em T-SQL e não é uma ação da barra de ferramentas do editor de consulta visual para publicar uma view.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+---
+id: dp600-q-0046
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de analytics escreve uma consulta do Fabric Data Warehouse que classifica pedidos por cliente usando `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC)` e quer manter apenas a classificação `1` sem envolver a consulta em uma CTE ou subconsulta.
+question: Qual cláusula T-SQL substitui a lacuna em `____ ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) = 1;`?
+options:
+- id: a
+  text: HAVING
+- id: b
+  text: WHERE
+- id: c
+  text: QUALIFY
+- id: d
+  text: OPTION
+answer:
+- c
+explanation:
+  correct: O Fabric Data Warehouse e o endpoint de análise SQL oferecem suporte à cláusula `QUALIFY` para filtrar resultados de funções de janela diretamente sem subconsultas ou CTEs extras.
+  wrong:
+    a: '`HAVING` filtra valores agregados agrupados, não saídas de funções de janela.'
+    b: '`WHERE` é executado antes que funções de janela sejam avaliadas e não pode filtrar `ROW_NUMBER()`.'
+    d: '`OPTION` especifica dicas de consulta em vez de filtrar linhas.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- QUALIFY
+fold_case: true
+---

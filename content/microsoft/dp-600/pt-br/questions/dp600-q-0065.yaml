@@ -1,0 +1,49 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de análise trabalha dentro de um workspace do Fabric monitorando a telemetria de aplicativos armazenada em um banco de dados KQL do Eventhouse junto com logs de erro armazenados em um workspace do Azure Monitor Log Analytics.
+question: Qual item de Real-Time Intelligence do Fabric permite que o engenheiro execute consultas KQL entre serviços envolvendo tanto o Eventhouse quanto o workspace do Azure Monitor Log Analytics?
+options:
+- id: a
+  text: Visual query editor
+- id: b
+  text: KQL queryset
+- id: c
+  text: Endpoint XMLA do modelo semântico
+- id: d
+  text: DAX query view
+answer:
+- b
+explanation:
+  correct: Um KQL queryset no Fabric Real-Time Intelligence executa consultas KQL em bancos de dados Eventhouse/KQL e dá suporte direto a consultas entre serviços contra workspaces do Azure Monitor Log Analytics e recursos do Application Insights.
+  wrong:
+    a: O visual query editor conecta-se a Fabric Warehouses, SQL analytics endpoints e bancos de dados espelhados usando a exibição de diagrama do Power Query, não ao Azure Monitor Log Analytics.
+    c: O endpoint XMLA atende a consultas e gerenciamento de metadados de modelos semânticos do Power BI, não a consultas KQL entre serviços.
+    d: O DAX query view executa consultas DAX contra um modelo semântico do Power BI, não contra o Azure Monitor Log Analytics.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

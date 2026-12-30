@@ -1,0 +1,49 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um cientista de dados trabalhando em um notebook Python do Fabric precisa extrair métricas certificadas de receita mensal de um modelo semântico do Power BI existente (`SalesModel`) para que um script de previsão use exatamente as mesmas medidas DAX dos relatórios executivos. Outro engenheiro também precisa inspecionar a consulta DAX exata emitida por um visual de cartão lento no Power BI Desktop.
+question: Qual par de recursos atende a ambas as tarefas?
+options:
+- id: a
+  text: Usar Semantic Link (`evaluate_dax`) no notebook do Fabric e usar Copy query do Performance Analyzer no Power BI Desktop.
+- id: b
+  text: Usar o editor de consulta visual no notebook do Fabric e exportar o visual de cartão para PDF no Power BI Desktop.
+- id: c
+  text: Consultar o modelo semântico por meio de um KQL queryset e habilitar Auto Date/Time no Power BI Desktop.
+- id: d
+  text: Usar `FOR TIMESTAMP AS OF` dentro do notebook do Fabric e alternar o visual de cartão para o modo DirectQuery.
+answer:
+- a
+explanation:
+  correct: O Semantic Link permite que notebooks do Fabric executem consultas DAX diretamente em modelos semânticos governados (`evaluate_dax`), e o Performance Analyzer registra os tempos dos visuais do relatório e expõe Copy query para recuperar a consulta DAX `EVALUATE` exata enviada pelo visual.
+  wrong:
+    b: O editor de consulta visual é executado em warehouses e SQL endpoints, e não em modelos semânticos do Power BI, e exportações em PDF não expõem o texto da consulta DAX.
+    c: KQL querysets têm como alvo bancos de dados Eventhouse/KQL e Azure Monitor, não medidas de modelos semânticos do Power BI; Auto Date/Time adiciona tabelas de data ocultas e aumenta o tamanho do modelo.
+    d: '`FOR TIMESTAMP AS OF` é sintaxe de viagem no tempo para Warehouse/SQL endpoint, não um método para ler medidas DAX.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

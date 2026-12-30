@@ -1,0 +1,48 @@
+id: dp600-q-0013
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de analytics organiza lakehouses, notebooks e modelos semânticos dentro de pastas aninhadas em um workspace do Microsoft Fabric e conecta esse workspace a um repositório Git.
+question: Como a integração com Git do Microsoft Fabric lida com o escopo do workspace e a estrutura de subpastas dentro do repositório?
+options:
+- id: a
+  text: A integração com Git opera no nível do workspace e preserva as subpastas do workspace no repositório Git.
+- id: b
+  text: A integração com Git se vincula separadamente a cada notebook individual e nivela todas as subpastas na raiz do repositório.
+- id: c
+  text: A integração com Git rastreia linhas de dados dentro de tabelas Delta enquanto ignora definições de notebooks.
+- id: d
+  text: A integração com Git oferece suporte à exportação de alterações para o Git, mas não consegue atualizar um workspace de volta a partir de uma branch Git.
+answer:
+- a
+explanation:
+  correct: A integração com Git do Fabric opera no nível do workspace para que os desenvolvedores versionem juntos os itens compatíveis do workspace em um único processo, preservando as subpastas do workspace dentro do repositório Git conectado.
+  wrong:
+    b: A integração tem escopo no workspace, não em notebooks individuais, e preserva a hierarquia de subpastas.
+    c: O Git versiona definições de itens e metadados, não os dados das linhas armazenados nas tabelas Delta do OneLake.
+    d: A sincronização Git oferece suporte tanto para fazer commit de alterações do workspace no Git quanto para atualizar um workspace a partir do Git.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+  - preserved in the git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - git sync supports both committing workspace changes to git and updating a workspace from git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

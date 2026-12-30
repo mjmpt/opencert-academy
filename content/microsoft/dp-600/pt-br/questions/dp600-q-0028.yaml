@@ -1,0 +1,51 @@
+---
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de cadeia de suprimentos quer que um pipeline do Fabric seja executado imediatamente sempre que um fornecedor externo enviar um novo arquivo Parquet para uma pasta Files do OneLake, em vez de executar em uma agenda de verificação a cada 10 minutos.
+question: Qual recurso fornece o fluxo nativo de eventos de criação de arquivo dentro do Fabric sem código personalizado de polling?
+options:
+- id: a
+  text: Eventos do OneLake listados em fontes Microsoft no Real-Time hub
+- id: b
+  text: Selos de endosso na aba Govern do OneLake catalog
+- id: c
+  text: Um Dataflow Gen2 agendado para cada minuto
+- id: d
+  text: Polling T-SQL entre bancos de dados em um procedimento armazenado do Warehouse
+answer:
+- a
+explanation:
+  correct: O Real-Time hub exibe automaticamente fontes primárias da Microsoft, incluindo eventos do OneLake (como arquivo criado, renomeado ou excluído), habilitando gatilhos de pipeline orientados a eventos.
+  wrong:
+    b: Endossos rotulam itens confiáveis para governança e não emitem eventos de chegada de arquivo.
+    c: Um dataflow agendado a cada minuto continua fazendo polling desnecessário e desperdiçando unidades de capacidade.
+    d: Um procedimento armazenado agendado ou em loop para verificar o armazenamento não fornece ativação nativa orientada a eventos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

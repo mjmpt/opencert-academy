@@ -1,0 +1,48 @@
+id: dp600-q-0092
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um arquiteto do Fabric avalia se deve criar um novo modelo semântico corporativo usando **Direct Lake on OneLake** ou **Direct Lake on SQL analytics endpoint** em uma capacidade F64.
+question: Quais dois recursos se aplicam especificamente ao **Direct Lake on OneLake** em vez do **Direct Lake on SQL analytics endpoint**? (Escolha duas.)
+options:
+- id: a
+  text: Combinar tabelas Delta de várias fontes de dados distintas do Fabric (e adicionar tabelas Import na modelagem na web) dentro do mesmo modelo semântico.
+- id: b
+  text: Conectar-se diretamente a views SQL definidas dentro do SQL analytics endpoint de um Fabric Warehouse com fallback automático para DirectQuery.
+- id: c
+  text: Evitar o fallback para o modo DirectQuery por meio do SQL analytics endpoint da fonte de dados.
+- id: d
+  text: Aplicar políticas existentes de Row-Level Security (RLS) baseadas em SQL definidas no SQL analytics endpoint de um Lakehouse.
+answer:
+- a
+- c
+explanation:
+  correct: O Direct Lake on OneLake pode referenciar tabelas Delta em um ou mais itens do Fabric (nativamente ou por atalhos), dá suporte a modelos compostos combinando tabelas Import na modelagem na web do Power BI (e DirectQuery via XMLA) e não faz fallback para DirectQuery por meio do SQL analytics endpoint.
+  wrong:
+    b: Somente o Direct Lake on SQL analytics endpoint dá suporte à conexão com views SQL (fazendo fallback automático para DirectQuery).
+    d: Somente o Direct Lake on SQL analytics endpoint lê e aplica políticas de RLS/CLS/OLS do SQL analytics endpoint; o Direct Lake on OneLake ignora o endpoint SQL.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake on onelake can use data from one or more fabric data sources
+  - direct lake on onelake doesn't fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

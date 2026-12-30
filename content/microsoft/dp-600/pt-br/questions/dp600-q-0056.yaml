@@ -1,0 +1,49 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um analista financeiro conclui uma exploração em várias etapas de mesclagem e agrupamento no editor de consulta visual do Fabric, que usa a experiência de exibição de diagrama do Power Query. Agora um engenheiro de análise precisa adicionar uma função de janela móvel `SUM(...) OVER (...)` à mesma lógica de consulta.
+question: Como a equipe deve passar do protótipo de consulta visual para a consulta com função de janela com o mínimo de retrabalho?
+options:
+- id: a
+  text: Exportar a grade de visualização para o Excel e importá-la de volta em um notebook do Lakehouse.
+- id: b
+  text: Selecionar View SQL e escolher Edit SQL script para abrir o T-SQL traduzido no editor de consultas SQL.
+- id: c
+  text: Alterar o modo do warehouse para DirectQuery para que a tela de diagrama aceite funções de janela diretamente.
+- id: d
+  text: Criar uma segunda consulta visual e usar Append queries as new para calcular totais acumulados.
+answer:
+- b
+explanation:
+  correct: Escolher Edit SQL script na experiência de View SQL leva o T-SQL traduzido diretamente ao editor de consultas SQL, onde o engenheiro pode adicionar funções de janela como `SUM(...) OVER (...)` e simplificar aliases.
+  wrong:
+    a: Exportar resultados de visualização para o Excel descarta linhas além dos limites da prévia e quebra a linhagem direta com a lógica de consulta ativa no warehouse.
+    c: O Fabric Data Warehouse não possui uma opção de modo DirectQuery que adicione criação de funções de janela à tela de diagrama visual.
+    d: Append queries as new executa uma união vertical de tabelas e não consegue calcular totais móveis de janela entre linhas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

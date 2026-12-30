@@ -1,0 +1,50 @@
+---
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de analytics precisa de uma réplica Delta Parquet continuamente sincronizada e quase em tempo real de um Azure SQL Database operacional no OneLake para relatórios Direct Lake do Power BI e junções Spark, sem criar colunas de marca d'água nem pipelines ETL agendados.
+question: Qual recurso do Fabric minimiza o esforço de manutenção enquanto oferece replicação contínua?
+options:
+- id: a
+  text: Mirroring no Fabric
+- id: b
+  text: Um Dataflow Gen2 diário realizando substituições completas
+- id: c
+  text: Um atalho do OneLake apontando diretamente para o IP do Azure SQL Database
+- id: d
+  text: Exportação manual de arquivos CSV pelo SSMS toda manhã
+answer:
+- a
+explanation:
+  correct: O Mirroring no Fabric replica continuamente bancos de dados operacionais compatíveis (incluindo o Azure SQL Database) em tabelas Delta Parquet somente leitura no OneLake com o mínimo de ETL manual.
+  wrong:
+    b: Trabalhos diários do Dataflow Gen2 com substituição completa adicionam alta latência, carga pesada na origem e manutenção manual.
+    c: Atalhos do OneLake apontam para contas de armazenamento e formatos de tabela, não para mecanismos transacionais do Azure SQL Database.
+    d: Exportações manuais em CSV violam os requisitos de automação e quase tempo real.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

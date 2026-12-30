@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de governança deseja designar um lakehouse que contém códigos de produtos e listas de clientes oficiais como a fonte única da verdade da organização, para que os analistas o reconheçam imediatamente no OneLake catalog.
+question: Qual selo de endosso um revisor autorizado pelo administrador deve aplicar a esse lakehouse?
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: O selo de endosso Master data aplica-se exclusivamente a itens que contêm dados (como lakehouses e modelos semânticos) e identifica entidades centrais da organização que funcionam como fonte única da verdade, como códigos de produtos ou listas de clientes. Apenas usuários designados por um administrador do Fabric podem aplicá-lo.
+  wrong:
+    a: Promoted sinaliza que um criador considera o item pronto para compartilhamento e reutilização, não uma fonte de dados mestre central revisada por administrador.
+    c: Confidential é um rótulo de confidencialidade do Microsoft Purview para proteção de informações, não um selo de endosso.
+    d: Verified dashboard não é um selo de endosso do Fabric, e dashboards do Power BI não podem ser endossados como Promoted ou Certified.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

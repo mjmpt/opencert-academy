@@ -1,0 +1,49 @@
+id: dp600-q-0064
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um painel de KQL queryset criado sobre uma tabela Eventhouse com vários bilhões de linhas leva mais de 25 segundos por atualização. A equipe revisa a consulta segundo as práticas recomendadas de desempenho de KQL da Microsoft.
+question: Quais DUAS práticas ajudam a reduzir a latência de consultas KQL? (Selecione duas.)
+options:
+- id: a
+  text: Filtrar o volume de dados logo no início com cláusulas `where` em intervalos de tempo e colunas indexadas antes de junções ou agregações.
+- id: b
+  text: Sempre qualificar nomes de tabelas locais com a sintaxe completa `cluster(...).database(...).TableName` mesmo dentro do banco de dados ativo.
+- id: c
+  text: Usar nomes de tabelas locais não qualificados e evitar referências qualificadas redundantes ao consultar entidades no banco de dados atual.
+- id: d
+  text: Substituir `has` por `contains` em todo lugar para aproveitar o índice de tokens invertido do KQL.
+answer:
+- a
+- c
+explanation:
+  correct: As práticas recomendadas de KQL da Microsoft recomendam explicitamente reduzir o volume de dados processados cedo com filtros `where` e evitar referências qualificadas redundantes ao direcionar entidades locais no banco de dados ativo.
+  wrong:
+    b: Referências redundantes totalmente qualificadas de cluster e banco de dados são explicitamente desaconselhadas para tabelas locais.
+    d: O índice de tokens invertido acelera `has`, não `contains`; substituir `has` por `contains` degrada o desempenho de filtragem de strings.
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - reduce the amount of data being processed
+  - avoid using redundant qualified references
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - kql queryset
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

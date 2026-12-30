@@ -1,0 +1,49 @@
+id: dp600-q-0063
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um banco de dados KQL de telemetria de frota recebe eventos contínuos com as colunas `DeviceId`, `EventTime`, `TempC` e `BatteryPct`. Um despachante quer uma linha por `DeviceId` a cada intervalo de 5 minutos mostrando os valores exatos de `TempC` e `BatteryPct` do evento mais recente dentro desse intervalo.
+question: Qual cláusula `summarize` do KQL produz esse resultado?
+options:
+- id: a
+  text: '`| summarize max(EventTime), max(TempC), max(BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: b
+  text: '`| summarize arg_max(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+- id: c
+  text: '`| summarize count(), dcount(TempC) by DeviceId, bin(EventTime, 5m)`'
+- id: d
+  text: '`| summarize arg_min(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`'
+answer:
+- b
+explanation:
+  correct: '`arg_max(EventTime, TempC, BatteryPct)` encontra o maior `EventTime` em cada grupo `(DeviceId, bin de 5m)` e retorna os valores correspondentes de `TempC` e `BatteryPct` daquela linha exata mais recente.'
+  wrong:
+    a: Chamadas independentes a `max()` podem combinar `TempC` de um carimbo de data/hora com `BatteryPct` de um carimbo completamente diferente no mesmo intervalo de 5 minutos.
+    c: '`count()` e `dcount()` retornam contagens de eventos e de temperaturas distintas em vez dos valores mais recentes do sensor.'
+    d: '`arg_min()` retorna o evento mais antigo dentro de cada intervalo de 5 minutos em vez do mais recente.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/summarize-operator
+  title: summarize operator in KQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - arg_max
+  - bin(
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - kusto query language
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

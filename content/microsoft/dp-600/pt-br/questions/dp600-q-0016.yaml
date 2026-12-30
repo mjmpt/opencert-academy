@@ -1,0 +1,48 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de engenharia de BI implanta um warehouse, um modelo semântico e quatro relatórios nos workspaces Development, Test e Production usando pipelines de implantação do Fabric. A versão exige que os itens sejam implantados em uma sequência específica e executem uma ação de validação imediatamente após a implantação.
+question: Qual recurso a equipe deve anexar ao pipeline de implantação do Fabric para impor a ordem dos itens e ações pré/pós?
+options:
+- id: a
+  text: Um plano de implantação (deployment plan)
+- id: b
+  text: Um modelo de relatório `.pbit`
+- id: c
+  text: Uma política de rótulo de confidencialidade
+- id: d
+  text: Uma regra de endosso do OneLake catalog
+answer:
+- a
+explanation:
+  correct: Nos pipelines de implantação do Fabric (e em operações Git compatíveis), um plano de implantação opcional adiciona ordenação explícita de implantação de itens e etapas de ação pré/pós, mantendo os itens selecionados como o escopo da implantação.
+  wrong:
+    b: Modelos `.pbit` distribuem layouts iniciais de relatório sem linhas de dados, não ordenação de implantação dentro de pipelines.
+    c: Rótulos de confidencialidade classificam e protegem exportações de conteúdo em vez de controlar sequências de execução de CI/CD.
+    d: Selos de endosso marcam a confiabilidade dos itens em catálogos de descoberta e não orquestram implantações de pipelines.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um modelo semântico bancário possui `dim_customer` (`CustomerKey` único), `dim_account` (`AccountKey` único) e `fact_balances` (referenciando `AccountKey`). Como os clientes compartilham contas conjuntas, um cliente pode possuir várias contas e uma conta pode pertencer a vários clientes.
+question: Qual padrão de esquema resolve esse cenário de dimensão muitos-para-muitos de forma limpa, mantendo os totais gerais desduplicados por conta?
+options:
+- id: a
+  text: Inserir uma tabela ponte (fato sem fatos) armazenando pares únicos `(CustomerKey, AccountKey)` entre `dim_customer` e `dim_account`, e permitir a propagação de filtro para `dim_account` via filtragem bidirecional no segmento ponte-para-conta (ou `CROSSFILTER` em DAX).
+- id: b
+  text: Adicionar dez colunas que aceitam nulo (`Owner1Key` até `Owner10Key`) dentro de `fact_balances` e deixá-las sem relacionamento com `dim_customer`.
+- id: c
+  text: Mesclar `dim_customer` diretamente em `fact_balances` como uma tabela plana para que cada saldo de conta conjunta se repita uma vez por titular dentro de `fact_balances`.
+- id: d
+  text: Habilitar Assume referential integrity em um relacionamento Import `*:*` diretamente entre `dim_customer` e `fact_balances`.
+answer:
+- a
+explanation:
+  correct: Uma tabela ponte (fato sem fatos) armazena cada associação válida `(CustomerKey, AccountKey)` preservando chaves únicas em ambas as dimensões e mantendo `fact_balances` com uma linha por evento de saldo de conta, de modo que os totais gerais sejam desduplicados com precisão entre contas distintas.
+  wrong:
+    b: Colunas fixas de titular não escalam bem, falham quando uma conta excede dez titulares e perdem a filtragem relacional de `dim_customer`.
+    c: Repetir linhas de saldo dentro de `fact_balances` por titular faz com que os totais gerais contem contas conjuntas em duplicidade, a menos que sejam desduplicados cuidadosamente em todo lugar.
+    d: Assume referential integrity é suportado apenas em relacionamentos DirectQuery `1:*` e `1:1`, não em Import ou vínculos `*:*`.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

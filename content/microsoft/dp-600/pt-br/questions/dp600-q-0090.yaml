@@ -1,0 +1,48 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe implanta um modelo semântico Direct Lake on SQL analytics endpoint em um workspace F64 do Fabric. Durante os testes de aceitação do usuário, as consultas parecem mais lentas do que o esperado e os Server Timings mostram consultas `SQL` em vez de `VertiScan`. A equipe quer confirmar imediatamente se alguma tabela ou configuração de segurança está acionando silenciosamente o fallback para DirectQuery.
+question: Qual alteração de configuração expõe gatilhos ocultos de fallback como erros explícitos durante os testes e qual tipo de objeto sempre força fallback no Direct Lake on SQL analytics endpoint?
+options:
+- id: a
+  text: Definir `Direct Lake behavior` como `DirectQueryOnly`; a OLS do modelo semântico sempre força fallback.
+- id: b
+  text: Definir `Direct Lake behavior` como `DirectLakeOnly`; views SQL (ou RLS baseado em SQL no SQL analytics endpoint) forçam fallback.
+- id: c
+  text: Desabilitar a atualização automática de framing; medidas calculadas sempre forçam fallback para DirectQuery.
+- id: d
+  text: Habilitar Large semantic model storage format; tabelas Delta com V-Order forçam fallback para SQL.
+answer:
+- b
+explanation:
+  correct: Definir a propriedade `Direct Lake behavior` (`directLakeBehavior`) do modelo semântico como `DirectLakeOnly` desabilita o fallback silencioso para DirectQuery, de modo que qualquer condição de fallback gera um erro explícito durante os testes. No Direct Lake on SQL analytics endpoint, tabelas que referenciam views SQL e tabelas protegidas por Row-Level Security (RLS) baseada em SQL no SQL analytics endpoint sempre fazem fallback para DirectQuery.
+  wrong:
+    a: '`DirectQueryOnly` força *todas* as consultas a irem para DirectQuery em vez de falhar no fallback, e a OLS do modelo semântico funciona no Direct Lake sem causar fallback.'
+    c: Desabilitar o framing automático controla quando os instantâneos de metadados são atualizados, e medidas DAX são avaliadas no VertiPaq sem forçar fallback.
+    d: O V-Order acelera a transcodificação do Direct Lake em vez de causar fallback, e Large semantic model storage format destina-se a modelos Import acima de 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

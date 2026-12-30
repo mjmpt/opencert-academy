@@ -1,0 +1,50 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de análise otimiza um modelo semântico DirectQuery lento cuja tabela `dim_product` se conecta `1:*` a `fact_sales` em um banco de dados Azure SQL que aplica restrições de chave estrangeira garantindo zero linhas `ProductKey` órfãs. Enquanto isso, outro modelador relata que habilitar a filtragem cruzada `Both` entre duas tabelas de fatos fez o Power BI marcar um relacionamento como inativo.
+question: Qual afirmação explica corretamente ambas as situações?
+options:
+- id: a
+  text: Habilitar Assume referential integrity no relacionamento DirectQuery `1:*` altera junções SQL para `INNER JOIN` para consultas mais rápidas; o Power BI marcou o segundo relacionamento como inativo porque a filtragem bidirecional criou caminhos de filtro concorrentes ambíguos.
+- id: b
+  text: Habilitar Assume referential integrity acelera apenas modelos Import; o Power BI marcou o relacionamento como inativo porque o DirectQuery permite apenas uma tabela por modelo.
+- id: c
+  text: Habilitar Assume referential integrity adiciona automaticamente uma linha virtual `(Blank)` para chaves órfãs; o Power BI marcou o relacionamento como inativo porque a direção `Single` é inválida em esquemas em estrela.
+- id: d
+  text: Habilitar Assume referential integrity converte relacionamentos `1:*` em `*:*`; o Power BI marcou o relacionamento como inativo porque `dim_product` não possui uma chave substituta.
+answer:
+- a
+explanation:
+  correct: Em relacionamentos DirectQuery `1:*` ou `1:1` com integridade aplicada na origem, Assume referential integrity permite que o mecanismo emita `INNER JOIN` em vez de `LEFT OUTER JOIN`. O Power BI exige propagação de filtro determinística e marca um relacionamento como inativo sempre que vínculos bidirecionais introduzem caminhos concorrentes ambíguos entre tabelas.
+  wrong:
+    b: Assume referential integrity é uma configuração exclusiva do DirectQuery, não do Import, e o DirectQuery oferece suporte a esquemas em estrela com várias tabelas.
+    c: Assume referential integrity na verdade suprime a tolerância a linhas em branco ao usar `INNER JOIN` (descartando chaves sem correspondência se existirem), e a filtragem cruzada `Single` é o padrão recomendado em esquemas em estrela.
+    d: Assume referential integrity nunca altera a cardinalidade para `*:*`, e relacionamentos inativos são acionados por caminhos múltiplos/ambíguos, e não por falta de chaves substitutas.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

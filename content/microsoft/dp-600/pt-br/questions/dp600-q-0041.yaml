@@ -1,0 +1,51 @@
+---
+id: dp600-q-0041
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro abre o endpoint de análise SQL de um Fabric Lakehouse e precisa empacotar lógica de negócios T-SQL reutilizável sobre tabelas Delta selecionadas.
+question: Qual afirmação descreve com precisão o que o engenheiro pode criar no endpoint de análise SQL do Lakehouse?
+options:
+- id: a
+  text: Views, funções e procedimentos armazenados para consultas somente leitura em tabelas Delta, mas sem DML de tabela base (`INSERT`, `UPDATE`, `DELETE`) nem `CREATE TABLE`.
+- id: b
+  text: Procedimentos armazenados com DML completo que inserem e excluem linhas diretamente nas tabelas Delta Lake.
+- id: c
+  text: Apenas views padrão; funções e procedimentos armazenados são bloqueados.
+- id: d
+  text: Views materializadas e gatilhos (triggers) de banco de dados.
+answer:
+- a
+explanation:
+  correct: O endpoint de análise SQL oferece suporte à criação de views, funções e procedimentos T-SQL sobre tabelas Delta para análise somente leitura, enquanto restringe CREATE/ALTER/DROP TABLE e INSERT/UPDATE/DELETE ao Fabric Data Warehouse.
+  wrong:
+    b: Gravações DML em tabela base têm suporte apenas no Fabric Data Warehouse, não no endpoint de análise SQL do Lakehouse.
+    c: Funções embutidas e procedimentos somente leitura têm suporte junto com views no endpoint de análise SQL.
+    d: Views materializadas e gatilhos não têm suporte nem no endpoint de análise SQL nem no Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

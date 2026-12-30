@@ -1,0 +1,57 @@
+---
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de operações transmite 50.000 eventos por segundo para um banco de dados KQL do Eventhouse. Cientistas de dados querem apenas a tabela agregada `HourlyAlerts` disponível no OneLake como uma tabela Delta para treinamento PySpark, sem expor logs brutos de depuração de alto volume.
+question: Como o engenheiro deve configurar a disponibilidade do OneLake e qual comportamento de latência a equipe deve esperar?
+options:
+- id: a
+  text: Habilitar a disponibilidade do OneLake no nível de tabela apenas em `HourlyAlerts`; esperar um leve atraso de agrupamento adaptativo em comparação com consultas KQL ao vivo.
+- id: b
+  text: Habilitar a disponibilidade do OneLake em todo o locatário e esperar zero diferença de latência em relação às extensões KQL ao vivo.
+- id: c
+  text: Gravar uma exportação CSV diária do conjunto de consultas KQL na pasta Files do Eventhouse.
+- id: d
+  text: Desabilitar as políticas de retenção KQL para que o OneLake mantenha os dados Delta permanentemente sem cobrança.
+answer:
+- a
+explanation:
+  correct: A disponibilidade do OneLake pode ser habilitada no nível de banco de dados ou de tabela. O agrupamento adaptativo reúne os dados em streaming em arquivos Parquet/Delta otimizados, de modo que as leituras do OneLake ficam ligeiramente atrás das consultas KQL abaixo de um segundo.
+  wrong:
+    b: A disponibilidade do OneLake é configurada por banco de dados ou tabela KQL (não em todo o locatário) e usa agrupamento adaptativo em vez de gravações síncronas sem atraso.
+    c: Exportações CSV manuais ou por script duplicam o gerenciamento de armazenamento e ignoram a integração nativa Delta com o OneLake.
+    d: A disponibilidade do OneLake respeita automaticamente a política de retenção do banco de dados KQL; desabilitar a retenção infla desnecessariamente o armazenamento operacional.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,50 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um arquiteto de SQL Server projeta o DDL de tabelas para um novo Fabric Data Warehouse que fará cross-joins com tabelas expostas por meio de um SQL analytics endpoint de um Lakehouse.
+question: Quais DUAS regras de tipos de dados do Fabric Data Warehouse o arquiteto deve levar em conta? (Escolha duas.)
+options:
+- id: a
+  text: Colunas `uniqueidentifier` não podem ser lidas no SQL analytics endpoint e quebram cross-joins (use `VARCHAR(36)` ou chaves inteiras).
+- id: b
+  text: A precisão de `datetime2` e `time` é limitada a 6 dígitos fracionários (microssegundos).
+- id: c
+  text: '`varchar(max)` dá suporte a strings ilimitadas de 2 GB dentro de tabelas do Warehouse.'
+- id: d
+  text: '`nvarchar` e `money` são os tipos recomendados para colunas persistidas no Warehouse.'
+answer:
+- a
+- b
+explanation:
+  correct: No Fabric Data Warehouse, `uniqueidentifier` é armazenado como binário em Delta Parquet e não pode ser lido via SQL analytics endpoint, e `datetime2`/`time` aceitam até 6 dígitos de frações de segundo.
+  wrong:
+    c: O armazenamento persistido de tabelas `varchar(max)` e `varbinary(max)` é limitado a 16 MB no Fabric Data Warehouse.
+    d: '`nvarchar` e `money` não são tipos de tabela suportados no Fabric Data Warehouse; use `varchar` e `decimal`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

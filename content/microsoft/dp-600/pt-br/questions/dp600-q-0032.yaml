@@ -1,0 +1,51 @@
+---
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um fabricante industrial coleta 180.000 eventos JSON de telemetria de sensores por segundo de robôs de fábrica e precisa de filtragem interativa abaixo de um segundo, alertas de anomalias e pesquisa de log em texto livre em janelas operacionais recentes.
+question: Qual armazenamento de dados do Fabric deve servir como destino principal para esses eventos?
+options:
+- id: a
+  text: Eventhouse (banco de dados KQL)
+- id: b
+  text: Fabric Data Warehouse usando COPY INTO de hora em hora
+- id: c
+  text: Modelo semântico Import do Power BI com DirectQuery desabilitado
+- id: d
+  text: Tabela de preparo (staging) do Dataflow Gen2
+answer:
+- a
+explanation:
+  correct: Um Eventhouse com bancos de dados KQL é projetado especificamente para telemetria em streaming de alta velocidade, JSON aninhado, indexação de texto livre e análise interativa de séries temporais abaixo de um segundo.
+  wrong:
+    b: Cargas em lote de hora em hora no Warehouse introduzem latência excessiva e carecem de ingestão em streaming e indexação KQL.
+    c: Um modelo semântico Import é atualizado por agendas e não consegue ingerir 180.000 eventos JSON por segundo em tempo real.
+    d: O Dataflow Gen2 foi projetado para transformações em lote do Power Query, não para ingestão de eventos de alta taxa de transferência.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

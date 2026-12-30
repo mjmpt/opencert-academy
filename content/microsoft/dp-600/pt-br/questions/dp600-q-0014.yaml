@@ -1,0 +1,48 @@
+id: dp600-q-0014
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de analytics inicializa um repositório Git para um projeto do Power BI Desktop (`.pbip`) e configura o `.gitignore` antes do primeiro commit dentro da pasta do modelo semântico.
+question: Quais dois arquivos dentro da subpasta `.pbi\` devem ser excluídos do controle de código-fonte Git? (Escolha duas.)
+options:
+- id: a
+  text: '`.pbi\localSettings.json`'
+- id: b
+  text: '`.pbi\editorSettings.json`'
+- id: c
+  text: '`.pbi\cache.abf`'
+- id: d
+  text: '`definition.pbism`'
+answer:
+- a
+- c
+explanation:
+  correct: '`.pbi\localSettings.json` armazena configurações específicas de usuário e de máquina, e `.pbi\cache.abf` armazena uma cópia de backup binária local do Analysis Services dos dados em cache. Ambos pertencem ao `.gitignore`.'
+  wrong:
+    b: '`.pbi\editorSettings.json` armazena configurações compartilhadas do editor de modelo semântico destinadas a circular entre usuários e ambientes no Git.'
+    d: '`definition.pbism` é um arquivo de metadados obrigatório na raiz da pasta do modelo semântico e deve receber commit no Git.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - localsettings.json
+  - cache.abf
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report and semantic model item definitions are saved as individual plain text files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

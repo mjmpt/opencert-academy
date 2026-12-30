@@ -1,0 +1,47 @@
+id: dp600-q-0083
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe corporativa de logística planeja implantar um modelo semântico de 13 GB em uma capacidade F64 do Fabric. O modelo combina uma tabela histórica Import de remessas (do Azure SQL), uma tabela em tempo real DirectQuery de status de docas (do mesmo banco de dados Azure SQL) e uma tabela compartilhada `DimDate`. A equipe também automatiza implantações de partições pelo endpoint de gravação XMLA.
+question: Quais duas escolhas de design são obrigatórias ou recomendadas para desempenho ideal e operações de gravação XMLA? (Escolha duas.)
+options:
+- id: a
+  text: Habilitar o formato de armazenamento de modelos semânticos grandes (large semantic model storage format) nas configurações do modelo semântico no workspace F64.
+- id: b
+  text: Definir o modo de armazenamento de `DimDate` como `Dual` para que as junções com `FactLiveDock` permaneçam relacionamentos SQL nativos regulares enquanto as junções com dados históricos Import usem o VertiPaq.
+- id: c
+  text: Manter `DimDate` no modo `Import` para que o Power BI evite criar qualquer relacionamento dentro do grupo de origem DirectQuery.
+- id: d
+  text: Implantar o modelo em um workspace compartilhado do Power BI Pro para evitar limites de memória da capacidade do Fabric.
+answer:
+- a
+- b
+explanation:
+  correct: Habilitar o formato de armazenamento de modelos semânticos grandes é obrigatório para modelos semânticos acima de 10 GB e recomendado sempre que se executam operações de gravação XMLA. Definir a dimensão conformada `DimDate` (da mesma origem Azure SQL do fato DirectQuery) como `Dual` converte o relacionamento limitado entre grupos em um relacionamento regular para DirectQuery, mantendo a velocidade em memória do VertiPaq para consultas Import.
+  wrong:
+    c: Deixar `DimDate` no modo Import força um relacionamento limitado entre origens com `FactLiveDock`, deixando as consultas SQL mais lentas e omitindo o comportamento de linha em branco para chaves sem correspondência.
+    d: Workspaces compartilhados do Power BI Pro não dão suporte a modelos acima de 1 GB/limites padrão nem a operações de gravação XMLA, e não podem hospedar modelos semânticos grandes.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
+  title: Large semantic models in Power BI Premium (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - large semantic models in power bi premium
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models
+  title: Use composite models in Power BI Desktop (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - use composite models in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

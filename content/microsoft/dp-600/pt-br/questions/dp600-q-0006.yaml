@@ -1,0 +1,48 @@
+id: dp600-q-0006
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um Fabric Data Warehouse contém uma tabela `dbo.Orders` com várias regiões. Você precisa garantir que os gerentes regionais de vendas que consultam `dbo.Orders` recuperem apenas as linhas da sua própria região, retornando silenciosamente um conjunto de resultados vazio quando nenhuma linha corresponder.
+question: Qual mecanismo T-SQL implementa a segurança em nível de linha (RLS) em `dbo.Orders`?
+options:
+- id: a
+  text: Uma instrução `GRANT SELECT` com uma lista de colunas referenciando apenas a coluna `Region`.
+- id: b
+  text: Uma instrução `CREATE SECURITY POLICY` invocando uma função com valor de tabela embutida como predicado de filtro em `dbo.Orders`.
+- id: c
+  text: Uma instrução `DENY SELECT` aplicada a uma função de banco de dados personalizada para linhas não autorizadas.
+- id: d
+  text: Um script TMSL definindo `metadataPermission` como `none` na tabela `Orders`.
+answer:
+- b
+explanation:
+  correct: O Fabric Data Warehouse implementa RLS baseada em predicado definindo uma função com valor de tabela embutida e vinculando-a a uma tabela com CREATE SECURITY POLICY e um predicado de filtro, que filtra silenciosamente as linhas em operações SELECT, UPDATE e DELETE.
+  wrong:
+    a: GRANT SELECT com uma lista de colunas implementa segurança em nível de coluna (CLS), não filtragem em nível de linha.
+    c: DENY SELECT bloqueia o acesso à tabela inteira ou às colunas especificadas, em vez de filtrar linhas individuais dinamicamente.
+    d: Definir metadataPermission como none configura a segurança em nível de objeto (OLS) do modelo semântico, não a RLS do warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/row-level-security
+  title: Row-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement rls by using the create security policy transact-sql statement
+  - filter predicates silently filter the rows available to read operations
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/column-level-security
+  title: Column-level security in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - implement column-level security with the grant t-sql statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

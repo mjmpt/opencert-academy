@@ -1,0 +1,47 @@
+id: dp600-q-0085
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: 'Um modelo semântico Import cobrindo 60 milhões de linhas de vendas consome 8,5 GB de memória no VertiPaq. A inspeção revela três problemas: Auto date/time está habilitado em 12 colunas de data, uma coluna `TransactionGUID` de 38 caracteres não utilizada é importada na tabela de fatos e `OrderDateTime` armazena precisão em milissegundos mesmo que os relatórios analisem apenas datas e horas.'
+question: Qual conjunto de ações de redução de dados produzirá a maior queda no consumo de memória do modelo sem nenhum impacto nos relatórios exigidos?
+options:
+- id: a
+  text: Converter todas as colunas numéricas em texto para que o VertiPaq use codificação hash de forma uniforme e habilitar Auto date/time por tabela.
+- id: b
+  text: Remover `TransactionGUID`, dividir `OrderDateTime` em colunas separadas de `Date` e `Hour` arredondado e desabilitar Auto date/time em favor de uma única tabela `Date` marcada.
+- id: c
+  text: Adicionar colunas calculadas duplicando `OrderDateTime` como strings formatadas e aumentar a frequência de atualização agendada para quatro vezes ao dia.
+- id: d
+  text: Substituir a única dimensão `Date` por doze tabelas de data locais separadas vinculadas a cada coluna de data do fato.
+answer:
+- b
+explanation:
+  correct: A memória do VertiPaq cresce fortemente com a cardinalidade das colunas e a contagem de tabelas. Descartar uma coluna GUID de alta cardinalidade não utilizada, dividir valores `DateTime` de alta precisão em colunas `Date` e `Hour` de baixa cardinalidade e desabilitar Auto date/time (removendo 12 tabelas de calendário ocultas) gera enorme economia de compactação em dicionários e segmentos sem afetar os requisitos analíticos.
+  wrong:
+    a: Converter números em texto aumenta o tamanho do dicionário e quebra cálculos numéricos, e o Auto date/time aumenta o inchaço com tabelas ocultas.
+    c: Colunas calculadas de texto consomem RAM adicional e normalmente compactam pior do que colunas inteiras/de data importadas da origem; a frequência de atualização não reduz o tamanho do modelo.
+    d: Criar doze tabelas de data separadas duplica exatamente o inchaço de Auto date/time que deveria ser removido.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data reduction techniques for import modeling
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

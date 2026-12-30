@@ -1,0 +1,47 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: 'Você executa o Performance Analyzer no Power BI Desktop em uma página de relatório lenta contendo 26 visuais. Um visual de tabela relata `DAX query: 180 ms`, `Visual display: 120 ms` e `Other: 4,900 ms`.'
+question: O que a alta duração em `Other` indica e qual é a primeira medida corretiva mais eficaz?
+options:
+- id: a
+  text: A consulta DAX do visual está sem uma chamada `REMOVEFILTERS`; reescreva suas medidas imediatamente.
+- id: b
+  text: O visual aguardou na fila atrás de outros visuais da página disputando threads de execução; reduza ou consolide o número de visuais na página.
+- id: c
+  text: O navegador falhou ao armazenar em cache o arquivo JSON de tema do visual; desabilite temas personalizados de relatório.
+- id: d
+  text: O modelo semântico excedeu o limite padrão de 10 GB do formato de armazenamento; mova o relatório para um Relatório Paginado.
+answer:
+- b
+explanation:
+  correct: No Performance Analyzer, a categoria `Other` registra o tempo em que o visual aguardou enquanto outros visuais executavam consultas ou ocupavam threads, além da preparação em segundo plano. Um valor de `Other` de 4,9 segundos em uma página com 26 visuais aponta fortemente para contenção de visuais no nível da página, resolvida de forma mais eficaz consolidando cartões, removendo visuais desnecessários e movendo detalhes secundários para páginas de detalhamento (drill-through).
+  wrong:
+    a: A consulta DAX em si foi concluída em apenas 180 ms, portanto reescrever apenas sua medida não eliminará a espera de 4,9 segundos na fila.
+    c: O carregamento do tema JSON do relatório é insignificante e não causa tempos de espera `Other` de vários segundos por visual.
+    d: Os contadores de tempo do Performance Analyzer diagnosticam contenção na execução de visuais, não uma violação de limite de formato de armazenamento de 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

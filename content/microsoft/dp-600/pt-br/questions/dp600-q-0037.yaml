@@ -1,0 +1,51 @@
+---
+id: dp600-q-0037
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um administrador do Fabric desabilita a configuração de locatário `Users can create Fabric items` para uma capacidade F64 específica durante uma auditoria de governança. Logo depois, um atalho do Lakehouse que lê um modelo semântico Import exportado de Finance para de receber linhas atualizadas, embora as atualizações agendadas sejam bem-sucedidas.
+question: Por que as exportações Delta pararam de ser atualizadas?
+options:
+- id: a
+  text: Desabilitar `Users can create Fabric items` impede que modelos semânticos novos e já configurados exportem tabelas Import para o OneLake.
+- id: b
+  text: Atalhos do OneLake expiram automaticamente após 24 horas quando vinculados a modelos semânticos.
+- id: c
+  text: A equipe Finance deve mudar a capacidade de F64 para Power BI Pro para retomar as exportações.
+- id: d
+  text: Atualizações agendadas nunca atualizam exportações do OneLake; apenas execuções de scripts XMLA as disparam.
+answer:
+- a
+explanation:
+  correct: A configuração `Users can create Fabric items` rege os recursos de produção do Fabric, incluindo a integração com o OneLake no escopo da organização ou da capacidade. Desabilitá-la impede que modelos já configurados continuem exportando.
+  wrong:
+    b: Atalhos do OneLake não expiram após 24 horas.
+    c: O Power BI Pro não oferece suporte à integração de modelos semânticos com o OneLake.
+    d: Tanto atualizações manuais quanto agendadas do modelo semântico disparam exportações Delta para o OneLake.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - users can create fabric items
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

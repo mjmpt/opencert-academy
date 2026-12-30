@@ -1,0 +1,48 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Uma organização de analytics quer que os desenvolvedores isolem alterações em branches de recursos, revisem pull requests no Azure DevOps, façam merge em uma branch `dev` compartilhada conectada a um workspace Development e, em seguida, promovam itens selecionados visualmente nos workspaces Test e Production com o mínimo de scripts.
+question: Qual padrão de lançamento de CI/CD do Fabric atende diretamente a esses requisitos?
+options:
+- id: a
+  text: Combinar a integração com Git no workspace Development com pipelines de implantação do Fabric promovendo para Test e Production.
+- id: b
+  text: Exportar arquivos `.pbix` semanalmente de Development e enviá-los manualmente para os workspaces Test e Production.
+- id: c
+  text: Conceder a todos os desenvolvedores direitos de Admin em Production para que editem notebooks diretamente e ignorem pull requests.
+- id: d
+  text: Conectar os três workspaces (Development, Test e Production) à mesma branch `feature` simultaneamente.
+answer:
+- a
+explanation:
+  correct: A Opção 3 nas orientações de CI/CD do Fabric da Microsoft combina a integração com Git para branches isoladas e revisão de PR em Development com pipelines de implantação do Fabric para comparação visual de estágios, promoção seletiva e implantação baseada em regras em Test e Production.
+  wrong:
+    b: Uploads manuais de `.pbix` perdem comparações automatizadas de estágios, regras de implantação e rastreabilidade confiável.
+    c: A edição direta em Production viola o controle de alterações e ignora pull requests e testes em estágios.
+    d: Conectar todos os ambientes a uma branch feature sem merge expõe edições não testadas de desenvolvedores diretamente aos usuários de Production.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

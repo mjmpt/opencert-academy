@@ -1,0 +1,49 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma tabela de resumo armazena `avg_order_value` por loja para um varejista onde pequenos quiosques têm média de 20 pedidos por dia e lojas principais têm média de 8.000 pedidos por dia. Um diretor regional calcula a média de `avg_order_value` entre todas as lojas e relata um número regional incorreto.
+question: Como o engenheiro de análise deve reprojetar a tabela de resumo?
+options:
+- id: a
+  text: Armazenar componentes aditivos (`total_order_revenue` e `order_count`) e calcular `SUM(total_order_revenue) / SUM(order_count)` em tempo de consulta.
+- id: b
+  text: Substituir `avg_order_value` por `AVG(avg_order_value)` dentro de uma view padrão.
+- id: c
+  text: Arredondar `avg_order_value` para o número inteiro mais próximo antes de armazenar.
+- id: d
+  text: Usar `DISTINCT` em `avg_order_value` antes de calcular a média.
+answer:
+- a
+explanation:
+  correct: Médias não são aditivas entre grupos de tamanhos desiguais. Persistir numeradores e denominadores aditivos (`total_order_revenue`, `order_count`) permite calcular razões ponderadas precisas em qualquer nível de agregação.
+  wrong:
+    b: Calcular a média de médias pré-calculadas dá o mesmo peso a pequenos quiosques e grandes lojas principais, mantendo o erro matemático.
+    c: Arredondar introduz um viés adicional sem corrigir a falha de ponderação.
+    d: Aplicar DISTINCT descarta lojas válidas que por acaso compartilham médias idênticas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

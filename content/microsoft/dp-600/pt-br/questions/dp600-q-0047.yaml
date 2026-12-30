@@ -1,0 +1,51 @@
+---
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro que escreve T-SQL em `FinanceWH` precisa enriquecer pedidos armazenados em `SalesLakehouse.dbo.raw_orders` com custos de atacado em `FinanceWH.dbo.dim_product_cost`. Novos SKUs ocasionalmente chegam nos pedidos antes que a equipe Finance adicione seu registro de custo, e esses pedidos NÃO devem desaparecer dos totais de receita.
+question: Qual padrão de consulta o engenheiro deve usar?
+options:
+- id: a
+  text: Um `LEFT JOIN` referenciando `SalesLakehouse.dbo.raw_orders` via nomenclatura de três partes para que SKUs sem correspondência permaneçam com custo `NULL`.
+- id: b
+  text: Um `INNER JOIN` após duplicar `raw_orders` manualmente em arquivos CSV.
+- id: c
+  text: Um `CROSS JOIN` filtrando onde `sku IS NULL`.
+- id: d
+  text: Um `UNION` combinando IDs de pedidos e valores de custo verticalmente.
+answer:
+- a
+explanation:
+  correct: A nomenclatura de três partes consulta o Lakehouse diretamente dentro do OneLake sem cópia duplicada, e o LEFT JOIN mantém cada linha de pedido mesmo quando um custo de atacado correspondente ainda não está preenchido.
+  wrong:
+    b: INNER JOIN descarta silenciosamente pedidos de SKUs recém-lançados ausentes de `dim_product_cost`, subestimando a receita.
+    c: CROSS JOIN cria um produto cartesiano e não corresponde pedidos a custos.
+    d: UNION empilha linhas verticalmente em vez de enriquecer colunas de pedidos horizontalmente com pesquisas de custo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,48 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de dados planeja desativar um banco de dados SQL Server externo usado como fonte de dados no Microsoft Fabric. Ao abrir Impact analysis diretamente nessa fonte de dados, o painel exibe dois dataflows, mas não mostra os modelos semânticos nem os relatórios do Power BI downstream.
+question: Como o engenheiro deve identificar todos os modelos semânticos e relatórios downstream afetados pela desativação dessa fonte de dados?
+options:
+- id: a
+  text: Abrir Impact analysis em cada dataflow filho direto e inspecionar todos os itens downstream.
+- id: b
+  text: Habilitar o modo Read Write do endpoint XMLA para que o Impact analysis seja expandido recursivamente em fontes de dados.
+- id: c
+  text: Pedir a um usuário Viewer para abrir a exibição Lineage no workspace e ver o grafo completo entre workspaces.
+- id: d
+  text: Aplicar o selo de endosso Certified à fonte de dados para habilitar a verificação recursiva de impacto.
+answer:
+- a
+explanation:
+  correct: Ao inspecionar uma fonte de dados externa, o Impact analysis exibe apenas filhos diretos (um passo downstream). Abrir o Impact analysis em cada item filho direto (como os dataflows) permite visualizar todos os modelos semânticos, relatórios e workspaces downstream.
+  wrong:
+    b: O modo do endpoint XMLA controla a conectividade de modelos tabulares, não a profundidade do Impact analysis de fontes de dados.
+    c: Usuários Viewer não conseguem ver fontes de dados externas na exibição Lineage, e essa exibição abrange um único workspace em vez do impacto downstream completo no locatário.
+    d: Selos de endosso marcam a qualidade dos itens e não alteram o comportamento de varredura do Impact analysis.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

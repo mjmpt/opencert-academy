@@ -1,0 +1,49 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Novas tentativas de webhook entregaram várias versões do mesmo `order_id` em uma tabela bronze do Lakehouse, cada uma com um carimbo de data/hora `updated_at` mais recente. Um notebook PySpark deve manter estritamente a linha mais recente por `order_id`.
+question: Qual transformação PySpark garante uma desduplicação determinística?
+options:
+- id: a
+  text: Chamar `raw_df.dropDuplicates(['order_id'])` sem ordenação.
+- id: b
+  text: Particionar uma `Window` por `order_id`, ordenar por `F.col('updated_at').desc_nulls_last()`, atribuir `F.row_number()` e filtrar para `== 1`.
+- id: c
+  text: Chamar `raw_df.distinct()` em todas as colunas.
+- id: d
+  text: Chamar `raw_df.na.drop()` antes de gravar no Delta.
+answer:
+- b
+explanation:
+  correct: Usar `Window.partitionBy('order_id').orderBy(F.col('updated_at').desc_nulls_last())` com `row_number() == 1` seleciona de forma determinística a versão oficial mais recente de cada pedido.
+  wrong:
+    a: '`dropDuplicates([''order_id''])` sem ordenação mantém uma linha sobrevivente arbitrária.'
+    c: '`distinct()` remove apenas duplicatas exatas de linha inteira e mantém versões mais antigas do mesmo `order_id`.'
+    d: '`na.drop()` remove linhas com valores nulos em vez de resolver chaves duplicadas.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

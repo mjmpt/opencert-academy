@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um analista de dados precisa navegar por arquivos Parquet brutos no Lakehouse explorer e consultar tabelas Delta diretamente usando notebooks Apache Spark em um workspace do Microsoft Fabric. O analista não precisa excluir o workspace nem gerenciar conexões Git.
+question: Qual função mínima de workspace deve ser atribuída para conceder a esse analista acesso de leitura ao lakehouse via Spark e Lakehouse explorer?
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: A função Contributor do workspace concede permissões ReadAll para APIs do OneLake, Apache Spark e Lakehouse explorer, além de recursos de autoria para notebooks e pipelines, sem conceder ações de gerenciamento de Member ou Admin.
+  wrong:
+    a: Viewer concede apenas capacidade de leitura T-SQL por meio do endpoint TDS (ReadData); ela não concede acesso ReadAll para navegar pelos arquivos do Lakehouse explorer nem ler via Spark.
+    c: Member inclui direitos adicionais de compartilhamento e atribuição de funções que excedem a função mínima de workspace necessária neste cenário.
+    d: Admin concede permissões completas de exclusão do workspace, conexão Git e gerenciamento de Admin, muito além do privilégio mínimo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

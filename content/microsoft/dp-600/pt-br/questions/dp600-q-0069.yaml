@@ -1,0 +1,50 @@
+id: dp600-q-0069
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma empresa de varejo armazena uma tabela Delta de vendas com 2,5 bilhões de linhas em um Lakehouse do Microsoft Fabric. Replicar toda a tabela em um modelo semântico Import excede as janelas de atualização agendada, mas os analistas exigem velocidade interativa no nível do VertiPaq e visibilidade rápida após a conclusão de cada carga no Lakehouse.
+question: Qual modo de armazenamento de tabela melhor atende a esse requisito?
+options:
+- id: a
+  text: DirectQuery
+- id: b
+  text: Direct Lake
+- id: c
+  text: Import com Auto Date/Time habilitado
+- id: d
+  text: Modo Dual direcionado a uma pasta CSV externa
+answer:
+- b
+explanation:
+  correct: O Direct Lake carrega colunas Delta Parquet diretamente do OneLake para a memória VertiPaq sob demanda, sem copiar todo o conjunto de dados durante a atualização agendada, combinando desempenho interativo rápido com atualizações ágeis de framing.
+  wrong:
+    a: O DirectQuery envia consultas SQL ao vivo em cada interação visual, adicionando latência e carga de computação em vez de execução em memória no nível do VertiPaq.
+    c: O modo Import exige copiar e compactar toda a tabela de 2,5 bilhões de linhas durante a atualização, o que viola a restrição de janela de atualização do cenário, e o Auto Date/Time infla ainda mais a memória.
+    d: O modo Dual aplica-se apenas a modelos compostos que combinam tabelas Import e DirectQuery em fontes consultáveis, não a pastas CSV brutas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake
+  - onelake
+  - vertipaq
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand
+  title: Semantic model modes in the Power BI service (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - import mode
+  - directquery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

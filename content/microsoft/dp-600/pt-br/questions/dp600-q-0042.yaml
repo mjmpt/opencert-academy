@@ -1,0 +1,53 @@
+---
+id: dp600-q-0042
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um arquiteto revisa uma biblioteca proposta de scripts T-SQL antes de implantá-la em um Fabric Data Warehouse.
+question: Quais DOIS recursos T-SQL têm suporte no Fabric Data Warehouse? (Escolha duas.)
+options:
+- id: a
+  text: '`SELECT ... QUALIFY` para filtrar diretamente resultados de funções de janela'
+- id: b
+  text: '`GROUP BY ALL` sem repetir toda a lista de colunas não agregadas'
+- id: c
+  text: Gatilhos (triggers) de banco de dados disparados automaticamente em `AFTER INSERT`
+- id: d
+  text: Sinônimos (synonyms) apontando para views entre bancos de dados
+answer:
+- a
+- b
+explanation:
+  correct: O Fabric Data Warehouse oferece suporte tanto a `SELECT ... QUALIFY` quanto a `GROUP BY ALL` (além de `ORDER BY ALL` e `MERGE`).
+  wrong:
+    c: Gatilhos (triggers) são explicitamente não compatíveis no Fabric Data Warehouse.
+    d: Sinônimos (synonyms) são explicitamente não compatíveis no Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - qualify
+  - group by all
+  - triggers
+  - synonyms
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

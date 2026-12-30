@@ -1,0 +1,49 @@
+id: dp600-q-0073
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um modelo semântico acompanha `fact_orders`, que contém tanto `OrderDateKey` quanto `ShipDateKey`. Os usuários de negócios desejam um único visual de matriz do Power BI exibindo `Order Year` nas linhas, `Ship Year` nas colunas e `Order Count` nos valores simultaneamente.
+question: Qual design de modelagem dá suporte à segmentação independente de ambas as datas no mesmo visual?
+options:
+- id: a
+  text: Criar uma única tabela `dim_date` com um relacionamento ativo para `OrderDateKey` e um relacionamento inativo para `ShipDateKey`, e colocar `dim_date[Year]` tanto nas linhas quanto nas colunas.
+- id: b
+  text: 'Expor tabelas de dimensão de data com função múltipla (role-playing: `Order Date` e `Ship Date`) conectadas separadamente a `OrderDateKey` e `ShipDateKey` com relacionamentos `1:*` ativos.'
+- id: c
+  text: Habilitar Auto Date/Time e remover todas as tabelas de data explícitas do modelo.
+- id: d
+  text: Combinar `OrderDateKey` e `ShipDateKey` em uma única coluna de texto concatenada e vinculá-la a `dim_date`.
+answer:
+- b
+explanation:
+  correct: Tabelas de dimensão com função múltipla separadas (`Order Date` e `Ship Date`) permitem contextos de filtro independentes nas linhas e colunas simultaneamente em um único visual.
+  wrong:
+    a: Uma única tabela física `dim_date` não pode manter dois contextos de filtro separados nas linhas e colunas da mesma matriz simultaneamente, mesmo que uma medida use `USERELATIONSHIP()`.
+    c: O Auto Date/Time cria hierarquias de data ocultas por coluna inadequadas para modelagem corporativa compartilhada, calendários fiscais ou filtragem cruzada limpa.
+    d: Concatenar duas chaves de data destrói junções padrão por chave inteira e quebra a segmentação por hierarquia de data e funções de inteligência de tempo.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - role-playing dimensions
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - active
+  - one-to-many
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de engenharia de plataforma planeja expor o endpoint XMLA de um modelo semântico do Fabric diretamente ao backend de um portal web público multiusuário para que milhares de usuários finais executem consultas ad hoc usando uma única conta de entidade de serviço compartilhada.
+question: Como os termos de uso do endpoint XMLA da Microsoft classificam os aplicativos clientes XMLA compatíveis?
+options:
+- id: a
+  text: O uso do endpoint XMLA é projetado para aplicativos de usuário único, como ferramentas de desenvolvedor, scripts administrativos e processos automatizados de CI/CD.
+- id: b
+  text: O uso do endpoint XMLA destina-se exclusivamente a portais web públicos não autenticados que compartilham uma única conta entre usuários finais simultâneos.
+- id: c
+  text: O uso do endpoint XMLA desabilita a criptografia automaticamente quando acessado por processos automatizados.
+- id: d
+  text: O uso do endpoint XMLA substitui o Power BI Apps como canal de distribuição recomendado para consumidores externos.
+answer:
+- a
+explanation:
+  correct: Os termos de uso XMLA da Microsoft restringem a conectividade XMLA a aplicativos de usuário único (ferramentas de desenvolvedor, scripts administrativos e processos automatizados que alteram metadados ou executam operações de backup/restauração), e todos os dados transmitidos via XMLA são totalmente criptografados.
+  wrong:
+    b: Compartilhar uma única identidade em portais multiusuário não autenticados viola o design de usuário único e os limites de segurança do XMLA.
+    c: O tráfego XMLA é sempre totalmente criptografado, independentemente de um usuário ou script automatizado se conectar.
+    d: O Power BI Apps e os relatórios incorporados continuam sendo os canais recomendados para consumo amplo multiusuário, não endpoints XMLA brutos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

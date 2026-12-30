@@ -1,0 +1,51 @@
+---
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de analytics ingressa em um grande locatário do Fabric e quer localizar um lakehouse de clientes existente com selo Certified e inspecionar itens em três workspaces lado a lado antes de criar novos trabalhos de ingestão.
+question: Onde no OneLake catalog o engenheiro deve realizar essa descoberta?
+options:
+- id: a
+  text: Na aba Explore usando filtros de pesquisa e o explorador de objetos
+- id: b
+  text: Na aba Secure filtrando por SKU de capacidade
+- id: c
+  text: Na lista de fontes Microsoft do Real-Time hub
+- id: d
+  text: Na página Manage connections and gateways
+answer:
+- a
+explanation:
+  correct: A aba Explore é a experiência padrão do OneLake catalog para pesquisar, filtrar por endosso, inspecionar detalhes de itens e navegar por vários workspaces lado a lado no explorador de objetos.
+  wrong:
+    b: A aba Secure concentra-se no gerenciamento de acesso e proteção de dados, não na descoberta de itens entre workspaces.
+    c: O Real-Time hub cataloga dados em streaming e feeds de eventos em vez de lakehouses em lote.
+    d: Manage connections and gateways lista credenciais de conectividade de fontes, não lakehouses selecionados do Fabric.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

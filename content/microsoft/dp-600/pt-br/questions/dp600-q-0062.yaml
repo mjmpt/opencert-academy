@@ -1,0 +1,49 @@
+id: dp600-q-0062
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de operações pesquisa em uma tabela `AppLogs` do Eventhouse com 90 dias de retenção por entradas em que a coluna `Message` contém a palavra inteira `"timeout"` (independentemente de maiúsculas ou minúsculas) durante as últimas 2 horas.
+question: Qual consulta KQL retorna as linhas correspondentes com o melhor desempenho de consulta?
+options:
+- id: a
+  text: '`AppLogs | where Message contains "timeout" | where Timestamp >= ago(2h)`'
+- id: b
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message has "timeout"`'
+- id: c
+  text: '`AppLogs | where Timestamp >= ago(2h) | where Message == "timeout"`'
+- id: d
+  text: '`AppLogs | where Message has_cs "Timeout" | where Timestamp >= ago(2h)`'
+answer:
+- b
+explanation:
+  correct: Aplicar `Timestamp >= ago(2h)` primeiro descarta imediatamente quase 90 dias de extents de dados históricos, e `has` usa o índice de termos invertido para correspondência de palavra inteira sem distinção entre maiúsculas e minúsculas para `"timeout"`.
+  wrong:
+    a: Executar `contains` em 90 dias antes de filtrar por tempo realiza uma varredura de substring não indexada cara em linhas desnecessárias.
+    c: '`==` executa uma correspondência exata com distinção de maiúsculas e minúsculas para toda a string `Message`, perdendo mensagens que contêm `"timeout"` como uma palavra dentro de uma frase.'
+    d: '`has_cs` diferencia maiúsculas e minúsculas (perdendo `"timeout"` em minúsculas), e filtrar texto antes do tempo verifica dados históricos em excesso.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/where-operator
+  title: where operator in KQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - where
+  - has
+- url: https://learn.microsoft.com/en-us/kusto/query/best-practices
+  title: Best practices for Kusto Query Language queries (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - reduce the amount of data being processed
+  - where operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

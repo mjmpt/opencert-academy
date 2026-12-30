@@ -1,0 +1,53 @@
+id: dp600-q-0066
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro de análise abre o DAX query view no Power BI Desktop e quer executar uma expressão de tabela `SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` como uma consulta independente.
+question: Qual palavra-chave obrigatória deve substituir a lacuna em `____ SUMMARIZECOLUMNS('Product'[Category], "Total Sales", [Net Sales])` para retornar a tabela de resultados?
+options:
+- id: a
+  text: DEFINE
+- id: b
+  text: EVALUATE
+- id: c
+  text: ORDER BY
+- id: d
+  text: RETURN
+answer:
+- b
+explanation:
+  correct: Toda consulta DAX válida exige uma instrução `EVALUATE` seguida de uma expressão de tabela que especifica os dados retornados pela consulta.
+  wrong:
+    a: '`DEFINE` é opcional e declara medidas, variáveis, tabelas ou colunas com escopo de consulta antes de `EVALUATE`.'
+    c: '`ORDER BY` é opcional e ordena a saída de uma instrução `EVALUATE` anterior.'
+    d: '`RETURN` é usado em par com `VAR` dentro de uma expressão DAX, e não para iniciar uma tabela de resultados de consulta de nível superior.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - evaluate
+  - define
+  - order by
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - evaluate statement
+  - define statement
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- EVALUATE
+fold_case: true

@@ -1,0 +1,47 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Usuários de negócios que visualizam um único gráfico de barras do Power BI querem uma segmentação que lhes permita alternar dinamicamente o eixo X do gráfico entre `Product[Category]`, `Store[Region]` e `Channel[SalesChannel]` sem duplicar a página do relatório nem criar indicadores (bookmarks).
+question: Qual recurso do modelo semântico você deve criar para atender a esse requisito com manutenção mínima?
+options:
+- id: a
+  text: Um parâmetro de campo (field parameter) criado com referências `NAMEOF()` e colocado na área de eixo do visual e em uma segmentação.
+- id: b
+  text: Um grupo de cálculo com três itens de cálculo chamando `SELECTEDMEASURE()`.
+- id: c
+  text: Uma cadeia de formato dinâmica retornando o nome da coluna selecionada.
+- id: d
+  text: Um modelo composto definindo as três tabelas de dimensão para o modo DirectQuery.
+answer:
+- a
+explanation:
+  correct: Parâmetros de campo geram uma tabela calculada usando referências `NAMEOF()` para que os leitores de relatórios possam alternar dinamicamente colunas (dimensões) ou medidas em eixos, legendas ou valores de visuais por meio de uma segmentação, sem indicadores nem páginas duplicadas.
+  wrong:
+    b: Grupos de cálculo transformam expressões de medidas em vez de trocar colunas de dimensão em um eixo de gráfico.
+    c: Cadeias de formato dinâmicas alteram apenas como os valores das medidas são formatados visualmente.
+    d: Alterar o modo de armazenamento para DirectQuery afeta de onde os dados são consultados e não habilita a troca dinâmica de eixos em uma segmentação.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

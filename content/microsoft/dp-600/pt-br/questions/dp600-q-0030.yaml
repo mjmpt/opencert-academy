@@ -1,0 +1,57 @@
+---
+id: dp600-q-0030
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de engenharia financeira está migrando 250 procedimentos armazenados T-SQL do SQL Server. O fechamento noturno deve atualizar uma tabela de cabeçalho de razão, inserir itens de linha e atualizar uma tabela de controle de marca d'água atomicamente usando T-SQL.
+question: Quais DOIS requisitos justificam escolher um Fabric Data Warehouse em vez de um endpoint de análise SQL de um Lakehouse? (Escolha duas.)
+options:
+- id: a
+  text: Suporte completo a DML T-SQL, incluindo INSERT, UPDATE, DELETE e MERGE
+- id: b
+  text: Suporte a transações ACID entre várias tabelas e consultas
+- id: c
+  text: Armazenamento de recibos PDF brutos não estruturados dentro de uma pasta Files
+- id: d
+  text: Ingestão nativa de séries temporais com Kusto Query Language (KQL)
+answer:
+- a
+- b
+explanation:
+  correct: O Fabric Data Warehouse fornece DDL/DML T-SQL completo de leitura e gravação e transações ACID de várias tabelas, enquanto um endpoint de análise SQL de Lakehouse é somente leitura para tabelas Delta base.
+  wrong:
+    c: Apenas um Lakehouse fornece uma pasta Files para arquivos brutos não estruturados, como PDFs.
+    d: A ingestão nativa de streaming KQL pertence a um banco de dados KQL do Eventhouse, não a um Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - fabric data warehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

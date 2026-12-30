@@ -1,0 +1,51 @@
+---
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma organização de vendas reatribui um cliente do território Midwest para o território West em 1º de julho. Os relatórios executivos devem continuar exibindo a receita de Q1 e Q2 em Midwest, enquanto a receita de Q3 e Q4 aparece em West.
+question: Qual padrão de design de dimensão atende a esse requisito de relatório histórico?
+options:
+- id: a
+  text: SCD Tipo 1 substituindo o território do cliente diretamente no local
+- id: b
+  text: SCD Tipo 2 inserindo uma nova linha com uma nova chave substituta, `effective_start_date`, `effective_end_date` e `is_current`
+- id: c
+  text: Excluir as linhas de vendas do trimestre anterior do cliente da tabela fato
+- id: d
+  text: Usar uma junção de chave natural sem armazenar linhas históricas
+answer:
+- b
+explanation:
+  correct: Uma dimensão de alteração lenta (SCD) Tipo 2 preserva o histórico encerrando a linha antiga e inserindo uma nova linha com uma chave substituta distinta para que fatos mais antigos permaneçam vinculados a Midwest.
+  wrong:
+    a: SCD Tipo 1 substitui a atribuição histórica, deslocando retroativamente as vendas de Q1 e Q2 para West.
+    c: Excluir fatos históricos destrói totais financeiros auditáveis.
+    d: Unir apenas pela chave natural não distingue qual território se aplicava no momento de cada venda histórica.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

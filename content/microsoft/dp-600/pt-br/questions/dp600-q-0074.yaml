@@ -1,0 +1,50 @@
+id: dp600-q-0074
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Um modelo semântico Import cresceu para 9 GB porque uma tabela de fatos contém uma coluna `EventTimestamp` de alta cardinalidade em milissegundos e seis colunas de hash de auditoria de ETL não utilizadas.
+question: Quais DUAS ações realmente reduzem o consumo de memória do VertiPaq dentro do modelo semântico? (Selecione duas.)
+options:
+- id: a
+  text: Remover as seis colunas de hash de auditoria de ETL não utilizadas na view de origem ou no Power Query antes do carregamento.
+- id: b
+  text: Ocultar as seis colunas de hash de auditoria de ETL não utilizadas na exibição de Relatório do Power BI Desktop.
+- id: c
+  text: Dividir `EventTimestamp` em colunas separadas de `Date` e `Time` arredondado (ou descartar a precisão de hora se não for necessária).
+- id: d
+  text: Habilitar Auto Date/Time para que o Power BI compacte `EventTimestamp` em tabelas de data locais ocultas automaticamente.
+answer:
+- a
+- c
+explanation:
+  correct: Remover completamente as colunas não utilizadas retira-as dos dicionários e da RAM do VertiPaq, e dividir colunas `DateTime` de alta cardinalidade em colunas separadas de `Date` e `Time` de baixa cardinalidade reduz drasticamente o custo de armazenamento de valores distintos.
+  wrong:
+    b: Ocultar colunas na exibição de Relatório apenas organiza a lista de campos da interface; colunas ocultas ainda consomem memória e tempo de atualização.
+    d: O Auto Date/Time na verdade aumenta a memória do modelo ao gerar tabelas de data ocultas extras para cada coluna de data/hora do modelo.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - vertipaq
+  - data reduction
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - dimension tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

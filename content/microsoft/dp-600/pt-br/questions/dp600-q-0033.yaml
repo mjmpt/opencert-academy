@@ -1,0 +1,51 @@
+---
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro cria um atalho do OneLake dentro da seção `Tables` de um Lakehouse apontando para uma pasta ADLS Gen2 que contém arquivos Delta Parquet válidos. O engenheiro nomeia o atalho `Regional Sales`. Após atualizar, ele não aparece como uma tabela consultável.
+question: Por que a descoberta automática de tabelas Delta ignorou esse atalho?
+options:
+- id: a
+  text: Atalhos dentro de Tables não podem referenciar armazenamento ADLS Gen2.
+- id: b
+  text: O nome do atalho contém um caractere de espaço, que a nomenclatura de tabelas Delta Lake proíbe.
+- id: c
+  text: Atalhos Delta exigem desativar primeiro o cache de atalhos do OneLake.
+- id: d
+  text: Atalhos do OneLake só podem ser criados dentro da pasta Files.
+answer:
+- b
+explanation:
+  correct: O formato Delta não oferece suporte a nomes de tabela contendo espaços. O OneLake não registra um atalho com espaço como uma tabela Delta; renomeá-lo sem espaços (como `regional_sales`) corrige a descoberta.
+  wrong:
+    a: O ADLS Gen2 é um dos principais destinos externos compatíveis com atalhos do OneLake tanto em Files quanto em Tables.
+    c: O cache de atalhos afeta saída de dados e latência, não a descoberta de tabelas Delta.
+    d: Atalhos têm suporte tanto na seção Tables quanto na seção Files de um Lakehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

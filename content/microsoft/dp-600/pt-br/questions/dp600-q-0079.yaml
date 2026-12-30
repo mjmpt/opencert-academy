@@ -1,0 +1,47 @@
+id: dp600-q-0079
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma matriz do Power BI exibe uma hierarquia `Region > Store`. Uma medida personalizada calcula a participação de cada loja em sua região pai, mas os executivos reclamam que as linhas de subtotal de Região e a linha de Total Geral exibem percentuais repetidos enganosos. Você também deseja simplificar uma medida de rótulo de segmentação que atualmente escreve `IF(HASONEVALUE('Store'[Region]), VALUES('Store'[Region]), "Multiple")`.
+question: Qual par de funções DAX resolve de forma limpa tanto a verificação do nível de hierarquia quanto a simplificação do rótulo de segmentação?
+options:
+- id: a
+  text: '`ISINSCOPE` para verificar o nível de agrupamento da matriz e `SELECTEDVALUE` para o rótulo de seleção única da segmentação.'
+- id: b
+  text: '`ISCROSSFILTERED` para o nível de hierarquia e `CONTAINSROW` para retornar o texto da segmentação.'
+- id: c
+  text: '`ISBLANK` para detectar o subtotal da matriz e `REMOVEFILTERS` para retornar o rótulo da segmentação.'
+- id: d
+  text: '`ISERROR` para ocultar linhas de subtotal e `SUMX` para concatenar o nome da região selecionada.'
+answer:
+- a
+explanation:
+  correct: '`ISINSCOPE(''Store''[StoreName])` retorna `TRUE` somente quando essa coluna está sendo ativamente agrupada no nível atual da linha da matriz, permitindo retornar em branco ou a participação regional nas linhas de subtotal. `SELECTEDVALUE(''Store''[Region], "Multiple")` é a substituição concisa e idiomática de `IF(HASONEVALUE(...), VALUES(...), "Multiple")`.'
+  wrong:
+    b: '`ISCROSSFILTERED` verifica se uma coluna é afetada por filtragem cruzada, não se ela é um nível de eixo de hierarquia, e `CONTAINSROW` retorna um booleano em vez do valor de texto selecionado.'
+    c: '`ISBLANK` testa se uma expressão resulta em branco, não o escopo da hierarquia, e `REMOVEFILTERS` apenas limpa filtros dentro de `CALCULATE`.'
+    d: '`ISERROR` captura erros de avaliação em vez de contexto de subtotal, e `SUMX` agrega expressões numéricas em vez de retornar um rótulo de texto selecionado.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/information-functions-dax
+  title: Information functions (DAX) (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dax information functions look at the cell or row
+- url: https://learn.microsoft.com/en-us/dax/selectedvalue-function-dax
+  title: SELECTEDVALUE function (DAX) (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - selectedvalue function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

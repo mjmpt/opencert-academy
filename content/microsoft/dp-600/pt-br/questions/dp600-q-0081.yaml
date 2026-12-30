@@ -1,0 +1,47 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um modelo multinacional de vendas exibe `[Total Revenue]` usando uma cadeia de formato dinâmica (dynamic format string) que alterna símbolos monetários (`$`, `€`, `¥`) com base em uma segmentação de moeda. O modelo também inclui um grupo de cálculo `Time Intelligence` com um item de cálculo `YoY %` que define sua própria expressão de cadeia de formato.
+question: Quais duas afirmações descrevem com precisão como as cadeias de formato dinâmicas se comportam neste modelo semântico? (Escolha duas.)
+options:
+- id: a
+  text: A expressão DAX da cadeia de formato dinâmica deve retornar uma string de padrão de formato (como `"$#,0.0"`), mantendo o valor subjacente da medida numérico para ordenação e cálculos.
+- id: b
+  text: Envolver a expressão retornada em `FORMAT(SELECTEDMEASURE(), "$#,0")` converte a medida em texto preservando a ordenação numérica do eixo do gráfico.
+- id: c
+  text: Quando tanto uma medida quanto um item de cálculo ativo definem uma cadeia de formato dinâmica, a cadeia de formato do item de cálculo substitui a da medida, a menos que incorpore explicitamente `SELECTEDMEASUREFORMATSTRING()`.
+- id: d
+  text: Cadeias de formato dinâmicas modificam os dados físicos armazenados dentro dos dicionários de coluna do VertiPaq durante a atualização agendada.
+answer:
+- a
+- c
+explanation:
+  correct: Cadeias de formato dinâmicas avaliam uma expressão DAX que retorna um texto de padrão de formato (não um valor já formatado), mantendo o valor numérico subjacente da medida para gráficos, ordenação e cálculos posteriores. Além disso, o `formatStringDefinition` de um item de cálculo ativo substitui a cadeia de formato da medida, a menos que o item de cálculo retorne ou referencie `SELECTEDMEASUREFORMATSTRING()`.
+  wrong:
+    b: Usar `FORMAT()` dentro de uma medida retorna uma string de texto em vez de um valor numérico, o que quebra a escala e a ordenação numéricas dos eixos; cadeias de formato dinâmicas devem retornar um padrão de formato, não o resultado de `FORMAT()`.
+    d: Cadeias de formato dinâmicas aplicam-se exclusivamente no momento da exibição da consulta e nunca reescrevem dicionários de coluna do VertiPaq nem dados armazenados.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

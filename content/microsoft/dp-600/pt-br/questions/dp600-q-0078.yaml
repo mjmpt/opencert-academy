@@ -1,0 +1,47 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de análise relata receitas segundo um calendário fiscal de varejo 4-4-5 personalizado armazenado em uma tabela `FiscalDate` contendo `FiscalPeriod` e uma coluna de ordenação inteira `FiscalPeriodSeq`. Algumas lojas de varejo fecham temporariamente durante períodos fiscais inteiros, deixando lacunas no histórico de vendas. A equipe precisa de uma média móvel dos últimos três períodos ativos por loja.
+question: Qual abordagem DAX retorna com precisão a média móvel dos últimos três períodos usando a ordem de `FiscalPeriodSeq`?
+options:
+- id: a
+  text: Usar `DATESINPERIOD('FiscalDate'[FiscalPeriod], MAX('FiscalDate'[FiscalPeriod]), -3, MONTH)`.
+- id: b
+  text: Usar `SAMEPERIODLASTYEAR('FiscalDate'[FiscalPeriodSeq])` dentro de `AVERAGEX`.
+- id: c
+  text: Usar `WINDOW(-2, REL, 0, REL, ALLSELECTED('FiscalDate'[FiscalPeriod], 'FiscalDate'[FiscalPeriodSeq]), ORDERBY('FiscalDate'[FiscalPeriodSeq], ASC))` dentro de `AVERAGEX`.
+- id: d
+  text: Usar `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))` para retornar todas as três linhas anteriores.
+answer:
+- c
+explanation:
+  correct: '`WINDOW` retorna várias linhas abrangendo um intervalo relativo ou absoluto sobre qualquer relação ordenada, o que a torna ideal para sequências fiscais não baseadas no calendário gregoriano sem exigir datas contíguas. Passar `-2, REL` até `0, REL` ordenado por `FiscalPeriodSeq` seleciona com precisão o período atual e os dois períodos anteriores.'
+  wrong:
+    a: '`DATESINPERIOD` exige uma coluna de data com datas de calendário contíguas em vez de uma chave de período fiscal personalizada.'
+    b: '`SAMEPERIODLASTYEAR` desloca uma coluna de data gregoriana em um ano para trás e não aceita uma sequência inteira nem calcula uma janela móvel de três períodos.'
+    d: '`OFFSET` retorna uma única linha deslocada (ou linhas empatadas), não um intervalo de três linhas, e ordenar alfabeticamente pelo texto `FiscalPeriod` quebra a ordem cronológica.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

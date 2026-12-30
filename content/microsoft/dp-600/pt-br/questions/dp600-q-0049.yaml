@@ -1,0 +1,49 @@
+id: dp600-q-0049
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Uma empresa armazena pedidos concluídos em duas tabelas de arquivo disjuntas (`orders_2025` e `orders_2026`), com esquemas idênticos e nenhuma sobreposição de IDs de pedido. Um analista precisa de uma única consulta combinada com a menor sobrecarga de computação.
+question: Qual operador o analista deve usar?
+options:
+- id: a
+  text: '`UNION ALL`'
+- id: b
+  text: '`UNION`'
+- id: c
+  text: '`FULL OUTER JOIN`'
+- id: d
+  text: '`INTERSECT`'
+answer:
+- a
+explanation:
+  correct: '`UNION ALL` concatena conjuntos de resultados verticalmente sem executar uma ordenação global ou hash caro para eliminar duplicatas.'
+  wrong:
+    b: '`UNION` aciona uma eliminação desnecessária de duplicatas nas duas partições, mesmo quando é garantido que são disjuntas.'
+    c: '`FULL OUTER JOIN` combina colunas horizontalmente em vez de empilhar esquemas idênticos verticalmente.'
+    d: '`INTERSECT` retorna apenas as linhas presentes em ambas as tabelas, o que resulta vazio para partições anuais disjuntas.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

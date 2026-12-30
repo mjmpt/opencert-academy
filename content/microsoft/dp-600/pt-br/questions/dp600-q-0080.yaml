@@ -1,0 +1,47 @@
+id: dp600-q-0080
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe financeira mantém 25 KPIs base e planeja adicionar um grupo de cálculo chamado `Time Intelligence` contendo os itens de cálculo `Current`, `YTD`, `PY` e `YoY %`. Vários relatórios legados do Power BI criados no mesmo modelo semântico exibem atualmente visuais gerados arrastando colunas numéricas brutas para as áreas de gráfico sem medidas explícitas.
+question: Qual alteração no modelo ocorre automaticamente quando o primeiro grupo de cálculo é adicionado e qual função DAX serve como marcador de posição dentro de cada item de cálculo?
+options:
+- id: a
+  text: O fallback do DirectQuery é desabilitado e `SELECTEDVALUE()` atua como marcador de posição da medida.
+- id: b
+  text: Medidas implícitas são desencorajadas (`discourageImplicitMeasures = true`) e `SELECTEDMEASURE()` atua como marcador de posição da medida.
+- id: c
+  text: Auto date/time é desativado automaticamente e `SELECTEDMEASURENAME()` retorna o valor numérico da medida.
+- id: d
+  text: A segurança em nível de linha é ignorada para itens de cálculo e `CALCULATE()` substitui a medida base automaticamente sem marcador de posição.
+answer:
+- b
+explanation:
+  correct: Adicionar o primeiro grupo de cálculo define automaticamente `discourageImplicitMeasures = true` no modelo semântico para que os usuários precisem utilizar medidas explícitas em vez de colunas numéricas brutas arrastadas (o que pode quebrar visuais legados que usam somas implícitas). Dentro de cada item de cálculo, `SELECTEDMEASURE()` atua como marcador de posição referenciando qualquer medida avaliada no contexto.
+  wrong:
+    a: Grupos de cálculo não controlam o fallback do DirectQuery e `SELECTEDVALUE()` retorna um valor de coluna em vez de interceptar uma medida.
+    c: Adicionar um grupo de cálculo não modifica as configurações de Auto date/time, e `SELECTEDMEASURENAME()` retorna o nome em texto da medida em vez de seu valor.
+    d: Grupos de cálculo respeitam as regras de RLS, e itens de cálculo exigem `SELECTEDMEASURE()` para referenciar dinamicamente a medida ativa.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create calculation groups in power bi
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

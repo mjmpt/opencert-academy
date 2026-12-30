@@ -1,0 +1,48 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma organização configura rótulos de confidencialidade da Proteção de Informações do Microsoft Purview no Microsoft Fabric. Os proprietários de dados querem que os rótulos de confidencialidade sejam aplicados automaticamente aos itens do Fabric quando esses itens ingerirem dados de uma fonte de dados externa já rotulada.
+question: Qual tipo de item do Fabric atualmente oferece suporte à herança automática de rótulo de confidencialidade diretamente de fontes de dados externas?
+options:
+- id: a
+  text: Apenas Lakehouses
+- id: b
+  text: Apenas modelos semânticos do Power BI
+- id: c
+  text: Apenas pipelines do Fabric Data Factory
+- id: d
+  text: Apenas bancos de dados KQL
+answer:
+- b
+explanation:
+  correct: Embora a herança downstream propague rótulos de itens rotulados do Fabric para itens filhos dependentes em todo o Fabric, a herança automática diretamente de fontes de dados externas rotuladas atualmente tem suporte apenas para modelos semânticos do Power BI (que então propagam os rótulos downstream para seus filhos).
+  wrong:
+    a: Lakehouses participam da herança downstream dentro do Fabric, não da herança direta de fontes de dados externas.
+    c: Pipelines do Data Factory atualmente não oferecem suporte à herança automática de rótulo de confidencialidade a partir de fontes externas.
+    d: Bancos de dados KQL atualmente não estão listados como compatíveis com herança diretamente de fontes de dados externas rotuladas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

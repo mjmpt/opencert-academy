@@ -1,0 +1,51 @@
+---
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de pesquisa em saúde precisa armazenar laudos laboratoriais em PDF digitalizados, exportações brutas de dispositivos em JSON aninhado e tabelas Delta selecionadas para notebooks de machine learning em Python em um único item do Fabric.
+question: Qual armazenamento de dados do Fabric se adapta melhor a essa carga de trabalho?
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Modelo semântico Import do Power BI
+- id: d
+  text: Endpoint de análise SQL sem um lakehouse
+answer:
+- b
+explanation:
+  correct: Um Fabric Lakehouse oferece tanto uma área Files para formatos não estruturados e semiestruturados (PDFs, JSON, imagens) quanto uma área Tables para tabelas Delta com suporte completo a Spark/Python.
+  wrong:
+    a: O Fabric Data Warehouse armazena apenas tabelas relacionais estruturadas e não possui uma área Files para PDFs brutos ou despejos binários arbitrários.
+    c: Um modelo semântico armazena tabelas analíticas selecionadas no VertiPaq para relatórios de BI, não PDFs brutos ou arquivos de treinamento de ML.
+    d: Um endpoint de análise SQL é provisionado automaticamente junto com outro armazenamento e não pode armazenar PDFs não estruturados de forma independente.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Um proprietário da plataforma Fabric quer um local centralizado para inspecionar a cobertura de endosso, agir sobre recomendações de governança e gerenciar domínios do Fabric para todos os itens de sua propriedade em vários workspaces.
+question: Qual experiência dentro do OneLake catalog o proprietário da plataforma deve abrir?
+options:
+- id: a
+  text: Aba Explore
+- id: b
+  text: Aba Govern
+- id: c
+  text: Aba Secure
+- id: d
+  text: Barra de ferramentas da exibição Lineage
+answer:
+- b
+explanation:
+  correct: A aba Govern dentro do OneLake catalog é a experiência centralizada para compreender o status de governança, agir sobre recomendações e gerenciar domínios, cobertura de endosso e configurações de governança para dados próprios.
+  wrong:
+    a: Explore concentra-se em descobrir e pesquisar itens do Fabric para reutilização.
+    c: Secure concentra-se no gerenciamento da postura de segurança e controles de acesso em vez de recomendações de governança e configurações de domínio.
+    d: A exibição Lineage visualiza conexões item a item dentro de um único workspace em vez da integridade centralizada de governança do catálogo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

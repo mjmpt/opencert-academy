@@ -1,0 +1,50 @@
+id: dp600-q-0070
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um arquiteto de análise projeta um modelo semântico no Microsoft Fabric que deve combinar tabelas Delta de DOIS Lakehouses do Fabric separados junto com uma pequena tabela Import proveniente de um SQL Server externo, garantindo ao mesmo tempo que as consultas nunca recorram (fallback) ao DirectQuery por meio de um SQL analytics endpoint.
+question: Qual opção do Direct Lake atende a todos os três requisitos?
+options:
+- id: a
+  text: Direct Lake on SQL analytics endpoint
+- id: b
+  text: Direct Lake on OneLake
+- id: c
+  text: DirectQuery com Assume referential integrity
+- id: d
+  text: Modo Import puro com framing desabilitado
+answer:
+- b
+explanation:
+  correct: O Direct Lake on OneLake dá suporte à combinação de tabelas Delta de uma ou mais fontes de dados do Fabric, permite tabelas Import complementares de outras fontes de dados e não faz fallback para DirectQuery via SQL analytics endpoint.
+  wrong:
+    a: O Direct Lake on SQL vincula-se a um único SQL analytics endpoint, não permite adicionar diretamente tabelas Import de fontes não relacionadas no mesmo modelo e dá suporte a fallback para DirectQuery.
+    c: O DirectQuery não atende ao requisito de ler tabelas Delta do OneLake diretamente no modo Direct Lake sem envio de consultas ao SQL analytics endpoint.
+    d: O Import puro copia todos os dados para o VertiPaq em vez de usar Direct Lake, e o framing aplica-se ao Direct Lake, não ao Import.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake on onelake
+  - direct lake on sql
+  - fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - direct lake
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

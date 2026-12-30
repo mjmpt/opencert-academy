@@ -1,0 +1,47 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Os Server Timings de uma matriz lenta que detalha 2.500 SKUs em 400 lojas revelam dois problemas em uma medida escrita como `SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount] * 0.95, 'Sales'[Amount])) + 0`. Várias anotações `CallbackDataID` aparecem no plano de consulta do Storage Engine e a memória dispara durante a renderização do visual.
+question: Qual refatoração combinada elimina tanto os callbacks `CallbackDataID` quanto a explosão desnecessária de células da matriz?
+options:
+- id: a
+  text: Substituir `IF` por `SWITCH` dentro de `SUMX` e substituir `+ 0` por `COALESCE(..., 0)`.
+- id: b
+  text: Dividir a medida em duas variáveis puras do Storage Engine `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` combinadas após a agregação e remover `+ 0` para que combinações vazias permaneçam `BLANK()`.
+- id: c
+  text: Envolver toda a expressão `SUMX` dentro de `FILTER('Sales', ...)` e manter `+ 0` para estabilizar as contagens de linhas.
+- id: d
+  text: Converter `'Sales'[Amount]` em uma coluna calculada e adicionar `DISTINCTCOUNT('Sales'[Channel])` à expressão de retorno externa.
+answer:
+- b
+explanation:
+  correct: Mover a ramificação condicional para fora do `SUMX` em nível de linha, usando duas variáveis separadas `CALCULATE(SUM(...), KEEPFILTERS(...))`, permite que o Storage Engine paralelo calcule cada segmento nativamente sem acionar callbacks de thread única do Formula Engine (`CallbackDataID`). Remover `+ 0` restaura a otimização de não vazios do VertiPaq para que pares vazios `(SKU, Store)` sejam ignorados em vez de materializar 1.000.000 de células.
+  wrong:
+    a: '`SWITCH` dentro de `SUMX` ainda aciona callbacks do Formula Engine em nível de linha, e `COALESCE(..., 0)` gera o mesmo problema de explosão de células vazias que `+ 0`.'
+    c: Envolver com `FILTER('Sales', ...)` adiciona sobrecarga de materialização de tabela expandida enquanto `+ 0` continua forçando a geração de células vazias.
+    d: Mover o cálculo para uma coluna calculada desperdiça RAM sem resolver a explosão de matriz esparsa causada por `+ 0`, e `DISTINCTCOUNT` adiciona trabalho de desduplicação não relacionado.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

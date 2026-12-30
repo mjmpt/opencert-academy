@@ -1,0 +1,51 @@
+---
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: pt-br
+scenario: Um engenheiro cria `gold.FactSales` no Fabric Data Warehouse com `PRIMARY KEY NOT ENFORCED (sales_line_id)`. Mais tarde, um bug de pipeline executa o mesmo lote diário `INSERT INTO gold.FactSales SELECT ...` duas vezes.
+question: O que acontece quando o segundo lote idêntico é executado?
+options:
+- id: a
+  text: O Fabric Data Warehouse reverte a segunda inserção com um erro de violação de chave primária.
+- id: b
+  text: As linhas duplicadas são inseridas silenciosamente porque as restrições `PRIMARY KEY` são apenas metadados `NOT ENFORCED`.
+- id: c
+  text: O warehouse converte automaticamente o `INSERT` em um upsert `MERGE`.
+- id: d
+  text: A tabela alterna automaticamente para o modo somente leitura até ser desduplicada.
+answer:
+- b
+explanation:
+  correct: O Fabric Data Warehouse aceita restrições PRIMARY KEY, UNIQUE e FOREIGN KEY apenas com `NOT ENFORCED`. A exclusividade não é bloqueada no momento da gravação e deve ser garantida pela lógica de ETL (como MERGE ou exclusão e inserção transacional).
+  wrong:
+    a: Como as restrições são NOT ENFORCED, o mecanismo não gera um erro de violação de chave primária.
+    c: INSERT não é convertido implicitamente em MERGE.
+    d: O Fabric não bloqueia nem alterna tabelas para somente leitura em inserções duplicadas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

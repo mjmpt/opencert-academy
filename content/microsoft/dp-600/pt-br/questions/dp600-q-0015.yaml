@@ -1,0 +1,48 @@
+id: dp600-q-0015
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Dois desenvolvedores de modelos semânticos editam tabelas diferentes simultaneamente em um projeto `.pbip` armazenado no Git. Eles querem arquivos modulares de texto simples por tabela para que as pull requests mostrem diffs limpos sem conflitos de merge em um único arquivo JSON gigante.
+question: Qual formato de serialização de modelo semântico e qual estrutura de pastas a equipe deve salvar no projeto `.pbip`?
+options:
+- id: a
+  text: Formato TMDL usando a pasta `definition\`
+- id: b
+  text: Formato TMSL usando um único arquivo `model.bim`
+- id: c
+  text: Formato binário `.pbix` armazenado dentro de `.pbi\cache.abf`
+- id: d
+  text: Um arquivo de conexão `.pbids` com várias definições de tabela incorporadas
+answer:
+- a
+explanation:
+  correct: Salvar um modelo semântico `.pbip` no formato TMDL cria a pasta `definition\` contendo arquivos `.tmdl` modulares e legíveis por humanos para cada objeto, simplificando bastante a revisão de código e a edição paralela em equipe.
+  wrong:
+    b: O TMSL grava toda a definição do modelo semântico em um único arquivo JSON `model.bim`, aumentando o atrito de conflitos de merge quando vários desenvolvedores editam simultaneamente.
+    c: '`.pbi\cache.abf` é um backup binário local de dados que deve ser ignorado no Git, não um formato de modelo para controle de código-fonte.'
+    d: '`.pbids` armazena um único ponteiro de conexão de fonte de dados e não pode armazenar tabelas nem definições de modelo semântico.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset
+  title: Power BI Desktop project semantic model folder (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - required when saving using tmdl format
+  - required when saving using tmsl format
+- url: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
+  title: Power BI Desktop projects (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - source control ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

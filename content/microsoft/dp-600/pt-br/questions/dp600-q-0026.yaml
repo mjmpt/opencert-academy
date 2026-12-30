@@ -1,0 +1,50 @@
+---
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: pt-br
+scenario: Uma equipe de plataforma gerencia uma conexão compartilhada do Azure SQL Database no Fabric. Desenvolvedores de pipelines júnior precisam selecionar a conexão em seus pipelines do Data Factory, mas não devem visualizar credenciais armazenadas, girar senhas nem conceder acesso a outros colegas.
+question: Qual função de permissão de conexão a equipe de plataforma deve atribuir aos desenvolvedores júnior?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: User with resharing
+- id: c
+  text: User
+- id: d
+  text: Workspace Viewer
+answer:
+- c
+explanation:
+  correct: A função User permite que desenvolvedores vinculem a conexão compartilhada em itens autorizados (pipelines, Dataflow Gen2, Copy jobs) sem visualizar credenciais, editar endpoints nem recompartilhá-la.
+  wrong:
+    a: Owner permite editar configurações de endpoint, girar segredos, recompartilhar e excluir a conexão.
+    b: User with resharing permite conceder acesso à conexão para outros colegas, violando a restrição.
+    d: Funções de workspace não concedem automaticamente acesso a conexões de dados do Fabric governadas separadamente.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---
