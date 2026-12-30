@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Consider this warehouse reorder snippet with two decisions: `read stock; if (stock < 10) { send_alert('low'); if (stock == 0) { block_orders(); } } log_check();`. Assume each `if` has two branch outcomes (True and False), giving 4 branch outcomes total."
+question: "How many minimum test cases are needed to achieve 100% statement coverage and 100% branch coverage, respectively?"
+options:
+  - { id: a, text: "1 for statement coverage; 2 for branch coverage." }
+  - { id: b, text: "1 for statement coverage; 3 for branch coverage." }
+  - { id: c, text: "2 for statement coverage; 3 for branch coverage." }
+  - { id: d, text: "3 for statement coverage; 4 for branch coverage." }
+answer: [b]
+explanation:
+  correct: "One test (`stock=0`) executes every single statement (100% statement coverage) because both `if` bodies run. However, `stock=0` covers only D1-True and D2-True (2/4 = 50% branch coverage). Adding `stock=5` (D1-True, D2-False) and `stock=15` (D1-False) covers all 4 branch outcomes, requiring 3 tests for 100% branch coverage."
+  wrong:
+    a: "No pair of tests can cover all three mutually exclusive paths (D1-False, D1-True/D2-False, and D1-True/D2-True)."
+    c: "Only 1 test (`stock=0`) is needed for 100% statement coverage, not 2."
+    d: "Neither statement coverage nor branch coverage needs 3 or 4 tests respectively; 1 and 3 are minimal."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

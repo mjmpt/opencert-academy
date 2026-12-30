@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a process audit, a delivery director asks for concrete reasons to fund static testing tools and peer reviews rather than relying exclusively on dynamic end-to-end testing."
+question: "Which TWO advantages are characteristic of static testing compared with dynamic testing? Select TWO."
+options:
+  - { id: a, text: "Measuring exact system latency under 20,000 concurrent production requests." }
+  - { id: b, text: "Detecting defects directly in requirements or code before dynamic execution is even possible." }
+  - { id: c, text: "Uncovering anomalies such as dead code, security anti-patterns, or requirement contradictions that dynamic tests may easily miss." }
+  - { id: d, text: "Eliminating every false positive automatically without human triage." }
+answer: [b, c]
+explanation:
+  correct: "Static testing detects defects earlier (even before executable software exists) and finds issues like unreachable code, coding-standard violations, and ambiguous specifications directly rather than waiting for them to manifest as runtime failures."
+  wrong:
+    a: "Measuring runtime latency under load requires dynamic performance testing of executing software."
+    d: "Static analysis tools routinely emit false positives that require developer or tester review."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

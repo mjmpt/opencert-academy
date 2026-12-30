@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tester discovers a crash on Android 14 checkout and opens a defect ticket containing only the title 'Checkout broken' and a one-line comment 'Fix ASAP.' Developers bounce the ticket back asking for details."
+question: "Which combination of details is most essential to add so developers can diagnose and fix the defect efficiently?"
+options:
+  - { id: a, text: "Exact steps to reproduce, actual vs expected results, environment/version details, and relevant logs or screenshots." }
+  - { id: b, text: "The developer's home address, sprint velocity, and team lunch budget." }
+  - { id: c, text: "Only a severity rating of Critical with no reproduction details." }
+  - { id: d, text: "A demand to rewrite the entire checkout service from scratch." }
+answer: [a]
+explanation:
+  correct: "An actionable defect report includes clear steps to reproduce, expected and actual results, environment/build metadata (device, OS, app version), evidence such as logs/screenshots, and objective severity/priority classification."
+  wrong:
+    b: "Personal or unrelated administrative details help nobody reproduce a technical crash."
+    c: "A severity label alone gives developers zero information to isolate or fix the failure."
+    d: "Prescribing a total rewrite is premature and unprofessional before root cause analysis."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

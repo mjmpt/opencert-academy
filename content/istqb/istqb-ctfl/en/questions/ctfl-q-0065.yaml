@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CI build fails unexpectedly even though no test script changed. Investigation shows a teammate silently updated a shared staging tax-rate JSON file without version control, breaking reproducibility of the regression run."
+question: "Which discipline is specifically meant to prevent unmanaged changes and preserve version integrity across testware and environments?"
+options:
+  - { id: a, text: "Error guessing" }
+  - { id: b, text: "Configuration management" }
+  - { id: c, text: "Checklist-based testing" }
+  - { id: d, text: "Alpha testing" }
+answer: [b]
+explanation:
+  correct: "Configuration management uniquely identifies, versions, controls changes to, and baselines configuration items (code, test scripts, test data, config files, environments) so test results remain reproducible and traceable."
+  wrong:
+    a: "Error guessing predicts likely defects from experience; it does not version-control shared files."
+    c: "Checklists guide test coverage reminders rather than tracking file revisions."
+    d: "Alpha testing validates pre-release features internally with users."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

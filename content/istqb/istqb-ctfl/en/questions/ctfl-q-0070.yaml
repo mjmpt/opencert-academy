@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer marks defect #902 as 'Fixed' after pushing a patch for a rounding bug in SaaS billing. Before changing the defect's status to 'Closed,' the QA engineer must verify the behavior."
+question: "Which step must succeed in the standard defect workflow before defect #902 should be closed?"
+options:
+  - { id: a, text: "Deleting the original defect report so metrics look cleaner." }
+  - { id: b, text: "Waiting for the next annual financial audit." }
+  - { id: c, text: "Passing confirmation testing on the build containing the fix." }
+  - { id: d, text: "Assigning the ticket back to the product owner to rewrite the user story." }
+answer: [c]
+explanation:
+  correct: "Once a developer fixes a defect, confirmation testing (re-testing the previously failing scenario on the new build) must verify the fix actually resolved the failure before moving the report to Closed."
+  wrong:
+    a: "Deleting defect reports corrupts audit history and destroys trend analysis data."
+    b: "Defect closure occurs during the release cycle once re-tested, not a year later."
+    d: "Rewriting the story is only relevant if the requirement itself was wrong, not for a normal confirmed rounding fix."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

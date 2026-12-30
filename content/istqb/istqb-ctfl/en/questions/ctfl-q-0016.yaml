@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automated API test flags an unexpected currency rounding discrepancy. The tester writes a calm, factual defect report citing exact inputs, decimals, and expected ledger rules, avoiding blame toward the developer who wrote the handler."
+question: "Which essential testing skill is the tester demonstrating?"
+options:
+  - { id: a, text: "Blind adherence to static analysis rules without investigating context." }
+  - { id: b, text: "Eliminating communication between QA and developers through ticket-only handoffs." }
+  - { id: c, text: "Polite, constructive communication and professional diplomacy when reporting defects." }
+  - { id: d, text: "Deferring all rounding issues until after production deployment." }
+answer: [c]
+explanation:
+  correct: "Effective testers pair analytical rigor with constructive communication, reporting facts objectively without attacking individuals so findings are welcomed and fixed promptly."
+  wrong:
+    a: "Here the tester is evaluating runtime behavior thoughtfully, not blindly trusting a tool alert."
+    b: "Good testers foster open collaboration rather than walling off developers behind tickets."
+    d: "Postponing known financial rounding defects until production would create severe customer and compliance risk."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

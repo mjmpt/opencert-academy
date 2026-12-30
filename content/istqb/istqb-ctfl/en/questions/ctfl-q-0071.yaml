@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A QA engineering team wants a single platform to link requirements to test cases, track execution status, log defects, and export traceability reports for external auditors."
+question: "Which category of test tool best addresses these needs?"
+options:
+  - { id: a, text: "Non-functional load generation tool" }
+  - { id: b, text: "Static code analyzer" }
+  - { id: c, text: "Packet sniffer" }
+  - { id: d, text: "Test management tool" }
+answer: [d]
+explanation:
+  correct: "Test management tools organize requirements, test cases, schedules, execution results, defects, and traceability reporting across the testing lifecycle."
+  wrong:
+    a: "Load generators simulate concurrent traffic for non-functional performance testing."
+    b: "Static analyzers inspect source code directly without running test management workflows."
+    c: "Packet sniffers capture network traffic rather than tracking test traceability or defect lifecycles."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

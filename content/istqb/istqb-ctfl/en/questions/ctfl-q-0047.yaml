@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A coverage tool reports 100% branch coverage across a fleet routing service's unit tests. One week after launch, a major defect appears because an entire required surge-pricing rule was never coded."
+question: "What key limitation of white-box coverage does this incident highlight?"
+options:
+  - { id: a, text: "Branch coverage tools fail to measure `if` statements in compiled languages." }
+  - { id: b, text: "100% branch coverage forces tests to execute slowly in CI pipelines." }
+  - { id: c, text: "Branch coverage can only detect defects in implemented code and cannot reveal missing functionality or omitted requirements." }
+  - { id: d, text: "White-box testing requires disabling all black-box acceptance tests." }
+answer: [c]
+explanation:
+  correct: "White-box techniques analyze only the code that actually exists. They cannot detect defects of omission, such as a requirement that was never implemented at all; black-box specification-based testing is needed to catch missing logic."
+  wrong:
+    a: "Coverage tools handle conditional branches in both interpreted and compiled languages."
+    b: "Coverage measurement does not explain an omitted business rule."
+    d: "White-box and black-box techniques complement each other and should be combined."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

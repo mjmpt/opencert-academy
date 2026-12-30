@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cross-functional team building an airline loyalty app uses the whole-team approach. Developers, testers, and a business analyst jointly refine user stories, pair on test automation, and share responsibility for quality."
+question: "Which statement accurately reflects the whole-team approach?"
+options:
+  - { id: a, text: "It eliminates the need for specialized testing knowledge on the team." }
+  - { id: b, text: "Only dedicated testers are permitted to write automated checks or report defects." }
+  - { id: c, text: "It forbids involving external security specialists during release readiness." }
+  - { id: d, text: "Any team member with the necessary skills can perform any task, and everyone shares responsibility for quality." }
+answer: [d]
+explanation:
+  correct: "Under the whole-team approach, quality is owned collectively by the whole team, and members collaborate across roles so anyone with the required skills can contribute to any task."
+  wrong:
+    a: "Specialized testing expertise remains valuable for guiding risk-based strategy, test techniques, and quality coaching."
+    b: "Restricting testing tasks exclusively to dedicated testers creates silos and contradicts the whole-team approach."
+    c: "Independent specialists such as penetration testers can still be engaged where high independence adds value."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

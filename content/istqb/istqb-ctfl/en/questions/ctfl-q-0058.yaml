@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A freight tracking project identifies two concerns: (1) the shipment routing algorithm might miscalculate customs duties for cross-border cargo, and (2) the sole database architect is leaving two weeks before peak migration."
+question: "How should these two risks be categorized?"
+options:
+  - { id: a, text: "Both are product risks." }
+  - { id: b, text: "(1) is a project risk; (2) is a product risk." }
+  - { id: c, text: "Both are project risks." }
+  - { id: d, text: "(1) is a product risk; (2) is a project risk." }
+answer: [d]
+explanation:
+  correct: "A product risk relates to software quality characteristics (incorrect customs duty calculation harms the product's functional correctness). A project risk affects schedule, staffing, budget, or ability to deliver (losing the sole database architect)."
+  wrong:
+    a: "Losing a key staff member threatens project delivery and scheduling, making it a project risk rather than a software quality defect."
+    b: "This reverses the two definitions."
+    c: "Incorrect customs calculation is directly a product quality risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS platform migrates its primary customer database from one cloud region and engine version to another. No business features were modified in application code, but the database driver and storage format changed."
+question: "What should be the primary focus of maintenance testing for this migration?"
+options:
+  - { id: a, text: "Test data conversion integrity, connectivity under the new environment, and regression of critical workflows." }
+  - { id: b, text: "Skip testing completely because application feature code remained unchanged." }
+  - { id: c, text: "Execute only newly authored unit tests targeting unused helper classes." }
+  - { id: d, text: "Conduct only a code walkthrough of the marketing website templates." }
+answer: [a]
+explanation:
+  correct: "A platform or database migration triggers maintenance testing that checks both operational compatibility in the new environment and conversion/integrity of migrated data, plus regression checks on key business workflows."
+  wrong:
+    b: "Environmental and storage-layer changes frequently expose compatibility, latency, or data truncation defects even without application logic edits."
+    c: "Testing unused helper classes ignores the real migration risks around data integrity and runtime connectivity."
+    d: "Marketing templates are unrelated to the migrated customer database and driver changes."
+sources:
+  - url: https://dora.dev/capabilities/deployment-automation/
+    title: "DORA: Deployment Automation Capability"
+    checked: '2026-12-30'
+    expect: ["deployment automation", "automated"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

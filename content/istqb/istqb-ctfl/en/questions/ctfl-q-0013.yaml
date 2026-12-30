@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At the close of a core banking migration, the QA team archives reusable synthetic account datasets, logs unresolved minor defects as known issues, records lessons learned, and delivers a formal summary to executives."
+question: "Which set of testware is produced specifically by the test completion activity?"
+options:
+  - { id: a, text: "Test charters, test condition lists, and initial test plans." }
+  - { id: b, text: "Traceability matrices built exclusively during unit test execution." }
+  - { id: c, text: "Test completion report, lessons learned, action items for improvement, and change requests." }
+  - { id: d, text: "Test data generators, test suites, and stub configurations for integration." }
+answer: [c]
+explanation:
+  correct: "Test completion collects data from finished test activities and produces the test completion report, documented lessons learned, improvement action items, and change requests or product backlog items for unresolved work."
+  wrong:
+    a: "Test conditions belong to test analysis, charters to test design/exploratory work, and initial plans to test planning."
+    b: "Traceability spans multiple activities from analysis onward and is not created exclusively during test completion."
+    d: "Test suites, generators, and stubs are test implementation work products."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

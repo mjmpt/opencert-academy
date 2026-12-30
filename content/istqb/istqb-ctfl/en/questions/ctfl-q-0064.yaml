@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A test manager sends the exact same raw 400-row JUnit failure spreadsheet to the CFO, the development team, and the regulatory compliance officer without tailoring content or format."
+question: "Why does this communication approach fall short of CTFL v4.0 test reporting guidance?"
+options:
+  - { id: a, text: "Test status reports should be tailored to each audience's information needs, level of detail, and decision context." }
+  - { id: b, text: "JUnit reports are forbidden in regulated industries." }
+  - { id: c, text: "Test managers should never share test metrics with finance executives." }
+  - { id: d, text: "Status reports should only be distributed after the software is retired." }
+answer: [a]
+explanation:
+  correct: "Effective test reporting adapts message, metrics, and detail to the target audience: executives need business risk and readiness summaries, developers need actionable defect detail, and compliance officers need traceability and exit-criteria evidence."
+  wrong:
+    b: "Automated unit-test reports are widely accepted as supporting evidence when properly contextualized."
+    c: "Executives need concise quality and risk summaries to inform release and budget decisions."
+    d: "Ongoing progress reports are needed throughout active testing, not solely at retirement."
+sources:
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Unit Test Reports"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

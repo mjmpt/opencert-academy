@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Only four hours remain before an e-commerce hotfix window closes. The test lead orders automated and manual checks so that checkout tax calculation and card authorization execute first, while newsletter banner alignment runs last."
+question: "Which test case prioritization strategy is the test lead applying?"
+options:
+  - { id: a, text: "Coverage-based prioritization" }
+  - { id: b, text: "Risk-based prioritization" }
+  - { id: c, text: "Alphabetical prioritization" }
+  - { id: d, text: "Random shuffling prioritization" }
+answer: [b]
+explanation:
+  correct: "Risk-based prioritization runs tests covering the highest-risk business functions (checkout tax and payment authorization) first so severe defects are caught earliest when time is constrained."
+  wrong:
+    a: "Coverage-based prioritization orders tests strictly by code or requirement coverage achieved, rather than business risk exposure."
+    c: "Alphabetical order ignores defect likelihood and business impact completely."
+    d: "Random order provides no protection against missing critical financial failures early."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,81 @@
+# Verified against istqb.org certification page, Syllabus v4.0.1 (2024-09-15),
+# Exam Structures and Rules v1.2 (2025-05-02), and Exam Structures & Rules Tables v1.21 (2026-11-09) on 2026-12-30.
+# All domain weights and question counts match the official CTFL v4.0 table (8+6+4+11+9+2 = 40 questions).
+exams:
+  - id: istqb-ctfl
+    archetype: dev-code
+    vendor: ISTQB
+    name: "Certified Tester Foundation Level (CTFL) v4.0"
+    code: CTFL 4.0
+    version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+    version_notes: "CTFL v4.0 syllabus v4.0.1 is effective with Exam Structures and Rules v1.2 (2025-05-02) and Exam Structures & Rules Tables v1.21 (2026-11-09)."
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "English is the course language for this release. ISTQB delivers localized CTFL exams through regional Member Boards; verified HTTP 200 board portals on 2026-12-30 include BSTQB (bstqb.org.br), SSTQB (sstqb.com), GTB (gtb.de), JSTQB (jstqb.jp), and CFTL (cftl.fr)."
+    question_count: "40"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "26/40 (65%)"
+    aliases: ["CTFL", "CTFL 4.0", "CTFL v4.0", "CTFL v4.0.1", "ISTQB Foundation", "ISTQB CTFL", "Certified Tester Foundation Level"]
+    practice:
+      questions: 40
+      minutes: 60
+      percent: true
+      pass: 65
+      note: "Matches the official 40-question, 60-minute, 26-point (65%) exam format. Non-native language candidates receive +25% time (75 minutes)."
+    price_usd: "not stated (fees are set by local Exam Providers and Member Boards)"
+    retirement: "not stated"
+    level: fundamentals
+    checked: 2026-12-30
+    notes: "No formal prerequisites. Exam comprises 40 single-point multiple-choice questions (K1: 8, K2: 24, K3: 8) totaling 40 points. Prerequisite for Core Advanced Levels, Agile, and Specialist tracks where Foundation Level is required."
+    sources:
+      - https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+      - https://istqb.org/exam-providers/
+      - https://istqb.org/member-boards/
+    domains:
+      - id: ctfl-1
+        name: "Fundamentals of Testing"
+        weight: "20% (8 questions)"
+        objectives:
+          - { id: ctfl-1.1, name: "What is Testing (test objectives, testing vs debugging)" }
+          - { id: ctfl-1.2, name: "Why is Testing Necessary (value, quality assurance, error/defect/failure chain)" }
+          - { id: ctfl-1.3, name: "Testing Principles (the seven foundational testing principles)" }
+          - { id: ctfl-1.4, name: "Test Activities, Testware and Test Roles (process, context, traceability)" }
+          - { id: ctfl-1.5, name: "Essential Skills and Good Practices in Testing (skills, whole team, independence)" }
+      - id: ctfl-2
+        name: "Testing Throughout the Software Development Lifecycle"
+        weight: "15% (6 questions)"
+        objectives:
+          - { id: ctfl-2.1, name: "Testing in the Context of a Software Development Lifecycle (SDLC, DevOps, shift left, retrospectives)" }
+          - { id: ctfl-2.2, name: "Test Levels and Test Types (levels, types, confirmation and regression testing)" }
+          - { id: ctfl-2.3, name: "Maintenance Testing (triggers and impact analysis)" }
+      - id: ctfl-3
+        name: "Static Testing"
+        weight: "10% (4 questions)"
+        objectives:
+          - { id: ctfl-3.1, name: "Static Testing Basics (work products, value, static vs dynamic testing)" }
+          - { id: ctfl-3.2, name: "Feedback and Review Process (stakeholder feedback, activities, roles, review types, success factors)" }
+      - id: ctfl-4
+        name: "Test Analysis and Design"
+        weight: "27.5% (11 questions)"
+        objectives:
+          - { id: ctfl-4.1, name: "Test Techniques Overview (categories and selection)" }
+          - { id: ctfl-4.2, name: "Black-Box Test Techniques (EP, BVA, decision tables, state transitions)" }
+          - { id: ctfl-4.3, name: "White-Box Test Techniques (statement coverage, branch coverage, value)" }
+          - { id: ctfl-4.4, name: "Experience-based Test Techniques (error guessing, exploratory testing, checklists)" }
+          - { id: ctfl-4.5, name: "Collaboration-based Test Approaches (user stories, acceptance criteria, ATDD)" }
+      - id: ctfl-5
+        name: "Managing the Test Activities"
+        weight: "22.5% (9 questions)"
+        objectives:
+          - { id: ctfl-5.1, name: "Test Planning (test plans, entry/exit criteria, estimation, prioritization, pyramid, quadrants)" }
+          - { id: ctfl-5.2, name: "Risk Management (risk attributes, project vs product risks, analysis, control)" }
+          - { id: ctfl-5.3, name: "Test Monitoring, Test Control and Test Completion (metrics, reports, status communication)" }
+          - { id: ctfl-5.4, name: "Configuration Management (supporting testware and traceability)" }
+          - { id: ctfl-5.5, name: "Defect Management (defect reports and lifecycle)" }
+      - id: ctfl-6
+        name: "Test Tools"
+        weight: "5% (2 questions)"
+        objectives:
+          - { id: ctfl-6.1, name: "Tool Support for Testing (categories of test tools)" }
+          - { id: ctfl-6.2, name: "Benefits and Risks of Test Automation" }

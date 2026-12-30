@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A medical billing vendor decides to apply a 'shift left' strategy after repeated late-stage integration failures delayed three consecutive releases."
+question: "Which TWO practices genuinely exemplify shift-left testing? Select TWO."
+options:
+  - { id: a, text: "Reviewing user stories and API specifications for testability before development starts." }
+  - { id: b, text: "Waiting until user acceptance testing to begin writing test cases from scratch." }
+  - { id: c, text: "Dropping developer unit tests so independent QA has more time at release freeze." }
+  - { id: d, text: "Writing automated component and API tests alongside code changes during implementation." }
+answer: [a, d]
+explanation:
+  correct: "Shift left means performing testing activities earlier in the SDLC, such as reviewing specifications prior to coding and automating unit, component, or API tests concurrently with implementation."
+  wrong:
+    b: "Postponing test design until UAT shifts testing right, delaying feedback and increasing rework cost."
+    c: "Removing unit tests eliminates fast early defect detection and contradicts shift-left principles."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

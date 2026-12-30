@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare platform wants to verify it can handle 5,000 simultaneous telehealth video logins with p95 response times under 400 ms, something manual testers cannot practically replicate."
+question: "Which category of test tools directly supports this objective?"
+options:
+  - { id: a, text: "Static code linting tools" }
+  - { id: b, text: "Non-functional testing tools (performance/load testing)" }
+  - { id: c, text: "Requirements elicitation wiki tools" }
+  - { id: d, text: "Unit test mocking libraries" }
+answer: [b]
+explanation:
+  correct: "Non-functional testing tools (such as load and stress generators) allow teams to measure performance, scalability, and reliability under heavy concurrency that cannot practically be executed manually."
+  wrong:
+    a: "Static linters examine code quality patterns without generating runtime user load."
+    c: "Wikis support collaboration and documentation, not concurrent load simulation."
+    d: "Mocking libraries isolate single components in unit tests rather than exercising system-wide concurrency."
+sources:
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

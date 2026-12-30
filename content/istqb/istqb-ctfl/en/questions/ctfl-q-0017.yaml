@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cloud SaaS team adopts DevOps with trunk-based development and continuous integration. Every commit triggers automated unit, component integration, and API contract tests within eight minutes before deploying to staging."
+question: "How does a DevOps approach primarily reshape testing activities?"
+options:
+  - { id: a, text: "It moves all testing into a single manual phase right before quarterly releases." }
+  - { id: b, text: "It replaces monitoring and observability in production with written test specifications." }
+  - { id: c, text: "It removes the need for non-functional testing such as security and performance checks." }
+  - { id: d, text: "It relies on automated tests inside the CI/CD pipeline for fast, continuous feedback and promotes shared quality ownership." }
+answer: [d]
+explanation:
+  correct: "DevOps embeds fast automated tests directly into CI/CD pipelines, giving rapid feedback on code changes and fostering shared responsibility between development, QA, and operations."
+  wrong:
+    a: "Deferring testing to a single late manual gate contradicts DevOps continuous delivery principles."
+    b: "DevOps complements pipeline testing with production monitoring and observability rather than replacing them."
+    c: "Non-functional checks like security scans and performance baselines are actively integrated into mature DevOps pipelines."
+sources:
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Continuous Integration Capability"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

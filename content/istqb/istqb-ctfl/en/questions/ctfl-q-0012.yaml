@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization builds both a casual puzzle game and an implantable cardiac monitor companion app. Management asks why the two teams follow markedly different test processes."
+question: "Which TWO contextual factors listed in CTFL v4.0 directly explain why their test processes differ? Select TWO."
+options:
+  - { id: a, text: "The requirement that every project use identical test levels regardless of product risk." }
+  - { id: b, text: "Business domain characteristics, including criticality, identified risks, and legal regulations." }
+  - { id: c, text: "A global ISTQB mandate assigning fixed sprint lengths to software teams." }
+  - { id: d, text: "Project constraints such as budget, schedule, and team availability." }
+answer: [b, d]
+explanation:
+  correct: "CTFL v4.0 highlights contextual factors such as business domain (criticality, risks, regulations) and project constraints (budget, time, resources) that tailor how the test process is carried out."
+  wrong:
+    a: "Applying identical test levels everywhere ignores context dependency and risk differences."
+    c: "ISTQB does not mandate fixed sprint lengths or a single SDLC cadence."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

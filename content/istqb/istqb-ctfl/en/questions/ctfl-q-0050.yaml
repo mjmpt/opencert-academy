@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile QA guild maintains a concise checklist of release checks for iOS and Android updates (dark mode contrast, offline recovery, notification permissions, biometric fallback)."
+question: "Which TWO statements accurately characterize checklist-based testing? Select TWO."
+options:
+  - { id: a, text: "Every checklist item must specify low-level keystroke clicks identical to rigid scripted test procedures." }
+  - { id: b, text: "Checklists permanently guarantee 100% branch coverage of backend code." }
+  - { id: c, text: "Checklists should be periodically updated using recent defect analysis while removing obsolete checks." }
+  - { id: d, text: "Checklist-based testing can deliver broader coverage quickly, though results may vary more in repeatability than detailed scripts." }
+answer: [c, d]
+explanation:
+  correct: "Effective checklists evolve over time as new defects emerge and old ones vanish. They offer quick, flexible guidance that encourages coverage across known risk areas, with the trade-off of slightly lower repeatability than heavily scripted steps."
+  wrong:
+    a: "Checklists deliberately stay concise and high-level (often phrased as questions) rather than encoding rigid click-by-click scripts."
+    b: "Checklists are experience-based black-box reminders and do not measure code branch coverage."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

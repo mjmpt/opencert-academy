@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Smart thermostat firmware accepts integer target temperatures from 16 to 30 degrees Celsius inclusive. Values below 16 or above 30 are rejected."
+question: "Which set of test values achieves 100% 3-value boundary value analysis (BVA) coverage?"
+options:
+  - { id: a, text: "15, 16, 30, 31" }
+  - { id: b, text: "15, 16, 17, 29, 30, 31" }
+  - { id: c, text: "14, 15, 16, 30, 31, 32" }
+  - { id: d, text: "15, 17, 29, 31" }
+answer: [b]
+explanation:
+  correct: "In 3-value BVA, each boundary value is tested along with both of its immediate neighbors. For boundary 16 that gives {15, 16, 17}, and for boundary 30 that gives {29, 30, 31}, totaling 6 values: 15, 16, 17, 29, 30, 31."
+  wrong:
+    a: "This is the 2-value BVA set (boundary plus one adjacent outside value), missing the inner neighbors 17 and 29."
+    c: "Values 14 and 32 are two steps outside the valid range, missing inner valid neighbors 17 and 29."
+    d: "This omits the actual boundary values 16 and 30 themselves."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

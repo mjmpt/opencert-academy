@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During test preparation for a payment clearing upgrade, a team links each acceptance criterion to its derived test conditions, test cases, automated scripts, and open defect reports inside their tracking platform."
+question: "What is the primary benefit of maintaining this bidirectional traceability?"
+options:
+  - { id: a, text: "It supports impact analysis when requirements change and makes requirement coverage auditable." }
+  - { id: b, text: "It removes the need for configuration management on test scripts." }
+  - { id: c, text: "It replaces test design techniques with automated requirement parsing." }
+  - { id: d, text: "It guarantees that unit tests run faster in the CI pipeline." }
+answer: [a]
+explanation:
+  correct: "Bidirectional traceability connects test basis items to testware and defects, allowing teams to assess coverage against requirements, perform rapid impact analysis for changes, and satisfy audit needs."
+  wrong:
+    b: "Configuration management is still required to version and baseline testware alongside code and requirements."
+    c: "Traceability links artifacts together; it does not replace systematic test design techniques."
+    d: "CI execution speed depends on test architecture and environment efficiency, not traceability links."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fintech team's code and design reviews keep running over time, turning tense, and missing obvious boundary defects in settlement formulas."
+question: "Which TWO practices are recognized CTFL v4.0 success factors for making reviews effective? Select TWO."
+options:
+  - { id: a, text: "Defining clear review objectives and measurable exit criteria before starting." }
+  - { id: b, text: "Breaking large work products into small chunks and allocating adequate preparation time with checklists." }
+  - { id: c, text: "Bundling 800-page specifications into a single afternoon session to avoid extra meetings." }
+  - { id: d, text: "Having management use anomaly counts to rank individual developer salaries." }
+answer: [a, b]
+explanation:
+  correct: "Effective reviews set clear objectives and exit criteria, split work products into manageable chunks, allow sufficient individual preparation time, and apply checklists focused on relevant defect types."
+  wrong:
+    c: "Overloading reviewers with massive documents in one sitting causes fatigue and sharply lowers defect detection effectiveness."
+    d: "Using review defect counts punitively ruins trust and discourages honest, thorough reporting."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A QA team auditing an embedded IoT thermostat controller must test complex temperature control code where requirements are high-level, yet regulatory certification requires demonstrating exercised internal branches."
+question: "Which category of test techniques specifically uses the internal code structure to derive tests and measure coverage?"
+options:
+  - { id: a, text: "Experience-based test techniques" }
+  - { id: b, text: "Collaboration-based test approaches" }
+  - { id: c, text: "State transition testing" }
+  - { id: d, text: "White-box test techniques" }
+answer: [d]
+explanation:
+  correct: "White-box (structure-based) test techniques inspect the internal structure of code, architecture, or data flows to derive tests and measure coverage such as statement and branch coverage."
+  wrong:
+    a: "Experience-based techniques rely on tester intuition, checklists, and past defect knowledge rather than code structure."
+    b: "Collaboration-based approaches align teams around user stories and shared acceptance criteria before or during coding."
+    c: "State transition testing is a black-box technique modeling states, events, and transitions."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

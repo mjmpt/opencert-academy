@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A logistics startup's CTO proposes renaming the quality assurance department to the testing department, arguing that testing and quality assurance are interchangeable terms."
+question: "Which explanation best clarifies the difference between testing and quality assurance (QA)?"
+options:
+  - { id: a, text: "Testing focuses on process adherence while QA only executes automated regression scripts." }
+  - { id: b, text: "QA is a product-oriented corrective activity, whereas testing is purely preventive." }
+  - { id: c, text: "Testing is a product-oriented form of quality control, while QA is a process-oriented preventive approach." }
+  - { id: d, text: "QA applies only to hardware manufacturing, while testing applies only to software releases." }
+answer: [c]
+explanation:
+  correct: "Quality assurance (QA) is process-oriented and preventive, aiming to improve development and test processes so fewer defects are created. Testing is a product-oriented form of quality control that evaluates the software to detect defects and report quality."
+  wrong:
+    a: "This reverses the two roles; QA focuses on processes while testing evaluates the product."
+    b: "Again this reverses them: QA is process-oriented and preventive, whereas testing is product-oriented quality control."
+    d: "Both QA and testing are integral to software engineering, and QA underpins quality across the whole organization."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/quality_assurance
+    title: "NIST CSRC Glossary: Quality Assurance"
+    checked: '2026-12-30'
+    expect: ["quality assurance", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

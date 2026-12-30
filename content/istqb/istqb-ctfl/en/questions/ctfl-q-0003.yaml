@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During sprint planning for a SaaS billing platform, a product owner asks the QA engineer to run an exploratory review of the tax calculation design before a single line of code is written."
+question: "Which test objective is the QA engineer primarily pursuing?"
+options:
+  - { id: a, text: "Validating that the deployed production infrastructure scales under peak load." }
+  - { id: b, text: "Triggering runtime failures inside the staging payment gateway." }
+  - { id: c, text: "Preventing defects early by evaluating a work product prior to implementation." }
+  - { id: d, text: "Measuring branch coverage achieved by the billing unit test suite." }
+answer: [c]
+explanation:
+  correct: "Evaluating requirements or design documents before coding begins prevents defects from being introduced into software, which is a core test objective alongside finding defects during dynamic execution."
+  wrong:
+    a: "Production scaling validation requires executable software and performance tooling, not a pre-code design review."
+    b: "Runtime failures cannot be triggered before code exists and executes."
+    d: "Branch coverage applies to executed code during white-box testing, not unimplemented design artifacts."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A warehouse routing service mislabels refrigerated pallets as ambient cargo. Investigation shows an engineer tired after a double shift swapped two enum constants during coding, and the system later routed frozen produce to an uncooled truck."
+question: "How should the swapped enum constants in the source code be classified?"
+options:
+  - { id: a, text: "A failure" }
+  - { id: b, text: "An error (mistake)" }
+  - { id: c, text: "A root cause" }
+  - { id: d, text: "A defect (bug)" }
+answer: [d]
+explanation:
+  correct: "The swapped enum constants stored inside the code are a defect (flaw/bug). The tired engineer's slip is the error (mistake), fatigue is the root cause, and misrouting produce in production is the failure."
+  wrong:
+    a: "The failure is the observable incorrect behavior during execution, namely misrouting the pallet to an uncooled truck."
+    b: "The error is the human mistake made by the engineer when accidentally swapping the constants."
+    c: "The root cause is the underlying reason that contributed to the error, such as excessive fatigue from a double shift."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

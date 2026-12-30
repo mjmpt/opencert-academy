@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An order fulfillment state diagram has 6 valid transitions: Created to Paid, Created to Cancelled, Paid to Packed, Paid to Cancelled, Packed to Shipped, and Shipped to Delivered. Test Case 1 executes Created to Paid to Packed to Shipped to Delivered. Test Case 2 executes Created to Cancelled."
+question: "What valid transitions coverage has been achieved, and which valid transition is still missing?"
+options:
+  - { id: a, text: "83.3% (5 of 6); missing Paid to Cancelled." }
+  - { id: b, text: "66.7% (4 of 6); missing Created to Cancelled and Paid to Cancelled." }
+  - { id: c, text: "100% (6 of 6); all valid transitions are exercised." }
+  - { id: d, text: "80.0% (4 of 5); missing Shipped to Delivered." }
+answer: [a]
+explanation:
+  correct: "Test Case 1 covers 4 valid transitions (Created->Paid, Paid->Packed, Packed->Shipped, Shipped->Delivered). Test Case 2 adds 1 valid transition (Created->Cancelled). That equals 5 of 6 valid transitions (83.3%), leaving only Paid->Cancelled uncovered."
+  wrong:
+    b: "Test Case 2 explicitly covers Created to Cancelled, so 5 of 6 transitions are covered, not 4."
+    c: "Paid to Cancelled has not been executed by either test case."
+    d: "There are 6 valid transitions total, and Test Case 1 ends at Delivered, covering Shipped to Delivered."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

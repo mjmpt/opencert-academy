@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two weeks into a four-week system test phase, the test manager collects metrics showing 35% of planned tests executed versus 55% scheduled, 12 high-priority defects still open, and an average defect-fix turnaround of four days."
+question: "Which activity compares actual test progress against the test plan to detect deviations?"
+options:
+  - { id: a, text: "Test implementation" }
+  - { id: b, text: "Test design" }
+  - { id: c, text: "Test monitoring" }
+  - { id: d, text: "Configuration auditing" }
+answer: [c]
+explanation:
+  correct: "Test monitoring continuously gathers and checks information about testing activities and compares actual progress and quality metrics against planned targets."
+  wrong:
+    a: "Test implementation builds scripts, data, and execution schedules."
+    b: "Test design derives test cases and coverage items from test conditions."
+    d: "Configuration auditing verifies completeness and consistency of versioned configuration items."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Unit Test Reports"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

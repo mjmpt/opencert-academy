@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurance portal project learns that a third-party PDF signing vendor will deliver its SDK three weeks late. To keep the release on schedule, the project manager rearranges sprint scope and brings in a backup open-source library prototype."
+question: "What type of risk is being controlled, and what is the primary goal of this action?"
+options:
+  - { id: a, text: "A project risk controlled via schedule adjustment and an alternative technical plan." }
+  - { id: b, text: "A product risk mitigated by adding more exploratory usability tests." }
+  - { id: c, text: "A configuration baseline error fixed via static code analysis." }
+  - { id: d, text: "A white-box branch defect resolved by refactoring loop logic." }
+answer: [a]
+explanation:
+  correct: "A late vendor delivery is a project (supplier) risk threatening schedule and objectives. Re-sequencing scope and preparing an alternative library mitigate the project risk to delivery."
+  wrong:
+    b: "Supplier schedule slippage is a project risk, not a usability characteristic of the software."
+    c: "No configuration baseline mismatch or static code issue is described."
+    d: "This is a vendor delivery delay, not a loop bug in source code."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

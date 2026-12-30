@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before signing off on a new mobile banking app version, the security team tests whether an attacker with a valid low-privilege session token can read another customer's account history, and the performance team measures response times with 10,000 concurrent logins."
+question: "How are both of these tests classified under CTFL v4.0 test types?"
+options:
+  - { id: a, text: "Non-functional tests" }
+  - { id: b, text: "White-box unit tests" }
+  - { id: c, text: "Functional tests" }
+  - { id: d, text: "Confirmation tests" }
+answer: [a]
+explanation:
+  correct: "Security (preventing unauthorized access) and performance efficiency (response times under load) evaluate how well the system behaves rather than simply what business function it provides, classifying both as non-functional testing."
+  wrong:
+    b: "Both evaluate system-level behavior rather than isolated code modules."
+    c: "Functional testing checks what the system does (such as transferring funds), whereas security and load efficiency are quality attributes assessed by non-functional testing."
+    d: "Confirmation testing verifies specific defect fixes rather than assessing broad security or load quality characteristics."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

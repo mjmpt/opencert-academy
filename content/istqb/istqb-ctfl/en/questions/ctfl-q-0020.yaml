@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Two microservices in a parcel delivery platform exchange shipment events over a message broker. The payload schema matches unit-test mocks, yet live integration breaks because one service serializes timestamps in epoch milliseconds while the other expects ISO 8601 strings."
+question: "Which test level is specifically designed to detect defects in the interaction and interface between these two microservices?"
+options:
+  - { id: a, text: "Component testing" }
+  - { id: b, text: "User acceptance testing" }
+  - { id: c, text: "Component integration testing" }
+  - { id: d, text: "Alpha testing" }
+answer: [c]
+explanation:
+  correct: "Component integration testing focuses on the interfaces, data formats, protocols, and interactions between integrated software components or microservices, catching mismatches that isolated mocked unit tests miss."
+  wrong:
+    a: "Component (unit) testing isolates a single component using stubs or mocks, so mismatched real contracts can escape."
+    b: "User acceptance testing validates end-to-end business fitness from an end-user perspective, not internal microservice serialization contracts."
+    d: "Alpha testing is acceptance testing performed by potential users or internal staff at the vendor's site before wider release."
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "Python unittest Framework Documentation"
+    checked: '2026-12-30'
+    expect: ["test case", "test suite"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

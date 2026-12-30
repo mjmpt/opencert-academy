@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A healthcare portal evaluates 3 binary conditions for online prescription refills: C1 (patient identity verified), C2 (refills remaining > 0), and C3 (non-controlled medication). If C1 is False, the request is always rejected regardless of C2 and C3. If C1 is True and C2 is False, it is denied regardless of C3. If C1 and C2 are True, C3=True auto-approves while C3=False routes to physician review."
+question: "How many columns (rules) appear in the minimized (collapsed) decision table compared with the full decision table?"
+options:
+  - { id: a, text: "3 collapsed rules compared with 6 full rules" }
+  - { id: b, text: "4 collapsed rules compared with 8 full rules" }
+  - { id: c, text: "5 collapsed rules compared with 8 full rules" }
+  - { id: d, text: "6 collapsed rules compared with 12 full rules" }
+answer: [b]
+explanation:
+  correct: "With 3 binary conditions, the full table has 2^3 = 8 rules. Collapsing don't-care combinations yields 4 rules: (F,-,-) reject (4 combos), (T,F,-) deny (2 combos), (T,T,T) auto-approve (1 combo), and (T,T,F) physician review (1 combo). Sum = 4+2+1+1 = 8."
+  wrong:
+    a: "Three binary conditions yield 8 full combinations, not 6, and there are four distinct rule outcomes after collapsing."
+    c: "C1=F collapses four rows into one rule and (T,F,-) collapses two rows into one, leaving exactly 4 rules, not 5."
+    d: "Three binary conditions cannot produce 12 combinations."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

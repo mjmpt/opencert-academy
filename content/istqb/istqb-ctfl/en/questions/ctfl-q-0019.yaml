@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a chaotic sprint where three hotfixes escaped to production, a Scrum Team gathers for its Sprint Retrospective. Testers share metrics showing that flaky test environments consumed 40% of verification time."
+question: "What is the primary goal of discussing testing issues during a retrospective?"
+options:
+  - { id: a, text: "Identifying root causes of process inefficiencies and agreeing on concrete improvements for future sprints." }
+  - { id: b, text: "Assigning individual blame to the engineers who triggered the hotfixes." }
+  - { id: c, text: "Replacing the Definition of Done with ad hoc verbal approvals." }
+  - { id: d, text: "Running exploratory regression tests live during the retrospective meeting." }
+answer: [a]
+explanation:
+  correct: "Retrospectives allow the team to reflect on what went well and what did not, diagnose root causes of recurring issues (like flaky environments), and commit to actionable process improvements."
+  wrong:
+    b: "Blaming individuals undermines psychological safety and prevents honest root cause learning."
+    c: "Retrospectives strengthen shared standards such as the Definition of Done rather than discarding them."
+    d: "A retrospective is an inspect-and-adapt discussion, not a test execution session."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

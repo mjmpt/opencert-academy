@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before launching a payment checkout update, a senior tester consults a fault attack list derived from past production outages: expired card month 12/26, zero-amount invoice, Unicode emoji in street address, and double-click on Pay."
+question: "Which experience-based technique uses anticipated developer mistakes and past failure patterns to create targeted tests?"
+options:
+  - { id: a, text: "Error guessing" }
+  - { id: b, text: "State transition testing" }
+  - { id: c, text: "Branch coverage analysis" }
+  - { id: d, text: "Acceptance Test-Driven Development (ATDD)" }
+answer: [a]
+explanation:
+  correct: "Error guessing systematically anticipates common errors, defects, and failures based on experience with similar applications and historical defect data, often structured via fault attack lists."
+  wrong:
+    b: "State transition testing derives sequences from a state diagram or state table."
+    c: "Branch coverage is a white-box code metric."
+    d: "ATDD is a collaboration-based approach that turns agreed acceptance tests into executable specs before coding."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

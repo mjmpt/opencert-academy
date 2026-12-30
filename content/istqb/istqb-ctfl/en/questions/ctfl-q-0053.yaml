@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fintech squad adopting Acceptance Test-Driven Development (ATDD) holds a specification workshop before starting implementation on a new instant-refund story."
+question: "In what sequence do activities typically occur under ATDD?"
+options:
+  - { id: a, text: "Deploy to production, wait for support tickets, write acceptance tests, and patch the code." }
+  - { id: b, text: "Write the entire backend, freeze APIs, hand off to QA next quarter, and delete unit tests." }
+  - { id: c, text: "Skip user story discussion and generate tests exclusively from static code metrics." }
+  - { id: d, text: "Collaboratively discuss examples, define and automate acceptance tests before coding, then implement software until those tests pass." }
+answer: [d]
+explanation:
+  correct: "ATDD is a test-first collaborative approach: the team discusses examples, turns them into agreed acceptance tests (often automated) before development, and then writes just enough production code to make those tests pass cleanly."
+  wrong:
+    a: "Waiting for production tickets reverses ATDD's defect-prevention intent."
+    b: "Late siloed handoffs and deleting unit tests contradict collaborative test-first practices."
+    c: "Static metrics do not define business acceptance behavior."
+sources:
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

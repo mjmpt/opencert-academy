@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A QA lead wants to introduce static testing across a logistics platform that currently waits until staging builds to test anything."
+question: "Which work product CANNOT be directly evaluated using static testing?"
+options:
+  - { id: a, text: "A requirements specification describing hazardous cargo rules." }
+  - { id: b, text: "A database migration script and architecture diagram." }
+  - { id: c, text: "Encrypted third-party firmware available only as an opaque live appliance with no readable specs or code." }
+  - { id: d, text: "An automated test suite written in Python." }
+answer: [c]
+explanation:
+  correct: "Almost any human-readable work product can be statically tested (requirements, diagrams, code, test scripts, contracts). However, a closed, unreadable black-box binary or live appliance with no inspectable artifacts can only be exercised dynamically."
+  wrong:
+    a: "Requirements specifications are ideal early targets for reviews and static analysis of ambiguity."
+    b: "Both SQL migration scripts and architecture diagrams can be reviewed and linted statically."
+    d: "Test scripts themselves are code/text artifacts suitable for peer review and static linting."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

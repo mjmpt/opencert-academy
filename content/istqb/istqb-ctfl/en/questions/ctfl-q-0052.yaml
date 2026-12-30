@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a 'three amigos' session, a developer, tester, and business analyst write the following scenario: 'Given a customer holds an active annual pass, When they book a domestic luggage add-on, Then the fee is calculated as $0.'"
+question: "Which style of acceptance criteria does this example illustrate?"
+options:
+  - { id: a, text: "Rule-oriented checklist format" }
+  - { id: b, text: "White-box control-flow graph" }
+  - { id: c, text: "Scenario-oriented format (Given/When/Then)" }
+  - { id: d, text: "Three-point PERT estimate" }
+answer: [c]
+explanation:
+  correct: "The Given/When/Then syntax (precondition, action, expected result) is the scenario-oriented format used in Behavior-Driven Development (BDD) and ATDD acceptance criteria."
+  wrong:
+    a: "Rule-oriented format lists bulleted business rules or constraints without Given/When/Then scenario phrasing."
+    b: "Control-flow graphs model code paths in white-box testing."
+    d: "Three-point PERT is a test effort estimation technique."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

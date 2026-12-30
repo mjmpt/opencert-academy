@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A municipal tax agency purchases a commercial software package. Before paying the final milestone, agency auditors verify that the application emits digital signatures matching state statutory rules, while IT operations staff verify backup restoration and failover procedures."
+question: "Which two forms of acceptance testing are represented here?"
+options:
+  - { id: a, text: "Beta testing by citizens and component testing by vendors." }
+  - { id: b, text: "Regulatory acceptance testing by auditors and operational acceptance testing by IT operations." }
+  - { id: c, text: "Contractual unit testing and system integration testing." }
+  - { id: d, text: "Alpha testing and maintenance regression testing." }
+answer: [b]
+explanation:
+  correct: "Auditors verifying statutory compliance perform regulatory acceptance testing. Operations staff checking backup, recovery, and failover readiness perform operational acceptance testing (OAT)."
+  wrong:
+    a: "Neither internal auditors nor IT operations conducting statutory and failover checks represent citizen beta testing or vendor unit testing."
+    c: "Unit and system integration testing occur earlier in the lifecycle and do not focus on statutory sign-off or operational readiness."
+    d: "Alpha testing is vendor-site trial use, and maintenance testing occurs after deployment for changes, migrations, or retirements."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

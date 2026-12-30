@@ -1,0 +1,137 @@
+[
+  [
+    "Clarify a checkout triage handoff",
+    "A sprint standup stalls because engineers keep blending failure discovery with root-cause repair in status notes. Separate testing from debugging so ownership stays clear.",
+    [
+      [
+        "ctfl-q-0001",
+        "Activity boundary",
+        "Label locating and fixing the faulty code as testing",
+        "Keep failure detection in testing and root-cause repair in debugging",
+        "Merge testing and debugging into a single sign-off step",
+        "Focus on which activity observes failures versus which activity repairs source code.",
+        "Testing identifies failures and assesses quality, while debugging locates, analyzes, and fixes the underlying defect."
+      ]
+    ]
+  ],
+  [
+    "Refresh a stale regression suite",
+    "An unchanged smoke suite has passed cleanly for six releases while new production bugs keep reaching customers. Diagnose why repeated tests stop catching defects.",
+    [
+      [
+        "ctfl-q-0007",
+        "Suite staleness",
+        "Run the exact same tests twice as often each sprint",
+        "Update and rotate tests because unchanged suites lose effectiveness",
+        "Remove regression testing from release checks entirely",
+        "Recall the testing principle explaining why identical tests stop finding new defects.",
+        "The tests wear out principle states that repeating the same tests stops discovering new defects unless cases evolve with the software."
+      ]
+    ]
+  ],
+  [
+    "Separate retest from regression",
+    "After a hotfix lands for a tax rounding defect, the release lead must verify the fix and protect nearby invoice workflows before promotion.",
+    [
+      [
+        "ctfl-q-0021",
+        "Post-fix verification",
+        "Run only exploratory tests on unrelated admin screens",
+        "Pair confirmation testing on the fix with regression testing nearby",
+        "Repeat only the full performance benchmark before shipping",
+        "Match one test type to the repaired defect and another to unchanged areas.",
+        "Confirmation testing verifies the original defect is resolved, while regression testing checks that the change did not break existing behavior."
+      ]
+    ]
+  ],
+  [
+    "Standardize the peer review cycle",
+    "A billing team adopts structured specification reviews after shipping conflicting discount rules. Match the review type to the team goal and keep the process sequence intact.",
+    [
+      [
+        "ctfl-q-0030",
+        "Review selection",
+        "Skip preparation and hold an unmoderated chat thread",
+        "Select a formal review type matched to the document risk and purpose",
+        "Run dynamic load tests instead of reading the draft specification",
+        "Choose a structured static review approach before any code exists.",
+        "Matching review formality, from informal review to inspection, aligns defect detection effort with specification risk."
+      ],
+      [
+        "ctfl-q-0033",
+        "Process sequence",
+        "Jump straight from planning to fixing defects",
+        "Follow planning and initiation with individual review before group analysis",
+        "Publish completion metrics before reviewers read the work product",
+        "Each reviewer should inspect the work product alone before the group meeting.",
+        "In the CTFL v4.0 review process, individual review precedes communication and analysis so reviewers identify anomalies independently."
+      ]
+    ]
+  ],
+  [
+    "Harden black-box and white-box design",
+    "A rate-limiter module missed an off-by-one bug and left an error path untested. Strengthen boundary checks and measure branch coverage accurately.",
+    [
+      [
+        "ctfl-q-0039",
+        "Boundary design",
+        "Test only one midpoint value inside the allowed range",
+        "Apply 3-value BVA using the boundary plus both immediate neighbors",
+        "Pick three arbitrary values well inside the valid range",
+        "3-value boundary value analysis evaluates more than the exact edge value.",
+        "3-value BVA tests each boundary value together with the adjacent values just below and just above it to catch off-by-one and relational operator defects."
+      ],
+      [
+        "ctfl-q-0045",
+        "Coverage metric",
+        "Assume 100% statement coverage proves every branch outcome ran",
+        "Measure branch coverage across every true and false decision outcome",
+        "Count only happy-path test cases toward total branch coverage",
+        "Every conditional decision creates distinct outcomes that must each execute.",
+        "Branch coverage tracks the percentage of decision outcomes exercised, and achieving 100% branch coverage guarantees 100% statement coverage."
+      ]
+    ]
+  ],
+  [
+    "Prepare a release readiness sign-off",
+    "Coordinate final readiness for a multi-team SaaS billing release across traceability, risk prioritization, defect triage, and test automation upkeep.",
+    [
+      [
+        "ctfl-q-0011",
+        "Traceability link",
+        "Store test cases without references to requirements or risks",
+        "Maintain bidirectional traceability between test basis and testware",
+        "Delete historical test results after each sprint closes",
+        "Think about impact analysis when a requirement changes late in release week.",
+        "Bidirectional traceability links requirements, tests, defects, and risks so teams can evaluate coverage and change impact accurately."
+      ],
+      [
+        "ctfl-q-0058",
+        "Risk classification",
+        "Treat schedule delays and database corruption as identical risks",
+        "Separate project risks from product quality risks before planning",
+        "Track only technical risks and ignore staffing shortages",
+        "Distinguish threats to delivery capability from threats to software quality.",
+        "Project risks affect schedule, budget, or resources, whereas product risks directly threaten the quality or behavior of the delivered system."
+      ],
+      [
+        "ctfl-q-0068",
+        "Defect report quality",
+        "File a one-line ticket saying checkout looks broken",
+        "Include reproduction steps, expected vs actual results, and environment data",
+        "Attach only a screenshot with no build version or logs",
+        "Ask what a developer needs to reproduce and isolate the failure immediately.",
+        "Actionable defect reports record reproduction steps, expected and actual results, build version, environment details, and supporting evidence."
+      ],
+      [
+        "ctfl-q-0076",
+        "Automation sustainability",
+        "Freeze automated tests forever after initial creation",
+        "Budget ongoing maintenance as requirements and interfaces change",
+        "Disable failing automated checks whenever a sprint runs late",
+        "Remember the long-term risk of treating automated testware as one-time work.",
+        "Allocating maintenance capacity prevents test suite rot and false positives as the system under test evolves."
+      ]
+    ]
+  ]
+]

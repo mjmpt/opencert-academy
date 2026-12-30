@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A cloud payroll team prepares its system test plan. The test manager documents that testing may start only after all automated smoke tests pass, staging databases are seeded, and user stories have approved acceptance criteria."
+question: "How are these preconditions classified in CTFL v4.0 test planning?"
+options:
+  - { id: a, text: "Entry criteria" }
+  - { id: b, text: "Exit criteria" }
+  - { id: c, text: "Defect priorities" }
+  - { id: d, text: "Lessons learned" }
+answer: [a]
+explanation:
+  correct: "Entry criteria specify the preconditions required to begin a given test activity (such as passing smoke tests, ready environments, seeded data, and testable requirements). In Agile, they resemble the Definition of Ready."
+  wrong:
+    b: "Exit criteria specify what must be achieved to declare a test activity finished (similar to the Definition of Done)."
+    c: "Defect priority defines the business urgency for fixing an already-reported defect."
+    d: "Lessons learned are captured at test completion, not as preconditions to start testing."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

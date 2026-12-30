@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise ERP provider announces end-of-life for an older payroll module. Customers must archive seven years of encrypted pay slips into a separate compliance vault and verify that historical reports remain readable after decommissioning the module."
+question: "Which maintenance testing trigger applies to this scenario?"
+options:
+  - { id: a, text: "Emergency hotfix modification" }
+  - { id: b, text: "Greenfield development" }
+  - { id: c, text: "Retirement" }
+  - { id: d, text: "Alpha acceptance testing" }
+answer: [c]
+explanation:
+  correct: "System or module retirement triggers maintenance testing focused on data migration, long-term archiving, restoration verification, and confirming that retained interfaces or historical reports still function."
+  wrong:
+    a: "This is a planned module decommission, not an unplanned urgent code fix."
+    b: "Greenfield development builds a new system from scratch rather than maintaining an existing one."
+    d: "Alpha testing evaluates a pre-release product internally, not the archiving and shutdown of a retired module."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On the company's public pricing page, the CEO's last name is misspelled in the footer. Meanwhile, a rare database deadlock crashes nightly settlement for 2% of corporate accounts, though a manual rerun clears it."
+question: "How should defect priority (business urgency) and severity (technical impact) typically be distinguished here?"
+options:
+  - { id: a, text: "The footer typo is high severity and low priority; the deadlock is low severity and high priority." }
+  - { id: b, text: "The footer typo can be low severity yet high priority for brand reasons; the deadlock is high severity and needs assessment of priority based on operational risk." }
+  - { id: c, text: "Severity and priority are always identical numbers assigned by the CI server." }
+  - { id: d, text: "Only testers may set business priority, and only executives may measure technical crash severity." }
+answer: [b]
+explanation:
+  correct: "Severity measures the technical impact on the system (a typo is low; a settlement crash is high). Priority reflects business urgency to fix (an executive typo on a public page can be fast-tracked despite low technical severity, while deadlock priority considers customer exposure and workaround cost)."
+  wrong:
+    a: "A misspelled footer does not cause a severe technical system failure, while a settlement crash is high technical severity."
+    c: "Severity and priority represent independent dimensions and frequently differ."
+    d: "Testers typically assess technical severity, while business stakeholders/product owners determine priority collaboratively."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

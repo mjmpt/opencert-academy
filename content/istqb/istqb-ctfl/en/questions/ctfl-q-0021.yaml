@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer fixes defect #418 where a VAT exemption flag was ignored on B2B invoices. Before approving the release candidate, the QA engineer re-runs the exact invoice scenario that failed, and also runs a targeted suite covering invoicing, ledger posting, and PDF receipt generation."
+question: "Which pair of test types is the QA engineer executing?"
+options:
+  - { id: a, text: "Regression testing for defect #418, and static testing for the PDF receipts." }
+  - { id: b, text: "Performance testing for defect #418, and portability testing for ledger posting." }
+  - { id: c, text: "Smoke testing for defect #418, and alpha testing for invoicing." }
+  - { id: d, text: "Confirmation testing for defect #418, and regression testing for invoicing, ledger posting, and PDF receipts." }
+answer: [d]
+explanation:
+  correct: "Re-running the test that previously failed confirms that defect #418 was properly fixed (confirmation testing). Running tests over adjacent invoicing, ledger, and receipt features checks that the change did not break unchanged functionality (regression testing)."
+  wrong:
+    a: "This swaps the definition of confirmation testing and mislabels dynamic PDF checks as static testing."
+    b: "Neither activity measures load/throughput or cross-platform portability."
+    c: "Smoke testing checks basic startup health, and alpha testing involves prospective users validating business readiness."
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

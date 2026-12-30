@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tester sits down with a fresh build of a SaaS calendar app, defines a 90-minute charter focused on recurring daylight-saving invitations, and simultaneously learns the feature, designs probes, runs them, and records findings."
+question: "Which test technique is she practicing?"
+options:
+  - { id: a, text: "Decision table testing" }
+  - { id: b, text: "Formal inspection" }
+  - { id: c, text: "Statement coverage testing" }
+  - { id: d, text: "Exploratory testing" }
+answer: [d]
+explanation:
+  correct: "Session-based exploratory testing combines test design, execution, and learning concurrently, guided by a time-boxed test charter stating the mission and focus area."
+  wrong:
+    a: "Decision table testing systematically maps business-rule combinations into a table beforehand."
+    b: "Formal inspection is a structured static review rather than interactive execution."
+    c: "Statement coverage measures executed code lines in white-box testing."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

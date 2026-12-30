@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fintech company hires an external audit firm to validate its newly built loan underwriting engine before regulatory sign-off, rather than relying solely on tests written by the feature developers."
+question: "What is the main drawback that high test independence can introduce if poorly managed?"
+options:
+  - { id: a, text: "Testers may become isolated from the development team, causing communication delays and an 'us versus them' culture." }
+  - { id: b, text: "Independent testers are unable to identify different types of failures than developers." }
+  - { id: c, text: "Independent testers never verify assumptions made during requirements specification." }
+  - { id: d, text: "Independent testing guarantees that developers lose access to unit test frameworks." }
+answer: [a]
+explanation:
+  correct: "High independence brings fresh perspective and uncovers hidden assumptions, but it can isolate testers from developers, slow feedback, breed adversarial attitudes, or lead developers to abdicate responsibility for quality."
+  wrong:
+    b: "Finding different types of failures because of differing cognitive biases is actually a key benefit of independence."
+    c: "Challenging implicit specification assumptions is a primary strength of independent testing."
+    d: "Developers keep full responsibility and access to unit test tooling regardless of independent acceptance or audit testing."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

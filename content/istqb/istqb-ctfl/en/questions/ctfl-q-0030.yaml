@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product architect schedules a structured meeting to walk through a new API rate-limiting specification with developers, testers, and support engineers. Her main goal is to educate attendees, gather feedback on scenarios, and agree on the approach."
+question: "Which review type best matches this scenario?"
+options:
+  - { id: a, text: "Informal review" }
+  - { id: b, text: "Inspection" }
+  - { id: c, text: "Penetration test" }
+  - { id: d, text: "Walkthrough" }
+answer: [d]
+explanation:
+  correct: "A walkthrough is typically led by the author of the work product and focuses on explaining content, gaining shared understanding, evaluating quality, and gathering improvement ideas through scenarios and discussion."
+  wrong:
+    a: "An informal review lacks a defined structured process and meeting format, such as a quick buddy check."
+    b: "An inspection is the most formal review type, featuring defined entry/exit criteria, checklists, metrics collection, and a separate trained moderator rather than being led by the author."
+    c: "A penetration test is a dynamic security testing activity, not a static review type."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product owner writes a backlog item: 'As a fleet dispatcher, I want to filter delayed shipments so I can reroute drivers early.' During refinement, the team checks whether the story is Independent, Negotiable, Valuable, Estimable, Small, and Testable."
+question: "What purpose does the INVEST mnemonic serve in collaboration-based test approaches?"
+options:
+  - { id: a, text: "It verifies whether source code passes static security scans." }
+  - { id: b, text: "It evaluates the quality of a user story so the team confirms it is clear and testable before coding." }
+  - { id: c, text: "It calculates branch coverage percentages from JUnit reports." }
+  - { id: d, text: "It replaces acceptance criteria with automated load scripts." }
+answer: [b]
+explanation:
+  correct: "The INVEST criteria (Independent, Negotiable, Valuable, Estimable, Small, Testable) help teams write collaborative user stories that deliver clear value and can be concretely verified during the sprint."
+  wrong:
+    a: "INVEST evaluates backlog user stories, not static code security scans."
+    c: "JUnit XML reports track automated unit test results, not INVEST story attributes."
+    d: "Good user stories pair with explicit acceptance criteria rather than replacing them with load scripts."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

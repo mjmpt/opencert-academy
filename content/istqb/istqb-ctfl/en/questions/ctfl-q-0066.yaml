@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated medical device team prepares release v2.4. To pass an ISO audit, they must prove exactly which version of each requirement, firmware binary, automated test script, and test dataset produced the recorded pass results."
+question: "Which configuration management concept locks together this exact approved snapshot for release and auditing?"
+options:
+  - { id: a, text: "A test charter" }
+  - { id: b, text: "An equivalence partition" }
+  - { id: c, text: "A baseline" }
+  - { id: d, text: "A retrospective action item" }
+answer: [c]
+explanation:
+  correct: "A baseline is a formally reviewed and agreed snapshot of configuration items at a milestone, serving as a stable basis for testing, auditing, reproducing results, and controlled future change."
+  wrong:
+    a: "A test charter guides an exploratory testing session rather than freezing artifact versions."
+    b: "An equivalence partition groups equivalent input values in black-box test design."
+    d: "Retrospective action items capture process improvements rather than locked artifact snapshots."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

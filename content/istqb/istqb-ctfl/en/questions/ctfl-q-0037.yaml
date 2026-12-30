@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A parcel locker API accepts whole-kilogram weights and applies these rules: less than 1 kg is rejected; 1 to 5 kg uses the Small rate; 6 to 15 kg uses the Medium rate; 16 to 30 kg uses the Large rate; greater than 30 kg is rejected."
+question: "Which set of test inputs achieves 100% equivalence partitioning coverage (covering both valid and invalid partitions) with the minimum number of tests?"
+options:
+  - { id: a, text: "3, 10, 22" }
+  - { id: b, text: "0, 3, 10, 22, 31" }
+  - { id: c, text: "0, 1, 5, 6, 15, 16, 30, 31" }
+  - { id: d, text: "1, 6, 16, 31" }
+answer: [b]
+explanation:
+  correct: "There are 5 equivalence partitions: invalid low (<1), Small (1..5), Medium (6..15), Large (16..30), and invalid high (>30). Selecting one value per partition gives {0, 3, 10, 22, 31} for 100% EP coverage with exactly 5 tests."
+  wrong:
+    a: "Omits both invalid partitions (<1 and >30), achieving only 3/5 (60%) EP coverage."
+    c: "Exercises 8 values across boundary edges, which is more than the minimum 5 needed for EP coverage."
+    d: "Misses the invalid low partition (<1), achieving only 4/5 (80%) EP coverage."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Agile team classifies tests using the four testing quadrants. They want to place exploratory usability tests performed manually from a customer's point of view, alongside automated load tests executed against the API gateway."
+question: "Which quadrant assignments match CTFL v4.0's testing quadrants model?"
+options:
+  - { id: a, text: "Exploratory usability in Q1; automated load tests in Q2." }
+  - { id: b, text: "Exploratory usability in Q2; automated load tests in Q3." }
+  - { id: c, text: "Exploratory usability in Q3; automated load tests in Q4." }
+  - { id: d, text: "Both belong in Q1 because both involve testing the product." }
+answer: [c]
+explanation:
+  correct: "Q3 is business-facing and critiques the product (exploratory testing, usability testing, UAT). Q4 is technology-facing and critiques the product (performance, load, security, reliability tests)."
+  wrong:
+    a: "Q1 (technology-facing, supports the team) holds unit and component integration tests; Q2 (business-facing, supports the team) holds functional tests and examples."
+    b: "Q2 supports the team with functional examples rather than critiquing usability, and Q3 is business-facing rather than technical load testing."
+    d: "Q1 contains developer-facing unit and component tests supporting development, not usability or load testing."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

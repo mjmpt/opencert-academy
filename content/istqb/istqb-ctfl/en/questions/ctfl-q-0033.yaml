@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0033
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Reviewers finish individual preparation for a technical review of a payment webhook spec and log 14 potential anomalies. The team meets to discuss them, agrees on required edits, and the author updates the spec. One critical step still remains before closing the review formally."
+question: "According to the CTFL v4.0 review process, which activity happens immediately after fixing and reporting to verify resolution and collect metrics?"
+options:
+  - { id: a, text: "Individual review again from scratch for unrelated modules." }
+  - { id: b, text: "Confirm that anomalies are properly resolved, verify exit criteria are met, and update the work product status (fixing and reporting)." }
+  - { id: c, text: "Wait until customer complaints reveal whether the fixes worked." }
+  - { id: d, text: "Skip confirmation and merge immediately because the author already saved edits." }
+answer: [b]
+explanation:
+  correct: "In the formal review process (planning, review initiation, individual review, communication and analysis, fixing and reporting), the final phase confirms each anomaly is addressed, verifies exit criteria, updates defect/work-product status, and gathers review metrics."
+  wrong:
+    a: "Re-reviewing unrelated modules wastes effort outside the defined review scope."
+    c: "Waiting for customer complaints defeats the preventive purpose of static testing."
+    d: "Closing a review without confirming fixes and exit criteria allows unverified or incomplete edits to slip through."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "NIST CSRC Glossary: Verification"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

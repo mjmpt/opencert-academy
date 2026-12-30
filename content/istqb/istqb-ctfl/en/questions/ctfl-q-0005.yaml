@@ -1,0 +1,41 @@
+---
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An airline booking engine double-charges customers who press the browser Back button during checkout. The engineering post-mortem traces the chain from a human error during design to the observable checkout failure."
+question: "In the CTFL causal chain, a human error introduces a ____ into a work product, which may cause a failure when executed."
+options:
+  - { id: a, text: "defect" }
+  - { id: b, text: "metric" }
+  - { id: c, text: "baseline" }
+  - { id: d, text: "retrospective" }
+answer: [a]
+explanation:
+  correct: "Human errors produce defects (also called faults or bugs) in work products such as code or specifications. When a defective artifact executes under triggering conditions, it can produce a failure."
+  wrong:
+    b: "A metric is a measurement used to monitor progress or quality, not an imperfection in a work product."
+    c: "A baseline is an approved reference version under configuration control."
+    d: "A retrospective is a team meeting held to identify process improvements."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "defect"
+  - "bug"
+  - "fault"
+fold_case: true

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS billing API accepts integer seat counts: under 5 is rejected; 5 to 19 is Standard tier; 20 to 100 is Priority tier; over 100 is rejected. Automated tests already execute seat counts 4, 5, 20, and 101."
+question: "Which additional test values are needed to achieve 100% 2-value BVA coverage?"
+options:
+  - { id: a, text: "6 and 99" }
+  - { id: b, text: "18, 19, 99, and 100" }
+  - { id: c, text: "19 and 100" }
+  - { id: d, text: "No additional values are needed because coverage is already 100%." }
+answer: [c]
+explanation:
+  correct: "Under 2-value BVA, the boundary pairs are (4, 5) between rejected and Standard, (19, 20) between Standard and Priority, and (100, 101) between Priority and rejected. With {4, 5, 20, 101} already executed, 19 and 100 are missing (currently 4/6 = 66.7%)."
+  wrong:
+    a: "6 and 99 are inner neighbors used in 3-value BVA, not the missing boundary values for 2-value BVA."
+    b: "18 and 99 are extra values outside 2-value BVA, though 19 and 100 are needed."
+    d: "Both the upper boundary of Standard (19) and the upper boundary of Priority (100) are missing."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

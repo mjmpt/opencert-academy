@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering VP asks for one realistic business benefit of automating the repetitive smoke and regression checks for a SaaS billing service that releases twice daily."
+question: "Which statement represents a genuine benefit of test automation?"
+options:
+  - { id: a, text: "Eliminating all exploratory and usability testing permanently." }
+  - { id: b, text: "Guaranteeing zero maintenance effort even when UI layouts change weekly." }
+  - { id: c, text: "Saving time spent on repetitive manual execution and delivering faster, consistent feedback on regressions." }
+  - { id: d, text: "Preventing developers from writing any more defects." }
+answer: [c]
+explanation:
+  correct: "Test automation excels at running repetitive regression checks consistently and rapidly inside pipelines, freeing testers for higher-value exploratory, risk analysis, and usability work."
+  wrong:
+    a: "Exploratory and human-judgment usability testing remain vital alongside automation."
+    b: "Automated UI suites often demand significant ongoing maintenance when interfaces evolve."
+    d: "Automation detects regressions quickly after defects exist; it does not magically stop humans from making errors."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

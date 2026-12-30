@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tester has access only to an e-commerce site's public user documentation and checkout UI, with zero visibility into source code or internal architecture. She designs test cases strictly from inputs and expected observable outputs."
+question: "Which category of test techniques is she applying?"
+options:
+  - { id: a, text: "White-box (structure-based) test techniques" }
+  - { id: b, text: "Static code analysis techniques" }
+  - { id: c, text: "Black-box (specification-based) test techniques" }
+  - { id: d, text: "Branch-coverage instrumentation techniques" }
+answer: [c]
+explanation:
+  correct: "Black-box test techniques derive test conditions and test cases from external specifications, requirements, or documented behavior without inspecting the internal structure or source code."
+  wrong:
+    a: "White-box techniques rely on internal code, architecture, or control-flow structure."
+    b: "Static code analysis examines source code directly without running the system."
+    d: "Branch coverage instrumentation is a white-box execution measurement."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

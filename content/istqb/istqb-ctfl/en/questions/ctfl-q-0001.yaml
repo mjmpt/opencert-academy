@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A mobile banking team detects intermittent duplicate transfers during nightly batch testing. A developer opens the transfer service, inspects the retry loop, modifies the idempotency check, and asks the tester to re-run the failing scenarios."
+question: "Which statement correctly distinguishes testing from debugging in this scenario?"
+options:
+  - { id: a, text: "Detecting duplicate transfers and checking the fix are testing; diagnosing and fixing the retry loop are debugging." }
+  - { id: b, text: "Inspecting the retry loop and modifying the idempotency check are dynamic testing activities." }
+  - { id: c, text: "Debugging is complete as soon as the tester logs the duplicate transfer failure in the tracker." }
+  - { id: d, text: "Testing and debugging are identical tasks performed under separate job titles." }
+answer: [a]
+explanation:
+  correct: "Testing reveals failures caused by defects and verifies that fixes work (confirmation testing). Debugging is the development activity of reproducing a failure, locating its root cause in code, fixing the defect, and performing initial checks before handing it back for confirmation testing."
+  wrong:
+    b: "Diagnosing and modifying production code to remove a defect are debugging activities, not dynamic testing."
+    c: "Logging a failure happens before debugging even begins; debugging investigates and corrects the underlying defect."
+    d: "CTFL distinguishes testing from debugging as separate activities with different goals, even when the same person performs both."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

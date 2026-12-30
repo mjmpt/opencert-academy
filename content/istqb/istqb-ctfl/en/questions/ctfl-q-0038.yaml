@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail loyalty portal accepts integer point redemptions with these partitions: under 100 (rejected), 100 to 499 (5% voucher), 500 to 999 (10% voucher), 1000 to 5000 (15% voucher), and over 5000 (rejected). Existing tests execute values: 50, 250, 750, and 1200."
+question: "Which test input should be added to raise equivalence partitioning coverage to 100%?"
+options:
+  - { id: a, text: "100" }
+  - { id: b, text: "5001" }
+  - { id: c, text: "600" }
+  - { id: d, text: "999" }
+answer: [b]
+explanation:
+  correct: "The existing tests cover <100 (via 50), 100..499 (via 250), 500..999 (via 750), and 1000..5000 (via 1200). Only the invalid high partition (>5000) remains uncovered, so adding 5001 achieves 5/5 (100%) EP coverage."
+  wrong:
+    a: "100 falls inside the already-covered 100..499 partition."
+    c: "600 falls inside the already-covered 500..999 partition."
+    d: "999 falls inside the already-covered 500..999 partition."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

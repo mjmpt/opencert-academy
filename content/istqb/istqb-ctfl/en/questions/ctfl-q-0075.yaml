@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup buys an expensive end-to-end GUI automation suite after a vendor demo promised 'zero manual QA in 30 days.' Six months later, tests break after every CSS tweak and no one understands the custom scripting language."
+question: "Which TWO known risks of test automation from CTFL v4.0 materialized in this startup? Select TWO."
+options:
+  - { id: a, text: "Faster, more repeatable regression feedback inside CI." }
+  - { id: b, text: "Unrealistic expectations about what the automation tool can achieve." }
+  - { id: c, text: "Underestimating the time, cost, and skills required to maintain automated testware." }
+  - { id: d, text: "Improved consistency across automated data comparisons." }
+answer: [b, c]
+explanation:
+  correct: "Common CTFL v4.0 automation risks include unrealistic expectations (expecting zero manual QA) and underestimating the ongoing effort, maintenance cost, and technical skills required to keep tests reliable."
+  wrong:
+    a: "Faster, repeatable feedback is a benefit of well-executed automation, not a risk."
+    d: "Consistent data comparison is a benefit of automation, not a failure mode."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

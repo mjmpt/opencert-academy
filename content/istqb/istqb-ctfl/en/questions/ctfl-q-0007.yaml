@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Over the past four releases of an e-commerce platform, the exact same nightly regression pack has run unchanged. Zero new defects have been found in the last six weeks, yet shoppers continue reporting checkout glitches on newly added coupon flows."
+question: "Which testing principle best explains why the existing regression suite stopped finding new defects?"
+options:
+  - { id: a, text: "Exhaustive testing is impossible." }
+  - { id: b, text: "Absence-of-defects fallacy." }
+  - { id: c, text: "Defects cluster together." }
+  - { id: d, text: "Tests wear out." }
+answer: [d]
+explanation:
+  correct: "The 'tests wear out' principle (formerly called the pesticide paradox) states that repeating the same tests unchanged eventually stops discovering new defects. Tests must be reviewed, updated, and expanded to cover changed code and new risks."
+  wrong:
+    a: "Exhaustive testing concerns the impossibility of testing every input combination, not why an unchanged suite loses effectiveness over time."
+    b: "The absence-of-defects fallacy warns that bug-free software is still useless if it fails to meet user needs."
+    c: "Defects clustering refers to most defects residing in a small subset of modules."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mobile banking transfer decision table applies these prioritized rules: if Account Verified is False, block and prompt KYC (ignoring limit and country). If Account Verified is True and Country Approved is False, block as restricted jurisdiction (ignoring limit). If Account Verified is True, Country Approved is True, and Daily Limit Sufficient is False, queue for manual limit review. Otherwise, execute immediately."
+question: "What outcome should occur for a verified customer sending funds to an approved country when the transfer exceeds the daily limit?"
+options:
+  - { id: a, text: "Block and prompt KYC" }
+  - { id: b, text: "Block as restricted jurisdiction" }
+  - { id: c, text: "Execute immediately" }
+  - { id: d, text: "Queue for manual limit review" }
+answer: [d]
+explanation:
+  correct: "Evaluating the conditions: Account Verified = True, Country Approved = True, Daily Limit Sufficient = False. That matches the rule requiring the transfer to be queued for manual limit review."
+  wrong:
+    a: "KYC prompt applies only when Account Verified is False."
+    b: "Restricted jurisdiction blocking applies only when Country Approved is False."
+    c: "Immediate execution requires all three conditions to be True."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

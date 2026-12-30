@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A logistics company adopts an open-source automated test framework for its warehouse scanner app. To avoid a fragile big-bang rollout, the QA lead builds a small proof-of-concept and assigns two engineers dedicated time to keep flaky tests green."
+question: "What ongoing risk does assigning dedicated maintenance time primarily address?"
+options:
+  - { id: a, text: "The risk that static code analyzers cannot parse requirements documents." }
+  - { id: b, text: "The risk that manual testers run out of bug report IDs." }
+  - { id: c, text: "The risk that git version control removes commit history after 30 days." }
+  - { id: d, text: "The risk that automated test scripts fall out of sync with the evolving app, triggering false alarms and eroding team trust." }
+answer: [d]
+explanation:
+  correct: "Automated suites degrade rapidly when left unmaintained: app changes cause false positives and flaky failures, leading teams to ignore pipeline results and abandon the suite. Dedicated maintenance keeps tests trustworthy and valuable."
+  wrong:
+    a: "Static analyzers target source code, not requirements-parsing by an automated GUI harness."
+    b: "Issue trackers do not exhaust defect IDs because of test maintenance practices."
+    c: "Version control retains commit history persistently; this is unrelated to flaky automated test maintenance."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

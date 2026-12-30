@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An agile team inherits a legacy shipping calculator with no current requirements document and minimal time before a peak holiday sale. Experienced testers quickly combine structured bug hunts with a curated checklist of past holiday tax mistakes."
+question: "Which category of test techniques is the team primarily using?"
+options:
+  - { id: a, text: "Experience-based test techniques" }
+  - { id: b, text: "White-box branch testing" }
+  - { id: c, text: "Equivalence partitioning based on formal specs" }
+  - { id: d, text: "Inspection-based static testing" }
+answer: [a]
+explanation:
+  correct: "Experience-based techniques (such as exploratory testing, error guessing, and checklist-based testing) leverage domain knowledge and tester intuition, making them especially valuable when specifications are incomplete or time is tight."
+  wrong:
+    b: "The scenario describes exploring and using past-defect checklists, not deriving tests from internal code branches."
+    c: "Formal specification-based equivalence partitioning requires reliable specs, which are missing here."
+    d: "Static inspections review documents or code without executing the shipping calculator."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

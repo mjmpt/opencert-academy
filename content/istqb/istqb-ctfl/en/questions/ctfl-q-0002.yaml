@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated healthcare portal is preparing a major release that adds electronic prescription renewals. Stakeholders ask the test lead why testing goes beyond clicking through the user interface to find crashes."
+question: "Which TWO of the following are valid test objectives according to CTFL v4.0? Select TWO."
+options:
+  - { id: a, text: "Verifying compliance with applicable healthcare regulations and contractual obligations." }
+  - { id: b, text: "Proving mathematically that the prescription renewal module contains zero remaining defects." }
+  - { id: c, text: "Providing stakeholders with information about release quality so they can make informed decisions." }
+  - { id: d, text: "Guaranteeing that future clinical workflow changes will require zero maintenance effort." }
+answer: [a, c]
+explanation:
+  correct: "Typical CTFL v4.0 test objectives include verifying compliance with legal, regulatory, and contractual requirements and giving stakeholders sufficient quality information to make informed release decisions."
+  wrong:
+    b: "Testing can show the presence of defects, never prove their complete absence in real-world software."
+    d: "Future requirement changes will always drive maintenance testing; current testing cannot eliminate future maintenance needs."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "NIST CSRC Glossary: Verification"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

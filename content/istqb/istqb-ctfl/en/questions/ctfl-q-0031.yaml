@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a formal inspection of flight-control alert logic, one participant keeps the meeting on schedule, mediates disagreements between two senior engineers, and ensures junior reviewers feel safe speaking freely."
+question: "Which formal review role is this participant performing?"
+options:
+  - { id: a, text: "Moderator (facilitator)" }
+  - { id: b, text: "Author" }
+  - { id: c, text: "Scribe (recorder)" }
+  - { id: d, text: "Manager" }
+answer: [a]
+explanation:
+  correct: "The moderator (facilitator) runs the review meeting effectively, handling time management, mediating conflicts, and maintaining a safe environment where every reviewer can contribute freely."
+  wrong:
+    b: "The author creates and later fixes the work product being reviewed."
+    c: "The scribe (recorder) collates anomalies and records review decisions and newly identified issues."
+    d: "The manager decides on review execution and allocates resources, budget, and time, rather than facilitating the meeting."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

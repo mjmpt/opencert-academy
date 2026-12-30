@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a security review flags a critical payment API vulnerability, the QA team designs negative authorization tests, requests an independent penetration test, and runs automated DAST scans nightly in staging."
+question: "Which risk control strategy does running these targeted tests exemplify?"
+options:
+  - { id: a, text: "Risk acceptance without further action" }
+  - { id: b, text: "Risk mitigation by reducing the likelihood of security defects reaching production" }
+  - { id: c, text: "Risk transfer to the hosting provider" }
+  - { id: d, text: "Risk deletion by removing the risk from the register" }
+answer: [b]
+explanation:
+  correct: "Targeted testing (negative auth tests, penetration testing, DAST) is a risk mitigation control aimed at uncovering and fixing defects before release, reducing the likelihood of a production security failure."
+  wrong:
+    a: "Acceptance takes no corrective or testing action because a risk is deemed tolerable."
+    c: "Transfer shifts financial or legal liability to a third party (such as cyber insurance)."
+    d: "Removing a risk from the register ignores an active vulnerability rather than controlling it."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

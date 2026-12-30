@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0010
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A tester reviews an API contract for a freight tracking endpoint and identifies the specific testable conditions, such as expired tracking numbers and timezone offsets, before designing concrete input values."
+question: "Which test activity is the tester performing?"
+options:
+  - { id: a, text: "Test implementation" }
+  - { id: b, text: "Test execution" }
+  - { id: c, text: "Test completion" }
+  - { id: d, text: "Test analysis" }
+answer: [d]
+explanation:
+  correct: "Test analysis examines the test basis (such as an API contract) to identify testable features and define prioritized test conditions ('what to test')."
+  wrong:
+    a: "Test implementation builds testware such as test data, test scripts, and test execution schedules after design."
+    b: "Test execution runs the prepared test cases against the test object and compares actual to expected results."
+    c: "Test completion archives testware, captures lessons learned, and produces the test completion report after testing ends."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

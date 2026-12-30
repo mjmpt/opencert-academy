@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During risk analysis for a mobile banking release, a team scores risks on likelihood (1 to 5) and impact (1 to 5). Risk X (UI font kerning on old tablets) has likelihood 4 and impact 1 (score 4). Risk Y (double-debiting on network drop) has likelihood 2 and impact 5 (score 10)."
+question: "Which TWO statements about risk analysis and control are correct? Select TWO."
+options:
+  - { id: a, text: "Risk level is determined by combining risk likelihood and risk impact, so Risk Y carries higher risk exposure than Risk X." }
+  - { id: b, text: "Risk mitigation through targeted testing eliminates every chance of impact occurring if the defect slips through." }
+  - { id: c, text: "Low-likelihood risks with catastrophic financial impact should always be ignored during test planning." }
+  - { id: d, text: "Teams can apply risk control actions such as mitigation (testing), acceptance, transfer, or contingency planning proportionally to risk level." }
+answer: [a, d]
+explanation:
+  correct: "Risk level combines likelihood and impact (here Risk Y=10 vs Risk X=4). Risk control uses appropriate responses such as mitigation via testing, acceptance, transfer (e.g., insurance), or contingency plans scaled to each risk's level."
+  wrong:
+    b: "Testing typically reduces the likelihood of a defect reaching production; it does not directly change the business impact if a failure occurs."
+    c: "Catastrophic impact risks warrant strong mitigation and monitoring even when their likelihood appears low."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Python API team integrates `pytest`, `coverage.py`, and GitHub Actions so every pull request runs unit tests automatically and posts which lines and branches were exercised."
+question: "Which category of test tools do `pytest` and `coverage.py` belong to, and which category describes GitHub Actions?"
+options:
+  - { id: a, text: "Test execution and coverage tools; DevOps CI/CD pipeline tool." }
+  - { id: b, text: "Collaboration tools; static requirements review tools." }
+  - { id: c, text: "Test data generation tools; penetration testing scanners." }
+  - { id: d, text: "Defect management tools; spreadsheet editors." }
+answer: [a]
+explanation:
+  correct: "`pytest` executes automated tests and `coverage.py` measures statement/branch coverage (test execution and coverage tools). GitHub Actions orchestrates automated build, test, and workflow steps (DevOps CI/CD tool)."
+  wrong:
+    b: "None of these tools are static requirements review utilities."
+    c: "Neither `pytest` nor `coverage.py` is a penetration scanner or synthetic data generator."
+    d: "Defect trackers manage bug workflows, whereas these tools execute tests, measure coverage, and automate pipelines."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+    title: "GitHub Actions: Building and Testing Python"
+    checked: '2026-12-30'
+    expect: ["workflow", "test"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CI pipeline runs a static code analyzer against every pull request in a Python billing service, flagging an unreachable exception branch and an unparameterized SQL query without executing the application."
+question: "How is this check classified, and how does it compare with dynamic testing?"
+options:
+  - { id: a, text: "It is dynamic testing because it runs automatically in the CI pipeline." }
+  - { id: b, text: "It is static testing that directly finds anomalies in code without executing it, complementing dynamic testing." }
+  - { id: c, text: "It is usability testing that evaluates end-user satisfaction with the billing screens." }
+  - { id: d, text: "It replaces dynamic testing completely so integration tests are no longer needed." }
+answer: [b]
+explanation:
+  correct: "Static testing examines work products (via reviews or static analysis tools) without executing the code. It uncovers defects directly, such as unreachable code or SQL injection risks, complementing dynamic testing which detects failures during execution."
+  wrong:
+    a: "Automation alone does not make a check dynamic; executing the test object itself is what distinguishes dynamic from static testing."
+    c: "Usability testing assesses how easy a running interface is to use, not source code patterns."
+    d: "Static testing cannot observe runtime behavior like network timeouts or performance under load, so dynamic testing remains essential."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Continuous Integration Capability"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

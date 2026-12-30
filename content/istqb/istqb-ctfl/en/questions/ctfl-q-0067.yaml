@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer merges a pull request modifying API rate limits in a microservices repo, while the corresponding Playwright contract tests sit in a separate unversioned shared folder. Two days later, main branch builds fail with contradictory assertions."
+question: "Which practice best aligns configuration management with continuous integration?"
+options:
+  - { id: a, text: "Keep test scripts on a single tester's local laptop to prevent accidental edits." }
+  - { id: b, text: "Disable automated contract checks whenever API parameters change." }
+  - { id: c, text: "Email updated test files manually at the end of each quarter." }
+  - { id: d, text: "Store test scripts, configuration, and test data in version control alongside application code so changes remain synchronized and traceable." }
+answer: [d]
+explanation:
+  correct: "Storing testware, environment configuration, and application code in version control enables atomic updates, full revision history, traceability, and reproducible CI execution across the team."
+  wrong:
+    a: "Local-only storage creates single points of failure and breaks CI reproducibility."
+    b: "Disabling checks hides genuine contract breaks rather than synchronizing testware."
+    c: "Manual quarterly emails cannot keep pace with continuous integration commits."
+sources:
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

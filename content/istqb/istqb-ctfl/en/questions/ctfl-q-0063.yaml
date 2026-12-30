@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After monitoring reveals that a flaky payment sandbox delayed system testing by three full days, the test manager reprioritizes high-risk billing tests first, spins up a mocked sandbox fallback, and requests weekend approval for one QA engineer."
+question: "Which test management activity do these corrective adjustments represent?"
+options:
+  - { id: a, text: "Test analysis" }
+  - { id: b, text: "Static review planning" }
+  - { id: c, text: "Risk transfer" }
+  - { id: d, text: "Test control" }
+answer: [d]
+explanation:
+  correct: "Test control takes concrete corrective or directive actions (reprioritizing tests, switching environments, reallocating staff or schedule) based on monitoring data to keep testing aligned with objectives."
+  wrong:
+    a: "Test analysis identifies test conditions from the test basis."
+    b: "Static review planning schedules document or code reviews rather than responding to live execution delays."
+    c: "Reprioritizing tests and adding fallback environments mitigates risk rather than transferring it externally."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
