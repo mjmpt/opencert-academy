@@ -10,8 +10,8 @@ exams:
     version: "CTFL Syllabus v4.0.1 (2024-09-15)"
     version_notes: "CTFL v4.0 syllabus v4.0.1 is effective with Exam Structures and Rules v1.2 (2025-05-02) and Exam Structures & Rules Tables v1.21 (2026-11-09)."
     target_for_content: true
-    exam_languages: [en]
-    language_notes: "English is the course language for this release. ISTQB delivers localized CTFL exams through regional Member Boards; verified HTTP 200 board portals on 2026-12-30 include BSTQB (bstqb.org.br), SSTQB (sstqb.com), GTB (gtb.de), JSTQB (jstqb.jp), and CFTL (cftl.fr)."
+    exam_languages: [en, pt-BR, es, ja]
+    language_notes: "English, Brazilian Portuguese, Spanish, and Japanese are the course languages for this release. ISTQB delivers localized CTFL exams through regional Member Boards; verified HTTP 200 board portals on 2026-12-30 include BSTQB (bstqb.org.br), SSTQB (sstqb.com), GTB (gtb.de), JSTQB (jstqb.jp), and CFTL (cftl.fr)."
     question_count: "40"
     question_types: [multiple choice]
     duration_minutes: 60

@@ -2,6 +2,11 @@
   "1.0 (objectives version 1.0.0)": {
     "*": "1.0 (1.0.0)"
   },
+  "10% (4 questions)": {
+    "es": "10% (4 preguntas)",
+    "ja": "10% (4 問)",
+    "pt-br": "10% (4 questões)"
+  },
   "100 to 150 items": {
     "*": "100-150"
   },
@@ -10,6 +15,11 @@
   },
   "100-125 items (computerized adaptive testing)": {
     "*": "100-125 (CAT)"
+  },
+  "15% (6 questions)": {
+    "es": "15% (6 preguntas)",
+    "ja": "15% (6 問)",
+    "pt-br": "15% (6 questões)"
   },
   "15 to 20 performance based tasks": {
     "de": "15-20 praktische Aufgaben",
@@ -25,6 +35,24 @@
     "de": "17-20 praktische Aufgaben",
     "ja": "実技 17-20 問",
     "zh-hans": "17-20 道实操题"
+  },
+  "20% (8 questions)": {
+    "es": "20% (8 preguntas)",
+    "ja": "20% (8 問)",
+    "pt-br": "20% (8 questões)"
+  },
+  "22.5% (9 questions)": {
+    "es": "22.5% (9 preguntas)",
+    "ja": "22.5% (9 問)",
+    "pt-br": "22,5% (9 questões)"
+  },
+  "26/40 (65%)": {
+    "*": "26/40 (65%)"
+  },
+  "27.5% (11 questions)": {
+    "es": "27.5% (11 preguntas)",
+    "ja": "27.5% (11 問)",
+    "pt-br": "27,5% (11 questões)"
   },
   "2V0-13.25 Exam Guide, November 2026": {
     "ja": "2V0-13.25 試験ガイド（2026 年 11 月版）"
@@ -53,6 +81,11 @@
     "ja": "採点対象 45 問、採点対象外は最大 10 問",
     "ko": "채점 45개, 미채점 최대 10개",
     "pt-br": "45 pontuadas e até 10 sem pontuação"
+  },
+  "5% (2 questions)": {
+    "es": "5% (2 preguntas)",
+    "ja": "5% (2 問)",
+    "pt-br": "5% (2 questões)"
   },
   "50 to 60 multiple choice questions": {
     "ja": "50-60 問（選択式）"
@@ -190,6 +223,11 @@
   "750 scaled score (scale 100 to 1,000)": {
     "*": "750 (100-1000)"
   },
+  "Annual, by a free online assessment on Microsoft Learn": {
+    "es": "Anual, mediante una evaluación en línea gratuita en Microsoft Learn",
+    "ja": "毎年、Microsoft Learn の無料オンライン評価で更新",
+    "pt-br": "Anual, por meio de avaliação online gratuita no Microsoft Learn"
+  },
   "Associate Data Practitioner Certification Exam Guide v1.0": {
     "*": "v1.0"
   },
@@ -204,6 +242,11 @@
   },
   "CSA Mainline Exam Blueprint KB0011554, updated January 2026": {
     "*": "KB0011554 (2026-01)"
+  },
+  "CTFL Syllabus v4.0.1 (2024-09-15)": {
+    "es": "Programa CTFL v4.0.1 (2024-09-15)",
+    "ja": "CTFL シラバス v4.0.1 (2024-09-15)",
+    "pt-br": "Syllabus CTFL v4.0.1 (15/09/2024)"
   },
   "Core 1: 675, Core 2: 700 (scale 100-900)": {
     "*": "Core 1 · 675 / Core 2 · 700 (100-900)"
@@ -351,6 +394,11 @@
   "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)": {
     "*": "2025-10-01"
   },
+  "interactive components may appear": {
+    "es": "pueden aparecer componentes interactivos",
+    "ja": "インタラクティブな問題が出題される場合があります",
+    "pt-br": "componentes interativos podem aparecer"
+  },
   "maximum of 60": {
     "*": "≤ 60"
   },
@@ -366,6 +414,16 @@
   "maximum of 90 per exam (multiple choice and performance-based)": {
     "de": "Maximal 90 pro Prüfung",
     "ja": "各試験で最大 90 問"
+  },
+  "multiple choice": {
+    "es": "opción múltiple",
+    "ja": "多肢選択式",
+    "pt-br": "múltipla escolha"
+  },
+  "not stated (fees are set by local Exam Providers and Member Boards)": {
+    "es": "no especificado (las tarifas las fijan los proveedores de examen y los Member Boards locales)",
+    "ja": "記載なし (受験料は各地域の試験プロバイダーおよび加盟ボードが設定)",
+    "pt-br": "não informado (as taxas são definidas pelos Provedores de Exame e Member Boards locais)"
   },
   "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)": {
     "*": "CCST Networking"
@@ -447,6 +505,11 @@
   },
   "to confirm (Oracle MyLearn offers the Foundations exam free; 1Z0-1085-26-JPN is listed as free)": {
     "ja": "要確認 (Oracle MyLearn では Foundations 試験が無料。1Z0-1085-26-JPN も無料と記載)"
+  },
+  "to confirm (depends on country or region)": {
+    "es": "por confirmar (depende del país o la región)",
+    "ja": "要確認（国または地域により異なる）",
+    "pt-br": "a confirmar (depende do país ou região)"
   },
   "to confirm (education.oracle.com lists 245 USD; the MyLearn unproctored version is free)": {
     "pt-br": "a confirmar (education.oracle.com lista 245 USD; a versão sem supervisão na MyLearn é gratuita)",

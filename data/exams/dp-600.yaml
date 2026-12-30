@@ -9,8 +9,8 @@ exams:
     version: "skills measured as of October 19, 2026"
     target_for_content: true
     archetype: data-ai
-    exam_languages: [en, ja, zh-Hans, de, fr, es, pt-BR]
-    language_notes: "Languages as listed on Microsoft's certification page on 2026-12-30. Localized versions generally follow English updates by about eight weeks, but schedules can vary."
+    exam_languages: [en, ja, es, pt-BR]
+    language_notes: "English, Japanese, Spanish, and Portuguese (Brazil) are the course languages in this release. On 2026-12-30, Microsoft Learn listed seven exam languages: English, Japanese, Chinese (Simplified), German, French, Spanish, and Portuguese (Brazil). Chinese (Simplified), German, and French are planned for a follow-up wave. Localized exam versions generally follow English updates by about eight weeks, but schedules can vary."
     question_count: not stated
     question_types: ["interactive components may appear"]
     duration_minutes: 100
