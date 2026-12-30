@@ -1,0 +1,31 @@
+id: mla2-q-0001
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data science team stores 18 TB of historical clickstream events in Amazon S3 as gzipped CSV files. Every SageMaker Processing job reads only 6 of the 95 columns, causing high S3 scan latency and excessive compute time."
+question: "Which storage format change reduces scan volume and accelerates columnar feature reads in S3?"
+options:
+  - { id: a, text: "Move all 18 TB of CSV files into Amazon DynamoDB items" }
+  - { id: b, text: "Convert the dataset to line-delimited JSON files" }
+  - { id: c, text: "Store the CSV files uncompressed across fewer S3 prefixes" }
+  - { id: d, text: "Convert the dataset to Apache Parquet with Snappy compression" }
+answer: [d]
+explanation:
+  correct: "Apache Parquet is a splittable columnar storage format that lets analytics and ML processing engines push down projections and read only the 6 required columns while applying efficient Snappy compression."
+  wrong:
+    a: "DynamoDB is a key-value operational database, not a cost-effective analytical store for 18 TB batch training scans."
+    b: "JSON is row-oriented and verbose, so jobs still scan every field and parse larger payloads."
+    c: "Uncompressed CSV increases storage size and network I/O without enabling column pruning."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html
+    title: "Data transformation workloads with SageMaker Processing"
+    checked: 2026-12-30
+    expect: ["sagemaker processing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

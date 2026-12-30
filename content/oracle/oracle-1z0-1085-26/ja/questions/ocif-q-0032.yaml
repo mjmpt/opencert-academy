@@ -1,0 +1,23 @@
+id: ocif-q-0032
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  セキュリティアーキテクトが、規制対象の本番コンパートメント内で開発者がパブリックな Object Storage
+  バケットを作成する前に、プロビジョニング自体をブロックしたいと考えています。
+question: >
+  作成および更新操作に対して予防的なポリシーチェックを強制するサービスはどれですか。また、最初に
+  有効化しておく必要があるサービスは何ですか。
+options:
+  - { id: a, text: "WAF Edge Policy。最初に Budgets の有効化が必要" }
+  - { id: b, text: "OCI Bastion。最初に Cost Reports の有効化が必要" }
+  - { id: c, text: "セキュリティゾーンレシピを使用する Security Zones。最初に Cloud Guard の有効化が必要" }
+  - { id: d, text: "Network Load Balancer。最初に Tagging の有効化が必要" }
+explanation:
+  correct: >
+    Security Zones は、セキュリティゾーンレシピ (Maximum Security Recipe など) に照らしてリソースの
+    作成と更新を検証し、パブリックバケットの作成などの違反アクションを拒否します。Security Zones を
+    作成する前に Cloud Guard を有効にしておく必要があります。
+  wrong:
+    a: "WAF はテナンシー API のリソース作成ルールではなく、Web アプリケーションの HTTP トラフィックを保護します。"
+    b: "Bastion はプライベート SSH アクセスを提供するものであり、パブリックバケットの作成をブロックしません。"
+    d: "Network Load Balancer はレイヤー 3/レイヤー 4 トラフィックを分散するものであり、コンパートメントのセキュリティレシピを強制しません。"

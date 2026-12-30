@@ -1,0 +1,28 @@
+id: ghs-q-0030
+exam: github-advanced-security
+lang: es
+scenario: Una organización observa cientos de Dependabot alerts generadas por dependencias exclusivas
+  de desarrollo y pruebas, y quiere reducir el ruido mientras cierra sistemáticamente las vulnerabilidades
+  de dependencias en producción.
+question: ¿Qué combinación aborda tanto la reducción de ruido como el cierre coordinado de la cola pendiente?
+options:
+- id: a
+  text: Deshabilitar el dependency graph en todos los repositorios y eliminar los lockfiles.
+- id: b
+  text: Desactivar Dependabot alerts y depender únicamente de descargas mensuales con `export-sbom`.
+- id: c
+  text: Configurar reglas de autodescarte de Dependabot para alertas de bajo impacto (como dependencias
+    de desarrollo) y agrupar las alertas urgentes en flujos de remediación o campañas.
+- id: d
+  text: Habilitar generic patterns de push protection para que los desarrolladores no puedan confirmar
+    `package.json`.
+explanation:
+  correct: Las reglas de alertas de Dependabot permiten descartar automáticamente alertas que cumplen
+    criterios definidos (como dependencias de alcance de desarrollo o bajo riesgo), mientras que las alertas
+    prioritarias pueden seguirse y remediarse de forma sistemática mediante pull requests y campañas.
+  wrong:
+    a: Deshabilitar el dependency graph deja a la organización ciega ante riesgos reales en la cadena
+      de suministro.
+    b: Las exportaciones estáticas de SBOM por sí solas no automatizan la clasificación ni los pull requests
+      de remediación.
+    d: Push protection comprueba secretos, no archivos de manifiesto de paquetes.

@@ -1,0 +1,44 @@
+id: ghs-q-0016
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer runs `git push` from a local workstation with a commit containing a valid third-party API
+  token.
+question: How does push protection prevent the secret from leaking into the remote repository?
+options:
+- id: a
+  text: It accepts the push, opens a Dependabot pull request, and emails the security team.
+- id: b
+  text: It automatically rewrites the commit locally using `git filter-repo`.
+- id: c
+  text: It merges the commit and masks the token characters in the GitHub web UI.
+- id: d
+  text: It blocks the push before the commit reaches the repository and displays a remediation message.
+answer:
+- d
+explanation:
+  correct: Push protection intercepts the push before commits reach the repository, blocks the transfer, and prints
+    a message identifying the secret and location so the developer can remove it first.
+  wrong:
+    a: Allowing the push first exposes the secret in repository history before remediation.
+    b: GitHub does not rewrite local client Git history automatically.
+    c: Masking UI text would leave the raw secret stored in Git objects.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

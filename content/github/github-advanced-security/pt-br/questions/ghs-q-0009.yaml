@@ -1,0 +1,30 @@
+id: ghs-q-0009
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma empresa divide responsabilidades entre engenheiros centrais de AppSec, desenvolvedores de
+  repositórios e organization owners durante a remediação de alertas.
+question: Como as responsabilidades costumam se dividir entre essas funções no GitHub?
+options:
+- id: a
+  text: Desenvolvedores configuram a cobrança de toda a organização, enquanto security managers fazem
+    merge de todos os pull requests de funcionalidades.
+- id: b
+  text: Organization owners atribuem funções de governança, security managers fazem triagem de alertas
+    e configuram políticas de segurança, e desenvolvedores remediam os achados no código.
+- id: c
+  text: Security managers têm acesso de escrita para fazer push de código em produção para todos os repositórios
+    sem revisão de código.
+- id: d
+  text: Somente organization owners podem visualizar alertas do Dependabot ou de code scanning em qualquer
+    repositório.
+explanation:
+  correct: Organization owners atribuem a função de security manager; security managers obtêm acesso de
+    leitura aos repositórios além de acesso de escrita a alertas e configurações de segurança; desenvolvedores
+    corrigem o código, as dependências ou os segredos nos pull requests.
+  wrong:
+    a: Security managers não fazem merge de código de funcionalidades, e a administração de cobrança pertence
+      a owners e billing managers.
+    c: A função de security manager concede acesso de leitura ao código do repositório, e não acesso de
+      escrita para enviar alterações de código.
+    d: Security managers e mantenedores de repositório com as permissões adequadas podem visualizar e
+      fazer triagem de alertas.

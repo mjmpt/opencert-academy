@@ -1,0 +1,35 @@
+id: mla2-q-0070
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A startup's vector database and embedding costs tripled over one month because a nightly job re-embedded unchanged PDFs and stored 3072-dimensional float32 vectors in an always-on OpenSearch cluster even though queries are rare."
+question: "Which set of optimizations addresses both embedding computation and vector storage spend?"
+options:
+  - { id: a, text: "Double the OpenSearch instance count and re-embed hourly" }
+  - { id: b, text: "Increase vector dimensions from 3072 to 8192" }
+  - { id: c, text: "Keep unchanged documents out of re-embedding via incremental syncs, evaluate lower-dimensional embeddings or quantization, migrate rare-query indexes to S3 Vectors, and configure AWS Budgets alerts" }
+  - { id: d, text: "Disable AWS Budgets so cost anomalies do not trigger notifications" }
+answer: [c]
+explanation:
+  correct: "Incremental syncs avoid redundant embedding calls, smaller vector dimensions or quantization shrink index footprint, Amazon S3 Vectors removes always-on cluster costs for infrequent queries, and AWS Budgets alerts catch spend spikes early."
+  wrong:
+    a: "Doubling cluster nodes and re-embedding hourly multiplies compute and token bills further."
+    b: "Increasing dimensions expands memory and storage footprint without addressing idle compute."
+    d: "Disabling AWS Budgets removes proactive cost guardrails."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html
+    title: "Working with S3 Vectors and vector buckets"
+    checked: 2026-12-30
+    expect: ["cost-optimized vector storage"]
+  - url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+    title: "k-Nearest Neighbor search in Amazon OpenSearch Service"
+    checked: 2026-12-30
+    expect: ["vector space"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

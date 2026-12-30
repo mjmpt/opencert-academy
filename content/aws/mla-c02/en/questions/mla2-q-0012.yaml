@@ -1,0 +1,31 @@
+id: mla2-q-0012
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A legal technology team wants to customize an Amazon Bedrock foundation model using two separate strategies: first teaching the model proprietary regulatory phrasing from 50,000 unlabeled court filings, and second enforcing strict JSON extraction from 8,000 labeled contract examples."
+question: "How must the training datasets in Amazon S3 be formatted for each Bedrock customization method?"
+options:
+  - { id: a, text: "Parquet binary feature columns for both supervised fine-tuning and continued pre-training" }
+  - { id: b, text: "JSONL files with prompt and completion fields for supervised fine-tuning, and JSONL input text records for continued pre-training" }
+  - { id: c, text: "Unlabeled plain CSV rows for supervised fine-tuning and SQL dump files for continued pre-training" }
+  - { id: d, text: "Single PDF attachments uploaded directly without JSONL extraction" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock supervised fine-tuning requires labeled JSONL records containing prompt and completion pairs, whereas continued pre-training accepts JSONL records containing unlabeled domain text in the input field."
+  wrong:
+    a: "Bedrock model customization jobs consume JSONL training files rather than Parquet tabular files."
+    c: "Supervised fine-tuning requires prompt-completion pairs in JSONL, and continued pre-training does not read raw SQL dumps."
+    d: "Bedrock customization jobs cannot train directly on unparsed PDF files."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model to improve its performance"
+    checked: 2026-12-30
+    expect: ["supervised fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

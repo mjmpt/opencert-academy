@@ -1,0 +1,23 @@
+id: ocif-q-0009
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  あるアプリケーションは現在 1 つの availability domain しか持たない OCI リージョン内で稼働させる
+  必要がありますが、アーキテクチャチームはノード間でのハードウェア障害分離を引き続き求めています。
+question: >
+  単一の availability domain 内で、2 台の Web サーバーが同じ物理ホストハードウェア上で同時に障害を
+  起こすのを防ぐにはどうすればよいですか。
+options:
+  - { id: a, text: "配置境界を選択せずに、両方のインスタンスを同じサブネット内に配置する。" }
+  - { id: b, text: "その availability domain 内の異なる fault domain に 2 台のインスタンスをデプロイする。" }
+  - { id: c, text: "同じ availability domain 内に 2 つの Virtual Cloud Network を作成する。" }
+  - { id: d, text: "availability domain 内の単一の Compute インスタンスに 2 つの VNIC をアタッチする。" }
+explanation:
+  correct: >
+    fault domain は availability domain 内のハードウェアとインフラストラクチャをグループ化するものであり、
+    別々の fault domain に配置されたワークロードは物理サーバー、電源、トップオブラックのスイッチを
+    共有しません。
+  wrong:
+    a: "サブネットは論理的なネットワーク境界であり、物理コンピュートハードウェアを分離しません。"
+    c: "別の VCN を作成しても、availability domain 内の物理ハードウェア分離は保証されません。"
+    d: "1 つのインスタンスに 2 つ目の VNIC を追加しても、ワークロードは単一ホスト上に残るため単一障害点になります。"

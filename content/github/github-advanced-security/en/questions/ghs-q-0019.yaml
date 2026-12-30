@@ -1,0 +1,45 @@
+id: ghs-q-0019
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A secret scanning alert opens after a developer accidentally pushes an active cloud access key to a feature
+  branch and later deletes the branch.
+question: Why must the developer still revoke and rotate the credential even after removing the file in a follow-up
+  commit?
+options:
+- id: a
+  text: Once pushed to GitHub, the credential remains reachable in Git commit history and may already be exposed.
+- id: b
+  text: Deleting a branch automatically triggers GitHub to rotate the key with the cloud provider.
+- id: c
+  text: Secret scanning keeps the alert open forever unless the repository itself is deleted.
+- id: d
+  text: Follow-up commits encrypt all prior Git blob objects retroactively.
+answer:
+- a
+explanation:
+  correct: Once a secret is pushed, anyone with read access or clones may have captured it, and standard follow-up
+    commits leave the credential inside earlier Git history, so revoking and rotating the secret is mandatory.
+  wrong:
+    b: GitHub does not automatically rotate private repository cloud credentials on branch deletion.
+    c: Alerts can be resolved once the secret is revoked, rotated, and handled appropriately.
+    d: Adding a new commit does not encrypt earlier Git commits or blobs.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

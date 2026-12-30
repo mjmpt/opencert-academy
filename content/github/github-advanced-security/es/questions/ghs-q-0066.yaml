@@ -1,0 +1,26 @@
+id: ghs-q-0066
+exam: github-advanced-security
+lang: es
+scenario: 'Una empresa tiene tres niveles de cumplimiento repartidos en 400 repositorios: repositorios
+  públicos de código abierto, herramientas internas estándar y servicios de pago regulados por PCI.'
+question: ¿Cómo debe estructurar el equipo de seguridad el despliegue usando security configurations?
+options:
+- id: a
+  text: Aplicar una única configuración permisiva con todas las funciones deshabilitadas a los 400 repositorios.
+- id: b
+  text: Conceder permisos de propietario de organización a cada desarrollador para que cada equipo elija
+    sus propias herramientas.
+- id: c
+  text: Crear custom security configurations separadas por nivel, aplicarlas a los conjuntos filtrados
+    de repositorios correspondientes y asignar el nivel estándar como predeterminado para nuevos repositorios.
+- id: d
+  text: Gestionar cada repositorio uno por uno únicamente en los ajustes individuales de cada repositorio.
+explanation:
+  correct: Las custom security configurations están diseñadas específicamente para que las organizaciones
+    adapten colecciones diferenciadas de habilitación y cumplimiento por nivel, filtren repositorios para
+    aplicar cada configuración y definan una predeterminada para repositorios recién creados.
+  wrong:
+    a: Deshabilitar todas las funciones deja desprotegidos los repositorios PCI e internos.
+    b: Convertir a cada desarrollador en propietario socava el cumplimiento normativo y el privilegio
+      mínimo.
+    d: La activación manual por repositorio no escala y pasa por alto los repositorios recién creados.

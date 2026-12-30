@@ -1,0 +1,31 @@
+id: mla2-q-0024
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated lender builds a tabular credit-scoring model on 45 structured financial features. Auditors require exact per-applicant feature attribution (reason codes) for every denial alongside high predictive accuracy on tabular data."
+question: "Which modeling approach balances strong tabular accuracy with transparent per-prediction interpretability?"
+options:
+  - { id: a, text: "Train a gradient boosted tree model such as XGBoost paired with SHAP explanations" }
+  - { id: b, text: "Train an ensemble of raw deep autoencoders without feature attribution" }
+  - { id: c, text: "Cluster applicants with unsupervised k-means and deny the smallest cluster" }
+  - { id: d, text: "Fine-tune a 70-billion-parameter decoder LLM to output approval scores" }
+answer: [a]
+explanation:
+  correct: "Gradient boosted decision trees (such as SageMaker XGBoost) excel on structured tabular data and pair natively with SHAP (including SageMaker Clarify) to compute exact per-feature reason codes."
+  wrong:
+    b: "Opaque deep autoencoders without explainability tooling fail audit reason-code requirements."
+    c: "Unsupervised k-means ignores labeled default history and lacks calibrated credit risk probabilities."
+    d: "A 70B LLM adds high cost, latency, and opacity without tabular inductive bias or exact SHAP reason codes."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html
+    title: "Fairness and explainability with SageMaker Clarify"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

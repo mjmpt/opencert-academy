@@ -1,0 +1,29 @@
+id: ghs-q-0012
+exam: github-advanced-security
+lang: es
+scenario: Una organización fintech regulada debe garantizar que todos los repositorios privados recién
+  creados hereden automáticamente Secret Protection y la configuración predeterminada de CodeQL sin que
+  los administradores de cada repositorio puedan deshabilitarlos.
+question: ¿Qué función administrativa aplica estos controles base en todos los repositorios?
+options:
+- id: a
+  text: Archivos `.github/dependabot.yml` a nivel de repositorio copiados manualmente en cada repo.
+- id: b
+  text: Reglas individuales de protección de rama que exigen dos aprobaciones de revisores.
+- id: c
+  text: Una página wiki que enumera los ajustes de seguridad obligatorios para los administradores de
+    repositorios.
+- id: d
+  text: Una custom security configuration aplicada como predeterminada y forzada para repositorios nuevos
+    y existentes.
+explanation:
+  correct: Las custom security configurations agrupan ajustes de habilitación y aplicación forzosa para
+    GitHub Code Security y Secret Protection, pueden aplicarse en repositorios existentes y establecerse
+    como predeterminadas para los nuevos.
+  wrong:
+    a: '`dependabot.yml` configura actualizaciones de paquetes, no la habilitación de Secret Protection
+      ni de CodeQL.'
+    b: La protección de ramas regula comprobaciones de merge en lugar de habilitar funciones de las suites
+      de seguridad.
+    c: La documentación por sí sola no habilita ni hace cumplir técnicamente la configuración de seguridad
+      del repositorio.

@@ -1,0 +1,20 @@
+id: ghs-q-0010
+exam: github-advanced-security
+lang: ja
+scenario: コンプライアンス責任者が、組織リポジトリで delegated bypass が構成されている場合に、デフォルトで push protection のブロックを上書きできるのは誰かを尋ねています。
+question: push protection をバイパスする権限を常に持っている組み込みロールはどれですか？
+options:
+- id: a
+  text: Issue を作成する、リポジトリの読み取りアクセス権を持つすべてのユーザー。
+- id: b
+  text: triage 権限のみが付与された外部コラボレーター。
+- id: c
+  text: 組織のオーナー（organization owners）および security manager ロールが割り当てられたユーザーまたはチーム。
+- id: d
+  text: すべてのエンタープライズリポジトリにおける Dependabot および GitHub Actions ボット。
+explanation:
+  correct: delegated bypass では、バイパスリストに明示的に追加されたチーム、ロール、またはカスタムロールに加えて、組織のオーナーと security managers が常にバイパス権限を持ちます。
+  wrong:
+    a: 読み取り専用ユーザーはコミットのプッシュや push protection のバイパスを実行できません。
+    b: triage 権限のコラボレーターは、明示的なバイパスロールを付与されない限り、コードのプッシュやシークレットバイパスの承認を行えません。
+    d: 自動化ボットはデフォルトで自動バイパスされるのではなく、明示的な免除（exemptions）またはバイパス設定が必要です。

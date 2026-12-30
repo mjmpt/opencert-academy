@@ -1,0 +1,20 @@
+id: ghs-q-0006
+exam: github-advanced-security
+lang: ja
+scenario: 買収に伴い、ある組織は異なる開発チームが管理する 60 のリポジトリに分散した、400 件の未解決かつ高重大度の CodeQL および secret scanning アラートを引き継ぎました。
+question: このシナリオにおいて、security campaigns はどのように組織のリスクを低減しますか？
+options:
+- id: a
+  text: 90 日以上経過したすべてのアラートを自動的に却下し、チームがきれいなバックログから開始できるようにする。
+- id: b
+  text: すべてのアラートが解決されるまで、60 のリポジトリすべてで pull request をブロックする。
+- id: c
+  text: 関連するアラートを重点的な修復バッチにまとめ、セキュリティマネージャーと開発者の間で可視性を共有する。
+- id: d
+  text: すべての CodeQL アラートを Dependabot version update の pull request に変換する。
+explanation:
+  correct: security campaigns を使うと、セキュリティ責任者が緊急の code scanning または secret scanning アラートをグループ化し、開発者と共有して修復目標を設定し、バーンダウンの進捗を共同で追跡できます。
+  wrong:
+    a: キャンペーンは古い脆弱性を無条件に却下するのではなく、修復を調整するためのものです。
+    b: キャンペーンはリポジトリのすべての pull request を凍結するのではなく、優先順位を付けたアラートのバーンダウンを整理します。
+    d: Dependabot が扱うのはパッケージの更新であり、任意の CodeQL ソースコード検出結果ではありません。

@@ -1,0 +1,23 @@
+id: ocif-q-0046
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  FinOps アナリストが、コンパートメント別にグループ化された日次の Compute および Database 支出を確認し、
+  週次レビューのスライド資料向けにグラフと表をエクスポートしたいと考えています。
+question: >
+  インタラクティブなグラフ、フィルタリング、グループ化ディメンション、および CSV または PDF のダウンロードを
+  提供する OCI コスト管理ツールはどれですか。
+options:
+  - { id: a, text: "Security Zones" }
+  - { id: b, text: "Network Load Balancer" }
+  - { id: c, text: "Key Management" }
+  - { id: d, text: "Cost Analysis" }
+explanation:
+  correct: >
+    OCI Cost Analysis を使用すると、コンパートメント、サービス、タグ、または SKU でフィルタリングおよび
+    グループ化されたグラフと表形式レポートを通じて支出傾向を確認し、結果を CSV、PDF、またはグラフ画像として
+    エクスポートできます。
+  wrong:
+    a: "Security Zones は請求分析ではなく、コンパートメントのコンプライアンスポリシーを強制します。"
+    b: "Network Load Balancer はレイヤー 3/レイヤー 4 ネットワークトラフィックを分散します。"
+    c: "Key Management はボールト内の暗号化キーを管理します。"

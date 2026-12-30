@@ -1,0 +1,25 @@
+id: ghs-q-0031
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma desenvolvedora abre um pull request modificando `requirements.txt` para adicionar uma nova
+  biblioteca open source e atualizar dois pacotes transitivos.
+question: Qual visibilidade o GitHub Dependency Review fornece diretamente dentro do pull request?
+options:
+- id: a
+  text: Um rich diff na aba Files Changed mostrando dependências adicionadas, atualizadas ou removidas,
+    tempo desde o lançamento, dependentes, licenças e vulnerabilidades conhecidas.
+- id: b
+  text: Uma comparação de checksum binário compilado de cada imagem de runner do GitHub Actions.
+- id: c
+  text: Uma reescrita completa do histórico do Git removendo versões antigas de `requirements.txt`.
+- id: d
+  text: Um workflow automático de rotação de segredos para tokens de publicação do PyPI.
+explanation:
+  correct: O Dependency Review adiciona uma visualização detalhada na aba Files Changed do pull request
+    resumindo alterações de manifestos e lockfiles (incluindo dependências indiretas), vulnerabilidades
+    conhecidas, datas de lançamento, contagem de dependentes e licenças.
+  wrong:
+    b: O Dependency Review inspeciona manifestos e lockfiles de dependências do projeto, não imagens de
+      VM de runners.
+    c: O Dependency Review nunca reescreve o histórico do Git.
+    d: A rotação de tokens do PyPI não tem relação com diffs de dependências em pull requests.

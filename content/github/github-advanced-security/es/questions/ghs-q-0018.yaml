@@ -1,0 +1,26 @@
+id: ghs-q-0018
+exam: github-advanced-security
+lang: es
+scenario: Un desarrollador que edita un archivo de configuración directamente en el editor web de GitHub
+  intenta guardar un archivo que contiene un token de prueba mientras delegated bypass está activado.
+question: ¿Qué ocurre cuando el desarrollador hace clic en confirmar cambios en el navegador?
+options:
+- id: a
+  text: Las ediciones en la interfaz web omiten push protection automáticamente porque no se ejecutó ningún
+    `git push` desde CLI.
+- id: b
+  text: El editor web guarda el archivo en una rama borrador oculta sin alertar a nadie.
+- id: c
+  text: Push protection bloquea el commit en la interfaz web y delegated bypass permite al desarrollador
+    enviar una solicitud de bypass para aprobación de un revisor.
+- id: d
+  text: GitHub elimina silenciosamente la cadena del secreto y confirma una línea vacía en su lugar.
+explanation:
+  correct: Push protection y delegated bypass también se aplican a archivos creados, editados y subidos
+    directamente en GitHub, permitiendo que los colaboradores sin privilegios envíen una solicitud de
+    bypass que caduca tras 7 días si no se aprueba.
+  wrong:
+    a: GitHub aplica push protection tanto en ediciones y subidas desde la interfaz web como en envíos
+      desde CLI.
+    b: No se crea ningún commit en una rama oculta; el commit se bloquea hasta resolverse o aprobarse.
+    d: GitHub nunca altera silenciosamente el contenido de los archivos durante un commit.

@@ -1,0 +1,49 @@
+id: ghs-q-0035
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization wants its AppSec engineers to receive notifications and triage Dependabot alerts across
+  all 80 repositories without granting them code push rights.
+question: Which organization-level role assignment fulfills this requirement with least privilege?
+options:
+- id: a
+  text: Assign the security manager role to the AppSec team at the organization level.
+- id: b
+  text: Grant every AppSec engineer the Maintain role on all 80 repositories.
+- id: c
+  text: Make all AppSec engineers organization owners.
+- id: d
+  text: Add the AppSec team as outside collaborators with Write access on every repository.
+answer:
+- a
+explanation:
+  correct: The organization security manager role grants read access across all organization repositories plus write
+    access on security alerts and security settings, avoiding unnecessary code write or owner privileges.
+  wrong:
+    b: Maintain grants broad repository management and code push abilities beyond alert triage.
+    c: Organization owner grants full administrative and billing control, violating least privilege.
+    d: Write access allows pushing code changes directly, which exceeds security triage needs.
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0004
+exam: github-advanced-security
+lang: ja
+scenario: プラットフォームチームが、リリース後期の監査による凍結を置き換え、main ブランチにコードが入る前に露出したトークンや脆弱なパッケージを停止する自動チェックを導入したいと考えています。
+question: GitHub セキュリティスイートにおいて、予防優先（prevention-first）のアプローチを表す組み合わせはどれですか？
+options:
+- id: a
+  text: 本番リリース後に四半期ごとに Security Overview のエクスポートを手動で監査する。
+- id: b
+  text: pull request トリガーを設定せず、main ブランチで週次の CodeQL スキャンをスケジュール実行する。
+- id: c
+  text: デプロイタグが公開された後にのみ Dependabot alerts を有効にする。
+- id: d
+  text: コミットに対する push protection と、pull request での dependency review の強制を有効にする。
+explanation:
+  correct: push protection はコミットがリポジトリに到達する前にシークレットをブロックし、dependency review はマージ前の pull request 段階で脆弱な依存関係やポリシー違反の依存関係を検出します。
+  wrong:
+    a: リリース後の四半期監査では、コードがマージされデプロイされたずっと後になってから問題が検出されます。
+    b: 週次の main ブランチスキャンは、マージ前に問題をブロックするのではなくマージ後の事後対応になります。
+    c: デプロイタグ公開後のアラートは、脆弱なパッケージがすでにコードベースに入った後の反応的な対応です。

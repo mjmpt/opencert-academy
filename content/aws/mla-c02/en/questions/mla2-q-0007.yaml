@@ -1,0 +1,32 @@
+id: mla2-q-0007
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A computer vision team is training a multimodal defect classifier on 4 TB of high-resolution product images, inspection audio clips, and JSON label manifests stored in Amazon S3. Training instances previously ran out of local EBS disk space in File mode and idled for 40 minutes while copying files before epoch 1."
+question: "Which two ingestion changes eliminate local EBS disk exhaustion and cut training startup wait times? (Select TWO.)"
+options:
+  - { id: a, text: "Convert every 4 TB image and audio file into a single monolithic CSV text file" }
+  - { id: b, text: "Configure the SageMaker training input channel to use FastFile mode or Pipe mode" }
+  - { id: c, text: "Download the entire 4 TB dataset manually into /tmp inside the training script" }
+  - { id: d, text: "Repackage small images into larger container records such as RecordIO or WebDataset shards in S3" }
+  - { id: e, text: "Disable S3 multipart uploads when staging training artifacts" }
+answer: [b, d]
+explanation:
+  correct: "FastFile and Pipe modes stream objects from Amazon S3 on demand without copying the entire 4 TB dataset to local EBS first, and packing many small image/audio objects into sharded archive files reduces S3 GET request overhead."
+  wrong:
+    a: "Encoding 4 TB of binary images and audio as text CSV inflates size and slows parsing."
+    c: "Downloading 4 TB into /tmp repeats the same local disk exhaustion and startup delay."
+    e: "Disabling multipart uploads slows data staging and fails for objects larger than 5 GB."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

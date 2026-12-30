@@ -1,0 +1,25 @@
+id: ghs-q-0020
+exam: github-advanced-security
+lang: pt-br
+scenario: Durante a triagem de um alerta aberto de secret scanning, um engenheiro confirma que a string
+  correspondida é um token de exemplo fictício usado em fixtures de testes unitários sem nenhum acesso
+  real.
+question: Qual status de resolução documenta esse achado com precisão sem ocultar vazamentos reais?
+options:
+- id: a
+  text: Deixar o alerta aberto indefinidamente para que ele conte contra a conformidade de SLA.
+- id: b
+  text: Marcar o alerta como revoked mesmo que nenhum token de provedor exista.
+- id: c
+  text: Desabilitar o Secret Protection para toda a organização.
+- id: d
+  text: Fechar o alerta como used in tests ou false positive com um comentário explicativo.
+explanation:
+  correct: Fechar correspondências de fixtures que não são de produção como used in tests ou false positive
+    mantém as métricas de alertas precisas enquanto documenta por que nenhuma rotação de credencial foi
+    necessária.
+  wrong:
+    a: Deixar abertos itens confirmados que não são segredos gera fadiga de alertas e distorce relatórios
+      de backlog.
+    b: Marcar uma fixture falsa como revoked deturpa o histórico de remediação de incidentes.
+    c: Desabilitar o Secret Protection remove a cobertura para vazamentos reais de credenciais.

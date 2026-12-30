@@ -1,0 +1,20 @@
+id: ghs-q-0048
+exam: github-advanced-security
+lang: ja
+scenario: '`upload-sarif` ステップに code scanning アラートを公開する権限がないというエラーで、CI の CodeQL スキャンが失敗しました。'
+question: SARIF 結果をアップロードするためにワークフロージョブに必要な最小限の `GITHUB_TOKEN` 権限はどれですか？
+options:
+- id: a
+  text: '`packages: write` と `deployments: write`。'
+- id: b
+  text: リポジトリに対する `admin:org` スコープ。
+- id: c
+  text: '`checks: none` と `contents: write`。'
+- id: d
+  text: '`security-events: write`（プライベートリポジトリでは `contents: read` および `actions: read` と併用）。'
+explanation:
+  correct: 'ワークフローの `permissions` が制限されている場合、code scanning へ SARIF ファイルをアップロードするには `security-events: write`（加えてコードをチェックアウトするための `contents: read` と、プライベートリポジトリでの `actions: read`）が必要です。'
+  wrong:
+    a: パッケージやデプロイの権限では、code scanning の SARIF ファイルアップロードは認可されません。
+    b: '`admin:org` はワークフローの `GITHUB_TOKEN` 権限キーではなく、PAT や OAuth のスコープです。'
+    c: '`contents: write` は SARIF セキュリティイベントのアップロードに必要でも十分でもありません。'

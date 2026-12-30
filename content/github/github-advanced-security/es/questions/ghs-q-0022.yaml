@@ -1,0 +1,26 @@
+id: ghs-q-0022
+exam: github-advanced-security
+lang: es
+scenario: Una empresa de pagos utiliza un formato interno de clave de API que comienza con `pay_live_`
+  seguido de 32 caracteres alfanuméricos, no cubierto por los patrones integrados de socios.
+question: ¿Qué función de Secret Protection permite al equipo de seguridad detectar y bloquear envíos
+  que contengan este formato interno de clave?
+options:
+- id: a
+  text: La configuración de ecosistemas de Dependabot en `.github/dependabot.yml`.
+- id: b
+  text: Paquetes de consultas personalizados de CodeQL escritos en archivos `.ql`.
+- id: c
+  text: Custom patterns definidos con expresiones regulares en los ajustes de Secret Protection.
+- id: d
+  text: Comprobaciones de estado obligatorias de protección de ramas.
+explanation:
+  correct: Los custom patterns en Secret Protection permiten a los administradores definir expresiones
+    regulares (opcionalmente con requisitos previos o posteriores) a nivel de repositorio, organización
+    o empresa para detectar y bloquear formatos internos de secretos.
+  wrong:
+    a: '`dependabot.yml` configura actualizaciones de paquetes, no patrones regex para credenciales.'
+    b: Las consultas de CodeQL analizan la estructura y el flujo de datos del código en lugar de ofrecer
+      secret scanning por regex en el push.
+    d: Las comprobaciones de protección de ramas se ejecutan en pull requests en lugar de definir patrones
+      regex personalizados de secretos.

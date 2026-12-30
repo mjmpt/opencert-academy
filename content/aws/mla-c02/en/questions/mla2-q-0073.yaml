@@ -1,0 +1,31 @@
+id: mla2-q-0073
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect reviews how services authenticate to Amazon Bedrock. Developers want bearer-token simplicity in a microservice instead of SigV4 signing, while compliance forbids static long-lived IAM user credentials in production."
+question: "Which credential option satisfies bearer-token authentication for production while respecting short-lived credential rules?"
+options:
+  - { id: a, text: "Generate a long-term Amazon Bedrock API key backed by a permanent IAM user and commit it to Git" }
+  - { id: b, text: "Embed root account access keys in an environment variable" }
+  - { id: c, text: "Use short-term Amazon Bedrock API keys (valid up to 12 hours, inheriting the IAM principal's permissions) with auto-refresh or standard temporary IAM roles" }
+  - { id: d, text: "Share one personal developer IAM user password across all containers" }
+answer: [c]
+explanation:
+  correct: "Short-term Amazon Bedrock API keys expire within 12 hours (or the session duration), inherit permissions from the calling IAM principal, and are recommended for production over long-term IAM-user-backed keys."
+  wrong:
+    a: "Long-term API keys create a persistent IAM user credential and committing secrets to Git violates security rules."
+    b: "Root account credentials must never be used for application runtime API calls."
+    d: "Sharing IAM user passwords across containers violates least privilege and auditability."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html
+    title: "API keys in Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["short-term", "12 hours", "recommended for production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

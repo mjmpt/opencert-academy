@@ -1,0 +1,49 @@
+id: ghs-q-0056
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization builds a proprietary cryptography wrapper and wants CodeQL to flag any call to legacy
+  weak ciphers inside internal packages alongside standard rules.
+question: How can the team tailor CodeQL detection to this organization-specific risk profile?
+options:
+- id: a
+  text: Add the deprecated function name to Secret Protection custom regex patterns.
+- id: b
+  text: List the internal function inside `.github/dependabot.yml`.
+- id: c
+  text: Switch CodeQL from advanced setup to default setup with no custom configuration.
+- id: d
+  text: Author custom CodeQL queries or packs and reference them in a CodeQL configuration file or advanced workflow.
+answer:
+- d
+explanation:
+  correct: Teams tailor CodeQL detection to domain-specific risks by writing custom CodeQL queries (`.ql` packs)
+    and referencing them via `queries` in a `.github/codeql/codeql-config.yml` or advanced workflow.
+  wrong:
+    a: Secret Protection custom patterns match credential strings rather than semantic API calls across code.
+    b: '`dependabot.yml` controls package update PRs, not static code analysis rules.'
+    c: Default setup uses GitHub-managed suites rather than custom `.ql` packs.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/custom-patterns/defining-custom-patterns-for-secret-scanning
+  title: Defining custom patterns for secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - defining custom patterns with regular expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,54 @@
+# Oracle University, exam 1Z0-1085-26. Facts read on 2026-12-30 from the official
+# exam topics PDF (MyLearn API) and the Oracle Japan certification list (1Z0-1085-26-JPN).
+# The official PDF omits topic percentage weights, so weights stay "not stated".
+exams:
+  - id: oracle-1z0-1085-26
+    vendor: Oracle
+    name: "Oracle Cloud Infrastructure Foundations Associate"
+    code: 1Z0-1085-26
+    version: "validated against Oracle Cloud Infrastructure 2026"
+    target_for_content: true
+    archetype: cloud-ops
+    exam_languages: [en, ja]
+    language_notes: "English and Japanese (1Z0-1085-26-JPN) confirmed on Oracle pages. Portuguese is not confirmed for the 2026 Foundations exam."
+    question_count: "40"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "65%"
+    aliases: ["OCI Foundations Associate", "OCI Foundations", "1Z0-1085-26", "Oracle Cloud Infrastructure Foundations Associate 2026"]
+    practice: { questions: 40, minutes: 60, scale_min: 0, scale_max: 100, pass: 65 }
+    price_usd: "to confirm (Oracle MyLearn offers the Foundations exam free; 1Z0-1085-26-JPN is listed as free)"
+    retirement: not stated
+    level: fundamentals
+    checked: 2026-12-30
+    sources:
+      - https://mylearn.oracle.com/api/ekit/public?file=ohr/DL/1Z0-1085-26_OCI_Foundations_Associate_Exam_Topics.pdf&targetbucket=mylearn
+      - https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-foundations-associate-1z0-1085-26/162235/274068
+    notes: "Entry-level OCI credential. No hands-on technical experience required and not a prerequisite for other OCI certifications. Topic weights are not stated in the official 2026 PDF."
+    domains:
+      - id: ocif-1
+        name: "Getting Started with OCI"
+        weight: "not stated"
+        objectives:
+          - { id: ocif-1.1, name: "Explore OCI Distributed Cloud" }
+          - { id: ocif-1.2, name: "Understand OCI Regions and Availability Domains" }
+      - id: ocif-2
+        name: "Core OCI Services"
+        weight: "not stated"
+        objectives:
+          - { id: ocif-2.1, name: "Explain OCI Compute services" }
+          - { id: ocif-2.2, name: "Explain OCI Networking services" }
+          - { id: ocif-2.3, name: "Explain OCI Storage services" }
+      - id: ocif-3
+        name: "Security Services"
+        weight: "not stated"
+        objectives:
+          - { id: ocif-3.1, name: "Understand OCI Shared Security model" }
+          - { id: ocif-3.2, name: "Explain OCI Security services" }
+          - { id: ocif-3.3, name: "Describe OCI Identity and Access Management services" }
+      - id: ocif-4
+        name: "Governance and Administration"
+        weight: "not stated"
+        objectives:
+          - { id: ocif-4.1, name: "Discuss OCI pricing model" }
+          - { id: ocif-4.2, name: "Outline OCI cost management tools" }

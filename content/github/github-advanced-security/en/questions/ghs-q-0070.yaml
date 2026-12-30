@@ -1,0 +1,46 @@
+id: ghs-q-0070
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization owner creates a `secops-core` team and assigns it the organization security manager role.
+question: Which combination of permissions does `secops-core` receive across all repositories in the organization?
+options:
+- id: a
+  text: Write access to all repository code and permission to delete repositories.
+- id: b
+  text: Billing management rights with zero access to security alerts.
+- id: c
+  text: Read access on all repositories, write access on all security alerts, and permission to configure organization
+    and repository security feature settings.
+- id: d
+  text: Access only to public repositories created by `secops-core` members.
+answer:
+- c
+explanation:
+  correct: The security manager role grants read access to all repositories in the organization, write access on
+    all security alerts, and the ability to enable, disable, and configure security features at organization and
+    repository levels.
+  wrong:
+    a: Security managers do not gain code write or repository deletion rights from the role.
+    b: The role specifically grants alert and security configuration access, not billing admin.
+    d: The role covers all organization repositories (public, private, and internal), not just member-created public
+      repos.
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

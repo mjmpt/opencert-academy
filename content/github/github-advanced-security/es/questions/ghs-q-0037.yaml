@@ -1,0 +1,28 @@
+id: ghs-q-0037
+exam: github-advanced-security
+lang: es
+scenario: Un ingeniero de seguridad evalúa si usar el motor nativo CodeQL de GitHub o mantener un analizador
+  estático comercial existente que ya corre en Jenkins.
+question: ¿Cómo admite GitHub Code Security tanto las herramientas nativas como los análisis estáticos
+  de terceros?
+options:
+- id: a
+  text: Solo los resultados de CodeQL pueden aparecer en la pestaña Security de GitHub; los de terceros
+    deben quedarse en Jenkins.
+- id: b
+  text: GitHub admite el análisis nativo con CodeQL y también puede ingerir salidas SARIF 2.1.0 de escáneres
+    de terceros en la misma vista de alertas de code scanning.
+- id: c
+  text: Los escáneres de terceros deben convertir sus binarios en archivos de consulta `.ql` antes de
+    ejecutarse.
+- id: d
+  text: Ejecutar un escáner de terceros deshabilita automáticamente secret scanning y Dependabot.
+explanation:
+  correct: Code scanning admite el motor CodeQL de GitHub (mediante default setup o advanced setup) y
+    también acepta archivos SARIF 2.1.0 de herramientas de terceros para que todas las alertas aparezcan
+    juntas en la vista de seguridad del repositorio.
+  wrong:
+    a: Los escáneres de terceros pueden subir archivos SARIF para mostrar los hallazgos de forma nativa
+      junto a las alertas de CodeQL.
+    c: Los escáneres de terceros emiten JSON SARIF en lugar de convertir reglas a archivos `.ql` de CodeQL.
+    d: Las integraciones de code scanning de terceros operan junto con secret scanning y Dependabot.

@@ -1,0 +1,20 @@
+id: ghs-q-0049
+exam: github-advanced-security
+lang: ja
+scenario: ジュニアエンジニアが GitHub のセキュリティアラート内に CVE と CWE の両方の識別子があるのを見て、トリアージ時にそれらがどう異なるかを質問しています。
+question: GitHub のアラート全体において、CVE と CWE の識別子はどのように補完し合いますか？
+options:
+- id: a
+  text: CVE は抽象的なコーディング上の弱点タイプを分類し、CWE は特定のベンダーパッケージリリースバージョンを追跡する。
+- id: b
+  text: CVE は製品やパッケージにおける特定の公開済み脆弱性を識別し、CWE は基盤となるソフトウェアの弱点パターンを分類する。
+- id: c
+  text: CVE と CWE はどちらも GitHub 独自の社内チケット番号である。
+- id: d
+  text: CVE は漏えいした API キーのみに適用され、CWE は Git ブランチのみに適用される。
+explanation:
+  correct: CVE (Common Vulnerabilities and Exposures) はソフトウェアコンポーネントで公開された特定の脆弱性を一意に識別し（Dependabot や GitHub Security Advisories で一般的）、CWE (Common Weakness Enumeration) は根本的な弱点カテゴリ（CodeQL アラートにおける CWE-89 SQL インジェクションなど）を分類します。
+  wrong:
+    a: 定義が逆です。CVE が特定の公開済み脆弱性を示し、CWE が弱点カテゴリを示します。
+    c: CVE と CWE はどちらも外部（MITRE、NVD、CNA）で管理されている業界全体の標準識別子です。
+    d: CVE も CWE も、漏えいした API キーや Git ブランチ固有のものではありません。

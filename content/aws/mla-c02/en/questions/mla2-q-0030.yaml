@@ -1,0 +1,31 @@
+id: mla2-q-0030
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During training of a deep neural classifier on SageMaker, training loss steadily drops from 1.20 to 0.04 by epoch 25, while validation loss reaches a minimum of 0.38 at epoch 9 and then climbs to 0.91 by epoch 25."
+question: "What phenomenon is occurring and which combination of fixes addresses it?"
+options:
+  - { id: a, text: "Underfitting; increase network depth and remove all regularization" }
+  - { id: b, text: "Overfitting; enable early stopping around epoch 9 and add L2 weight decay or dropout" }
+  - { id: c, text: "Gradient explosion; increase the learning rate by 10x" }
+  - { id: d, text: "Label leakage; shuffle the validation split into the training split" }
+answer: [b]
+explanation:
+  correct: "Falling training loss paired with rising validation loss after epoch 9 is classic overfitting. Early stopping restores the best epoch 9 checkpoint, while L2 regularization or dropout constrains model capacity."
+  wrong:
+    a: "Underfitting presents as high error on both training and validation splits, not 0.04 training loss."
+    c: "Gradient explosion causes NaN or spiking training loss rather than smooth convergence to 0.04."
+    d: "Mixing validation rows into training creates data leakage and makes evaluation invalid."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html
+    title: "Automatic model tuning with SageMaker AI"
+    checked: 2026-12-30
+    expect: ["hyperparameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

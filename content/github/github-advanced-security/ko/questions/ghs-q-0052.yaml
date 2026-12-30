@@ -1,0 +1,20 @@
+id: ghs-q-0052
+exam: github-advanced-security
+lang: ko
+scenario: 보안 관리자가 30개 repository에 걸친 엔지니어링 스쿼드들이 스프린트 종료 전까지 모든 미해결 high-severity cross-site scripting(XSS) CodeQL 알림을 해결하도록 하려 합니다.
+question: 보안 관리자가 해당 특정 알림들을 마감일과 함께 묶고 팀 진행 현황을 추적할 수 있게 해 주는 GitHub 기능은 무엇입니까?
+options:
+- id: a
+  text: '`.github/dependabot.yml`의 Dependabot version update groups'
+- id: b
+  text: custom secret scanning pattern dry runs
+- id: c
+  text: SPDX SBOM repository 다운로드
+- id: d
+  text: Security Overview에서 생성하는 security campaigns
+explanation:
+  correct: security campaigns를 사용하면 보안 리더가 여러 repository에 걸쳐 필터링된 code scanning 또는 시크릿 알림을 그룹화하고, 관리자를 지정하며, 마감일을 설정해 개발자와 함께 해결 소진 현황을 추적할 수 있습니다.
+  wrong:
+    a: '`dependabot.yml`은 repository 간 CodeQL 알림 캠페인이 아니라 패키지 업그레이드 PR을 관리합니다.'
+    b: custom pattern dry run은 게시 전에 시크릿 정규식을 테스트합니다.
+    c: SBOM 내보내기는 XSS 해결 스프린트를 조율하는 것이 아니라 종속성을 문서화합니다.

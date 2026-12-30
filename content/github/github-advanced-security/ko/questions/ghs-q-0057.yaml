@@ -1,0 +1,20 @@
+id: ghs-q-0057
+exam: github-advanced-security
+lang: ko
+scenario: 보안 엔지니어가 custom secret pattern은 단위 테스트의 무해한 UUID에서 알림을 발생시키고, CodeQL 스캔은 생성된 vendor 파일을 스캔하는 데 15분을 소비하는 것을 발견했습니다.
+question: 실제 탐지 범위를 희생하지 않으면서 두 도구 모두에서 오탐을 줄이는 최적화 쌍은 무엇입니까?
+options:
+- id: a
+  text: 모든 기본 브랜치에서 Secret Protection과 Code Security를 모두 비활성화합니다.
+- id: b
+  text: 접두사/접미사 제약 조건이나 경로 제외로 custom secret pattern을 개선하고, 생성된 vendor 디렉터리에 대해 CodeQL 구성에서 `paths-ignore`를 사용합니다.
+- id: c
+  text: 생성된 vendor 디렉터리를 GitHub Actions secrets로 옮깁니다.
+- id: d
+  text: 모든 단위 테스트를 빈 파일로 대체하고 lockfile을 삭제합니다.
+explanation:
+  correct: 'custom secret pattern은 추가 일치 요구 조건(예: 시작/끝 구분 기호 또는 주변 맥락)과 dry-run 조정을 지원하며, CodeQL 구성은 vendored 또는 생성된 디렉터리를 제외하기 위해 `paths-ignore`를 지원합니다.'
+  wrong:
+    a: 기본 브랜치 전체에서 탐지를 비활성화하면 보안 가시성이 사라집니다.
+    c: GitHub Actions secrets는 소스나 vendor 디렉터리가 아니라 파이프라인 자격 증명을 저장합니다.
+    d: 단위 테스트와 lockfile을 삭제하면 테스트와 재현 가능한 빌드가 깨집니다.

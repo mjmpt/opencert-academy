@@ -1,0 +1,20 @@
+id: ghs-q-0002
+exam: github-advanced-security
+lang: ja
+scenario: あるスタートアップ企業が、Advanced Security ライセンスを割り当てていない GitHub Enterprise Cloud 組織内で、オープンソースの SDK リポジトリ（パブリック）と社内の課金マイクロサービス（プライベート）の両方をホストしています。
+question: GitHub Code Security や GitHub Secret Protection を購入せずに、チームがプライベートリポジトリ上で実行できるセキュリティ機能はどれですか？
+options:
+- id: a
+  text: プライベートリポジトリの pull request 全体に対する CodeQL code scanning。
+- id: b
+  text: プライベートな pull request 上での Dependency review のリッチ diff とライセンスチェック。
+- id: c
+  text: 既知の脆弱なパッケージを対象とした Dependency graph と Dependabot alerts。
+- id: d
+  text: secret scanning の custom patterns と push protection の delegated bypass。
+explanation:
+  correct: Dependency graph、Dependabot alerts、Dependabot security updates、およびセキュリティポリシーは、Advanced Security を購入しなくても、すべての GitHub プランでパブリックとプライベートの両方のリポジトリで利用できます。
+  wrong:
+    a: 組織のプライベートリポジトリで code scanning を利用するには GitHub Code Security が必要です。
+    b: 組織のプライベートリポジトリで dependency review を利用するには GitHub Code Security が必要です。
+    d: プライベートリポジトリで custom patterns や delegated bypass を利用するには GitHub Secret Protection が必要です。

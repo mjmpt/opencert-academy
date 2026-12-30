@@ -1,0 +1,20 @@
+id: ghs-q-0074
+exam: github-advanced-security
+lang: ja
+scenario: DevSecOps チームが新しく買収した GitHub 組織のオンボーディングを自動化しており、プログラムによって security configurations を作成し、リポジトリにアタッチして、アラート件数を監査する必要があります。
+question: 大規模環境における GitHub Security 設定とアラートの管理をサポートする自動化インターフェースはどれですか？
+options:
+- id: a
+  text: '`docs.github.com` への FTP ファイル転送。'
+- id: b
+  text: GitHub-hosted Actions ランナーへの SSH ターミナルアクセスのみ。
+- id: c
+  text: code security configurations、code scanning、secret scanning、および Dependabot alerts 向けの GitHub REST API エンドポイント。
+- id: d
+  text: 開発者のノート PC 上のローカル `.git/hooks/pre-commit` ファイルのリモート編集。
+explanation:
+  correct: GitHub は、組織の security configurations を管理する（設定の作成、更新、リポジトリへのアタッチ）ため、および code scanning、secret scanning、Dependabot alerts を読み取り・更新するための REST API エンドポイントを提供しています。
+  wrong:
+    a: GitHub の設定自動化は FTP ではなく、認証された HTTPS の REST および GraphQL API を使用します。
+    b: Actions ランナーのシェルは組織レベルの security configurations を管理するものではありません。
+    d: クライアントのローカル Git フックは集中管理されておらず、GitHub 組織の API とは無関係です。

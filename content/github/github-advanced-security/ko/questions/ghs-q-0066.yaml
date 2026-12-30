@@ -1,0 +1,20 @@
+id: ghs-q-0066
+exam: github-advanced-security
+lang: ko
+scenario: 한 엔터프라이즈는 400개 repository에 걸쳐 public 오픈 소스 repo, 표준 내부 도구, PCI 규제 결제 서비스라는 세 가지 컴플라이언스 등급을 가지고 있습니다.
+question: 보안 팀은 security configurations를 사용해 롤아웃을 어떻게 구조화해야 합니까?
+options:
+- id: a
+  text: 400개 repository 모두에 모든 기능이 비활성화된 단일 허용 구성을 적용합니다.
+- id: b
+  text: 각 스쿼드가 도구를 직접 선택하도록 모든 개발자에게 organization owner 권한을 부여합니다.
+- id: c
+  text: 등급별로 별도의 custom security configurations를 만들어 일치하는 필터링된 repository 집합에 적용하고, 신규 repository의 기본값으로는 표준 등급을 할당합니다.
+- id: d
+  text: 개별 repository 설정에서만 모든 repository를 하나씩 관리합니다.
+explanation:
+  correct: custom security configurations는 조직이 컴플라이언스 등급별로 서로 다른 활성화 및 강제 설정 모음을 조정하고, repository를 필터링해 각 구성을 적용하며, 새로 생성되는 repository의 기본값을 설정할 수 있도록 특별히 설계되었습니다.
+  wrong:
+    a: 모든 기능을 비활성화하면 PCI 및 내부 repository가 보호되지 않은 상태로 남습니다.
+    b: 모든 개발자를 owner로 만들면 컴플라이언스 강제와 최소 권한 원칙이 훼손됩니다.
+    d: repository별 수동 전환은 확장되지 않으며 새로 생성되는 repository를 놓칩니다.

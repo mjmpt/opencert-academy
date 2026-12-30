@@ -1,0 +1,20 @@
+id: ghs-q-0047
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティエンジニアが、重要な認証サービスにおいて、デフォルトの高精度ルールセットを超えた追加の実験的ルールおよび確度がやや低いセキュリティルールも CodeQL に検出させたいと考えています。
+question: より広い CodeQL ルールカバレッジを有効にする設定変更はどれですか？
+options:
+- id: a
+  text: デフォルトスイートの代わりに `security-extended`（または `security-and-quality`）スイートを使用するよう `queries` オプションを構成する。
+- id: b
+  text: '`dependabot.yml` で Dependabot の `versioning-strategy: increase` を有効にする。'
+- id: c
+  text: 'CodeQL ワークフロージョブで `permissions: contents: write` を設定する。'
+- id: d
+  text: SARIF 2.1.0 から SPDX JSON エクスポートに切り替える。
+explanation:
+  correct: 'CodeQL のワークフローまたは設定で `queries: security-extended`（または `security-and-quality`）を指定すると、デフォルトの高精度クエリを超えて解析範囲が拡張され、追加のセキュリティパターンを検出できます。'
+  wrong:
+    b: Dependabot のバージョニング戦略はパッケージ更新 PR に適用されるものであり、CodeQL クエリスイートには影響しません。
+    c: '`contents: write` を付与するとジョブ権限が不必要に高まり、クエリスイートも変更されません。'
+    d: SPDX は SBOM フォーマットであり、CodeQL クエリ設定ではありません。

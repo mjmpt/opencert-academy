@@ -1,0 +1,28 @@
+id: ghs-q-0033
+exam: github-advanced-security
+lang: es
+scenario: Un monorepo en Python recibe cada lunes por la mañana 25 pull requests separados de Dependabot,
+  saturando los runners de CI y a los revisores.
+question: ¿Cómo puede el equipo configurar `.github/dependabot.yml` para reducir la rotación de pull requests
+  manteniendo las dependencias actualizadas?
+options:
+- id: a
+  text: Eliminar `.github/dependabot.yml` y deshabilitar el dependency graph.
+- id: b
+  text: Usar `groups` y reglas de programación en `.github/dependabot.yml` para agrupar actualizaciones
+    de paquetes relacionadas en menos pull requests.
+- id: c
+  text: Convertir las alertas de Dependabot en cargas SARIF para omitir las comprobaciones de CI.
+- id: d
+  text: 'Establecer `open-pull-requests-limit: 0` para actualizaciones de seguridad mientras se mantienen
+    desactivadas las alertas.'
+explanation:
+  correct: En `.github/dependabot.yml`, `groups` permite combinar actualizaciones de paquetes coincidentes
+    (por ejemplo actualizaciones menores o de parche, o grupos por ecosistema) en un único pull request
+    con una programación definida, reduciendo la carga de CI y revisión.
+  wrong:
+    a: Eliminar `dependabot.yml` deshabilita las actualizaciones de versión y pierde el mantenimiento
+      proactivo de dependencias.
+    c: Las actualizaciones de Dependabot no se convierten en archivos SARIF para saltar CI.
+    d: Establecer el límite en cero detiene los pull requests de actualización en lugar de agruparlos
+      ordenadamente.

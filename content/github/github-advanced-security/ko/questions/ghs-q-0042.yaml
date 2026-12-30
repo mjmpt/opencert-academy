@@ -1,0 +1,20 @@
+id: ghs-q-0042
+exam: github-advanced-security
+lang: ko
+scenario: C++ 임베디드 프로젝트는 표준 GitHub-hosted runner에서 실행할 수 없는 크로스 컴파일러 환경 변수와 사용자 지정 Docker 툴체인을 필요로 합니다.
+question: 팀이 기존 빌드 환경 내부에서 CodeQL을 실행할 수 있도록 해 주는 Code Security 배포 모델은 무엇입니까?
+options:
+- id: a
+  text: 사용자 지정 없이 advanced setup에서 default setup으로 전환합니다.
+- id: b
+  text: 'C++용 `build-mode: none`을 사용해 `pull_request` 이벤트에서만 CodeQL을 실행합니다.'
+- id: c
+  text: 외부 CI/Docker 툴체인에 CodeQL CLI를 설치하고 실행(`database create`, `database analyze`)한 뒤 결과 SARIF 파일을 GitHub에 업로드합니다.
+- id: d
+  text: CodeQL을 Dependabot security updates로 대체합니다.
+explanation:
+  correct: 빌드에 특수한 외부 툴체인이나 runner가 필요한 경우, 팀은 외부 CI 환경에서 CodeQL CLI를 직접 실행해 데이터베이스를 생성 및 분석한 다음 SARIF 출력을 GitHub code scanning에 업로드합니다.
+  wrong:
+    a: default setup은 표준 GitHub Actions 자동화를 사용하므로 임의의 비공개 외부 CI 빌드 툴체인을 주입할 수 없습니다.
+    b: 기본 `none` 빌드 모드는 전체 빌드 관찰이 필요한 사용자 지정 C++ 크로스 컴파일러 툴체인을 대체하지 못합니다.
+    d: Dependabot은 정적 C++ 소스 분석을 수행하지 않고 패키지 종속성을 검사합니다.

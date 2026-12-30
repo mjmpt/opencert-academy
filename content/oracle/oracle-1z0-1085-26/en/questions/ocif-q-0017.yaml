@@ -1,0 +1,37 @@
+id: ocif-q-0017
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An existing production VCN is running out of available private IPv4 addresses in its
+  original CIDR block, and the networking team wants to expand address space without
+  rebuilding subnets already in use.
+question: >
+  What capability does OCI VCN and Subnet Management provide for this requirement?
+options:
+  - { id: a, text: "CIDR blocks are immutable after creation, so the team must delete and recreate the VCN." }
+  - { id: b, text: "Only public IPv4 ranges can be added to a VCN after launch." }
+  - { id: c, text: "You can add IPv4 CIDR blocks or IPv6 prefixes to an existing VCN." }
+  - { id: d, text: "Adding address ranges moves the VCN automatically into a different region." }
+answer: [c]
+explanation:
+  correct: >
+    OCI VCN management supports updating an existing VCN by adding IPv4 CIDR blocks or IPv6
+    prefixes without deleting and recreating the network.
+  wrong:
+    a: "OCI lets administrators add IP address ranges to an existing VCN without recreating it."
+    b: "Private IPv4 CIDR blocks and IPv6 prefixes can be added to an existing VCN."
+    d: "Expanding CIDR ranges does not change the VCN's home region."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingVCNs.htm
+    title: "VCN and Subnet Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["vcn and subnet management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

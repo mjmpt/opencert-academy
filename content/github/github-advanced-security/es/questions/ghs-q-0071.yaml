@@ -1,0 +1,28 @@
+id: ghs-q-0071
+exam: github-advanced-security
+lang: es
+scenario: Un arquitecto de seguridad empresarial quiere definir un límite a nivel de empresa para que
+  los propietarios individuales de organizaciones no puedan deshabilitar push protection ni conceder bypass
+  sin restricciones de secretos.
+question: ¿Cómo aplican los límites de gobernanza las políticas de seguridad empresariales y los roles
+  personalizados?
+options:
+- id: a
+  text: Las políticas a nivel empresarial y las security configurations bloqueadas imponen la habilitación
+    base de funciones, mientras que delegated bypass restringe quién puede aprobar excepciones de push
+    protection.
+- id: b
+  text: Los mantenedores de repositorio anulan las políticas empresariales mediante entradas en `.gitignore`.
+- id: c
+  text: 'Establecer `status: draft` en `README.md` pausa la herencia de políticas empresariales.'
+- id: d
+  text: Deshabilitar Security Overview elimina los límites de cumplimiento empresarial.
+explanation:
+  correct: Las políticas y configuraciones de seguridad empresariales y de organización establecen líneas
+    base obligatorias que los ámbitos inferiores no pueden deshabilitar cuando están impuestas, y delegated
+    bypass restringe las aprobaciones de excepciones a roles o equipos designados.
+  wrong:
+    b: '`.gitignore` solo ignora archivos locales sin seguimiento y no puede anular la gobernanza de seguridad
+      empresarial.'
+    c: El contenido de `README.md` no tiene ningún efecto en la aplicación de seguridad de GitHub.
+    d: Security Overview es una herramienta de visibilidad y no deshabilita ni altera límites empresariales.

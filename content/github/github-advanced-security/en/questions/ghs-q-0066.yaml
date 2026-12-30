@@ -1,0 +1,51 @@
+id: ghs-q-0066
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'An enterprise has three compliance tiers across 400 repositories: public open-source repos, standard
+  internal tools, and PCI-regulated payment services.'
+question: How should the security team structure rollout using security configurations?
+options:
+- id: a
+  text: Apply a single permissive configuration with all features disabled to all 400 repositories.
+- id: b
+  text: Grant every developer organization owner permissions so each squad chooses its own tools.
+- id: c
+  text: Create separate custom security configurations per tier, apply them to matching filtered repository sets,
+    and assign the standard tier as default for new repositories.
+- id: d
+  text: Manage every repository one by one in individual repository settings only.
+answer:
+- c
+explanation:
+  correct: Custom security configurations are designed specifically so organizations can tailor distinct collections
+    of enablement and enforcement settings per compliance tier, filter repositories to apply each configuration,
+    and set a default for newly created repositories.
+  wrong:
+    a: Disabling all features leaves PCI and internal repositories unprotected.
+    b: Making every developer an owner undermines compliance enforcement and least privilege.
+    d: Manual per-repository toggling fails to scale and misses newly created repositories.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

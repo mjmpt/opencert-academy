@@ -1,0 +1,27 @@
+id: ghs-q-0061
+exam: github-advanced-security
+lang: es
+scenario: Un responsable de seguridad de plataforma quiere medir en qué medida la organización de ingeniería
+  desplaza la seguridad a la izquierda en los flujos de desarrolladores antes de fusionar código.
+question: ¿Qué trío de controles de GitHub actúa directamente antes de que el código o las dependencias
+  entren en la rama protegida?
+options:
+- id: a
+  text: Exportaciones mensuales de SBOM, archivos CSV trimestrales de Security Overview y pruebas de penetración
+    posteriores al lanzamiento.
+- id: b
+  text: Push protection en git push, Dependency Review en pull requests y análisis de CodeQL en pull requests.
+- id: c
+  text: Únicamente plantillas de issues, wikis de repositorios y firmas de etiquetas de lanzamiento.
+- id: d
+  text: Archivar repositorios inactivos y eliminar protecciones de ramas.
+explanation:
+  correct: Push protection bloquea secretos antes de que los commits lleguen a GitHub, Dependency Review
+    señala paquetes inseguros o no permitidos en pull requests y los análisis de CodeQL en PR detectan
+    fallos de código antes del merge.
+  wrong:
+    a: Las auditorías posteriores al lanzamiento y las exportaciones periódicas son controles tardíos
+      cuando el código ya ha aterrizado.
+    c: Las wikis y plantillas de issues no analizan commits, paquetes ni diferencias de código antes del
+      merge.
+    d: Eliminar protecciones de ramas debilita el control previo al merge.

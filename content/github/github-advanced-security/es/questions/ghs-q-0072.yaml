@@ -1,0 +1,29 @@
+id: ghs-q-0072
+exam: github-advanced-security
+lang: es
+scenario: Una empresa quiere que los desarrolladores sénior de un equipo de producto clasifiquen y descarten
+  alertas de CodeQL solo dentro de sus cinco repositorios de producto, sin ver el código fuente del resto
+  de la organización.
+question: ¿Por qué el administrador debe evitar asignar el rol de security manager de la organización
+  a esos desarrolladores del equipo?
+options:
+- id: a
+  text: El rol de security manager impide que los usuarios vean alertas de CodeQL.
+- id: b
+  text: El rol de security manager revoca su acceso de escritura existente en sus propios cinco repositorios.
+- id: c
+  text: Los security managers no pueden descartar alertas de CodeQL.
+- id: d
+  text: El rol de security manager de la organización otorga acceso de lectura a todos los repositorios
+    y acceso de escritura a todas las alertas de seguridad en toda la organización; en su lugar deben
+    usarse roles personalizados o con alcance de repositorio.
+explanation:
+  correct: Asignar el rol de security manager a nivel de organización concede acceso de lectura en todos
+    los repositorios de la organización. Para limitar la gestión de alertas a cinco repositorios concretos,
+    asigna un rol personalizado a nivel de repositorio con permisos de alertas de seguridad solo en esos
+    repositorios.
+  wrong:
+    a: Los security managers pueden ver y gestionar alertas de CodeQL en toda la organización.
+    b: El rol añade permisos sobre el acceso existente al repositorio en lugar de quitar el acceso de
+      escritura.
+    c: Los security managers tienen acceso de escritura sobre alertas de seguridad, incluido descartarlas.

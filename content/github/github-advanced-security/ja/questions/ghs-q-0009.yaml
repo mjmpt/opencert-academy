@@ -1,0 +1,20 @@
+id: ghs-q-0009
+exam: github-advanced-security
+lang: ja
+scenario: あるエンタープライズ企業では、アラート修復の際に中央の AppSec エンジニア、リポジトリ開発者、および組織のオーナー（organization owners）の間で役割を分担しています。
+question: GitHub において、これらのロール間で責任は通常どのように分担されますか？
+options:
+- id: a
+  text: 開発者が組織全体の課金を設定し、security managers がすべての機能 pull request をマージする。
+- id: b
+  text: 組織のオーナーがガバナンスロールを割り当て、security managers がアラートのトリアージとセキュリティポリシー設定を行い、開発者がコード内の検出事項を修復する。
+- id: c
+  text: security managers は、コードレビューなしで本番コードをすべてのリポジトリにプッシュできる書き込み権限を持つ。
+- id: d
+  text: どのリポジトリでも Dependabot や code scanning のアラートを閲覧できるのは組織のオーナーのみである。
+explanation:
+  correct: 組織のオーナーは security manager ロールを割り当てます。security managers はリポジトリへの読み取りアクセスに加えてセキュリティアラートとセキュリティ設定への書き込みアクセスを取得し、開発者は pull request で基盤となるコード、依存関係、またはシークレットを修正します。
+  wrong:
+    a: security managers は機能コードのマージを行わず、課金管理はオーナーおよび billing managers の担当です。
+    c: security manager ロールが付与するのはリポジトリコードへの読み取りアクセスであり、コード変更をプッシュする書き込みアクセスではありません。
+    d: security managers や適切な権限を持つリポジトリメンテナーも、アラートの閲覧およびトリアージを行えます。

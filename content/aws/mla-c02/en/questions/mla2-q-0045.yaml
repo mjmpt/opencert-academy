@@ -1,0 +1,36 @@
+id: mla2-q-0045
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fintech team deploys two workloads: first, a fine-tuned Amazon Bedrock foundation model requiring guaranteed tokens-per-minute throughput during market open; second, a SageMaker endpoint chaining a custom preprocessor container and a PyTorch predictor container behind one HTTPS endpoint."
+question: "Which two deployment configurations satisfy both workload requirements? (Select TWO.)"
+options:
+  - { id: a, text: "Deploy the fine-tuned Bedrock model exclusively via Batch Inference for synchronous market-open API calls" }
+  - { id: b, text: "Run the preprocessor inside SageMaker Serverless Inference and expect Provisioned Throughput guarantees on Bedrock On-Demand" }
+  - { id: c, text: "Host the Bedrock fine-tuned model on an unencrypted public EC2 t3.micro instance" }
+  - { id: d, text: "Purchase Provisioned Throughput on Amazon Bedrock for the fine-tuned model" }
+  - { id: e, text: "Configure a SageMaker inference pipeline (serial multi-container endpoint) for the preprocessor and PyTorch predictor" }
+answer: [d, e]
+explanation:
+  correct: "Amazon Bedrock custom fine-tuned models require Provisioned Throughput for dedicated guaranteed tokens-per-minute serving, and a SageMaker inference pipeline links preprocessing and model containers sequentially on one endpoint."
+  wrong:
+    a: "Batch Inference is asynchronous via S3 and cannot serve synchronous real-time API traffic."
+    b: "On-Demand Bedrock does not serve custom fine-tuned models with guaranteed reserved throughput."
+    c: "Bedrock fine-tuned models are hosted within Bedrock via Provisioned Throughput, not downloaded to t3.micro EC2."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model to improve its performance"
+    checked: 2026-12-30
+    expect: ["amazon bedrock"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+    title: "Deploy models for inference"
+    checked: 2026-12-30
+    expect: ["deploy models for inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

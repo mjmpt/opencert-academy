@@ -1,0 +1,36 @@
+id: ocif-q-0007
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An engineer is documenting resource scope rules before automating network and server builds
+  in a new OCI tenancy.
+question: >
+  Which pairing accurately reflects regional versus availability-domain resource scope in OCI?
+options:
+  - { id: a, text: "Virtual Cloud Networks are region-specific, whereas Compute instances are availability domain-specific." }
+  - { id: b, text: "Compute instances are global, whereas Virtual Cloud Networks are availability domain-specific." }
+  - { id: c, text: "Both Compute instances and Virtual Cloud Networks span multiple regions automatically." }
+  - { id: d, text: "Availability domains contain Virtual Cloud Networks, while regions host individual disks." }
+answer: [a]
+explanation:
+  correct: >
+    Most OCI resources are either region-specific, such as a Virtual Cloud Network, or
+    availability domain-specific, such as a Compute instance.
+  wrong:
+    b: "Compute instances belong to a specific availability domain, and VCNs span a region rather than a single AD."
+    c: "Neither VCNs nor Compute instances span multiple OCI regions automatically."
+    d: "VCNs are regional resources, whereas Compute instances and block volumes are availability domain-specific."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm
+    title: "Regions and Availability Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["regions and availability domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0001
+exam: github-advanced-security
+lang: ja
+scenario: GitHub Team を利用する組織のセキュリティアーキテクトが、静的コード解析の費用はまだ払わずに、プライベートリポジトリ向けの secret scanning と push protection だけを購入したいと考えています。
+question: これらの認証情報保護機能を提供する GitHub Advanced Security 製品はどれですか？
+options:
+- id: a
+  text: GitHub Code Security。secret scanning と CodeQL 解析をバンドルして提供します。
+- id: b
+  text: GitHub Secret Protection。シークレット漏えいの検出と防止に特化しています。
+- id: c
+  text: Dependabot alerts。すべての GitHub プランに自動的に含まれています。
+- id: d
+  text: GitHub Security Overview。スタンドアロンのアドオンとして個別にライセンスされます。
+explanation:
+  correct: GitHub は Advanced Security を、GitHub Secret Protection（secret scanning、push protection、および関連するシークレット制御）と GitHub Code Security（code scanning、dependency review、および高度な Dependabot 機能）に分割しています。
+  wrong:
+    a: GitHub Code Security が対象とするのは secret scanning ではなく、code scanning と依存関係の保護です。
+    c: Dependabot alerts が追跡するのは脆弱な依存関係であり、コード内に漏えいした認証情報ではありません。
+    d: Security Overview は組織向けのレポート画面であり、個別にライセンスされるシークレットスキャナーではありません。

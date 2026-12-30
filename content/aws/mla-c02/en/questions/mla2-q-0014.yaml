@@ -1,0 +1,32 @@
+id: mla2-q-0014
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A media search platform indexes scanned architectural blueprints (images) alongside technical specifications (text) so engineers can search across both modalities in one vector index. Retrieved chunks sometimes truncate mid-token when long part codes are split arbitrarily."
+question: "Which two preprocessing practices improve embedding quality and retrieval consistency? (Select TWO.)"
+options:
+  - { id: a, text: "Use a multimodal embedding model so text descriptions and blueprint images share the same vector space" }
+  - { id: b, text: "Generate image embeddings with one model and text embeddings with an unrelated model in the same index" }
+  - { id: c, text: "Remove all domain-specific part prefixes during lowercase normalization" }
+  - { id: d, text: "Convert every blueprint image to 16x16 grayscale thumbnails prior to embedding" }
+  - { id: e, text: "Validate chunk lengths using the embedding model's tokenizer before indexing to avoid silent truncation" }
+answer: [a, e]
+explanation:
+  correct: "A multimodal embedding model maps images and text into one aligned vector space for cross-modal search, and checking token counts with the model tokenizer prevents silent truncation of long technical passages."
+  wrong:
+    b: "Vectors from two different embedding models occupy incompatible vector spaces and produce meaningless cosine distances."
+    c: "Stripping domain part prefixes removes exact identifiers needed for engineering lookup."
+    d: "Downsampling blueprints to 16x16 destroys fine visual details before embedding."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["retrieval augmented generation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

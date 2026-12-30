@@ -1,0 +1,20 @@
+id: ghs-q-0074
+exam: github-advanced-security
+lang: ko
+scenario: DevSecOps 팀이 새로 인수한 GitHub 조직의 온보딩을 자동화하면서 프로그래밍 방식으로 security configurations를 생성하고, repository에 연결하며, 알림 수를 감사해야 합니다.
+question: 규모에 맞게 GitHub Security 구성 및 알림 관리를 지원하는 자동화 인터페이스는 무엇입니까?
+options:
+- id: a
+  text: '`docs.github.com`으로의 FTP 파일 전송'
+- id: b
+  text: GitHub-hosted Actions runner에 대한 SSH 터미널 접근만 사용
+- id: c
+  text: code security configurations, code scanning, secret scanning 및 Dependabot alerts용 GitHub REST API 엔드포인트
+- id: d
+  text: 원격으로 개발자 노트북의 로컬 `.git/hooks/pre-commit` 파일 편집
+explanation:
+  correct: GitHub는 조직 security configurations를 관리(구성 생성, 업데이트 및 repository 연결)하고 code scanning, secret scanning, Dependabot alerts를 읽고 업데이트할 수 있는 REST API 엔드포인트를 제공합니다.
+  wrong:
+    a: GitHub 구성 자동화는 FTP가 아니라 인증된 HTTPS REST/GraphQL API를 사용합니다.
+    b: Actions runner 셸은 조직 수준 security configurations를 관리하지 않습니다.
+    d: 로컬 클라이언트 Git 훅은 중앙에서 관리되지 않으며 GitHub 조직 API와 무관합니다.

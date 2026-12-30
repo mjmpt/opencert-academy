@@ -1,0 +1,20 @@
+id: ghs-q-0036
+exam: github-advanced-security
+lang: ko
+scenario: SOC 플랫폼이 외부 SIEM 티켓을 업데이트할 수 있도록 조직 전체에서 Dependabot alerts가 생성, 수정 또는 해제될 때마다 실시간 알림을 필요로 합니다.
+question: 이벤트 기반 Dependabot alert 상태 변경을 외부 SIEM으로 전달하는 통합 메커니즘은 무엇입니까?
+options:
+- id: a
+  text: repository Insights 탭에서 매일 수동으로 CSV 다운로드
+- id: b
+  text: SIEM 이메일 주소를 가리키는 `CODEOWNERS` 파일 추가
+- id: c
+  text: 모든 pull request 병합 커밋에서 `export-sbom` 실행
+- id: d
+  text: 조직 `dependabot_alert` webhook 이벤트에 외부 엔드포인트 구독(alert API와 병행)
+explanation:
+  correct: GitHub webhook(`dependabot_alert` 이벤트 등)은 알림이 생성, 재오픈, 수정 또는 해제될 때 외부 통합 시스템에 실시간으로 통지해 자동화된 SIEM 티켓 동기화를 가능하게 합니다.
+  wrong:
+    a: 수동 CSV 내보내기는 실시간도 아니고 이벤트 기반도 아닙니다.
+    b: '`CODEOWNERS`는 pull request 검토자를 지정할 뿐 알림 webhook을 발송하지 않습니다.'
+    c: SBOM 내보내기는 알림 수명 주기 이벤트를 스트리밍하지 않고 종속성 인벤토리 스냅샷만 생성합니다.

@@ -1,0 +1,37 @@
+id: ocif-q-0022
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A media platform needs to store millions of user-uploaded images and videos accessible from
+  both OCI applications and external mobile clients over HTTPS.
+question: >
+  Which OCI storage service is designed for unlimited unstructured data accessible from
+  anywhere with internet connectivity?
+options:
+  - { id: a, text: "Block Volume attached via iSCSI to one Compute instance" }
+  - { id: b, text: "Boot Volume inside a single fault domain" }
+  - { id: c, text: "Local NVMe instance storage attached to a bare metal host" }
+  - { id: d, text: "Object Storage as a regional service accessed through Object Storage endpoints" }
+answer: [d]
+explanation:
+  correct: >
+    Object Storage is an internet-scale regional service that stores unlimited unstructured data
+    of any content type and can be accessed inside or outside OCI via Object Storage endpoints.
+  wrong:
+    a: "Block Volume is attached to Compute instances inside an availability domain rather than served directly over public HTTP endpoints."
+    b: "A boot volume stores an instance operating system image."
+    c: "Local NVMe storage is tied to a physical host and lost on instance termination."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Concepts/objectstorageoverview.htm
+    title: "Overview of Object Storage (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of object storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

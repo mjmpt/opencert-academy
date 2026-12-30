@@ -1,0 +1,20 @@
+id: ghs-q-0055
+exam: github-advanced-security
+lang: ja
+scenario: フィンテックチームが高信頼性の Go マイクロサービスを開発しており、CodeQL にデフォルトスイートを超える追加の保守性チェックとセキュリティチェックを含めたいと考えています。
+question: より広範なセキュリティクエリとコード品質チェックの両方を追加する組み込み CodeQL クエリスイートはどれですか？
+options:
+- id: a
+  text: '`security-and-quality`'
+- id: b
+  text: '`default-sbom-only`'
+- id: c
+  text: '`secret-generic-only`'
+- id: d
+  text: '`dependabot-minimal`'
+explanation:
+  correct: CodeQL は `default`、`security-extended`、`security-and-quality` などの組み込みクエリスイートを提供しており、`security-and-quality` は拡張セキュリティルールに加えて保守性およびコード品質のクエリを実行します。
+  wrong:
+    b: '`default-sbom-only` という CodeQL クエリスイートは存在しません。'
+    c: generic patterns は CodeQL クエリスイートではなく Secret Protection に属します。
+    d: Dependabot が CodeQL クエリスイートを定義することはありません。

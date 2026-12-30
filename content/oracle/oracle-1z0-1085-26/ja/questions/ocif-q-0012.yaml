@@ -1,0 +1,22 @@
+id: ocif-q-0012
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  あるエンジニアは、`VM.Standard.E5.Flex` 上の x86 アプリケーション用に 8 vCPU、`VM.Standard.A1.Flex`
+  上の Arm サービス用に 8 vCPU を必要としています。
+question: >
+  8 vCPU を提供するために、各フレキシブルシェイプには何 OCPU を構成すべきですか。
+options:
+  - { id: a, text: "VM.Standard.E5.Flex に 8 OCPU、VM.Standard.A1.Flex に 4 OCPU" }
+  - { id: b, text: "VM.Standard.E5.Flex に 8 OCPU、VM.Standard.A1.Flex に 8 OCPU" }
+  - { id: c, text: "VM.Standard.E5.Flex に 2 OCPU、VM.Standard.A1.Flex に 8 OCPU" }
+  - { id: d, text: "VM.Standard.E5.Flex に 4 OCPU、VM.Standard.A1.Flex に 8 OCPU" }
+explanation:
+  correct: >
+    VM.Standard.E5.Flex のような x86 フレキシブルシェイプでは、1 OCPU が 2 スレッドを持つ 1 つの
+    物理コア (2 vCPU) を表すため、4 OCPU で 8 vCPU が提供されます。Arm Ampere Altra シェイプ
+    (VM.Standard.A1.Flex) では 1 OCPU が 1 vCPU に相当するため、8 OCPU が必要です。
+  wrong:
+    a: "これは x86 と Arm の OCPU 対 vCPU の比率を入れ替えています。"
+    b: "VM.Standard.E5.Flex で 8 OCPU をプロビジョニングすると、8 ではなく 16 vCPU が割り当てられます。"
+    c: "VM.Standard.E5.Flex で 2 OCPU をプロビジョニングすると、4 vCPU しか割り当てられません。"

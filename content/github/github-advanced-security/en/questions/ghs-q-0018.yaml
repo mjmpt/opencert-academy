@@ -1,0 +1,50 @@
+id: ghs-q-0018
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer editing a configuration file directly in the GitHub web editor attempts to save a file containing
+  a test fixture token while delegated bypass is enforced.
+question: What happens when the developer clicks commit changes in the browser?
+options:
+- id: a
+  text: Web UI edits bypass push protection automatically because no CLI `git push` occurred.
+- id: b
+  text: The web editor saves the file to a hidden draft branch without alerting anyone.
+- id: c
+  text: Push protection blocks the web UI commit, and delegated bypass lets the developer submit a bypass request
+    for reviewer approval.
+- id: d
+  text: GitHub strips the secret string silently and commits an empty line instead.
+answer:
+- c
+explanation:
+  correct: Push protection and delegated bypass also apply to files created, edited, and uploaded directly on GitHub,
+    allowing non-privileged contributors to submit a bypass request that expires after 7 days if unapproved.
+  wrong:
+    a: GitHub enforces push protection on web UI edits and file uploads as well as CLI pushes.
+    b: No hidden branch commit occurs; the commit is blocked until resolved or approved.
+    d: GitHub never silently alters file contents during a commit.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

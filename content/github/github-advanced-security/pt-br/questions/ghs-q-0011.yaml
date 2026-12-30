@@ -1,0 +1,30 @@
+id: ghs-q-0011
+exam: github-advanced-security
+lang: pt-br
+scenario: Um diretor de engenharia pergunta como o GitHub acompanha o risco de terceiros desde a codificação
+  inicial até o monitoramento pós-lançamento ao longo do ciclo de vida de desenvolvimento de software.
+question: Qual sequência mapeia com precisão os recursos de cadeia de suprimentos do GitHub ao longo do
+  SDLC?
+options:
+- id: a
+  text: O dependency graph mapeia manifestos, o Dependency Review verifica pull requests antes do merge
+    e os Dependabot alerts monitoram continuamente as branches padrão.
+- id: b
+  text: Os Dependabot alerts bloqueiam commits antes do push, enquanto as exportações do dependency graph
+    só rodam depois que um CVE é explorado.
+- id: c
+  text: O Dependency Review analisa binários compilados em produção, enquanto os Dependabot version updates
+    substituem o GitHub Advisory Database.
+- id: d
+  text: As exportações de SBOM rodam durante hooks de git push para bloquear localmente pacotes transitivos
+    sem licença.
+explanation:
+  correct: O dependency graph inventaria manifestos, lockfiles e dependências enviadas; o Dependency Review
+    avalia alterações de dependências em pull requests antes do merge; os Dependabot alerts sinalizam
+    continuamente novos avisos divulgados na branch padrão.
+  wrong:
+    b: Os Dependabot alerts notificam na branch padrão, e não bloqueiam pushes locais do Git.
+    c: O Dependency Review inspeciona diffs de manifestos e lockfiles em pull requests, e o Dependabot
+      consome o Advisory Database.
+    d: A exportação de SBOM gera um inventário SPDX a partir do dependency graph, e não atua como hook
+      local de git push.

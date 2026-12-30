@@ -1,0 +1,31 @@
+id: mla2-q-0060
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team runs a generative AI support assistant powered by Amazon Bedrock, custom knowledge bases, and external tools. When responses slow down or fail, engineers lack unified visibility into prompt traces, token usage, latency, and error rates."
+question: "Which AWS observability capability provides pre-configured dashboards and end-to-end prompt tracing for generative AI workloads?"
+options:
+  - { id: a, text: "Amazon CloudWatch generative AI observability" }
+  - { id: b, text: "Amazon S3 Inventory reports" }
+  - { id: c, text: "AWS Glue Data Catalog crawlers" }
+  - { id: d, text: "Amazon SageMaker Ground Truth" }
+answer: [a]
+explanation:
+  correct: "Amazon CloudWatch generative AI observability offers pre-configured views into latency, token usage, errors, and end-to-end prompt tracing across models, knowledge bases, tools, and agents."
+  wrong:
+    b: "S3 Inventory lists S3 objects and metadata once per day or week, not live FM telemetry."
+    c: "Glue Data Catalog crawlers infer table schemas in data lakes rather than tracing GenAI prompts."
+    d: "SageMaker Ground Truth manages data labeling workflows rather than production observability."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html
+    title: "Generative AI observability"
+    checked: 2026-12-30
+    expect: ["generative ai observability", "end-to-end prompt tracing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

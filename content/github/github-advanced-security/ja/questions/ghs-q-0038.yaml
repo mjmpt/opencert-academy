@@ -1,0 +1,20 @@
+id: ghs-q-0038
+exam: github-advanced-security
+lang: ja
+scenario: DevSecOps チームが複数のコミットにわたって実行される外部 SAST ツールから SARIF ファイルをアップロードしたところ、行が少しずれたり実行が繰り返されたりすると重複アラートが表示されることに気付きました。
+question: GitHub code scanning は、繰り返される SARIF アップロード間でアラートをどのように照合して重複排除しますか？
+options:
+- id: a
+  text: 以前のすべてのアラートを削除し、アップロードごとに新しいアラート ID を生成する。
+- id: b
+  text: SARIF `region` オブジェクト内の正確な行番号のみを比較する。
+- id: c
+  text: SARIF フィンガープリント（`partialFingerprints` など）を使用して、コードの位置がずれても実行間で結果を追跡する。
+- id: d
+  text: リポジトリ名のみで重複排除を行い、ファイルパスは無視する。
+explanation:
+  correct: GitHub code scanning は SARIF フィンガープリント（未指定の場合は `codeql-action/upload-sarif` が自動計算、またはツール側で指定する `partialFingerprints` を含む）を使用して実行間の検出結果を関連付け、重複アラートを回避します。
+  wrong:
+    a: 実行ごとにアラートを削除して再作成すると、トリアージ履歴とアラート番号が失われてしまいます。
+    b: 行番号のみの一致は、検出箇所の上に無関係な行が挿入されるたびに壊れます。
+    d: リポジトリ名のみで照合すると、異なるファイルにある別々のバグが統合されてしまいます。

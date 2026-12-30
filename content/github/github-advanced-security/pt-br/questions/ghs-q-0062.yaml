@@ -1,0 +1,25 @@
+id: ghs-q-0062
+exam: github-advanced-security
+lang: pt-br
+scenario: Desenvolvedores reclamam que verificações de segurança antes do merge atrasam o trabalho porque
+  precisam pesquisar do zero cada correção de vulnerabilidade durante a revisão do pull request.
+question: Quais recursos do GitHub aceleram a remediação pelo desenvolvedor diretamente dentro do fluxo
+  de pull request?
+options:
+- id: a
+  text: Desabilitar verificações de pull request e executar varreduras apenas na main uma vez por mês.
+- id: b
+  text: Exigir que desenvolvedores escrevam consultas `.ql` personalizadas antes de abrir um PR.
+- id: c
+  text: Usar sugestões do Copilot Autofix para alertas do CodeQL junto com rich diffs do Dependency Review
+    e contexto de remediação do Dependabot.
+- id: d
+  text: Exportar um arquivo SPDX e enviá-lo por e-mail à equipe de segurança a cada commit.
+explanation:
+  correct: O Copilot Autofix gera sugestões contextuais de correção de código diretamente nos alertas
+    do CodeQL em pull requests, e o Dependency Review exibe versões vulneráveis exatas e alvos de atualização
+    no diff do PR.
+  wrong:
+    a: Atrasar varreduras para depois do merge desloca a segurança para a direita em vez de antecipá-la.
+    b: Desenvolvedores usam suítes configuradas do CodeQL em vez de escrever regras `.ql` por PR.
+    d: E-mails manuais de SBOM criam atrito em vez de remediação rápida dentro do PR.

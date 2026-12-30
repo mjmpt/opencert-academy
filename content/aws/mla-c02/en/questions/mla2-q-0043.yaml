@@ -1,0 +1,31 @@
+id: mla2-q-0043
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise travel platform builds an AI workflow where a primary planner delegates itinerary lookup, flight rebooking, and loyalty refund calculation to three domain-specific sub-agents, each backed by OpenAPI schemas and AWS Lambda action groups."
+question: "Which Amazon Bedrock capability coordinates specialized sub-agents under a supervisor workflow?"
+options:
+  - { id: a, text: "Amazon Bedrock Batch Inference" }
+  - { id: b, text: "Amazon Bedrock Prompt Caching" }
+  - { id: c, text: "Amazon S3 Vectors hybrid indexing" }
+  - { id: d, text: "Amazon Bedrock multi-agent collaboration with a supervisor agent" }
+answer: [d]
+explanation:
+  correct: "Amazon Bedrock multi-agent collaboration lets a supervisor agent orchestrate and route sub-tasks across specialized collaborator agents equipped with their own action groups and knowledge bases."
+  wrong:
+    a: "Batch Inference executes offline prompt files in S3 without interactive tool or sub-agent orchestration."
+    b: "Prompt Caching caches static prompt prefixes and does not route tasks across agents."
+    c: "S3 Vectors stores embeddings and cannot invoke Lambda action groups or coordinate agents."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+    title: "Use multi-agent collaboration with Amazon Bedrock Agents"
+    checked: 2026-12-30
+    expect: ["multi-agent collaboration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,45 @@
+id: ghs-q-0046
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A CodeQL workflow on a large Java repository occasionally times out during `autobuild` because a submodule
+  compiles unnecessary documentation tools.
+question: How can the team optimize the advanced CodeQL workflow to keep build times predictable?
+options:
+- id: a
+  text: Remove `github/codeql-action/analyze` from the workflow.
+- id: b
+  text: Switch the repository visibility to public so timeouts increase to 24 hours.
+- id: c
+  text: Replace `autobuild` with explicit build commands targeting only required source modules, or configure path
+    exclusions and query selection.
+- id: d
+  text: Disable pull request triggers and run CodeQL once per year.
+answer:
+- c
+explanation:
+  correct: In advanced setup, replacing `autobuild` with explicit build steps (or using `paths-ignore` and tailored
+    query suites) avoids compiling irrelevant targets and optimizes scan runtime.
+  wrong:
+    a: Removing `analyze` skips generating any code scanning alerts.
+    b: Changing a private repository to public exposes proprietary code and is not a valid performance fix.
+    d: Running scans once a year defeats continuous pre-merge security detection.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

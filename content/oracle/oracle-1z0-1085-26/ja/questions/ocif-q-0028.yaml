@@ -1,0 +1,21 @@
+id: ocif-q-0028
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  セキュリティアーキテクトが、単一の管理者が変更レビューをバイパスできないようにし、クラウド
+  リソースに対するすべての操作を監査人向けに記録したいと考えています。
+question: >
+  職務分掌と包括的な監査証跡に対応する OCI セキュリティ概要の 2 つの柱はどれですか。
+options:
+  - { id: a, text: "Preemptible Capacity と Cost Reports" }
+  - { id: b, text: "Flexible Sizing と Edge Caching" }
+  - { id: c, text: "Hardware Booting と Subnets" }
+  - { id: d, text: "Security Controls と Visibility" }
+explanation:
+  correct: >
+    Security Controls はアクセスを制限し運用上の責任を分離することで偶発的または悪意のあるリスクを
+    軽減し、Visibility は監査のための包括的なログとセキュリティ分析を提供します。
+  wrong:
+    a: "Preemptible Capacity と Cost Reports はコンピュート料金と請求エクスポートに関連する機能です。"
+    b: "Flexible Sizing と Edge Caching はコンピュートおよび配信機能であり、コアとなるセキュリティ監査の柱ではありません。"
+    c: "Hardware Booting と Subnets は職務分掌と監査分析を提供しません。"

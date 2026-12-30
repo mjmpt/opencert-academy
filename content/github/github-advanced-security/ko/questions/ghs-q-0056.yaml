@@ -1,0 +1,20 @@
+id: ghs-q-0056
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직이 독점 암호화 래퍼를 구축하면서 표준 규칙과 함께 내부 패키지 내부에서 레거시 취약 암호를 호출하는 모든 코드를 CodeQL이 플래그하도록 하려 합니다.
+question: 팀은 조직 고유의 위험 프로필에 맞춰 CodeQL 탐지를 어떻게 맞춤화할 수 있습니까?
+options:
+- id: a
+  text: 사용 중단된 함수 이름을 Secret Protection 사용자 지정 정규식 패턴에 추가합니다.
+- id: b
+  text: '`.github/dependabot.yml` 안에 내부 함수를 나열합니다.'
+- id: c
+  text: 사용자 지정 구성 없이 CodeQL을 advanced setup에서 default setup으로 전환합니다.
+- id: d
+  text: 사용자 지정 CodeQL 쿼리 또는 팩을 작성하고 CodeQL 구성 파일이나 고급 워크플로에서 참조합니다.
+explanation:
+  correct: 팀은 사용자 지정 CodeQL 쿼리(`.ql` 팩)를 작성하고 `.github/codeql/codeql-config.yml` 또는 고급 워크플로의 `queries`를 통해 참조함으로써 도메인별 위험에 맞게 CodeQL 탐지를 맞춤화합니다.
+  wrong:
+    a: Secret Protection custom pattern은 코드 전반의 시맨틱 API 호출이 아니라 자격 증명 문자열과 일치시킵니다.
+    b: '`dependabot.yml`은 정적 코드 분석 규칙이 아니라 패키지 업데이트 PR을 제어합니다.'
+    c: default setup은 사용자 지정 `.ql` 팩 대신 GitHub 관리 스위트를 사용합니다.

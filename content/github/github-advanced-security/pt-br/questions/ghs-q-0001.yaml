@@ -1,0 +1,24 @@
+id: ghs-q-0001
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma arquiteta de segurança no GitHub Team quer adquirir secret scanning e push protection para
+  repositórios privados sem pagar ainda pela análise estática de código.
+question: Qual produto do GitHub Advanced Security oferece esses recursos de proteção de credenciais?
+options:
+- id: a
+  text: GitHub Code Security, que inclui secret scanning junto com a análise do CodeQL.
+- id: b
+  text: GitHub Secret Protection, que foca na detecção e prevenção de vazamentos de segredos.
+- id: c
+  text: Dependabot alerts, que vêm incluídos automaticamente em todos os planos do GitHub.
+- id: d
+  text: GitHub Security Overview, que é licenciado separadamente como um complemento avulso.
+explanation:
+  correct: O GitHub divide o Advanced Security em GitHub Secret Protection (secret scanning, push protection
+    e controles relacionados a segredos) e GitHub Code Security (code scanning, Dependency Review e recursos
+    avançados do Dependabot).
+  wrong:
+    a: O GitHub Code Security cobre code scanning e proteções de dependências, e não secret scanning.
+    c: O Dependabot alerts monitora dependências vulneráveis, não credenciais vazadas no código.
+    d: O Security Overview é uma área de relatórios para organizações, e não um scanner de segredos licenciado
+      separadamente.

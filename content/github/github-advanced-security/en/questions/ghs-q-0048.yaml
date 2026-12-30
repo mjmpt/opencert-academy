@@ -1,0 +1,49 @@
+id: ghs-q-0048
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CodeQL scan fails in CI with an error stating that the `upload-sarif` step lacks permission to publish
+  code scanning alerts.
+question: Which minimal `GITHUB_TOKEN` permission is required on the workflow job to upload SARIF results?
+options:
+- id: a
+  text: '`packages: write` and `deployments: write`.'
+- id: b
+  text: '`admin:org` scope on the repository.'
+- id: c
+  text: '`checks: none` and `contents: write`.'
+- id: d
+  text: '`security-events: write` (alongside `contents: read` and `actions: read` for private repos).'
+answer:
+- d
+explanation:
+  correct: 'When workflow `permissions` are restricted, uploading SARIF files to code scanning requires `security-events:
+    write` (plus `contents: read` to check out code and `actions: read` on private repositories).'
+  wrong:
+    a: Package and deployment permissions do not authorize uploading code scanning SARIF files.
+    b: '`admin:org` is a PAT/OAuth scope rather than a workflow `GITHUB_TOKEN` permission key.'
+    c: '`contents: write` is neither required nor sufficient to upload SARIF security events.'
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+- url: https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning
+  title: SARIF support for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - supported subset of sarif 2.1.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

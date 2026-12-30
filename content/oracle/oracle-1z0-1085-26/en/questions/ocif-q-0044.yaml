@@ -1,0 +1,37 @@
+id: ocif-q-0044
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An enterprise with steady multi-year database and application workloads already owns
+  eligible Oracle software licenses on-premises.
+question: >
+  Which commercial options on OCI help lower total cost for steady consumption and existing
+  software entitlements?
+options:
+  - { id: a, text: "Disabling IAM policies and running every production tier on preemptible instances" }
+  - { id: b, text: "Committed use discounts, software license portability, and OCI consumption rewards" }
+  - { id: c, text: "Converting all object buckets into public websites to avoid API fees" }
+  - { id: d, text: "Creating multiple separate free-tier tenancies for production databases" }
+answer: [b]
+explanation:
+  correct: >
+    OCI provides committed use discounts, software license portability (allowing customers to
+    reuse existing licenses), and OCI consumption rewards to optimize costs on steady workloads.
+  wrong:
+    a: "Disabling IAM breaks security, and preemptible instances are for interruptible workloads rather than steady production tiers."
+    c: "Public bucket visibility does not provide licensing portability or committed consumption discounts."
+    d: "Production workloads should not be split across free-tier tenancies to evade billing."
+sources:
+  - url: https://www.oracle.com/cloud/pricing/
+    title: "Cloud Pricing (Oracle)"
+    checked: 2026-12-30
+    expect: ["oci pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

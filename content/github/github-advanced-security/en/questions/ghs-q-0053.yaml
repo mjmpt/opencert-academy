@@ -1,0 +1,55 @@
+id: ghs-q-0053
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineering team wants repository branch protection to block merges whenever CodeQL finds a
+  new Critical or High alert, without blocking merges on Informational notices.
+question: How should the team enforce severity-based gating on pull requests?
+options:
+- id: a
+  text: Configure secret scanning delegated bypass with a 30-day review window.
+- id: b
+  text: Configure Code Security alert severity thresholds in a repository ruleset or code scanning branch protection
+    policy.
+- id: c
+  text: Set every CodeQL query alert severity to Note in the Security tab manually after merge.
+- id: d
+  text: Disable code scanning on pull requests and run it only on `workflow_dispatch`.
+answer:
+- b
+explanation:
+  correct: Repository rulesets and code scanning pull request alert settings let administrators specify severity
+    thresholds (such as High/Critical security alerts) that must be resolved before a pull request can merge.
+  wrong:
+    a: Delegated bypass governs push protection for secrets rather than CodeQL severity thresholds.
+    c: Alerts cannot be downgraded manually after merge to retroactively gate pull requests.
+    d: Disabling pull request scans removes pre-merge feedback completely.
+sources:
+- url: https://docs.github.com/en/code-security/security-overview/about-security-overview
+  title: Security overview (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - identify repositories that require intervention
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

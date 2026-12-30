@@ -1,0 +1,49 @@
+id: ghs-q-0004
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants to replace late-stage release audit freezes with automated checks that stop exposed
+  tokens and vulnerable packages before code enters the main branch.
+question: Which combination represents a prevention-first approach in GitHub Security suites?
+options:
+- id: a
+  text: Running quarterly manual audits of Security Overview exports after production releases.
+- id: b
+  text: Scheduling weekly CodeQL scans on the main branch with no pull request triggers.
+- id: c
+  text: Enabling Dependabot alerts only after deployment tags are published.
+- id: d
+  text: Enabling push protection for commits and dependency review enforcement on pull requests.
+answer:
+- d
+explanation:
+  correct: Push protection blocks secrets before commits reach the repository, and dependency review catches vulnerable
+    or non-compliant dependencies during pull requests before merge.
+  wrong:
+    a: Quarterly post-release audits detect issues long after code merges and deploys.
+    b: Weekly main-branch scans are reactive after merge rather than blocking issues pre-merge.
+    c: Alerting after deployment tags reacts after vulnerable packages are already in the codebase.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

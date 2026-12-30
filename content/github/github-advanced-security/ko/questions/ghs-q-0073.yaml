@@ -1,0 +1,20 @@
+id: ghs-q-0073
+exam: github-advanced-security
+lang: ko
+scenario: 플랫폼 엔지니어링 팀이 120개의 마이크로서비스를 관리하며, 각 스쿼드가 YAML을 복사해 변형하도록 두지 않고 모든 repository가 승인된 표준 CodeQL 워크플로를 실행하도록 하려 합니다.
+question: 여러 repository에 걸쳐 중앙에서 승인된 CodeQL 워크플로를 강제하는 GitHub Actions 패턴은 무엇입니까?
+options:
+- id: a
+  text: 개발자들에게 Slack에서 `.github/workflows/codeql-analysis.yml`을 복사해 붙여 넣으라고 요청합니다.
+- id: b
+  text: 거버넌스 repository에 승인된 reusable workflow(또는 required workflow/ruleset 강제 워크플로)를 중앙화하고 여러 repository에서 이를 참조합니다.
+- id: c
+  text: GitHub Actions를 끄고 수동으로 `git diff`를 실행합니다.
+- id: d
+  text: '`.github/dependabot.yml` 안에 컴파일된 CodeQL 바이너리를 저장합니다.'
+explanation:
+  correct: 승인된 reusable workflow(지원되는 경우 조직 ruleset 또는 required workflows와 결합)에 CodeQL 실행을 중앙화하면 repo별 편차 없이 쿼리 스위트, 액션 버전 및 권한을 표준화된 상태로 유지할 수 있습니다.
+  wrong:
+    a: 복사해 붙여 넣은 워크플로는 빠르게 어긋나며 120개 repo에서 일관되게 업데이트하기 어렵습니다.
+    c: 수동 `git diff`는 CodeQL 정적 분석을 실행하지 않습니다.
+    d: '`dependabot.yml`은 바이너리를 저장하거나 CodeQL 워크플로를 실행하지 않습니다.'

@@ -1,0 +1,23 @@
+id: ocif-q-0039
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  テナンシー管理者が、`Engineering` コンパートメントにポリシーをアタッチして `NetAdmins` に
+  `virtual-network-family` の管理権限を付与しています。`Engineering` には子コンパートメント
+  `AppDev` と `AppTest` が含まれています。
+question: >
+  `Engineering`、`AppDev`、および親の `root` コンパートメント全体で IAM ポリシーの継承はどのように
+  適用されますか。
+options:
+  - { id: a, text: "ポリシーは `Engineering` のみに適用され、`AppDev` と `AppTest` からは除外される。" }
+  - { id: b, text: "ポリシーは `root` コンパートメントおよびすべての兄弟部門へと上位に伝播する。" }
+  - { id: c, text: "ポリシーは `Engineering` に適用され、`AppDev` および `AppTest` へと下位に継承されるが、上位には決して継承されない。" }
+  - { id: d, text: "ポリシーは `AppDev` に Budget をアタッチした後にのみ適用される。" }
+explanation:
+  correct: >
+    OCI IAM ポリシーはアタッチされたコンパートメントから下位方向へ評価され、すべての子コンパートメント
+    (`AppDev` および `AppTest`) に継承されますが、親コンパートメントへ上位伝播することはありません。
+  wrong:
+    a: "子コンパートメントは親コンパートメントにアタッチされたポリシーを継承します。"
+    b: "ポリシーが親コンパートメントや兄弟コンパートメントへ上位伝播することはありません。"
+    d: "Budgets は支出を追跡するものであり、IAM ポリシーの継承には関与しません。"

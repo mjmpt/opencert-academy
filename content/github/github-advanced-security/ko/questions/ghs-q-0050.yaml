@@ -1,0 +1,20 @@
+id: ghs-q-0050
+exam: github-advanced-security
+lang: ko
+scenario: 유지 관리자가 자신의 오픈 소스 repository에서 취약점을 발견하고, 공개 발표 전에 하위 소비자와 비공개로 패치를 조율하려 합니다.
+question: 게시 전에 비공개 협업과 CVE 할당을 지원하는 GitHub Security Advisory 워크플로는 무엇입니까?
+options:
+- id: a
+  text: '`bug` 태그가 지정된 공개 GitHub Issue에 전체 악용 단계를 게시합니다.'
+- id: b
+  text: 제로데이 세부 정보가 포함된 SARIF 파일을 공개 기본 브랜치에 업로드합니다.
+- id: c
+  text: 비공개 repository Security Advisory를 생성해 임시 비공개 포크에서 수정 사항을 협업하고, 선택적으로 CVE를 요청한 뒤 GitHub Advisory Database에 게시합니다.
+- id: d
+  text: 패치를 작성하기 전에 `README.md`에 취약점 노트를 추가합니다.
+explanation:
+  correct: repository security advisories를 통해 유지 관리자는 비공개로 결함을 논의하고, 임시 비공개 포크에서 패치를 개발 및 테스트하며, 선택적으로 CNA인 GitHub에 CVE를 요청한 뒤 권고를 게시해 하위 Dependabot 사용자에게 알릴 수 있습니다.
+  wrong:
+    a: 공개 issue는 패치되지 않은 취약점을 공격자에게 즉시 노출합니다.
+    b: 공개 브랜치에 탐지 결과를 업로드하면 수정 사항이 나오기 전에 결함이 노출됩니다.
+    d: 패치되지 않은 결함을 `README.md`에 문서화하면 즉시 공개 노출이 발생합니다.

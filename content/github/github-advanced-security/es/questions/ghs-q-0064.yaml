@@ -1,0 +1,27 @@
+id: ghs-q-0064
+exam: github-advanced-security
+lang: es
+scenario: Un administrador de organización necesita habilitar Dependabot alerts, Secret Protection y default
+  setup de CodeQL de manera coherente en 150 repositorios en una sola operación.
+question: ¿Qué función permite habilitar y gestionar un paquete de ajustes de seguridad en muchos repositorios
+  a la vez?
+options:
+- id: a
+  text: Editar `.git/config` manualmente en cada clon de desarrollador.
+- id: b
+  text: Crear un archivo markdown `SECURITY.md` en un repositorio plantilla.
+- id: c
+  text: Abrir 150 pull requests individuales de Dependabot.
+- id: d
+  text: Las GitHub security configurations de la organización (configuraciones recomendadas por GitHub
+    o custom security configurations).
+explanation:
+  correct: Las security configurations permiten a los propietarios de la organización y security managers
+    definir colecciones de ajustes de habilitación de seguridad y aplicarlas en masa a conjuntos filtrados
+    de repositorios.
+  wrong:
+    a: Los archivos locales `.git/config` no configuran suites de seguridad del lado del servidor en GitHub.
+    b: '`SECURITY.md` documenta instrucciones para informar vulnerabilidades en lugar de habilitar funciones
+      de análisis.'
+    c: Los pull requests de Dependabot actualizan dependencias en lugar de aprovisionar ajustes de seguridad
+      de la organización.

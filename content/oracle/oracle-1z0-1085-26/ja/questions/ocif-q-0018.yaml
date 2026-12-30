@@ -1,0 +1,22 @@
+id: ocif-q-0018
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  ゲームバックエンドでは超低レイテンシーのレイヤー 4 UDP および TCP パケット分散が必要であり、Web
+  ポータルでは HTTP レベルのヘルスチェックとアプリケーションルーティングが必要です。
+question: >
+  これら 2 つのワークロードに適合する OCI のロードバランシングサービスの組み合わせはどれですか。
+options:
+  - { id: a, text: "レイヤー 3/レイヤー 4 トラフィックには Network Load Balancer、アプリケーションヘルスチェックと HTTP には Load Balancer" }
+  - { id: b, text: "レイヤー 3/レイヤー 4 の生パケットには Load Balancer、HTTP トラフィック分散には Bastion" }
+  - { id: c, text: "HTTP ヘッダー書き換えには Network Load Balancer、パブリック DNS には VCN ピアリング" }
+  - { id: d, text: "レイヤー 4 パケット転送には Security Zones、Web ルーティングには File Storage" }
+explanation:
+  correct: >
+    Network Load Balancer はレイヤー 3/レイヤー 4 の IP プロトコルデータに基づいてトラフィックを誘導し、
+    Load Balancer サービスはアプリケーション固有のヘルスチェック、ロードバランシングポリシー、および
+    プロビジョニング済み帯域幅を提供します。
+  wrong:
+    b: "Bastion は HTTP ロードバランシングではなく、制限付き SSH アクセスを提供します。"
+    c: "Network Load Balancer はレイヤー 7 の HTTP ヘッダー書き換えではなく、レイヤー 3/レイヤー 4 で動作します。"
+    d: "Security Zones と File Storage はセキュリティとストレージのサービスであり、トラフィックバランサーではありません。"

@@ -1,0 +1,32 @@
+id: ghs-q-0027
+exam: github-advanced-security
+lang: es
+scenario: Un arquitecto de seguridad empresarial inspecciona un SBOM SPDX exportado desde GitHub y lo
+  compara con los datos de la GitHub Advisory Database.
+question: ¿Qué distinción debe tener en cuenta el arquitecto respecto a lo que excluye el SBOM frente
+  a lo que ofrece la Advisory Database?
+options:
+- id: a
+  text: El SBOM exportado enumera dependencias (no dependientes posteriores), mientras que la Advisory
+    Database publica avisos OSV que detallan versiones afectadas y corregidas de paquetes además de malware.
+- id: b
+  text: El SBOM exportado incluye solo dependientes posteriores, mientras que la Advisory Database almacena
+    expresiones regulares de secretos.
+- id: c
+  text: El SBOM exportado parchea automáticamente bibliotecas vulnerables, mientras que la Advisory Database
+    contiene consultas C++ de CodeQL.
+- id: d
+  text: La Advisory Database rastrea únicamente repositorios privados de la empresa, mientras que las
+    exportaciones SBOM excluyen metadatos de licencias.
+explanation:
+  correct: Las exportaciones SBOM de GitHub incluyen dependencias (versiones, licencias, copyright, rutas
+    transitivas) y excluyen explícitamente a los dependientes; la GitHub Advisory Database publica avisos
+    JSON en formato Open Source Vulnerability (OSV) que cubren tanto vulnerabilidades (con rangos afectados
+    y corregidos) como malware.
+  wrong:
+    b: Las exportaciones SBOM excluyen dependientes, y la Advisory Database cubre vulnerabilidades de
+      paquetes y malware en lugar de regex de secretos.
+    c: Los archivos SBOM son inventarios estáticos y no parchean código; las consultas de CodeQL residen
+      fuera de la Advisory Database.
+    d: La Advisory Database cubre ecosistemas públicos de código abierto y las exportaciones SBOM incluyen
+      información de licencias.

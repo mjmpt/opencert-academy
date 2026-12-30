@@ -1,0 +1,27 @@
+id: ghs-q-0054
+exam: github-advanced-security
+lang: pt-br
+scenario: Após uma auditoria interna, reguladores exigem comprovação verificável explicando por que 120
+  alertas de baixo risco em uma organização foram fechados automaticamente por política.
+question: Qual prática dá suporte ao descarte automatizado de alertas em conformidade em larga escala?
+options:
+- id: a
+  text: Excluir as branches afetadas imediatamente após o descarte automatizado para que nenhuma trilha
+    de auditoria permaneça.
+- id: b
+  text: Desligar o Security Overview e os webhooks para que eventos de descarte não sejam registrados.
+- id: c
+  text: Usar regras documentadas de auto-dismiss (como regras do Dependabot para critérios de escopo de
+    desenvolvimento ou baixo risco) combinadas com retenção do log de auditoria da organização e metadados
+    de motivo de descarte.
+- id: d
+  text: Conceder acesso de organization owner a todos os terceirizados para fechar alertas silenciosamente.
+explanation:
+  correct: Regras de descarte automatizado aplicam critérios consistentes e auditáveis (por exemplo, descartar
+    alertas limitados a dependências de desenvolvimento ou escopos não exploráveis) enquanto registram
+    motivos de descarte e metadados de autor nos logs de auditoria do GitHub.
+  wrong:
+    a: Excluir branches destrói o contexto do código sem eliminar os requisitos de rastreabilidade de
+      conformidade.
+    b: Suprimir a visibilidade de auditoria viola padrões de evidência de conformidade.
+    d: Conceder permissões de owner a terceirizados viola o menor privilégio e enfraquece a responsabilização.

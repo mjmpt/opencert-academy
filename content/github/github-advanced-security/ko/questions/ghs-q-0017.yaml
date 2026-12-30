@@ -1,0 +1,20 @@
+id: ghs-q-0017
+exam: github-advanced-security
+lang: ko
+scenario: 보안 운영 분석가가 외부 SaaS 공급자 토큰 유형에 대해 90개의 secret scanning 알림을 확인하고 있으며, 그중 상당수는 이미 폐기되었거나 순환(rotate)되었을 가능성이 있습니다.
+question: 이러한 secret scanning 알림의 우선순위를 정할 때 validity checks가 분석가에게 어떤 도움을 줍니까?
+options:
+- id: a
+  text: 원격 repository 히스토리에서 비활성 토큰을 자동으로 삭제합니다.
+- id: b
+  text: 파트너 공급자에게 조회해 탐지된 토큰이 아직 활성 상태인지 이미 비활성 상태인지 확인합니다.
+- id: c
+  text: 하드코딩된 각 비밀번호에 대해 EPSS 악용 점수를 계산합니다.
+- id: d
+  text: 시크릿 패턴이 5개 이상의 파일에 나타날 때만 pull request를 차단합니다.
+explanation:
+  correct: validity checks는 지원되는 파트너 토큰을 발급 공급자를 통해 검증하므로 대응 담당자가 비활성 또는 폐기된 자격 증명보다 활성 자격 증명을 우선 처리할 수 있습니다.
+  wrong:
+    a: validity checks는 토큰 상태를 확인할 뿐 Git 히스토리를 다시 작성하지 않습니다.
+    c: EPSS 점수는 시크릿 유효성 검사가 아니라 종속성의 CVE 취약점에 적용됩니다.
+    d: push protection은 5번 나타날 때까지 기다리지 않고 첫 번째 일치에서 즉시 차단합니다.

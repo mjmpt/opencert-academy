@@ -1,0 +1,54 @@
+id: ghs-q-0061
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform security lead wants to measure how well the engineering organization shifts security left into
+  developer workflows before code merges.
+question: Which trio of GitHub controls acts directly before code or dependencies enter the protected branch?
+options:
+- id: a
+  text: Monthly SBOM exports, quarterly Security Overview CSVs, and post-release penetration tests.
+- id: b
+  text: Push protection on git push, dependency review on pull requests, and CodeQL pull request scanning.
+- id: c
+  text: Issue templates, repository wikis, and release tag signatures only.
+- id: d
+  text: Archiving inactive repositories and deleting branch protections.
+answer:
+- b
+explanation:
+  correct: Push protection blocks secrets before commits reach GitHub, dependency review flags insecure or disallowed
+    packages in pull requests, and CodeQL PR scans detect code flaws before merge.
+  wrong:
+    a: Post-release audits and periodic exports are lagging checks after code has already landed.
+    c: Wikis and issue templates do not analyze commits, packages, or code diffs pre-merge.
+    d: Deleting branch protections weakens pre-merge enforcement.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning
+  title: Code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - find security vulnerabilities and coding errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

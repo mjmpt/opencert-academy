@@ -1,0 +1,20 @@
+id: ghs-q-0053
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティエンジニアリングチームは、CodeQL が新しい Critical または High アラートを検出したときは常にリポジトリのブランチ保護でマージをブロックし、Informational 通知ではマージをブロックしないようにしたいと考えています。
+question: チームは pull request で重大度ベースのゲーティングをどのように強制すべきですか？
+options:
+- id: a
+  text: 30 日間のレビューウィンドウで secret scanning の delegated bypass を構成する。
+- id: b
+  text: リポジトリの ruleset または code scanning ブランチ保護ポリシーで Code Security のアラート重大度しきい値を構成する。
+- id: c
+  text: マージ後に Security タブですべての CodeQL クエリアラートの重大度を手動で Note に設定する。
+- id: d
+  text: pull request での code scanning を無効にし、`workflow_dispatch` でのみ実行する。
+explanation:
+  correct: リポジトリの rulesets や code scanning の pull request アラート設定では、pull request をマージする前に解決しなければならない重大度しきい値（High や Critical のセキュリティアラートなど）を管理者が指定できます。
+  wrong:
+    a: delegated bypass が管理するのは CodeQL の重大度しきい値ではなく、シークレットに対する push protection です。
+    c: マージ後にアラートを手動でダウングレードして、遡及的に pull request をゲートすることはできません。
+    d: pull request スキャンを無効にすると、マージ前のフィードバックが完全に失われます。

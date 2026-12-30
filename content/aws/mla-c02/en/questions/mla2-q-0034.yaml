@@ -1,0 +1,31 @@
+id: mla2-q-0034
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Five engineers run parallel prompt engineering and fine-tuning experiments across SageMaker Studio and Bedrock. They struggle to compare hyperparameters, prompt templates, evaluation metrics, and model artifacts from a unified tracking server."
+question: "Which managed SageMaker AI feature provides centralized, reproducible experiment tracking across models and GenAI applications?"
+options:
+  - { id: a, text: "Managed MLflow on Amazon SageMaker AI" }
+  - { id: b, text: "AWS CodePipeline artifact buckets alone" }
+  - { id: c, text: "Amazon Kinesis Data Streams" }
+  - { id: d, text: "AWS CloudTrail event history" }
+answer: [a]
+explanation:
+  correct: "Managed MLflow on Amazon SageMaker AI provides a fully managed tracking server to log parameters, prompt versions, metrics, and artifacts across experiments in one reproducible workspace."
+  wrong:
+    b: "CodePipeline S3 artifact buckets store build zips without experiment metric comparisons or lineage UI."
+    c: "Kinesis Data Streams ingests real-time event streams rather than tracking ML experiments."
+    d: "CloudTrail logs AWS API governance actions rather than ML training metrics and prompt artifacts."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html
+    title: "Managed MLflow on Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["track experiments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

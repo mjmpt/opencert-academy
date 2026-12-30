@@ -1,0 +1,20 @@
+id: ghs-q-0015
+exam: github-advanced-security
+lang: ko
+scenario: 보안 엔지니어가 private repository에서 Secret Protection을 활성화한 뒤, 알려진 클라우드 공급자 키는 푸시 시 차단되지만 내부 PEM private key는 차단되지 않는 것을 발견했습니다.
+question: push protection이 private key 같은 구조화된 비공급자 시크릿도 차단하도록 하려면 어떤 설정이 필요합니까?
+options:
+- id: a
+  text: repository 또는 security configuration 설정에서 generic patterns(비공급자 패턴)에 대한 스캔 및 push protection을 활성화합니다.
+- id: b
+  text: repository 공개 범위를 private에서 internal로 전환합니다.
+- id: c
+  text: PEM 파일을 검사하도록 `.github/workflows/codeql-analysis.yml` 워크플로를 추가합니다.
+- id: d
+  text: 암호화 패키지에 대해 Dependabot version updates를 켭니다.
+explanation:
+  correct: 'push protection은 파트너 패턴과 generic patterns(예: private key, 데이터베이스 연결 문자열)를 모두 지원하며, generic pattern 스캔 및 push protection을 설정에서 활성화해야 합니다.'
+  wrong:
+    b: 공개 범위를 internal로 변경해도 generic pattern push protection이 자동으로 켜지지는 않습니다.
+    c: CodeQL 워크플로는 푸시 시점의 generic 시크릿 차단이 아니라 정적 코드 분석을 실행합니다.
+    d: Dependabot은 secret scanning 패턴 탐지가 아니라 패키지 버전을 관리합니다.

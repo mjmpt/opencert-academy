@@ -1,0 +1,31 @@
+id: mla2-q-0074
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ML engineer creates a SageMaker training execution role. Initially a teammate attached AmazonS3FullAccess and AdministratorAccess so the training script could read one S3 prefix encrypted with a customer-managed AWS KMS key."
+question: "How should the engineer enforce least-privilege access for the SageMaker execution role?"
+options:
+  - { id: a, text: "Keep AdministratorAccess in production so future scripts never encounter AccessDenied" }
+  - { id: b, text: "Embed static IAM administrator keys inside the training container Dockerfile" }
+  - { id: c, text: "Make the training S3 bucket publicly readable so no IAM policy is needed" }
+  - { id: d, text: "Grant s3:GetObject and s3:ListBucket scoped strictly to the specific training bucket prefix, s3:PutObject on the output prefix, and kms:Decrypt on the specific KMS key" }
+answer: [d]
+explanation:
+  correct: "Scoping S3 read permissions to the exact input prefix, write permissions to the output prefix, and KMS Decrypt/GenerateDataKey to the designated key enforces least privilege without exposing unrelated buckets or account admin actions."
+  wrong:
+    a: "AdministratorAccess grants unrestricted account control and violates least-privilege security."
+    b: "Hardcoding static admin credentials in container images creates severe credential leakage risk."
+    c: "Making training buckets public exposes proprietary or sensitive datasets on the internet."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html
+    title: "Identity and access management for Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["managing access using policies", "iam"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

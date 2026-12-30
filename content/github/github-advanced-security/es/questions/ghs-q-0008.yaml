@@ -1,0 +1,27 @@
+id: ghs-q-0008
+exam: github-advanced-security
+lang: es
+scenario: Un desarrollador encuentra una alerta de CodeQL en un archivo de utilidad de pruebas usado solo
+  en compilaciones locales y decide descartarla en la interfaz de GitHub.
+question: ¿Cuál es la mejor práctica al descartar una alerta de seguridad?
+options:
+- id: a
+  text: Descartar la alerta sin indicar un motivo para que desaparezca más rápido del panel.
+- id: b
+  text: Eliminar el workflow de la pestaña Security del repositorio para que los futuros commits dejen
+    de generar alertas.
+- id: c
+  text: Marcar toda alerta no crítica como false positive para que Security Overview oculte el repositorio.
+- id: d
+  text: Seleccionar el motivo de descarte exacto, como used in tests, y documentar la justificación para
+    mantener trazabilidad de auditoría.
+explanation:
+  correct: Seleccionar un motivo de descarte preciso (como used in tests, false positive o won't fix)
+    y añadir un comentario claro conserva el rastro de auditoría y evita distorsionar las métricas de
+    falsos positivos.
+  wrong:
+    a: Omitir el contexto impide que revisores de seguridad y auditores verifiquen por qué se aceptó el
+      riesgo.
+    b: Eliminar el workflow deja al repositorio ciego ante vulnerabilidades reales en el código de producción.
+    c: Etiquetar erróneamente hallazgos válidos de solo pruebas como falsos positivos distorsiona las
+      métricas de calidad de las reglas.

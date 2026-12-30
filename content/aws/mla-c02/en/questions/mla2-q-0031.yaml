@@ -1,0 +1,31 @@
+id: mla2-q-0031
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After fine-tuning an open-weight foundation model for 8 epochs with a high learning rate on 2,000 narrow SQL generation examples, the model outputs accurate SQL but loses its ability to follow general summarization and safety instructions."
+question: "What happened to the model and how should the team mitigate it during fine-tuning?"
+options:
+  - { id: a, text: "Catastrophic forgetting; use LoRA/PEFT or a lower learning rate, fewer epochs, and mix general instruction replay samples" }
+  - { id: b, text: "Cold start latency; enable Provisioned Throughput on the base model" }
+  - { id: c, text: "Token truncation; shorten the SQL training examples to 10 tokens" }
+  - { id: d, text: "Vector index staleness; rebuild the OpenSearch k-NN index" }
+answer: [a]
+explanation:
+  correct: "Aggressive full-parameter updates on a narrow dataset overwrite pre-trained general representations (catastrophic forgetting). Using parameter-efficient tuning (LoRA), lower learning rates, fewer epochs, and general instruction replay preserves broad capabilities."
+  wrong:
+    b: "Provisioned Throughput allocates serving capacity and does not alter weight retention from training."
+    c: "Truncating valid SQL examples removes needed target syntax without preventing weight drift."
+    d: "OpenSearch vector indexes serve RAG retrieval and do not change fine-tuned model weights."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-fine-tuning.html
+    title: "Fine-tuning custom models in Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["amazon bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

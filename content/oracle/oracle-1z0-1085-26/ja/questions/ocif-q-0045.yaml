@@ -1,0 +1,21 @@
+id: ocif-q-0045
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  プロジェクトマネージャーが、予算申請を提出する前に Compute、Block Volume、および Load Balancer の
+  キャパシティに対する月額コスト予測を必要としています。
+question: >
+  リソースのデプロイ前に、想定される月間 OCI プロジェクト支出を予測する Oracle ツールはどれですか。
+options:
+  - { id: a, text: "OCI Cloud Guard" }
+  - { id: b, text: "OCI Bastion" }
+  - { id: c, text: "Oracle Cost Estimator" }
+  - { id: d, text: "OCI Security Zones" }
+explanation:
+  correct: >
+    Oracle Cost Estimator を使用すると、チームはクラウド・リソースをプロビジョニングする前にサービスを
+    モデル化し、想定される月間 OCI プロジェクトコストを計算できます。
+  wrong:
+    a: "Cloud Guard はクラウドのセキュリティポスチャとリスクの高いユーザーアクティビティを監視します。"
+    b: "Bastion はプライベートターゲットへの時間限定 SSH セッションを提供します。"
+    d: "Security Zones はコンパートメントに対して予防的なセキュリティルールを適用します。"

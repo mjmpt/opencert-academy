@@ -1,0 +1,50 @@
+id: ghs-q-0062
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Developers complain that pre-merge security checks slow them down because they have to research every
+  vulnerability fix from scratch during pull request review.
+question: Which GitHub capabilities speed up developer remediation directly inside the pull request workflow?
+options:
+- id: a
+  text: Disabling pull request checks and running scans only on main once a month.
+- id: b
+  text: Requiring developers to write custom `.ql` queries before opening a PR.
+- id: c
+  text: Using Copilot Autofix suggestions for CodeQL alerts alongside Dependency Review rich diffs and Dependabot
+    remediation context.
+- id: d
+  text: Exporting an SPDX file and emailing it to the security team for every commit.
+answer:
+- c
+explanation:
+  correct: Copilot Autofix generates contextual code fix suggestions directly on pull request CodeQL alerts, and
+    Dependency Review surfaces exact vulnerable versions and upgrade targets in the PR diff.
+  wrong:
+    a: Delaying scans until after merge shifts security right instead of left.
+    b: Developers rely on configured CodeQL suites rather than writing `.ql` rules per PR.
+    d: Manual SBOM emails create friction rather than fast in-PR remediation.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-autofix-for-codeql-code-scanning
+  title: 'Application card: GitHub security and quality AI features (GitHub Docs)'
+  checked: '2026-12-30'
+  expect:
+  - security and quality ai features
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

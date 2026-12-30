@@ -1,0 +1,26 @@
+id: ghs-q-0057
+exam: github-advanced-security
+lang: pt-br
+scenario: Um engenheiro de segurança descobre que um custom pattern de segredo gera alertas em UUIDs benignos
+  em testes unitários, enquanto varreduras do CodeQL gastam 15 minutos analisando arquivos gerados em
+  diretórios vendor.
+question: Qual par de otimizações reduz falsos positivos em ambas as ferramentas sem sacrificar a cobertura
+  real?
+options:
+- id: a
+  text: Desabilitar tanto o Secret Protection quanto o Code Security em todas as branches padrão.
+- id: b
+  text: Refinar o custom pattern de segredo com restrições de prefixo e sufixo ou exclusões de caminho,
+    e usar `paths-ignore` na configuração do CodeQL para diretórios vendor gerados.
+- id: c
+  text: Mover diretórios vendor gerados para segredos do GitHub Actions.
+- id: d
+  text: Substituir todos os testes unitários por arquivos vazios e excluir lockfiles.
+explanation:
+  correct: Custom patterns de segredos oferecem suporte a requisitos adicionais de correspondência (como
+    delimitadores de início e fim ou contexto ao redor) e ajuste por dry run, enquanto configurações do
+    CodeQL oferecem `paths-ignore` para excluir diretórios vendor ou gerados.
+  wrong:
+    a: Desabilitar a detecção nas branches padrão elimina a visibilidade de segurança.
+    c: Segredos do GitHub Actions armazenam credenciais de pipeline, não código-fonte ou diretórios vendor.
+    d: Excluir testes unitários e lockfiles quebra os testes e builds reproduzíveis.

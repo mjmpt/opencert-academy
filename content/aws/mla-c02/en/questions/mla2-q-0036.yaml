@@ -1,0 +1,31 @@
+id: mla2-q-0036
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ML engineer compares two candidate models on Amazon Bedrock for executive meeting summarization. Exact n-gram overlap metrics penalize valid paraphrased summaries that use synonyms instead of the reference author's exact words."
+question: "Which evaluation approach captures semantic meaning beyond exact lexical n-gram matches?"
+options:
+  - { id: a, text: "Measure only HTTP response byte length" }
+  - { id: b, text: "Switch exclusively to BLEU-1 exact unigram precision" }
+  - { id: c, text: "Use BERTScore or embedding semantic similarity combined with an LLM-as-a-judge rubric" }
+  - { id: d, text: "Evaluate the summarizer using Root Mean Squared Error (RMSE)" }
+answer: [c]
+explanation:
+  correct: "BERTScore and embedding similarity compare contextual meanings rather than strict n-grams, and LLM-as-a-judge evaluates nuanced criteria like coherence and completeness across paraphrased summaries."
+  wrong:
+    a: "Byte length measures payload size, not summary accuracy or semantic preservation."
+    b: "BLEU-1 measures exact word overlap and still penalizes accurate synonyms."
+    d: "RMSE evaluates continuous numeric predictions rather than natural-language summaries."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-12-30
+    expect: ["semantic robustness"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

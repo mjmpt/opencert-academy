@@ -1,0 +1,29 @@
+id: ghs-q-0069
+exam: github-advanced-security
+lang: pt-br
+scenario: Dentro de uma custom security configuration da organização, o administrador define a default
+  setup do CodeQL como `Enabled` para 50 repositórios, três dos quais já possuem workflows avançados personalizados
+  `.github/workflows/codeql-analysis.yml`.
+question: Como o administrador deve lidar com repositórios que exigem intencionalmente workflows avançados
+  personalizados do CodeQL junto com repositórios em default setup?
+options:
+- id: a
+  text: Sobrescrever todos os workflows avançados às cegas porque a default setup suporta scripts personalizados
+    de compilação cruzada.
+- id: b
+  text: Definir a default setup do CodeQL como `Not set` na configuração compartilhada ou atribuir uma
+    configuração personalizada separada aos repositórios com advanced setup para manter seus workflows
+    personalizados intactos.
+- id: c
+  text: Excluir `.github/workflows/codeql-analysis.yml` e desabilitar o GitHub Actions.
+- id: d
+  text: Desligar o licenciamento do Code Security nesses três repositórios.
+explanation:
+  correct: Repositórios com etapas especializadas de build dependem da advanced setup do CodeQL em vez
+    da default setup; deixar a default setup do CodeQL como `Not set` em uma configuração compartilhada
+    ou aplicar uma configuração dedicada preserva workflows personalizados nesses repositórios.
+  wrong:
+    a: Habilitar a default setup substitui o CodeQL baseado em workflow avançado em vez de executar scripts
+      personalizados.
+    c: Desabilitar o GitHub Actions interrompe toda a execução do CodeQL nos modos padrão e avançado.
+    d: Desligar o licenciamento do Code Security remove completamente o code scanning.

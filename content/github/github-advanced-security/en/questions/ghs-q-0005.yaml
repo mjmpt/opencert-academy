@@ -1,0 +1,56 @@
+id: ghs-q-0005
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident response review reveals that a developer accidentally pasted a cloud API key into a SQL query
+  string inside a pull request that also introduced SQL injection.
+question: How do GitHub Secret Protection and GitHub Code Security complement each other on this pull request?
+options:
+- id: a
+  text: Code Security blocks the git push locally, while Secret Protection rewrites the vulnerable SQL query.
+- id: b
+  text: Secret Protection detects and blocks the credential leak, while Code Security detects the SQL injection
+    flaw.
+- id: c
+  text: Secret Protection parses the SARIF file, while Code Security revokes the cloud API key.
+- id: d
+  text: Both products run identical CodeQL taint queries and merge their alerts into one secret alert.
+answer:
+- b
+explanation:
+  correct: Secret Protection targets hardcoded credentials through secret scanning and push protection, while Code
+    Security analyzes source code with CodeQL or third-party tools to identify flaws such as SQL injection.
+  wrong:
+    a: Push protection belongs to Secret Protection, and Code Security does not remediate secrets directly.
+    c: SARIF parsing belongs to code scanning in Code Security, and GitHub only notifies partners rather than Code
+      Security revoking keys.
+    d: Secret scanning uses pattern matching and partner programs rather than CodeQL taint queries.
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security
+  title: About GitHub Advanced Security (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - github code security or github secret protection
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning
+  title: Code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - find security vulnerabilities and coding errors
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

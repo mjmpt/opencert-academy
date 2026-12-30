@@ -1,0 +1,20 @@
+id: ghs-q-0050
+exam: github-advanced-security
+lang: ja
+scenario: メンテナーが自身のオープンソースリポジトリで脆弱性を発見し、一般公開前に下流の利用者と非公開でパッチを調整したいと考えています。
+question: 公開前に非公開での共同作業と CVE 割り当てをサポートする GitHub Security Advisory のワークフローはどれですか？
+options:
+- id: a
+  text: '`bug` タグを付けたパブリックな GitHub Issue に完全な悪用手順を投稿する。'
+- id: b
+  text: ゼロデイの詳細を含む SARIF ファイルをパブリックなデフォルトブランチにアップロードする。
+- id: c
+  text: プライベートなリポジトリ Security Advisory を作成して一時的なプライベートフォークで修正作業を行い、必要に応じて CVE を申請して、GitHub Advisory Database に公開する。
+- id: d
+  text: パッチを書く前に脆弱性のメモを `README.md` に追加する。
+explanation:
+  correct: リポジトリの Security Advisories を使うと、メンテナーは欠陥を非公開で議論し、一時的なプライベートフォークでパッチを開発・テストし、必要に応じて CNA としての GitHub に CVE を申請し、アドバイザリを公開して下流の Dependabot ユーザーに通知できます。
+  wrong:
+    a: パブリックな Issue は、未修正の脆弱性を攻撃者に対して即座に公開してしまいます。
+    b: パブリックブランチへ検出結果をアップロードすると、修正が存在する前に欠陥が露出します。
+    d: 未修正の欠陥を `README.md` に記載すると、即座に一般へ露出するリスクが生じます。

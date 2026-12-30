@@ -1,0 +1,20 @@
+id: ghs-q-0065
+exam: github-advanced-security
+lang: ko
+scenario: 하이브리드 엔터프라이즈가 에어갭 환경의 자체 호스팅 GitHub Enterprise Server(GHES) 인스턴스와 GitHub Enterprise Cloud(GHEC)를 모두 운영합니다.
+question: 팀이 GHEC와 GHES 사이에서 계획해야 할 관리상의 차이점은 무엇입니까?
+options:
+- id: a
+  text: GHES는 별도의 엔터프라이즈 동기화나 connect 설정 없이 클라우드 호스팅 GitHub Advisory Database 업데이트를 자동으로 수신합니다.
+- id: b
+  text: GHES에서는 관리자가 자체 호스팅 Actions runner, CodeQL 번들 동기화 및 오프라인 환경용 GitHub Connect 또는 권고 동기화를 관리해야 하는 반면, GHEC는 관리형 클라우드 인프라를 사용합니다.
+- id: c
+  text: GHEC는 Secret Protection이나 CodeQL default setup을 지원하지 않습니다.
+- id: d
+  text: GHES는 SARIF 업로드와 Dependabot을 완전히 비활성화합니다.
+explanation:
+  correct: GHEC는 GitHub 호스팅 인프라와 클라우드 관리 서비스를 자동으로 실행하는 반면, GHES는 관리자가 Actions runner를 프로비저닝하고 CodeQL 및 권고 업데이트(GitHub Connect 또는 오프라인 번들 사용)를 동기화하며 플랫폼별 기능 가용성을 추적해야 합니다.
+  wrong:
+    a: 에어갭 GHES 배포는 GitHub Connect나 수동 동기화 번들 없이 클라우드 권고를 가져올 수 없습니다.
+    c: GHEC는 Secret Protection과 CodeQL default setup을 완전히 지원합니다.
+    d: GHES는 엔터프라이즈 관리자가 구성한 경우 SARIF code scanning과 Dependabot을 지원합니다.

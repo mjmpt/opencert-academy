@@ -1,0 +1,28 @@
+id: ghs-q-0058
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma equipe central de segurança entra em uma organização corporativa do GitHub e precisa visualizar
+  alertas em todos os repositórios, descartar falsos positivos e ajustar configurações de segurança sem
+  editar o código-fonte das aplicações.
+question: O que um organization owner deve considerar ao atribuir a função de security manager?
+options:
+- id: a
+  text: Apenas uma pessoa usuária individual pode manter a função de security manager por empresa.
+- id: b
+  text: A função de security manager concede automaticamente acesso Admin em todos os repositórios para
+    excluir repositórios.
+- id: c
+  text: Organization owners podem atribuir a função de security manager a equipes ou membros (até 10 equipes
+    ou membros por organização) para conceder escrita em alertas e acesso somente de leitura aos repositórios.
+- id: d
+  text: Qualquer contribuidor de repositório pode autoatribuir a função de security manager em seu perfil
+    pessoal.
+explanation:
+  correct: Organization owners atribuem a função de security manager a membros ou equipes, concedendo
+    acesso de leitura a todos os repositórios além de acesso de escrita a alertas de segurança e configurações
+    de segurança em toda a organização, sem direitos de exclusão Admin de repositório.
+  wrong:
+    a: Múltiplos membros ou equipes podem receber a função de security manager.
+    b: Security managers recebem acesso de leitura nos repositórios e controle de configurações de segurança,
+      e não direitos completos de exclusão Admin do repositório.
+    d: Somente organization owners podem atribuir a função de security manager.

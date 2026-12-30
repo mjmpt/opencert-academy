@@ -1,0 +1,20 @@
+id: ghs-q-0033
+exam: github-advanced-security
+lang: ko
+scenario: Python 모노레포에 매주 월요일 아침마다 25개의 개별 Dependabot pull request가 생성되어 CI runner와 검토자에게 과부하가 걸립니다.
+question: 종속성을 최신 상태로 유지하면서 pull request 빈도를 줄이도록 `.github/dependabot.yml`을 구성하는 방법은 무엇입니까?
+options:
+- id: a
+  text: '`.github/dependabot.yml`을 삭제하고 dependency graph를 비활성화합니다.'
+- id: b
+  text: '`.github/dependabot.yml`에서 `groups` 및 schedule 규칙을 사용해 관련 패키지 업데이트를 더 적은 수의 pull request로 묶습니다.'
+- id: c
+  text: CI 검사를 우회하도록 Dependabot alerts를 SARIF 업로드로 변환합니다.
+- id: d
+  text: '알림을 끈 상태로 security updates에 대해 `open-pull-requests-limit: 0`을 설정합니다.'
+explanation:
+  correct: '`.github/dependabot.yml`의 `groups`를 사용하면 일치하는 패키지 업데이트(예: minor/patch 업데이트 또는 생태계 그룹)를 지정된 일정에 따라 단일 pull request로 결합해 CI와 검토 부담을 줄일 수 있습니다.'
+  wrong:
+    a: '`dependabot.yml`을 삭제하면 version updates가 비활성화되어 사전 종속성 유지 관리 기능을 잃게 됩니다.'
+    c: Dependabot 업데이트는 CI를 건너뛰기 위해 SARIF 파일로 변환되지 않습니다.
+    d: 제한을 0으로 설정하면 업데이트를 깔끔하게 그룹화하는 대신 업데이트 pull request 자체를 중단시킵니다.

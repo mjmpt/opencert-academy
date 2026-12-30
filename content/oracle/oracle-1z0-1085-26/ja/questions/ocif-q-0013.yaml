@@ -1,0 +1,22 @@
+id: ocif-q-0013
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  ある金融機関は、物理サーバーソケット単位でライセンスされるサードパーティ製ソフトウェアを搭載した
+  仮想マシンを実行しており、他のクラウド顧客と物理ホストを共有することが規制で禁じられています。
+question: >
+  シングルテナントの VM 分離とホストベースライセンスの両方を満たす OCI Compute オプションはどれですか。
+options:
+  - { id: a, text: "標準の共有ホスト上のプリエンプティブル仮想マシンインスタンス" }
+  - { id: b, text: "Dedicated Virtual Machine Hosts" }
+  - { id: c, text: "パブリックサブネットに配置された標準のフレキシブル VM" }
+  - { id: d, text: "OCI Bastion と組み合わせた Object Storage バケット" }
+explanation:
+  correct: >
+    Dedicated Virtual Machine Hosts は、他の顧客と共有されないシングルテナントの物理サーバー上で
+    OCI Compute VM インスタンスを実行するため、規制上の分離要件やノードベース、ホストベースの
+    ライセンス規則を満たします。
+  wrong:
+    a: "プリエンプティブルインスタンスは共有キャパシティ上で稼働し、いつでも回収される可能性があります。"
+    c: "標準のフレキシブル VM は、専用ホストに配置しない限り基盤の物理ホストを他テナントと共有します。"
+    d: "Object Storage と Bastion はコンピュートホストの分離を提供しません。"

@@ -1,0 +1,21 @@
+id: ocif-q-0026
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  コンプライアンス監査人が、OCI が他のクラウド顧客や Oracle スタッフによるテナントのアプリケーションメモリおよび
+  保存されたアセットの読み取りをどのように防いでいるか尋ねています。
+question: >
+  他の顧客および Oracle スタッフからテナント資産を分離することに直接対応する OCI セキュリティの柱はどれですか。
+options:
+  - { id: a, text: "High Availability (高可用性)" }
+  - { id: b, text: "Cost Analysis (コスト分析)" }
+  - { id: c, text: "Customer Isolation (顧客の分離)" }
+  - { id: d, text: "Flexible Compute Sizing (柔軟なコンピュートサイジング)" }
+explanation:
+  correct: >
+    Customer Isolation の柱により、顧客は他のテナントや Oracle スタッフから完全に分離された環境で
+    アプリケーションやデータ資産をデプロイできます。
+  wrong:
+    a: "High Availability は、テナントとスタッフ間の分離ではなく、障害から独立したデータセンターとレジリエンスに重点を置いています。"
+    b: "Cost Analysis は課金可視化ツールであり、セキュリティ分離の柱ではありません。"
+    d: "Flexible Compute Sizing はコスト効率のために CPU とメモリのシェイプを調整する機能です。"

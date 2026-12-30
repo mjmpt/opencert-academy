@@ -1,0 +1,27 @@
+id: ghs-q-0063
+exam: github-advanced-security
+lang: pt-br
+scenario: Após habilitar o push protection em 100 repositórios, uma diretora de segurança quer confirmar
+  quantos vazamentos de segredos foram evitados no momento do push em comparação com quantos alertas ainda
+  chegaram ao histórico de commits.
+question: Qual recurso do Security Overview acompanha a eficácia da prevenção junto à exposição de alertas
+  abertos?
+options:
+- id: a
+  text: Métricas do Security Overview e insights de bloqueios e bypasses do push protection mostrando
+    vazamentos prevenidos em comparação com pushes ignorados por bypass.
+- id: b
+  text: O log de pull requests do `.github/dependabot.yml`.
+- id: c
+  text: Gráficos de clones de tráfego em Insights do repositório.
+- id: d
+  text: Arquivos de checksum `partialFingerprints` do SARIF.
+explanation:
+  correct: O Security Overview inclui visualizações dedicadas para o Secret Protection e métricas do push
+    protection para que líderes acompanhem pushes bloqueados, taxas de bypass e alertas abertos de segredos
+    entre repositórios.
+  wrong:
+    b: Logs do `dependabot.yml` acompanham execuções de atualização de dependências, não bloqueios do
+      push protection.
+    c: Gráficos de clones de tráfego medem clones e visualizações no Git, não prevenção de segredos.
+    d: Impressões digitais SARIF removem duplicidades de resultados de code scanning estático.

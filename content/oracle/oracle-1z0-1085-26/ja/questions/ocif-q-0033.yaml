@@ -1,0 +1,22 @@
+id: ocif-q-0033
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  規制対象企業が、オンプレミスの HSM からインポートされたキーをサポートしつつ、FIPS 140-2 Level 3 の
+  ハードウェアセキュリティモジュール (HSM) 内でマスター暗号化キーを保護する必要があります。
+question: >
+  Bring Your Own Keys (BYOK) および Hold Your Own Keys (HYOK) に対応し、集中管理された
+  ボールトキーライフサイクル制御を提供する OCI サービスはどれですか。
+options:
+  - { id: a, text: "OCI Cloud Guard" }
+  - { id: b, text: "OCI Vaults and Key Management" }
+  - { id: c, text: "OCI Cost Reports" }
+  - { id: d, text: "OCI Network Load Balancer" }
+explanation:
+  correct: >
+    OCI Key Management は、FIPS 140-2 Level 3 HSM によって保護されたボールト内で対称キーおよび
+    非対称キーを保管、管理し、OCI で作成されたキー、BYOK インポート、外部の HYOK をサポートします。
+  wrong:
+    a: "Cloud Guard は HSM 暗号化キーを保管するのではなく、設定ポスチャと脅威を監視します。"
+    c: "Cost Reports は請求明細を CSV 形式でエクスポートします。"
+    d: "Network Load Balancer は暗号化キーの管理ではなく、ネットワークパケットをルーティングします。"

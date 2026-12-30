@@ -1,0 +1,49 @@
+id: ghs-q-0029
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team faces 150 open Dependabot alerts across multiple repositories and wants to patch vulnerabilities
+  most likely to be exploited in the wild first rather than treating every CVSS score equally.
+question: Which prioritization signal in Dependabot alerts estimates the probability of real-world exploitation?
+options:
+- id: a
+  text: The SPDX license identifier attached to the manifest file.
+- id: b
+  text: The EPSS (Exploit Prediction Scoring System) score alongside severity and scope.
+- id: c
+  text: The CodeQL database compilation duration on the default branch.
+- id: d
+  text: The secret scanning validity check status.
+answer:
+- b
+explanation:
+  correct: Dependabot alerts surface CVSS severity alongside EPSS scores so security teams can prioritize vulnerabilities
+    with high predicted exploitation likelihood and reachable exposure.
+  wrong:
+    a: License identifiers inform legal compliance rather than exploit probability.
+    c: CodeQL compilation duration measures static analysis runtime, not package exploitability.
+    d: Validity checks apply to partner credentials in Secret Protection.
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

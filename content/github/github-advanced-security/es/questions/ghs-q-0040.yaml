@@ -1,0 +1,25 @@
+id: ghs-q-0040
+exam: github-advanced-security
+lang: es
+scenario: Un equipo con 15 repositorios en Python y JavaScript quiere habilitar CodeQL rápidamente con
+  el mínimo mantenimiento de YAML de workflows.
+question: ¿Qué opción de configuración de CodeQL detecta lenguajes automáticamente, elige una suite de
+  consultas y gestiona la ejecución del workflow?
+options:
+- id: a
+  text: Instalación del paquete CodeQL CLI en CI externa.
+- id: b
+  text: Generación manual de SARIF mediante scripts de shell personalizados.
+- id: c
+  text: Advanced setup con un archivo `.github/workflows/codeql-analysis.yml` redactado manualmente.
+- id: d
+  text: Default setup para code scanning.
+explanation:
+  correct: Default setup detecta automáticamente los lenguajes compatibles en el repositorio, selecciona
+    la suite de consultas y los eventos activadores, y ejecuta CodeQL mediante GitHub Actions sin mantener
+    un archivo YAML de workflow.
+  wrong:
+    a: La CLI en CI externa exige configurar runners y subir archivos SARIF manualmente.
+    b: La escritura manual de scripts SARIF es mucho más compleja que default setup.
+    c: Advanced setup genera un archivo de workflow personalizable en `.github/workflows/` que el equipo
+      debe mantener.

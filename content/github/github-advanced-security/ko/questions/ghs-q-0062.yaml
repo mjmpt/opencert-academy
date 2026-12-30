@@ -1,0 +1,20 @@
+id: ghs-q-0062
+exam: github-advanced-security
+lang: ko
+scenario: 개발자들이 pull request 검토 중에 모든 취약점 수정 방법을 처음부터 조사해야 해서 병합 전 보안 검사가 속도를 늦춘다고 불만을 제기합니다.
+question: pull request 워크플로 내부에서 직접 개발자의 해결 속도를 높여 주는 GitHub 기능은 무엇입니까?
+options:
+- id: a
+  text: pull request 검사를 비활성화하고 한 달에 한 번 main에서만 스캔을 실행합니다.
+- id: b
+  text: PR을 열기 전에 개발자가 사용자 지정 `.ql` 쿼리를 작성하도록 요구합니다.
+- id: c
+  text: Dependency Review rich diff 및 Dependabot 해결 컨텍스트와 함께 CodeQL 알림에 Copilot Autofix 제안을 사용합니다.
+- id: d
+  text: 모든 커밋마다 SPDX 파일을 내보내 보안 팀에 이메일로 보냅니다.
+explanation:
+  correct: Copilot Autofix는 pull request의 CodeQL 알림에 상황별 코드 수정 제안을 직접 생성하며, Dependency Review는 PR diff에서 정확한 취약 버전과 업그레이드 대상을 보여 줍니다.
+  wrong:
+    a: 병합 후까지 스캔을 미루는 것은 shift left가 아니라 보안을 오른쪽(사후)으로 미루는 것입니다.
+    b: 개발자는 PR마다 `.ql` 규칙을 작성하지 않고 구성된 CodeQL 스위트에 의존합니다.
+    d: 수동 SBOM 이메일 발송은 빠른 PR 내 해결 대신 마찰을 유발합니다.

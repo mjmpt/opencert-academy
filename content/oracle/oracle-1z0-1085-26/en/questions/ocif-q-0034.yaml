@@ -1,0 +1,38 @@
+id: ocif-q-0034
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A web security team wants to inspect incoming HTTP traffic for SQL injection and cross-site
+  scripting (XSS) directly on a regional OCI Load Balancer.
+question: >
+  Which OCI Web Application Firewall (WAF) configuration attaches directly to a Load Balancer,
+  and how does it differ from an Edge policy?
+options:
+  - { id: a, text: "A regional WAF policy acts as a plug-in on the Load Balancer, whereas an Edge policy is a global solution routed via DNS CNAME." }
+  - { id: b, text: "An Edge policy attaches directly to a Block Volume, whereas a regional WAF policy inspects only iSCSI traffic." }
+  - { id: c, text: "A regional WAF policy replaces IAM policies, whereas an Edge policy converts automatically with one click." }
+  - { id: d, text: "WAF protects only private subnets without internet access and cannot filter OWASP threats." }
+answer: [a]
+explanation:
+  correct: >
+    OCI WAF protects internet-facing endpoints against XSS, SQL injection, and OWASP threats. A
+    regional WAF policy works as a plug-in for a Load Balancer, whereas an Edge policy operates
+    globally via a CNAME and allowlisted Oracle nodes.
+  wrong:
+    b: "WAF protects HTTP/HTTPS web applications rather than Block Volume iSCSI traffic."
+    c: "WAF does not replace IAM, and converting between Edge and WAF policies requires manual recreation."
+    d: "WAF specifically protects internet-facing applications against OWASP threats."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/WAF/Concepts/overview.htm
+    title: "Overview of Web Application Firewall (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of web application firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

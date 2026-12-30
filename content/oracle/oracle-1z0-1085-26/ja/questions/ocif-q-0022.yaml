@@ -1,0 +1,22 @@
+id: ocif-q-0022
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  メディアプラットフォームは、OCI 上のアプリケーションと外部モバイルクライアントの両方から HTTPS 経由で
+  アクセスできる数百万枚のユーザー投稿画像と動画を保存する必要があります。
+question: >
+  インターネット接続があればどこからでもアクセスでき、無制限の非構造化データを扱うように設計された
+  OCI ストレージサービスはどれですか。
+options:
+  - { id: a, text: "1 台の Compute インスタンスに iSCSI でアタッチされた Block Volume" }
+  - { id: b, text: "単一の fault domain 内にある Boot Volume" }
+  - { id: c, text: "ベアメタルホストにアタッチされたローカル NVMe インスタンスストレージ" }
+  - { id: d, text: "Object Storage エンドポイント経由でアクセスされるリージョンサービスの Object Storage" }
+explanation:
+  correct: >
+    Object Storage は、あらゆるコンテンツタイプの無制限の非構造化データを保存するインターネット規模の
+    リージョンサービスであり、Object Storage エンドポイント経由で OCI の内外からアクセスできます。
+  wrong:
+    a: "Block Volume はパブリック HTTP エンドポイント経由で直接配信するのではなく、availability domain 内の Compute インスタンスにアタッチされます。"
+    b: "ブートボリュームはインスタンスのオペレーティングシステムイメージを保存します。"
+    c: "ローカル NVMe ストレージは物理ホストに紐づいており、インスタンス終了時に失われます。"

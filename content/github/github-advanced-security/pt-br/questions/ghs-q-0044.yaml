@@ -1,0 +1,24 @@
+id: ghs-q-0044
+exam: github-advanced-security
+lang: pt-br
+scenario: Durante a revisão de um pull request, o GitHub Copilot Autofix propõe um patch de código diretamente
+  em um comentário de alerta do CodeQL.
+question: Qual é a responsabilidade do desenvolvedor antes de fazer o commit de uma sugestão do Autofix?
+options:
+- id: a
+  text: Nenhuma, pois o Autofix faz o merge automático de todos os pull requests assim que é gerado.
+- id: b
+  text: Desabilitar o CodeQL no repositório para que a sugestão não dispare outra varredura.
+- id: c
+  text: Converter o diff do Autofix em um arquivo `.sarif` manualmente.
+- id: d
+  text: Revisar, testar e verificar se o patch gerado por IA corrige a vulnerabilidade sem quebrar a lógica
+    da aplicação.
+explanation:
+  correct: Recursos de IA de segurança e qualidade do GitHub, como o Copilot Autofix, auxiliam na remediação
+    sugerindo patches, mas desenvolvedores precisam revisar e testar as sugestões para verificar a correção
+    e preservar o comportamento esperado.
+  wrong:
+    a: O Autofix propõe sugestões para revisão humana e não faz merge autônomo de pull requests.
+    b: O CodeQL deve permanecer habilitado para confirmar que a correção enviada fecha o alerta.
+    c: O Autofix gera uma sugestão de código no pull request, e não um artefato SARIF manual.

@@ -1,0 +1,20 @@
+id: ghs-q-0062
+exam: github-advanced-security
+lang: ja
+scenario: 開発者から、pull request のレビュー中にすべての脆弱性の修正方法をゼロから調べなければならないため、マージ前のセキュリティチェックによって作業が遅くなると不満が出ています。
+question: pull request ワークフロー内で直接開発者の修復を高速化する GitHub の機能はどれですか？
+options:
+- id: a
+  text: pull request チェックを無効にし、月 1 回だけ main でスキャンを実行する。
+- id: b
+  text: PR を開く前に、開発者にカスタム `.ql` クエリの作成を必須とする。
+- id: c
+  text: CodeQL アラート向けの Copilot Autofix の提案を、Dependency Review のリッチ diff および Dependabot の修復コンテキストと併用する。
+- id: d
+  text: コミットごとに SPDX ファイルをエクスポートしてセキュリティチームへメール送信する。
+explanation:
+  correct: Copilot Autofix は pull request の CodeQL アラート上に直接コンテキストに沿ったコード修正候補を生成し、Dependency Review は PR の diff 内に正確な脆弱バージョンとアップグレード対象を表示します。
+  wrong:
+    a: マージ後までスキャンを遅らせると、シフトレフトではなくシフトライトになります。
+    b: 開発者は PR ごとに `.ql` ルールを書くのではなく、構成済みの CodeQL スイートに依存します。
+    d: 手動の SBOM メール送信は、迅速な PR 内修復ではなく摩擦を生み出します。

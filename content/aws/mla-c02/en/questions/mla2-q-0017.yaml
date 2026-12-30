@@ -1,0 +1,31 @@
+id: mla2-q-0017
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fraud detection dataset contains 99.4 percent legitimate transactions and 0.6 percent fraud. An engineer oversampled the minority class with SMOTE across the entire dataset before performing the train-test split, resulting in 0.99 validation F1 that collapsed to 0.31 in production."
+question: "What caused the misleading offline F1 score and how should it be corrected?"
+options:
+  - { id: a, text: "All legitimate transactions should be removed from the test set" }
+  - { id: b, text: "SMOTE should be replaced by duplicating the test set five times" }
+  - { id: c, text: "Accuracy should be used instead of F1 to hide minority class errors" }
+  - { id: d, text: "Synthetic minority neighbors leaked across train and test sets; split data first and apply oversampling or class weights only inside training folds" }
+answer: [d]
+explanation:
+  correct: "Applying SMOTE before splitting creates synthetic points in the test set interpolated from training points, causing severe data leakage. Splitting first and resampling or weighting only the training set yields an honest evaluation."
+  wrong:
+    a: "Removing legitimate rows from the test set invalidates false-positive measurement."
+    b: "Duplicating test records does not fix leakage and distorts evaluation counts."
+    c: "Accuracy on a 99.4 percent majority class gives 0.994 even for a trivial model that never predicts fraud."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html
+    title: "Fairness and explainability with SageMaker Clarify"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

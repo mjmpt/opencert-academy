@@ -1,0 +1,20 @@
+id: ghs-q-0068
+exam: github-advanced-security
+lang: ja
+scenario: 管理者が、組織の custom security configuration を新規作成リポジトリのデフォルトとして構成し、Secret Protection を `Enabled` かつ強制（locked enforcement）に設定しました。
+question: チームが新しいプライベートリポジトリを作成し、リポジトリ管理者が Secret Protection を無効にしようとした場合、継承と強制はどのように動作しますか？
+options:
+- id: a
+  text: 新しいリポジトリは、管理者がオプトインするまで Secret Protection が無効な状態で開始される。
+- id: b
+  text: リポジトリ設定が常に組織の強制を上書きするため、リポジトリ管理者は Secret Protection を自由にオフにできる。
+- id: c
+  text: リポジトリは自動的にパブリック公開範囲に変換される。
+- id: d
+  text: 新しいリポジトリはデフォルトのカスタム設定を自動的に継承し、強制機能によってリポジトリ管理者がロックされた設定を無効化できなくなる。
+explanation:
+  correct: カスタム設定をデフォルトとして指定すると、公開範囲のスコープに一致する新しいリポジトリに自動的に適用され、設定を強制（enforce）するとリポジトリ管理者がロックされたセキュリティ設定を変更できなくなります。
+  wrong:
+    a: デフォルト設定は手動のオプトインなしでリポジトリ作成時に自動適用されます。
+    b: 強制された設定項目は、リポジトリ管理者がそれらの制御を無効化できないようロックします。
+    c: security configurations がリポジトリの公開範囲を変更することはありません。

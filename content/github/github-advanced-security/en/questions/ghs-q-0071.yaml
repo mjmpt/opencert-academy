@@ -1,0 +1,51 @@
+id: ghs-q-0071
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise security architect wants to define an enterprise-level boundary so individual organization
+  owners cannot disable push protection or grant unrestricted secret bypass.
+question: How do enterprise security policies and custom roles enforce governance boundaries?
+options:
+- id: a
+  text: Enterprise-level policies and locked security configurations enforce baseline feature enablement, while
+    delegated bypass restricts who can approve push protection exceptions.
+- id: b
+  text: Repository maintainers override enterprise policies via `.gitignore` entries.
+- id: c
+  text: 'Setting `status: draft` in `README.md` pauses enterprise policy inheritance.'
+- id: d
+  text: Disabling Security Overview removes enterprise enforcement boundaries.
+answer:
+- a
+explanation:
+  correct: Enterprise and organization security policies/configurations establish mandatory baselines that lower
+    scopes cannot disable when enforced, and delegated bypass restricts exception approvals to designated roles
+    or teams.
+  wrong:
+    b: '`.gitignore` only ignores untracked local files and cannot override enterprise security governance.'
+    c: '`README.md` content has no effect on GitHub security enforcement.'
+    d: Security Overview is a visibility tool and does not disable or alter enterprise boundaries.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

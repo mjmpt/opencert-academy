@@ -1,0 +1,31 @@
+id: mla2-q-0050
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IT helpdesk AI agent built on Amazon Bedrock handles multi-turn troubleshooting sessions. Users often close their browser and return two hours later expecting the agent to remember their ticket ID, OS version, and prior diagnostic steps."
+question: "Which agent state management design preserves context across multi-turn and returning sessions?"
+options:
+  - { id: a, text: "Store conversation state only in a Lambda function global Python dictionary" }
+  - { id: b, text: "Re-train the foundation model after every chat message" }
+  - { id: c, text: "Hardcode each user's ticket ID into the foundation model's system prompt at deployment time" }
+  - { id: d, text: "Pass the same sessionId with Bedrock Agent session attributes/promptSessionAttributes and enable agent memory retention (or durable DynamoDB/AgentCore state storage)" }
+answer: [d]
+explanation:
+  correct: "Using a persistent sessionId alongside Bedrock Agent memory retention, session attributes, or a durable external store such as DynamoDB/AgentCore memory maintains user and diagnostic context across stateless API invocations and returning sessions."
+  wrong:
+    a: "AWS Lambda global variables are ephemeral and lost on container recycle or routing to a different execution environment."
+    b: "Re-training an FM per chat turn is prohibitively slow and cannot store ephemeral session state."
+    c: "System prompts are static per agent version and cannot hold per-user live diagnostic state."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+    title: "Automate tasks in your application using AI agents"
+    checked: 2026-12-30
+    expect: ["ai agents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

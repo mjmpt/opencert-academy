@@ -1,0 +1,51 @@
+id: ghs-q-0057
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer finds that a custom secret pattern generates alerts on benign UUIDs in unit tests,
+  while CodeQL scans spend 15 minutes scanning generated vendor files.
+question: Which pair of optimizations reduces false positives in both tools without sacrificing real coverage?
+options:
+- id: a
+  text: Disable both Secret Protection and Code Security on all default branches.
+- id: b
+  text: Refine the custom secret pattern with prefix/suffix constraints or path exclusions, and use `paths-ignore`
+    in the CodeQL configuration for generated vendor directories.
+- id: c
+  text: Move generated vendor directories into GitHub Actions secrets.
+- id: d
+  text: Replace all unit tests with empty files and delete lockfiles.
+answer:
+- b
+explanation:
+  correct: Custom secret patterns support additional match requirements (such as start/end delimiters or surrounding
+    context) and dry-run tuning, while CodeQL configurations support `paths-ignore` to exclude vendored or generated
+    directories.
+  wrong:
+    a: Disabling detection across default branches eliminates security visibility.
+    c: GitHub Actions secrets store pipeline credentials, not source or vendor directories.
+    d: Deleting unit tests and lockfiles breaks testing and reproducible builds.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/custom-patterns/defining-custom-patterns-for-secret-scanning
+  title: Defining custom patterns for secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - defining custom patterns with regular expressions
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

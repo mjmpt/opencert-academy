@@ -1,0 +1,20 @@
+id: ghs-q-0070
+exam: github-advanced-security
+lang: ko
+scenario: organization owner가 `secops-core` 팀을 만들고 조직 security manager 역할을 할당합니다.
+question: '`secops-core`가 조직의 모든 repository에 걸쳐 부여받는 권한 조합은 무엇입니까?'
+options:
+- id: a
+  text: 모든 repository 코드에 대한 쓰기 권한과 repository 삭제 권한
+- id: b
+  text: 보안 알림 접근 권한이 전혀 없는 결제 관리 권한
+- id: c
+  text: 모든 repository에 대한 읽기 권한, 모든 보안 알림에 대한 쓰기 권한 및 조직과 repository 보안 기능 설정 구성 권한
+- id: d
+  text: '`secops-core` 구성원이 만든 public repository에 대한 접근 권한만 부여'
+explanation:
+  correct: security manager 역할은 조직 내 모든 repository에 대한 읽기 권한, 모든 보안 알림에 대한 쓰기 권한, 그리고 조직 및 repository 수준에서 보안 기능을 활성화, 비활성화 및 구성할 수 있는 권한을 부여합니다.
+  wrong:
+    a: security manager는 이 역할로부터 코드 쓰기나 repository 삭제 권한을 얻지 못합니다.
+    b: 이 역할은 결제 관리가 아니라 알림 및 보안 구성 접근 권한을 구체적으로 부여합니다.
+    d: 이 역할은 구성원이 만든 public repo만이 아니라 모든 조직 repository(public, private, internal)를 다룹니다.

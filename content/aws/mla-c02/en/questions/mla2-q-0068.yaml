@@ -1,0 +1,31 @@
+id: mla2-q-0068
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A computer vision team runs 14-hour PyTorch training jobs on multi-GPU SageMaker instances three times a week. They want to cut training compute spend by up to 70 percent without losing hours of progress if an instance is reclaimed."
+question: "Which SageMaker training configuration lowers compute cost safely for interruptible jobs?"
+options:
+  - { id: a, text: "Switch to On-Demand ml.p5 instances without early stopping" }
+  - { id: b, text: "Disable checkpointing so training restarts from epoch 0 on any interruption" }
+  - { id: c, text: "Enable Managed Spot Training (use_spot_instances=True) with max_wait >= max_run and periodic model checkpointing to S3" }
+  - { id: d, text: "Run the 14-hour training job inside AWS Lambda" }
+answer: [c]
+explanation:
+  correct: "SageMaker Managed Spot Training uses spare EC2 Spot capacity for up to 70 to 90 percent compute savings, while checkpoint_s3_uri preserves training state in S3 so interrupted jobs resume from the last checkpoint."
+  wrong:
+    a: "On-Demand ml.p5 instances increase cost dramatically instead of saving compute spend."
+    b: "Without S3 checkpointing, Spot reclamation forces the job to lose all progress and restart from epoch 0."
+    d: "AWS Lambda times out after 15 minutes and has no GPU training support."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,45 @@
+id: ghs-q-0026
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A government customer requires a machine-readable software bill of materials listing all package versions,
+  identifiers, licenses, and transitive dependency paths for a repository before procurement approval.
+question: Which standard format and feature satisfies this requirement directly from the GitHub repository?
+options:
+- id: a
+  text: Exporting CodeQL SARIF 2.1.0 results from the repository Security tab.
+- id: b
+  text: Downloading the `.github/dependabot.yml` configuration file as YAML.
+- id: c
+  text: Exporting the repository dependency graph as an SPDX-formatted SBOM via UI or REST API.
+- id: d
+  text: Copying the secret scanning custom pattern dry-run report.
+answer:
+- c
+explanation:
+  correct: GitHub exports the current state of a repository dependency graph in the industry-standard SPDX format
+    through Insights -> Dependency graph -> Export SBOM or the SBOM REST API, including versions, package identifiers,
+    licenses, and transitive paths.
+  wrong:
+    a: SARIF captures static analysis findings rather than an inventory of software dependencies and licenses.
+    b: '`dependabot.yml` stores update schedules and rules rather than resolved package inventories.'
+    d: Custom pattern dry runs report regex secret matches, not package dependencies.
+sources:
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/exporting-a-software-bill-of-materials-for-your-repository
+  title: Exporting a software bill of materials for your repository (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - industry standard spdx format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

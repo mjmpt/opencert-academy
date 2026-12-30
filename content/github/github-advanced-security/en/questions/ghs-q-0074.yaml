@@ -1,0 +1,56 @@
+id: ghs-q-0074
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DevSecOps team automates onboarding for newly acquired GitHub organizations and needs to programmatically
+  create security configurations, attach them to repositories, and audit alert counts.
+question: Which automation interfaces support managing GitHub Security configurations and alerts at scale?
+options:
+- id: a
+  text: FTP file transfers to `docs.github.com`.
+- id: b
+  text: SSH terminal access to GitHub-hosted Actions runners only.
+- id: c
+  text: GitHub REST API endpoints for code security configurations, code scanning, secret scanning, and Dependabot
+    alerts.
+- id: d
+  text: Editing local `.git/hooks/pre-commit` files on developer laptops remotely.
+answer:
+- c
+explanation:
+  correct: GitHub provides REST API endpoints for managing organization security configurations (creating, updating,
+    and attaching configurations to repositories) as well as reading and updating code scanning, secret scanning,
+    and Dependabot alerts.
+  wrong:
+    a: GitHub configuration automation uses authenticated HTTPS REST/GraphQL APIs, not FTP.
+    b: Actions runner shells do not manage organization-level security configurations.
+    d: Local client Git hooks are unmanaged and unrelated to GitHub organization APIs.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

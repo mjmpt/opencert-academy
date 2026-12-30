@@ -1,0 +1,20 @@
+id: ghs-q-0058
+exam: github-advanced-security
+lang: ko
+scenario: 중앙 보안 팀이 엔터프라이즈 GitHub 조직에 합류해 애플리케이션 소스 코드를 수정하지 않고 모든 repository의 알림을 보고, 오탐을 해제하며, 보안 구성을 조정해야 합니다.
+question: organization owner가 security manager 역할을 할당할 때 염두에 두어야 할 팀 또는 구성원 수 제한은 어떻게 됩니까?
+options:
+- id: a
+  text: 엔터프라이즈당 오직 한 명의 개인 사용자만 security manager 역할을 가질 수 있습니다.
+- id: b
+  text: security manager 역할은 repository를 삭제할 수 있도록 모든 repository에 Admin 권한을 자동으로 부여합니다.
+- id: c
+  text: organization owner는 알림 쓰기 및 읽기 전용 repo 접근을 부여하기 위해 팀 또는 구성원(조직당 최대 10개 팀/구성원)에게 security manager 역할을 할당할 수 있습니다.
+- id: d
+  text: 모든 repository 기여자가 개인 프로필에서 security manager 역할을 스스로 할당할 수 있습니다.
+explanation:
+  correct: organization owner는 구성원이나 팀에게 security manager 역할을 할당하여 repository Admin 삭제 권한 없이도 조직 전체의 모든 repository에 대한 읽기 권한과 보안 알림 및 보안 구성에 대한 쓰기 권한을 부여할 수 있습니다.
+  wrong:
+    a: 여러 구성원이나 팀에게 security manager 역할을 할당할 수 있습니다.
+    b: security manager는 전체 repository Admin 삭제 권한이 아니라 repository 읽기 권한과 보안 설정 제어권을 받습니다.
+    d: organization owner만 security manager 역할을 할당할 수 있습니다.

@@ -1,0 +1,29 @@
+id: ghs-q-0013
+exam: github-advanced-security
+lang: es
+scenario: Un mantenedor crea un nuevo repositorio público de biblioteca de código abierto y envía un commit
+  inicial sin configurar políticas de seguridad de organización.
+question: ¿Cómo se comporta Secret Protection en un repositorio público en comparación con un repositorio
+  empresarial privado?
+options:
+- id: a
+  text: Los repositorios públicos requieren una licencia de pago de Secret Protection antes de analizar
+    cualquier token de socio.
+- id: b
+  text: Secret scanning se ejecuta gratis en repositorios públicos para proteger a los socios, mientras
+    que los repositorios privados requieren GitHub Secret Protection.
+- id: c
+  text: Los repositorios privados ejecutan secret scanning gratis por defecto, mientras que los públicos
+    lo deshabilitan.
+- id: d
+  text: Ni los repositorios públicos ni los privados analizan el historial de commits de Git cuando se
+    habilita secret scanning.
+explanation:
+  correct: La supervisión de socios de secret scanning funciona gratis en repositorios públicos, mientras
+    que habilitar las funciones de Secret Protection en repositorios privados e internos requiere una
+    licencia de GitHub Secret Protection.
+  wrong:
+    a: Los repositorios públicos reciben comprobaciones gratuitas de socios de secret scanning sin licencia
+      de pago.
+    c: Los repositorios privados no incluyen Secret Protection completo de forma gratuita sin licencia.
+    d: Secret scanning analiza todo el historial de Git en todas las ramas una vez habilitado en un repositorio.

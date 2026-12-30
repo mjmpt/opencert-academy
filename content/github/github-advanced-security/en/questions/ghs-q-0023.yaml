@@ -1,0 +1,45 @@
+id: ghs-q-0023
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DevSecOps team configures delegated bypass so a small AppSec reviewer group approves push protection
+  overrides from developers, while a nightly migration bot pushes historical sanitized commits.
+question: How should the team configure delegated bypass for the migration bot versus human developers?
+options:
+- id: a
+  text: Grant an exemption to the migration bot account so its commits skip push protection, and require developers
+    to request bypass review.
+- id: b
+  text: Disable push protection across the entire organization permanently.
+- id: c
+  text: Make every developer an organization owner so no review cycle is needed.
+- id: d
+  text: Set bypass request expiration to 365 days so developers never wait for review.
+answer:
+- a
+explanation:
+  correct: Delegated bypass supports granting exemptions to trusted automation like migration bots or service accounts
+    while enforcing a review workflow (with 7-day request expiration) for other contributors.
+  wrong:
+    b: Disabling push protection removes preventive secret blocking for every human contributor.
+    c: Granting organization owner role violates least privilege.
+    d: Bypass requests expire after 7 days by design and cannot be stretched to remove governance.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

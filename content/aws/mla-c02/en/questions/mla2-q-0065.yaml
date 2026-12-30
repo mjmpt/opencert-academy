@@ -1,0 +1,31 @@
+id: mla2-q-0065
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A contract review application on Amazon Bedrock sends an identical 10,000-token legal rubric and document background on every turn of a 15-turn interactive user session, driving high input token bills and slow time-to-first-token."
+question: "Which Amazon Bedrock feature cuts both input token cost and response latency for repeated prompt prefixes?"
+options:
+  - { id: a, text: "Amazon Bedrock Custom Model Import" }
+  - { id: b, text: "Amazon Bedrock Prompt Caching" }
+  - { id: c, text: "Amazon Bedrock Batch Inference" }
+  - { id: d, text: "Amazon S3 Glacier Instant Retrieval" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock Prompt Caching caches repeated prompt prefixes (implicitly or with explicit cache checkpoints) on supported models so subsequent turns skip recomputing those tokens, lowering both latency and input token cost."
+  wrong:
+    a: "Custom Model Import hosts externally trained weights rather than caching repeated prompt prefixes."
+    c: "Batch Inference targets asynchronous S3 batch workloads, not interactive 15-turn sessions."
+    d: "S3 Glacier Instant Retrieval is an object storage class, not an FM token caching feature."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+    title: "Prompt caching for faster model inference"
+    checked: 2026-12-30
+    expect: ["prompt caching", "input token costs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

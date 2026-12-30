@@ -1,0 +1,31 @@
+id: mla2-q-0003
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI engineering team needs to store 80 million dense embeddings for an internal Retrieval Augmented Generation (RAG) archive that receives infrequent bursts of semantic and keyword queries. Minimizing always-on infrastructure cost is the top priority."
+question: "Which AWS vector storage service fits this cost-optimized RAG requirement?"
+options:
+  - { id: a, text: "Amazon ElastiCache for Redis with full dataset replication across three Availability Zones" }
+  - { id: b, text: "Amazon S3 Vectors with vector buckets and vector indexes" }
+  - { id: c, text: "Amazon EFS mounted to an EC2 fleet running an in-memory FAISS index" }
+  - { id: d, text: "Amazon RDS for MySQL storing serialized float arrays in BLOB columns" }
+answer: [b]
+explanation:
+  correct: "Amazon S3 Vectors provides purpose-built, cost-optimized vector storage for AI agents, RAG, and semantic search, supporting both similarity search and hybrid search without managing always-on cluster nodes."
+  wrong:
+    a: "In-memory ElastiCache clusters across three Availability Zones incur high continuous memory costs for 80 million infrequently queried vectors."
+    c: "Self-managed FAISS on EC2 requires provisioning and maintaining always-on compute memory."
+    d: "Standard MySQL BLOB columns lack native approximate nearest-neighbor indexing and require full scans."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html
+    title: "Working with S3 Vectors and vector buckets"
+    checked: 2026-12-30
+    expect: ["s3 vectors"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

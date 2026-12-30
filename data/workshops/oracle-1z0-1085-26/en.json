@@ -1,0 +1,137 @@
+[
+  [
+    "Distributed cloud sovereignty",
+    "A healthcare agency must keep patient records and cloud control planes physically inside its own data center while using full OCI services.",
+    [
+      [
+        "ocif-q-0003",
+        "Deployment model",
+        "Shared multi-tenant public region in another country",
+        "Isolated private or dedicated cloud deployment running OCI services on-premises",
+        "Public web application firewall attached to an external load balancer",
+        "Choose a distributed cloud option that operates inside the customer facility.",
+        "Running OCI services on-premises via isolated private or dedicated cloud deployments enforces physical data sovereignty."
+      ]
+    ]
+  ],
+  [
+    "Flexible shape sizing",
+    "An engineer needs 8 vCPUs per instance on both x86 (`VM.Standard.E5.Flex`) and Arm (`VM.Standard.A1.Flex`) shapes.",
+    [
+      [
+        "ocif-q-0012",
+        "OCPU allocation",
+        "8 OCPUs on E5.Flex and 4 OCPUs on A1.Flex",
+        "4 OCPUs on E5.Flex and 8 OCPUs on A1.Flex",
+        "8 OCPUs on both E5.Flex and A1.Flex",
+        "Compare how x86 simultaneous multithreading and Arm single-thread cores map OCPUs to vCPUs.",
+        "On VM.Standard.E5.Flex each OCPU provides 2 vCPUs, whereas on VM.Standard.A1.Flex each OCPU provides 1 vCPU."
+      ]
+    ]
+  ],
+  [
+    "Private instance access",
+    "An administrator needs temporary SSH access to a private Compute instance inside a security zone where public IP addresses are blocked.",
+    [
+      [
+        "ocif-q-0035",
+        "Access mechanism",
+        "Open Internet Gateway rule with a public IPv4 address",
+        "OCI Bastion with a restricted, time-limited SSH session",
+        "Object Storage pre-authenticated request URL",
+        "Select a managed service built for temporary access to targets without public endpoints.",
+        "OCI Bastion establishes restricted, time-limited SSH sessions from allowed IPs without assigning public endpoints."
+      ]
+    ]
+  ],
+  [
+    "Network and storage selection",
+    "A workload needs high-throughput Layer 4 packet balancing plus a scalable shared NFSv3 file system across 500 Linux cluster nodes.",
+    [
+      [
+        "ocif-q-0018",
+        "Traffic distribution",
+        "Application Load Balancer with HTTP header rules only",
+        "Network Load Balancer operating at Layer 3 and Layer 4",
+        "OCI Bastion forwarding individual SSH tunnels",
+        "Pick the OCI balancer engineered for Layer 3 and Layer 4 IP protocol traffic.",
+        "Network Load Balancer distributes traffic based on Layer 3 and Layer 4 IP protocol data."
+      ],
+      [
+        "ocif-q-0024",
+        "Shared file system",
+        "Object Storage bucket mounted as an iSCSI disk",
+        "File Storage service using NFSv3 with NLM file locking",
+        "Local NVMe drives shared over public IP addresses",
+        "Use the managed OCI file system that supports POSIX locking and automatic scaling.",
+        "OCI File Storage delivers managed NFSv3 with NLM file locking and 5-way replication across fault domains."
+      ]
+    ]
+  ],
+  [
+    "FinOps governance setup",
+    "A finance team needs automated spending threshold email alerts for a sandbox compartment and consistent tag keys without user typos.",
+    [
+      [
+        "ocif-q-0047",
+        "Spending threshold alert",
+        "Cost Estimator bookmark checked manually once a quarter",
+        "Budget set on the compartment with 24-hour alert evaluation",
+        "Security Zone recipe blocking all compute launches",
+        "Choose the OCI billing feature that evaluates soft limits daily and emails recipients.",
+        "OCI Budgets monitor compartment or tag spend every 24 hours and send email alerts when thresholds are approached."
+      ],
+      [
+        "ocif-q-0049",
+        "Cost metadata governance",
+        "Free-form tags typed manually by each engineer",
+        "Defined tags managed with tag namespaces and key definitions",
+        "Guest OS hostnames stored inside instance metadata",
+        "Select the tagging approach enforced by tag administrators to prevent spelling drift.",
+        "Defined tags use central namespaces and key definitions to keep reporting and automation accurate."
+      ]
+    ]
+  ],
+  [
+    "Production tenancy launch",
+    "A platform team prepares a new OCI environment: isolating VMs in a single-AD region, serving global media objects, blocking public buckets preventively, and exporting FOCUS billing CSV files.",
+    [
+      [
+        "ocif-q-0009",
+        "Single-AD resilience",
+        "Place both web servers in the same subnet without separation",
+        "Place web servers across separate fault domains inside the availability domain",
+        "Attach two VNICs to a single Compute instance",
+        "Use the physical isolation boundary available within one availability domain.",
+        "Separate fault domains isolate workloads across independent physical servers, power, and switches inside a single AD."
+      ],
+      [
+        "ocif-q-0022",
+        "Unstructured media store",
+        "Block Volume attached to one Compute instance",
+        "Object Storage accessed regionally via Object Storage endpoints",
+        "Local NVMe scratch disk on a bare metal node",
+        "Pick the regional service built for unlimited unstructured files over HTTPS.",
+        "Object Storage scales regionally for unstructured media and is accessible inside or outside OCI via endpoints."
+      ],
+      [
+        "ocif-q-0032",
+        "Preventive bucket guard",
+        "WAF Edge Policy enabled after Budgets",
+        "Security Zone with Cloud Guard enabled first",
+        "Network Load Balancer health check policy",
+        "Combine preventive compartment policy enforcement with its prerequisite posture service.",
+        "Security Zones deny public bucket creation at API time and require Cloud Guard to be enabled first."
+      ],
+      [
+        "ocif-q-0048",
+        "Resource billing export",
+        "Legacy usage report CSV files",
+        "Daily Cost Reports in FOCUS CSV format stored in Object Storage",
+        "Cloud Guard detector activity stream",
+        "Use the current OCI billing report format that replaced deprecated usage reports.",
+        "Cost Reports provide daily resource-level invoice CSVs in OCI and FOCUS formats stored in Object Storage."
+      ]
+    ]
+  ]
+]

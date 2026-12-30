@@ -1,0 +1,31 @@
+id: mla2-q-0048
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global support desk sends a steady 24/7 baseline of 40,000 input tokens per minute to an Amazon Bedrock FM, plus unpredictable 3x marketing-day spikes. Paying Provisioned Throughput for peak 3x capacity leaves two-thirds idle most days."
+question: "Which capacity provisioning strategy optimizes both cost and reliability?"
+options:
+  - { id: a, text: "Use Provisioned Throughput sized for the entire 3x peak 24/7" }
+  - { id: b, text: "Use On-Demand throughput only for steady 24/7 high baseline and ignore rate quotas" }
+  - { id: c, text: "Replace real-time chat with nightly Batch Inference" }
+  - { id: d, text: "Provision Baseline capacity with Provisioned Throughput (or scheduled commitments) where cost-effective and burst overflow or spiky workloads to On-Demand" }
+answer: [d]
+explanation:
+  correct: "Sizing dedicated Provisioned Throughput only for predictable steady-state baseline utilization while routing unpredictable spikes to On-Demand avoids paying 24/7 for rarely used peak capacity."
+  wrong:
+    a: "Sizing Provisioned Throughput for rare 3x peaks wastes capacity two-thirds of the time."
+    b: "Ignoring On-Demand quota behavior risks throttling during unexpected load if baseline capacity is guaranteed."
+    c: "Nightly Batch Inference cannot serve live 24/7 customer support chat."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+    title: "Overview of Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["amazon bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

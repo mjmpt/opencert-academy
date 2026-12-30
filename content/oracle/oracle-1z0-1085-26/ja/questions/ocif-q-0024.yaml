@@ -1,0 +1,21 @@
+id: ocif-q-0024
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  500 台の Linux Compute インスタンスで構成される研究クラスターでは、事前のディスクプロビジョニングなしに
+  自動容量スケーリングと POSIX 形式のファイルロックを備えた同時共有ファイルアクセスが必要です。
+question: >
+  この共有ワークロード要件に一致する OCI ストレージサービスとプロトコルはどれですか。
+options:
+  - { id: a, text: "単一ライターの iSCSI ブロック LUN を使用する Object Storage" }
+  - { id: b, text: "複数の availability domain にまたがる Boot Volume クローニング" }
+  - { id: c, text: "NFSv3 と Network Lock Manager (NLM) および 5 ウェイの fault-domain レプリケーションを使用する File Storage" }
+  - { id: d, text: "パブリック IP アドレス経由でマウントされた Dedicated VM Host のローカルドライブ" }
+explanation:
+  correct: >
+    OCI File Storage は NFSv3 と NLM ファイルロックをサポートするフルマネージドなエンタープライズ共有
+    ファイルシステムを提供し、fault domain 間で 5 ウェイのレプリケーションを行いながら自動的にスケーリングします。
+  wrong:
+    a: "Object Storage は iSCSI ブロック LUN ではなく HTTP REST API を使用します。"
+    b: "ブートボリュームは複数インスタンス向けの共有ファイルシステムではなく、インスタンスごとの OS ディスクです。"
+    d: "単一ホスト上のローカルドライブでは、500 ノードのクラスター全体でマネージド共有ストレージを提供できません。"

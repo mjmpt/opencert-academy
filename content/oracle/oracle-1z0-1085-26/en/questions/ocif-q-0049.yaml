@@ -1,0 +1,38 @@
+id: ocif-q-0049
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A finance team discovers that inconsistent spelling in user-entered resource labels (`Prod`,
+  `prod`, `production`) breaks automated chargeback reports in Cost Analysis.
+question: >
+  Which OCI Tagging feature prevents typos and provides structured metadata governance for
+  reporting and automation?
+options:
+  - { id: a, text: "Free-form tags entered ad hoc without schema control" }
+  - { id: b, text: "Compartment descriptions written in plain text" }
+  - { id: c, text: "Defined tags managed by tag administrators using tag namespaces and key definitions" }
+  - { id: d, text: "Instance hostnames edited inside the guest operating system" }
+answer: [c]
+explanation:
+  correct: >
+    Defined tags let tag administrators centrally create and manage tag namespaces and key
+    definitions while limiting other users to applying valid values, avoiding typos that break
+    tag-based reporting and automation.
+  wrong:
+    a: "Free-form tags are unmanaged key-value strings where typos remain common."
+    b: "Plain-text descriptions are not structured cost-tracking metadata."
+    d: "OS hostnames do not populate structured OCI IAM tag namespaces for billing filters."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Tagging/Concepts/taggingoverview.htm
+    title: "Overview of Tagging (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of tagging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

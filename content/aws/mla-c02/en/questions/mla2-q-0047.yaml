@@ -1,0 +1,31 @@
+id: mla2-q-0047
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vision inference endpoint running on ml.g5.2xlarge GPU instances scales out too slowly during sudden traffic surges when scaling solely on CPUUtilization, because requests saturate GPU compute while host CPU stays under 30 percent."
+question: "Which auto scaling metric and tuning change triggers timely GPU endpoint scale-out?"
+options:
+  - { id: a, text: "Disable target tracking and scale manually once a month" }
+  - { id: b, text: "Target tracking on S3 BucketSizeBytes" }
+  - { id: c, text: "Target tracking on SageMakerVariantInvocationsPerInstance or GPUUtilization with a shorter scale-out cooldown than scale-in cooldown" }
+  - { id: d, text: "Set scale-in cooldown to 0 seconds and scale-out cooldown to 3,600 seconds" }
+answer: [c]
+explanation:
+  correct: "Scaling on per-instance invocation rate (SageMakerVariantInvocationsPerInstance) or GPUUtilization directly reflects GPU inference saturation, and a shorter scale-out cooldown adds capacity rapidly while a longer scale-in cooldown prevents thrashing."
+  wrong:
+    a: "Manual monthly scaling cannot react to sudden traffic surges."
+    b: "S3 bucket size is unrelated to live GPU inference queue saturation."
+    d: "A 3,600-second scale-out cooldown delays adding instances during spikes, while 0-second scale-in causes oscillation."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling.html
+    title: "Automatic scaling of Amazon SageMaker AI models"
+    checked: 2026-12-30
+    expect: ["automatic scaling"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

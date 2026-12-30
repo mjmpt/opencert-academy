@@ -1,0 +1,51 @@
+id: ghs-q-0049
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A junior engineer sees both CVE and CWE identifiers inside GitHub security alerts and asks how they differ
+  during triage.
+question: How do CVE and CWE identifiers complement each other across GitHub alerts?
+options:
+- id: a
+  text: CVE classifies abstract coding weakness types, whereas CWE tracks specific vendor package release versions.
+- id: b
+  text: CVE identifies specific publicly disclosed vulnerabilities in products or packages, whereas CWE categorizes
+    underlying software weakness patterns.
+- id: c
+  text: Both CVE and CWE are proprietary GitHub internal ticket numbers.
+- id: d
+  text: CVE applies only to leaked API keys, while CWE applies only to Git branches.
+answer:
+- b
+explanation:
+  correct: CVEs (Common Vulnerabilities and Exposures) uniquely identify specific disclosed vulnerabilities in software
+    components (common in Dependabot and GitHub Security Advisories), while CWEs (Common Weakness Enumeration) classify
+    root weakness categories (such as CWE-89 SQL injection in CodeQL alerts).
+  wrong:
+    a: 'That reverses the definitions: CVE names specific disclosed vulnerabilities and CWE names weakness categories.'
+    c: Both CVE and CWE are industry-wide standard identifiers maintained externally (MITRE/NVD/CNA).
+    d: Neither CVE nor CWE is specific to leaked API keys or Git branches.
+sources:
+- url: https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database
+  title: GitHub Advisory database (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - open source vulnerability (osv) format
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

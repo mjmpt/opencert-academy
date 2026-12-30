@@ -1,0 +1,22 @@
+id: ocif-q-0035
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  管理者が、パブリック IP の割り当てが禁止されているセキュリティゾーン内のプライベート Compute
+  インスタンスをトラブルシューティングするため、企業 IP 範囲からの一時的な SSH アクセスを必要としています。
+question: >
+  ターゲットインスタンスにパブリック IP を割り当てずに、制限された時間限定のアクセスを提供する OCI
+  サービスはどれですか。
+options:
+  - { id: a, text: "0.0.0.0/0 のオープンルールを持つ Internet Gateway" }
+  - { id: b, text: "Object Storage の事前認証済みリクエスト (pre-authenticated request)" }
+  - { id: c, text: "OCI Bastion" }
+  - { id: d, text: "OCI Cost Estimator" }
+explanation:
+  correct: >
+    OCI Bastion は、指定された IP アドレスからパブリックエンドポイントを持たないターゲットリソースへの
+    制限付きかつ時間限定の SSH セッションを提供するため、セキュリティゾーン内のインスタンスにとって不可欠です。
+  wrong:
+    a: "オープンルールを持つ Internet Gateway にはパブリック IP アドレス指定が必要であり、セキュリティゾーンの制限に違反します。"
+    b: "事前認証済みリクエストは Compute ホストへの SSH セッションではなく、Object Storage オブジェクトへの HTTP アクセスを付与します。"
+    d: "Cost Estimator は想定される月間支出を計算します。"

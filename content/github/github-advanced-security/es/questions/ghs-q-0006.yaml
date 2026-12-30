@@ -1,0 +1,27 @@
+id: ghs-q-0006
+exam: github-advanced-security
+lang: es
+scenario: Tras una adquisición, una organización hereda 400 alertas abiertas de gravedad alta de CodeQL
+  y secret scanning repartidas en 60 repositorios mantenidos por distintos equipos.
+question: ¿Cómo reducen las security campaigns el riesgo organizacional en este escenario?
+options:
+- id: a
+  text: Descartan automáticamente todas las alertas con más de 90 días de antigüedad para que los equipos
+    empiecen con una cola limpia.
+- id: b
+  text: Bloquean todos los pull requests en los 60 repositorios hasta que se resuelva cada alerta.
+- id: c
+  text: Agrupan alertas relacionadas en lotes de remediación enfocados con visibilidad compartida entre
+    responsables de seguridad y desarrolladores.
+- id: d
+  text: Convierten todas las alertas de CodeQL en pull requests de actualización de versiones de Dependabot.
+explanation:
+  correct: Las security campaigns permiten a los líderes de seguridad agrupar alertas urgentes de code
+    scanning o secret scanning, compartirlas con los desarrolladores, fijar objetivos de remediación y
+    seguir el progreso de cierre de forma colaborativa.
+  wrong:
+    a: Las campañas coordinan la remediación en lugar de descartar a ciegas vulnerabilidades antiguas.
+    b: Las campañas organizan el cierre priorizado de alertas en lugar de congelar todos los pull requests
+      del repositorio.
+    d: Dependabot gestiona actualizaciones de paquetes, no hallazgos arbitrarios de CodeQL en el código
+      fuente.

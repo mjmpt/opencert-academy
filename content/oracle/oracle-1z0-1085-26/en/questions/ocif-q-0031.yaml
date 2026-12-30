@@ -1,0 +1,37 @@
+id: ocif-q-0031
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A security team needs continuous posture monitoring across an OCI tenancy to detect
+  misconfigured resources and suspicious user activity and trigger automated remediation.
+question: >
+  Which OCI service fulfills this cloud security posture management role?
+options:
+  - { id: a, text: "OCI Bastion" }
+  - { id: b, text: "OCI Cost Analysis" }
+  - { id: c, text: "OCI File Storage" }
+  - { id: d, text: "OCI Cloud Guard" }
+answer: [d]
+explanation:
+  correct: >
+    Cloud Guard examines OCI resources for configuration weaknesses and monitors operators and
+    users for risky activities, using detectors and responders to suggest or take corrective
+    actions.
+  wrong:
+    a: "Bastion provides restricted time-limited SSH access to private resources rather than tenancy-wide posture monitoring."
+    b: "Cost Analysis visualizes cloud spending rather than security weaknesses."
+    c: "File Storage provides shared NFSv3 network file systems."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/cloud-guard/home.htm
+    title: "Cloud Guard (Oracle)"
+    checked: 2026-12-30
+    expect: ["cloud guard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,49 @@
+id: ghs-q-0044
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During pull request review, GitHub Copilot Autofix proposes a code patch directly on a CodeQL alert comment.
+question: What is the developer's responsibility before committing an Autofix suggestion?
+options:
+- id: a
+  text: None, because Autofix automatically merges every pull request once generated.
+- id: b
+  text: Disable CodeQL on the repository so the suggestion does not trigger another scan.
+- id: c
+  text: Convert the Autofix diff into a `.sarif` file manually.
+- id: d
+  text: Review, test, and verify that the AI-generated patch resolves the vulnerability without breaking application
+    logic.
+answer:
+- d
+explanation:
+  correct: GitHub security and quality AI features like Copilot Autofix assist remediation by suggesting patches,
+    but developers must review and test suggestions to verify correctness and preserve intended behavior.
+  wrong:
+    a: Autofix proposes suggestions for human review and does not merge pull requests autonomously.
+    b: CodeQL should remain enabled to confirm the committed fix closes the alert.
+    c: Autofix produces a code suggestion on the pull request, not a manual SARIF artifact.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-autofix-for-codeql-code-scanning
+  title: 'Application card: GitHub security and quality AI features (GitHub Docs)'
+  checked: '2026-12-30'
+  expect:
+  - security and quality ai features
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning
+  title: Code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - find security vulnerabilities and coding errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0029
+exam: github-advanced-security
+lang: ko
+scenario: 한 팀이 여러 repository에 걸쳐 150개의 미해결 Dependabot alerts를 처리하면서 모든 CVSS 점수를 동일하게 취급하지 않고 실제 환경에서 악용될 가능성이 가장 높은 취약점을 먼저 패치하려 합니다.
+question: Dependabot alerts에서 실제 악용 확률을 추정하는 우선순위 지정 신호는 무엇입니까?
+options:
+- id: a
+  text: 매니페스트 파일에 연결된 SPDX 라이선스 식별자
+- id: b
+  text: 심각도 및 범위와 함께 제공되는 EPSS(Exploit Prediction Scoring System) 점수
+- id: c
+  text: 기본 브랜치에서의 CodeQL 데이터베이스 컴파일 소요 시간
+- id: d
+  text: secret scanning validity check 상태
+explanation:
+  correct: Dependabot alerts는 CVSS 심각도와 함께 EPSS 점수를 표시해 보안 팀이 예측 악용 가능성이 높고 도달 가능한 노출이 있는 취약점을 우선 처리할 수 있게 합니다.
+  wrong:
+    a: 라이선스 식별자는 악용 확률이 아니라 법적 컴플라이언스 정보를 제공합니다.
+    c: CodeQL 컴파일 소요 시간은 패키지 악용 가능성이 아니라 정적 분석 실행 시간을 측정합니다.
+    d: validity checks는 Secret Protection의 파트너 자격 증명에 적용됩니다.

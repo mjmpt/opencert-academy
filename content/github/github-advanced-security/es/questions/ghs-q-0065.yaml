@@ -1,0 +1,29 @@
+id: ghs-q-0065
+exam: github-advanced-security
+lang: es
+scenario: Una empresa híbrida opera tanto GitHub Enterprise Cloud (GHEC) como instancias autohospedadas
+  de GitHub Enterprise Server (GHES) en entornos aislados sin conexión.
+question: ¿Qué diferencia administrativa debe planificar el equipo entre GHEC y GHES?
+options:
+- id: a
+  text: GHES recibe automáticamente actualizaciones de la GitHub Advisory Database alojada en la nube
+    sin ninguna sincronización empresarial ni configuración de conexión.
+- id: b
+  text: En GHES, los administradores deben gestionar runners autohospedados de Actions, sincronización
+    de paquetes CodeQL y GitHub Connect o sincronización de avisos para entornos sin conexión, mientras
+    que GHEC utiliza infraestructura gestionada en la nube.
+- id: c
+  text: GHEC no admite Secret Protection ni default setup de CodeQL.
+- id: d
+  text: GHES deshabilita por completo las cargas SARIF y Dependabot.
+explanation:
+  correct: GHEC funciona sobre infraestructura alojada por GitHub y servicios gestionados en la nube automáticamente,
+    mientras que GHES exige a los administradores aprovisionar runners de Actions, sincronizar actualizaciones
+    de CodeQL y avisos (mediante GitHub Connect o paquetes sin conexión) y vigilar la disponibilidad específica
+    de funciones en la plataforma.
+  wrong:
+    a: Los despliegues aislados de GHES no pueden descargar avisos de la nube sin GitHub Connect ni paquetes
+      de sincronización manual.
+    c: GHEC admite plenamente Secret Protection y default setup de CodeQL.
+    d: GHES admite code scanning con SARIF y Dependabot cuando los configuran los administradores de la
+      empresa.

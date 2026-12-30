@@ -1,0 +1,20 @@
+id: ghs-q-0045
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティエンジニアが同じリポジトリ上で CodeQL と社内リンターの両方を実行したところ、リンターの SARIF をアップロードすると UI 上の CodeQL アラートが上書きされることに気付きました。
+question: 上書きの原因は何であり、複数のツールやビルド構成からのアラートをどのように分離しますか？
+options:
+- id: a
+  text: GitHub はすべてのツールを通じて 1 リポジトリあたり 1 件の code scanning アラートしか許可していない。
+- id: b
+  text: 両方のアップロードが同じ SARIF カテゴリを共有していたためであり、ツールごとに固有の `category` または `automationDetails.id` を割り当てることでアラートセットを分離できる。
+- id: c
+  text: '`status: retired` が設定されない限り、CodeQL アラートは常にサードパーティのアラートを上書きする。'
+- id: d
+  text: SARIF 2.1.0 にはツールメタデータがないため、リポジトリを 2 つのリポジトリに分割する必要がある。
+explanation:
+  correct: code scanning は解析カテゴリ（`upload-sarif` の `category` 入力、または SARIF 内の `runs[].automationDetails.id`）によって結果を追跡します。1 つのコミットに対して複数の構成が同じカテゴリを共有すると、新しいアップロードがそのカテゴリの古い結果を置き換えます。
+  wrong:
+    a: リポジトリは複数のツールおよびカテゴリからのアラートを同時に保持できます。
+    c: 'SARIF アップロードに `status: retired` フラグは存在せず、カテゴリの分離によって上書きを防ぎます。'
+    d: SARIF 2.1.0 はツールドライバーメタデータと `automationDetails.id` カテゴリを明示的にサポートしています。

@@ -1,0 +1,20 @@
+id: ghs-q-0016
+exam: github-advanced-security
+lang: ko
+scenario: 개발자가 로컬 워크스테이션에서 유효한 서드파티 API 토큰이 포함된 커밋으로 `git push`를 실행합니다.
+question: push protection은 어떻게 시크릿이 원격 repository로 유출되는 것을 막습니까?
+options:
+- id: a
+  text: 푸시를 수락한 뒤 Dependabot pull request를 열고 보안 팀에 이메일을 보냅니다.
+- id: b
+  text: '`git filter-repo`를 사용해 로컬에서 커밋을 자동으로 다시 작성합니다.'
+- id: c
+  text: 커밋을 병합하고 GitHub 웹 UI에서 토큰 문자를 마스킹합니다.
+- id: d
+  text: 커밋이 repository에 도달하기 전에 푸시를 차단하고 해결 안내 메시지를 표시합니다.
+explanation:
+  correct: push protection은 커밋이 repository에 도달하기 전에 푸시를 가로채 전송을 차단하고, 개발자가 먼저 시크릿을 제거할 수 있도록 시크릿과 위치를 알리는 메시지를 출력합니다.
+  wrong:
+    a: 먼저 푸시를 허용하면 해결 전에 repository 히스토리에 시크릿이 노출됩니다.
+    b: GitHub는 로컬 클라이언트의 Git 히스토리를 자동으로 다시 작성하지 않습니다.
+    c: UI 텍스트만 마스킹하면 Git 객체 안에 원본 시크릿이 그대로 남게 됩니다.

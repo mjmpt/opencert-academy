@@ -1,0 +1,27 @@
+id: ghs-q-0070
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma organization owner cria uma equipe `secops-core` e atribui a ela a função de security manager
+  da organização.
+question: Qual combinação de permissões a equipe `secops-core` recebe em todos os repositórios da organização?
+options:
+- id: a
+  text: Acesso de escrita a todo o código dos repositórios e permissão para excluir repositórios.
+- id: b
+  text: Direitos de gerenciamento de cobrança sem nenhum acesso a alertas de segurança.
+- id: c
+  text: Acesso de leitura em todos os repositórios, acesso de escrita em todos os alertas de segurança
+    e permissão para configurar ajustes de recursos de segurança da organização e dos repositórios.
+- id: d
+  text: Acesso apenas aos repositórios públicos criados por membros de `secops-core`.
+explanation:
+  correct: A função de security manager concede acesso de leitura a todos os repositórios da organização,
+    acesso de escrita em todos os alertas de segurança e capacidade de habilitar, desabilitar e configurar
+    recursos de segurança nos níveis da organização e do repositório.
+  wrong:
+    a: Security managers não recebem direitos de escrita de código nem de exclusão de repositórios por
+      essa função.
+    b: A função concede especificamente acesso a alertas e configurações de segurança, e não administração
+      de cobrança.
+    d: A função cobre todos os repositórios da organização (públicos, privados e internos), não apenas
+      repositórios públicos criados por membros.

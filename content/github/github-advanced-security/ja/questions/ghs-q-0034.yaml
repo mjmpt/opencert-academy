@@ -1,0 +1,20 @@
+id: ghs-q-0034
+exam: github-advanced-security
+lang: ja
+scenario: メンテナーが version updates 用に `.github/dependabot.yml` を設定し、そのスケジュール設定によって Dependabot security updates が緊急 PR を開くのが妨げられないか確認したいと考えています。
+question: '`.github/dependabot.yml` の version update スケジュールは Dependabot security alerts とどのように関係しますか？'
+options:
+- id: a
+  text: Dependabot security updates は、`dependabot.yml` で定義された次の月次 version update ウィンドウまで待機する。
+- id: b
+  text: '`dependabot.yml` を追加すると、リポジトリ全体で Dependabot security alerts が無効になる。'
+- id: c
+  text: Dependabot security alerts は `dependabot.yml` のスケジュールとは独立して動作し、脆弱性が現れた際に引き続き security updates をトリガーする。
+- id: d
+  text: security updates は、`dependabot.yml` から `package-ecosystem` が省略されている場合にのみ実行される。
+explanation:
+  correct: GitHub のドキュメントでは、`dependabot.yml` の version update スケジュールと Dependabot security alerts の間にブロックする依存関係はないとされており、security alerts と security updates は脆弱性の公開に応じて独立して動作します。
+  wrong:
+    a: security updates は月次のバージョン更新スケジュールを待つのではなく、新しい脆弱性アラートによってトリガーされます。
+    b: '`dependabot.yml` が Dependabot alerts を無効にすることはありません。'
+    d: '`package-ecosystem` は有効な `dependabot.yml` エントリに必須であり、security updates を抑制するものではありません。'

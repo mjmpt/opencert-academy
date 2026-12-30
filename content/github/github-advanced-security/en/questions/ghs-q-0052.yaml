@@ -1,0 +1,45 @@
+id: ghs-q-0052
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security manager wants engineering squads across 30 repositories to remediate all open high-severity
+  cross-site scripting (XSS) CodeQL alerts before the end of the sprint.
+question: Which GitHub feature lets the security manager bundle those specific alerts with a due date and track
+  team progress?
+options:
+- id: a
+  text: Dependabot version update groups in `.github/dependabot.yml`.
+- id: b
+  text: Custom secret scanning pattern dry runs.
+- id: c
+  text: SPDX SBOM repository downloads.
+- id: d
+  text: Security campaigns created from Security Overview.
+answer:
+- d
+explanation:
+  correct: Security campaigns allow security leaders to group filtered code scanning or secret alerts across repositories,
+    assign managers, set due dates, and track remediation burn-down collaboratively with developers.
+  wrong:
+    a: '`dependabot.yml` manages package upgrade PRs rather than cross-repository CodeQL alert campaigns.'
+    b: Custom pattern dry runs test secret regexes prior to publishing.
+    c: SBOM exports document dependencies rather than coordinating XSS remediation sprints.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/fixing-security-alerts-at-scale/about-security-campaigns
+  title: About security campaigns (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - burn down your security backlog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

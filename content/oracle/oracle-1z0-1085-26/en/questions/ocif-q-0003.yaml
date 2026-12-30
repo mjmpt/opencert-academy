@@ -1,0 +1,39 @@
+id: ocif-q-0003
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A national healthcare regulator requires patient records and all cloud control planes to
+  remain physically inside the hospital network boundary without external public internet
+  exposure.
+question: >
+  Which OCI Distributed Cloud capability meets strict data sovereignty inside a customer
+  facility?
+options:
+  - { id: a, text: "A standard multi-tenant public cloud compartment in a neighboring country" }
+  - { id: b, text: "A consumer file sharing account synchronized over public Wi-Fi" }
+  - { id: c, text: "An isolated private or dedicated cloud deployment running full OCI services on-premises" }
+  - { id: d, text: "A public web application firewall attached to an external load balancer" }
+answer: [c]
+explanation:
+  correct: >
+    OCI delivers full public cloud services on-premises through dedicated and isolated private
+    cloud models so organizations satisfy strict security, compliance, and data sovereignty
+    rules locally.
+  wrong:
+    a: "Hosting data in a shared public region in another country violates local physical residency and isolation rules."
+    b: "Consumer file sharing lacks sovereign cloud control planes and enterprise compliance guarantees."
+    d: "A public web application firewall protects internet endpoints and does not provide on-premises cloud infrastructure."
+sources:
+  - url: https://www.oracle.com/cloud/distributed-cloud/
+    title: "Distributed Cloud Services (Oracle)"
+    checked: 2026-12-30
+    expect: ["distributed cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

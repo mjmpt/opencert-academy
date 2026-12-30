@@ -1,0 +1,30 @@
+id: ghs-q-0075
+exam: github-advanced-security
+lang: es
+scenario: Una auditoría empresarial detecta que dos repositorios dejaron de ejecutar análisis de CodeQL
+  en silencio después de que un desarrollador editara `.github/workflows/codeql-analysis.yml` para omitir
+  `analyze`.
+question: ¿Qué mecanismo de gobernanza evita el debilitamiento no autorizado de workflows obligatorios
+  de CodeQL en repositorios protegidos?
+options:
+- id: a
+  text: Imponer un workflow aprobado de CodeQL mediante un ruleset de organización (required workflows)
+    o proteger `.github/workflows/` con `CODEOWNERS` y comprobaciones de estado obligatorias desde un
+    reusable workflow central inmodificable.
+- id: b
+  text: Conceder privilegios de Bypass a todos los colaboradores en Secret Protection.
+- id: c
+  text: Fijar la frecuencia de `schedule` a una vez cada 365 días dentro de `codeql-analysis.yml`.
+- id: d
+  text: Mover `.github/workflows/codeql-analysis.yml` dentro de `.gitignore`.
+explanation:
+  correct: Exigir un workflow de CodeQL controlado centralmente mediante rulesets de organización (o exigir
+    revisión de `CODEOWNERS` sobre `.github/workflows/` combinada con comprobaciones de estado obligatorias
+    sobre un reusable workflow central) impide que los desarrolladores del repositorio debiliten u omitan
+    en silencio los análisis requeridos.
+  wrong:
+    b: Los privilegios de bypass de Secret Protection no protegen los archivos de workflow de CodeQL.
+    c: Reducir la frecuencia de análisis debilita la detección en lugar de proteger la integridad del
+      workflow.
+    d: Ignorar `.github/workflows/` en `.gitignore` impediría que GitHub Actions vea actualizaciones versionadas
+      del workflow.

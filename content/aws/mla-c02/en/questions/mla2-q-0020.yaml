@@ -1,0 +1,35 @@
+id: mla2-q-0020
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retail catalog AI team is preparing a multimodal dataset (product images, customer reviews, and numeric price tiers) for fine-tuning. Reviews for one product category contain toxic spam and 90 percent of training images depict only bright studio backgrounds."
+question: "How should the team validate training data integrity and balance multimodal distributions before training?"
+options:
+  - { id: a, text: "Delete all negative product reviews so only 5-star reviews remain in the dataset" }
+  - { id: b, text: "Skip toxicity screening during training and rely solely on client-side CSS hiding" }
+  - { id: c, text: "Screen prompt-response text with safety filters, measure class and demographic balance across modalities, and augment or rebalance underrepresented image conditions" }
+  - { id: d, text: "Train only on image pixels and discard all text and numeric features" }
+answer: [c]
+explanation:
+  correct: "Validating AI training data integrity requires screening unsafe or toxic text before customization while measuring and balancing label and visual domain distributions (such as lighting/background diversity) across modalities."
+  wrong:
+    a: "Removing all negative reviews introduces severe sentiment skew and ruins defect detection."
+    b: "Client-side CSS does not stop a fine-tuned model from learning toxic patterns from training data."
+    d: "Discarding text and numeric features defeats the multimodal task requirements."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Detect and filter harmful content by using Amazon Bedrock Guardrails"
+    checked: 2026-12-30
+    expect: ["harmful content"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-fairness-and-explainability.html
+    title: "Fairness and explainability with SageMaker Clarify"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,51 @@
+id: ghs-q-0015
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer enables Secret Protection on a private repository and notices that known cloud provider
+  keys are blocked on push, but internal PEM private keys are not.
+question: What configuration is needed so push protection also blocks structured non-provider secrets such as private
+  keys?
+options:
+- id: a
+  text: Enable scanning and push protection for generic patterns (non-provider patterns) in repository or security
+    configuration settings.
+- id: b
+  text: Switch the repository visibility from private to internal.
+- id: c
+  text: Add a `.github/workflows/codeql-analysis.yml` workflow to inspect PEM files.
+- id: d
+  text: Turn on Dependabot version updates for cryptographic packages.
+answer:
+- a
+explanation:
+  correct: Push protection supports both partner patterns and generic patterns (such as private keys and database
+    connection strings), and generic pattern scanning and push protection must be enabled in settings.
+  wrong:
+    b: Changing visibility to internal does not automatically enable generic pattern push protection.
+    c: CodeQL workflows run static code analysis rather than push-time generic secret blocking.
+    d: Dependabot manages package versions, not secret scanning pattern detection.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

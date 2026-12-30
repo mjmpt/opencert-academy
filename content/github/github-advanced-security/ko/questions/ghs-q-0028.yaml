@@ -1,0 +1,20 @@
+id: ghs-q-0028
+exam: github-advanced-security
+lang: ko
+scenario: 오래된 JSON 파서에 대한 새 CVE가 GitHub Advisory Database에 게시된 뒤 repository에 심각도가 높은 Dependabot alert가 도착했습니다.
+question: 문제를 해결하기 위해 Dependabot alerts와 Dependabot security updates는 어떻게 함께 동작합니까?
+options:
+- id: a
+  text: Dependabot alerts가 pull request 검토 없이 기본 브랜치에 직접 커밋을 자동으로 푸시합니다.
+- id: b
+  text: Dependabot security updates가 개발자가 `dependabot.yml`을 수동으로 편집할 때까지 개발자 푸시를 차단합니다.
+- id: c
+  text: Dependabot alerts가 Copilot Autofix를 사용해 소스 코드를 다시 작성하고, security updates가 CodeQL 스캔을 실행합니다.
+- id: d
+  text: Dependabot alerts가 취약한 패키지를 알리고, Dependabot security updates가 패치된 버전으로 업그레이드하는 pull request를 생성합니다.
+explanation:
+  correct: Dependabot alerts는 dependency graph를 통해 탐지된 취약 종속성을 표면화하고, Dependabot security updates를 활성화하면 Dependabot이 영향받는 패키지를 보안 버전으로 업그레이드하는 pull request를 자동으로 엽니다.
+  wrong:
+    a: Dependabot은 검토 없이 직접 커밋하지 않고 검토용 pull request를 생성합니다.
+    b: Dependabot security updates는 git push 차단기로 동작하지 않으며 시작하기 위해 `dependabot.yml` 편집이 필요하지도 않습니다.
+    c: Copilot Autofix는 Dependabot 패키지 업그레이드가 아니라 CodeQL code scanning 알림에 적용됩니다.

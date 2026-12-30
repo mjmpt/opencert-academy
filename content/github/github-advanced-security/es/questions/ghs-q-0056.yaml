@@ -1,0 +1,27 @@
+id: ghs-q-0056
+exam: github-advanced-security
+lang: es
+scenario: Una organización construye una capa criptográfica propietaria y quiere que CodeQL marque cualquier
+  llamada a cifrados débiles heredados dentro de paquetes internos junto con las reglas estándar.
+question: ¿Cómo puede el equipo adaptar la detección de CodeQL a este perfil de riesgo específico de la
+  organización?
+options:
+- id: a
+  text: Añadir el nombre de la función obsoleta a los patrones regex personalizados de Secret Protection.
+- id: b
+  text: Enumerar la función interna dentro de `.github/dependabot.yml`.
+- id: c
+  text: Cambiar CodeQL de advanced setup a default setup sin configuración personalizada.
+- id: d
+  text: Crear consultas o paquetes personalizados de CodeQL y referenciarlos en un archivo de configuración
+    de CodeQL o en un workflow avanzado.
+explanation:
+  correct: Los equipos adaptan la detección de CodeQL a riesgos específicos del dominio escribiendo consultas
+    personalizadas de CodeQL (paquetes `.ql`) y referenciándolas mediante `queries` en `.github/codeql/codeql-config.yml`
+    o en un workflow avanzado.
+  wrong:
+    a: Los custom patterns de Secret Protection buscan cadenas de credenciales en lugar de llamadas semánticas
+      a APIs en el código.
+    b: '`dependabot.yml` controla PRs de actualización de paquetes, no reglas de análisis estático de
+      código.'
+    c: Default setup utiliza suites gestionadas por GitHub en lugar de paquetes `.ql` personalizados.

@@ -1,0 +1,20 @@
+id: ghs-q-0073
+exam: github-advanced-security
+lang: ja
+scenario: プラットフォームエンジニアリングチームが 120 のマイクロサービスを管理しており、各チームが独自の YAML をコピーして乖離させるのではなく、すべてのリポジトリが承認済みの標準化された CodeQL ワークフローを実行するようにしたいと考えています。
+question: 複数のリポジトリ全体で中央の承認済み CodeQL ワークフローを強制する GitHub Actions のパターンはどれですか？
+options:
+- id: a
+  text: 開発者に Slack から `.github/workflows/codeql-analysis.yml` をコピー＆ペーストするよう依頼する。
+- id: b
+  text: ガバナンスリポジトリに承認済みの再利用可能なワークフロー（reusable workflow、または required workflow や ruleset で強制されるワークフロー）を集約し、各リポジトリからそれを参照する。
+- id: c
+  text: GitHub Actions をオフにして、手動で `git diff` を実行する。
+- id: d
+  text: コンパイル済みの CodeQL バイナリを `.github/dependabot.yml` の中に保存する。
+explanation:
+  correct: 承認済みの再利用可能なワークフローに CodeQL の実行を集約する（サポートされている場合は組織の rulesets や required workflows と組み合わせる）ことで、リポジトリごとの設定の乖離を防ぎ、クエリスイート、アクションのバージョン、権限を標準化された状態に保てます。
+  wrong:
+    a: コピー＆ペーストされたワークフローはすぐに乖離し、120 のリポジトリ全体で一貫して更新することが困難になります。
+    c: 手動の `git diff` では CodeQL の静的解析は実行されません。
+    d: '`dependabot.yml` はバイナリを保存したり CodeQL ワークフローを実行したりしません。'

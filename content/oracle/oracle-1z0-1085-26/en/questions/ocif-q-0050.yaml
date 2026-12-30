@@ -1,0 +1,36 @@
+id: ocif-q-0050
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A cloud operations lead repeatedly applies the same date range, compartment filters, and
+  service grouping dimensions each Monday in Cost Analysis.
+question: >
+  How does Cost Analysis simplify repeating the same custom cost query every week?
+options:
+  - { id: a, text: "By forcing the analyst to rebuild the filter menu from scratch on every login" }
+  - { id: b, text: "By converting Cost Analysis views into Security Zone recipes" }
+  - { id: c, text: "By emailing a live editable spreadsheet automatically every hour" }
+  - { id: d, text: "By saving custom dates, filters, and grouping dimensions as a saved report (up to 10 custom reports)" }
+answer: [d]
+explanation:
+  correct: >
+    Cost Analysis supports saving up to 10 custom reports containing custom date ranges,
+    filters, and grouping dimensions, with up to five custom tabs per saved report.
+  wrong:
+    a: "Saved reports avoid manually rebuilding recurring filters and groupings."
+    b: "Security Zone recipes govern resource security compliance, not cost report templates."
+    c: "Cost Analysis saves interactive reports in the Console and supports manual CSV, PDF, or image exports rather than hourly editable spreadsheets."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm
+    title: "Cost Analysis (Oracle)"
+    checked: 2026-12-30
+    expect: ["cost analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

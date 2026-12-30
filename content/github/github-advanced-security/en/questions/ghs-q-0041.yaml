@@ -1,0 +1,46 @@
+id: ghs-q-0041
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository uses CodeQL advanced setup in `.github/workflows/codeql-analysis.yml` with a strategy matrix
+  covering `java` and `javascript`.
+question: 'Why does the advanced CodeQL workflow use a `strategy.matrix` over languages and configure `on: push`,
+  `on: pull_request`, and `on: schedule` triggers?'
+options:
+- id: a
+  text: The matrix runs every language sequentially inside a single job, and `schedule` disables pull request scanning.
+- id: b
+  text: The matrix analyzes languages in parallel jobs, push/pull_request catch new flaws immediately, and schedule
+    detects newly added queries on unchanged code.
+- id: c
+  text: The matrix is required to export SPDX SBOMs, and `schedule` deletes old SARIF runs.
+- id: d
+  text: '`pull_request` triggers run only when an organization owner manually clicks Run workflow.'
+answer:
+- b
+explanation:
+  correct: A language matrix runs independent parallel jobs per language for faster feedback; `push` and `pull_request`
+    catch new flaws as code changes, while `schedule` catches newly published CodeQL queries against static branches.
+  wrong:
+    a: Matrix jobs execute in parallel rather than forcing sequential analysis, and `schedule` supplements PR scans.
+    c: CodeQL matrices do not export SBOMs, and `schedule` runs periodic scans rather than deleting SARIF runs.
+    d: '`pull_request` triggers run automatically when PRs are opened or updated.'
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

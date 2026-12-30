@@ -1,0 +1,20 @@
+id: ghs-q-0012
+exam: github-advanced-security
+lang: ko
+scenario: 규제 대상 핀테크 조직은 새로 생성되는 모든 private repository가 Secret Protection과 CodeQL default setup을 자동으로 상속하고 repository 관리자가 이를 비활성화하지 못하도록 보장해야 합니다.
+question: repository 전반에 걸쳐 이러한 기본 제어를 강제하는 관리 기능은 무엇입니까?
+options:
+- id: a
+  text: 각 repo에 수동으로 복사해 넣는 repository 수준의 `.github/dependabot.yml` 파일
+- id: b
+  text: 검토자 2명의 승인을 요구하는 개별 branch protection 규칙
+- id: c
+  text: repository 관리자용 필수 보안 설정을 나열한 위키 페이지
+- id: d
+  text: 신규 및 기존 repository에 기본값으로 적용되고 강제되는 custom security configuration
+explanation:
+  correct: custom security configuration은 GitHub Code Security와 Secret Protection의 활성화 및 강제 설정을 묶어 기존 repository에 일괄 적용하고 신규 repository의 기본값으로 지정할 수 있습니다.
+  wrong:
+    a: '`dependabot.yml`은 Secret Protection이나 CodeQL 활성화가 아니라 Dependabot 업데이트를 구성합니다.'
+    b: branch protection은 보안 제품군 기능을 활성화하는 것이 아니라 병합 검사를 관리합니다.
+    c: 문서만으로는 repository 보안 설정을 기술적으로 활성화하거나 강제할 수 없습니다.

@@ -1,0 +1,20 @@
+id: ghs-q-0011
+exam: github-advanced-security
+lang: ko
+scenario: 엔지니어링 디렉터가 소프트웨어 개발 수명 주기(SDLC) 전반에서 초기 코딩부터 릴리스 후 모니터링까지 GitHub가 서드파티 위험을 어떻게 추적하는지 묻습니다.
+question: SDLC 전반에 걸쳐 GitHub 공급망 기능을 정확하게 매핑한 순서는 무엇입니까?
+options:
+- id: a
+  text: dependency graph가 매니페스트를 매핑하고, Dependency Review가 병합 전 pull request를 검사하며, Dependabot alerts가 기본 브랜치를 지속적으로 모니터링합니다.
+- id: b
+  text: Dependabot alerts가 푸시 전에 커밋을 차단하고, dependency graph 내보내기는 CVE가 악용된 후에만 실행됩니다.
+- id: c
+  text: Dependency Review가 프로덕션의 컴파일된 바이너리를 스캔하고, Dependabot version updates가 GitHub Advisory Database를 대체합니다.
+- id: d
+  text: SBOM 내보내기가 git push 훅 동안 실행되어 라이선스 없는 전이 종속성을 로컬에서 차단합니다.
+explanation:
+  correct: dependency graph는 매니페스트, lockfile, 제출된 종속성의 목록을 작성하고, Dependency Review는 병합 전에 pull request의 종속성 변경을 평가하며, Dependabot alerts는 기본 브랜치에서 새로 공개된 권고를 지속적으로 알립니다.
+  wrong:
+    b: Dependabot alerts는 로컬 git push를 차단하지 않고 기본 브랜치 상태를 알립니다.
+    c: Dependency Review는 pull request의 매니페스트와 lockfile diff를 검사하며, Dependabot은 Advisory Database를 소비합니다.
+    d: SBOM 내보내기는 로컬 git push 훅으로 동작하지 않고 dependency graph에서 SPDX 인벤토리를 생성합니다.

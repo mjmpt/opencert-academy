@@ -1,0 +1,20 @@
+id: ghs-q-0042
+exam: github-advanced-security
+lang: ja
+scenario: 組み込み C++ プロジェクトが、標準の GitHub-hosted ランナーでは実行できないクロスコンパイラの環境変数とカスタム Docker ツールチェーンを必要としています。
+question: チームが既存のビルド環境内で CodeQL を実行できる Code Security デプロイモデルはどれですか？
+options:
+- id: a
+  text: カスタマイズなしで advanced setup から default setup に切り替える。
+- id: b
+  text: 'C++ に対して `build-mode: none` を指定し、`pull_request` イベントでのみ CodeQL を実行する。'
+- id: c
+  text: 外部 CI または Docker ツールチェーンに CodeQL CLI をインストールして実行し（`database create`、`database analyze`）、結果の SARIF ファイルを GitHub にアップロードする。
+- id: d
+  text: CodeQL を Dependabot security updates に置き換える。
+explanation:
+  correct: ビルドに特殊な外部ツールチェーンやランナーが必要な場合、チームは外部 CI 環境内で直接 CodeQL CLI を実行してデータベースの作成および解析を行い、SARIF 出力を GitHub code scanning にアップロードします。
+  wrong:
+    a: default setup は標準の GitHub Actions 自動化を使用するため、任意のプライベート外部 CI ビルドツールチェーンを注入できません。
+    b: '完全なビルド監視が必要な場面では、`build-mode: none` がカスタム C++ クロスコンパイラツールチェーンの代わりになるわけではありません。'
+    d: Dependabot がチェックするのはパッケージの依存関係であり、静的な C++ ソース解析は実行しません。

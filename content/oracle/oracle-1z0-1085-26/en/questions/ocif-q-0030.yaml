@@ -1,0 +1,37 @@
+id: ocif-q-0030
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An operations lead just received access to a brand-new OCI tenancy and wants a structured
+  sequence to harden IAM, networking, and storage before onboarding teams.
+question: >
+  Where should the operations lead start according to OCI security documentation?
+options:
+  - { id: a, text: "Follow the OCI security checklist and service-specific security best practices for IAM, Networking, Compute, Database, and Object Storage." }
+  - { id: b, text: "Grant administrator privileges on the root compartment to every developer so deployments move faster." }
+  - { id: c, text: "Disable encryption keys and audit logs until production launch day." }
+  - { id: d, text: "Skip VCN security rules because OCI automatically blocks all customer misconfigurations." }
+answer: [a]
+explanation:
+  correct: >
+    OCI security documentation guides new tenancy owners to use the security checklist and
+    service best practices across IAM, Compute, Networking, Database, and Object Storage from
+    day one.
+  wrong:
+    b: "Granting broad root administrator access violates least privilege and increases operational risk."
+    c: "Audit visibility and encryption controls should be configured before onboarding production workloads."
+    d: "Customers remain responsible for configuring VCN firewall rules and service security settings."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security.htm
+    title: "Security (Oracle)"
+    checked: 2026-12-30
+    expect: ["learn about cloud security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

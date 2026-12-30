@@ -1,0 +1,30 @@
+id: ghs-q-0072
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma empresa quer que desenvolvedores sêniores de um squad de produto façam triagem e descartem
+  alertas do CodeQL apenas dentro de seus cinco repositórios de produto, sem ver o código-fonte do restante
+  da organização.
+question: Por que o administrador deve evitar atribuir a função de security manager da organização a esses
+  desenvolvedores do squad?
+options:
+- id: a
+  text: A função de security manager impede que usuários visualizem alertas do CodeQL.
+- id: b
+  text: A função de security manager revoga o acesso de escrita existente deles em seus próprios cinco
+    repositórios.
+- id: c
+  text: Security managers não podem descartar alertas do CodeQL.
+- id: d
+  text: A função de security manager da organização concede acesso de leitura a todos os repositórios
+    e acesso de escrita a todos os alertas de segurança em toda a organização; funções com escopo de repositório
+    ou personalizadas devem ser usadas no lugar.
+explanation:
+  correct: Atribuir a função de security manager no nível da organização concede acesso de leitura a todos
+    os repositórios da organização. Para limitar o gerenciamento de alertas a cinco repositórios específicos,
+    atribua uma função personalizada no nível de repositório com permissões de alertas de segurança apenas
+    nesses repositórios.
+  wrong:
+    a: Security managers podem visualizar e gerenciar alertas do CodeQL em toda a organização.
+    b: A função adiciona permissões sobre o acesso existente ao repositório em vez de remover o acesso
+      de escrita.
+    c: Security managers têm acesso de escrita em alertas de segurança, inclusive para descartá-los.

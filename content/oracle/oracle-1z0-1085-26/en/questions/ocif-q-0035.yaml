@@ -1,0 +1,38 @@
+id: ocif-q-0035
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An administrator needs temporary SSH access from a corporate IP range to troubleshoot a
+  private Compute instance inside a security zone where public IPs are forbidden.
+question: >
+  Which OCI service provides restricted, time-limited access without assigning a public IP to
+  the target instance?
+options:
+  - { id: a, text: "Internet Gateway with an open 0.0.0.0/0 rule" }
+  - { id: b, text: "Object Storage pre-authenticated request" }
+  - { id: c, text: "OCI Bastion" }
+  - { id: d, text: "OCI Cost Estimator" }
+answer: [c]
+explanation:
+  correct: >
+    OCI Bastion provides restricted, time-limited SSH sessions from specified IP addresses to
+    target resources without public endpoints, making it essential for instances inside security
+    zones.
+  wrong:
+    a: "An Internet Gateway with an open rule requires public IP addressing and violates security zone restrictions."
+    b: "Pre-authenticated requests grant HTTP access to Object Storage objects, not SSH sessions to Compute hosts."
+    d: "Cost Estimator calculates projected monthly spending."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Bastion/Concepts/bastionoverview.htm
+    title: "Bastion Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["bastion overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

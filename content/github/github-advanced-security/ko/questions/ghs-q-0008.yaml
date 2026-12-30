@@ -1,0 +1,20 @@
+id: ghs-q-0008
+exam: github-advanced-security
+lang: ko
+scenario: 개발자가 로컬 빌드 중에만 사용되는 테스트 유틸리티 파일에서 CodeQL 알림을 발견하고 GitHub UI에서 이를 해제(dismiss)하려 합니다.
+question: 보안 알림을 해제할 때 가장 적절한 모범 사례는 무엇입니까?
+options:
+- id: a
+  text: 대시보드에서 더 빨리 사라지도록 사유 없이 알림을 해제합니다.
+- id: b
+  text: 향후 커밋에서 알림이 다시 생성되지 않도록 repository Security tab 워크플로를 삭제합니다.
+- id: c
+  text: Security Overview에서 repository가 숨겨지도록 중요하지 않은 모든 알림을 false positive로 표시합니다.
+- id: d
+  text: used in tests처럼 정확한 해제 사유를 선택하고 감사 추적성을 위해 근거를 문서화합니다.
+explanation:
+  correct: used in tests, false positive, won't fix 등 정확한 해제 사유를 선택하고 명확한 코멘트를 남기면 감사 추적 기록이 보존되고 false-positive 지표가 왜곡되지 않습니다.
+  wrong:
+    a: 맥락을 생략하면 보안 검토자와 감사자가 왜 위험이 수용되었는지 검증할 수 없습니다.
+    b: 워크플로를 제거하면 프로덕션 코드의 실제 취약점에 대한 탐지 능력까지 사라집니다.
+    c: 유효한 테스트 전용 탐지 결과를 false positive로 잘못 분류하면 규칙 품질 지표가 왜곡됩니다.

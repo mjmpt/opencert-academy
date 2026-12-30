@@ -1,0 +1,43 @@
+id: ocif-q-0039
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A tenancy administrator attaches a policy to the `Engineering` compartment granting
+  `NetAdmins` permission to manage `virtual-network-family`, while `Engineering` contains
+  child compartments `AppDev` and `AppTest`.
+question: >
+  How does IAM policy inheritance apply across `Engineering`, `AppDev`, and the parent `root`
+  compartment?
+options:
+  - { id: a, text: "The policy applies only to `Engineering` and excludes `AppDev` and `AppTest`." }
+  - { id: b, text: "The policy propagates upward to the `root` compartment and every sibling department." }
+  - { id: c, text: "The policy applies to `Engineering` and inherits downward into `AppDev` and `AppTest`, never upward." }
+  - { id: d, text: "The policy applies only after attaching a Budget to `AppDev`." }
+answer: [c]
+explanation:
+  correct: >
+    OCI IAM policies are evaluated downward from the compartment where they are attached,
+    inheriting into all child compartments (`AppDev` and `AppTest`) while never propagating
+    upward to parent compartments.
+  wrong:
+    a: "Child compartments inherit policies attached to their parent compartment."
+    b: "Policies never propagate upward to parent or sibling compartments."
+    d: "Budgets track spending and have no role in IAM policy inheritance."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/overview.htm
+    title: "Overview of Identity and Access Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of identity and access management"]
+  - url: https://docs.oracle.com/iaas/Content/Identity/policyreference/policyreference.htm
+    title: "Policy Reference with Identity Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["detailed service policy reference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0039
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직이 CodeQL에서 지원하지 않는 틈새 컴파일 언어로 모바일 앱을 빌드하는 한편, 백엔드 API에는 Go와 TypeScript를 사용합니다.
+question: GitHub Code Security에서 두 구성 요소를 모두 가장 잘 다루는 code scanning 아키텍처는 무엇입니까?
+options:
+- id: a
+  text: Go와 TypeScript에는 CodeQL을 실행하고, 틈새 언어에는 전용 서드파티 스캐너를 실행해 고유한 `automationDetails.id` 카테고리로 SARIF 2.1.0을 업로드합니다.
+- id: b
+  text: CodeQL default setup이 틈새 언어를 Go 소스 파일로 취급하도록 강제합니다.
+- id: c
+  text: 모든 팀이 동일한 워크플로를 쓰도록 백엔드에서도 code scanning을 완전히 건너뜁니다.
+- id: d
+  text: 서드파티 보고서를 SPDX SBOM 파일로 dependency graph에 업로드합니다.
+explanation:
+  correct: CodeQL은 Go와 TypeScript 같은 지원 언어에 대해 심층적인 시맨틱 데이터 흐름 분석을 수행하고, 서드파티 분석기는 미지원 언어를 스캔한 뒤 고유 카테고리(`automationDetails.id`)를 사용해 SARIF 2.1.0 결과를 업로드함으로써 서로 덮어쓰지 않고 공존하게 합니다.
+  wrong:
+    b: CodeQL은 미지원 언어 문법을 Go로 잘못 지정해 추출하고 분석할 수 없습니다.
+    c: 지원되는 백엔드 언어에서 CodeQL을 건너뛰면 고정밀 시맨틱 분석의 이점을 잃게 됩니다.
+    d: SPDX SBOM 제출은 정적 code scanning 알림이 아니라 종속성 인벤토리를 채웁니다.

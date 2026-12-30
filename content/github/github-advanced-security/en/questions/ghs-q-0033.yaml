@@ -1,0 +1,51 @@
+id: ghs-q-0033
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python monorepo receives 25 separate Dependabot pull requests every Monday morning, overwhelming CI
+  runners and reviewers.
+question: How can the team configure `.github/dependabot.yml` to reduce pull request churn while keeping dependencies
+  current?
+options:
+- id: a
+  text: Delete `.github/dependabot.yml` and disable the dependency graph.
+- id: b
+  text: Use `groups` and schedule rules in `.github/dependabot.yml` to batch related package updates into fewer
+    pull requests.
+- id: c
+  text: Convert Dependabot alerts into SARIF uploads to bypass CI checks.
+- id: d
+  text: 'Set `open-pull-requests-limit: 0` for security updates while keeping alerts turned off.'
+answer:
+- b
+explanation:
+  correct: In `.github/dependabot.yml`, `groups` lets you combine matching package updates (for example minor/patch
+    updates or ecosystem groups) into single pull requests on a defined schedule, cutting CI and review overhead.
+  wrong:
+    a: Deleting `dependabot.yml` disables version updates and loses proactive dependency maintenance.
+    c: Dependabot updates do not convert into SARIF files to skip CI.
+    d: Setting the limit to zero halts update pull requests instead of grouping them cleanly.
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates
+  title: Dependabot version updates (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - dependabot.yml configuration file
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
+  title: Dependabot security updates (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - raising pull requests with security updates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

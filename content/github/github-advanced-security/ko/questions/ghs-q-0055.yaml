@@ -1,0 +1,20 @@
+id: ghs-q-0055
+exam: github-advanced-security
+lang: ko
+scenario: 핀테크 팀이 높은 보증이 필요한 Go 마이크로서비스를 작성하면서 CodeQL이 기본 스위트 외에 추가적인 유지 관리성 및 보안 검사를 포함하도록 하려 합니다.
+question: 더 넓은 보안 쿼리와 코드 품질 검사를 모두 추가하는 내장 CodeQL 쿼리 스위트는 무엇입니까?
+options:
+- id: a
+  text: '`security-and-quality`'
+- id: b
+  text: '`default-sbom-only`'
+- id: c
+  text: '`secret-generic-only`'
+- id: d
+  text: '`dependabot-minimal`'
+explanation:
+  correct: CodeQL은 `default`, `security-extended`, `security-and-quality` 같은 내장 쿼리 스위트를 제공하며, 이 중 `security-and-quality`는 확장 보안 규칙과 함께 유지 관리성 및 코드 품질 쿼리를 실행합니다.
+  wrong:
+    b: '`default-sbom-only`라는 CodeQL 쿼리 스위트는 존재하지 않습니다.'
+    c: generic pattern은 CodeQL 쿼리 스위트가 아니라 Secret Protection에 속합니다.
+    d: Dependabot은 CodeQL 쿼리 스위트를 정의하지 않습니다.

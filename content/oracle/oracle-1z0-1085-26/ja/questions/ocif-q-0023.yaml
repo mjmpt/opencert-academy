@@ -1,0 +1,22 @@
+id: ocif-q-0023
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  メディアチームは、後から古いファイルのストレージコストを下げる計画を立てつつ、アクティブな Web アセット
+  用に新しい Object Storage バケットを作成しています。
+question: >
+  OCI Object Storage に新しいオブジェクトを保存するとき、デフォルトで割り当てられるストレージ階層は
+  どれですか。
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Paravirtualized" }
+  - { id: d, text: "Ephemeral" }
+explanation:
+  correct: >
+    OCI Object Storage のデフォルトのストレージ階層は Standard であり、他の階層はアクセス頻度の低い
+    データやアーカイブデータ向けのコストとパフォーマンスの選択肢を提供します。
+  wrong:
+    a: "Archive は長期コールドストレージ向けに設計されており、デフォルトのバケット階層ではありません。"
+    c: "Paravirtualized は Object Storage の階層ではなく、Block Volume のアタッチメントタイプです。"
+    d: "Ephemeral は Object Storage 階層ではなく、非永続的なローカルインスタンスストレージを指します。"

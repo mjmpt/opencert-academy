@@ -1,0 +1,50 @@
+id: ghs-q-0013
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintainer creates a new public open-source library repository and pushes an initial commit without
+  configuring organization security policies.
+question: How does Secret Protection behave on a public repository compared to a private enterprise repository?
+options:
+- id: a
+  text: Public repositories require a paid Secret Protection license before any partner tokens are scanned.
+- id: b
+  text: Secret scanning runs free on public repositories to protect partners, whereas private repositories require
+    GitHub Secret Protection.
+- id: c
+  text: Private repositories run secret scanning free by default, while public repositories disable it.
+- id: d
+  text: Neither public nor private repositories scan historical Git commits when secret scanning is enabled.
+answer:
+- b
+explanation:
+  correct: Secret scanning partner monitoring runs for free on public repositories, whereas enabling Secret Protection
+    features on private and internal repositories requires a GitHub Secret Protection license.
+  wrong:
+    a: Public repositories receive free secret scanning partner checks without a paid license.
+    c: Private repositories do not include full Secret Protection for free without a license.
+    d: Secret scanning scans the entire Git history across all branches once enabled on a repository.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+- url: https://docs.github.com/en/code-security/getting-started/github-security-features
+  title: GitHub security features (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - available for all github plans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

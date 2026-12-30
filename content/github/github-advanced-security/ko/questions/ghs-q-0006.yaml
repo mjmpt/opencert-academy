@@ -1,0 +1,20 @@
+id: ghs-q-0006
+exam: github-advanced-security
+lang: ko
+scenario: 인수 합병 이후 한 조직이 여러 스쿼드가 관리하는 60개 repository에 흩어져 있는 400개의 미해결 high-severity CodeQL 및 secret scanning 알림을 물려받았습니다.
+question: 이 상황에서 security campaigns는 어떻게 조직 위험을 줄입니까?
+options:
+- id: a
+  text: 팀이 깨끗한 백로그로 시작할 수 있도록 90일 이상 된 모든 알림을 자동으로 해제(dismiss)합니다.
+- id: b
+  text: 모든 알림이 해결될 때까지 60개 repository 전체의 모든 pull request를 차단합니다.
+- id: c
+  text: 관련 알림을 집중된 해결 묶음으로 그룹화하고 보안 관리자와 개발자 간에 진행 현황을 공유합니다.
+- id: d
+  text: 모든 CodeQL 알림을 Dependabot version update pull request로 변환합니다.
+explanation:
+  correct: security campaigns를 사용하면 보안 리더가 시급한 code scanning 또는 secret scanning 알림을 묶어 개발자와 공유하고, 해결 목표 기한을 설정하며, 협업으로 소진 현황을 추적할 수 있습니다.
+  wrong:
+    a: 캠페인은 오래된 취약점을 무조건 해제하는 것이 아니라 해결 작업을 조율합니다.
+    b: 캠페인은 모든 repository의 pull request를 동결하지 않고 우선순위별 알림 소진을 체계화합니다.
+    d: Dependabot은 임의의 CodeQL 소스 코드 결함이 아니라 패키지 업데이트를 처리합니다.

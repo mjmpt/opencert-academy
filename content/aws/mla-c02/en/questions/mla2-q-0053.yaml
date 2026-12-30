@@ -1,0 +1,31 @@
+id: mla2-q-0053
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ML team wants a single automated workflow that runs data preprocessing, model training, evaluation against a holdout set, and registers the model in SageMaker Model Registry only if validation AUC exceeds 0.88."
+question: "Which SageMaker AI orchestration construct implements this conditional directed acyclic graph (DAG)?"
+options:
+  - { id: a, text: "Amazon Kinesis Data Streams enhanced fan-out" }
+  - { id: b, text: "Amazon SageMaker Serverless Inference endpoint config" }
+  - { id: c, text: "Amazon Bedrock Guardrails denied-topics policy" }
+  - { id: d, text: "Amazon SageMaker Pipelines with ProcessingStep, TrainingStep, ConditionStep, and RegisterModel step" }
+answer: [d]
+explanation:
+  correct: "Amazon SageMaker Pipelines orchestrates preprocessing, training, evaluation, and a ConditionStep that gates RegisterModel execution based on the evaluation metric threshold."
+  wrong:
+    a: "Kinesis enhanced fan-out scales stream consumers rather than training and registration workflows."
+    b: "Serverless Inference serves deployed models and does not orchestrate training DAGs."
+    c: "Bedrock Guardrails filters unsafe prompts and responses, not ML training pipelines."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html
+    title: "Pipelines overview"
+    checked: 2026-12-30
+    expect: ["directed acyclic graph"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

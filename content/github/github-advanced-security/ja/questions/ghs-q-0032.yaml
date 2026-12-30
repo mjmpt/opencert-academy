@@ -1,0 +1,20 @@
+id: ghs-q-0032
+exam: github-advanced-security
+lang: ja
+scenario: 企業のコンプライアンスポリシーにより、GPL-3.0 ライセンスのパッケージまたは高重大度の CVE を持つ依存関係を導入する pull request のマージが禁止されています。
+question: リポジトリはマージ前にこのポリシーをどのように自動強制すべきですか？
+options:
+- id: a
+  text: '`dependabot.yml` で月次スケジュールを設定して Dependabot version updates を有効にする。'
+- id: b
+  text: '`security-extended` クエリスイートのみを使用して `codeql-analysis.yml` を実行する。'
+- id: c
+  text: コードが `main` にマージされた後に週 1 回 SPDX SBOM をエクスポートする。
+- id: d
+  text: GitHub Actions で `dependency-review-action` を構成し、マージ前にそのステータスチェックを必須にする。
+explanation:
+  correct: dependency review アクション（`actions/dependency-review-action`）は pull request の依存関係 diff について脆弱性の重大度や許可されていないライセンスを評価し、必須チェックとして設定されている場合にワークフローチェックを失敗させてポリシー違反のマージをブロックします。
+  wrong:
+    a: Dependabot version updates はパッケージを最新に保つためにスケジュールされた PR を作成するものであり、受信する開発者 PR をライセンスでゲートするものではありません。
+    b: CodeQL が解析するのはソースコードのパターンであり、マニフェスト内のパッケージライセンス準拠ではありません。
+    c: マージ後の週次 SBOM エクスポートでは、リスクのある依存関係がマージされるのを防げません。

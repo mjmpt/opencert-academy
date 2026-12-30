@@ -1,0 +1,23 @@
+id: ocif-q-0048
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  財務エンジニアリングチームが、外部データウェアハウス用に FinOps Open Cost and Usage Specification
+  (FOCUS) に準拠した日次のリソースレベル請求明細 CSV ファイルを必要としています。
+question: >
+  従来の使用状況レポート (legacy usage reports) が廃止された後、これらの日次 CSV ファイルを提供する OCI
+  課金アーティファクトはどれですか。
+options:
+  - { id: a, text: "Cloud Guard アクティビティディテクターログ" }
+  - { id: b, text: "Object Storage バケットに毎日保存される Cost Reports" }
+  - { id: c, text: "ライブ Bastion セッショントランスクリプト" }
+  - { id: d, text: "静的な Cost Estimator ブラウザーブックマーク" }
+explanation:
+  correct: >
+    従来の使用状況レポートは 2025 年 1 月に廃止されました。現在 OCI は、リソースレベルの請求分析のために
+    Object Storage バケットに保存される日次の Cost Reports (OCI 独自 CSV 形式および業界標準の FOCUS CSV
+    形式) を生成します。
+  wrong:
+    a: "Cloud Guard ログは請求明細ではなく、セキュリティの設定ミスや脅威を追跡します。"
+    c: "Bastion セッションは FinOps の請求明細ではなく、管理アクセスを記録します。"
+    d: "Cost Estimator は日次の実際の消費量をエクスポートするのではなく、理論上のプロジェクト支出を予測します。"

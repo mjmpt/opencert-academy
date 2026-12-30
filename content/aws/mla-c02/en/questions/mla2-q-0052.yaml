@@ -1,0 +1,32 @@
+id: mla2-q-0052
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A media platform provisions multi-instance GPU inference clusters across dev, staging, and prod AWS accounts using Infrastructure as Code, and serves a 70B LLM that exceeds single-GPU VRAM on an ml.g5.12xlarge (4 GPUs) instance."
+question: "Which two infrastructure and container configurations are required for repeatable deployment and GPU tensor sharding? (Select TWO.)"
+options:
+  - { id: a, text: "Define IAM roles, VPC subnets, endpoint configs, and auto-scaling policies in AWS CloudFormation or Terraform templates" }
+  - { id: b, text: "Provision staging and prod manually in the AWS Console without templates" }
+  - { id: c, text: "Set tensor_parallel_degree to 1 and deploy on a single CPU-only ml.m5.large instance" }
+  - { id: d, text: "Configure the serving container (such as LMI/DJL or vLLM/TGI) with tensor_parallel_degree matching the 4 GPUs on the instance" }
+  - { id: e, text: "Disable health-check timeouts so containers never restart on OOM" }
+answer: [a, d]
+explanation:
+  correct: "CloudFormation or Terraform automates repeatable multi-account infrastructure provisioning, while setting tensor_parallel_degree to 4 shards the 70B model weights across all four GPUs on ml.g5.12xlarge."
+  wrong:
+    b: "Manual console provisioning causes configuration drift across dev, staging, and prod."
+    c: "A 70B model cannot fit or run with low latency on a single CPU ml.m5.large with tensor_parallel_degree=1."
+    e: "Disabling health checks leaves OOM containers hanging instead of recovering."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-deployment.html
+    title: "Deploy models for real-time inference"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

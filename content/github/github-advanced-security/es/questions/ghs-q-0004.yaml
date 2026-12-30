@@ -1,0 +1,29 @@
+id: ghs-q-0004
+exam: github-advanced-security
+lang: es
+scenario: Un equipo de plataforma quiere reemplazar los bloqueos por auditorías tardías antes de cada
+  lanzamiento con comprobaciones automatizadas que detengan tokens expuestos y paquetes vulnerables antes
+  de que el código entre en la rama principal.
+question: ¿Qué combinación representa un enfoque centrado en la prevención dentro de las suites de GitHub
+  Security?
+options:
+- id: a
+  text: Ejecutar auditorías manuales trimestrales de exportaciones de Security Overview después de los
+    lanzamientos a producción.
+- id: b
+  text: Programar análisis semanales de CodeQL en la rama principal sin activadores en pull requests.
+- id: c
+  text: Habilitar Dependabot alerts solo después de publicar etiquetas de despliegue.
+- id: d
+  text: Habilitar push protection para commits y la aplicación obligatoria de Dependency Review en pull
+    requests.
+explanation:
+  correct: Push protection bloquea secretos antes de que los commits lleguen al repositorio, y Dependency
+    Review detecta dependencias vulnerables o no conformes durante los pull requests antes del merge.
+  wrong:
+    a: Las auditorías trimestrales posteriores al lanzamiento detectan problemas mucho después de que
+      el código se fusiona y despliega.
+    b: Los análisis semanales en la rama principal son reactivos tras el merge en lugar de bloquear problemas
+      antes del merge.
+    c: Alertar después de las etiquetas de despliegue reacciona cuando los paquetes vulnerables ya están
+      en el código base.

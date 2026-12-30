@@ -1,0 +1,26 @@
+id: ghs-q-0043
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma desenvolvedora abre um alerta de rastreamento de taint do CodeQL para injeção de comando
+  em um manipulador de rota Express.
+question: O que o caminho de fluxo de dados do CodeQL (`Show paths`) na visualização do alerta ajuda a
+  desenvolvedora a verificar?
+options:
+- id: a
+  text: Como a entrada de usuário não confiável flui de uma fonte por etapas intermediárias até o destino
+    perigoso (sink).
+- id: b
+  text: Qual mantenedor do npm publicou o pacote Express no registro.
+- id: c
+  text: Se o personal access token da desenvolvedora ainda está ativo.
+- id: d
+  text: Quantos repositórios da organização usam a mesma licença MIT.
+explanation:
+  correct: As consultas de caminho do CodeQL rastreiam o fluxo de dados de fontes não confiáveis por etapas
+    de propagação até destinos sensíveis à segurança, ajudando desenvolvedores a confirmar a explorabilidade
+    e identificar onde higienizar ou validar entradas.
+  wrong:
+    b: A autoria de pacotes é um metadado sem relação com caminhos de taint dentro do código.
+    c: Verificações de validade de tokens pertencem ao Secret Protection, não a alertas de fluxo de dados
+      do CodeQL.
+    d: Contagens de licenças vêm de insights de dependências, e não da análise de caminhos do CodeQL.

@@ -1,0 +1,31 @@
+id: mla2-q-0072
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A public banking assistant built with Amazon Bedrock must block investment advice, redact customer SSNs and phone numbers from responses, filter toxic inputs, and verify that RAG answers stay grounded in retrieved bank policies."
+question: "Which managed AWS capability enforces all of these safeguards consistently across foundation models?"
+options:
+  - { id: a, text: "Amazon SageMaker Automatic Model Tuning" }
+  - { id: b, text: "Amazon Kinesis Data Streams" }
+  - { id: c, text: "AWS Glue Data Catalog" }
+  - { id: d, text: "Amazon Bedrock Guardrails" }
+answer: [d]
+explanation:
+  correct: "Amazon Bedrock Guardrails provides configurable content filters, denied-topics policies, sensitive information (PII) redaction, prompt attack defense, and contextual grounding checks uniformly across Bedrock models."
+  wrong:
+    a: "Automatic Model Tuning searches hyperparameters during training rather than enforcing runtime safety guardrails."
+    b: "Kinesis Data Streams transports streaming records without GenAI safety policies."
+    c: "Glue Data Catalog stores table metadata rather than filtering LLM inputs and outputs."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Detect and filter harmful content by using Amazon Bedrock Guardrails"
+    checked: 2026-12-30
+    expect: ["configurable safeguards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

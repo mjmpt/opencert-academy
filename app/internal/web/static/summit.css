@@ -385,6 +385,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-hpe3-u01,
 .scene-jsa,
 .scene-juniper-jncis-sec,
+.scene-mla-c02,
 .scene-netplus,
 .scene-sap-c03,
 .scene-soa-c03 { --tint: #e28639 }
@@ -415,6 +416,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-sf-admin,
 .scene-vmware-vcf-admin { --tint: #4889ee }
 .scene-oracle-1z0-1072-26,
+.scene-oracle-1z0-1085-26,
 .scene-oracle-1z0-811,
 .scene-pca-prom,
 .scene-redis-associate,
@@ -476,6 +478,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-aws-security-specialty,
 .scene-cks,
 .scene-dp-700,
+.scene-github-advanced-security,
 .scene-gitops-cgoa,
 .scene-isc2-cc,
 .scene-isc2-ccsp,

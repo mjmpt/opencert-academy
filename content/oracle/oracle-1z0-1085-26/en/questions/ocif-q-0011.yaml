@@ -1,0 +1,38 @@
+id: ocif-q-0011
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A systems team is choosing compute infrastructure for a high-throughput analytics engine
+  that needs direct physical hardware access and a smaller internal web service that shares
+  infrastructure safely.
+question: >
+  Which OCI Compute instance types fit those two workloads respectively?
+options:
+  - { id: a, text: "Virtual machine for direct physical hardware, and preemptible host for zero-isolation sharing" }
+  - { id: b, text: "Container instance for physical server access, and bare metal for shared hypervisor tenants" }
+  - { id: c, text: "Bare metal for dedicated physical server access, and virtual machine for isolated multi-tenant compute" }
+  - { id: d, text: "Dedicated virtual machine host for serverless functions, and boot volume for CPU execution" }
+answer: [c]
+explanation:
+  correct: >
+    Bare metal instances provide dedicated physical server access for highest performance and
+    isolation, while virtual machine instances run isolated environments on top of shared
+    physical bare metal hardware.
+  wrong:
+    a: "Virtual machines run on a hypervisor rather than giving direct physical server access."
+    b: "This reverses the roles of bare metal and virtual machine instances."
+    d: "A boot volume is storage for an operating system image, not a compute execution type."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Concepts/computeoverview.htm
+    title: "Overview of the Compute Service (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of the compute service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

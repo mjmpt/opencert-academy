@@ -1,0 +1,26 @@
+id: ghs-q-0019
+exam: github-advanced-security
+lang: es
+scenario: Se abre una alerta de secret scanning después de que un desarrollador envíe por error una clave
+  de acceso en la nube activa a una rama de funcionalidades y luego elimine la rama.
+question: ¿Por qué el desarrollador debe revocar y rotar igualmente la credencial incluso tras eliminar
+  el archivo en un commit posterior?
+options:
+- id: a
+  text: Una vez enviada a GitHub, la credencial sigue accesible en el historial de commits de Git y puede
+    haberse expuesto ya.
+- id: b
+  text: Eliminar una rama activa automáticamente a GitHub para rotar la clave en el proveedor en la nube.
+- id: c
+  text: Secret scanning mantiene la alerta abierta para siempre salvo que se elimine todo el repositorio.
+- id: d
+  text: Los commits posteriores cifran retroactivamente todos los objetos blob anteriores de Git.
+explanation:
+  correct: Una vez que se hace push de un secreto, cualquiera con acceso de lectura o clones puede haberlo
+    capturado, y los commits posteriores estándar dejan la credencial en el historial previo de Git, por
+    lo que revocar y rotar el secreto es obligatorio.
+  wrong:
+    b: GitHub no rota automáticamente credenciales en la nube de repositorios privados al eliminar una
+      rama.
+    c: Las alertas pueden resolverse una vez revocado, rotado y gestionado adecuadamente el secreto.
+    d: Añadir un nuevo commit no cifra commits ni blobs anteriores de Git.

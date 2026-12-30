@@ -1,0 +1,28 @@
+id: ghs-q-0034
+exam: github-advanced-security
+lang: es
+scenario: Un mantenedor configura `.github/dependabot.yml` para actualizaciones de versiones y se pregunta
+  si sus ajustes de programación impiden que Dependabot security updates abra PRs de emergencia.
+question: ¿Cómo interactúan las programaciones de actualización de versiones de `.github/dependabot.yml`
+  con las alertas de seguridad de Dependabot?
+options:
+- id: a
+  text: Dependabot security updates espera hasta la siguiente ventana mensual de actualización de versiones
+    definida en `dependabot.yml`.
+- id: b
+  text: Añadir `dependabot.yml` deshabilita las alertas de seguridad de Dependabot en todo el repositorio.
+- id: c
+  text: Las alertas de seguridad de Dependabot operan de forma independiente a las programaciones de `dependabot.yml`
+    y siguen activando actualizaciones de seguridad cuando aparecen vulnerabilidades.
+- id: d
+  text: Las actualizaciones de seguridad solo se ejecutan si se omite `package-ecosystem` en `dependabot.yml`.
+explanation:
+  correct: La documentación de GitHub indica que no existe dependencia de bloqueo entre las programaciones
+    de actualización de versiones de `dependabot.yml` y las alertas de seguridad de Dependabot; las alertas
+    y actualizaciones de seguridad responden de forma independiente ante divulgaciones de vulnerabilidades.
+  wrong:
+    a: Las actualizaciones de seguridad se disparan ante nuevas alertas de vulnerabilidad en lugar de
+      esperar programaciones mensuales de versión.
+    b: '`dependabot.yml` no deshabilita las alertas de Dependabot.'
+    d: '`package-ecosystem` es obligatorio para entradas válidas de `dependabot.yml` y no suprime las
+      actualizaciones de seguridad.'

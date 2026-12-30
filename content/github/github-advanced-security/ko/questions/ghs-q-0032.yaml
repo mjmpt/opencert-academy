@@ -1,0 +1,20 @@
+id: ghs-q-0032
+exam: github-advanced-security
+lang: ko
+scenario: 엔터프라이즈 컴플라이언스 정책은 GPL-3.0 라이선스 패키지나 high-severity CVE가 포함된 종속성을 도입하는 pull request의 병합을 금지합니다.
+question: repository에서 병합 전에 이 정책을 자동으로 강제하려면 어떻게 해야 합니까?
+options:
+- id: a
+  text: '`dependabot.yml`에서 월간 일정으로 Dependabot version updates를 활성화합니다.'
+- id: b
+  text: '`security-extended` 쿼리 스위트만으로 `codeql-analysis.yml`을 실행합니다.'
+- id: c
+  text: 코드가 `main`에 병합된 뒤 일주일에 한 번 SPDX SBOM을 내보냅니다.
+- id: d
+  text: GitHub Actions에서 `dependency-review-action`을 구성하고 병합 전에 해당 상태 검사를 필수로 요구합니다.
+explanation:
+  correct: Dependency Review 작업(`actions/dependency-review-action`)은 pull request의 종속성 diff에서 취약점 심각도와 허용되지 않는 라이선스를 평가하며, 필수로 지정되면 검사를 실패시켜 정책 위반 병합을 차단합니다.
+  wrong:
+    a: Dependabot version updates는 라이선스 기준으로 들어오는 개발자 PR을 차단하는 것이 아니라 패키지를 최신 상태로 유지하기 위해 정기 PR을 생성합니다.
+    b: CodeQL은 매니페스트의 패키지 라이선스 컴플라이언스가 아니라 소스 코드 패턴을 분석합니다.
+    c: 병합 후 주간 SBOM 내보내기는 위험한 종속성이 병합되는 것을 막지 못합니다.

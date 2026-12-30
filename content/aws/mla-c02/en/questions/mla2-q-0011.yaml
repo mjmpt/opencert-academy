@@ -1,0 +1,31 @@
+id: mla2-q-0011
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering handbook ingested into Amazon Bedrock Knowledge Bases contains long troubleshooting tables and nested sections. Using small fixed 150-token chunks with zero overlap causes the retriever to return fragments missing section headings and parameter context."
+question: "Which document preparation strategy in Amazon Bedrock Knowledge Bases best preserves section context?"
+options:
+  - { id: a, text: "Strip all headings, filenames, and metadata tags before embedding" }
+  - { id: b, text: "Reduce chunk size further to 30 tokens with zero overlap" }
+  - { id: c, text: "Use hierarchical chunking or semantic chunking and extract document metadata filters" }
+  - { id: d, text: "Concatenate the entire 400-page handbook into a single vector embedding" }
+answer: [c]
+explanation:
+  correct: "Hierarchical chunking pairs small child chunks for precise vector matching with larger parent chunks that retain surrounding headings and tables, while metadata attributes enable targeted filtering at query time."
+  wrong:
+    a: "Removing headings and metadata eliminates structural context needed for disambiguation."
+    b: "Shrinking chunks to 30 tokens fragments sentences even further and loses table headers."
+    d: "Embedding an entire 400-page book into one vector dilutes topic signal and exceeds embedding token limits."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["knowledge bases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,45 @@
+id: ghs-q-0006
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Following an acquisition, an organization inherits 400 open high-severity CodeQL and secret scanning alerts
+  spread across 60 repositories maintained by different squads.
+question: How do security campaigns reduce organizational risk in this scenario?
+options:
+- id: a
+  text: They automatically dismiss all alerts older than 90 days so teams start with a clean backlog.
+- id: b
+  text: They block every pull request across all 60 repositories until every alert is resolved.
+- id: c
+  text: They group related alerts into focused remediation batches with shared visibility between security managers
+    and developers.
+- id: d
+  text: They convert all CodeQL alerts into Dependabot version update pull requests.
+answer:
+- c
+explanation:
+  correct: Security campaigns let security leaders group urgent code scanning or secret scanning alerts, share them
+    with developers, set remediation targets, and track burn-down progress collaboratively.
+  wrong:
+    a: Campaigns coordinate remediation rather than blindly dismissing aged vulnerabilities.
+    b: Campaigns organize prioritized alert burn-down rather than freezing all repository pull requests.
+    d: Dependabot handles package updates, not arbitrary CodeQL source-code findings.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/fixing-security-alerts-at-scale/about-security-campaigns
+  title: About security campaigns (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - burn down your security backlog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

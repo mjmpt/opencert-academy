@@ -1,0 +1,28 @@
+id: ghs-q-0068
+exam: github-advanced-security
+lang: pt-br
+scenario: Um administrador define a custom security configuration de uma organização como padrão para
+  repositórios recém-criados e define Secret Protection como `Enabled` com imposição travada.
+question: Como a herança e a imposição se comportam quando uma equipe cria um novo repositório privado
+  e um administrador de repositório tenta desabilitar o Secret Protection?
+options:
+- id: a
+  text: O novo repositório começa com o Secret Protection desabilitado até que o administrador opte por
+    ativá-lo.
+- id: b
+  text: O administrador do repositório pode desligar o Secret Protection livremente porque configurações
+    do repositório sempre substituem a imposição da organização.
+- id: c
+  text: O repositório muda automaticamente para visibilidade pública.
+- id: d
+  text: O novo repositório herda automaticamente a configuração personalizada padrão, e a imposição impede
+    que administradores de repositório desabilitem a configuração travada.
+explanation:
+  correct: Definir uma configuração personalizada como padrão aplica-a automaticamente a novos repositórios
+    (correspondentes ao escopo de visibilidade), e impor a configuração impede que administradores de
+    repositório alterem configurações de segurança travadas.
+  wrong:
+    a: Configurações padrão se aplicam automaticamente na criação do repositório sem ativação manual.
+    b: Configurações impostas bloqueiam administradores de repositório para que não desabilitem esses
+      controles.
+    c: Configurações de segurança nunca alteram a visibilidade do repositório.

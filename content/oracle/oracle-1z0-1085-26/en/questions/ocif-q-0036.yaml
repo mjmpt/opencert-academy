@@ -1,0 +1,36 @@
+id: ocif-q-0036
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Ten network engineers join an organization and all need identical permissions to manage
+  Virtual Cloud Networks inside a shared networking compartment.
+question: >
+  Which OCI IAM model grants permissions cleanly to those ten engineers?
+options:
+  - { id: a, text: "Embed ten individual usernames directly inside every Load Balancer backend set." }
+  - { id: b, text: "Add the ten IAM users to an IAM group and write a policy granting that group access in the compartment." }
+  - { id: c, text: "Share one root user password and API key across all ten engineers." }
+  - { id: d, text: "Assign ten free-form tags to the VCN without creating any IAM policy." }
+answer: [b]
+explanation:
+  correct: >
+    In OCI IAM, individual users are collected into groups, and IAM policies grant each group
+    specific access to resources inside a compartment or tenancy.
+  wrong:
+    a: "Load Balancer backend sets distribute network traffic and do not authorize IAM administrators."
+    c: "Sharing one account and credentials breaks auditability and security best practices."
+    d: "Free-form tags add descriptive metadata and do not grant administrative permissions."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/overview.htm
+    title: "Overview of Identity and Access Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of identity and access management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0001
+exam: github-advanced-security
+lang: ko
+scenario: GitHub Team을 사용하는 보안 아키텍트가 정적 코드 분석 비용을 아직 지불하지 않고도 private repository에 secret scanning과 push protection을 도입하려고 합니다.
+question: 이 자격 증명 보호 기능을 제공하는 GitHub Advanced Security 제품은 무엇입니까?
+options:
+- id: a
+  text: secret scanning과 CodeQL 분석을 함께 묶어 제공하는 GitHub Code Security
+- id: b
+  text: 시크릿 유출 탐지와 예방에 중점을 둔 GitHub Secret Protection
+- id: c
+  text: 모든 GitHub 플랜에 자동으로 포함되는 Dependabot alerts
+- id: d
+  text: 독립 실행형 애드온으로 별도 라이선스가 부여되는 GitHub Security Overview
+explanation:
+  correct: GitHub는 Advanced Security를 GitHub Secret Protection(secret scanning, push protection 및 관련 시크릿 제어)과 GitHub Code Security(code scanning, Dependency Review, 프리미엄 Dependabot 기능)로 나눕니다.
+  wrong:
+    a: GitHub Code Security는 secret scanning이 아니라 code scanning과 종속성 보호를 다룹니다.
+    c: Dependabot alerts는 코드 내 유출된 자격 증명이 아니라 취약한 종속성을 추적합니다.
+    d: Security Overview는 별도 라이선스로 제공되는 시크릿 스캐너가 아니라 조직용 보고 화면입니다.

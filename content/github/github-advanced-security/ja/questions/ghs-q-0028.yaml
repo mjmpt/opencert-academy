@@ -1,0 +1,20 @@
+id: ghs-q-0028
+exam: github-advanced-security
+lang: ja
+scenario: 古い JSON パーサーに関して GitHub Advisory Database に新しい CVE が公開された後、リポジトリがクリティカルな Dependabot アラートを受信しました。
+question: 問題を解決するために、Dependabot alerts と Dependabot security updates はどのように連携しますか？
+options:
+- id: a
+  text: Dependabot alerts が pull request のレビューなしでデフォルトブランチに直接コミットを自動的にプッシュする。
+- id: b
+  text: Dependabot security updates が、開発者が手動で `dependabot.yml` を編集するまで開発者のプッシュをブロックする。
+- id: c
+  text: Dependabot alerts が Copilot Autofix を使ってソースコードを書き換え、security updates が CodeQL スキャンを実行する。
+- id: d
+  text: Dependabot alerts が脆弱なパッケージを通知し、Dependabot security updates がパッチ済みバージョンへアップグレードする pull request を作成する。
+explanation:
+  correct: Dependabot alerts は dependency graph 経由で検出された脆弱な依存関係を通知し、Dependabot security updates を有効にすると、影響を受けるパッケージを安全なバージョンへアップグレードする pull request を Dependabot が自動的に作成します。
+  wrong:
+    a: Dependabot はレビューなしで直接コミットするのではなく、レビュー用の pull request を作成します。
+    b: Dependabot security updates は git push をブロックする機能ではなく、開始するために `dependabot.yml` の編集も必須ではありません。
+    c: Copilot Autofix が適用されるのは Dependabot のパッケージアップグレードではなく、CodeQL code scanning アラートです。

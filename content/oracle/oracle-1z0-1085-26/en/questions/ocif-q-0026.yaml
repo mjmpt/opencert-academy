@@ -1,0 +1,37 @@
+id: ocif-q-0026
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A compliance auditor asks how OCI prevents neighboring cloud customers and Oracle personnel
+  from reading a tenant's application memory and stored assets.
+question: >
+  Which core OCI security pillar directly addresses separating tenant assets from other
+  customers and Oracle staff?
+options:
+  - { id: a, text: "High Availability" }
+  - { id: b, text: "Cost Analysis" }
+  - { id: c, text: "Customer Isolation" }
+  - { id: d, text: "Flexible Compute Sizing" }
+answer: [c]
+explanation:
+  correct: >
+    The Customer Isolation pillar lets customers deploy application and data assets in an
+    environment fully isolated from other tenants and from Oracle staff.
+  wrong:
+    a: "High Availability focuses on fault-independent data centers and resilience rather than tenant-to-staff separation."
+    b: "Cost Analysis is a billing visualization tool, not a security isolation pillar."
+    d: "Flexible Compute Sizing adjusts CPU and memory shapes for cost efficiency."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security_overview.htm
+    title: "Security Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["security overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

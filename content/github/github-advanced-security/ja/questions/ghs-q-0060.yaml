@@ -1,0 +1,20 @@
+id: ghs-q-0060
+exam: github-advanced-security
+lang: ja
+scenario: 規制対象のエンタープライズが 200 のリポジトリ全体で push protection と code scanning の rulesets を強制する一方、指定されたセキュリティリードが例外的なバイパスリクエストをレビューできるようにしています。
+question: スイート横断の rulesets と委任された例外処理（delegated bypass）は、ガバナンスを維持するためにどのように連携しますか？
+options:
+- id: a
+  text: Bypass をクリックした開発者は誰でも、エンタープライズ全体で恒久的な免除を自動的に獲得する。
+- id: b
+  text: security configurations はすべての例外を禁止するため、チームは機能を恒久的にオフにせざるを得なくなる。
+- id: c
+  text: バイパスの承認により、そのコミットは GitHub の監査ログから削除される。
+- id: d
+  text: 強制（enforced）された rulesets と security configurations がベースラインの保護をロックする一方、delegated bypass が完全な監査ログ記録のもとで認可されたレビュアーへ例外リクエストをルーティングする。
+explanation:
+  correct: security configurations と rulesets は譲れないデフォルト設定とマージおよびプッシュのゲートを確立し、delegated bypass はまれな正当な例外に対して構造化された承認と監査ログ記録を強制します。
+  wrong:
+    a: バイパス権限を持たない開発者は指定されたレビュアーにリクエストを送信する必要があり、リクエストはプッシュごとに適用され 7 日後に期限切れになります。
+    b: delegated bypass はまさに、機能を無効化せずに制御された例外を提供するために存在します。
+    c: バイパスの判断はセキュリティ監査証跡に明示的に保持されます。

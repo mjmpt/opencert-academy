@@ -1,0 +1,51 @@
+id: ghs-q-0073
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineering team manages 120 microservices and wants every repository to run an approved, standardized
+  CodeQL workflow rather than letting each squad copy and drift its own YAML.
+question: Which GitHub Actions pattern enforces a central, approved CodeQL workflow across multiple repositories?
+options:
+- id: a
+  text: Asking developers to copy-paste `.github/workflows/codeql-analysis.yml` from Slack.
+- id: b
+  text: Centralizing an approved reusable workflow (or required workflow/ruleset-enforced workflow) in a governance
+    repository and referencing it across repositories.
+- id: c
+  text: Turning off GitHub Actions and running `git diff` manually.
+- id: d
+  text: Storing compiled CodeQL binaries inside `.github/dependabot.yml`.
+answer:
+- b
+explanation:
+  correct: Centralizing CodeQL execution in an approved reusable workflow (paired with organization rulesets or
+    required workflows where supported) keeps query suites, action versions, and permissions standardized without
+    per-repo drift.
+  wrong:
+    a: Copy-pasted workflows drift quickly and are hard to update consistently across 120 repos.
+    c: Manual `git diff` does not execute CodeQL static analysis.
+    d: '`dependabot.yml` does not store binaries or execute CodeQL workflows.'
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

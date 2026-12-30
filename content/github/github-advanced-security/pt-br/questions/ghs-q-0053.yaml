@@ -1,0 +1,26 @@
+id: ghs-q-0053
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma equipe de engenharia de segurança quer que a proteção de branch do repositório bloqueie
+  merges sempre que o CodeQL encontrar um novo alerta Critical ou High, sem bloquear merges por avisos
+  Informational.
+question: Como a equipe deve impor o bloqueio baseado em severidade nos pull requests?
+options:
+- id: a
+  text: Configurar delegated bypass do secret scanning com janela de revisão de 30 dias.
+- id: b
+  text: Configurar limites de severidade de alertas do Code Security em um ruleset de repositório ou política
+    de proteção de branch de code scanning.
+- id: c
+  text: Definir manualmente a severidade de cada alerta de consulta do CodeQL como Note na aba Security
+    após o merge.
+- id: d
+  text: Desabilitar o code scanning em pull requests e executá-lo apenas em `workflow_dispatch`.
+explanation:
+  correct: Rulesets de repositório e configurações de alertas de code scanning em pull requests permitem
+    que administradores especifiquem limites de severidade (como alertas de segurança High ou Critical)
+    que precisam ser resolvidos antes que um pull request possa receber merge.
+  wrong:
+    a: O delegated bypass controla o push protection para segredos, e não limites de severidade do CodeQL.
+    c: Os alertas não podem ser rebaixados manualmente após o merge para bloquear pull requests retroativamente.
+    d: Desabilitar varreduras em pull requests remove completamente o retorno antes do merge.

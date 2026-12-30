@@ -1,0 +1,35 @@
+id: mla2-q-0006
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Customer churn features are split across JSON event logs in Amazon S3 and relational billing tables in Amazon RDS. Schema additions arrive monthly in S3, and an ML engineer needs a serverless pipeline to discover schemas and join both datasets into partitioned Parquet files."
+question: "Which AWS Glue combination accomplishes schema discovery and multi-source merging?"
+options:
+  - { id: a, text: "Run an AWS Glue crawler to populate the AWS Glue Data Catalog, then run a PySpark AWS Glue ETL job" }
+  - { id: b, text: "Create a SageMaker Model Monitor baseline schedule to merge S3 and RDS tables" }
+  - { id: c, text: "Use Amazon Bedrock Prompt Management to query RDS and S3 tables directly" }
+  - { id: d, text: "Copy raw RDS database binary blocks onto an Amazon EBS volume attached to Studio" }
+answer: [a]
+explanation:
+  correct: "AWS Glue crawlers inspect S3 prefixes and JDBC sources to infer schemas in the Glue Data Catalog, and a serverless AWS Glue Spark ETL job reads both catalog tables to join and write partitioned Parquet output."
+  wrong:
+    b: "Model Monitor detects data and model drift on endpoints rather than performing multi-source ETL joins."
+    c: "Prompt Management stores reusable LLM prompt templates and does not execute relational ETL joins."
+    d: "Copying raw database storage blocks bypasses relational schemas and cannot join JSON logs with RDS tables."
+sources:
+  - url: https://docs.aws.amazon.com/glue/latest/dg/populate-data-catalog.html
+    title: "Populating the AWS Glue Data Catalog"
+    checked: 2026-12-30
+    expect: ["aws glue crawler"]
+  - url: https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html
+    title: "What is AWS Glue"
+    checked: 2026-12-30
+    expect: ["aws glue"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

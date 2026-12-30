@@ -1,0 +1,26 @@
+id: ghs-q-0003
+exam: github-advanced-security
+lang: es
+scenario: Un responsable de seguridad en una organización de GitHub Team sin licencias de GitHub Secret
+  Protection ni GitHub Code Security necesita visibilidad inicial para saber si los repositorios privados
+  ya contienen credenciales expuestas.
+question: ¿Qué ofrece Security Overview a esa organización antes de adquirir productos de Advanced Security?
+options:
+- id: a
+  text: Una evaluación gratuita de riesgo de secretos que muestra la exposición a secretos filtrados,
+    mientras que las vistas completas de Risk y Coverage requieren licencias de pago.
+- id: b
+  text: Tendencias completas de alertas de CodeQL y métricas de tiempo medio de remediación en todos los
+    repositorios privados.
+- id: c
+  text: Creación automática de security campaigns para asignar tickets de remediación entre equipos.
+- id: d
+  text: Paneles de ingesta de SARIF en tiempo real para analizadores estáticos de terceros en cada repositorio.
+explanation:
+  correct: Todas las organizaciones en GitHub Team pueden ejecutar la evaluación gratuita de riesgo de
+    secretos en Security Overview para medir la exposición a secretos filtrados, mientras que las vistas
+    completas de Risk, Coverage y secret scanning requieren GitHub Secret Protection o GitHub Code Security.
+  wrong:
+    b: Las tendencias de alertas de CodeQL y las métricas de remediación requieren GitHub Code Security.
+    c: Las security campaigns requieren GitHub Secret Protection o GitHub Code Security.
+    d: Code scanning y la ingesta de SARIF en repositorios privados requieren GitHub Code Security.

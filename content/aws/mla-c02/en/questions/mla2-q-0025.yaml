@@ -1,0 +1,31 @@
+id: mla2-q-0025
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering team needs an Amazon Bedrock model to classify insurance claim notes into 12 strict internal JSON codes. Zero-shot prompting hits 72 percent accuracy, while few-shot prompting reaches 81 percent but hits token budget limits. They have 6,500 verified claim-to-JSON pairs."
+question: "Which modeling progression is the most appropriate next step to raise accuracy and shrink prompt size?"
+options:
+  - { id: a, text: "Double the few-shot examples inside every inference prompt" }
+  - { id: b, text: "Switch to unsupervised continued pre-training using unlabeled blog articles" }
+  - { id: c, text: "Increase temperature to 1.0 so the model explores more JSON structures" }
+  - { id: d, text: "Run supervised fine-tuning on Amazon Bedrock using the 6,500 labeled prompt-completion pairs" }
+answer: [d]
+explanation:
+  correct: "When thousands of labeled prompt-completion pairs exist and few-shot prompting hits accuracy or prompt-length limits, supervised fine-tuning teaches the model the exact output schema and task mapping without long few-shot prefixes."
+  wrong:
+    a: "Doubling few-shot examples worsens token cost and latency while already failing budget constraints."
+    b: "Continued pre-training teaches broad domain vocabulary from unlabeled text, not strict 12-class JSON formatting."
+    c: "Raising temperature increases output randomness and causes more invalid JSON formatting."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model to improve its performance"
+    checked: 2026-12-30
+    expect: ["supervised fine-tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

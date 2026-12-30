@@ -1,0 +1,46 @@
+id: ghs-q-0031
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer opens a pull request modifying `requirements.txt` to add a new open-source library and upgrade
+  two transitive packages.
+question: What visibility does GitHub Dependency Review provide directly inside the pull request?
+options:
+- id: a
+  text: A rich diff on the Files Changed tab showing added, updated, or removed dependencies, release age, dependents,
+    licenses, and known vulnerabilities.
+- id: b
+  text: A compiled binary checksum comparison of every GitHub Actions runner image.
+- id: c
+  text: A full git history rewrite removing older versions of `requirements.txt`.
+- id: d
+  text: An automatic secret rotation workflow for PyPI publishing tokens.
+answer:
+- a
+explanation:
+  correct: Dependency review adds a rich visualization on the pull request Files Changed tab summarizing manifest
+    and lockfile changes (including indirect dependencies), known vulnerabilities, release dates, dependent counts,
+    and licenses.
+  wrong:
+    b: Dependency review inspects project dependency manifests and lockfiles, not runner VM images.
+    c: Dependency review never rewrites Git history.
+    d: PyPI token rotation is unrelated to pull request dependency diffs.
+sources:
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

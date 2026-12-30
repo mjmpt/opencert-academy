@@ -1,0 +1,20 @@
+id: ghs-q-0003
+exam: github-advanced-security
+lang: ja
+scenario: GitHub Secret Protection や GitHub Code Security のライセンスを持たない GitHub Team 組織のセキュリティマネージャーが、プライベートリポジトリにすでに露出している認証情報が含まれているかどうかについてベースラインの可視性を必要としています。
+question: Advanced Security 製品を購入する前に、Security Overview はその組織に何を提供しますか？
+options:
+- id: a
+  text: 漏えいしたシークレットへの露出状況を示す無料の secret risk assessment。なお、完全な Risk および Coverage ビューには有料ライセンスが必要です。
+- id: b
+  text: すべてのプライベートリポジトリにおける CodeQL アラートの傾向と平均修復時間メトリクス。
+- id: c
+  text: チーム全体に修復チケットを割り当てるための security campaigns の自動作成。
+- id: d
+  text: すべてのリポジトリを対象とした、サードパーティ製静的解析ツールのリアルタイム SARIF 取り込みダッシュボード。
+explanation:
+  correct: GitHub Team のすべての組織は、Security Overview で無料の secret risk assessment を実行して漏えいシークレットの露出を評価できますが、完全な Risk、Coverage、および secret scanning の各ビューには GitHub Secret Protection または GitHub Code Security が必要です。
+  wrong:
+    b: CodeQL アラートの傾向や修復メトリクスには GitHub Code Security が必要です。
+    c: security campaigns には GitHub Secret Protection または GitHub Code Security が必要です。
+    d: プライベートリポジトリでの code scanning と SARIF 取り込みには GitHub Code Security が必要です。

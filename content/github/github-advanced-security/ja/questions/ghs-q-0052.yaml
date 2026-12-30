@@ -1,0 +1,20 @@
+id: ghs-q-0052
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティマネージャーが、30 のリポジトリにまたがる開発チームに対し、スプリント終了前に未解決の高重大度クロスサイトスクリプティング（XSS）CodeQL アラートをすべて修復してもらいたいと考えています。
+question: セキュリティマネージャーがそれらの特定のアラートを期限付きで束ね、チームの進捗を追跡できる GitHub の機能はどれですか？
+options:
+- id: a
+  text: '`.github/dependabot.yml` における Dependabot バージョン更新グループ。'
+- id: b
+  text: secret scanning のカスタムパターンのドライラン。
+- id: c
+  text: SPDX SBOM のリポジトリダウンロード。
+- id: d
+  text: Security Overview から作成する security campaigns。
+explanation:
+  correct: security campaigns を使うと、セキュリティ責任者がリポジトリを横断してフィルタリングされた code scanning やシークレットアラートをグループ化し、マネージャーを割り当て、期限を設定して、開発者と共同で修復バーンダウンを追跡できます。
+  wrong:
+    a: '`dependabot.yml` が管理するのはパッケージアップグレード PR であり、リポジトリ横断の CodeQL アラートキャンペーンではありません。'
+    b: カスタムパターンのドライランは、公開前にシークレットの正規表現をテストするためのものです。
+    c: SBOM エクスポートは依存関係を文書化するものであり、XSS 修復スプリントを調整するものではありません。

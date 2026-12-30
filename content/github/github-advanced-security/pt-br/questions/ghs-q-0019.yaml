@@ -1,0 +1,26 @@
+id: ghs-q-0019
+exam: github-advanced-security
+lang: pt-br
+scenario: Um alerta de secret scanning é aberto depois que uma desenvolvedora envia acidentalmente uma
+  chave de acesso de nuvem ativa para uma branch de funcionalidade e depois exclui a branch.
+question: Por que a desenvolvedora ainda precisa revogar e rotacionar a credencial mesmo após remover
+  o arquivo em um commit posterior?
+options:
+- id: a
+  text: Depois de enviada ao GitHub, a credencial continua acessível no histórico de commits do Git e
+    pode já ter sido exposta.
+- id: b
+  text: Excluir uma branch aciona automaticamente o GitHub para rotacionar a chave no provedor de nuvem.
+- id: c
+  text: O secret scanning mantém o alerta aberto para sempre, a menos que o próprio repositório seja excluído.
+- id: d
+  text: Commits posteriores criptografam retroativamente todos os objetos blob anteriores do Git.
+explanation:
+  correct: Assim que um segredo é enviado, qualquer pessoa com acesso de leitura ou clones pode tê-lo
+    capturado, e commits posteriores comuns mantêm a credencial no histórico anterior do Git; portanto,
+    revogar e rotacionar o segredo é obrigatório.
+  wrong:
+    b: O GitHub não rotaciona automaticamente credenciais de nuvem de repositórios privados ao excluir
+      uma branch.
+    c: Os alertas podem ser resolvidos assim que o segredo é revogado, rotacionado e tratado adequadamente.
+    d: Adicionar um novo commit não criptografa commits ou blobs anteriores do Git.

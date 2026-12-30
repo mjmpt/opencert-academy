@@ -1,0 +1,24 @@
+id: ghs-q-0017
+exam: github-advanced-security
+lang: pt-br
+scenario: Um analista de operações de segurança vê 90 alertas de secret scanning para um tipo de token
+  de provedor SaaS externo, muitos dos quais já podem ter sido revogados ou rotacionados.
+question: Como as validity checks ajudam o analista a priorizar esses alertas de secret scanning?
+options:
+- id: a
+  text: Elas excluem automaticamente tokens inativos do histórico remoto do repositório.
+- id: b
+  text: Elas consultam o provedor parceiro para verificar se um token detectado ainda está ativo ou já
+    está inativo.
+- id: c
+  text: Elas calculam uma pontuação EPSS de exploração para cada senha codificada no código.
+- id: d
+  text: Elas bloqueiam pull requests somente quando um padrão de segredo aparece em mais de cinco arquivos.
+explanation:
+  correct: As validity checks verificam tokens de parceiros suportados junto ao provedor emissor para
+    que os responsáveis priorizem credenciais ativas antes das inativas ou revogadas.
+  wrong:
+    a: As validity checks inspecionam o status do token e não reescrevem o histórico do Git.
+    c: As pontuações EPSS se aplicam a vulnerabilidades CVE em dependências, e não a verificações de validade
+      de segredos.
+    d: O push protection bloqueia na primeira ocorrência em vez de esperar por cinco ocorrências.

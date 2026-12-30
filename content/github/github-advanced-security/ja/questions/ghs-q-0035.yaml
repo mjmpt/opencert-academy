@@ -1,0 +1,20 @@
+id: ghs-q-0035
+exam: github-advanced-security
+lang: ja
+scenario: ある組織は、AppSec エンジニアにコードのプッシュ権限を与えずに、80 のリポジトリすべてで Dependabot alerts の通知を受信してトリアージできるようにしたいと考えています。
+question: 最小権限の原則に従ってこの要件を満たす組織レベルのロール割り当てはどれですか？
+options:
+- id: a
+  text: 組織レベルで AppSec チームに security manager ロールを割り当てる。
+- id: b
+  text: 80 のリポジトリすべてで、すべての AppSec エンジニアに Maintain ロールを付与する。
+- id: c
+  text: すべての AppSec エンジニアを組織のオーナー（organization owners）にする。
+- id: d
+  text: すべてのリポジトリで、Write アクセス権を持つ外部コラボレーターとして AppSec チームを追加する。
+explanation:
+  correct: 組織の security manager ロールは、組織のすべてのリポジトリに対する読み取りアクセス権に加えてセキュリティアラートとセキュリティ設定への書き込みアクセス権を付与するため、不要なコード書き込み権限やオーナー権限を回避できます。
+  wrong:
+    b: Maintain はアラートのトリアージを超えた広範なリポジトリ管理およびコードプッシュ機能を付与します。
+    c: 組織のオーナーは完全な管理権限と課金制御権限を付与するため、最小権限に違反します。
+    d: Write アクセスではコード変更を直接プッシュできるため、セキュリティトリアージの必要性を超えています。

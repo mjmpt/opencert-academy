@@ -1,0 +1,20 @@
+id: ghs-q-0053
+exam: github-advanced-security
+lang: ko
+scenario: 보안 엔지니어링 팀이 CodeQL이 새로운 Critical 또는 High 알림을 찾을 때마다 repository branch protection이 병합을 차단하되, Informational 알림에서는 병합을 차단하지 않도록 하려 합니다.
+question: 팀은 pull request에서 심각도 기반 게이팅을 어떻게 강제해야 합니까?
+options:
+- id: a
+  text: 30일 검토 창으로 secret scanning delegated bypass를 구성합니다.
+- id: b
+  text: repository ruleset 또는 code scanning branch protection 정책에서 Code Security 알림 심각도 임계값을 구성합니다.
+- id: c
+  text: 병합 후 Security tab에서 모든 CodeQL 쿼리 알림 심각도를 수동으로 Note로 설정합니다.
+- id: d
+  text: pull request에서 code scanning을 비활성화하고 `workflow_dispatch`에서만 실행합니다.
+explanation:
+  correct: 'repository ruleset과 code scanning pull request 알림 설정을 사용하면 관리자가 pull request를 병합하기 전에 해결되어야 하는 심각도 임계값(예: High/Critical 보안 알림)을 지정할 수 있습니다.'
+  wrong:
+    a: delegated bypass는 CodeQL 심각도 임계값이 아니라 시크릿에 대한 push protection을 관리합니다.
+    c: 병합 후에 알림을 수동으로 낮춰서 소급해 pull request를 게이팅할 수는 없습니다.
+    d: pull request 스캔을 비활성화하면 병합 전 피드백이 완전히 사라집니다.

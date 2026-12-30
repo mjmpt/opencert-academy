@@ -1,0 +1,20 @@
+id: ghs-q-0015
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティエンジニアがプライベートリポジトリで Secret Protection を有効にしたところ、既知のクラウドプロバイダーのキーはプッシュ時にブロックされるものの、内部の PEM 秘密鍵はブロックされないことに気付きました。
+question: 秘密鍵などの構造化された非プロバイダー（non-provider）シークレットも push protection でブロックするには、どの設定が必要ですか？
+options:
+- id: a
+  text: リポジトリまたは security configuration の設定で、generic patterns（非プロバイダーパターン）のスキャンと push protection を有効にする。
+- id: b
+  text: リポジトリの公開範囲を private から internal に切り替える。
+- id: c
+  text: PEM ファイルを検査するために `.github/workflows/codeql-analysis.yml` ワークフローを追加する。
+- id: d
+  text: 暗号関連パッケージに対して Dependabot version updates を有効にする。
+explanation:
+  correct: push protection はパートナーパターンと generic patterns（秘密鍵やデータベース接続文字列など）の両方をサポートしており、設定で generic patterns のスキャンと push protection を有効にする必要があります。
+  wrong:
+    b: 公開範囲を internal に変更しても、generic patterns の push protection は自動的には有効になりません。
+    c: CodeQL ワークフローが実行するのは静的コード解析であり、プッシュ時の汎用シークレットブロックではありません。
+    d: Dependabot が管理するのはパッケージのバージョンであり、secret scanning のパターン検出ではありません。

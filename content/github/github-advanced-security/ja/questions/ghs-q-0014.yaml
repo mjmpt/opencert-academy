@@ -1,0 +1,20 @@
+id: ghs-q-0014
+exam: github-advanced-security
+lang: ja
+scenario: ある組織が、開発者が過去に pull request のディスカッションや古い機能ブランチ内にトークンを貼り付けたことがある 10 年もののモノレポで Secret Protection を有効にしました。
+question: secret scanning が自動的に検査するリポジトリ内の場所はどれですか？
+options:
+- id: a
+  text: デフォルトブランチの HEAD コミットのみ。
+- id: b
+  text: 暗号化された GitHub Actions 環境シークレットのみ。
+- id: c
+  text: すべてのブランチにわたる Git 履歴全体に加えて、Issue および pull request のタイトル、説明、コメント。
+- id: d
+  text: 有効化後に開かれた pull request で変更されたファイルのみ。
+explanation:
+  correct: secret scanning は、すべてのブランチの完全な Git 履歴に加えて、オープンおよびクローズされた Issue や pull request のタイトル、説明、コメントを検査します。
+  wrong:
+    a: HEAD だけをスキャンすると、古いコミットやデフォルト以外のブランチに埋もれたシークレットを見逃します。
+    b: GitHub Actions の暗号化シークレットは安全に保存されており、漏えいスキャンの対象ではありません。
+    d: secret scanning を有効にすると、将来の PR だけを監視するのではなく、過去の履歴スキャンがトリガーされます。

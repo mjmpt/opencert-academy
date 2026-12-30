@@ -1,0 +1,25 @@
+id: ghs-q-0029
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma equipe enfrenta 150 Dependabot alerts abertos em vários repositórios e quer corrigir primeiro
+  as vulnerabilidades com maior probabilidade de exploração em ambiente real, em vez de tratar toda pontuação
+  CVSS da mesma forma.
+question: Qual sinal de priorização nos Dependabot alerts estima a probabilidade de exploração no mundo
+  real?
+options:
+- id: a
+  text: O identificador de licença SPDX anexado ao arquivo de manifesto.
+- id: b
+  text: A pontuação EPSS (Exploit Prediction Scoring System) junto com a severidade e o escopo.
+- id: c
+  text: A duração da compilação do banco de dados do CodeQL na branch padrão.
+- id: d
+  text: O status da validity check do secret scanning.
+explanation:
+  correct: Os Dependabot alerts exibem a severidade CVSS junto com pontuações EPSS para que equipes de
+    segurança priorizem vulnerabilidades com alta probabilidade prevista de exploração e exposição alcançável.
+  wrong:
+    a: Identificadores de licença informam conformidade legal, e não probabilidade de exploração.
+    c: A duração da compilação do CodeQL mede o tempo de execução da análise estática, não a explorabilidade
+      de pacotes.
+    d: Validity checks se aplicam a credenciais de parceiros no Secret Protection.

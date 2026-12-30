@@ -1,0 +1,31 @@
+id: mla2-q-0027
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ML engineer tunes learning_rate, max_depth, and subsample across 40 SageMaker training jobs to maximize validation AUC. Grid search wastes budget on poor hyperparameter regions."
+question: "How should the engineer configure SageMaker Automatic Model Tuning (AMT) to find strong hyperparameters efficiently?"
+options:
+  - { id: a, text: "Use Bayesian optimization strategy with early stopping enabled on the objective metric" }
+  - { id: b, text: "Use Random search with early stopping disabled and run 200 sequential jobs" }
+  - { id: c, text: "Hardcode default hyperparameters and skip validation metric logging" }
+  - { id: d, text: "Tune hyperparameters directly on the final holdout test split" }
+answer: [a]
+explanation:
+  correct: "SageMaker AMT Bayesian optimization models previous job outcomes as a probabilistic surrogate to pick promising next hyperparameter combinations, and early stopping terminates underperforming jobs early to save compute."
+  wrong:
+    b: "Random search ignores prior results and disabling early stopping wastes compute on diverging runs."
+    c: "Default settings without metric tracking forfeit systematic tuning gains."
+    d: "Tuning on the holdout test split overfits hyperparameters to test data and invalidates generalization estimates."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html
+    title: "Automatic model tuning with SageMaker AI"
+    checked: 2026-12-30
+    expect: ["automatic model tuning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

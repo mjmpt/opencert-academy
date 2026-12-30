@@ -1,0 +1,52 @@
+id: ghs-q-0028
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository receives a critical Dependabot alert after a new CVE is published in the GitHub Advisory
+  Database for an outdated JSON parser.
+question: How do Dependabot alerts and Dependabot security updates work together to resolve the issue?
+options:
+- id: a
+  text: Dependabot alerts automatically push direct commits to the default branch with zero pull request review.
+- id: b
+  text: Dependabot security updates block developer pushes until the developer manually edits `dependabot.yml`.
+- id: c
+  text: Dependabot alerts rewrite source code using Copilot Autofix, while security updates run CodeQL scans.
+- id: d
+  text: Dependabot alerts notify you of the vulnerable package, and Dependabot security updates raise a pull request
+    upgrading to a patched version.
+answer:
+- d
+explanation:
+  correct: Dependabot alerts surface vulnerable dependencies detected via the dependency graph, and enabling Dependabot
+    security updates instructs Dependabot to automatically open pull requests that upgrade affected packages to
+    secure versions.
+  wrong:
+    a: Dependabot raises pull requests for review rather than committing directly without review.
+    b: Dependabot security updates do not act as a git push blocker, nor do they require `dependabot.yml` edits
+      to start.
+    c: Copilot Autofix applies to CodeQL code scanning alerts, not Dependabot package upgrades.
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
+  title: Dependabot security updates (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - raising pull requests with security updates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

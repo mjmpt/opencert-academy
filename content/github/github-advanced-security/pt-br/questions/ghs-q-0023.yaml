@@ -1,0 +1,29 @@
+id: ghs-q-0023
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma equipe de DevSecOps configura o delegated bypass para que um pequeno grupo revisor de AppSec
+  aprove exceções de push protection de desenvolvedores, enquanto um bot de migração noturno envia commits
+  históricos higienizados.
+question: Como a equipe deve configurar o delegated bypass para o bot de migração em comparação com desenvolvedores
+  humanos?
+options:
+- id: a
+  text: Conceder uma isenção à conta do bot de migração para que seus commits ignorem o push protection
+    e exigir que desenvolvedores solicitem revisão de bypass.
+- id: b
+  text: Desabilitar o push protection permanentemente em toda a organização.
+- id: c
+  text: Tornar cada desenvolvedor um organization owner para que nenhum ciclo de revisão seja necessário.
+- id: d
+  text: Definir a expiração da solicitação de bypass para 365 dias para que desenvolvedores nunca esperem
+    por revisão.
+explanation:
+  correct: O delegated bypass permite conceder isenções a automações confiáveis, como bots de migração
+    ou contas de serviço, enquanto impõe um fluxo de revisão (com expiração de solicitação em 7 dias)
+    para outros contribuidores.
+  wrong:
+    b: Desabilitar o push protection remove o bloqueio preventivo de segredos para todos os contribuidores
+      humanos.
+    c: Conceder a função de organization owner viola o menor privilégio.
+    d: As solicitações de bypass expiram após 7 dias por design e não podem ser estendidas para remover
+      a governança.

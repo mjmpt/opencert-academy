@@ -1,0 +1,49 @@
+id: ghs-q-0010
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance lead asks who can override a push protection block by default when delegated bypass is configured
+  in an organization repository.
+question: Which built-in roles always have permission to bypass push protection?
+options:
+- id: a
+  text: Any user with repository read access who opens an issue.
+- id: b
+  text: External outside collaborators granted triage permission only.
+- id: c
+  text: Organization owners and users or teams assigned the security manager role.
+- id: d
+  text: Dependabot and GitHub Actions bots across all enterprise repositories.
+answer:
+- c
+explanation:
+  correct: Organization owners and security managers always have bypass privileges under delegated bypass, alongside
+    any teams, roles, or custom roles explicitly added to the bypass list.
+  wrong:
+    a: Read-only users cannot push commits or bypass push protection.
+    b: Triage collaborators cannot push code or approve secret bypasses unless granted explicit bypass roles.
+    d: Automation bots require explicit exemptions or bypass configuration rather than automatic bypass by default.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0075
+exam: github-advanced-security
+lang: ja
+scenario: 企業監査により、開発者が `analyze` をスキップするように `.github/workflows/codeql-analysis.yml` を編集した後、2 つのリポジトリで CodeQL スキャンが気付かれないまま停止していたことが指摘されました。
+question: 保護されたリポジトリで必須の CodeQL ワークフローが不正に弱体化されるのを防ぐガバナンスメカニズムはどれですか？
+options:
+- id: a
+  text: 組織の ruleset（required workflows）経由で承認済みの CodeQL ワークフローを強制するか、`CODEOWNERS` で `.github/workflows/` を保護し、変更不可能な中央の再利用可能ワークフローからの必須ステータスチェックを組み合わせる。
+- id: b
+  text: Secret Protection で、すべてのコントリビューターに Bypass 権限を付与する。
+- id: c
+  text: '`codeql-analysis.yml` 内で `schedule` の頻度を 365 日に 1 回に設定する。'
+- id: d
+  text: '`.github/workflows/codeql-analysis.yml` を `.gitignore` に移動する。'
+explanation:
+  correct: 組織の rulesets 経由で中央管理された CodeQL ワークフローを必須にする（あるいは、`.github/workflows/` に対する `CODEOWNERS` レビューの強制と、中央の再利用可能ワークフローに対する必須ステータスチェックを組み合わせる）ことで、リポジトリ開発者が必須スキャンを無断で弱体化したりスキップしたりするのを防げます。
+  wrong:
+    b: Secret Protection のバイパス権限は CodeQL ワークフローファイルを保護しません。
+    c: スキャン頻度を下げることは、ワークフローの完全性を保護するのではなく検出能力を弱めます。
+    d: '`.gitignore` で `.github/workflows/` を無視すると、GitHub Actions が追跡対象のワークフロー更新を認識できなくなります。'

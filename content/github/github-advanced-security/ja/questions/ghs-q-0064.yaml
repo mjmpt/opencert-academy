@@ -1,0 +1,20 @@
+id: ghs-q-0064
+exam: github-advanced-security
+lang: ja
+scenario: 組織の管理者が、1 回の操作で 150 のリポジトリ全体に Dependabot alerts、Secret Protection、および CodeQL default setup を一貫して有効化する必要があります。
+question: 多くのリポジトリに対してセキュリティ設定のバンドルを一括で有効化および管理できる機能はどれですか？
+options:
+- id: a
+  text: すべての開発者のクローンで `.git/config` を手動で編集する。
+- id: b
+  text: 1 つのテンプレートリポジトリに `SECURITY.md` マークダウンファイルを作成する。
+- id: c
+  text: 150 件の個別の Dependabot pull request を作成する。
+- id: d
+  text: 組織の GitHub security configurations（GitHub-recommended または custom security configurations）。
+explanation:
+  correct: security configurations を使うと、組織のオーナーや security managers がセキュリティ有効化設定のコレクションを定義し、フィルタリングしたリポジトリセット全体に一括適用できます。
+  wrong:
+    a: ローカルの `.git/config` ファイルは GitHub サーバー側のセキュリティスイートを構成しません。
+    b: '`SECURITY.md` はスキャン機能を有効化するのではなく、脆弱性報告の手順を記載するものです。'
+    c: Dependabot の pull request は組織のセキュリティ設定をプロビジョニングするのではなく、依存関係をアップグレードします。

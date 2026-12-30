@@ -1,0 +1,20 @@
+id: ghs-q-0067
+exam: github-advanced-security
+lang: ja
+scenario: 組織のオーナーが、プライベートリポジトリ全体で GitHub Secret Protection、GitHub Code Security、および Dependency graph を有効にする custom security configuration を作成しました。
+question: その設定の Code Security または Secret Protection の設定をプライベートまたは内部（internal）リポジトリに適用する際、オーナーが考慮しなければならないライセンス上の影響は何ですか？
+options:
+- id: a
+  text: プライベートおよび内部リポジトリでこれらの機能を有効にすると、GitHub Code Security または Secret Protection のライセンス（あるいは従量課金）が消費される。
+- id: b
+  text: カスタム設定を適用すると、すべてのプライベートリポジトリで Advanced Security ライセンスが無料になる。
+- id: c
+  text: custom security configurations はパブリックリポジトリにのみ適用される。
+- id: d
+  text: Dependency graph 単体でも Secret Protection ライセンスを 1 つ消費する。
+explanation:
+  correct: GitHub のドキュメントでは、カスタム設定に GitHub Code Security または GitHub Secret Protection の機能を含めてプライベートおよび内部リポジトリに適用すると、利用料金が発生するか Advanced Security ライセンスが必要になると記載されています。
+  wrong:
+    b: security configurations は有効化を自動化するものであり、製品のライセンス要件を免除するものではありません。
+    c: 設定はパブリック、プライベート、および内部リポジトリ全体に適用されます。
+    d: dependency graph は Advanced Security ライセンスなしで、すべての GitHub プランに含まれています。

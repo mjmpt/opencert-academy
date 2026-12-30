@@ -1,0 +1,41 @@
+id: ocif-q-0018
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A gaming backend requires ultra-low-latency Layer 4 UDP and TCP packet distribution, while a
+  web portal requires HTTP-level health checks and application routing.
+question: >
+  Which pair of OCI load balancing services matches these two workloads?
+options:
+  - { id: a, text: "Network Load Balancer for Layer 3/Layer 4 traffic, and Load Balancer for application health checks and HTTP" }
+  - { id: b, text: "Load Balancer for Layer 3/Layer 4 raw packets, and Bastion for HTTP traffic distribution" }
+  - { id: c, text: "Network Load Balancer for HTTP header rewriting, and VCN peering for public DNS" }
+  - { id: d, text: "Security Zones for Layer 4 packet forwarding, and File Storage for web routing" }
+answer: [a]
+explanation:
+  correct: >
+    Network Load Balancer directs traffic based on Layer 3/Layer 4 IP protocol data, whereas the
+    Load Balancer service offers application-specific health checks, load balancing policies,
+    and provisioned bandwidth.
+  wrong:
+    b: "Bastion provides restricted SSH access rather than HTTP load balancing."
+    c: "Network Load Balancer operates at Layer 3/Layer 4 rather than Layer 7 HTTP header rewriting."
+    d: "Security Zones and File Storage are security and storage services, not traffic balancers."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/NetworkLoadBalancer/home.htm
+    title: "Network Load Balancer (Oracle)"
+    checked: 2026-12-30
+    expect: ["network load balancer"]
+  - url: https://docs.oracle.com/iaas/Content/Balance/Concepts/balanceoverview.htm
+    title: "Overview of Load Balancer (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

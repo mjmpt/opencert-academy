@@ -1,0 +1,31 @@
+id: mla2-q-0019
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team prepares 40,000 customer-written prompt-response pairs to fine-tune a Bedrock assistant. During inspection, they discover 12 percent near-duplicate templates, missing assistant responses on 400 rows, and outlier responses exceeding 25,000 tokens."
+question: "Which data cleaning steps ensure valid and unbiased fine-tuning inputs?"
+options:
+  - { id: a, text: "Replace outlier prompt-response pairs with random noise strings" }
+  - { id: b, text: "Keep all duplicates so the model memorizes the most common template verbatim" }
+  - { id: c, text: "Impute missing assistant responses with the constant string 'N/A'" }
+  - { id: d, text: "Deduplicate near-identical pairs, drop or repair incomplete rows lacking valid responses, and filter or inspect length outliers" }
+answer: [d]
+explanation:
+  correct: "Deduplication prevents overweighting repeated templates, removing or repairing empty completions avoids teaching blank replies, and handling extreme length outliers keeps training sequences within context limits."
+  wrong:
+    a: "Injecting random noise strings degrades instruction-following quality."
+    b: "Duplicate prompt-response pairs bias the fine-tuned model toward repetitive canned outputs and cause overfitting."
+    c: "Filling missing completions with 'N/A' teaches the model to emit unhelpful 'N/A' answers."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model to improve its performance"
+    checked: 2026-12-30
+    expect: ["model customization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

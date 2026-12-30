@@ -1,0 +1,38 @@
+id: ocif-q-0028
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A security architect wants to ensure that no single administrator can bypass change review
+  and that all actions against cloud resources are recorded for auditors.
+question: >
+  Which two OCI security overview pillars address duty segregation and comprehensive audit
+  trails?
+options:
+  - { id: a, text: "Preemptible Capacity and Cost Reports" }
+  - { id: b, text: "Flexible Sizing and Edge Caching" }
+  - { id: c, text: "Hardware Booting and Subnets" }
+  - { id: d, text: "Security Controls and Visibility" }
+answer: [d]
+explanation:
+  correct: >
+    Security Controls limit access and segregate operational responsibilities to reduce
+    accidental or malicious risk, while Visibility provides comprehensive logs and security
+    analytics for auditing.
+  wrong:
+    a: "Preemptible Capacity and Cost Reports relate to compute pricing and billing exports."
+    b: "Flexible Sizing and Edge Caching are compute and delivery features rather than core security audit pillars."
+    c: "Hardware Booting and Subnets do not provide duty segregation and audit analytics."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security_overview.htm
+    title: "Security Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["security overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

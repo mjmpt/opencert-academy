@@ -1,0 +1,20 @@
+id: ghs-q-0036
+exam: github-advanced-security
+lang: ja
+scenario: SOC プラットフォームが外部 SIEM チケットを更新できるよう、組織全体で Dependabot alerts が作成、修正、または却下された際にリアルタイム通知を必要としています。
+question: イベント駆動型の Dependabot アラート状態変更を外部 SIEM へ配信する統合メカニズムはどれですか？
+options:
+- id: a
+  text: リポジトリの Insights タブからの毎日の手動 CSV ダウンロード。
+- id: b
+  text: SIEM のメールアドレスを指す `CODEOWNERS` ファイルの追加。
+- id: c
+  text: すべての pull request マージコミットでの `export-sbom` の実行。
+- id: d
+  text: 外部エンドポイントを組織の `dependabot_alert` webhook イベントにサブスクライブする（アラート API と併用）。
+explanation:
+  correct: GitHub webhook（`dependabot_alert` イベントなど）は、アラートが作成、再開、修正、または却下された際にリアルタイムで外部統合へ通知し、SIEM チケットの自動同期を可能にします。
+  wrong:
+    a: 手動の CSV エクスポートはリアルタイムでもイベント駆動型でもありません。
+    b: '`CODEOWNERS` は pull request のレビュアーを割り当てるものであり、アラート webhook を送信しません。'
+    c: SBOM エクスポートは依存関係インベントリのスナップショットを作成するものであり、アラートのライフサイクルイベントをストリーミングしません。

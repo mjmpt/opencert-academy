@@ -1,0 +1,137 @@
+[
+  [
+    "Security suite product selection",
+    "A GitHub Team organization wants to stop hardcoded credentials from reaching private repositories without purchasing static code analysis yet. Choose the matching GitHub Advanced Security product.",
+    [
+      [
+        "ghs-q-0001",
+        "Product license",
+        "GitHub Code Security for secret scanning and push protection",
+        "GitHub Secret Protection for secret scanning and push protection",
+        "Dependabot alerts standalone add-on for secret blocking",
+        "GitHub splits Advanced Security into two focused products: one for secrets and one for code and dependencies.",
+        "GitHub Secret Protection provides secret scanning and push protection, whereas GitHub Code Security covers code scanning and dependency review."
+      ]
+    ]
+  ],
+  [
+    "Custom secret pattern rollout",
+    "A payments team uses an internal pay_live_ token prefix that partner patterns do not detect. Safely validate a custom regex pattern before enforcing push protection across repositories.",
+    [
+      [
+        "ghs-q-0024",
+        "Rollout verification",
+        "Enable push protection immediately at the enterprise level with zero testing",
+        "Run a dry run in the custom pattern editor to tune matches before publishing and enabling push protection",
+        "Place the regex inside .gitignore so untracked files skip scanning",
+        "Check pattern precision against real repository data before blocking developer pushes.",
+        "Running a dry run lets you inspect matches and eliminate noisy false positives before enabling alerts and push protection."
+      ]
+    ]
+  ],
+  [
+    "SARIF multi-scanner separation",
+    "A repository runs both CodeQL and a third-party static analyzer in CI, and the second SARIF upload keeps replacing CodeQL alerts in the Security tab.",
+    [
+      [
+        "ghs-q-0045",
+        "SARIF category separation",
+        "Delete CodeQL alerts before uploading the third-party SARIF file",
+        "Assign a distinct category or automationDetails.id to each scanner upload",
+        "Export the third-party findings as an SPDX SBOM file instead",
+        "Code scanning groups and replaces results per commit based on analysis category.",
+        "Using a unique category or SARIF automationDetails.id keeps CodeQL and third-party alerts side by side without overwriting each other."
+      ]
+    ]
+  ],
+  [
+    "Pull request supply chain guardrails",
+    "A compliance audit requires blocking pull requests that introduce GPL-3.0 packages or high-severity CVEs, while cutting weekly Dependabot pull request noise in a Python monorepo.",
+    [
+      [
+        "ghs-q-0032",
+        "Pre-merge license and CVE gate",
+        "Export an SPDX SBOM once a month after code merges",
+        "Run dependency-review-action in GitHub Actions as a required status check",
+        "Disable the dependency graph on private repositories",
+        "Pre-merge dependency policies require an automated pull request status check.",
+        "The dependency review action evaluates manifest and lockfile diffs on pull requests and fails the check when disallowed licenses or vulnerable packages appear."
+      ],
+      [
+        "ghs-q-0033",
+        "Dependabot PR batching",
+        "Set open-pull-requests-limit to 0 in dependabot.yml",
+        "Configure groups and update schedules in .github/dependabot.yml",
+        "Convert Dependabot updates into manual SARIF uploads",
+        "Combine related package updates instead of halting maintenance altogether.",
+        "Using groups in dependabot.yml consolidates matching dependency updates into fewer scheduled pull requests."
+      ]
+    ]
+  ],
+  [
+    "Security operations triage and roles",
+    "An AppSec team joins an enterprise organization to triage alerts across 80 repositories without code write rights, and needs to coordinate sprint remediation for high-severity XSS findings.",
+    [
+      [
+        "ghs-q-0035",
+        "Organization alert triage role",
+        "Grant every AppSec engineer the organization owner role",
+        "Assign the organization security manager role to the AppSec team",
+        "Grant Maintain and code Write access on all 80 repositories",
+        "Choose the built-in organization role designed for read-only code access plus alert management.",
+        "The security manager role grants read access on organization repositories and write access on security alerts and settings without code push rights."
+      ],
+      [
+        "ghs-q-0052",
+        "Cross-repo remediation tracking",
+        "Delete affected feature branches after exporting CSV reports",
+        "Create a security campaign from Security Overview with a target due date",
+        "Ask developers to edit dependabot.yml for XSS code fixes",
+        "Group targeted alerts across repositories into a time-bound collaborative backlog.",
+        "Security campaigns bundle related alerts across repositories, assign owners, and track burn-down toward a due date."
+      ]
+    ]
+  ],
+  [
+    "Enterprise security rollout capstone",
+    "A regulated enterprise rolls out baseline protections for new private repositories, blocks non-provider private keys on push, optimizes slow CodeQL C++ builds, and enforces workflow permissions.",
+    [
+      [
+        "ghs-q-0068",
+        "Baseline default enforcement",
+        "Ask repository admins to enable features manually after repo creation",
+        "Set a custom security configuration as default with locked enforcement",
+        "Convert all private repositories to public visibility",
+        "Central defaults plus enforcement prevent configuration drift on new repositories.",
+        "A default custom security configuration automatically enables baseline controls at creation, and enforcement stops repository admins from disabling locked settings."
+      ],
+      [
+        "ghs-q-0015",
+        "Non-provider push blocking",
+        "Leave only partner patterns enabled because PEM keys match automatically",
+        "Enable generic pattern scanning and push protection for non-provider secrets",
+        "Add PEM files to .github/workflows/codeql-analysis.yml",
+        "Structured credentials like private keys require an additional Secret Protection setting beyond partner tokens.",
+        "Generic pattern scanning and push protection must be enabled to detect and block structured secrets such as private keys and connection strings."
+      ],
+      [
+        "ghs-q-0048",
+        "SARIF upload token scope",
+        "Grant contents: write and packages: write to the workflow job",
+        "Grant security-events: write alongside contents: read on the workflow job",
+        "Assign admin:org as a workflow job permission key",
+        "Code scanning alert ingestion uses a dedicated GitHub Actions token permission.",
+        "When restricting workflow permissions, uploading SARIF results requires security-events: write (with contents: read and actions: read for private repos)."
+      ],
+      [
+        "ghs-q-0031",
+        "PR dependency visibility",
+        "Wait for post-merge Dependabot alerts on the default branch only",
+        "Inspect the Dependency Review rich diff on the pull request Files Changed tab",
+        "Run CodeQL database create to check npm package licenses",
+        "Review direct and transitive package additions before merging the pull request.",
+        "Dependency review visualizes added, removed, and updated packages along with release age, licenses, and vulnerabilities directly inside the pull request."
+      ]
+    ]
+  ]
+]

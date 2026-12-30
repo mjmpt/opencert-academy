@@ -1,0 +1,37 @@
+id: ocif-q-0024
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A research cluster of 500 Linux Compute instances requires simultaneous shared file access
+  with POSIX-style file locking and automatic capacity scaling without upfront disk
+  provisioning.
+question: >
+  Which OCI storage service and protocol match this shared workload requirement?
+options:
+  - { id: a, text: "Object Storage using single-writer iSCSI block LUNs" }
+  - { id: b, text: "Boot Volume cloning across multiple availability domains" }
+  - { id: c, text: "File Storage using NFSv3 with Network Lock Manager (NLM) and 5-way fault-domain replication" }
+  - { id: d, text: "Dedicated VM Host local drives mounted across public IP addresses" }
+answer: [c]
+explanation:
+  correct: >
+    OCI File Storage provides a fully managed enterprise shared file system supporting NFSv3 and
+    NLM file locking, scaling automatically with 5-way replication across fault domains.
+  wrong:
+    a: "Object Storage uses HTTP REST APIs rather than iSCSI block LUNs."
+    b: "Boot volumes are per-instance OS disks rather than a shared multi-instance file system."
+    d: "Local drives on a single host do not provide managed shared storage across 500 cluster nodes."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/File/Concepts/filestorageoverview.htm
+    title: "Overview of File Storage (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of file storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

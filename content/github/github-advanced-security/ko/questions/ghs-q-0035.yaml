@@ -1,0 +1,20 @@
+id: ghs-q-0035
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직이 AppSec 엔지니어들에게 코드 푸시 권한을 주지 않으면서 80개 repository 전체에서 Dependabot alerts 알림을 받고 분류할 수 있게 하려 합니다.
+question: 최소 권한 원칙으로 이 요구 사항을 충족하는 조직 수준 역할 할당은 무엇입니까?
+options:
+- id: a
+  text: 조직 수준에서 AppSec 팀에 security manager 역할을 할당합니다.
+- id: b
+  text: 80개 repository 모두에서 모든 AppSec 엔지니어에게 Maintain 역할을 부여합니다.
+- id: c
+  text: 모든 AppSec 엔지니어를 organization owner로 지정합니다.
+- id: d
+  text: 모든 repository에 Write 권한이 있는 outside collaborator로 AppSec 팀을 추가합니다.
+explanation:
+  correct: 조직의 security manager 역할은 모든 조직 repository에 대한 읽기 권한과 보안 알림 및 보안 설정에 대한 쓰기 권한을 부여해 불필요한 코드 쓰기나 owner 권한을 피할 수 있습니다.
+  wrong:
+    b: Maintain은 알림 분류를 넘어 광범위한 repository 관리와 코드 푸시 권한을 부여합니다.
+    c: organization owner는 전체 관리 및 결제 제어권을 부여해 최소 권한 원칙에 어긋납니다.
+    d: Write 권한은 코드 변경 사항을 직접 푸시할 수 있어 보안 분류 필요 범위를 초과합니다.

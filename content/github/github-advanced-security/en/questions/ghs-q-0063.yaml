@@ -1,0 +1,50 @@
+id: ghs-q-0063
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After enabling push protection across 100 repositories, a security director wants to confirm how many
+  secret leaks were prevented at push time versus how many alerts still reached commit history.
+question: Which Security Overview capability tracks prevention effectiveness alongside open alert exposure?
+options:
+- id: a
+  text: Security Overview metrics and push protection bypass/block insights showing prevented leaks versus bypassed
+    pushes.
+- id: b
+  text: The `.github/dependabot.yml` pull request log.
+- id: c
+  text: Repository Insights traffic clone graphs.
+- id: d
+  text: SARIF `partialFingerprints` checksum files.
+answer:
+- a
+explanation:
+  correct: Security Overview includes dedicated views for Secret Protection and push protection metrics so leaders
+    can monitor blocked pushes, bypass rates, and open secret alerts across repositories.
+  wrong:
+    b: '`dependabot.yml` logs track dependency update runs, not push protection blocks.'
+    c: Traffic clone graphs measure Git clones and views, not secret prevention.
+    d: SARIF fingerprints deduplicate static code scanning results.
+sources:
+- url: https://docs.github.com/en/code-security/security-overview/about-security-overview
+  title: Security overview (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - identify repositories that require intervention
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection
+  title: Push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - blocks pushes that contain secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

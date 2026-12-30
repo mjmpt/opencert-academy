@@ -1,0 +1,31 @@
+id: ghs-q-0009
+exam: github-advanced-security
+lang: es
+scenario: Una empresa divide las tareas entre ingenieros centrales de AppSec, desarrolladores de repositorios
+  y propietarios de la organización durante la remediación de alertas.
+question: ¿Cómo se dividen normalmente las responsabilidades entre estos roles en GitHub?
+options:
+- id: a
+  text: Los desarrolladores configuran la facturación de toda la organización, mientras que los security
+    managers fusionan cada pull request de funcionalidades.
+- id: b
+  text: Los propietarios de la organización asignan roles de gobernanza, los security managers clasifican
+    alertas y configuran políticas de seguridad, y los desarrolladores remedian los hallazgos en el código.
+- id: c
+  text: Los security managers tienen acceso de escritura para hacer push de código de producción a todos
+    los repositorios sin revisión de código.
+- id: d
+  text: Solo los propietarios de la organización pueden ver alertas de Dependabot o de code scanning en
+    cualquier repositorio.
+explanation:
+  correct: Los propietarios de la organización asignan el rol de security manager; los security managers
+    obtienen acceso de lectura a los repositorios además de acceso de escritura en alertas y ajustes de
+    seguridad; los desarrolladores corrigen el código, las dependencias o los secretos subyacentes mediante
+    pull requests.
+  wrong:
+    a: Los security managers no fusionan código de funcionalidades, y la administración de facturación
+      corresponde a propietarios y administradores de facturación.
+    c: El rol de security manager otorga acceso de lectura al código del repositorio, no acceso de escritura
+      para enviar cambios de código.
+    d: Los security managers y mantenedores de repositorio con los permisos adecuados pueden ver y clasificar
+      alertas.

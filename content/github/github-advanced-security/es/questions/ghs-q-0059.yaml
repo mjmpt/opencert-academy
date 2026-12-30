@@ -1,0 +1,29 @@
+id: ghs-q-0059
+exam: github-advanced-security
+lang: es
+scenario: Un líder de AppSec quiere que los responsables de ingeniería y los desarrolladores vean qué
+  alertas de CodeQL tienen mayor prioridad este mes y colaboren directamente en pull requests para cerrarlas.
+question: ¿Cómo apoyan las security campaigns la colaboración entre equipos?
+options:
+- id: a
+  text: Las campañas asignan responsables de campaña, vinculan alertas entre repositorios en una vista
+    dedicada y permiten a los desarrolladores generar correcciones o seguir el cierre frente a una fecha
+    límite.
+- id: b
+  text: Las campañas reescriben automáticamente todas las ramas de funcionalidades de desarrolladores
+    sin abrir pull requests.
+- id: c
+  text: Las campañas restringen la visibilidad de alertas únicamente a los administradores de facturación
+    de la organización.
+- id: d
+  text: Las campañas deshabilitan Dependabot alerts para que solo existan alertas de CodeQL.
+explanation:
+  correct: Las security campaigns ofrecen a los security managers y a los equipos de desarrollo un objetivo
+    de remediación compartido y acotado con fechas límite, seguimiento de progreso y flujos ágiles de
+    corrección entre repositorios.
+  wrong:
+    b: Las campañas facilitan correcciones de desarrolladores mediante pull requests en lugar de sobrescribir
+      ramas a la fuerza.
+    c: Los administradores de facturación no son el público operativo objetivo de las campañas de alertas
+      para desarrolladores.
+    d: Las campañas funcionan junto con las alertas existentes de Dependabot y de secretos sin deshabilitarlas.

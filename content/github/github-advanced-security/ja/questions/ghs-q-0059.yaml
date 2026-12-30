@@ -1,0 +1,20 @@
+id: ghs-q-0059
+exam: github-advanced-security
+lang: ja
+scenario: AppSec リードが、今月どの CodeQL アラートの優先度が最も高いかをエンジニアリングマネージャーと開発者が確認し、pull request で直接協力してクローズできるようにしたいと考えています。
+question: security campaigns はチーム間のコラボレーションをどのように支援しますか？
+options:
+- id: a
+  text: キャンペーンはキャンペーンマネージャーを割り当て、専用ビューでリポジトリ間のアラートを結び付け、開発者が修正を生成したり目標期限に対するクローズ状況を追跡したりできるようにする。
+- id: b
+  text: キャンペーンは pull request を開かずにすべての開発者機能ブランチを自動的に書き換える。
+- id: c
+  text: キャンペーンはアラートの可視性を組織の billing managers のみに制限する。
+- id: d
+  text: キャンペーンは CodeQL アラートだけが存在するように Dependabot alerts を無効にする。
+explanation:
+  correct: security campaigns は、セキュリティマネージャーと開発チームに対し、リポジトリを横断して期限、進捗追跡、および効率化された修正ワークフローを備えた共通かつ明確な範囲の修復目標を提供します。
+  wrong:
+    b: キャンペーンはブランチを強制的に書き換えるのではなく、pull request を通じた開発者の修正を促進します。
+    c: billing managers は開発者向けアラートキャンペーンの想定運用対象ではありません。
+    d: キャンペーンは既存の Dependabot アラートやシークレットアラートを無効化することなく連携して動作します。

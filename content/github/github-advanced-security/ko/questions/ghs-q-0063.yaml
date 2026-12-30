@@ -1,0 +1,20 @@
+id: ghs-q-0063
+exam: github-advanced-security
+lang: ko
+scenario: 100개 repository에 push protection을 활성화한 뒤, 보안 디렉터가 푸시 시점에 예방된 시크릿 유출 수와 여전히 커밋 히스토리에 도달한 알림 수를 비교해 확인하려 합니다.
+question: 미해결 알림 노출과 함께 예방 효과를 추적하는 Security Overview 기능은 무엇입니까?
+options:
+- id: a
+  text: 우회된 푸시 대비 예방된 유출을 보여 주는 Security Overview 지표 및 push protection bypass/block 인사이트
+- id: b
+  text: '`.github/dependabot.yml` pull request 로그'
+- id: c
+  text: repository Insights 트래픽 클론 그래프
+- id: d
+  text: SARIF `partialFingerprints` 체크섬 파일
+explanation:
+  correct: Security Overview에는 Secret Protection 및 push protection 지표용 전용 보기가 포함되어 있어 리더가 repository 전반의 차단된 푸시, 우회율 및 미해결 시크릿 알림을 모니터링할 수 있습니다.
+  wrong:
+    b: '`dependabot.yml` 로그는 push protection 차단이 아니라 종속성 업데이트 실행을 추적합니다.'
+    c: 트래픽 클론 그래프는 시크릿 예방이 아니라 Git 클론 및 조회 수를 측정합니다.
+    d: SARIF fingerprints는 정적 code scanning 결과의 중복을 제거합니다.

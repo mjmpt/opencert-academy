@@ -1,0 +1,20 @@
+id: ghs-q-0037
+exam: github-advanced-security
+lang: ja
+scenario: セキュリティエンジニアが、GitHub ネイティブの CodeQL エンジンを使用するか、すでに Jenkins で稼働している既存の商用静的解析ツールを維持するかを評価しています。
+question: GitHub Code Security はネイティブツールとサードパーティ製静的解析ツールの両方にどのように対応していますか？
+options:
+- id: a
+  text: GitHub Security タブに表示できるのは CodeQL の結果だけであり、サードパーティの結果は Jenkins に残す必要がある。
+- id: b
+  text: GitHub はネイティブの CodeQL 解析をサポートし、サードパーティスキャナーからの SARIF 2.1.0 出力も同じ code scanning アラートビューに取り込むことができる。
+- id: c
+  text: サードパーティスキャナーは実行前に自身のバイナリを `.ql` クエリファイルに変換する必要がある。
+- id: d
+  text: サードパーティスキャナーを実行すると、secret scanning と Dependabot が自動的に無効になる。
+explanation:
+  correct: code scanning は GitHub の CodeQL エンジン（default setup または advanced setup 経由）をサポートし、サードパーティツールからの SARIF 2.1.0 ファイルも受け入れるため、すべてのアラートがリポジトリのセキュリティビューにまとめて表示されます。
+  wrong:
+    a: サードパーティスキャナーは SARIF ファイルをアップロードして、CodeQL アラートと並べてネイティブに結果を表示できます。
+    c: サードパーティスキャナーはルールを CodeQL `.ql` ファイルに変換するのではなく、SARIF JSON を出力します。
+    d: サードパーティの code scanning 統合は、secret scanning や Dependabot と並行して動作します。

@@ -1,0 +1,20 @@
+id: ghs-q-0005
+exam: github-advanced-security
+lang: ja
+scenario: インシデント対応のレビューにより、開発者が SQL インジェクションも引き起こす pull request 内の SQL クエリ文字列に、誤ってクラウド API キーを貼り付けていたことが判明しました。
+question: この pull request において、GitHub Secret Protection と GitHub Code Security はどのように補完し合いますか？
+options:
+- id: a
+  text: Code Security がローカルで git push をブロックし、Secret Protection が脆弱な SQL クエリを書き換える。
+- id: b
+  text: Secret Protection が認証情報の漏えいを検出してブロックし、Code Security が SQL インジェクションの欠陥を検出する。
+- id: c
+  text: Secret Protection が SARIF ファイルを解析し、Code Security がクラウド API キーを失効させる。
+- id: d
+  text: 両製品が同じ CodeQL テイントクエリを実行し、アラートを 1 つのシークレットアラートに統合する。
+explanation:
+  correct: Secret Protection は secret scanning と push protection によってハードコードされた認証情報を対象とし、Code Security は CodeQL やサードパーティツールでソースコードを解析して SQL インジェクションなどの欠陥を特定します。
+  wrong:
+    a: push protection は Secret Protection の機能であり、Code Security がシークレットを直接修復することはありません。
+    c: SARIF の解析は Code Security の code scanning に属し、GitHub はパートナーへ通知するだけで Code Security がキーを失効させるわけではありません。
+    d: secret scanning は CodeQL のテイントクエリではなく、パターンマッチングとパートナープログラムを使用します。

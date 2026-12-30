@@ -1,0 +1,28 @@
+id: ghs-q-0053
+exam: github-advanced-security
+lang: es
+scenario: Un equipo de ingeniería de seguridad quiere que la protección de ramas del repositorio bloquee
+  las fusiones cuando CodeQL encuentre una alerta nueva Critical o High, sin bloquear fusiones por avisos
+  Informational.
+question: ¿Cómo debe el equipo aplicar el bloqueo basado en gravedad en los pull requests?
+options:
+- id: a
+  text: Configurar delegated bypass de secret scanning con una ventana de revisión de 30 días.
+- id: b
+  text: Configurar umbrales de gravedad de alertas de Code Security en un ruleset del repositorio o en
+    la política de protección de ramas de code scanning.
+- id: c
+  text: Cambiar manualmente la gravedad de cada alerta de consulta CodeQL a Note en la pestaña Security
+    después del merge.
+- id: d
+  text: Deshabilitar code scanning en pull requests y ejecutarlo únicamente con `workflow_dispatch`.
+explanation:
+  correct: Los rulesets del repositorio y los ajustes de alertas en pull requests de code scanning permiten
+    a los administradores especificar umbrales de gravedad (como alertas de seguridad High o Critical)
+    que deben resolverse antes de fusionar un pull request.
+  wrong:
+    a: Delegated bypass regula push protection para secretos, no los umbrales de gravedad de CodeQL.
+    c: Las alertas no pueden degradarse manualmente después del merge para controlar pull requests de
+      forma retroactiva.
+    d: Deshabilitar los análisis en pull requests elimina por completo la retroalimentación previa al
+      merge.

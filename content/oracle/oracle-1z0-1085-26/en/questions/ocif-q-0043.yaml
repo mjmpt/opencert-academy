@@ -1,0 +1,36 @@
+id: ocif-q-0043
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A SaaS provider regularly transfers large analytics extracts out of the cloud to partner
+  systems, recovery sites, and external customers.
+question: >
+  How does OCI's network pricing model support data-intensive outbound workflows?
+options:
+  - { id: a, text: "OCI charges an extra surcharge on every inbound packet entering a VCN." }
+  - { id: b, text: "OCI blocks outbound transfers over 10 GB unless a Dedicated Region is purchased." }
+  - { id: c, text: "OCI doubles egress rates whenever data travels to another cloud provider." }
+  - { id: d, text: "OCI offers significantly lower data egress fees compared to typical cloud providers." }
+answer: [d]
+explanation:
+  correct: >
+    OCI offers a data-friendly network with substantially lower data egress fees than typical
+    providers when sending data to customers, recovery sites, and other clouds.
+  wrong:
+    a: "OCI is designed to lower outbound data transfer surprises rather than add punitive ingress charges."
+    b: "There is no 10 GB cap forcing Dedicated Region upgrades for outbound traffic."
+    c: "OCI specifically promotes lower egress fees for multicloud and cross-provider transfers."
+sources:
+  - url: https://www.oracle.com/cloud/pricing/
+    title: "Cloud Pricing (Oracle)"
+    checked: 2026-12-30
+    expect: ["oci pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

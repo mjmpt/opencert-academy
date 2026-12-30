@@ -1,0 +1,20 @@
+id: ghs-q-0012
+exam: github-advanced-security
+lang: ja
+scenario: 規制対象のフィンテック組織では、リポジトリ管理者が設定を無効化できないようにしながら、新規作成されたすべてのプライベートリポジトリが Secret Protection と CodeQL の default setup を自動的に継承することを保証する必要があります。
+question: これらのベースライン制御をリポジトリ全体で強制する管理機能はどれですか？
+options:
+- id: a
+  text: 各リポジトリに手動でコピーされた、リポジトリレベルの `.github/dependabot.yml` ファイル。
+- id: b
+  text: 2 名のレビュアーの承認を必須とする個別のブランチ保護ルール。
+- id: c
+  text: リポジトリ管理者向けに必須のセキュリティ設定を記載した Wiki ページ。
+- id: d
+  text: 新規および既存のリポジトリに対してデフォルトとして適用され、強制（enforced）された custom security configuration。
+explanation:
+  correct: custom security configurations は GitHub Code Security と Secret Protection の有効化および強制設定をまとめたものであり、既存のリポジトリ全体に適用したり、新規リポジトリのデフォルトとして設定したりできます。
+  wrong:
+    a: '`dependabot.yml` は Secret Protection や CodeQL の有効化ではなく、Dependabot の更新を構成します。'
+    b: ブランチ保護が管理するのはセキュリティスイート機能の有効化ではなく、マージ時のチェックです。
+    c: ドキュメントだけでは、リポジトリのセキュリティ設定を技術的に有効化したり強制したりすることはできません。

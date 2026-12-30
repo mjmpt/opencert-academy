@@ -1,0 +1,61 @@
+# Verified against official AWS certification page and MLA-C02 exam guide on 2026-12-30.
+# The MLA-C02 exam guide states it is in use beginning 2026-09-29. The certification
+# page also lists the ME1-C02 beta (English only; 85 questions, 170 minutes, 75 USD)
+# and notes that the prior MLA-C01 exam ends on 2027-01-13.
+exams:
+  - id: mla-c02
+    vendor: AWS
+    name: "AWS Certified Machine Learning Engineer Associate"
+    code: MLA-C02
+    version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+    target_for_content: true
+    archetype: data-ai
+    exam_languages: [en]
+    language_notes: "AWS states the updated ME1-C02 beta is English only, with Japanese, Korean, and Simplified Chinese planned at general availability. The prior MLA-C01 exam ends 2027-01-13."
+    question_count: "65 (50 scored, 15 unscored) on the MLA-C02 exam guide; 85 on the ME1-C02 beta"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 170
+    passing_score: "720 on a 100-1000 scale, compensatory"
+    aliases: ["AWS Machine Learning Engineer Associate", "MLA-C02", "ME1-C02", "AWS ML Engineer Associate"]
+    practice: { questions: 65, minutes: 170, scale_min: 100, scale_max: 1000, pass: 720, estimated: [minutes], note: "MLA-C02 exam guide lists 50 scored and 15 unscored questions. The ME1-C02 beta page lists 85 questions in 170 minutes." }
+    price_usd: "150 (ME1-C02 beta: 75)"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-30
+    sources:
+      - https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html
+      - https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.md
+    domains:
+      - id: mlac02-1
+        name: "Data Preparation for ML and AI"
+        weight: "28%"
+        objectives:
+          - { id: mlac02-1.1, name: "Collect and store data" }
+          - { id: mlac02-1.2, name: "Perform data transformation, feature engineering, and pre-processing" }
+          - { id: mlac02-1.3, name: "Validate data quality and manage bias" }
+      - id: mlac02-2
+        name: "ML Model and Foundation Model (FM) Development"
+        weight: "24%"
+        objectives:
+          - { id: mlac02-2.1, name: "Choose appropriate modeling approaches for ML and AI solutions" }
+          - { id: mlac02-2.2, name: "Train, fine-tune, and customize models for ML and AI solutions" }
+          - { id: mlac02-2.3, name: "Analyze and evaluate the performance of ML and AI systems" }
+      - id: mlac02-3
+        name: "Deployment and Orchestration of ML and AI Workflows"
+        weight: "24%"
+        objectives:
+          - { id: mlac02-3.1, name: "Manage deployment infrastructure for ML and AI model types" }
+          - { id: mlac02-3.2, name: "Provision and configure resources for ML and AI workloads based on existing architecture and requirements" }
+          - { id: mlac02-3.3, name: "Implement automated orchestration and continuous integration and continuous delivery (CI/CD) pipelines for MLOps and AI workloads" }
+      - id: mlac02-4
+        name: "Operating, Monitoring, and Securing ML and AI Solutions"
+        weight: "24%"
+        objectives:
+          - { id: mlac02-4.1, name: "Monitor ML and AI model inference and performance" }
+          - { id: mlac02-4.2, name: "Optimize and manage ML and AI infrastructure costs and performance" }
+          - { id: mlac02-4.3, name: "Secure ML and AI workloads and model endpoints" }

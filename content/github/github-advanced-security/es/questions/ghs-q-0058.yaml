@@ -1,0 +1,30 @@
+id: ghs-q-0058
+exam: github-advanced-security
+lang: es
+scenario: Un equipo central de seguridad se incorpora a una organización de GitHub Enterprise y necesita
+  ver alertas en todos los repositorios, descartar falsos positivos y ajustar configuraciones de seguridad
+  sin editar código fuente de aplicaciones.
+question: ¿Qué debe tener en cuenta un propietario de organización sobre cuántos equipos o miembros pueden
+  recibir el rol de security manager?
+options:
+- id: a
+  text: Solo un usuario individual puede tener el rol de security manager en toda la empresa.
+- id: b
+  text: El rol de security manager otorga automáticamente acceso Admin en cada repositorio para eliminar
+    repositorios.
+- id: c
+  text: Los propietarios de la organización pueden asignar el rol de security manager a equipos o miembros
+    (hasta 10 equipos o miembros por organización) para conceder escritura en alertas y acceso de solo
+    lectura al repo.
+- id: d
+  text: Cualquier colaborador del repositorio puede autoasignarse el rol de security manager desde su
+    perfil personal.
+explanation:
+  correct: Los propietarios de organización asignan el rol de security manager a miembros o equipos, otorgando
+    acceso de lectura a todos los repositorios además de acceso de escritura a alertas de seguridad y
+    configuraciones de seguridad en toda la organización sin derechos de eliminación de Admin del repositorio.
+  wrong:
+    a: Se pueden asignar múltiples miembros o equipos al rol de security manager.
+    b: Los security managers reciben acceso de lectura en repositorios y control de ajustes de seguridad,
+      no derechos completos de eliminación de Admin del repositorio.
+    d: Solo los propietarios de la organización pueden asignar el rol de security manager.

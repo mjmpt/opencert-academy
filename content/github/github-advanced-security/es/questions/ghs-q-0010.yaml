@@ -1,0 +1,25 @@
+id: ghs-q-0010
+exam: github-advanced-security
+lang: es
+scenario: Un responsable de cumplimiento pregunta quién puede anular por defecto un bloqueo de push protection
+  cuando delegated bypass está configurado en un repositorio de la organización.
+question: ¿Qué roles integrados siempre tienen permiso para omitir push protection?
+options:
+- id: a
+  text: Cualquier usuario con acceso de lectura al repositorio que abra un issue.
+- id: b
+  text: Colaboradores externos con permiso únicamente de triage.
+- id: c
+  text: Los propietarios de la organización y los usuarios o equipos asignados al rol de security manager.
+- id: d
+  text: Los bots de Dependabot y GitHub Actions en todos los repositorios de la empresa.
+explanation:
+  correct: Los propietarios de la organización y los security managers siempre tienen privilegios de bypass
+    bajo delegated bypass, junto con cualquier equipo, rol o rol personalizado agregado explícitamente
+    a la lista de bypass.
+  wrong:
+    a: Los usuarios de solo lectura no pueden hacer push de commits ni omitir push protection.
+    b: Los colaboradores con permiso de triage no pueden enviar código ni aprobar solicitudes de bypass
+      salvo que reciban roles explícitos de bypass.
+    d: Los bots de automatización requieren exenciones explícitas o configuración de bypass en lugar de
+      tener bypass automático por defecto.

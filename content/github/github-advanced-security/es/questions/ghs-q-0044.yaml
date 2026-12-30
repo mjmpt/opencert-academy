@@ -1,0 +1,24 @@
+id: ghs-q-0044
+exam: github-advanced-security
+lang: es
+scenario: Durante la revisión de un pull request, GitHub Copilot Autofix propone un parche de código directamente
+  en el comentario de una alerta de CodeQL.
+question: ¿Cuál es la responsabilidad del desarrollador antes de confirmar una sugerencia de Autofix?
+options:
+- id: a
+  text: Ninguna, porque Autofix fusiona automáticamente cada pull request una vez generado.
+- id: b
+  text: Deshabilitar CodeQL en el repositorio para que la sugerencia no active otro análisis.
+- id: c
+  text: Convertir manualmente el diff de Autofix en un archivo `.sarif`.
+- id: d
+  text: Revisar, probar y verificar que el parche generado por IA resuelve la vulnerabilidad sin romper
+    la lógica de la aplicación.
+explanation:
+  correct: Las funciones de IA de seguridad y calidad de GitHub, como Copilot Autofix, facilitan la remediación
+    sugiriendo parches, pero los desarrolladores deben revisar y probar las sugerencias para verificar
+    su corrección y preservar el comportamiento esperado.
+  wrong:
+    a: Autofix propone sugerencias para revisión humana y no fusiona pull requests de forma autónoma.
+    b: CodeQL debe permanecer habilitado para confirmar que la corrección confirmada cierra la alerta.
+    c: Autofix produce una sugerencia de código en el pull request, no un artefacto SARIF manual.

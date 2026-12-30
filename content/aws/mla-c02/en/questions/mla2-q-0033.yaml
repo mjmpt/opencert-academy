@@ -1,0 +1,32 @@
+id: mla2-q-0033
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A transformer training run on SageMaker exhibits violent loss spikes during the first 300 steps when scaling batch size up to 512 across 8 GPUs. Separately, a tabular demand model hits a single-model accuracy plateau."
+question: "Which two actions stabilize large-batch transformer optimization and improve tabular prediction accuracy? (Select TWO.)"
+options:
+  - { id: a, text: "Set learning rate warmup steps to zero and double the peak learning rate" }
+  - { id: b, text: "Add learning rate warmup over initial steps and scale the learning rate carefully with batch size" }
+  - { id: c, text: "Combine diverse tabular models (such as XGBoost, LightGBM, and CatBoost) via ensembling or stacking" }
+  - { id: d, text: "Reduce training epochs to 1 so early instability cannot occur" }
+  - { id: e, text: "Freeze all transformer attention weights before step 1" }
+answer: [b, c]
+explanation:
+  correct: "Learning rate warmup ramps the step size smoothly during early unstable gradients in large-batch training, and combining diverse tabular models via ensembling reduces variance and raises predictive accuracy beyond a single model."
+  wrong:
+    a: "Doubling an un-warmed learning rate amplifies early gradient instability."
+    d: "Stopping after 1 epoch leaves the transformer severely underfit."
+    e: "Freezing all attention weights prevents the transformer from adapting to the task."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/sm-distributed-training.html
+    title: "Distributed training in Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

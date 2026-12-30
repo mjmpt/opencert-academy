@@ -1,0 +1,29 @@
+id: ghs-q-0068
+exam: github-advanced-security
+lang: es
+scenario: Un administrador establece una custom security configuration de la organización como predeterminada
+  para repositorios recién creados y configura Secret Protection en `Enabled` con bloqueo de cumplimiento.
+question: ¿Cómo se comportan la herencia y la imposición cuando un equipo crea un nuevo repositorio privado
+  y un administrador del repositorio intenta deshabilitar Secret Protection?
+options:
+- id: a
+  text: El nuevo repositorio comienza con Secret Protection deshabilitado hasta que el administrador lo
+    active manualmente.
+- id: b
+  text: El administrador del repositorio puede desactivar Secret Protection libremente porque los ajustes
+    del repositorio siempre prevalecen sobre la imposición de la organización.
+- id: c
+  text: El repositorio cambia automáticamente su visibilidad a pública.
+- id: d
+  text: El nuevo repositorio hereda automáticamente la configuración personalizada predeterminada y la
+    imposición impide que los administradores del repositorio deshabiliten el ajuste bloqueado.
+explanation:
+  correct: Establecer una configuración personalizada como predeterminada la aplica automáticamente a
+    nuevos repositorios (según el alcance de visibilidad), e imponer la configuración impide que los administradores
+    del repositorio cambien los ajustes de seguridad bloqueados.
+  wrong:
+    a: Las configuraciones predeterminadas se aplican automáticamente al crearse el repositorio sin activación
+      manual.
+    b: Los ajustes impuestos de la configuración bloquean a los administradores del repositorio para que
+      no deshabiliten esos controles.
+    c: Las security configurations nunca cambian la visibilidad de un repositorio.

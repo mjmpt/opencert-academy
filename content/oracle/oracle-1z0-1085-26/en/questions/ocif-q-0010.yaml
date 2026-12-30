@@ -1,0 +1,40 @@
+id: ocif-q-0010
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A retail firm headquartered in Tokyo is launching a customer portal for Japanese shoppers
+  and must keep customer records inside Japan.
+question: >
+  Which guideline should drive the choice of OCI region?
+options:
+  - { id: a, text: "Select the OCI region in Japan closest to end users that satisfies local data residency." }
+  - { id: b, text: "Select any OCI region worldwide because regional distance has no effect on latency." }
+  - { id: c, text: "Deploy half the portal in Europe and half in North America to balance residency." }
+  - { id: d, text: "Choose a region solely by guessing which one has lower per-hour compute pricing." }
+answer: [a]
+explanation:
+  correct: >
+    Choosing the region closest to users minimizes network latency while keeping resources and
+    data in the required geographic jurisdiction.
+  wrong:
+    b: "Geographic distance directly increases network latency and may violate residency laws."
+    c: "Placing customer data outside Japan violates the stated local data residency requirement."
+    d: "OCI maintains uniform pricing across global regions, so pricing does not differ by region."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm
+    title: "Regions and Availability Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["regions and availability domains"]
+  - url: https://www.oracle.com/cloud/pricing/
+    title: "Cloud Pricing (Oracle)"
+    checked: 2026-12-30
+    expect: ["oci pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

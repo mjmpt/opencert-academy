@@ -1,0 +1,20 @@
+id: ghs-q-0037
+exam: github-advanced-security
+lang: ko
+scenario: 보안 엔지니어가 GitHub의 네이티브 CodeQL 엔진을 사용할지, 아니면 Jenkins에서 이미 실행 중인 기존 상용 정적 분석기를 유지할지 평가하고 있습니다.
+question: GitHub Code Security는 네이티브 도구와 서드파티 정적 분석 도구를 모두 어떻게 수용합니까?
+options:
+- id: a
+  text: GitHub Security tab에는 CodeQL 결과만 표시할 수 있으며 서드파티 결과는 Jenkins에 남아 있어야 합니다.
+- id: b
+  text: GitHub는 네이티브 CodeQL 분석을 지원하며 서드파티 스캐너의 SARIF 2.1.0 출력도 동일한 code scanning 알림 보기로 수집할 수 있습니다.
+- id: c
+  text: 서드파티 스캐너는 실행 전에 바이너리를 `.ql` 쿼리 파일로 변환해야 합니다.
+- id: d
+  text: 서드파티 스캐너를 실행하면 secret scanning과 Dependabot이 자동으로 비활성화됩니다.
+explanation:
+  correct: code scanning은 GitHub의 CodeQL 엔진(default setup 또는 advanced setup)을 지원하며 서드파티 도구의 SARIF 2.1.0 파일도 수락하므로 모든 알림이 repository 보안 보기에 함께 표시됩니다.
+  wrong:
+    a: 서드파티 스캐너도 SARIF 파일을 업로드해 CodeQL 알림과 함께 결과를 기본 화면에 표시할 수 있습니다.
+    c: 서드파티 스캐너는 규칙을 CodeQL `.ql` 파일로 변환하지 않고 SARIF JSON을 출력합니다.
+    d: 서드파티 code scanning 통합은 secret scanning 및 Dependabot과 함께 동작합니다.

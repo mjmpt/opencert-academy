@@ -1,0 +1,28 @@
+id: ghs-q-0034
+exam: github-advanced-security
+lang: pt-br
+scenario: Um mantenedor configura `.github/dependabot.yml` para version updates e quer saber se suas configurações
+  de agendamento impedem que Dependabot security updates abram PRs de emergência.
+question: Como os agendamentos de version updates em `.github/dependabot.yml` interagem com alertas de
+  segurança do Dependabot?
+options:
+- id: a
+  text: Dependabot security updates aguardam até a próxima janela mensal de version update definida em
+    `dependabot.yml`.
+- id: b
+  text: Adicionar `dependabot.yml` desabilita os alertas de segurança do Dependabot em todo o repositório.
+- id: c
+  text: Os alertas de segurança do Dependabot operam de forma independente dos agendamentos de `dependabot.yml`
+    e continuam disparando security updates quando surgem vulnerabilidades.
+- id: d
+  text: Security updates só rodam se `package-ecosystem` for omitido de `dependabot.yml`.
+explanation:
+  correct: A documentação do GitHub observa que não há dependência bloqueante entre os agendamentos de
+    version updates em `dependabot.yml` e os alertas de segurança do Dependabot; alertas e security updates
+    respondem a divulgações de vulnerabilidades de forma independente.
+  wrong:
+    a: Security updates são disparados por novos alertas de vulnerabilidade, em vez de aguardar agendamentos
+      mensais de versão.
+    b: '`dependabot.yml` não desabilita Dependabot alerts.'
+    d: '`package-ecosystem` é obrigatório para entradas válidas em `dependabot.yml` e não suprime security
+      updates.'

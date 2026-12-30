@@ -1,0 +1,20 @@
+id: ghs-q-0026
+exam: github-advanced-security
+lang: ko
+scenario: 정부 기관 고객이 조달 승인 전에 repository의 모든 패키지 버전, 식별자, 라이선스, 전이 종속성 경로를 나열하는 기계 판독 가능한 소프트웨어 자재 명세서(SBOM)를 요구합니다.
+question: GitHub repository에서 직접 이 요구 사항을 충족하는 표준 형식과 기능은 무엇입니까?
+options:
+- id: a
+  text: repository Security tab에서 CodeQL SARIF 2.1.0 결과 내보내기
+- id: b
+  text: '`.github/dependabot.yml` 구성 파일을 YAML로 다운로드하기'
+- id: c
+  text: UI 또는 REST API를 통해 repository dependency graph를 SPDX 형식의 SBOM으로 내보내기
+- id: d
+  text: secret scanning custom pattern dry-run 보고서 복사하기
+explanation:
+  correct: GitHub는 Insights > Dependency graph > Export SBOM 또는 SBOM REST API를 통해 버전, 패키지 식별자, 라이선스, 전이 경로를 포함한 repository dependency graph의 현재 상태를 업계 표준 SPDX 형식으로 내보냅니다.
+  wrong:
+    a: SARIF는 소프트웨어 종속성과 라이선스 인벤토리가 아니라 정적 분석 결과를 기록합니다.
+    b: '`dependabot.yml`은 확인된 패키지 인벤토리가 아니라 업데이트 일정과 규칙을 저장합니다.'
+    d: custom pattern dry run은 패키지 종속성이 아니라 정규식 시크릿 일치 결과를 보고합니다.

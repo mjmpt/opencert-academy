@@ -1,0 +1,31 @@
+id: mla2-q-0064
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After deploying a RAG customer assistant on Amazon Bedrock, the team notices that updated product warranty rules are causing occasional hallucinations in live user logs even though endpoint availability is 100 percent."
+question: "Which ongoing production monitoring workflow detects gradual degradation in FM answer quality and groundedness?"
+options:
+  - { id: a, text: "Check EC2 CPU utilization on a bastion host" }
+  - { id: b, text: "Disable Bedrock invocation logging so hallucinations are not stored" }
+  - { id: c, text: "Sample production prompt-context-response logs periodically and run scheduled Amazon Bedrock model and RAG evaluations for groundedness and relevance" }
+  - { id: d, text: "Rely solely on the base model's initial release benchmarks from six months ago" }
+answer: [c]
+explanation:
+  correct: "Sampling live production invocation logs (including retrieved RAG contexts) into recurring Amazon Bedrock evaluation jobs tracks ongoing faithfulness, relevance, and safety drift as knowledge sources evolve."
+  wrong:
+    a: "Bastion CPU utilization reveals nothing about foundation model hallucination rates."
+    b: "Disabling logging blinds the operations team to quality regressions."
+    d: "Initial static benchmarks cannot detect drift caused by new product manuals or shifting user queries."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-12-30
+    expect: ["amazon bedrock evaluations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: ghs-q-0026
+exam: github-advanced-security
+lang: ja
+scenario: 政府機関の顧客が、調達の承認前に、リポジトリのすべてのパッケージバージョン、識別子、ライセンス、および推移的依存関係パスを記載した機械可読なソフトウェア部品表（SBOM）を要求しています。
+question: GitHub リポジトリから直接この要件を満たす標準フォーマットと機能はどれですか？
+options:
+- id: a
+  text: リポジトリの Security タブから CodeQL SARIF 2.1.0 の結果をエクスポートする。
+- id: b
+  text: '`.github/dependabot.yml` 設定ファイルを YAML としてダウンロードする。'
+- id: c
+  text: UI または REST API 経由で、リポジトリの dependency graph を SPDX 形式の SBOM としてエクスポートする。
+- id: d
+  text: secret scanning のカスタムパターンのドライランレポートをコピーする。
+explanation:
+  correct: GitHub は、Insights の Dependency graph から Export SBOM を選択するか SBOM REST API を通じて、バージョン、パッケージ識別子、ライセンス、および推移的パスを含むリポジトリ dependency graph の現在の状態を業界標準の SPDX 形式でエクスポートします。
+  wrong:
+    a: SARIF が記録するのは静的解析の検出結果であり、ソフトウェア依存関係やライセンスのインベントリではありません。
+    b: '`dependabot.yml` に保存されるのは更新スケジュールとルールであり、解決済みのパッケージインベントリではありません。'
+    d: カスタムパターンのドライランが報告するのは正規表現によるシークレットの一致であり、パッケージ依存関係ではありません。

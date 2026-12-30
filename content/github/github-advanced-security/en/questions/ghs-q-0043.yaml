@@ -1,0 +1,48 @@
+id: ghs-q-0043
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer opens a CodeQL taint-tracking alert for command injection in an Express route handler.
+question: What does the CodeQL dataflow path (`Show paths`) in the alert view help the developer verify?
+options:
+- id: a
+  text: How untrusted user input flows from a source through intermediate steps to the dangerous sink.
+- id: b
+  text: Which npm maintainer published the Express package to the registry.
+- id: c
+  text: Whether the developer's personal access token is still active.
+- id: d
+  text: How many repositories in the organization use the same MIT license.
+answer:
+- a
+explanation:
+  correct: CodeQL path queries trace dataflow from untrusted sources through propagation steps to security-sensitive
+    sinks, helping developers confirm exploitability and identify where to sanitize or validate input.
+  wrong:
+    b: Package authorship is metadata unrelated to intra-code taint paths.
+    c: Token validity checks belong to Secret Protection, not CodeQL dataflow alerts.
+    d: License counts come from dependency insights, not CodeQL path analysis.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

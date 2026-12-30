@@ -1,0 +1,20 @@
+id: ghs-q-0027
+exam: github-advanced-security
+lang: ja
+scenario: エンタープライズのセキュリティアーキテクトが、GitHub からエクスポートされた SPDX SBOM を検査し、GitHub Advisory Database のデータと比較しています。
+question: SBOM に含まれないものと Advisory Database が提供するものに関して、アーキテクトが考慮すべき違いは何ですか？
+options:
+- id: a
+  text: エクスポートされた SBOM は依存関係（下流の被依存リポジトリである dependents ではない）を一覧表示するのに対し、Advisory Database は影響を受けるバージョンと修正済みバージョンおよびマルウェアを詳述した OSV アドバイザリを公開する。
+- id: b
+  text: エクスポートされた SBOM には下流の dependents のみが含まれ、Advisory Database にはシークレットの正規表現が格納されている。
+- id: c
+  text: エクスポートされた SBOM は脆弱なライブラリに自動的にパッチを適用し、Advisory Database は CodeQL C++ クエリを保持している。
+- id: d
+  text: Advisory Database は企業のプライベートリポジトリのみを追跡し、SBOM エクスポートはライセンスメタデータを除外する。
+explanation:
+  correct: GitHub の SBOM エクスポートには依存関係（バージョン、ライセンス、著作権、推移的パス）が含まれ、dependents は明示的に除外されます。一方、GitHub Advisory Database は、脆弱性（影響範囲および修正範囲を含む）とマルウェアの両方を網羅した Open Source Vulnerability (OSV) JSON アドバイザリを公開しています。
+  wrong:
+    b: SBOM エクスポートは dependents を除外し、Advisory Database が扱うのはシークレットの正規表現ではなくパッケージの脆弱性とマルウェアです。
+    c: SBOM ファイルは静的なインベントリでありコードにパッチを適用するものではありません。また CodeQL クエリは Advisory Database の外に存在します。
+    d: Advisory Database はパブリックなオープンソースエコシステムを対象としており、SBOM エクスポートにはライセンス情報が含まれます。

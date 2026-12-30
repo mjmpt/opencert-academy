@@ -1,0 +1,46 @@
+id: ghs-q-0003
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security manager at a GitHub Team organization without GitHub Secret Protection or GitHub Code Security
+  licenses needs baseline visibility into whether private repositories already contain exposed credentials.
+question: What does Security Overview provide to that organization before purchasing Advanced Security products?
+options:
+- id: a
+  text: A free secret risk assessment showing exposure to leaked secrets, while full risk and coverage views require
+    paid licenses.
+- id: b
+  text: Full CodeQL alert trends and mean time to remediate metrics across all private repositories.
+- id: c
+  text: Automatic creation of security campaigns to assign remediation tickets across teams.
+- id: d
+  text: Real-time SARIF ingestion dashboards for third-party static analyzers across every repository.
+answer:
+- a
+explanation:
+  correct: All organizations on GitHub Team can run the free secret risk assessment in Security Overview to evaluate
+    leaked secret exposure, whereas full Risk, Coverage, and secret scanning views require GitHub Secret Protection
+    or GitHub Code Security.
+  wrong:
+    b: CodeQL alert trends and remediation metrics require GitHub Code Security.
+    c: Security campaigns require GitHub Secret Protection or GitHub Code Security.
+    d: Code scanning and SARIF ingestion on private repositories require GitHub Code Security.
+sources:
+- url: https://docs.github.com/en/code-security/security-overview/about-security-overview
+  title: Security overview (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - identify repositories that require intervention
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

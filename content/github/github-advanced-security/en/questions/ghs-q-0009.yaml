@@ -1,0 +1,51 @@
+id: ghs-q-0009
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise divides duties between central AppSec engineers, repository developers, and organization
+  owners during alert remediation.
+question: How do responsibilities typically divide across these roles in GitHub?
+options:
+- id: a
+  text: Developers configure organization-wide billing, while security managers merge every feature pull request.
+- id: b
+  text: Organization owners assign governance roles, security managers triage alerts and configure security policies,
+    and developers remediate findings in code.
+- id: c
+  text: Security managers hold write access to push production code to all repositories without code review.
+- id: d
+  text: Only organization owners can view Dependabot or code scanning alerts in any repository.
+answer:
+- b
+explanation:
+  correct: Organization owners assign the security manager role; security managers gain read access to repositories
+    plus write access to security alerts and security settings; developers fix the underlying code, dependencies,
+    or secrets in pull requests.
+  wrong:
+    a: Security managers do not merge feature code, and billing administration belongs to owners and billing managers.
+    c: The security manager role grants read access on repository code, not write access to push code changes.
+    d: Security managers and repository maintainers with appropriate permissions can view and triage alerts.
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

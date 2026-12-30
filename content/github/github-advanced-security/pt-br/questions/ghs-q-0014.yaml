@@ -1,0 +1,26 @@
+id: ghs-q-0014
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma organização habilita o Secret Protection em um monorepo de dez anos onde desenvolvedores
+  colaram tokens anteriormente em discussões de pull requests e em branches antigas de funcionalidades.
+question: Quais locais do repositório o secret scanning inspeciona automaticamente?
+options:
+- id: a
+  text: Somente o commit HEAD da branch padrão.
+- id: b
+  text: Somente segredos criptografados de ambiente do GitHub Actions.
+- id: c
+  text: Todo o histórico do Git em todas as branches, além de títulos, descrições e comentários de issues
+    e pull requests.
+- id: d
+  text: Somente arquivos modificados em pull requests abertos após a habilitação.
+explanation:
+  correct: O secret scanning inspeciona o histórico completo do Git em todas as branches, bem como títulos,
+    descrições e comentários em issues e pull requests abertos e fechados.
+  wrong:
+    a: Analisar apenas o HEAD deixaria de detectar segredos ocultos em commits antigos ou em branches
+      fora da padrão.
+    b: Os segredos criptografados do GitHub Actions são armazenados com segurança e não são a fonte analisada
+      para vazamentos.
+    d: A habilitação do secret scanning dispara varreduras históricas, em vez de monitorar apenas pull
+      requests futuros.

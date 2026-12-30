@@ -1,0 +1,31 @@
+id: mla2-q-0042
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An AI research team fine-tuned an open-weight transformer model outside AWS using their own GPU cluster and stored the Hugging Face format weights in Amazon S3. They now want serverless pay-per-use inference alongside built-in Bedrock Guardrails without managing EC2 or SageMaker GPU instances."
+question: "Which AWS feature deploys externally trained foundation model weights into Amazon Bedrock?"
+options:
+  - { id: a, text: "Amazon SageMaker Data Wrangler" }
+  - { id: b, text: "Amazon Bedrock Knowledge Bases" }
+  - { id: c, text: "Amazon Bedrock Custom Model Import" }
+  - { id: d, text: "AWS Glue Data Catalog" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock Custom Model Import lets teams import supported externally trained or customized model weights from Amazon S3 and invoke them through standard serverless Bedrock APIs."
+  wrong:
+    a: "Data Wrangler prepares tabular datasets and does not host external foundation model weights."
+    b: "Knowledge Bases retrieves context chunks for RAG rather than importing model weights."
+    d: "Glue Data Catalog stores table schemas and metadata, not model inference runtimes."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+    title: "Customize your model to improve its performance"
+    checked: 2026-12-30
+    expect: ["amazon bedrock"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

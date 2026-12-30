@@ -1,0 +1,31 @@
+id: mla2-q-0040
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A pathology imaging service receives 450 MB whole-slide payloads that take up to 18 minutes per inference. Requests arrive sporadically throughout the day, and the team wants the endpoint to scale down to zero instances when the queue is empty."
+question: "Which SageMaker AI inference option fits these payload size, processing duration, and scale-to-zero requirements?"
+options:
+  - { id: a, text: "SageMaker Real-Time Inference" }
+  - { id: b, text: "SageMaker Serverless Inference" }
+  - { id: c, text: "SageMaker Asynchronous Inference" }
+  - { id: d, text: "SageMaker Batch Transform" }
+answer: [c]
+explanation:
+  correct: "SageMaker Asynchronous Inference supports payloads up to 1 GB and processing times up to 1 hour by queuing requests via S3 and allows autoscaling instance count down to zero during idle periods."
+  wrong:
+    a: "Real-time endpoints enforce small payload limits (typically up to 25 MB), short timeouts (60 seconds), and stay provisioned above zero instances."
+    b: "Serverless Inference targets small payloads and fast synchronous calls under 60 seconds, not 450 MB / 18-minute jobs."
+    d: "Batch Transform runs scheduled offline jobs over static datasets rather than queueing incoming on-demand requests."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+    title: "Asynchronous inference"
+    checked: 2026-12-30
+    expect: ["up to 1gb", "up to one hour"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

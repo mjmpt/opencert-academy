@@ -1,0 +1,23 @@
+id: ghs-q-0020
+exam: github-advanced-security
+lang: es
+scenario: Al clasificar una alerta abierta de secret scanning, un ingeniero confirma que la cadena detectada
+  es un token ficticio de ejemplo usado en pruebas unitarias sin acceso real.
+question: ¿Qué estado de resolución documenta con precisión este hallazgo sin ocultar filtraciones reales?
+options:
+- id: a
+  text: Dejar la alerta abierta indefinidamente para que cuente en el cumplimiento de SLA.
+- id: b
+  text: Marcar la alerta como revoked aunque no exista ningún token de proveedor.
+- id: c
+  text: Deshabilitar Secret Protection para toda la organización.
+- id: d
+  text: Cerrar la alerta como used in tests o false positive con un comentario explicativo.
+explanation:
+  correct: Cerrar coincidencias de datos de prueba no productivos como used in tests o false positive
+    mantiene precisas las métricas de alertas y documenta por qué no hizo falta rotar ninguna credencial.
+  wrong:
+    a: Dejar abiertos falsos secretos verificados genera fatiga de alertas y distorsiona los informes
+      de pendientes.
+    b: Marcar un dato de prueba falso como revoked tergiversa el historial de remediación de incidentes.
+    c: Deshabilitar Secret Protection elimina la cobertura frente a filtraciones reales de credenciales.

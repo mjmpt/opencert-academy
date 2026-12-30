@@ -1,0 +1,29 @@
+id: ghs-q-0075
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma auditoria empresarial sinaliza que dois repositórios pararam silenciosamente de executar
+  varreduras do CodeQL depois que um desenvolvedor editou `.github/workflows/codeql-analysis.yml` para
+  pular `analyze`.
+question: Qual mecanismo de governança impede o enfraquecimento não autorizado de workflows obrigatórios
+  do CodeQL em repositórios protegidos?
+options:
+- id: a
+  text: Impor um workflow aprovado do CodeQL via ruleset da organização (workflows obrigatórios) ou proteger
+    `.github/workflows/` com `CODEOWNERS` e verificações de status obrigatórias de um workflow reutilizável
+    central não modificável.
+- id: b
+  text: Conceder privilégios de bypass a todo contribuidor no Secret Protection.
+- id: c
+  text: Definir a frequência de `schedule` para uma vez a cada 365 dias dentro de `codeql-analysis.yml`.
+- id: d
+  text: Mover `.github/workflows/codeql-analysis.yml` para `.gitignore`.
+explanation:
+  correct: Exigir um workflow do CodeQL controlado centralmente por meio de rulesets da organização (ou
+    impor revisão de `CODEOWNERS` em `.github/workflows/` combinada com verificações de status obrigatórias
+    em um workflow reutilizável central) impede que desenvolvedores do repositório enfraqueçam ou pulem
+    silenciosamente varreduras obrigatórias.
+  wrong:
+    b: Privilégios de bypass do Secret Protection não protegem arquivos de workflow do CodeQL.
+    c: Reduzir a frequência da varredura enfraquece a detecção em vez de proteger a integridade do workflow.
+    d: Ignorar `.github/workflows/` em `.gitignore` impediria o GitHub Actions de enxergar atualizações
+      rastreadas de workflow.

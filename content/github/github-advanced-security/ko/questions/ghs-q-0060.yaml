@@ -1,0 +1,20 @@
+id: ghs-q-0060
+exam: github-advanced-security
+lang: ko
+scenario: 규제 대상 엔터프라이즈가 200개 repository에 걸쳐 push protection과 code scanning ruleset을 강제하는 동시에 지정된 보안 리더가 예외적인 우회 요청을 검토할 수 있도록 허용합니다.
+question: 거버넌스를 유지하기 위해 제품군 전반의 ruleset과 위임된 예외(delegated exceptions)는 어떻게 함께 작동합니까?
+options:
+- id: a
+  text: Bypass를 클릭하는 모든 개발자가 엔터프라이즈 전체에서 영구적인 면제를 자동으로 얻습니다.
+- id: b
+  text: security configuration은 모든 예외를 금지하므로 팀이 기능을 영구적으로 꺼야 합니다.
+- id: c
+  text: 우회 승인은 GitHub 감사 로그에서 해당 커밋을 삭제합니다.
+- id: d
+  text: 강제 ruleset과 security configuration이 기본 보호를 잠그고, delegated bypass는 전체 감사 로깅과 함께 권한이 부여된 검토자에게 예외 요청을 라우팅합니다.
+explanation:
+  correct: security configuration과 ruleset은 양보할 수 없는 기본값과 병합/푸시 게이트를 확립하며, delegated bypass는 드문 정당한 예외에 대해 구조화된 승인과 감사 로깅을 강제합니다.
+  wrong:
+    a: 우회 권한이 없는 개발자는 지정된 검토자에게 요청을 제출해야 하며, 요청은 푸시별로 적용되고 7일 후 만료됩니다.
+    b: delegated bypass는 기능을 끄지 않고도 통제된 예외를 제공하기 위해 존재합니다.
+    c: 우회 결정은 보안 감사 추적에 명시적으로 보존됩니다.

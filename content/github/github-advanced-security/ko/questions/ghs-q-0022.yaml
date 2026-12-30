@@ -1,0 +1,20 @@
+id: ghs-q-0022
+exam: github-advanced-security
+lang: ko
+scenario: 결제 회사가 `pay_live_`로 시작하고 뒤에 영숫자 32자가 이어지는 내부 API 키 형식을 사용하며, 이는 기본 파트너 패턴에 포함되지 않습니다.
+question: 보안 팀이 이 내부 키 형식이 포함된 푸시를 탐지하고 차단할 수 있게 해 주는 Secret Protection 기능은 무엇입니까?
+options:
+- id: a
+  text: '`.github/dependabot.yml`의 Dependabot ecosystems 구성'
+- id: b
+  text: '`.ql` 파일로 작성된 CodeQL 사용자 지정 쿼리 팩'
+- id: c
+  text: Secret Protection 설정에서 정규 표현식으로 정의하는 custom patterns
+- id: d
+  text: branch protection 필수 상태 검사
+explanation:
+  correct: Secret Protection의 custom patterns를 사용하면 관리자가 repository, organization 또는 enterprise 범위에서 정규 표현식(선택적으로 앞뒤 요구 조건 포함)을 정의해 내부 시크릿 형식을 탐지하고 차단할 수 있습니다.
+  wrong:
+    a: '`dependabot.yml`은 정규식 자격 증명 패턴이 아니라 패키지 업데이트를 구성합니다.'
+    b: CodeQL 쿼리는 푸시 시점의 정규식 secret scanning이 아니라 코드 구조와 데이터 흐름을 분석합니다.
+    d: branch protection 검사는 사용자 지정 시크릿 정규식 패턴을 정의하는 기능이 아니라 pull request에서 실행됩니다.

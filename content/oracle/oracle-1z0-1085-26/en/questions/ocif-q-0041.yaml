@@ -1,0 +1,36 @@
+id: ocif-q-0041
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A global media company plans to run identical compute and storage footprints in Brazil,
+  Japan, Germany, and a US government region.
+question: >
+  What pricing advantage does OCI provide across global regions?
+options:
+  - { id: a, text: "OCI services are priced the same across all commercial global regions and government regions." }
+  - { id: b, text: "Regions outside the United States incur automatic regional currency surcharges." }
+  - { id: c, text: "Only European regions use predictable pay-as-you-go rates." }
+  - { id: d, text: "Government regions waive all compute and storage fees for commercial enterprises." }
+answer: [a]
+explanation:
+  correct: >
+    OCI maintains consistently low global pricing with identical service rates across every
+    commercial region, government region, OCI Dedicated Region, and Oracle Alloy.
+  wrong:
+    b: "OCI avoids adding regional price markups outside the US."
+    c: "Consistent pricing applies across all global OCI regions, not only Europe."
+    d: "Government regions use the same service pricing rather than being free for commercial users."
+sources:
+  - url: https://www.oracle.com/cloud/pricing/
+    title: "Cloud Pricing (Oracle)"
+    checked: 2026-12-30
+    expect: ["oci pricing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

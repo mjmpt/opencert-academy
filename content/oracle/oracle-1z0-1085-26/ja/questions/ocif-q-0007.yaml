@@ -1,0 +1,22 @@
+id: ocif-q-0007
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  あるエンジニアが、新しい OCI テナンシーでネットワークとサーバーの構築を自動化する前に、リソースの
+  スコープ規則を文書化しています。
+question: >
+  OCI におけるリージョン単位のリソーススコープと availability domain 単位のリソーススコープを正しく
+  組み合わせているのはどれですか。
+options:
+  - { id: a, text: "Virtual Cloud Network はリージョン固有であり、Compute インスタンスは availability domain 固有である。" }
+  - { id: b, text: "Compute インスタンスはグローバルであり、Virtual Cloud Network は availability domain 固有である。" }
+  - { id: c, text: "Compute インスタンスと Virtual Cloud Network はどちらも自動的に複数リージョンにまたがる。" }
+  - { id: d, text: "availability domain が Virtual Cloud Network を内包し、リージョンが個々のディスクをホストする。" }
+explanation:
+  correct: >
+    ほとんどの OCI リソースは、Virtual Cloud Network のようにリージョン固有であるか、Compute
+    インスタンスのように availability domain 固有のいずれかです。
+  wrong:
+    b: "Compute インスタンスは特定の availability domain に属し、VCN は単一の AD ではなくリージョン全体にまたがります。"
+    c: "VCN も Compute インスタンスも自動的に複数の OCI リージョンにまたがることはありません。"
+    d: "VCN はリージョン単位のリソースであり、Compute インスタンスとブロックボリュームは availability domain 固有のリソースです。"

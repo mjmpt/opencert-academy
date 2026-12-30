@@ -1,0 +1,31 @@
+id: mla2-q-0002
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A real-time fraud scoring pipeline ingests payment events through Amazon Kinesis Data Streams with 12 shards. During peak checkout traffic, producers set the partition key to the merchant ID, causing WriteThroughputExceeded errors on one shard while 11 shards remain nearly idle."
+question: "How should the ML engineer modify the ingestion design to eliminate the hot shard?"
+options:
+  - { id: a, text: "Use a high-cardinality composite partition key such as merchant ID plus transaction UUID" }
+  - { id: b, text: "Switch the Kinesis consumer to enhanced fan-out without changing producers" }
+  - { id: c, text: "Reduce the stream shard count from 12 to 1 and enable batching" }
+  - { id: d, text: "Set the stream retention period to 7 days to buffer bursts" }
+answer: [a]
+explanation:
+  correct: "Kinesis Data Streams maps each record to a shard using an MD5 hash of the partition key. Combining merchant ID with a unique transaction UUID creates high cardinality so records distribute evenly across all 12 shards."
+  wrong:
+    b: "Enhanced fan-out scales read throughput for multiple consumers, not producer write capacity on a single hot shard."
+    c: "Reducing shards lowers total write capacity from 12 MB/s to 1 MB/s and worsens throttling."
+    d: "Increasing data retention extends how long records stay readable but does not increase per-shard write limits."
+sources:
+  - url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+    title: "What is Amazon Kinesis Data Streams"
+    checked: 2026-12-30
+    expect: ["kinesis data streams"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

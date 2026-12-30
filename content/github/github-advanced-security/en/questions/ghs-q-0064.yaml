@@ -1,0 +1,49 @@
+id: ghs-q-0064
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization administrator needs to enable Dependabot alerts, Secret Protection, and CodeQL default
+  setup consistently across 150 repositories in one operation.
+question: Which feature allows enabling and managing a bundle of security settings across many repositories at once?
+options:
+- id: a
+  text: Editing `.git/config` manually in every developer clone.
+- id: b
+  text: Creating a `SECURITY.md` markdown file in one template repository.
+- id: c
+  text: Opening 150 individual Dependabot pull requests.
+- id: d
+  text: Organization GitHub security configurations (GitHub-recommended or custom security configurations).
+answer:
+- d
+explanation:
+  correct: Security configurations let organization owners and security managers define collections of security
+    enablement settings and apply them across filtered sets of repositories in bulk.
+  wrong:
+    a: Local `.git/config` files do not configure GitHub server-side security suites.
+    b: '`SECURITY.md` documents vulnerability reporting instructions rather than enabling scanning features.'
+    c: Dependabot pull requests upgrade dependencies rather than provisioning organization security settings.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

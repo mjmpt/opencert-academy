@@ -1,0 +1,31 @@
+id: mla2-q-0018
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An energy utility forecasts hourly substation demand using historical weather, rolling 7-day load averages, and calendar features from 2023 to 2026. Randomly shuffling rows 80/20 into train and validation sets produces near-zero error offline, yet live daily forecasts fail badly."
+question: "Which data splitting and preprocessing change eliminates temporal leakage?"
+options:
+  - { id: a, text: "Normalize hourly load using the full 2023 to 2026 global maximum before splitting" }
+  - { id: b, text: "Use 10-fold random K-Fold cross-validation across all years" }
+  - { id: c, text: "Split chronologically by time cutoff and compute rolling window statistics strictly within each causal time window" }
+  - { id: d, text: "Duplicate winter peak hours randomly across train and validation splits" }
+answer: [c]
+explanation:
+  correct: "Time-series models must be evaluated on future periods after a chronological split cutoff so future load values never leak backward into training via adjacent hours or rolling aggregates."
+  wrong:
+    a: "Scaling with future global maxima leaks future peaks into earlier training windows."
+    b: "Random K-Fold allows adjacent timestamps from the same day to sit in both train and validation, leaking future state."
+    d: "Duplicating peak hours across splits leaks validation targets into training."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html
+    title: "Prepare ML Data with Amazon SageMaker Data Wrangler"
+    checked: 2026-12-30
+    expect: ["prepare ml data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

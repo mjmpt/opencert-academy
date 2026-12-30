@@ -1,0 +1,38 @@
+id: ocif-q-0047
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A department manager wants an automated email warning whenever monthly cloud spending in the
+  `Sandbox` compartment is forecast to exceed a target threshold.
+question: >
+  Which OCI tool monitors soft spending thresholds on compartments or tags, and how often are
+  alerts evaluated?
+options:
+  - { id: a, text: "Budgets; alerts evaluate periodically every 24 hours and send email notifications." }
+  - { id: b, text: "Budgets; spending hard-stops and terminates all Compute instances immediately at 100 percent." }
+  - { id: c, text: "Cost Reports; alerts evaluate every millisecond via Web Application Firewall." }
+  - { id: d, text: "Tagging; alerts block IAM users from signing into the Console automatically." }
+answer: [a]
+explanation:
+  correct: >
+    OCI Budgets set soft spending limits (monthly recurring or single non-recurring up to one
+    year) on compartments or tags. Budget alerts are evaluated every 24 hours and notify
+    configured email recipients.
+  wrong:
+    b: "Budgets enforce soft limits with alerts rather than automatically terminating running infrastructure."
+    c: "Cost Reports deliver daily CSV billing files rather than WAF millisecond alerts."
+    d: "Tagging attaches metadata for organization and cost tracking rather than locking out users."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Billing/Concepts/budgetsoverview.htm
+    title: "Budgets (Oracle)"
+    checked: 2026-12-30
+    expect: ["budgets"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

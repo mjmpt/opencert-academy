@@ -1,0 +1,31 @@
+id: mla2-q-0067
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An NLP embedding service runs steadily 24/7 on Amazon SageMaker AI using ml.g5.2xlarge GPU instances under On-Demand pricing. Switching to compiled AWS Inferentia2 accelerators (ml.inf2.xlarge) meets latency targets at 45 percent lower hourly cost, and the workload will run continuously for 18 months."
+question: "Which instance family and purchasing combination maximizes savings for this steady-state inference service?"
+options:
+  - { id: a, text: "Keep ml.g5.2xlarge on On-Demand pricing" }
+  - { id: b, text: "Move production real-time inference to ml.p4d.24xlarge training instances" }
+  - { id: c, text: "Use SageMaker Managed Spot Training instances to host the 24/7 real-time endpoint" }
+  - { id: d, text: "Switch to ml.inf2 instances for Inferentia2 inference efficiency and commit to a 1-year Amazon SageMaker Savings Plan" }
+answer: [d]
+explanation:
+  correct: "AWS Inferentia2 instances (ml.inf2) are purpose-built for low-cost deep learning inference, and pairing steady 24/7 usage with a 1-year SageMaker Savings Plan provides substantial additional discount over On-Demand rates."
+  wrong:
+    a: "Staying on On-Demand ml.g5 instances leaves both Inferentia hardware savings and Savings Plan discounts unused."
+    b: "ml.p4d.24xlarge is an expensive 8-GPU distributed training instance, heavily overprovisioned for steady embedding inference."
+    c: "Managed Spot Training applies to training jobs with checkpointing, not real-time persistent inference endpoints."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+    title: "Deploy models for inference"
+    checked: 2026-12-30
+    expect: ["ml infrastructure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

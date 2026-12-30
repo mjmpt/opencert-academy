@@ -1,0 +1,31 @@
+id: mla2-q-0055
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A checkout recommendation model serves 4,000 requests per second. During endpoint updates, the team needs to shift 10 percent of traffic to the new model fleet first, watch error rates and latency for 15 minutes, and roll back automatically if errors spike."
+question: "Which SageMaker deployment guardrail strategy provides automated traffic shifting and rollback?"
+options:
+  - { id: a, text: "All-at-once endpoint replacement with zero CloudWatch alarms" }
+  - { id: b, text: "Blue/green canary traffic shifting (DeploymentConfig) paired with CloudWatch AutoRollbackConfiguration alarms" }
+  - { id: c, text: "Delete the existing endpoint before creating the new endpoint config" }
+  - { id: d, text: "Use Batch Transform to overwrite the live HTTPS endpoint" }
+answer: [b]
+explanation:
+  correct: "SageMaker blue/green deployment guardrails with canary traffic shifting route a small initial slice (such as 10 percent) to the green fleet and trigger AutoRollbackConfiguration automatically if configured CloudWatch alarms enter ALARM state."
+  wrong:
+    a: "All-at-once replacement with no alarms exposes 100 percent of checkout traffic without automated rollback."
+    c: "Deleting the endpoint causes total service downtime."
+    d: "Batch Transform processes offline datasets and cannot replace live HTTPS traffic shifting."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+    title: "Deploy models for inference"
+    checked: 2026-12-30
+    expect: ["model deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

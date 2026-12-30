@@ -1,0 +1,20 @@
+id: ghs-q-0061
+exam: github-advanced-security
+lang: ja
+scenario: プラットフォームセキュリティリードが、コードがマージされる前の開発者ワークフローへ、エンジニアリング組織がどれだけ効果的にセキュリティをシフトレフトできているかを評価したいと考えています。
+question: コードや依存関係が保護されたブランチに入る直前に機能する GitHub コントロールの 3 つ組はどれですか？
+options:
+- id: a
+  text: 月次の SBOM エクスポート、四半期ごとの Security Overview CSV、およびリリース後のペネトレーションテスト。
+- id: b
+  text: git push 時の push protection、pull request 時の dependency review、および CodeQL の pull request スキャン。
+- id: c
+  text: Issue テンプレート、リポジトリ Wiki、およびリリースタグの署名のみ。
+- id: d
+  text: 非アクティブなリポジトリのアーカイブとブランチ保護の削除。
+explanation:
+  correct: push protection はコミットが GitHub に到達する前にシークレットをブロックし、dependency review は pull request 内の安全でないまたは許可されていないパッケージを検出し、CodeQL PR スキャンはマージ前にコードの欠陥を検出します。
+  wrong:
+    a: リリース後の監査や定期的なエクスポートは、コードがすでに取り込まれた後の事後チェックです。
+    c: Wiki や Issue テンプレートは、マージ前にコミット、パッケージ、コード diff を解析しません。
+    d: ブランチ保護を削除すると、マージ前の強制が弱まります。

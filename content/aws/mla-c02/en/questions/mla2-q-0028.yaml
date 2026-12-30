@@ -1,0 +1,31 @@
+id: mla2-q-0028
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data scientist wrote a custom PyTorch tabular network with two extra pip dependencies (polars and timm) and wants to run distributed training on SageMaker GPU instances without building and maintaining a custom Dockerfile in ECR."
+question: "Which SageMaker AI training configuration runs the custom code with minimal container overhead?"
+options:
+  - { id: a, text: "Package the Python script inside an AWS Glue crawler" }
+  - { id: b, text: "Build an Ubuntu base Docker image manually and recompile CUDA drivers" }
+  - { id: c, text: "Execute training inside an AWS Lambda function with a 15-minute timeout" }
+  - { id: d, text: "Use a SageMaker PyTorch Estimator in script mode specifying entry_point, source_dir, and requirements.txt" }
+answer: [d]
+explanation:
+  correct: "SageMaker AI script mode uses AWS Deep Learning Containers with your entry_point script and source_dir containing requirements.txt so extra packages install automatically without managing custom Dockerfiles."
+  wrong:
+    a: "Glue crawlers catalog schemas and do not execute PyTorch GPU training loops."
+    b: "Building custom CUDA containers manually violates the requirement to avoid maintaining custom Dockerfiles."
+    c: "AWS Lambda lacks GPU training support and enforces a 15-minute execution limit."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+    title: "What is Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

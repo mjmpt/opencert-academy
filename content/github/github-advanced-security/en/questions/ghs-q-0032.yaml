@@ -1,0 +1,46 @@
+id: ghs-q-0032
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise compliance policy forbids merging any pull request that introduces a GPL-3.0 licensed package
+  or any dependency with a high-severity CVE.
+question: How should the repository enforce this policy automatically before merge?
+options:
+- id: a
+  text: Enable Dependabot version updates with a monthly schedule in `dependabot.yml`.
+- id: b
+  text: Run `codeql-analysis.yml` with the `security-extended` query suite only.
+- id: c
+  text: Export an SPDX SBOM once a week after code merges to `main`.
+- id: d
+  text: Configure the `dependency-review-action` in GitHub Actions and require that status check before merging.
+answer:
+- d
+explanation:
+  correct: The dependency review action (`actions/dependency-review-action`) evaluates pull request dependency diffs
+    for vulnerability severity and disallowed licenses, failing the workflow check to block non-compliant merges
+    when required.
+  wrong:
+    a: Dependabot version updates raise scheduled PRs to keep packages current rather than gating incoming developer
+      PRs by license.
+    b: CodeQL analyzes source code patterns, not package license compliance in manifests.
+    c: Weekly post-merge SBOM exports do not prevent risky dependencies from merging.
+sources:
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

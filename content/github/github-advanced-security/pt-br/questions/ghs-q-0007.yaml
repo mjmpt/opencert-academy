@@ -1,0 +1,30 @@
+id: ghs-q-0007
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma nova engenheira de DevSecOps está revisando a aba Security de um repositório ativo que tem
+  CodeQL, Dependabot e secret scanning habilitados.
+question: Qual mecanismo de detecção corresponde corretamente a cada tipo de alerta?
+options:
+- id: a
+  text: Code scanning detecta falhas no código, Dependabot alerts detectam pacotes vulneráveis e secret
+    scanning detecta credenciais expostas.
+- id: b
+  text: Dependabot alerts varrem o histórico de commits em busca de chaves de API, enquanto secret scanning
+    verifica lockfiles do npm.
+- id: c
+  text: Code scanning verifica licenças SPDX, enquanto Dependabot alerts executam consultas de fluxo de
+    dados do CodeQL.
+- id: d
+  text: Secret scanning constrói o dependency graph, enquanto code scanning monitora comentários de issues
+    em busca de senhas.
+explanation:
+  correct: 'Cada detector do GitHub tem um escopo distinto: o code scanning analisa o código em busca
+    de vulnerabilidades e erros, os Dependabot alerts cruzam o dependency graph com avisos conhecidos
+    e o secret scanning encontra credenciais no histórico do Git, em issues e em pull requests.'
+  wrong:
+    b: Essas responsabilidades estão invertidas; o secret scanning verifica credenciais no histórico do
+      Git, enquanto o Dependabot verifica pacotes.
+    c: O Dependency Review e o dependency graph exibem dados de licença, enquanto o CodeQL pertence ao
+      code scanning.
+    d: O secret scanning varre comentários de issues e pull requests em busca de segredos, enquanto o
+      dependency graph mapeia pacotes.

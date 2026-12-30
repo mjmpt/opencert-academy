@@ -1,0 +1,20 @@
+id: ghs-q-0065
+exam: github-advanced-security
+lang: ja
+scenario: ハイブリッド構成の企業が、GitHub Enterprise Cloud (GHEC) と、エアギャップ環境内のセルフホスト型 GitHub Enterprise Server (GHES) インスタンスの両方を運用しています。
+question: チームが GHEC と GHES の間で計画しておくべき管理上の違いは何ですか？
+options:
+- id: a
+  text: GHES は、エンタープライズ同期や接続設定なしでクラウドホストの GitHub Advisory Database 更新を自動的に受信する。
+- id: b
+  text: GHES では、管理者がセルフホスト Actions ランナー、CodeQL バンドルの同期、およびオフライン環境向けの GitHub Connect またはアドバイザリ同期を管理する必要があるのに対し、GHEC はマネージドクラウドインフラストラクチャを使用する。
+- id: c
+  text: GHEC は Secret Protection や CodeQL default setup をサポートしていない。
+- id: d
+  text: GHES は SARIF アップロードと Dependabot を完全に無効化する。
+explanation:
+  correct: GHEC は GitHub-hosted インフラストラクチャとクラウドマネージドサービスを自動的に実行するのに対し、GHES では管理者が Actions ランナーのプロビジョニング、CodeQL やアドバイザリ更新の同期（GitHub Connect またはオフラインバンドル経由）、およびプラットフォーム固有の機能利用可否の把握を行う必要があります。
+  wrong:
+    a: エアギャップ環境の GHES デプロイでは、GitHub Connect または手動の同期バンドルなしにクラウドのアドバイザリを取得できません。
+    c: GHEC は Secret Protection と CodeQL default setup を完全にサポートしています。
+    d: GHES はエンタープライズ管理者が設定すれば SARIF code scanning と Dependabot をサポートします。

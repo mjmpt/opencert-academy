@@ -1,0 +1,47 @@
+id: ghs-q-0067
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization owner builds a custom security configuration to enable GitHub Secret Protection, GitHub
+  Code Security, and Dependency graph across private repositories.
+question: What licensing impact must the owner consider when applying Code Security or Secret Protection settings
+  in that configuration to private or internal repositories?
+options:
+- id: a
+  text: Enabling those features on private and internal repositories consumes GitHub Code Security or Secret Protection
+    licenses (or usage-based billing).
+- id: b
+  text: Applying a custom configuration makes all private repositories free from Advanced Security licensing.
+- id: c
+  text: Custom security configurations only apply to public repositories.
+- id: d
+  text: Dependency graph alone consumes a Secret Protection license.
+answer:
+- a
+explanation:
+  correct: GitHub documentation notes that including GitHub Code Security or GitHub Secret Protection features in
+    a custom configuration incurs usage costs or requires Advanced Security licenses when applied to private and
+    internal repositories.
+  wrong:
+    b: Security configurations automate enablement and do not waive product licensing.
+    c: Configurations apply across public, private, and internal repositories.
+    d: The dependency graph is included in all GitHub plans without an Advanced Security license.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

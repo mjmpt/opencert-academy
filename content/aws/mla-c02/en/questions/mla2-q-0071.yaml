@@ -1,0 +1,36 @@
+id: mla2-q-0071
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An AI platform spends 60,000 USD per month running a single large frontier FM on Amazon Bedrock for every workload: simple FAQ routing, overnight summarization of 100,000 tickets, and interactive coding help sharing a large static API spec."
+question: "Which two optimizations reduce FM production inference spend without hurting user quality? (Select TWO.)"
+options:
+  - { id: a, text: "Send the entire 100,000-ticket overnight workload as synchronous real-time calls without Prompt Caching" }
+  - { id: b, text: "Route simple FAQ classification to a smaller or distilled Bedrock student model and reserve the frontier model for complex reasoning" }
+  - { id: c, text: "Purchase Provisioned Throughput for the frontier model at 3x peak capacity for all three workloads" }
+  - { id: d, text: "Increase temperature to 1.0 to shorten generated outputs" }
+  - { id: e, text: "Use Amazon Bedrock Batch Inference for the overnight ticket summarization and enable Prompt Caching on the static coding API spec" }
+answer: [b, e]
+explanation:
+  correct: "Model routing/distillation moves simple classification to smaller cheaper models, while Batch Inference discounts offline overnight summarization and Prompt Caching cuts repeated static prefix token charges in interactive coding sessions."
+  wrong:
+    a: "Synchronous loops without caching pay maximum token prices for both workloads."
+    c: "Overprovisioning dedicated throughput for 3x peak leaves expensive capacity idle and wastes budget."
+    d: "Temperature controls randomness rather than reliably shortening output length or lowering token rates."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+    title: "Customize a model with distillation in Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["cost-efficient model"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+    title: "Prompt caching for faster model inference"
+    checked: 2026-12-30
+    expect: ["prompt caching"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: mla2-q-0062
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An e-commerce search team wants to verify whether a new reranking model increases add-to-cart conversions compared to the current production model before cutting over 100 percent of shoppers."
+question: "Which production testing setup measures live business impact across both models simultaneously?"
+options:
+  - { id: a, text: "Deploy the new model to an isolated dev account with synthetic traffic only" }
+  - { id: b, text: "Run offline RMSE evaluation on historical clicks from two years ago" }
+  - { id: c, text: "Configure two SageMaker production variants in one endpoint config with weighted traffic splitting (for example 90/10) and log conversion KPIs per VariantName" }
+  - { id: d, text: "Replace the existing production model completely and disable CloudWatch metrics" }
+answer: [c]
+explanation:
+  correct: "Configuring multiple production variants in a SageMaker endpoint splits live user traffic by InitialVariantWeight (such as 90 percent control, 10 percent treatment) so downstream analytics can compare conversion rates cleanly via A/B testing."
+  wrong:
+    a: "Synthetic dev traffic cannot measure real shopper add-to-cart conversion lift."
+    b: "Offline two-year-old metrics do not reflect current user preferences or live ranking feedback loops."
+    d: "Replacing 100 percent without comparison or metrics prevents controlled A/B hypothesis testing."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+    title: "Deploy models for inference"
+    checked: 2026-12-30
+    expect: ["sagemaker ai inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,30 @@
+id: ghs-q-0005
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma revisão de resposta a incidentes revela que um desenvolvedor colou acidentalmente uma chave
+  de API de nuvem dentro de uma string de consulta SQL em um pull request que também introduziu uma falha
+  de injeção de SQL.
+question: Como o GitHub Secret Protection e o GitHub Code Security se complementam nesse pull request?
+options:
+- id: a
+  text: O Code Security bloqueia o git push localmente, enquanto o Secret Protection reescreve a consulta
+    SQL vulnerável.
+- id: b
+  text: O Secret Protection detecta e bloqueia o vazamento da credencial, enquanto o Code Security detecta
+    a falha de injeção de SQL.
+- id: c
+  text: O Secret Protection interpreta o arquivo SARIF, enquanto o Code Security revoga a chave de API
+    de nuvem.
+- id: d
+  text: Ambos os produtos executam consultas de taint idênticas do CodeQL e mesclam seus alertas em um
+    único alerta de segredo.
+explanation:
+  correct: O Secret Protection atua sobre credenciais codificadas diretamente por meio de secret scanning
+    e push protection, enquanto o Code Security analisa o código-fonte com o CodeQL ou ferramentas de
+    terceiros para identificar falhas como injeção de SQL.
+  wrong:
+    a: O push protection pertence ao Secret Protection, e o Code Security não remedia segredos diretamente.
+    c: O processamento de SARIF pertence ao code scanning no Code Security, e o GitHub apenas notifica
+      parceiros em vez de o Code Security revogar chaves.
+    d: O secret scanning usa correspondência de padrões e programas de parceiros, e não consultas de taint
+      do CodeQL.

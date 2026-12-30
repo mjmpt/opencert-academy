@@ -1,0 +1,31 @@
+id: mla2-q-0015
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A nightly AWS Glue pipeline feeds customer demographics into SageMaker training. Last week, an upstream schema bug set account_age to negative numbers and left region null in 40 percent of rows, silently corrupting the model."
+question: "Which managed feature lets the engineer define declarative rules to validate data and fail the pipeline automatically when thresholds break?"
+options:
+  - { id: a, text: "AWS CloudTrail data event logging" }
+  - { id: b, text: "AWS Glue Data Quality using Data Quality Definition Language (DQDL) rules" }
+  - { id: c, text: "Amazon SageMaker Serverless Inference" }
+  - { id: d, text: "Amazon Bedrock Prompt Caching" }
+answer: [b]
+explanation:
+  correct: "AWS Glue Data Quality uses DQDL rules (such as IsComplete and ColumnValues) inline inside Glue ETL jobs or on the Data Catalog to measure completeness and range constraints and fail jobs when rules fail."
+  wrong:
+    a: "CloudTrail records API control and data access events, not column-level statistical data validation."
+    c: "Serverless Inference hosts trained models for prediction rather than validating ETL datasets."
+    d: "Prompt Caching reduces latency and token costs for repeated LLM prefixes."
+sources:
+  - url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+    title: "AWS Glue Data Quality"
+    checked: 2026-12-30
+    expect: ["data quality definition language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

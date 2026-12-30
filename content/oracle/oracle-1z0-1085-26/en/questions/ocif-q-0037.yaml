@@ -1,0 +1,36 @@
+id: ocif-q-0037
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A company runs applications in both Tokyo and Frankfurt for its Finance department and wants
+  unified access policies and separated billing visibility for that department.
+question: >
+  How do OCI compartments handle multi-region resources for access control and organization?
+options:
+  - { id: a, text: "A separate compartment must be created inside each individual availability domain." }
+  - { id: b, text: "Compartments lock all contained resources into a single OCI region permanently." }
+  - { id: c, text: "Only Object Storage buckets can be placed inside compartments." }
+  - { id: d, text: "Compartments are logical cross-region boundaries that group resources for access control and organization." }
+answer: [d]
+explanation:
+  correct: >
+    Compartments are logical global boundaries across regions in a tenancy, allowing teams to
+    organize resources from multiple regions under unified IAM policies and cost tracking.
+  wrong:
+    a: "Compartments are not confined to a single availability domain."
+    b: "Resources from multiple OCI regions can reside within the same logical compartment."
+    c: "Compute instances, VCNs, block volumes, databases, and buckets all reside in compartments."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/overview.htm
+    title: "Overview of Identity and Access Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of identity and access management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

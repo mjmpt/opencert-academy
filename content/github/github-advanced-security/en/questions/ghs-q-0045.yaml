@@ -1,0 +1,51 @@
+id: ghs-q-0045
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer runs both CodeQL and an internal linter on the same repository, and notices that uploading
+  the linter's SARIF overwrites CodeQL alerts in the UI.
+question: What caused the overwrite, and how do you separate alerts from multiple tools or build configurations?
+options:
+- id: a
+  text: GitHub allows only one code scanning alert per repository across all tools.
+- id: b
+  text: Both uploads shared the same SARIF category; assigning a unique `category` or `automationDetails.id` per
+    tool keeps alert sets separate.
+- id: c
+  text: 'CodeQL alerts always overwrite third-party alerts unless `status: retired` is set.'
+- id: d
+  text: The repository must be split into two repositories because SARIF 2.1.0 lacks tool metadata.
+answer:
+- b
+explanation:
+  correct: Code scanning tracks results by analysis category (`category` input in `upload-sarif` or `runs[].automationDetails.id`
+    in SARIF). When multiple configurations share the same category for a commit, newer uploads replace older ones
+    for that category.
+  wrong:
+    a: Repositories can hold alerts from multiple tools and categories simultaneously.
+    c: 'There is no `status: retired` flag on SARIF uploads; category separation prevents overwrites.'
+    d: SARIF 2.1.0 explicitly supports tool driver metadata and `automationDetails.id` categories.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning
+  title: SARIF support for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - supported subset of sarif 2.1.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,27 @@
+id: ghs-q-0052
+exam: github-advanced-security
+lang: es
+scenario: Un responsable de seguridad quiere que los equipos de ingeniería de 30 repositorios remedien
+  todas las alertas abiertas de CodeQL de gravedad alta por cross-site scripting (XSS) antes de que termine
+  el sprint.
+question: ¿Qué función de GitHub permite al responsable de seguridad agrupar esas alertas específicas
+  con una fecha límite y seguir el progreso del equipo?
+options:
+- id: a
+  text: Grupos de actualización de versiones de Dependabot en `.github/dependabot.yml`.
+- id: b
+  text: Dry runs de custom patterns de secret scanning.
+- id: c
+  text: Descargas de SBOM SPDX del repositorio.
+- id: d
+  text: Security campaigns creadas desde Security Overview.
+explanation:
+  correct: Las security campaigns permiten a los líderes de seguridad agrupar alertas filtradas de code
+    scanning o de secretos entre repositorios, asignar responsables, fijar fechas límite y seguir el cierre
+    de la remediación en colaboración con los desarrolladores.
+  wrong:
+    a: '`dependabot.yml` gestiona PRs de actualización de paquetes en lugar de campañas de alertas de
+      CodeQL entre repositorios.'
+    b: Los dry runs de patrones personalizados prueban expresiones regulares de secretos antes de publicar.
+    c: Las exportaciones SBOM documentan dependencias en lugar de coordinar sprints de remediación de
+      XSS.

@@ -1,0 +1,31 @@
+id: mla2-q-0038
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A payment risk team wants to validate a newly trained fraud model against real production traffic latency and score distributions for 72 hours before allowing its predictions to block any customer transactions."
+question: "Which SageMaker deployment testing pattern meets this requirement with zero customer impact?"
+options:
+  - { id: a, text: "Route 25 percent of live customer decisions directly to the new model using an A/B production variant" }
+  - { id: b, text: "Replace the production endpoint immediately and inspect logs next week" }
+  - { id: c, text: "Deploy the candidate model as a SageMaker shadow variant alongside the production variant" }
+  - { id: d, text: "Run Batch Transform on last year's static dataset" }
+answer: [c]
+explanation:
+  correct: "A SageMaker shadow variant receives a mirrored copy of live inference requests asynchronously, logging predictions and latency for comparison while returning only the production variant's response to callers."
+  wrong:
+    a: "An A/B production variant actively serves 25 percent of customers with the unvalidated candidate model."
+    b: "Replacing production immediately exposes 100 percent of customers to potential regressions."
+    d: "Batch Transform on old static data cannot verify live production latency or current traffic distributions."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+    title: "Deploy models for inference"
+    checked: 2026-12-30
+    expect: ["sagemaker ai inference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

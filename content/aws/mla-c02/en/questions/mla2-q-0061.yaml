@@ -1,0 +1,31 @@
+id: mla2-q-0061
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A multi-step customer-refund agent built on Amazon Bedrock occasionally truncates streaming responses, hangs during third-party tool calls, or fails coordination handoffs between sub-tasks. Standard API gateway logs show only a single 500 error without step-level context."
+question: "Which tool traces each agent reasoning step, tool call, and failure point in production?"
+options:
+  - { id: a, text: "AWS CodeCommit repository history" }
+  - { id: b, text: "Amazon Bedrock AgentCore Observability" }
+  - { id: c, text: "Amazon S3 Glacier vault lock" }
+  - { id: d, text: "Amazon OpenSearch k-NN index stats" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock AgentCore Observability provides step-by-step tracing, telemetry, metrics, and audit logging across agent workflows so teams can pinpoint tool failures, truncated streaming, and coordination bottlenecks."
+  wrong:
+    a: "CodeCommit tracks Git source commits rather than runtime agent traces."
+    c: "S3 Glacier vault lock enforces archive compliance retention, not agent tracing."
+    d: "OpenSearch k-NN stats report vector index health without tracing multi-step agent tool invocations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+    title: "Observability, audit logging, and tracing for your agents"
+    checked: 2026-12-30
+    expect: ["agentcore observability", "tracing and telemetry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

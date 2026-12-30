@@ -1,0 +1,50 @@
+id: ghs-q-0024
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization wants to roll out a new custom secret pattern for internal JWT signing keys without immediately
+  flooding teams with false-positive alerts or breaking developer pushes.
+question: Which workflow safely validates a custom pattern before full enforcement?
+options:
+- id: a
+  text: Enable push protection on the pattern immediately at the enterprise level and monitor Slack complaints.
+- id: b
+  text: Run `codeql database create` locally with the regex inside a SARIF output file.
+- id: c
+  text: Add the regex to `.gitignore` so only untracked files are scanned.
+- id: d
+  text: Perform a dry run in the custom pattern editor to inspect matches across selected repositories before publishing
+    and enabling push protection.
+answer:
+- d
+explanation:
+  correct: The custom pattern workflow supports testing with sample strings and running a dry run across target
+    repositories to inspect match accuracy and tune false positives before publishing alerts or enabling push protection.
+  wrong:
+    a: Enabling push protection immediately risks blocking legitimate workflows on noisy patterns.
+    b: CodeQL database creation does not test Secret Protection custom regex patterns.
+    c: '`.gitignore` excludes untracked files from Git commits and does not configure secret scanning exclusions.'
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/custom-patterns/defining-custom-patterns-for-secret-scanning
+  title: Defining custom patterns for secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - defining custom patterns with regular expressions
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

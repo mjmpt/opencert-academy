@@ -1,0 +1,26 @@
+id: ghs-q-0047
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma engenheira de segurança quer que o CodeQL exiba regras de segurança experimentais e de menor
+  confiança adicionais além do conjunto de regras padrão de alta precisão em um serviço crítico de autenticação.
+question: Qual alteração de configuração habilita uma cobertura mais ampla de regras do CodeQL?
+options:
+- id: a
+  text: Configurar a opção `queries` para usar a suíte `security-extended` (ou `security-and-quality`)
+    em vez da suíte padrão.
+- id: b
+  text: 'Habilitar `versioning-strategy: increase` do Dependabot em `dependabot.yml`.'
+- id: c
+  text: 'Definir `permissions: contents: write` no job do workflow do CodeQL.'
+- id: d
+  text: Trocar de SARIF 2.1.0 para exportação JSON SPDX.
+explanation:
+  correct: 'Definir `queries: security-extended` (ou `security-and-quality`) no workflow ou configuração
+    do CodeQL expande a análise além das consultas padrão de alta precisão para capturar padrões de segurança
+    adicionais.'
+  wrong:
+    b: Estratégias de versionamento do Dependabot se aplicam a PRs de atualização de pacotes, não a suítes
+      de consultas do CodeQL.
+    c: 'Conceder `contents: write` aumenta o privilégio do job sem necessidade e não altera suítes de
+      consultas.'
+    d: SPDX é um formato de SBOM, não uma configuração de consultas do CodeQL.

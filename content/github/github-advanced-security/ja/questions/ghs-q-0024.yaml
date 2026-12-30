@@ -1,0 +1,20 @@
+id: ghs-q-0024
+exam: github-advanced-security
+lang: ja
+scenario: ある組織が、誤検出のアラートをチームに大量発生させたり開発者のプッシュを止めたりすることなく、内部 JWT 署名キー向けの新しいカスタムシークレットパターンを展開したいと考えています。
+question: 完全な強制適用前にカスタムパターンを安全に検証するワークフローはどれですか？
+options:
+- id: a
+  text: エンタープライズレベルでそのパターンの push protection を即座に有効にし、Slack での苦情を監視する。
+- id: b
+  text: SARIF 出力ファイル内に正規表現を含めてローカルで `codeql database create` を実行する。
+- id: c
+  text: 未追跡ファイルのみがスキャンされるよう、正規表現を `.gitignore` に追加する。
+- id: d
+  text: 公開および push protection の有効化を行う前に、カスタムパターンエディターでドライランを実行して選択したリポジトリ全体の一致結果を確認する。
+explanation:
+  correct: カスタムパターンのワークフローでは、サンプル文字列でのテストや対象リポジトリ全体でのドライラン実行をサポートしており、アラートの公開や push protection の有効化を行う前に一致精度を検査して誤検出を調整できます。
+  wrong:
+    a: 即座に push protection を有効にすると、ノイズの多いパターンによって正当なワークフローがブロックされるリスクがあります。
+    b: CodeQL データベースの作成では、Secret Protection のカスタム正規表現パターンをテストできません。
+    c: '`.gitignore` は Git コミットから未追跡ファイルを除外するものであり、secret scanning の除外設定を行うものではありません。'

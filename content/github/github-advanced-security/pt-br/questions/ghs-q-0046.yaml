@@ -1,0 +1,25 @@
+id: ghs-q-0046
+exam: github-advanced-security
+lang: pt-br
+scenario: Um workflow do CodeQL em um repositório Java grande ocasionalmente atinge o tempo limite durante
+  `autobuild` porque um submódulo compila ferramentas de documentação desnecessárias.
+question: Como a equipe pode otimizar o workflow avançado do CodeQL para manter os tempos de build previsíveis?
+options:
+- id: a
+  text: Remover `github/codeql-action/analyze` do workflow.
+- id: b
+  text: Mudar a visibilidade do repositório para pública para que os tempos limite aumentem para 24 horas.
+- id: c
+  text: Substituir `autobuild` por comandos de build explícitos visando apenas os módulos-fonte necessários,
+    ou configurar exclusões de caminho e seleção de consultas.
+- id: d
+  text: Desabilitar gatilhos de pull request e executar o CodeQL uma vez por ano.
+explanation:
+  correct: Na advanced setup, substituir `autobuild` por etapas explícitas de build (ou usar `paths-ignore`
+    e suítes de consultas ajustadas) evita compilar alvos irrelevantes e otimiza o tempo de execução da
+    varredura.
+  wrong:
+    a: Remover `analyze` deixa de gerar qualquer alerta de code scanning.
+    b: Mudar um repositório privado para público expõe código proprietário e não é uma correção válida
+      de desempenho.
+    d: Executar varreduras uma vez por ano compromete a detecção contínua de segurança antes do merge.

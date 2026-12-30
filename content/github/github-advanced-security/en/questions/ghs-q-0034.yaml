@@ -1,0 +1,50 @@
+id: ghs-q-0034
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintainer sets up `.github/dependabot.yml` for version updates and wonders whether its schedule settings
+  prevent Dependabot security updates from opening emergency PRs.
+question: How do `.github/dependabot.yml` version update schedules interact with Dependabot security alerts?
+options:
+- id: a
+  text: Dependabot security updates wait until the next monthly version update window defined in `dependabot.yml`.
+- id: b
+  text: Adding `dependabot.yml` disables Dependabot security alerts across the repository.
+- id: c
+  text: Dependabot security alerts operate independently of `dependabot.yml` schedules and still trigger security
+    updates when vulnerabilities appear.
+- id: d
+  text: Security updates only run if `package-ecosystem` is omitted from `dependabot.yml`.
+answer:
+- c
+explanation:
+  correct: GitHub documentation notes there is no blocking dependency between `dependabot.yml` version update schedules
+    and Dependabot security alerts; security alerts and security updates respond to vulnerability disclosures independently.
+  wrong:
+    a: Security updates are triggered by new vulnerability alerts rather than waiting for monthly version schedules.
+    b: '`dependabot.yml` does not disable Dependabot alerts.'
+    d: '`package-ecosystem` is required for valid `dependabot.yml` entries and does not suppress security updates.'
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates
+  title: Dependabot version updates (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - dependabot.yml configuration file
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
+  title: Dependabot security updates (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - raising pull requests with security updates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

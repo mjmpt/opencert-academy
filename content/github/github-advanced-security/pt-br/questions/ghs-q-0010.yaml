@@ -1,0 +1,26 @@
+id: ghs-q-0010
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma líder de conformidade pergunta quem pode ignorar um bloqueio de push protection por padrão
+  quando o delegated bypass está configurado em um repositório da organização.
+question: Quais funções internas sempre têm permissão para fazer bypass do push protection?
+options:
+- id: a
+  text: Qualquer pessoa usuária com acesso de leitura ao repositório que abra uma issue.
+- id: b
+  text: Colaboradores externos que tenham recebido apenas permissão de triage.
+- id: c
+  text: Organization owners e pessoas usuárias ou equipes com a função de security manager.
+- id: d
+  text: Bots do Dependabot e do GitHub Actions em todos os repositórios da empresa.
+explanation:
+  correct: Organization owners e security managers sempre têm privilégios de bypass no delegated bypass,
+    junto com quaisquer equipes, funções ou funções personalizadas adicionadas explicitamente à lista
+    de bypass.
+  wrong:
+    a: Pessoas usuárias com acesso somente de leitura não podem enviar commits nem fazer bypass do push
+      protection.
+    b: Colaboradores com permissão de triage não podem enviar código nem aprovar bypass de segredos, a
+      menos que recebam funções explícitas de bypass.
+    d: Bots de automação exigem isenções explícitas ou configuração de bypass, e não recebem bypass automático
+      por padrão.

@@ -1,0 +1,45 @@
+id: ghs-q-0040
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team with 15 Python and JavaScript repositories wants to enable CodeQL quickly with minimal workflow
+  YAML maintenance.
+question: Which CodeQL setup option automatically detects languages, chooses a query suite, and manages workflow
+  execution?
+options:
+- id: a
+  text: External CI CodeQL CLI bundle installation.
+- id: b
+  text: Manual SARIF generation via custom shell scripts.
+- id: c
+  text: Advanced setup with a hand-authored `.github/workflows/codeql-analysis.yml` file.
+- id: d
+  text: Default setup for code scanning.
+answer:
+- d
+explanation:
+  correct: Default setup automatically detects supported languages in the repository, selects the query suite and
+    trigger events, and runs CodeQL via GitHub Actions without maintaining a workflow YAML file.
+  wrong:
+    a: External CI CLI requires configuring runners and uploading SARIF manually.
+    b: Manual SARIF scripting is far more complex than default setup.
+    c: Advanced setup generates a customizable workflow file in `.github/workflows/` that the team maintains.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

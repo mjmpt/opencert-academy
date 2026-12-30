@@ -1,0 +1,20 @@
+id: ghs-q-0007
+exam: github-advanced-security
+lang: ko
+scenario: 신입 DevSecOps 엔지니어가 CodeQL, Dependabot, secret scanning이 모두 활성화된 활성 repository의 Security tab을 검토하고 있습니다.
+question: 각 알림 유형에 맞는 탐지 메커니즘을 올바르게 짝지은 것은 무엇입니까?
+options:
+- id: a
+  text: code scanning은 코드 결함을 탐지하고, Dependabot alerts는 취약한 패키지를 탐지하며, secret scanning은 노출된 자격 증명을 탐지합니다.
+- id: b
+  text: Dependabot alerts는 커밋 히스토리에서 API 키를 스캔하고, secret scanning은 npm lockfile을 검사합니다.
+- id: c
+  text: code scanning은 SPDX 라이선스를 검사하고, Dependabot alerts는 CodeQL 데이터 흐름 쿼리를 실행합니다.
+- id: d
+  text: secret scanning은 dependency graph를 구축하고, code scanning은 issue 댓글에서 비밀번호를 감시합니다.
+explanation:
+  correct: 각 GitHub 탐지기는 고유한 범위를 가집니다. code scanning은 취약점과 오류를 찾기 위해 코드를 분석하고, Dependabot alerts는 dependency graph를 알려진 권고(advisory)와 대조하며, secret scanning은 git 히스토리, issue, pull request에서 자격 증명을 찾습니다.
+  wrong:
+    b: 역할이 뒤바뀌었습니다. secret scanning이 git 히스토리에서 자격 증명을 확인하고 Dependabot이 패키지를 검사합니다.
+    c: Dependency Review와 dependency graph가 라이선스 데이터를 제공하며, CodeQL은 code scanning에 속합니다.
+    d: secret scanning이 issue와 pull request 댓글에서 시크릿을 찾고, dependency graph가 패키지를 매핑합니다.

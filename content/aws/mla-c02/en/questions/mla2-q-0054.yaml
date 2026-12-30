@@ -1,0 +1,35 @@
+id: mla2-q-0054
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A governance policy mandates that newly trained models register in SageMaker Model Registry with status PendingManualApproval. Only when a lead ML engineer changes the status to Approved should AWS CodePipeline automatically trigger staging and production deployment."
+question: "Which event-driven integration connects Model Registry approval to AWS CodePipeline?"
+options:
+  - { id: a, text: "Create an Amazon EventBridge rule matching SageMaker Model Package State Change events with ModelApprovalStatus equal to Approved targeting CodePipeline" }
+  - { id: b, text: "Poll Model Registry every 10 seconds from inside the inference container" }
+  - { id: c, text: "Grant developers SSH root access to production endpoint hosts" }
+  - { id: d, text: "Store the approval flag inside an unversioned S3 text file read by Glue" }
+answer: [a]
+explanation:
+  correct: "SageMaker Model Registry emits a Model Package State Change event to Amazon EventBridge whenever ModelApprovalStatus changes; an EventBridge rule filtering on Approved triggers AWS CodePipeline automatically."
+  wrong:
+    b: "Polling from inside inference containers wastes resources and cannot orchestrate external CI/CD deployments."
+    c: "Production SageMaker endpoints do not allow SSH deployment workflows."
+    d: "Using an unversioned text file bypasses Model Registry audit trails and event-driven triggers."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+    title: "Model Registration Deployment with Model Registry"
+    checked: 2026-12-30
+    expect: ["model registry"]
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+    title: "What is AWS CodePipeline"
+    checked: 2026-12-30
+    expect: ["continuous delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

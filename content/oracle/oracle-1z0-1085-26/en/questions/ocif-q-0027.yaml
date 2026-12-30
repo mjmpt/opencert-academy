@@ -1,0 +1,42 @@
+id: ocif-q-0027
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A startup CTO is reviewing security responsibilities before launching customer workloads on
+  OCI.
+question: >
+  Under the OCI shared security model, how are security responsibilities divided between
+  Oracle and the customer?
+options:
+  - { id: a, text: "Oracle secures the underlying physical infrastructure and cloud platform, while customers configure IAM, networks, data protection, and workloads." }
+  - { id: b, text: "Oracle manages all customer IAM policies and application code, while customers manage data center physical locks." }
+  - { id: c, text: "Customers secure physical server racks and cooling, while Oracle patches guest application frameworks." }
+  - { id: d, text: "Oracle assumes full responsibility for public bucket permissions and firewall rules created by tenant admins." }
+answer: [a]
+explanation:
+  correct: >
+    Oracle operates verifiably secure physical infrastructure and platform services, while
+    customers are responsible for securely configuring IAM, VCN rules, encryption options, and
+    workloads inside their tenancy.
+  wrong:
+    b: "Oracle manages data center physical security, and customers manage their own IAM policies and application code."
+    c: "Customers do not manage Oracle's physical data center racks or cooling."
+    d: "Customers must configure resource permissions, security rules, and bucket visibility responsibly."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security.htm
+    title: "Security (Oracle)"
+    checked: 2026-12-30
+    expect: ["learn about cloud security"]
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security_overview.htm
+    title: "Security Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["security overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

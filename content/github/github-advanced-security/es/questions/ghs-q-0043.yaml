@@ -1,0 +1,27 @@
+id: ghs-q-0043
+exam: github-advanced-security
+lang: es
+scenario: Un desarrollador abre una alerta de seguimiento de contaminación (taint-tracking) de CodeQL
+  por inyección de comandos en un manejador de rutas de Express.
+question: ¿Qué ayuda a verificar al desarrollador la ruta de flujo de datos (`Show paths`) en la vista
+  de la alerta?
+options:
+- id: a
+  text: Cómo fluye la entrada de usuario no confiable desde un origen a través de pasos intermedios hasta
+    el sumidero peligroso.
+- id: b
+  text: Qué mantenedor de npm publicó el paquete Express en el registro.
+- id: c
+  text: Si el token de acceso personal del desarrollador sigue activo.
+- id: d
+  text: Cuántos repositorios de la organización utilizan la misma licencia MIT.
+explanation:
+  correct: Las consultas de ruta de CodeQL trazan el flujo de datos desde orígenes no confiables a través
+    de pasos de propagación hasta sumideros sensibles para la seguridad, ayudando a confirmar la explotabilidad
+    e identificar dónde sanear o validar la entrada.
+  wrong:
+    b: La autoría de paquetes son metadatos ajenos a las rutas de contaminación dentro del código.
+    c: Las comprobaciones de validez de tokens pertenecen a Secret Protection, no a las alertas de flujo
+      de datos de CodeQL.
+    d: Los recuentos de licencias provienen de la información de dependencias, no del análisis de rutas
+      de CodeQL.

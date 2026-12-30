@@ -1,0 +1,38 @@
+id: ocif-q-0008
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A database team replicates synchronous writes between two availability domains inside the
+  same OCI region and sends nightly backups to a second OCI region.
+question: >
+  What network and security behavior applies to traffic between availability domains and
+  between regions?
+options:
+  - { id: a, text: "Inter-AD traffic uses public internet paths and remains unencrypted by default." }
+  - { id: b, text: "Availability domains inside a region connect only through customer-managed VPN tunnels." }
+  - { id: c, text: "Traffic between regions is encrypted, while traffic between availability domains is plaintext." }
+  - { id: d, text: "Availability domains share a low-latency, high-bandwidth network, and traffic between ADs and regions is encrypted." }
+answer: [d]
+explanation:
+  correct: >
+    Availability domains within the same OCI region are linked by a low-latency, high-bandwidth
+    network for high availability, and traffic both between availability domains and between
+    regions is encrypted.
+  wrong:
+    a: "Traffic between availability domains does not traverse the public internet unencrypted."
+    b: "OCI provides built-in low-latency, high-bandwidth networking among availability domains in a region without requiring customer VPNs."
+    c: "Both inter-AD traffic and inter-region traffic are encrypted."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm
+    title: "Regions and Availability Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["regions and availability domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,58 @@
+id: ghs-q-0011
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineering director asks how GitHub tracks third-party risk from initial coding through post-release
+  monitoring across the software development lifecycle.
+question: Which sequence accurately maps GitHub supply chain features across the SDLC?
+options:
+- id: a
+  text: Dependency graph maps manifests, dependency review checks pull requests pre-merge, and Dependabot alerts
+    monitor default branches continuously.
+- id: b
+  text: Dependabot alerts block commits before push, while dependency graph exports only run after a CVE is exploited.
+- id: c
+  text: Dependency review scans compiled binaries in production, while Dependabot version updates replace the GitHub
+    Advisory Database.
+- id: d
+  text: SBOM exports run during git push hooks to block unlicensed transitive packages locally.
+answer:
+- a
+explanation:
+  correct: The dependency graph inventories manifest, lockfile, and submitted dependencies; dependency review evaluates
+    dependency changes on pull requests before merge; Dependabot alerts continuously flag newly disclosed advisories
+    on the default branch.
+  wrong:
+    b: Dependabot alerts notify on the default branch rather than blocking local git pushes.
+    c: Dependency review inspects pull request manifest/lockfile diffs, and Dependabot consumes the Advisory Database.
+    d: SBOM export generates an SPDX inventory from the dependency graph rather than acting as a local git push
+      hook.
+sources:
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph
+  title: Dependency graph (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - manifest and lock files stored in a repository
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+  title: Dependency review (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - catch insecure dependencies before you introduce them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

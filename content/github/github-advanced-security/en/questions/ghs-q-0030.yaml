@@ -1,0 +1,56 @@
+id: ghs-q-0030
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization sees hundreds of Dependabot alerts generated for dev-only test dependencies and wants
+  to reduce noise while burning down production dependency vulnerabilities systematically.
+question: Which combination addresses both noise reduction and coordinated backlog burn-down?
+options:
+- id: a
+  text: Disable the dependency graph on all repositories and delete lockfiles.
+- id: b
+  text: Turn off Dependabot alerts and rely solely on monthly `export-sbom` downloads.
+- id: c
+  text: Configure Dependabot auto-dismiss rules for low-impact alerts (such as dev dependencies) and group urgent
+    alerts into remediation workflows or campaigns.
+- id: d
+  text: Enable push protection generic patterns so developers cannot commit `package.json`.
+answer:
+- c
+explanation:
+  correct: Dependabot alert rules allow automated dismissal of alerts matching defined criteria (such as development-scoped
+    dependencies or low risk), while targeted alerts can be tracked and remediated systematically via pull requests
+    and campaigns.
+  wrong:
+    a: Disabling the dependency graph blinds the organization to real supply chain risks.
+    b: Static SBOM exports alone do not automate triage or remediation pull requests.
+    d: Push protection checks secrets, not package manifest files.
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/securing-your-organization/fixing-security-alerts-at-scale/about-security-campaigns
+  title: About security campaigns (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - burn down your security backlog
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

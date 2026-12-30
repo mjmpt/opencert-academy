@@ -1,0 +1,20 @@
+id: ghs-q-0043
+exam: github-advanced-security
+lang: ko
+scenario: 개발자가 Express 라우트 핸들러의 command injection에 대한 CodeQL taint-tracking 알림을 열었습니다.
+question: 알림 보기의 CodeQL 데이터 흐름 경로(`Show paths`)는 개발자가 무엇을 검증하는 데 도움을 줍니까?
+options:
+- id: a
+  text: 신뢰할 수 없는 사용자 입력이 source에서 중간 단계를 거쳐 위험한 sink까지 어떻게 흐르는지
+- id: b
+  text: 어떤 npm 유지 관리자가 레지스트리에 Express 패키지를 게시했는지
+- id: c
+  text: 개발자의 개인 액세스 토큰이 여전히 활성 상태인지
+- id: d
+  text: 조직에서 동일한 MIT 라이선스를 사용하는 repository가 몇 개인지
+explanation:
+  correct: CodeQL 경로 쿼리는 신뢰할 수 없는 source에서 전파 단계를 거쳐 보안에 민감한 sink까지의 데이터 흐름을 추적해 개발자가 악용 가능성을 확인하고 입력을 정제하거나 검증할 위치를 파악하게 돕습니다.
+  wrong:
+    b: 패키지 작성자 정보는 코드 내 taint 경로와 무관한 메타데이터입니다.
+    c: 토큰 유효성 검사는 CodeQL 데이터 흐름 알림이 아니라 Secret Protection에 속합니다.
+    d: 라이선스 수치는 CodeQL 경로 분석이 아니라 종속성 인사이트에서 나옵니다.

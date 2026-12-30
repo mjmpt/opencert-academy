@@ -1,0 +1,21 @@
+id: ocif-q-0025
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  管理者が、Availability Domain 1 内の古い Compute VM を廃止し、その 500 GB のアプリケーションデータ
+  ディスクを同じ availability domain 内の新しい Compute VM へ移動しようとしています。
+question: >
+  OCI Block Volume を切断して別のインスタンスに再アタッチするとどうなりますか。
+options:
+  - { id: a, text: "ブロックボリュームをデタッチするとファイルシステムが消去され、バックアップからの復元が必要になる。" }
+  - { id: b, text: "データを失うことなく、ブロックボリュームを切断して別のインスタンスにアタッチできる。" }
+  - { id: c, text: "ブロックボリュームは元のインスタンス OCID に生涯にわたって恒久的に紐づけられる。" }
+  - { id: d, text: "再アタッチする前に、まず Object Storage を経由してデータをコピーする必要がある。" }
+explanation:
+  correct: >
+    OCI Block Volume では、保存されているデータを失うことなく 1 つの Compute インスタンスから
+    ボリュームを切断し、別のインスタンスにアタッチできます。
+  wrong:
+    a: "ブロックボリュームをデタッチしても、保存されたデータはそのまま保持されます。"
+    c: "ブロックボリュームはインスタンス間で移動できるように設計されたデタッチ可能なストレージデバイスです。"
+    d: "同じ availability domain 内のインスタンス間でボリュームを移動する際、Object Storage への中間コピーは不要です。"

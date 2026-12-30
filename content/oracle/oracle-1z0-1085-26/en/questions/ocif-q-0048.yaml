@@ -1,0 +1,38 @@
+id: ocif-q-0048
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A finance engineering team needs daily resource-level invoice line-item CSV files conforming
+  to the FinOps Open Cost and Usage Specification (FOCUS) for their external data warehouse.
+question: >
+  Which OCI billing artifact provides these daily CSV files after legacy usage reports were
+  deprecated?
+options:
+  - { id: a, text: "Cloud Guard activity detector logs" }
+  - { id: b, text: "Cost Reports stored daily in an Object Storage bucket" }
+  - { id: c, text: "Live Bastion session transcripts" }
+  - { id: d, text: "Static Cost Estimator browser bookmarks" }
+answer: [b]
+explanation:
+  correct: >
+    Legacy usage reports were deprecated in January 2025. OCI now generates daily Cost Reports
+    (in OCI proprietary CSV and industry-standard FOCUS CSV formats) stored in an Object Storage
+    bucket for resource-level billing analysis.
+  wrong:
+    a: "Cloud Guard logs track security misconfigurations and threats rather than invoice line items."
+    c: "Bastion sessions record administrative access rather than FinOps billing line items."
+    d: "Cost Estimator forecasts theoretical project spend rather than exporting daily actual consumption."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Billing/Concepts/usagereportsoverview.htm
+    title: "Cost Reports (Oracle)"
+    checked: 2026-12-30
+    expect: ["cost reports"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

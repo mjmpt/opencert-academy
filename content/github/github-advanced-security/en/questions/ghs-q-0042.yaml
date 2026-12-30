@@ -1,0 +1,53 @@
+id: ghs-q-0042
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A C++ embedded project requires cross-compiler environment variables and a custom Docker toolchain that
+  cannot run on standard GitHub-hosted runners.
+question: Which Code Security deployment model lets the team run CodeQL inside its existing build environment?
+options:
+- id: a
+  text: Switch from advanced setup to default setup with no customization.
+- id: b
+  text: 'Run CodeQL only on `pull_request` events with `build-mode: none` for C++.'
+- id: c
+  text: Install and run the CodeQL CLI in the external CI/Docker toolchain (`database create`, `database analyze`)
+    and upload the resulting SARIF file to GitHub.
+- id: d
+  text: Replace CodeQL with Dependabot security updates.
+answer:
+- c
+explanation:
+  correct: When builds require specialized external toolchains or runners, teams run the CodeQL CLI directly in
+    their external CI environment to create and analyze the database, then upload the SARIF output to GitHub code
+    scanning.
+  wrong:
+    a: Default setup uses standard GitHub Actions automation and cannot inject arbitrary private external CI build
+      toolchains.
+    b: Default `none` build mode does not replace custom C++ cross-compiler toolchains where full build observation
+      is needed.
+    d: Dependabot checks package dependencies rather than performing static C++ source analysis.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

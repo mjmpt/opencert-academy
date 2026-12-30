@@ -1,0 +1,50 @@
+id: ghs-q-0037
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security engineer evaluates whether to use GitHub's native CodeQL engine or keep an existing commercial
+  static analyzer already running in Jenkins.
+question: How does GitHub Code Security accommodate both native and third-party static analysis tools?
+options:
+- id: a
+  text: Only CodeQL results can appear in the GitHub Security tab; third-party results must stay in Jenkins.
+- id: b
+  text: GitHub supports native CodeQL analysis and can also ingest SARIF 2.1.0 output from third-party scanners
+    into the same code scanning alert view.
+- id: c
+  text: Third-party scanners must convert their binaries into `.ql` query files before running.
+- id: d
+  text: Running a third-party scanner automatically disables secret scanning and Dependabot.
+answer:
+- b
+explanation:
+  correct: Code scanning supports GitHub's CodeQL engine (via default or advanced setup) and also accepts SARIF
+    2.1.0 files from third-party tools so all alerts appear together in the repository security view.
+  wrong:
+    a: Third-party scanners can upload SARIF files so findings display natively alongside CodeQL alerts.
+    c: Third-party scanners emit SARIF JSON rather than converting rules into CodeQL `.ql` files.
+    d: Third-party code scanning integrations operate alongside secret scanning and Dependabot.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning
+  title: Code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - find security vulnerabilities and coding errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

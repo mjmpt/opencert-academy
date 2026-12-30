@@ -1,0 +1,22 @@
+id: ocif-q-0006
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  初級管理者が、Frankfurt に高可用性 Web アプリケーションをデプロイする前に OCI アーキテクチャ図を
+  確認しています。
+question: >
+  OCI のリージョン (region) と可用性ドメイン (availability domain) は互いにどのような関係にありますか。
+options:
+  - { id: a, text: "1 つの availability domain が複数の大陸にまたがり、複数のリージョンを含んでいる。" }
+  - { id: b, text: "同じリージョン内の availability domain 同士は単一の電力網と冷却設備を共有している。" }
+  - { id: c, text: "リージョンは限局された地理的エリアであり、障害分離された 1 つ以上の availability domain で構成されている。" }
+  - { id: d, text: "すべての OCI リージョンにはデフォルトで必ず 5 つの availability domain が含まれている。" }
+explanation:
+  correct: >
+    OCI リージョンは 1 つ以上の availability domain を含む限局された地理的エリアであり、各
+    availability domain は電力、冷却、内部 AD ネットワークを共有しない 1 つ以上のデータセンターで
+    構成されています。
+  wrong:
+    a: "リージョンが availability domain を内包しており、その逆ではありません。"
+    b: "availability domain 同士は互いに分離されており、電力、冷却、内部ネットワークを共有しません。"
+    d: "リージョンは地域に応じて 1 つまたは複数の availability domain で構成されます。"

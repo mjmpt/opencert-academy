@@ -1,0 +1,20 @@
+id: ghs-q-0024
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직이 내부 JWT 서명 키용 새 custom secret pattern을 배포하면서 즉시 팀에 오탐(false positive) 알림이 쏟아지거나 개발자 푸시가 중단되지 않게 하려 합니다.
+question: 전체 적용 전에 custom pattern을 안전하게 검증하는 워크플로는 무엇입니까?
+options:
+- id: a
+  text: 엔터프라이즈 수준에서 패턴의 push protection을 즉시 활성화하고 Slack 불만 제기를 모니터링합니다.
+- id: b
+  text: SARIF 출력 파일 안에 정규식을 넣어 로컬에서 `codeql database create`를 실행합니다.
+- id: c
+  text: 추적되지 않는 파일만 스캔되도록 정규식을 `.gitignore`에 추가합니다.
+- id: d
+  text: custom pattern 편집기에서 dry run을 수행해 선택한 repository의 일치 결과를 점검한 뒤 게시하고 push protection을 활성화합니다.
+explanation:
+  correct: custom pattern 워크플로는 샘플 문자열로 테스트하고 대상 repository에서 dry run을 실행해 일치 정확도를 점검하고 오탐을 조정한 뒤 알림 게시 또는 push protection 활성화를 진행할 수 있습니다.
+  wrong:
+    a: 즉시 push protection을 활성화하면 노이즈가 많은 패턴 때문에 정상적인 워크플로가 차단될 위험이 있습니다.
+    b: CodeQL 데이터베이스 생성은 Secret Protection 사용자 지정 정규식 패턴을 테스트하지 않습니다.
+    c: '`.gitignore`는 추적되지 않는 파일을 Git 커밋에서 제외할 뿐 secret scanning 제외 규칙을 구성하지 않습니다.'

@@ -1,0 +1,38 @@
+id: ocif-q-0032
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A security architect wants to block developers from creating public Object Storage buckets
+  inside a regulated production compartment before the resource is even provisioned.
+question: >
+  Which service enforces preventive policy checks on create and update operations, and what
+  service must be enabled first?
+options:
+  - { id: a, text: "WAF Edge Policy; requires Budgets enabled first" }
+  - { id: b, text: "OCI Bastion; requires Cost Reports enabled first" }
+  - { id: c, text: "Security Zones using a security zone recipe; requires Cloud Guard enabled first" }
+  - { id: d, text: "Network Load Balancer; requires Tagging enabled first" }
+answer: [c]
+explanation:
+  correct: >
+    Security Zones validate resource creation and updates against a security zone recipe (such
+    as the Maximum Security Recipe) and deny violating actions like creating public buckets.
+    Cloud Guard must be enabled before creating Security Zones.
+  wrong:
+    a: "WAF protects web application HTTP traffic rather than tenancy API resource creation rules."
+    b: "Bastion provides private SSH access and does not block public bucket creation."
+    d: "Network Load Balancer distributes Layer 3/Layer 4 traffic and does not enforce compartment security recipes."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/security-zone/using/security-zones.htm
+    title: "Overview of Security Zones (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of security zones"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

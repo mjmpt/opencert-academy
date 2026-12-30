@@ -1,0 +1,20 @@
+id: ghs-q-0047
+exam: github-advanced-security
+lang: ko
+scenario: 보안 엔지니어가 중요한 인증 서비스에서 기본 고정밀 규칙셋을 넘어 추가적인 실험적 규칙과 낮은 신뢰도의 보안 규칙까지 CodeQL이 표시하도록 하려 합니다.
+question: 더 넓은 CodeQL 규칙 범위를 활성화하는 구성 변경은 무엇입니까?
+options:
+- id: a
+  text: 기본 스위트 대신 `security-extended`(또는 `security-and-quality`) 스위트를 사용하도록 `queries` 옵션을 구성합니다.
+- id: b
+  text: '`dependabot.yml`에서 Dependabot `versioning-strategy: increase`를 활성화합니다.'
+- id: c
+  text: 'CodeQL 워크플로 job에 `permissions: contents: write`를 설정합니다.'
+- id: d
+  text: SARIF 2.1.0에서 SPDX JSON 내보내기로 전환합니다.
+explanation:
+  correct: 'CodeQL 워크플로 또는 구성에서 `queries: security-extended`(또는 `security-and-quality`)를 설정하면 기본 고정밀 쿼리를 넘어 추가 보안 패턴을 잡아내도록 분석 범위가 확장됩니다.'
+  wrong:
+    b: Dependabot 버전 관리 전략은 CodeQL 쿼리 스위트가 아니라 패키지 업데이트 PR에 적용됩니다.
+    c: '`contents: write`를 부여하면 불필요하게 job 권한이 커질 뿐 쿼리 스위트는 바뀌지 않습니다.'
+    d: SPDX는 CodeQL 쿼리 구성이 아니라 SBOM 형식입니다.

@@ -1,0 +1,26 @@
+id: ghs-q-0030
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma organização vê centenas de Dependabot alerts gerados para dependências exclusivas de teste
+  e desenvolvimento e quer reduzir o ruído enquanto reduz sistematicamente o backlog de vulnerabilidades
+  de dependências de produção.
+question: Qual combinação resolve tanto a redução de ruído quanto a redução coordenada do backlog?
+options:
+- id: a
+  text: Desabilitar o dependency graph em todos os repositórios e excluir lockfiles.
+- id: b
+  text: Desligar Dependabot alerts e depender apenas de downloads mensais com `export-sbom`.
+- id: c
+  text: Configurar regras de auto-dismiss do Dependabot para alertas de baixo impacto (como dependências
+    de desenvolvimento) e agrupar alertas urgentes em fluxos de remediação ou campanhas.
+- id: d
+  text: Habilitar padrões genéricos do push protection para que desenvolvedores não possam commitar `package.json`.
+explanation:
+  correct: As regras de Dependabot alerts permitem o descarte automático de alertas que atendem a critérios
+    definidos (como dependências com escopo de desenvolvimento ou baixo risco), enquanto alertas direcionados
+    podem ser acompanhados e remediados sistematicamente via pull requests e campanhas.
+  wrong:
+    a: Desabilitar o dependency graph deixa a organização sem visibilidade sobre riscos reais da cadeia
+      de suprimentos.
+    b: Exportações estáticas de SBOM sozinhas não automatizam a triagem nem pull requests de remediação.
+    d: O push protection verifica segredos, e não arquivos de manifesto de pacotes.

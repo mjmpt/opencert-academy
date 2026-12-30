@@ -1,0 +1,29 @@
+id: ghs-q-0041
+exam: github-advanced-security
+lang: es
+scenario: Un repositorio utiliza advanced setup de CodeQL en `.github/workflows/codeql-analysis.yml` con
+  una matriz de estrategia que cubre `java` y `javascript`.
+question: '¿Por qué el workflow avanzado de CodeQL usa una `strategy.matrix` sobre lenguajes y configura
+  activadores `on: push`, `on: pull_request` y `on: schedule`?'
+options:
+- id: a
+  text: La matriz ejecuta todos los lenguajes secuencialmente dentro de un solo job, y `schedule` deshabilita
+    el análisis en pull requests.
+- id: b
+  text: La matriz analiza lenguajes en jobs paralelos, push y pull_request detectan nuevos fallos de inmediato,
+    y schedule detecta consultas recién añadidas sobre código sin cambios.
+- id: c
+  text: La matriz es necesaria para exportar SBOMs SPDX, y `schedule` elimina ejecuciones SARIF antiguas.
+- id: d
+  text: Los activadores `pull_request` solo se ejecutan cuando un propietario de organización pulsa manualmente
+    Run workflow.
+explanation:
+  correct: Una matriz de lenguajes ejecuta jobs independientes en paralelo por lenguaje para dar respuesta
+    más rápida; `push` y `pull_request` detectan fallos nuevos conforme cambia el código, mientras que
+    `schedule` ejecuta consultas de CodeQL recién publicadas sobre ramas estáticas.
+  wrong:
+    a: Los jobs de la matriz se ejecutan en paralelo en lugar de forzar un análisis secuencial, y `schedule`
+      complementa los análisis de PR.
+    c: Las matrices de CodeQL no exportan SBOMs, y `schedule` ejecuta análisis periódicos en lugar de
+      borrar ejecuciones SARIF.
+    d: Los activadores `pull_request` se ejecutan automáticamente cuando se abren o actualizan PRs.

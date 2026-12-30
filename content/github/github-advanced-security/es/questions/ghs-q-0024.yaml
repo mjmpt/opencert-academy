@@ -1,0 +1,30 @@
+id: ghs-q-0024
+exam: github-advanced-security
+lang: es
+scenario: Una organización quiere desplegar un nuevo custom pattern de secretos para claves internas de
+  firma JWT sin inundar de inmediato a los equipos con falsos positivos ni interrumpir los push de los
+  desarrolladores.
+question: ¿Qué flujo de trabajo valida de forma segura un patrón personalizado antes de aplicarlo por
+  completo?
+options:
+- id: a
+  text: Habilitar push protection en el patrón de inmediato a nivel empresarial y vigilar las quejas en
+    Slack.
+- id: b
+  text: Ejecutar `codeql database create` en local con la expresión regular dentro de un archivo de salida
+    SARIF.
+- id: c
+  text: Añadir la expresión regular a `.gitignore` para que solo se analicen archivos sin seguimiento.
+- id: d
+  text: Realizar un dry run en el editor de custom patterns para inspeccionar coincidencias en repositorios
+    seleccionados antes de publicar y habilitar push protection.
+explanation:
+  correct: El flujo de trabajo de custom patterns admite pruebas con cadenas de ejemplo y la ejecución
+    de un dry run en repositorios objetivo para inspeccionar la precisión de las coincidencias y ajustar
+    falsos positivos antes de publicar alertas o habilitar push protection.
+  wrong:
+    a: Habilitar push protection de inmediato corre el riesgo de bloquear flujos legítimos con patrones
+      ruidosos.
+    b: La creación de bases de datos de CodeQL no prueba patrones regex personalizados de Secret Protection.
+    c: '`.gitignore` excluye archivos sin seguimiento de los commits de Git y no configura exclusiones
+      de secret scanning.'

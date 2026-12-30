@@ -1,0 +1,28 @@
+id: ghs-q-0042
+exam: github-advanced-security
+lang: es
+scenario: Un proyecto embebido en C++ requiere variables de entorno de compilación cruzada y una cadena
+  de herramientas Docker personalizada que no puede ejecutarse en runners estándar alojados por GitHub.
+question: ¿Qué modelo de despliegue de Code Security permite al equipo ejecutar CodeQL dentro de su entorno
+  de compilación existente?
+options:
+- id: a
+  text: Cambiar de advanced setup a default setup sin personalización.
+- id: b
+  text: 'Ejecutar CodeQL solo en eventos `pull_request` con `build-mode: none` para C++.'
+- id: c
+  text: Instalar y ejecutar la CodeQL CLI en la cadena de herramientas Docker o CI externa (`database
+    create`, `database analyze`) y subir el archivo SARIF resultante a GitHub.
+- id: d
+  text: Reemplazar CodeQL por Dependabot security updates.
+explanation:
+  correct: Cuando las compilaciones requieren cadenas de herramientas o runners externos especializados,
+    los equipos ejecutan la CodeQL CLI directamente en su entorno de CI externa para crear y analizar
+    la base de datos y luego subir la salida SARIF a GitHub code scanning.
+  wrong:
+    a: Default setup utiliza automatización estándar de GitHub Actions y no puede inyectar cadenas de
+      herramientas privadas arbitrarias de CI externa.
+    b: El modo de compilación predeterminado `none` no sustituye las cadenas de compilación cruzada de
+      C++ donde se necesita observación completa de compilación.
+    d: Dependabot comprueba dependencias de paquetes en lugar de realizar análisis estático de código
+      fuente en C++.

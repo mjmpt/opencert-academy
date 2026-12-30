@@ -1,0 +1,20 @@
+id: ghs-q-0069
+exam: github-advanced-security
+lang: ja
+scenario: 組織の custom security configuration 内で、管理者が 50 のリポジトリに対して CodeQL default setup を `Enabled` に設定しましたが、そのうち 3 つにはすでにカスタムの `.github/workflows/codeql-analysis.yml` advanced ワークフローが存在します。
+question: default setup のリポジトリと並行してカスタムの advanced CodeQL ワークフローを意図的に必要とするリポジトリについて、管理者はどのように対処すべきですか？
+options:
+- id: a
+  text: default setup はカスタムのクロスコンパイラスクリプトをサポートしているため、すべての advanced ワークフローを無条件に上書きする。
+- id: b
+  text: カスタムワークフローがそのまま維持されるよう、共有設定で CodeQL default setup を `Not set` にするか、advanced setup のリポジトリに別のカスタム設定を割り当てる。
+- id: c
+  text: '`.github/workflows/codeql-analysis.yml` を削除して GitHub Actions を無効化する。'
+- id: d
+  text: それら 3 つのリポジトリで Code Security のライセンスをオフにする。
+explanation:
+  correct: 特殊なビルド手順を持つリポジトリは default setup ではなく CodeQL advanced setup に依存しているため、共有設定で CodeQL default setup を `Not set` のままにするか調整済みの設定を適用することで、それらのリポジトリのカスタムワークフローを保護できます。
+  wrong:
+    a: default setup を有効にすると、カスタムスクリプトを実行するのではなく advanced ワークフローベースの CodeQL が置き換えられます。
+    c: GitHub Actions を無効にすると、default モードと advanced モードの両方で CodeQL の実行がすべて停止します。
+    d: Code Security ライセンスをオフにすると、code scanning 自体が失われます。

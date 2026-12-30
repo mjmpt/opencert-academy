@@ -1,0 +1,27 @@
+id: ghs-q-0070
+exam: github-advanced-security
+lang: es
+scenario: Un propietario de organización crea un equipo `secops-core` y le asigna el rol de security manager
+  de la organización.
+question: ¿Qué combinación de permisos recibe `secops-core` en todos los repositorios de la organización?
+options:
+- id: a
+  text: Acceso de escritura a todo el código de los repositorios y permiso para eliminar repositorios.
+- id: b
+  text: Derechos de gestión de facturación sin acceso alguno a las alertas de seguridad.
+- id: c
+  text: Acceso de lectura en todos los repositorios, acceso de escritura en todas las alertas de seguridad
+    y permiso para configurar los ajustes de funciones de seguridad a nivel de organización y repositorio.
+- id: d
+  text: Acceso únicamente a repositorios públicos creados por miembros de `secops-core`.
+explanation:
+  correct: El rol de security manager otorga acceso de lectura a todos los repositorios de la organización,
+    acceso de escritura sobre todas las alertas de seguridad y la capacidad de habilitar, deshabilitar
+    y configurar funciones de seguridad a nivel de organización y repositorio.
+  wrong:
+    a: Los security managers no obtienen derechos de escritura de código ni de eliminación de repositorios
+      con ese rol.
+    b: El rol otorga específicamente acceso a alertas y configuración de seguridad, no administración
+      de facturación.
+    d: El rol cubre todos los repositorios de la organización (públicos, privados e internos), no solo
+      repositorios públicos creados por miembros.

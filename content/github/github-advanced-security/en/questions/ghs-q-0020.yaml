@@ -1,0 +1,49 @@
+id: ghs-q-0020
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: While triaging an open secret scanning alert, an engineer confirms the matched string is an example placeholder
+  token used in unit test fixtures with zero real access.
+question: Which resolution status accurately documents this finding without hiding real leaks?
+options:
+- id: a
+  text: Leave the alert open indefinitely so it counts against SLA compliance.
+- id: b
+  text: Mark the alert as revoked even though no provider token exists.
+- id: c
+  text: Disable Secret Protection for the entire organization.
+- id: d
+  text: Close the alert as used in tests or false positive with an explanatory comment.
+answer:
+- d
+explanation:
+  correct: Closing non-production fixture matches as used in tests or false positive keeps alert metrics accurate
+    while documenting why no credential rotation was required.
+  wrong:
+    a: Leaving verified non-secrets open creates alert fatigue and distorts backlog reporting.
+    b: Marking a fake fixture as revoked misrepresents incident remediation history.
+    c: Disabling Secret Protection removes coverage for real credential leaks.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

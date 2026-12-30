@@ -1,0 +1,50 @@
+id: ghs-q-0021
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security auditor reviews closed secret scanning alerts from the past quarter and finds several high-confidence
+  active tokens closed as won't fix without rotation evidence.
+question: What risk does improper alert dismissal create, and how should governance address it?
+options:
+- id: a
+  text: Dismissed alerts automatically purge Git history, hiding forensic timestamps.
+- id: b
+  text: Improper dismissal suppresses visibility of live compromised credentials; teams should restrict dismissal
+    permissions and audit dismissal reasons.
+- id: c
+  text: Dismissing a secret scanning alert automatically revokes the token at the partner provider.
+- id: d
+  text: Dismissed alerts block all future pull requests across the organization until reopened.
+answer:
+- b
+explanation:
+  correct: Closing an active secret alert without revoking it leaves an active credential exposed while removing
+    it from open queues; organizations mitigate this by restricting who can dismiss alerts and reviewing audit logs.
+  wrong:
+    a: Dismissing an alert changes alert metadata only and never rewrites Git history.
+    c: Closing an alert in GitHub does not revoke the underlying credential on external services.
+    d: Dismissing an alert does not freeze pull requests across the organization.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

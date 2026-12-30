@@ -1,0 +1,26 @@
+id: ghs-q-0038
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma equipe de DevSecOps envia arquivos SARIF de uma ferramenta SAST externa executada em vários
+  commits e percebe alertas duplicados aparecendo quando linhas mudam levemente ou execuções se repetem.
+question: Como o code scanning do GitHub correlaciona e remove duplicidades de alertas entre uploads repetidos
+  de SARIF?
+options:
+- id: a
+  text: Ele exclui todos os alertas anteriores e gera novos IDs de alerta a cada upload.
+- id: b
+  text: Ele compara apenas o número exato da linha no objeto `region` do SARIF.
+- id: c
+  text: Ele usa impressões digitais SARIF (como `partialFingerprints`) para rastrear resultados entre
+    execuções mesmo quando o código muda de posição.
+- id: d
+  text: Ele remove duplicidades apenas pelo nome do repositório e ignora caminhos de arquivos.
+explanation:
+  correct: O code scanning do GitHub usa impressões digitais SARIF (incluindo `partialFingerprints` calculados
+    automaticamente por `codeql-action/upload-sarif` quando ausentes, ou fornecidos pela ferramenta) para
+    correlacionar achados entre execuções e evitar alertas duplicados.
+  wrong:
+    a: Excluir e recriar alertas a cada execução destruiria o histórico de triagem e os números de alerta.
+    b: A correspondência apenas por número de linha falha sempre que linhas não relacionadas são inseridas
+      acima de um achado.
+    d: Corresponder apenas pelo nome do repositório juntaria erros distintos em arquivos diferentes.

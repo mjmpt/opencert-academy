@@ -1,0 +1,31 @@
+id: mla2-q-0009
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail recommendation model lost 8 percent accuracy in production because the offline training pipeline computed customer category affinities in PySpark differently from the Node.js microservice that computes the same feature at inference time."
+question: "Which architecture prevents this training-serving skew?"
+options:
+  - { id: a, text: "Compute features in one shared transformation pipeline and write them to SageMaker Feature Store for both offline training and online serving" }
+  - { id: b, text: "Increase the learning rate during retraining to adapt to microservice drift" }
+  - { id: c, text: "Turn off feature normalization in production while keeping it in training" }
+  - { id: d, text: "Duplicate the Node.js logic as raw SQL inside Amazon Athena views" }
+answer: [a]
+explanation:
+  correct: "Computing features once in a unified ingestion flow and storing them in SageMaker Feature Store ensures identical feature definitions are read from the offline store during training and from the online store during real-time inference."
+  wrong:
+    b: "Changing the training learning rate cannot reconcile mismatched feature definitions between training and serving."
+    c: "Disabling normalization only in production guarantees severe training-serving skew."
+    d: "Rewriting the logic in SQL maintains two separate implementations that can diverge again."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+    title: "Create, store, and share features with Feature Store"
+    checked: 2026-12-30
+    expect: ["feature groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,38 @@
+id: ocif-q-0009
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An application must run inside an OCI region that currently has only one availability
+  domain, yet the architecture team still requires hardware failure isolation across nodes.
+question: >
+  How can the team protect two web servers from failing on the same physical host hardware
+  inside a single availability domain?
+options:
+  - { id: a, text: "Place both instances inside the same subnet without selecting a placement boundary." }
+  - { id: b, text: "Deploy the two instances in different fault domains within that availability domain." }
+  - { id: c, text: "Create two Virtual Cloud Networks inside the same availability domain." }
+  - { id: d, text: "Attach two VNICs to a single Compute instance in the availability domain." }
+answer: [b]
+explanation:
+  correct: >
+    Fault domains group hardware and infrastructure within an availability domain so workloads
+    placed in separate fault domains do not share physical servers, power, or top-of-rack
+    switches.
+  wrong:
+    a: "A subnet is a logical network boundary and does not isolate physical compute hardware."
+    c: "Creating separate VCNs does not guarantee physical hardware separation inside an availability domain."
+    d: "Adding a second VNIC to one instance leaves the workload on a single host with a single point of failure."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm
+    title: "Regions and Availability Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["regions and availability domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,24 @@
+id: ghs-q-0055
+exam: github-advanced-security
+lang: es
+scenario: Un equipo fintech desarrolla microservicios en Go de alta exigencia y quiere que CodeQL incluya
+  comprobaciones adicionales de mantenibilidad y seguridad además de la suite predeterminada.
+question: ¿Qué suite de consultas integrada de CodeQL añade tanto consultas de seguridad ampliadas como
+  comprobaciones de calidad de código?
+options:
+- id: a
+  text: '`security-and-quality`'
+- id: b
+  text: '`default-sbom-only`'
+- id: c
+  text: '`secret-generic-only`'
+- id: d
+  text: '`dependabot-minimal`'
+explanation:
+  correct: CodeQL ofrece suites de consultas integradas que incluyen `default`, `security-extended` y
+    `security-and-quality`, donde `security-and-quality` ejecuta reglas ampliadas de seguridad además
+    de consultas de mantenibilidad y calidad de código.
+  wrong:
+    b: No existe ninguna suite de consultas `default-sbom-only` en CodeQL.
+    c: Los patrones genéricos pertenecen a Secret Protection, no a las suites de consultas de CodeQL.
+    d: Dependabot no define suites de consultas de CodeQL.

@@ -1,0 +1,51 @@
+id: ghs-q-0060
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated enterprise enforces push protection and code scanning rulesets across 200 repositories, while
+  allowing designated security leads to review exceptional bypass requests.
+question: How do cross-suite rulesets and delegated exceptions work together to maintain governance?
+options:
+- id: a
+  text: Any developer who clicks Bypass automatically gains permanent exemption across the enterprise.
+- id: b
+  text: Security configurations prohibit all exceptions, forcing teams to turn off features permanently.
+- id: c
+  text: Bypass approvals delete the commit from GitHub audit logs.
+- id: d
+  text: Enforcement rulesets and security configurations lock baseline protections while delegated bypass routes
+    exception requests to authorized reviewers with full audit logging.
+answer:
+- d
+explanation:
+  correct: Security configurations and rulesets establish non-negotiable defaults and merge/push gates, while delegated
+    bypass enforces structured approval and audit logging for rare legitimate exceptions.
+  wrong:
+    a: Developers without bypass privileges must submit a request to designated reviewers; requests apply per push
+      and expire after 7 days.
+    b: Delegated bypass exists specifically to provide controlled exceptions without disabling features.
+    c: Bypass decisions are explicitly preserved in security audit trails.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/delegated-bypass-for-push-protection/about-delegated-bypass-for-push-protection
+  title: Delegated bypass for push protection (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - delegated bypass for push protection
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

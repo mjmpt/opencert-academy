@@ -1,0 +1,31 @@
+id: mla2-q-0059
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail demand model deployed on SageMaker saw its mean absolute prediction error double after a holiday promotion changed customer basket sizes, even though the endpoint returns HTTP 200 responses with low latency."
+question: "How should the ML engineer detect this silent data distribution shift in production?"
+options:
+  - { id: a, text: "Monitor only HTTP 200 status codes on the load balancer" }
+  - { id: b, text: "Enable inference data capture and run scheduled drift detection comparing live feature statistics and ground-truth labels against a training baseline" }
+  - { id: c, text: "Disable logging to keep endpoint latency flat" }
+  - { id: d, text: "Restart the endpoint instances nightly without capturing request payloads" }
+answer: [b]
+explanation:
+  correct: "Capturing live inference payloads and comparing feature distributions and delayed ground-truth metrics against a baseline (such as with SageMaker Model Monitor or a drift detection pipeline) surfaces data and model quality drift even when HTTP 200 health checks pass."
+  wrong:
+    a: "HTTP 200 checks only confirm container availability, not feature or prediction accuracy."
+    c: "Disabling payload capture prevents any post-hoc drift or quality analysis."
+    d: "Restarting containers clears memory without inspecting shifted feature distributions."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Data and model quality monitoring with Amazon SageMaker Model Monitor"
+    checked: 2026-12-30
+    expect: ["data and model quality monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

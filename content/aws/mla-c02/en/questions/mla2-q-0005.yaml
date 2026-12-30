@@ -1,0 +1,31 @@
+id: mla2-q-0005
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ML team builds a credit risk model that needs sub-20-millisecond lookups of a customer's rolling 24-hour transaction count during real-time inference, while also keeping full historical feature snapshots for weekly model retraining."
+question: "How should the team configure Amazon SageMaker Feature Store for this feature group?"
+options:
+  - { id: a, text: "Enable only the offline store and query S3 Parquet files during real-time inference" }
+  - { id: b, text: "Enable both the online store for low-latency GetRecord lookups and the offline store backed by Amazon S3" }
+  - { id: c, text: "Store the rolling counts only inside SageMaker Model Registry metadata" }
+  - { id: d, text: "Ingest records directly into an Amazon Redshift cluster for sub-20-millisecond single-row lookups" }
+answer: [b]
+explanation:
+  correct: "Enabling both stores in a SageMaker Feature Store feature group serves low-latency real-time lookups via the online store and automatically persists historical feature records in the S3 offline store for training."
+  wrong:
+    a: "Querying S3 Parquet files directly from an endpoint introduces too much latency for sub-20-millisecond inference."
+    c: "Model Registry catalogs model versions and lineage, not high-throughput feature values."
+    d: "Amazon Redshift is an analytical data warehouse, not designed for high-concurrency sub-20-millisecond key lookups."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+    title: "Create, store, and share features with Feature Store"
+    checked: 2026-12-30
+    expect: ["online store", "offline store"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

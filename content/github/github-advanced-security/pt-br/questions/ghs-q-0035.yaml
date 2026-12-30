@@ -1,0 +1,25 @@
+id: ghs-q-0035
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma organização quer que seus engenheiros de AppSec recebam notificações e façam triagem de
+  Dependabot alerts em todos os 80 repositórios sem conceder a eles direitos de push de código.
+question: Qual atribuição de função no nível da organização atende a esse requisito com menor privilégio?
+options:
+- id: a
+  text: Atribuir a função de security manager à equipe de AppSec no nível da organização.
+- id: b
+  text: Conceder a cada engenheiro de AppSec a função Maintain em todos os 80 repositórios.
+- id: c
+  text: Tornar todos os engenheiros de AppSec organization owners.
+- id: d
+  text: Adicionar a equipe de AppSec como colaboradores externos com acesso Write em todos os repositórios.
+explanation:
+  correct: A função de security manager da organização concede acesso de leitura em todos os repositórios
+    da organização além de acesso de escrita em alertas de segurança e configurações de segurança, evitando
+    privilégios desnecessários de escrita de código ou de owner.
+  wrong:
+    b: Maintain concede gerenciamento amplo de repositório e capacidade de push de código além da triagem
+      de alertas.
+    c: Organization owner concede controle administrativo e de cobrança completo, violando o menor privilégio.
+    d: O acesso Write permite enviar alterações de código diretamente, o que excede as necessidades de
+      triagem de segurança.

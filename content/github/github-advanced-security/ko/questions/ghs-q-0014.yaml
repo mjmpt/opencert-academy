@@ -1,0 +1,20 @@
+id: ghs-q-0014
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직이 10년 된 모노레포에 Secret Protection을 활성화했습니다. 과거에 개발자들이 pull request 토론과 오래된 피처 브랜치 안에 토큰을 붙여 넣은 적이 있습니다.
+question: secret scanning이 자동으로 검사하는 repository 위치는 어디입니까?
+options:
+- id: a
+  text: 기본 브랜치의 HEAD 커밋만 검사합니다.
+- id: b
+  text: 암호화된 GitHub Actions environment secret만 검사합니다.
+- id: c
+  text: 모든 브랜치의 전체 Git 히스토리와 함께 issue 및 pull request의 제목, 설명, 댓글을 검사합니다.
+- id: d
+  text: 활성화 이후에 열린 pull request에서 수정된 파일만 검사합니다.
+explanation:
+  correct: secret scanning은 모든 브랜치의 전체 Git 히스토리뿐 아니라 열려 있거나 닫힌 issue 및 pull request의 제목, 설명, 댓글도 검사합니다.
+  wrong:
+    a: HEAD만 스캔하면 이전 커밋이나 비기본 브랜치에 묻혀 있는 시크릿을 놓치게 됩니다.
+    b: GitHub Actions의 암호화된 시크릿은 안전하게 저장되며 유출 스캔 대상 소스가 아닙니다.
+    d: secret scanning을 활성화하면 향후 PR만 감시하는 것이 아니라 과거 이력 전체 스캔이 실행됩니다.

@@ -1,0 +1,49 @@
+id: ghs-q-0008
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer encounters a CodeQL alert in a test utility file used only during local builds and chooses
+  to dismiss it in the GitHub UI.
+question: What is the best practice when dismissing a security alert?
+options:
+- id: a
+  text: Dismiss the alert without a reason so it clears from the dashboard faster.
+- id: b
+  text: Delete the repository Security tab workflow so future commits stop generating alerts.
+- id: c
+  text: Mark every non-critical alert as false positive so Security Overview hides the repository.
+- id: d
+  text: Select the accurate dismissal reason such as used in tests and document justification for auditability.
+answer:
+- d
+explanation:
+  correct: Selecting an accurate dismissal reason (such as used in tests, false positive, or won't fix) and adding
+    a clear comment preserves an audit trail and prevents skewing false-positive metrics.
+  wrong:
+    a: Omitting context leaves security reviewers and auditors unable to verify why risk was accepted.
+    b: Removing the workflow blinds the repository to real vulnerabilities in production code.
+    c: Mislabeling valid test-only findings as false positives distorts rule quality metrics.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

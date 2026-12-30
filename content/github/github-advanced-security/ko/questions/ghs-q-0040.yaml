@@ -1,0 +1,20 @@
+id: ghs-q-0040
+exam: github-advanced-security
+lang: ko
+scenario: 15개의 Python 및 JavaScript repository를 관리하는 팀이 워크플로 YAML 유지 보수를 최소화하면서 CodeQL을 빠르게 활성화하려 합니다.
+question: 언어를 자동 감지하고 쿼리 스위트를 선택하며 워크플로 실행을 관리하는 CodeQL 설정 옵션은 무엇입니까?
+options:
+- id: a
+  text: 외부 CI CodeQL CLI 번들 설치
+- id: b
+  text: 사용자 지정 셸 스크립트를 통한 수동 SARIF 생성
+- id: c
+  text: 직접 작성한 `.github/workflows/codeql-analysis.yml` 파일을 사용하는 advanced setup
+- id: d
+  text: code scanning용 default setup
+explanation:
+  correct: default setup은 repository에서 지원되는 언어를 자동 감지하고 쿼리 스위트와 트리거 이벤트를 선택해 워크플로 YAML 파일을 유지 관리하지 않고도 GitHub Actions로 CodeQL을 실행합니다.
+  wrong:
+    a: 외부 CI CLI는 runner를 구성하고 SARIF를 수동으로 업로드해야 합니다.
+    b: 수동 SARIF 스크립팅은 default setup보다 훨씬 복잡합니다.
+    c: advanced setup은 `.github/workflows/`에 팀이 직접 유지 관리해야 하는 사용자 지정 가능 워크플로 파일을 생성합니다.

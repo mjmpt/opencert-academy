@@ -1,0 +1,20 @@
+id: ghs-q-0004
+exam: github-advanced-security
+lang: ko
+scenario: 플랫폼 팀이 릴리스 후반부의 수동 감사 동결을 없애고, 코드가 main 브랜치에 들어가기 전에 노출된 토큰과 취약한 패키지를 자동으로 차단하려 합니다.
+question: GitHub Security 제품군에서 예방 중심(prevention-first) 접근 방식을 나타내는 조합은 무엇입니까?
+options:
+- id: a
+  text: 프로덕션 릴리스 이후 분기별로 Security Overview 내보내기 결과를 수동 감사
+- id: b
+  text: pull request 트리거 없이 main 브랜치에서 주간 CodeQL 스캔 예약 실행
+- id: c
+  text: 배포 태그가 게시된 이후에만 Dependabot alerts 활성화
+- id: d
+  text: 커밋에 대한 push protection 활성화 및 pull request에서의 Dependency Review 강제
+explanation:
+  correct: push protection은 커밋이 repository에 도달하기 전에 시크릿을 차단하며, Dependency Review는 병합 전에 pull request 단계에서 취약하거나 정책에 어긋나는 종속성을 잡아냅니다.
+  wrong:
+    a: 릴리스 후 분기별 감사는 코드가 병합되고 배포된 훨씬 뒤에 문제를 발견합니다.
+    b: 주간 main 브랜치 스캔은 병합 전 차단 대신 병합 후 사후 대응에 해당합니다.
+    c: 배포 태그 이후 알림은 취약한 패키지가 이미 코드베이스에 들어온 뒤 반응하는 방식입니다.

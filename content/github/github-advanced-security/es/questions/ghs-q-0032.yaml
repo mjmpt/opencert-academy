@@ -1,0 +1,26 @@
+id: ghs-q-0032
+exam: github-advanced-security
+lang: es
+scenario: Una política de cumplimiento empresarial prohíbe fusionar cualquier pull request que introduzca
+  un paquete con licencia GPL-3.0 o cualquier dependencia con una CVE de gravedad alta.
+question: ¿Cómo debe el repositorio hacer cumplir esta política automáticamente antes del merge?
+options:
+- id: a
+  text: Habilitar Dependabot version updates con programación mensual en `dependabot.yml`.
+- id: b
+  text: Ejecutar `codeql-analysis.yml` únicamente con la suite de consultas `security-extended`.
+- id: c
+  text: Exportar un SBOM SPDX una vez por semana después de que el código se fusione en `main`.
+- id: d
+  text: Configurar `dependency-review-action` en GitHub Actions y exigir esa comprobación de estado antes
+    de fusionar.
+explanation:
+  correct: La acción de dependency review (`actions/dependency-review-action`) evalúa los cambios de dependencias
+    en el pull request según gravedad de vulnerabilidades y licencias no permitidas, haciendo fallar la
+    comprobación del workflow para bloquear fusiones no conformes cuando es obligatoria.
+  wrong:
+    a: Dependabot version updates crea PRs programados para mantener paquetes al día, en lugar de filtrar
+      PRs entrantes de desarrolladores por licencia.
+    b: CodeQL analiza patrones de código fuente, no el cumplimiento de licencias de paquetes en manifiestos.
+    c: Las exportaciones semanales de SBOM posteriores al merge no impiden que se fusionen dependencias
+      riesgosas.

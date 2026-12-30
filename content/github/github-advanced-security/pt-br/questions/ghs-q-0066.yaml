@@ -1,0 +1,25 @@
+id: ghs-q-0066
+exam: github-advanced-security
+lang: pt-br
+scenario: 'Uma empresa tem três níveis de conformidade em 400 repositórios: repositórios públicos open
+  source, ferramentas internas padrão e serviços de pagamento regulados por PCI.'
+question: Como a equipe de segurança deve estruturar a implantação usando configurações de segurança?
+options:
+- id: a
+  text: Aplicar uma única configuração permissiva com todos os recursos desabilitados a todos os 400 repositórios.
+- id: b
+  text: Conceder permissões de organization owner a cada desenvolvedor para que cada squad escolha suas
+    próprias ferramentas.
+- id: c
+  text: Criar custom security configurations separadas por nível, aplicá-las aos conjuntos filtrados de
+    repositórios correspondentes e atribuir o nível padrão como default para novos repositórios.
+- id: d
+  text: Gerenciar cada repositório um por um apenas nas configurações individuais do repositório.
+explanation:
+  correct: As custom security configurations são projetadas especificamente para que organizações ajustem
+    conjuntos distintos de habilitação e imposição por nível de conformidade, filtrem repositórios para
+    aplicar cada configuração e definam um padrão para repositórios recém-criados.
+  wrong:
+    a: Desabilitar todos os recursos deixa repositórios PCI e internos desprotegidos.
+    b: Tornar cada desenvolvedor um owner compromete a imposição de conformidade e o menor privilégio.
+    d: Alternar manualmente por repositório não escala e deixa de cobrir repositórios recém-criados.

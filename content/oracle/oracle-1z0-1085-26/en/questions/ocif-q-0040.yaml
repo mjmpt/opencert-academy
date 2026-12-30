@@ -1,0 +1,41 @@
+id: ocif-q-0040
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A newly created IAM user signs into the OCI Console for the first time and receives an
+  authorization error when trying to list Compute instances.
+question: >
+  Why does the new user lack permission to view instances?
+options:
+  - { id: a, text: "OCI requires every user to wait 48 hours after account creation before API calls work." }
+  - { id: b, text: "IAM access is denied by default unless the user belongs to a group granted access by an IAM policy." }
+  - { id: c, text: "Compute instances can only be listed by users assigned a public IP address." }
+  - { id: d, text: "The user must create a Security Zone before inspecting any Compute resource." }
+answer: [b]
+explanation:
+  correct: >
+    OCI enforces least privilege by default: an administrator must place the user in a group
+    granted explicit permission via an IAM policy before the user can inspect or manage
+    resources.
+  wrong:
+    a: "There is no 48-hour waiting period; access takes effect once group membership and policy grants are configured."
+    c: "IAM authorization depends on group policies rather than user IP addresses alone."
+    d: "Security Zones restrict non-compliant resources and are not required for basic read policies."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/policyreference/policyreference.htm
+    title: "Policy Reference with Identity Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["detailed service policy reference"]
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/overview.htm
+    title: "Overview of Identity and Access Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of identity and access management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

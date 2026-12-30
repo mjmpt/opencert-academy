@@ -1,0 +1,20 @@
+id: ghs-q-0071
+exam: github-advanced-security
+lang: ja
+scenario: エンタープライズのセキュリティアーキテクトが、個々の組織のオーナーが push protection を無効にしたり無制限のシークレットバイパスを許可したりできないよう、エンタープライズレベルの境界を定義したいと考えています。
+question: エンタープライズのセキュリティポリシーとカスタムロールは、ガバナンスの境界をどのように強制しますか？
+options:
+- id: a
+  text: エンタープライズレベルのポリシーとロックされた security configurations がベースラインの機能有効化を強制し、delegated bypass が push protection の例外を承認できるユーザーを制限する。
+- id: b
+  text: リポジトリメンテナーが `.gitignore` のエントリを通じてエンタープライズポリシーを上書きする。
+- id: c
+  text: '`README.md` に `status: draft` と設定すると、エンタープライズポリシーの継承が一時停止される。'
+- id: d
+  text: Security Overview を無効にすると、エンタープライズの強制境界が解除される。
+explanation:
+  correct: エンタープライズおよび組織のセキュリティポリシーと構成は、強制（enforced）された場合に下位スコープが無効化できない必須のベースラインを確立し、delegated bypass は例外の承認を指定されたロールまたはチームに制限します。
+  wrong:
+    b: '`.gitignore` は未追跡のローカルファイルを無視するだけであり、エンタープライズのセキュリティガバナンスを上書きできません。'
+    c: '`README.md` の内容が GitHub のセキュリティ強制に影響を与えることはありません。'
+    d: Security Overview は可視化ツールであり、エンタープライズ境界を無効化したり変更したりしません。

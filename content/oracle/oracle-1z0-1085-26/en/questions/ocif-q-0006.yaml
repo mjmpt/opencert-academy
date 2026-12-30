@@ -1,0 +1,37 @@
+id: ocif-q-0006
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A junior administrator is reviewing OCI architecture diagrams before deploying a highly
+  available web application in Frankfurt.
+question: >
+  How do OCI regions and availability domains relate to each other?
+options:
+  - { id: a, text: "An availability domain spans multiple continents and contains several regions." }
+  - { id: b, text: "Availability domains in the same region share a single power grid and cooling plant." }
+  - { id: c, text: "A region is a localized geographic area made up of one or more fault-isolated availability domains." }
+  - { id: d, text: "Every OCI region contains exactly five availability domains by default." }
+answer: [c]
+explanation:
+  correct: >
+    An OCI region is a localized geographic area containing one or more availability domains,
+    and each availability domain consists of one or more data centers that do not share power,
+    cooling, or internal AD networks.
+  wrong:
+    a: "Regions contain availability domains, not the reverse."
+    b: "Availability domains are isolated from each other and do not share power, cooling, or internal networks."
+    d: "Regions can launch with one availability domain or multiple availability domains depending on the geography."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm
+    title: "Regions and Availability Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["regions and availability domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

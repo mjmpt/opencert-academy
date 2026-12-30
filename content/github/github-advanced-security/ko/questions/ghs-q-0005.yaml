@@ -1,0 +1,20 @@
+id: ghs-q-0005
+exam: github-advanced-security
+lang: ko
+scenario: 사고 대응 검토 결과, 개발자가 SQL injection 결함도 함께 포함된 pull request의 SQL 쿼리 문자열 안에 실수로 클라우드 API 키를 붙여 넣은 사실이 확인되었습니다.
+question: 이 pull request에서 GitHub Secret Protection과 GitHub Code Security는 서로 어떻게 보완합니까?
+options:
+- id: a
+  text: Code Security는 로컬에서 git push를 차단하고, Secret Protection은 취약한 SQL 쿼리를 다시 작성합니다.
+- id: b
+  text: Secret Protection은 자격 증명 유출을 탐지하고 차단하며, Code Security는 SQL injection 결함을 탐지합니다.
+- id: c
+  text: Secret Protection은 SARIF 파일을 파싱하고, Code Security는 클라우드 API 키를 폐기합니다.
+- id: d
+  text: 두 제품 모두 동일한 CodeQL taint 쿼리를 실행하고 알림을 하나의 시크릿 알림으로 병합합니다.
+explanation:
+  correct: Secret Protection은 secret scanning과 push protection으로 하드코딩된 자격 증명을 겨냥하고, Code Security는 CodeQL이나 서드파티 도구로 소스 코드를 분석해 SQL injection 같은 결함을 식별합니다.
+  wrong:
+    a: push protection은 Secret Protection 기능이며, Code Security가 시크릿을 직접 수정하지는 않습니다.
+    c: SARIF 파싱은 Code Security의 code scanning에 속하며, GitHub는 키를 직접 폐기하기보다 파트너에게 알립니다.
+    d: secret scanning은 CodeQL taint 쿼리가 아니라 패턴 매칭과 파트너 프로그램을 사용합니다.

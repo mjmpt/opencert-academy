@@ -1,0 +1,56 @@
+id: ghs-q-0075
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise audit flags that two repositories silently stopped running CodeQL scans after a developer
+  edited `.github/workflows/codeql-analysis.yml` to skip `analyze`.
+question: Which governance mechanism prevents unauthorized weakening of required CodeQL workflows in protected repositories?
+options:
+- id: a
+  text: Enforce an approved CodeQL workflow via organization ruleset (required workflows) or protect `.github/workflows/`
+    with `CODEOWNERS` and required status checks from an unmodifiable central reusable workflow.
+- id: b
+  text: Grant every contributor Bypass privileges in Secret Protection.
+- id: c
+  text: Set `schedule` frequency to once every 365 days inside `codeql-analysis.yml`.
+- id: d
+  text: Move `.github/workflows/codeql-analysis.yml` into `.gitignore`.
+answer:
+- a
+explanation:
+  correct: Requiring a centrally controlled CodeQL workflow via organization rulesets (or enforcing `CODEOWNERS`
+    review on `.github/workflows/` combined with required status checks on a central reusable workflow) stops repository
+    developers from silently weakening or skipping required scans.
+  wrong:
+    b: Secret Protection bypass privileges do not protect CodeQL workflow files.
+    c: Reducing scan frequency weakens detection rather than protecting workflow integrity.
+    d: Ignoring `.github/workflows/` in `.gitignore` would prevent GitHub Actions from seeing tracked workflow updates.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/customizing-your-advanced-setup-for-code-scanning
+  title: Workflow configuration options for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - codeql-analysis.yml
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

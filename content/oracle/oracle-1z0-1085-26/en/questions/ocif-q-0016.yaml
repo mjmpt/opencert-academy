@@ -1,0 +1,36 @@
+id: ocif-q-0016
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A cloud engineer is designing the network layout in OCI before provisioning application
+  servers and database nodes.
+question: >
+  How are Virtual Cloud Networks (VCNs), subnets, and VNICs organized in OCI?
+options:
+  - { id: a, text: "A subnet spans multiple regions and contains several VCNs attached to a single VNIC." }
+  - { id: b, text: "A VCN is a regional private network divided into subnets that hold VNICs attached to instances." }
+  - { id: c, text: "A VNIC is a global DNS service that creates CIDR blocks across separate tenancies." }
+  - { id: d, text: "Subnets reside outside VCNs and attach directly to Object Storage buckets." }
+answer: [b]
+explanation:
+  correct: >
+    A VCN is a virtual private network residing in a single OCI region with one or more CIDR
+    blocks, subdivided into subnets that contain VNICs attached to Compute instances.
+  wrong:
+    a: "A VCN contains subnets, not the other way around, and a VCN stays within one region."
+    c: "A VNIC is a virtual network interface card residing in a subnet and attached to a Compute instance."
+    d: "Subnets are subdivisions inside a VCN rather than standalone objects attached to buckets."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/overview.htm
+    title: "Networking Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["networking overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

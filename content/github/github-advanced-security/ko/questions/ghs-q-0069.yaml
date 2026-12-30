@@ -1,0 +1,20 @@
+id: ghs-q-0069
+exam: github-advanced-security
+lang: ko
+scenario: 조직의 custom security configuration 내에서 관리자가 50개 repository에 대해 CodeQL default setup을 `Enabled`로 설정했으나, 그중 3개에는 이미 사용자 지정 `.github/workflows/codeql-analysis.yml` 고급 워크플로가 있습니다.
+question: default-setup repository와 함께 의도적으로 사용자 지정 고급 CodeQL 워크플로가 필요한 repository를 관리자는 어떻게 처리해야 합니까?
+options:
+- id: a
+  text: default setup이 사용자 지정 크로스 컴파일러 스크립트를 지원하므로 모든 고급 워크플로를 무조건 덮어씁니다.
+- id: b
+  text: 사용자 지정 워크플로가 그대로 유지되도록 공유 구성에서 CodeQL default setup을 `Not set`으로 설정하거나 advanced-setup repository에 별도의 custom configuration을 할당합니다.
+- id: c
+  text: '`.github/workflows/codeql-analysis.yml`을 삭제하고 GitHub Actions를 비활성화합니다.'
+- id: d
+  text: 해당 3개 repository에서 Code Security 라이선스를 끕니다.
+explanation:
+  correct: 특수한 빌드 단계가 있는 repository는 default setup 대신 CodeQL advanced setup에 의존하므로, 공유 구성에서 CodeQL default setup을 `Not set`으로 두거나 맞춤형 구성을 적용하면 해당 repository의 사용자 지정 워크플로를 보존할 수 있습니다.
+  wrong:
+    a: default setup을 활성화하면 사용자 지정 스크립트를 실행하지 않고 고급 워크플로 기반 CodeQL을 대체해 버립니다.
+    c: GitHub Actions를 비활성화하면 default 모드와 advanced 모드 모두에서 CodeQL 실행이 중단됩니다.
+    d: Code Security 라이선스를 끄면 code scanning 자체가 완전히 제거됩니다.

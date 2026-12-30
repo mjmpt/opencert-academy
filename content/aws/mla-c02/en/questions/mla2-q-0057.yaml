@@ -1,0 +1,35 @@
+id: mla2-q-0057
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization runs both a traditional churn classifier and a RAG Knowledge Base. Whenever a Model Monitor drift alarm fires or new compliance PDFs land in an S3 prefix, the system should automatically retrain the classifier or sync the Knowledge Base."
+question: "Which automated orchestration design triggers both retraining and RAG refresh cycles cleanly?"
+options:
+  - { id: a, text: "Run an infinite sleep loop on a SageMaker Studio notebook kernel" }
+  - { id: b, text: "Use Amazon EventBridge rules listening to CloudWatch Alarm state changes to start SageMaker Pipelines, and S3 Event Notifications (via EventBridge/Lambda) to call StartIngestionJob on the Knowledge Base" }
+  - { id: c, text: "Trigger full SageMaker training every time a user invokes the Knowledge Base API" }
+  - { id: d, text: "Require manual operator tickets before every nightly PDF upload" }
+answer: [b]
+explanation:
+  correct: "EventBridge routes CloudWatch drift alarm events directly to trigger SageMaker Pipelines retraining, while S3 object-created events trigger Lambda/Step Functions to start an incremental Bedrock Knowledge Base StartIngestionJob."
+  wrong:
+    a: "Notebook sleep loops are fragile, incur idle compute costs, and lack event-driven reliability."
+    c: "Retraining on every user query wastes massive compute and does not refresh RAG documents."
+    d: "Manual ticketing breaks automated continuous retraining and knowledge base refresh goals."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html
+    title: "Pipelines overview"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai pipeline"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["knowledge bases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

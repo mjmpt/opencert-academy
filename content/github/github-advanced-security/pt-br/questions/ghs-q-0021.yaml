@@ -1,0 +1,25 @@
+id: ghs-q-0021
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma auditora de segurança revisa alertas fechados de secret scanning do último trimestre e encontra
+  vários tokens ativos de alta confiança fechados como won't fix sem evidência de rotação.
+question: Qual risco o descarte inadequado de alertas cria e como a governança deve tratá-lo?
+options:
+- id: a
+  text: Alertas descartados limpam automaticamente o histórico do Git, ocultando carimbos de data e hora
+    forenses.
+- id: b
+  text: O descarte inadequado suprime a visibilidade de credenciais ativas comprometidas; as equipes devem
+    restringir permissões de descarte e auditar os motivos de descarte.
+- id: c
+  text: Descartar um alerta de secret scanning revoga automaticamente o token no provedor parceiro.
+- id: d
+  text: Alertas descartados bloqueiam todos os pull requests futuros na organização até serem reabertos.
+explanation:
+  correct: Fechar um alerta de segredo ativo sem revogá-lo deixa uma credencial ativa exposta enquanto
+    a remove das filas abertas; as organizações mitigam isso restringindo quem pode descartar alertas
+    e revisando logs de auditoria.
+  wrong:
+    a: Descartar um alerta altera apenas os metadados do alerta e nunca reescreve o histórico do Git.
+    c: Fechar um alerta no GitHub não revoga a credencial subjacente nos serviços externos.
+    d: Descartar um alerta não congela pull requests na organização.

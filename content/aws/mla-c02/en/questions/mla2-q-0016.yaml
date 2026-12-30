@@ -1,0 +1,31 @@
+id: mla2-q-0016
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A manufacturing team collected 250,000 unlabeled warehouse pallet photos and needs bounding-box annotations to train an object detector. Annotating every image manually exceeds their budget, while relying purely on an unverified heuristic risks bad labels."
+question: "Which SageMaker AI approach reduces manual labeling cost while preserving label accuracy?"
+options:
+  - { id: a, text: "Use AWS Glue crawlers to infer bounding-box coordinates from JPEG filenames" }
+  - { id: b, text: "Assign random bounding boxes to 80 percent of images and skip human verification" }
+  - { id: c, text: "Use Amazon SageMaker Ground Truth with automated data labeling and human worker review for uncertain samples" }
+  - { id: d, text: "Train directly on unlabeled images using supervised XGBoost" }
+answer: [c]
+explanation:
+  correct: "SageMaker Ground Truth uses active learning to automatically label high-confidence images after a human-labeled seed set and routes uncertain images back to human annotators."
+  wrong:
+    a: "Glue crawlers infer tabular metadata schemas, not visual object bounding boxes."
+    b: "Random labels corrupt object detector convergence and degrade precision."
+    d: "Supervised XGBoost requires labeled tabular features, not unlabeled images."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/ground-truth.html
+    title: "Amazon SageMaker Ground Truth"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

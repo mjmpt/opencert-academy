@@ -1,0 +1,57 @@
+id: ghs-q-0065
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hybrid enterprise runs both GitHub Enterprise Cloud (GHEC) and self-hosted GitHub Enterprise Server
+  (GHES) instances in air-gapped environments.
+question: What administrative difference must the team plan for between GHEC and GHES?
+options:
+- id: a
+  text: GHES automatically receives cloud-hosted GitHub Advisory Database updates without any enterprise sync or
+    connect setup.
+- id: b
+  text: On GHES, administrators must manage self-hosted Actions runners, CodeQL bundle syncing, and GitHub Connect
+    or advisory synchronization for offline environments, whereas GHEC uses managed cloud infrastructure.
+- id: c
+  text: GHEC does not support Secret Protection or CodeQL default setup.
+- id: d
+  text: GHES disables SARIF uploads and Dependabot completely.
+answer:
+- b
+explanation:
+  correct: GHEC runs GitHub-hosted infrastructure and cloud-managed services automatically, whereas GHES requires
+    administrators to provision Actions runners, sync CodeQL/advisory updates (via GitHub Connect or offline bundles),
+    and track platform-specific feature availability.
+  wrong:
+    a: Air-gapped GHES deployments cannot pull cloud advisories without GitHub Connect or manual sync bundles.
+    c: GHEC fully supports Secret Protection and CodeQL default setup.
+    d: GHES supports SARIF code scanning and Dependabot when configured by enterprise administrators.
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security
+  title: About GitHub Advanced Security (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - github code security or github secret protection
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning
+  title: Code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - find security vulnerabilities and coding errors
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

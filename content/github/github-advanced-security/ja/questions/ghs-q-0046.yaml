@@ -1,0 +1,20 @@
+id: ghs-q-0046
+exam: github-advanced-security
+lang: ja
+scenario: 大規模な Java リポジトリで、サブモジュールが不要なドキュメントツールをコンパイルするため、`autobuild` 中に CodeQL ワークフローがときどきタイムアウトします。
+question: ビルド時間を予測可能に保つために、チームは advanced CodeQL ワークフローをどのように最適化できますか？
+options:
+- id: a
+  text: ワークフローから `github/codeql-action/analyze` を削除する。
+- id: b
+  text: タイムアウトが 24 時間に延長されるよう、リポジトリの公開範囲を public に切り替える。
+- id: c
+  text: '`autobuild` を必要なソースモジュールのみを対象とする明示的なビルドコマンドに置き換えるか、パス除外とクエリ選択を構成する。'
+- id: d
+  text: pull request トリガーを無効にし、年 1 回だけ CodeQL を実行する。
+explanation:
+  correct: advanced setup では、`autobuild` を明示的なビルドステップに置き換える（あるいは `paths-ignore` や調整したクエリスイートを使用する）ことで、無関係なターゲットのコンパイルを避け、スキャン実行時間を最適化できます。
+  wrong:
+    a: '`analyze` を削除すると、code scanning アラートの生成自体がスキップされます。'
+    b: プライベートリポジトリをパブリックに変更すると専有コードが露出するため、適切なパフォーマンス対策ではありません。
+    d: 年 1 回のスキャン実行では、マージ前の継続的なセキュリティ検出が損なわれます。

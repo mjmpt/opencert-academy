@@ -1,0 +1,23 @@
+id: ocif-q-0008
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  データベースチームは、同じ OCI リージョン内の 2 つの availability domain 間で同期書き込みを
+  レプリケートし、夜間バックアップを別の OCI リージョンへ送信しています。
+question: >
+  availability domain 間のトラフィックおよびリージョン間のトラフィックには、どのようなネットワークと
+  セキュリティの動作が適用されますか。
+options:
+  - { id: a, text: "AD 間トラフィックはパブリックインターネット経路を使用し、デフォルトでは暗号化されない。" }
+  - { id: b, text: "リージョン内の availability domain 同士は、顧客管理の VPN トンネル経由でのみ接続される。" }
+  - { id: c, text: "リージョン間のトラフィックは暗号化されるが、availability domain 間のトラフィックは平文である。" }
+  - { id: d, text: "availability domain 同士は低レイテンシーかつ高帯域幅のネットワークで結ばれており、AD 間およびリージョン間のトラフィックは暗号化される。" }
+explanation:
+  correct: >
+    同じ OCI リージョン内の availability domain は高可用性のために低レイテンシーかつ高帯域幅の
+    ネットワークで接続されており、availability domain 間のトラフィックとリージョン間のトラフィックは
+    どちらも暗号化されます。
+  wrong:
+    a: "availability domain 間のトラフィックが暗号化なしでパブリックインターネットを通過することはありません。"
+    b: "OCI は顧客 VPN を必要とせず、リージョン内の availability domain 間に組み込みの低レイテンシー、高帯域幅ネットワークを提供します。"
+    c: "AD 間トラフィックとリージョン間トラフィックはどちらも暗号化されます。"

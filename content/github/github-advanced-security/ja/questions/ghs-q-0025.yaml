@@ -1,0 +1,20 @@
+id: ghs-q-0025
+exam: github-advanced-security
+lang: ja
+scenario: JavaScript サービスが `package.json` で 12 個の直接パッケージを宣言しており、`package-lock.json` が 340 個の間接パッケージを解決しています。
+question: GitHub の dependency graph はこれらの依存関係をどのように表現しますか？
+options:
+- id: a
+  text: '`package.json` に記載されている 12 個の直接依存関係のみを記録する。'
+- id: b
+  text: マニフェストと lockfile を解析して直接依存関係と推移的依存関係の両方を追跡し、推移的パスを検査できるようにする。
+- id: c
+  text: CodeQL が先に JavaScript ソースコードをコンパイルしない限り、lockfile を無視する。
+- id: d
+  text: Python と Go のモジュールのみをスキャンし、npm の lockfile はスキップする。
+explanation:
+  correct: dependency graph はマニフェストファイル、lockfile、および dependency submission API のデータを読み取り、推移的パス、ライセンス、既知の脆弱性を含めて直接および推移的依存関係の両方を表示します。
+  wrong:
+    a: lockfile により、dependency graph は直接依存関係だけでなく推移的依存関係も把握できます。
+    c: dependency graph は CodeQL のコンパイルとは独立して、マニフェスト、lockfile、および送信データに基づいて動作します。
+    d: npm の `package.json` と `package-lock.json` は dependency graph でサポートされています。

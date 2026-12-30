@@ -1,0 +1,31 @@
+id: mla2-q-0075
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security auditors require an immutable record showing which IAM principal invoked Amazon Bedrock InvokeModel, created SageMaker training jobs, or modified Model Registry approvals over the past 90 days, plus automated detection if any SageMaker domain lacks VPC isolation."
+question: "Which AWS services provide API audit logging and continuous compliance configuration checks?"
+options:
+  - { id: a, text: "AWS CloudTrail for API audit trails and AWS Config for resource compliance rules" }
+  - { id: b, text: "Amazon Bedrock Prompt Caching and S3 Vectors" }
+  - { id: c, text: "Amazon SageMaker Data Wrangler and MLflow" }
+  - { id: d, text: "Amazon Kinesis Data Streams and Glue crawlers" }
+answer: [a]
+explanation:
+  correct: "AWS CloudTrail captures who made API calls across Bedrock and SageMaker control and data planes, while AWS Config continuously evaluates resource configurations (such as VPC-only SageMaker settings) against compliance rules."
+  wrong:
+    b: "Prompt Caching and S3 Vectors optimize inference latency and vector storage."
+    c: "Data Wrangler and MLflow handle data prep and experiment tracking, not account-wide security compliance auditing."
+    d: "Kinesis and Glue crawlers process streaming data and table schemas rather than compliance auditing."
+sources:
+  - url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+    title: "What Is AWS CloudTrail"
+    checked: 2026-12-30
+    expect: ["aws cloudtrail"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

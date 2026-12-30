@@ -1,0 +1,32 @@
+id: mla2-q-0026
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A product team wants to deploy an open-weight computer vision defect model quickly without writing custom model architecture code from scratch, while retaining full control over incremental fine-tuning inside their VPC and low-latency GPU serving."
+question: "Which two modeling choices satisfy these tradeoffs between speed to market, cost, and custom control? (Select TWO.)"
+options:
+  - { id: a, text: "Always train a new ResNet backbone from randomly initialized weights first" }
+  - { id: b, text: "Run daily AWS Glue DataBrew jobs as a real-time image classifier" }
+  - { id: c, text: "Start from a pretrained model in Amazon SageMaker JumpStart and incrementally fine-tune it on defect images" }
+  - { id: d, text: "Disable transfer learning so earlier convolutional filters cannot be reused" }
+  - { id: e, text: "Evaluate pretrained Amazon Bedrock foundation models for multimodal tasks where custom weight hosting is unnecessary" }
+answer: [c, e]
+explanation:
+  correct: "SageMaker JumpStart provides pretrained open-source models and solution templates that can be incrementally fine-tuned and hosted inside your VPC, while Amazon Bedrock managed FMs remove hosting overhead when custom weight control is not required."
+  wrong:
+    a: "Training a vision backbone from random weights wastes GPU budget and requires huge labeled datasets."
+    b: "Glue DataBrew prepares tabular data and cannot serve real-time computer vision inference."
+    d: "Disabling transfer learning slows convergence and hurts accuracy on limited labeled datasets."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+    title: "SageMaker JumpStart pretrained models"
+    checked: 2026-12-30
+    expect: ["pretrained, open-source models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

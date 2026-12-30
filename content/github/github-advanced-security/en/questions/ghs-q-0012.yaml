@@ -1,0 +1,49 @@
+id: ghs-q-0012
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated fintech organization must guarantee that all newly created private repositories inherit Secret
+  Protection and CodeQL default setup automatically without repository admins disabling them.
+question: Which administrative feature enforces these baseline controls across repositories?
+options:
+- id: a
+  text: Repository-level `.github/dependabot.yml` files copied manually into each repo.
+- id: b
+  text: Individual branch protection rules requiring two reviewer approvals.
+- id: c
+  text: A wiki page listing mandatory security settings for repository admins.
+- id: d
+  text: A custom security configuration applied as default and enforced for new and existing repositories.
+answer:
+- d
+explanation:
+  correct: Custom security configurations group enablement and enforcement settings for GitHub Code Security and
+    Secret Protection, and can be applied across existing repositories and set as default for new ones.
+  wrong:
+    a: '`dependabot.yml` configures Dependabot updates, not Secret Protection or CodeQL enablement.'
+    b: Branch protection governs merge checks rather than enabling security suite features.
+    c: Documentation alone does not technically enable or enforce repository security settings.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

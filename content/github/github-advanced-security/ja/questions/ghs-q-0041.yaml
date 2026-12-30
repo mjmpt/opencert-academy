@@ -1,0 +1,20 @@
+id: ghs-q-0041
+exam: github-advanced-security
+lang: ja
+scenario: あるリポジトリが `.github/workflows/codeql-analysis.yml` で CodeQL の advanced setup を使用しており、`java` と `javascript` を対象とする strategy matrix を構成しています。
+question: 'advanced CodeQL ワークフローが言語に対して `strategy.matrix` を使用し、`on: push`、`on: pull_request`、および `on: schedule` トリガーを構成するのはなぜですか？'
+options:
+- id: a
+  text: matrix は単一ジョブ内で各言語を順次実行し、`schedule` は pull request スキャンを無効にするため。
+- id: b
+  text: matrix が各言語を並列ジョブで解析し、`push` と `pull_request` が新しい欠陥を即座に検出し、`schedule` が変更されていないコードに対して新たに追加されたクエリを検出するため。
+- id: c
+  text: matrix は SPDX SBOM のエクスポートに必須であり、`schedule` は古い SARIF 実行を削除するため。
+- id: d
+  text: '`pull_request` トリガーは、組織のオーナーが手動で Run workflow をクリックしたときにのみ実行されるため。'
+explanation:
+  correct: 言語 matrix により言語ごとに独立した並列ジョブが実行されフィードバックが高速化されます。`push` と `pull_request` はコード変更時に新しい欠陥を捉え、`schedule` は静的ブランチに対して新たに公開された CodeQL クエリを検出します。
+  wrong:
+    a: matrix ジョブは順次実行を強制するのではなく並列に実行され、`schedule` は PR スキャンを補完します。
+    c: CodeQL の matrix は SBOM をエクスポートせず、`schedule` は SARIF 実行の削除ではなく定期スキャンを実行します。
+    d: '`pull_request` トリガーは PR が開かれたり更新されたりした際に自動的に実行されます。'

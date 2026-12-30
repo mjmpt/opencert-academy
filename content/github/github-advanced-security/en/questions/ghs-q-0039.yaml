@@ -1,0 +1,51 @@
+id: ghs-q-0039
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization builds a mobile app using a niche compiled language not supported by CodeQL, while its
+  backend API uses Go and TypeScript.
+question: What code scanning architecture best covers both components in GitHub Code Security?
+options:
+- id: a
+  text: Run CodeQL for Go and TypeScript, and run a specialized third-party scanner for the niche language that
+    uploads SARIF 2.1.0 with distinct `automationDetails.id` categories.
+- id: b
+  text: Force CodeQL default setup to treat the niche language as Go source files.
+- id: c
+  text: Skip code scanning completely for the backend so all teams use the same workflow.
+- id: d
+  text: Upload the third-party report as an SPDX SBOM file to the dependency graph.
+answer:
+- a
+explanation:
+  correct: CodeQL covers supported languages like Go and TypeScript with deep semantic dataflow, while a third-party
+    analyzer can scan unsupported languages and upload SARIF 2.1.0 results using unique categories (`automationDetails.id`)
+    so results coexist without overwriting one another.
+  wrong:
+    b: CodeQL cannot extract and analyze unsupported language syntax by mislabeling it as Go.
+    c: Skipping CodeQL on supported backend languages forfeits high-signal semantic analysis.
+    d: SPDX SBOM submissions populate dependency inventories, not static code scanning alerts.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+- url: https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/sarif-support-for-code-scanning
+  title: SARIF support for code scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - supported subset of sarif 2.1.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

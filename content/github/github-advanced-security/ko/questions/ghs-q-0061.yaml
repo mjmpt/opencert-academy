@@ -1,0 +1,20 @@
+id: ghs-q-0061
+exam: github-advanced-security
+lang: ko
+scenario: 플랫폼 보안 리더가 코드 병합 전 개발자 워크플로 단계로 보안을 얼마나 잘 shift left했는지 측정하려 합니다.
+question: 코드나 종속성이 보호된 브랜치에 들어가기 직전에 작동하는 세 가지 GitHub 제어 조합은 무엇입니까?
+options:
+- id: a
+  text: 월간 SBOM 내보내기, 분기별 Security Overview CSV 및 릴리스 후 모의 해킹
+- id: b
+  text: git push 시의 push protection, pull request에서의 Dependency Review 및 CodeQL pull request 스캔
+- id: c
+  text: issue 템플릿, repository 위키 및 릴리스 태그 서명만 사용
+- id: d
+  text: 비활성 repository 보관 및 branch protection 삭제
+explanation:
+  correct: push protection은 커밋이 GitHub에 도달하기 전에 시크릿을 차단하고, Dependency Review는 pull request에서 안전하지 않거나 허용되지 않는 패키지를 표시하며, CodeQL PR 스캔은 병합 전에 코드 결함을 탐지합니다.
+  wrong:
+    a: 릴리스 후 감사와 주기적 내보내기는 코드가 이미 반영된 뒤 수행되는 사후 점검입니다.
+    c: 위키와 issue 템플릿은 병합 전에 커밋, 패키지 또는 코드 diff를 분석하지 않습니다.
+    d: branch protection을 삭제하면 병합 전 강제가 약화됩니다.

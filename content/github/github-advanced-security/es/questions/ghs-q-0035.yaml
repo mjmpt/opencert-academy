@@ -1,0 +1,26 @@
+id: ghs-q-0035
+exam: github-advanced-security
+lang: es
+scenario: Una organización quiere que sus ingenieros de AppSec reciban notificaciones y clasifiquen Dependabot
+  alerts en los 80 repositorios sin otorgarles derechos de push de código.
+question: ¿Qué asignación de rol a nivel de organización cumple este requisito con privilegio mínimo?
+options:
+- id: a
+  text: Asignar el rol de security manager al equipo de AppSec a nivel de organización.
+- id: b
+  text: Conceder a cada ingeniero de AppSec el rol Maintain en los 80 repositorios.
+- id: c
+  text: Hacer propietarios de la organización a todos los ingenieros de AppSec.
+- id: d
+  text: Añadir al equipo de AppSec como colaboradores externos con acceso Write en cada repositorio.
+explanation:
+  correct: El rol de security manager de la organización otorga acceso de lectura en todos los repositorios
+    de la organización además de acceso de escritura sobre alertas y ajustes de seguridad, evitando privilegios
+    innecesarios de escritura de código o de propietario.
+  wrong:
+    b: Maintain otorga amplios permisos de gestión del repositorio y de push de código que superan la
+      clasificación de alertas.
+    c: El rol de propietario de organización concede control total administrativo y de facturación, vulnerando
+      el privilegio mínimo.
+    d: El acceso Write permite hacer push directo de cambios de código, lo que excede las necesidades
+      de clasificación de seguridad.

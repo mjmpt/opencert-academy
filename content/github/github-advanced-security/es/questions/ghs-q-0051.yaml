@@ -1,0 +1,30 @@
+id: ghs-q-0051
+exam: github-advanced-security
+lang: es
+scenario: Durante un ejercicio de simulación empresarial, un único repositorio de portal de clientes informa
+  simultáneamente una contraseña de base de datos activa filtrada, una CVE crítica de RCE alcanzable en
+  un framework web de producción y una nota de CodeQL de gravedad baja en un asistente de compilación.
+question: ¿Qué secuencia integral de remediación prioriza adecuadamente la reducción inmediata del riesgo?
+options:
+- id: a
+  text: Revocar y rotar primero la credencial activa de base de datos, parchear la dependencia crítica
+    de RCE en producción mediante un PR de actualización de seguridad y luego clasificar y programar el
+    hallazgo de CodeQL de gravedad baja.
+- id: b
+  text: Descartar la contraseña filtrada como won't fix, corregir primero el asistente de compilación
+    de gravedad baja y aplazar la CVE de RCE hasta el próximo trimestre.
+- id: c
+  text: Eliminar el dependency graph del repositorio para que la alerta de RCE desaparezca mientras se
+    espera la rotación anual.
+- id: d
+  text: Ejecutar Copilot Autofix sobre la contraseña de la base de datos e ignorar el framework web vulnerable.
+explanation:
+  correct: Las credenciales activas expuestas suponen un riesgo inmediato de acceso no autorizado y exigen
+    revocación y rotación instantáneas (además de eliminar el secreto), seguidas de cerca por las RCE
+    críticas explotables en dependencias del código de producción y después por los hallazgos estáticos
+    de menor gravedad.
+  wrong:
+    b: Dejar sin atender una contraseña activa de base de datos y una RCE crítica expone directamente
+      la producción.
+    c: Deshabilitar la detección no corrige la dependencia vulnerable subyacente.
+    d: Autofix sirve para alertas de CodeQL code scanning, no para rotar contraseñas filtradas.

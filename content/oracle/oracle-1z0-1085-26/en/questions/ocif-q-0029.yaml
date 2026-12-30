@@ -1,0 +1,38 @@
+id: ocif-q-0029
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An enterprise bank wants independent verification of Oracle's internal platform security
+  controls while reusing its existing corporate accounts and third-party security tools.
+question: >
+  Which combination of OCI security pillars supports external compliance assurance and
+  existing enterprise identity integration?
+options:
+  - { id: a, text: "Public Buckets and Ephemeral Storage" }
+  - { id: b, text: "Verifiably Secure Infrastructure and Secure Hybrid Cloud" }
+  - { id: c, text: "Preemptible Instances and Free-Form Tags" }
+  - { id: d, text: "Network Load Balancing and File Locking" }
+answer: [b]
+explanation:
+  correct: >
+    Verifiably Secure Infrastructure demonstrates adherence to strict security standards through
+    third-party audits and certifications, while Secure Hybrid Cloud lets customers reuse
+    existing accounts, policies, and third-party security solutions.
+  wrong:
+    a: "Public buckets and ephemeral storage do not provide third-party compliance audits or hybrid identity reuse."
+    c: "Preemptible instances and free-form tags are compute capacity and unmanaged metadata features."
+    d: "Load balancing and file locking do not address compliance certifications or existing identity reuse."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Security/Concepts/security_overview.htm
+    title: "Security Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["security overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

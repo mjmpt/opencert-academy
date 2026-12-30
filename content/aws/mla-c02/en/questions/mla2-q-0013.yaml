@@ -1,0 +1,31 @@
+id: mla2-q-0013
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before indexing 2 million customer support call transcripts into a Bedrock Knowledge Base and preparing fine-tuning pairs, a compliance rule mandates replacing personal names, Social Security numbers, and credit card numbers with placeholders."
+question: "Which preprocessing step satisfies this requirement before data enters the vector index or training dataset?"
+options:
+  - { id: a, text: "Base64-encode every transcript so PII strings look unreadable to humans" }
+  - { id: b, text: "Rely solely on the foundation model system prompt to ignore personal names during inference" }
+  - { id: c, text: "Run Amazon Comprehend PII detection and redaction (or Glue/Data Wrangler PII transforms) in the ingestion pipeline" }
+  - { id: d, text: "Encrypt the S3 bucket with SSE-S3 while storing unredacted PII inside the vector chunks" }
+answer: [c]
+explanation:
+  correct: "Running automated PII detection and masking (such as Amazon Comprehend PII entity redaction or Data Wrangler/Glue PII transforms) removes sensitive identifiers from text before embeddings or fine-tuning weights absorb them."
+  wrong:
+    a: "Base64 encoding is reversible obfuscation and destroys natural-language semantic embeddings."
+    b: "Prompt instructions cannot prevent sensitive data from already being stored in vector indexes or memorized during fine-tuning."
+    d: "Storage encryption at rest does not prevent authorized RAG queries or trained model outputs from returning raw PII."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Detect and filter harmful content by using Amazon Bedrock Guardrails"
+    checked: 2026-12-30
+    expect: ["sensitive information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

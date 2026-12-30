@@ -1,0 +1,45 @@
+id: ghs-q-0022
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payments company uses an internal API key format starting with `pay_live_` followed by 32 alphanumeric
+  characters that is not covered by built-in partner patterns.
+question: Which Secret Protection feature allows the security team to detect and block pushes containing this internal
+  key format?
+options:
+- id: a
+  text: Dependabot ecosystems configuration in `.github/dependabot.yml`.
+- id: b
+  text: CodeQL custom query packs written in `.ql` files.
+- id: c
+  text: Custom patterns defined with regular expressions in Secret Protection settings.
+- id: d
+  text: Branch protection required status checks.
+answer:
+- c
+explanation:
+  correct: Custom patterns in Secret Protection let administrators define regular expressions (optionally with before/after
+    requirements) at repository, organization, or enterprise scope to detect and block internal secret formats.
+  wrong:
+    a: '`dependabot.yml` configures package updates, not regex credential patterns.'
+    b: CodeQL queries analyze code structure and dataflow rather than providing push-time regex secret scanning.
+    d: Branch protection checks run on pull requests rather than defining custom secret regex patterns.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/custom-patterns/defining-custom-patterns-for-secret-scanning
+  title: Defining custom patterns for secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - defining custom patterns with regular expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

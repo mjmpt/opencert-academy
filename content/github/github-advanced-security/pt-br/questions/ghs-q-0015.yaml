@@ -1,0 +1,28 @@
+id: ghs-q-0015
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma engenheira de segurança habilita o Secret Protection em um repositório privado e percebe
+  que chaves conhecidas de provedores de nuvem são bloqueadas no push, mas chaves privadas PEM internas
+  não são.
+question: Qual configuração é necessária para que o push protection também bloqueie segredos estruturados
+  que não são de provedores, como chaves privadas?
+options:
+- id: a
+  text: Habilitar a varredura e o push protection para padrões genéricos (non-provider patterns) nas configurações
+    do repositório ou da security configuration.
+- id: b
+  text: Alterar a visibilidade do repositório de privado para interno.
+- id: c
+  text: Adicionar um workflow `.github/workflows/codeql-analysis.yml` para inspecionar arquivos PEM.
+- id: d
+  text: Ativar Dependabot version updates para pacotes criptográficos.
+explanation:
+  correct: O push protection oferece suporte tanto a padrões de parceiros quanto a padrões genéricos (como
+    chaves privadas e strings de conexão de banco de dados), e a varredura e o push protection de padrões
+    genéricos precisam estar habilitados nas configurações.
+  wrong:
+    b: Alterar a visibilidade para interno não habilita automaticamente o push protection para padrões
+      genéricos.
+    c: Workflows do CodeQL executam análise estática de código, e não bloqueio de segredos genéricos no
+      momento do push.
+    d: O Dependabot gerencia versões de pacotes, e não a detecção de padrões de secret scanning.

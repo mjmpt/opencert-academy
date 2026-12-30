@@ -1,0 +1,41 @@
+id: ocif-q-0005
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A finance manager is comparing projected infrastructure rates for deploying identical OCI
+  services in commercial regions, government regions, and an OCI Dedicated Region.
+question: >
+  How does OCI price its services across these distributed deployment options?
+options:
+  - { id: a, text: "Government and dedicated regions always carry higher regional rate multipliers." }
+  - { id: b, text: "OCI services are priced the same across global commercial regions, government regions, and OCI Dedicated Region." }
+  - { id: c, text: "Each commercial region sets independent hourly rates based on local utility tariffs." }
+  - { id: d, text: "Dedicated Region customers pay double the public list rate for every compute shape." }
+answer: [b]
+explanation:
+  correct: >
+    Unlike providers that charge different prices per geography, OCI maintains consistent
+    service pricing across global commercial regions, government regions, OCI Dedicated Region,
+    and Oracle Alloy.
+  wrong:
+    a: "OCI does not add regional price markups for government or dedicated cloud deployments."
+    c: "OCI service unit prices do not vary from one public region to another."
+    d: "OCI Dedicated Region uses the same service pricing rather than doubling public rates."
+sources:
+  - url: https://www.oracle.com/cloud/pricing/
+    title: "Cloud Pricing (Oracle)"
+    checked: 2026-12-30
+    expect: ["oci pricing"]
+  - url: https://www.oracle.com/cloud/distributed-cloud/
+    title: "Distributed Cloud Services (Oracle)"
+    checked: 2026-12-30
+    expect: ["distributed cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

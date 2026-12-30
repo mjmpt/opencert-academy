@@ -1,0 +1,27 @@
+id: ghs-q-0054
+exam: github-advanced-security
+lang: es
+scenario: Tras una auditoría interna, los reguladores exigen pruebas verificables que expliquen por qué
+  una política cerró automáticamente 120 alertas de bajo riesgo en toda una organización.
+question: ¿Qué práctica respalda el descarte automatizado de alertas conforme a auditorías a escala?
+options:
+- id: a
+  text: Eliminar de inmediato las ramas afectadas tras el descarte automático para que no quede rastro
+    de auditoría.
+- id: b
+  text: Desactivar Security Overview y los webhooks para que no se registren los eventos de descarte.
+- id: c
+  text: Usar reglas documentadas de autodescarte (como reglas de Dependabot para criterios de ámbito de
+    desarrollo o bajo riesgo) junto con retención del registro de auditoría de la organización y metadatos
+    del motivo de descarte.
+- id: d
+  text: Dar acceso de propietario de organización a todos los contratistas para cerrar alertas en silencio.
+explanation:
+  correct: Las reglas de descarte automático aplican criterios coherentes y auditables (por ejemplo, descartar
+    alertas limitadas a dependencias de desarrollo o ámbitos no explotables) mientras registran los motivos
+    de descarte y los metadatos del actor en los registros de auditoría de GitHub.
+  wrong:
+    a: Eliminar ramas destruye el contexto del código sin suprimir los requisitos de trazabilidad de cumplimiento.
+    b: Suprimir la visibilidad de auditoría incumple los estándares de evidencia de cumplimiento.
+    d: Conceder permisos de propietario a contratistas vulnera el privilegio mínimo y debilita la rendición
+      de cuentas.

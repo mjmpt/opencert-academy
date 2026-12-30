@@ -1,0 +1,20 @@
+id: ghs-q-0044
+exam: github-advanced-security
+lang: ja
+scenario: pull request のレビュー中に、GitHub Copilot Autofix が CodeQL アラートのコメント上にコードパッチを直接提案しました。
+question: Autofix の提案をコミットする前に、開発者が負う責任は何ですか？
+options:
+- id: a
+  text: 何もない。Autofix は生成されると自動的にすべての pull request をマージするため。
+- id: b
+  text: 提案が再度のスキャンをトリガーしないよう、リポジトリの CodeQL を無効にする。
+- id: c
+  text: Autofix の diff を手動で `.sarif` ファイルに変換する。
+- id: d
+  text: AI が生成したパッチがアプリケーションロジックを壊さずに脆弱性を解決していることをレビュー、テスト、および検証する。
+explanation:
+  correct: Copilot Autofix のような GitHub のセキュリティ・品質 AI 機能はパッチを提案して修復を支援しますが、開発者は提案をレビューおよびテストして、正確性と意図した動作が維持されることを検証する必要があります。
+  wrong:
+    a: Autofix は人間によるレビュー用の修正候補を提案するものであり、自律的に pull request をマージしません。
+    b: コミットした修正によってアラートがクローズされたことを確認するため、CodeQL は有効のままにしておく必要があります。
+    c: Autofix が生成するのは手動の SARIF アーティファクトではなく、pull request 上のコード提案です。

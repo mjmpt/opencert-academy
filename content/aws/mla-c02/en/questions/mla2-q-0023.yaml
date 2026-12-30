@@ -1,0 +1,31 @@
+id: mla2-q-0023
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer routing engine uses a large frontier foundation model on Amazon Bedrock that meets the 94 percent classification accuracy target, but per-request latency and token cost are four times higher than production budgets allow."
+question: "Which Amazon Bedrock customization capability transfers the large model's task performance into a smaller, faster model?"
+options:
+  - { id: a, text: "Amazon Bedrock Prompt Management" }
+  - { id: b, text: "Amazon Bedrock Batch Inference" }
+  - { id: c, text: "Amazon S3 Vectors hybrid search" }
+  - { id: d, text: "Amazon Bedrock Model Distillation" }
+answer: [d]
+explanation:
+  correct: "Amazon Bedrock Model Distillation generates synthetic training responses from a larger teacher model to fine-tune a smaller, faster, lower-cost student model for the specific task."
+  wrong:
+    a: "Prompt Management stores and versions reusable prompts but does not train a smaller student model."
+    b: "Batch Inference lowers cost only for asynchronous offline workloads, not real-time routing latency."
+    c: "S3 Vectors stores and queries vector embeddings rather than compressing an FM's capabilities."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+    title: "Customize a model with distillation in Amazon Bedrock"
+    checked: 2026-12-30
+    expect: ["teacher", "student"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

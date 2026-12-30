@@ -1,0 +1,56 @@
+id: ghs-q-0054
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Following an internal audit, regulators require verifiable proof explaining why 120 low-risk alerts across
+  an organization were closed automatically by policy.
+question: Which practice supports compliant automated alert dismissal at scale?
+options:
+- id: a
+  text: Delete affected branches immediately after automated dismissal so no audit trail remains.
+- id: b
+  text: Turn off Security Overview and webhooks so dismissal events are not recorded.
+- id: c
+  text: Use documented auto-dismiss rules (such as Dependabot rules for development-scoped or low-risk criteria)
+    paired with organization audit log retention and dismissal reason metadata.
+- id: d
+  text: Give all contractors organization owner access to close alerts silently.
+answer:
+- c
+explanation:
+  correct: Automated dismissal rules apply consistent, auditable criteria (for example dismissing alerts limited
+    to dev dependencies or non-exploitable scopes) while recording dismissal reasons and actor metadata in GitHub
+    audit logs.
+  wrong:
+    a: Deleting branches destroys code context without removing compliance traceability requirements.
+    b: Suppressing audit visibility violates compliance evidence standards.
+    d: Granting contractors owner permissions violates least privilege and weakens accountability.
+sources:
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

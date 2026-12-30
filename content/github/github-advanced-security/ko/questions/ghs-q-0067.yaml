@@ -1,0 +1,20 @@
+id: ghs-q-0067
+exam: github-advanced-security
+lang: ko
+scenario: organization owner가 private repository에 GitHub Secret Protection, GitHub Code Security 및 dependency graph를 활성화하는 custom security configuration을 구축합니다.
+question: 해당 구성의 Code Security 또는 Secret Protection 설정을 private이나 internal repository에 적용할 때 owner가 고려해야 할 라이선스 영향은 무엇입니까?
+options:
+- id: a
+  text: private 및 internal repository에서 해당 기능을 활성화하면 GitHub Code Security 또는 Secret Protection 라이선스(또는 사용량 기반 과금)가 소비됩니다.
+- id: b
+  text: 사용자 지정 구성을 적용하면 모든 private repository에서 Advanced Security 라이선스가 무료가 됩니다.
+- id: c
+  text: custom security configurations는 public repository에만 적용됩니다.
+- id: d
+  text: dependency graph만으로도 Secret Protection 라이선스가 소비됩니다.
+explanation:
+  correct: GitHub 문서에 따르면 사용자 지정 구성에 GitHub Code Security 또는 GitHub Secret Protection 기능을 포함해 private 및 internal repository에 적용하면 사용 비용이 발생하거나 Advanced Security 라이선스가 필요합니다.
+  wrong:
+    b: security configurations는 활성화를 자동화할 뿐 제품 라이선스를 면제하지는 않습니다.
+    c: 구성은 public, private, internal repository 전체에 적용됩니다.
+    d: dependency graph는 Advanced Security 라이선스 없이 모든 GitHub 플랜에 포함됩니다.

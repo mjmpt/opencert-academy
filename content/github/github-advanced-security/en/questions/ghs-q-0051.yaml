@@ -1,0 +1,58 @@
+id: ghs-q-0051
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an enterprise tabletop exercise, a single customer portal repository simultaneously reports an
+  active leaked database password, a critical reachable RCE CVE in a production web framework, and a low-severity
+  CodeQL note in a build helper.
+question: Which end-to-end remediation sequence properly prioritizes immediate risk reduction?
+options:
+- id: a
+  text: Revoke and rotate the active database credential first, patch the critical production RCE dependency via
+    security update PR, then triage and schedule the low-severity CodeQL finding.
+- id: b
+  text: Dismiss the leaked password as won't fix, fix the low-severity build helper first, and defer the RCE CVE
+    until next quarter.
+- id: c
+  text: Delete the repository dependency graph so the RCE alert disappears while waiting for annual rotation.
+- id: d
+  text: Run Copilot Autofix on the database password and ignore the vulnerable web framework.
+answer:
+- a
+explanation:
+  correct: Active exposed credentials pose immediate unauthorized access risk and require instant revocation/rotation
+    (plus secret removal), followed closely by exploitable critical dependency RCEs in production code, and then
+    lower-severity static findings.
+  wrong:
+    b: Leaving an active database password and critical RCE unaddressed exposes production directly.
+    c: Disabling detection does not fix the underlying vulnerable dependency.
+    d: Autofix is for CodeQL code scanning alerts, not rotating leaked passwords.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

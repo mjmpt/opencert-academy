@@ -1,0 +1,77 @@
+# Verified against Microsoft Learn certification page and GH-500 study guide on 2026-12-30.
+# Study guide notes skills measured as of July 2026 (last updated 2026-05-14).
+exams:
+  - id: github-advanced-security
+    vendor: GitHub
+    name: "GitHub Advanced Security"
+    code: GH-500
+    version: "skills measured as of July 2026"
+    target_for_content: true
+    archetype: net-sec
+    exam_languages: [en, es, pt-br, ko, ja]
+    language_notes: "Microsoft Learn lists English, Spanish, Portuguese (Brazil), Korean, and Japanese."
+    question_count: "GitHub generally lists 60 scored questions plus about 10 to 15 pretest items. Counts vary by exam."
+    question_types: [multiple choice]
+    duration_minutes: 100
+    passing_score: "700 on a scale of 1 to 1000"
+    aliases: ["GH-500", "GH500", "GitHub Advanced Security Certification", "GHAS"]
+    practice: { questions: 60, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "OCA uses 60 practice questions and approximates the scaled score. The vendor does not publish a fixed percentage conversion." }
+    price_usd: "not stated (price varies by country or region)"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-30
+    notes: "GitHub labels the exam intermediate. OCA groups intermediate courses at the associate level. Exam delivery is proctored through Pearson VUE. GitHub certification renewal is available on Microsoft Learn during the six months before expiration."
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
+    domains:
+      - id: ghs-1
+        name: "Describe GitHub Security suites, features, and ecosystem"
+        weight: "15-20%"
+        objectives:
+          - { id: ghs-1.1, name: "Understand GitHub Security suites and architecture" }
+          - { id: ghs-1.2, name: "Apply secure SDLC and security strategies" }
+          - { id: ghs-1.3, name: "Detect, manage, and respond to security alerts" }
+          - { id: ghs-1.4, name: "Manage access, governance, and supply chain security" }
+      - id: ghs-2
+        name: "Configure and use Secret Protection (formerly secret scanning)"
+        weight: "15-20%"
+        objectives:
+          - { id: ghs-2.1, name: "Enable and configure Secret Protection" }
+          - { id: ghs-2.2, name: "Prevent secret exposure" }
+          - { id: ghs-2.3, name: "Manage and respond to Secret Protection alerts" }
+          - { id: ghs-2.4, name: "Control access, policies, and customization" }
+      - id: ghs-3
+        name: "Configure and use supply chain security (formerly Dependabot/Dependency Review)"
+        weight: "15-20%"
+        objectives:
+          - { id: ghs-3.1, name: "Understand and manage dependency and supply chain risks" }
+          - { id: ghs-3.2, name: "Detect, prioritize, and respond to supply chain alerts" }
+          - { id: ghs-3.3, name: "Secure dependencies during development" }
+          - { id: ghs-3.4, name: "Configure policies, permissions, and integrations" }
+      - id: ghs-4
+        name: "Configure and use Code Security (formerly Code Scanning with CodeQL)"
+        weight: "10-15%"
+        objectives:
+          - { id: ghs-4.1, name: "Understand code scanning approaches and tooling" }
+          - { id: ghs-4.2, name: "Set up and configure Code Security" }
+          - { id: ghs-4.3, name: "Analyze, triage, and remediate code scanning results" }
+          - { id: ghs-4.4, name: "Optimize and automate Code Security operations" }
+      - id: ghs-5
+        name: "Security operations: best practices, prioritization, and remediation"
+        weight: "15-20%"
+        objectives:
+          - { id: ghs-5.1, name: "Understand vulnerability context and remediation frameworks" }
+          - { id: ghs-5.2, name: "Prioritize and manage security work at scale" }
+          - { id: ghs-5.3, name: "Customize and optimize security detection" }
+          - { id: ghs-5.4, name: "Collaborate across roles and enforce governance" }
+          - { id: ghs-5.5, name: "Shift left and strengthen preventive security" }
+      - id: ghs-6
+        name: "GitHub Security suites administration"
+        weight: "10-15%"
+        objectives:
+          - { id: ghs-6.1, name: "Roll out and manage security features at scale" }
+          - { id: ghs-6.2, name: "Configure security features and defaults" }
+          - { id: ghs-6.3, name: "Define governance, access, and Code Security workflows" }
+          - { id: ghs-6.4, name: "Manage CodeQL and security automation" }

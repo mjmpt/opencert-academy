@@ -1,0 +1,20 @@
+id: ghs-q-0011
+exam: github-advanced-security
+lang: ja
+scenario: エンジニアリングディレクターが、ソフトウェア開発ライフサイクル（SDLC）を通じて初期コーディングからリリース後の監視まで、GitHub がサードパーティのリスクをどのように追跡するかを尋ねています。
+question: SDLC 全体における GitHub サプライチェーン機能の対応関係として正確な順序はどれですか？
+options:
+- id: a
+  text: Dependency graph がマニフェストをマッピングし、dependency review がマージ前に pull request をチェックし、Dependabot alerts がデフォルトブランチを継続的に監視する。
+- id: b
+  text: Dependabot alerts がプッシュ前にコミットをブロックし、dependency graph のエクスポートは CVE が悪用された後にのみ実行される。
+- id: c
+  text: dependency review が本番環境のコンパイル済みバイナリをスキャンし、Dependabot version updates が GitHub Advisory Database を置き換える。
+- id: d
+  text: SBOM エクスポートが git push フック中に実行され、ライセンスのない推移的パッケージをローカルでブロックする。
+explanation:
+  correct: dependency graph はマニフェスト、lockfile、および送信された依存関係のインベントリを作成し、dependency review はマージ前の pull request で依存関係の変更を評価し、Dependabot alerts はデフォルトブランチ上で新たに公開されたアドバイザリを継続的に通知します。
+  wrong:
+    b: Dependabot alerts はローカルの git push をブロックするのではなく、デフォルトブランチ上で通知を行います。
+    c: dependency review は pull request のマニフェストおよび lockfile の差分を検査し、Dependabot は Advisory Database を参照します。
+    d: SBOM エクスポートはローカルの git push フックとして機能するのではなく、dependency graph から SPDX インベントリを生成します。

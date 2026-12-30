@@ -1,0 +1,31 @@
+id: mla2-q-0041
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS analytics provider trains 600 lightweight XGBoost churn models, one per tenant. Each tenant triggers only a few predictions per hour, so running 600 dedicated endpoints wastes 95 percent of provisioned compute."
+question: "Which SageMaker hosting pattern consolidates all 600 models onto one shared auto-scaling fleet?"
+options:
+  - { id: a, text: "Deploy 600 separate SageMaker Real-Time Endpoints behind an Application Load Balancer" }
+  - { id: b, text: "Deploy a SageMaker Multi-Model Endpoint (MME) backed by model artifacts in Amazon S3" }
+  - { id: c, text: "Run 600 daily Batch Transform jobs every 5 minutes" }
+  - { id: d, text: "Compile every model into Amazon Bedrock Custom Model Import" }
+answer: [b]
+explanation:
+  correct: "A SageMaker Multi-Model Endpoint hosts many models behind a single endpoint and shared serving container, dynamically loading and unloading model artifacts from S3 into memory as traffic arrives."
+  wrong:
+    a: "Running 600 dedicated endpoints keeps at least 600 containers provisioned continuously."
+    c: "Batch Transform incurs job startup overhead every 5 minutes and cannot serve synchronous API calls."
+    d: "Bedrock Custom Model Import is for importing supported foundation model architectures, not 600 per-tenant XGBoost models."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html
+    title: "Multi-model endpoints"
+    checked: 2026-12-30
+    expect: ["multi-model endpoints"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

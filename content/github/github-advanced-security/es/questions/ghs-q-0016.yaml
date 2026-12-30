@@ -1,0 +1,23 @@
+id: ghs-q-0016
+exam: github-advanced-security
+lang: es
+scenario: Un desarrollador ejecuta `git push` desde una estación de trabajo local con un commit que contiene
+  un token de API de terceros válido.
+question: ¿Cómo evita push protection que el secreto se filtre al repositorio remoto?
+options:
+- id: a
+  text: Acepta el push, abre un pull request de Dependabot y envía un correo al equipo de seguridad.
+- id: b
+  text: Reescribe automáticamente el commit en local mediante `git filter-repo`.
+- id: c
+  text: Fusiona el commit y enmascara los caracteres del token en la interfaz web de GitHub.
+- id: d
+  text: Bloquea el push antes de que el commit llegue al repositorio y muestra un mensaje de remediación.
+explanation:
+  correct: Push protection intercepta el push antes de que los commits lleguen al repositorio, bloquea
+    la transferencia y muestra un mensaje que identifica el secreto y su ubicación para que el desarrollador
+    pueda eliminarlo primero.
+  wrong:
+    a: Permitir primero el push expone el secreto en el historial del repositorio antes de remediarlo.
+    b: GitHub no reescribe automáticamente el historial local de Git en el cliente.
+    c: Enmascarar texto en la interfaz dejaría el secreto sin cifrar almacenado en los objetos de Git.

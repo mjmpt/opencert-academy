@@ -1,0 +1,45 @@
+id: ghs-q-0025
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A JavaScript service declares 12 direct packages in `package.json`, while `package-lock.json` resolves
+  340 indirect packages.
+question: How does the GitHub dependency graph represent these dependencies?
+options:
+- id: a
+  text: It records only the 12 direct dependencies listed in `package.json`.
+- id: b
+  text: It parses manifest and lockfiles to track both direct and transitive dependencies and lets you inspect transitive
+    paths.
+- id: c
+  text: It ignores lockfiles unless CodeQL compiles the JavaScript source code first.
+- id: d
+  text: It scans only Python and Go modules and skips npm lockfiles.
+answer:
+- b
+explanation:
+  correct: The dependency graph reads manifest files, lockfiles, and dependency submission API data to show both
+    direct and transitive dependencies, including transitive paths, licenses, and known vulnerabilities.
+  wrong:
+    a: Lockfiles allow the dependency graph to capture transitive dependencies as well as direct ones.
+    c: Dependency graph operates on manifests, lockfiles, and submissions independently of CodeQL compilation.
+    d: npm `package.json` and `package-lock.json` are supported by the dependency graph.
+sources:
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-the-dependency-graph
+  title: Dependency graph (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - manifest and lock files stored in a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

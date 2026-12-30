@@ -1,0 +1,27 @@
+id: ghs-q-0045
+exam: github-advanced-security
+lang: pt-br
+scenario: Um engenheiro de segurança executa o CodeQL e um linter interno no mesmo repositório e percebe
+  que o upload do SARIF do linter sobrescreve os alertas do CodeQL na interface.
+question: O que causou a sobrescrita e como separar alertas de múltiplas ferramentas ou configurações
+  de build?
+options:
+- id: a
+  text: O GitHub permite apenas um alerta de code scanning por repositório somando todas as ferramentas.
+- id: b
+  text: Ambos os uploads compartilharam a mesma categoria SARIF; atribuir um `category` ou `automationDetails.id`
+    único por ferramenta mantém os conjuntos de alertas separados.
+- id: c
+  text: 'Alertas do CodeQL sempre sobrescrevem alertas de terceiros, a menos que `status: retired` seja
+    definido.'
+- id: d
+  text: O repositório deve ser dividido em dois repositórios porque o SARIF 2.1.0 não possui metadados
+    de ferramenta.
+explanation:
+  correct: O code scanning rastreia resultados por categoria de análise (entrada `category` em `upload-sarif`
+    ou `runs[].automationDetails.id` no SARIF). Quando múltiplas configurações compartilham a mesma categoria
+    para um commit, uploads mais novos substituem os mais antigos nessa categoria.
+  wrong:
+    a: Repositórios podem armazenar alertas de múltiplas ferramentas e categorias simultaneamente.
+    c: 'Não existe sinalizador `status: retired` em uploads SARIF; a separação de categorias evita sobrescritas.'
+    d: O SARIF 2.1.0 suporta explicitamente metadados de driver da ferramenta e categorias `automationDetails.id`.

@@ -1,0 +1,31 @@
+id: mla2-q-0046
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A healthcare ML team deploys a SageMaker real-time endpoint that reads model artifacts from Amazon S3 and receives inference calls from an internal microservice inside a private VPC subnet. Compliance prohibits any traffic from traversing the public internet."
+question: "Which network configuration keeps all inference calls and artifact fetches private inside AWS?"
+options:
+  - { id: a, text: "Attach an Internet Gateway to the endpoint subnets and assign public IPs" }
+  - { id: b, text: "Route all inference traffic through a public NAT Gateway in a DMZ subnet" }
+  - { id: c, text: "Expose the SageMaker endpoint URL through an unauthenticated CloudFront distribution" }
+  - { id: d, text: "Configure the SageMaker endpoint with VpcConfig private subnets and security groups, plus an S3 gateway VPC endpoint and SageMaker runtime PrivateLink interface endpoint" }
+answer: [d]
+explanation:
+  correct: "Deploying the endpoint inside private VPC subnets with security groups, an S3 gateway endpoint, and a SageMaker runtime PrivateLink interface endpoint keeps both model artifact downloads and InvokeEndpoint calls on the private AWS network."
+  wrong:
+    a: "Attaching an Internet Gateway and public IPs exposes paths toward the public internet."
+    b: "NAT Gateways route outbound traffic toward public AWS service endpoints rather than PrivateLink internal endpoints."
+    c: "CloudFront fronts public internet edge locations and violates private-only compliance."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/security-vpc.html
+    title: "Secure SageMaker AI with Amazon VPC"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,28 @@
+id: ghs-q-0051
+exam: github-advanced-security
+lang: pt-br
+scenario: Durante um exercício de simulação corporativa, um único repositório de portal de clientes relata
+  simultaneamente uma senha ativa de banco de dados vazada, um CVE crítico de RCE alcançável em um framework
+  web de produção e uma nota de baixa severidade do CodeQL em um auxiliar de build.
+question: Qual sequência de remediação de ponta a ponta prioriza adequadamente a redução imediata de risco?
+options:
+- id: a
+  text: Revogar e rotacionar a credencial ativa de banco de dados primeiro, corrigir a dependência crítica
+    de RCE em produção via PR de atualização de segurança e depois fazer triagem e agendar o achado de
+    baixa severidade do CodeQL.
+- id: b
+  text: Descartar a senha vazada como won't fix, corrigir primeiro o auxiliar de build de baixa severidade
+    e adiar o CVE de RCE para o próximo trimestre.
+- id: c
+  text: Excluir o dependency graph do repositório para que o alerta de RCE desapareça enquanto aguarda
+    a rotação anual.
+- id: d
+  text: Executar o Copilot Autofix na senha do banco de dados e ignorar o framework web vulnerável.
+explanation:
+  correct: Credenciais expostas ativas representam risco imediato de acesso não autorizado e exigem revogação
+    e rotação instantâneas (além da remoção do segredo), seguidas de perto por RCEs críticos exploráveis
+    de dependências em código de produção e depois por achados estáticos de menor severidade.
+  wrong:
+    b: Deixar uma senha ativa de banco de dados e um RCE crítico sem tratamento expõe diretamente a produção.
+    c: Desabilitar a detecção não corrige a dependência vulnerável subjacente.
+    d: O Autofix serve para alertas de code scanning do CodeQL, não para rotacionar senhas vazadas.

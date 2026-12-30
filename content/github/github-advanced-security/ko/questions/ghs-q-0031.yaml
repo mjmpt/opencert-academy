@@ -1,0 +1,20 @@
+id: ghs-q-0031
+exam: github-advanced-security
+lang: ko
+scenario: 개발자가 새 오픈 소스 라이브러리를 추가하고 두 개의 전이 패키지를 업그레이드하기 위해 `requirements.txt`를 수정하는 pull request를 엽니다.
+question: GitHub Dependency Review는 pull request 내부에서 직접 어떤 가시성을 제공합니까?
+options:
+- id: a
+  text: Files Changed 탭에서 추가, 업데이트 또는 제거된 종속성, 릴리스 경과 시간, dependent 수, 라이선스 및 알려진 취약점을 보여 주는 rich diff
+- id: b
+  text: 모든 GitHub Actions runner 이미지에 대한 컴파일된 바이너리 체크섬 비교
+- id: c
+  text: '`requirements.txt`의 이전 버전을 제거하는 전체 git 히스토리 재작성'
+- id: d
+  text: PyPI 게시 토큰용 자동 시크릿 순환 워크플로
+explanation:
+  correct: Dependency Review는 pull request의 Files Changed 탭에 간접 종속성을 포함한 매니페스트 및 lockfile 변경, 알려진 취약점, 릴리스 날짜, dependent 수, 라이선스를 요약하는 풍부한 시각화를 추가합니다.
+  wrong:
+    b: Dependency Review는 runner VM 이미지가 아니라 프로젝트 종속성 매니페스트와 lockfile을 검사합니다.
+    c: Dependency Review는 Git 히스토리를 절대 다시 작성하지 않습니다.
+    d: PyPI 토큰 순환은 pull request 종속성 diff와 무관합니다.

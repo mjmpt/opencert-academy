@@ -1,0 +1,20 @@
+id: ghs-q-0030
+exam: github-advanced-security
+lang: ja
+scenario: ある組織では、開発専用のテスト依存関係に対して数百件の Dependabot alerts が生成されており、本番の依存関係の脆弱性を体系的に消化しながらノイズを削減したいと考えています。
+question: ノイズ削減と計画的なバックログ消化の両方に対処する組み合わせはどれですか？
+options:
+- id: a
+  text: すべてのリポジトリで dependency graph を無効にし、lockfile を削除する。
+- id: b
+  text: Dependabot alerts をオフにし、月次の `export-sbom` ダウンロードのみに頼る。
+- id: c
+  text: 影響の低いアラート（開発用依存関係など）向けに Dependabot の自動却下ルール（auto-dismiss rules）を構成し、緊急のアラートを修復ワークフローやキャンペーンにまとめる。
+- id: d
+  text: 開発者が `package.json` をコミットできないよう、push protection の generic patterns を有効にする。
+explanation:
+  correct: Dependabot アラートルールを使うと、定義した基準（開発スコープの依存関係や低リスクなど）に一致するアラートを自動的に却下でき、対象となるアラートは pull request やキャンペーンを通じて体系的に追跡・修復できます。
+  wrong:
+    a: dependency graph を無効にすると、組織は実際のサプライチェーンリスクを把握できなくなります。
+    b: 静的な SBOM エクスポートだけでは、トリアージや修復 pull request を自動化できません。
+    d: push protection がチェックするのはシークレットであり、パッケージのマニフェストファイルではありません。

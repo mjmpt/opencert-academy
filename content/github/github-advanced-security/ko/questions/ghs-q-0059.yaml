@@ -1,0 +1,20 @@
+id: ghs-q-0059
+exam: github-advanced-security
+lang: ko
+scenario: AppSec 리더가 이번 달에 어떤 CodeQL 알림이 가장 우선순위가 높은지 엔지니어링 관리자와 개발자가 파악하고 pull request에서 직접 협업해 알림을 닫을 수 있게 하려 합니다.
+question: security campaigns는 팀 간 협업을 어떻게 지원합니까?
+options:
+- id: a
+  text: 캠페인은 캠페인 관리자를 지정하고, 전용 보기에서 여러 repository의 알림을 연결하며, 개발자가 목표 마감일에 맞춰 수정 사항을 생성하거나 해결 상태를 추적할 수 있게 합니다.
+- id: b
+  text: 캠페인은 pull request를 열지 않고 모든 개발자 피처 브랜치를 자동으로 다시 작성합니다.
+- id: c
+  text: 캠페인은 알림 가시성을 organization billing manager에게만 제한합니다.
+- id: d
+  text: 캠페인은 CodeQL 알림만 존재하도록 Dependabot alerts를 비활성화합니다.
+explanation:
+  correct: security campaigns는 보안 관리자와 개발 팀에게 여러 repository에 걸친 마감일, 진행률 추적, 간소화된 수정 워크플로를 갖춘 명확하고 공유된 해결 목표를 제공합니다.
+  wrong:
+    b: 캠페인은 브랜치를 강제로 다시 작성하는 대신 pull request를 통한 개발자 수정을 촉진합니다.
+    c: billing manager는 개발자 알림 캠페인의 운영 대상이 아닙니다.
+    d: 캠페인은 기존 Dependabot 및 시크릿 알림을 비활성화하지 않고 함께 작동합니다.

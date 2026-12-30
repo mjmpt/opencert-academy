@@ -1,0 +1,31 @@
+id: mla2-q-0035
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A predictive maintenance model flags rare turbine bearing failures that occur in only 0.4 percent of hourly telemetry windows. A candidate model achieves 99.6 percent overall accuracy simply by predicting healthy for nearly every window."
+question: "Which evaluation metrics accurately measure performance on the rare failure class?"
+options:
+  - { id: a, text: "Overall accuracy and mean squared error (MSE)" }
+  - { id: b, text: "Precision-Recall AUC (PR-AUC), F1 score, and confusion-matrix recall on the failure class" }
+  - { id: c, text: "R-squared (coefficient of determination) and BLEU" }
+  - { id: d, text: "Perplexity and ROUGE-L" }
+answer: [b]
+explanation:
+  correct: "On heavily imbalanced binary datasets (0.4 percent positive), PR-AUC, F1, and minority-class recall directly evaluate false positives vs missed failures without being inflated by abundant true negatives."
+  wrong:
+    a: "Accuracy is dominated by the 99.6 percent healthy class, and MSE is primarily for continuous regression."
+    c: "R-squared applies to continuous regression and BLEU evaluates generated text translation overlap."
+    d: "Perplexity and ROUGE-L are language model and summarization text metrics, not binary failure classification metrics."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+    title: "Data and model quality monitoring with Amazon SageMaker Model Monitor"
+    checked: 2026-12-30
+    expect: ["model quality"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

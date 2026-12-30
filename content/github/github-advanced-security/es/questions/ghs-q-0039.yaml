@@ -1,0 +1,26 @@
+id: ghs-q-0039
+exam: github-advanced-security
+lang: es
+scenario: Una organización desarrolla una aplicación móvil usando un lenguaje compilado de nicho no compatible
+  con CodeQL, mientras que su API backend usa Go y TypeScript.
+question: ¿Qué arquitectura de code scanning cubre mejor ambos componentes en GitHub Code Security?
+options:
+- id: a
+  text: Ejecutar CodeQL para Go y TypeScript, y ejecutar un escáner especializado de terceros para el
+    lenguaje de nicho que suba SARIF 2.1.0 con categorías `automationDetails.id` distintas.
+- id: b
+  text: Forzar el default setup de CodeQL para tratar el lenguaje de nicho como archivos fuente de Go.
+- id: c
+  text: Omitir por completo code scanning en el backend para que todos los equipos usen el mismo workflow.
+- id: d
+  text: Subir el informe de terceros como archivo SBOM SPDX al dependency graph.
+explanation:
+  correct: CodeQL cubre lenguajes compatibles como Go y TypeScript con análisis semántico profundo de
+    flujo de datos, mientras que un analizador de terceros puede analizar lenguajes no compatibles y subir
+    resultados SARIF 2.1.0 usando categorías únicas (`automationDetails.id`) para que coexistan sin sobrescribirse.
+  wrong:
+    b: CodeQL no puede extraer ni analizar la sintaxis de un lenguaje no compatible etiquetándolo erróneamente
+      como Go.
+    c: Omitir CodeQL en lenguajes de backend compatibles desperdicia un análisis semántico de alta precisión.
+    d: Los envíos de SBOM SPDX rellenan inventarios de dependencias, no alertas de análisis estático de
+      código.

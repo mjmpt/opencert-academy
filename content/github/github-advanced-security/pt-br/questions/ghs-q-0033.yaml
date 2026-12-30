@@ -1,0 +1,26 @@
+id: ghs-q-0033
+exam: github-advanced-security
+lang: pt-br
+scenario: Um monorepo Python recebe 25 pull requests separados do Dependabot toda segunda-feira de manhã,
+  sobrecarregando os runners de CI e os revisores.
+question: Como a equipe pode configurar `.github/dependabot.yml` para reduzir a quantidade de pull requests
+  mantendo as dependências atualizadas?
+options:
+- id: a
+  text: Excluir `.github/dependabot.yml` e desabilitar o dependency graph.
+- id: b
+  text: Usar regras de `groups` e agendamento em `.github/dependabot.yml` para agrupar atualizações de
+    pacotes relacionadas em menos pull requests.
+- id: c
+  text: Converter Dependabot alerts em uploads SARIF para ignorar verificações de CI.
+- id: d
+  text: 'Definir `open-pull-requests-limit: 0` para atualizações de segurança mantendo os alertas desligados.'
+explanation:
+  correct: Em `.github/dependabot.yml`, `groups` permite combinar atualizações de pacotes correspondentes
+    (por exemplo, atualizações minor/patch ou grupos de ecossistema) em poucos pull requests em um agendamento
+    definido, reduzindo a sobrecarga de CI e revisão.
+  wrong:
+    a: Excluir `dependabot.yml` desabilita version updates e elimina a manutenção proativa de dependências.
+    c: Atualizações do Dependabot não são convertidas em arquivos SARIF para pular o CI.
+    d: Definir o limite como zero interrompe pull requests de atualização em vez de agrupá-los de forma
+      organizada.

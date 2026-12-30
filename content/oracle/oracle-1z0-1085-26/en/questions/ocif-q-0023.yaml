@@ -1,0 +1,36 @@
+id: ocif-q-0023
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A media team creates a new Object Storage bucket for active web assets while planning to
+  lower storage costs for older files later.
+question: >
+  Which storage tier is assigned by default when storing new objects in OCI Object Storage?
+options:
+  - { id: a, text: "Archive" }
+  - { id: b, text: "Standard" }
+  - { id: c, text: "Paravirtualized" }
+  - { id: d, text: "Ephemeral" }
+answer: [b]
+explanation:
+  correct: >
+    Standard is the default storage tier in OCI Object Storage, while additional tiers offer
+    cost and performance options for less frequently accessed or archival data.
+  wrong:
+    a: "Archive is designed for long-term cold storage and is not the default bucket tier."
+    c: "Paravirtualized is a Block Volume attachment type, not an Object Storage tier."
+    d: "Ephemeral describes non-persistent local instance storage rather than Object Storage tiers."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Concepts/objectstorageoverview.htm
+    title: "Overview of Object Storage (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of object storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

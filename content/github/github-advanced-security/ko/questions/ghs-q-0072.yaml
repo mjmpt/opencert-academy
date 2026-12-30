@@ -1,0 +1,20 @@
+id: ghs-q-0072
+exam: github-advanced-security
+lang: ko
+scenario: 회사가 제품 스쿼드의 시니어 개발자들에게 조직의 나머지 소스 코드를 보지 않고 자신들의 5개 제품 repository 내부에서만 CodeQL 알림을 분류하고 해제할 수 있게 하려 합니다.
+question: 관리자가 해당 스쿼드 개발자들에게 조직 security manager 역할을 할당하는 것을 피해야 하는 이유는 무엇입니까?
+options:
+- id: a
+  text: security manager 역할은 사용자가 CodeQL 알림을 보지 못하게 막습니다.
+- id: b
+  text: security manager 역할은 자신의 5개 repository에 대한 기존 쓰기 권한을 철회합니다.
+- id: c
+  text: security manager는 CodeQL 알림을 해제할 수 없습니다.
+- id: d
+  text: 조직 security manager 역할은 조직 전체의 모든 repository에 대한 읽기 권한과 모든 보안 알림에 대한 쓰기 권한을 부여하므로, 대신 repository 범위 역할이나 custom roles를 사용해야 합니다.
+explanation:
+  correct: 조직 수준의 security manager 역할을 할당하면 조직의 모든 repository에 대한 읽기 권한이 부여됩니다. 특정 5개 repository로 알림 관리를 제한하려면 해당 repository에만 보안 알림 권한이 있는 repository 수준 custom role을 할당하세요.
+  wrong:
+    a: security manager는 조직 전체에서 CodeQL 알림을 보고 관리할 수 있습니다.
+    b: 이 역할은 쓰기 권한을 제거하지 않고 기존 repository 접근 권한 위에 권한을 추가합니다.
+    c: security manager는 알림 해제를 포함해 보안 알림에 대한 쓰기 권한을 가집니다.

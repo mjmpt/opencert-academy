@@ -1,0 +1,38 @@
+id: ocif-q-0021
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A Linux administrator deploys a new Compute VM and needs a separate persistent disk for
+  database files alongside the operating system disk.
+question: >
+  Which OCI storage types serve the operating system disk and the expandable data disk, and
+  how do VMs attach them?
+options:
+  - { id: a, text: "Boot volume for the OS image and block volume for extra storage, attached via iSCSI or paravirtualized attachments" }
+  - { id: b, text: "Object Storage bucket for the OS image and archive tier for swap memory, attached via NFSv3" }
+  - { id: c, text: "File Storage mount target for booting the kernel and ephemeral NVMe for permanent backups" }
+  - { id: d, text: "Cloud Guard recipe for booting the VM and Vault key for mounting partitions" }
+answer: [a]
+explanation:
+  correct: >
+    OCI Block Volume provides boot volumes containing the instance OS image and detachable block
+    volumes for expanding storage capacity, attached to VMs using iSCSI or paravirtualized
+    attachments.
+  wrong:
+    b: "Compute instances boot from boot volumes rather than Object Storage buckets over NFSv3."
+    c: "File Storage is shared network file storage, and local NVMe drives are ephemeral on termination."
+    d: "Cloud Guard and Vault are security services rather than instance disk attachments."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/overview.htm
+    title: "Overview of Block Volume (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of block volume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

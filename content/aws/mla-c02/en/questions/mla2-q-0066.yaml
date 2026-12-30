@@ -1,0 +1,31 @@
+id: mla2-q-0066
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Every midnight, a publishing platform summarizes and classifies 200,000 new product reviews using an Amazon Bedrock FM. Currently a script loops synchronous InvokeModel calls overnight, hitting rate limits and paying full real-time on-demand token rates."
+question: "Which Bedrock inference mode eliminates rate-limit loops and lowers token cost for this non-urgent bulk workload?"
+options:
+  - { id: a, text: "Deploy 50 SageMaker Real-Time Endpoints running idle for 22 hours a day" }
+  - { id: b, text: "Purchase 24/7 Provisioned Throughput sized for a 1-hour midnight burst" }
+  - { id: c, text: "Amazon Bedrock Batch Inference reading JSONL prompt files from S3 and writing responses back to S3" }
+  - { id: d, text: "Split the 200,000 reviews across 200 long-term Bedrock API keys to bypass quotas" }
+answer: [c]
+explanation:
+  correct: "Amazon Bedrock Batch Inference processes large prompt sets asynchronously from S3 input JSONL files into S3 output files in a single job at lower token cost than real-time On-Demand calls."
+  wrong:
+    a: "Running 50 SageMaker Real-Time Endpoints idle for 22 hours incurs massive unnecessary compute spend."
+    b: "24/7 Provisioned Throughput wastes capacity during the remaining idle hours of the day."
+    d: "Creating multiple API keys does not reduce token billing and violates account quota hygiene."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+    title: "Process multiple prompts with batch inference"
+    checked: 2026-12-30
+    expect: ["batch inference", "amazon s3 bucket"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

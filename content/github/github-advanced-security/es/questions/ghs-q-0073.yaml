@@ -1,0 +1,28 @@
+id: ghs-q-0073
+exam: github-advanced-security
+lang: es
+scenario: Un equipo de ingeniería de plataforma gestiona 120 microservicios y quiere que cada repositorio
+  ejecute un workflow de CodeQL aprobado y estandarizado en lugar de dejar que cada equipo copie y modifique
+  su propio YAML.
+question: ¿Qué patrón de GitHub Actions aplica un workflow centralizado y aprobado de CodeQL en múltiples
+  repositorios?
+options:
+- id: a
+  text: Pedir a los desarrolladores que copien y peguen `.github/workflows/codeql-analysis.yml` desde
+    Slack.
+- id: b
+  text: Centralizar un reusable workflow aprobado (o required workflow aplicado mediante ruleset) en un
+    repositorio de gobernanza y referenciarlo en todos los repositorios.
+- id: c
+  text: Desactivar GitHub Actions y ejecutar `git diff` manualmente.
+- id: d
+  text: Almacenar binarios compilados de CodeQL dentro de `.github/dependabot.yml`.
+explanation:
+  correct: Centralizar la ejecución de CodeQL en un reusable workflow aprobado (combinado con rulesets
+    de organización o required workflows donde estén disponibles) mantiene estandarizadas las suites de
+    consultas, versiones de acciones y permisos sin divergencia por repositorio.
+  wrong:
+    a: Los workflows copiados divergen rápidamente y son difíciles de actualizar de forma coherente en
+      120 repositorios.
+    c: Un `git diff` manual no ejecuta el análisis estático de CodeQL.
+    d: '`dependabot.yml` no almacena binarios ni ejecuta workflows de CodeQL.'

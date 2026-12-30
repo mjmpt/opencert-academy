@@ -1,0 +1,23 @@
+id: ocif-q-0029
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  大手銀行が、既存の企業アカウントとサードパーティ製セキュリティツールを再利用しながら、Oracle の
+  内部プラットフォームセキュリティ管理策に対する独立した検証を求めています。
+question: >
+  外部コンプライアンス保証と既存のエンタープライズアイデンティティ統合の両方をサポートする OCI
+  セキュリティの柱の組み合わせはどれですか。
+options:
+  - { id: a, text: "Public Buckets と Ephemeral Storage" }
+  - { id: b, text: "Verifiably Secure Infrastructure と Secure Hybrid Cloud" }
+  - { id: c, text: "Preemptible Instances と Free-Form Tags" }
+  - { id: d, text: "Network Load Balancing と File Locking" }
+explanation:
+  correct: >
+    Verifiably Secure Infrastructure はサードパーティの監査と認証を通じて厳格なセキュリティ基準への
+    準拠を実証し、Secure Hybrid Cloud は顧客が既存のアカウント、ポリシー、サードパーティの
+    セキュリティソリューションを再利用できるようにします。
+  wrong:
+    a: "パブリックバケットとエフェメラルストレージはサードパーティのコンプライアンス監査やハイブリッド ID 再利用を提供しません。"
+    c: "プリエンプティブルインスタンスと Free-form タグはコンピュートキャパシティおよび非管理メタデータ機能です。"
+    d: "ロードバランシングとファイルロックはコンプライアンス認証や既存 ID の再利用には対応しません。"

@@ -1,0 +1,52 @@
+id: ghs-q-0068
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator configures an organization's custom security configuration as the default for newly created
+  repositories and sets Secret Protection to `Enabled` with enforcement locked.
+question: How does inheritance and enforcement behave when a team creates a new private repository and a repository
+  admin tries to disable Secret Protection?
+options:
+- id: a
+  text: The new repository starts with Secret Protection disabled until the admin opts in.
+- id: b
+  text: The repository admin can turn off Secret Protection freely because repository settings always override organization
+    enforcement.
+- id: c
+  text: The repository automatically converts to public visibility.
+- id: d
+  text: The new repository inherits the default custom configuration automatically, and enforcement prevents repository
+    admins from disabling the locked setting.
+answer:
+- d
+explanation:
+  correct: Setting a custom configuration as default applies it automatically to new repositories (matching visibility
+    scope), and enforcing the configuration prevents repository administrators from changing locked security settings.
+  wrong:
+    a: Default configurations apply automatically at repository creation without manual opt-in.
+    b: Enforced configuration settings lock repository admins out of disabling those controls.
+    c: Security configurations never change repository visibility.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/applying-a-custom-security-configuration
+  title: Applying a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - apply your custom security configuration to repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

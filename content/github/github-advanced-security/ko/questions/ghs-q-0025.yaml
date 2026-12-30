@@ -1,0 +1,20 @@
+id: ghs-q-0025
+exam: github-advanced-security
+lang: ko
+scenario: JavaScript 서비스의 `package.json`에는 12개의 직접 패키지가 선언되어 있고, `package-lock.json`은 340개의 간접 패키지를 확인(resolve)합니다.
+question: GitHub dependency graph는 이러한 종속성을 어떻게 표현합니까?
+options:
+- id: a
+  text: '`package.json`에 나열된 12개의 직접 종속성만 기록합니다.'
+- id: b
+  text: 매니페스트와 lockfile을 파싱해 직접 종속성과 전이(transitive) 종속성을 모두 추적하고 전이 경로를 검사할 수 있게 합니다.
+- id: c
+  text: CodeQL이 먼저 JavaScript 소스 코드를 컴파일하지 않으면 lockfile을 무시합니다.
+- id: d
+  text: Python과 Go 모듈만 스캔하고 npm lockfile은 건너뜁니다.
+explanation:
+  correct: dependency graph는 매니페스트 파일, lockfile, dependency submission API 데이터를 읽어 전이 경로, 라이선스, 알려진 취약점을 포함한 직접 및 전이 종속성을 모두 보여 줍니다.
+  wrong:
+    a: lockfile을 통해 dependency graph는 직접 종속성뿐 아니라 전이 종속성도 파악할 수 있습니다.
+    c: dependency graph는 CodeQL 컴파일과 무관하게 매니페스트, lockfile, 제출 데이터로 동작합니다.
+    d: npm `package.json` 및 `package-lock.json`은 dependency graph에서 지원됩니다.

@@ -1,0 +1,31 @@
+id: mla2-q-0032
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A technical support RAG system using Amazon Bedrock Knowledge Bases retrieves semantically related paragraphs, yet misses exact error codes such as ERR_TLS_409 and ranks less relevant background passages above the exact troubleshooting step."
+question: "Which two retrieval optimizations directly improve exact error-code recall and top-passage precision?"
+options:
+  - { id: a, text: "Disable vector search and increase LLM temperature" }
+  - { id: b, text: "Enable hybrid search combining vector similarity with lexical keyword search, and apply a reranker model" }
+  - { id: c, text: "Set top-k retrieval to 1 and remove metadata filters" }
+  - { id: d, text: "Replace embeddings with unindexed plain text files in S3 Standard-IA" }
+answer: [b]
+explanation:
+  correct: "Hybrid search pairs semantic embeddings with lexical matching (such as BM25) to catch exact tokens like ERR_TLS_409, and a reranker cross-scores candidate chunks so the most relevant passage ranks first."
+  wrong:
+    a: "Raising LLM temperature affects generation randomness, not retriever recall of exact error codes."
+    c: "Reducing top-k to 1 drops recall further and risks missing the right passage completely."
+    d: "Scanning raw text in S3 Standard-IA provides neither semantic similarity nor ranked retrieval."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["amazon bedrock knowledge bases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

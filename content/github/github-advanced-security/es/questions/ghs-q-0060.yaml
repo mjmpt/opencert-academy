@@ -1,0 +1,29 @@
+id: ghs-q-0060
+exam: github-advanced-security
+lang: es
+scenario: Una empresa regulada aplica push protection y rulesets de code scanning en 200 repositorios,
+  mientras permite que responsables designados de seguridad revisen solicitudes excepcionales de bypass.
+question: ¿Cómo trabajan juntos los rulesets entre suites y las excepciones delegadas para mantener la
+  gobernanza?
+options:
+- id: a
+  text: Cualquier desarrollador que pulse Bypass obtiene automáticamente exención permanente en toda la
+    empresa.
+- id: b
+  text: Las security configurations prohíben todas las excepciones, obligando a los equipos a desactivar
+    funciones permanentemente.
+- id: c
+  text: Las aprobaciones de bypass eliminan el commit de los registros de auditoría de GitHub.
+- id: d
+  text: Los rulesets de cumplimiento y las security configurations bloquean protecciones base mientras
+    delegated bypass dirige solicitudes de excepción a revisores autorizados con registro completo de
+    auditoría.
+explanation:
+  correct: Las security configurations y los rulesets establecen valores predeterminados no negociables
+    y controles de merge o push, mientras que delegated bypass impone aprobación estructurada y registro
+    de auditoría para excepciones legítimas poco frecuentes.
+  wrong:
+    a: Los desarrolladores sin privilegios de bypass deben enviar una solicitud a los revisores designados;
+      las solicitudes se aplican por push y caducan tras 7 días.
+    b: Delegated bypass existe precisamente para ofrecer excepciones controladas sin deshabilitar funciones.
+    c: Las decisiones de bypass se conservan explícitamente en las pistas de auditoría de seguridad.

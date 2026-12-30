@@ -1,0 +1,20 @@
+id: ghs-q-0033
+exam: github-advanced-security
+lang: ja
+scenario: Python モノレポで毎週月曜日の朝に 25 件もの個別の Dependabot pull request が届き、CI ランナーとレビュアーに過負荷がかかっています。
+question: 依存関係を最新に保ちながら pull request の乱立を減らすために、チームは `.github/dependabot.yml` をどのように構成できますか？
+options:
+- id: a
+  text: '`.github/dependabot.yml` を削除し、dependency graph を無効にする。'
+- id: b
+  text: '`.github/dependabot.yml` で `groups` とスケジュールルールを使用し、関連するパッケージ更新をより少ない pull request にまとめる。'
+- id: c
+  text: CI チェックをバイパスするために、Dependabot alerts を SARIF アップロードに変換する。
+- id: d
+  text: 'アラートをオフにしたまま、security updates に対して `open-pull-requests-limit: 0` を設定する。'
+explanation:
+  correct: '`.github/dependabot.yml` の `groups` を使うと、一致するパッケージ更新（マイナーおよびパッチ更新やエコシステム単位のグループなど）を定義されたスケジュールで単一の pull request にまとめられ、CI とレビューのオーバーヘッドを削減できます。'
+  wrong:
+    a: '`dependabot.yml` を削除すると version updates が無効になり、積極的な依存関係メンテナンスが行えなくなります。'
+    c: Dependabot の更新が CI をスキップするために SARIF ファイルへ変換されることはありません。
+    d: 上限を 0 に設定すると、更新 pull request を適切にグループ化するのではなく停止させてしまいます。

@@ -1,0 +1,26 @@
+id: ghs-q-0036
+exam: github-advanced-security
+lang: es
+scenario: Una plataforma SOC necesita notificaciones en tiempo real cada vez que se crean, corrigen o
+  descartan Dependabot alerts en una organización para actualizar tickets externos en el SIEM.
+question: ¿Qué mecanismo de integración entrega los cambios de estado de Dependabot alerts basados en
+  eventos al SIEM externo?
+options:
+- id: a
+  text: Descargas CSV manuales diarias desde la pestaña Insights del repositorio.
+- id: b
+  text: Añadir un archivo `CODEOWNERS` apuntando a la dirección de correo del SIEM.
+- id: c
+  text: Ejecutar `export-sbom` en cada commit de merge de un pull request.
+- id: d
+  text: Suscribir un endpoint externo a eventos webhook `dependabot_alert` de la organización (junto con
+    las APIs de alertas).
+explanation:
+  correct: Los webhooks de GitHub (como los eventos `dependabot_alert`) notifican a integraciones externas
+    en tiempo real cuando las alertas se crean, reabren, corrigen o descartan, permitiendo sincronizar
+    automáticamente los tickets del SIEM.
+  wrong:
+    a: Las exportaciones CSV manuales no son ni en tiempo real ni basadas en eventos.
+    b: '`CODEOWNERS` asigna revisores de pull requests y no emite webhooks de alertas.'
+    c: Las exportaciones SBOM toman instantáneas de inventarios de dependencias en lugar de transmitir
+      eventos del ciclo de vida de alertas.

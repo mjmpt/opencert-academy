@@ -1,0 +1,20 @@
+id: ghs-q-0064
+exam: github-advanced-security
+lang: ko
+scenario: 조직 관리자가 한 번의 작업으로 150개 repository 전체에 Dependabot alerts, Secret Protection, CodeQL default setup을 일관되게 활성화하고 관리해야 합니다.
+question: 한 번에 많은 repository에 걸쳐 보안 설정 묶음을 활성화하고 관리할 수 있게 해 주는 기능은 무엇입니까?
+options:
+- id: a
+  text: 모든 개발자 클론에서 `.git/config`를 수동으로 편집
+- id: b
+  text: 하나의 템플릿 repository에 `SECURITY.md` 마크다운 파일 생성
+- id: c
+  text: 150개의 개별 Dependabot pull request 열기
+- id: d
+  text: 조직 GitHub security configurations(GitHub 권장 또는 custom security configurations)
+explanation:
+  correct: security configurations를 사용하면 organization owner와 security manager가 보안 활성화 설정 모음을 정의하고 필터링된 repository 집합에 일괄 적용할 수 있습니다.
+  wrong:
+    a: 로컬 `.git/config` 파일은 GitHub 서버 측 보안 제품군을 구성하지 않습니다.
+    b: '`SECURITY.md`는 스캐닝 기능을 활성화하는 것이 아니라 취약점 보고 지침을 문서화합니다.'
+    c: Dependabot pull request는 조직 보안 설정을 프로비저닝하는 것이 아니라 종속성을 업그레이드합니다.

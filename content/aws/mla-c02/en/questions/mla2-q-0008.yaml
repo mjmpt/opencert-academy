@@ -1,0 +1,31 @@
+id: mla2-q-0008
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An ML engineer needs to inspect distributions, handle missing values, one-hot encode categorical columns, and export a repeatable transformation workflow for a 2 GB tabular dataset using a visual and natural-language interface without writing Spark boilerplate."
+question: "Which SageMaker AI capability provides this visual data preparation workflow?"
+options:
+  - { id: a, text: "Amazon SageMaker Model Registry" }
+  - { id: b, text: "Amazon SageMaker Data Wrangler integrated into SageMaker Canvas" }
+  - { id: c, text: "Amazon Bedrock Custom Model Import" }
+  - { id: d, text: "AWS CloudTrail Lake" }
+answer: [b]
+explanation:
+  correct: "Amazon SageMaker Data Wrangler (integrated into Amazon SageMaker Canvas) lets engineers explore distributions, apply built-in transforms through visual or natural-language steps, and export repeatable preparation flows."
+  wrong:
+    a: "Model Registry versions and governs trained models rather than authoring interactive tabular feature flows."
+    c: "Bedrock Custom Model Import deploys externally trained foundation model weights for inference."
+    d: "CloudTrail Lake queries AWS API audit logs rather than transforming ML training features."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html
+    title: "Prepare ML Data with Amazon SageMaker Data Wrangler"
+    checked: 2026-12-30
+    expect: ["data wrangler", "sagemaker canvas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

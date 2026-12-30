@@ -1,0 +1,20 @@
+id: ghs-q-0063
+exam: github-advanced-security
+lang: ja
+scenario: 100 のリポジトリ全体で push protection を有効化した後、セキュリティディレクターが、プッシュ時に何件のシークレット漏えいが防止され、何件のアラートが依然としてコミット履歴に到達したかを確認したいと考えています。
+question: 未解決アラートの露出と並べて防止効果を追跡する Security Overview の機能はどれですか？
+options:
+- id: a
+  text: ブロックされたプッシュ、バイパス率、およびバイパスされたプッシュに対する防止済み漏えいを示す Security Overview のメトリクスおよび push protection のバイパス・ブロックインサイト。
+- id: b
+  text: '`.github/dependabot.yml` の pull request ログ。'
+- id: c
+  text: リポジトリ Insights のトラフィッククローン数グラフ。
+- id: d
+  text: SARIF `partialFingerprints` のチェックサムファイル。
+explanation:
+  correct: Security Overview には Secret Protection と push protection のメトリクス専用ビューが含まれており、責任者はリポジトリ全体でブロックされたプッシュ、バイパス率、および未解決のシークレットアラートを監視できます。
+  wrong:
+    b: '`dependabot.yml` のログが追跡するのは push protection のブロックではなく依存関係更新の実行です。'
+    c: トラフィッククローン数グラフが測定するのは Git クローン数と閲覧数であり、シークレット防止ではありません。
+    d: SARIF フィンガープリントは静的 code scanning の結果を重複排除するためのものです。

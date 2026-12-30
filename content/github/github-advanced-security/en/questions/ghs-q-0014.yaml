@@ -1,0 +1,44 @@
+id: ghs-q-0014
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization enables Secret Protection on a ten-year-old monorepo where developers previously pasted
+  tokens inside pull request discussions and old feature branches.
+question: Which repository locations does secret scanning inspect automatically?
+options:
+- id: a
+  text: Only the HEAD commit of the default branch.
+- id: b
+  text: Only encrypted GitHub Actions environment secrets.
+- id: c
+  text: The entire Git history across all branches, plus issue and pull request titles, descriptions, and comments.
+- id: d
+  text: Only files modified in pull requests opened after enablement.
+answer:
+- c
+explanation:
+  correct: Secret scanning inspects the full Git history across all branches as well as titles, descriptions, and
+    comments in open and closed issues and pull requests.
+  wrong:
+    a: Scanning only HEAD would miss secrets buried in older commits or non-default branches.
+    b: GitHub Actions encrypted secrets are stored securely and are not the source scanned for leaks.
+    d: Enabling secret scanning triggers historical scans rather than monitoring future PRs only.
+sources:
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

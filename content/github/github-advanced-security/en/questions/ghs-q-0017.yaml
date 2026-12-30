@@ -1,0 +1,49 @@
+id: ghs-q-0017
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security operations analyst sees 90 secret scanning alerts for an external SaaS provider token type,
+  many of which might already be revoked or rotated.
+question: How do validity checks help the analyst prioritize those secret scanning alerts?
+options:
+- id: a
+  text: They automatically delete inactive tokens from the remote repository history.
+- id: b
+  text: They query the partner provider to verify whether a detected token is still active or already inactive.
+- id: c
+  text: They calculate an EPSS exploit score for each hardcoded password.
+- id: d
+  text: They block pull requests only when a secret pattern appears in more than five files.
+answer:
+- b
+explanation:
+  correct: Validity checks verify supported partner tokens against the issuing provider so responders can prioritize
+    active credentials ahead of inactive or revoked ones.
+  wrong:
+    a: Validity checks inspect token status and do not rewrite Git history.
+    c: EPSS scores apply to CVE vulnerabilities in dependencies rather than secret validity checks.
+    d: Push protection blocks on first match rather than waiting for five occurrences.
+sources:
+- url: https://docs.github.com/en/code-security/getting-started/github-security-features
+  title: GitHub security features (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - available for all github plans
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500
+  title: 'Study guide for Exam GH-500: GitHub Advanced Security (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - skills measured as of july 2026
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

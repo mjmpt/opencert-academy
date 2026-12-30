@@ -1,0 +1,20 @@
+id: ghs-q-0039
+exam: github-advanced-security
+lang: ja
+scenario: ある組織では、CodeQL がサポートしていないニッチなコンパイル型言語を使用してモバイルアプリを構築する一方、バックエンド API には Go と TypeScript を使用しています。
+question: GitHub Code Security で両方のコンポーネントを最も適切にカバーする code scanning アーキテクチャはどれですか？
+options:
+- id: a
+  text: Go と TypeScript には CodeQL を実行し、ニッチな言語には専用のサードパーティスキャナーを実行して、固有の `automationDetails.id` カテゴリで SARIF 2.1.0 をアップロードする。
+- id: b
+  text: CodeQL の default setup に、そのニッチな言語を Go のソースファイルとして強制的に扱わせる。
+- id: c
+  text: すべてのチームが同じワークフローを使えるよう、バックエンドの code scanning を完全にスキップする。
+- id: d
+  text: サードパーティのレポートを SPDX SBOM ファイルとして dependency graph にアップロードする。
+explanation:
+  correct: CodeQL は Go や TypeScript などのサポート対象言語を深い意味的データフロー解析でカバーし、サードパーティ解析ツールは非サポート言語をスキャンして固有のカテゴリ（`automationDetails.id`）で SARIF 2.1.0 の結果をアップロードすることで、互いを上書きせずに共存できます。
+  wrong:
+    b: CodeQL は非サポート言語の構文を Go として誤ってラベル付けしても抽出・解析できません。
+    c: サポート対象のバックエンド言語で CodeQL をスキップすると、精度の高いセマンティック解析の機会を失います。
+    d: SPDX SBOM の送信は依存関係インベントリに登録されるものであり、静的 code scanning アラートにはなりません。

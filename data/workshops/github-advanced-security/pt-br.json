@@ -1,0 +1,137 @@
+[
+  [
+    "Seleção de produto da suíte de segurança",
+    "Uma organização no GitHub Team quer impedir que credenciais codificadas no código cheguem a repositórios privados sem contratar ainda a análise estática de código. Escolha o produto correspondente do GitHub Advanced Security.",
+    [
+      [
+        "ghs-q-0001",
+        "Licença do produto",
+        "GitHub Code Security para secret scanning e push protection",
+        "GitHub Secret Protection para secret scanning e push protection",
+        "Complemento avulso do Dependabot alerts para bloqueio de segredos",
+        "O GitHub divide o Advanced Security em dois produtos focados: um para segredos e outro para código e dependências.",
+        "O GitHub Secret Protection oferece secret scanning e push protection, enquanto o GitHub Code Security cobre code scanning e Dependency Review."
+      ]
+    ]
+  ],
+  [
+    "Implantação de padrão personalizado de segredo",
+    "Uma equipe de pagamentos usa o prefixo interno de token pay_live_ que os padrões de parceiros não detectam. Valide com segurança um custom pattern regex antes de impor o push protection nos repositórios.",
+    [
+      [
+        "ghs-q-0024",
+        "Verificação antes da implantação",
+        "Habilitar o push protection imediatamente no nível empresarial sem nenhum teste",
+        "Executar um dry run no editor de custom patterns para ajustar correspondências antes de publicar e habilitar o push protection",
+        "Colocar a regex dentro de .gitignore para que arquivos não rastreados pulem a varredura",
+        "Verifique a precisão do padrão contra dados reais de repositório antes de bloquear pushes de desenvolvedores.",
+        "Executar um dry run permite inspecionar correspondências e eliminar falsos positivos ruidosos antes de habilitar alertas e push protection."
+      ]
+    ]
+  ],
+  [
+    "Separação de múltiplos scanners SARIF",
+    "Um repositório executa tanto o CodeQL quanto um analisador estático de terceiros no CI, e o segundo upload SARIF continua substituindo os alertas do CodeQL na aba Security.",
+    [
+      [
+        "ghs-q-0045",
+        "Separação de categoria SARIF",
+        "Excluir os alertas do CodeQL antes de enviar o arquivo SARIF de terceiros",
+        "Atribuir um category ou automationDetails.id distinto para cada upload de scanner",
+        "Exportar os achados de terceiros como um arquivo SBOM SPDX no lugar",
+        "O code scanning agrupa e substitui resultados por commit com base na categoria da análise.",
+        "Usar um category ou automationDetails.id único no SARIF mantém os alertas do CodeQL e de terceiros lado a lado sem sobrescrever um ao outro."
+      ]
+    ]
+  ],
+  [
+    "Barreiras de cadeia de suprimentos em pull requests",
+    "Uma auditoria de conformidade exige bloquear pull requests que introduzam pacotes GPL-3.0 ou CVEs de alta severidade, além de reduzir o ruído semanal de pull requests do Dependabot em um monorepo Python.",
+    [
+      [
+        "ghs-q-0032",
+        "Bloqueio pré-merge de licença e CVE",
+        "Exportar um SBOM SPDX uma vez por mês após o merge do código",
+        "Executar dependency-review-action no GitHub Actions como verificação de status obrigatória",
+        "Desabilitar o dependency graph em repositórios privados",
+        "Políticas de dependências antes do merge exigem uma verificação automatizada de status no pull request.",
+        "A action do Dependency Review avalia diffs de manifestos e lockfiles em pull requests e falha a verificação quando aparecem licenças não permitidas ou pacotes vulneráveis."
+      ],
+      [
+        "ghs-q-0033",
+        "Agrupamento de PRs do Dependabot",
+        "Definir open-pull-requests-limit como 0 em dependabot.yml",
+        "Configurar groups e agendamentos de atualização em .github/dependabot.yml",
+        "Converter atualizações do Dependabot em uploads SARIF manuais",
+        "Combine atualizações de pacotes relacionadas em vez de interromper totalmente a manutenção.",
+        "Usar groups em dependabot.yml consolida atualizações de dependências correspondentes em menos pull requests agendados."
+      ]
+    ]
+  ],
+  [
+    "Triagem e funções em operações de segurança",
+    "Uma equipe de AppSec entra em uma organização corporativa para fazer triagem de alertas em 80 repositórios sem direitos de escrita no código e precisa coordenar a remediação em sprint para achados XSS de alta severidade.",
+    [
+      [
+        "ghs-q-0035",
+        "Função de triagem de alertas da organização",
+        "Conceder a cada engenheiro de AppSec a função de organization owner",
+        "Atribuir a função de security manager da organização à equipe de AppSec",
+        "Conceder acesso Maintain e Write de código em todos os 80 repositórios",
+        "Escolha a função interna da organização projetada para acesso somente leitura ao código mais gerenciamento de alertas.",
+        "A função de security manager concede acesso de leitura nos repositórios da organização e acesso de escrita em alertas e configurações de segurança sem direitos de push de código."
+      ],
+      [
+        "ghs-q-0052",
+        "Acompanhamento de remediação entre repositórios",
+        "Excluir branches de funcionalidades afetadas após exportar relatórios CSV",
+        "Criar uma security campaign a partir do Security Overview com uma data limite alvo",
+        "Pedir aos desenvolvedores que editem dependabot.yml para correções de código XSS",
+        "Agrupe alertas direcionados entre repositórios em um backlog colaborativo com prazo definido.",
+        "As security campaigns reúnem alertas relacionados entre repositórios, atribuem responsáveis e acompanham a redução do backlog até uma data limite."
+      ]
+    ]
+  ],
+  [
+    "Implantação completa de segurança corporativa",
+    "Uma empresa regulada implanta proteções básicas para novos repositórios privados, bloqueia chaves privadas que não são de provedores no push, otimiza builds lentos do CodeQL em C++ e impõe permissões de workflow.",
+    [
+      [
+        "ghs-q-0068",
+        "Imposição padrão de linha de base",
+        "Pedir aos administradores de repositório que habilitem recursos manualmente após a criação do repo",
+        "Definir uma custom security configuration como padrão com imposição travada",
+        "Converter todos os repositórios privados para visibilidade pública",
+        "Padrões centrais mais imposição evitam desvios de configuração em novos repositórios.",
+        "Uma custom security configuration padrão habilita automaticamente controles básicos na criação, e a imposição impede que administradores de repositório desabilitem configurações travadas."
+      ],
+      [
+        "ghs-q-0015",
+        "Bloqueio no push sem provedor",
+        "Deixar apenas padrões de parceiros habilitados porque chaves PEM correspondem automaticamente",
+        "Habilitar varredura e push protection de padrões genéricos para segredos que não são de provedores",
+        "Adicionar arquivos PEM a .github/workflows/codeql-analysis.yml",
+        "Credenciais estruturadas como chaves privadas exigem uma configuração adicional do Secret Protection além dos tokens de parceiros.",
+        "A varredura e o push protection para padrões genéricos precisam ser habilitados para detectar e bloquear segredos estruturados como chaves privadas e strings de conexão."
+      ],
+      [
+        "ghs-q-0048",
+        "Escopo de token para upload SARIF",
+        "Conceder contents: write e packages: write ao job do workflow",
+        "Conceder security-events: write junto com contents: read no job do workflow",
+        "Atribuir admin:org como chave de permissão no job do workflow",
+        "A ingestão de alertas de code scanning usa uma permissão dedicada do token do GitHub Actions.",
+        "Ao restringir permissões de workflow, o envio de resultados SARIF exige security-events: write (com contents: read e actions: read para repositórios privados)."
+      ],
+      [
+        "ghs-q-0031",
+        "Visibilidade de dependências no PR",
+        "Aguardar Dependabot alerts pós-merge apenas na branch padrão",
+        "Inspecionar o rich diff do Dependency Review na aba Files Changed do pull request",
+        "Executar codeql database create para verificar licenças de pacotes npm",
+        "Revise adições de pacotes diretos e transitivos antes de fazer o merge do pull request.",
+        "O Dependency Review visualiza pacotes adicionados, removidos e atualizados junto com tempo desde o lançamento, licenças e vulnerabilidades diretamente dentro do pull request."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,22 @@
+id: ocif-q-0038
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  監査人が、クラウドのリソースを変更または削除する権限を与えられずに、コンパートメント内のリソース
+  メタデータと構成詳細を参照する必要があります。
+question: >
+  OCI IAM ポリシーの動詞を最小権限から最高権限の順に正しく並べたものはどれですか。
+options:
+  - { id: a, text: "inspect, read, use, manage" }
+  - { id: b, text: "read, inspect, manage, use" }
+  - { id: c, text: "use, inspect, read, manage" }
+  - { id: d, text: "manage, use, read, inspect" }
+explanation:
+  correct: >
+    OCI IAM ポリシーでは、4 つの標準アクセス動詞の権限は次の順に強くなります: inspect (リソースの一覧
+    表示)、read (メタデータおよび実際のリソース内容の参照)、use (既存リソースの操作)、manage (作成や削除を
+    含む完全な制御)。
+  wrong:
+    b: "read は inspect より多くのアクセス権を付与し、manage は use より多くのアクセス権を付与します。"
+    c: "use は既存リソースの操作を許可するため、inspect および read より広範です。"
+    d: "これは権限の順序を最高から最低へと逆転させています。"

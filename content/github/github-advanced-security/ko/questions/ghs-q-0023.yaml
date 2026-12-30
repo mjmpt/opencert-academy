@@ -1,0 +1,20 @@
+id: ghs-q-0023
+exam: github-advanced-security
+lang: ko
+scenario: DevSecOps 팀이 소규모 AppSec 검토자 그룹이 개발자의 push protection 재정의 요청을 승인하도록 delegated bypass를 구성하는 한편, 야간 마이그레이션 봇은 정제된 과거 커밋을 푸시합니다.
+question: 팀은 사람 개발자와 마이그레이션 봇에 대해 delegated bypass를 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 마이그레이션 봇 계정에 exemption을 부여해 커밋이 push protection을 건너뛰게 하고, 개발자에게는 우회 검토 요청을 요구합니다.
+- id: b
+  text: 조직 전체에서 push protection을 영구적으로 비활성화합니다.
+- id: c
+  text: 검토 주기가 필요 없도록 모든 개발자를 organization owner로 지정합니다.
+- id: d
+  text: 개발자가 검토를 기다리지 않도록 우회 요청 만료 기간을 365일로 설정합니다.
+explanation:
+  correct: delegated bypass는 마이그레이션 봇이나 서비스 계정 같은 신뢰할 수 있는 자동화에 exemption을 부여하는 동시에 다른 기여자에게는 검토 워크플로(7일 후 요청 만료)를 적용할 수 있도록 지원합니다.
+  wrong:
+    b: push protection을 비활성화하면 모든 사람 기여자에 대한 예방적 시크릿 차단이 사라집니다.
+    c: organization owner 역할을 부여하면 최소 권한 원칙에 위배됩니다.
+    d: 우회 요청은 설계상 7일 후 만료되며 거버넌스를 없애도록 연장할 수 없습니다.

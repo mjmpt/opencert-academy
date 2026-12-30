@@ -1,0 +1,137 @@
+[
+  [
+    "보안 제품군 선택",
+    "GitHub Team 조직이 아직 정적 코드 분석 비용을 지불하지 않고도 private repository에 하드코딩된 자격 증명이 유입되는 것을 막으려 합니다. 요구에 맞는 GitHub Advanced Security 제품을 선택하세요.",
+    [
+      [
+        "ghs-q-0001",
+        "제품 라이선스",
+        "secret scanning 및 push protection용 GitHub Code Security",
+        "secret scanning 및 push protection용 GitHub Secret Protection",
+        "시크릿 차단용 독립 애드온 Dependabot alerts",
+        "GitHub는 Advanced Security를 시크릿 전용 제품과 코드 및 종속성 전용 제품 두 가지로 나눕니다.",
+        "GitHub Secret Protection은 secret scanning과 push protection을 제공하고, GitHub Code Security는 code scanning과 Dependency Review를 다룹니다."
+      ]
+    ]
+  ],
+  [
+    "사용자 지정 시크릿 패턴 배포",
+    "결제 팀이 파트너 패턴으로 탐지되지 않는 내부 pay_live_ 토큰 접두사를 사용합니다. 여러 repository에 push protection을 강제하기 전에 custom regex pattern을 안전하게 검증하세요.",
+    [
+      [
+        "ghs-q-0024",
+        "배포 검증",
+        "테스트 없이 엔터프라이즈 수준에서 즉시 push protection 활성화",
+        "게시 및 push protection 활성화 전에 custom pattern 편집기에서 dry run을 실행해 일치 결과 조정",
+        "추적되지 않는 파일이 스캔을 건너뛰도록 .gitignore 안에 정규식 배치",
+        "개발자 푸시를 차단하기 전에 실제 repository 데이터로 패턴 정밀도를 확인하세요.",
+        "dry run을 실행하면 알림과 push protection을 켜기 전에 일치 항목을 점검하고 노이즈가 많은 오탐을 제거할 수 있습니다."
+      ]
+    ]
+  ],
+  [
+    "SARIF 다중 스캐너 분리",
+    "한 repository가 CI에서 CodeQL과 서드파티 정적 분석기를 모두 실행하는데, 두 번째 SARIF 업로드가 Security tab의 CodeQL 알림을 계속 덮어씁니다.",
+    [
+      [
+        "ghs-q-0045",
+        "SARIF 카테고리 분리",
+        "서드파티 SARIF 파일을 업로드하기 전에 CodeQL 알림 삭제",
+        "각 스캐너 업로드에 고유한 category 또는 automationDetails.id 지정",
+        "서드파티 탐지 결과를 대신 SPDX SBOM 파일로 내보내기",
+        "code scanning은 분석 카테고리를 기준으로 커밋별 결과를 그룹화하고 교체합니다.",
+        "고유한 category나 SARIF automationDetails.id를 사용하면 서로 덮어쓰지 않고 CodeQL 알림과 서드파티 알림을 나란히 유지할 수 있습니다."
+      ]
+    ]
+  ],
+  [
+    "Pull request 공급망 가드레일",
+    "컴플라이언스 감사에서 GPL-3.0 패키지나 high-severity CVE를 도입하는 pull request를 차단하는 동시에 Python 모노레포의 주간 Dependabot pull request 노이즈를 줄이도록 요구합니다.",
+    [
+      [
+        "ghs-q-0032",
+        "병합 전 라이선스 및 CVE 게이트",
+        "코드 병합 후 한 달에 한 번 SPDX SBOM 내보내기",
+        "GitHub Actions에서 dependency-review-action을 필수 상태 검사로 실행",
+        "private repository에서 dependency graph 비활성화",
+        "병합 전 종속성 정책에는 자동화된 pull request 상태 검사가 필요합니다.",
+        "Dependency Review 작업은 pull request의 매니페스트 및 lockfile diff를 평가해 허용되지 않는 라이선스나 취약한 패키지가 나타나면 검사를 실패시킵니다."
+      ],
+      [
+        "ghs-q-0033",
+        "Dependabot PR 묶음 처리",
+        "dependabot.yml에서 open-pull-requests-limit를 0으로 설정",
+        ".github/dependabot.yml에서 groups와 업데이트 일정 구성",
+        "Dependabot 업데이트를 수동 SARIF 업로드로 변환",
+        "유지 관리를 완전히 중단하지 말고 관련 패키지 업데이트를 하나로 묶으세요.",
+        "dependabot.yml에서 groups를 사용하면 일치하는 종속성 업데이트를 더 적은 수의 예약된 pull request로 통합할 수 있습니다."
+      ]
+    ]
+  ],
+  [
+    "보안 운영 분류 및 역할",
+    "AppSec 팀이 코드 쓰기 권한 없이 80개 repository의 알림을 분류하기 위해 엔터프라이즈 조직에 합류하며, high-severity XSS 탐지 결과에 대한 스프린트 해결 작업을 조율해야 합니다.",
+    [
+      [
+        "ghs-q-0035",
+        "조직 알림 분류 역할",
+        "모든 AppSec 엔지니어에게 organization owner 역할 부여",
+        "AppSec 팀에 조직 security manager 역할 할당",
+        "80개 repository 모두에 Maintain 및 코드 Write 접근 권한 부여",
+        "읽기 전용 코드 접근과 알림 관리를 위해 설계된 내장 조직 역할을 선택하세요.",
+        "security manager 역할은 코드 푸시 권한 없이 조직 repository에 대한 읽기 권한과 보안 알림 및 설정에 대한 쓰기 권한을 부여합니다."
+      ],
+      [
+        "ghs-q-0052",
+        "repository 간 해결 추적",
+        "CSV 보고서를 내보낸 뒤 영향받은 피처 브랜치 삭제",
+        "Security Overview에서 목표 마감일이 있는 security campaign 생성",
+        "개발자에게 XSS 코드 수정용 dependabot.yml 편집 요청",
+        "여러 repository에 걸친 대상 알림을 기한이 정해진 협업 백로그로 묶으세요.",
+        "security campaigns는 여러 repository의 관련 알림을 묶어 담당자를 지정하고 마감일까지의 소진 현황을 추적합니다."
+      ]
+    ]
+  ],
+  [
+    "엔터프라이즈 보안 롤아웃 종합",
+    "규제 대상 엔터프라이즈가 새 private repository에 기본 보호를 적용하고, 푸시 시 비공급자 private key를 차단하며, SARIF 업로드 권한을 최소화하고, 병합 전 종속성 변경을 검토합니다.",
+    [
+      [
+        "ghs-q-0068",
+        "기본 설정 강제",
+        "repository 생성 후 repository 관리자에게 기능을 수동 활성화하도록 요청",
+        "custom security configuration을 잠긴 강제 설정과 함께 기본값으로 지정",
+        "모든 private repository를 public 공개 범위로 전환",
+        "중앙 기본값과 강제 설정은 새 repository의 구성 편차를 방지합니다.",
+        "기본 custom security configuration은 생성 시 기본 제어를 자동으로 활성화하며, 강제 설정은 repository 관리자가 잠긴 설정을 비활성화하지 못하게 막습니다."
+      ],
+      [
+        "ghs-q-0015",
+        "비공급자 시크릿 푸시 차단",
+        "PEM 키가 자동 일치하므로 파트너 패턴만 활성 상태로 유지",
+        "비공급자 시크릿에 대해 generic pattern 스캔 및 push protection 활성화",
+        ".github/workflows/codeql-analysis.yml에 PEM 파일 추가",
+        "private key 같은 구조화된 자격 증명에는 파트너 토큰 외에 추가 Secret Protection 설정이 필요합니다.",
+        "private key와 연결 문자열 같은 구조화된 시크릿을 탐지하고 차단하려면 generic pattern 스캔 및 push protection을 활성화해야 합니다."
+      ],
+      [
+        "ghs-q-0048",
+        "SARIF 업로드 토큰 범위",
+        "워크플로 job에 contents: write 및 packages: write 부여",
+        "워크플로 job에 contents: read와 함께 security-events: write 부여",
+        "워크플로 job 권한 키로 admin:org 할당",
+        "code scanning 알림 수집에는 전용 GitHub Actions 토큰 권한을 사용합니다.",
+        "워크플로 권한을 제한할 때 SARIF 결과를 업로드하려면 security-events: write(private repo의 경우 contents: read 및 actions: read 포함)가 필요합니다."
+      ],
+      [
+        "ghs-q-0031",
+        "PR 종속성 가시성",
+        "기본 브랜치에서만 병합 후 Dependabot alerts 대기",
+        "pull request의 Files Changed 탭에서 Dependency Review rich diff 검사",
+        "npm 패키지 라이선스 확인을 위해 CodeQL database create 실행",
+        "pull request를 병합하기 전에 직접 및 전이 패키지 추가 내역을 검토하세요.",
+        "Dependency Review는 추가, 제거, 업데이트된 패키지와 함께 릴리스 경과 시간, 라이선스, 취약점을 pull request 내부에서 직접 시각화해 보여 줍니다."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,31 @@
+id: mla2-q-0039
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare communications team compares two Bedrock fine-tuned models that draft empathetic patient discharge instructions. Automated overlap scores cannot reliably judge clinical tone, empathy, or subtle omission risks."
+question: "Which evaluation workflow incorporates domain experts to score subjective tone and clinical accuracy?"
+options:
+  - { id: a, text: "Optimize exclusively for tokens-per-second throughput in CloudWatch" }
+  - { id: b, text: "Configure an Amazon Bedrock human-based evaluation job with custom rating rubrics for clinical reviewers" }
+  - { id: c, text: "Use ROUGE-1 recall against a generic news dataset" }
+  - { id: d, text: "Replace human judgment with random sampling of 5 outputs in a spreadsheet without rubrics" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock evaluations support human-in-the-loop workflows where designated workforces or internal subject-matter experts grade model outputs using structured custom metrics such as tone, accuracy, and safety."
+  wrong:
+    a: "Tokens-per-second measures speed, not clinical empathy or factual completeness."
+    c: "ROUGE-1 against news text does not measure medical instruction quality or tone."
+    d: "Ad-hoc uncalibrated review of 5 outputs lacks statistical rigor and structured rubrics."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-12-30
+    expect: ["amazon bedrock evaluations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+id: ocif-q-0025
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An administrator wants to decommission an older Compute VM in Availability Domain 1 and move
+  its 500 GB application data disk to a newer Compute VM in the same availability domain.
+question: >
+  What happens when disconnecting and reattaching an OCI Block Volume to another instance?
+options:
+  - { id: a, text: "Detaching a block volume wipes its file system and requires restoring from backup." }
+  - { id: b, text: "You can disconnect a block volume and attach it to another instance without losing data." }
+  - { id: c, text: "Block volumes are permanently bound to the original instance OCID for life." }
+  - { id: d, text: "The data must first be copied through Object Storage before reattaching." }
+answer: [b]
+explanation:
+  correct: >
+    OCI Block Volume allows you to disconnect a volume from one Compute instance and attach it
+    to another instance without losing the stored data.
+  wrong:
+    a: "Detaching a block volume preserves the stored data cleanly."
+    c: "Block volumes are detachable storage devices designed to move between instances."
+    d: "No intermediate copy to Object Storage is required when moving a volume between instances in the same availability domain."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/overview.htm
+    title: "Overview of Block Volume (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of block volume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

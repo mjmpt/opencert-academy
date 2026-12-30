@@ -1,0 +1,28 @@
+id: ghs-q-0028
+exam: github-advanced-security
+lang: es
+scenario: Un repositorio recibe una alerta crítica de Dependabot después de publicarse una nueva CVE en
+  la GitHub Advisory Database para un analizador JSON obsoleto.
+question: ¿Cómo colaboran Dependabot alerts y Dependabot security updates para resolver el problema?
+options:
+- id: a
+  text: Dependabot alerts envía automáticamente commits directos a la rama predeterminada sin ninguna
+    revisión de pull request.
+- id: b
+  text: Dependabot security updates bloquea los push de desarrolladores hasta que editan manualmente `dependabot.yml`.
+- id: c
+  text: Dependabot alerts reescribe el código fuente usando Copilot Autofix, mientras que security updates
+    ejecuta análisis de CodeQL.
+- id: d
+  text: Dependabot alerts te notifica sobre el paquete vulnerable y Dependabot security updates abre un
+    pull request que actualiza a una versión parcheada.
+explanation:
+  correct: Dependabot alerts expone las dependencias vulnerables detectadas mediante el dependency graph,
+    y habilitar Dependabot security updates indica a Dependabot que abra automáticamente pull requests
+    para actualizar los paquetes afectados a versiones seguras.
+  wrong:
+    a: Dependabot abre pull requests para revisión en lugar de hacer commits directos sin revisar.
+    b: Dependabot security updates no actúa como bloqueador de git push ni exige editar `dependabot.yml`
+      para comenzar.
+    c: Copilot Autofix se aplica a alertas de CodeQL code scanning, no a actualizaciones de paquetes de
+      Dependabot.

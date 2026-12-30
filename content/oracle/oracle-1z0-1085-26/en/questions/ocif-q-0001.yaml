@@ -1,0 +1,37 @@
+id: ocif-q-0001
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A European logistics company wants to adopt cloud services across its regional offices,
+  partner cloud accounts, and an on-premises facility with strict local processing rules.
+question: >
+  How does Oracle Cloud Infrastructure Distributed Cloud support this deployment requirement?
+options:
+  - { id: a, text: "It delivers OCI cloud services across public regions, dedicated customer data centers, hybrid sites, and multicloud environments." }
+  - { id: b, text: "It restricts all enterprise workloads to a single shared public region located in North America." }
+  - { id: c, text: "It converts every customer server into a public internet relay node without local isolation." }
+  - { id: d, text: "It requires migrating all databases out of customer facilities before using any cloud APIs." }
+answer: [a]
+explanation:
+  correct: >
+    OCI Distributed Cloud extends more than 200 AI and cloud services across public, dedicated,
+    hybrid, and multicloud environments so workloads can run where data residency or latency
+    requires.
+  wrong:
+    b: "Distributed Cloud is specifically built to place services in multiple geographies and environments rather than a single North American public region."
+    c: "Distributed Cloud offers isolated private and dedicated options for compliance rather than turning customer servers into public relays."
+    d: "Distributed Cloud brings cloud services directly to customer data centers and edge locations instead of forcing full migration away from local sites."
+sources:
+  - url: https://www.oracle.com/cloud/distributed-cloud/
+    title: "Distributed Cloud Services (Oracle)"
+    checked: 2026-12-30
+    expect: ["distributed cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

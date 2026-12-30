@@ -1,0 +1,20 @@
+id: ghs-q-0007
+exam: github-advanced-security
+lang: ja
+scenario: 新しい DevSecOps エンジニアが、CodeQL、Dependabot、および secret scanning が有効になっているアクティブなリポジトリの Security タブを確認しています。
+question: 各アラート種別とその検出メカニズムが正しく対応しているのはどれですか？
+options:
+- id: a
+  text: code scanning はコードの欠陥を検出し、Dependabot alerts は脆弱なパッケージを検出し、secret scanning は露出した認証情報を検出する。
+- id: b
+  text: Dependabot alerts はコミット履歴から API キーをスキャンし、secret scanning は npm lockfile をチェックする。
+- id: c
+  text: code scanning は SPDX ライセンスをチェックし、Dependabot alerts は CodeQL データフロークエリを実行する。
+- id: d
+  text: secret scanning は dependency graph を構築し、code scanning は Issue コメント内のパスワードを監視する。
+explanation:
+  correct: GitHub の各検出機能には明確な役割があります。code scanning は脆弱性やエラーを求めてコードを解析し、Dependabot alerts は dependency graph を既知のアドバイザリと照合し、secret scanning は git 履歴、Issue、および pull request 全体から認証情報を検出します。
+  wrong:
+    b: 役割が逆です。secret scanning が git 履歴から認証情報を調べ、Dependabot がパッケージを調べます。
+    c: ライセンス情報を表示するのは dependency review と dependency graph であり、CodeQL は code scanning に属します。
+    d: Issue や pull request コメント内のシークレットをスキャンするのは secret scanning であり、dependency graph がパッケージをマッピングします。

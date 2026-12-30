@@ -1,0 +1,35 @@
+id: mla2-q-0058
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team ships weekly updates to an Amazon Bedrock Agent's instructions, action group Lambda code, and a newly fine-tuned model version. They need automated integration tests (including schema and prompt checks) before promoting the production alias."
+question: "Which CI/CD release pipeline pattern ensures safe promotion of agent and fine-tuned FM versions?"
+options:
+  - { id: a, text: "Use AWS CodePipeline and AWS CodeBuild to deploy a new agent version to a staging alias, run automated prompt and tool-call integration tests, and then update the prod alias upon pass" }
+  - { id: b, text: "Deploy directly to the production agent alias first, then run unit tests locally on a laptop" }
+  - { id: c, text: "Overwrite the live DRAFT agent version in production without aliases" }
+  - { id: d, text: "Bypass CodeBuild test stages whenever a fine-tuned model ARN changes" }
+answer: [a]
+explanation:
+  correct: "CodePipeline orchestrated with CodeBuild deploys immutable agent versions and updated fine-tuned model references to a staging alias, executes automated tool-call and prompt regression suites, and promotes the production alias only after tests pass."
+  wrong:
+    b: "Promoting production before running tests exposes customers to broken agent tool contracts."
+    c: "Production traffic should target immutable versioned aliases rather than the mutable DRAFT state."
+    d: "Changing a fine-tuned model ARN requires re-running prompt and integration tests because model behavior may shift."
+sources:
+  - url: https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html
+    title: "What is AWS CodePipeline"
+    checked: 2026-12-30
+    expect: ["aws codepipeline"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+    title: "Automate tasks in your application using AI agents"
+    checked: 2026-12-30
+    expect: ["amazon bedrock agents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

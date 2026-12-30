@@ -1,0 +1,26 @@
+id: ghs-q-0067
+exam: github-advanced-security
+lang: es
+scenario: Un propietario de organización crea una custom security configuration para habilitar GitHub
+  Secret Protection, GitHub Code Security y Dependency graph en repositorios privados.
+question: ¿Qué impacto de licenciamiento debe considerar el propietario al aplicar ajustes de Code Security
+  o Secret Protection de esa configuración a repositorios privados o internos?
+options:
+- id: a
+  text: Habilitar esas funciones en repositorios privados e internos consume licencias de GitHub Code
+    Security o Secret Protection (o facturación basada en uso).
+- id: b
+  text: Aplicar una configuración personalizada exime a todos los repositorios privados de las licencias
+    de Advanced Security.
+- id: c
+  text: Las custom security configurations solo se aplican a repositorios públicos.
+- id: d
+  text: El dependency graph por sí solo consume una licencia de Secret Protection.
+explanation:
+  correct: La documentación de GitHub señala que incluir funciones de GitHub Code Security o GitHub Secret
+    Protection en una configuración personalizada genera costes por uso o requiere licencias de Advanced
+    Security cuando se aplica a repositorios privados e internos.
+  wrong:
+    b: Las security configurations automatizan la habilitación y no eximen del licenciamiento de productos.
+    c: Las configuraciones se aplican a repositorios públicos, privados e internos.
+    d: El dependency graph está incluido en todos los planes de GitHub sin licencia de Advanced Security.

@@ -1,0 +1,20 @@
+id: ghs-q-0071
+exam: github-advanced-security
+lang: ko
+scenario: 엔터프라이즈 보안 아키텍트가 개별 organization owner가 push protection을 비활성화하거나 무제한 시크릿 우회를 허용하지 못하도록 엔터프라이즈 수준 경계를 정의하려 합니다.
+question: 엔터프라이즈 보안 정책과 사용자 지정 역할은 거버넌스 경계를 어떻게 강제합니까?
+options:
+- id: a
+  text: 엔터프라이즈 수준 정책과 잠긴 security configuration이 기본 기능 활성화를 강제하고, delegated bypass가 push protection 예외를 승인할 수 있는 대상을 제한합니다.
+- id: b
+  text: repository 유지 관리자가 `.gitignore` 항목을 통해 엔터프라이즈 정책을 재정의합니다.
+- id: c
+  text: '`README.md`에 `status: draft`를 설정하면 엔터프라이즈 정책 상속이 일시 중지됩니다.'
+- id: d
+  text: Security Overview를 비활성화하면 엔터프라이즈 강제 경계가 제거됩니다.
+explanation:
+  correct: 엔터프라이즈 및 조직 보안 정책과 구성은 강제 적용 시 하위 범위에서 비활성화할 수 없는 필수 기준선을 확립하며, delegated bypass는 예외 승인을 지정된 역할이나 팀으로 제한합니다.
+  wrong:
+    b: '`.gitignore`는 추적되지 않는 로컬 파일만 무시할 뿐 엔터프라이즈 보안 거버넌스를 재정의할 수 없습니다.'
+    c: '`README.md` 내용은 GitHub 보안 강제에 아무런 영향을 주지 않습니다.'
+    d: Security Overview는 가시성 도구이며 엔터프라이즈 경계를 비활성화하거나 변경하지 않습니다.

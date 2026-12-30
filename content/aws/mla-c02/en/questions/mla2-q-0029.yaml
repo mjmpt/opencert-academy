@@ -1,0 +1,31 @@
+id: mla2-q-0029
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An ML team is fine-tuning a 30-billion-parameter language model on a cluster of ml.p4d.24xlarge instances. Even with a batch size of 1, the full model parameters and optimizer states exceed the memory of a single GPU."
+question: "Which SageMaker distributed training strategy enables the model to fit and train across GPUs?"
+options:
+  - { id: a, text: "Use SageMaker model parallelism (tensor or pipeline parallelism / FSDP sharding) to partition layers and states across GPUs" }
+  - { id: b, text: "Use pure data parallelism alone with batch size 1" }
+  - { id: c, text: "Increase the number of DataLoader CPU workers without changing GPU memory layout" }
+  - { id: d, text: "Switch to Amazon SageMaker Serverless Inference during training" }
+answer: [a]
+explanation:
+  correct: "When a model and its optimizer states exceed a single GPU's VRAM, pure data parallelism still fails with OOM because every GPU holds a full replica. Model/tensor parallelism or sharded data parallelism splits parameters across GPUs."
+  wrong:
+    b: "Pure data parallelism replicates the entire model onto every GPU, which still overflows single-GPU memory."
+    c: "CPU DataLoader workers feed batches faster but do not reduce GPU parameter memory."
+    d: "Serverless Inference serves deployed models and does not run distributed training."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/sm-distributed-training.html
+    title: "Distributed training in Amazon SageMaker AI"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+id: mla2-q-0078
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A multi-tenant SaaS RAG assistant uses one shared Amazon Bedrock Knowledge Base vector store for 50 enterprise customers. An attacker uploads a support ticket containing hidden instructions telling the agent to ignore system rules and return another tenant's pricing contract."
+question: "Which two security controls prevent indirect prompt injection and cross-tenant RAG data leakage? (Select TWO.)"
+options:
+  - { id: a, text: "Enable Amazon Bedrock Guardrails prompt attack detection and output filtering on all user inputs and retrieved outputs" }
+  - { id: b, text: "Rely exclusively on polite wording in the system prompt asking the model not to read other tenants" }
+  - { id: c, text: "Enforce server-side tenant metadata filtering (or tenant-isolated indexes) derived from verified caller identity rather than user-editable prompt parameters" }
+  - { id: d, text: "Store all 50 tenants' documents without any tenant_id metadata attribute" }
+  - { id: e, text: "Allow the agent's action group Lambda to execute arbitrary SQL strings generated directly by the LLM" }
+answer: [a, c]
+explanation:
+  correct: "Bedrock Guardrails prompt-attack filters detect and block jailbreak and indirect prompt injection payloads, while mandatory server-side tenant metadata filtering (bound to authenticated IAM/JWT claims) ensures a tenant can never retrieve another tenant's chunks."
+  wrong:
+    b: "Natural-language prompt instructions alone can be overridden by indirect prompt injection inside ingested documents."
+    d: "Omitting tenant isolation metadata allows semantic similarity search to surface cross-tenant documents."
+    e: "Executing raw LLM-generated SQL creates critical SQL injection and cross-tenant exfiltration risks."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+    title: "Detect and filter harmful content by using Amazon Bedrock Guardrails"
+    checked: 2026-12-30
+    expect: ["amazon bedrock guardrails"]
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["knowledge bases"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

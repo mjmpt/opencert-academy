@@ -1,0 +1,37 @@
+id: ocif-q-0038
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An auditor needs to view resource metadata and configuration details in a compartment
+  without being allowed to modify or delete any cloud resources.
+question: >
+  What is the correct order of OCI IAM policy verbs from least privilege to highest privilege?
+options:
+  - { id: a, text: "inspect, read, use, manage" }
+  - { id: b, text: "read, inspect, manage, use" }
+  - { id: c, text: "use, inspect, read, manage" }
+  - { id: d, text: "manage, use, read, inspect" }
+answer: [a]
+explanation:
+  correct: >
+    In OCI IAM policies, the four standard access verbs increase in privilege in this order:
+    inspect (list resources), read (view metadata and actual resource contents), use (work with
+    existing resources), and manage (full control including create and delete).
+  wrong:
+    b: "read grants more access than inspect, and manage grants more access than use."
+    c: "use allows interacting with existing resources, which is broader than inspect and read."
+    d: "This reverses the privilege order from highest to lowest."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/policyreference/policyreference.htm
+    title: "Policy Reference with Identity Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["detailed service policy reference"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

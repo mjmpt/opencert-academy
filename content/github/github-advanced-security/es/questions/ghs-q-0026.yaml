@@ -1,0 +1,29 @@
+id: ghs-q-0026
+exam: github-advanced-security
+lang: es
+scenario: Un cliente gubernamental exige una lista de materiales de software legible por máquina con todas
+  las versiones de paquetes, identificadores, licencias y rutas de dependencias transitivas de un repositorio
+  antes de aprobar la contratación.
+question: ¿Qué formato estándar y qué función satisfacen este requisito directamente desde el repositorio
+  de GitHub?
+options:
+- id: a
+  text: Exportar resultados SARIF 2.1.0 de CodeQL desde la pestaña Security del repositorio.
+- id: b
+  text: Descargar el archivo de configuración `.github/dependabot.yml` en formato YAML.
+- id: c
+  text: Exportar el dependency graph del repositorio como un SBOM en formato SPDX mediante la interfaz
+    o la REST API.
+- id: d
+  text: Copiar el informe de dry run de patrones personalizados de secret scanning.
+explanation:
+  correct: GitHub exporta el estado actual del dependency graph de un repositorio en el formato estándar
+    de la industria SPDX mediante Insights -> Dependency graph -> Export SBOM o la SBOM REST API, incluyendo
+    versiones, identificadores de paquetes, licencias y rutas transitivas.
+  wrong:
+    a: SARIF recoge hallazgos de análisis estático en lugar de un inventario de dependencias y licencias
+      de software.
+    b: '`dependabot.yml` almacena programaciones y reglas de actualización en lugar de inventarios de
+      paquetes resueltos.'
+    d: Los dry runs de patrones personalizados informan coincidencias regex de secretos, no dependencias
+      de paquetes.

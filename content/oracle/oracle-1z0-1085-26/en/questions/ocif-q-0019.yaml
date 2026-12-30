@@ -1,0 +1,37 @@
+id: ocif-q-0019
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An operations engineer needs to patch one backend web server behind an OCI Load Balancer
+  without dropping active client connections during the maintenance window.
+question: >
+  Which Load Balancer capability reduces disruption when taking a backend server out of
+  rotation?
+options:
+  - { id: a, text: "Deleting the entire backend set before patching the operating system" }
+  - { id: b, text: "Switching the load balancer from private IP to public IP" }
+  - { id: c, text: "Disabling health checks so every server receives equal traffic during reboots" }
+  - { id: d, text: "Draining traffic from the backend server before removing it from service for maintenance" }
+answer: [d]
+explanation:
+  correct: >
+    OCI Load Balancer can drain traffic from a backend server before you remove it from service
+    for maintenance while using health checks to direct new traffic only to healthy instances.
+  wrong:
+    a: "Deleting the backend set cuts off traffic to all servers instead of gracefully draining one node."
+    b: "Changing IP visibility does not drain active connections from a single backend server."
+    c: "Disabling health checks causes traffic to hit a downed server rather than avoiding it."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Balance/Concepts/balanceoverview.htm
+    title: "Overview of Load Balancer (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of load balancer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

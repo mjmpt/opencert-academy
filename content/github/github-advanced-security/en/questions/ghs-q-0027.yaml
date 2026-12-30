@@ -1,0 +1,54 @@
+id: ghs-q-0027
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise security architect inspects an SPDX SBOM exported from GitHub and compares it with data
+  from the GitHub Advisory Database.
+question: What distinction must the architect account for regarding what the SBOM excludes versus what the Advisory
+  Database provides?
+options:
+- id: a
+  text: The exported SBOM lists dependencies (not downstream dependents), while the Advisory Database publishes
+    OSV advisories detailing affected and fixed package versions plus malware.
+- id: b
+  text: The exported SBOM includes downstream dependents only, while the Advisory Database stores secret regexes.
+- id: c
+  text: The exported SBOM automatically patches vulnerable libraries, while the Advisory Database holds CodeQL C++
+    queries.
+- id: d
+  text: The Advisory Database tracks only private company repositories, while SBOM exports exclude license metadata.
+answer:
+- a
+explanation:
+  correct: GitHub SBOM exports include dependencies (versions, licenses, copyright, transitive paths) and explicitly
+    exclude dependents; the GitHub Advisory Database publishes Open Source Vulnerability (OSV) JSON advisories covering
+    both vulnerabilities (with affected/fixed ranges) and malware.
+  wrong:
+    b: SBOM exports exclude dependents, and the Advisory Database covers package vulnerabilities and malware rather
+      than secret regexes.
+    c: SBOM files are static inventories and do not patch code; CodeQL queries live outside the Advisory Database.
+    d: The Advisory Database covers public open-source ecosystems, and SBOM exports include license information.
+sources:
+- url: https://docs.github.com/en/code-security/security-advisories/working-with-global-security-advisories-from-the-github-advisory-database/about-the-github-advisory-database
+  title: GitHub Advisory database (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - open source vulnerability (osv) format
+- url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/exporting-a-software-bill-of-materials-for-your-repository
+  title: Exporting a software bill of materials for your repository (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - industry standard spdx format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

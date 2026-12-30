@@ -1,0 +1,31 @@
+id: mla2-q-0049
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering team configures an Amazon Bedrock Knowledge Base over 200,000 product manuals in S3. Users update about 1,500 manuals each night, and re-embedding all 200,000 files from scratch every night wastes embedding API budget and delays search freshness."
+question: "How should the team configure document indexing and syncs in Amazon Bedrock Knowledge Bases?"
+options:
+  - { id: a, text: "Trigger incremental data source sync jobs (StartIngestionJob) so only added, modified, or deleted S3 documents are re-processed" }
+  - { id: b, text: "Delete and recreate the entire vector store collection before every nightly sync" }
+  - { id: c, text: "Disable chunking and store raw PDFs unindexed in S3 Glacier Deep Archive" }
+  - { id: d, text: "Run a manual crawler in SageMaker Studio before every user prompt" }
+answer: [a]
+explanation:
+  correct: "Amazon Bedrock Knowledge Bases ingestion jobs track document states and incrementally index only newly added, updated, or deleted files from S3, avoiding redundant re-embedding of unchanged manuals."
+  wrong:
+    b: "Recreating the entire vector index nightly incurs unnecessary embedding cost and search downtime."
+    c: "S3 Glacier Deep Archive is offline cold storage with 12-hour restore times, unsuitable for live RAG."
+    d: "Running manual re-indexing per user prompt adds minutes of latency and violates automation."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["data sources"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

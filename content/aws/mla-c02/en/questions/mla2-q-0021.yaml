@@ -1,0 +1,31 @@
+id: mla2-q-0021
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company builds an internal assistant to answer employee questions on HR and travel reimbursement policies that are revised daily. Every answer must include verifiable citations pointing to the exact policy document."
+question: "Which modeling approach should the ML engineer select?"
+options:
+  - { id: a, text: "Run daily continued pre-training on a foundation model from scratch" }
+  - { id: b, text: "Hardcode the full policy manual inside every API request system prompt" }
+  - { id: c, text: "Train a custom XGBoost classifier to output policy paragraphs" }
+  - { id: d, text: "Use Retrieval Augmented Generation (RAG) with Amazon Bedrock Knowledge Bases" }
+answer: [d]
+explanation:
+  correct: "Amazon Bedrock Knowledge Bases implements RAG by retrieving up-to-date chunks from synced policy documents at query time and returning source citations without needing daily model retraining."
+  wrong:
+    a: "Daily continued pre-training is costly, slow, and does not provide exact document citations."
+    b: "Stuffing an entire daily-changing manual into the system prompt inflates token cost and degrades attention over long contexts."
+    c: "XGBoost predicts tabular classes or numbers, not grounded natural-language answers with citations."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+    title: "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases"
+    checked: 2026-12-30
+    expect: ["relevancy and accuracy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

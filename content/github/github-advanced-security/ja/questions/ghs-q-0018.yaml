@@ -1,0 +1,20 @@
+id: ghs-q-0018
+exam: github-advanced-security
+lang: ja
+scenario: delegated bypass が強制されている状態で、GitHub Web エディターで設定ファイルを直接編集している開発者が、テストフィクスチャ用トークンを含むファイルを保存しようとしました。
+question: 開発者がブラウザーで変更のコミットをクリックするとどうなりますか？
+options:
+- id: a
+  text: CLI での `git push` が発生しないため、Web UI の編集は自動的に push protection をバイパスする。
+- id: b
+  text: Web エディターは誰にも通知せずに非公開の下書きブランチへファイルを保存する。
+- id: c
+  text: push protection が Web UI のコミットをブロックし、delegated bypass により開発者はレビュアーの承認を求めるバイパスリクエストを送信できる。
+- id: d
+  text: GitHub がシークレット文字列を暗黙的に取り除き、代わりに空行をコミットする。
+explanation:
+  correct: push protection と delegated bypass は GitHub 上で直接作成、編集、アップロードされたファイルにも適用され、権限のないコントリビューターはバイパスリクエストを送信できます（未承認の場合は 7 日後に期限切れになります）。
+  wrong:
+    a: GitHub は CLI のプッシュだけでなく、Web UI の編集やファイルアップロードにも push protection を強制します。
+    b: 非公開ブランチへのコミットは行われず、解決または承認されるまでコミットはブロックされます。
+    d: GitHub がコミット時にファイル内容を暗黙的に改変することはありません。

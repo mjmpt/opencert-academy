@@ -1,0 +1,20 @@
+id: ghs-q-0022
+exam: github-advanced-security
+lang: ja
+scenario: ある決済会社が、`pay_live_` で始まり 32 文字の英数字が続く社内 API キー形式を使用しており、これは組み込みのパートナーパターンではカバーされていません。
+question: セキュリティチームがこの内部キー形式を含むプッシュを検出してブロックできるようにする Secret Protection の機能はどれですか？
+options:
+- id: a
+  text: '`.github/dependabot.yml` における Dependabot エコシステム設定。'
+- id: b
+  text: '`.ql` ファイルで記述された CodeQL カスタムクエリパック。'
+- id: c
+  text: Secret Protection 設定で正規表現を用いて定義する custom patterns。
+- id: d
+  text: ブランチ保護の必須ステータスチェック。
+explanation:
+  correct: Secret Protection の custom patterns を使用すると、管理者はリポジトリ、組織、またはエンタープライズスコープで正規表現（必要に応じて前後の要件も指定可能）を定義し、内部シークレット形式を検出してブロックできます。
+  wrong:
+    a: '`dependabot.yml` が構成するのはパッケージの更新であり、正規表現による認証情報パターンではありません。'
+    b: CodeQL クエリが解析するのはコード構造とデータフローであり、プッシュ時の正規表現シークレットスキャンを提供するものではありません。
+    d: ブランチ保護チェックは pull request 上で実行されるものであり、カスタムシークレットの正規表現パターンを定義するものではありません。

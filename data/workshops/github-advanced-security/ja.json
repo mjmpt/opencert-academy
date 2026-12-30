@@ -1,0 +1,137 @@
+[
+  [
+    "セキュリティスイート製品の選定",
+    "GitHub Team の組織が、静的コード解析をまだ購入せずに、ハードコードされた認証情報がプライベートリポジトリに到達するのを阻止したいと考えています。要件に一致する GitHub Advanced Security 製品を選択してください。",
+    [
+      [
+        "ghs-q-0001",
+        "製品ライセンス",
+        "secret scanning と push protection 向けの GitHub Code Security",
+        "secret scanning と push protection 向けの GitHub Secret Protection",
+        "シークレットブロック向けの Dependabot alerts スタンドアロンアドオン",
+        "GitHub は Advanced Security を、シークレット向けの製品と、コードおよび依存関係向けの製品の 2 つに分けて提供しています。",
+        "GitHub Secret Protection は secret scanning と push protection を提供し、GitHub Code Security は code scanning と dependency review をカバーします。"
+      ]
+    ]
+  ],
+  [
+    "カスタムシークレットパターンの展開",
+    "決済チームが、パートナーパターンでは検出されない内部の pay_live_ トークンプレフィックスを使用しています。リポジトリ全体で push protection を強制する前に、カスタム正規表現パターンを安全に検証してください。",
+    [
+      [
+        "ghs-q-0024",
+        "ロールアウトの検証",
+        "テストを一切行わず、エンタープライズレベルで直ちに push protection を有効化する",
+        "公開および push protection の有効化の前に、カスタムパターンエディターでドライランを実行して一致結果を調整する",
+        "未追跡ファイルがスキャンをスキップするよう .gitignore 内に正規表現を記述する",
+        "開発者のプッシュをブロックする前に、実際のリポジトリデータに対してパターンの精度を確認します。",
+        "ドライランを実行することで、アラートや push protection を有効化する前に一致結果を確認し、ノイズとなる誤検出を排除できます。"
+      ]
+    ]
+  ],
+  [
+    "複数スキャナーの SARIF 分離",
+    "あるリポジトリの CI で CodeQL とサードパーティ製静的解析ツールの両方を実行していますが、2 番目の SARIF アップロードによって Security タブの CodeQL アラートが上書きされ続けています。",
+    [
+      [
+        "ghs-q-0045",
+        "SARIF カテゴリの分離",
+        "サードパーティの SARIF ファイルをアップロードする前に CodeQL アラートを削除する",
+        "各スキャナーのアップロードに固有の category または automationDetails.id を割り当てる",
+        "代わりにサードパーティの検出結果を SPDX SBOM ファイルとしてエクスポートする",
+        "code scanning は解析カテゴリに基づいてコミットごとの結果をグループ化し、置き換えます。",
+        "固有の category または SARIF の automationDetails.id を使用することで、CodeQL とサードパーティのアラートを互いに上書きせず並べて保持できます。"
+      ]
+    ]
+  ],
+  [
+    "pull request のサプライチェーンガードレール",
+    "コンプライアンス監査により、Python モノレポで毎週発生する Dependabot pull request のノイズを削減しつつ、GPL-3.0 パッケージや高重大度の CVE を導入する pull request をブロックすることが求められています。",
+    [
+      [
+        "ghs-q-0032",
+        "マージ前のライセンスおよび CVE ゲート",
+        "コードのマージ後に月 1 回 SPDX SBOM をエクスポートする",
+        "GitHub Actions で dependency-review-action を必須のステータスチェックとして実行する",
+        "プライベートリポジトリで dependency graph を無効にする",
+        "マージ前の依存関係ポリシーには、自動化された pull request ステータスチェックが必要です。",
+        "dependency review アクションは pull request 上のマニフェストおよび lockfile の diff を評価し、許可されていないライセンスや脆弱なパッケージが含まれる場合にチェックを失敗させます。"
+      ],
+      [
+        "ghs-q-0033",
+        "Dependabot PR のバッチ化",
+        "dependabot.yml で open-pull-requests-limit を 0 に設定する",
+        ".github/dependabot.yml で groups と更新スケジュールを構成する",
+        "Dependabot の更新を手動の SARIF アップロードに変換する",
+        "メンテナンスを完全に停止するのではなく、関連するパッケージ更新をまとめます。",
+        "dependabot.yml で groups を使用すると、一致する依存関係の更新をスケジュールされた少数の pull request に統合できます。"
+      ]
+    ]
+  ],
+  [
+    "セキュリティ運用のトリアージとロール",
+    "AppSec チームがエンタープライズ組織に参加し、コードへの書き込み権限なしで 80 のリポジトリ全体のアラートをトリアージするとともに、高重大度の XSS 検出事項に対するスプリント修復を調整する必要があります。",
+    [
+      [
+        "ghs-q-0035",
+        "組織のアラートトリアージロール",
+        "すべての AppSec エンジニアに組織のオーナー（organization owner）ロールを付与する",
+        "AppSec チームに組織の security manager ロールを割り当てる",
+        "80 のリポジトリすべてで Maintain およびコードの Write アクセス権を付与する",
+        "コードへの読み取り専用アクセス権とアラート管理権限の両方を目的として設計された組み込みの組織ロールを選択します。",
+        "security manager ロールは、コードのプッシュ権限を与えることなく、組織リポジトリへの読み取りアクセス権とセキュリティアラートおよび設定への書き込みアクセス権を付与します。"
+      ],
+      [
+        "ghs-q-0052",
+        "リポジトリ横断の修復追跡",
+        "CSV レポートをエクスポートした後に影響を受けた機能ブランチを削除する",
+        "Security Overview から目標期限を設定して security campaign を作成する",
+        "開発者に XSS コード修正のため dependabot.yml を編集するよう依頼する",
+        "対象となるリポジトリ横断のアラートを、期限付きの共同作業用バックログにまとめます。",
+        "security campaigns はリポジトリ間で関連するアラートを束ね、担当者を割り当て、期限に向けたバーンダウンを追跡します。"
+      ]
+    ]
+  ],
+  [
+    "エンタープライズセキュリティ展開の総合演習",
+    "規制対象のエンタープライズが、新しいプライベートリポジトリ向けにベースライン保護を展開し、プッシュ時に非プロバイダー秘密鍵をブロックし、低速な CodeQL C++ ビルドを最適化して、ワークフロー権限を強制します。",
+    [
+      [
+        "ghs-q-0068",
+        "ベースラインのデフォルト強制",
+        "リポジトリ作成後に手動で機能を有効化するようリポジトリ管理者に依頼する",
+        "custom security configuration をロックされた強制（enforced）設定のデフォルトとして設定する",
+        "すべてのプライベートリポジトリをパブリック公開範囲に変換する",
+        "一元的なデフォルト設定と強制機能により、新しいリポジトリでの設定の乖離を防ぎます。",
+        "デフォルトの custom security configuration は作成時にベースライン制御を自動的に有効化し、強制機能はリポジトリ管理者がロックされた設定を無効化するのを防ぎます。"
+      ],
+      [
+        "ghs-q-0015",
+        "非プロバイダーシークレットのプッシュブロック",
+        "PEM キーは自動的に一致するため、パートナーパターンのみを有効にしたままにする",
+        "非プロバイダーシークレット向けに generic patterns のスキャンと push protection を有効にする",
+        ".github/workflows/codeql-analysis.yml に PEM ファイルを追加する",
+        "秘密鍵のような構造化された認証情報には、パートナートークン以外の追加の Secret Protection 設定が必要です。",
+        "秘密鍵や接続文字列などの構造化されたシークレットを検出してブロックするには、generic patterns のスキャンと push protection を有効にする必要があります。"
+      ],
+      [
+        "ghs-q-0048",
+        "SARIF アップロード用トークンスコープ",
+        "ワークフロージョブに contents: write と packages: write を付与する",
+        "ワークフロージョブに contents: read と併用して security-events: write を付与する",
+        "ワークフロージョブの権限キーとして admin:org を割り当てる",
+        "code scanning のアラート取り込みでは、専用の GitHub Actions トークン権限を使用します。",
+        "ワークフローの権限を制限している場合、SARIF 結果のアップロードには security-events: write（およびプライベートリポジトリでは contents: read と actions: read）が必要です。"
+      ],
+      [
+        "ghs-q-0031",
+        "PR 上の依存関係可視化",
+        "デフォルトブランチのみでマージ後の Dependabot alerts を待つ",
+        "pull request の Files Changed タブで Dependency Review のリッチ diff を検査する",
+        "npm パッケージのライセンスを確認するために CodeQL database create を実行する",
+        "pull request をマージする前に、直接および推移的パッケージの追加を確認します。",
+        "Dependency review は、追加、削除、更新されたパッケージをリリース経過期間、ライセンス、脆弱性とともに pull request 内に直接可視化します。"
+      ]
+    ]
+  ]
+]

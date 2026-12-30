@@ -1,0 +1,38 @@
+id: ocif-q-0046
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A FinOps analyst wants to inspect daily Compute and Database spending grouped by compartment
+  and export the chart and table for a weekly review slide deck.
+question: >
+  Which OCI cost management tool provides interactive charts, filtering, grouping dimensions,
+  and CSV or PDF downloads?
+options:
+  - { id: a, text: "Security Zones" }
+  - { id: b, text: "Network Load Balancer" }
+  - { id: c, text: "Key Management" }
+  - { id: d, text: "Cost Analysis" }
+answer: [d]
+explanation:
+  correct: >
+    OCI Cost Analysis lets you view spending trends through charts and tabular reports filtered
+    and grouped by compartment, service, tag, or SKU, and export results as CSV, PDF, or chart
+    images.
+  wrong:
+    a: "Security Zones enforce compartment compliance policies rather than billing analytics."
+    b: "Network Load Balancer distributes Layer 3/Layer 4 network traffic."
+    c: "Key Management manages cryptographic keys inside vaults."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Billing/Concepts/costanalysisoverview.htm
+    title: "Cost Analysis (Oracle)"
+    checked: 2026-12-30
+    expect: ["cost analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

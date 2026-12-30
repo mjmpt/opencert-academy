@@ -1,0 +1,38 @@
+id: ocif-q-0014
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A data engineering team runs short batch test jobs that checkpoint progress every minute and
+  can restart automatically if interrupted to lower compute spend.
+question: >
+  Which Compute capacity option fits this fault-tolerant workload, and what happens when OCI
+  reclaims capacity?
+options:
+  - { id: a, text: "Preemptible instances; OCI terminates the instance when capacity is needed elsewhere and emits an event." }
+  - { id: b, text: "Preemptible instances; OCI pauses the instance for 72 hours and preserves RAM state." }
+  - { id: c, text: "Dedicated VM hosts; OCI automatically migrates the instance to another region at zero charge." }
+  - { id: d, text: "Bare metal on-demand; OCI shrinks OCPUs dynamically to zero while keeping SSH sessions open." }
+answer: [a]
+explanation:
+  correct: >
+    Preemptible instances cost less than on-demand capacity and behave like regular instances,
+    except OCI can reclaim capacity and terminate them at any time while notifying via the
+    Events service.
+  wrong:
+    b: "Reclaimed preemptible instances are terminated rather than paused with preserved memory."
+    c: "Dedicated VM hosts are single-tenant servers for compliance and licensing rather than reclaimable low-cost batch capacity."
+    d: "Bare metal on-demand capacity is not dynamically shrunk to zero on reclamation."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Concepts/preemptible.htm
+    title: "Preemptible Instances (Oracle)"
+    checked: 2026-12-30
+    expect: ["preemptible instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

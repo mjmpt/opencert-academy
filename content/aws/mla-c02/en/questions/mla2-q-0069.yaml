@@ -1,0 +1,35 @@
+id: mla2-q-0069
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Bedrock customer-service agent suddenly consumes 4x more tokens per conversation and experiences 12-second p95 latency spikes. Engineers suspect an orchestration loop where the agent repeatedly retries a failing Lambda tool call."
+question: "Which telemetry combination isolates the looping tool call and excessive token consumer?"
+options:
+  - { id: a, text: "Inspect only monthly AWS Cost Explorer PDF invoices" }
+  - { id: b, text: "Delete the agent's Knowledge Base without checking trace spans" }
+  - { id: c, text: "Increase the agent's max_tokens limit so loops run longer" }
+  - { id: d, text: "Review Amazon CloudWatch dashboards and AWS X-Ray / AgentCore Observability traces to inspect per-step token counts, tool latency, and retry loops" }
+answer: [d]
+explanation:
+  correct: "CloudWatch generative AI dashboards paired with AWS X-Ray and AgentCore Observability trace spans expose per-step token consumption, tool call durations, and repeated tool-error retries causing latency and cost spikes."
+  wrong:
+    a: "Monthly Cost Explorer bills aggregate spend too late and lack per-step agent trace visibility."
+    b: "Deleting the Knowledge Base blindly breaks grounded answers without verifying the tool retry hypothesis."
+    c: "Raising max_tokens increases token cost and latency rather than diagnosing the looping tool."
+sources:
+  - url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html
+    title: "Generative AI observability"
+    checked: 2026-12-30
+    expect: ["latency, usage, and errors"]
+  - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+    title: "Observability, audit logging, and tracing for your agents"
+    checked: 2026-12-30
+    expect: ["each step in the agent workflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

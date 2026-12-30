@@ -1,0 +1,57 @@
+id: ghs-q-0007
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new DevSecOps engineer is reviewing the Security tab of an active repository that has CodeQL, Dependabot,
+  and secret scanning enabled.
+question: Which detection mechanism matches each alert type correctly?
+options:
+- id: a
+  text: Code scanning detects code flaws, Dependabot alerts detect vulnerable packages, and secret scanning detects
+    exposed credentials.
+- id: b
+  text: Dependabot alerts scan commit history for API keys, while secret scanning checks npm lockfiles.
+- id: c
+  text: Code scanning checks SPDX licenses, while Dependabot alerts run CodeQL dataflow queries.
+- id: d
+  text: Secret scanning builds the dependency graph, while code scanning monitors issue comments for passwords.
+answer:
+- a
+explanation:
+  correct: 'Each GitHub detector has a distinct scope: code scanning analyzes code for vulnerabilities and errors,
+    Dependabot alerts match the dependency graph against known advisories, and secret scanning finds credentials
+    across git history, issues, and pull requests.'
+  wrong:
+    b: Those responsibilities are reversed; secret scanning checks git history for credentials while Dependabot
+      checks packages.
+    c: Dependency review and dependency graph surface license data, while CodeQL belongs to code scanning.
+    d: Secret scanning scans issues and pull request comments for secrets, whereas dependency graph maps packages.
+sources:
+- url: https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts
+  title: Code scanning alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - displayed alongside each other in the security view
+- url: https://docs.github.com/en/code-security/dependabot/dependabot-alerts/about-dependabot-alerts
+  title: Dependabot alerts (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - vulnerable dependencies before they become security risks
+- url: https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  title: Secret scanning (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - entire git history on all branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

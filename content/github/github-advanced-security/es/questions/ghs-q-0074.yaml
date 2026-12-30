@@ -1,0 +1,27 @@
+id: ghs-q-0074
+exam: github-advanced-security
+lang: es
+scenario: Un equipo de DevSecOps automatiza la incorporación de organizaciones de GitHub recién adquiridas
+  y necesita crear configuraciones de seguridad programáticamente, adjuntarlas a repositorios y auditar
+  recuentos de alertas.
+question: ¿Qué interfaces de automatización admiten la gestión de configuraciones de seguridad de GitHub
+  y alertas a escala?
+options:
+- id: a
+  text: Transferencias de archivos por FTP hacia `docs.github.com`.
+- id: b
+  text: Acceso de terminal SSH únicamente a runners de Actions alojados por GitHub.
+- id: c
+  text: Endpoints de la GitHub REST API para configuraciones de seguridad de código, code scanning, secret
+    scanning y Dependabot alerts.
+- id: d
+  text: Editar de forma remota archivos locales `.git/hooks/pre-commit` en los portátiles de los desarrolladores.
+explanation:
+  correct: GitHub proporciona endpoints de REST API para gestionar configuraciones de seguridad de la
+    organización (crear, actualizar y adjuntar configuraciones a repositorios), así como para leer y actualizar
+    alertas de code scanning, secret scanning y Dependabot.
+  wrong:
+    a: La automatización de configuración en GitHub utiliza APIs HTTPS autenticadas REST/GraphQL, no FTP.
+    b: Las consolas de runners de Actions no administran configuraciones de seguridad a nivel de organización.
+    d: Los hooks locales de Git en el cliente no están gestionados ni guardan relación con las APIs de
+      organización de GitHub.

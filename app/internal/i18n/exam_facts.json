@@ -397,8 +397,17 @@
   "skills measured as of April 20, 2026": {
     "*": "2026-04-20"
   },
+  "not stated (price varies by country or region)": {
+    "es": "no indicado (el precio varía según el país o la región)",
+    "pt-br": "não informado (o preço varia conforme o país ou região)",
+    "ko": "미기재 (국가 또는 지역에 따라 다름)",
+    "ja": "記載なし (国または地域により異なる)"
+  },
   "skills measured as of August 7, 2026": {
     "*": "2026-08-07"
+  },
+  "skills measured as of July 2026": {
+    "*": "2026-07"
   },
   "skills measured as of December 18, 2026": {
     "*": "2026-12-18"
@@ -435,6 +444,9 @@
   },
   "syllabus version 5.0 (February 2026), exam launched 12 February 2026": {
     "*": "v5.0 (2026-02-12)"
+  },
+  "to confirm (Oracle MyLearn offers the Foundations exam free; 1Z0-1085-26-JPN is listed as free)": {
+    "ja": "要確認 (Oracle MyLearn では Foundations 試験が無料。1Z0-1085-26-JPN も無料と記載)"
   },
   "to confirm (education.oracle.com lists 245 USD; the MyLearn unproctored version is free)": {
     "pt-br": "a confirmar (education.oracle.com lista 245 USD; a versão sem supervisão na MyLearn é gratuita)",

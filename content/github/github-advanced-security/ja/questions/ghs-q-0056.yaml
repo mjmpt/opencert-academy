@@ -1,0 +1,20 @@
+id: ghs-q-0056
+exam: github-advanced-security
+lang: ja
+scenario: ある組織が独自の暗号ラッパーを構築しており、標準ルールに加えて、内部パッケージ内のレガシーな弱い暗号方式への呼び出しを CodeQL に検出させたいと考えています。
+question: チームは、この組織固有のリスクプロファイルに合わせて CodeQL の検出をどのように調整できますか？
+options:
+- id: a
+  text: 非推奨の関数名を Secret Protection のカスタム正規表現パターンに追加する。
+- id: b
+  text: '`.github/dependabot.yml` 内に内部関数を列挙する。'
+- id: c
+  text: カスタム設定なしで CodeQL を advanced setup から default setup に切り替える。
+- id: d
+  text: カスタム CodeQL クエリまたはパックを作成し、CodeQL 設定ファイルまたは advanced ワークフローでそれらを参照する。
+explanation:
+  correct: チームはカスタム CodeQL クエリ（`.ql` パック）を作成し、`.github/codeql/codeql-config.yml` や advanced ワークフロー内の `queries` で参照することで、ドメイン固有のリスクに合わせて CodeQL の検出を調整できます。
+  wrong:
+    a: Secret Protection のカスタムパターンが一致させるのはコード全体のセマンティックな API 呼び出しではなく、認証情報文字列です。
+    b: '`dependabot.yml` が制御するのは静的コード解析ルールではなくパッケージ更新 PR です。'
+    c: default setup が使用するのはカスタム `.ql` パックではなく、GitHub が管理するスイートです。

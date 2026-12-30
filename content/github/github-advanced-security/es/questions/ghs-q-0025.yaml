@@ -1,0 +1,26 @@
+id: ghs-q-0025
+exam: github-advanced-security
+lang: es
+scenario: Un servicio JavaScript declara 12 paquetes directos en `package.json`, mientras que `package-lock.json`
+  resuelve 340 paquetes indirectos.
+question: ¿Cómo representa el dependency graph de GitHub estas dependencias?
+options:
+- id: a
+  text: Registra únicamente las 12 dependencias directas enumeradas en `package.json`.
+- id: b
+  text: Analiza archivos de manifiesto y lockfiles para rastrear dependencias directas y transitivas,
+    y permite inspeccionar rutas transitivas.
+- id: c
+  text: Ignora los lockfiles a menos que CodeQL compile primero el código fuente JavaScript.
+- id: d
+  text: Analiza únicamente módulos de Python y Go y omite los lockfiles de npm.
+explanation:
+  correct: El dependency graph lee archivos de manifiesto, lockfiles y datos de la dependency submission
+    API para mostrar dependencias directas y transitivas, incluidas rutas transitivas, licencias y vulnerabilidades
+    conocidas.
+  wrong:
+    a: Los lockfiles permiten que el dependency graph capture tanto las dependencias transitivas como
+      las directas.
+    c: El dependency graph opera sobre manifiestos, lockfiles y envíos de forma independiente a la compilación
+      de CodeQL.
+    d: Los archivos `package.json` y `package-lock.json` de npm son compatibles con el dependency graph.

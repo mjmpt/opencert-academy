@@ -1,0 +1,20 @@
+id: ghs-q-0031
+exam: github-advanced-security
+lang: ja
+scenario: 開発者が `requirements.txt` を変更して新しいオープンソースライブラリを追加し、2 つの推移的パッケージをアップグレードする pull request を開きました。
+question: GitHub Dependency Review は、pull request 内に直接どのような可視性を提供しますか？
+options:
+- id: a
+  text: Files Changed タブ上に表示されるリッチ diff。追加、更新、削除された依存関係、リリース経過期間、dependents、ライセンス、既知の脆弱性を示します。
+- id: b
+  text: すべての GitHub Actions ランナーイメージのコンパイル済みバイナリチェックサムの比較。
+- id: c
+  text: 古いバージョンの `requirements.txt` を削除する git 履歴の完全な書き換え。
+- id: d
+  text: PyPI 公開用トークン向けの自動シークレットローテーションワークフロー。
+explanation:
+  correct: Dependency review は pull request の Files Changed タブにリッチな可視化を追加し、マニフェストおよび lockfile の変更（間接的な依存関係を含む）、既知の脆弱性、リリース日、dependent 数、およびライセンスを要約して表示します。
+  wrong:
+    b: Dependency review が検査するのはランナー VM イメージではなく、プロジェクトの依存関係マニフェストと lockfile です。
+    c: Dependency review が Git 履歴を書き換えることは決してありません。
+    d: PyPI トークンのローテーションは pull request の依存関係 diff とは無関係です。

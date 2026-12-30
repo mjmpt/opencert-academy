@@ -1,0 +1,52 @@
+id: ghs-q-0069
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Within an organization custom security configuration, the administrator sets CodeQL default setup to `Enabled`
+  for 50 repositories, three of which already have custom `.github/workflows/codeql-analysis.yml` advanced workflows.
+question: How should the administrator handle repositories that intentionally require custom advanced CodeQL workflows
+  alongside default-setup repositories?
+options:
+- id: a
+  text: Overwrite all advanced workflows blindly because default setup supports custom cross-compiler scripts.
+- id: b
+  text: Set CodeQL default setup to `Not set` in the shared configuration or assign a separate custom configuration
+    to the advanced-setup repositories so their custom workflows stay intact.
+- id: c
+  text: Delete `.github/workflows/codeql-analysis.yml` and disable GitHub Actions.
+- id: d
+  text: Turn off Code Security licensing on those three repositories.
+answer:
+- b
+explanation:
+  correct: Repositories with specialized build steps rely on CodeQL advanced setup rather than default setup; leaving
+    CodeQL default setup `Not set` in a shared configuration or applying a tailored configuration preserves custom
+    workflows on those repositories.
+  wrong:
+    a: Enabling default setup replaces advanced workflow-based CodeQL rather than running custom scripts.
+    c: Disabling GitHub Actions breaks all CodeQL execution in both default and advanced modes.
+    d: Turning off Code Security licensing removes code scanning altogether.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/enabling-security-features-in-your-organization/creating-a-custom-security-configuration
+  title: Creating a custom security configuration (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - collections of enablement settings
+- url: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
+  title: Code scanning with CodeQL (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - code analysis engine developed by github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

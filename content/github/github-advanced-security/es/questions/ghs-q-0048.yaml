@@ -1,0 +1,24 @@
+id: ghs-q-0048
+exam: github-advanced-security
+lang: es
+scenario: Un análisis de CodeQL falla en CI con un error que indica que el paso `upload-sarif` carece
+  de permiso para publicar alertas de code scanning.
+question: ¿Qué permiso mínimo de `GITHUB_TOKEN` se requiere en el job del workflow para subir resultados
+  SARIF?
+options:
+- id: a
+  text: '`packages: write` y `deployments: write`.'
+- id: b
+  text: Alcance `admin:org` en el repositorio.
+- id: c
+  text: '`checks: none` y `contents: write`.'
+- id: d
+  text: '`security-events: write` (junto con `contents: read` y `actions: read` para repositorios privados).'
+explanation:
+  correct: 'Cuando los `permissions` del workflow están restringidos, subir archivos SARIF a code scanning
+    requiere `security-events: write` (además de `contents: read` para descargar el código y `actions:
+    read` en repositorios privados).'
+  wrong:
+    a: Los permisos de paquetes y despliegues no autorizan la carga de archivos SARIF de code scanning.
+    b: '`admin:org` es un alcance de PAT/OAuth y no una clave de permiso de `GITHUB_TOKEN` en un workflow.'
+    c: '`contents: write` no es necesario ni suficiente para subir eventos de seguridad SARIF.'

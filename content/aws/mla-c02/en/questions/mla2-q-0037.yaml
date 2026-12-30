@@ -1,0 +1,31 @@
+id: mla2-q-0037
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company launches an Amazon Bedrock Knowledge Bases assistant for financial advisors. Before release, the engineering lead wants automated metrics proving both that the retriever fetches relevant chunks and that the FM does not invent unsupported claims."
+question: "Which evaluation capability verifies both retrieval accuracy and response groundedness?"
+options:
+  - { id: a, text: "Inspect only Amazon S3 storage class billing metrics" }
+  - { id: b, text: "Run Amazon Bedrock evaluations configured for Knowledge Base / RAG retrieval and generation metrics" }
+  - { id: c, text: "Check AWS CodePipeline build exit codes without testing retrieved context" }
+  - { id: d, text: "Measure only container CPU utilization during vector ingestion" }
+answer: [b]
+explanation:
+  correct: "Amazon Bedrock evaluations can evaluate both models and Knowledge Bases/RAG pipelines, scoring retrieval correctness as well as answer faithfulness and groundedness against retrieved contexts."
+  wrong:
+    a: "S3 billing metrics track storage costs, not retrieval relevance or hallucination rates."
+    c: "CodePipeline exit codes validate CI/CD execution, not RAG retrieval precision or faithfulness."
+    d: "Container CPU utilization measures compute load, not answer groundedness."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+    title: "Evaluate the performance of Amazon Bedrock resources"
+    checked: 2026-12-30
+    expect: ["correctness of a knowledge base"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

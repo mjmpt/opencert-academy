@@ -1,0 +1,27 @@
+id: ghs-q-0049
+exam: github-advanced-security
+lang: es
+scenario: Un ingeniero junior ve identificadores tanto CVE como CWE dentro de las alertas de seguridad
+  de GitHub y pregunta en qué se diferencian durante la clasificación.
+question: ¿Cómo se complementan los identificadores CVE y CWE entre las alertas de GitHub?
+options:
+- id: a
+  text: CVE clasifica tipos abstractos de debilidades de programación, mientras que CWE rastrea versiones
+    específicas de publicación de paquetes de proveedores.
+- id: b
+  text: CVE identifica vulnerabilidades específicas divulgadas públicamente en productos o paquetes, mientras
+    que CWE categoriza patrones subyacentes de debilidad de software.
+- id: c
+  text: Tanto CVE como CWE son números internos propietarios de tickets de GitHub.
+- id: d
+  text: CVE se aplica solo a claves de API filtradas, mientras que CWE se aplica solo a ramas de Git.
+explanation:
+  correct: Los CVE (Common Vulnerabilities and Exposures) identifican de forma única vulnerabilidades
+    divulgadas concretas en componentes de software (habituales en Dependabot y GitHub Security Advisories),
+    mientras que los CWE (Common Weakness Enumeration) clasifican categorías raíz de debilidades (como
+    CWE-89 inyección SQL en alertas de CodeQL).
+  wrong:
+    a: 'Eso invierte las definiciones: CVE nombra vulnerabilidades divulgadas concretas y CWE nombra categorías
+      de debilidades.'
+    c: Tanto CVE como CWE son identificadores estándar de toda la industria mantenidos externamente (MITRE/NVD/CNA).
+    d: Ni CVE ni CWE son específicos de claves de API filtradas o ramas de Git.

@@ -1,0 +1,20 @@
+id: ghs-q-0051
+exam: github-advanced-security
+lang: ko
+scenario: 엔터프라이즈 도상 훈련(tabletop exercise) 중 단일 고객 포털 repository에서 유출된 활성 데이터베이스 비밀번호, 프로덕션 웹 프레임워크의 도달 가능한 치명적 RCE CVE, 빌드 도우미의 낮은 심각도 CodeQL 알림이 동시에 보고되었습니다.
+question: 즉각적인 위험 감소를 적절히 우선순위에 두는 종단 간 해결 순서는 무엇입니까?
+options:
+- id: a
+  text: 먼저 활성 데이터베이스 자격 증명을 폐기 및 순환하고, security update PR로 치명적 프로덕션 RCE 종속성을 패치한 뒤, 낮은 심각도의 CodeQL 결과를 분류하고 일정을 잡습니다.
+- id: b
+  text: 유출된 비밀번호를 won't fix로 해제하고, 낮은 심각도의 빌드 도우미를 먼저 수정한 뒤, RCE CVE는 다음 분기로 미룹니다.
+- id: c
+  text: 연간 순환 주기를 기다리는 동안 RCE 알림이 사라지도록 repository dependency graph를 삭제합니다.
+- id: d
+  text: 데이터베이스 비밀번호에 Copilot Autofix를 실행하고 취약한 웹 프레임워크는 무시합니다.
+explanation:
+  correct: 활성 상태로 노출된 자격 증명은 즉각적인 무단 접근 위험을 초래하므로 즉시 폐기/순환(및 시크릿 제거)이 필요하며, 그다음으로 프로덕션 코드의 악용 가능한 치명적 종속성 RCE, 이어서 낮은 심각도의 정적 분석 결과를 처리합니다.
+  wrong:
+    b: 활성 데이터베이스 비밀번호와 치명적 RCE를 해결하지 않고 두면 프로덕션이 직접 노출됩니다.
+    c: 탐지를 비활성화해도 근본적인 취약 종속성은 수정되지 않습니다.
+    d: Autofix는 유출된 비밀번호 순환이 아니라 CodeQL code scanning 알림용입니다.

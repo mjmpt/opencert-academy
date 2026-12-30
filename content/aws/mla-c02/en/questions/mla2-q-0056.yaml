@@ -1,0 +1,31 @@
+id: mla2-q-0056
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Multiple application teams edit system prompts, temperature settings, and model IDs directly inside microservice source code, causing unreviewed regressions whenever a prompt changes. The platform lead wants immutable prompt versions and automated prompt regression tests in CI/CD."
+question: "Which Amazon Bedrock feature and CI/CD practice establishes governed prompt lifecycle management?"
+options:
+  - { id: a, text: "Store and version prompts as immutable snapshots in Amazon Bedrock Prompt Management and run evaluation assertions in CI/CD before promoting aliases" }
+  - { id: b, text: "Copy prompt strings into local developer .env files excluded from version control" }
+  - { id: c, text: "Allow production applications to modify live prompt text randomly per request" }
+  - { id: d, text: "Disable prompt variables so every tenant requires a separate fine-tuned model" }
+answer: [a]
+explanation:
+  correct: "Amazon Bedrock Prompt Management saves reusable prompt templates with variables, model selection, and inference parameters as immutable numbered versions, allowing CI/CD pipelines to run automated tests before updating the production version reference."
+  wrong:
+    b: "Untracked .env files prevent auditability, rollback, and automated regression testing."
+    c: "Uncontrolled live prompt edits cause unpredictable regressions."
+    d: "Prompt variables handle tenant parameterization cleanly without fine-tuning separate models."
+sources:
+  - url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html
+    title: "Construct and store reusable prompts with Prompt management"
+    checked: 2026-12-30
+    expect: ["prompt management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

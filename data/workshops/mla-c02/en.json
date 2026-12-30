@@ -1,0 +1,137 @@
+[
+  [
+    "Streaming shard balance",
+    "A real-time fraud feature pipeline experiences WriteThroughputExceeded throttling on Amazon Kinesis Data Streams because every event from a major merchant uses the static merchant ID as its partition key.",
+    [
+      [
+        "mla2-q-0002",
+        "Partition key strategy",
+        "Use the static merchant ID for every record",
+        "Use a high-cardinality composite key combining merchant ID and transaction UUID",
+        "Reduce the stream from 12 shards to 1 shard",
+        "Shard write capacity scales per shard, so keys must hash evenly across all shards.",
+        "A composite key combining merchant ID and transaction UUID creates high cardinality so records distribute evenly across shards."
+      ]
+    ]
+  ],
+  [
+    "Grounded policy assistant",
+    "An internal compliance assistant must answer employee questions on HR and travel reimbursement policies updated daily and cite exact policy pages.",
+    [
+      [
+        "mla2-q-0021",
+        "Knowledge grounding pattern",
+        "Run daily continued pre-training on a foundation model from scratch",
+        "Use Retrieval Augmented Generation with Amazon Bedrock Knowledge Bases",
+        "Hardcode the entire policy manual inside every API request system prompt",
+        "Daily policy changes and mandatory source citations require dynamic retrieval at query time.",
+        "Amazon Bedrock Knowledge Bases retrieves current chunks from synced policy documents and returns verifiable citations without retraining."
+      ]
+    ]
+  ],
+  [
+    "Private endpoint networking",
+    "A healthcare ML team deploys a SageMaker real-time endpoint that reads model artifacts from S3 and serves internal microservices inside a private VPC without traversing the public internet.",
+    [
+      [
+        "mla2-q-0046",
+        "VPC endpoint routing",
+        "Attach an Internet Gateway to the endpoint subnets and assign public IPs",
+        "Configure private VPC subnets, an S3 gateway endpoint, and a SageMaker runtime PrivateLink interface endpoint",
+        "Route all inference payloads through a public NAT Gateway",
+        "Private AWS service traffic stays off the public internet when routed through VPC gateway and interface endpoints.",
+        "Combining private subnets and security groups with S3 gateway and SageMaker runtime PrivateLink interface endpoints keeps traffic inside AWS."
+      ]
+    ]
+  ],
+  [
+    "Data quality and drift baseline",
+    "A nightly customer churn pipeline ingested null region fields without failing, and production predictions degraded silently after a holiday promotion shifted customer basket sizes.",
+    [
+      [
+        "mla2-q-0015",
+        "ETL quality gate",
+        "Check S3 billing metrics manually once a week",
+        "Enforce AWS Glue Data Quality DQDL rules inline to fail the pipeline on missing or out-of-range values",
+        "Skip schema validation whenever input files exceed 1 GB",
+        "Declarative data quality checks stop corrupt batches before feature generation runs.",
+        "AWS Glue Data Quality evaluates DQDL rules such as IsComplete and ColumnValues inline and fails the job when thresholds break."
+      ],
+      [
+        "mla2-q-0059",
+        "Production drift check",
+        "Monitor only HTTP 200 status codes on the endpoint load balancer",
+        "Enable inference data capture and compare live feature statistics against a saved training baseline",
+        "Disable payload logging to keep endpoint latency flat",
+        "Detecting silent data drift requires comparing captured live payloads against training feature distributions.",
+        "Comparing captured production inference inputs and delayed labels against a training baseline surfaces feature and quality drift early."
+      ]
+    ]
+  ],
+  [
+    "Bedrock caching and batch savings",
+    "A legal platform sends an identical 10,000-token review rubric on every turn of a 15-turn chat session and also summarizes 200,000 archived product reviews every midnight.",
+    [
+      [
+        "mla2-q-0065",
+        "Repeated prefix latency",
+        "Re-send the full uncached 10,000-token rubric on every interactive turn",
+        "Enable Amazon Bedrock Prompt Caching for the repeated static rubric prefix",
+        "Truncate the legal rubric down to 50 tokens",
+        "Caching static prompt prefixes avoids recomputing identical context tokens on every turn.",
+        "Amazon Bedrock Prompt Caching reuses cached prompt prefixes across turns, cutting both input token costs and time-to-first-token latency."
+      ],
+      [
+        "mla2-q-0066",
+        "Overnight bulk scoring",
+        "Loop 200,000 synchronous InvokeModel calls overnight",
+        "Submit an Amazon Bedrock Batch Inference job reading JSONL inputs from S3",
+        "Provision 24/7 Provisioned Throughput sized for the 1-hour midnight burst",
+        "Non-urgent bulk prompt processing qualifies for asynchronous S3-backed batch jobs.",
+        "Amazon Bedrock Batch Inference processes large JSONL prompt files asynchronously in S3 at lower token cost than real-time calls."
+      ]
+    ]
+  ],
+  [
+    "Production GenAI RAG rollout",
+    "An enterprise ML team prepares a customer-facing RAG platform for production across cost-optimized vector storage, retrieval evaluation, safe traffic shifting, and runtime content safeguards.",
+    [
+      [
+        "mla2-q-0003",
+        "Vector storage tier",
+        "Store 80 million float arrays inside unindexed MySQL BLOB columns",
+        "Use Amazon S3 Vectors for cost-optimized vector buckets with similarity and hybrid search",
+        "Keep a three-AZ in-memory ElastiCache cluster provisioned 24/7 for rare queries",
+        "Infrequently queried large vector archives benefit from serverless object-backed vector storage.",
+        "Amazon S3 Vectors delivers cost-optimized vector storage supporting similarity and hybrid search without always-on cluster nodes."
+      ],
+      [
+        "mla2-q-0037",
+        "RAG quality evaluation",
+        "Measure only container CPU utilization during vector ingestion",
+        "Run Amazon Bedrock evaluations scoring retrieval correctness and response groundedness",
+        "Check CodePipeline build exit codes without testing retrieved context",
+        "Pre-release RAG validation must verify both passage retrieval quality and answer faithfulness.",
+        "Amazon Bedrock evaluations measure Knowledge Base retrieval relevance and generation groundedness against retrieved contexts."
+      ],
+      [
+        "mla2-q-0055",
+        "Canary traffic rollout",
+        "Replace 100 percent of the production endpoint all at once with zero alarms",
+        "Configure blue/green canary traffic shifting paired with CloudWatch auto-rollback alarms",
+        "Delete the live endpoint before creating the updated endpoint configuration",
+        "Gradual canary shifting paired with error alarms limits blast radius on model updates.",
+        "Canary deployment shifts an initial traffic slice first and triggers automatic rollback if CloudWatch alarms fire."
+      ],
+      [
+        "mla2-q-0072",
+        "Content and PII safeguard",
+        "Rely solely on system prompt instructions to ignore SSNs and off-topic requests",
+        "Attach Amazon Bedrock Guardrails for denied topics, PII redaction, and prompt attack filters",
+        "Disable invocation logging so sensitive responses are never recorded",
+        "Managed safety policies enforce consistent filtering across both user prompts and model outputs.",
+        "Amazon Bedrock Guardrails applies configurable content filters, denied topics, PII redaction, and grounding checks across models."
+      ]
+    ]
+  ]
+]

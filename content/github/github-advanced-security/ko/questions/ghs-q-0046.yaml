@@ -1,0 +1,20 @@
+id: ghs-q-0046
+exam: github-advanced-security
+lang: ko
+scenario: 대규모 Java repository의 CodeQL 워크플로에서 서브모듈이 불필요한 문서 도구를 컴파일하기 때문에 `autobuild` 중 간헐적으로 시간 초과가 발생합니다.
+question: 빌드 시간을 예측 가능하게 유지하도록 고급 CodeQL 워크플로를 최적화하는 방법은 무엇입니까?
+options:
+- id: a
+  text: 워크플로에서 `github/codeql-action/analyze`를 제거합니다.
+- id: b
+  text: 시간 제한이 24시간으로 늘어나도록 repository 공개 범위를 public으로 전환합니다.
+- id: c
+  text: '`autobuild`를 필요한 소스 모듈만 대상으로 하는 명시적 빌드 명령으로 대체하거나 경로 제외 및 쿼리 선택을 구성합니다.'
+- id: d
+  text: pull request 트리거를 비활성화하고 1년에 한 번 CodeQL을 실행합니다.
+explanation:
+  correct: advanced setup에서는 `autobuild`를 명시적 빌드 단계로 대체(또는 `paths-ignore`와 맞춤형 쿼리 스위트 사용)하면 무관한 대상을 컴파일하지 않아 스캔 실행 시간을 최적화할 수 있습니다.
+  wrong:
+    a: '`analyze`를 제거하면 code scanning 알림 자체가 생성되지 않습니다.'
+    b: private repository를 public으로 변경하면 독점 코드가 노출되며 유효한 성능 수정 방법이 아닙니다.
+    d: 1년에 한 번 스캔을 실행하면 지속적인 병합 전 보안 탐지 목적을 잃게 됩니다.

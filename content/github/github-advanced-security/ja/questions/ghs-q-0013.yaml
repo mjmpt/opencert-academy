@@ -1,0 +1,20 @@
+id: ghs-q-0013
+exam: github-advanced-security
+lang: ja
+scenario: メンテナーが新しいパブリックなオープンソースライブラリのリポジトリを作成し、組織のセキュリティポリシーを構成せずに初期コミットをプッシュしました。
+question: パブリックリポジトリにおける Secret Protection の動作は、エンタープライズのプライベートリポジトリと比べてどのように異なりますか？
+options:
+- id: a
+  text: パブリックリポジトリでも、パートナートークンをスキャンする前に有料の Secret Protection ライセンスが必要になる。
+- id: b
+  text: パブリックリポジトリではパートナーを保護するために secret scanning が無料で実行されるのに対し、プライベートリポジトリでは GitHub Secret Protection が必要になる。
+- id: c
+  text: プライベートリポジトリではデフォルトで secret scanning が無料で実行されるが、パブリックリポジトリでは無効になる。
+- id: d
+  text: secret scanning を有効にしても、パブリックとプライベートのどちらのリポジトリでも過去の Git コミットはスキャンされない。
+explanation:
+  correct: パブリックリポジトリでは secret scanning のパートナー監視が無料で実行されますが、プライベートおよび内部（internal）リポジトリで Secret Protection 機能を有効にするには GitHub Secret Protection ライセンスが必要です。
+  wrong:
+    a: パブリックリポジトリでは有料ライセンスなしで無料の secret scanning パートナーチェックを受けられます。
+    c: プライベートリポジトリには、ライセンスなしで完全な Secret Protection が無料で含まれるわけではありません。
+    d: secret scanning をリポジトリで有効にすると、すべてのブランチにわたる Git 履歴全体がスキャンされます。

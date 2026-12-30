@@ -1,0 +1,31 @@
+id: mla2-q-0076
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A defense contractor runs custom SageMaker training containers handling proprietary sensor data. Security policy requires zero internet egress from training containers so even a compromised third-party Python package cannot exfiltrate data externally."
+question: "Which SageMaker AI training job setting blocks container network access outside the isolated training cluster and private VPC?"
+options:
+  - { id: a, text: "Disable KMS volume encryption on the training EBS volumes" }
+  - { id: b, text: "Attach an Elastic IP address to every SageMaker training instance" }
+  - { id: c, text: "Run pip install at container startup over a public NAT Gateway" }
+  - { id: d, text: "Set EnableNetworkIsolation=True and configure private VPC subnets with no Internet Gateway or NAT Gateway route" }
+answer: [d]
+explanation:
+  correct: "Enabling EnableNetworkIsolation=True prevents SageMaker training containers from making outbound network calls (requiring pre-staged dependencies in the container or S3), and private subnets without IGW/NAT enforce strict VPC isolation."
+  wrong:
+    a: "Disabling KMS encryption weakens data-at-rest protection without blocking network exfiltration."
+    b: "Elastic IPs provide direct public internet routing, violating zero-egress rules."
+    c: "Running pip install over a NAT Gateway requires public internet egress during training."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/security-vpc.html
+    title: "Secure SageMaker AI with Amazon VPC"
+    checked: 2026-12-30
+    expect: ["amazon sagemaker ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: mla2-q-0063
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At 03:00 UTC, an upstream CRM export silently drops a categorical country field, causing a feature preprocessing job to fail and leaving stale features in the online Feature Store while the SageMaker endpoint experiences rising Invocation5XXErrors from malformed payloads."
+question: "Which automated monitoring combination catches both the upstream schema break and endpoint inference failures immediately?"
+options:
+  - { id: a, text: "Weekly manual inspection of S3 billing CSVs" }
+  - { id: b, text: "Set AWS Glue Data Quality alerts on the ETL pipeline and CloudWatch alarms on SageMaker Invocation5XXErrors and ModelLatency routed to SNS/EventBridge" }
+  - { id: c, text: "Increase endpoint instance count to 20 so 5XX errors distribute across more hosts" }
+  - { id: d, text: "Ignore 5XX alarms and only monitor disk usage on SageMaker Studio" }
+answer: [b]
+explanation:
+  correct: "Pairing AWS Glue Data Quality checks on ETL ingestion with CloudWatch alarms on Invocation5XXErrors and ModelLatency catches both missing upstream fields and live endpoint faults immediately via SNS or EventBridge."
+  wrong:
+    a: "Weekly billing checks cannot catch 03:00 UTC schema failures or 5XX inference spikes in real time."
+    c: "Adding more instances does not fix malformed payloads or missing CRM columns."
+    d: "Studio disk metrics reflect developer notebooks, not production ETL pipelines or hosted endpoints."
+sources:
+  - url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+    title: "AWS Glue Data Quality"
+    checked: 2026-12-30
+    expect: ["aws glue data quality"]
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/endpoint-auto-scaling.html
+    title: "Automatic scaling of Amazon SageMaker AI models"
+    checked: 2026-12-30
+    expect: ["hosted models"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

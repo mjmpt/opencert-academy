@@ -216,10 +216,14 @@ draw('oracle-1z0-831','Running Java applications on the virtual machine','navy',
 draw('oracle-1z0-1072-26','Cloud compute, virtual networking and storage architecture','coral',
   ground+lead('M196 104 128 156M196 104 268 156')+node(196,104)+
   at(196,72,.96,cloud(at(0,-2,.44,lock())))+at(124,158,.72,server(2))+at(272,158,.76,cylinder(3)),'')
+draw('oracle-1z0-1085-26','Cloud regions, compute, networking and security fundamentals','coral',
+  pair(166,110,1.26,cloud(),281,148,.98,shield()))
 draw('github-foundations','Branching and committing source code','indigo',pair(123,127,1.14,folder,296,111,1.34,git),guides)
 draw('github-admin','Organization membership and repository access','slate',identity(git))
 draw('github-actions','Workflow stages and job automation','azure',windowAnd(releases(),gear,.98))
 draw('github-copilot','Suggested changes in the code editor','violet',portable(diff,pane(144,90,'url(#glass)',at(3,3,.87,dialog)),.91))
+draw('github-advanced-security','Scanning repositories for secrets and code vulnerabilities','teal',
+  pair(160,115,1.08,browser(code),276,143,1.26,shield()))
 draw('gitops-cgoa','Desired state in source control and live resources','teal',pair(144,98,1.02,browser(branches),249,146,.73,mesh))
 draw('lpi-devops-200','Automated build and container packaging','slate',pair(148,109,.9,monitor(releases()),255,154,.75,container))
 draw('dva-c02','Cloud development tools and code editor','amber',pair(164,110,1.27,cloud(),281,147,.95,source))
@@ -247,6 +251,8 @@ draw('sap-c03','Traffic across multiple regions','amber',fork+
 draw('soa-c03','Resource performance and health','amber',workstation(activity,gauge,1.02))
 draw('aws-devops-pro','Delivery pipelines and provisioned instances','amber',
   ground+at(161,99,1.04,browser(releases()))+at(268,129,.8,cloud())+join(228,187))
+draw('mla-c02','Training, deploying and monitoring ML and foundation models','amber',
+  pair(160,112,1.12,browser(net),276,148,1.04,prediction))
 draw('gcp-ace','Provisioning and administering cloud resources','blue',pair(164,114,1.3,cloud(),270,143,1.1,gear))
 draw('gcp-cdl','Business metrics for cloud adoption','ocean',pair(251,85,1.06,cloud(),168,128,1.07,browser(report,true)))
 draw('gcp-pca','Planning geographically distributed services','blue',pair(154,111,1,blueprint,266,143,1.26,globe))

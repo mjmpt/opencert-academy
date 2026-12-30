@@ -1,0 +1,25 @@
+id: ghs-q-0002
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma startup hospeda repositórios de SDK de código aberto (públicos) e microsserviços internos
+  de cobrança (privados) em uma organização do GitHub Enterprise Cloud sem licenças do Advanced Security
+  atribuídas.
+question: Qual recurso de segurança a equipe pode executar nos repositórios privados sem comprar GitHub
+  Code Security ou GitHub Secret Protection?
+options:
+- id: a
+  text: CodeQL code scanning em pull requests nos repositórios privados.
+- id: b
+  text: Rich diffs do Dependency Review e verificações de licença em pull requests privados.
+- id: c
+  text: Dependency graph e Dependabot alerts para pacotes com vulnerabilidades conhecidas.
+- id: d
+  text: Custom patterns no secret scanning e delegated bypass do push protection.
+explanation:
+  correct: Dependency graph, Dependabot alerts, Dependabot security updates e políticas de segurança ficam
+    disponíveis em todos os planos do GitHub, tanto para repositórios públicos quanto privados, sem exigir
+    compra do Advanced Security.
+  wrong:
+    a: O code scanning em repositórios privados de uma organização exige o GitHub Code Security.
+    b: O Dependency Review em repositórios privados de uma organização exige o GitHub Code Security.
+    d: Custom patterns e delegated bypass em repositórios privados exigem o GitHub Secret Protection.

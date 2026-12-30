@@ -1,0 +1,50 @@
+id: ghs-q-0059
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An AppSec lead wants engineering managers and developers to see which CodeQL alerts are highest priority
+  this month and collaborate directly in pull requests to close them.
+question: How do security campaigns support cross-team collaboration?
+options:
+- id: a
+  text: Campaigns assign campaign managers, link alerts across repositories in a dedicated view, and let developers
+    generate fixes or track closure against a target due date.
+- id: b
+  text: Campaigns automatically rewrite all developer feature branches without opening pull requests.
+- id: c
+  text: Campaigns restrict alert visibility solely to organization billing managers.
+- id: d
+  text: Campaigns disable Dependabot alerts so only CodeQL alerts exist.
+answer:
+- a
+explanation:
+  correct: Security campaigns give security managers and development teams a shared, bounded remediation goal with
+    due dates, progress tracking, and streamlined fix workflows across repositories.
+  wrong:
+    b: Campaigns facilitate developer fixes via pull requests rather than force-rewriting branches.
+    c: Billing managers are not the target operational audience for developer alert campaigns.
+    d: Campaigns work alongside existing Dependabot and secret alerts without disabling them.
+sources:
+- url: https://docs.github.com/en/code-security/securing-your-organization/fixing-security-alerts-at-scale/about-security-campaigns
+  title: About security campaigns (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - burn down your security backlog
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

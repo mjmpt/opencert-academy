@@ -1,0 +1,20 @@
+id: ghs-q-0019
+exam: github-advanced-security
+lang: ko
+scenario: 개발자가 활성 클라우드 액세스 키를 실수로 피처 브랜치에 푸시한 뒤 해당 브랜치를 삭제하면서 secret scanning 알림이 열렸습니다.
+question: 후속 커밋에서 파일을 제거한 뒤에도 개발자가 여전히 자격 증명을 폐기(revoke)하고 순환(rotate)해야 하는 이유는 무엇입니까?
+options:
+- id: a
+  text: 한번 GitHub에 푸시된 자격 증명은 Git 커밋 히스토리에서 계속 접근 가능하며 이미 노출되었을 수 있기 때문입니다.
+- id: b
+  text: 브랜치를 삭제하면 GitHub가 자동으로 클라우드 공급자와 연동해 키를 순환하기 때문입니다.
+- id: c
+  text: repository 자체를 삭제하지 않는 한 secret scanning이 알림을 영구적으로 열어 두기 때문입니다.
+- id: d
+  text: 후속 커밋이 이전의 모든 Git blob 객체를 소급 암호화하기 때문입니다.
+explanation:
+  correct: 시크릿이 한번 푸시되면 읽기 권한이나 복제본(clone)을 가진 누구나 이를 확보했을 수 있고, 일반 후속 커밋을 추가해도 이전 Git 히스토리에 자격 증명이 남아 있으므로 시크릿 폐기와 순환이 필수입니다.
+  wrong:
+    b: GitHub는 브랜치를 삭제할 때 private repository의 클라우드 자격 증명을 자동으로 순환하지 않습니다.
+    c: 시크릿을 폐기하고 순환해 적절히 조치하면 알림을 해결(resolve)할 수 있습니다.
+    d: 새 커밋을 추가한다고 해서 이전 Git 커밋이나 blob이 암호화되지는 않습니다.

@@ -1,0 +1,48 @@
+id: ghs-q-0058
+exam: github-advanced-security
+exam_version: skills measured as of July 2026
+objective_ids:
+- ghs-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A central security team joins an enterprise GitHub organization and needs to view alerts across all repositories,
+  dismiss false positives, and adjust security configurations without editing application source code.
+question: How many teams or members should an organization owner keep in mind when assigning the security manager
+  role?
+options:
+- id: a
+  text: Only one individual user can ever hold the security manager role per enterprise.
+- id: b
+  text: The security manager role automatically grants Admin access on every repository to delete repos.
+- id: c
+  text: Organization owners can assign the security manager role to teams or members (up to 10 teams/members per
+    organization) to grant alert write and read-only repo access.
+- id: d
+  text: Any repository contributor can self-assign the security manager role from their personal profile.
+answer:
+- c
+explanation:
+  correct: Organization owners assign the security manager role to members or teams, granting read access to all
+    repositories plus write access to security alerts and security configurations across the organization without
+    repository Admin deletion rights.
+  wrong:
+    a: Multiple members or teams can be assigned the security manager role.
+    b: Security managers receive read access on repositories and security settings control, not full repository
+      Admin deletion rights.
+    d: Only organization owners can assign the security manager role.
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization
+  title: Managing security managers in your organization (GitHub Docs)
+  checked: '2026-12-30'
+  expect:
+  - organization-level role that organization owners can assign
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

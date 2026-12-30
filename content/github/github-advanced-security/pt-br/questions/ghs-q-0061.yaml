@@ -1,0 +1,26 @@
+id: ghs-q-0061
+exam: github-advanced-security
+lang: pt-br
+scenario: Um líder de segurança de plataforma quer medir o quanto a organização de engenharia antecipa
+  a segurança (shift left) nos fluxos de trabalho dos desenvolvedores antes do merge do código.
+question: Qual trio de controles do GitHub atua diretamente antes que código ou dependências entrem na
+  branch protegida?
+options:
+- id: a
+  text: Exportações mensais de SBOM, CSVs trimestrais do Security Overview e testes de invasão pós-lançamento.
+- id: b
+  text: Push protection no git push, Dependency Review em pull requests e varredura do CodeQL em pull
+    requests.
+- id: c
+  text: Apenas templates de issues, wikis de repositório e assinaturas de tags de lançamento.
+- id: d
+  text: Arquivamento de repositórios inativos e exclusão de proteções de branch.
+explanation:
+  correct: O push protection bloqueia segredos antes que os commits cheguem ao GitHub, o Dependency Review
+    sinaliza pacotes inseguros ou não permitidos em pull requests e as varreduras do CodeQL em PR detectam
+    falhas de código antes do merge.
+  wrong:
+    a: Auditorias pós-lançamento e exportações periódicas são verificações tardias depois que o código
+      já foi integrado.
+    c: Wikis e templates de issues não analisam commits, pacotes ou diffs de código antes do merge.
+    d: Excluir proteções de branch enfraquece a imposição antes do merge.

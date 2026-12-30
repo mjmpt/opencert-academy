@@ -1,0 +1,31 @@
+id: mla2-q-0010
+exam: mla-c02
+exam_version: "MLA-C02 exam guide (in use beginning 2026-09-29; ME1-C02 beta live)"
+objective_ids: [mlac02-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An insurance claims dataset has a continuous claim_amount feature ranging from 12 USD to 950,000 USD with heavy right skew. A team training a linear regression and neural network pipeline observes unstable gradients and poor calibration on high-value claims."
+question: "Which preprocessing sequence should the engineer apply to claim_amount, fitting parameters only on the training split?"
+options:
+  - { id: a, text: "One-hot encode every distinct dollar value into binary columns" }
+  - { id: b, text: "Apply a log transformation followed by standardization (z-score scaling)" }
+  - { id: c, text: "Drop all claims above 10,000 USD from both training and test evaluation sets" }
+  - { id: d, text: "Fit StandardScaler on the combined training and test dataset before splitting" }
+answer: [b]
+explanation:
+  correct: "A log transformation compresses extreme right-tail values toward a more symmetric distribution, and standardization fitted strictly on the training split scales features to zero mean and unit variance for stable gradient updates."
+  wrong:
+    a: "One-hot encoding continuous currency values creates massive sparsity and destroys numeric magnitude relationships."
+    c: "Dropping legitimate high-value claims prevents the model from scoring real high-value cases in production."
+    d: "Fitting a scaler before splitting leaks test-set mean and variance statistics into training."
+sources:
+  - url: https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html
+    title: "Data transformation workloads with SageMaker Processing"
+    checked: 2026-12-30
+    expect: ["feature engineering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

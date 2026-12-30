@@ -1,0 +1,25 @@
+id: ghs-q-0032
+exam: github-advanced-security
+lang: pt-br
+scenario: Uma política de conformidade corporativa proíbe o merge de qualquer pull request que introduza
+  um pacote com licença GPL-3.0 ou qualquer dependência com CVE de severidade alta.
+question: Como o repositório deve impor essa política automaticamente antes do merge?
+options:
+- id: a
+  text: Habilitar Dependabot version updates com agendamento mensal em `dependabot.yml`.
+- id: b
+  text: Executar `codeql-analysis.yml` somente com a suíte de consultas `security-extended`.
+- id: c
+  text: Exportar um SBOM SPDX uma vez por semana após o merge do código para `main`.
+- id: d
+  text: Configurar `dependency-review-action` no GitHub Actions e exigir essa verificação de status antes
+    do merge.
+explanation:
+  correct: A action de Dependency Review (`actions/dependency-review-action`) avalia diffs de dependências
+    em pull requests quanto à severidade de vulnerabilidades e licenças não permitidas, falhando a verificação
+    do workflow para bloquear merges fora de conformidade quando exigida.
+  wrong:
+    a: Dependabot version updates abrem PRs agendados para manter pacotes atualizados, em vez de barrar
+      PRs recebidos de desenvolvedores por licença.
+    b: O CodeQL analisa padrões de código-fonte, e não conformidade de licenças de pacotes em manifestos.
+    c: Exportações semanais de SBOM após o merge não impedem que dependências arriscadas sejam mescladas.

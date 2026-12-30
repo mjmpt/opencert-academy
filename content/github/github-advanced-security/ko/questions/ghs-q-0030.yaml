@@ -1,0 +1,20 @@
+id: ghs-q-0030
+exam: github-advanced-security
+lang: ko
+scenario: 한 조직에서 개발 전용 테스트 종속성 때문에 수백 개의 Dependabot alerts가 발생하고 있어, 노이즈를 줄이는 동시에 프로덕션 종속성 취약점을 체계적으로 소진하려 합니다.
+question: 노이즈 감소와 체계적인 백로그 소진을 모두 해결하는 조합은 무엇입니까?
+options:
+- id: a
+  text: 모든 repository에서 dependency graph를 비활성화하고 lockfile을 삭제합니다.
+- id: b
+  text: Dependabot alerts를 끄고 월간 `export-sbom` 다운로드에만 의존합니다.
+- id: c
+  text: '영향이 낮은 알림(예: dev 종속성)에 Dependabot auto-dismiss rules를 구성하고 긴급 알림을 해결 워크플로나 캠페인으로 묶습니다.'
+- id: d
+  text: 개발자가 `package.json`을 커밋하지 못하도록 push protection generic patterns를 활성화합니다.
+explanation:
+  correct: 'Dependabot alert rules는 정의된 기준(예: 개발 범위 종속성 또는 낮은 위험)에 일치하는 알림을 자동으로 해제하며, 대상 알림은 pull request와 캠페인을 통해 체계적으로 추적하고 해결할 수 있습니다.'
+  wrong:
+    a: dependency graph를 비활성화하면 조직이 실제 공급망 위험을 볼 수 없게 됩니다.
+    b: 정적 SBOM 내보내기만으로는 분류나 해결 pull request를 자동화할 수 없습니다.
+    d: push protection은 패키지 매니페스트 파일이 아니라 시크릿을 검사합니다.

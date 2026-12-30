@@ -1,0 +1,38 @@
+id: ocif-q-0020
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A network administrator migrating an on-premises datacenter asks how OCI models perimeter
+  routing and packet filtering inside a Virtual Cloud Network.
+question: >
+  Which core VCN components fulfill traditional firewall filtering and external connectivity
+  roles?
+options:
+  - { id: a, text: "Compute shapes and fault domains" }
+  - { id: b, text: "Cost budgets and defined tag namespaces" }
+  - { id: c, text: "Firewall rules and communication gateways" }
+  - { id: d, text: "Object Storage tiers and pre-authenticated requests" }
+answer: [c]
+explanation:
+  correct: >
+    A VCN resembles a traditional network by providing firewall rules to control allowed traffic
+    and specific communication gateways for connectivity to the internet, OCI services, or on-
+    premises networks.
+  wrong:
+    a: "Compute shapes and fault domains determine compute capacity and physical placement, not network routing."
+    b: "Budgets and tags belong to billing and IAM governance rather than VCN traffic control."
+    d: "Storage tiers and pre-authenticated requests manage object data rather than VCN networking."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/overview.htm
+    title: "Networking Overview (Oracle)"
+    checked: 2026-12-30
+    expect: ["networking overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

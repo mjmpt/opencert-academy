@@ -1,0 +1,37 @@
+id: ocif-q-0033
+exam: oracle-1z0-1085-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [ocif-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A regulated enterprise must protect master encryption keys inside FIPS 140-2 Level 3
+  hardware security modules while supporting keys imported from its own on-premises HSM.
+question: >
+  Which OCI service provides centralized vault key lifecycle control with Bring Your Own Keys
+  (BYOK) and Hold Your Own Keys (HYOK)?
+options:
+  - { id: a, text: "OCI Cloud Guard" }
+  - { id: b, text: "OCI Vaults and Key Management" }
+  - { id: c, text: "OCI Cost Reports" }
+  - { id: d, text: "OCI Network Load Balancer" }
+answer: [b]
+explanation:
+  correct: >
+    OCI Key Management stores and manages symmetric and asymmetric keys in vaults backed by FIPS
+    140-2 Level 3 HSMs, supporting OCI-created keys, BYOK import, and external HYOK.
+  wrong:
+    a: "Cloud Guard monitors configuration posture and threats rather than storing HSM cryptographic keys."
+    c: "Cost Reports export billing line items in CSV format."
+    d: "Network Load Balancer routes network packets rather than managing encryption keys."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/KeyManagement/Concepts/keyoverview.htm
+    title: "Overview of Vaults and Key Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["overview of vaults and key management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,25 @@
+id: ghs-q-0050
+exam: github-advanced-security
+lang: pt-br
+scenario: Um mantenedor descobre uma vulnerabilidade em seu próprio repositório open source e quer coordenar
+  uma correção de forma privada com consumidores posteriores antes da divulgação pública.
+question: Qual fluxo de trabalho do GitHub Security Advisory oferece suporte à colaboração privada e à
+  atribuição de CVE antes da publicação?
+options:
+- id: a
+  text: Publicar etapas completas de exploração em uma GitHub Issue pública marcada como `bug`.
+- id: b
+  text: Enviar um arquivo SARIF contendo os detalhes do zero-day para a branch padrão pública.
+- id: c
+  text: Criar um Security Advisory privado do repositório para colaborar em uma correção em um fork privado,
+    opcionalmente solicitar um CVE e publicar no GitHub Advisory Database.
+- id: d
+  text: Adicionar as notas da vulnerabilidade ao `README.md` antes de escrever um patch.
+explanation:
+  correct: Os repository security advisories permitem que mantenedores discutam uma falha de forma privada,
+    desenvolvam e testem um patch em um fork privado temporário, opcionalmente solicitem um CVE ao GitHub
+    como CNA e publiquem o aviso para notificar usuários posteriores do Dependabot.
+  wrong:
+    a: Issues públicas divulgam vulnerabilidades sem correção imediatamente aos invasores.
+    b: Enviar achados para uma branch pública expõe a falha antes que exista uma correção.
+    d: Documentar uma falha sem correção no `README.md` cria exposição pública imediata.

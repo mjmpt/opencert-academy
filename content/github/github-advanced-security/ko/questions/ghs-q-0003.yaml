@@ -1,0 +1,20 @@
+id: ghs-q-0003
+exam: github-advanced-security
+lang: ko
+scenario: GitHub Secret Protection이나 GitHub Code Security 라이선스가 없는 GitHub Team 조직의 보안 관리자가 private repository에 이미 노출된 자격 증명이 있는지 기본 현황을 파악하려 합니다.
+question: Advanced Security 제품을 구매하기 전에 Security Overview가 해당 조직에 제공하는 기능은 무엇입니까?
+options:
+- id: a
+  text: 유출된 시크릿 노출 여부를 보여 주는 무료 secret risk assessment(전체 risk 및 coverage 보기는 유료 라이선스 필요)
+- id: b
+  text: 모든 private repository에 걸친 전체 CodeQL 알림 추세와 평균 해결 시간 지표
+- id: c
+  text: 여러 팀에 해결 티켓을 할당하기 위한 security campaigns 자동 생성
+- id: d
+  text: 모든 repository에 걸친 서드파티 정적 분석기용 실시간 SARIF 수집 대시보드
+explanation:
+  correct: GitHub Team의 모든 조직은 Security Overview에서 무료 secret risk assessment를 실행해 유출된 시크릿 노출을 평가할 수 있으며, 전체 Risk, Coverage, secret scanning 보기는 GitHub Secret Protection 또는 GitHub Code Security가 필요합니다.
+  wrong:
+    b: CodeQL 알림 추세와 해결 지표에는 GitHub Code Security가 필요합니다.
+    c: security campaigns에는 GitHub Secret Protection 또는 GitHub Code Security가 필요합니다.
+    d: private repository에서의 code scanning과 SARIF 수집에는 GitHub Code Security가 필요합니다.

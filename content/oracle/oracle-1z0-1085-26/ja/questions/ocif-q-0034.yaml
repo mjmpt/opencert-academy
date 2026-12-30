@@ -1,0 +1,23 @@
+id: ocif-q-0034
+exam: oracle-1z0-1085-26
+lang: ja
+scenario: >
+  Web セキュリティチームが、リージョンの OCI Load Balancer 上で直接、受信 HTTP トラフィックの SQL
+  インジェクションやクロスサイトスクリプティング (XSS) を検査したいと考えています。
+question: >
+  Load Balancer に直接アタッチされる OCI Web Application Firewall (WAF) 構成はどれですか。また、
+  Edge ポリシーとはどのように異なりますか。
+options:
+  - { id: a, text: "リージョン WAF ポリシーは Load Balancer 上のプラグインとして動作し、Edge ポリシーは DNS CNAME 経由でルーティングされるグローバルソリューションである。" }
+  - { id: b, text: "Edge ポリシーは Block Volume に直接アタッチされ、リージョン WAF ポリシーは iSCSI トラフィックのみを検査する。" }
+  - { id: c, text: "リージョン WAF ポリシーは IAM ポリシーを置き換え、Edge ポリシーはワンクリックで自動変換される。" }
+  - { id: d, text: "WAF はインターネットアクセスのないプライベートサブネットのみを保護し、OWASP の脅威をフィルタリングできない。" }
+explanation:
+  correct: >
+    OCI WAF はインターネット向けエンドポイントを XSS、SQL インジェクション、OWASP の脅威から
+    保護します。リージョン WAF ポリシーは Load Balancer のプラグインとして機能し、Edge ポリシーは
+    CNAME と許可リストに登録された Oracle ノードを介してグローバルに動作します。
+  wrong:
+    b: "WAF は Block Volume の iSCSI トラフィックではなく、HTTP/HTTPS Web アプリケーションを保護します。"
+    c: "WAF は IAM を置き換えるものではなく、Edge ポリシーと WAF ポリシーの間の変換には手動での再作成が必要です。"
+    d: "WAF は特にインターネット向けアプリケーションを OWASP の脅威から保護します。"
