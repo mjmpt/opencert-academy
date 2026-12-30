@@ -177,6 +177,13 @@ const pipelineArrow=(x,length)=>{
 draw('dp-700','Filtering and transforming data in a pipeline','teal',
   ground+pipelineArrow(126,46)+pipelineArrow(226,43)+
   at(67,134,.83,cylinder(3))+at(200,97,1.16,funnel)+at(332,140,.615,grid),'')
+const starModel=pane(144,92,'url(#glass)',
+  line('M72 46L29 22M72 46L115 22M72 46L29 70M72 46L115 70','#93ecda',2.6)+
+  [[29,22],[115,22],[29,70],[115,70]].map(([x,y])=>box(x-16,y-10,32,20,3,'MID','white',1.5)+line('M'+(x-9)+' '+y+'h18','INK',2.2)).join('')+
+  box(50,33,44,26,3,'#ffbd48','INK',1.8)+line('M59 46h26','INK',2.8))
+draw('dp-600','Lakehouse storage, semantic model and analytics report','teal',
+  ground+pipelineArrow(110,20)+pipelineArrow(259,20)+
+  at(64,136,.68,cylinder(3))+at(196,120,.80,starModel)+at(332,140,.62,pane(160,86,'white',report)),'')
 draw('aws-data-engineer','Processing object data into a warehouse','amber',
   ground+pipelineArrow(122,18)+pipelineArrow(257,18)+
   at(67,137,.88,bucket)+at(200,103,.87,gear)+at(333,135,.81,cylinder(3)),'')
@@ -204,6 +211,15 @@ draw('field-development','Editor and source code','navy',windowAnd(code,editor('
 draw('pcep','First expressions in an interactive Python session','blue',pair(184,132,1.05,laptop(prompt),290,151,.94,badge('.py',32)))
 draw('pcap','Python classes and inheritance','azure',workstation(code,objectTree,.94)+at(99,159,.67,badge('.py')))
 draw('python-pcet','Automated test results in Python','teal',windowAnd(testRun,clipboard,.82)+at(111,171,.72,badge('.py')))
+const testPyramid=front(0,0,
+  path('M-64 46H64L50 18H-50Z','MAIN')+
+  path('M-46 12H46L32-16H-32Z','MID')+
+  path('M-28-22H28L14-50H-14Z','SOFT')+
+  path('M-10-56H10L0-78Z','#ffbd48')+
+  line('M-38 32h52M-26-2h34M-12-36h24','white',3.6)+
+  dot(32,32,6,'#51eab4','INK',1.6)+dot(20,-2,5.5,'#51eab4','INK',1.6))
+draw('istqb-ctfl','Testing pyramid, test execution checks and verification','blue',
+  pair(118,142,.98,testPyramid,286,120,.92,browser(testRun)))
 draw('python-pcpp1','Python modules and application composition','navy',
   ground+at(136,98,.94,source)+at(244,114,1.06,browser(layout,true))+at(143,174,.87,badge('.py',34)))
 draw('cpe','Learning C++ syntax and expressions','azure',devBooks('C++'))

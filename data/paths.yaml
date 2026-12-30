@@ -23,6 +23,7 @@ sources:
   Linux Professional Institute: https://www.lpi.org/our-certifications/devops-overview/
   Redis: https://redis.io/certifications/developer/
   Scrum.org: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  ISTQB: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
   Microsoft: https://learn.microsoft.com/en-us/credentials/browse/
   AWS: https://aws.amazon.com/certification/
   Google Cloud: https://cloud.google.com/learn/certification
@@ -93,9 +94,10 @@ certs:
   - { id: ms-sc500, short: "Cloud & AI Security Eng.", vendor: Microsoft, code: SC-500, name: "Cloud and AI Security Engineer Associate", level: 2, domains: [security, ai], exam: sc-500, next: [ms-sc100], url: "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/" }
   - { id: ms-ab900, vendor: Microsoft, code: AB-900, name: "Copilot and Agent Administration Fundamentals", level: 1, domains: [ai, security, business], exam: ab-900, url: "https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" }
   - { id: ms-pl900, vendor: Microsoft, code: PL-900, name: "Power Platform Fundamentals", level: 1, domains: [business, development], exam: pl-900, url: "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/" }
-  - { id: ms-dp900, vendor: Microsoft, code: DP-900, name: "Azure Data Fundamentals", level: 1, domains: [cloud, ai], exam: dp-900, next: [ms-dp700], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" }
+  - { id: ms-dp900, vendor: Microsoft, code: DP-900, name: "Azure Data Fundamentals", level: 1, domains: [cloud, ai], exam: dp-900, next: [ms-dp600, ms-dp700], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/" }
+  - { id: ms-dp600, vendor: Microsoft, code: DP-600, name: "Fabric Analytics Engineer Associate", level: 2, domains: [cloud, ai], exam: dp-600, url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/" }
   - { id: ms-dp700, vendor: Microsoft, code: DP-700, name: "Fabric Data Engineer Associate", level: 2, domains: [cloud, ai], exam: dp-700, url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/" }
-  - { id: ms-pl300, short: "Power BI Data Analyst", vendor: Microsoft, code: PL-300, name: "Power BI Data Analyst Associate", level: 2, domains: [ai], exam: pl-300, url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" }
+  - { id: ms-pl300, short: "Power BI Data Analyst", vendor: Microsoft, code: PL-300, name: "Power BI Data Analyst Associate", level: 2, domains: [ai], exam: pl-300, next: [ms-dp600], url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/" }
 
   # AWS (foundational, associate, professional, specialty)
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
@@ -257,6 +259,9 @@ certs:
 
   # Scrum.org
   - { id: scrum-psmi, vendor: "Scrum.org", code: "PSM I", name: "Professional Scrum Master I (PSM I)", level: 1, domains: [business, development], exam: psm-i, url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification" }
+
+  # ISTQB
+  - { id: istqb-ctfl, vendor: ISTQB, code: "CTFL 4.0", name: "Certified Tester Foundation Level (CTFL) v4.0", level: 1, domains: [development], exam: istqb-ctfl, url: "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/" }
 
   # Infrastructure paths checked 2026-12-18. Both VMware administrator VCPs
   # and the VCF architect VCP are professional credentials. Arrows suggest a study sequence.

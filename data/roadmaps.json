@@ -249,7 +249,8 @@
         "jse",
         "cpe",
         "oracle-1z0-811",
-        "lpi-web"
+        "lpi-web",
+        "istqb-ctfl"
       ],
       [
         "pcap",
@@ -280,6 +281,7 @@
         "pl-300"
       ],
       [
+        "dp-600",
         "dp-700",
         "databricks-data-engineer-associate"
       ]
@@ -292,6 +294,7 @@
       [
         "databricks-data-engineer-associate",
         "aws-data-engineer",
+        "dp-600",
         "dp-700"
       ],
       [
@@ -920,6 +923,15 @@
       "ai",
       "cloud",
       "operations"
+    ],
+    "dp-600": [
+      "data",
+      "storage",
+      "automation"
+    ],
+    "istqb-ctfl": [
+      "testing",
+      "software"
     ]
   }
 }

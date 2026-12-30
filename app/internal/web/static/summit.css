@@ -411,6 +411,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-gcp-pcd,
 .scene-google-cloud-network-engineer,
 .scene-google-data-practitioner,
+.scene-istqb-ctfl,
 .scene-kca,
 .scene-pcep,
 .scene-sf-admin,
@@ -477,6 +478,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-vmware-vvf-admin { --tint: #5c8ca7 }
 .scene-aws-security-specialty,
 .scene-cks,
+.scene-dp-600,
 .scene-dp-700,
 .scene-github-advanced-security,
 .scene-gitops-cgoa,
