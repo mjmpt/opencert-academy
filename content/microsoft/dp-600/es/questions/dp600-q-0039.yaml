@@ -1,0 +1,50 @@
+---
+id: dp600-q-0039
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de análisis desea crear un objeto T-SQL reutilizable en Fabric Data Warehouse que acepte los parámetros `@StartDate` y `@RegionCode` y pueda combinarse directamente dentro de la cláusula `FROM` o `CROSS APPLY` del llamador.
+question: ¿Qué objeto SQL debe crear el ingeniero?
+options:
+- id: a
+  text: Una vista estándar
+- id: b
+  text: Una función con valores de tabla insertada (iTVF)
+- id: c
+  text: Un procedimiento almacenado
+- id: d
+  text: Un sinónimo
+answer:
+- b
+explanation:
+  correct: Una función con valores de tabla insertada acepta parámetros y devuelve una expresión de tabla a la que los llamadores pueden hacer referencia directamente en cláusulas FROM, JOIN o CROSS APPLY.
+  wrong:
+    a: Las vistas SQL estándar no pueden aceptar parámetros en tiempo de ejecución.
+    c: Los procedimientos almacenados se invocan con EXEC y no pueden combinarse directamente dentro de una cláusula FROM.
+    d: Los sinónimos no son compatibles en Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql?view=fabric
+  title: CREATE FUNCTION (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create function
+  - table-valued
+- url: https://learn.microsoft.com/en-us/sql/t-sql/statements/create-view-transact-sql?view=fabric
+  title: CREATE VIEW (Transact-SQL) in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create view
+  - virtual table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

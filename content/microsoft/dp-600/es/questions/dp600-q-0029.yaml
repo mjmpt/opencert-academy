@@ -1,0 +1,50 @@
+---
+id: dp600-q-0029
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un equipo de investigación sanitaria necesita almacenar informes de laboratorio en PDF escaneados, exportaciones JSON anidadas sin procesar de dispositivos y tablas Delta seleccionadas para cuadernos de aprendizaje automático en Python dentro de un solo elemento de Fabric.
+question: ¿Qué almacén de datos de Fabric se ajusta mejor a esta carga de trabajo?
+options:
+- id: a
+  text: Fabric Data Warehouse
+- id: b
+  text: Fabric Lakehouse
+- id: c
+  text: Modelo semántico Import de Power BI
+- id: d
+  text: SQL analytics endpoint sin un lakehouse
+answer:
+- b
+explanation:
+  correct: Un Fabric Lakehouse proporciona tanto un área Files para formatos no estructurados o semiestructurados (PDF, JSON, imágenes) como un área Tables para tablas Delta con compatibilidad completa con Spark y Python.
+  wrong:
+    a: Fabric Data Warehouse almacena únicamente tablas relacionales estructuradas y no tiene un área Files para archivos PDF sin procesar ni volcados binarios arbitrarios.
+    c: Un modelo semántico almacena tablas analíticas seleccionadas en VertiPaq para informes de BI, no archivos PDF sin procesar ni archivos de entrenamiento de ML.
+    d: Un SQL analytics endpoint se aprovisiona automáticamente junto con otro almacén y no puede almacenar archivos PDF no estructurados de forma independiente.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+---
+id: dp600-q-0033
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero crea un acceso directo de OneLake dentro de la sección `Tables` de un Lakehouse apuntando a una carpeta de ADLS Gen2 que contiene archivos Delta Parquet válidos. El ingeniero nombra el acceso directo `Regional Sales`. Después de actualizar, no aparece como una tabla consultable.
+question: ¿Por qué la detección automática de tablas Delta omitió este acceso directo?
+options:
+- id: a
+  text: Los accesos directos dentro de Tables no pueden hacer referencia al almacenamiento ADLS Gen2.
+- id: b
+  text: El nombre del acceso directo contiene un carácter de espacio, algo que la nomenclatura de tablas de Delta Lake prohíbe.
+- id: c
+  text: Los accesos directos Delta requieren desactivar primero el almacenamiento en caché de accesos directos de OneLake.
+- id: d
+  text: Los accesos directos de OneLake solo se pueden crear dentro de la carpeta Files.
+answer:
+- b
+explanation:
+  correct: El formato Delta no admite nombres de tabla que contengan espacios. OneLake no registrará un acceso directo que contenga un espacio como tabla Delta; cambiar su nombre sin espacios (por ejemplo `regional_sales`) corrige la detección.
+  wrong:
+    a: ADLS Gen2 es un destino externo principal compatible para accesos directos de OneLake tanto en Files como en Tables.
+    c: El almacenamiento en caché de accesos directos afecta la salida de datos y la latencia, no la detección de tablas Delta.
+    d: Los accesos directos son compatibles tanto en las secciones Tables como en Files de un Lakehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - symbolic links
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview
+  title: What is a lakehouse in Microsoft Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - lakehouse
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

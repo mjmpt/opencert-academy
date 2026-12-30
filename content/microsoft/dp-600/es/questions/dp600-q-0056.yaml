@@ -1,0 +1,49 @@
+id: dp600-q-0056
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un analista financiero termina de crear una exploración de varios pasos con combinación y agrupación en el editor de consultas visuales de Fabric, que utiliza la experiencia de vista de diagrama de Power Query. Ahora, un ingeniero de analítica necesita agregar una función de ventana acumulada `SUM(...) OVER (...)` exactamente a la misma lógica de consulta.
+question: ¿Cómo debe pasar el equipo del prototipo de consulta visual a la consulta con función de ventana con el mínimo retrabajo?
+options:
+- id: a
+  text: Exportar la cuadrícula de vista previa a Excel e importarla de nuevo en un cuaderno de Lakehouse.
+- id: b
+  text: Seleccionar Ver SQL (`View SQL`) y elegir Editar script SQL (`Edit SQL script`) para abrir el T-SQL traducido en el editor de consultas SQL.
+- id: c
+  text: Cambiar el modo del almacén a DirectQuery para que el lienzo de diagrama acepte funciones de ventana directamente.
+- id: d
+  text: Crear una segunda consulta visual y usar Anexar consultas como nuevas (`Append queries as new`) para calcular totales acumulados.
+answer:
+- b
+explanation:
+  correct: Elegir Editar script SQL (`Edit SQL script`) desde la experiencia Ver SQL (`View SQL`) transfiere directamente el T-SQL traducido al editor de consultas SQL, donde el ingeniero puede agregar funciones de ventana como `SUM(...) OVER (...)` y simplificar alias.
+  wrong:
+    a: Exportar los resultados de vista previa a Excel descarta las filas que superan los límites de vista previa y rompe el linaje directo con la lógica de consulta en el almacén.
+    c: Fabric Data Warehouse no tiene un cambio de modo DirectQuery que permita crear funciones de ventana en el lienzo de diagrama visual.
+    d: Anexar consultas como nuevas realiza una unión vertical de tablas y no puede calcular totales acumulados con funciones de ventana entre filas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - power query diagram view
+  - edit sql script
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql query editor
+  - visual query editor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

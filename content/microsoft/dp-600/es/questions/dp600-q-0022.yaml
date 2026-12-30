@@ -1,0 +1,48 @@
+id: dp600-q-0022
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un arquitecto de datos edita manualmente un archivo `.pbids` en un editor de texto para ayudar a los autores de informes junior a conectar Power BI Desktop tanto a un Fabric Warehouse como a una lista de SharePoint en un solo inicio. Cuando un autor abre el archivo, Power BI Desktop produce un error.
+question: ¿Por qué falló al abrirse el archivo `.pbids` editado?
+options:
+- id: a
+  text: Un archivo `.pbids` admite únicamente un solo origen de datos; definir varios orígenes de datos genera un error.
+- id: b
+  text: Un archivo `.pbids` requiere contraseñas de usuario en texto sin formato codificadas de forma rígida dentro del archivo JSON.
+- id: c
+  text: Un archivo `.pbids` no puede especificar `mode` como `DirectQuery` o `Import`.
+- id: d
+  text: Un archivo `.pbids` solo se puede exportar desde cuadernos de Fabric, nunca editar en un editor de texto.
+answer:
+- a
+explanation:
+  correct: Los archivos de conexión `.pbids` de Power BI admiten estrictamente un origen de datos por archivo; especificar dos o más orígenes de datos en la matriz de conexiones provoca un error.
+  wrong:
+    b: 'Los archivos `.pbids` nunca almacenan credenciales de autenticación; los usuarios se autentican de forma interactiva al abrir el archivo.'
+    c: 'Los archivos `.pbids` aceptan opcionalmente `mode` establecido en `DirectQuery` o `Import` (solicitándoselo al usuario si se omite).'
+    d: Se recomienda exportar desde Power BI Desktop, aunque también se admite editar o crear JSON `.pbids` válido en un editor de texto.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-data-sources
+  title: Get data in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - pbids files only support a single data source in one file
+  - the pbids file doesn't include authentication information
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates
+  title: Create and use report templates in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - report templates use the file extension .pbit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

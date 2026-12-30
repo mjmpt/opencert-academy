@@ -1,0 +1,49 @@
+id: dp600-q-0055
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un analista de negocio utiliza el editor de consultas visuales en el portal de Fabric para combinar `fact_sales` con `dim_store` y filtrar las devoluciones del trimestre actual. El analista desea inspeccionar el T-SQL generado y publicar la consulta como un objeto reutilizable en el esquema `analytics` sin copiar filas en una nueva tabla.
+question: ¿Qué par de acciones de la barra de herramientas del editor de consultas visuales cumple ambos requisitos?
+options:
+- id: a
+  text: Descargar archivo de Excel (`Download Excel file`) y Visualizar resultados (`Visualize results`)
+- id: b
+  text: Ver SQL (`View SQL`) y Guardar como vista (`Save as view`)
+- id: c
+  text: Nueva consulta visual (`New visual query`) y Vista previa de datos (`Data preview`)
+- id: d
+  text: Editar script SQL (`Edit SQL script`) y Clonar tabla (`Clone table`)
+answer:
+- b
+explanation:
+  correct: Ver SQL (`View SQL` / `View query`) muestra el T-SQL traducido a partir de los pasos del diagrama, y Guardar como vista (`Save as view`) registra una definición persistente de vista SQL en el esquema elegido sin duplicar las filas de la tabla subyacente.
+  wrong:
+    a: Descargar archivo de Excel exporta los resultados a una hoja de cálculo, y Visualizar resultados crea un informe rápido de Power BI; ninguna publica una vista SQL ni muestra el T-SQL generado.
+    c: Nueva consulta visual inicia un lienzo de consulta vacío, y Vista previa de datos muestra filas de muestra de una tabla.
+    d: Clonar tabla crea una copia de tabla en T-SQL y no es una acción de la barra de herramientas del editor de consultas visuales para publicar una vista.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/visual-query-editor
+  title: Query using the visual query editor (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - view sql
+  - save as view
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - visual query editor
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

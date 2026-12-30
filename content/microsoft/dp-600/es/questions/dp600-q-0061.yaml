@@ -1,0 +1,49 @@
+id: dp600-q-0061
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: En un único área de trabajo de Fabric, `dw_sales` es un Data Warehouse que contiene `dbo.fact_sales`, y `lh_crm` es un Lakehouse cuyo punto de conexión de análisis SQL expone `dbo.dim_customer`. Un analista desea una sola consulta T-SQL que devuelva los segmentos de clientes combinados con los totales de ventas sin copiar `dim_customer` en `dw_sales`.
+question: ¿Cómo debe hacer referencia el analista a ambas tablas en una consulta T-SQL ejecutada en `dw_sales`?
+options:
+- id: a
+  text: Crear un sinónimo de SQL Server en `dw_sales` que apunte a `lh_crm.dbo.dim_customer`.
+- id: b
+  text: Usar nombres de tres partes (`lh_crm.dbo.dim_customer`) en un `JOIN` entre bases de datos, asegurando que quien ejecuta la consulta tenga permiso de lectura en ambos elementos.
+- id: c
+  text: Habilitar un servidor vinculado entre `dw_sales` y `lh_crm` mediante `sp_addlinkedserver`.
+- id: d
+  text: Usar `OPENROWSET` con la URL HTTPS de OneLake de la carpeta Delta del Lakehouse dentro de `dw_sales`.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse y los puntos de conexión de análisis SQL en la misma área de trabajo admiten consultas T-SQL entre bases de datos usando nombres estándar de tres partes (`base_de_datos.esquema.tabla`) cuando el usuario tiene permisos de lectura en ambos elementos.
+  wrong:
+    a: Los sinónimos no se admiten en Fabric Data Warehouse.
+    c: Los servidores vinculados (`sp_addlinkedserver`) son construcciones de SQL Server que no son necesarias ni se admiten para consultas entre bases de datos de Fabric en la misma área de trabajo.
+    d: Aunque `OPENROWSET` se usa para archivos externos en escenarios específicos, las consultas directas entre elementos de la misma área de trabajo emplean nombres de tres partes contra el punto de conexión de análisis SQL.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - synonyms
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

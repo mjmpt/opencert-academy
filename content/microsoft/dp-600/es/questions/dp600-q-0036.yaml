@@ -1,0 +1,50 @@
+---
+id: dp600-q-0036
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo financiero desea exponer tablas seleccionadas de un modelo semántico Import de Power BI existente como tablas Delta en OneLake para que los científicos de datos puedan leerlas desde un cuaderno PySpark.
+question: ¿Cuáles DOS requisitos deben cumplirse para que la integración de OneLake exporte esas tablas Delta? (Elija dos.)
+options:
+- id: a
+  text: El área de trabajo debe ejecutarse en una SKU de capacidad Power BI Premium (P) o Microsoft Fabric (F).
+- id: b
+  text: Debe ejecutarse al menos una actualización manual o programada del modelo semántico después de activar la integración de OneLake.
+- id: c
+  text: Todas las tablas del modelo semántico deben usar el modo de almacenamiento DirectQuery.
+- id: d
+  text: El área de trabajo debe estar asignada a una licencia Premium Per User (PPU).
+answer:
+- a
+- b
+explanation:
+  correct: La integración de OneLake para modelos semánticos requiere una SKU Power BI Premium P o Fabric F (no Pro, PPU ni A/EM) y exporta tablas Import como archivos Delta únicamente cuando se ejecuta una actualización manual o programada.
+  wrong:
+    c: La integración de OneLake exporta tablas de modelos Import cargadas en memoria, no tablas exclusivas de DirectQuery.
+    d: Premium Per User (PPU) no admite la integración de OneLake para modelos semánticos.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/enterprise/onelake-integration-overview
+  title: OneLake integration for semantic models (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake integration for semantic models
+  - power bi premium p and microsoft fabric f skus only
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

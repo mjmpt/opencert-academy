@@ -1,0 +1,50 @@
+id: dp600-q-0087
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un modelo semántico cuenta el total de líneas de pedido en una tabla de hechos Import donde cada fila representa una línea de pedido sin valores en blanco que excluir. Actualmente la medida dice `COUNT('Sales'[OrderLineID])`, y usted desea seguir la práctica recomendada de DAX de Microsoft y eliminar la columna `OrderLineID` sin usar.
+question: ¿Qué nombre de función DAX debe reemplazar el espacio en blanco en `____('Sales')` para contar filas de tabla de forma eficiente?
+options:
+- id: a
+  text: COUNT
+- id: b
+  text: COUNTROWS
+- id: c
+  text: COUNTA
+- id: d
+  text: DISTINCTCOUNT
+answer:
+- b
+explanation:
+  correct: '`COUNTROWS(''Sales'')` cuenta directamente las filas de una tabla sin escanear una columna específica en busca de valores en blanco, siguiendo la práctica recomendada de DAX de Microsoft y permitiendo eliminar columnas de ID de alta cardinalidad conservadas solo para contar.'
+  wrong:
+    a: '`COUNT` recibe una referencia de columna, comprueba cada fila en busca de valores en blanco y no acepta directamente un nombre de tabla.'
+    c: '`COUNTA` cuenta los valores no vacíos de una columna en lugar de las filas de una tabla.'
+    d: '`DISTINCTCOUNT` cuenta valores únicos no vacíos dentro de una sola columna mediante deduplicación hash, lo cual es más costoso que contar filas.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-countrows
+  title: Use COUNTROWS instead of COUNT (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use countrows instead of count
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction
+  title: Data reduction techniques for Import modeling (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - data reduction techniques for import modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- COUNTROWS
+fold_case: true

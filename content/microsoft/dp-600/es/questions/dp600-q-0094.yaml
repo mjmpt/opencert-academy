@@ -1,0 +1,47 @@
+id: dp600-q-0094
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Está configurando la actualización incremental en una tabla de hechos Import `FactSales` en Power BI Desktop. Al abrir el cuadro de diálogo Actualización incremental (`Incremental refresh`), Power BI muestra un mensaje indicando que deben configurarse parámetros antes de definir la directiva.
+question: ¿Qué nombres de parámetros, tipo de datos y lógica de límites de filtro debe crear en el Editor de Power Query?
+options:
+- id: a
+  text: '`StartDate` y `EndDate` de tipo `Date`, filtrando con `>= StartDate and <= EndDate`.'
+- id: b
+  text: '`RangeStart` y `RangeEnd` (sensibles a mayúsculas y minúsculas) de tipo `Date/Time`, filtrando con un límite inclusivo y otro exclusivo (como `>= RangeStart and < RangeEnd`).'
+- id: c
+  text: '`rangestart` y `rangeend` (todo en minúsculas) de tipo `Text`, filtrando con `<> rangestart`.'
+- id: d
+  text: '`PartitionStart` y `PartitionEnd` de tipo `Whole Number`, filtrando por el entero del año.'
+answer:
+- b
+explanation:
+  correct: La actualización incremental de Power BI requiere dos parámetros de Power Query con los nombres exactos sensibles a mayúsculas y minúsculas `RangeStart` y `RangeEnd` de tipo `Date/Time`. Para evitar contar dos veces u omitir marcas de tiempo de medianoche en los límites entre particiones adyacentes, filtre con un límite inclusivo y uno exclusivo (por ejemplo, `>= RangeStart and < RangeEnd`).
+  wrong:
+    a: '`StartDate`/`EndDate` no son nombres de parámetros reconocidos, y usar tanto `>=` como `<=` duplica las filas límite de medianoche en las particiones adyacentes.'
+    c: Los nombres de los parámetros distinguen estrictamente entre mayúsculas y minúsculas (`RangeStart` y `RangeEnd`) y deben usar `Date/Time`, no `Text`.
+    d: Los parámetros enteros `PartitionStart`/`PartitionEnd` no son reconocidos por la actualización incremental de Power BI.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reserved, case-sensitive names rangestart and rangeend
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - configure incremental refresh for power bi semantic models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

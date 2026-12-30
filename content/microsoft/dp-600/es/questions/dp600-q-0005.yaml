@@ -1,0 +1,48 @@
+id: dp600-q-0005
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de bases de datos migra un script de permisos desde SQL Server a un Fabric Data Warehouse. El script falla en la línea `CREATE USER [analyst@contoso.com] FROM EXTERNAL PROVIDER;`.
+question: ¿Cómo debe aprovisionar el ingeniero los permisos SQL granulares del usuario de Microsoft Entra en el Fabric Data Warehouse?
+options:
+- id: a
+  text: Eliminar `CREATE USER` y ejecutar `GRANT` o `DENY` directamente, lo que crea el usuario de base de datos de forma automática, y luego asegurar que el usuario también tenga acceso Read al área de trabajo o al elemento para conectarse.
+- id: b
+  text: Cambiar a la base de datos del sistema master y ejecutar `CREATE LOGIN` antes de ejecutar `CREATE USER`.
+- id: c
+  text: Ejecutar `CREATE USER` dentro de un cuaderno PySpark adjunto al warehouse en lugar del editor de consultas SQL.
+- id: d
+  text: Ejecutar `ALTER DATABASE` para habilitar el modo heredado de autenticación SQL de modo que se acepte `CREATE USER`.
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse y los puntos de conexión de análisis SQL no admiten instrucciones explícitas CREATE USER. Ejecutar GRANT o DENY crea automáticamente el usuario de base de datos, aunque la entidad de seguridad sigue necesitando un rol de área de trabajo o el permiso Read sobre el elemento para conectarse.
+  wrong:
+    b: Fabric Data Warehouse no utiliza el aprovisionamiento CREATE LOGIN de SQL Server en master para usuarios de Entra.
+    c: Los cuadernos Spark no omiten la restricción del área expuesta de T-SQL sobre los usuarios de base de datos del warehouse.
+    d: La autenticación SQL heredada no es compatible para habilitar CREATE USER en Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-granular-permissions
+  title: SQL granular permissions in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you can't explicitly run create user in a fabric warehouse or sql analytics endpoint
+  - fabric creates the database user automatically
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/share-warehouse-manage-permissions
+  title: Share your data and manage permissions (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - you must be an admin or member in your workspace to share an item
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

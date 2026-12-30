@@ -1,0 +1,47 @@
+id: dp600-q-0089
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica de Fabric configura un modelo semántico Direct Lake sobre una tabla Delta de Lakehouse de 500 millones de filas. La dirección pregunta en qué se diferencia la actualización del modelo Direct Lake de una actualización programada en modo Import y cuándo entran realmente los datos de las columnas en memoria.
+question: ¿Qué afirmación describe con precisión el framing y la transcodificación (`transcoding`) en Direct Lake?
+options:
+- id: a
+  text: Una actualización de Direct Lake (framing) actualiza en segundos únicamente los punteros de metadatos a las versiones de la tabla Delta, y las columnas se cargan en la memoria de VertiPaq bajo demanda (transcodificación) cuando se consultan.
+- id: b
+  text: El framing copia cada fila desde OneLake a una caché Import permanente durante la ventana de actualización programada para que ninguna consulta vuelva a acceder a archivos Parquet.
+- id: c
+  text: La transcodificación convierte cada medida DAX en T-SQL y almacena los resultados de la consulta dentro del almacén del punto de conexión de análisis SQL.
+- id: d
+  text: Direct Lake requiere recargas completas nocturnas `ProcessFull` porque las columnas no pueden expulsarse ni recargarse automáticamente desde OneLake.
+answer:
+- a
+explanation:
+  correct: En Direct Lake, el framing es una operación de metadatos rápida y de bajo costo que apunta el modelo semántico a la versión más reciente del registro de transacciones de Delta Lake sin copiar filas de tabla. La transcodificación carga únicamente las columnas específicas solicitadas por las consultas desde los archivos Delta Parquet en la memoria de VertiPaq bajo demanda, y las columnas inactivas pueden expulsarse y recargarse más tarde ante presión de memoria.
+  wrong:
+    b: Copiar cada fila durante la actualización describe el modo Import, no el framing de Direct Lake.
+    c: La transcodificación lee las columnas Delta Parquet directamente en las estructuras en memoria de VertiPaq en lugar de traducir DAX a T-SQL.
+    d: Direct Lake admite framing automático o programático de metadatos y expulsión/recarga automática de columnas sin recargas completas nocturnas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake overview
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - framing and transcoding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

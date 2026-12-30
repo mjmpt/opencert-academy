@@ -1,0 +1,48 @@
+id: dp600-q-0091
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un Lakehouse recibe microlotes de streaming de Spark cada hora en una tabla Delta que respalda un modelo semántico Direct Lake. Tras varias semanas, la latencia de las consultas se degrada notablemente y la tabla supera los límites de archivos Parquet y grupos de filas de la capacidad de Fabric.
+question: ¿Qué operación de mantenimiento corrige directamente el problema de archivos pequeños y prepara la tabla Delta para una transcodificación rápida de columnas en Direct Lake?
+options:
+- id: a
+  text: Ejecutar `OPTIMIZE` con V-Order (`OPTIMIZE table_name VORDER`) periódicamente para compactar archivos Parquet pequeños y optimizar la codificación de grupos de filas para lecturas de VertiPaq.
+- id: b
+  text: Particionar la tabla Delta por `EventTimestamp` a nivel de hora para que cada microlote cree su propia carpeta.
+- id: c
+  text: Deshabilitar V-Order durante las escrituras para hacer los archivos Parquet más pequeños y forzar más grupos de filas por tabla.
+- id: d
+  text: Configurar la actualización incremental de Power BI con `RangeStart` y `RangeEnd` en la tabla Direct Lake.
+answer:
+- a
+explanation:
+  correct: Ejecutar `OPTIMIZE` en Spark compacta miles de archivos Parquet diminutos en menos archivos del tamaño adecuado dentro de los límites de archivos y grupos de filas del SKU, mientras que aplicar V-Order optimiza el ordenamiento y la compresión específicamente para una transcodificación rápida de Direct Lake en VertiPaq.
+  wrong:
+    b: Un particionamiento granular por hora multiplica la cantidad de archivos Parquet pequeños y empeora el incumplimiento de los límites.
+    c: Deshabilitar V-Order perjudica la velocidad de transcodificación y la compresión de Direct Lake, y crear más grupos de filas aleja aún más a la tabla de los límites recomendados.
+    d: Direct Lake no admite particiones de tabla de modelo de Power BI ni actualización incremental con `RangeStart`/`RangeEnd`; la optimización se realiza a nivel de la tabla Delta.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - v-order optimization
+  - run spark optimize regularly
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/delta-optimization-and-v-order
+  title: Optimize Delta Lake tables with V-order (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimize delta lake tables with v-order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

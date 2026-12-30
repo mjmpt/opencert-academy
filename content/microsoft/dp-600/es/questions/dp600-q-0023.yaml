@@ -1,0 +1,48 @@
+id: dp600-q-0023
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un equipo central de BI mantiene un modelo semántico estandarizado `GlobalSales` en un área de trabajo Core BI y desea que los autores de informes de las áreas de trabajo Finance, Marketing y Operations compilen sus propios informes sobre él como fuente única de verdad.
+question: ¿Cuáles dos controles ayudan a gobernar y habilitar la reutilización segura de ese modelo semántico compartido entre áreas de trabajo? (Elija dos.)
+options:
+- id: a
+  text: Conceder el permiso `Build` sobre `GlobalSales` a los autores de informes autorizados para que puedan crear nuevos informes a partir de él.
+- id: b
+  text: Certificar o promover `GlobalSales` para que los creadores de informes lo descubran como un modelo confiable y autorizado.
+- id: c
+  text: Copiar el archivo `.pbix` del modelo semántico en cada área de trabajo departamental y programar actualizaciones independientes.
+- id: d
+  text: Incrustar credenciales compartidas de administrador dentro de un archivo `.pbids` y enviarlo por correo a todos los analistas del departamento.
+answer:
+- a
+- b
+explanation:
+  correct: Los modelos semánticos compartidos dependen del permiso `Build` para controlar quién puede crear nuevos informes sobre el modelo, y de la aprobación (Certified o Promoted) para que los autores identifiquen modelos autorizados de alta calidad en distintas áreas de trabajo.
+  wrong:
+    c: Duplicar modelos `.pbix` entre áreas de trabajo genera desviaciones, definiciones de KPI duplicadas y carga de actualización redundante.
+    d: 'Los archivos `.pbids` no pueden almacenar credenciales y no exponen modelos semánticos empresariales centralizados entre áreas de trabajo.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-across-workspaces
+  title: Introduction to semantic models across workspaces (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model creators can control who has access to their data by using the build permission
+  - certify or promote semantic models so others can discover them
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

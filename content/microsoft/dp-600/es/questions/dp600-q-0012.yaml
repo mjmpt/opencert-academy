@@ -1,0 +1,48 @@
+id: dp600-q-0012
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un propietario de la plataforma Fabric desea un lugar centralizado para inspeccionar la cobertura de aprobaciones, actuar sobre recomendaciones de gobernanza y administrar dominios de Fabric para todos los elementos que posee en múltiples áreas de trabajo.
+question: ¿Qué experiencia dentro de OneLake catalog debe abrir el propietario de la plataforma?
+options:
+- id: a
+  text: Pestaña Explore
+- id: b
+  text: Pestaña Govern
+- id: c
+  text: Pestaña Secure
+- id: d
+  text: Barra de herramientas de Lineage view
+answer:
+- b
+explanation:
+  correct: La pestaña Govern dentro de OneLake catalog es la experiencia centralizada para comprender el estado de gobernanza, actuar sobre recomendaciones y administrar dominios, cobertura de aprobaciones y configuración de gobernanza de los datos propios.
+  wrong:
+    a: Explore se centra en descubrir y buscar elementos de Fabric para reutilizarlos.
+    c: Secure se centra en administrar la postura de seguridad y los controles de acceso en lugar de recomendaciones de gobernanza y configuración de dominios.
+    d: Lineage view visualiza las conexiones entre elementos dentro de una sola área de trabajo en lugar del estado centralizado de gobernanza del catálogo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the govern tab in the onelake catalog
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - reliable and authoritative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

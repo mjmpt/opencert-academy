@@ -1,0 +1,49 @@
+id: dp600-q-0052
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un analista ejecuta `SELECT COUNT(*) FROM silver.customers WHERE country_code <> 'CA';` esperando obtener todos los clientes no canadienses, incluidos 1,200 prospectos recién importados cuyo `country_code` es `NULL`. Al conteo de la consulta le faltan exactamente 1,200 filas.
+question: ¿Por qué se excluyeron esas 1,200 filas y cómo debe escribirse el filtro?
+options:
+- id: a
+  text: En la lógica de tres valores de SQL, `NULL <> 'CA'` se evalúa como UNKNOWN; use `WHERE country_code <> 'CA' OR country_code IS NULL` (o `COALESCE(country_code, '') <> 'CA'`).
+- id: b
+  text: Fabric SQL ignora `<>` en columnas de texto; reemplácelo por `HAVING`.
+- id: c
+  text: Delta Lake elimina automáticamente las filas con valores NULL durante `COUNT(*)`.
+- id: d
+  text: Use `WHERE country_code = NULL` para incluir los valores faltantes.
+answer:
+- a
+explanation:
+  correct: Las comparaciones con NULL se evalúan como UNKNOWN en lugar de TRUE en la lógica de tres valores de SQL, por lo que `<> 'CA'` descarta los valores NULL a menos que se gestionen explícitamente con `IS NULL` o `COALESCE`.
+  wrong:
+    b: '`<>` funciona con normalidad en columnas de texto; `HAVING` filtra grupos después de la agregación.'
+    c: Delta Lake conserva normalmente las filas que contienen valores NULL.
+    d: '`country_code = NULL` siempre se evalúa como UNKNOWN y devuelve cero filas; use `IS NULL`.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - t-sql surface area
+  - fabric data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,53 @@
+---
+id: dp600-q-0034
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero agrega un acceso directo de OneLake que apunta a registros Parquet dentro de una base de datos KQL en un Eventhouse. El acceso directo aparece en la carpeta Shortcuts de la base de datos.
+question: ¿Qué función de Kusto Query Language (KQL) reemplaza el espacio en blanco en `____('sensor_archive')` para consultar ese acceso directo de base de datos KQL como una tabla externa?
+options:
+- id: a
+  text: datatable
+- id: b
+  text: external_table
+- id: c
+  text: lookup
+- id: d
+  text: materialize
+answer:
+- b
+explanation:
+  correct: Una base de datos KQL trata los accesos directos como tablas externas. Puede consultarlos en KQL usando la función `external_table()`.
+  wrong:
+    a: '`datatable` define filas estáticas en línea dentro de una consulta KQL en lugar de hacer referencia a un acceso directo externo.'
+    c: '`lookup` une dos tablas existentes y no abre un acceso directo de base de datos.'
+    d: '`materialize` almacena en caché el resultado de una subconsulta dentro de una única ejecución de consulta KQL.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts
+  title: OneLake shortcuts (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - shortcuts in microsoft onelake
+  - external_table
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- external_table
+fold_case: true

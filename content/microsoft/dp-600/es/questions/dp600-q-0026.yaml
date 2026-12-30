@@ -1,0 +1,49 @@
+---
+id: dp600-q-0026
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un equipo de plataforma administra una conexión compartida de Azure SQL Database en Fabric. Los desarrolladores junior de canalizaciones deben seleccionar la conexión dentro de sus canalizaciones de Data Factory, pero no deben ver credenciales almacenadas, rotar contraseñas ni conceder acceso a otros compañeros.
+question: ¿Qué rol de permisos de conexión debe asignar el equipo de plataforma a los desarrolladores junior?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: User with resharing
+- id: c
+  text: User
+- id: d
+  text: Workspace Viewer
+answer:
+- c
+explanation:
+  correct: El rol User permite a los desarrolladores vincular la conexión compartida dentro de los elementos autorizados (canalizaciones, Dataflow Gen2, Copy jobs) sin ver credenciales, editar puntos de conexión ni volver a compartirla.
+  wrong:
+    a: Owner permite editar la configuración del punto de conexión, rotar secretos, volver a compartir y eliminar la conexión.
+    b: User with resharing permite conceder acceso a la conexión a otros compañeros, lo que infringe la restricción.
+    d: Los roles del área de trabajo no conceden automáticamente acceso a las conexiones de datos de Fabric gobernadas por separado.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-factory/connector-overview
+  title: Connector overview in Microsoft Fabric (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - connector overview
+  - dataflow gen2, pipelines, or copy jobs
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

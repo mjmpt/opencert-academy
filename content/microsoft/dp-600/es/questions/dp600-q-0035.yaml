@@ -1,0 +1,49 @@
+---
+id: dp600-q-0035
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un equipo de análisis necesita una réplica Delta Parquet sincronizada continuamente y casi en tiempo real de una base de datos Azure SQL Database operativa en OneLake para informes Direct Lake de Power BI y combinaciones con Spark, sin crear columnas de marca de agua ni canalizaciones ETL programadas.
+question: ¿Qué capacidad de Fabric minimiza el esfuerzo de mantenimiento mientras ofrece replicación continua?
+options:
+- id: a
+  text: Mirroring en Fabric
+- id: b
+  text: Un Dataflow Gen2 diario que realice sobrescrituras completas
+- id: c
+  text: Un acceso directo de OneLake apuntando directamente a la IP de Azure SQL Database
+- id: d
+  text: Exportar archivos CSV manualmente desde SSMS cada mañana
+answer:
+- a
+explanation:
+  correct: Mirroring en Fabric replica continuamente bases de datos operativas compatibles (incluida Azure SQL Database) en tablas Delta Parquet de solo lectura en OneLake con un mínimo de ETL manual.
+  wrong:
+    b: Los trabajos diarios de Dataflow Gen2 con sobrescritura completa añaden alta latencia, gran carga en el origen y mantenimiento manual.
+    c: Los accesos directos de OneLake apuntan a cuentas de almacenamiento y formatos de tabla, no a motores transaccionales de Azure SQL Database.
+    d: Las exportaciones CSV manuales incumplen los requisitos de automatización y de casi tiempo real.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/mirroring/overview
+  title: What is Mirroring in Fabric? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - mirroring
+  - onelake
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark
+  title: 'Microsoft Fabric decision guide: copy activity, Copy job, dataflow, Eventstream, or Spark (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - copy activity, copy job, dataflow, eventstream, or spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

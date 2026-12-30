@@ -1,0 +1,48 @@
+id: dp600-q-0002
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un líder de análisis tiene el rol Member en un área de trabajo de Microsoft Fabric. Intenta conectar el área de trabajo a un repositorio Git de Azure DevOps y crear una identidad de área de trabajo, pero ambas opciones no están disponibles.
+question: ¿Por qué el líder de análisis no puede realizar esas dos acciones?
+options:
+- id: a
+  text: Solo un Admin del área de trabajo puede conectar un área de trabajo a un repositorio Git y crear una identidad de área de trabajo.
+- id: b
+  text: Solo un Contributor del área de trabajo puede conectar un área de trabajo a Git porque la sincronización con Git es una tarea de creación.
+- id: c
+  text: Los usuarios con rol Member deben recibir primero el permiso Reshare a nivel de elemento antes de habilitar la integración con Git.
+- id: d
+  text: Las identidades de área de trabajo requieren que las etiquetas de confidencialidad de Microsoft Purview estén habilitadas primero en el inquilino.
+answer:
+- a
+explanation:
+  correct: En Microsoft Fabric, conectar un área de trabajo a un repositorio Git y crear una identidad de área de trabajo son acciones exclusivas del rol de área de trabajo Admin, junto con eliminar el área de trabajo y administrar otros administradores.
+  wrong:
+    b: Contributor tiene menos permisos que Member y no puede configurar la integración con Git ni las identidades de área de trabajo.
+    c: El permiso Reshare controla si los usuarios pueden compartir elementos con otras personas; no concede derechos de integración con Git.
+    d: Las etiquetas de confidencialidad de Purview rigen la protección de la información y el cifrado en la exportación, no la creación de identidades de área de trabajo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create workspace identity
+  - connect workspace to a git repository
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - the integration with source control is on a workspace level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

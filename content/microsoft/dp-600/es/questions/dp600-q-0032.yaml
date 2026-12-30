@@ -1,0 +1,50 @@
+---
+id: dp600-q-0032
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un fabricante industrial recopila 180 000 eventos JSON de telemetría de sensores por segundo desde robots de fábrica y necesita filtrado interactivo en menos de un segundo, alertas de anomalías y búsqueda de texto libre en registros en ventanas operativas recientes.
+question: ¿Qué almacén de datos de Fabric debe servir como destino principal para estos eventos?
+options:
+- id: a
+  text: Eventhouse (base de datos KQL)
+- id: b
+  text: Fabric Data Warehouse usando COPY INTO cada hora
+- id: c
+  text: Modelo semántico Import de Power BI con DirectQuery deshabilitado
+- id: d
+  text: Tabla provisional de Dataflow Gen2
+answer:
+- a
+explanation:
+  correct: Un Eventhouse con bases de datos KQL está diseñado específicamente para telemetría en streaming de alta velocidad, JSON anidado, indexación de texto libre y análisis interactivo de series temporales en menos de un segundo.
+  wrong:
+    b: Las cargas por lotes cada hora en Warehouse introducen una latencia excesiva y carecen de ingesta en streaming e indexación KQL.
+    c: Un modelo semántico Import se actualiza según programaciones y no puede ingerir 180 000 eventos JSON por segundo en tiempo real.
+    d: Dataflow Gen2 está diseñado para transformaciones por lotes de Power Query en lugar de ingesta de eventos de alto rendimiento.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store
+  title: 'Microsoft Fabric decision guide: choose a data store (Microsoft Learn)'
+  checked: '2026-12-30'
+  expect:
+  - choose a data store for your microsoft fabric workloads
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

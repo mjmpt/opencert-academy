@@ -1,0 +1,50 @@
+---
+id: dp600-q-0047
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero que escribe T-SQL dentro de `FinanceWH` necesita enriquecer los pedidos almacenados en `SalesLakehouse.dbo.raw_orders` con los costos mayoristas en `FinanceWH.dbo.dim_product_cost`. Ocasionalmente llegan nuevos SKU en pedidos antes de que Finance agregue su registro de costo, y esos pedidos NO deben desaparecer de los totales de ingresos.
+question: ¿Qué patrón de consulta debe usar el ingeniero?
+options:
+- id: a
+  text: Un `LEFT JOIN` que haga referencia a `SalesLakehouse.dbo.raw_orders` mediante nomenclatura de tres partes para que los SKU sin coincidencia permanezcan con costo `NULL`.
+- id: b
+  text: Un `INNER JOIN` después de duplicar `raw_orders` manualmente en archivos CSV.
+- id: c
+  text: Un `CROSS JOIN` filtrando donde `sku IS NULL`.
+- id: d
+  text: Un `UNION` que combine verticalmente los identificadores de pedido y los montos de costo.
+answer:
+- a
+explanation:
+  correct: La nomenclatura de tres partes consulta el Lakehouse directamente dentro de OneLake sin copia duplicada, y LEFT JOIN conserva cada fila de pedido incluso cuando el costo mayorista correspondiente aún no se ha completado.
+  wrong:
+    b: INNER JOIN descarta silenciosamente los pedidos de SKU recién lanzados que faltan en `dim_product_cost`, lo que subestima los ingresos.
+    c: CROSS JOIN crea un producto cartesiano y no relaciona los pedidos con los costos.
+    d: UNION apila filas verticalmente en lugar de enriquecer horizontalmente las columnas de pedido con búsquedas de costos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - sql analytics endpoint
+  - warehouse
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create table as select (ctas)
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

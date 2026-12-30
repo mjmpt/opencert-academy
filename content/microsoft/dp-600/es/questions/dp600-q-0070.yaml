@@ -1,0 +1,50 @@
+id: dp600-q-0070
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un arquitecto de analítica diseña un modelo semántico en Microsoft Fabric que debe combinar tablas Delta de DOS Lakehouses de Fabric independientes junto con una pequeña tabla Import procedente de un SQL Server externo, garantizando que las consultas nunca recurran a DirectQuery mediante un punto de conexión de análisis SQL.
+question: ¿Qué opción de Direct Lake cumple los tres requisitos?
+options:
+- id: a
+  text: Direct Lake on SQL analytics endpoint
+- id: b
+  text: Direct Lake on OneLake
+- id: c
+  text: DirectQuery con Asumir integridad referencial (`Assume referential integrity`)
+- id: d
+  text: Modo Import puro con framing deshabilitado
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake admite combinar tablas Delta de una o varias fuentes de datos de Fabric, permite incluir tablas Import complementarias de otros orígenes de datos y no recurre a DirectQuery mediante el punto de conexión de análisis SQL.
+  wrong:
+    a: Direct Lake on SQL se vincula a un único punto de conexión de análisis SQL, no puede agregar directamente tablas Import de fuentes no relacionadas en el mismo modelo y admite la reversión a DirectQuery.
+    c: DirectQuery no cumple el requisito de leer tablas Delta de OneLake directamente en modo Direct Lake sin delegar consultas al punto de conexión de análisis SQL.
+    d: Import puro copia todos los datos en VertiPaq en lugar de usar Direct Lake, y el concepto de framing se aplica a Direct Lake, no a Import.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake on onelake
+  - direct lake on sql
+  - fall back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake
+  - delta
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

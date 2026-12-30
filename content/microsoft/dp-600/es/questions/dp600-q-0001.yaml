@@ -1,0 +1,48 @@
+id: dp600-q-0001
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un analista de datos necesita explorar archivos Parquet sin procesar en el explorador de Lakehouse y consultar tablas Delta directamente mediante cuadernos de Apache Spark en un área de trabajo de Microsoft Fabric. El analista no necesita eliminar el área de trabajo ni administrar conexiones de Git.
+question: ¿Qué rol mínimo del área de trabajo debe asignarse para conceder a este analista acceso de lectura al lakehouse mediante Spark y el explorador de Lakehouse?
+options:
+- id: a
+  text: Viewer
+- id: b
+  text: Contributor
+- id: c
+  text: Member
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: El rol de área de trabajo Contributor concede permisos ReadAll para las API de OneLake, Apache Spark y el explorador de Lakehouse, además de capacidades de creación para cuadernos y canalizaciones, sin otorgar acciones de administración de Member ni de Admin.
+  wrong:
+    a: Viewer solo concede capacidad de lectura T-SQL mediante el punto de conexión TDS (ReadData); no concede acceso ReadAll para explorar archivos en el explorador de Lakehouse ni leer mediante Spark.
+    c: Member incluye derechos adicionales para compartir y asignar roles que exceden el rol mínimo del área de trabajo necesario en este caso.
+    d: Admin concede permisos completos de eliminación del área de trabajo, conexión de Git y administración de otros administradores, muy por encima del privilegio mínimo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - control plane permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

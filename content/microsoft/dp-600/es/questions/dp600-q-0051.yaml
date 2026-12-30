@@ -1,0 +1,49 @@
+id: dp600-q-0051
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Los reintentos de webhook entregaron múltiples versiones del mismo `order_id` en una tabla bronze de Lakehouse, cada una con una marca de tiempo `updated_at` más reciente. Un cuaderno de PySpark debe conservar estrictamente la fila más reciente por `order_id`.
+question: ¿Qué transformación de PySpark garantiza una deduplicación determinista?
+options:
+- id: a
+  text: Llamar a `raw_df.dropDuplicates(['order_id'])` sin ordenamiento.
+- id: b
+  text: Particionar una ventana `Window` por `order_id`, ordenar por `F.col('updated_at').desc_nulls_last()`, asignar `F.row_number()` y filtrar por `== 1`.
+- id: c
+  text: Llamar a `raw_df.distinct()` en todas las columnas.
+- id: d
+  text: Llamar a `raw_df.na.drop()` antes de escribir en Delta.
+answer:
+- b
+explanation:
+  correct: Usar `Window.partitionBy('order_id').orderBy(F.col('updated_at').desc_nulls_last())` junto con `row_number() == 1` selecciona de forma determinista la versión autoritativa más reciente de cada pedido.
+  wrong:
+    a: '`dropDuplicates([''order_id''])` sin ordenamiento conserva una fila sobreviviente arbitraria.'
+    c: '`distinct()` elimina únicamente filas completamente idénticas y conserva versiones anteriores del mismo `order_id`.'
+    d: '`na.drop()` elimina filas con valores nulos en lugar de resolver claves duplicadas.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/how-to-use-notebook
+  title: How to use Microsoft Fabric notebooks (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - notebook
+  - spark
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

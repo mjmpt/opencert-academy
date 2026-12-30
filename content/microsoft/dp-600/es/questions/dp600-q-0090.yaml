@@ -1,0 +1,48 @@
+id: dp600-q-0090
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo implementa un modelo semántico Direct Lake on SQL analytics endpoint en un área de trabajo F64 de Fabric. Durante las pruebas de aceptación de usuario, las consultas se sienten más lentas de lo esperado y Server Timings muestra consultas `SQL` en lugar de `VertiScan`. El equipo desea confirmar de inmediato si alguna tabla o configuración de seguridad está provocando silenciosamente una reversión a DirectQuery.
+question: ¿Qué cambio de configuración expone los desencadenadores ocultos de reversión como errores explícitos durante las pruebas, y qué tipo de objeto siempre fuerza la reversión en Direct Lake on SQL analytics endpoint?
+options:
+- id: a
+  text: Configurar `Direct Lake behavior` en `DirectQueryOnly`; la OLS del modelo semántico siempre fuerza la reversión.
+- id: b
+  text: Configurar `Direct Lake behavior` en `DirectLakeOnly`; las vistas SQL (o la RLS basada en SQL en el punto de conexión de análisis SQL) fuerzan la reversión.
+- id: c
+  text: Deshabilitar la actualización automática de framing; las medidas calculadas siempre fuerzan la reversión a DirectQuery.
+- id: d
+  text: Habilitar el formato de almacenamiento de modelo semántico grande; las tablas Delta con V-Order fuerzan la reversión a SQL.
+answer:
+- b
+explanation:
+  correct: Establecer la propiedad `Direct Lake behavior` (`directLakeBehavior`) del modelo semántico en `DirectLakeOnly` deshabilita la reversión silenciosa a DirectQuery para que cualquier condición de reversión genere un error explícito durante las pruebas. En Direct Lake on SQL analytics endpoint, las tablas que hacen referencia a vistas SQL y las tablas protegidas mediante seguridad a nivel de fila (RLS) basada en SQL en el punto de conexión de análisis SQL siempre revierten a DirectQuery.
+  wrong:
+    a: '`DirectQueryOnly` fuerza *todas* las consultas a DirectQuery en lugar de fallar en la reversión, y la OLS del modelo semántico funciona en Direct Lake sin provocar reversión.'
+    c: Deshabilitar el framing automático controla cuándo se actualizan las instantáneas de metadatos, y las medidas DAX se evalúan en VertiPaq sin forzar la reversión.
+    d: V-Order acelera la transcodificación de Direct Lake en lugar de causar reversión, y el formato de almacenamiento de modelo semántico grande es para modelos Import que superan los 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake behavior
+  - falls back to directquery
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-understand-storage
+  title: Understand Direct Lake query performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - directquery fallback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

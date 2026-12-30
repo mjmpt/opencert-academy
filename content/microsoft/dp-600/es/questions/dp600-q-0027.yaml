@@ -1,0 +1,50 @@
+---
+id: dp600-q-0027
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de análisis se une a un inquilino grande de Fabric y desea localizar un lakehouse de clientes Certified existente e inspeccionar elementos de tres áreas de trabajo en paralelo antes de crear nuevos trabajos de ingesta.
+question: ¿En qué lugar de OneLake catalog debe realizar el ingeniero este descubrimiento?
+options:
+- id: a
+  text: En la pestaña Explore usando los filtros de búsqueda y el explorador de objetos
+- id: b
+  text: En la pestaña Secure filtrando por SKU de capacidad
+- id: c
+  text: En la lista de orígenes de Microsoft en Real-Time hub
+- id: d
+  text: En la página Manage connections and gateways
+answer:
+- a
+explanation:
+  correct: La pestaña Explore es la experiencia predeterminada de OneLake catalog para buscar, filtrar por aprobación, inspeccionar detalles de elementos y explorar múltiples áreas de trabajo en paralelo en el explorador de objetos.
+  wrong:
+    b: La pestaña Secure se centra en la administración de acceso y la protección de datos, no en el descubrimiento de elementos entre áreas de trabajo.
+    c: Real-Time hub cataloga datos en streaming y fuentes de eventos en lugar de lakehouses por lotes.
+    d: Manage connections and gateways enumera credenciales de conectividad de orígenes, no lakehouses de Fabric seleccionados.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - onelake catalog is the central experience
+  - explore, govern, and secure
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

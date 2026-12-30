@@ -1,0 +1,50 @@
+id: dp600-q-0072
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un modelador de Power BI refactoriza una tabla plana y ancha en un esquema en estrella dentro de un Fabric Data Warehouse antes de cargar un modelo semántico Import.
+question: ¿Qué DOS características describen con precisión un esquema en estrella bien diseñado para Power BI y Fabric? (Seleccione dos.)
+options:
+- id: a
+  text: Las tablas de hechos se mantienen altas y estrechas, almacenando medidas numéricas y claves externas enteras con una única granularidad declarada.
+- id: b
+  text: Las tablas de dimensiones contienen atributos descriptivos de filtrado y jerarquías aplanadas vinculadas directamente a los hechos mediante relaciones de un solo salto.
+- id: c
+  text: Las tablas de hechos duplican correos electrónicos y direcciones postales completas de clientes en cada fila para evitar relaciones.
+- id: d
+  text: Mezclar objetivos diarios por tienda y líneas individuales de recibos dentro de la misma tabla de hechos simplifica los cálculos `SUM`.
+answer:
+- a
+- b
+explanation:
+  correct: Los esquemas en estrella combinan tablas de hechos altas, estrechas y de una sola granularidad (claves externas más medidas) con tablas de dimensiones anchas y desnormalizadas conectadas mediante relaciones de un solo salto, lo que maximiza la compresión de VertiPaq y simplifica DAX.
+  wrong:
+    c: Duplicar texto descriptivo en cada fila de hechos describe una tabla plana inflada en lugar de un esquema en estrella y degrada la eficiencia de memoria.
+    d: Mezclar varias granularidades en una sola tabla de hechos provoca un doble conteo cuando los usuarios agregan valores de objetivo de mayor granularidad sobre filas de recibos más detalladas.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - star schema
+  - fact tables
+  - dimension tables
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dimensional modeling
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

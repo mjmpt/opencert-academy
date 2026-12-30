@@ -1,0 +1,50 @@
+---
+id: dp600-q-0044
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una organización de ventas reasigna un cliente del territorio Midwest al territorio West el 1 de julio. Los informes ejecutivos deben seguir mostrando los ingresos del T1 y T2 en Midwest, mientras que los ingresos del T3 y T4 deben aparecer en West.
+question: ¿Qué patrón de diseño de dimensiones cumple este requisito de informes históricos?
+options:
+- id: a
+  text: SCD de tipo 1 que sobrescribe el territorio del cliente en el mismo registro
+- id: b
+  text: SCD de tipo 2 que inserta una nueva fila con una nueva clave sustituta, `effective_start_date`, `effective_end_date` y `is_current`
+- id: c
+  text: Eliminar las filas de ventas de trimestres anteriores del cliente en la tabla de hechos
+- id: d
+  text: Usar una combinación por clave natural sin almacenar filas históricas
+answer:
+- b
+explanation:
+  correct: Una dimensión de variación lenta (SCD) de tipo 2 conserva el historial cerrando la fila anterior e insertando una nueva fila con una clave sustituta distinta para que los hechos más antiguos permanezcan vinculados a Midwest.
+  wrong:
+    a: SCD de tipo 1 sobrescribe la atribución histórica y desplaza retroactivamente las ventas del T1 y T2 hacia West.
+    c: Eliminar hechos históricos destruye los totales financieros auditables.
+    d: Combinar únicamente por la clave natural no permite distinguir qué territorio correspondía en el momento de cada venta histórica.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

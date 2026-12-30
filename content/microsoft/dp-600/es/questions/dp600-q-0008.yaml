@@ -1,0 +1,48 @@
+id: dp600-q-0008
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un arquitecto de modelos semánticos diseña seguridad de nivel de objeto (OLS) junto con seguridad de nivel de fila (RLS) en un modelo tabular de Power BI con la cadena de relaciones `FactSales -> DimProduct -> DimCategory`.
+question: ¿Cuáles dos afirmaciones representan restricciones válidas de OLS que debe respetar en este modelo semántico? (Elija dos.)
+options:
+- id: a
+  text: No se puede configurar OLS a nivel de tabla en `DimProduct` si hacerlo rompe la cadena de relaciones entre `FactSales` y `DimCategory`.
+- id: b
+  text: Asignar el mismo usuario a un rol con RLS y a un rol diferente con OLS provoca un error en tiempo de consulta.
+- id: c
+  text: 'Proteger una columna con `metadataPermission: "none"` sigue permitiendo que las medidas que hacen referencia a esa columna muestren valores libremente.'
+- id: d
+  text: OLS oculta los valores de datos de columnas confidenciales mientras mantiene siempre visible el nombre de la columna en la lista de campos.
+answer:
+- a
+- b
+explanation:
+  correct: La OLS a nivel de tabla no puede romper una cadena de relaciones (error en tiempo de diseño), y combinar RLS y OLS desde roles separados para el mismo usuario genera un error en tiempo de consulta para evitar la exposición involuntaria de datos.
+  wrong:
+    c: Los cálculos dinámicos como medidas, KPI y detailRows que hacen referencia a una tabla o columna protegida se restringen automáticamente.
+    d: Establecer metadataPermission en none oculta tanto los valores de los datos como los metadatos del nombre de la tabla o columna confidencial.
+sources:
+- url: https://learn.microsoft.com/en-us/analysis-services/tabular-models/object-level-security?view=asallproducts-allversions
+  title: Object-level security in tabular models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - table-level security cannot be set for a model if it breaks a relationship chain
+  - row-level security and object-level security cannot be combined from different roles
+- url: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security
+  title: Row-level security (RLS) with Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - define roles and rules in power bi desktop using dax filter expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

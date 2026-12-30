@@ -1,0 +1,49 @@
+id: dp600-q-0054
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una carga nocturna en la capa silver analiza precios en texto como `'$1,249.50'` y fechas ISO desde un archivo CSV de un proveedor. Ocasionalmente, una fila dañada contiene `'N/A'` en la columna de precio o `'2026-13-40'` en la columna de fecha, lo que hizo que el trabajo con `CAST` de ayer se cancelara.
+question: ¿Qué enfoque evita cancelaciones de la canalización y conserva la visibilidad de las filas de origen dañadas?
+options:
+- id: a
+  text: Eliminar `$` y `,`, convertir con `TRY_CAST`/`TRY_CONVERT` (en SQL) o conversión segura en Spark, y enrutar los fallos `NULL` resultantes a una tabla de cuarentena con un motivo de rechazo.
+- id: b
+  text: Usar `CAST` simple con `IGNORE ERRORS` en el encabezado del CSV.
+- id: c
+  text: Reemplazar silenciosamente cada fecha mal formada por `1900-01-01` sin guardar registros de auditoría.
+- id: d
+  text: Dejar todos los precios y fechas almacenados permanentemente como `VARCHAR(MAX)`.
+answer:
+- a
+explanation:
+  correct: Limpiar primero los caracteres de formato y aplicar `TRY_CAST`/`TRY_CONVERT` (o `.cast()` en Spark con validación de nulos) evita que la canalización falle y permite aislar los registros erróneos para su corrección en el origen.
+  wrong:
+    b: '`CAST` simple falla ante cadenas no válidas al convertir a columnas numéricas o de fecha tipadas.'
+    c: Inventar silenciosamente `1900-01-01` oculta la corrupción en el origen y distorsiona los análisis de series temporales.
+    d: Dejar medidas y fechas como `VARCHAR(MAX)` impide agregaciones, ordenamientos e inteligencia de tiempo adecuados.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data
+  title: Use a notebook to load data into your lakehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - load data into your lakehouse
+  - notebook
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - subset of t-sql data types
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

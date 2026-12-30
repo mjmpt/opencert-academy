@@ -1,0 +1,48 @@
+id: dp600-q-0024
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo de ingeniería de plataforma planea exponer directamente el punto de conexión XMLA de un modelo semántico de Fabric al backend de un portal web público multiusuario para que miles de usuarios finales ejecuten consultas ad hoc usando una única cuenta compartida de entidad de servicio.
+question: ¿Cómo clasifican los términos de uso del punto de conexión XMLA de Microsoft las aplicaciones cliente XMLA admitidas?
+options:
+- id: a
+  text: El uso del punto de conexión XMLA está diseñado para aplicaciones de un solo usuario, como herramientas de desarrollo, scripts de administración y procesos automatizados de CI/CD.
+- id: b
+  text: El uso del punto de conexión XMLA está destinado exclusivamente a portales web públicos sin autenticar que comparten una cuenta entre usuarios finales simultáneos.
+- id: c
+  text: El uso del punto de conexión XMLA deshabilita el cifrado automáticamente cuando acceden procesos automatizados.
+- id: d
+  text: El uso del punto de conexión XMLA reemplaza a las aplicaciones de Power BI como el canal de distribución recomendado para consumidores externos.
+answer:
+- a
+explanation:
+  correct: Los términos de uso de XMLA de Microsoft delimitan la conectividad XMLA a aplicaciones de un solo usuario (herramientas de desarrollo, scripts de administración y procesos automatizados que modifican metadatos o ejecutan copias de seguridad y restauraciones), y todos los datos transmitidos por XMLA están completamente cifrados.
+  wrong:
+    b: Compartir una única identidad en portales multiusuario no autenticados infringe el diseño de usuario único y los límites de seguridad de XMLA.
+    c: El tráfico XMLA siempre está completamente cifrado independientemente de si se conecta un usuario o un script automatizado.
+    d: Las aplicaciones de Power BI y los informes incrustados siguen siendo los canales recomendados para el consumo masivo multiusuario, no los puntos de conexión XMLA directos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
+  title: Semantic model connectivity with the XMLA endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - single-user application
+  - data sent over the xmla protocol is fully encrypted
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - microsoft entra id service principals
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

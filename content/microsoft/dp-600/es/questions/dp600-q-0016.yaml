@@ -1,0 +1,48 @@
+id: dp600-q-0016
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un equipo de ingeniería de BI implementa un warehouse, un modelo semántico y cuatro informes en áreas de trabajo de desarrollo, prueba y producción mediante canalizaciones de implementación de Fabric. La versión requiere que los elementos se implementen en una secuencia específica y ejecuten una acción de validación inmediatamente después de la implementación.
+question: ¿Qué característica debe adjuntar el equipo a su canalización de implementación de Fabric para aplicar el orden de los elementos y las acciones previas y posteriores?
+options:
+- id: a
+  text: Un plan de implementación
+- id: b
+  text: Una plantilla de informe `.pbit`
+- id: c
+  text: Una directiva de etiquetas de confidencialidad
+- id: d
+  text: Una regla de aprobación de OneLake catalog
+answer:
+- a
+explanation:
+  correct: En las canalizaciones de implementación de Fabric (y en operaciones compatibles de Git), un plan de implementación opcional agrega pasos explícitos de ordenamiento de implementación de elementos y acciones previas y posteriores, manteniendo los elementos seleccionados como el alcance de la implementación.
+  wrong:
+    b: Las plantillas `.pbit` distribuyen diseños iniciales de informe sin filas de datos, no ordenamiento de implementación dentro de canalizaciones.
+    c: Las etiquetas de confidencialidad clasifican y protegen exportaciones de contenido en lugar de controlar secuencias de ejecución de CI/CD.
+    d: Los distintivos de aprobación marcan la confiabilidad de los elementos en catálogos de descubrimiento y no orquestan implementaciones de canalizaciones.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - attach an optional deployment plan
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+- url: https://learn.microsoft.com/en-us/fabric/cicd/git-integration/intro-to-git-integration
+  title: What is Microsoft Fabric Git integration? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optionally attach a deployment plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

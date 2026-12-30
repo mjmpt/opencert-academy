@@ -1,0 +1,49 @@
+id: dp600-q-0063
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Una base de datos KQL de telemetría de flotas recibe eventos continuos con las columnas `DeviceId`, `EventTime`, `TempC` y `BatteryPct`. Un despachador desea obtener una fila por `DeviceId` en cada intervalo de 5 minutos mostrando los valores exactos de `TempC` y `BatteryPct` del evento más reciente dentro de ese intervalo.
+question: ¿Qué cláusula `summarize` de KQL genera ese resultado?
+options:
+- id: a
+  text: "`| summarize max(EventTime), max(TempC), max(BatteryPct) by DeviceId, bin(EventTime, 5m)`"
+- id: b
+  text: "`| summarize arg_max(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`"
+- id: c
+  text: "`| summarize count(), dcount(TempC) by DeviceId, bin(EventTime, 5m)`"
+- id: d
+  text: "`| summarize arg_min(EventTime, TempC, BatteryPct) by DeviceId, bin(EventTime, 5m)`"
+answer:
+- b
+explanation:
+  correct: '`arg_max(EventTime, TempC, BatteryPct)` encuentra el `EventTime` máximo en cada grupo `(DeviceId, bin de 5m)` y devuelve los valores correspondientes de `TempC` y `BatteryPct` de esa misma fila más reciente.'
+  wrong:
+    a: Las llamadas independientes a `max()` pueden combinar el `TempC` de una marca de tiempo con el `BatteryPct` de otra marca de tiempo completamente distinta dentro del mismo intervalo de 5 minutos.
+    c: '`count()` y `dcount()` devuelven conteos de eventos y temperaturas distintas en lugar de los valores más recientes de los sensores.'
+    d: '`arg_min()` devuelve el evento más antiguo dentro de cada intervalo de 5 minutos en lugar del más reciente.'
+sources:
+- url: https://learn.microsoft.com/en-us/kusto/query/summarize-operator
+  title: summarize operator in KQL (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - arg_max
+  - bin(
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

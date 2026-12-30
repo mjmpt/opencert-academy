@@ -1,0 +1,47 @@
+id: dp600-q-0077
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica de Fabric escribe una medida DAX para calcular la participación de cada producto en los ingresos totales de la empresa usando `VAR ProductRev = [Total Revenue]` antes de devolver `DIVIDE(ProductRev, CALCULATE(ProductRev, REMOVEFILTERS('Product')))`. Al colocarla en una matriz de productos, todas las filas se evalúan en 100%.
+question: ¿Por qué todas las filas muestran 100% y cómo debe corregir la medida el ingeniero?
+options:
+- id: a
+  text: '`REMOVEFILTERS` no puede borrar filtros en tablas de dimensiones; reemplácelo por `ALLEXCEPT` en la tabla de hechos.'
+- id: b
+  text: '`VAR ProductRev` congela su valor en el contexto de filtro de la fila antes de que se ejecute `CALCULATE`; llame directamente a `[Total Revenue]` dentro de `CALCULATE`.'
+- id: c
+  text: '`DIVIDE` ignora automáticamente los modificadores de `CALCULATE` cuando ambos argumentos comparten el mismo nombre de variable.'
+- id: d
+  text: Las variables dentro de las medidas solo pueden almacenar valores de texto; cambie `ProductRev` a una columna calculada.
+answer:
+- b
+explanation:
+  correct: Una variable `VAR` de DAX se evalúa una sola vez en el contexto de filtro donde se define y luego se comporta como un escalar inmutable. Pasar `ProductRev` dentro de `CALCULATE(..., REMOVEFILTERS('Product'))` nunca vuelve a calcular `[Total Revenue]`, por lo que el numerador y el denominador siguen siendo iguales y producen 100%. Llamar directamente a `[Total Revenue]` dentro de `CALCULATE` permite que `REMOVEFILTERS('Product')` modifique correctamente el contexto de filtro.
+  wrong:
+    a: '`REMOVEFILTERS(''Product'')` borra correctamente los filtros en `''Product''`; el error consiste en llamar a una variable precalculada dentro de `CALCULATE`.'
+    c: '`DIVIDE` solo realiza una división escalar segura y no invalida los modificadores de filtro de `CALCULATE`.'
+    d: Las variables DAX admiten escalares, tablas y resultados numéricos de medidas; no están restringidas a texto.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/calculate-function-dax
+  title: CALCULATE function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluates an expression in a modified filter context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

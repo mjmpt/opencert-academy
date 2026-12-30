@@ -1,0 +1,47 @@
+id: dp600-q-0082
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Los usuarios de negocio que ven un único gráfico de barras de Power BI desean una segmentación que les permita cambiar dinámicamente el eje X del gráfico entre `Product[Category]`, `Store[Region]` y `Channel[SalesChannel]` sin duplicar la página del informe ni crear marcadores.
+question: ¿Qué característica del modelo semántico debe crear para cumplir este requisito con un mantenimiento mínimo?
+options:
+- id: a
+  text: Un parámetro de campo creado con referencias `NAMEOF()` y colocado en el pozo del eje del objeto visual y en una segmentación.
+- id: b
+  text: Un grupo de cálculo con tres elementos de cálculo que llamen a `SELECTEDMEASURE()`.
+- id: c
+  text: Una cadena de formato dinámico que devuelva el nombre de la columna seleccionada.
+- id: d
+  text: Un modelo compuesto que configure las tres tablas de dimensiones en modo DirectQuery.
+answer:
+- a
+explanation:
+  correct: Los parámetros de campo generan una tabla calculada mediante referencias `NAMEOF()` para que los lectores del informe puedan intercambiar dinámicamente columnas (dimensiones) o medidas en los ejes, leyendas o valores de los objetos visuales mediante una segmentación sin marcadores ni páginas duplicadas.
+  wrong:
+    b: Los grupos de cálculo transforman expresiones de medidas en lugar de intercambiar columnas de dimensión en el eje de un gráfico.
+    c: Las cadenas de formato dinámico solo cambian cómo se muestran visualmente los valores de las medidas.
+    d: Cambiar el modo de almacenamiento a DirectQuery afecta desde dónde se consultan los datos y no habilita el cambio dinámico del eje mediante una segmentación.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters
+  title: Use field parameters in Power BI reports (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use field parameters in power bi reports
+- url: https://learn.microsoft.com/en-us/dax/dax-function-reference
+  title: DAX function reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax function reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

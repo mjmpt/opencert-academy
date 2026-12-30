@@ -1,0 +1,48 @@
+id: dp600-q-0017
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Una organización de análisis quiere que los desarrolladores aíslen cambios en ramas de características, revisen solicitudes de incorporación de cambios en Azure DevOps, combinen en una rama compartida `dev` conectada a un área de trabajo de desarrollo y luego promuevan visualmente los elementos seleccionados por áreas de trabajo de prueba y producción con la mínima cantidad de scripts.
+question: ¿Qué patrón de lanzamiento de CI/CD en Fabric cumple directamente con estos requisitos?
+options:
+- id: a
+  text: Combinar la integración de Git en el área de trabajo de desarrollo con canalizaciones de implementación de Fabric para promover a prueba y producción.
+- id: b
+  text: Exportar archivos `.pbix` semanalmente desde desarrollo y cargarlos manualmente en las áreas de trabajo de prueba y producción.
+- id: c
+  text: Conceder derechos de Admin a todos los desarrolladores en producción para que editen cuadernos directamente y omitan las solicitudes de incorporación de cambios.
+- id: d
+  text: Conectar las tres áreas de trabajo (desarrollo, prueba y producción) exactamente a la misma rama `feature` simultáneamente.
+answer:
+- a
+explanation:
+  correct: La opción 3 en la guía de CI/CD de Fabric de Microsoft combina la integración de Git para ramificación aislada y revisión de PR en desarrollo con canalizaciones de implementación de Fabric para comparación visual de fases, promoción selectiva y despliegue basado en reglas hacia prueba y producción.
+  wrong:
+    b: Las cargas manuales de `.pbix` pierden las comparaciones automatizadas entre fases, las reglas de implementación y la trazabilidad confiable.
+    c: Editar directamente en producción infringe el control de cambios y omite las solicitudes de incorporación de cambios y las pruebas por fases.
+    d: Conectar todos los entornos a una rama de características sin combinar expone ediciones no probadas directamente a los usuarios de producción.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/cicd/manage-deployment
+  title: Choose the best Fabric CI/CD workflow option for you (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - option 3 uses fabric deployment pipelines
+  - the release process starts once new updates are complete and the pull request (pr) merged
+- url: https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines
+  title: Introduction to deployment pipelines (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - deployment pipelines enable creators to develop and test content in the service before it reaches the users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+---
+id: dp600-q-0043
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un equipo de BI minorista actualmente combina `FactSales` con `DimProduct`, que se encadena con `DimSubcategory`, `DimCategory` y `DimDepartment`. Los informes se ejecutan con lentitud y a los usuarios de negocio les cuesta navegar por cuatro tablas de productos.
+question: ¿Qué cambio de modelado dimensional sigue mejor las prácticas recomendadas de esquema en estrella para Fabric y Power BI?
+options:
+- id: a
+  text: Desnormalizar los atributos de subcategoría, categoría y departamento en una única tabla de dimensiones plana `DimProduct`.
+- id: b
+  text: Dividir aún más `DimProduct` en tablas separadas para color, tamaño y marca.
+- id: c
+  text: Combinar todas las direcciones de clientes y descripciones de productos directamente en una tabla `FactSales` de 5 mil millones de filas.
+- id: d
+  text: Convertir todas las columnas de `FactSales` a `VARCHAR(MAX)` para reducir la complejidad de las combinaciones.
+answer:
+- a
+explanation:
+  correct: Aplanar las jerarquías de copo de nieve en una única tabla `DimProduct` desnormalizada reduce combinaciones, mejora la compresión columnar y la usabilidad, y conserva la claridad del esquema en estrella.
+  wrong:
+    b: Agregar más saltos en copo de nieve ralentiza las consultas y empeora la usabilidad en la creación de informes.
+    c: Incluir textos descriptivos amplios directamente en tablas de hechos masivas infla los exámenes y rompe la reutilización de dimensiones conformadas.
+    d: Almacenar medidas numéricas y claves como VARCHAR(MAX) degrada gravemente el rendimiento de almacenamiento y consulta.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0093
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de seguridad traslada un modelo semántico que lee un Fabric Warehouse a **Direct Lake on OneLake**. Anteriormente, los gerentes regionales dependían de la seguridad a nivel de fila (RLS) en T-SQL configurada en el punto de conexión de análisis SQL del Warehouse para restringir filas. Tras la migración, los gerentes que usan SSO ven filas no autorizadas o errores de permiso.
+question: ¿Por qué dejó de aplicarse la RLS en T-SQL y cómo debe gobernar el equipo el acceso a filas en Direct Lake on OneLake?
+options:
+- id: a
+  text: Direct Lake on OneLake ignora las actualizaciones automáticas de framing; programe en su lugar una actualización nocturna completa en modo Import.
+- id: b
+  text: Direct Lake on OneLake omite el punto de conexión de análisis SQL y no evalúa la RLS de ese punto de conexión; configure RLS en el modelo semántico (muy recomendable con una conexión en la nube de identidad fija) o cambie a Direct Lake on SQL analytics endpoint.
+- id: c
+  text: Direct Lake on OneLake solo admite RLS dentro de áreas de trabajo compartidas de Power BI Pro sin un SKU de capacidad de Fabric.
+- id: d
+  text: La RLS en T-SQL requiere establecer `directLakeBehavior` en `DirectQueryOnly` en los modelos Direct Lake on OneLake.
+answer:
+- b
+explanation:
+  correct: Direct Lake on OneLake lee archivos Delta Parquet directamente del almacenamiento de OneLake y no invoca el punto de conexión de análisis SQL, por lo que no se aplican RLS, CLS ni OLS de dicho punto de conexión. Para gobernar correctamente el acceso a nivel de fila, implemente RLS en el modelo semántico (junto con una conexión en la nube de identidad fija) o utilice Direct Lake on SQL analytics endpoint si debe respetarse directamente la RLS en SQL mediante reversión a DirectQuery.
+  wrong:
+    a: Las programaciones de framing controlan la frescura de las instantáneas de metadatos, no la aplicación de la RLS en SQL.
+    c: Direct Lake requiere una suscripción de capacidad de Fabric (SKU F) y no está disponible en áreas de trabajo compartidas de Power BI Pro.
+    d: Direct Lake on OneLake no revierte a DirectQuery a través del punto de conexión de análisis SQL, por lo que `DirectQueryOnly` no puede enrutarlo mediante la RLS en T-SQL.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview
+  title: Direct Lake overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic model row-level security (rls)
+  - fixed identity cloud connection
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-power-bi-desktop
+  title: Direct Lake in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - direct lake in power bi desktop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

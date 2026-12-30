@@ -1,0 +1,49 @@
+id: dp600-q-0068
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un científico de datos que trabaja en un cuaderno de Python en Fabric necesita extraer métricas certificadas de ingresos mensuales desde un modelo semántico existente de Power BI (`SalesModel`) para que un script de pronóstico utilice exactamente las mismas medidas DAX que los informes ejecutivos. Otro ingeniero también necesita inspeccionar la consulta DAX exacta emitida por un objeto visual de tarjeta lento en Power BI Desktop.
+question: ¿Qué par de capacidades satisface ambas tareas?
+options:
+- id: a
+  text: Usar Semantic Link (`evaluate_dax`) en el cuaderno de Fabric y usar Copiar consulta (`Copy query`) en el Analizador de rendimiento (`Performance Analyzer`) de Power BI Desktop.
+- id: b
+  text: Usar el editor de consultas visuales en el cuaderno de Fabric y exportar el objeto visual de tarjeta a PDF en Power BI Desktop.
+- id: c
+  text: Consultar el modelo semántico mediante un conjunto de consultas KQL y habilitar Fecha y hora automáticas (`Auto Date/Time`) en Power BI Desktop.
+- id: d
+  text: Usar `FOR TIMESTAMP AS OF` dentro del cuaderno de Fabric y cambiar el objeto visual de tarjeta al modo DirectQuery.
+answer:
+- a
+explanation:
+  correct: Semantic Link permite a los cuadernos de Fabric ejecutar consultas DAX directamente contra modelos semánticos gobernados (`evaluate_dax`), y el Analizador de rendimiento (`Performance Analyzer`) registra los tiempos de los objetos visuales del informe y ofrece Copiar consulta (`Copy query`) para obtener la consulta `EVALUATE` exacta enviada por el objeto visual.
+  wrong:
+    b: El editor de consultas visuales se ejecuta sobre almacenes y puntos de conexión SQL en lugar de modelos semánticos de Power BI, y las exportaciones a PDF no exponen el texto de la consulta DAX.
+    c: Los conjuntos de consultas KQL apuntan a bases de datos Eventhouse/KQL y Azure Monitor, no a medidas de modelos semánticos de Power BI; Fecha y hora automáticas agrega tablas de fechas ocultas y aumenta el tamaño del modelo.
+    d: '`FOR TIMESTAMP AS OF` es sintaxis de viaje en el tiempo de almacenes y puntos de conexión SQL, no un método para leer medidas DAX.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - semantic link
+  - dax queries
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - performance analyzer
+  - copy query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

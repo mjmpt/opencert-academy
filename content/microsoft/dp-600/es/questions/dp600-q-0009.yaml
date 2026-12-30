@@ -1,0 +1,52 @@
+id: dp600-q-0009
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de análisis revisa las capacidades de los roles del área de trabajo de Fabric y necesita saber qué permiso permite leer datos de lakehouse y warehouse mediante las API de OneLake, Apache Spark y el explorador de Lakehouse.
+question: '¿Qué nombre de permiso de Fabric completa la afirmación "`____` concede acceso para leer datos de lakehouse y warehouse mediante las API de OneLake y Spark"?'
+options:
+- id: a
+  text: ReadData
+- id: b
+  text: ReadAll
+- id: c
+  text: Build
+- id: d
+  text: Reshare
+answer:
+- b
+explanation:
+  correct: '`ReadAll` permite leer archivos y tablas de lakehouse y warehouse mediante las API de OneLake, Apache Spark y el explorador de Lakehouse. Los usuarios Viewer no reciben `ReadAll` automáticamente.'
+  wrong:
+    a: '`ReadData` concede acceso de lectura T-SQL mediante el punto de conexión TDS en lugar de las API de OneLake o Spark.'
+    c: '`Build` permite a los creadores de informes compilar nuevo contenido sobre un modelo semántico de Power BI.'
+    d: '`Reshare` permite a un usuario conceder a otros destinatarios el mismo nivel de acceso a un elemento.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/fundamentals/roles-workspaces
+  title: Roles in workspaces in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - read lakehouse data through lakehouse explorer
+  - readall
+- url: https://learn.microsoft.com/en-us/fabric/onelake/security/get-started-data-access-roles
+  title: Data security in OneLake (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - onelake enforces security on two planes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- ReadAll
+- readall
+fold_case: true

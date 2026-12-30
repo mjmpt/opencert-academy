@@ -1,0 +1,56 @@
+---
+id: dp600-q-0038
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo de operaciones transmite 50 000 eventos por segundo hacia una base de datos KQL en un Eventhouse. Los científicos de datos desean que solo la tabla agregada `HourlyAlerts` esté disponible en OneLake como tabla Delta para el entrenamiento en PySpark, sin exponer los registros de depuración sin procesar de alto volumen.
+question: ¿Cómo debe configurar el ingeniero la disponibilidad de OneLake y qué comportamiento de latencia debe esperar el equipo?
+options:
+- id: a
+  text: Habilitar la disponibilidad de OneLake a nivel de tabla únicamente en `HourlyAlerts`; esperar un ligero retraso por procesamiento por lotes adaptable en comparación con las consultas KQL en vivo.
+- id: b
+  text: Habilitar la disponibilidad de OneLake en todo el inquilino y esperar cero diferencia de latencia respecto a las extensiones KQL en vivo.
+- id: c
+  text: Escribir una exportación CSV diaria desde el conjunto de consultas KQL hacia la carpeta Files de Eventhouse.
+- id: d
+  text: Deshabilitar las directivas de retención de KQL para que OneLake conserve los datos Delta de forma permanente sin facturación.
+answer:
+- a
+explanation:
+  correct: La disponibilidad de OneLake puede habilitarse a nivel de base de datos o de tabla. El procesamiento por lotes adaptable agrupa los datos en streaming en archivos Parquet/Delta optimizados, por lo que las lecturas en OneLake presentan un ligero desfase respecto a las consultas KQL en menos de un segundo.
+  wrong:
+    b: La disponibilidad de OneLake se configura por base de datos o tabla KQL (no para todo el inquilino) y usa procesamiento por lotes adaptable en lugar de escrituras síncronas sin retraso.
+    c: Las exportaciones CSV manuales o mediante scripts duplican la administración del almacenamiento y omiten la integración nativa Delta en OneLake.
+    d: La disponibilidad de OneLake respeta automáticamente la directiva de retención de la base de datos KQL; deshabilitarla infla innecesariamente el almacenamiento operativo.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - eventhouse
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/create-database
+  title: Create a KQL database (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - create a kql database
+  - kql databases, and tables
+- url: https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview
+  title: What is OneLake? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - what is onelake
+  - delta parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

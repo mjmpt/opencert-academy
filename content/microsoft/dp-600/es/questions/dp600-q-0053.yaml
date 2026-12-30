@@ -1,0 +1,50 @@
+id: dp600-q-0053
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un arquitecto de SQL Server diseña el DDL de tablas para un nuevo Fabric Data Warehouse que realizará uniones cruzadas con tablas expuestas mediante un punto de conexión de análisis SQL de Lakehouse.
+question: ¿Qué DOS reglas de tipos de datos de Fabric Data Warehouse debe tener en cuenta el arquitecto? (Elija dos.)
+options:
+- id: a
+  text: Las columnas `uniqueidentifier` no se pueden leer en el punto de conexión de análisis SQL y rompen las uniones cruzadas (use `VARCHAR(36)` o claves enteras en su lugar).
+- id: b
+  text: La precisión de `datetime2` y `time` se limita a 6 dígitos fraccionarios (microsegundos).
+- id: c
+  text: '`varchar(max)` admite cadenas ilimitadas de hasta 2 GB dentro de las tablas de Warehouse.'
+- id: d
+  text: '`nvarchar` y `money` son los tipos de columna persistentes recomendados en Warehouse.'
+answer:
+- a
+- b
+explanation:
+  correct: En Fabric Data Warehouse, `uniqueidentifier` se almacena como binario en Delta Parquet y no se puede leer a través del punto de conexión de análisis SQL, mientras que `datetime2`/`time` admiten hasta 6 dígitos de segundos fraccionarios.
+  wrong:
+    c: El almacenamiento persistente en tabla de `varchar(max)` y `varbinary(max)` está limitado a 16 MB en Fabric Data Warehouse.
+    d: '`nvarchar` y `money` no son tipos de tabla admitidos en Fabric Data Warehouse; use `varchar` y `decimal` en su lugar.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-types
+  title: Data types in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - data types in fabric data warehouse
+  - uniqueidentifier
+  - 6 digits
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - read-only t-sql query surface
+  - delta tables in your lakehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

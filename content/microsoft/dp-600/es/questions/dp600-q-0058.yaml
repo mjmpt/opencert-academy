@@ -1,0 +1,51 @@
+id: dp600-q-0058
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo migra scripts heredados de informes de SQL Server a un Fabric Data Warehouse de Microsoft. Algunas construcciones se implementan correctamente mientras que otras fallan en la validación porque quedan fuera de la superficie T-SQL de Fabric Data Warehouse.
+question: ¿Qué DOS construcciones NO se admiten en Fabric Data Warehouse y deben rediseñarse? (Seleccione dos.)
+options:
+- id: a
+  text: Consultas recursivas (CTE recursivas)
+- id: b
+  text: "Instrucciones `MERGE` para operaciones upsert incrementales"
+- id: c
+  text: Desencadenadores de base de datos y sinónimos
+- id: d
+  text: "Columnas `IDENTITY` en tablas de dimensiones"
+answer:
+- a
+- c
+explanation:
+  correct: Las consultas recursivas (CTE recursivas) y los desencadenadores/sinónimos figuran como no admitidos en la superficie T-SQL de Fabric Data Warehouse, por lo que el recorrido de jerarquías debe trasladarse a ETL/Spark y la lógica de auditoría debe utilizar canalizaciones o procedimientos almacenados.
+  wrong:
+    b: La sintaxis `MERGE` es compatible y está disponible con carácter general en Fabric Data Warehouse.
+    d: Las columnas `IDENTITY` se admiten en Fabric Data Warehouse para la generación de claves subrogadas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - recursive queries
+  - triggers
+  - identity columns
+  - merge syntax
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/data-warehousing
+  title: What is Fabric Data Warehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - t-sql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

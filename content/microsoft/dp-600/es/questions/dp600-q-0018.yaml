@@ -1,0 +1,48 @@
+id: dp600-q-0018
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de datos planea retirar una base de datos externa de SQL Server usada como origen de datos en Microsoft Fabric. Al abrir Impact analysis directamente en ese origen de datos, el panel muestra dos flujos de datos, pero no muestra los modelos semánticos ni los informes de Power BI descendentes.
+question: ¿Cómo debe identificar el ingeniero todos los modelos semánticos e informes descendentes afectados por la retirada de ese origen de datos?
+options:
+- id: a
+  text: Abrir Impact analysis en cada flujo de datos secundario directo e inspeccionar todos los elementos descendentes.
+- id: b
+  text: Habilitar el modo Read Write del punto de conexión XMLA para que Impact analysis se expanda de forma recursiva en los orígenes de datos.
+- id: c
+  text: Pedir a un usuario Viewer que abra Lineage view en el área de trabajo para ver el grafo completo entre áreas de trabajo.
+- id: d
+  text: Aplicar un distintivo de aprobación Certified al origen de datos para habilitar el examen de impacto recursivo.
+answer:
+- a
+explanation:
+  correct: Al inspeccionar un origen de datos externo, Impact analysis muestra únicamente los elementos secundarios directos (un paso hacia abajo). Abrir Impact analysis en cada elemento secundario directo (como los flujos de datos) permite ver todos los modelos semánticos, informes y áreas de trabajo descendentes.
+  wrong:
+    b: El modo del punto de conexión XMLA controla la conectividad de modelos tabulares, no la profundidad de Impact analysis para orígenes de datos.
+    c: Los usuarios Viewer no pueden ver orígenes de datos externos en Lineage view, y Lineage view cubre un área de trabajo en lugar del impacto descendente completo en todo el inquilino.
+    d: Los distintivos de aprobación marcan la calidad de los elementos y no cambian el comportamiento de recorrido de Impact analysis.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for data sources, you can only see direct children
+  - direct children, or all affected downstream items and workspaces
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - every workspace automatically has a lineage view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

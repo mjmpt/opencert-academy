@@ -1,0 +1,49 @@
+id: dp600-q-0057
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica conecta SSMS a un punto de conexión de análisis SQL de Lakehouse e intenta ejecutar una instrucción `DELETE` para eliminar 14 filas de prueba de una tabla Delta creada por un cuaderno de Spark. El comando falla.
+question: ¿Por qué falló la instrucción `DELETE` y cómo debe eliminar esas filas el ingeniero?
+options:
+- id: a
+  text: El punto de conexión de análisis SQL es de solo lectura para los datos de tablas Delta; elimine las filas mediante Spark, Dataflow Gen2 o una canalización contra el Lakehouse.
+- id: b
+  text: SSMS no puede ejecutar DML contra elementos de Fabric; vuelva a ejecutar la instrucción `DELETE` dentro del editor de consultas SQL del portal de Fabric.
+- id: c
+  text: El Lakehouse carece de optimización V-Order; ejecute `OPTIMIZE` en SSMS antes de eliminar filas.
+- id: d
+  text: Solo el editor de consultas visuales admite la eliminación de filas individuales en tablas Delta de Lakehouse.
+answer:
+- a
+explanation:
+  correct: El punto de conexión de análisis SQL expone las tablas Delta de Lakehouse estrictamente como una superficie analítica de solo lectura para consultas T-SQL, vistas, funciones y procedimientos. Las modificaciones de filas deben ejecutarse mediante motores de Lakehouse como cuadernos de Spark, Dataflow Gen2 o canalizaciones.
+  wrong:
+    b: La restricción se aplica al propio punto de conexión de análisis SQL independientemente de la herramienta cliente, por lo que el editor de consultas SQL del portal también bloquea escrituras DML en tablas Delta.
+    c: V-Order afecta la compresión y el rendimiento de lectura de Parquet, no los permisos de escritura DML en un punto de conexión de análisis SQL.
+    d: El editor de consultas visuales es un diseñador de consultas de lectura sin código y no puede eliminar filas Delta.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint
+  title: What is the SQL analytics endpoint for a lakehouse? (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - read-only
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - sql analytics endpoint
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

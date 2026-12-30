@@ -1,0 +1,47 @@
+id: dp600-q-0078
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo de analítica informa los ingresos según un calendario fiscal minorista personalizado 4-4-5 almacenado en una tabla `FiscalDate` que contiene `FiscalPeriod` y una columna entera de ordenación `FiscalPeriodSeq`. Algunas tiendas cierran temporalmente durante periodos fiscales completos, dejando huecos en el historial de ventas. El equipo necesita un promedio móvil de los tres últimos periodos activos por tienda.
+question: ¿Qué enfoque DAX devuelve con precisión el promedio móvil de los últimos tres periodos usando el orden de `FiscalPeriodSeq`?
+options:
+- id: a
+  text: Usar `DATESINPERIOD('FiscalDate'[FiscalPeriod], MAX('FiscalDate'[FiscalPeriod]), -3, MONTH)`.
+- id: b
+  text: Usar `SAMEPERIODLASTYEAR('FiscalDate'[FiscalPeriodSeq])` dentro de `AVERAGEX`.
+- id: c
+  text: Usar `WINDOW(-2, REL, 0, REL, ALLSELECTED('FiscalDate'[FiscalPeriod], 'FiscalDate'[FiscalPeriodSeq]), ORDERBY('FiscalDate'[FiscalPeriodSeq], ASC))` dentro de `AVERAGEX`.
+- id: d
+  text: Usar `OFFSET(-3, ALLSELECTED('FiscalDate'[FiscalPeriod]), ORDERBY('FiscalDate'[FiscalPeriod], ASC))` para devolver las tres filas anteriores.
+answer:
+- c
+explanation:
+  correct: '`WINDOW` devuelve varias filas que abarcan un intervalo relativo o absoluto sobre cualquier relación ordenada, lo que resulta ideal para secuencias fiscales no basadas en calendario gregoriano sin exigir fechas contiguas. Pasar de `-2, REL` a `0, REL` ordenado por `FiscalPeriodSeq` selecciona con precisión el periodo actual y los dos anteriores.'
+  wrong:
+    a: '`DATESINPERIOD` requiere una columna de fecha con fechas de calendario contiguas en lugar de una clave de periodo fiscal personalizada.'
+    b: '`SAMEPERIODLASTYEAR` desplaza una columna de fecha gregoriana un año atrás y no acepta una secuencia entera ni calcula una ventana móvil de tres periodos.'
+    d: '`OFFSET` devuelve una única fila desplazada (o filas empatadas), no un intervalo de tres filas, y ordenar alfabéticamente por texto `FiscalPeriod` rompe el orden cronológico.'
+sources:
+- url: https://learn.microsoft.com/en-us/dax/window-function-dax
+  title: WINDOW function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns multiple rows that are positioned within the given interval
+- url: https://learn.microsoft.com/en-us/dax/offset-function-dax
+  title: OFFSET function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a single row that is positioned either before or after the current row
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

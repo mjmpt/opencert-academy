@@ -1,0 +1,50 @@
+id: dp600-q-0067
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un modelador semántico desea probar una versión revisada de la medida existente `'Sales'[Gross Margin %]` frente a la fórmula actual de producción en todas las categorías de productos antes de guardar el cambio en el modelo semántico de Power BI.
+question: ¿Cuál es el enfoque más limpio al usar la vista de consultas DAX?
+options:
+- id: a
+  text: Sobrescribir primero la medida en el modelo, actualizar todas las tablas y comparar manualmente capturas de pantalla de una matriz del informe.
+- id: b
+  text: Declarar la fórmula candidata dentro de un bloque `DEFINE MEASURE`, comparar ambas en paralelo dentro de `EVALUATE SUMMARIZECOLUMNS(...)` y actualizar el modelo solo después de conciliar los valores.
+- id: c
+  text: Crear una tabla calculada con filas de hechos duplicadas para cada categoría de producto y ejecutar una consulta SQL contra ella.
+- id: d
+  text: Ejecutar `EVALUATE [Gross Margin %]` directamente sin ningún constructor de tabla ni bloque `DEFINE`.
+answer:
+- b
+explanation:
+  correct: Un bloque `DEFINE MEASURE` con ámbito de consulta permite probar la lógica DAX candidata sin modificar el modelo activo hasta verificarla, y `SUMMARIZECOLUMNS` muestra la salida actual y la candidata juntas para una conciliación exacta a nivel de fila.
+  wrong:
+    a: Modificar la medida de producción antes de validarla puede dañar informes activos y no requiere actualizar tablas.
+    c: Duplicar filas de hechos en una tabla calculada desperdicia memoria y no compara la sintaxis de la medida candidata frente a la de producción.
+    d: '`EVALUATE` requiere una expresión de tabla, por lo que pasar un nombre de medida escalar sin envolver produce un error de sintaxis.'
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view
+  title: Work with DAX query view (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax query view
+  - define statement
+  - evaluate statement
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries reference (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - evaluate
+  - define
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

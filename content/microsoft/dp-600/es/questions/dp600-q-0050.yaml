@@ -1,0 +1,49 @@
+id: dp600-q-0050
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una tabla de resumen almacena `avg_order_value` por tienda para un minorista donde los quioscos pequeños promedian 20 pedidos diarios y las tiendas insignia promedian 8,000 pedidos diarios. Un director regional promedia `avg_order_value` entre todas las tiendas y reporta una cifra regional inexacta.
+question: ¿Cómo debe rediseñar la tabla de resumen el ingeniero de analítica?
+options:
+- id: a
+  text: Almacenar componentes aditivos (`total_order_revenue` y `order_count`) y calcular `SUM(total_order_revenue) / SUM(order_count)` en tiempo de consulta.
+- id: b
+  text: Reemplazar `avg_order_value` por `AVG(avg_order_value)` dentro de una vista estándar.
+- id: c
+  text: Redondear `avg_order_value` al entero más cercano antes de almacenarlo.
+- id: d
+  text: Usar `DISTINCT` sobre `avg_order_value` antes de promediar.
+answer:
+- a
+explanation:
+  correct: Los promedios no son aditivos entre grupos de tamaño desigual. Persistir numeradores y denominadores aditivos (`total_order_revenue`, `order_count`) permite calcular razones ponderadas precisas en cualquier nivel de agregación.
+  wrong:
+    b: Promediar promedios precalculados pondera por igual a los quioscos pequeños y a las grandes tiendas insignia, manteniendo el error matemático.
+    c: Redondear introduce un sesgo adicional sin corregir el problema de ponderación.
+    d: Aplicar `DISTINCT` descarta tiendas válidas que coinciden en tener promedios idénticos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-overview
+  title: Dimensional modeling in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - dimensional modeling
+  - star schema
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
+  title: Understand star schema and the importance for Power BI (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - star schema
+  - fact tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

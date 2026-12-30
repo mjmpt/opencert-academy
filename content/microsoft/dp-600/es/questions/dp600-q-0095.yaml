@@ -1,0 +1,49 @@
+id: dp600-q-0095
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Tras habilitar la actualización incremental (`Archive: 3 Years`, `Refresh: 10 Days`) en una tabla Import que extrae datos de SQL Server, un ingeniero nota que las actualizaciones programadas tardan *más* que antes. Mientras tanto, el equipo desea habilitar **Detectar cambios de datos** (`Detect data changes`) para omitir las particiones dentro de la ventana de 10 días cuando las filas de origen no hayan sido modificadas."
+question: ¿Cuál es la causa más probable de la actualización más lenta y qué columna debe seleccionarse para **Detectar cambios de datos** (`Detect data changes`)?
+options:
+- id: a
+  text: El plegado de consultas se rompió antes del paso de filtro `RangeStart`/`RangeEnd`, lo que provoca que se descargue la tabla completa para cada partición; configure **Detectar cambios de datos** utilizando una columna independiente de marca de tiempo de modificación (como `LastModifiedDateTime`).
+- id: b
+  text: Se habilitó el formato de almacenamiento de modelo semántico grande; configure **Detectar cambios de datos** utilizando exactamente la misma columna `OrderDate` vinculada a `RangeStart`/`RangeEnd`.
+- id: c
+  text: La ventana móvil de actualización es demasiado pequeña (10 días); configure **Detectar cambios de datos** en una clave principal entera `OrderID`.
+- id: d
+  text: SQL Server no admite plegado de consultas; deshabilite el filtrado de `RangeEnd` en Power Query para que Power BI lo gestione únicamente en VertiPaq.
+answer:
+- a
+explanation:
+  correct: Si un paso de Power Query no plegable rompe el plegado de consultas antes del filtro `RangeStart`/`RangeEnd`, Power BI descarga toda la tabla de 3 años desde SQL Server para *cada* partición y filtra localmente, haciendo la actualización mucho más lenta que una actualización completa. Para **Detectar cambios de datos** (`Detect data changes`), seleccione una columna independiente de auditoría de fecha y hora (`LastModifiedDateTime`) distinta de la columna clave de partición para que Power BI pueda detectar ediciones mediante `MAX(LastModifiedDateTime)`.
+  wrong:
+    b: El formato de almacenamiento de modelo semántico grande mejora el rendimiento de la actualización incremental en lugar de ralentizarlo, y reutilizar la columna de partición (`OrderDate`) no permite detectar modificaciones en filas existentes dentro de una partición.
+    c: Una ventana de actualización de 10 días es eficiente, y **Detectar cambios de datos** requiere una columna de fecha y hora, no una clave principal entera.
+    d: SQL Server admite completamente el plegado de consultas, y eliminar `RangeEnd` rompe el particionamiento de la actualización incremental.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview
+  title: Configure incremental refresh and real-time data for Power BI semantic models (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - detect data changes
+  - select a date/time column used to identify and refresh
+- url: https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure
+  title: Configure incremental refresh and real-time data (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - rangestart
+  - rangeend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

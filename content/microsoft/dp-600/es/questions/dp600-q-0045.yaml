@@ -1,0 +1,50 @@
+---
+id: dp600-q-0045
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un ingeniero crea `gold.FactSales` en Fabric Data Warehouse con `PRIMARY KEY NOT ENFORCED (sales_line_id)`. Posteriormente, un error en una canalización ejecuta dos veces el mismo lote diario `INSERT INTO gold.FactSales SELECT ...`.
+question: ¿Qué sucede cuando se ejecuta el segundo lote idéntico?
+options:
+- id: a
+  text: Fabric Data Warehouse revierte la segunda inserción con un error de infracción de clave principal.
+- id: b
+  text: Las filas duplicadas se insertan silenciosamente porque las restricciones `PRIMARY KEY` son únicamente metadatos `NOT ENFORCED`.
+- id: c
+  text: El warehouse convierte automáticamente la instrucción `INSERT` en una actualización/inserción `MERGE`.
+- id: d
+  text: La tabla cambia automáticamente a modo de solo lectura hasta que se eliminen los duplicados.
+answer:
+- b
+explanation:
+  correct: Fabric Data Warehouse acepta restricciones PRIMARY KEY, UNIQUE y FOREIGN KEY únicamente con `NOT ENFORCED`. La unicidad no se bloquea al escribir y debe aplicarse mediante lógica ETL (como MERGE o eliminación e inserción transaccional).
+  wrong:
+    a: Debido a que las restricciones son NOT ENFORCED, el motor no produce un error de infracción de clave principal.
+    c: INSERT no se convierte implícitamente en MERGE.
+    d: Fabric no bloquea ni cambia las tablas a solo lectura ante inserciones duplicadas.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - not enforced
+  - primary key
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/ingest-data-tsql
+  title: Ingest data into your Warehouse using Transact-SQL (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - insert ... select
+  - merge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

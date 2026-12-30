@@ -1,0 +1,49 @@
+id: dp600-q-0060
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica consulta una tabla `dbo.fact_orders` de Fabric Data Warehouse que contiene 3,500 millones de filas. Algunas entradas de `OrderId` se ingirieron dos veces con diferentes marcas de tiempo `LoadedAtUtc`, y los totales de ingresos posteriores deben contar únicamente la versión más reciente de cada pedido.
+question: ¿Qué patrón T-SQL deduplica de manera confiable `fact_orders` antes de sumar `NetAmount` y evita un desbordamiento de entero en el recuento de filas?
+options:
+- id: a
+  text: Usar `SELECT DISTINCT OrderId, NetAmount, LoadedAtUtc` y envolver el conteo con `COUNT(*)`.
+- id: b
+  text: Calcular `ROW_NUMBER() OVER (PARTITION BY OrderId ORDER BY LoadedAtUtc DESC) AS rn` en una CTE, filtrar `WHERE rn = 1` y usar `COUNT_BIG(*)`.
+- id: c
+  text: Aplicar `SET ROWCOUNT 1` antes de consultar `dbo.fact_orders` agrupada por `OrderId`.
+- id: d
+  text: Agregar un desencadenador `AFTER INSERT` que elimine las filas duplicadas cada vez que lleguen nuevos pedidos.
+answer:
+- b
+explanation:
+  correct: Particionar por `OrderId` y ordenar por `LoadedAtUtc DESC` con `ROW_NUMBER()` asigna `rn = 1` estrictamente a la fila más reciente por pedido. Filtrar `WHERE rn = 1` elimina los duplicados antes de sumar, y `COUNT_BIG(*)` evita el desbordamiento de `INT` de 32 bits por encima de 2,140 millones de filas.
+  wrong:
+    a: '`SELECT DISTINCT` sobre `LoadedAtUtc` conserva varias filas cuando las marcas de tiempo difieren, y `COUNT(*)` devuelve `INT`, lo que se desborda con 3,500 millones de filas.'
+    c: '`SET ROWCOUNT` no se admite en Fabric Data Warehouse y, de todos modos, no deduplicaría por `OrderId`.'
+    d: Los desencadenadores no se admiten en Fabric Data Warehouse.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - set rowcount
+  - triggers
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/query-warehouse
+  title: Query the warehouse or SQL analytics endpoint (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - warehouse
+  - sql analytics endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

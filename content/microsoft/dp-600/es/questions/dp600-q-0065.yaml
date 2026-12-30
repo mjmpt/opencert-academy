@@ -1,0 +1,49 @@
+id: dp600-q-0065
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica trabaja dentro de un área de trabajo de Fabric supervisando la telemetría de aplicaciones almacenada en una base de datos KQL de Eventhouse junto con registros de errores almacenados en un área de trabajo de Azure Monitor Log Analytics.
+question: ¿Qué elemento de Fabric Real-Time Intelligence permite al ingeniero ejecutar consultas KQL entre servicios tanto en el Eventhouse como en el área de trabajo de Azure Monitor Log Analytics?
+options:
+- id: a
+  text: Editor de consultas visuales (`Visual query editor`)
+- id: b
+  text: Conjunto de consultas KQL (`KQL queryset`)
+- id: c
+  text: Punto de conexión XMLA del modelo semántico (`Semantic model XMLA endpoint`)
+- id: d
+  text: Vista de consultas DAX (`DAX query view`)
+answer:
+- b
+explanation:
+  correct: Un conjunto de consultas KQL (`KQL queryset`) en Fabric Real-Time Intelligence ejecuta consultas KQL en bases de datos Eventhouse/KQL y admite directamente consultas entre servicios en áreas de trabajo de Azure Monitor Log Analytics y recursos de Application Insights.
+  wrong:
+    a: El editor de consultas visuales se conecta a Fabric Warehouses, puntos de conexión de análisis SQL y bases de datos reflejadas mediante la vista de diagrama de Power Query, no a Azure Monitor Log Analytics.
+    c: El punto de conexión XMLA atiende consultas y administración de metadatos de modelos semánticos de Power BI, no consultas KQL entre servicios.
+    d: La vista de consultas DAX ejecuta consultas DAX contra un modelo semántico de Power BI, no contra Azure Monitor Log Analytics.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/kusto-query-set
+  title: Query data in a KQL queryset (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kql queryset
+  - cross-service queries
+  - azure monitor log analytics
+- url: https://learn.microsoft.com/en-us/kusto/query/
+  title: Kusto Query Language overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - kusto query language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

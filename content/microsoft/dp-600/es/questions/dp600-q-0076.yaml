@@ -1,0 +1,50 @@
+id: dp600-q-0076
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un ingeniero de analítica optimiza un modelo semántico DirectQuery lento cuya tabla `dim_product` se conecta `1:*` con `fact_sales` sobre una base de datos Azure SQL que aplica restricciones de clave externa que garantizan cero filas `ProductKey` huérfanas. Mientras tanto, otro modelador informa que habilitar el filtrado cruzado `Both` entre dos tablas de hechos provocó que Power BI marcara una relación como inactiva.
+question: ¿Qué afirmación explica correctamente ambas situaciones?
+options:
+- id: a
+  text: Habilitar Asumir integridad referencial (`Assume referential integrity`) en la relación DirectQuery `1:*` cambia las uniones SQL a `INNER JOIN` para acelerar las consultas; Power BI marcó la segunda relación como inactiva porque el filtrado bidireccional creó rutas de filtro ambiguas en competencia.
+- id: b
+  text: Habilitar Asumir integridad referencial solo acelera los modelos Import; Power BI marcó la relación como inactiva porque DirectQuery solo permite una tabla por modelo.
+- id: c
+  text: Habilitar Asumir integridad referencial agrega automáticamente una fila virtual `(Blank)` para claves huérfanas; Power BI marcó la relación como inactiva porque la dirección `Single` no es válida en esquemas en estrella.
+- id: d
+  text: Habilitar Asumir integridad referencial convierte relaciones `1:*` en `*:*`; Power BI marcó la relación como inactiva porque `dim_product` carece de clave subrogada.
+answer:
+- a
+explanation:
+  correct: En relaciones DirectQuery `1:*` o `1:1` con integridad aplicada en el origen, Asumir integridad referencial permite al motor emitir `INNER JOIN` en lugar de `LEFT OUTER JOIN`. Power BI requiere propagación de filtros determinista y marca una relación como inactiva cuando los vínculos bidireccionales introducen rutas ambiguas en competencia entre tablas.
+  wrong:
+    b: Asumir integridad referencial es una configuración exclusivamente de DirectQuery, no de Import, y DirectQuery admite esquemas en estrella de varias tablas.
+    c: En realidad, Asumir integridad referencial suprime la tolerancia de filas en blanco al usar `INNER JOIN` (descartando claves sin coincidencia si existieran), y el filtrado cruzado `Single` es el valor predeterminado recomendado en esquemas en estrella.
+    d: Asumir integridad referencial nunca cambia la cardinalidad a `*:*`, y las relaciones inactivas se activan por rutas múltiples o ambiguas, no por la falta de claves subrogadas.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - active
+  - cardinality
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bi-directional
+  - bridging table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

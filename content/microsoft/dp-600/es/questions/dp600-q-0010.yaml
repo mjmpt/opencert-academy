@@ -1,0 +1,47 @@
+id: dp600-q-0010
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids: [dp600-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Una organización configura etiquetas de confidencialidad de Microsoft Purview Information Protection en Microsoft Fabric. Los propietarios de datos desean que las etiquetas de confidencialidad se apliquen automáticamente a los elementos de Fabric cuando ingieren datos desde un origen de datos externo ya etiquetado.
+question: ¿Qué tipo de elemento de Fabric admite actualmente la herencia automática de etiquetas de confidencialidad directamente desde orígenes de datos externos?
+options:
+- id: a
+  text: Solo lakehouses
+- id: b
+  text: Solo modelos semánticos de Power BI
+- id: c
+  text: Solo canalizaciones de Fabric Data Factory
+- id: d
+  text: Solo bases de datos KQL
+answer:
+- b
+explanation:
+  correct: Aunque la herencia descendente propaga etiquetas desde elementos etiquetados de Fabric hacia elementos secundarios dependientes en todo Fabric, la herencia automática directamente desde orígenes de datos externos etiquetados actualmente solo se admite para modelos semánticos de Power BI (que luego propagan las etiquetas en sentido descendente a sus elementos secundarios).
+  wrong:
+    a: Los lakehouses participan en la herencia descendente dentro de Fabric, no en la herencia directa desde orígenes de datos externos.
+    c: Las canalizaciones de Data Factory actualmente no admiten la herencia automática de etiquetas de confidencialidad desde orígenes externos.
+    d: Las bases de datos KQL actualmente no figuran como compatibles con la herencia directa desde orígenes de datos externos etiquetados.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/information-protection
+  title: Information protection in Microsoft Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - inheritance from data sources
+  - currently supported for power bi semantic models only
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - govern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: dp600-q-0086
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un desarrollador escribió una medida sobre una tabla Import `Sales` de 70 millones de filas como `CALCULATE([Total Sales], FILTER('Sales', 'Sales'[DiscountPct] > 0.2))`. La medida se ejecuta lentamente e invalida inesperadamente una segmentación activa en `Product[Color]`.
+question: ¿Qué reescritura maximiza la eficiencia del Storage Engine conservando las segmentaciones existentes en la misma columna y en tablas relacionadas?
+options:
+- id: a
+  text: '`CALCULATE([Total Sales], FILTER(ALL(''Sales''), ''Sales''[DiscountPct] > 0.2))`'
+- id: b
+  text: '`CALCULATE([Total Sales], KEEPFILTERS(''Sales''[DiscountPct] > 0.2))`'
+- id: c
+  text: '`SUMX(FILTER(''Sales'', ''Sales''[DiscountPct] > 0.2), [Total Sales])`'
+- id: d
+  text: '`CALCULATE([Total Sales], ''Sales''[DiscountPct] > 0.2, REMOVEFILTERS(''Product''))`'
+answer:
+- b
+explanation:
+  correct: Reemplazar un argumento de tabla completa `FILTER('Sales', ...)` por un predicado booleano directo de columna envuelto en `KEEPFILTERS('Sales'[DiscountPct] > 0.2)` evita expandir toda la tabla de hechos (y sus tablas de dimensiones relacionadas), escanea únicamente un diccionario de columna comprimido en el Storage Engine y se interseca limpiamente con cualquier segmentación existente.
+  wrong:
+    a: Pasar `FILTER(ALL('Sales'), ...)` sigue iterando toda la tabla de hechos expandida y borra todos los filtros existentes en `'Sales'` y en las dimensiones relacionadas.
+    c: Envolver `[Total Sales]` dentro de `SUMX(FILTER('Sales', ...))` fuerza una transición de contexto fila por fila a lo largo de millones de filas y degrada gravemente el rendimiento.
+    d: Agregar `REMOVEFILTERS('Product')` borra explícitamente la segmentación de `Product[Color]` del usuario en lugar de conservarla.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-avoid-avoid-filter-as-filter-argument
+  title: Avoid using FILTER as a filter argument (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - avoid using filter as a filter argument
+- url: https://learn.microsoft.com/en-us/dax/filter-function-dax
+  title: FILTER function (DAX) (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - returns a table that represents a subset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

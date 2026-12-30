@@ -1,0 +1,50 @@
+id: dp600-q-0075
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un modelo semántico bancario tiene `dim_customer` (`CustomerKey` único), `dim_account` (`AccountKey` único) y `fact_balances` (con referencia a `AccountKey`). Debido a que los clientes comparten cuentas conjuntas, un cliente puede poseer varias cuentas y una cuenta puede pertenecer a varios clientes.
+question: ¿Qué patrón de esquema resuelve limpiamente este escenario de dimensión de varios a varios manteniendo los totales generales deduplicados por cuenta?
+options:
+- id: a
+  text: Insertar una tabla puente (de hechos sin hechos) que almacene pares únicos `(CustomerKey, AccountKey)` entre `dim_customer` y `dim_account`, y permitir la propagación de filtros hacia `dim_account` mediante filtrado bidireccional en el tramo puente a cuenta (o `CROSSFILTER` en DAX).
+- id: b
+  text: Agregar diez columnas que admitan valores nulos (`Owner1Key` a `Owner10Key`) dentro de `fact_balances` y dejarlas sin relacionar con `dim_customer`.
+- id: c
+  text: Combinar `dim_customer` directamente en `fact_balances` como una tabla plana para que cada saldo de cuenta conjunta se repita una vez por propietario dentro de `fact_balances`.
+- id: d
+  text: Habilitar Asumir integridad referencial (`Assume referential integrity`) en una relación Import `*:*` directamente entre `dim_customer` y `fact_balances`.
+answer:
+- a
+explanation:
+  correct: Una tabla puente (hechos sin hechos) almacena cada asociación válida `(CustomerKey, AccountKey)` conservando claves únicas en ambas dimensiones y manteniendo `fact_balances` con una fila por evento de saldo de cuenta, de modo que los totales generales se deduplican con precisión entre cuentas distintas.
+  wrong:
+    b: Las columnas fijas de propietarios no escalan limpiamente, fallan cuando las cuentas superan los diez propietarios y pierden el filtrado relacional desde `dim_customer`.
+    c: Repetir las filas de saldo dentro de `fact_balances` por propietario provoca que los totales generales cuenten dos veces las cuentas conjuntas a menos que se deduplicen cuidadosamente en todas partes.
+    d: Asumir integridad referencial solo se admite en relaciones DirectQuery `1:*` y `1:1`, no en vínculos Import ni `*:*`.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many
+  title: Many-to-many relationship guidance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - bridging table
+  - factless fact table
+  - bi-directional
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand
+  title: Model relationships in Power BI Desktop (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - assume referential integrity
+  - cardinality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

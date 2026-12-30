@@ -1,0 +1,47 @@
+id: dp600-q-0084
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Ejecuta el Analizador de rendimiento (`Performance Analyzer`) en Power BI Desktop sobre una página lenta del informe que contiene 26 objetos visuales. Un objeto visual de tabla informa `DAX query: 180 ms`, `Visual display: 120 ms` y `Other: 4,900 ms`."
+question: ¿Qué indica la duración elevada de `Other` y cuál es la primera medida correctiva más efectiva?
+options:
+- id: a
+  text: A la consulta DAX del objeto visual le falta una llamada a `REMOVEFILTERS`; reescriba sus medidas de inmediato.
+- id: b
+  text: El objeto visual esperó en cola detrás de otros objetos visuales de la página que competían por hilos de ejecución; reduzca o consolide la cantidad de objetos visuales en la página.
+- id: c
+  text: El navegador no pudo almacenar en caché el archivo JSON del tema visual; deshabilite los temas personalizados del informe.
+- id: d
+  text: El modelo semántico superó el límite de 10 GB del formato de almacenamiento estándar; mueva el informe a un informe paginado (`Paginated Report`).
+answer:
+- b
+explanation:
+  correct: En el Analizador de rendimiento (`Performance Analyzer`), la categoría `Other` registra el tiempo que el objeto visual pasó esperando mientras otros objetos visuales ejecutaban consultas u ocupaban hilos, además de la preparación en segundo plano. Un valor de 4.9 segundos en `Other` en una página de 26 objetos visuales apunta claramente a contención visual a nivel de página, que se corrige mejor consolidando tarjetas, eliminando objetos visuales innecesarios y moviendo detalles secundarios a páginas de obtención de detalles (`drill-through`).
+  wrong:
+    a: La consulta DAX en sí finalizó en solo 180 ms, por lo que reescribir su medida por sí sola no eliminará la espera en cola de 4.9 segundos.
+    c: La carga del JSON del tema del informe es insignificante y no provoca esperas `Other` de varios segundos por objeto visual.
+    d: Las categorías de tiempo del Analizador de rendimiento diagnostican contención en la ejecución visual, no un incumplimiento del límite de almacenamiento de 10 GB.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer
+  title: Use Performance Analyzer to examine report performance (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use performance analyzer to examine report performance
+- url: https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization
+  title: Optimization guide for Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - optimization guide for power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

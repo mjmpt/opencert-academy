@@ -1,0 +1,48 @@
+id: dp600-q-0019
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un analista financiero asignado al rol Viewer abre Lineage view en un área de trabajo de Fabric para auditar qué servidores SQL externos ascendentes alimentan el modelo semántico de informes mensuales. Aparecen los informes y el modelo semántico, pero faltan los orígenes de datos externos.
+question: ¿Por qué se ocultan los orígenes de datos externos a este analista en Lineage view?
+options:
+- id: a
+  text: Lineage view nunca muestra orígenes de datos para ningún rol de área de trabajo en Fabric.
+- id: b
+  text: Los usuarios asignados al rol Viewer no pueden ver los orígenes de datos en Lineage view.
+- id: c
+  text: Los orígenes de datos aparecen solo después de que un área de trabajo se conecta a un repositorio Git.
+- id: d
+  text: Los orígenes de datos externos aparecen solo si el modelo semántico tiene un distintivo de aprobación Master data.
+answer:
+- b
+explanation:
+  correct: Cualquier usuario con un rol de área de trabajo puede abrir Lineage view para inspeccionar elementos dentro del área de trabajo, pero Fabric oculta intencionadamente los orígenes de datos externos a los usuarios asignados al rol Viewer.
+  wrong:
+    a: Los roles superiores (Contributor, Member y Admin) sí ven los orígenes de datos ascendentes un nivel fuera del área de trabajo en Lineage view.
+    c: Cada área de trabajo de Fabric tiene automáticamente una vista Lineage view independientemente del estado de integración con Git.
+    d: Los distintivos de aprobación no controlan la visibilidad de los orígenes de datos externos en Lineage view.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/lineage
+  title: Lineage in Fabric (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - users with the viewer role won't see data sources
+  - upstream connections outside the workspace, one level up
+- url: https://learn.microsoft.com/en-us/fabric/governance/impact-analysis
+  title: Impact analysis (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - connection string used to connect to the data source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

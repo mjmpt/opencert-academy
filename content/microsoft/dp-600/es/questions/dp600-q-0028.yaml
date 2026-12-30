@@ -1,0 +1,50 @@
+---
+id: dp600-q-0028
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un equipo de cadena de suministro quiere que una canalización de Fabric se ejecute inmediatamente cada vez que un proveedor externo cargue un nuevo archivo Parquet en una carpeta Files de OneLake, en lugar de ejecutarse con una programación de sondeo cada 10 minutos.
+question: ¿Qué capacidad proporciona la secuencia nativa de eventos de creación de archivos dentro de Fabric sin código de sondeo personalizado?
+options:
+- id: a
+  text: Eventos de OneLake listados en Microsoft sources dentro de Real-Time hub
+- id: b
+  text: Distintivos de aprobación en la pestaña Govern de OneLake catalog
+- id: c
+  text: Un Dataflow Gen2 programado cada minuto
+- id: d
+  text: Sondeo T-SQL entre bases de datos en un procedimiento almacenado de Warehouse
+answer:
+- a
+explanation:
+  correct: Real-Time hub muestra automáticamente orígenes propios de Microsoft, incluidos los eventos de OneLake (como archivo creado, renombrado o eliminado), lo que habilita desencadenadores de canalización controlados por eventos.
+  wrong:
+    b: Las aprobaciones etiquetan elementos confiables para gobernanza y no emiten eventos de llegada de archivos.
+    c: Un flujo de datos programado cada minuto sigue realizando sondeos innecesarios y desperdicia unidades de capacidad.
+    d: Un procedimiento almacenado programado o en bucle para sondear el almacenamiento no ofrece activación nativa basada en eventos.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/real-time-hub/real-time-hub-overview
+  title: Introduction to Fabric Real-Time hub (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time hub is the central place for all streaming data
+  - single, tenant-wide, unified, logical place
+- url: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview
+  title: What is Real-Time Intelligence? (Microsoft Learn)
+  checked: '2026-12-30'
+  expect:
+  - real-time intelligence
+  - real-time hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: dp600-q-0011
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un equipo de gobernanza quiere designar un lakehouse que contiene códigos de producto autorizados y listas de clientes como la fuente única de verdad de la organización, de modo que los analistas lo reconozcan de inmediato en OneLake catalog.
+question: ¿Qué distintivo de aprobación debe aplicar un revisor autorizado por el administrador a ese lakehouse?
+options:
+- id: a
+  text: Promoted
+- id: b
+  text: Master data
+- id: c
+  text: Confidential
+- id: d
+  text: Verified dashboard
+answer:
+- b
+explanation:
+  correct: El distintivo de aprobación Master data se aplica exclusivamente a elementos que contienen datos (como lakehouses y modelos semánticos) e identifica entidades principales de la organización como fuente única de verdad, por ejemplo códigos de producto o listas de clientes. Solo los usuarios designados por un administrador de Fabric pueden aplicarlo.
+  wrong:
+    a: Promoted indica que un creador considera un elemento listo para compartir y reutilizar, no una fuente de datos maestros principal revisada por el administrador.
+    c: Confidential es una etiqueta de confidencialidad de Microsoft Purview para la protección de la información, no un distintivo de aprobación.
+    d: Verified dashboard no es un distintivo de aprobación de Fabric, y los paneles de Power BI no se pueden aprobar como Promoted ni Certified.
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview
+  title: Endorsement overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - only users specified by the fabric administrator can label data items as master data
+  - three endorsement badges
+- url: https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview
+  title: OneLake catalog overview (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - explore, govern, and secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

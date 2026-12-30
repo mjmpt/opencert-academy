@@ -1,0 +1,47 @@
+id: dp600-q-0088
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Server Timings para una matriz lenta que desglosa 2,500 SKU en 400 tiendas revela dos problemas en una medida escrita como `SUMX('Sales', IF('Sales'[Channel] = "Online", 'Sales'[Amount] * 0.95, 'Sales'[Amount])) + 0`. Aparecen varias anotaciones `CallbackDataID` en el plan de consulta del Storage Engine y la memoria aumenta bruscamente durante la representación visual.
+question: ¿Qué refactorización combinada elimina tanto las devoluciones de llamada `CallbackDataID` como la explosión innecesaria de celdas en la matriz?
+options:
+- id: a
+  text: Reemplazar `IF` por `SWITCH` dentro de `SUMX` y reemplazar `+ 0` por `COALESCE(..., 0)`.
+- id: b
+  text: Dividir la medida en dos variables puras del Storage Engine `CALCULATE(SUM('Sales'[Amount]), KEEPFILTERS(...))` combinadas tras la agregación, y eliminar `+ 0` para que las combinaciones vacías permanezcan como `BLANK()`.
+- id: c
+  text: Envolver toda la expresión `SUMX` dentro de `FILTER('Sales', ...)` y mantener `+ 0` para estabilizar los conteos de filas.
+- id: d
+  text: Convertir `'Sales'[Amount]` en una columna calculada y agregar `DISTINCTCOUNT('Sales'[Channel])` a la expresión de retorno externa.
+answer:
+- b
+explanation:
+  correct: Mover la ramificación condicional fuera del `SUMX` a nivel de fila hacia dos variables independientes `CALCULATE(SUM(...), KEEPFILTERS(...))` permite que el Storage Engine paralelo calcule cada segmento de forma nativa sin provocar devoluciones de llamada de un solo hilo del Formula Engine (`CallbackDataID`). Eliminar `+ 0` restaura la optimización no vacía de VertiPaq para omitir pares `(SKU, Store)` vacíos en lugar de materializar 1,000,000 de celdas.
+  wrong:
+    a: '`SWITCH` dentro de `SUMX` sigue provocando devoluciones de llamada del Formula Engine a nivel de fila, y `COALESCE(..., 0)` presenta el mismo problema de explosión de celdas no vacías que `+ 0`.'
+    c: Envolver con `FILTER('Sales', ...)` añade sobrecarga por materialización de tabla expandida mientras `+ 0` sigue forzando la generación de celdas vacías.
+    d: Mover el cálculo a una columna calculada desperdicia RAM sin resolver la explosión de la matriz dispersa causada por `+ 0`, y `DISTINCTCOUNT` añade un trabajo de deduplicación no relacionado.
+sources:
+- url: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables
+  title: Use variables to improve your DAX formulas (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - use variables to improve your dax formulas
+- url: https://learn.microsoft.com/en-us/dax/dax-queries
+  title: DAX queries (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - dax queries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+id: dp600-q-0059
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: Un trabajo ETL se ejecutó a las 09:00 UTC y sobrescribió accidentalmente valores en `dbo.dimension_customer` dentro de un Fabric Data Warehouse. Finanzas desea inspeccionar la tabla exactamente como existía a las 08:30 UTC sin restaurar una copia de seguridad de base de datos independiente.
+question: ¿Qué consulta T-SQL recupera el estado histórico de `dbo.dimension_customer` a las 08:30 UTC del 31 de marzo de 2026?
+options:
+- id: a
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (FOR TIMESTAMP AS OF '2026-03-31T08:30:00.000');`"
+- id: b
+  text: "`SELECT * FROM dbo.dimension_customer WHERE UpdatedAt <= '2026-03-31T08:30:00.000' WITH NOLOCK;`"
+- id: c
+  text: "`SELECT * FROM dbo.dimension_customer FOR SYSTEM_TIME ALL;`"
+- id: d
+  text: "`SELECT * FROM dbo.dimension_customer OPTION (SNAPSHOT_RESTORE = '2026-03-31T08:30:00');`"
+answer:
+- a
+explanation:
+  correct: Fabric Data Warehouse admite viaje en el tiempo a nivel de instrucción mediante la sugerencia de consulta `OPTION (FOR TIMESTAMP AS OF 'YYYY-MM-DDTHH:MM:SS[.fff]')` interpretada en UTC.
+  wrong:
+    b: Un filtro `WHERE UpdatedAt <= ...` sigue leyendo la última versión confirmada, donde las filas sobrescritas ya contienen los valores erróneos.
+    c: '`FOR SYSTEM_TIME ALL` es sintaxis de tablas temporales de SQL Server y no la sintaxis de viaje en el tiempo Delta de Fabric Data Warehouse.'
+    d: '`SNAPSHOT_RESTORE` no es una sugerencia de consulta T-SQL válida en Fabric Data Warehouse.'
+sources:
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/time-travel
+  title: Time travel in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - for timestamp as of
+  - utc
+- url: https://learn.microsoft.com/en-us/fabric/data-warehouse/tsql-surface-area
+  title: T-SQL surface area in Fabric Data Warehouse (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - t-sql surface area
+  - warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

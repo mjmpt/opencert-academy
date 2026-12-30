@@ -1,0 +1,47 @@
+id: dp600-q-0081
+exam: dp-600
+exam_version: skills measured as of October 19, 2026
+objective_ids:
+- dp600-3.1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un modelo multinacional de ventas muestra `[Total Revenue]` mediante una cadena de formato dinámico que cambia los símbolos de moneda (`$`, `€`, `¥`) según una segmentación de moneda. El modelo también incluye un grupo de cálculo `Time Intelligence` con un elemento de cálculo `YoY %` que define su propia expresión de cadena de formato.
+question: ¿Qué dos afirmaciones describen con precisión cómo se comportan las cadenas de formato dinámico en este modelo semántico? (Elija dos.)
+options:
+- id: a
+  text: La expresión DAX de cadena de formato dinámico debe devolver una cadena de patrón de formato (como `"$#,0.0"`), manteniendo numérico el valor subyacente de la medida para la ordenación y los cálculos.
+- id: b
+  text: Envolver la expresión devuelta en `FORMAT(SELECTEDMEASURE(), "$#,0")` convierte la medida en texto conservando la ordenación numérica del eje del gráfico.
+- id: c
+  text: Cuando tanto una medida como un elemento de cálculo activo definen una cadena de formato dinámico, la cadena de formato del elemento de cálculo prevalece sobre la de la medida a menos que incorpore explícitamente `SELECTEDMEASUREFORMATSTRING()`.
+- id: d
+  text: Las cadenas de formato dinámico modifican los datos físicos almacenados dentro de los diccionarios de columnas de VertiPaq durante la actualización programada.
+answer:
+- a
+- c
+explanation:
+  correct: Las cadenas de formato dinámico evalúan una expresión DAX que devuelve una cadena de texto con el patrón de formato (no un valor ya formateado), manteniendo el valor subyacente de la medida como numérico para gráficos, ordenación y cálculos posteriores. Además, la propiedad `formatStringDefinition` de un elemento de cálculo activo invalida la cadena de formato de la medida a menos que el elemento de cálculo devuelva o haga referencia a `SELECTEDMEASUREFORMATSTRING()`.
+  wrong:
+    b: Usar `FORMAT()` dentro de una medida devuelve una cadena de texto en lugar de un valor numérico, lo que rompe la escala numérica del eje y la ordenación; las cadenas de formato dinámico deben devolver una cadena de patrón, no la salida de `FORMAT()`.
+    d: Las cadenas de formato dinámico se aplican exclusivamente en el momento de mostrar la consulta y nunca reescriben los diccionarios de columnas ni los datos almacenados en VertiPaq.
+sources:
+- url: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-dynamic-format-strings
+  title: Create dynamic format strings for measures (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create dynamic format strings for measures
+- url: https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups
+  title: Create calculation groups in Power BI (Microsoft Learn)
+  checked: 2026-12-30
+  expect:
+  - create calculation groups in power bi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
