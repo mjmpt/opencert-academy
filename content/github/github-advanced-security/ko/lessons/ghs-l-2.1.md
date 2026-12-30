@@ -68,7 +68,7 @@ gh api --paginate orgs/octo-platform/repos \
 
 `orgs/{org}/repos`를 쿼리할 때 `.archived == false`로 필터링하면 수정 목록을 활성 개발 리포지토리에 집중시킬 수 있지만, 보관된 리포지토리가 살아 있는 프로덕션 자격 증명을 보유하고 있다면 마이그레이션 중에 한 번 스캔해야 합니다.
 
-:::predict 확인 전에 예측해 보기: 조직이 Secret Protection을 활성화하는 사용자 지정 보안 구성을 만들고 새 프라이빗 리포지토리의 기본값으로 설정했지만 **Non-provider patterns**는 `Not set`으로 두었습니다. 개발자가 새로 생성된 프라이빗 리포지토리에 접두사가 없는 RSA 프라이빗 키(`-----BEGIN RSA PRIVATE KEY-----`)를 커밋하면 어떻게 됩니까?
+:::predict 확인 전에 예측해 보기: 조직이 Secret Protection을 활성화하는 사용자 지정 보안 구성을 만들고 새 프라이빗 리포지토리의 기본값으로 설정했지만 **Non-provider patterns**는 `Not set`으로 두었습니다. 개발자가 새로 생성된 프라이빗 리포지토리에 접두사가 없는 RSA 프라이빗 키를 커밋하면 어떻게 됩니까?
 **Non-provider (generic) patterns**가 `Not set`(명시적으로 활성화하지 않는 한 기본 비활성화)이므로, Secret Protection은 파트너 접두사가 붙은 토큰(`ghp_` 또는 `AKIA...` 등)은 탐지하지만 보안 구성이나 리포지토리 설정에서 비공급자 패턴 스캐닝이 활성화될 때까지 프라이빗 키나 연결 문자열 같은 일반 구조화 시크릿은 표시하지 **않습니다**.
 :::
 

@@ -88,7 +88,7 @@ gh api --paginate orgs/octo-platform/repos \
 
 When querying `orgs/{org}/repos`, filtering out `.archived == false` keeps remediation lists focused on active development repositories, though you should still scan archived repositories once during migration if they hold live production credentials.
 
-:::predict Predict before checking: your organization creates a custom security configuration enabling Secret Protection and sets it as the default for new private repositories, but leaves **Non-provider patterns** set to `Not set`. What happens when a developer commits an unprefixed RSA private key (`-----BEGIN RSA PRIVATE KEY-----`) to a newly created private repository?
+:::predict Predict before checking: your organization creates a custom security configuration enabling Secret Protection and sets it as the default for new private repositories, but leaves **Non-provider patterns** set to `Not set`. What happens when a developer commits an unprefixed RSA private key to a newly created private repository?
 Because **Non-provider (generic) patterns** is `Not set` (disabled by default unless explicitly enabled), Secret Protection will detect partner-prefixed tokens (like `ghp_` or `AKIA...`) but will **not** flag generic structured secrets such as private keys or connection strings until non-provider pattern scanning is enabled in the security configuration or repository settings.
 :::
 

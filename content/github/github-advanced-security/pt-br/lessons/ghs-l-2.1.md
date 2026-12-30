@@ -68,7 +68,7 @@ gh api --paginate orgs/octo-platform/repos \
 
 Ao consultar `orgs/{org}/repos`, filtrar `.archived == false` mantém as listas de remediação focadas nos repositórios em desenvolvimento ativo, embora ainda seja necessário analisar repositórios arquivados uma vez durante a migração caso eles guardem credenciais ativas de produção.
 
-:::predict Preveja antes de conferir: sua organização cria uma custom security configuration habilitando Secret Protection e a define como padrão para novos repositórios privados, mas deixa **Non-provider patterns** como `Not set`. O que acontece quando um desenvolvedor faz commit de uma chave privada RSA sem prefixo (`-----BEGIN RSA PRIVATE KEY-----`) em um repositório privado recém-criado?
+:::predict Preveja antes de conferir: sua organização cria uma custom security configuration habilitando Secret Protection e a define como padrão para novos repositórios privados, mas deixa **Non-provider patterns** como `Not set`. O que acontece quando um desenvolvedor faz commit de uma chave privada RSA sem prefixo em um repositório privado recém-criado?
 Como **Non-provider (generic) patterns** está como `Not set` (desabilitado por padrão a menos que explicitamente habilitado), o Secret Protection detectará tokens com prefixo de parceiros (como `ghp_` ou `AKIA...`), mas **não** sinalizará segredos estruturados genéricos como chaves privadas ou strings de conexão até que a varredura de padrões não provedores seja habilitada na security configuration ou nas configurações do repositório.
 :::
 

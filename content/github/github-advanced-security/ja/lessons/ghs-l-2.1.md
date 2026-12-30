@@ -68,7 +68,7 @@ gh api --paginate orgs/octo-platform/repos \
 
 `orgs/{org}/repos` を照会する際、`.archived == false` でフィルタリングすると是正対象リストをアクティブな開発リポジトリに絞れますが、アーカイブ済みリポジトリに有効な本番資格情報が残っている可能性がある場合は移行時に一度スキャンしておくべきです。
 
-:::predict 確認前に予測してみましょう: あなたの Organization が Secret Protection を有効にするカスタムセキュリティ構成を作成して新規プライベートリポジトリのデフォルトに設定しましたが、**Non-provider patterns** は `Not set` のままにしました。開発者がプレフィックスのない RSA 秘密鍵 (`-----BEGIN RSA PRIVATE KEY-----`) を新規作成されたプライベートリポジトリへコミットするとどうなりますか。
+:::predict 確認前に予測してみましょう: あなたの Organization が Secret Protection を有効にするカスタムセキュリティ構成を作成して新規プライベートリポジトリのデフォルトに設定しましたが、**Non-provider patterns** は `Not set` のままにしました。開発者がプレフィックスのない RSA 秘密鍵 を新規作成されたプライベートリポジトリへコミットするとどうなりますか。
 **Non-provider (汎用) patterns** が `Not set` (明示的に有効化しない限りデフォルト無効) であるため、Secret Protection はパートナープレフィックス付きトークン (`ghp_` や `AKIA...` など) は検出しますが、秘密鍵や接続文字列のような汎用の構造化シークレットはセキュリティ構成またはリポジトリ設定で non-provider パターンスキャンを有効化するまでフラグ**しません**。
 :::
 
