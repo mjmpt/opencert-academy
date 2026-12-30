@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "倉庫のルーティングサービスが冷蔵パレットを常温貨物として誤分類しています。調査の結果、連続勤務で疲労していたエンジニアがコーディング中に2つのenum定数を入れ替えており、その結果システムが冷凍生鮮品を非冷蔵トラックに割り当てていたことが判明しました。"
+question: "ソースコード内で入れ替えられていたenum定数は、どのように分類すべきですか。"
+options:
+  - { id: a, text: "故障" }
+  - { id: b, text: "エラー（誤り）" }
+  - { id: c, text: "根本原因" }
+  - { id: d, text: "欠陥（バグ）" }
+answer: [d]
+explanation:
+  correct: "コード内に保存された入れ替え済みのenum定数は欠陥（フォールトやバグ）です。疲労したエンジニアが犯した取り違えがエラー（誤り）、疲労そのものが根本原因、そして本番環境で生鮮品を誤ったトラックに割り当てた事象が故障です。"
+  wrong:
+    a: "故障とは、実行中に観測される不正な振る舞い、つまりパレットを非冷蔵トラックへ誤ってルーティングした事象を指します。"
+    b: "エラーとは、エンジニアが定数を誤って入れ替えてしまったという人間の誤りを指します。"
+    c: "根本原因とは、連続勤務による過度な疲労など、エラーの発生につながった背景要因を指します。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

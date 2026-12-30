@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0059
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "モバイルバンキングのリリースのリスク分析で、チームは発生確率（1〜5）と影響度（1〜5）でリスクを採点しています。リスクX（古いタブレットでのUIフォントカーニング）は発生確率4、影響度1（スコア4）です。リスクY（通信断絶時の二重引き落とし）は発生確率2、影響度5（スコア10）です。"
+question: "リスク分析とリスクコントロールに関する正しい記述を2つ選んでください。"
+options:
+  - { id: a, text: "リスクレベルは発生確率と影響度を組み合わせて決まるため、リスクYはリスクXより高いリスクエクスポージャーを持つ。" }
+  - { id: b, text: "的を絞ったテストによるリスク低減は、欠陥が流出した場合に影響が発生する可能性を完全にゼロにする。" }
+  - { id: c, text: "発生確率が低くても致命的な金銭的影響を持つリスクは、テスト計画では常に無視すべきである。" }
+  - { id: d, text: "チームはリスクレベルに応じて、低減（テスト）、受容、移転、コンティンジェンシー計画といったリスクコントロール行動を適用できる。" }
+answer: [a, d]
+explanation:
+  correct: "リスクレベルは発生確率と影響度の組み合わせで決まります（ここではリスクY=10対リスクX=4）。リスクコントロールでは、リスクレベルに合わせてテストによる低減、受容、移転（保険など）、コンティンジェンシー計画などの適切な対応を選択します。"
+  wrong:
+    b: "テストは通常、欠陥が本番へ到達する発生確率を下げますが、故障が実際に起きた場合のビジネス上の影響度を直接変えるものではありません。"
+    c: "致命的な影響を持つリスクは、発生確率が低く見えても強力な低減とモニタリングの対象とする必要があります。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

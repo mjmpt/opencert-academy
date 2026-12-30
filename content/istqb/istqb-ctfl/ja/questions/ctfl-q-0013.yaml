@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "基幹系バンキング移行プロジェクトの終了時に、QAチームは再利用可能な合成口座データセットをアーカイブし、未解決の軽微な欠陥を既知の問題として記録し、教訓をまとめたうえで経営層へ正式な報告書を提出しました。"
+question: "テスト完了活動によって具体的に作成されるテストウェアの組み合わせはどれですか。"
+options:
+  - { id: a, text: "テストチャーター、テスト条件一覧、初期テスト計画書。" }
+  - { id: b, text: "ユニットテスト実行時のみに構築されるトレーサビリティマトリクス。" }
+  - { id: c, text: "テスト完了報告書、教訓、改善のためのアクションアイテム、および変更要求。" }
+  - { id: d, text: "統合用のテストデータジェネレーター、テストスイート、およびスタブ構成。" }
+answer: [c]
+explanation:
+  correct: "テスト完了活動では、終了したテスト活動からデータを収集し、テスト完了報告書、文書化された教訓、改善のためのアクションアイテム、および未解決作業に対する変更要求やプロダクトバックログアイテムを作成します。"
+  wrong:
+    a: "テスト条件はテスト分析、テストチャーターはテスト設計や探索的テスト、初期計画書はテスト計画の成果物です。"
+    b: "トレーサビリティはテスト分析以降の複数活動にまたがって維持され、テスト完了時のみに作成されるわけではありません。"
+    d: "テストスイート、データジェネレーター、およびスタブはテスト実装の成果物です。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

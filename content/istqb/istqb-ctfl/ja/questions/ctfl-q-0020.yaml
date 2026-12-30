@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "宅配プラットフォーム内の2つのマイクロサービスがメッセージブローカー経由で配送イベントをやり取りしています。ペイロードスキーマはユニットテストのモックと一致していますが、一方のサービスがタイムスタンプをエポックミリ秒でシリアライズし、もう一方がISO 8601文字列を期待しているため、実際の統合で障害が発生しています。"
+question: "これら2つのマイクロサービス間の相互作用とインターフェースにおける欠陥を検出するために特に設計されているテストレベルはどれですか。"
+options:
+  - { id: a, text: "コンポーネントテスト" }
+  - { id: b, text: "ユーザー受け入れテスト" }
+  - { id: c, text: "コンポーネント統合テスト" }
+  - { id: d, text: "アルファテスト" }
+answer: [c]
+explanation:
+  correct: "コンポーネント統合テストは、統合されたソフトウェアコンポーネントやマイクロサービス間のインターフェース、データ形式、プロトコル、相互作用に焦点を当てており、モックを使った単体テストでは見逃されがちな不一致を検出します。"
+  wrong:
+    a: "コンポーネントテスト（ユニットテスト）はスタブやモックを用いて単一コンポーネントを分離してテストするため、実際の契約不一致が見逃されることがあります。"
+    b: "ユーザー受け入れテストはエンドユーザーの視点からエンドツーエンドの業務適合性を妥当性確認するものであり、内部のマイクロサービス間シリアライズ契約が対象ではありません。"
+    d: "アルファテストは、一般公開前に潜在的ユーザーや社内スタッフが開発元（ベンダー）の環境で実施する受け入れテストです。"
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "Python unittest Framework Documentation"
+    checked: '2026-12-30'
+    expect: ["test case", "test suite"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

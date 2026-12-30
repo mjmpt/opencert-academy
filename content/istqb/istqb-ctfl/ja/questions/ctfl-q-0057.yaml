@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "あるアジャイルチームが4つのテスト象限を使ってテストを分類しています。顧客視点から手動で行う探索的ユーザビリティテストと、APIゲートウェイに対して実行する自動負荷テストを配置したいと考えています。"
+question: "CTFL v4.0のテスト象限モデルに合致する配置はどれですか。"
+options:
+  - { id: a, text: "探索的ユーザビリティテストはQ1、自動負荷テストはQ2。" }
+  - { id: b, text: "探索的ユーザビリティテストはQ2、自動負荷テストはQ3。" }
+  - { id: c, text: "探索的ユーザビリティテストはQ3、自動負荷テストはQ4。" }
+  - { id: d, text: "どちらもプロダクトのテストに関わるためQ1に属する。" }
+answer: [c]
+explanation:
+  correct: "Q3はビジネス面でプロダクトを評価する象限（探索的テスト、ユーザビリティテスト、UAT）です。Q4は技術面でプロダクトを評価する象限（性能、負荷、セキュリティ、信頼性テスト）です。"
+  wrong:
+    a: "Q1（技術面・チーム支援）はユニットテストとコンポーネント統合テスト、Q2（ビジネス面・チーム支援）は機能テストや例示を扱います。"
+    b: "Q2はユーザビリティ評価ではなく機能例でチームを支援する象限であり、Q3は技術的な負荷テストではなくビジネス面の象限です。"
+    d: "Q1には開発を支援する開発者向けのユニット・コンポーネントテストが入るため、ユーザビリティテストや負荷テストは該当しません。"
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

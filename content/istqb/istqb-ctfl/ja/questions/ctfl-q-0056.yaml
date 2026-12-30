@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ECサイトのホットフィックス期間終了まで残り4時間しかありません。テストリードは、ニュースレターバナーの配置確認を最後にして、チェックアウト時の税額計算とカード承認の自動・手動チェックが最初に実行されるよう並べ替えました。"
+question: "テストリードが適用しているテストケースの優先度付け戦略はどれですか。"
+options:
+  - { id: a, text: "カバレッジベースの優先度付け" }
+  - { id: b, text: "リスクベースの優先度付け" }
+  - { id: c, text: "アルファベット順の優先度付け" }
+  - { id: d, text: "ランダムシャッフルの優先度付け" }
+answer: [b]
+explanation:
+  correct: "リスクベースの優先度付けは、時間が制約された状況で重大な欠陥を早期に捕捉できるよう、最もリスクが高い業務機能（チェックアウトの税額計算や決済承認）をカバーするテストを最初に実行します。"
+  wrong:
+    a: "カバレッジベースの優先度付けは、ビジネスリスクではなく達成されるコードや要求のカバレッジのみで順序付けします。"
+    c: "アルファベット順は欠陥の発生確率やビジネスへの影響度を完全に無視します。"
+    d: "ランダム順では重大な金銭的故障を早期に見落とすことを防げません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

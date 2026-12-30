@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "ある物流企業が、倉庫スキャナーアプリ向けにオープンソースの自動テストフレームワークを採用しました。脆弱なビッグバン導入を避けるため、QA リードは小規模な概念実証 (PoC) を構築し、不安定なテストを緑色に保つための専任時間を 2 名のエンジニアに割り当てました。"
+question: "専任の保守時間を割り当てることで、主に対処している継続的なリスクは何ですか。"
+options:
+  - { id: a, text: "静的コード解析ツールが要件ドキュメントをパースできないリスク。" }
+  - { id: b, text: "手動テスターのバグレポート ID が枯渇するリスク。" }
+  - { id: c, text: "Git バージョン管理が 30 日後にコミット履歴を削除するリスク。" }
+  - { id: d, text: "自動テストスクリプトが進化するアプリと同期できなくなり、誤報を引き起こしてチームの信頼が損なわれるリスク。" }
+answer: [d]
+explanation:
+  correct: "自動テストスイートは保守されないと急速に劣化します。アプリの変更が偽陽性や不安定な失敗を生み、結果としてチームがパイプライン結果を無視してスイートを放棄することにつながります。専任の保守時間を確保することで、テストの信頼性と価値を維持できます。"
+  wrong:
+    a: "静的解析ツールはソースコードを対象としており、自動 GUI ハーネスによる要件パースとは無関係です。"
+    b: "課題トラッカーがテスト保守の運用によって欠陥 ID を使い切ることはありません。"
+    c: "バージョン管理はコミット履歴を永続的に保持するため、不安定な自動テストの保守とは関係ありません。"
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

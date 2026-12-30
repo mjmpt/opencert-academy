@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0009
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "保険請求システムは18個のマイクロサービスで構成されています。過去1年間の本番インシデントデータによると、重大度の高い全欠陥の78%が「保険料計算」と「免責金額繰り越し」というわずか2つのサービスから発生していました。"
+question: "次のリリースを計画する際、テストマネージャーは「欠陥の偏在」の原則をどのように適用すべきですか。"
+options:
+  - { id: a, text: "他の16個のマイクロサービスはほとんど故障しないため、テストを完全に省略する。" }
+  - { id: b, text: "公平性を保つため、18個すべてのマイクロサービスに同じ固定のテスト工数を均等に割り当てる。" }
+  - { id: c, text: "他のサービスでもベースラインのチェックを維持しつつ、保険料計算と免責金額繰り越しにテストの注力とリスクベースドカバレッジを集中させる。" }
+  - { id: d, text: "既存のテストを変更せずに残すため、該当する2サービスの回帰テストスイートを凍結する。" }
+answer: [c]
+explanation:
+  correct: "欠陥は複雑であったり変更頻度が高かったりする少数のモジュールに偏在する傾向があるため、システム全体で適切なベースラインカバレッジを維持しながら、リスクの高いサービスへ比例的にテスト工数を集中させるべきです。"
+  wrong:
+    a: "他の16個のサービスを無視すると監視されないリスクが残ります。偏在の原則は優先順位付けの指針であり、完全な省略を正当化するものではありません。"
+    b: "均等な工数配分は既知の欠陥集中を無視しており、最もリスクの高い領域のテストが不十分になります。"
+    d: "テストスイートの凍結は「テストの劣化」の原則に反し、問題が集中しているサービスに潜む新たな欠陥を検証できなくなります。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

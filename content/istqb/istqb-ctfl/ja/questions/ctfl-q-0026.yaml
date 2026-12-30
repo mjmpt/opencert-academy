@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "あるSaaSプラットフォームは、主要な顧客データベースを別のクラウドリージョンおよび異なるエンジンバージョンへ移行します。アプリケーションコードの業務機能には一切変更を加えていませんが、データベースドライバーとストレージ形式が変更されています。"
+question: "この移行におけるメンテナンステストの主な焦点は何であるべきですか。"
+options:
+  - { id: a, text: "データ変換の整合性、新しい環境での接続性、および重要なワークフローのリグレッションをテストする。" }
+  - { id: b, text: "アプリケーションの機能コードに変更がないため、テストを完全に省略する。" }
+  - { id: c, text: "未使用のヘルパークラスを対象とした新規作成のユニットテストのみを実行する。" }
+  - { id: d, text: "マーケティング用Webサイトテンプレートのコードウォークスルーのみを実施する。" }
+answer: [a]
+explanation:
+  correct: "プラットフォームやデータベースの移行はメンテナンステストのトリガーとなり、新環境での運用互換性、移行データの変換と整合性、および主要な業務ワークフローのリグレッションチェックを重点的に確認します。"
+  wrong:
+    b: "環境やストレージ層の変更は、アプリケーションロジックを編集していなくても、互換性、レイテンシー、データ切り詰めなどの欠陥を引き起こすことがよくあります。"
+    c: "未使用のヘルパークラスをテストしても、データ整合性や実行時接続性といった実際の移行リスクには対処できません。"
+    d: "マーケティング用テンプレートは、移行対象の顧客データベースやドライバー変更とは無関係です。"
+sources:
+  - url: https://dora.dev/capabilities/deployment-automation/
+    title: "DORA: Deployment Automation Capability"
+    checked: '2026-12-30'
+    expect: ["deployment automation", "automated"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

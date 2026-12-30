@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "プロダクトアーキテクトは、開発者、テスター、サポートエンジニアとともに新しいAPIレート制限仕様を確認するための構造化された会議を予定しました。主な目的は、参加者への説明、シナリオに関するフィードバック収集、およびアプローチの合意形成です。"
+question: "このシナリオに最も適合するレビュータイプはどれですか。"
+options:
+  - { id: a, text: "非公式レビュー" }
+  - { id: b, text: "インスペクション" }
+  - { id: c, text: "ペネトレーションテスト" }
+  - { id: d, text: "ウォークスルー" }
+answer: [d]
+explanation:
+  correct: "ウォークスルーは通常、成果物の作成者が主導し、シナリオや議論を通じて内容の説明、共通理解の醸成、品質評価、および改善アイデアの収集に焦点を当てます。"
+  wrong:
+    a: "非公式レビューは、ちょっとしたピアチェックのように、定義された構造化プロセスや会議形式を持たないレビューです。"
+    b: "インスペクションは最も公式なレビュータイプであり、定義された開始・終了基準、チェックリスト、メトリクス収集を備え、作成者ではなく訓練を受けた別個のモデレーターが進行します。"
+    c: "ペネトレーションテストは動的なセキュリティテスト活動であり、静的なレビュータイプではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

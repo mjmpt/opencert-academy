@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "ある注文処理の状態遷移図には6つの有効な遷移があります。作成済みから支払済み、作成済みからキャンセル、支払済みから梱包済み、支払済みからキャンセル、梱包済みから発送済み、発送済みから配達完了です。テストケース1は「作成済み→支払済み→梱包済み→発送済み→配達完了」を実行し、テストケース2は「作成済み→キャンセル」を実行します。"
+question: "達成された有効遷移カバレッジはいくつで、まだ不足している有効遷移はどれですか。"
+options:
+  - { id: a, text: "83.3%（6件中5件）。「支払済みからキャンセル」が不足している。" }
+  - { id: b, text: "66.7%（6件中4件）。「作成済みからキャンセル」と「支払済みからキャンセル」が不足している。" }
+  - { id: c, text: "100%（6件中6件）。すべての有効遷移が実行されている。" }
+  - { id: d, text: "80.0%（5件中4件）。「発送済みから配達完了」が不足している。" }
+answer: [a]
+explanation:
+  correct: "テストケース1は4つの有効遷移（作成済み→支払済み、支払済み→梱包済み、梱包済み→発送済み、発送済み→配達完了）をカバーします。テストケース2は1つの有効遷移（作成済み→キャンセル）を追加します。合計は6件中5件（83.3%）で、「支払済み→キャンセル」だけが未カバーです。"
+  wrong:
+    b: "テストケース2が「作成済みからキャンセル」を明示的にカバーしているため、カバー済みは4件ではなく6件中5件です。"
+    c: "「支払済みからキャンセル」はどちらのテストケースでも実行されていません。"
+    d: "有効遷移は合計6件であり、テストケース1は配達完了で終了するため「発送済みから配達完了」をカバーしています。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

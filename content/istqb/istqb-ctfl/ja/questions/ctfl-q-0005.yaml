@@ -1,0 +1,41 @@
+---
+id: ctfl-q-0005
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "航空券予約エンジンにおいて、決済手続き中にブラウザの「戻る」ボタンを押した顧客に二重課金が発生しました。エンジニアリングのポストモーテムでは、設計時の人間のエラーから決済時に観測された故障までの因果関係が追跡されました。"
+question: "CTFLの因果連鎖において、人間のエラーは成果物に ____ (英語の用語) を作り込み、それが実行されると故障を引き起こすことがあります。"
+options:
+  - { id: a, text: "defect" }
+  - { id: b, text: "metric" }
+  - { id: c, text: "baseline" }
+  - { id: d, text: "retrospective" }
+answer: [a]
+explanation:
+  correct: "人間のエラーは、コードや仕様書などの成果物に欠陥（フォールトやバグとも呼ばれます）を作り込みます。欠陥のある成果物がトリガー条件下で実行されると、故障を引き起こすことがあります。"
+  wrong:
+    b: "メトリクスは進捗や品質をモニタリングするための測定値であり、成果物内の不備ではありません。"
+    c: "ベースラインは、構成管理の下で承認された参照用バージョンです。"
+    d: "レトロスペクティブは、プロセス改善点を特定するために開催するチーム会議です。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "defect"
+  - "bug"
+  - "fault"
+fold_case: true

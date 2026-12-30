@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある組織では、カジュアルなパズルゲームと植え込み型心臓モニター向けコンパニオンアプリの両方を開発しています。経営層は、なぜこの2チームが大きく異なるテストプロセスに従っているのかを尋ねました。"
+question: "CTFL v4.0で挙げられているコンテキスト要因のうち、両チームのテストプロセスが異なる理由を直接説明するものはどれですか。2つ選択してください。"
+options:
+  - { id: a, text: "プロダクトリスクにかかわらず、すべてのプロジェクトが同一のテストレベルを使用しなければならないという要件。" }
+  - { id: b, text: "重要度、特定されたリスク、法的規制などのビジネスドメイン特性。" }
+  - { id: c, text: "ソフトウェアチームに固定のスプリント期間を割り当てるISTQBの世界共通規定。" }
+  - { id: d, text: "予算、スケジュール、チームの稼働状況などのプロジェクト制約。" }
+answer: [b, d]
+explanation:
+  correct: "CTFL v4.0では、テストプロセスの調整要因として、ビジネスドメイン特性（重要度、リスク、規制など）やプロジェクト制約（予算、期間、リソースなど）といったコンテキスト要因が挙げられています。"
+  wrong:
+    a: "すべてのプロジェクトに同一のテストレベルを適用することは、コンテキスト依存性とリスクの違いを無視しています。"
+    c: "ISTQBは固定のスプリント期間や単一のSDLCサイクルを強制していません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

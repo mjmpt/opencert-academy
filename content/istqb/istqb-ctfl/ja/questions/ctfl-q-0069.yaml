@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "企業の公開料金ページのフッターで CEO の姓が誤記されています。一方で、まれに発生するデータベースのデッドロックが法人アカウントの 2% で夜間精算処理をクラッシュさせていますが、手動再実行で復旧します。"
+question: "この場合、欠陥の優先度 (ビジネス上の緊急性) と重要度 (技術的影響) は通常どのように区別されますか。"
+options:
+  - { id: a, text: "フッターの誤記は重要度が高く優先度が低い。デッドロックは重要度が低く優先度が高い。" }
+  - { id: b, text: "フッターの誤記は重要度が低くてもブランド上の理由で優先度が高くなり得る。デッドロックは重要度が高く、運用リスクに基づいて優先度を評価する必要がある。" }
+  - { id: c, text: "重要度と優先度は常に CI サーバーが割り当てる同じ数値である。" }
+  - { id: d, text: "ビジネス上の優先度を設定できるのはテスターのみであり、技術的なクラッシュの重要度を測れるのは経営層のみである。" }
+answer: [b]
+explanation:
+  correct: "重要度 (Severity) はシステムへの技術的影響の大きさを測る指標 (誤記は低、精算クラッシュは高) です。優先度 (Priority) は修正のビジネス上の緊急性を反映します (公開ページ上の役員名誤記は技術的重要度が低くても迅速対応され得る一方、デッドロックの優先度は顧客への影響範囲と回避策のコストを踏まえて判断します)。"
+  wrong:
+    a: "フッターの誤記は深刻な技術的システム故障を引き起こさず、精算クラッシュは技術的に高い重要度です。"
+    c: "重要度と優先度は独立した軸であり、一致しないことがよくあります。"
+    d: "通常、技術的な重要度はテスターが評価し、ビジネス上の優先度はステークホルダーやプロダクトオーナーが協調して決定します。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

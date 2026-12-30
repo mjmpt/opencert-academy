@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "医療請求ベンダーは、終盤の統合失敗が繰り返されて3回連続でリリースが遅延したことを受け、「シフトレフト」戦略を適用することを決定しました。"
+question: "シフトレフトテストを真に体現しているプラクティスはどれですか。2つ選択してください。"
+options:
+  - { id: a, text: "開発開始前に、ユーザーストーリーやAPI仕様のテスト容易性をレビューする。" }
+  - { id: b, text: "ユーザー受け入れテスト（UAT）の段階になるまで、テストケースの作成に着手しない。" }
+  - { id: c, text: "リリースフリーズ時に独立したQAがより多くの時間を確保できるよう、開発者のユニットテストを廃止する。" }
+  - { id: d, text: "実装中のコード変更と並行して、自動のコンポーネントテストやAPIテストを作成する。" }
+answer: [a, d]
+explanation:
+  correct: "シフトレフトとは、コーディング前の仕様レビューや、実装と並行したユニットテスト、コンポーネントテスト、APIテストの自動化など、SDLCのできるだけ早い段階でテスト活動を実施することを意味します。"
+  wrong:
+    b: "テスト設計をUATまで先送りするとテストがシフトライトされ、フィードバックが遅れて手戻りコストが増大します。"
+    c: "ユニットテストを廃止すると早期かつ高速な欠陥検出が失われ、シフトレフトの原則に矛盾します。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

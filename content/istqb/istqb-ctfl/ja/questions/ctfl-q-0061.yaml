@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "セキュリティレビューで重大な決済 API の脆弱性が指摘されたため、QA チームは不正な認可に関するネガティブテストを設計し、独立したペネトレーションテストを依頼し、ステージング環境で毎晩自動 DAST スキャンを実行しています。"
+question: "このような標的型テストの実施は、どのリスクコントロール戦略に該当しますか。"
+options:
+  - { id: a, text: "追加の対応を行わないリスク受容" }
+  - { id: b, text: "セキュリティ欠陥が本番環境に到達する可能性を下げるリスク軽減" }
+  - { id: c, text: "ホスティングプロバイダーへのリスク移転" }
+  - { id: d, text: "リスク管理表からリスクを削除するリスク消去" }
+answer: [b]
+explanation:
+  correct: "標的型テスト (不正な認可のネガティブテスト、ペネトレーションテスト、DAST) は、リリース前に欠陥を発見・修正して本番環境でのセキュリティ故障の可能性を下げるリスク軽減コントロールです。"
+  wrong:
+    a: "リスク受容は、リスクを許容可能と判断して是正やテストの対応を取らない戦略です。"
+    c: "リスク移転は、サイバー保険のように金銭的または法的な責任を第三者へ移す戦略です。"
+    d: "リスク管理表から削除しても、稼働中の脆弱性をコントロールせず無視するだけになります。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "ある医療ポータルは、オンライン処方箋リフィルについて3つの二値条件を評価します。C1（患者の本人確認済み）、C2（残りリフィル回数 > 0）、C3（非規制薬）。C1がFalseの場合、C2とC3にかかわらず常に却下されます。C1がTrueかつC2がFalseの場合、C3にかかわらず拒否されます。C1とC2がTrueの場合、C3=Trueなら自動承認され、C3=Falseなら医師レビューへ回されます。"
+question: "完全なデシジョンテーブルと比較して、最小化（縮約）したデシジョンテーブルにはいくつの列（ルール）が現れますか。"
+options:
+  - { id: a, text: "完全版6ルールに対して、縮約版3ルール" }
+  - { id: b, text: "完全版8ルールに対して、縮約版4ルール" }
+  - { id: c, text: "完全版8ルールに対して、縮約版5ルール" }
+  - { id: d, text: "完全版12ルールに対して、縮約版6ルール" }
+answer: [b]
+explanation:
+  correct: "3つの二値条件がある場合、完全なテーブルは 2^3 = 8 ルールです。無関係（-）の組み合わせを縮約すると、(F,-,-) 却下（4通り）、(T,F,-) 拒否（2通り）、(T,T,T) 自動承認（1通り）、(T,T,F) 医師レビュー（1通り）の4ルールになります。合計は 4+2+1+1 = 8 です。"
+  wrong:
+    a: "3つの二値条件は6通りではなく8通りの完全な組み合わせになり、縮約後の明確なルール結果は4つです。"
+    c: "C1=Fで4行が1ルールに、(T,F,-)で2行が1ルールに縮約されるため、残りは5ではなく正確に4ルールです。"
+    d: "3つの二値条件から12通りの組み合わせは生まれません。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

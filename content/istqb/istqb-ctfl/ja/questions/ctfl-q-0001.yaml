@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "モバイルバンキングの開発チームは、夜間バッチテスト中に重複送金が断続的に発生することを検出しました。開発者は送金サービスを開いてリトライループを調査し、べき等性チェックを修正したうえで、テスターに失敗したシナリオの再実行を依頼しました。"
+question: "このシナリオにおけるテストとデバッグの違いを正しく説明している記述はどれですか。"
+options:
+  - { id: a, text: "重複送金を検出して修正を確認する作業はテストであり、リトライループの原因を特定して修正する作業はデバッグです。" }
+  - { id: b, text: "リトライループを調査してべき等性チェックを修正する作業は、動的テストの活動です。" }
+  - { id: c, text: "テスターが重複送金の故障をトラッカーに記録した時点で、デバッグは完了します。" }
+  - { id: d, text: "テストとデバッグは、異なる職種名で呼ばれるだけでまったく同じ作業です。" }
+answer: [a]
+explanation:
+  correct: "テストは欠陥によって引き起こされる故障を明らかにし、修正が正しく機能していることを確認します（確認テスト）。一方、デバッグは、故障の再現、コード内の根本原因の特定、欠陥の修正、および確認テストへ差し戻す前の初期確認を行う開発活動です。"
+  wrong:
+    b: "欠陥を除去するために本番コードを診断・修正する作業はデバッグ活動であり、動的テストではありません。"
+    c: "故障の記録はデバッグが始まる前の段階で行われます。デバッグは、その背景にある欠陥を調査して修正する作業です。"
+    d: "CTFLでは、たとえ同一人物が両方を実施する場合であっても、テストとデバッグを目的の異なる別個の活動として区別しています。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

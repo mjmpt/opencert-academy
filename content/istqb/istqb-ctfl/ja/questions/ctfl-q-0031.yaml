@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "飛行制御アラートロジックの公式インスペクション中に、ある参加者が会議をスケジュール通りに進行させ、2人のシニアエンジニア間の意見の対立を調停し、経験の浅いレビュアーも安心して自由に発言できるよう配慮しています。"
+question: "この参加者が担っている公式レビューの役割はどれですか。"
+options:
+  - { id: a, text: "モデレーター（ファシリテーター）" }
+  - { id: b, text: "作成者（オーサー）" }
+  - { id: c, text: "書記（レコーダー）" }
+  - { id: d, text: "マネージャー" }
+answer: [a]
+explanation:
+  correct: "モデレーター（ファシリテーター）は、時間管理、意見対立の調停、および全レビュアーが自由に貢献できる安全な環境の維持によって、レビュー会議を効果的に進行します。"
+  wrong:
+    b: "作成者（オーサー）はレビュー対象の成果物を作成し、その後の修正を担当します。"
+    c: "書記（レコーダー）は、異常の整理や、レビューでの決定事項および新たに特定された問題の記録を行います。"
+    d: "マネージャーはレビューの実施を決定し、リソース、予算、時間を割り当てる役割であり、会議の進行そのものは行いません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

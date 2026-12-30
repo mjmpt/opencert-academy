@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "ある QA エンジニアリングチームは、要件とテストケースの紐付け、実行ステータスの追跡、欠陥の記録、外部監査人向けのトレーサビリティレポートの出力を単一のプラットフォームで行いたいと考えています。"
+question: "このニーズに最も適したテストツールのカテゴリはどれですか。"
+options:
+  - { id: a, text: "非機能負荷生成ツール" }
+  - { id: b, text: "静的コード解析ツール" }
+  - { id: c, text: "パケットスニファー" }
+  - { id: d, text: "テストマネジメントツール" }
+answer: [d]
+explanation:
+  correct: "テストマネジメントツールは、テストライフサイクル全体を通じて要件、テストケース、スケジュール、実行結果、欠陥、およびトレーサビリティレポートを整理・管理します。"
+  wrong:
+    a: "負荷生成ツールは非機能性能テストのために同時トラフィックをシミュレートするツールです。"
+    b: "静的解析ツールはテストマネジメントワークフローを運用せず、ソースコードを直接検査します。"
+    c: "パケットスニファーはネットワークトラフィックを捕捉するツールであり、テストのトレーサビリティや欠陥ライフサイクルを追跡するものではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

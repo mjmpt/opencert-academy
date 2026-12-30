@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるQAリーダーは、現在ステージングビルドまで何もテストしていない物流プラットフォーム全体に静的テストを導入したいと考えています。"
+question: "静的テストを用いて直接評価することができない成果物はどれですか。"
+options:
+  - { id: a, text: "危険物貨物のルールを記述した要件仕様書。" }
+  - { id: b, text: "データベース移行スクリプトおよびアーキテクチャ図。" }
+  - { id: c, text: "読み取り可能な仕様書もコードも存在しない、不透明な稼働アプライアンスとしてのみ提供される暗号化済みサードパーティ製ファームウェア。" }
+  - { id: d, text: "Pythonで書かれた自動テストスイート。" }
+answer: [c]
+explanation:
+  correct: "人間が読み取れるほとんどの成果物（要件、図表、コード、テストスクリプト、契約書など）は静的テストの対象にできます。しかし、検査可能な成果物が一切ない、閉じた読み取り不可能なブラックボックスバイナリや稼働アプライアンスは動的に試すことしかできません。"
+  wrong:
+    a: "要件仕様書は、曖昧さのレビューや静的解析を行ううえで理想的な早期の対象です。"
+    b: "SQL移行スクリプトもアーキテクチャ図も、静的なレビューやリントの対象にできます。"
+    d: "テストスクリプト自体もコードやテキストの成果物であり、ピアレビューや静的リントに適しています。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

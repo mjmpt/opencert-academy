@@ -1,0 +1,41 @@
+---
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "3人のシニアQAエンジニアが、医療向けSSOアップグレードの回帰テスト工数に3点見積もり（PERT）を適用しています。楽観値 `a = 6` 人日、最頻値 `m = 10` 人日、悲観値 `b = 20` 人日で合意しました。"
+question: "計算式 `E = (a + 4*m + b) / 6` を用いると、最終的な期待見積もり値 `E` は ____ (半角数字) 人日です。"
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "11" }
+  - { id: c, text: "12" }
+  - { id: d, text: "14" }
+answer: [b]
+explanation:
+  correct: "PERTの式に代入すると `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` 人日になります。測定上の不確実性 `SD = (b-a)/6` は `(20-6)/6 = 2.33` 人日です。"
+  wrong:
+    a: "10は最頻値 `m` のみであり、20側への悲観的な偏りを無視しています。"
+    c: "12はPERTの加重平均ではなく、単純平均 `(6+10+20)/3 = 12` です。"
+    d: "14はPERTの式以上に悲観値を過大に重み付けしています。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "11"
+  - "11 days"
+  - "11 person-days"
+fold_case: true

@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "プロセス監査の中で、デリバリーディレクターは、動的なエンドツーエンドテストだけに頼るのではなく、静的テストツールとピアレビューに投資する具体的な理由を求めました。"
+question: "動的テストと比較したときの静的テストに特徴的な利点はどれですか。2つ選択してください。"
+options:
+  - { id: a, text: "20,000件の本番同時リクエスト下における正確なシステムレイテンシーを測定できる。" }
+  - { id: b, text: "動的実行が可能になる前の段階でも、要件やコード内の欠陥を直接検出できる。" }
+  - { id: c, text: "動的テストでは見逃しやすいデッドコード、セキュリティのアンチパターン、要件の矛盾などの異常を発見できる。" }
+  - { id: d, text: "人間によるトリアージなしで、すべての誤検知（フォールスポジティブ）を自動的に排除できる。" }
+answer: [b, c]
+explanation:
+  correct: "静的テストは欠陥をより早期に（実行可能なソフトウェアが存在する前から）検出でき、実行時故障として顕在化するのを待たずに、到達不能コード、コーディング規約違反、仕様の曖昧さなどの問題を直接発見できます。"
+  wrong:
+    a: "負荷時の実行時レイテンシーの測定には、実行中のソフトウェアに対する動的パフォーマンステストが必要です。"
+    d: "静的解析ツールは日常的に誤検知を出力するため、開発者やテスターによるレビューが必要です。"
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

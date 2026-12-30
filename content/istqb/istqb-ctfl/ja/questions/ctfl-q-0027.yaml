@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "CIパイプラインがPythonの課金サービスのすべてのプルリクエストに対して静的コード解析ツールを実行し、アプリケーションを実行することなく、到達不能な例外ブランチやパラメーター化されていないSQLクエリを検出しています。"
+question: "このチェックはどのように分類され、動的テストとはどのように比較されますか。"
+options:
+  - { id: a, text: "CIパイプライン内で自動的に実行されるため、動的テストである。" }
+  - { id: b, text: "コードを実行せずに異常を直接発見する静的テストであり、動的テストを補完する。" }
+  - { id: c, text: "課金画面に対するエンドユーザーの満足度を評価するユーザビリティテストである。" }
+  - { id: d, text: "動的テストを完全に置き換えるため、統合テストは不要になる。" }
+answer: [b]
+explanation:
+  correct: "静的テストはコードを実行せずに（レビューや静的解析ツールを通じて）成果物を検査します。到達不能コードやSQLインジェクションリスクのような欠陥を直接発見でき、実行時の故障を検出する動的テストを補完します。"
+  wrong:
+    a: "自動化されているかどうかだけでは動的テストにはなりません。テスト対象そのものを実行するかどうかが、動的テストと静的テストを分ける基準です。"
+    c: "ユーザビリティテストは稼働中のインターフェースの使いやすさを評価するものであり、ソースコードパターンの検査ではありません。"
+    d: "静的テストではネットワークタイムアウトや負荷時のパフォーマンスなど実行時の振る舞いを観測できないため、動的テストは引き続き不可欠です。"
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Continuous Integration Capability"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

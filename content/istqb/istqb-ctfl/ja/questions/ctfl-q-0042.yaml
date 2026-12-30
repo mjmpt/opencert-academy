@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるモバイルバンキング振込のデシジョンテーブルには、次の優先ルールが適用されます。口座本人確認済みがFalseの場合、ブロックしてKYCを促す（上限額と国は無視）。口座本人確認済みがTrueかつ送金先国承認済みがFalseの場合、制限対象地域としてブロックする（上限額は無視）。口座本人確認済みがTrue、送金先国承認済みがTrue、かつ1日上限額十分がFalseの場合、手動の上限審査キューに入れる。それ以外の場合は即時実行する。"
+question: "本人確認済みの顧客が承認済みの国へ送金する際、1日上限額を超えた場合はどの結果になりますか。"
+options:
+  - { id: a, text: "ブロックしてKYCを促す" }
+  - { id: b, text: "制限対象地域としてブロックする" }
+  - { id: c, text: "即時実行する" }
+  - { id: d, text: "手動の上限審査キューに入れる" }
+answer: [d]
+explanation:
+  correct: "条件を評価すると、口座本人確認済み=True、送金先国承認済み=True、1日上限額十分=Falseとなります。これは振込を手動の上限審査キューに入れるルールに一致します。"
+  wrong:
+    a: "KYCを促すルールは、口座本人確認済みがFalseの場合にのみ適用されます。"
+    b: "制限対象地域としてのブロックは、送金先国承認済みがFalseの場合にのみ適用されます。"
+    c: "即時実行されるには、3つの条件すべてがTrueである必要があります。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

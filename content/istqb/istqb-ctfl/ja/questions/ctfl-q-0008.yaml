@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "テレメトリー分析ダッシュボードは、すべての機能要件テストに合格し、未解決の重大な欠陥もゼロでした。ところがリリース後、緊急障害の確認に5回もクリックが必要だったため、現場の技術者はこのツールを使わなくなりました。"
+question: "この結果が最も直接的に示しているテスト原則はどれですか。"
+options:
+  - { id: a, text: "欠陥ゼロの落とし穴。" }
+  - { id: b, text: "早期テストで時間とコストを節約できる。" }
+  - { id: c, text: "テストは欠陥があることは示せるが、欠陥がないことは示せない。" }
+  - { id: d, text: "テストはコンテキスト次第である。" }
+answer: [a]
+explanation:
+  correct: "欠陥ゼロの落とし穴は、提供したシステムが使いにくかったり、ステークホルダーやユーザーのニーズを満たしていなかったりすれば、欠陥を発見して修正しただけでは成功が保証されないことを示しています。"
+  wrong:
+    b: "早期テストはライフサイクルの各段階における欠陥コストを扱う原則であり、機能チェック通過後にユーザビリティの問題で利用されなくなる事象ではありません。"
+    c: "テストによって欠陥がゼロであることを証明できないのは事実ですが、ここでの中心的な問題はテスト合格後に実際のユーザーニーズを満たせていない点です。"
+    d: "コンテキスト依存性はゲームと医療機器のようにドメインによってテストアプローチが異なる理由を説明しており、技術的に問題のない製品が放棄される理由ではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

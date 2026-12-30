@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "エンジニアリング担当 VP が、1 日 2 回リリースされる SaaS 請求サービスにおいて、反復的なスモークチェックとリグレッションチェックを自動化する現実的なビジネス上のメリットを 1 つ尋ねています。"
+question: "テスト自動化の本当のメリットを示している記述はどれですか。"
+options:
+  - { id: a, text: "すべての探索的テストとユーザビリティテストを恒久的に廃止できる。" }
+  - { id: b, text: "UI レイアウトが毎週変更されても保守工数ゼロが保証される。" }
+  - { id: c, text: "反復的な手動実行にかかる時間を節約し、リグレッションに対する迅速で一貫したフィードバックを得られる。" }
+  - { id: d, text: "開発者が今後一切欠陥を作り込まないようにできる。" }
+answer: [c]
+explanation:
+  correct: "テスト自動化は、反復的なリグレッションチェックをパイプライン内で一貫して高速に実行することを得意としており、テスターをより高価値な探索的テスト、リスク分析、ユーザビリティ確認へ振り向けられるようにします。"
+  wrong:
+    a: "探索的テストや人間の判断を要するユーザビリティテストは、自動化と並んで引き続き重要です。"
+    b: "自動 UI スイートはインターフェースの変化に伴い、大きな継続保守工数を必要とすることが多くあります。"
+    d: "自動化は存在する欠陥によるリグレッションを素早く検出するものであり、人間のエラー発生を魔法のように防ぐものではありません。"
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

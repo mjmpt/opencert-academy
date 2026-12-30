@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0017
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "クラウドSaaSチームがトランクベース開発と継続的インテグレーション（CI）を用いたDevOpsを導入しました。すべてのコミットで自動のユニットテスト、コンポーネント統合テスト、APIコントラクトテストが8分以内に実行され、その後にステージング環境へデプロイされます。"
+question: "DevOpsのアプローチは、テスト活動を主にどのように変革しますか。"
+options:
+  - { id: a, text: "四半期リリース直前の単一の手動テストフェーズにすべてのテストを集約する。" }
+  - { id: b, text: "本番環境におけるモニタリングや可観測性を、文書化されたテスト仕様で置き換える。" }
+  - { id: c, text: "セキュリティチェックやパフォーマンスチェックなどの非機能テストを不要にする。" }
+  - { id: d, text: "CI/CDパイプライン内の自動テストによって迅速かつ継続的なフィードバックを得て、品質に対する共有責任を促進する。" }
+answer: [d]
+explanation:
+  correct: "DevOpsは高速な自動テストをCI/CDパイプラインに直接組み込むことで、コード変更に対する迅速なフィードバックを提供し、開発、QA、運用の間での品質責任の共有を促します。"
+  wrong:
+    a: "テストをリリース終盤の単一の手動ゲートに先送りすることは、DevOpsの継続的デリバリー原則に反します。"
+    b: "DevOpsはパイプラインテストを本番モニタリングや可観測性で置き換えるのではなく、相互に補完させます。"
+    c: "成熟したDevOpsパイプラインでは、セキュリティスキャンやパフォーマンス測定などの非機能チェックも積極的に組み込まれます。"
+sources:
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Continuous Integration Capability"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

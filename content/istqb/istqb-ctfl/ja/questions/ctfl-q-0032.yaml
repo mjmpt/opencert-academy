@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるフィンテックチームのコードレビューおよび設計レビューは、毎回時間を超過して雰囲気が険悪になり、決済計算式における明白な境界値の欠陥を見逃し続けています。"
+question: "レビューを効果的にするためにCTFL v4.0で認められている成功要因はどれですか。2つ選択してください。"
+options:
+  - { id: a, text: "開始前に明確なレビュー目的と測定可能な終了基準を定義すること。" }
+  - { id: b, text: "大きな成果物を小さな単位に分割し、チェックリストを用いた十分な事前準備時間を確保すること。" }
+  - { id: c, text: "追加会議を避けるため、800ページの仕様書を1回の午後のセッションにまとめること。" }
+  - { id: d, text: "経営層が異常検出件数を用いて開発者個人の給与ランキングを決めること。" }
+answer: [a, b]
+explanation:
+  correct: "効果的なレビューでは、明確な目的と終了基準を設定し、成果物を扱いやすいサイズに分割し、十分な個別準備時間を確保したうえで、対象となる欠陥タイプに焦点を当てたチェックリストを適用します。"
+  wrong:
+    c: "大量の文書を一度にレビュアーへ押し付けると疲労を招き、欠陥検出の効果が大幅に低下します。"
+    d: "レビューの欠陥件数を懲罰的に利用すると信頼が失われ、率直で徹底的な報告が妨げられます。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

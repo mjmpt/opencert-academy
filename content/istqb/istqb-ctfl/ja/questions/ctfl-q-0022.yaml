@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0022
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "新しいモバイルバンキングアプリのバージョンを承認する前に、セキュリティチームは有効な低権限セッショントークンを持つ攻撃者が他の顧客の口座履歴を閲覧できるかどうかをテストし、パフォーマンスチームは10,000件の同時ログイン時の応答時間を測定しています。"
+question: "これら2つのテストは、CTFL v4.0のテストタイプにおいてどちらもどのように分類されますか。"
+options:
+  - { id: a, text: "非機能テスト" }
+  - { id: b, text: "ホワイトボックスユニットテスト" }
+  - { id: c, text: "機能テスト" }
+  - { id: d, text: "確認テスト" }
+answer: [a]
+explanation:
+  correct: "セキュリティ（不正アクセスの防止）と性能効率性（負荷時の応答時間）は、システムが単にどのような業務機能を提供するかではなく、システムがどの程度うまく振る舞うかを評価するものであるため、どちらも非機能テストに分類されます。"
+  wrong:
+    b: "どちらも分離されたコードモジュールではなく、システム全体の振る舞いを評価しています。"
+    c: "機能テストはシステムが何を行うか（資金送金など）をチェックするのに対し、セキュリティや負荷効率は非機能テストで評価される品質特性です。"
+    d: "確認テストは特定の欠陥修正を検証するものであり、セキュリティや負荷に関する幅広い品質特性の評価ではありません。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

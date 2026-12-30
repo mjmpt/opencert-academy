@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "モニタリングの結果、不安定な決済サンドボックスによりシステムテストが丸 3 日遅れていることが判明したため、テストマネージャーは高リスクの請求テストを先頭に優先順位変更し、モック版サンドボックスのフォールバックを立ち上げ、QA エンジニア 1 名の休日対応承認を申請しました。"
+question: "このような是正措置は、どのテストマネジメント活動に該当しますか。"
+options:
+  - { id: a, text: "テスト分析" }
+  - { id: b, text: "静的レビュー計画" }
+  - { id: c, text: "リスク移転" }
+  - { id: d, text: "テストコントロール" }
+answer: [d]
+explanation:
+  correct: "テストコントロールは、モニタリングデータに基づき、テストを目標に沿った状態に保つための具体的な是正措置や指示 (優先順位の再設定、環境の切り替え、人員やスケジュールの再配分) を講じる活動です。"
+  wrong:
+    a: "テスト分析はテストベースからテスト条件を特定する活動です。"
+    b: "静的レビュー計画は実行中の遅延への対応ではなく、ドキュメントやコードレビューの日程を計画するものです。"
+    c: "テストの優先順位変更やフォールバック環境の追加はリスク軽減であり、外部へのリスク移転ではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

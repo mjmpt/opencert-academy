@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "地方自治体の税務機関が商用ソフトウェアパッケージを購入しました。最終マイルストーンの支払いの前に、機関の監査担当者はアプリケーションが州の法定ルールに合致する電子署名を出力することを検証し、IT運用担当者はバックアップの復元およびフェイルオーバー手順を検証しています。"
+question: "このシナリオには、受け入れテストのどの2つの形態が表れていますか。"
+options:
+  - { id: a, text: "市民によるベータテストと、ベンダーによるコンポーネントテスト。" }
+  - { id: b, text: "監査担当者による規制受け入れテストと、IT運用担当者による運用受け入れテスト。" }
+  - { id: c, text: "契約ユニットテストと、システム統合テスト。" }
+  - { id: d, text: "アルファテストと、メンテナンスリグレッションテスト。" }
+answer: [b]
+explanation:
+  correct: "監査担当者が法令準拠を検証するのは規制受け入れテストです。運用担当者がバックアップ、リカバリー、フェイルオーバーの準備状況を確認するのは運用受け入れテスト（OAT）です。"
+  wrong:
+    a: "法令やフェイルオーバーを確認している内部の監査担当者やIT運用担当者は、市民によるベータテストにもベンダーによるユニットテストにも該当しません。"
+    c: "ユニットテストおよびシステム統合テストはライフサイクルのより早い段階で実施され、法令承認や運用準備状況を主な対象としません。"
+    d: "アルファテストはベンダー環境での試用であり、メンテナンステストはデプロイ後の変更、移行、廃棄に伴って実施されるテストです。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

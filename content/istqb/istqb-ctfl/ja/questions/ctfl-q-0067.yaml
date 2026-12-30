@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "開発者がマイクロサービスのリポジトリで API レート制限を変更するプルリクエストをマージしましたが、対応する Playwright 契約テストはバージョン管理されていない別の共有フォルダに置かれています。2 日後、main ブランチのビルドが矛盾するアサーションで失敗しました。"
+question: "構成管理を継続的インテグレーションと最も適切に連携させる実践方法はどれですか。"
+options:
+  - { id: a, text: "誤編集を防ぐため、テストスクリプトを 1 人のテスターのローカルノート PC にだけ保管する。" }
+  - { id: b, text: "API パラメータが変更されるたびに自動契約チェックを無効化する。" }
+  - { id: c, text: "更新されたテストファイルを四半期末ごとに手動でメール送信する。" }
+  - { id: d, text: "テストスクリプト、設定、テストデータをアプリケーションコードと並べてバージョン管理に保管し、変更を同期・追跡可能にする。" }
+answer: [d]
+explanation:
+  correct: "テストウェア、環境設定、アプリケーションコードをバージョン管理に保管することで、アトミックな更新、完全なリビジョン履歴、トレーサビリティ、チーム全体での再現可能な CI 実行が可能になります。"
+  wrong:
+    a: "ローカルのみでの保管は単一障害点を生み出し、CI の再現性を損ないます。"
+    b: "チェックを無効化しても、テストウェアが同期されないまま本物の契約違反が隠れてしまいます。"
+    c: "四半期ごとの手動メール送付では継続的インテグレーションのコミット頻度に対応できません。"
+sources:
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

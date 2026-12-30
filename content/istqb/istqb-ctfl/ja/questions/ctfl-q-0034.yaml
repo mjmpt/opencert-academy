@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "テスターはECサイトの公開ユーザー向けドキュメントとチェックアウトUIのみにアクセスでき、ソースコードや内部アーキテクチャは一切参照できません。彼女は入力と期待される観測可能な出力だけに基づいてテストケースを設計しています。"
+question: "彼女が適用しているテスト技法のカテゴリーはどれですか。"
+options:
+  - { id: a, text: "ホワイトボックス（構造ベース）テスト技法" }
+  - { id: b, text: "静的コード解析技法" }
+  - { id: c, text: "ブラックボックス（仕様ベース）テスト技法" }
+  - { id: d, text: "ブランチカバレッジ計装技法" }
+answer: [c]
+explanation:
+  correct: "ブラックボックステスト技法は、内部構造やソースコードを調べることなく、外部仕様、要件、または文書化された振る舞いからテスト条件とテストケースを導出します。"
+  wrong:
+    a: "ホワイトボックステスト技法は、内部のコード、アーキテクチャ、または制御フロー構造に依存します。"
+    b: "静的コード解析は、システムを実行せずにソースコードを直接検査する技法です。"
+    d: "ブランチカバレッジ計装は、ホワイトボックステストにおける実行測定手法です。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

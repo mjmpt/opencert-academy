@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "航空会社のマイレージアプリを開発するクロスファンクショナルチームは、チーム全体のアプローチを採用しています。開発者、テスター、ビジネスアナリストが共同でユーザーストーリーを精錬し、テスト自動化でペア作業を行い、品質に対する責任を共有しています。"
+question: "チーム全体のアプローチを正確に反映している記述はどれですか。"
+options:
+  - { id: a, text: "チーム内に専門的なテスト知識を持つ人材が不要になる。" }
+  - { id: b, text: "自動チェックの作成や欠陥報告が許可されるのは専任テスターだけである。" }
+  - { id: c, text: "リリース判定時に外部のセキュリティ専門家を関与させることを禁止する。" }
+  - { id: d, text: "必要なスキルを持つチームメンバーであれば誰でもあらゆるタスクを実行でき、全員が品質に対する責任を共有する。" }
+answer: [d]
+explanation:
+  correct: "チーム全体のアプローチでは、品質の責任をチーム全体で共有し、役割を超えて協力することで、必要なスキルを持つメンバーなら誰でもタスクに貢献できます。"
+  wrong:
+    a: "リスクベースドテスト戦略、テスト技法、品質コーチングを主導するために、専門的なテスト知識は引き続き重要です。"
+    b: "テストタスクを専任テスターのみに限定するとサイロ化を招き、チーム全体のアプローチに反します。"
+    c: "高い独立性に価値がある場面では、ペネトレーションテスターのような外部の専門家を関与させることが可能です。"
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

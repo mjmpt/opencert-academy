@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "スマートサーモスタットのファームウェアは、摂氏16度以上30度以下の整数で目標温度を受け付けます。16未満または30超の値は拒否されます。"
+question: "3値境界値分析（BVA）のカバレッジを100%達成するテスト値の組み合わせはどれですか。"
+options:
+  - { id: a, text: "15, 16, 30, 31" }
+  - { id: b, text: "15, 16, 17, 29, 30, 31" }
+  - { id: c, text: "14, 15, 16, 30, 31, 32" }
+  - { id: d, text: "15, 17, 29, 31" }
+answer: [b]
+explanation:
+  correct: "3値境界値分析（BVA）では、各境界値とその両側の隣接値をテストします。境界16では {15, 16, 17}、境界30では {29, 30, 31} となり、合計6値である 15, 16, 17, 29, 30, 31 が必要です。"
+  wrong:
+    a: "これは2値境界値分析のセット（境界値と隣接する外側の1値）であり、内側の隣接値17と29が不足しています。"
+    c: "値14と32は有効範囲から2段階外側に離れており、有効な内側の隣接値17と29が不足しています。"
+    d: "境界値そのものである16と30が抜けています。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

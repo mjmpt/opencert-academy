@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "エンタープライズERPプロバイダーが、旧型の給与計算モジュールの提供終了（EOL）を発表しました。顧客は、暗号化された7年分の給与明細を別のコンプライアンス用保管庫にアーカイブし、モジュールの廃止後も過去のレポートが引き続き閲覧できることを検証する必要があります。"
+question: "このシナリオに該当するメンテナンステストのトリガーはどれですか。"
+options:
+  - { id: a, text: "緊急ホットフィックスによる修正" }
+  - { id: b, text: "新規（グリーンフィールド）開発" }
+  - { id: c, text: "廃棄（リタイア）" }
+  - { id: d, text: "アルファ受け入れテスト" }
+answer: [c]
+explanation:
+  correct: "システムやモジュールの廃棄（リタイア）は、データ移行、長期アーカイブ、復元検証、および維持されるインターフェースや過去のレポートが引き続き機能することの確認に焦点を当てたメンテナンステストを引き起こします。"
+  wrong:
+    a: "これは計画されたモジュール廃止であり、予期せぬ緊急コード修正ではありません。"
+    b: "グリーンフィールド開発は新システムをゼロから構築するものであり、既存システムの保守ではありません。"
+    d: "アルファテストはリリース前の製品を社内で評価するものであり、廃止モジュールのアーカイブや停止確認ではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

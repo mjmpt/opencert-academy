@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるスタートアップが、ベンダーデモで「30 日で手動 QA ゼロ」とうたわれていた高価な E2E GUI 自動化スイートを購入しました。半年後、CSS を少し変更するたびにテストが壊れ、カスタムスクリプト言語を理解できる人もいません。"
+question: "このスタートアップで顕在化した、CTFL v4.0 における既知のテスト自動化リスクはどれですか。2 つ選択してください。"
+options:
+  - { id: a, text: "CI 内でのより迅速で再現性の高いリグレッションフィードバック。" }
+  - { id: b, text: "自動化ツールが達成できることに対する非現実的な期待。" }
+  - { id: c, text: "自動テストウェアの保守に必要な時間・コスト・スキルの過小評価。" }
+  - { id: d, text: "自動データ比較における一貫性の向上。" }
+answer: [b, c]
+explanation:
+  correct: "CTFL v4.0 の代表的な自動化リスクには、非現実的な期待 (手動 QA ゼロを期待すること) と、テストの信頼性を保つために必要な継続的工数・保守コスト・技術スキルの過小評価が含まれます。"
+  wrong:
+    a: "迅速で再現性の高いフィードバックは、適切に運用された自動化のメリットでありリスクではありません。"
+    d: "一貫したデータ比較は自動化のメリットであり、失敗モードではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

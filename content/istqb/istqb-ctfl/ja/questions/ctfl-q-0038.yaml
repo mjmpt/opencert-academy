@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0038
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "小売のロイヤルティポータルは、整数のポイント交換を次の同値クラスで受け付けます。100未満（拒否）、100〜499（5%バウチャー）、500〜999（10%バウチャー）、1000〜5000（15%バウチャー）、5000超（拒否）。既存のテストでは 50, 250, 750, 1200 が実行されています。"
+question: "同値分割法のカバレッジを100%に引き上げるために追加すべきテスト入力はどれですか。"
+options:
+  - { id: a, text: "100" }
+  - { id: b, text: "5001" }
+  - { id: c, text: "600" }
+  - { id: d, text: "999" }
+answer: [b]
+explanation:
+  correct: "既存のテストは 100未満（50）、100〜499（250）、500〜999（750）、1000〜5000（1200）をカバーしています。未カバーなのは無効な上限側の同値クラス（5000超）だけなので、5001を追加することで5/5（100%）のEPカバレッジを達成できます。"
+  wrong:
+    a: "100はすでにカバーされている100〜499の同値クラスに含まれます。"
+    c: "600はすでにカバーされている500〜999の同値クラスに含まれます。"
+    d: "999はすでにカバーされている500〜999の同値クラスに含まれます。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

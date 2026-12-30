@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "あるテスターが Android 14 の決済処理でクラッシュを発見し、「決済が壊れている」というタイトルと「至急修正」という 1 行コメントだけの欠陥チケットを起票しました。開発者は詳細が足りないとしてチケットを差し戻しました。"
+question: "開発者が欠陥を効率的に診断・修正できるように追加すべき最も重要な情報の組み合わせはどれですか。"
+options:
+  - { id: a, text: "正確な再現手順、実際結果と期待結果、環境・バージョン情報、および関連するログやスクリーンショット。" }
+  - { id: b, text: "開発者の自宅住所、スプリントベロシティ、およびチームのランチ予算。" }
+  - { id: c, text: "再現手順なしの「重大 (Critical)」という重要度評価のみ。" }
+  - { id: d, text: "決済サービス全体をゼロから書き直すよう求める要求。" }
+answer: [a]
+explanation:
+  correct: "実用的な欠陥レポートには、明確な再現手順、期待結果と実際結果、環境・ビルドのメタデータ (端末、OS、アプリバージョン)、ログやスクリーンショットなどの証跡、および客観的な重要度・優先度の分類が含まれます。"
+  wrong:
+    b: "個人情報や無関係な管理情報は、技術的なクラッシュの再現には役立ちません。"
+    c: "重要度ラベルだけでは、開発者が故障を切り分けて修正するための情報がありません。"
+    d: "根本原因の分析前に全面書き換えを要求するのは時期尚早であり不適切です。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "テストスクリプトを変更していないにもかかわらず CI ビルドが突然失敗しました。調査すると、チームメンバーの 1 人がバージョン管理されていないステージング用の共有税率 JSON ファイルを無断で更新し、リグレッション実行の再現性が失われていたことが判明しました。"
+question: "管理されていない変更を防ぎ、テストウェアと環境のバージョン整合性を維持することを目的とした分野はどれですか。"
+options:
+  - { id: a, text: "エラー推測" }
+  - { id: b, text: "構成管理" }
+  - { id: c, text: "チェックリストベースのテスト" }
+  - { id: d, text: "アルファテスト" }
+answer: [b]
+explanation:
+  correct: "構成管理は、テスト結果の再現性とトレーサビリティを保つため、構成アイテム (コード、テストスクリプト、テストデータ、設定ファイル、環境) を一意に識別し、バージョン管理・変更制御・ベースライン化を行います。"
+  wrong:
+    a: "エラー推測は経験に基づいて起こりやすい欠陥を予測する技法であり、共有ファイルのバージョン管理は行いません。"
+    c: "チェックリストはテストカバレッジの確認項目を補うものであり、ファイルリビジョンの追跡は行いません。"
+    d: "アルファテストはリリース前の機能を社内のユーザーと検証するテストです。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

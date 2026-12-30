@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "宅配ロッカーAPIは整数キログラム単位の重量を受け付け、次のルールを適用します。1 kg未満は拒否、1〜5 kgはSmall料金、6〜15 kgはMedium料金、16〜30 kgはLarge料金、30 kg超は拒否。"
+question: "最小のテスト件数で同値分割法のカバレッジ（有効同値クラスと無効同値クラスの両方）を100%達成するテスト入力の組み合わせはどれですか。"
+options:
+  - { id: a, text: "3, 10, 22" }
+  - { id: b, text: "0, 3, 10, 22, 31" }
+  - { id: c, text: "0, 1, 5, 6, 15, 16, 30, 31" }
+  - { id: d, text: "1, 6, 16, 31" }
+answer: [b]
+explanation:
+  correct: "同値クラスは、無効な下限側（1未満）、Small（1〜5）、Medium（6〜15）、Large（16〜30）、無効な上限側（30超）の5つです。各パーティションから1つずつ選ぶと {0, 3, 10, 22, 31} となり、ちょうど5テストで100%のEPカバレッジを達成できます。"
+  wrong:
+    a: "両方の無効同値クラス（1未満と30超）が抜けており、EPカバレッジは3/5（60%）にとどまります。"
+    c: "境界値にまたがる8つの値を実行しており、EPカバレッジに必要な最小5件を超えています。"
+    d: "無効な下限側の同値クラス（1未満）が抜けており、EPカバレッジは4/5（80%）にとどまります。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

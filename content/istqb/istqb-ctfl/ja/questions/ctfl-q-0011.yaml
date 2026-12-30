@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "決済クリアリングのアップグレードに向けたテスト準備で、チームはトラッキングプラットフォーム上で各受け入れ基準を、そこから導出したテスト条件、テストケース、自動スクリプト、および未解決の欠陥レポートと紐づけています。"
+question: "このような双方向トレーサビリティを維持する主な利点は何ですか。"
+options:
+  - { id: a, text: "要件変更時の影響分析を支援し、要件カバレッジを監査可能にする。" }
+  - { id: b, text: "テストスクリプトに対する構成管理を不要にする。" }
+  - { id: c, text: "要件の自動解析によってテスト設計技法を置き換える。" }
+  - { id: d, text: "CIパイプラインにおけるユニットテストの高速化を保証する。" }
+answer: [a]
+explanation:
+  correct: "双方向トレーサビリティはテストベースの項目をテストウェアや欠陥と結びつけるため、要件に対するカバレッジの評価、変更時の迅速な影響分析、および監査要件への対応が可能になります。"
+  wrong:
+    b: "コードや要件と併せてテストウェアのバージョン管理とベースライン化を行うため、構成管理は引き続き必要です。"
+    c: "トレーサビリティは成果物同士を関連づけるものであり、体系的なテスト設計技法を代替するものではありません。"
+    d: "CIの実行速度はテストアーキテクチャやテスト環境の効率に依存し、トレーサビリティのリンクには依存しません。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

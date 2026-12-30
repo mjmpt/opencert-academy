@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "3件のホットフィックスが本番環境に流出した混乱のスプリントの後、スクラムチームはスプリントレトロスペクティブを開催しました。テスターは、不安定なテスト環境が検証時間の40%を消費していたことを示すメトリクスを共有しました。"
+question: "レトロスペクティブでテスト上の問題を議論する主な目的は何ですか。"
+options:
+  - { id: a, text: "プロセスの非効率性に対する根本原因を特定し、今後のスプリントに向けた具体的な改善策に合意すること。" }
+  - { id: b, text: "ホットフィックスの原因を作ったエンジニア個人を特定して責任を追及すること。" }
+  - { id: c, text: "完了の定義（Definition of Done）をその場限りの口頭承認に置き換えること。" }
+  - { id: d, text: "レトロスペクティブ会議中にライブで探索的リグレッションテストを実行すること。" }
+answer: [a]
+explanation:
+  correct: "レトロスペクティブでは、うまくいった点と改善すべき点を振り返り、繰り返し発生する問題（不安定な環境など）の根本原因を診断して、実行可能なプロセス改善にコミットします。"
+  wrong:
+    b: "個人を責めると心理的安全性が損なわれ、率直な根本原因の学習が妨げられます。"
+    c: "レトロスペクティブは完了の定義（Definition of Done）などの共有基準を破棄するのではなく、強化する場です。"
+    d: "レトロスペクティブは検査と適応のための議論の場であり、テスト実行セッションではありません。"
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

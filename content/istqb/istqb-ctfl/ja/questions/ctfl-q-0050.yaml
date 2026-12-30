@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0050
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるモバイルQAギルドは、iOSおよびAndroidアップデート向けの簡潔なリリースチェックリストを保守しています（ダークモードのコントラスト、オフライン復帰、通知権限、生体認証フォールバック）。"
+question: "チェックリストベースのテストを正確に特徴づけている記述を2つ選んでください。"
+options:
+  - { id: a, text: "チェックリストの全項目は、厳密なスクリプト形式のテスト手順と同様に低レベルのキー操作やクリックまで指定しなければならない。" }
+  - { id: b, text: "チェックリストはバックエンドコードの100%ブランチカバレッジを永久に保証する。" }
+  - { id: c, text: "チェックリストは直近の欠陥分析をもとに定期的に更新し、不要になった項目は削除すべきである。" }
+  - { id: d, text: "チェックリストベースのテストは短時間でより広いカバレッジを得やすい一方、詳細なスクリプトに比べて再現性にばらつきが出やすい。" }
+answer: [c, d]
+explanation:
+  correct: "効果的なチェックリストは、新しい欠陥が現れ古いものが解消するにつれて更新されます。既知のリスク領域全体にわたるカバレッジを素早く柔軟に促す利点がある一方、細かく手順を書いたスクリプトより再現性がやや低くなるトレードオフがあります。"
+  wrong:
+    a: "チェックリストは厳格なクリック単位のスクリプトではなく、意図的に簡潔かつ高レベル（しばしば質問形式）に保ちます。"
+    b: "チェックリストは経験ベースのブラックボックスなリマインダーであり、コードのブランチカバレッジを測定しません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

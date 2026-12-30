@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0040
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "SaaS課金APIは整数のシート数を次のルールで受け付けます。5未満は拒否、5〜19はStandardプラン、20〜100はPriorityプラン、100超は拒否。自動テストはすでにシート数 4, 5, 20, 101 を実行しています。"
+question: "2値境界値分析（BVA）のカバレッジを100%達成するために追加が必要なテスト値はどれですか。"
+options:
+  - { id: a, text: "6と99" }
+  - { id: b, text: "18, 19, 99, 100" }
+  - { id: c, text: "19と100" }
+  - { id: d, text: "すでにカバレッジが100%であるため、追加の値は不要です。" }
+answer: [c]
+explanation:
+  correct: "2値境界値分析（BVA）における境界ペアは、拒否とStandardの間の (4, 5)、StandardとPriorityの間の (19, 20)、Priorityと拒否の間の (100, 101) です。すでに {4, 5, 20, 101} が実行されているため、19と100が不足しています（現在は4/6 = 66.7%）。"
+  wrong:
+    a: "6と99は3値境界値分析で使用される内側の隣接値であり、2値境界値分析で不足している境界値ではありません。"
+    b: "19と100は必要ですが、18と99は2値境界値分析の範囲外の余分な値です。"
+    d: "Standardの上限境界（19）とPriorityの上限境界（100）の両方が不足しています。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

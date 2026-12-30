@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "プロダクトオーナーがバックログアイテムとして「配車担当者として、ドライバーを早期に別ルートへ案内できるよう、遅延している出荷を絞り込みたい」と記述しました。リファインメント中にチームは、このストーリーがIndependent（独立している）、Negotiable（交渉可能である）、Valuable（価値がある）、Estimable（見積もり可能である）、Small（小さい）、Testable（テスト可能である）かどうかを確認します。"
+question: "コラボレーションベースのテストアプローチにおいて、INVESTの頭文字指標はどのような目的を果たしますか。"
+options:
+  - { id: a, text: "ソースコードが静的セキュリティスキャンを通過するか検証する。" }
+  - { id: b, text: "実装前にストーリーが明確でテスト可能かチームが確認できるよう、ユーザーストーリーの品質を評価する。" }
+  - { id: c, text: "JUnitレポートからブランチカバレッジ率を算出する。" }
+  - { id: d, text: "受け入れ基準を自動負荷テストスクリプトで置き換える。" }
+answer: [b]
+explanation:
+  correct: "INVEST基準（Independent、Negotiable、Valuable、Estimable、Small、Testable）は、明確な価値をもたらしスプリント中に具体的に検証できる協働的なユーザーストーリーの作成を支援します。"
+  wrong:
+    a: "INVESTは静的コードのセキュリティスキャンではなく、バックログのユーザーストーリーを評価します。"
+    c: "JUnit XMLレポートは自動ユニットテスト結果を記録するものであり、INVEST属性とは関係ありません。"
+    d: "優れたユーザーストーリーは負荷スクリプトに置き換えるのではなく、明示的な受け入れ基準と組み合わせて管理します。"
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

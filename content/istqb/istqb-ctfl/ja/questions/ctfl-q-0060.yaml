@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0060
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "ある保険ポータルプロジェクトで、外部PDF署名ベンダーのSDK提供が3週間遅れることが判明しました。予定通りリリースするため、プロジェクトマネージャーはスプリントのスコープを組み替え、代替となるオープンソースライブラリのプロトタイプを導入しました。"
+question: "ここでコントロールされているリスクの種類と、この対策の主な目的は何ですか。"
+options:
+  - { id: a, text: "スケジュール調整と代替技術計画によってコントロールされているプロジェクトリスク。" }
+  - { id: b, text: "探索的ユーザビリティテストの追加によって低減されているプロダクトリスク。" }
+  - { id: c, text: "静的コード解析によって修正されている構成ベースラインエラー。" }
+  - { id: d, text: "ループロジックのリファクタリングによって解消されているホワイトボックス分岐欠陥。" }
+answer: [a]
+explanation:
+  correct: "ベンダーの納品遅延はスケジュールや目的を脅かすプロジェクトリスク（サプライヤー面の問題）です。スコープの順序組み替えと代替ライブラリの準備は、デリバリーに対するこのプロジェクトリスクを低減します。"
+  wrong:
+    b: "サプライヤーのスケジュール遅延はソフトウェアの使用性特性ではなく、プロジェクトリスクです。"
+    c: "構成ベースラインの不一致や静的コードの問題は述べられていません。"
+    d: "これはソースコード内のループバグではなく、ベンダーの納品遅延です。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

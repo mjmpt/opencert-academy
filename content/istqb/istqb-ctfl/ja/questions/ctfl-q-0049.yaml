@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "決済チェックアウトのアップデート公開前に、シニアテスターが過去の本番障害から作成したフォルトアタックリストを参照しています。内容には、有効期限12/26のカード、金額ゼロの請求書、住所欄へのUnicode絵文字、支払いボタンのダブルクリックが含まれます。"
+question: "予想される開発者の誤りや過去の故障パターンを使って的を絞ったテストを作成する経験ベース技法はどれですか。"
+options:
+  - { id: a, text: "エラー推測" }
+  - { id: b, text: "状態遷移テスト" }
+  - { id: c, text: "ブランチカバレッジ分析" }
+  - { id: d, text: "受け入れテスト駆動開発（ATDD）" }
+answer: [a]
+explanation:
+  correct: "エラー推測は、類似アプリケーションでの経験や過去の欠陥データに基づいてよくあるエラー、欠陥、故障を予想する技法であり、フォルトアタックリストで整理されることがよくあります。"
+  wrong:
+    b: "状態遷移テストは状態遷移図や状態遷移表からシーケンスを導き出します。"
+    c: "ブランチカバレッジはホワイトボックスのコード指標です。"
+    d: "ATDDは合意した受け入れテストを実装前に実行可能な仕様へとまとめるコラボレーションベースのアプローチです。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "「スリーアミーゴス」のセッション中に、開発者、テスター、ビジネスアナリストが次のシナリオを記述しました。「前提（Given）: 顧客が有効な年間パスを保有している、操作（When）: 国内線の手荷物追加オプションを予約する、結果（Then）: 手数料は0ドルと計算される。」"
+question: "この例はどの形式の受け入れ基準を示していますか。"
+options:
+  - { id: a, text: "ルール指向のチェックリスト形式" }
+  - { id: b, text: "ホワイトボックスの制御フローグラフ" }
+  - { id: c, text: "シナリオ指向形式（Given/When/Then）" }
+  - { id: d, text: "3点見積もり（PERT）" }
+answer: [c]
+explanation:
+  correct: "Given/When/Then構文（事前条件、操作、期待結果）は、振る舞い駆動開発（BDD）やATDDの受け入れ基準で用いられるシナリオ指向形式です。"
+  wrong:
+    a: "ルール指向形式は、Given/When/Thenのシナリオ表現ではなく、箇条書きのビジネスルールや制約を列挙します。"
+    b: "制御フローグラフはホワイトボックステストでコードパスをモデル化します。"
+    d: "3点見積もり（PERT）はテスト工数見積もり技法です。"
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

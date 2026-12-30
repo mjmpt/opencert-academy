@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0053
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "受け入れテスト駆動開発（ATDD）を採用したフィンテックチームが、新しい即時返金ストーリーの実装を始める前に仕様ワークショップを開きます。"
+question: "ATDDでは通常、どのような順序で活動が進みますか。"
+options:
+  - { id: a, text: "本番へデプロイし、サポートチケットを待ち、受け入れテストを書いてコードを修正する。" }
+  - { id: b, text: "バックエンド全体を実装し、APIを凍結し、翌四半期にQAへ引き渡してユニットテストを削除する。" }
+  - { id: c, text: "ユーザーストーリーの議論を省略し、静的コードメトリクスだけからテストを生成する。" }
+  - { id: d, text: "協働で具体例を議論し、実装前に受け入れテストを定義・自動化し、それらのテストが成功するまでソフトウェアを実装する。" }
+answer: [d]
+explanation:
+  correct: "ATDDはテストファーストの協働アプローチです。チームは開発前に具体例を議論して合意済みの受け入れテスト（多くの場合自動化）に変換し、そのテストが正しく成功するように必要な本番コードを実装します。"
+  wrong:
+    a: "本番チケットを待つのは、ATDDの欠陥予防の意図と逆行します。"
+    b: "遅い分断された引き渡しやユニットテストの削除は、協働的なテストファースト実践に反します。"
+    c: "静的メトリクスからはビジネスの受け入れ振る舞いを定義できません。"
+sources:
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるカバレッジツールが、配車ルートサービスのユニットテスト全体で100%ブランチカバレッジを報告しました。公開から1週間後、必須のサージプライシングルールがそもそも実装されていなかったために重大な欠陥が発生しました。"
+question: "このインシデントはホワイトボックスカバレッジのどの重要な限界を示していますか。"
+options:
+  - { id: a, text: "ブランチカバレッジツールはコンパイル言語の `if` 文を測定できない。" }
+  - { id: b, text: "100%ブランチカバレッジを達成するとCIパイプラインでのテスト実行が遅くなる。" }
+  - { id: c, text: "ブランチカバレッジは実装済みコード内の欠陥しか検出できず、欠落した機能や実装漏れの要求を明らかにできない。" }
+  - { id: d, text: "ホワイトボックステストではすべてのブラックボックス受け入れテストを無効化する必要がある。" }
+answer: [c]
+explanation:
+  correct: "ホワイトボックステスト技法は実際に存在するコードのみを分析します。まったく実装されなかった要求のような欠落の欠陥は検出できないため、欠落したロジックを見つけるには仕様に基づくブラックボックステストが必要です。"
+  wrong:
+    a: "カバレッジツールはインタプリタ言語でもコンパイル言語でも条件分岐を扱えます。"
+    b: "カバレッジ測定は、ビジネスルールが実装漏れになっていた理由を説明しません。"
+    d: "ホワイトボックステスト技法とブラックボックステスト技法は互いに補完し合うものであり、併用すべきです。"
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

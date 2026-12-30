@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "SaaS課金プラットフォームのスプリントプランニング中に、プロダクトオーナーはQAエンジニアに対し、コードを1行も書く前に税計算の設計について探索的なレビューを実施するよう依頼しました。"
+question: "QAエンジニアが主に追求しているテスト目的はどれですか。"
+options:
+  - { id: a, text: "デプロイ済みの本番インフラがピーク負荷下でスケールすることを妥当性確認すること。" }
+  - { id: b, text: "ステージング環境の決済ゲートウェイで実行時故障を発生させること。" }
+  - { id: c, text: "実装前に成果物を評価することで、欠陥を早期に防止すること。" }
+  - { id: d, text: "課金ユニットテストスイートによって達成されたブランチカバレッジを測定すること。" }
+answer: [c]
+explanation:
+  correct: "コーディング開始前に要件や設計文書を評価することは、ソフトウェアに欠陥が作り込まれるのを防止します。これは、動的実行中に欠陥を発見することと並ぶ中核的なテスト目的です。"
+  wrong:
+    a: "本番環境のスケーラビリティの妥当性確認には、実行可能なソフトウェアとパフォーマンステストツールが必要であり、実装前の設計レビューでは実施できません。"
+    b: "コードが存在して実行される前には、実行時故障を発生させることはできません。"
+    d: "ブランチカバレッジはホワイトボックステストにおいて実行済みのコードに適用される指標であり、未実装の設計成果物には適用されません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0064
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるテストマネージャーが、内容も形式も調整せず、400 行に及ぶ未加工の JUnit 失敗スプレッドシートをそのまま CFO、開発チーム、規制コンプライアンス担当者の全員に送付しています。"
+question: "このコミュニケーション方法は、なぜ CTFL v4.0 のテスト報告の指針を満たしていませんか。"
+options:
+  - { id: a, text: "テストステータスレポートは、各読み手の情報ニーズ、詳細度、意思決定の文脈に合わせて調整すべきだから。" }
+  - { id: b, text: "規制対象業界では JUnit レポートの使用が禁止されているから。" }
+  - { id: c, text: "テストマネージャーは財務部門の幹部にテストメトリクスを共有してはいけないから。" }
+  - { id: d, text: "ステータスレポートはソフトウェアの廃止後にのみ配布すべきだから。" }
+answer: [a]
+explanation:
+  correct: "効果的なテスト報告では、対象読者に合わせてメッセージ、メトリクス、詳細度を調整します。幹部にはビジネスリスクとリリース準備状況の要約、開発者には対応可能な欠陥の詳細、コンプライアンス担当者にはトレーサビリティと終了基準の証跡が必要です。"
+  wrong:
+    b: "自動単体テストレポートは、適切に文脈を添えれば裏付け証跡として広く受け入れられます。"
+    c: "幹部はリリースや予算の判断を行うため、簡潔な品質・リスクの要約を必要とします。"
+    d: "継続的な進捗レポートはソフトウェア廃止時ではなく、テスト実施期間中に随時必要です。"
+sources:
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Unit Test Reports"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

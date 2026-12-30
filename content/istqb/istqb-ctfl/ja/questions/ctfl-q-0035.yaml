@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "組み込みIoTサーモスタットコントローラーを監査するQAチームは、要件がハイレベルにとどまる一方で規制認証のために内部ブランチを実行した証拠を示す必要がある、複雑な温度制御コードをテストしなければなりません。"
+question: "内部コード構造を使用してテストを導出しカバレッジを測定するテスト技法のカテゴリーはどれですか。"
+options:
+  - { id: a, text: "経験ベースのテスト技法" }
+  - { id: b, text: "コラボレーションベースのテストアプローチ" }
+  - { id: c, text: "状態遷移テスト" }
+  - { id: d, text: "ホワイトボックステスト技法" }
+answer: [d]
+explanation:
+  correct: "ホワイトボックス（構造ベース）テスト技法は、コード、アーキテクチャ、またはデータフローの内部構造を検査してテストを導出し、ステートメントカバレッジやブランチカバレッジなどのカバレッジを測定します。"
+  wrong:
+    a: "経験ベースの技法は、コード構造ではなくテスターの直感、チェックリスト、過去の欠陥知識に依存します。"
+    b: "コラボレーションベースのアプローチは、コーディング前やコーディング中にユーザーストーリーや共有された受け入れ基準に関してチームの認識を合わせる手法です。"
+    c: "状態遷移テストは、状態、イベント、遷移をモデル化するブラックボックステスト技法です。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

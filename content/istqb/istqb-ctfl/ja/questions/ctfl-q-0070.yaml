@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "開発者が SaaS 請求機能の丸めバグに対するパッチをプッシュした後、欠陥 #902 を「修正済み (Fixed)」に変更しました。QA エンジニアは欠陥ステータスを「クローズ (Closed)」に変更する前に動作を検証する必要があります。"
+question: "標準的な欠陥ワークフローにおいて、欠陥 #902 をクローズする前に完了・合格していなければならないステップはどれですか。"
+options:
+  - { id: a, text: "メトリクスがきれいに見えるよう、元の欠陥レポートを削除する。" }
+  - { id: b, text: "次回の年次財務監査を待つ。" }
+  - { id: c, text: "修正を含むビルドで確認テストに合格する。" }
+  - { id: d, text: "ユーザーストーリーを書き直すためチケットをプロダクトオーナーへ戻す。" }
+answer: [c]
+explanation:
+  correct: "開発者が欠陥を修正した後、レポートをクローズへ遷移させる前に、新しいビルド上で以前失敗したシナリオを再実行する確認テスト (リテスト) を通して実際に故障が解消されたことを検証しなければなりません。"
+  wrong:
+    a: "欠陥レポートを削除すると監査履歴が損なわれ、傾向分析のデータが失われます。"
+    b: "欠陥のクローズは 1 年後ではなく、再テスト完了後のリリースサイクル内で行います。"
+    d: "ストーリーの書き直しは要件自体に誤りがあった場合のみ関係し、通常の丸め修正確認には当てはまりません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

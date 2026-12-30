@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0033
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: ja
+scenario: "決済Webhook仕様のテクニカルレビューで、レビュアーたちが個別準備を終えて14件の潜在的な異常を記録しました。チームは会議でそれらを議論し、必要な修正に合意し、作成者が仕様書を更新しました。レビューを正式にクローズする前に、重要なステップが1つ残っています。"
+question: "CTFL v4.0のレビュープロセスにおいて、修正と報告の活動の中で解決状況の検証とメトリクス収集のために実施される処理はどれですか。"
+options:
+  - { id: a, text: "無関係なモジュールに対して、最初から個別レビューをやり直す。" }
+  - { id: b, text: "異常が適切に解決されていることを確認し、終了基準を満たしているか検証して、成果物のステータスを更新する（修正と報告）。" }
+  - { id: c, text: "修正が機能したかどうかを顧客からの苦情で判明するまで待つ。" }
+  - { id: d, text: "作成者がすでに編集内容を保存しているため、確認を省略して直ちにマージする。" }
+answer: [b]
+explanation:
+  correct: "公式レビュープロセス（計画、レビュー開始、個別レビュー、コミュニケーションと分析、修正と報告）の最終フェーズでは、各異常への対応を確認し、終了基準を検証し、欠陥と成果物のステータスを更新してレビューメトリクスを収集します。"
+  wrong:
+    a: "無関係なモジュールを再レビューすることは、定義されたレビュースコープ外の無駄な労力です。"
+    c: "顧客からの苦情を待つことは、静的テストの予防的な目的に反します。"
+    d: "修正や終了基準を確認せずにレビューをクローズすると、未検証または不完全な編集がすり抜けてしまいます。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "NIST CSRC Glossary: Verification"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0045
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "請求書の割引関数には、2つの連続した `if` 文（合計4つの分岐結果）があります: `if (is_vip) { discount += 10; } if (amount > 500) { discount += 5; } apply(discount);`。既存のテストは `(is_vip=true, amount=600)` と `(is_vip=true, amount=200)` を実行しています。"
+question: "これら2つの既存テストによって達成されるブランチカバレッジはいくつですか。"
+options:
+  - { id: a, text: "50%（4つの分岐結果中2つ）" }
+  - { id: b, text: "75%（4つの分岐結果中3つ）" }
+  - { id: c, text: "100%（4つの分岐結果中4つ）" }
+  - { id: d, text: "25%（4つの分岐結果中1つ）" }
+answer: [b]
+explanation:
+  correct: "1つ目のテストは D1-True と D2-True を通過します。2つ目のテストは D1-True と D2-False を通過します。合わせると4つの結果のうち3つがカバーされており（75%）、D1-False（`is_vip=false`）がまだ実行されていません。"
+  wrong:
+    a: "2つ目の `if` の両方の結果が D1-True とともに実行されているため、2つではなく3つの結果がカバーされています。"
+    c: "どちらのテスト入力も `is_vip=true` のため、D1-False は一度も実行されていません。"
+    d: "2つの入力で合計3つの分岐結果が実行されており、1つではありません。"
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

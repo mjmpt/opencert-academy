@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0015
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "フィンテック企業は、規制当局の承認を得る前に、新設のローン審査エンジンについて機能開発者が作成したテストのみに頼るのではなく、外部監査法人を雇用して妥当性確認を実施しました。"
+question: "テストの独立性が高い場合に、管理が不適切だと生じやすい主な欠点は何ですか。"
+options:
+  - { id: a, text: "テスターが開発チームから孤立し、コミュニケーションの遅延や「自分たち対彼ら」という対立的な文化が生じやすくなる。" }
+  - { id: b, text: "独立したテスターは、開発者とは異なる種類の故障を特定できない。" }
+  - { id: c, text: "独立したテスターは、要件定義時に置かれた前提条件を検証しない。" }
+  - { id: d, text: "独立したテストを実施すると、開発者がユニットテストフレームワークを利用できなくなる。" }
+answer: [a]
+explanation:
+  correct: "高い独立性は新鮮な視点をもたらし暗黙の前提を明らかにしますが、テスターが開発者から孤立し、フィードバックの遅延や対立的な雰囲気を生んだり、開発者が品質に対する責任を放棄したりする原因になり得ます。"
+  wrong:
+    b: "認知バイアスの違いによって開発者とは異なる種類の故障を見つけられることは、独立性がもたらす主な利点です。"
+    c: "仕様の暗黙の前提に疑問を投げかけることは、独立したテストの大きな強みです。"
+    d: "独立した受け入れテストや監査テストを実施しても、開発者はユニットテストツールの利用と責任を引き続き保持します。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

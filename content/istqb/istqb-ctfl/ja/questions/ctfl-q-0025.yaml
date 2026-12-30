@@ -1,0 +1,39 @@
+---
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "稼働中のECバックエンド内にある共有通貨換算ライブラリを更新する前に、テストリーダーはリグレッションテストの範囲を定めるため、下流の決済、返金、レポートの各モジュールのどれが影響を受ける可能性があるかを評価しています。"
+question: "計画された変更によってシステムのどの部分が影響を受ける可能性があるかを評価し、メンテナンステストの範囲を決定することを ____ (英語の用語) 分析と呼びます。"
+options:
+  - { id: a, text: "mutation" }
+  - { id: b, text: "syntax" }
+  - { id: c, text: "burnout" }
+  - { id: d, text: "impact" }
+answer: [d]
+explanation:
+  correct: "影響分析は、変更によって影響を受ける可能性のあるシステムの領域、連携先、テストウェアを特定します。これにより、チームはリグレッションテストを効率的に絞り込み、その変更を実施する価値があるかを判断できます。"
+  wrong:
+    a: "ミューテーション分析は、人工的なフォールトを注入してユニットテストスイートの検出力を測定する技法です。"
+    b: "構文分析は、コンパイル時や静的リント時にソースコードの文法を解析する処理です。"
+    c: "バーンアウトは、メンテナンステストの分析技法ではありません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "impact"
+fold_case: true

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "規制対象の医療機器チームがリリース v2.4 を準備しています。ISO 監査に合格するため、記録された合格結果を生み出した各要件、ファームウェアバイナリ、自動テストスクリプト、テストデータセットの正確なバージョンを証明する必要があります。"
+question: "リリースと監査のために、このように承認済みの正確なスナップショットを固定する構成管理の概念はどれですか。"
+options:
+  - { id: a, text: "テストチャーター" }
+  - { id: b, text: "同値パーティション" }
+  - { id: c, text: "ベースライン" }
+  - { id: d, text: "レトロスペクティブのアクションアイテム" }
+answer: [c]
+explanation:
+  correct: "ベースラインとは、マイルストーン時点で公式にレビュー・合意された構成アイテムのスナップショットであり、テスト、監査、結果の再現、および制御された今後の変更のための安定した基準となります。"
+  wrong:
+    a: "テストチャーターは探索的テストのセッションを導くものであり、成果物バージョンを凍結するものではありません。"
+    b: "同値パーティションはブラックボックステスト設計で同値な入力値をグループ化する概念です。"
+    d: "レトロスペクティブのアクションアイテムはプロセス改善策を記録するものであり、固定された成果物スナップショットではありません。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

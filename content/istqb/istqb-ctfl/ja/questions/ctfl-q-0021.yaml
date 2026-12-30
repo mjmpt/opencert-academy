@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0021
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "開発者が、B2B請求書でVAT免除フラグが無視されていた欠陥#418を修正しました。リリース候補を承認する前に、QAエンジニアは失敗した請求書シナリオをそのまま再実行し、さらに請求書発行、元帳転記、PDF領収書生成をカバーする限定的なテストスイートも実行しました。"
+question: "このQAエンジニアが実行しているテストタイプの組み合わせはどれですか。"
+options:
+  - { id: a, text: "欠陥#418に対するリグレッションテストと、PDF領収書に対する静的テスト。" }
+  - { id: b, text: "欠陥#418に対するパフォーマンステストと、元帳転記に対する移植性テスト。" }
+  - { id: c, text: "欠陥#418に対するスモークテストと、請求書発行に対するアルファテスト。" }
+  - { id: d, text: "欠陥#418に対する確認テストと、請求書発行・元帳転記・PDF領収書に対するリグレッションテスト。" }
+answer: [d]
+explanation:
+  correct: "以前に失敗したテストを再実行することは、欠陥#418が適切に修正されたことの確認（確認テスト）です。関連する請求書発行、元帳転記、領収書生成の各機能に対するテストの実行は、変更によって影響を受けていないはずの既存機能が壊れていないことの確認（リグレッションテスト）です。"
+  wrong:
+    a: "確認テストの定義が入れ替わっており、また動的なPDFチェックを静的テストと誤って分類しています。"
+    b: "どちらの活動も負荷やスループット、あるいはクロスプラットフォーム移植性を測定するものではありません。"
+    c: "スモークテストは基本的な起動状態の健全性を確認するテストであり、アルファテストは将来のユーザーが業務準備状況を妥当性確認するテストです。"
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

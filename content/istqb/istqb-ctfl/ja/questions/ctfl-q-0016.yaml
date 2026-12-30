@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "自動APIテストが通貨の丸め処理における予期しない差異を検出しました。テスターは担当開発者を責めることなく、正確な入力値、小数桁、および期待される元帳ルールを記載した冷静で事実に基づく欠陥レポートを作成しました。"
+question: "このテスターが発揮している重要なテストスキルはどれですか。"
+options:
+  - { id: a, text: "コンテキストを調査せずに静的解析ルールへ盲目的に従う姿勢。" }
+  - { id: b, text: "チケットのみの受け渡しによってQAと開発者間のコミュニケーションを排除する能力。" }
+  - { id: c, text: "欠陥を報告する際の礼儀正しく建設的なコミュニケーションとプロフェッショナルな配慮。" }
+  - { id: d, text: "丸め処理の問題をすべて本番デプロイ後まで先送りする判断力。" }
+answer: [c]
+explanation:
+  correct: "優れたテスターは分析的な厳密さと建設的なコミュニケーションを両立させ、個人を攻撃せずに事実を客観的に報告することで、指摘事項が前向きに受け入れられ迅速に修正されるようにします。"
+  wrong:
+    a: "ここでテスターはツールの警告を盲信しているのではなく、実行時の振る舞いを丁寧に評価しています。"
+    b: "優れたテスターは、チケットの背後に壁を作るのではなく、開発者との開かれた協働を促進します。"
+    d: "既知の金額計算に関する欠陥を本番後まで放置すると、顧客およびコンプライアンス上の深刻なリスクが生じます。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

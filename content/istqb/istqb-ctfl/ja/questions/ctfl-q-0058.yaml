@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "ある貨物追跡プロジェクトで2つの懸念が挙げられました。(1) 出荷ルーティングアルゴリズムが越境貨物の関税を誤計算する可能性がある、(2) 唯一のデータベースアーキテクトが繁忙期移行の2週間前に退職する。"
+question: "これら2つのリスクはどのように分類すべきですか。"
+options:
+  - { id: a, text: "どちらもプロダクトリスクである。" }
+  - { id: b, text: "(1) はプロジェクトリスク、(2) はプロダクトリスクである。" }
+  - { id: c, text: "どちらもプロジェクトリスクである。" }
+  - { id: d, text: "(1) はプロダクトリスク、(2) はプロジェクトリスクである。" }
+answer: [d]
+explanation:
+  correct: "プロダクトリスクはソフトウェア品質特性に関係します（誤った関税計算はプロダクトの機能正確性を損ないます）。プロジェクトリスクはスケジュール、人員、予算、またはデリバリー遂行能力に影響します（唯一のデータベースアーキテクトの退職）。"
+  wrong:
+    a: "主要メンバーの退職はソフトウェア品質欠陥ではなく、プロジェクトのデリバリーやスケジュールを脅かすプロジェクトリスクです。"
+    b: "2つの定義が逆になっています。"
+    c: "誤った関税計算はプロダクト品質に直接関わるリスクです。"
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

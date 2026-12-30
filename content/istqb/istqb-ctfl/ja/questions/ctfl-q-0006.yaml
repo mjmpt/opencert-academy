@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "物流スタートアップのCTOは、テストと品質保証は同じ意味の用語であると主張し、品質保証部門の名称をテスト部門に変更することを提案しています。"
+question: "テストと品質保証（QA）の違いを最も適切に明確化している説明はどれですか。"
+options:
+  - { id: a, text: "テストはプロセスの遵守に焦点を当て、QAは自動リグレッションスクリプトの実行のみを行う。" }
+  - { id: b, text: "QAはプロダクト志向の是正活動であるのに対し、テストは純粋に予防的な活動である。" }
+  - { id: c, text: "テストはプロダクト志向の品質管理の一形態であるのに対し、QAはプロセス志向の予防的アプローチである。" }
+  - { id: d, text: "QAはハードウェア製造にのみ適用され、テストはソフトウェアリリースにのみ適用される。" }
+answer: [c]
+explanation:
+  correct: "品質保証（QA）はプロセス志向かつ予防的なアプローチであり、欠陥の作り込みを減らすために開発プロセスとテストプロセスの改善を目指します。一方、テストはプロダクト志向の品質管理（QC）の一形態であり、ソフトウェアを評価して欠陥を検出し品質を報告します。"
+  wrong:
+    a: "2つの役割が逆になっています。QAはプロセスに焦点を当て、テストはプロダクトを評価します。"
+    b: "こちらも両者が逆です。QAはプロセス志向で予防的であり、テストはプロダクト志向の品質管理です。"
+    d: "QAとテストはどちらもソフトウェアエンジニアリングに不可欠であり、QAは組織全体の品質を支えます。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/quality_assurance
+    title: "NIST CSRC Glossary: Quality Assurance"
+    checked: '2026-12-30'
+    expect: ["quality assurance", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

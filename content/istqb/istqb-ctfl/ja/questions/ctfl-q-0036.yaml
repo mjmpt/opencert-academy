@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0036
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "アジャイルチームは、最新の要件文書が存在せず年末商戦まで時間もない状態で、レガシーな配送料計算ツールを引き継ぎました。経験豊富なテスターたちは、構造化されたバグ探索と過去の年末商戦で発生した税計算ミスのチェックリストを迅速に組み合わせています。"
+question: "このチームが主に使用しているテスト技法のカテゴリーはどれですか。"
+options:
+  - { id: a, text: "経験ベースのテスト技法" }
+  - { id: b, text: "ホワイトボックスブランチテスト" }
+  - { id: c, text: "公式仕様に基づく同値分割法" }
+  - { id: d, text: "インスペクションベースの静的テスト" }
+answer: [a]
+explanation:
+  correct: "経験ベースのテスト技法（探索的テスト、エラー推測、チェックリストベーステストなど）はドメイン知識やテスターの直感を活用するため、仕様が不完全であったり時間が限られていたりする状況で特に有効です。"
+  wrong:
+    b: "シナリオは探索と過去の欠陥チェックリストの活用を描写しており、内部コードのブランチからのテスト導出ではありません。"
+    c: "公式仕様に基づく同値分割法には信頼できる仕様が必要ですが、この状況ではそれが欠けています。"
+    d: "静的インスペクションは、配送料計算ツールを実行せずに文書やコードをレビューする活動です。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

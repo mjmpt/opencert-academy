@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "あるヘルスケアプラットフォームでは、5,000 件のオンライン診療ビデオログインが同時に発生した際に p95 レスポンスタイムを 400 ms 未満に維持できるかを検証したいと考えていますが、手動テスターでは現実的に再現できません。"
+question: "この目標を直接支援するテストツールのカテゴリはどれですか。"
+options:
+  - { id: a, text: "静的コードリンティングツール" }
+  - { id: b, text: "非機能テストツール (性能・負荷テスト)" }
+  - { id: c, text: "要件定義用 wiki ツール" }
+  - { id: d, text: "単体テスト用モックライブラリ" }
+answer: [b]
+explanation:
+  correct: "非機能テストツール (負荷・ストレス生成ツールなど) を使うことで、手動実行が現実的でない高同時接続下での性能、スケーラビリティ、信頼性を測定できます。"
+  wrong:
+    a: "静的リンターは実行時のユーザー負荷を生成せず、コード品質パターンを検査するツールです。"
+    c: "wiki はコラボレーションや文書化を支援するツールであり、同時負荷シミュレーションは行いません。"
+    d: "モックライブラリは単体テストで単一コンポーネントを隔離するためのものであり、システム全体の同時接続を検証するものではありません。"
+sources:
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

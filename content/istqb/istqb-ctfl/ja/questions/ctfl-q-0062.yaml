@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "4 週間のシステムテストフェーズ開始から 2 週間が経ち、テストマネージャーは計画済みテストの実行率が予定 55% に対して実績 35%、高優先度の未解決欠陥が 12 件、欠陥修正の所要日数が平均 4 日というメトリクスを収集しました。"
+question: "計画との乖離を検出するために、実際のテスト進捗をテスト計画と比較する活動はどれですか。"
+options:
+  - { id: a, text: "テスト実装" }
+  - { id: b, text: "テスト設計" }
+  - { id: c, text: "テストモニタリング" }
+  - { id: d, text: "構成監査" }
+answer: [c]
+explanation:
+  correct: "テストモニタリングは、テスト活動に関する情報を継続的に収集・確認し、実際の進捗や品質メトリクスを計画目標と比較する活動です。"
+  wrong:
+    a: "テスト実装はスクリプト、テストデータ、実行スケジュールを作成する活動です。"
+    b: "テスト設計はテスト条件からテストケースとカバレッジアイテムを導出する活動です。"
+    d: "構成監査はバージョン管理された構成アイテムの完全性と一貫性を検証する活動です。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Unit Test Reports"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

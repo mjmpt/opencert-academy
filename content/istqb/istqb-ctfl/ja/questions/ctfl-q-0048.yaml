@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "あるテスターがSaaSカレンダーアプリの新しいビルドに向かい、夏時間の繰り返し招待に焦点を当てた90分のチャーターを定義し、機能の学習、テストの設計、実行、発見事項の記録を同時に進めています。"
+question: "彼女が実践しているテスト技法はどれですか。"
+options:
+  - { id: a, text: "デシジョンテーブルテスト" }
+  - { id: b, text: "インスペクション" }
+  - { id: c, text: "ステートメントカバレッジテスト" }
+  - { id: d, text: "探索的テスト" }
+answer: [d]
+explanation:
+  correct: "セッションベースの探索的テストでは、ミッションと重点領域を示すタイムボックス化されたテストチャーターに沿って、テスト設計、テスト実行、学習を同時に行います。"
+  wrong:
+    a: "デシジョンテーブルテストはビジネスルールの組み合わせを事前に表へ体系的に整理します。"
+    b: "インスペクションは対話的な実行ではなく、構造化された静的レビューです。"
+    c: "ステートメントカバレッジはホワイトボックステストで実行されたコード行を測定します。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

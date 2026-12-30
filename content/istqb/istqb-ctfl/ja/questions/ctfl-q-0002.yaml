@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: ja
+scenario: "規制対象の医療ポータルでは、電子処方箋の更新機能を追加するメジャーリリースを準備しています。ステークホルダーはテストリーダーに対し、なぜテストがUIをクリックしてクラッシュを探すだけにとどまらないのかを尋ねました。"
+question: "CTFL v4.0において妥当なテスト目的は、次のうちどれですか。2つ選択してください。"
+options:
+  - { id: a, text: "適用される医療規制および契約上の義務への準拠を検証すること。" }
+  - { id: b, text: "処方箋更新モジュールに残存する欠陥がゼロであることを数学的に証明すること。" }
+  - { id: c, text: "ステークホルダーが十分な情報に基づいて意思決定できるよう、リリース品質に関する情報を提供すること。" }
+  - { id: d, text: "将来の臨床ワークフロー変更で保守作業が一切不要になることを保証すること。" }
+answer: [a, c]
+explanation:
+  correct: "CTFL v4.0における代表的なテスト目的には、法律、規制、および契約上の要件への準拠を検証することや、ステークホルダーが情報に基づいたリリース判断を行えるよう十分な品質情報を提供することが含まれます。"
+  wrong:
+    b: "テストは欠陥があることを示せますが、現実のソフトウェアに欠陥が完全に存在しないことを証明することはできません。"
+    d: "将来の要件変更には常にメンテナンステストが必要になります。現在のテストによって将来の保守作業をなくすことはできません。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "NIST CSRC Glossary: Verification"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "あるECプラットフォームの過去4回のリリースでは、まったく同じ夜間リグレッションテストスイートを変更せずに実行し続けてきました。過去6週間で新しい欠陥は1件も検出されていませんが、利用者は新たに追加されたクーポン機能でのチェックアウト不具合を報告し続けています。"
+question: "既存のテストスイートで新しい欠陥が見つからなくなった理由を最もよく説明しているテスト原則はどれですか。"
+options:
+  - { id: a, text: "全数テストは不可能である。" }
+  - { id: b, text: "欠陥ゼロの落とし穴。" }
+  - { id: c, text: "欠陥の偏在。" }
+  - { id: d, text: "テストの劣化（殺虫剤のパラドックス）。" }
+answer: [d]
+explanation:
+  correct: "「テストの劣化」（旧称：殺虫剤のパラドックス）の原則は、同じテストを変更せずに繰り返してもやがて新しい欠陥を発見できなくなることを述べています。変更されたコードや新たなリスクをカバーするため、テストは見直し、更新、拡張する必要があります。"
+  wrong:
+    a: "全数テストの原則はすべての入力組み合わせをテストすることが不可能である点を扱っており、変更されないテストスイートの効果が時間とともに低下する理由ではありません。"
+    b: "欠陥ゼロの落とし穴は、バグのないソフトウェアであってもユーザーニーズを満たさなければ価値がないことを警告する原則です。"
+    c: "欠陥の偏在は、欠陥の大半が少数のモジュールに集中していることを指します。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

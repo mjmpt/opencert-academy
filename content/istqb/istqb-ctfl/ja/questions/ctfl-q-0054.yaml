@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0054
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: ja
+scenario: "あるクラウド給与計算チームがシステムテスト計画を作成しています。テストマネージャーは、すべての自動スモークテストが成功し、ステージングデータベースに初期データが投入され、ユーザーストーリーに承認済みの受け入れ基準がある場合にのみテストを開始してよいと記載しました。"
+question: "CTFL v4.0のテスト計画において、これらの前提条件はどのように分類されますか。"
+options:
+  - { id: a, text: "開始基準" }
+  - { id: b, text: "終了基準" }
+  - { id: c, text: "欠陥優先度" }
+  - { id: d, text: "教訓（Lessons learned）" }
+answer: [a]
+explanation:
+  correct: "開始基準は、特定のテスト活動を開始するために必要な前提条件（スモークテストの成功、準備済みの環境、投入済みのデータ、テスト可能な要求など）を規定します。アジャイルではReadyの定義に相当します。"
+  wrong:
+    b: "終了基準は、テスト活動の完了を宣言するために達成しなければならない条件（Doneの定義に相当）を規定します。"
+    c: "欠陥優先度は、すでに報告された欠陥を修正するためのビジネス上の緊急度を定義します。"
+    d: "教訓はテスト開始の前提条件ではなく、テスト完了時に記録されます。"
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
