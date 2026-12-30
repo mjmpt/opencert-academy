@@ -1,0 +1,19 @@
+id: oci-q-0058
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um worker em Python em execução em instâncias Compute com autoscaling no compartimento `AppWorkers` precisa enviar arquivos de exportação noturnos para um bucket do Object Storage no compartimento `AppStorage`. A política de segurança proíbe armazenar API signing keys ou auth tokens nas imagens Compute.
+question: >
+  Quais dois componentes de IAM devem ser configurados juntos para que o worker possa autenticar usando um instance principal?
+options:
+  - { id: a, text: "Um domínio de identidade personalizado para `AppWorkers` e uma cota de compartimento permitindo gravações no Object Storage" }
+  - { id: b, text: "Um grupo de usuários padrão no domínio Default e uma Customer Secret Key armazenada nos metadados da instância OCI" }
+  - { id: c, text: "Uma network source contendo os IPs privados da instância e um tag default aplicado a `AppStorage`" }
+  - { id: d, text: "Um grupo dinâmico correspondendo às instâncias em `AppWorkers` e uma política de IAM concedendo a esse grupo dinâmico `manage objects` em `AppStorage`" }
+explanation:
+  correct: >
+    A autenticação por instance principal exige um grupo dinâmico cuja regra de correspondência inclua as instâncias Compute (por exemplo, por `instance.compartment.id`) mais uma política de IAM concedendo permissão a `dynamic-group <name>` no compartimento de Object Storage de destino.
+  wrong:
+    a: "Domínios de identidade personalizados e cotas de compartimento não fornecem certificados de identidade de instância nem concedem acesso `manage objects`."
+    b: "Grupos de usuários padrão e Customer Secret Keys dependem de credenciais de usuário em vez de instance principals sem senha."
+    c: "Network sources e tag defaults não autenticam instâncias Compute nem concedem permissões de Object Storage."

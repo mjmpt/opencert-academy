@@ -1,0 +1,34 @@
+id: oci-q-0054
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A helpdesk operator group needs permission to view Compute instance metadata and start, stop, or reboot existing instances in compartment `AppStage`. Security policy forbids helpdesk operators from launching new instances or terminating existing ones.
+question: >
+  Which OCI IAM policy verb satisfies this requirement using least privilege?
+options:
+  - { id: a, text: "use" }
+  - { id: b, text: "read" }
+  - { id: c, text: "inspect" }
+  - { id: d, text: "manage" }
+answer: [a]
+explanation:
+  correct: >
+    The `use` verb includes `read` and `inspect` and allows working with existing resources (such as starting, stopping, and updating instances) without granting permission to create or delete them.
+  wrong:
+    b: "The `read` verb allows viewing metadata and resource contents but does not permit starting or stopping instances."
+    c: "The `inspect` verb only lists resources without reading confidential metadata or performing state changes."
+    d: "The `manage` verb includes full lifecycle permissions, allowing operators to create and terminate instances."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/policies.htm
+    title: "How Policies Work (Oracle)"
+    checked: 2026-12-30
+    expect: ["How Policies Work"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

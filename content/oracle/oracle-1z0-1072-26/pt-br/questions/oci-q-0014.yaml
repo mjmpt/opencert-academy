@@ -1,0 +1,23 @@
+id: oci-q-0014
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma aplicação de saúde em us-ashburn-1 precisa de servidores web distribuídos por
+  todos os três Availability Domains dentro de uma única faixa CIDR com uma route table
+  compartilhada e uma linha de base de segurança de subnet.
+question: >
+  Qual design de subnet atende a esse requisito com a menor sobrecarga administrativa?
+options:
+  - { id: a, text: "Criar três subnets específicas de AD com blocos CIDR idênticos" }
+  - { id: b, text: "Criar uma subnet regional na VCN" }
+  - { id: c, text: "Criar uma subnet específica de AD e anexar VNICs secundárias entre ADs" }
+  - { id: d, text: "Criar três VCNs separadas, uma para cada Availability Domain" }
+explanation:
+  correct: >
+    Uma subnet regional abrange todos os Availability Domains em uma região da OCI,
+    permitindo que instâncias em ADs diferentes compartilhem um bloco CIDR, uma route
+    table e uma configuração de security list.
+  wrong:
+    a: "Subnets dentro de uma VCN não podem compartilhar blocos CIDR sobrepostos ou idênticos."
+    c: "Toda VNIC anexada a uma instância deve residir no mesmo Availability Domain dessa instância, portanto uma subnet específica de AD não pode abranger vários ADs."
+    d: "VCNs separadas adicionam sobrecarga desnecessária de peering e roteamento quando uma VCN com uma subnet regional atende ao projeto."

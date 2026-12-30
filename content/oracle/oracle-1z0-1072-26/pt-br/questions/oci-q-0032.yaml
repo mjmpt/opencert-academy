@@ -1,0 +1,19 @@
+id: oci-q-0032
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma plataforma SaaS global hospeda pilhas de aplicação idênticas em eu-frankfurt-1 e us-ashburn-1 sob api.example.com. Regras de residência de dados exigem que usuários europeus se conectem ao endpoint de Frankfurt sempre que estiver saudável, enquanto usuários norte-americanos se conectam a Ashburn, com failover automático entre regiões caso qualquer região falhe em uma sonda HTTPS.
+question: >
+  Qual configuração do OCI DNS atende aos requisitos de roteamento geográfico e failover automatizado por saúde?
+options:
+  - { id: a, text: "Uma política de direcionamento ASN do Traffic Management com TTLs round-robin definidos em 86400 segundos" }
+  - { id: b, text: "Uma política de direcionamento Geolocation do Traffic Management combinada com OCI Health Checks" }
+  - { id: c, text: "Um OCI Flexible Load Balancer abrangendo ambas as regiões simultaneamente" }
+  - { id: d, text: "Uma regra de encaminhamento de Private DNS anexada a uma zona DNS pública" }
+explanation:
+  correct: >
+    Uma política de direcionamento Geolocation do OCI Traffic Management roteia consultas DNS com base na geografia do cliente (continente, país ou estado) e integra-se ao OCI Health Checks para realizar failover automático para a outra região quando um endpoint fica não saudável.
+  wrong:
+    a: "O direcionamento por ASN corresponde a Autonomous System Numbers de rede em vez de fronteiras geográficas, e um TTL de 24 horas atrasa o failover."
+    c: "Um OCI Load Balancer opera dentro de uma única região e não pode abranger Frankfurt e Ashburn diretamente."
+    d: "Regras de encaminhamento do Private DNS pertencem aos private resolvers de VCN e não direcionam consultas DNS públicas da internet."

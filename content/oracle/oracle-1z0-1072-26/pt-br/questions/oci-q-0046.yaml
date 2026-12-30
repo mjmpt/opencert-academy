@@ -1,0 +1,25 @@
+id: oci-q-0046
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma equipe de conformidade legal exige que objetos de razão financeiro enviados para um
+  bucket privado do OCI Object Storage permaneçam impossíveis de modificar ou excluir por
+  cinco anos, mesmo por uma conta comprometida de administrador da tenancy. Enquanto isso, um
+  auditor externo sem conta OCI precisa de acesso somente leitura por 48 horas a um prefixo.
+question: >
+  Quais dois recursos do Object Storage atendem a ambos os requisitos?
+options:
+  - { id: a, text: "Habilitar Object Versioning para imutabilidade de cinco anos e definir public-access-type do bucket como ObjectRead para o auditor" }
+  - { id: b, text: "Configurar uma Retention Rule bloqueada com prazo de cinco anos para proteção WORM e emitir uma Pre-Authenticated Request (PAR) somente leitura com escopo de prefixo expirando em 48 horas" }
+  - { id: c, text: "Configurar uma regra de Archive de cinco anos no Object Lifecycle Management e compartilhar uma URL de chave mestra do OCI Vault com o auditor" }
+  - { id: d, text: "Habilitar Auto-Tiering no bucket para bloquear gravações e criar uma Retention Rule indefinida com escopo apenas para o auditor externo" }
+explanation:
+  correct: >
+    Uma Retention Rule bloqueada com prazo definido impõe imutabilidade WORM que bloqueia até
+    mesmo administradores da tenancy após o atraso de bloqueio de 14 dias, e uma PAR com escopo
+    de prefixo concede acesso temporário somente leitura sem credenciais IAM nem tornar o
+    bucket público.
+  wrong:
+    a: "O Object Versioning ainda permite que usuários privilegiados excluam IDs de versão específicos, e tornar um bucket público expõe todos os objetos em vez de apenas um prefixo por 48 horas."
+    c: "Regras de ciclo de vida podem ser editadas ou excluídas por administradores, e chaves do Vault não concedem acesso de leitura HTTP ao bucket."
+    d: "O Auto-Tiering move objetos entre Standard e Infrequent Access sem bloquear exclusões, e regras de retenção protegem objetos do bucket em vez de autenticar leitores externos."

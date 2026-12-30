@@ -1,0 +1,19 @@
+id: oci-q-0006
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um administrador edita acidentalmente `/etc/fstab` em uma instância de computação Oracle Linux com uma entrada de montagem inválida, impedindo a instância de concluir sua sequência de boot ou iniciar o SSH. O administrador para a instância no Console.
+question: >
+  Qual é a maneira mais rápida de reparar `/etc/fstab` e restaurar a instância sem perder sua configuração de sistema operacional?
+options:
+  - { id: a, text: "Criar uma custom image a partir da instância com defeito, o que remove automaticamente linhas inválidas de /etc/fstab" }
+  - { id: b, text: "Encerrar a instância sem preservar seu boot volume para que a OCI redefina /etc/fstab automaticamente" }
+  - { id: c, text: "Consultar o IMDSv2 a partir de outra instância na mesma sub-rede para sobrescrever /etc/fstab remotamente" }
+  - { id: d, text: "Desanexar o boot volume, anexá-lo como volume secundário a uma instância íntegra para corrigir /etc/fstab, e depois reanexar e iniciar a instância original" }
+explanation:
+  correct: >
+    Os boot volumes da OCI são recursos independentes do Block Volume que podem ser desanexados de uma instância parada, anexados como volume de dados a uma instância de recuperação íntegra para montar e reparar /etc/fstab, e depois reanexados para inicializar a instância original.
+  wrong:
+    a: "Criar uma custom image copia o conteúdo exato do boot volume, incluindo o arquivo /etc/fstab quebrado."
+    b: "Encerrar sem preservar o boot volume exclui permanentemente o disco do sistema operacional e todos os dados locais."
+    c: "O IMDSv2 fornece metadados de instância somente leitura com escopo na instância local e não pode modificar arquivos no disco de outra instância."

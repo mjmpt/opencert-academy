@@ -1,0 +1,19 @@
+id: oci-q-0003
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um pipeline de genômica executa VMs worker stateless que processam blocos independentes de dados de sequenciamento e gravam checkpoints dos resultados no Object Storage a cada 30 segundos. A equipe deseja reduzir custos de computação usando instâncias preemptible, desde que cada worker receba aviso prévio para descarregar seu bloco atual antes do encerramento.
+question: >
+  Como a OCI notifica as cargas de trabalho antes de recuperar uma instância preemptible, e qual recurso de capacidade não pode ser combinado com instâncias preemptible?
+options:
+  - { id: a, text: "A OCI dispara uma live migration para um host padrão, e instâncias preemptible exigem Dedicated Virtual Machine Hosts" }
+  - { id: b, text: "A OCI envia um aviso de manutenção de 15 minutos no Console, e instâncias preemptible não podem anexar block volumes" }
+  - { id: c, text: "A OCI emite uma flag de desligamento de 30 segundos no IMDSv2, e instâncias preemptible não podem usar shapes VM flexíveis" }
+  - { id: d, text: "A OCI envia um evento instancepreemptionaction 2 minutos antes do encerramento, e instâncias preemptible não podem usar capacity reservations" }
+explanation:
+  correct: >
+    A OCI emite um evento instancepreemptionaction pelo serviço Events 2 minutos antes de encerrar uma instância preemptible. Instâncias preemptible não podem ser combinadas com capacity reservations, shapes bare metal, instâncias burstable ou dedicated VM hosts.
+  wrong:
+    a: "Instâncias preemptible são encerradas em vez de migradas ao vivo quando a capacidade é recuperada, e não podem executar em Dedicated Virtual Machine Hosts."
+    b: "Um aviso de 14 a 16 dias aplica-se à manutenção planejada de infraestrutura, enquanto a preempção dá aviso de 2 minutos via Events; instâncias preemptible podem anexar block volumes."
+    c: "Instâncias preemptible usam o serviço Events com janela de 2 minutos e suportam shapes VM flexíveis."

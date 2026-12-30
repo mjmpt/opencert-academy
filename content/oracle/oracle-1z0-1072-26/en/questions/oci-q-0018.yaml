@@ -1,0 +1,34 @@
+id: oci-q-0018
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Database servers in a private subnet must upload nightly backups to OCI Object Storage in the same region. Compliance forbids assigning public IPs to database VNICs and forbids sending backup traffic through a NAT Gateway or Internet Gateway.
+question: >
+  Which routing configuration keeps Object Storage backup traffic completely on Oracle's private network fabric?
+options:
+  - { id: a, text: "Create an Internet Gateway and add a stateful egress rule for TCP 443" }
+  - { id: b, text: "Attach a Dynamic Routing Gateway and route 0.0.0.0/0 to an IPSec tunnel" }
+  - { id: c, text: "Create a Service Gateway and add a route rule targeting the regional Object Storage service CIDR label" }
+  - { id: d, text: "Assign a secondary private IP in a public subnet and route via NAT Gateway" }
+answer: [c]
+explanation:
+  correct: >
+    A Service Gateway provides private connectivity from a VCN to public Oracle services such as Object Storage over Oracle's internal network fabric using a Service CIDR Label, without traversing the internet.
+  wrong:
+    a: "An Internet Gateway sends traffic over the public internet and requires public IPs on VNICs."
+    b: "A DRG with an IPSec tunnel routes traffic to an on-premises network, not to regional OCI Object Storage."
+    d: "A NAT Gateway sends traffic to Object Storage across the public internet rather than over Oracle's private backbone."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/servicegateway.htm
+    title: "Access to Oracle Services: Service Gateway (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Service Gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

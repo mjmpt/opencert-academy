@@ -1,0 +1,19 @@
+id: oci-q-0027
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma empresa conecta o firewall da filial (IP público 198.51.100.10) a um DRG da OCI usando uma única conexão IPSec de Site-to-Site VPN. Durante uma janela de manutenção de túnel da OCI, o tráfego da filial cai completamente porque o administrador do firewall configurou apenas um dos dois headends VPN da Oracle.
+question: >
+  Como a conexão IPSec deve ser configurada no CPE on-premises para redundância automática de túnel?
+options:
+  - { id: a, text: "Criar um segundo DRG na mesma VCN e dividir o tráfego entre ambos os DRGs" }
+  - { id: b, text: "Anexar um NAT Gateway ao DRG para fazer failover entre túneis" }
+  - { id: c, text: "Substituir o IP público do CPE por um endpoint de OCI Service Gateway" }
+  - { id: d, text: "Configurar ambos os túneis IPSec fornecidos pela única conexão IPSec da OCI no CPE usando BGP ou rotas estáticas redundantes" }
+explanation:
+  correct: >
+    Toda conexão IPSec de OCI Site-to-Site VPN provisiona automaticamente dois túneis IPSec redundantes terminando em endpoints VPN separados da Oracle. Configurar ambos os túneis no CPE garante failover automático durante manutenção de endpoint.
+  wrong:
+    a: "Uma VCN pode ser anexada a apenas um DRG por vez, e uma única conexão IPSec já fornece dois túneis redundantes."
+    b: "NAT Gateways fornecem acesso de saída à internet para sub-redes privadas e não são anexados a DRGs."
+    c: "Um Service Gateway conecta uma VCN a endpoints da Oracle Services Network, e não a um dispositivo VPN on-premises."

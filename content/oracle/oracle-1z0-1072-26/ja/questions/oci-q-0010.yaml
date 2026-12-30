@@ -1,0 +1,25 @@
+id: oci-q-0010
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  ある企業が、Bring Your Own Image (BYOI) を使用してオンプレミスのハイパーバイザから VMDK ファイルとして
+  エクスポートされたレガシーな Linux VM を移行しています。レガシー OS カーネルには組み込みの準仮想化
+  `virtio` ドライバがないため、AMD フレキシブルシェイプ上で直接起動すると失敗しますが、チームは本番環境で
+  完全な準仮想化ディスクおよびネットワーク性能を得たいと考えています。
+question: >
+  OCI で完全な準仮想化パフォーマンスを実現する移行手順はどれですか。
+options:
+  - { id: a, text: "VMDK を Object Storage にアップロードし、Emulated モードでインポートし、ゲスト OS 内に準仮想化ドライバをインストールしてカスタムイメージを作成し、その機能を Paravirtualized モードに編集する" }
+  - { id: b, text: "VMDK を直接 Paravirtualized モードでインポートし、Console から Oracle Cloud Agent の VirtIO プラグインを有効にする" }
+  - { id: c, text: "VMDK をカスタムのブロックボリュームバックアップに変換し、VM.Standard.A1.Flex インスタンスへ直接アタッチする" }
+  - { id: d, text: "OCI 形式を使用して VMDK をエクスポートし、cloud-init 中に OCI がカーネルドライバを注入できるよう IMDSv2 を有効にする" }
+explanation:
+  correct: >
+    virtio ドライバを持たないレガシー OS イメージは、Object Storage にアップロードしてまず
+    Emulated モードでインポートできます。起動後に必要な準仮想化ドライバをインストールして
+    カスタムイメージをキャプチャし、イメージ機能を Paravirtualized モードへ更新することで、
+    より高い I/O 性能と幅広いシェイプサポートが得られます。
+  wrong:
+    b: "Oracle Cloud Agent はユーザー空間で動作するため、Paravirtualized モードでの初期ブート時に必要なカーネルストレージドライバを注入することはできません。"
+    c: "x86 の VMDK イメージは Arm ベースの VM.Standard.A1.Flex シェイプでは起動できず、ブロックバックアップによって不足している OS ドライバを回避することもできません。"
+    d: "IMDSv2 は読み取り専用のインスタンスメタデータを提供するものであり、ハイパーバイザのカーネルドライバをインストールするものではありません。"

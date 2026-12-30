@@ -1,0 +1,19 @@
+id: oci-q-0029
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Três VCNs (Hub-VCN, Prod-Spoke e Dev-Spoke) mais um circuito FastConnect estão anexados a um único DRG v2. A segurança exige que Prod-Spoke e Dev-Spoke alcancem a Hub-VCN e as redes on-premises, enquanto Prod-Spoke e Dev-Spoke nunca troquem tráfego diretamente entre si.
+question: >
+  Como você deve configurar o roteamento no DRG v2 para impor esse isolamento?
+options:
+  - { id: a, text: "Criar uma regra de rota explícita DENY na route table de sub-rede de cada spoke VCN" }
+  - { id: b, text: "Associar Prod-Spoke e Dev-Spoke à DRG route table autogerada para VCN" }
+  - { id: c, text: "Atribuir ambos os anexos de spoke a uma DRG route table personalizada cuja import route distribution corresponda apenas à Hub-VCN e ao anexo FastConnect" }
+  - { id: d, text: "Anexar um segundo DRG à Dev-Spoke e conectar ambos os DRGs por um LPG" }
+explanation:
+  correct: >
+    Uma DRG route table personalizada pareada com uma Import Route Distribution personalizada que importa rotas apenas da Hub-VCN e do anexo FastConnect impede que Prod-Spoke e Dev-Spoke aprendam as rotas uma da outra no DRG.
+  wrong:
+    a: "Route tables de sub-rede de VCN especificam apenas alvos de encaminhamento e não suportam regras de rota DENY explícitas."
+    b: "A DRG route table autogerada para VCN importa rotas de todos os outros anexos de VCN, permitindo que Prod-Spoke e Dev-Spoke se comuniquem."
+    d: "DRGs não podem fazer peering com outro DRG na mesma região usando um Local Peering Gateway."

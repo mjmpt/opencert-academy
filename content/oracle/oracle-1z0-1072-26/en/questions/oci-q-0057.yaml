@@ -1,0 +1,34 @@
+id: oci-q-0057
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  You created a custom identity domain named `PartnerDomain` and added a group named `DataReaders` inside it. When you write `Allow group DataReaders to read objects in compartment SharedData`, members of `DataReaders` still receive authorization errors when reading objects.
+question: >
+  Why does the policy fail to grant access to `DataReaders`?
+options:
+  - { id: a, text: "Custom identity domains require `dynamic-group` instead of `group` in IAM policy statements" }
+  - { id: b, text: "Groups in a non-default identity domain must be referenced with `'PartnerDomain'/'DataReaders'` in the policy statement" }
+  - { id: c, text: "IAM policies created in the home region do not apply to custom identity domains until replicated manually" }
+  - { id: d, text: "Object Storage buckets require Customer Secret Keys rather than IAM policies for custom domain users" }
+answer: [b]
+explanation:
+  correct: >
+    Without a domain prefix, an OCI IAM policy looks for the group in the Default identity domain. To target a group inside a custom identity domain, prefix the group name with the domain name as `'PartnerDomain'/'DataReaders'`.
+  wrong:
+    a: "The `dynamic-group` keyword is for non-human compute or service principals, not human user groups in custom domains."
+    c: "IAM policies and identity domains replicate automatically from the home region to all subscribed regions."
+    d: "Customer Secret Keys are credentials for the S3 Compatibility API, and they still rely on IAM policies on the user's group."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managinggroups.htm
+    title: "Managing Groups (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,23 @@
+id: oci-q-0025
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  eu-frankfurt-1 のプライマリワークロード VCN (10.10.0.0/16) は、パブリックインターネット経由で
+  パケットを送信することなく、プライベート IP アドレスを使用して uk-london-1 の
+  ディザスタリカバリ VCN (10.40.0.0/16) へデータベースログをレプリケーションする必要があります。
+question: >
+  プライベートのリージョン間 VCN ピアリングを確立する OCI 接続構成はどれですか。
+options:
+  - { id: a, text: "各 VCN に Local Peering Gateway を作成し、それらを直接接続する" }
+  - { id: b, text: "予約済みパブリック IP を使用して両方の VCN を NAT Gateway 経由でルーティングする" }
+  - { id: c, text: "各 VCN に DRG をアタッチして Remote Peering Connection (RPC) を作成し、RPC 同士を接続する" }
+  - { id: d, text: "Frankfurt に London VCN CIDR をターゲットとする Service Gateway を作成する" }
+explanation:
+  correct: >
+    リモート VCN ピアリングでは、各リージョンの Dynamic Routing Gateway (DRG) に
+    対となる Remote Peering Connection (RPC) を作成して接続することで、異なるリージョンの
+    VCN 同士が Oracle のグローバルバックボーン経由でプライベートに通信できるようになります。
+  wrong:
+    a: "Local Peering Gateway が接続できるのは同じ OCI リージョン内の VCN のみです。"
+    b: "NAT Gateway はリージョン間のプライベート VCN リンクではなく、パブリックインターネット経由でアウトバウンドトラフィックをルーティングします。"
+    d: "Service Gateway は同一リージョン内の Oracle Services Network エンドポイントに接続するものであり、別リージョンの VCN には接続しません。"

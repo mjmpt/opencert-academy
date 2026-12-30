@@ -1,0 +1,34 @@
+id: oci-q-0060
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A serverless OCI Function deployed in compartment `ServerlessProd` needs to read objects from an Object Storage bucket without embedding user credentials in function configuration or container images.
+question: >
+  Which dynamic group matching rule selects the OCI Functions in `ServerlessProd` so they can authenticate as resource principals?
+options:
+  - { id: a, text: "Any {user.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: b, text: "All {instance.type = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: c, text: "All {resource.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: d, text: "All {resource.networkSource = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+answer: [c]
+explanation:
+  correct: >
+    Non-Compute OCI services acting as resource principals use `resource.type` and `resource.compartment.id` in dynamic group matching rules. OCI Functions use the resource type `'fnfunc'`.
+  wrong:
+    a: "Dynamic groups do not support `user.type`, and using `Any` would admit every resource type in `ServerlessProd`."
+    b: "The `instance.*` attributes apply to Compute instances (`instance.id`, `instance.compartment.id`), not OCI Functions."
+    d: "There is no `resource.networkSource` attribute in dynamic group matching rule syntax."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managingdynamicgroups.htm
+    title: "Managing Dynamic Groups (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Dynamic Groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

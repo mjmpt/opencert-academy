@@ -1,0 +1,24 @@
+id: oci-q-0034
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  DRG にアタッチされた 2 つの VCN 間でルーティング更新を行ったあと、アプリケーション VNIC と
+  データベース VNIC の間の TCP 接続が失敗しました。本番インスタンスに触れたり完全なペイロードを
+  キャプチャしたりする前に、エンジニアはフローをドロップしている正確なルートルール、DRG ルートテーブル、
+  または NSG を特定するゼロパケットチェックを実行したいと考えています。
+question: >
+  ライブパケットを送信せずにこのコントロールプレーンの到達可能性分析を実行する OCI Network Command Center ツールはどれですか。
+options:
+  - { id: a, text: "双方向パス分析用に構成された Network Path Analyzer" }
+  - { id: b, text: "アプリケーションサブネット上で有効化された VCN Flow Logs" }
+  - { id: c, text: "FLOWLOG Capture Filter を使用する Virtual Test Access Point (VTAP)" }
+  - { id: d, text: "Network Visualizer のリージョナルネットワークトポロジビュー" }
+explanation:
+  correct: >
+    Network Path Analyzer は、ライブトラフィックを送信することなく往路および復路に沿った
+    VCN ルートテーブル、DRG ルートテーブル、ゲートウェイ、Security List、および NSG を評価し、
+    ドロップの原因となっている正確な構成ルールを特定します。
+  wrong:
+    b: "VCN Flow Logs はマルチホップルーティング構成をトレースするのではなく、ライブトラフィックから 5 タプルのメタデータ (ACCEPT または REJECT) をパッシブに記録します。"
+    c: "VTAP はゼロパケットのコントロールプレーントレースを行うのではなく、VTAP Capture Filter を使用してライブデータプレーンのパケットを NLB ターゲットへミラーリングします。"
+    d: "Network Visualizer は VCN、DRG、およびゲートウェイのアーキテクチャ図を表示しますが、特定フローの到達可能性をトレースしません。"

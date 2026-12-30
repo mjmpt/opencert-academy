@@ -1,0 +1,19 @@
+id: oci-q-0005
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  新しくプロビジョニングされた Oracle Linux インスタンス内部で実行されているスタートアップスクリプトが、 ローカルメタデータエンドポイントからインスタンスのアベイラビリティドメインとカスタムメタデータを 読み取ろうとしています。スクリプトは HTTP ヘッダーを付けずに `curl http://169.254.169.254/opc/v2/instance/` を呼び出し、認可エラーを受け取りました。
+question: >
+  IMDSv2 でのメタデータリクエストを修正する変更はどれですか。
+options:
+  - { id: a, text: "URL パスを /opc/v2/instance/ から /opc/v1/instance/ に切り替える" }
+  - { id: b, text: "インスタンスのプライベート IP アドレスを含む X-Forwarded-For ヘッダーを追加する" }
+  - { id: c, text: "IMDSv2 の curl リクエストに -H \"Authorization: Bearer Oracle\" ヘッダーを追加する" }
+  - { id: d, text: "169.254.169.254 を VCN デフォルトゲートウェイの IP アドレスに置き換える" }
+explanation:
+  correct: >
+    OCI Instance Metadata Service v2 (IMDSv2) では、/opc/v2/ 配下のすべてのリクエストに Authorization: Bearer Oracle ヘッダーを含めることが必須です。
+  wrong:
+    a: "レガシーの /opc/v1/ エンドポイントは IMDSv2 が強制されたインスタンスでは無効化されており、404 Not Found を返します。"
+    b: "IMDSv2 は X-Forwarded-For、Forwarded、X-Forwarded-Host などの転送ヘッダーを含むリクエストを明示的に拒否します。"
+    d: "メタデータは VCN ゲートウェイではなく、リンクローカルアドレス 169.254.169.254 (または IPv6 専用 VNIC では fd00:c1::a9fe:a9fe) で提供されます。"

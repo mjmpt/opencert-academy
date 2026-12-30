@@ -1,0 +1,40 @@
+id: oci-q-0001
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A platform engineer is sizing two OCI Compute flexible virtual machines for a new
+  application tier. The first workload requires 8 vCPUs on an x86 AMD EPYC shape
+  (`VM.Standard.E5.Flex`), and the second requires 8 vCPUs on an Arm Ampere Altra shape
+  (`VM.Standard.A1.Flex`).
+question: >
+  How many OCPUs should the engineer configure on each shape to provide 8 vCPUs?
+options:
+  - { id: a, text: "8 OCPUs on VM.Standard.E5.Flex and 4 OCPUs on VM.Standard.A1.Flex" }
+  - { id: b, text: "4 OCPUs on VM.Standard.E5.Flex and 8 OCPUs on VM.Standard.A1.Flex" }
+  - { id: c, text: "4 OCPUs on VM.Standard.E5.Flex and 4 OCPUs on VM.Standard.A1.Flex" }
+  - { id: d, text: "8 OCPUs on VM.Standard.E5.Flex and 8 OCPUs on VM.Standard.A1.Flex" }
+answer: [b]
+explanation:
+  correct: >
+    On x86 flexible shapes such as VM.Standard.E5.Flex, each OCPU represents one
+    physical core with two hardware threads (1 OCPU equals 2 vCPUs), so 4 OCPUs
+    provide 8 vCPUs. On Arm Ampere Altra shapes (VM.Standard.A1.Flex), each OCPU
+    equals one physical core and 1 vCPU, so 8 OCPUs are required for 8 vCPUs.
+  wrong:
+    a: This reverses the x86 and Arm OCPU-to-vCPU ratios.
+    c: Configuring 4 OCPUs on VM.Standard.A1.Flex provides only 4 vCPUs, not 8.
+    d: Configuring 8 OCPUs on VM.Standard.E5.Flex provisions 16 vCPUs instead of 8.
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/References/computeshapes.htm
+    title: "Compute Shapes (Oracle)"
+    checked: 2026-12-30
+    expect: ["Compute Shapes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

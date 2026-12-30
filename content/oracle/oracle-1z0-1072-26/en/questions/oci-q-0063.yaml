@@ -1,0 +1,34 @@
+id: oci-q-0063
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Finance requires every newly created resource in compartment `Analytics` to automatically carry a cost-tracking tag recording which IAM principal created the resource, without relying on engineers to type the tag manually.
+question: >
+  Which combination of OCI tagging features satisfies this requirement?
+options:
+  - { id: a, text: "A free-form tag named `CreatedBy` with cost-tracking enabled in the `Analytics` compartment" }
+  - { id: b, text: "A defined tag key with cost-tracking enabled in a tag namespace, plus a compartment tag default set to `${iam.principal.name}`" }
+  - { id: c, text: "A dynamic group matching rule that appends `${iam.principal.name}` to existing resources every hour" }
+  - { id: d, text: "A compartment quota statement that rejects resources missing a free-form `CostCenter` key" }
+answer: [b]
+explanation:
+  correct: >
+    Only defined tags support the cost-tracking flag for Cost Analysis and Usage Reports. Pairing a defined tag with a tag default on `Analytics` using the `${iam.principal.name}` variable automatically stamps the creator's name on every newly created resource.
+  wrong:
+    a: "Free-form tags do not support cost-tracking flags, tag defaults, or tag variables."
+    c: "Dynamic groups determine IAM resource membership and do not stamp tags onto resources."
+    d: "Compartment quotas cap resource counts and cannot inspect or require free-form tag keys."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Tagging/Tasks/managingtagdefaults.htm
+    title: "Managing Tag Defaults (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Tag Defaults"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

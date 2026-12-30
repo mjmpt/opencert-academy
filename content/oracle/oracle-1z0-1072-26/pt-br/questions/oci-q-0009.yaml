@@ -1,0 +1,19 @@
+id: oci-q-0009
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um engenheiro de sistemas configura uma VM modelo Oracle Linux com middleware web instalado no boot volume e ativos de mídia da aplicação armazenados em um block volume anexado de 500 GB montado em `/srv/media`. O engenheiro cria uma custom image a partir da instância e inicia uma nova VM a partir dessa custom image.
+question: >
+  O que acontece com `/srv/media` na instância recém-iniciada?
+options:
+  - { id: a, text: "A criação da custom image falha sempre que qualquer block volume secundário está anexado a uma instância" }
+  - { id: b, text: "O block volume de 500 GB é clonado automaticamente dentro da custom image e montado em /srv/media" }
+  - { id: c, text: "Os dados do block volume de 500 GB estarão ausentes porque custom images capturam apenas o boot volume da instância" }
+  - { id: d, text: "A OCI move automaticamente o conteúdo de /srv/media para o Object Storage durante a captura da imagem" }
+explanation:
+  correct: >
+    Na OCI, criar uma custom image a partir de uma instância captura apenas o boot volume e exclui quaisquer block volumes secundários anexados. Volumes de dados secundários devem passar por backup ou clonagem separadamente e ser anexados à nova instância.
+  wrong:
+    a: "Você pode capturar uma custom image enquanto block volumes secundários estão anexados; a OCI simplesmente omite esses volumes da custom image."
+    b: "Block volumes anexados nunca são incluídos dentro de uma custom image do Compute."
+    d: "A criação de custom image não copia arquivos de block volumes anexados para o Object Storage."

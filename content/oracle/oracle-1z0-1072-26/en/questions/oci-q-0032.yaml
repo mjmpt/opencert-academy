@@ -1,0 +1,34 @@
+id: oci-q-0032
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A global SaaS platform hosts identical application stacks in eu-frankfurt-1 and us-ashburn-1 under api.example.com. Data residency rules require European users to connect to the Frankfurt endpoint whenever it is healthy, while North American users connect to Ashburn, with automatic cross-region failover if either region fails an HTTPS probe.
+question: >
+  Which OCI DNS configuration meets both geographic routing and automated health failover requirements?
+options:
+  - { id: a, text: "A Traffic Management ASN steering policy with round-robin TTLs set to 86400 seconds" }
+  - { id: b, text: "A Traffic Management Geolocation steering policy combined with OCI Health Checks" }
+  - { id: c, text: "An OCI Flexible Load Balancer spanning both regions simultaneously" }
+  - { id: d, text: "A Private DNS forwarding rule attached to a public DNS zone" }
+answer: [b]
+explanation:
+  correct: >
+    An OCI Traffic Management Geolocation steering policy routes DNS queries based on client geography (continent, country, or state) and integrates with OCI Health Checks to fail over automatically to the other region when an endpoint becomes unhealthy.
+  wrong:
+    a: "ASN steering matches network Autonomous System Numbers rather than geographic borders, and a 24-hour TTL delays failover."
+    c: "An OCI Load Balancer operates inside a single region and cannot span Frankfurt and Ashburn directly."
+    d: "Private DNS forwarding rules belong to VCN private resolvers and do not steer public internet DNS queries."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/TrafficManagement/Concepts/overview.htm
+    title: "Overview of Traffic Management (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Overview of Traffic Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

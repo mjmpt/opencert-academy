@@ -1,0 +1,38 @@
+id: oci-q-0011
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A Linux administrator wants to use OCI OS Management Hub to automate security patching and software source management for 30 Oracle Linux compute instances running inside a private OCI subnet with no public internet access, plus 10 servers running in an on-premises data center.
+question: >
+  Which agent configuration connects both sets of hosts to OS Management Hub?
+options:
+  - { id: a, text: "Install Oracle Cloud Agent on the on-premises servers and assign public IP addresses to the private OCI instances" }
+  - { id: b, text: "Enable the OS Management Hub plugin in Oracle Cloud Agent with a Management Station for private OCI instances, and use Management Agent Cloud Service (MACS) for on-premises servers" }
+  - { id: c, text: "Use the Bastion plugin in Oracle Cloud Agent to push dnf updates directly from the OCI Console without any OS Management Hub plugin" }
+  - { id: d, text: "Register both environments with the legacy OS Management service using IMDSv1 endpoints" }
+answer: [b]
+explanation:
+  correct: >
+    OCI Compute instances register with OS Management Hub via the OS Management Hub plugin inside Oracle Cloud Agent, using a Management Station to mirror and proxy packages for private-subnet instances. Non-OCI servers connect via Management Agent Cloud Service (MACS).
+  wrong:
+    a: "Oracle Cloud Agent is for OCI Compute instances; non-OCI hosts use Management Agent Cloud Service, and private OCI instances do not need public IPs when using a Management Station."
+    c: "The Bastion plugin provides SSH/port-forwarding sessions, not automated patch and software source management."
+    d: "The legacy OS Management service reached end of life in April 2025, and IMDSv1 is deprecated."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/os-management/home.htm
+    title: "OS Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["OS Management"]
+  - url: https://docs.oracle.com/iaas/Content/Compute/Tasks/manage-plugins.htm
+    title: "Oracle Cloud Agent (Oracle)"
+    checked: 2026-12-30
+    expect: ["Oracle Cloud Agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

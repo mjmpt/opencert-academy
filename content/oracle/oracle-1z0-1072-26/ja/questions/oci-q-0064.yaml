@@ -1,0 +1,16 @@
+id: oci-q-0064
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: "コンパートメント `SharedApps` で、管理者が `Allow group AppDevs to manage instance-family in compartment SharedApps where target.resource.tag.Operations.Env = 'dev'` と記述しました。セキュリティレビュー担当者は、`AppDevs` が `Operations` タグ名前空間が存在するコンパートメント `Governance` で `manage tag-namespaces in compartment Governance` を付与するポリシーにも所属していることに気付きました。"
+question: "この余分な `tag-namespaces` 権限はどのようなセキュリティリスクを生じさせ、どのように修正すべきですか。"
+options:
+  - { id: a, text: "タグ名前空間が別のコンパートメントに存在する場合、タグベースアクセス制御は `Operations.Env` を無視する" }
+  - { id: b, text: "`manage tag-namespaces` を `zero tag-namespaces` クォータに置き換えない限り、開発者は `dev` インスタンスを起動できない" }
+  - { id: c, text: "開発者が `Operations.Env` タグを変更または付与してタグベースの境界を回避できる恐れがあるため、`tag-namespaces` 権限はガバナンス管理者に限定する" }
+  - { id: d, text: "`target.resource.tag` は定義済みタグ名前空間ではなくフリーフォームタグのみに対応しているため、ポリシー検証に失敗する" }
+explanation:
+  correct: "タグベースアクセス制御はリソースに付いた定義済みタグの値を信頼します。ワークロード開発者が `manage tag-namespaces` (または無制限の `use tag-namespaces`) を持っていると、タグ定義やタグを変更してアクセス境界を操作できてしまいます。タグ名前空間の管理権限は開発者グループから分離してください。"
+  wrong:
+    a: "定義済みタグ名前空間はガバナンス用またはルートコンパートメントに一元配置し、他のコンパートメントから参照できるように設計されています。"
+    b: "コンパートメントクォータでは、タグベースアクセス制御を制御するために `zero tag-namespaces` ステートメントを使用しません。"
+    d: "タグベースアクセス制御はタグ名前空間内の定義済みタグに対してのみ機能し、フリーフォームタグを評価することはありません。"

@@ -1,0 +1,34 @@
+id: oci-q-0051
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A healthcare company uses its Default identity domain in OCI for internal employees federated through corporate SAML SSO. Security now needs to onboard 25 external contractor auditors who must authenticate with local OCI credentials, follow stricter password expiration rules, and be managed by a dedicated contractor administrator without exposing internal workforce settings.
+question: >
+  Which OCI IAM design meets these requirements with minimal operational coupling?
+options:
+  - { id: a, text: "Create a separate tenancy in a secondary region exclusively for external contractor user accounts" }
+  - { id: b, text: "Create a separate custom identity domain inside a dedicated compartment for the contractor auditors" }
+  - { id: c, text: "Attach an IAM policy directly to each contractor user account inside the Default identity domain" }
+  - { id: d, text: "Deploy a Virtual Cloud Network security list restricting Default domain sign-ons to contractor IPs" }
+answer: [b]
+explanation:
+  correct: >
+    Each identity domain is an independent container for users, groups, sign-on policies, password policies, and federation settings. Creating a custom identity domain in a dedicated compartment isolates the contractors' authentication rules and allows delegating domain administration to a contractor admin.
+  wrong:
+    a: "Provisioning a second tenancy creates a separate billing and resource boundary when only an isolated identity population is needed."
+    c: "OCI IAM policies cannot attach directly to individual users; policies grant permissions only to groups or dynamic groups."
+    d: "VCN security lists filter packet traffic inside a virtual network, not authentication policies on an identity domain."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Identity/domains/overview.htm
+    title: "Managing Identity Domains (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Identity Domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

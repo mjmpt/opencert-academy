@@ -1,0 +1,19 @@
+id: oci-q-0019
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  A route table de uma subnet privada em uma VCN (10.20.0.0/16) contém três regras: 0.0.0.0/0 -> NAT Gateway, 10.50.0.0/16 -> DRG e 10.50.12.0/24 -> Local Peering Gateway (LPG). Uma instância envia um pacote para 10.50.12.88.
+question: >
+  Qual destino recebe o pacote de acordo com a avaliação da route table na OCI?
+options:
+  - { id: a, text: "O DRG, porque 10.50.0.0/16 é avaliado antes das regras de LPG" }
+  - { id: b, text: "O Local Peering Gateway (LPG), porque 10.50.12.0/24 é a correspondência de prefixo mais longo" }
+  - { id: c, text: "O NAT Gateway, porque 0.0.0.0/0 corresponde a todo endereço externo" }
+  - { id: d, text: "O roteador local da VCN descarta o pacote porque os dois prefixos 10.50 entram em conflito" }
+explanation:
+  correct: >
+    As route tables de VCN na OCI avaliam regras de destino usando correspondência de prefixo mais longo. Entre /0, /16 e /24, o prefixo /24 (10.50.12.0/24) é a correspondência mais específica para 10.50.12.88, portanto o tráfego vai para o LPG.
+  wrong:
+    a: "A OCI não prioriza tipos de gateway sobre a especificidade do prefixo; /24 vence /16."
+    c: "A rota padrão 0.0.0.0/0 só é escolhida quando nenhuma rota mais específica corresponde."
+    d: "Prefixos CIDR sobrepostos com comprimentos de prefixo diferentes são válidos em uma route table de VCN e resolvidos por correspondência de prefixo mais longo."

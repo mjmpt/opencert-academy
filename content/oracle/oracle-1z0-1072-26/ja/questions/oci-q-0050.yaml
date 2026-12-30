@@ -1,0 +1,21 @@
+id: oci-q-0050
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  アーキテクトが Oracle Linux クライアント上で `oci-fss-utils` (FIPS モードを含む) を使用して OCI File Storage トラフィックの転送中暗号化を行い、
+  さらに US East (Ashburn) から US West (Phoenix) へのクロスリージョン File System Replication を構成する必要があります。
+question: >
+  両方の機能を動作させるために従わなければならないネットワークおよびレプリケーションのルールはどれですか。
+options:
+  - { id: a, text: "`oci-fss-utils` の TLS フォワーディング用に UDP ポート 2049 のみを開放し、レプリケーション有効中でも Phoenix のレプリケート済みターゲットファイルシステムを読み取り/書き込みでマウントする" }
+  - { id: b, text: "DNS ホスト名を使用してマウントターゲットのエクスポートオプションで TLS トグルを有効化し、すでにテストファイルが格納されている既存の Phoenix ファイルシステムへレプリケーションを向ける" }
+  - { id: c, text: "`mount -t oci-fss -o fips` 用にマウントターゲット IP への TCP ポート 2051 を許可し、ソースファイルシステムを Phoenix に新規作成した空のターゲットファイルシステムにリンクする" }
+  - { id: d, text: "ソースファイルシステムで 1 分間のレプリケーション間隔を構成し、File System Replication が Phoenix 側の DR マウントターゲットとエクスポートを自動作成できるようにする" }
+explanation:
+  correct: >
+    `oci-fss-utils` はエクスポートの変更なしにマウントターゲットの IP アドレスを使って TCP ポート 2051 へ NFS を TLS トンネリングし
+    (FIPS モードの場合は `mount -t oci-fss -o fips`)、File System Replication には空で未使用のターゲットファイルシステムが必要です。
+  wrong:
+    a: "転送中 TLS は (UDP 2049 ではなく) TCP ポート 2051 を使用し、レプリケーションのターゲットファイルシステムはフェイルオーバーのためにレプリケーションがデタッチされるまで読み取り専用にとどまります。"
+    b: "エクスポートやマウントターゲットの TLS トグルは不要であり、`mount -t oci-fss` は DNS ホスト名をサポートせず、またレプリケーションのターゲットファイルシステムは新規作成された空の状態である必要があります。"
+    d: "File System Replication の最小間隔は (1 分ではなく) 15 分であり、レプリケーションは宛先リージョンにマウントターゲットやエクスポートオプションをコピーしたり自動作成したりしません。"

@@ -1,0 +1,39 @@
+id: oci-q-0061
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+
+scenario: >
+  Compute instances inside private subnet `10.30.2.0/24` of `AppVCN` call Object Storage over a **Service Gateway**.
+  An administrator creates a network source `AppPerimeter` containing only the VCN's NAT Gateway public IP `203.0.113.50/32` and updates the dynamic group policy with `where request.networkSource.name = 'AppPerimeter'`.
+  Immediately, all Object Storage calls from the private subnet fail with authorization errors.
+question: >
+  What must be added to `AppPerimeter` so the private subnet calls succeed over the Service Gateway?
+options:
+  - { id: a, text: "The `AppVCN` OCID paired with the private CIDR `10.30.2.0/24` as a virtual cloud network source" }
+  - { id: b, text: "The Service Gateway OCID in the public IP CIDR list of the network source" }
+  - { id: c, text: "An egress rule in the VCN security list permitting `request.networkSource.name`" }
+  - { id: d, text: "A second dynamic group matching rule containing the NAT Gateway public IP address" }
+answer: [a]
+explanation:
+  correct: >
+    Requests routed through a Service Gateway remain on Oracle's internal network fabric and present the source VCN OCID and the instance's private IP address rather than the NAT Gateway public IP. Adding the VCN OCID and `10.30.2.0/24` to the network source's VCN source list matches those requests.
+  wrong:
+    b: "Network source public IP lists accept IPv4 CIDR blocks, not Service Gateway OCIDs."
+    c: "VCN security lists evaluate IP addresses, protocols, and ports on packets, not IAM network source names."
+    d: "Dynamic group matching rules evaluate instance and resource attributes, not NAT Gateway public IPs."
+
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managingnetworksources.htm
+    title: "Managing Network Sources (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Network Sources"]
+
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

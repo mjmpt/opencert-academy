@@ -185,6 +185,7 @@ certs:
   - { id: js-jsa, vendor: "JS Institute (OpenEDG)", code: JSA-41-01, name: "JSA: Certified Associate JavaScript Programmer", level: 2, domains: [development], exam: jsa, url: "https://jsinstitute.org/jsa-certification" }
   - { id: ora-java, vendor: Oracle, code: 1Z0-811, name: "Java Foundations", level: 1, domains: [development], exam: oracle-1z0-811, next: [ora-j25], url: "https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389" }
   - { id: ora-j25, short: "Java SE 25 Developer Pro", vendor: Oracle, code: 1Z0-831, name: "Java SE 25 Developer Professional", level: 3, domains: [development], exam: oracle-1z0-831, url: "https://mylearn.oracle.com/ou/exam/java-se-25-developer-professional-1z0-831/105037/161532/270890" }
+  - { id: ora-oci-aa, short: "OCI Architect Associate", vendor: Oracle, code: 1Z0-1072-26, name: "Oracle Cloud Infrastructure Architect Associate", level: 2, domains: [cloud], exam: oracle-1z0-1072-26, url: "https://education.oracle.com/oracle-cloud-infrastructure-architect-associate/pexam_1Z0-1072-26" }
   - { id: cpp-cpe, vendor: "C++ Institute (OpenEDG)", code: CPE-20-01, name: "CPE: C++ Certified Entry-Level Programmer", level: 1, domains: [development], exam: cpe, next: [cpp-cpa], url: "https://cppinstitute.org/cpe" }
   - { id: cpp-cpa, vendor: "C++ Institute (OpenEDG)", code: CPA-21-02, name: "CPA: C++ Certified Associate Programmer", level: 2, domains: [development], exam: cpa, url: "https://cppinstitute.org/cpa" }
 

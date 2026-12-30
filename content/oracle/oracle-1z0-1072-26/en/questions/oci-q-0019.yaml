@@ -1,0 +1,34 @@
+id: oci-q-0019
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A private subnet's route table in a VCN (10.20.0.0/16) contains three rules: 0.0.0.0/0 -> NAT Gateway, 10.50.0.0/16 -> DRG, and 10.50.12.0/24 -> Local Peering Gateway (LPG). An instance sends a packet to 10.50.12.88.
+question: >
+  Which target receives the packet according to OCI route table evaluation?
+options:
+  - { id: a, text: "The DRG, because 10.50.0.0/16 is evaluated before LPG rules" }
+  - { id: b, text: "The Local Peering Gateway (LPG), because 10.50.12.0/24 is the longest prefix match" }
+  - { id: c, text: "The NAT Gateway, because 0.0.0.0/0 matches every external address" }
+  - { id: d, text: "The VCN local router drops the packet because the two 10.50 prefixes conflict" }
+answer: [b]
+explanation:
+  correct: >
+    OCI VCN route tables evaluate destination rules using longest prefix match. Between /0, /16, and /24, the /24 prefix (10.50.12.0/24) is the most specific match for 10.50.12.88, so traffic goes to the LPG.
+  wrong:
+    a: "OCI does not prioritize gateway types over prefix specificity; /24 wins over /16."
+    c: "The default route 0.0.0.0/0 is only chosen when no more specific route matches."
+    d: "Overlapping CIDR prefixes with different prefix lengths are valid in a VCN route table and resolved by longest prefix match."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingroutetables.htm
+    title: "VCN Route Tables (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["VCN Route Tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

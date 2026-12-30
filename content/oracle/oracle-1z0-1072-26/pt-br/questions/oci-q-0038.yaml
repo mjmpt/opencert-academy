@@ -1,0 +1,24 @@
+id: oci-q-0038
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma auditoria de segurança exige que o novo block volume de 4 TB de uma VM criptografe os
+  dados em repouso usando uma chave mestra gerenciada pela equipe de segurança do cliente, e
+  criptografe os dados que trafegam pela rede entre a VM e os servidores de armazenamento.
+question: >
+  Qual configuração atende a ambos os requisitos?
+options:
+  - { id: a, text: "Habilitar criptografia AES-256 em repouso na política de backup do volume porque block volumes ativos armazenam blocos sem criptografia até o backup" }
+  - { id: b, text: "Desabilitar a criptografia padrão da Oracle em repouso no volume e depois executar dm-crypt dentro do SO convidado Linux para criptografar o disco e o tráfego de rede" }
+  - { id: c, text: "Usar chaves de criptografia gerenciadas pela Oracle em repouso porque chaves do OCI Vault se aplicam apenas a buckets do Object Storage e não ao Block Volume" }
+  - { id: d, text: "Criar o volume com uma chave mestra de criptografia do OCI Vault (--kms-key-id) e habilitar criptografia paravirtualizada em trânsito ao anexá-lo à VM" }
+explanation:
+  correct: >
+    Atribuir uma chave mestra do OCI Vault (--kms-key-id) fornece criptografia AES-256 em
+    repouso gerenciada pelo cliente, e habilitar a criptografia em trânsito no anexo
+    paravirtualizado da VM criptografa os dados entre o host de computação e os servidores de
+    armazenamento do Block Volume.
+  wrong:
+    a: "Todo block volume, boot volume e backup é sempre criptografado em repouso por padrão com AES-256."
+    b: "A criptografia em repouso do Block Volume é obrigatória e não pode ser desabilitada; além disso, dm-crypt no convidado não substitui o controle de ciclo de vida de chaves do Vault nem a criptografia em trânsito da plataforma."
+    c: "O OCI Block Volume suporta nativamente chaves mestras de criptografia gerenciadas pelo cliente armazenadas no OCI Vault."

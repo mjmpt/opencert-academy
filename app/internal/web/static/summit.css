@@ -414,6 +414,7 @@ body:is([data-view="account"], [data-view="admin_contact"], [data-view="admin_re
 .scene-pcep,
 .scene-sf-admin,
 .scene-vmware-vcf-admin { --tint: #4889ee }
+.scene-oracle-1z0-1072-26,
 .scene-oracle-1z0-811,
 .scene-pca-prom,
 .scene-redis-associate,

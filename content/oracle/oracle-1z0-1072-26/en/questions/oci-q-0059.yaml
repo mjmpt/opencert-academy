@@ -1,0 +1,34 @@
+id: oci-q-0059
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An administrator creates a dynamic group `vault-readers` with the matching rule: `Any {instance.compartment.id = 'ocid1.compartment.oc1..aaaaapp', tag.Operations.Role.value = 'secrets-client'}`. During an audit, a bastion host in `ocid1.compartment.oc1..aaaaapp` that does NOT carry the `Operations.Role` tag successfully reads Vault secrets using `--auth instance_principal`.
+question: >
+  Why was the bastion host admitted to the `vault-readers` dynamic group?
+options:
+  - { id: a, text: "Defined tags are ignored in dynamic group matching rules unless cost tracking is enabled on the tag key" }
+  - { id: b, text: "The `Any` operator admits any instance that satisfies at least one condition, so matching the compartment OCID alone was sufficient" }
+  - { id: c, text: "Bastion hosts in OCI automatically inherit all dynamic group permissions defined in the tenancy root" }
+  - { id: d, text: "The `instance.compartment.id` attribute includes every instance in the parent compartment and all sibling compartments" }
+answer: [b]
+explanation:
+  correct: >
+    Using `Any { ... }` creates a logical OR across all listed conditions, so every instance inside the specified compartment matches even without the tag. Changing `Any` to `All` requires both the compartment OCID and the defined tag to match.
+  wrong:
+    a: "Defined tags work in dynamic group matching rules regardless of whether cost tracking is enabled."
+    c: "Compute instances acting as bastions do not automatically inherit dynamic group permissions; they must match a dynamic group rule."
+    d: "The `instance.compartment.id` condition matches only instances directly in that compartment OCID."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managingdynamicgroups.htm
+    title: "Managing Dynamic Groups (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Dynamic Groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

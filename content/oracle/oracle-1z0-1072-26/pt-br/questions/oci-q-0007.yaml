@@ -1,0 +1,19 @@
+id: oci-q-0007
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um engenheiro de operações gerencia um instance pool da OCI executando quatro servidores web atrás de um load balancer. O engenheiro cria uma nova instance configuration que usa uma custom image recém-atualizada e atualiza o instance pool para apontar para a nova configuração.
+question: >
+  O que acontece com as quatro instâncias atualmente em execução no pool imediatamente após a referência de configuração do instance pool ser atualizada?
+options:
+  - { id: a, text: "A OCI encerra e recria imediatamente todas as quatro instâncias simultaneamente usando a nova imagem" }
+  - { id: b, text: "Todas as quatro instâncias em execução continuam executando com a imagem antiga; apenas instâncias iniciadas posteriormente usam a nova configuração" }
+  - { id: c, text: "A OCI realiza automaticamente uma reinicialização contínua de uma instância por vez até que todas as quatro usem a nova imagem" }
+  - { id: d, text: "O pool entra no estado STOPPED até que o engenheiro execute o cloud-init manualmente em cada instância existente" }
+explanation:
+  correct: >
+    Atualizar a instance configuration associada a um instance pool aplica-se apenas a eventos subsequentes de scale-out ou instâncias recém-provisionadas. Instâncias existentes em execução mantêm sua configuração original até serem encerradas ou substituídas.
+  wrong:
+    a: "Atualizar a instance configuration de um pool não encerra automaticamente os membros existentes do pool."
+    c: "A OCI não executa automaticamente uma substituição contínua de imagem quando você altera a instance configuration de um instance pool."
+    d: "Alterar a instance configuration vinculada mantém as instâncias existentes do pool em execução sem parar o pool."

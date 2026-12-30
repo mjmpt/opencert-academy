@@ -1,0 +1,26 @@
+id: oci-q-0002
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma equipe de serviços financeiros precisa implantar seis máquinas virtuais Linux
+  separadas para um sistema interno de liquidação. A política regulatória proíbe compartilhar
+  o hardware de servidor físico subjacente com qualquer outra tenancy de cliente da OCI,
+  enquanto a equipe de operações ainda deseja que a Oracle gerencie o hypervisor e o ciclo
+  de vida das VMs.
+question: >
+  Qual opção do OCI Compute atende tanto à regra de hardware single-tenant quanto ao
+  requisito de VM gerenciada?
+options:
+  - { id: a, text: "Iniciar instâncias padrão VM.Standard.E5.Flex com uma capacity reservation" }
+  - { id: b, text: "Provisionar uma instância Bare Metal e implantar as seis VMs diretamente no hypervisor da Oracle" }
+  - { id: c, text: "Criar um Dedicated Virtual Machine Host e iniciar as seis instâncias VM nele" }
+  - { id: d, text: "Implantar instâncias VM preemptible dentro de um único fault domain" }
+explanation:
+  correct: >
+    Um Dedicated Virtual Machine Host (DVMH) aloca um servidor físico single-tenant
+    exclusivamente para sua tenancy enquanto a Oracle gerencia o hypervisor, permitindo
+    executar várias instâncias VM isoladas nesse host dedicado.
+  wrong:
+    a: Capacity reservations reservam capacidade em infraestrutura física compartilhada multi-tenant, em vez de fornecer hosts físicos single-tenant.
+    b: Instâncias bare metal não possuem hypervisor gerenciado pela Oracle; você teria que instalar e gerenciar seu próprio hypervisor.
+    d: Instâncias preemptible executam em capacidade ociosa compartilhada e não garantem isolamento físico de host nem tempo de atividade ininterrupto.

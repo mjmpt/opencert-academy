@@ -1,0 +1,34 @@
+id: oci-q-0034
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  After a routing update across two VCNs attached to a DRG, TCP connections between an app VNIC and a database VNIC fail. Before touching production instances or capturing full payloads, the engineer wants a zero-packet check that identifies the exact route rule, DRG route table, or NSG dropping the flow.
+question: >
+  Which OCI Network Command Center tool performs this control-plane reachability analysis without sending live packets?
+options:
+  - { id: a, text: "Network Path Analyzer configured for bidirectional path analysis" }
+  - { id: b, text: "VCN Flow Logs enabled on the application subnet" }
+  - { id: c, text: "Virtual Test Access Point (VTAP) with a FLOWLOG Capture Filter" }
+  - { id: d, text: "Network Visualizer regional topology view" }
+answer: [a]
+explanation:
+  correct: >
+    Network Path Analyzer evaluates VCN route tables, DRG route tables, gateways, Security Lists, and NSGs along forward and return paths without sending live traffic, pinpointing the exact configuration rule causing a drop.
+  wrong:
+    b: "VCN Flow Logs passively record 5-tuple metadata (ACCEPT or REJECT) from live traffic rather than tracing multi-hop routing configuration."
+    c: "VTAPs mirror live data-plane packets to an NLB target using a VTAP Capture Filter rather than performing a zero-packet control-plane trace."
+    d: "Network Visualizer displays an architectural diagram of VCNs, DRGs, and gateways, but does not trace reachability for a specific flow."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/path_analyzer.htm
+    title: "Network Path Analyzer (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Network Path Analyzer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

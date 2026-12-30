@@ -1,0 +1,19 @@
+id: oci-q-0031
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma VCN (10.20.0.0/16) conecta-se a um data center on-premises pelo FastConnect. Instâncias dentro da VCN precisam resolver registros corp.internal hospedados em um servidor DNS on-premises (192.168.5.53), e estações de trabalho on-premises precisam resolver registros app.oci.internal armazenados em uma zona privada do OCI DNS.
+question: >
+  Quais endpoints devem ser criados no Private DNS Resolver da VCN para suportar resolução DNS híbrida bidirecional?
+options:
+  - { id: a, text: "Dois forwarding endpoints, um apontando para 192.168.5.53 e outro apontando para 0.0.0.0/0" }
+  - { id: b, text: "Dois listening endpoints, um em uma sub-rede pública e outro em uma sub-rede privada" }
+  - { id: c, text: "Uma zona primária pública de DNS com um registro ALIAS apontando para o circuito FastConnect" }
+  - { id: d, text: "Um forwarding endpoint com uma regra para corp.internal e um listening endpoint para responder às consultas on-premises de oci.internal" }
+explanation:
+  correct: >
+    Um forwarding endpoint pareado com uma regra de encaminhamento envia consultas DNS de saída da VCN referentes a corp.internal para 192.168.5.53, enquanto um listening endpoint aceita consultas DNS de entrada vindas de servidores on-premises para zonas privadas da OCI.
+  wrong:
+    a: "Forwarding endpoints tratam apenas consultas de saída da VCN e não conseguem receber consultas de entrada vindas de resolvers on-premises."
+    b: "Listening endpoints recebem apenas consultas de entrada; eles não encaminham consultas de saída da VCN para servidores DNS externos."
+    c: "Zonas DNS públicas expõem registros na internet pública e não conseguem resolver registros privados de VCN pelo FastConnect."

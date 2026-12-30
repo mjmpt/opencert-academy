@@ -1,0 +1,23 @@
+id: oci-q-0036
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma equipe de banco de dados está migrando uma carga de trabalho de alta E/S para uma
+  instância de computação bare metal e planeja configurar um block volume Ultra High
+  Performance com 100 VPUs/GB.
+question: >
+  Qual configuração de anexo de volume é obrigatória para essa implantação bare metal?
+options:
+  - { id: a, text: "Usar um anexo paravirtualizado porque o hypervisor apresenta o dispositivo de bloco automaticamente sem comandos no SO" }
+  - { id: b, text: "Usar um anexo iSCSI com configuração multipath porque instâncias bare metal não suportam anexos paravirtualizados" }
+  - { id: c, text: "Anexar o volume como compartilhável somente leitura em modo paravirtualizado para evitar sobrecarga de descoberta de rede iSCSI" }
+  - { id: d, text: "Habilitar auto-tuning baseado em desempenho em um anexo paravirtualizado para que a instância atinja 300.000 IOPS" }
+explanation:
+  correct: >
+    Instâncias bare metal suportam apenas anexos iSCSI, e iSCSI com multipath habilitado é
+    obrigatório para atingir os tetos de IOPS e throughput do Ultra High Performance acima de
+    Higher Performance.
+  wrong:
+    a: "Anexos paravirtualizados são suportados apenas em instâncias de máquina virtual, não em instâncias bare metal."
+    c: "Instâncias bare metal não podem usar anexos paravirtualizados, e o modo compartilhável somente leitura impediria gravações no banco de dados."
+    d: "Anexos paravirtualizados não funcionam em instâncias bare metal e têm limite inferior ao teto do iSCSI multipath em Ultra High Performance."

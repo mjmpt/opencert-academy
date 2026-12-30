@@ -1,0 +1,34 @@
+id: oci-q-0020
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Application servers and reporting servers share a single regional private subnet. The application tier scales dynamically across unpredictable IP addresses and must reach database VNICs on TCP port 1521, while reporting servers in the same subnet must be denied database port 1521 access.
+question: >
+  Which security mechanism lets database rules reference the scaling application tier directly without managing individual CIDR entries?
+options:
+  - { id: a, text: "Create two Security Lists on the shared subnet, one allowing port 1521 and one denying reporting servers" }
+  - { id: b, text: "Configure a NAT Gateway with Block Traffic enabled for reporting instances" }
+  - { id: c, text: "Use stateless rules in the Default Security List scoped to the subnet CIDR" }
+  - { id: d, text: "Attach separate Network Security Groups to the app and database VNICs and reference the app NSG as the source" }
+answer: [d]
+explanation:
+  correct: >
+    Network Security Groups (NSGs) attach at the VNIC level and support specifying another NSG as the rule source or destination, isolating application VNICs from reporting VNICs within the same subnet as instances scale.
+  wrong:
+    a: "Security Lists apply to every VNIC in a subnet and do not support explicit deny rules or NSG-based source matching."
+    b: "A NAT Gateway only blocks outbound internet egress and has no effect on intra-VCN subnet traffic."
+    c: "Scoping rules to the shared subnet CIDR permits reporting servers in the same subnet to reach port 1521."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/networksecuritygroups.htm
+    title: "Network Security Groups (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Network Security Groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

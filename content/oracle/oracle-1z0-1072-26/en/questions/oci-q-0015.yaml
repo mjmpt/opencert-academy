@@ -1,0 +1,34 @@
+id: oci-q-0015
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  External payment partners whitelist a single public IPv4 address for an API gateway Compute instance in a public subnet. Last month, terminating and recreating the instance changed its public IP and broke partner callbacks.
+question: >
+  Which configuration ensures the exact same public IPv4 address can be kept and reassigned across instance replacements?
+options:
+  - { id: a, text: "Place the instance in a private subnet behind a Service Gateway" }
+  - { id: b, text: "Assign an ephemeral public IP address and enable source/destination check" }
+  - { id: c, text: "Assign a reserved public IP address to the VNIC private IP" }
+  - { id: d, text: "Lock the primary private IP address so the ephemeral public IP persists" }
+answer: [c]
+explanation:
+  correct: >
+    A reserved public IP address persists independently of any Compute instance or VNIC lifecycle and can be unassigned and reassigned to a new instance's primary or secondary private IP in the same region.
+  wrong:
+    a: "A Service Gateway provides private connectivity to Oracle services, not inbound public IP reachability for external partners."
+    b: "An ephemeral public IP is permanently released back to Oracle's pool when the instance terminates and cannot be moved to another VNIC."
+    d: "Even when the same private IP range is reused on a new instance, an ephemeral public IP is newly allocated and cannot be preserved across termination."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm
+    title: "Public IP Addresses (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Public IP Addresses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

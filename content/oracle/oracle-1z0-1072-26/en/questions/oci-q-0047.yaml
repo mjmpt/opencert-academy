@@ -1,0 +1,34 @@
+id: oci-q-0047
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An engineer creates an Object Storage replication policy from bucket `prod-iad` in US East (Ashburn) to bucket `dr-phx` in US West (Phoenix). Ten minutes later, `prod-iad` contains 1,000 older objects uploaded last week plus 25 objects uploaded after the policy was enabled, and an application in Phoenix tries to write a test file directly into `dr-phx`.
+question: >
+  What behavior should the engineer expect in `dr-phx`?
+options:
+  - { id: a, text: "All 1,025 objects appear in dr-phx automatically, and the Phoenix application writes its test file successfully" }
+  - { id: b, text: "Both buckets enter bidirectional active-active replication so writes in Phoenix also replicate back to Ashburn" }
+  - { id: c, text: "All 1,000 older objects replicate first while new uploads wait, and dr-phx forwards copies onward to a third region" }
+  - { id: d, text: "Only the 25 newly uploaded objects replicate to dr-phx automatically, and the Phoenix write fails because destination buckets are read-only" }
+answer: [d]
+explanation:
+  correct: >
+    Object Storage Replication applies asynchronously only to objects created, updated, or deleted after policy creation (pre-existing objects must be copied separately), and the destination bucket becomes read-only while targeted by a replication policy.
+  wrong:
+    a: "Pre-existing objects are not backfilled automatically, and clients cannot write directly to a replication destination bucket."
+    b: "Object Storage Replication is unidirectional from source to destination, not bidirectional active-active."
+    c: "Pre-existing objects are not replicated automatically, and OCI Object Storage does not support chaining replication from a destination bucket to a third bucket."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usingreplication.htm
+    title: "Object Storage Replication (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

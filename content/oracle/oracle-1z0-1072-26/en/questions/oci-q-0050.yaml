@@ -1,0 +1,38 @@
+id: oci-q-0050
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An architect must encrypt OCI File Storage traffic in transit on Oracle Linux clients using `oci-fss-utils` (including FIPS mode) and configure cross-region File System Replication from US East (Ashburn) to US West (Phoenix).
+question: >
+  Which set of network and replication rules must be followed for both features to work?
+options:
+  - { id: a, text: "Open only UDP port 2049 for `oci-fss-utils` TLS forwarding, and mount the replicated target file system read/write in Phoenix while replication remains active" }
+  - { id: b, text: "Enable a TLS toggle on the mount target export options using its DNS hostname, and point replication at an existing Phoenix file system that already holds test files" }
+  - { id: c, text: "Allow TCP port 2051 to the mount target IP for `mount -t oci-fss -o fips`, and link the source file system to a newly created empty target file system in Phoenix" }
+  - { id: d, text: "Configure a 1-minute replication interval on the source file system and allow File System Replication to automatically create the DR mount target and exports in Phoenix" }
+answer: [c]
+explanation:
+  correct: >
+    `oci-fss-utils` tunnels NFS over TLS to TCP port 2051 using the mount target IP address (`mount -t oci-fss -o fips` for FIPS mode) without export changes, and File System Replication requires an empty, unused target file system.
+  wrong:
+    a: "In-transit TLS uses TCP port 2051 (not UDP 2049), and the replication target file system stays read-only until replication is detached for failover."
+    b: "No export or mount target TLS toggle is required, `mount -t oci-fss` does not support DNS hostnames, and the replication target file system must be newly created and empty."
+    d: "The minimum File System Replication interval is 15 minutes (not 1 minute), and replication does not copy or auto-create mount targets or export options in the destination region."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/File/Tasks/intransitencryption.htm
+    title: "Using In-transit TLS Encryption (Oracle)"
+    checked: 2026-12-30
+    expect: ["Using In-transit TLS Encryption"]
+  - url: https://docs.oracle.com/en-us/iaas/Content/File/Tasks/FSreplication.htm
+    title: "File System Replication (Oracle)"
+    checked: 2026-12-30
+    expect: ["File System Replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

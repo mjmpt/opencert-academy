@@ -1,0 +1,25 @@
+id: oci-q-0017
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  Linux ワーカーインスタンスが、パブリック IP アドレスを持たないプライベートサブネット内に
+  配置されています。パッチ適用チームは、これらのインスタンスがインターネットからの非要請インバウンド
+  トラフィックをすべてブロックしつつ、外部の OS パッケージリポジトリへのアウトバウンド HTTPS 接続を
+  開始できるようにする必要があります。
+question: >
+  プライベートサブネットのルートテーブルで 0.0.0.0/0 ルールのターゲットとして作成および指定すべき
+  ゲートウェイはどれですか。
+options:
+  - { id: a, text: "NAT Gateway" }
+  - { id: b, text: "Internet Gateway" }
+  - { id: c, text: "Service Gateway" }
+  - { id: d, text: "Local Peering Gateway" }
+explanation:
+  correct: >
+    NAT Gateway により、パブリック IP を持たないプライベートサブネット内のインスタンスは、
+    インターネットからの非要請インバウンドトラフィックを拒否しつつ、アウトバウンドのインターネット接続を
+    開始できます。
+  wrong:
+    b: "Internet Gateway はリソースがパブリック IP アドレスを保持している必要があり、パブリックサブネットで双方向のインターネットアクセスを許可します。"
+    c: "Service Gateway は Oracle Services Network エンドポイントへのプライベート接続のみを提供し、外部のインターネットパッケージリポジトリには接続しません。"
+    d: "Local Peering Gateway は同じリージョン内の 2 つの VCN を接続するものであり、パブリックインターネットへトラフィックをルーティングしません。"

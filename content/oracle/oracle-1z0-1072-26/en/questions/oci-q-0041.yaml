@@ -1,0 +1,38 @@
+id: oci-q-0041
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A critical transactional database in AD-1 writes concurrently across one boot volume and five 4 TB block volumes (data files, indexes, and redo logs). Previous individual volume backups ran several seconds apart, causing recovery inconsistencies.
+question: >
+  How should you configure backups so all six volumes capture a consistent point-in-time state together and can be restored into AD-2?
+options:
+  - { id: a, text: "Convert all six block volumes into a single 20 TB boot volume because boot volumes automatically group attached data disks" }
+  - { id: b, text: "Run six parallel `oci bv backup create` commands in a shell loop because individual backups execute atomically across volumes" }
+  - { id: c, text: "Clone each of the six volumes directly into AD-2 every night because volume clones synchronize across availability domains" }
+  - { id: d, text: "Add the boot volume and all five block volumes to an OCI Volume Group and assign a backup policy to the volume group" }
+answer: [d]
+explanation:
+  correct: >
+    An OCI Volume Group bundles up to 32 boot and block volumes (up to 128 TB total) in the same AD and takes crash-consistent point-in-time backups across all member volumes, which are stored in Object Storage and can be restored to AD-2.
+  wrong:
+    a: "You cannot convert multiple block volumes into a boot volume, and boot volumes do not automatically bundle other block volumes."
+    b: "Separate `oci bv backup create` API calls execute independently at slightly different timestamps and do not guarantee crash consistency across data and redo log volumes."
+    c: "Block volume clones are restricted to the same availability domain as the source volume and cannot be created directly in AD-2."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/volumegroups.htm
+    title: "Working with Volume Groups (Oracle)"
+    checked: 2026-12-30
+    expect: ["Working with Volume Groups"]
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/blockvolumebackups.htm
+    title: "Block Volume Backups (Oracle)"
+    checked: 2026-12-30
+    expect: ["Block Volume Backups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

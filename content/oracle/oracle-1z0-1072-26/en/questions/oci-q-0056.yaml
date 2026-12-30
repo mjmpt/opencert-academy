@@ -1,0 +1,34 @@
+id: oci-q-0056
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A junior engineer belongs to two groups in the Default identity domain: `AllDevelopers` and `ProdObservers`. Policy P1 grants `AllDevelopers` `manage instance-family in compartment Engineering`. Policy P2 grants `ProdObservers` `read instance-family in compartment Engineering:AppProd`. Management asks you to block `ProdObservers` from terminating instances in `AppProd` while letting them keep `manage` access in `Engineering:Sandbox`.
+question: >
+  Which change achieves this in OCI IAM?
+options:
+  - { id: a, text: "Add a statement `Deny group ProdObservers to manage instance-family in compartment AppProd` to Policy P2" }
+  - { id: b, text: "Set Policy P2's evaluation priority higher than Policy P1 in the tenancy root compartment" }
+  - { id: c, text: "Attach Policy P2 directly to `AppProd` so its `read` statement overrides the parent `Engineering` policy" }
+  - { id: d, text: "Narrow Policy P1 to `in compartment Engineering:Sandbox` (or separate the groups) so no `Allow` grants `manage` in `AppProd`" }
+answer: [d]
+explanation:
+  correct: >
+    OCI IAM policies are strictly additive and contain no `Deny` statement. Because Policy P1 attached to `Engineering` inherits downward to `AppProd`, removing or narrowing P1 to `Engineering:Sandbox` eliminates the inherited `manage` grant on `AppProd` while preserving `read` from P2.
+  wrong:
+    a: "OCI IAM policy syntax does not support a `Deny` keyword; all statements are `Allow`."
+    b: "OCI IAM policies do not have numeric evaluation priorities or first-match override ordering."
+    c: "A narrower `read` statement in a child compartment does not override a broader `manage` grant inherited from a parent compartment."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policysyntax.htm
+    title: "Policy Syntax (Oracle)"
+    checked: 2026-12-30
+    expect: ["Policy Syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,34 @@
+id: oci-q-0003
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A genomics pipeline runs stateless worker VMs that process independent chunks of sequencing data and checkpoint results to Object Storage every 30 seconds. The team wants to reduce compute spend by using preemptible instances, provided each worker receives advance warning to flush its current chunk before termination.
+question: >
+  How does OCI notify workloads before reclaiming a preemptible instance, and which capacity feature cannot be combined with preemptible instances?
+options:
+  - { id: a, text: "OCI triggers a live migration to a standard host, and preemptible instances require Dedicated Virtual Machine Hosts" }
+  - { id: b, text: "OCI sends a 15-minute maintenance notice in Console, and preemptible instances cannot attach block volumes" }
+  - { id: c, text: "OCI emits a 30-second IMDSv2 shutdown flag, and preemptible instances cannot use flexible VM shapes" }
+  - { id: d, text: "OCI sends an instancepreemptionaction event 2 minutes before termination, and preemptible instances cannot use capacity reservations" }
+answer: [d]
+explanation:
+  correct: >
+    OCI emits an instancepreemptionaction event through the Events service 2 minutes before terminating a preemptible instance. Preemptible instances cannot be combined with capacity reservations, bare metal shapes, burstable instances, or dedicated VM hosts.
+  wrong:
+    a: "Preemptible instances are terminated rather than live migrated when capacity is reclaimed, and they cannot run on Dedicated Virtual Machine Hosts."
+    b: "A 14 to 16-day notice applies to planned infrastructure maintenance, whereas preemption gives a 2-minute Events notice; preemptible instances can attach block volumes."
+    c: "Preemptible instances use the Events service with a 2-minute window and support flexible VM shapes."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Concepts/preemptible.htm
+    title: "Preemptible Instances (Oracle)"
+    checked: 2026-12-30
+    expect: ["Preemptible Instances"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,39 @@
+id: oci-q-0035
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations engineer needs to replace a corrupted Linux kernel configuration on a compute instance in US East (Ashburn) AD-1 without losing the application logs stored on an attached 1 TB block volume."
+question: "Which sequence safely inspects and repairs the operating system disk while keeping both the OS data and the application volume intact?"
+options:
+  - id: a
+    text: "Terminate the instance while keeping the boot volume, attach the preserved boot volume to a healthy instance in AD-1 as a data volume, repair the configuration, and launch a new instance from it"
+  - id: b
+    text: "Terminate the instance with permanent boot volume deletion enabled, then restore the 1 TB application block volume as a bootable operating system disk on a new instance"
+  - id: c
+    text: "Attach the corrupted boot volume directly to a healthy rescue instance in AD-2 while the original instance stays running, edit the configuration, and reboot the original instance"
+  - id: d
+    text: "Create a same-AD block volume clone of the 1 TB application disk in AD-2 and attach it to a new compute instance without stopping or detaching the original boot volume"
+answer: [a]
+explanation:
+  correct: "Preserving the boot volume during termination keeps the OS disk intact so you can attach it to a healthy instance in the same availability domain (AD-1), repair files, and launch a replacement instance from it; attached block volumes detach automatically and remain preserved."
+  wrong:
+    b: "Checking permanent deletion destroys the boot volume, and a regular application block volume lacks the OS partition and boot configuration required to boot."
+    c: "A boot volume cannot be attached across availability domains (AD-1 to AD-2), nor can a single-attach boot volume be mounted concurrently on another instance while still attached to a running host."
+    d: "Direct block volume clones cannot be created in a different availability domain, and cloning the application disk does not repair the corrupted boot volume."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/bootvolumes.htm
+    title: "Working with Boot Volumes (Oracle)"
+    checked: 2026-12-30
+    expect: ["Working with Boot Volumes"]
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/overview.htm
+    title: "Overview of Block Volume (Oracle)"
+    checked: 2026-12-30
+    expect: ["Overview of Block Volume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

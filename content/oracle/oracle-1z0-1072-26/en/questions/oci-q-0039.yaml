@@ -1,0 +1,35 @@
+id: oci-q-0039
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A batch analytics workload runs on a Balanced (10 VPUs/GB) block volume that stays idle most of the month, experiences unpredictable I/O spikes up to Higher Performance levels for a few hours, and is detached during two-week development freezes."
+question: "Which Block Volume configuration minimizes idle VPU spend while handling spikes automatically with zero manual scripts?"
+options:
+  - id: a
+    text: "Set the volume permanently to 0 VPUs/GB (Lower Cost) so it scales dynamically to 50,000 IOPS whenever demand increases"
+  - id: b
+    text: "Enable both PERFORMANCE_BASED auto-tuning (with a maxVpusPerGB cap) and DETACHED_VOLUME auto-tuning on the volume"
+  - id: c
+    text: "Set the volume permanently to 120 VPUs/GB (Ultra High Performance) and detach it nightly without auto-tuning"
+  - id: d
+    text: "Convert the volume into an Infrequent Access Object Storage bucket and enable Auto-Tiering"
+answer: [b]
+explanation:
+  correct: "Enabling PERFORMANCE_BASED auto-tuning scales VPUs up dynamically during I/O bursts up to the configured maxVpusPerGB ceiling and scales back down afterward, while DETACHED_VOLUME drops the volume to 0 VPUs/GB automatically whenever detached."
+  wrong:
+    a: "Lower Cost (0 VPUs/GB) caps at 3,000 IOPS without an IOPS SLA and does not scale up automatically unless PERFORMANCE_BASED auto-tuning is configured."
+    c: "Leaving a volume pinned at 120 VPUs/GB without DETACHED_VOLUME auto-tuning keeps billing for 120 VPUs/GB even while detached or idle."
+    d: "Object Storage does not expose a POSIX or block device for attached VM workloads."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/blockvolumeperformance.htm
+    title: "Block Volume Performance (Oracle)"
+    checked: 2026-12-30
+    expect: ["Block Volume Performance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

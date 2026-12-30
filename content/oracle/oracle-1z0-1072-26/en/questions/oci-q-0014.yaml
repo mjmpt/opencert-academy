@@ -1,0 +1,38 @@
+id: oci-q-0014
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A healthcare application in us-ashburn-1 needs web servers distributed across
+  all three Availability Domains inside a single CIDR range with one shared route
+  table and one subnet security baseline.
+question: >
+  Which subnet design meets this requirement with the lowest administrative overhead?
+options:
+  - { id: a, text: "Create three AD-specific subnets with identical CIDR blocks" }
+  - { id: b, text: "Create one regional subnet in the VCN" }
+  - { id: c, text: "Create one AD-specific subnet and attach secondary VNICs across ADs" }
+  - { id: d, text: "Create three separate VCNs, one for each Availability Domain" }
+answer: [b]
+explanation:
+  correct: >
+    A regional subnet spans all Availability Domains in an OCI region, allowing
+    instances in different ADs to share one CIDR block, route table, and security
+    list configuration.
+  wrong:
+    a: "Subnets inside a VCN cannot share overlapping or identical CIDR blocks."
+    c: "Every VNIC attached to an instance must reside in the same Availability Domain as that instance, so an AD-specific subnet cannot span ADs."
+    d: "Separate VCNs add unnecessary peering and routing overhead when one VCN with a regional subnet satisfies the design."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingVCNs_topic-Overview_of_VCNs_and_Subnets.htm
+    title: "VCN and Subnet Management (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["VCN and Subnet Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

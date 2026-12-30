@@ -1,0 +1,34 @@
+id: oci-q-0052
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An architect moves a running Compute instance from compartment `LegacyApps` to compartment `FinanceProd` to align billing and access control. After the move completes, the finance operations team reports they can see the Compute instance in `FinanceProd`, yet they still cannot inspect the instance's attached Block Volume.
+question: >
+  Why is the attached Block Volume still missing from `FinanceProd`?
+options:
+  - { id: a, text: "Compartment moves replicate asynchronously and take up to 24 hours to update attached storage" }
+  - { id: b, text: "Block Volumes are permanently locked to the compartment in which they were originally created" }
+  - { id: c, text: "Moving a Compute instance does not automatically move its attached Block Volumes or VCN subnets" }
+  - { id: d, text: "Compute instances and Block Volumes cannot interact across different OCI compartments" }
+answer: [c]
+explanation:
+  correct: >
+    When you move a Compute instance to another compartment, attached dependencies such as Block Volumes, boot volumes, and VNIC subnets remain in their original compartments unless you move them explicitly or grant cross-compartment policies.
+  wrong:
+    a: "Resource compartment changes take effect immediately for IAM policy evaluation rather than waiting 24 hours."
+    b: "Block Volumes support compartment moves via the Console or OCI CLI change-compartment operation."
+    d: "Resources in different compartments can interact freely when IAM policies grant the necessary permissions."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managingcompartments.htm
+    title: "Managing Compartments (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Compartments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,40 @@
+id: oci-q-0012
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A database team receives an OCI infrastructure maintenance notification for a
+  `VM.DenseIO.E4.Flex` instance with local NVMe storage. The notice states that a
+  reboot migration is scheduled to occur automatically in 14 days during Tuesday
+  business hours unless the customer initiates it earlier.
+question: >
+  Why did OCI schedule a reboot migration instead of a live migration, and how can the
+  team avoid a daytime outage?
+options:
+  - { id: a, text: "Shapes with local NVMe storage cannot undergo live migration, so the team should trigger a proactive REBOOTMIGRATE action during an approved off-hours change window" }
+  - { id: b, text: "Live migration is disabled on all flexible shapes, so the team must clone the boot volume to a new region" }
+  - { id: c, text: "The team should disable the Compute Instance Monitoring plugin to force OCI to switch the event to live migration" }
+  - { id: d, text: "The team should convert the instance to preemptible capacity so OCI waives the maintenance event" }
+answer: [a]
+explanation:
+  correct: >
+    Shapes with locally attached NVMe storage (DenseIO) and bare metal instances cannot
+    be live migrated across physical hosts. OCI provides advance notice so administrators
+    can proactively trigger REBOOTMIGRATE via the Console or CLI during a chosen maintenance window.
+  wrong:
+    b: Standard flexible VM shapes without local NVMe support automated live migration; only shapes with local NVMe, GPUs, or bare metal hardware require reboot migration.
+    c: Oracle Cloud Agent plugins monitor guest health and do not control physical host migration capabilities.
+    d: Preemptible capacity cannot be applied to an existing running instance and does not exempt workloads from host maintenance.
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/References/infrastructure-maintenance.htm
+    title: "Instance Maintenance (Oracle)"
+    checked: 2026-12-30
+    expect: ["Instance Maintenance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

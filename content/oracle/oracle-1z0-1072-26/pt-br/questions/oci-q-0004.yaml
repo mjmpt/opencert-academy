@@ -1,0 +1,19 @@
+id: oci-q-0004
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um arquiteto cria uma Compute Capacity Reservation no Availability Domain 1 para 12 instâncias VM.Standard.E4.Flex. A equipe de operações inicia 8 instâncias contra a reserva e depois para 3 dessas instâncias em execução para economizar processamento do sistema operacional convidado, mantendo-as prontas para reinício imediato.
+question: >
+  Quantos slots não utilizados permanecem disponíveis na capacity reservation para iniciar instâncias adicionais?
+options:
+  - { id: a, text: "4 slots não utilizados, porque instâncias paradas continuam mantendo sua capacidade reservada até serem encerradas" }
+  - { id: b, text: "7 slots não utilizados, porque instâncias paradas liberam automaticamente sua capacidade reservada" }
+  - { id: c, text: "12 slots não utilizados, porque capacity reservations só decrementam quando instâncias bare metal são iniciadas" }
+  - { id: d, text: "0 slots não utilizados, porque parar uma instância bloqueia toda a capacity reservation" }
+explanation:
+  correct: >
+    Nas OCI Capacity Reservations, instâncias paradas continuam mantendo sua capacidade reservada para que tenham garantia de reinício. A capacidade retorna ao pool disponível da reserva apenas quando uma instância é encerrada, restando 12 menos 8 igual a 4 slots não utilizados.
+  wrong:
+    b: "Instâncias paradas não liberam capacidade reservada de volta ao pool da reserva; apenas encerrar instâncias faz isso."
+    c: "Capacity reservations contabilizam inicializações de instâncias VM e bare metal contra a contagem reservada."
+    d: "Parar 3 instâncias não bloqueia os 4 slots não utilizados restantes na reserva."

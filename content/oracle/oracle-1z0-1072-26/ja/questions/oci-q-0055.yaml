@@ -1,0 +1,16 @@
+id: oci-q-0055
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: "あるテナンシには `Root -> Engineering -> AppProd` というコンパートメント階層があります。`manage policies in compartment AppProd` 権限を持つ委任管理者が、`Allow group AppTeam to inspect vcns in compartment Engineering` というステートメントを含むポリシーを `AppProd` 内に作成しようとしました。"
+question: "管理者がこのポリシーを送信するとどうなりますか。"
+options:
+  - { id: a, text: "ポリシーは成功するが、継承により `AppTeam` は `AppProd` 内に配置された VCN のみの検査に制限される" }
+  - { id: b, text: "ポリシーは成功し、`Engineering` およびすべての兄弟コンパートメントに対する検査アクセス権が `AppTeam` に自動的に付与される" }
+  - { id: c, text: "`AppProd` にアタッチされたポリシーはその親コンパートメント `Engineering` を参照できないため、ポリシーは拒否される" }
+  - { id: d, text: "`inspect` は個別リソースタイプ `vcns` に対して有効な動詞ではないため、ポリシーは拒否される" }
+explanation:
+  correct: "OCI IAM ポリシーの `in compartment` 句でコンパートメントを指定できるのは、そのポリシーが対象コンパートメントまたはその祖先コンパートメントにアタッチされている場合のみです。`Engineering` は `AppProd` の親であるため、そのステートメントは `Engineering` またはルートコンパートメントにアタッチする必要があります。"
+  wrong:
+    a: "ポリシー検証はスコープを暗黙的に狭めるのではなく、作成時に無効なアタッチ先を拒否します。"
+    b: "OCI は委任された子コンパートメント管理者が親コンパートメントや兄弟コンパートメントへのアクセス権を付与できないよう、ポリシーのアタッチにおける上向き参照をブロックします。"
+    d: "`inspect` と `vcns` はどちらも有効な OCI ポリシー動詞およびリソースタイプキーワードです。"

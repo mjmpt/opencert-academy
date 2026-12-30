@@ -1,0 +1,21 @@
+id: oci-q-0045
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  夜間のバックアップスクリプトが、断続的に不安定な WAN 回線経由で 250 GB のデータベースダンプファイルを OCI Object Storage にアップロードしています。
+  単一の PutObject 呼び出しは 50 GiB を超えると失敗し、中断されたアップロードは孤立したストレージ料金を残してしまいます。
+question: >
+  250 GB のアップロード制限と、孤立した部分アップロードに対する課金の両方を解決する組み合わせはどれですか。
+options:
+  - { id: a, text: "マルチパートアップロード (最大 10,000 パートで最大 10 TiB のオブジェクトをサポート) を使用し、未コミットのマルチパートアップロードを ABORT する Object Lifecycle Management ルールを構成する" }
+  - { id: b, text: "失敗した PutObject 呼び出しが最後にコミットされたバイトオフセットから自動再開できるよう、バケットで Object Versioning を有効にする" }
+  - { id: c, text: "Archive は単一 PutObject のサイズ上限を 50 GiB から 10 TiB へ引き上げるため、バケットのデフォルトストレージ階層を Archive に切り替える" }
+  - { id: d, text: "PAR エンドポイントは 50 GiB の PutObject 制限をバイパスするため、ObjectWrite 権限を持つ Pre-Authenticated Request を作成する" }
+explanation:
+  correct: >
+    マルチパートアップロードは最大 10 TiB のオブジェクトを並列パート (最大 10,000 パート、1 パート最大 50 GiB) に分割するため失敗したパートのみをリトライでき、
+    Object Lifecycle Management の ABORT ルールが未コミットのマルチパートアップロードを自動的にクリーンアップします。
+  wrong:
+    b: "Object Versioning はコミット済みのオブジェクトバージョンを追跡するものであり、失敗した単一パート PutObject 転送を再開したり未コミットのマルチパートパートをクリーンアップしたりはしません。"
+    c: "ストレージ階層にかかわらず、単一 PutObject の上限は 50 GiB です。"
+    d: "Pre-Authenticated Request は認証とアクセス範囲を制御するものであり、50 GiB の単一 PutObject API サイズ上限を解除するものではありません。"

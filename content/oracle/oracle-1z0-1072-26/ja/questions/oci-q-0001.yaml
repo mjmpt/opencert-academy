@@ -1,0 +1,25 @@
+id: oci-q-0001
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  プラットフォームエンジニアが、新しいアプリケーション層のために 2 つの OCI Compute
+  フレキシブル仮想マシンをサイジングしています。1 つ目のワークロードは x86 AMD EPYC
+  シェイプ (`VM.Standard.E5.Flex`) で 8 vCPU を必要とし、2 つ目は Arm Ampere Altra
+  シェイプ (`VM.Standard.A1.Flex`) で 8 vCPU を必要とします。
+question: >
+  それぞれ 8 vCPU を提供するために、エンジニアは各シェイプに何 OCPU を構成すべきですか。
+options:
+  - { id: a, text: "VM.Standard.E5.Flex に 8 OCPU、VM.Standard.A1.Flex に 4 OCPU" }
+  - { id: b, text: "VM.Standard.E5.Flex に 4 OCPU、VM.Standard.A1.Flex に 8 OCPU" }
+  - { id: c, text: "VM.Standard.E5.Flex に 4 OCPU、VM.Standard.A1.Flex に 4 OCPU" }
+  - { id: d, text: "VM.Standard.E5.Flex に 8 OCPU、VM.Standard.A1.Flex に 8 OCPU" }
+explanation:
+  correct: >
+    VM.Standard.E5.Flex などの x86 フレキシブルシェイプでは、1 OCPU は 2 つのハードウェアスレッドを
+    持つ 1 つの物理コア (1 OCPU = 2 vCPU) を表すため、4 OCPU で 8 vCPU が提供されます。
+    Arm Ampere Altra シェイプ (VM.Standard.A1.Flex) では、1 OCPU が 1 つの物理コアおよび
+    1 vCPU と等しいため、8 vCPU には 8 OCPU が必要です。
+  wrong:
+    a: "これは x86 と Arm の OCPU 対 vCPU の比率を逆にしています。"
+    c: "VM.Standard.A1.Flex に 4 OCPU を構成すると 8 vCPU ではなく 4 vCPU しか提供されません。"
+    d: "VM.Standard.E5.Flex に 8 OCPU を構成すると 8 vCPU ではなく 16 vCPU がプロビジョニングされます。"

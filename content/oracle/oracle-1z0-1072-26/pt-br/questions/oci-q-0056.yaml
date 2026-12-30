@@ -1,0 +1,19 @@
+id: oci-q-0056
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um engenheiro júnior pertence a dois grupos no domínio de identidade Default: `AllDevelopers` e `ProdObservers`. A política P1 concede a `AllDevelopers` `manage instance-family in compartment Engineering`. A política P2 concede a `ProdObservers` `read instance-family in compartment Engineering:AppProd`. A gerência pede para você impedir `ProdObservers` de encerrar instâncias em `AppProd`, mantendo o acesso `manage` em `Engineering:Sandbox`.
+question: >
+  Qual alteração alcança isso no OCI IAM?
+options:
+  - { id: a, text: "Adicionar a instrução `Deny group ProdObservers to manage instance-family in compartment AppProd` à política P2" }
+  - { id: b, text: "Definir a prioridade de avaliação da política P2 mais alta do que a da política P1 no root compartment da tenancy" }
+  - { id: c, text: "Anexar a política P2 diretamente a `AppProd` para que sua instrução `read` substitua a política pai de `Engineering`" }
+  - { id: d, text: "Restringir a política P1 para `in compartment Engineering:Sandbox` (ou separar os grupos) para que nenhum `Allow` conceda `manage` em `AppProd`" }
+explanation:
+  correct: >
+    As políticas de OCI IAM são estritamente aditivas e não contêm instrução `Deny`. Como a política P1 anexada a `Engineering` é herdada para baixo até `AppProd`, remover ou restringir P1 para `Engineering:Sandbox` elimina a concessão `manage` herdada em `AppProd`, preservando `read` de P2.
+  wrong:
+    a: "A sintaxe de política do OCI IAM não oferece suporte a uma palavra-chave `Deny`; todas as instruções são `Allow`."
+    b: "Políticas de OCI IAM não possuem prioridades numéricas de avaliação nem ordenação de substituição por primeira correspondência."
+    c: "Uma instrução `read` mais restrita em um compartimento filho não substitui uma concessão `manage` mais ampla herdada de um compartimento pai."

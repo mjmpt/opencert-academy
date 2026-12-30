@@ -1,0 +1,34 @@
+id: oci-q-0055
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A tenancy has a compartment hierarchy `Root -> Engineering -> AppProd`. A delegated administrator who holds `manage policies in compartment AppProd` tries to create a policy inside `AppProd` containing the statement: `Allow group AppTeam to inspect vcns in compartment Engineering`.
+question: >
+  What happens when the administrator submits this policy?
+options:
+  - { id: a, text: "The policy succeeds, though inheritance restricts `AppTeam` to inspecting only VCNs located inside `AppProd`" }
+  - { id: b, text: "The policy succeeds and automatically grants `AppTeam` inspect access on `Engineering` and all sibling compartments" }
+  - { id: c, text: "The policy is rejected because a policy attached to `AppProd` cannot reference its parent compartment `Engineering`" }
+  - { id: d, text: "The policy is rejected because `inspect` is not a valid verb for the `vcns` individual resource type" }
+answer: [c]
+explanation:
+  correct: >
+    An OCI IAM policy can only specify a compartment in its `in compartment` clause if the policy is attached to that compartment or one of its ancestors. Because `Engineering` is the parent of `AppProd`, the statement must be attached to `Engineering` or the root compartment.
+  wrong:
+    a: "Policy validation rejects the invalid attachment location at creation time rather than silently narrowing its scope."
+    b: "OCI blocks upward compartment references in policy attachment to prevent delegated child compartment admins from granting access to parent or sibling compartments."
+    d: "Both `inspect` and `vcns` are valid OCI policy verb and resource-type keywords."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Concepts/policies.htm
+    title: "How Policies Work (Oracle)"
+    checked: 2026-12-30
+    expect: ["How Policies Work"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

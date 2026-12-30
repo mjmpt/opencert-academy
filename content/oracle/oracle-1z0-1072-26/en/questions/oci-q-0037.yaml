@@ -1,0 +1,38 @@
+id: oci-q-0037
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Six compute instances in the same availability domain need concurrent local block access to a 2 TB static genomic reference dataset that is never modified during job execution.
+question: >
+  How should you attach the block volume to avoid filesystem corruption and unnecessary storage duplication?
+options:
+  - { id: a, text: "Attach the single block volume in read/write shareable mode and format it with standard ext4 on the first instance" }
+  - { id: b, text: "Create six separate block volume clones and schedule a nightly script to synchronize changes across them" }
+  - { id: c, text: "Attach the single block volume to all six instances using the read-only shareable attachment mode" }
+  - { id: d, text: "Attach the volume as paravirtualized read/write to one instance and mount it over NFS without a mount target" }
+answer: [c]
+explanation:
+  correct: >
+    Read-only shareable attachments let multiple instances in the same availability domain mount one populated block volume concurrently while blocking writes at the storage layer, preventing corruption and avoiding duplicate copies.
+  wrong:
+    a: "Standard ext4 is not cluster-aware; mounting a single block volume read/write with ext4 on multiple hosts corrupts filesystem metadata."
+    b: "Creating six clones duplicates 2 TB of provisioned block storage six times, violating the requirement to avoid unnecessary storage duplication."
+    d: "Building a self-managed NFS server creates a single compute bottleneck, whereas read-only shareable block attachments give direct block access without extra compute overhead."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Tasks/attachingavolume.htm
+    title: "Attaching a Block Volume to an Instance (Oracle)"
+    checked: 2026-12-30
+    expect: ["Attaching a Block Volume to an Instance"]
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/overview.htm
+    title: "Overview of Block Volume (Oracle)"
+    checked: 2026-12-30
+    expect: ["Overview of Block Volume"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

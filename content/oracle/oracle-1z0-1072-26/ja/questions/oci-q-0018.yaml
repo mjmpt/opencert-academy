@@ -1,0 +1,25 @@
+id: oci-q-0018
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  プライベートサブネット内のデータベースサーバーが、同じリージョン内の OCI Object Storage へ
+  夜間バックアップをアップロードする必要があります。コンプライアンス要件により、データベース VNIC への
+  パブリック IP の割り当てと、NAT Gateway または Internet Gateway を経由したバックアップ
+  トラフィックの送信が禁止されています。
+question: >
+  Object Storage バックアップトラフィックを完全に Oracle のプライベートネットワークファブリック上に
+  維持するルーティング構成はどれですか。
+options:
+  - { id: a, text: "Internet Gateway を作成し、TCP 443 用のステートフルエグレスルールを追加する" }
+  - { id: b, text: "Dynamic Routing Gateway をアタッチし、0.0.0.0/0 を IPSec トンネルへルーティングする" }
+  - { id: c, text: "Service Gateway を作成し、リージョナル Object Storage サービス CIDR ラベルをターゲットとするルートルールを追加する" }
+  - { id: d, text: "パブリックサブネットにセカンダリプライベート IP を割り当て、NAT Gateway 経由でルーティングする" }
+explanation:
+  correct: >
+    Service Gateway は、インターネットを経由することなく、Service CIDR Label を使用して Oracle の
+    内部ネットワークファブリック経由で VCN から Object Storage などのパブリック Oracle サービスへの
+    プライベート接続を提供します。
+  wrong:
+    a: "Internet Gateway はパブリックインターネット経由でトラフィックを送信し、VNIC 上にパブリック IP を必要とします。"
+    b: "IPSec トンネルを備えた DRG はオンプレミスネットワークへトラフィックをルーティングするものであり、リージョナル OCI Object Storage へルーティングするものではありません。"
+    d: "NAT Gateway は Oracle のプライベートバックボーンではなく、パブリックインターネットを経由して Object Storage へトラフィックを送信します。"

@@ -1,0 +1,34 @@
+id: oci-q-0062
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  Security wants to ensure members of `ProdAdmins` can manage resources in `Prod` only when connected through the corporate VPN (`198.51.100.0/24`). An engineer creates a network source `CorpVPN` with `198.51.100.0/24` and adds the statement: `Allow group ProdAdmins to manage all-resources in compartment Prod where request.networkSource.name = 'CorpVPN'`. When testing from a home ISP connection, one administrator in `ProdAdmins` is still able to terminate an instance in `Prod`.
+question: >
+  What is the most likely reason the home ISP request succeeded?
+options:
+  - { id: a, text: "The `where` clause only enforces restrictions when paired with an explicit `Deny` statement" }
+  - { id: b, text: "Network source policies only restrict CLI and SDK calls, not actions taken in the OCI Console" }
+  - { id: c, text: "Network source updates take 48 hours to replicate from the home region to regional Compute endpoints" }
+  - { id: d, text: "The administrator also belongs to another group (such as `Administrators`) with an unrestricted `Allow` policy" }
+answer: [d]
+explanation:
+  correct: >
+    OCI IAM evaluates policies additively across all groups a user belongs to. If the administrator remains in `Administrators` or another group holding an unconditional `Allow` statement covering `Prod`, that unrestricted policy still permits the request from any IP.
+  wrong:
+    a: "OCI IAM has no explicit `Deny` statement; a `where` condition filters only the `Allow` statement to which it is attached."
+    b: "IAM policy `where request.networkSource.name` conditions apply to Console, CLI, SDK, and REST API requests alike."
+    c: "IAM policies and network sources replicate globally from the home region promptly rather than taking 48 hours."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/managingnetworksources.htm
+    title: "Managing Network Sources (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Network Sources"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

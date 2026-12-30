@@ -1,0 +1,24 @@
+id: oci-q-0050
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um arquiteto precisa criptografar o tráfego do OCI File Storage em trânsito em clientes
+  Oracle Linux usando `oci-fss-utils` (incluindo modo FIPS) e configurar a File System
+  Replication entre regiões de US East (Ashburn) para US West (Phoenix).
+question: >
+  Qual conjunto de regras de rede e replicação deve ser seguido para que ambos os recursos
+  funcionem?
+options:
+  - { id: a, text: "Abrir apenas a porta UDP 2049 para encaminhamento TLS do `oci-fss-utils` e montar o file system de destino replicado em leitura/gravação em Phoenix enquanto a replicação permanece ativa" }
+  - { id: b, text: "Habilitar uma opção de TLS nas export options do mount target usando seu hostname DNS e apontar a replicação para um file system existente em Phoenix que já contenha arquivos de teste" }
+  - { id: c, text: "Permitir a porta TCP 2051 até o IP do mount target para `mount -t oci-fss -o fips` e vincular o file system de origem a um file system de destino recém-criado e vazio em Phoenix" }
+  - { id: d, text: "Configurar um intervalo de replicação de 1 minuto no file system de origem e permitir que a File System Replication crie automaticamente o mount target e as exportações de DR em Phoenix" }
+explanation:
+  correct: >
+    O `oci-fss-utils` tunela NFS sobre TLS na porta TCP 2051 usando o endereço IP do mount
+    target (`mount -t oci-fss -o fips` para modo FIPS) sem alterações em exportações, e a
+    File System Replication exige um file system de destino vazio e sem uso.
+  wrong:
+    a: "O TLS em trânsito usa a porta TCP 2051 (não UDP 2049), e o file system de destino da replicação permanece somente leitura até a replicação ser desanexada para failover."
+    b: "Nenhuma opção de TLS em exportação ou mount target é necessária, `mount -t oci-fss` não suporta hostnames DNS e o file system de destino da replicação precisa ser recém-criado e vazio."
+    d: "O intervalo mínimo da File System Replication é de 15 minutos (não 1 minuto), e a replicação não copia nem cria automaticamente mount targets ou export options na região de destino."

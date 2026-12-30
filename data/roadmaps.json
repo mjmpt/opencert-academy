@@ -26,7 +26,8 @@
       [
         "az-104",
         "saa-c03",
-        "gcp-ace"
+        "gcp-ace",
+        "oracle-1z0-1072-26"
       ],
       [
         "az-305",
@@ -893,6 +894,11 @@
     "vmware-vvf-admin": [
       "virtualization",
       "storage",
+      "operations"
+    ],
+    "oracle-1z0-1072-26": [
+      "cloud",
+      "architecture",
       "operations"
     ]
   }

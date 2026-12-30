@@ -1,0 +1,24 @@
+id: oci-q-0042
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um arquiteto configurou a Block Volume Replication entre regiões de US East (Ashburn) para
+  US West (Phoenix) para um volume de banco de dados de 8 TB. Durante um simulado de DR em
+  Phoenix, a equipe ativou a réplica para anexar e testar gravações em uma instância em espera.
+question: >
+  O que é verdadeiro sobre o volume ativado em Phoenix e seu relacionamento de replicação
+  com Ashburn?
+options:
+  - { id: a, text: "Ativar a réplica cria um volume gravável autônomo em Phoenix e interrompe a replicação contínua a partir de Ashburn até ser reconfigurada" }
+  - { id: b, text: "O volume ativado continua atualizado continuamente a partir de Ashburn enquanto também aceita gravações de teste locais em Phoenix" }
+  - { id: c, text: "O volume ativado é estritamente somente leitura em Phoenix e não pode aceitar gravações de teste sem antes restaurar um backup" }
+  - { id: d, text: "Ativar a réplica reverte automaticamente a replicação de Phoenix de volta para Ashburn sem modificar o volume primário" }
+explanation:
+  correct: >
+    Ativar uma réplica de block volume promove-a para um volume independente, anexável e
+    gravável no AD/região de destino e interrompe atualizações pelo vínculo de réplica de
+    origem; restabelecer o DR exige configurar a replicação novamente.
+  wrong:
+    b: "Um volume não pode aceitar simultaneamente gravações locais independentes e replicação contínua assíncrona em bloco a partir de Ashburn."
+    c: "Antes da ativação, uma réplica não é anexável; ativá-la especificamente a transforma em um block volume autônomo gravável."
+    d: "A replicação não reverte automaticamente após a ativação; a replicação reversa precisa ser configurada explicitamente ao executar failback."

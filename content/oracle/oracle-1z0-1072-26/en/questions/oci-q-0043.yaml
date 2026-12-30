@@ -1,0 +1,34 @@
+id: oci-q-0043
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A hospital stores radiology studies in OCI Object Storage. Studies older than 45 days are accessed rarely, yet clinicians require immediate download without a restore wait when an appointment occurs, and the records are kept for at least 120 days.
+question: >
+  Which Object Storage tier meets the immediate access requirement while reducing storage cost compared to Standard?
+options:
+  - { id: a, text: "Archive tier, because restored objects become immediately downloadable within seconds of any GET request" }
+  - { id: b, text: "Lower Cost Block Volume tier at 0 VPUs/GB, because it attaches directly to Object Storage buckets" }
+  - { id: c, text: "Infrequent Access tier, because objects remain immediately readable without restore while lowering storage cost for data kept at least 31 days" }
+  - { id: d, text: "Standard tier with a daily Object Lifecycle Management rule that deletes objects after 31 days" }
+answer: [c]
+explanation:
+  correct: >
+    Infrequent Access lowers storage cost compared to Standard for data kept at least 31 days while keeping objects online for immediate GET retrieval (with a per-GiB retrieval charge).
+  wrong:
+    a: "Archive objects are offline and require an explicit restore request taking up to 1 hour before they can be downloaded."
+    b: "Lower Cost (0 VPUs/GB) is a Block Volume performance tier, not an Object Storage tier."
+    d: "Deleting objects after 31 days violates the 120-day clinical retention requirement and leaves data in Standard."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Concepts/understandingstoragetiers.htm
+    title: "Object Storage Storage Tiers (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Storage Tiers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

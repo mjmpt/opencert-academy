@@ -1,0 +1,34 @@
+id: oci-q-0053
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  Developers in the `Sandbox` compartment have `manage instance-family` permissions so they can test new Linux deployments. Last week a developer launched high-core GPU Compute instances in `Sandbox`, consuming the tenancy's regional GPU service limit before the AI team could scale production jobs.
+question: >
+  Which OCI feature hard-blocks `Sandbox` from provisioning any GPU shapes while still allowing standard CPU shapes?
+options:
+  - { id: a, text: "Create an OCI Budget on `Sandbox` with a threshold alert and stop-action rule" }
+  - { id: b, text: "Lower the Oracle tenancy-wide GPU service limit through a support request" }
+  - { id: c, text: "Attach a `Deny` IAM policy to `Sandbox` targeting GPU compute shapes" }
+  - { id: d, text: "Set compartment quotas in the root compartment using `zero` statements on GPU shapes for `Sandbox`" }
+answer: [d]
+explanation:
+  correct: >
+    Compartment quotas use `set`, `unset`, and `zero` policy statements in the root compartment to impose hard resource limits per compartment, blocking GPU creation in `Sandbox` while leaving the tenancy service limit intact for production.
+  wrong:
+    a: "OCI Budgets only send cost alerts and notifications; they do not block API provisioning calls."
+    b: "Lowering the tenancy-wide service limit would also block the production AI team from launching GPU instances."
+    c: "OCI IAM policies are additive-only and do not support an explicit `Deny` statement."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Quotas/Concepts/resourcequotas.htm
+    title: "Overview of Compartment Quotas (Oracle)"
+    checked: 2026-12-30
+    expect: ["Overview of Compartment Quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,24 @@
+id: oci-q-0033
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  あるアーキテクトが OCI に 2 つのパブリックエンドポイントをデプロイしています。サービス X は
+  ロードバランサー層での HTTP レスポンスキャッシュと gzip 圧縮を必要とする HTTPS Web トラフィックを
+  処理し、サービス Y は UDP syslog ストリームを取り込み、バックエンドインスタンスが IP パケットヘッダー内の
+  元のクライアント送信元 IP を参照できる必要があります。
+question: >
+  サービス X とサービス Y に対して、どの OCI ロードバランシングサービスを選択すべきですか。
+options:
+  - { id: a, text: "サービス X に WAA 付き Flexible Network Load Balancer、サービス Y に Flexible Load Balancer を使用する" }
+  - { id: b, text: "両方のサービスに Flexible Load Balancer を使用し、UDP バックエンド上で X-Forwarded-For を読み取る" }
+  - { id: c, text: "サービス X に Web Application Acceleration (WAA) 付き Flexible Load Balancer、サービス Y に Flexible Network Load Balancer を使用する" }
+  - { id: d, text: "両方のサービスに Flexible Network Load Balancer を使用し、UDP リスナー上で WAA キャッシュを有効化する" }
+explanation:
+  correct: >
+    サービス X には、Flexible Load Balancer のみがサポートするレイヤー 7 HTTP/HTTPS 機能および
+    Web Application Acceleration (WAA キャッシュと圧縮) が必要です。サービス Y には UDP 転送と
+    IP レベルでのクライアント送信元 IP 保持が必要であるため、レイヤー 4 Flexible Network Load Balancer が必須です。
+  wrong:
+    a: "Flexible Network Load Balancer は WAA やレイヤー 7 HTTP キャッシュをサポートしておらず、Flexible Load Balancer は UDP をサポートしていません。"
+    b: "レイヤー 7 Flexible Load Balancer は HTTP/HTTPS/TCP のみをサポートし (UDP は非対応)、IP ヘッダーの送信元アドレスを保持せず接続を終端します。"
+    d: "WAA キャッシュと圧縮はレイヤー 7 HTTP/HTTPS Load Balancer 専用であり、Network Load Balancer や UDP リスナーには適用されません。"

@@ -1,0 +1,24 @@
+id: oci-q-0040
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um administrador executa `oci bv volume update --size-in-gbs 2048` em um volume de dados XFS
+  anexado de 1024 GB. A Console da OCI mostra 2048 GB AVAILABLE, mas `df -h` dentro do Oracle
+  Linux ainda relata 1024 GB.
+question: >
+  Por que o SO convidado ainda relata 1024 GB e o que conclui a expansão online?
+options:
+  - { id: a, text: "O redimensionamento online exige desanexar o volume e cloná-lo para um novo volume de 2048 GB antes que o SO enxergue a capacidade" }
+  - { id: b, text: "Block volumes reduzem automaticamente de volta para 1024 GB, a menos que você também eleve vpus-per-gb para 20 na mesma chamada CLI" }
+  - { id: c, text: "O redimensionamento no plano de controle expande apenas o dispositivo de bloco virtual; você precisa fazer nova varredura do disco no SO convidado e estender a partição e o sistema de arquivos com oci-growfs ou xfs_growfs" }
+  - { id: d, text: "A OCI reserva os segundos 1024 GB como sobrecarga oculta de paridade de snapshot que não pode ser montada pelo SO convidado" }
+explanation:
+  correct: >
+    Redimensionar um block volume na OCI atualiza a alocação no plano de controle online, após
+    o que o SO convidado precisa fazer nova varredura do dispositivo de bloco e estender a
+    partição e o sistema de arquivos XFS/ext4 (por exemplo, via oci-growfs ou growpart e
+    xfs_growfs).
+  wrong:
+    a: "O redimensionamento online não exige desanexar nem clonar o volume."
+    b: "Block volumes nunca encolhem automaticamente, e redimensionar capacidade é independente de alterar vpus-per-gb."
+    d: "A OCI não reserva metade de um volume redimensionado para paridade; a nova capacidade fica disponível imediatamente após o convidado refazer a varredura e expandir o sistema de arquivos."

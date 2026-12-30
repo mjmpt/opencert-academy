@@ -1,0 +1,55 @@
+# Oracle University, exam 1Z0-1072-26. Facts read on 2026-12-30 from the official
+# exam topics PDF (MyLearn API) and the education.oracle.com exam pages (en, pt_BR).
+# Japanese variant 1Z0-1072-26-JPN confirmed via the September 2026 Oracle University
+# launch notice and the Japanese exam list (90 minutes, 50 questions, 68%).
+# The MyLearn unproctored version is free; education.oracle.com lists 245 USD.
+exams:
+  - id: oracle-1z0-1072-26
+    vendor: Oracle
+    name: "Oracle Cloud Infrastructure Architect Associate"
+    code: 1Z0-1072-26
+    version: "validated against Oracle Cloud Infrastructure 2026"
+    target_for_content: true
+    archetype: cloud-ops
+    exam_languages: [en, pt-BR, ja]
+    language_notes: "English, pt-BR (education.oracle.com/pt_BR page) and Japanese (1Z0-1072-26-JPN) confirmed on vendor pages. Spanish not confirmed for 2026."
+    question_count: "50"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "68%"
+    aliases: ["OCI Architect Associate", "1Z0-1072-26", "Oracle Cloud Infrastructure Architect Associate 2026"]
+    practice: { questions: 50, minutes: 90, scale_min: 0, scale_max: 100, pass: 68 }
+    price_usd: "to confirm (education.oracle.com lists 245 USD; the MyLearn unproctored version is free)"
+    retirement: not stated
+    level: associate
+    checked: 2026-12-30
+    sources:
+      - https://mylearn.oracle.com/api/ekit/public?file=ohr/DL/1Z0-1072-26_OCI_Architect_Associate_Exam_Topics.pdf&targetbucket=mylearn
+      - https://education.oracle.com/oracle-cloud-infrastructure-architect-associate/pexam_1Z0-1072-26
+      - https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-architect-associate-1z0-1072-26-new/162234/274067
+    notes: "Free unproctored online exam on MyLearn; no registration required. Topic weights and objectives are from the official 2026 exam topics PDF. Hands-on experience with OCI is recommended before taking the exam."
+    domains:
+      - id: oci-1
+        name: "Compute"
+        weight: "20%"
+        objectives:
+          - { id: oci-1.1, name: "Select appropriate compute choices and configure compute instances" }
+          - { id: oci-1.2, name: "Configure autoscaling, compute image options, OS Management, and infrastructure maintenance" }
+      - id: oci-2
+        name: "Networking"
+        weight: "35%"
+        objectives:
+          - { id: oci-2.1, name: "Implement and manage Virtual Cloud Networks, subnets, IP addresses, virtual NICs, routing, gateways, security lists, and network security groups" }
+          - { id: oci-2.2, name: "Configure VCN connectivity options, Site-to-Site VPN, FastConnect, local and remote peering, transit routing, DNS, Traffic Management, load balancing, Web Application Acceleration, and Network Command Center services" }
+      - id: oci-3
+        name: "Storage"
+        weight: "25%"
+        objectives:
+          - { id: oci-3.1, name: "Deploy and manage Block Storage volumes, performance tiers, backups, clones, volume groups, and cross-region replication" }
+          - { id: oci-3.2, name: "Configure Object Storage tiers, security, versioning, lifecycle management, retention rules, multipart uploads, replication, and File Storage snapshots, clones, security, usage analysis, metering, and replication" }
+      - id: oci-4
+        name: "Identity and Access Management"
+        weight: "20%"
+        objectives:
+          - { id: oci-4.1, name: "Explain IAM concepts and create and manage IAM domains, users, groups, policies, and compartments" }
+          - { id: oci-4.2, name: "Configure dynamic groups, network sources, and tag-based access control" }

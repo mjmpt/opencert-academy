@@ -1,0 +1,25 @@
+id: oci-q-0045
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um script de backup noturno envia arquivos de dump de banco de dados de 250 GB para o OCI
+  Object Storage por um link WAN intermitente. Chamadas únicas de PutObject falham acima de
+  50 GiB, e uploads interrompidos deixam cobranças de armazenamento órfãs para trás.
+question: >
+  Qual combinação resolve tanto o limite de upload de 250 GB quanto o faturamento de uploads
+  parciais órfãos?
+options:
+  - { id: a, text: "Usar uploads multiparte (suportando objetos de até 10 TiB divididos em até 10.000 partes) e configurar uma regra de Object Lifecycle Management para aplicar ABORT em uploads multiparte não confirmados" }
+  - { id: b, text: "Habilitar Object Versioning no bucket para que chamadas PutObject com falha retomem automaticamente a partir do último deslocamento de bytes confirmado" }
+  - { id: c, text: "Alterar o tier de armazenamento padrão do bucket para Archive porque o Archive aumenta o limite único de PutObject de 50 GiB para 10 TiB" }
+  - { id: d, text: "Criar uma Pre-Authenticated Request com permissão ObjectWrite porque endpoints PAR ignoram o limite de 50 GiB do PutObject" }
+explanation:
+  correct: >
+    Uploads multiparte dividem objetos de até 10 TiB em partes paralelas (até 10.000 partes,
+    máximo de 50 GiB por parte) para que apenas partes com falha sejam tentadas novamente, e
+    uma regra ABORT do Object Lifecycle Management limpa automaticamente uploads multiparte
+    não confirmados.
+  wrong:
+    b: "O Object Versioning rastreia versões confirmadas de objetos; ele não retoma transferências PutObject de parte única com falha nem limpa partes multiparte não confirmadas."
+    c: "O PutObject único tem limite de 50 GiB independentemente do tier de armazenamento."
+    d: "Pre-Authenticated Requests controlam autenticação e escopo, não o teto de tamanho de 50 GiB da API PutObject única."

@@ -1,0 +1,39 @@
+id: oci-q-0024
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  In us-ashburn-1, VCN-A (10.10.0.0/16) is connected to VCN-B (10.20.0.0/16) via
+  a Local Peering Gateway (LPG), and VCN-B is connected to VCN-C (10.30.0.0/16)
+  via a second LPG pair. Instances in VCN-A can reach VCN-B, yet cannot reach VCN-C.
+question: >
+  Why does traffic from VCN-A fail to reach VCN-C, and how should you connect
+  all three VCNs cleanly?
+options:
+  - { id: a, text: "LPGs require public IP addresses for multi-hop forwarding; assign reserved public IPs to each LPG" }
+  - { id: b, text: "Local peering via LPGs is non-transitive; attach all three VCNs to a single DRG (or add a direct LPG pair between VCN-A and VCN-C)" }
+  - { id: c, text: "VCN-B's Default Security List blocks transitive forwarding; enable stateless rules on VCN-B" }
+  - { id: d, text: "LPG peering only works across different regions; replace the LPGs with an Internet Gateway" }
+answer: [b]
+explanation:
+  correct: >
+    Local Peering Gateways provide strictly 1-to-1 non-transitive peering between
+    two VCNs in the same region. Attaching all three VCNs to a DRG v2 (or adding
+    direct LPG peering between VCN-A and VCN-C) enables full reachability.
+  wrong:
+    a: "LPGs operate over private Oracle networking and do not use public IP addresses."
+    c: "Even with open security rules, LPGs do not perform transitive routing across intermediate VCNs."
+    d: "LPGs are specifically for same-region peering, whereas Internet Gateways do not connect private VCN CIDRs."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/localVCNpeering.htm
+    title: "Local VCN Peering using Local Peering Gateways (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Local VCN Peering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

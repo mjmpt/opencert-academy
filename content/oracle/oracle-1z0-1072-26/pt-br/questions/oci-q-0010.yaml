@@ -1,0 +1,27 @@
+id: oci-q-0010
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma empresa está migrando uma VM Linux legada exportada como arquivo VMDK de um hypervisor
+  local usando Bring Your Own Image (BYOI). O kernel do sistema operacional legado não possui
+  drivers paravirtualizados `virtio` integrados, portanto inicializá-la diretamente em um
+  shape flexível AMD falha, mas a equipe quer desempenho completo de disco e rede
+  paravirtualizados em produção.
+question: >
+  Qual sequência de migração alcança desempenho paravirtualizado completo na OCI?
+options:
+  - { id: a, text: "Enviar o VMDK para o Object Storage, importá-lo em modo Emulated, instalar drivers paravirtualizados no SO convidado, criar uma custom image e editar suas capacidades para o modo Paravirtualized" }
+  - { id: b, text: "Importar o VMDK diretamente em modo Paravirtualized e habilitar o plugin VirtIO do Oracle Cloud Agent pelo Console" }
+  - { id: c, text: "Converter o VMDK em um backup personalizado de block volume e anexá-lo diretamente a uma instância VM.Standard.A1.Flex" }
+  - { id: d, text: "Exportar o VMDK usando o formato OCI e habilitar o IMDSv2 para que a OCI injete drivers de kernel durante o cloud-init" }
+explanation:
+  correct: >
+    Imagens de SO legadas sem drivers virtio podem ser enviadas para o Object Storage e
+    importadas primeiro em modo Emulated. Após inicializar, você instala os drivers
+    paravirtualizados necessários, captura uma custom image e atualiza as capacidades da
+    imagem para o modo Paravirtualized visando maior desempenho de I/O e maior suporte de
+    shapes.
+  wrong:
+    b: O Oracle Cloud Agent executa no espaço de usuário e não consegue injetar drivers de armazenamento em kernel ausentes necessários durante o boot inicial no modo Paravirtualized.
+    c: Imagens VMDK x86 não podem inicializar em shapes VM.Standard.A1.Flex baseados em Arm, e backups de bloco não contornam a falta de drivers de sistema operacional.
+    d: O IMDSv2 serve metadados de instância somente leitura; ele não instala drivers de kernel de hypervisor.

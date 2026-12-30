@@ -1,0 +1,19 @@
+id: oci-q-0016
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um engenheiro de segurança implanta um appliance de firewall virtual no OCI Compute com uma VNIC primária na subnet não confiável e uma VNIC secundária na subnet confiável. As route tables enviam o tráfego das spokes para o IP privado do appliance, mas os pacotes encaminhados a partir das subnets spoke desaparecem silenciosamente nas VNICs do appliance.
+question: >
+  Qual alteração na VNIC é necessária para que o appliance de firewall possa encaminhar pacotes em nome de outras subnets?
+options:
+  - { id: a, text: "Atribuir um IP público efêmero à VNIC secundária na subnet confiável" }
+  - { id: b, text: "Converter a VNIC primária em um alvo de Security List stateless" }
+  - { id: c, text: "Mover a VNIC secundária para um Availability Domain diferente" }
+  - { id: d, text: "Habilitar Skip Source/Destination Check nas VNICs do appliance de firewall" }
+explanation:
+  correct: >
+    Por padrão, a OCI verifica cada pacote em relação aos IPs privados atribuídos à VNIC e descarta tráfego com outros endereços de origem ou destino. Habilitar Skip Source/Destination Check permite que um firewall virtual ou roteador encaminhe pacotes para subnets externas.
+  wrong:
+    a: "Adicionar um IP público efêmero não desabilita a verificação anti-spoofing da OCI e falha se a subnet confiável for privada."
+    b: "Security lists controlam portas e CIDRs permitidos, enquanto o descarte de pacotes para encaminhamento de IP não local ocorre na verificação de origem/destino da VNIC."
+    c: "VNICs secundárias em uma instância devem residir no mesmo Availability Domain da instância."

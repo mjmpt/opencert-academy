@@ -1,0 +1,19 @@
+id: oci-q-0053
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Desenvolvedores no compartimento `Sandbox` têm permissões `manage instance-family` para que possam testar novas implantações Linux. Na semana passada, um desenvolvedor iniciou instâncias Compute de GPU com alta contagem de núcleos em `Sandbox`, consumindo o limite regional de serviço de GPU da tenancy antes que a equipe de IA pudesse escalar os trabalhos de produção.
+question: >
+  Qual recurso da OCI bloqueia rigidamente o compartimento `Sandbox` de provisionar quaisquer shapes de GPU, mantendo a permissão para shapes padrão de CPU?
+options:
+  - { id: a, text: "Criar um OCI Budget em `Sandbox` com um alerta de limite e uma regra de ação de parada" }
+  - { id: b, text: "Reduzir o limite de serviço de GPU de toda a tenancy da Oracle por meio de um chamado de suporte" }
+  - { id: c, text: "Anexar uma política de IAM `Deny` a `Sandbox` direcionada a shapes de computação de GPU" }
+  - { id: d, text: "Definir cotas de compartimento no root compartment usando instruções `zero` em shapes de GPU para `Sandbox`" }
+explanation:
+  correct: >
+    Cotas de compartimento usam instruções de política `set`, `unset` e `zero` no root compartment para impor limites rígidos de recursos por compartimento, bloqueando a criação de GPU em `Sandbox` enquanto mantêm o limite de serviço da tenancy intacto para produção.
+  wrong:
+    a: "OCI Budgets enviam apenas alertas e notificações de custo; eles não bloqueiam chamadas de API de provisionamento."
+    b: "Reduzir o limite de serviço de toda a tenancy também impediria a equipe de IA de produção de iniciar instâncias de GPU."
+    c: "Políticas de OCI IAM são exclusivamente aditivas e não oferecem suporte a uma instrução `Deny` explícita."

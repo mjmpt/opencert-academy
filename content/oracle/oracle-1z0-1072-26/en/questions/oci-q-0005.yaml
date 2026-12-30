@@ -1,0 +1,34 @@
+id: oci-q-0005
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A startup script running inside a newly provisioned Oracle Linux instance tries to read the instance's availability domain and custom metadata from the local metadata endpoint. The script calls `curl http://169.254.169.254/opc/v2/instance/` without any HTTP headers and receives an authorization error.
+question: >
+  Which update fixes the metadata request on IMDSv2?
+options:
+  - { id: a, text: "Switch the URL path from /opc/v2/instance/ to /opc/v1/instance/" }
+  - { id: b, text: "Add an X-Forwarded-For header containing the instance's private IP address" }
+  - { id: c, text: "Add the header -H \"Authorization: Bearer Oracle\" to the IMDSv2 curl request" }
+  - { id: d, text: "Replace 169.254.169.254 with the VCN default gateway IP address" }
+answer: [c]
+explanation:
+  correct: >
+    OCI Instance Metadata Service v2 (IMDSv2) requires every request under /opc/v2/ to include the header Authorization: Bearer Oracle.
+  wrong:
+    a: "Legacy /opc/v1/ endpoints are disabled on IMDSv2-enforced instances and return 404 Not Found."
+    b: "IMDSv2 explicitly rejects requests containing forwarding headers such as X-Forwarded-For, Forwarded, or X-Forwarded-Host."
+    d: "Metadata is served on the link-local address 169.254.169.254 (or fd00:c1::a9fe:a9fe for IPv6-only VNICs), not the VCN gateway."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Tasks/gettingmetadata.htm
+    title: "Getting Instance Metadata (Oracle)"
+    checked: 2026-12-30
+    expect: ["Getting Instance Metadata"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

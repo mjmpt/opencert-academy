@@ -1,0 +1,40 @@
+id: oci-q-0013
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A network architect is provisioning an application tier subnet with CIDR block
+  10.20.4.0/26 inside an OCI Virtual Cloud Network. The team needs an exact count
+  of assignable host addresses before deploying worker nodes.
+question: >
+  How many assignable IPv4 addresses are available in this OCI subnet, and what
+  is the first assignable address?
+options:
+  - { id: a, text: "61 assignable addresses, starting at 10.20.4.2" }
+  - { id: b, text: "59 assignable addresses, starting at 10.20.4.4" }
+  - { id: c, text: "62 assignable addresses, starting at 10.20.4.1" }
+  - { id: d, text: "61 assignable addresses, starting at 10.20.4.1" }
+answer: [a]
+explanation:
+  correct: >
+    A /26 subnet contains 64 total IPv4 addresses (10.20.4.0 through 10.20.4.63).
+    OCI reserves 3 addresses per subnet: the first address (.0) for the network,
+    the second address (.1) for the default gateway, and the last address (.63)
+    for broadcast, leaving 61 assignable addresses starting at 10.20.4.2.
+  wrong:
+    b: "Reserving four initial addresses plus the last address (59 usable) applies to AWS VPC subnets, not OCI subnets."
+    c: "62 usable addresses assumes only two reserved addresses and forgets that OCI also reserves the second address (.1) as the default gateway."
+    d: "The count of 61 is right, but 10.20.4.1 is reserved by OCI for the subnet default gateway."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingVCNs_topic-Overview_of_VCNs_and_Subnets.htm
+    title: "VCN and Subnet Management (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["VCN and Subnet Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

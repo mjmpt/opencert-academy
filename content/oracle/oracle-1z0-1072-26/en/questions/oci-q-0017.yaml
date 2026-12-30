@@ -1,0 +1,40 @@
+id: oci-q-0017
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Linux worker instances sit inside a private subnet with no public IP addresses.
+  The patching team needs these instances to initiate outbound HTTPS connections
+  to external OS package repositories while blocking all unsolicited inbound
+  internet traffic.
+question: >
+  Which gateway should you create and target with a 0.0.0.0/0 rule in the
+  private subnet's route table?
+options:
+  - { id: a, text: "NAT Gateway" }
+  - { id: b, text: "Internet Gateway" }
+  - { id: c, text: "Service Gateway" }
+  - { id: d, text: "Local Peering Gateway" }
+answer: [a]
+explanation:
+  correct: >
+    A NAT Gateway allows instances in a private subnet without public IPs to
+    initiate outbound internet connections while rejecting unsolicited inbound
+    traffic from the internet.
+  wrong:
+    b: "An Internet Gateway requires resources to hold public IP addresses and permits bidirectional internet access in public subnets."
+    c: "A Service Gateway provides private connectivity only to Oracle Services Network endpoints, not external internet package repositories."
+    d: "A Local Peering Gateway connects two VCNs in the same region and does not route traffic to the public internet."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/NATgateway.htm
+    title: "NAT Gateway (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["NAT Gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

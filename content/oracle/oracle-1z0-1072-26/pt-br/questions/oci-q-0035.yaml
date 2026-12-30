@@ -1,0 +1,25 @@
+id: oci-q-0035
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um engenheiro de operações precisa substituir uma configuração corrompida do kernel Linux em
+  uma instância de computação em US East (Ashburn) AD-1 sem perder os logs de aplicação
+  armazenados em um block volume anexado de 1 TB.
+question: >
+  Qual sequência inspeciona e repara com segurança o disco do sistema operacional mantendo
+  intactos tanto os dados do SO quanto o volume da aplicação?
+options:
+  - { id: a, text: "Encerrar a instância mantendo o boot volume, anexar o boot volume preservado a uma instância saudável no AD-1 como volume de dados, reparar a configuração e iniciar uma nova instância a partir dele" }
+  - { id: b, text: "Encerrar a instância com a exclusão permanente do boot volume habilitada e depois restaurar o block volume de aplicação de 1 TB como disco inicializável do sistema operacional em uma nova instância" }
+  - { id: c, text: "Anexar o boot volume corrompido diretamente a uma instância de resgate saudável no AD-2 enquanto a instância original continua em execução, editar a configuração e reiniciar a instância original" }
+  - { id: d, text: "Criar um clone de block volume no mesmo AD do disco de aplicação de 1 TB no AD-2 e anexá-lo a uma nova instância de computação sem parar ou desanexar o boot volume original" }
+explanation:
+  correct: >
+    Preservar o boot volume durante o encerramento mantém o disco do SO intacto para que você
+    possa anexá-lo a uma instância saudável no mesmo availability domain (AD-1), reparar os
+    arquivos e iniciar uma instância substituta a partir dele; block volumes anexados são
+    desanexados automaticamente e permanecem preservados.
+  wrong:
+    b: "Marcar a exclusão permanente destrói o boot volume, e um block volume comum de aplicação não possui a partição do SO nem a configuração de boot necessárias para inicializar."
+    c: "Um boot volume não pode ser anexado entre availability domains (AD-1 para AD-2), nem um boot volume de anexo único pode ser montado simultaneamente em outra instância enquanto ainda está anexado a um host em execução."
+    d: "Clones diretos de block volume não podem ser criados em um availability domain diferente, e clonar o disco da aplicação não repara o boot volume corrompido."

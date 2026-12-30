@@ -1,0 +1,26 @@
+id: oci-q-0012
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma equipe de banco de dados recebe uma notificação de manutenção de infraestrutura da OCI
+  para uma instância `VM.DenseIO.E4.Flex` com armazenamento NVMe local. O aviso informa que
+  uma reboot migration está agendada para ocorrer automaticamente em 14 dias durante o
+  horário comercial de terça-feira, a menos que o cliente a inicie antes.
+question: >
+  Por que a OCI agendou uma reboot migration em vez de uma live migration, e como a equipe
+  pode evitar uma indisponibilidade diurna?
+options:
+  - { id: a, text: "Shapes com armazenamento NVMe local não podem passar por live migration, portanto a equipe deve disparar uma ação proativa REBOOTMIGRATE durante uma janela de mudança aprovada fora do horário comercial" }
+  - { id: b, text: "A live migration está desabilitada em todos os shapes flexíveis, portanto a equipe deve clonar o boot volume para uma nova região" }
+  - { id: c, text: "A equipe deve desabilitar o plugin Compute Instance Monitoring para forçar a OCI a alterar o evento para live migration" }
+  - { id: d, text: "A equipe deve converter a instância para capacidade preemptible para que a OCI dispense o evento de manutenção" }
+explanation:
+  correct: >
+    Shapes com armazenamento NVMe anexado localmente (DenseIO) e instâncias bare metal não
+    podem ser migrados ao vivo entre hosts físicos. A OCI fornece aviso antecipado para que
+    administradores possam disparar proativamente REBOOTMIGRATE via Console ou CLI durante
+    uma janela de manutenção escolhida.
+  wrong:
+    b: Shapes VM flexíveis padrão sem NVMe local suportam live migration automatizada; apenas shapes com NVMe local, GPUs ou hardware bare metal exigem reboot migration.
+    c: Plugins do Oracle Cloud Agent monitoram a integridade do sistema operacional convidado e não controlam capacidades de migração de host físico.
+    d: Capacidade preemptible não pode ser aplicada a uma instância existente em execução e não isenta cargas de trabalho de manutenção de host.

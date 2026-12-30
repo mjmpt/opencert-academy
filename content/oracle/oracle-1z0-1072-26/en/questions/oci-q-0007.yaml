@@ -1,0 +1,34 @@
+id: oci-q-0007
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  An operations engineer manages an OCI instance pool running four web servers behind a load balancer. The engineer creates a new instance configuration that uses a newly patched custom image and updates the instance pool to point to the new configuration.
+question: >
+  What happens to the four currently running instances in the pool immediately after the instance pool configuration reference is updated?
+options:
+  - { id: a, text: "OCI immediately terminates and recreates all four instances simultaneously using the new image" }
+  - { id: b, text: "All four running instances continue running with the old image; only newly launched instances use the new configuration" }
+  - { id: c, text: "OCI automatically performs a rolling reboot of one instance at a time until all four use the new image" }
+  - { id: d, text: "The pool enters a STOPPED state until the engineer manually runs cloud-init on each existing instance" }
+answer: [b]
+explanation:
+  correct: >
+    Updating the instance configuration associated with an instance pool applies only to subsequent scale-out or newly provisioned instances. Existing running instances keep their original configuration until they are terminated or replaced.
+  wrong:
+    a: "Updating a pool's instance configuration does not automatically terminate existing pool members."
+    c: "OCI does not automatically perform a rolling image replacement when you change an instance pool's instance configuration."
+    d: "Changing the linked instance configuration leaves existing pool instances running without stopping the pool."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Tasks/creatinginstancepool.htm
+    title: "Creating Instance Pools (Oracle)"
+    checked: 2026-12-30
+    expect: ["Creating Instance Pools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

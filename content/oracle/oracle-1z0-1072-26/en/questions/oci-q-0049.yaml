@@ -1,0 +1,43 @@
+id: oci-q-0049
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer deletes 600 GB of old build artifacts from an OCI File Storage mount and checks the OCI Console twenty minutes later. The `meteredBytes` metric still reflects the full 600 GB, and the developer also wants a writable QA copy of the remaining filesystem without affecting production."
+question: "Why has `meteredBytes` not dropped immediately, and how should the developer create the writable QA copy?"
+options:
+  - id: a
+    text: "File Storage charges for pre-provisioned capacity rather than consumed bytes; resize the file system down manually and restore a backup for QA"
+  - id: b
+    text: "meteredBytes updates asynchronously on an hourly cycle and retains blocks referenced by existing snapshots; create a File System Clone from a snapshot for the writable QA copy"
+  - id: c
+    text: "Deleted files move into the read-only .snapshot folder permanently until `rm -rf .snapshot` is run from an NFS client, and copy files over rsync to QA"
+  - id: d
+    text: "meteredBytes decreases only when the mount target is deleted and recreated; detach the mount target first and export the root directory read-only to QA"
+answer: [b]
+explanation:
+  correct: "`meteredBytes` updates asynchronously on an hourly cycle and includes blocks still pinned by existing copy-on-write snapshots; cloning a snapshot creates an instant writable file system in the same AD that bills only for newly diverged blocks."
+  wrong:
+    a: "File Storage bills based on actual consumed `meteredBytes`, not fixed pre-provisioned capacity, and has no manual shrink command."
+    c: "The `.snapshot` directory is strictly read-only from NFS clients (`rm -rf .snapshot` fails); snapshots must be deleted via OCI Console, API, or CLI or expire by policy."
+    d: "Deleting a mount target does not delete snapshots or reset `meteredBytes`, and a read-only export cannot provide a writable QA environment."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/File/Concepts/FSutilization.htm
+    title: "File System Usage and Metering (Oracle)"
+    checked: 2026-12-30
+    expect: ["File System Usage and Metering"]
+  - url: https://docs.oracle.com/iaas/Content/File/Tasks/managingsnapshots.htm
+    title: "Managing Snapshots (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Snapshots"]
+  - url: https://docs.oracle.com/en-us/iaas/Content/File/Tasks/cloningFS.htm
+    title: "Cloning File Systems (Oracle)"
+    checked: 2026-12-30
+    expect: ["Cloning File Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,42 @@
+id: oci-q-0030
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An architect designs a Hub VCN hosting a network firewall appliance (private IP
+  10.10.1.50) attached to a DRG alongside Spoke-VCN (10.20.0.0/16) and a
+  FastConnect virtual circuit (on-premises 192.168.0.0/16). Traffic entering the
+  Hub VCN from the DRG destined for Spoke-VCN must be steered to 10.10.1.50 for
+  inspection rather than bypassing the firewall.
+question: >
+  Where must you associate the VCN ingress route table rule pointing 10.20.0.0/16
+  to the firewall private IP 10.10.1.50?
+options:
+  - { id: a, text: "Associate the VCN route table with the Hub VCN's DRG attachment" }
+  - { id: b, text: "Associate the VCN route table with the Hub VCN's firewall subnet" }
+  - { id: c, text: "Associate the VCN route table with Spoke-VCN's subnet" }
+  - { id: d, text: "Associate the VCN route table with the FastConnect physical port" }
+answer: [a]
+explanation:
+  correct: >
+    In hub-VCN transit routing, associating a VCN ingress route table with the Hub
+    VCN's DRG attachment overrides default local routing and steers incoming DRG
+    packets to the firewall appliance's private IP (with Skip Source/Destination
+    Check enabled on the firewall VNIC).
+  wrong:
+    b: "Associating that rule with the firewall's own subnet would send packets from the firewall right back to itself, causing a loop instead of routing out to the DRG."
+    c: "Spoke-VCN's subnet route table points to its DRG attachment, not directly to a private IP inside the Hub VCN."
+    d: "FastConnect physical ports use BGP and DRG attachments rather than VCN subnet route tables."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/transitrouting.htm
+    title: "Transit Routing inside a hub VCN (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Transit Routing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

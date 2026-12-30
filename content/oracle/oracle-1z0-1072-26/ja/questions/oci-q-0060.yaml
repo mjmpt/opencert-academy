@@ -1,0 +1,16 @@
+id: oci-q-0060
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: "コンパートメント `ServerlessProd` にデプロイされたサーバーレス OCI Function が、関数設定やコンテナイメージにユーザー認証情報を埋め込むことなく、オブジェクトストレージバケットからオブジェクトを読み取る必要があります。"
+question: "`ServerlessProd` 内の OCI Functions を選択してリソースプリンシパルとして認証できるようにする動的グループのマッチングルールはどれですか。"
+options:
+  - { id: a, text: "Any {user.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: b, text: "All {instance.type = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: c, text: "All {resource.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: d, text: "All {resource.networkSource = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+explanation:
+  correct: "リソースプリンシパルとして動作するコンピュート以外の OCI サービスでは、動的グループのマッチングルールに `resource.type` と `resource.compartment.id` を使用します。OCI Functions ではリソースタイプ `'fnfunc'` を使用します。"
+  wrong:
+    a: "動的グループは `user.type` に対応しておらず、`Any` を使うと `ServerlessProd` 内のすべてのリソースタイプが対象になってしまいます。"
+    b: "`instance.*` 属性は OCI Functions ではなくコンピュートインスタンス (`instance.id`、`instance.compartment.id`) に適用されます。"
+    d: "動的グループのマッチングルール構文には `resource.networkSource` 属性は存在しません。"

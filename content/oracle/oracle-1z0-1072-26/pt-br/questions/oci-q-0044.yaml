@@ -1,0 +1,23 @@
+id: oci-q-0044
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma equipe de engenharia de dados armazena objetos que variam de 200 KB a 5 GB em um bucket
+  Standard com padrões de acesso imprevisíveis durante os primeiros 90 dias, após os quais
+  todos os objetos devem ir para o Archive para armazenamento de conformidade por sete anos.
+question: >
+  Como você deve configurar a otimização de tiers em ambas as fases?
+options:
+  - { id: a, text: "Habilitar o Auto-Tiering no bucket para que a OCI mova objetos automaticamente de Standard para Infrequent Access e depois para Archive após 90 dias" }
+  - { id: b, text: "Habilitar o Auto-Tiering apenas em objetos menores que 1 MiB porque objetos maiores não podem ser movidos entre tiers do Object Storage" }
+  - { id: c, text: "Criar o bucket no tier Archive no lançamento e habilitar o Auto-Tiering para promover objetos acessados com frequência de volta para Standard" }
+  - { id: d, text: "Habilitar o Auto-Tiering no bucket para otimização entre Standard e Infrequent Access, e adicionar uma regra de Object Lifecycle Management para mover objetos para Archive após 90 dias" }
+explanation:
+  correct: >
+    O Auto-Tiering faz a transição automática de objetos maiores que 1 MiB entre Standard e
+    Infrequent Access com base nos padrões de acesso, enquanto regras de Object Lifecycle
+    Management cuidam de mover objetos para o tier Archive após 90 dias.
+  wrong:
+    a: "O Auto-Tiering gerencia apenas Standard e Infrequent Access; ele nunca move objetos para o Archive."
+    b: "O Auto-Tiering aplica-se apenas a objetos maiores que 1 MiB; objetos menores que 1 MiB permanecem em Standard."
+    c: "O Auto-Tiering é suportado apenas em buckets criados no tier Standard, não em buckets Archive."

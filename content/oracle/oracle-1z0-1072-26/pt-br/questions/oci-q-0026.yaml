@@ -1,0 +1,19 @@
+id: oci-q-0026
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Duas unidades de negócio criaram VCNs separadas em us-phoenix-1 usando o bloco CIDR padrão 10.0.0.0/16. Agora elas precisam de peering privado direto entre ambas as VCNs usando Local Peering Gateways.
+question: >
+  O que acontece quando a equipe de rede tenta conectar os dois Local Peering Gateways?
+options:
+  - { id: a, text: "O peering falha porque VCNs em peering devem ter blocos CIDR não sobrepostos" }
+  - { id: b, text: "O peering é concluído e o longest prefix match prioriza as sub-redes locais" }
+  - { id: c, text: "O peering funciona apenas se ambas as VCNs forem anexadas ao mesmo DRG" }
+  - { id: d, text: "A OCI traduz automaticamente os endereços sobrepostos com NAT 1:1 interno" }
+explanation:
+  correct: >
+    A OCI rejeita o peering entre VCNs com blocos CIDR sobrepostos. Uma das VCNs precisa ser recriada ou receber um espaço CIDR não sobreposto antes que o local ou remote peering possa ser estabelecido.
+  wrong:
+    b: "A OCI impede a conexão de LPGs cujos CIDRs de VCN se sobrepõem em vez de permitir roteamento ambíguo."
+    c: "O roteamento padrão entre múltiplas VCNs por meio de um DRG também exige blocos CIDR não sobrepostos entre as VCNs anexadas."
+    d: "LPGs não realizam tradução NAT automática para sobreposição de CIDR."

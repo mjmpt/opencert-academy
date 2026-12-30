@@ -1,0 +1,21 @@
+id: oci-q-0015
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Parceiros externos de pagamento colocam em allowlist um único endereço IPv4 público para
+  uma instância Compute de API gateway em uma subnet pública. No mês passado, encerrar e
+  recriar a instância alterou seu IP público e interrompeu os callbacks dos parceiros.
+question: >
+  Qual configuração garante que exatamente o mesmo endereço IPv4 público possa ser mantido e reatribuído entre substituições de instância?
+options:
+  - { id: a, text: "Posicionar a instância em uma subnet privada atrás de um Service Gateway" }
+  - { id: b, text: "Atribuir um endereço IP público efêmero e habilitar a verificação de origem/destino" }
+  - { id: c, text: "Atribuir um endereço IP público reservado ao IP privado da VNIC" }
+  - { id: d, text: "Travar o endereço IP privado primário para que o IP público efêmero persista" }
+explanation:
+  correct: >
+    Um endereço IP público reservado persiste de forma independente do ciclo de vida de qualquer instância Compute ou VNIC e pode ser desatribuído e reatribuído ao IP privado primário ou secundário de uma nova instância na mesma região.
+  wrong:
+    a: "Um Service Gateway fornece conectividade privada para serviços da Oracle, não acessibilidade de entrada por IP público para parceiros externos."
+    b: "Um IP público efêmero é liberado permanentemente de volta para o pool da Oracle quando a instância é encerrada e não pode ser movido para outra VNIC."
+    d: "Mesmo quando a mesma faixa de IP privado é reutilizada em uma nova instância, um IP público efêmero é recém-alocado e não pode ser preservado após o encerramento."

@@ -1,0 +1,19 @@
+id: oci-q-0062
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  A segurança deseja garantir que membros de `ProdAdmins` possam gerenciar recursos em `Prod` apenas quando conectados pela VPN corporativa (`198.51.100.0/24`). Um engenheiro cria uma network source `CorpVPN` com `198.51.100.0/24` e adiciona a instrução: `Allow group ProdAdmins to manage all-resources in compartment Prod where request.networkSource.name = 'CorpVPN'`. Ao testar a partir de uma conexão de ISP residencial, um administrador em `ProdAdmins` ainda consegue encerrar uma instância em `Prod`.
+question: >
+  Qual é o motivo mais provável de a solicitação do ISP residencial ter tido sucesso?
+options:
+  - { id: a, text: "A cláusula `where` só impõe restrições quando combinada com uma instrução `Deny` explícita" }
+  - { id: b, text: "Políticas de network source restringem apenas chamadas de CLI e SDK, não ações realizadas no Console da OCI" }
+  - { id: c, text: "Atualizações de network source levam 48 horas para replicar da home region para endpoints regionais de Compute" }
+  - { id: d, text: "O administrador também pertence a outro grupo (como `Administrators`) com uma política `Allow` irrestrita" }
+explanation:
+  correct: >
+    O OCI IAM avalia políticas aditivamente em todos os grupos aos quais um usuário pertence. Se o administrador permanecer em `Administrators` ou em outro grupo com uma instrução `Allow` incondicional cobrindo `Prod`, essa política irrestrita ainda permite a solicitação a partir de qualquer IP.
+  wrong:
+    a: "O OCI IAM não possui instrução `Deny` explícita; uma condição `where` filtra apenas a instrução `Allow` à qual está anexada."
+    b: "Condições `where request.networkSource.name` de políticas de IAM aplicam-se igualmente a solicitações de Console, CLI, SDK e API REST."
+    c: "Políticas de IAM e network sources replicam globalmente a partir da home region rapidamente, em vez de levar 48 horas."

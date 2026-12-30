@@ -1,0 +1,24 @@
+id: oci-q-0027
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  ある企業は、単一の Site-to-Site VPN IPSec 接続を使用して、ブランチオフィスのファイアウォール
+  (パブリック IP 198.51.100.10) を OCI DRG に接続しています。OCI トンネルのメンテナンスウィンドウ中に、
+  ファイアウォール管理者が 2 つの Oracle VPN ヘッドエンドのうち 1 つしか構成していなかったため、
+  ブランチのトラフィックが完全に遮断されました。
+question: >
+  自動的なトンネル冗長性を確保するために、オンプレミスの CPE 上で IPSec 接続をどのように構成すべきですか。
+options:
+  - { id: a, text: "同じ VCN に 2 つ目の DRG を作成し、両方の DRG 間でトラフィックを分割する" }
+  - { id: b, text: "トンネル間でフェイルオーバーさせるために DRG に NAT Gateway をアタッチする" }
+  - { id: c, text: "CPE のパブリック IP を OCI Service Gateway エンドポイントに置き換える" }
+  - { id: d, text: "単一の OCI IPSec 接続から提供される両方の IPSec トンネルを、BGP または冗長静的ルートを使用して CPE 上に構成する" }
+explanation:
+  correct: >
+    すべての OCI Site-to-Site VPN IPSec 接続は、別々の Oracle VPN エンドポイントで終端する
+    2 本の冗長 IPSec トンネルを自動的にプロビジョニングします。CPE 上で両方のトンネルを構成することで、
+    エンドポイントのメンテナンス中も自動フェイルオーバーが保証されます。
+  wrong:
+    a: "1 つの VCN に同時にアタッチできる DRG は 1 つのみであり、1 つの IPSec 接続ですでに 2 本の冗長トンネルが提供されています。"
+    b: "NAT Gateway はプライベートサブネット向けのアウトバウンドインターネットアクセスを提供するものであり、DRG にはアタッチされません。"
+    c: "Service Gateway は VCN を Oracle Services Network エンドポイントに接続するものであり、オンプレミスの VPN デバイスには接続しません。"

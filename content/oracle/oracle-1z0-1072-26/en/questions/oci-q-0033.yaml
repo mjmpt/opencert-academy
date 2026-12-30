@@ -1,0 +1,42 @@
+id: oci-q-0033
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An architect is deploying two public endpoints in OCI: Service X handles HTTPS web traffic requiring HTTP response caching and gzip compression at the load balancer tier, while Service Y ingests UDP syslog streams and requires backend instances to see the original client source IP in the IP packet header.
+question: >
+  Which OCI load balancing services should be chosen for Service X and Service Y?
+options:
+  - { id: a, text: "Use a Flexible Network Load Balancer for Service X with WAA, and a Flexible Load Balancer for Service Y" }
+  - { id: b, text: "Use a Flexible Load Balancer for both services, reading X-Forwarded-For on the UDP backends" }
+  - { id: c, text: "Use a Flexible Load Balancer with Web Application Acceleration (WAA) for Service X, and a Flexible Network Load Balancer for Service Y" }
+  - { id: d, text: "Use a Flexible Network Load Balancer for both services and enable WAA caching on the UDP listener" }
+answer: [c]
+explanation:
+  correct: >
+    Service X requires Layer 7 HTTP/HTTPS capabilities and Web Application Acceleration (WAA caching and compression), which only the Flexible Load Balancer supports. Service Y requires UDP transport and IP-level client source IP preservation, which requires the Layer 4 Flexible Network Load Balancer.
+  wrong:
+    a: "The Flexible Network Load Balancer does not support WAA or Layer 7 HTTP caching, and the Flexible Load Balancer does not support UDP."
+    b: "The Layer 7 Flexible Load Balancer supports HTTP/HTTPS/TCP only (not UDP) and terminates connections rather than preserving IP-header source addresses."
+    d: "WAA caching and compression apply exclusively to Layer 7 HTTP/HTTPS Load Balancers, not Network Load Balancers or UDP listeners."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Balance/Concepts/balanceoverview.htm
+    title: "Overview of Load Balancer (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Overview of Load Balancer"]
+  - url: https://docs.oracle.com/iaas/Content/NetworkLoadBalancer/overview.htm
+    title: "Overview of Flexible Network Load Balancer (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Overview of Flexible Network Load Balancer"]
+  - url: https://docs.oracle.com/en-us/iaas/Content/web-app-acceleration/overview.htm
+    title: "Overview of Web Application Acceleration (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Overview of Web Application Acceleration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

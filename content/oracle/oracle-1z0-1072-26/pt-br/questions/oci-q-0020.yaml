@@ -1,0 +1,19 @@
+id: oci-q-0020
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Servidores de aplicação e servidores de relatórios compartilham uma única subnet privada regional. A camada de aplicação escala dinamicamente em endereços IP imprevisíveis e precisa alcançar as VNICs do banco de dados na porta TCP 1521, enquanto os servidores de relatórios na mesma subnet devem ter acesso negado à porta 1521 do banco de dados.
+question: >
+  Qual mecanismo de segurança permite que regras do banco de dados referenciem diretamente a camada de aplicação em escala sem gerenciar entradas CIDR individuais?
+options:
+  - { id: a, text: "Criar duas Security Lists na subnet compartilhada, uma permitindo a porta 1521 e outra negando os servidores de relatórios" }
+  - { id: b, text: "Configurar um NAT Gateway com Block Traffic habilitado para instâncias de relatórios" }
+  - { id: c, text: "Usar regras stateless na Default Security List com escopo restrito ao CIDR da subnet" }
+  - { id: d, text: "Anexar Network Security Groups separados às VNICs da aplicação e do banco de dados e referenciar o NSG da aplicação como origem" }
+explanation:
+  correct: >
+    Network Security Groups (NSGs) são anexados no nível da VNIC e permitem especificar outro NSG como origem ou destino da regra, isolando VNICs de aplicação das VNICs de relatórios dentro da mesma subnet conforme as instâncias escalam.
+  wrong:
+    a: "Security Lists aplicam-se a todas as VNICs em uma subnet e não suportam regras explícitas de negação nem correspondência de origem baseada em NSG."
+    b: "Um NAT Gateway bloqueia apenas a saída para a internet e não tem efeito sobre o tráfego intra-VCN na subnet."
+    c: "Restringir regras ao CIDR da subnet compartilhada permite que os servidores de relatórios na mesma subnet alcancem a porta 1521."

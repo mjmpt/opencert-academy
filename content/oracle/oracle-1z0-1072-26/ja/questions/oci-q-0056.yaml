@@ -1,0 +1,16 @@
+id: oci-q-0056
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: "ある若手エンジニアは Default アイデンティティドメイン内の 2 つのグループ `AllDevelopers` と `ProdObservers` に所属しています。ポリシー P1 は `AllDevelopers` に `manage instance-family in compartment Engineering` を付与しています。ポリシー P2 は `ProdObservers` に `read instance-family in compartment Engineering:AppProd` を付与しています。経営陣は、`ProdObservers` に `Engineering:Sandbox` での `manage` アクセスを維持させたまま、`AppProd` 内のインスタンスを終了できないようにすることを求めています。"
+question: "OCI IAM でこれを実現する変更はどれですか。"
+options:
+  - { id: a, text: "ポリシー P2 に `Deny group ProdObservers to manage instance-family in compartment AppProd` というステートメントを追加する" }
+  - { id: b, text: "テナンシルートコンパートメントで、ポリシー P2 の評価優先度をポリシー P1 より高く設定する" }
+  - { id: c, text: "親 `Engineering` ポリシーを `read` ステートメントで上書きできるよう、ポリシー P2 を `AppProd` に直接アタッチする" }
+  - { id: d, text: "`AppProd` に `manage` を付与する `Allow` が存在しないよう、ポリシー P1 を `in compartment Engineering:Sandbox` に絞る (またはグループを分離する)" }
+explanation:
+  correct: "OCI IAM ポリシーは厳密に加算的であり、`Deny` ステートメントを含みません。`Engineering` にアタッチされたポリシー P1 は下位の `AppProd` へ継承されるため、P1 を削除するか `Engineering:Sandbox` に絞ることで P2 による `read` を維持したまま `AppProd` への継承された `manage` 付与を取り除けます。"
+  wrong:
+    a: "OCI IAM ポリシー構文は `Deny` キーワードに対応しておらず、すべてのステートメントは `Allow` です。"
+    b: "OCI IAM ポリシーには数値による評価優先度や最初の一致による上書き順序がありません。"
+    c: "子コンパートメント内の狭い `read` ステートメントが、親コンパートメントから継承されたより広い `manage` 付与を上書きすることはありません。"

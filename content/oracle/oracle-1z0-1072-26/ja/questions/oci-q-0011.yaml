@@ -1,0 +1,19 @@
+id: oci-q-0011
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  Linux 管理者が、パブリックインターネットアクセスを持たないプライベート OCI サブネット内で稼働中の 30 台の Oracle Linux コンピュートインスタンスと、オンプレミスデータセンターで稼働中の 10 台の サーバーに対して、OCI OS Management Hub を用いてセキュリティパッチ適用とソフトウェアソース管理を 自動化したいと考えています。
+question: >
+  両方のホスト群を OS Management Hub に接続するエージェント構成はどれですか。
+options:
+  - { id: a, text: "オンプレミスサーバーに Oracle Cloud Agent をインストールし、プライベート OCI インスタンスにパブリック IP アドレスを割り当てる" }
+  - { id: b, text: "プライベート OCI インスタンスには Management Station とともに Oracle Cloud Agent の OS Management Hub プラグインを有効にし、オンプレミスサーバーには Management Agent Cloud Service (MACS) を使用する" }
+  - { id: c, text: "OS Management Hub プラグインは使わずに、Oracle Cloud Agent の Bastion プラグインを使用して OCI Console から直接 dnf 更新をプッシュする" }
+  - { id: d, text: "IMDSv1 エンドポイントを使用して両方の環境をレガシーな OS Management サービスに登録する" }
+explanation:
+  correct: >
+    OCI Compute インスタンスは Oracle Cloud Agent 内の OS Management Hub プラグインを通じて OS Management Hub に登録され、プライベートサブネットのインスタンス向けにパッケージをミラーリングおよび プロキシする Management Station を使用します。非 OCI サーバーは Management Agent Cloud Service (MACS) 経由で接続します。
+  wrong:
+    a: "Oracle Cloud Agent は OCI Compute インスタンス向けであり、非 OCI ホストは Management Agent Cloud Service を使用します。また、Management Station を使用すればプライベート OCI インスタンスにパブリック IP は不要です。"
+    c: "Bastion プラグインは SSH やポートフォワーディングのセッションを提供するものであり、自動パッチおよびソフトウェアソース管理機能ではありません。"
+    d: "レガシーな OS Management サービスは 2025 年 4 月にサポート終了となっており、IMDSv1 も非推奨です。"

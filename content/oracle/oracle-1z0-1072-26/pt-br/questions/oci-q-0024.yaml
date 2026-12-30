@@ -1,0 +1,25 @@
+id: oci-q-0024
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Em us-ashburn-1, a VCN-A (10.10.0.0/16) está conectada à VCN-B (10.20.0.0/16) por meio
+  de um Local Peering Gateway (LPG), e a VCN-B está conectada à VCN-C (10.30.0.0/16)
+  por meio de um segundo par de LPGs. Instâncias na VCN-A conseguem alcançar a VCN-B,
+  mas não conseguem alcançar a VCN-C.
+question: >
+  Por que o tráfego da VCN-A falha ao tentar alcançar a VCN-C e como você deve conectar
+  todas as três VCNs de forma limpa?
+options:
+  - { id: a, text: "LPGs exigem endereços IP públicos para encaminhamento em múltiplos saltos; atribua IPs públicos reservados a cada LPG" }
+  - { id: b, text: "O local peering via LPGs é não transitivo; anexe todas as três VCNs a um único DRG (ou adicione um par de LPGs direto entre VCN-A e VCN-C)" }
+  - { id: c, text: "A Default Security List da VCN-B bloqueia encaminhamento transitivo; habilite regras stateless na VCN-B" }
+  - { id: d, text: "O peering via LPG funciona apenas entre regiões diferentes; substitua os LPGs por um Internet Gateway" }
+explanation:
+  correct: >
+    Local Peering Gateways fornecem peering estritamente 1 para 1 e não transitivo entre
+    duas VCNs na mesma região. Anexar todas as três VCNs a um DRG v2 (ou adicionar
+    peering direto via LPG entre VCN-A e VCN-C) habilita a alcançabilidade completa.
+  wrong:
+    a: "LPGs operam sobre a rede privada da Oracle e não usam endereços IP públicos."
+    c: "Mesmo com regras de segurança abertas, os LPGs não executam roteamento transitivo através de VCNs intermediárias."
+    d: "LPGs são especificamente para peering na mesma região, enquanto Internet Gateways não conectam CIDRs privados de VCNs."

@@ -1,0 +1,19 @@
+id: oci-q-0005
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um script de inicialização em execução dentro de uma instância Oracle Linux recém-provisionada tenta ler o availability domain da instância e metadados personalizados no endpoint local de metadados. O script chama `curl http://169.254.169.254/opc/v2/instance/` sem nenhum cabeçalho HTTP e recebe um erro de autorização.
+question: >
+  Qual atualização corrige a requisição de metadados no IMDSv2?
+options:
+  - { id: a, text: "Alterar o caminho da URL de /opc/v2/instance/ para /opc/v1/instance/" }
+  - { id: b, text: "Adicionar um cabeçalho X-Forwarded-For contendo o endereço IP privado da instância" }
+  - { id: c, text: "Adicionar o cabeçalho -H \"Authorization: Bearer Oracle\" à requisição curl do IMDSv2" }
+  - { id: d, text: "Substituir 169.254.169.254 pelo endereço IP do gateway padrão da VCN" }
+explanation:
+  correct: >
+    O OCI Instance Metadata Service v2 (IMDSv2) exige que toda requisição sob /opc/v2/ inclua o cabeçalho Authorization: Bearer Oracle.
+  wrong:
+    a: "Os endpoints legados /opc/v1/ estão desabilitados em instâncias com IMDSv2 obrigatório e retornam 404 Not Found."
+    b: "O IMDSv2 rejeita explicitamente requisições contendo cabeçalhos de encaminhamento como X-Forwarded-For, Forwarded ou X-Forwarded-Host."
+    d: "Os metadados são servidos no endereço link-local 169.254.169.254 (ou fd00:c1::a9fe:a9fe para VNICs somente IPv6), não no gateway da VCN."

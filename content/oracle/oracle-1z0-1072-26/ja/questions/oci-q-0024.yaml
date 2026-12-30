@@ -1,0 +1,25 @@
+id: oci-q-0024
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  us-ashburn-1 において、VCN-A (10.10.0.0/16) は Local Peering Gateway (LPG) を介して
+  VCN-B (10.20.0.0/16) に接続されており、VCN-B は 2 つ目の LPG ペアを介して
+  VCN-C (10.30.0.0/16) に接続されています。VCN-A のインスタンスは VCN-B に到達できますが、
+  VCN-C には到達できません。
+question: >
+  VCN-A から VCN-C へのトラフィックが失敗する理由は何ですか。また、3 つの VCN すべてを
+  クリーンに接続するにはどうすればよいですか。
+options:
+  - { id: a, text: "LPG ではマルチホップ転送にパブリック IP アドレスが必要であるため、各 LPG に予約済みパブリック IP を割り当てる" }
+  - { id: b, text: "LPG を介したローカルピアリングは非推移的であるため、3 つの VCN すべてを単一の DRG にアタッチする (または VCN-A と VCN-C の間に直接の LPG ペアを追加する)" }
+  - { id: c, text: "VCN-B の Default Security List が推移的転送をブロックしているため、VCN-B でステートレスルールを有効化する" }
+  - { id: d, text: "LPG ピアリングは異なるリージョン間でのみ機能するため、LPG を Internet Gateway に置き換える" }
+explanation:
+  correct: >
+    Local Peering Gateway は、同一リージョン内の 2 つの VCN 間で厳密に 1 対 1 の
+    非推移的ピアリングを提供します。3 つの VCN すべてを DRG v2 にアタッチするか、
+    VCN-A と VCN-C の間に直接 LPG ピアリングを追加することで、完全な到達可能性が得られます。
+  wrong:
+    a: "LPG はプライベートな Oracle ネットワーキング上で動作するため、パブリック IP アドレスは使用しません。"
+    c: "セキュリティルールを開放しても、LPG は中間の VCN を越えた推移的ルーティングを実行しません。"
+    d: "LPG は特に同一リージョン内のピアリング専用であり、Internet Gateway はプライベート VCN CIDR 同士を接続しません。"

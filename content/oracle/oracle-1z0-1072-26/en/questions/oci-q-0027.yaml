@@ -1,0 +1,34 @@
+id: oci-q-0027
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An enterprise connects its branch office firewall (public IP 198.51.100.10) to an OCI DRG using a single Site-to-Site VPN IPSec connection. During an OCI tunnel maintenance window, branch traffic drops completely because the firewall administrator configured only one of the two Oracle VPN headends.
+question: >
+  How should the IPSec connection be configured on the on-premises CPE for automatic tunnel redundancy?
+options:
+  - { id: a, text: "Create a second DRG in the same VCN and split traffic between both DRGs" }
+  - { id: b, text: "Attach a NAT Gateway to the DRG to fail over between tunnels" }
+  - { id: c, text: "Replace the CPE public IP with an OCI Service Gateway endpoint" }
+  - { id: d, text: "Configure both IPSec tunnels provided by the single OCI IPSec connection on the CPE using BGP or redundant static routes" }
+answer: [d]
+explanation:
+  correct: >
+    Every OCI Site-to-Site VPN IPSec connection automatically provisions two redundant IPSec tunnels terminating on separate Oracle VPN endpoints. Configuring both tunnels on the CPE ensures automatic failover during endpoint maintenance.
+  wrong:
+    a: "A VCN can attach to only one DRG at a time, and one IPSec connection already supplies two redundant tunnels."
+    b: "NAT Gateways provide outbound internet access for private subnets and do not attach to DRGs."
+    c: "A Service Gateway connects a VCN to Oracle Services Network endpoints, not to an on-premises VPN device."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingIPsec.htm
+    title: "Site-to-Site VPN (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Site-to-Site VPN"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

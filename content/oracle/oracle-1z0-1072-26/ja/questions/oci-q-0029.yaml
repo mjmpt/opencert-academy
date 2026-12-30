@@ -1,0 +1,24 @@
+id: oci-q-0029
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  3 つの VCN (Hub-VCN、Prod-Spoke、および Dev-Spoke) と FastConnect 回線が単一の DRG v2 に
+  アタッチされています。セキュリティ要件により、Prod-Spoke と Dev-Spoke はどちらも Hub-VCN と
+  オンプレミスネットワークには到達できる一方で、Prod-Spoke と Dev-Spoke の間では直接
+  トラフィックをやり取りしてはなりません。
+question: >
+  この分離を強制するために、DRG v2 上のルーティングをどのように構成すべきですか。
+options:
+  - { id: a, text: "各スポーク VCN のサブネットルートテーブルに明示的な DENY ルートルールを作成する" }
+  - { id: b, text: "Prod-Spoke と Dev-Spoke を自動生成された VCN DRG ルートテーブルに関連付ける" }
+  - { id: c, text: "両方のスポークアタッチメントを、Hub-VCN と FastConnect アタッチメントのみに一致するインポートルート配布を持つカスタム DRG ルートテーブルに割り当てる" }
+  - { id: d, text: "Dev-Spoke に 2 つ目の DRG をアタッチし、LPG 経由で両方の DRG をピアリングする" }
+explanation:
+  correct: >
+    Hub-VCN と FastConnect アタッチメントからのみルートをインポートするカスタムインポートルート配布と
+    組み合わせたカスタム DRG ルートテーブルを使用することで、Prod-Spoke と Dev-Spoke が
+    DRG 内で互いのルートを学習するのを防ぐことができます。
+  wrong:
+    a: "VCN サブネットルートテーブルは転送先ターゲットのみを指定するものであり、明示的な DENY ルートルールはサポートしていません。"
+    b: "自動生成された VCN DRG ルートテーブルは他のすべての VCN アタッチメントからルートをインポートするため、Prod-Spoke と Dev-Spoke が互いに到達できてしまいます。"
+    d: "DRG は Local Peering Gateway を使用して同一リージョン内の別の DRG とピアリングすることはできません。"

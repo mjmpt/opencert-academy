@@ -1,0 +1,137 @@
+[
+  [
+    "Dimensionamento de vCPU em shapes",
+    "Um chamado de migração pede 8 vCPUs por nó de aplicação tanto em shapes flexíveis x86 quanto em Arm na OCI. Defina a contagem correta de OCPUs antes do provisionamento.",
+    [
+      [
+        "oci-q-0001",
+        "Alocação de OCPU",
+        "8 OCPUs em E5.Flex e 4 OCPUs em A1.Flex",
+        "4 OCPUs em E5.Flex e 8 OCPUs em A1.Flex",
+        "8 OCPUs tanto em E5.Flex quanto em A1.Flex",
+        "Compare como o multithreading simultâneo x86 e os núcleos Arm de thread única convertem OCPUs em vCPUs.",
+        "Na VM.Standard.E5.Flex cada OCPU fornece 2 vCPUs, enquanto na VM.Standard.A1.Flex cada OCPU fornece 1 vCPU."
+      ]
+    ]
+  ],
+  [
+    "Recuperação de boot volume",
+    "Uma instância de aplicação falha ao inicializar após uma atualização do sistema operacional no AD-1. Recupere o boot volume sem perder os dados do SO ou da aplicação.",
+    [
+      [
+        "oci-q-0035",
+        "Sequência de recuperação",
+        "Encerrar a instância e excluir o boot volume",
+        "Preservar o boot volume e anexá-lo a uma instância saudável no AD-1",
+        "Mover o boot volume desanexado para o AD-2 antes do reparo",
+        "A inspeção do boot volume exige manter o disco intacto no mesmo availability domain.",
+        "Encerrar preservando o boot volume permite anexá-lo como volume de dados no AD-1 para inspecionar e corrigir arquivos."
+      ]
+    ]
+  ],
+  [
+    "Escopo de anexo de política",
+    "Um administrador anexa uma política ao compartimento AppProd tentando conceder acesso ao compartimento pai Engineering. Selecione o comportamento esperado da plataforma.",
+    [
+      [
+        "oci-q-0055",
+        "Validação do anexo",
+        "A política é aplicada e propagada para cima até Engineering",
+        "A política é rejeitada porque uma política de compartimento filho não pode referenciar o pai",
+        "A política passa a valer em Engineering após 15 minutos",
+        "As políticas são avaliadas para baixo a partir do compartimento onde são anexadas, nunca para cima.",
+        "O OCI IAM rejeita políticas anexadas ao AppProd que referenciam recursos no compartimento pai Engineering."
+      ]
+    ]
+  ],
+  [
+    "Camada de objeto e controle de upload",
+    "Um bucket de analytics precisa de leitura imediata com custo menor para relatórios pouco acessados e envio confiável de exportações de 250 GB sem cobranças de partes órfãs.",
+    [
+      [
+        "oci-q-0043",
+        "Camada de armazenamento",
+        "Camada Archive para leitura imediata de objetos",
+        "Camada Infrequent Access para leitura imediata com menor custo de armazenamento",
+        "Camada Standard com visibilidade pública do bucket",
+        "Escolha uma camada que evite atrasos de restauração assíncrona para objetos lidos raramente.",
+        "A camada Infrequent Access reduz o custo de armazenamento frente à Standard mantendo leitura imediata sem restauração."
+      ],
+      [
+        "oci-q-0045",
+        "Estratégia para uploads grandes",
+        "Requisição PUT única com nova tentativa automática",
+        "Uploads multipart com regra de lifecycle para abortar partes não confirmadas",
+        "Pre-authenticated request sem expiração",
+        "Requisições PUT únicas têm limite de tamanho e partes abandonadas continuam consumindo armazenamento.",
+        "Uploads multipart suportam objetos até 10 TiB e uma regra de lifecycle remove uploads parciais não confirmados."
+      ]
+    ]
+  ],
+  [
+    "Domínio para terceiros e tags",
+    "Auditores externos precisam de governança de login isolada sem alterar o MFA da equipe interna, e o financeiro precisa de atribuição automática de criador para controle de custos.",
+    [
+      [
+        "oci-q-0051",
+        "Isolamento de identidade",
+        "Colocar os auditores no domínio Default com uma senha administrativa compartilhada",
+        "Criar um domínio de identidade personalizado em um compartimento dedicado para auditores",
+        "Usar um único dynamic group para todas as contas humanas de auditores",
+        "Políticas separadas de login, MFA e ciclo de vida devem ficar em um limite de identidade dedicado.",
+        "Um domínio de identidade personalizado isola a autenticação e a governança dos terceiros em relação ao domínio Default."
+      ],
+      [
+        "oci-q-0063",
+        "Automação de tag de custo",
+        "Tag free-form digitada manualmente por cada engenheiro",
+        "Tag definida com rastreamento de custo e tag default de compartimento com iam.principal.name",
+        "Entrada de CIDR de network source do escritório financeiro",
+        "Tags free-form não têm validação de esquema nem sinalização de rastreamento de custo.",
+        "Uma tag definida com rastreamento de custo combinada com tag default de compartimento registra automaticamente o criador em cada recurso."
+      ]
+    ]
+  ],
+  [
+    "Implantação de produção multisserviço",
+    "Uma equipe de plataforma atualiza a imagem de um instance pool, habilita criptografia em block storage, configura acesso sem senha para workers e libera chamadas de sub-rede privada via Service Gateway.",
+    [
+      [
+        "oci-q-0007",
+        "Atualização da configuração do pool",
+        "Todas as instâncias em execução reiniciam imediatamente com a nova imagem",
+        "As instâncias em execução mantêm a imagem antiga enquanto novas instâncias usam a nova configuração",
+        "O pool encerra metade das instâncias automaticamente",
+        "Atualizar a referência de configuração do instance pool não substitui nós existentes no local.",
+        "Apenas instâncias recém-iniciadas herdam a configuração atualizada até que os nós antigos sejam substituídos."
+      ],
+      [
+        "oci-q-0038",
+        "Criptografia de volume",
+        "Criptografia em repouso gerenciada pela Oracle com tráfego iSCSI sem criptografia",
+        "Chave mestra do OCI Vault com criptografia em trânsito paravirtualizada",
+        "Boot volume sem criptografia em uma sub-rede privada",
+        "Chaves gerenciadas pelo cliente e tráfego criptografado entre host e volume atendem regras rígidas de conformidade.",
+        "Especificar --kms-key-id aplica uma chave do Vault gerenciada pelo cliente e a criptografia paravirtualizada protege os dados em trânsito."
+      ],
+      [
+        "oci-q-0058",
+        "Autenticação via instance principal",
+        "Armazenar uma chave de assinatura de API de usuário IAM dentro da imagem customizada",
+        "Criar um dynamic group para AppWorkers e conceder manage objects por política IAM",
+        "Associar um endereço IP público à instância worker",
+        "Cargas de trabalho autenticam sem credenciais estáticas quando associadas dinamicamente e autorizadas por política.",
+        "Um dynamic group somado a uma política Allow habilita instance principals para chamar o Object Storage sem chaves estáticas."
+      ],
+      [
+        "oci-q-0061",
+        "Regra de network source",
+        "Adicionar o endereço IPv4 público do worker ao AppPerimeter",
+        "Adicionar o OCID da AppVCN em par com o CIDR privado 10.30.2.0/24",
+        "Substituir o Service Gateway por um Internet Gateway",
+        "O tráfego privado via Service Gateway carrega a identidade da VCN e o CIDR da sub-rede privada.",
+        "Uma origem virtual cloud network combinando AppVCN e 10.30.2.0/24 autoriza chamadas da sub-rede privada através do Service Gateway."
+      ]
+    ]
+  ]
+]

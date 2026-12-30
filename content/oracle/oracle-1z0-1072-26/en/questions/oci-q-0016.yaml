@@ -1,0 +1,34 @@
+id: oci-q-0016
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A security engineer deploys a virtual firewall appliance on OCI Compute with a primary VNIC in the untrusted subnet and a secondary VNIC in the trusted subnet. Route tables send spoke traffic to the appliance private IP, yet forwarded packets from spoke subnets disappear silently at the appliance VNICs.
+question: >
+  What VNIC change is required so the firewall appliance can forward packets on behalf of other subnets?
+options:
+  - { id: a, text: "Assign an ephemeral public IP to the secondary VNIC in the trusted subnet" }
+  - { id: b, text: "Convert the primary VNIC into a stateless Security List target" }
+  - { id: c, text: "Move the secondary VNIC into a different Availability Domain" }
+  - { id: d, text: "Enable Skip Source/Destination Check on the firewall appliance VNICs" }
+answer: [d]
+explanation:
+  correct: >
+    By default, OCI checks every packet against the VNIC's assigned private IPs and drops traffic with other source or destination addresses. Enabling Skip Source/Destination Check allows a virtual firewall or router to forward packets for external subnets.
+  wrong:
+    a: "Adding an ephemeral public IP does not disable OCI's anti-spoofing check and fails if the trusted subnet is private."
+    b: "Security lists control allowed ports and CIDRs, whereas packet drops for non-local IP forwarding happen at the VNIC source/destination check."
+    c: "Secondary VNICs on an instance must reside in the same Availability Domain as the instance."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingVNICs.htm
+    title: "Virtual Network Interface Cards (VNICs) (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Virtual Network Interface Cards (VNICs)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,39 @@
+id: oci-q-0021
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An engineer replaces stateful rules on a high-throughput API subnet with a
+  stateless NSG ingress rule allowing TCP port 443 from 0.0.0.0/0 and a stateless
+  egress rule allowing TCP port 443 to 0.0.0.0/0. After the change, clients time
+  out during the TLS handshake.
+question: >
+  Why do client connections fail under these stateless rules?
+options:
+  - { id: a, text: "The stateless egress rule must permit destination ephemeral ports 1024-65535 rather than destination port 443" }
+  - { id: b, text: "Stateless rules only support UDP traffic and drop TCP SYN packets" }
+  - { id: c, text: "OCI requires an explicit deny rule below stateless allow rules" }
+  - { id: d, text: "Stateless rules require disabling source/destination checks on the API VNIC" }
+answer: [a]
+explanation:
+  correct: >
+    Stateless rules do not track connection state. Return traffic from the server's
+    port 443 targets the client's random ephemeral source port (1024-65535), so
+    the stateless egress rule must allow destination ports 1024-65535 (or All).
+  wrong:
+    b: "Stateless security rules support TCP, UDP, and ICMP protocols."
+    c: "OCI security rules are allow-only; there are no explicit deny rules in Security Lists or NSGs."
+    d: "Source/destination check governs IP forwarding for appliances, not stateless return port matching."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm
+    title: "Security Rules (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Security Rules"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

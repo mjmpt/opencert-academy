@@ -1,0 +1,22 @@
+id: oci-q-0046
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  法務コンプライアンスチームは、非公開の OCI Object Storage バケットにアップロードされた財務元帳オブジェクトについて、
+  侵害されたテナンシ管理者アカウントであっても 5 年間は変更や削除ができないようにすることを求めています。
+  一方、OCI アカウントを持たない外部監査人には、1 つのプレフィックスに対する 48 時間の読み取り専用アクセスが必要です。
+question: >
+  両方の要件を満たす 2 つの Object Storage 機能の組み合わせはどれですか。
+options:
+  - { id: a, text: "5 年間の不変性のために Object Versioning を有効にし、監査人向けにバケットの public-access-type を ObjectRead に設定する" }
+  - { id: b, text: "WORM 保護のためにロックされた 5 年間の期限付き Retention Rule を構成し、48 時間で失効するプレフィックス限定かつ読み取り専用の Pre-Authenticated Request (PAR) を発行する" }
+  - { id: c, text: "5 年間の Object Lifecycle Management Archive ルールを構成し、OCI Vault マスターキーの URL を監査人に共有する" }
+  - { id: d, text: "書き込みをロックするためにバケットで Auto-Tiering を有効にし、外部監査人のみにスコープを限定した無期限の Retention Rule を作成する" }
+explanation:
+  correct: >
+    ロックされた期限付き Retention Rule は、14 日間のロック遅延後にテナンシ管理者でさえ解除できない WORM 不変性を強制し、
+    プレフィックス限定の PAR は IAM 認証情報やバケットの公開なしに一時的な読み取り専用アクセスを付与します。
+  wrong:
+    a: "Object Versioning では特権ユーザーが特定のバージョン ID を削除できてしまい、またバケットを公開すると 1 つのプレフィックスに 48 時間限定する代わりにすべてのオブジェクトが公開されてしまいます。"
+    c: "ライフサイクルルールは管理者が編集または削除でき、また Vault キーはバケットの HTTP 読み取りアクセスを付与しません。"
+    d: "Auto-Tiering は削除をブロックすることなく Standard と Infrequent Access 間でオブジェクトを移動する機能であり、保持ルールは外部読者の認証ではなくバケットオブジェクトを保護するものです。"

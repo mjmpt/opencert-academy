@@ -1,0 +1,34 @@
+id: oci-q-0058
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A Python worker running on autoscaled Compute instances in compartment `AppWorkers` needs to upload nightly export files to an Object Storage bucket in compartment `AppStorage`. Security policy forbids storing API signing keys or auth tokens on the Compute images.
+question: >
+  Which two IAM components must be configured together so the worker can authenticate using an instance principal?
+options:
+  - { id: a, text: "A custom identity domain for `AppWorkers` and a compartment quota allowing Object Storage writes" }
+  - { id: b, text: "A standard user group in the Default domain and a Customer Secret Key stored in OCI instance metadata" }
+  - { id: c, text: "A network source containing the instance private IPs and a tag default applied to `AppStorage`" }
+  - { id: d, text: "A dynamic group matching instances in `AppWorkers` and an IAM policy granting that dynamic group `manage objects` in `AppStorage`" }
+answer: [d]
+explanation:
+  correct: >
+    Instance principal authentication requires a dynamic group whose matching rule includes the Compute instances (for example, by `instance.compartment.id`) plus an IAM policy granting `dynamic-group <name>` permission on the target Object Storage compartment.
+  wrong:
+    a: "Custom identity domains and compartment quotas do not provide instance identity certificates or grant `manage objects` access."
+    b: "Standard user groups and Customer Secret Keys rely on user credentials rather than passwordless instance principals."
+    c: "Network sources and tag defaults do not authenticate Compute instances or grant Object Storage permissions."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Identity/Tasks/callingservicesfrominstances.htm
+    title: "Calling Services from an Instance (Oracle)"
+    checked: 2026-12-30
+    expect: ["Calling Services from an Instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

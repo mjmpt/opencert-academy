@@ -1,0 +1,21 @@
+id: oci-q-0043
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  ある病院が放射線科の検査画像を OCI Object Storage に保存しています。45 日を超えた検査データはめったにアクセスされませんが、
+  診察時に医師がリストア待ちなしで即座にダウンロードできる必要があり、記録は少なくとも 120 日間保持されます。
+question: >
+  Standard よりもストレージコストを削減しつつ、即時アクセス要件を満たす Object Storage 階層はどれですか。
+options:
+  - { id: a, text: "リストアされたオブジェクトはどの GET リクエストからも数秒以内に即座にダウンロードできるため、Archive 階層を使用する" }
+  - { id: b, text: "Object Storage バケットに直接アタッチできるため、0 VPUs/GB の Lower Cost Block Volume 階層を使用する" }
+  - { id: c, text: "少なくとも 31 日間保持されるデータのストレージコストを抑えつつ、リストアなしで即座に読み取れるため、Infrequent Access 階層を使用する" }
+  - { id: d, text: "31 日経過後にオブジェクトを削除する日次の Object Lifecycle Management ルールを付けた Standard 階層を使用する" }
+explanation:
+  correct: >
+    Infrequent Access は少なくとも 31 日間保持されるデータについて Standard よりストレージコストを抑えつつ、
+    オブジェクトをオンラインのまま維持して即座に GET 取得できるようにします (GiB あたりの取得料金が発生します)。
+  wrong:
+    a: "Archive オブジェクトはオフラインであり、ダウンロードする前に最大 1 時間かかる明示的なリストアリクエストが必要です。"
+    b: "Lower Cost (0 VPUs/GB) は Block Volume のパフォーマンス階層であり、Object Storage の階層ではありません。"
+    d: "31 日後にオブジェクトを削除すると 120 日間の診療記録保持要件に違反し、データは Standard に残ったままになります。"

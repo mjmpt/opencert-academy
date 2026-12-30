@@ -1,0 +1,34 @@
+id: oci-q-0064
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  In compartment `SharedApps`, an admin writes: `Allow group AppDevs to manage instance-family in compartment SharedApps where target.resource.tag.Operations.Env = 'dev'`. A security reviewer notices that `AppDevs` also belongs to a policy granting `manage tag-namespaces in compartment Governance`, where the `Operations` tag namespace lives.
+question: >
+  What security risk does that extra `tag-namespaces` permission create, and how should it be fixed?
+options:
+  - { id: a, text: "Tag-based access control ignores `Operations.Env` whenever the tag namespace resides in a different compartment" }
+  - { id: b, text: "Developers cannot launch `dev` instances unless `manage tag-namespaces` is replaced with `zero tag-namespaces` quota" }
+  - { id: c, text: "Developers could modify or apply `Operations.Env` tags to bypass the tag-based boundary; restrict `tag-namespaces` permissions to governance admins" }
+  - { id: d, text: "The policy fails validation because `target.resource.tag` only supports free-form tags, not defined tag namespaces" }
+answer: [c]
+explanation:
+  correct: >
+    Tag-based access control trusts the defined tag values on resources. If workload developers hold `manage tag-namespaces` (or unrestricted `use tag-namespaces`), they can alter tag definitions or tags to manipulate access boundaries. Separate tag namespace administration from developer groups.
+  wrong:
+    a: "Defined tag namespaces are designed to be centralized in a governance or root compartment and referenced across other compartments."
+    b: "Compartment quotas do not use a `zero tag-namespaces` statement to govern tag-based access control."
+    d: "Tag-based access control works strictly with defined tags in tag namespaces and never evaluates free-form tags."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Tagging/Tasks/managingtagsandtagnamespaces.htm
+    title: "Tags and Tag Namespace Concepts (Oracle)"
+    checked: 2026-12-30
+    expect: ["Tags and Tag Namespace Concepts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

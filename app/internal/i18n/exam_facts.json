@@ -436,10 +436,18 @@
   "syllabus version 5.0 (February 2026), exam launched 12 February 2026": {
     "*": "v5.0 (2026-02-12)"
   },
+  "to confirm (education.oracle.com lists 245 USD; the MyLearn unproctored version is free)": {
+    "pt-br": "a confirmar (education.oracle.com lista 245 USD; a versão sem supervisão na MyLearn é gratuita)",
+    "ja": "要確認 (education.oracle.com では 245 USD、MyLearn の監督なしオンライン版は無料)"
+  },
   "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')": {
     "*": "v1.2"
   },
   "v2.0, first test date 2027-02-03": {
     "ja": "v2.0（試験開始日 2027-02-03）"
+  },
+  "validated against Oracle Cloud Infrastructure 2026": {
+    "pt-br": "validado para Oracle Cloud Infrastructure 2026",
+    "ja": "Oracle Cloud Infrastructure 2026 準拠"
   }
 }

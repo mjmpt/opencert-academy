@@ -1,0 +1,21 @@
+id: oci-q-0044
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  データエンジニアリングチームが、200 KB から 5 GB までのオブジェクトを Standard バケットに保存しています。
+  最初の 90 日間はアクセスパターンが予測不能であり、90 日経過後は 7 年間のコンプライアンス保管のためにすべてのオブジェクトを Archive へ移動する必要があります。
+question: >
+  両方のフェーズにわたって階層の最適化を構成するにはどうすればよいですか。
+options:
+  - { id: a, text: "バケットで Auto-Tiering を有効にし、OCI が自動的にオブジェクトを Standard から Infrequent Access へ、そして 90 日後に Archive へ移行するようにする" }
+  - { id: b, text: "より大きなオブジェクトは Object Storage 階層間で移動できないため、1 MiB 未満のオブジェクトに対してのみ Auto-Tiering を有効にする" }
+  - { id: c, text: "作成時に Archive 階層でバケットを作成し、頻繁にアクセスされるオブジェクトを Standard へ昇格させるために Auto-Tiering を有効にする" }
+  - { id: d, text: "Standard と Infrequent Access の最適化のためにバケットで Auto-Tiering を有効にし、90 日後にオブジェクトを Archive へ移動する Object Lifecycle Management ルールを追加する" }
+explanation:
+  correct: >
+    Auto-Tiering はアクセスパターンに基づいて 1 MiB より大きいオブジェクトを Standard と Infrequent Access 間で自動的に移行し、
+    Object Lifecycle Management ルールは 90 日後にオブジェクトを Archive 階層へ移動する処理を扱います。
+  wrong:
+    a: "Auto-Tiering が管理するのは Standard と Infrequent Access のみであり、オブジェクトを Archive へ移動することはありません。"
+    b: "Auto-Tiering が適用されるのは 1 MiB より大きいオブジェクトのみです。1 MiB 未満のオブジェクトは Standard にとどまります。"
+    c: "Auto-Tiering は Standard 階層で作成されたバケットでのみサポートされており、Archive バケットではサポートされていません。"

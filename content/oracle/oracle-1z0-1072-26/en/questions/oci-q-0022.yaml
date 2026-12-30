@@ -1,0 +1,34 @@
+id: oci-q-0022
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A public subnet uses the VCN Default Security List, which allows stateful TCP port 22 ingress from 0.0.0.0/0. An administrator attaches a custom NSG to a new Compute VNIC in that subnet that only permits HTTPS port 443, expecting SSH to be blocked for that instance.
+question: >
+  Why can external hosts still connect to TCP port 22 on that instance?
+options:
+  - { id: a, text: "Security Lists always override NSGs when ports conflict" }
+  - { id: b, text: "NSGs only filter egress traffic and ignore ingress connections" }
+  - { id: c, text: "TCP port 22 is permanently open on every public subnet VNIC in OCI" }
+  - { id: d, text: "OCI evaluates the union of all Security Lists on the subnet and all NSGs on the VNIC" }
+answer: [d]
+explanation:
+  correct: >
+    For any VNIC, OCI evaluates the union of all rules across its subnet's Security Lists and its assigned NSGs. Because the Default Security List still allows TCP 22 from 0.0.0.0/0, an NSG without SSH cannot block it; the broad Security List rule must be removed.
+  wrong:
+    a: "Neither overrides the other; instead, any matching allow rule in either a Security List or an NSG permits the packet."
+    b: "NSGs filter both ingress and egress traffic at the VNIC level."
+    c: "SSH is only open because of the starter rule in the Default Security List, which can be removed or replaced."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/securitylists.htm
+    title: "Security Lists (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Security Lists"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

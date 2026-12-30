@@ -1,0 +1,39 @@
+id: oci-q-0048
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compute instances running across AD-1, AD-2, and AD-3 in the same VCN need concurrent read/write POSIX filesystem access to shared web assets. Security requires mapping client root users (`UID 0`) from subnet `10.0.20.0/24` to anonymous `UID 65534` on the NFS export."
+question: "How should you configure OCI File Storage for this deployment?"
+options:
+  - id: a
+    text: "Create one file system and one mount target, then configure an export option for 10.0.20.0/24 with READ_WRITE access and identitySquash set to ROOT"
+  - id: b
+    text: "Create three separate file systems (one per AD) because instances in AD-2 and AD-3 cannot mount a mount target in AD-1"
+  - id: c
+    text: "Create an export option with identitySquash set to ALL and READ_ONLY access so non-root application users keep their original UIDs"
+  - id: d
+    text: "Deploy a multi-attach read/write Block Volume formatted with ext4 across all three ADs without using a mount target"
+answer: [a]
+explanation:
+  correct: "A single OCI File Storage mount target and file system can be mounted concurrently over the VCN by instances in all availability domains of the region, and `identitySquash: ROOT` maps client UID 0 to anonymous UID 65534 while preserving regular user UIDs."
+  wrong:
+    b: "Instances across all ADs in a VCN can mount a single mount target; separate per-AD file systems are unnecessary for shared access."
+    c: "Setting `identitySquash` to `ALL` squashes all user UIDs (not just root), and `READ_ONLY` blocks required application writes."
+    d: "Block volumes cannot attach across availability domains and cannot use standard ext4 safely for concurrent multi-host writes."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/File/Concepts/filestorageoverview.htm
+    title: "Overview of File Storage (Oracle)"
+    checked: 2026-12-30
+    expect: ["Overview of File Storage"]
+  - url: https://docs.oracle.com/iaas/Content/File/Tasks/exportoptions.htm
+    title: "Working with NFS Exports and Export Options (Oracle)"
+    checked: 2026-12-30
+    expect: ["Working with NFS Exports and Export Options"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,38 @@
+id: oci-q-0025
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A primary workload VCN (10.10.0.0/16) in eu-frankfurt-1 must replicate database
+  logs over private IP addresses to a disaster recovery VCN (10.40.0.0/16) in
+  uk-london-1 without sending packets across the public internet.
+question: >
+  Which OCI connectivity setup establishes private cross-region VCN peering?
+options:
+  - { id: a, text: "Create a Local Peering Gateway in each VCN and connect them directly" }
+  - { id: b, text: "Route both VCNs through a NAT Gateway using reserved public IPs" }
+  - { id: c, text: "Attach a DRG to each VCN, create Remote Peering Connections (RPCs), and connect the RPCs" }
+  - { id: d, text: "Create a Service Gateway in Frankfurt targeting the London VCN CIDR" }
+answer: [c]
+explanation:
+  correct: >
+    Remote VCN peering uses a Dynamic Routing Gateway (DRG) in each region with
+    paired Remote Peering Connections (RPCs) so VCNs in different regions communicate
+    privately over Oracle's global backbone.
+  wrong:
+    a: "Local Peering Gateways only connect VCNs inside the same OCI region."
+    b: "NAT Gateways route outbound traffic over the public internet rather than private cross-region VCN links."
+    d: "Service Gateways connect to Oracle Services Network endpoints within the same region, not to VCNs in another region."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/remoteVCNpeering.htm
+    title: "Remote VCN Peering using a Legacy DRG (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Remote VCN Peering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

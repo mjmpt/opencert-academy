@@ -1,0 +1,34 @@
+id: oci-q-0031
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A VCN (10.20.0.0/16) connects to an on-premises data center over FastConnect. Instances inside the VCN must resolve corp.internal records hosted on an on-premises DNS server (192.168.5.53), and on-premises workstations must resolve app.oci.internal records stored in an OCI Private DNS zone.
+question: >
+  Which endpoints must be created on the VCN's Private DNS Resolver to support bidirectional hybrid DNS resolution?
+options:
+  - { id: a, text: "Two forwarding endpoints, one targeting 192.168.5.53 and one targeting 0.0.0.0/0" }
+  - { id: b, text: "Two listening endpoints, one in a public subnet and one in a private subnet" }
+  - { id: c, text: "A public DNS primary zone with an ALIAS record pointing to the FastConnect circuit" }
+  - { id: d, text: "A forwarding endpoint with a rule for corp.internal and a listening endpoint to answer on-premises queries for oci.internal" }
+answer: [d]
+explanation:
+  correct: >
+    A forwarding endpoint paired with a forwarding rule sends outbound VCN DNS queries for corp.internal to 192.168.5.53, while a listening endpoint accepts inbound DNS queries from on-premises servers for OCI private zones.
+  wrong:
+    a: "Forwarding endpoints only handle outbound queries from the VCN and cannot receive inbound queries from on-premises resolvers."
+    b: "Listening endpoints only receive inbound queries; they cannot forward outbound VCN queries to external DNS servers."
+    c: "Public DNS zones expose records on the public internet and cannot resolve private VCN records over FastConnect."
+sources:
+  - url: https://docs.oracle.com/en-us/iaas/Content/DNS/Tasks/privatedns.htm
+    title: "Private DNS (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Private DNS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

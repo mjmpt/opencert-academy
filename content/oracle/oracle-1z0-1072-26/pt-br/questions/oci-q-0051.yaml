@@ -1,0 +1,19 @@
+id: oci-q-0051
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma empresa de saúde usa seu domínio de identidade Default na OCI para funcionários internos federados por meio de SSO SAML corporativo. A equipe de segurança agora precisa integrar 25 auditores terceirizados externos que devem autenticar com credenciais locais da OCI, seguir regras mais rigorosas de expiração de senha e ser gerenciados por um administrador de terceirizados dedicado sem expor as configurações da força de trabalho interna.
+question: >
+  Qual design de OCI IAM atende a esses requisitos com o mínimo de acoplamento operacional?
+options:
+  - { id: a, text: "Criar uma tenancy separada em uma região secundária exclusivamente para contas de usuário de auditores externos" }
+  - { id: b, text: "Criar um domínio de identidade personalizado separado dentro de um compartimento dedicado para os auditores externos" }
+  - { id: c, text: "Anexar uma política de IAM diretamente a cada conta de usuário de auditor externo dentro do domínio de identidade Default" }
+  - { id: d, text: "Implantar uma security list de Virtual Cloud Network restringindo logins no domínio Default aos IPs dos auditores" }
+explanation:
+  correct: >
+    Cada domínio de identidade é um contêiner independente para usuários, grupos, políticas de login, políticas de senha e configurações de federação. Criar um domínio de identidade personalizado em um compartimento dedicado isola as regras de autenticação dos terceirizados e permite delegar a administração do domínio a um administrador de terceirizados.
+  wrong:
+    a: "Provisionar uma segunda tenancy cria um limite separado de faturamento e recursos quando apenas uma população de identidades isolada é necessária."
+    c: "Políticas de OCI IAM não podem ser anexadas diretamente a usuários individuais; políticas concedem permissões apenas a grupos ou grupos dinâmicos."
+    d: "Security lists de VCN filtram tráfego de pacotes dentro de uma rede virtual, não políticas de autenticação em um domínio de identidade."

@@ -1,0 +1,25 @@
+id: oci-q-0049
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um desenvolvedor exclui 600 GB de artefatos antigos de compilação de uma montagem do OCI
+  File Storage e verifica a Console da OCI vinte minutos depois. A métrica `meteredBytes`
+  ainda reflete os 600 GB completos, e o desenvolvedor também quer uma cópia gravável de QA
+  do sistema de arquivos restante sem afetar a produção.
+question: >
+  Por que `meteredBytes` não caiu imediatamente e como o desenvolvedor deve criar a cópia
+  gravável de QA?
+options:
+  - { id: a, text: "O File Storage cobra pela capacidade pré-provisionada em vez dos bytes consumidos; reduza o file system manualmente e restaure um backup para QA" }
+  - { id: b, text: "meteredBytes atualiza de forma assíncrona em ciclo horário e retém blocos referenciados por snapshots existentes; crie um File System Clone a partir de um snapshot para a cópia gravável de QA" }
+  - { id: c, text: "Arquivos excluídos vão permanentemente para a pasta somente leitura .snapshot até que `rm -rf .snapshot` seja executado de um cliente NFS, e copie arquivos via rsync para QA" }
+  - { id: d, text: "meteredBytes diminui apenas quando o mount target é excluído e recriado; desanexe o mount target primeiro e exporte o diretório raiz como somente leitura para QA" }
+explanation:
+  correct: >
+    `meteredBytes` atualiza de forma assíncrona em ciclo horário e inclui blocos ainda presos
+    por snapshots copy-on-write existentes; clonar um snapshot cria um file system gravável
+    instantâneo no mesmo AD que cobra apenas pelos blocos recém-divergentes.
+  wrong:
+    a: "O File Storage cobra com base em `meteredBytes` efetivamente consumidos, não capacidade fixa pré-provisionada, e não possui comando manual de redução."
+    c: "O diretório `.snapshot` é estritamente somente leitura a partir de clientes NFS (`rm -rf .snapshot` falha); snapshots precisam ser excluídos via Console, API ou CLI da OCI ou expirar por política."
+    d: "Excluir um mount target não exclui snapshots nem zera `meteredBytes`, e uma exportação somente leitura não fornece um ambiente gravável de QA."

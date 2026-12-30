@@ -1,0 +1,38 @@
+id: oci-q-0038
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  A security audit requires that a VM's new 4 TB block volume encrypt data at rest using a master key managed by the customer's security team, and encrypt data moving over the network between the VM and storage servers.
+question: >
+  Which configuration meets both requirements?
+options:
+  - { id: a, text: "Enable AES-256 encryption at rest in the volume backup policy because live block volumes store unencrypted blocks until backed up" }
+  - { id: b, text: "Disable Oracle default encryption at rest on the volume, then run dm-crypt inside the Linux guest OS to encrypt both disk and network traffic" }
+  - { id: c, text: "Use Oracle-managed encryption keys at rest because OCI Vault keys apply only to Object Storage buckets and not Block Volume" }
+  - { id: d, text: "Create the volume with an OCI Vault master encryption key (--kms-key-id) and enable paravirtualized in-transit encryption when attaching it to the VM" }
+answer: [d]
+explanation:
+  correct: >
+    Assigning an OCI Vault master key (--kms-key-id) provides customer-managed AES-256 encryption at rest, and enabling in-transit encryption on the VM's paravirtualized attachment encrypts data between the compute host and Block Volume storage servers.
+  wrong:
+    a: "Every block volume, boot volume, and backup is always encrypted at rest by default with AES-256."
+    b: "Block Volume encryption at rest is mandatory and cannot be disabled; moreover, guest dm-crypt does not replace Vault key lifecycle control or platform in-transit encryption."
+    c: "OCI Block Volume natively supports customer-managed master encryption keys stored in OCI Vault."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/overview.htm
+    title: "Overview of Block Volume (Oracle)"
+    checked: 2026-12-30
+    expect: ["Overview of Block Volume"]
+  - url: https://docs.oracle.com/iaas/Content/Block/Tasks/attachingavolume.htm
+    title: "Attaching a Block Volume to an Instance (Oracle)"
+    checked: 2026-12-30
+    expect: ["Attaching a Block Volume to an Instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

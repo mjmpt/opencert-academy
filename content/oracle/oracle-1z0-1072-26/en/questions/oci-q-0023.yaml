@@ -1,0 +1,34 @@
+id: oci-q-0023
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  A legacy clustered service runs on two Compute instances in the same private subnet and relies on a single floating virtual IP (VIP) address (10.20.4.50) for automatic failover when the active node crashes.
+question: >
+  Which OCI IP feature supports moving 10.20.4.50 dynamically between the two instances' VNICs in the same subnet?
+options:
+  - { id: a, text: "Assign 10.20.4.50 as a secondary private IP address that can be reassigned between VNICs" }
+  - { id: b, text: "Attach an ephemeral public IP to the standby VNIC with the same private address" }
+  - { id: c, text: "Configure a Service Gateway to map 10.20.4.50 to both instances simultaneously" }
+  - { id: d, text: "Move the primary private IP address from the failed VNIC to the standby VNIC" }
+answer: [a]
+explanation:
+  correct: >
+    A secondary private IP address is decoupled from the lifecycle of a single VNIC and can be unassigned and reassigned via API or CLI to another VNIC inside the same subnet during cluster failover.
+  wrong:
+    b: "Ephemeral public IPs cannot be assigned to secondary private IPs or moved between VNICs, and private subnets forbid public IPs."
+    c: "A Service Gateway routes VCN traffic to Oracle Services Network endpoints, not intra-subnet VIP failover."
+    d: "A VNIC's primary private IP is permanently tied to that VNIC for its lifetime and cannot be moved."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/managingIPaddresses.htm
+    title: "Private IP Addresses (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Private IP Addresses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

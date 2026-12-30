@@ -1,0 +1,34 @@
+id: oci-q-0028
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A media company has a 10 Gbps OCI FastConnect circuit through a partner and needs on-premises render nodes to upload large datasets directly to OCI Object Storage over the FastConnect link without routing traffic through a VCN or traversing the public internet.
+question: >
+  Which FastConnect virtual circuit type meets this requirement directly?
+options:
+  - { id: a, text: "A Private Peering virtual circuit attached directly to a Service Gateway" }
+  - { id: b, text: "A Public Peering virtual circuit advertising owned public IP prefixes over BGP" }
+  - { id: c, text: "A Site-to-Site VPN connection running over an Internet Gateway" }
+  - { id: d, text: "A Local Peering Gateway connected to the FastConnect physical port" }
+answer: [b]
+explanation:
+  correct: >
+    A FastConnect Public Peering virtual circuit provides dedicated private-link connectivity directly to public OCI services such as Object Storage without passing through a DRG or VCN.
+  wrong:
+    a: "Private Peering virtual circuits attach to a DRG to reach VCN private IPs, not directly to a Service Gateway without a hub VCN."
+    c: "Site-to-Site VPN over an Internet Gateway traverses the public internet rather than the dedicated FastConnect circuit."
+    d: "Local Peering Gateways connect two VCNs in the same region and do not terminate FastConnect circuits."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Concepts/fastconnectoverview.htm
+    title: "FastConnect Overview (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["FastConnect Overview"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

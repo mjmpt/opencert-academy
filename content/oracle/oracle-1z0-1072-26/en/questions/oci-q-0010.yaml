@@ -1,0 +1,40 @@
+id: oci-q-0010
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An enterprise is migrating a legacy Linux VM exported as a VMDK file from an on-premises
+  hypervisor using Bring Your Own Image (BYOI). The legacy OS kernel lacks built-in
+  paravirtualized `virtio` drivers, so booting it directly on an AMD flexible shape fails,
+  yet the team wants full paravirtualized disk and network performance in production.
+question: >
+  Which migration sequence achieves full paravirtualized performance in OCI?
+options:
+  - { id: a, text: "Upload the VMDK to Object Storage, import it in Emulated mode, install paravirtualized drivers inside the guest OS, create a custom image, and edit its capabilities to Paravirtualized mode" }
+  - { id: b, text: "Import the VMDK directly in Paravirtualized mode and enable the Oracle Cloud Agent VirtIO plugin from the Console" }
+  - { id: c, text: "Convert the VMDK to a custom block volume backup and attach it directly to a VM.Standard.A1.Flex instance" }
+  - { id: d, text: "Export the VMDK using OCI format and enable IMDSv2 so OCI injects kernel drivers during cloud-init" }
+answer: [a]
+explanation:
+  correct: >
+    Legacy OS images without virtio drivers can be uploaded to Object Storage and imported
+    in Emulated mode first. Once booted, you install the required paravirtualized drivers,
+    capture a custom image, and update the image capabilities to Paravirtualized mode for
+    higher I/O performance and broader shape support.
+  wrong:
+    b: Oracle Cloud Agent runs in user space and cannot inject missing kernel storage drivers required during early boot in Paravirtualized mode.
+    c: x86 VMDK images cannot boot on Arm-based VM.Standard.A1.Flex shapes, and block backups cannot bypass missing OS drivers.
+    d: IMDSv2 serves read-only instance metadata; it does not install hypervisor kernel drivers.
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Tasks/imageimportexport.htm
+    title: "Importing and Exporting Custom Images (Oracle)"
+    checked: 2026-12-30
+    expect: ["Importing and Exporting Custom Images"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

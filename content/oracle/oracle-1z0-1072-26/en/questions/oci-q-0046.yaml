@@ -1,0 +1,39 @@
+id: oci-q-0046
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal compliance team requires that financial ledger objects uploaded to a private OCI Object Storage bucket remain impossible to modify or delete for five years, even by a compromised tenancy administrator account. Meanwhile, an external auditor without an OCI account needs 48-hour read-only access to one prefix."
+question: "Which two Object Storage features meet both requirements?"
+options:
+  - id: a
+    text: "Enable Object Versioning for five-year immutability and set the bucket public-access-type to ObjectRead for the auditor"
+  - id: b
+    text: "Configure a locked five-year time-bound Retention Rule for WORM protection and issue a prefix-scoped read-only Pre-Authenticated Request (PAR) expiring in 48 hours"
+  - id: c
+    text: "Configure a five-year Object Lifecycle Management Archive rule and share an OCI Vault master key URL with the auditor"
+  - id: d
+    text: "Enable Auto-Tiering on the bucket to lock writes and create an indefinite Retention Rule scoped only to the external auditor"
+answer: [b]
+explanation:
+  correct: "A locked time-bound Retention Rule enforces WORM immutability that blocks even tenancy administrators after the 14-day lock delay, and a prefix-scoped PAR grants temporary read-only access without IAM credentials or making the bucket public."
+  wrong:
+    a: "Object Versioning still allows privileged users to delete specific version IDs, and making a bucket public exposes all objects rather than one prefix for 48 hours."
+    c: "Lifecycle rules can be edited or deleted by administrators, and Vault keys do not grant bucket HTTP read access."
+    d: "Auto-Tiering moves objects between Standard and Infrequent Access without blocking deletes, and retention rules protect bucket objects rather than authenticating external readers."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usingretentionrules.htm
+    title: "Object Storage Data Retention Rules (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Data Retention Rules"]
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usingpreauthenticatedrequests.htm
+    title: "Object Storage Pre-Authenticated Requests (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Pre-Authenticated Requests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

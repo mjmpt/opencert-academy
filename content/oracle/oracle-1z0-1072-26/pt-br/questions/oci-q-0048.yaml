@@ -1,0 +1,25 @@
+id: oci-q-0048
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Instâncias de computação executando em AD-1, AD-2 e AD-3 na mesma VCN precisam de acesso
+  simultâneo leitura/gravação de sistema de arquivos POSIX a ativos web compartilhados. A
+  segurança exige mapear usuários root clientes (`UID 0`) da sub-rede `10.0.20.0/24` para o
+  `UID 65534` anônimo na exportação NFS.
+question: >
+  Como você deve configurar o OCI File Storage para essa implantação?
+options:
+  - { id: a, text: "Criar um file system e um mount target e configurar uma export option para 10.0.20.0/24 com acesso READ_WRITE e identitySquash definido como ROOT" }
+  - { id: b, text: "Criar três file systems separados (um por AD) porque instâncias em AD-2 e AD-3 não conseguem montar um mount target no AD-1" }
+  - { id: c, text: "Criar uma export option com identitySquash definido como ALL e acesso READ_ONLY para que usuários não-root da aplicação mantenham seus UIDs originais" }
+  - { id: d, text: "Implantar um Block Volume multi-attach leitura/gravação formatado com ext4 em todos os três ADs sem usar um mount target" }
+explanation:
+  correct: >
+    Um único mount target e file system do OCI File Storage pode ser montado simultaneamente
+    pela VCN por instâncias em todos os availability domains da região, e `identitySquash:
+    ROOT` mapeia o UID 0 do cliente para o UID anônimo 65534 preservando UIDs de usuários
+    comuns.
+  wrong:
+    b: "Instâncias em todos os ADs de uma VCN conseguem montar um único mount target; file systems separados por AD são desnecessários para acesso compartilhado."
+    c: "Definir `identitySquash` como `ALL` reduz os UIDs de todos os usuários (não apenas root), e `READ_ONLY` bloqueia as gravações exigidas pela aplicação."
+    d: "Block volumes não podem ser anexados entre availability domains e não podem usar ext4 padrão com segurança para gravações simultâneas de vários hosts."

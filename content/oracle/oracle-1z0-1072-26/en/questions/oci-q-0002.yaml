@@ -1,0 +1,40 @@
+id: oci-q-0002
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A financial services team must deploy six separate Linux virtual machines for an
+  internal settlement system. Regulatory policy prohibits sharing underlying physical
+  server hardware with any other OCI customer tenancy, while the operations team still
+  wants Oracle to manage the hypervisor and VM lifecycle.
+question: >
+  Which OCI Compute option satisfies both the single-tenant hardware rule and the
+  managed VM requirement?
+options:
+  - { id: a, text: "Launch standard VM.Standard.E5.Flex instances with a capacity reservation" }
+  - { id: b, text: "Provision a Bare Metal instance and deploy the six VMs directly on Oracle's hypervisor" }
+  - { id: c, text: "Create a Dedicated Virtual Machine Host and launch the six VM instances onto it" }
+  - { id: d, text: "Deploy preemptible VM instances inside a single fault domain" }
+answer: [c]
+explanation:
+  correct: >
+    A Dedicated Virtual Machine Host (DVMH) allocates a single-tenant physical server
+    solely to your tenancy while Oracle manages the hypervisor so you can run multiple
+    isolated VM instances on that dedicated host.
+  wrong:
+    a: Capacity reservations hold capacity on shared multi-tenant physical infrastructure rather than providing single-tenant physical hosts.
+    b: Bare metal instances have no Oracle-managed hypervisor; you would have to install and manage your own hypervisor.
+    d: Preemptible instances run on shared spare capacity and cannot guarantee physical host isolation or uninterrupted uptime.
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Concepts/dedicatedvmhosts.htm
+    title: "Dedicated Virtual Machine Hosts (Oracle)"
+    checked: 2026-12-30
+    expect: ["Dedicated Virtual Machine Hosts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

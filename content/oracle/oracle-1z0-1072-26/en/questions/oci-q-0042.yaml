@@ -1,0 +1,34 @@
+id: oci-q-0042
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: >
+  An architect configured cross-region Block Volume Replication from US East (Ashburn) to US West (Phoenix) for an 8 TB database volume. During a DR drill in Phoenix, the team activated the replica to attach and test writes on a standby instance.
+question: >
+  What is true about the activated volume in Phoenix and its replication relationship with Ashburn?
+options:
+  - { id: a, text: "Activating the replica creates a standalone writable volume in Phoenix and breaks ongoing replication from Ashburn until re-configured" }
+  - { id: b, text: "The activated volume remains continuously updated from Ashburn while also accepting local test writes in Phoenix" }
+  - { id: c, text: "The activated volume is strictly read-only in Phoenix and cannot accept test writes without first restoring a backup" }
+  - { id: d, text: "Activating the replica automatically reverses replication from Phoenix back to Ashburn without modifying the primary volume" }
+answer: [a]
+explanation:
+  correct: >
+    Activating a block volume replica promotes it into an independent, attachable, writable volume in the destination AD/region and stops updates from the source replica link; re-establishing DR requires configuring replication again.
+  wrong:
+    b: "A volume cannot simultaneously accept independent local writes and continuous asynchronous block replication from Ashburn."
+    c: "Before activation, a replica is unattachable; activating it specifically makes it a standalone writable block volume."
+    d: "Replication does not reverse automatically upon activation; reverse replication must be explicitly configured when failing back."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/volumereplication.htm
+    title: "Block Volume Replication (Oracle)"
+    checked: 2026-12-30
+    expect: ["Block Volume Replication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

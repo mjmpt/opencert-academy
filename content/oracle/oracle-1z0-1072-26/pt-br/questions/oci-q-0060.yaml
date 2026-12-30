@@ -1,0 +1,19 @@
+id: oci-q-0060
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma OCI Function sem servidor implantada no compartimento `ServerlessProd` precisa ler objetos de um bucket do Object Storage sem incorporar credenciais de usuário na configuração da função ou em imagens de contêiner.
+question: >
+  Qual regra de correspondência de grupo dinâmico seleciona as OCI Functions em `ServerlessProd` para que possam autenticar como resource principals?
+options:
+  - { id: a, text: "Any {user.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: b, text: "All {instance.type = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: c, text: "All {resource.type = 'fnfunc', resource.compartment.id = '<ServerlessProd_OCID>'}" }
+  - { id: d, text: "All {resource.networkSource = 'fnfunc', instance.compartment.id = '<ServerlessProd_OCID>'}" }
+explanation:
+  correct: >
+    Serviços da OCI que não são Compute atuando como resource principals usam `resource.type` e `resource.compartment.id` nas regras de correspondência de grupos dinâmicos. As OCI Functions usam o tipo de recurso `'fnfunc'`.
+  wrong:
+    a: "Grupos dinâmicos não oferecem suporte a `user.type`, e usar `Any` admitiria todos os tipos de recursos em `ServerlessProd`."
+    b: "Os atributos `instance.*` aplicam-se a instâncias Compute (`instance.id`, `instance.compartment.id`), não a OCI Functions."
+    d: "Não existe atributo `resource.networkSource` na sintaxe de regras de correspondência de grupos dinâmicos."

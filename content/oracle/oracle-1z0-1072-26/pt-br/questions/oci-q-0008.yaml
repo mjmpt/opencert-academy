@@ -1,0 +1,19 @@
+id: oci-q-0008
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um portal corporativo de treinamentos executa em um instance pool da OCI com seis VMs usadas apenas entre 07:00 e 19:00 UTC em dias úteis. A gerência deseja que as instâncias sejam paradas todas as noites e iniciadas a cada manhã de dia útil preservando seu estado local em disco, e também deseja proteção contra picos diurnos caso a CPU ultrapasse 80 por cento.
+question: >
+  Qual configuração de autoscaling atende a ambos os requisitos?
+options:
+  - { id: a, text: "Substituir o instance pool por uma capacity reservation que liga e desliga instâncias automaticamente" }
+  - { id: b, text: "Usar autoscaling baseado em métricas com cooldown de 60 segundos e definir o tamanho mínimo do pool como zero durante a noite" }
+  - { id: c, text: "Configurar autoscaling baseado em agendamento usando o fuso horário local do navegador e um cooldown de CPU de 60 segundos" }
+  - { id: d, text: "Anexar uma configuração de autoscaling com políticas de estado de ciclo de vida baseadas em agendamento (Quartz cron em UTC) para Stop/Start e uma política baseada em métricas (cooldown mínimo de 300 segundos) para picos de CPU" }
+explanation:
+  correct: >
+    As configurações de autoscaling da OCI suportam tanto políticas baseadas em agendamento (usando expressões Quartz cron em UTC para executar ações de ciclo de vida Start e Stop no pool) quanto políticas baseadas em métricas (limites de CPU ou memória com cooldown mínimo de 300 segundos).
+  wrong:
+    a: "Capacity reservations reservam capacidade física em um AD; elas não iniciam, param nem escalam instâncias automaticamente."
+    b: "O autoscaling baseado em métricas tem cooldown mínimo de 300 segundos, não 60 segundos, e escalar para zero encerra instâncias em vez de pará-las."
+    c: "O autoscaling baseado em agendamento avalia expressões Quartz cron em UTC, e o cooldown baseado em métricas não pode ser definido abaixo de 300 segundos."

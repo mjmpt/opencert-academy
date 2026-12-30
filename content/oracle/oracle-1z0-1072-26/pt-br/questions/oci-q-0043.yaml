@@ -1,0 +1,24 @@
+id: oci-q-0043
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um hospital armazena exames de radiologia no OCI Object Storage. Exames com mais de 45 dias
+  são acessados raramente, mas os médicos precisam de download imediato sem espera de
+  restauração quando ocorre uma consulta, e os registros são mantidos por pelo menos 120 dias.
+question: >
+  Qual tier do Object Storage atende ao requisito de acesso imediato reduzindo o custo de
+  armazenamento em comparação com o Standard?
+options:
+  - { id: a, text: "Tier Archive, porque objetos restaurados ficam imediatamente disponíveis para download em segundos após qualquer requisição GET" }
+  - { id: b, text: "Tier Lower Cost do Block Volume a 0 VPUs/GB, porque ele se anexa diretamente a buckets do Object Storage" }
+  - { id: c, text: "Tier Infrequent Access, porque os objetos permanecem imediatamente legíveis sem restauração enquanto reduzem o custo de armazenamento para dados mantidos por pelo menos 31 dias" }
+  - { id: d, text: "Tier Standard com uma regra diária de Object Lifecycle Management que exclui objetos após 31 dias" }
+explanation:
+  correct: >
+    O Infrequent Access reduz o custo de armazenamento em comparação com o Standard para
+    dados mantidos por pelo menos 31 dias enquanto mantém os objetos online para recuperação
+    GET imediata (com uma cobrança de recuperação por GiB).
+  wrong:
+    a: "Objetos do Archive ficam offline e exigem uma requisição explícita de restauração que leva até 1 hora antes de poderem ser baixados."
+    b: "Lower Cost (0 VPUs/GB) é um tier de desempenho do Block Volume, não um tier do Object Storage."
+    d: "Excluir objetos após 31 dias viola o requisito de retenção clínica de 120 dias e mantém os dados no Standard."

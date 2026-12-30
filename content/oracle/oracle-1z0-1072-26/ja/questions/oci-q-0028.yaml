@@ -1,0 +1,22 @@
+id: oci-q-0028
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  あるメディア企業はパートナー経由で 10 Gbps の OCI FastConnect 回線を契約しており、
+  VCN を経由せず、かつパブリックインターネットを通過せずに、FastConnect リンク経由で
+  オンプレミスのレンダーノードから OCI Object Storage へ直接大規模データセットをアップロードする必要があります。
+question: >
+  この要件を直接満たす FastConnect 仮想回線タイプはどれですか。
+options:
+  - { id: a, text: "Service Gateway に直接アタッチされたプライベートピアリング仮想回線" }
+  - { id: b, text: "所有しているパブリック IP プレフィックスを BGP 経由で広報するパブリックピアリング仮想回線" }
+  - { id: c, text: "Internet Gateway 経由で実行される Site-to-Site VPN 接続" }
+  - { id: d, text: "FastConnect の物理ポートに接続された Local Peering Gateway" }
+explanation:
+  correct: >
+    FastConnect パブリックピアリング仮想回線は、DRG や VCN を通過することなく、
+    Object Storage などのパブリック OCI サービスへ専用のプライベートリンク接続を直接提供します。
+  wrong:
+    a: "プライベートピアリング仮想回線は DRG にアタッチして VCN のプライベート IP に到達するものであり、ハブ VCN なしで Service Gateway に直接アタッチされるものではありません。"
+    c: "Internet Gateway 経由の Site-to-Site VPN は、専用の FastConnect 回線ではなくパブリックインターネットを通過します。"
+    d: "Local Peering Gateway は同一リージョン内の 2 つの VCN を接続するものであり、FastConnect 回線を終端しません。"

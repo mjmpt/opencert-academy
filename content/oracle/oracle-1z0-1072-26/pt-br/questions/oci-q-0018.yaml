@@ -1,0 +1,19 @@
+id: oci-q-0018
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Servidores de banco de dados em uma subnet privada precisam enviar backups noturnos para o OCI Object Storage na mesma região. A conformidade proíbe atribuir IPs públicos às VNICs do banco de dados e proíbe enviar tráfego de backup por um NAT Gateway ou Internet Gateway.
+question: >
+  Qual configuração de roteamento mantém o tráfego de backup do Object Storage completamente na malha de rede privada da Oracle?
+options:
+  - { id: a, text: "Criar um Internet Gateway e adicionar uma regra de egress stateful para TCP 443" }
+  - { id: b, text: "Anexar um Dynamic Routing Gateway e rotear 0.0.0.0/0 para um túnel IPSec" }
+  - { id: c, text: "Criar um Service Gateway e adicionar uma regra de rota apontando para o rótulo CIDR do serviço regional do Object Storage" }
+  - { id: d, text: "Atribuir um IP privado secundário em uma subnet pública e rotear via NAT Gateway" }
+explanation:
+  correct: >
+    Um Service Gateway fornece conectividade privada de uma VCN para serviços públicos da Oracle, como o Object Storage, pela malha de rede interna da Oracle usando um Service CIDR Label, sem atravessar a internet.
+  wrong:
+    a: "Um Internet Gateway envia tráfego pela internet pública e exige IPs públicos nas VNICs."
+    b: "Um DRG com túnel IPSec roteia tráfego para uma rede on-premises, não para o OCI Object Storage regional."
+    d: "Um NAT Gateway envia tráfego para o Object Storage pela internet pública em vez de usar o backbone privado da Oracle."

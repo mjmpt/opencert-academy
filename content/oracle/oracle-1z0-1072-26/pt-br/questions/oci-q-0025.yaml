@@ -1,0 +1,23 @@
+id: oci-q-0025
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma VCN de carga de trabalho primária (10.10.0.0/16) em eu-frankfurt-1 deve replicar
+  logs de banco de dados usando endereços IP privados para uma VCN de recuperação de desastres
+  (10.40.0.0/16) em uk-london-1 sem enviar pacotes pela internet pública.
+question: >
+  Qual configuração de conectividade da OCI estabelece peering privado entre VCNs de regiões distintas?
+options:
+  - { id: a, text: "Criar um Local Peering Gateway em cada VCN e conectá-los diretamente" }
+  - { id: b, text: "Rotear ambas as VCNs através de um NAT Gateway usando IPs públicos reservados" }
+  - { id: c, text: "Anexar um DRG a cada VCN, criar Remote Peering Connections (RPCs) e conectar as RPCs" }
+  - { id: d, text: "Criar um Service Gateway em Frankfurt apontando para o CIDR da VCN de Londres" }
+explanation:
+  correct: >
+    O Remote VCN peering usa um Dynamic Routing Gateway (DRG) em cada região com
+    Remote Peering Connections (RPCs) pareadas para que VCNs em regiões diferentes se
+    comuniquem de forma privada pelo backbone global da Oracle.
+  wrong:
+    a: "Local Peering Gateways conectam apenas VCNs dentro da mesma região da OCI."
+    b: "NAT Gateways roteiam tráfego de saída pela internet pública, e não por links privados entre VCNs de regiões diferentes."
+    d: "Service Gateways conectam a endpoints da Oracle Services Network dentro da mesma região, e não a VCNs em outra região."

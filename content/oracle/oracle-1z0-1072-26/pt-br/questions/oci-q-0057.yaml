@@ -1,0 +1,19 @@
+id: oci-q-0057
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Você criou um domínio de identidade personalizado chamado `PartnerDomain` e adicionou um grupo chamado `DataReaders` dentro dele. Quando você escreve `Allow group DataReaders to read objects in compartment SharedData`, os membros de `DataReaders` ainda recebem erros de autorização ao ler objetos.
+question: >
+  Por que a política falha em conceder acesso a `DataReaders`?
+options:
+  - { id: a, text: "Domínios de identidade personalizados exigem `dynamic-group` em vez de `group` em instruções de política de IAM" }
+  - { id: b, text: "Grupos em um domínio de identidade não padrão devem ser referenciados como `'PartnerDomain'/'DataReaders'` na instrução da política" }
+  - { id: c, text: "Políticas de IAM criadas na home region não se aplicam a domínios de identidade personalizados até serem replicadas manualmente" }
+  - { id: d, text: "Buckets do Object Storage exigem Customer Secret Keys em vez de políticas de IAM para usuários de domínios personalizados" }
+explanation:
+  correct: >
+    Sem um prefixo de domínio, uma política de OCI IAM procura o grupo no domínio de identidade Default. Para direcionar a um grupo dentro de um domínio de identidade personalizado, prefixe o nome do grupo com o nome do domínio como `'PartnerDomain'/'DataReaders'`.
+  wrong:
+    a: "A palavra-chave `dynamic-group` destina-se a principais não humanos de computação ou serviço, não a grupos de usuários humanos em domínios personalizados."
+    c: "Políticas de IAM e domínios de identidade replicam automaticamente da home region para todas as regiões assinadas."
+    d: "Customer Secret Keys são credenciais para a API compatível com S3 e ainda dependem de políticas de IAM no grupo do usuário."

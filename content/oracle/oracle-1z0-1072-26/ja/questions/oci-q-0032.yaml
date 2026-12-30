@@ -1,0 +1,25 @@
+id: oci-q-0032
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  あるグローバル SaaS プラットフォームは、eu-frankfurt-1 と us-ashburn-1 の両方で同一の
+  アプリケーションスタックを api.example.com の下でホストしています。データレジデンシー規則により、
+  ヨーロッパのユーザーは Frankfurt エンドポイントが正常である限り Frankfurt に接続し、北米の
+  ユーザーは Ashburn に接続する必要があり、いずれかのリージョンが HTTPS プローブに失敗した場合には
+  自動的にリージョン間フェイルオーバーを行う必要があります。
+question: >
+  地理的ルーティングと自動ヘルスフェイルオーバーの両方の要件を満たす OCI DNS 構成はどれですか。
+options:
+  - { id: a, text: "TTL を 86400 秒に設定したラウンドロビンの Traffic Management ASN ステアリングポリシー" }
+  - { id: b, text: "OCI Health Checks と組み合わせた Traffic Management Geolocation ステアリングポリシー" }
+  - { id: c, text: "両方のリージョンに同時にまたがる OCI Flexible Load Balancer" }
+  - { id: d, text: "パブリック DNS ゾーンにアタッチされた Private DNS フォワーディングルール" }
+explanation:
+  correct: >
+    OCI Traffic Management Geolocation ステアリングポリシーは、クライアントの地理的位置
+    (大陸、国、または州/都道府県) に基づいて DNS クエリをルーティングし、OCI Health Checks と
+    連携してエンドポイントが異常になった場合に他方のリージョンへ自動的にフェイルオーバーします。
+  wrong:
+    a: "ASN ステアリングは地理的境界ではなくネットワークの自律システム番号に一致させるものであり、24 時間の TTL はフェイルオーバーを遅延させます。"
+    c: "OCI Load Balancer は単一リージョン内で動作するものであり、Frankfurt と Ashburn に直接またがることはできません。"
+    d: "Private DNS フォワーディングルールは VCN プライベートリゾルバに属するものであり、パブリックインターネットの DNS クエリを制御しません。"

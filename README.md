@@ -69,9 +69,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 121 current courses and one retired course across 29 vendor catalogs |
-| Lessons | 14,495 including 3,884 English originals |
-| Practice questions | 41,840 across all course languages |
+| Courses | 122 current courses and one retired course across 29 vendor catalogs |
+| Lessons | 14,579 including 3,912 English originals |
+| Practice questions | 42,032 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -95,7 +95,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-200](content/microsoft/ai-200/en/intro.md), [AI-300](content/microsoft/ai-300/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-802 (Windows Server and Hyper-V)](content/microsoft/az-802/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-100](content/microsoft/sc-100/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-300](content/microsoft/sc-300/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md), [AB-900](content/microsoft/ab-900/en/intro.md), [PL-900](content/microsoft/pl-900/en/intro.md), [DP-900](content/microsoft/dp-900/en/intro.md), [DP-700](content/microsoft/dp-700/en/intro.md) |
 | NVIDIA | [NCA-AIIO](content/nvidia/nca-aiio/en/intro.md), [NCA-GENL](content/nvidia/nca-genl/en/intro.md) |
 | Nutanix | [NCA 7.5](content/nutanix/nutanix-nca/en/intro.md), [NCP-MCI 7.5](content/nutanix/nutanix-ncp-mci/en/intro.md), [NCP-US 7.5](content/nutanix/nutanix-ncp-us/en/intro.md) |
-| Oracle | [Java Foundations](content/oracle/oracle-1z0-811/en/intro.md), [Java SE 25 Developer Professional](content/oracle/oracle-1z0-831/en/intro.md) |
+| Oracle | [Cloud Infrastructure Architect Associate (1Z0-1072-26)](content/oracle/oracle-1z0-1072-26/en/intro.md), [Java Foundations](content/oracle/oracle-1z0-811/en/intro.md), [Java SE 25 Developer Professional](content/oracle/oracle-1z0-831/en/intro.md) |
 | PMI | [PMP](content/pmi/pmp/en/intro.md) |
 | PeopleCert | [ITIL Foundation (Version 5)](content/peoplecert/itil5f/en/intro.md) |
 | Python Institute | [PCAP: Certified Associate Python Programmer](content/python-institute/pcap/en/intro.md), [PCEP: Certified Entry-Level Python Programmer](content/python-institute/pcep/en/intro.md), [Certified Entry-Level Tester with Python](content/python-institute/python-pcet/en/intro.md), [Certified Professional Python Programmer Level 1](content/python-institute/python-pcpp1/en/intro.md) |

@@ -1,0 +1,26 @@
+id: oci-q-0030
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um arquiteto projeta uma Hub VCN hospedando um appliance de firewall de rede (IP privado
+  10.10.1.50) anexada a um DRG juntamente com a Spoke-VCN (10.20.0.0/16) e um
+  virtual circuit FastConnect (on-premises 192.168.0.0/16). O tráfego que entra na
+  Hub VCN vindo do DRG com destino à Spoke-VCN deve ser direcionado para 10.10.1.50 para
+  inspeção em vez de contornar o firewall.
+question: >
+  Onde você deve associar a regra da VCN ingress route table apontando 10.20.0.0/16
+  para o IP privado do firewall 10.10.1.50?
+options:
+  - { id: a, text: "Associar a VCN route table ao anexo DRG da Hub VCN" }
+  - { id: b, text: "Associar a VCN route table à sub-rede do firewall na Hub VCN" }
+  - { id: c, text: "Associar a VCN route table à sub-rede da Spoke-VCN" }
+  - { id: d, text: "Associar a VCN route table à porta física do FastConnect" }
+explanation:
+  correct: >
+    No transit routing em Hub VCN, associar uma VCN ingress route table ao anexo DRG da Hub VCN
+    sobrescreve o roteamento local padrão e direciona os pacotes recebidos do DRG para o IP
+    privado do appliance de firewall (com Skip Source/Destination Check habilitado na VNIC do firewall).
+  wrong:
+    b: "Associar essa regra à própria sub-rede do firewall enviaria pacotes do firewall de volta para ele mesmo, causando um loop em vez de rotear para o DRG."
+    c: "A route table de sub-rede da Spoke-VCN aponta para o seu anexo DRG, e não diretamente para um IP privado dentro da Hub VCN."
+    d: "Portas físicas do FastConnect usam BGP e anexos DRG em vez de route tables de sub-rede de VCN."

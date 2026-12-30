@@ -1,0 +1,19 @@
+id: oci-q-0028
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma empresa de mídia possui um circuito OCI FastConnect de 10 Gbps por meio de um parceiro e precisa que os nós de renderização on-premises enviem grandes conjuntos de dados diretamente para o OCI Object Storage pelo link FastConnect sem rotear o tráfego por uma VCN nem atravessar a internet pública.
+question: >
+  Qual tipo de virtual circuit do FastConnect atende diretamente a esse requisito?
+options:
+  - { id: a, text: "Um virtual circuit de Private Peering anexado diretamente a um Service Gateway" }
+  - { id: b, text: "Um virtual circuit de Public Peering anunciando prefixos IP públicos próprios via BGP" }
+  - { id: c, text: "Uma conexão Site-to-Site VPN executando sobre um Internet Gateway" }
+  - { id: d, text: "Um Local Peering Gateway conectado à porta física do FastConnect" }
+explanation:
+  correct: >
+    Um virtual circuit de FastConnect Public Peering oferece conectividade dedicada por link privado diretamente a serviços públicos da OCI, como o Object Storage, sem passar por um DRG ou uma VCN.
+  wrong:
+    a: "Virtual circuits de Private Peering se anexam a um DRG para alcançar IPs privados de VCN, e não diretamente a um Service Gateway sem uma VCN hub."
+    c: "Site-to-Site VPN sobre um Internet Gateway atravessa a internet pública em vez do circuito dedicado FastConnect."
+    d: "Local Peering Gateways conectam duas VCNs na mesma região e não terminam circuitos FastConnect."

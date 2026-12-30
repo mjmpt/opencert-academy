@@ -1,0 +1,19 @@
+id: oci-q-0055
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma tenancy tem uma hierarquia de compartimentos `Root -> Engineering -> AppProd`. Um administrador delegado que possui `manage policies in compartment AppProd` tenta criar uma política dentro de `AppProd` contendo a instrução: `Allow group AppTeam to inspect vcns in compartment Engineering`.
+question: >
+  O que acontece quando o administrador envia essa política?
+options:
+  - { id: a, text: "A política é aceita, embora a herança restrinja `AppTeam` a inspecionar apenas VCNs localizadas dentro de `AppProd`" }
+  - { id: b, text: "A política é aceita e concede automaticamente a `AppTeam` acesso de inspeção em `Engineering` e em todos os compartimentos irmãos" }
+  - { id: c, text: "A política é rejeitada porque uma política anexada a `AppProd` não pode fazer referência ao seu compartimento pai `Engineering`" }
+  - { id: d, text: "A política é rejeitada porque `inspect` não é um verbo válido para o tipo de recurso individual `vcns`" }
+explanation:
+  correct: >
+    Uma política de OCI IAM só pode especificar um compartimento em sua cláusula `in compartment` se a política estiver anexada a esse compartimento ou a um de seus ancestrais. Como `Engineering` é o pai de `AppProd`, a instrução deve ser anexada a `Engineering` ou ao root compartment.
+  wrong:
+    a: "A validação da política rejeita o local de anexo inválido no momento da criação, em vez de restringir silenciosamente seu escopo."
+    b: "A OCI bloqueia referências ascendentes de compartimento no anexo de políticas para impedir que administradores delegados de compartimentos filhos concedam acesso a compartimentos pais ou irmãos."
+    d: "Tanto `inspect` quanto `vcns` são palavras-chave válidas de verbo e tipo de recurso de política da OCI."

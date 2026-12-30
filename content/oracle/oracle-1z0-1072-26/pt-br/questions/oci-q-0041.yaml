@@ -1,0 +1,25 @@
+id: oci-q-0041
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Um banco de dados transacional crítico no AD-1 grava simultaneamente em um boot volume e
+  cinco block volumes de 4 TB (arquivos de dados, índices e redo logs). Backups individuais
+  anteriores de volume executaram com vários segundos de diferença, causando inconsistências
+  na recuperação.
+question: >
+  Como você deve configurar os backups para que todos os seis volumes capturem juntos um
+  estado consistente point-in-time e possam ser restaurados no AD-2?
+options:
+  - { id: a, text: "Converter todos os seis block volumes em um único boot volume de 20 TB porque boot volumes agrupam automaticamente discos de dados anexados" }
+  - { id: b, text: "Executar seis comandos `oci bv backup create` em paralelo em um loop de shell porque backups individuais executam de forma atômica entre volumes" }
+  - { id: c, text: "Clonar cada um dos seis volumes diretamente para o AD-2 toda noite porque clones de volume sincronizam entre availability domains" }
+  - { id: d, text: "Adicionar o boot volume e todos os cinco block volumes a um OCI Volume Group e atribuir uma política de backup ao volume group" }
+explanation:
+  correct: >
+    Um OCI Volume Group agrupa até 32 boot volumes e block volumes (até 128 TB no total) no
+    mesmo AD e realiza backups point-in-time consistentes contra falhas em todos os volumes
+    membros, que são armazenados no Object Storage e podem ser restaurados no AD-2.
+  wrong:
+    a: "Você não pode converter vários block volumes em um boot volume, e boot volumes não agrupam automaticamente outros block volumes."
+    b: "Chamadas separadas de API `oci bv backup create` executam de forma independente em horários ligeiramente diferentes e não garantem consistência contra falhas entre volumes de dados e redo logs."
+    c: "Clones de block volume são restritos ao mesmo availability domain do volume de origem e não podem ser criados diretamente no AD-2."

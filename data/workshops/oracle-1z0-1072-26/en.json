@@ -1,0 +1,137 @@
+[
+  [
+    "Shape vCPU sizing",
+    "A migration ticket requests 8 vCPUs per application node on both x86 flexible and Arm flexible OCI shapes. Set the OCPU count correctly before provisioning.",
+    [
+      [
+        "oci-q-0001",
+        "OCPU allocation",
+        "8 OCPUs on E5.Flex and 4 OCPUs on A1.Flex",
+        "4 OCPUs on E5.Flex and 8 OCPUs on A1.Flex",
+        "8 OCPUs on both E5.Flex and A1.Flex",
+        "Compare how x86 simultaneous multithreading and Arm single-thread cores map OCPUs to vCPUs.",
+        "On VM.Standard.E5.Flex each OCPU provides 2 vCPUs, whereas on VM.Standard.A1.Flex each OCPU provides 1 vCPU."
+      ]
+    ]
+  ],
+  [
+    "Boot volume recovery",
+    "An application instance fails to boot after an operating system patch in AD-1. Recover the boot volume without losing OS or application data.",
+    [
+      [
+        "oci-q-0035",
+        "Recovery sequence",
+        "Terminate the instance and delete the boot volume",
+        "Preserve the boot volume and attach it to a healthy instance in AD-1",
+        "Move the detached boot volume to AD-2 before repairing",
+        "Boot volume inspection requires keeping the disk intact inside the same availability domain.",
+        "Terminating while preserving the boot volume lets you attach it as a data volume in AD-1 to inspect and fix files."
+      ]
+    ]
+  ],
+  [
+    "Policy attachment scope",
+    "An administrator attaches a policy to AppProd that attempts to grant access in its parent compartment Engineering. Choose the expected platform behavior.",
+    [
+      [
+        "oci-q-0055",
+        "Attachment validation",
+        "Policy succeeds and propagates upward to Engineering",
+        "Policy is rejected because a child compartment policy cannot reference its parent",
+        "Policy applies to Engineering only after a 15 minute cache refresh",
+        "Policies evaluate downward from the attachment compartment, never upward.",
+        "OCI IAM rejects policies attached to AppProd that reference resources in its parent compartment Engineering."
+      ]
+    ]
+  ],
+  [
+    "Object tier and upload control",
+    "An analytics bucket needs immediate reads at lower storage cost for rarely accessed reports, plus reliable handling of 250 GB exports without orphaned multipart charges.",
+    [
+      [
+        "oci-q-0043",
+        "Storage tier",
+        "Archive tier for immediate object reads",
+        "Infrequent Access tier for immediate reads at lower storage cost",
+        "Standard tier with public bucket visibility",
+        "Choose a tier that avoids asynchronous restore delays for rarely read objects.",
+        "Infrequent Access lowers storage cost compared to Standard while keeping objects immediately readable without restore."
+      ],
+      [
+        "oci-q-0045",
+        "Large upload strategy",
+        "Single PUT request with automatic retry",
+        "Multipart uploads with a lifecycle rule to abort uncommitted parts",
+        "Pre-authenticated request with indefinite expiry",
+        "Single PUT requests have size limits and abandoned parts still consume storage.",
+        "Multipart uploads support objects up to 10 TiB and a lifecycle rule cleans up uncommitted partial uploads."
+      ]
+    ]
+  ],
+  [
+    "Contractor domain and tagging",
+    "External auditors need isolated sign-in governance without touching workforce MFA settings, and finance needs automatic creator attribution for cost tracking.",
+    [
+      [
+        "oci-q-0051",
+        "Identity isolation",
+        "Place auditors in the Default domain with a shared admin password",
+        "Create a custom identity domain in a dedicated compartment for auditors",
+        "Use a single dynamic group matching all human auditor accounts",
+        "Separate sign-on, MFA, and lifecycle policies belong in a dedicated identity boundary.",
+        "A custom identity domain isolates contractor authentication and governance from the workforce Default domain."
+      ],
+      [
+        "oci-q-0063",
+        "Cost tag automation",
+        "Free-form tag manually typed by each engineer",
+        "Cost-tracking defined tag with a compartment tag default using iam.principal.name",
+        "Network source CIDR entry matching the finance office",
+        "Free-form tags lack schema enforcement and cost-tracking flags.",
+        "A cost-tracking defined tag combined with a compartment tag default stamps the creator automatically on every resource."
+      ]
+    ]
+  ],
+  [
+    "Multi-service production rollout",
+    "A platform team updates an instance pool image, enables encrypted block storage, configures passwordless worker access, and allows private subnet calls through a Service Gateway.",
+    [
+      [
+        "oci-q-0007",
+        "Pool configuration update",
+        "All running pool instances immediately reboot onto the new image",
+        "Running instances keep the old image while newly launched instances use the new configuration",
+        "The pool terminates half of its instances automatically",
+        "Updating an instance pool configuration reference does not replace existing nodes in place.",
+        "Only newly launched instances inherit the updated configuration until you replace existing instances."
+      ],
+      [
+        "oci-q-0038",
+        "Volume encryption",
+        "Oracle-managed encryption at rest with plaintext iSCSI traffic",
+        "OCI Vault master encryption key with paravirtualized in-transit encryption",
+        "Unencrypted boot volume inside a private subnet",
+        "Customer-managed keys and encrypted host-to-volume traffic satisfy strict compliance rules.",
+        "Specifying --kms-key-id applies a customer-managed Vault key and paravirtualized in-transit encryption protects data in motion."
+      ],
+      [
+        "oci-q-0058",
+        "Instance principal auth",
+        "Store an IAM user API signing key inside the custom image",
+        "Create a dynamic group for AppWorkers and grant it manage objects via IAM policy",
+        "Attach a public IP address to the worker instance",
+        "Workloads authenticate without static credentials when matched dynamically and authorized by policy.",
+        "A dynamic group plus an Allow policy enables instance principals so workers call Object Storage without static keys."
+      ],
+      [
+        "oci-q-0061",
+        "Network source rule",
+        "Add the worker public IPv4 address to AppPerimeter",
+        "Add the AppVCN OCID paired with private CIDR 10.30.2.0/24",
+        "Replace the Service Gateway with an Internet Gateway",
+        "Private traffic over a Service Gateway carries its VCN identity and private subnet CIDR.",
+        "A virtual cloud network source matching AppVCN and 10.30.2.0/24 permits authorized private subnet calls through the Service Gateway."
+      ]
+    ]
+  ]
+]

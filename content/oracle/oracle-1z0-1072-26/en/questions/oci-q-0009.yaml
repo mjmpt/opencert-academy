@@ -1,0 +1,34 @@
+id: oci-q-0009
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A systems engineer configures a golden Oracle Linux VM with web middleware installed on the boot volume and application media assets stored on a 500 GB attached block volume mounted at `/srv/media`. The engineer creates a custom image from the instance and launches a new VM from that custom image.
+question: >
+  What happens to `/srv/media` on the newly launched instance?
+options:
+  - { id: a, text: "Custom image creation fails whenever any secondary block volume is attached to an instance" }
+  - { id: b, text: "The 500 GB block volume is cloned automatically inside the custom image and mounted at /srv/media" }
+  - { id: c, text: "The 500 GB block volume data is missing because custom images capture only the instance's boot volume" }
+  - { id: d, text: "OCI automatically moves the contents of /srv/media into Object Storage during image capture" }
+answer: [c]
+explanation:
+  correct: >
+    In OCI, creating a custom image from an instance captures only the boot volume and excludes any attached secondary block volumes. Secondary data volumes must be backed up or cloned separately and attached to the new instance.
+  wrong:
+    a: "You can capture a custom image while secondary block volumes are attached; OCI simply omits those volumes from the custom image."
+    b: "Attached block volumes are never included inside a Compute custom image."
+    d: "Custom image creation does not copy attached block volume files into Object Storage."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Compute/Tasks/managingcustomimages.htm
+    title: "Managing Custom Images (Oracle)"
+    checked: 2026-12-30
+    expect: ["Managing Custom Images"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

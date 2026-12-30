@@ -1,0 +1,16 @@
+id: oci-q-0059
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: "管理者が `Any {instance.compartment.id = 'ocid1.compartment.oc1..aaaaapp', tag.Operations.Role.value = 'secrets-client'}` というマッチングルールで動的グループ `vault-readers` を作成しました。監査の際、`Operations.Role` タグを持たない `ocid1.compartment.oc1..aaaaapp` 内の踏み台ホストが `--auth instance_principal` を使って Vault シークレットの読み取りに成功しました。"
+question: "踏み台ホストが `vault-readers` 動的グループに組み入れられたのはなぜですか。"
+options:
+  - { id: a, text: "タグキーでコスト追跡が有効になっていない限り、動的グループのマッチングルールでは定義済みタグが無視されるため" }
+  - { id: b, text: "`Any` 演算子は少なくとも 1 つの条件を満たす任意のインスタンスを許可するため、コンパートメント OCID の一致だけで十分だったため" }
+  - { id: c, text: "OCI の踏み台ホストは、テナンシルートで定義されたすべての動的グループ権限を自動的に継承するため" }
+  - { id: d, text: "`instance.compartment.id` 属性には、親コンパートメントとすべての兄弟コンパートメント内のすべてのインスタンスが含まれるため" }
+explanation:
+  correct: "`Any { ... }` を使用すると列挙された全条件にわたる論理 OR となるため、タグがなくても指定コンパートメント内のすべてのインスタンスが一致します。`Any` を `All` に変更すると、コンパートメント OCID と定義済みタグの両方の一致が必須になります。"
+  wrong:
+    a: "定義済みタグはコスト追跡が有効かどうかに関係なく動的グループのマッチングルールで機能します。"
+    c: "踏み台として動作するコンピュートインスタンスが動的グループ権限を自動的に継承することはなく、動的グループルールに一致する必要があります。"
+    d: "`instance.compartment.id` 条件は、そのコンパートメント OCID の直下にあるインスタンスにのみ一致します。"

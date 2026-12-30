@@ -1,0 +1,39 @@
+id: oci-q-0045
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A nightly backup script uploads 250 GB database dump files to OCI Object Storage over an intermittent WAN link. Single PutObject calls fail above 50 GiB, and interrupted uploads leave orphaned storage charges behind."
+question: "Which combination solves both the 250 GB upload limit and orphaned partial upload billing?"
+options:
+  - id: a
+    text: "Use multipart uploads (supporting objects up to 10 TiB across up to 10,000 parts) and configure an Object Lifecycle Management rule to ABORT uncommitted multipart uploads"
+  - id: b
+    text: "Enable Object Versioning on the bucket so failed PutObject calls automatically resume from the last committed byte offset"
+  - id: c
+    text: "Switch the bucket default storage tier to Archive because Archive raises the single PutObject size limit from 50 GiB to 10 TiB"
+  - id: d
+    text: "Create a Pre-Authenticated Request with ObjectWrite permission because PAR endpoints bypass the 50 GiB PutObject limit"
+answer: [a]
+explanation:
+  correct: "Multipart uploads split objects up to 10 TiB into parallel parts (up to 10,000 parts, max 50 GiB per part) so only failed parts retry, and an Object Lifecycle Management ABORT rule cleans up uncommitted multipart uploads automatically."
+  wrong:
+    b: "Object Versioning tracks committed object versions; it does not resume failed single-part PutObject transfers or clean up uncommitted multipart parts."
+    c: "Single PutObject is capped at 50 GiB regardless of storage tier."
+    d: "Pre-Authenticated Requests control authentication and scope, not the 50 GiB single PutObject API size cap."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usingmultipartuploads.htm
+    title: "Object Storage Multipart Uploads (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Multipart Uploads"]
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usinglifecyclepolicies.htm
+    title: "Object Storage Object Lifecycle Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Object Lifecycle Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

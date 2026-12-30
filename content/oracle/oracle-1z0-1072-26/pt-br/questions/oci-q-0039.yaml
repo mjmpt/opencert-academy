@@ -1,0 +1,26 @@
+id: oci-q-0039
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Uma carga de trabalho de análise em lote executa em um block volume Balanced (10 VPUs/GB)
+  que permanece ocioso na maior parte do mês, sofre picos imprevisíveis de E/S até níveis
+  Higher Performance por algumas horas e fica desanexado durante congelamentos de
+  desenvolvimento de duas semanas.
+question: >
+  Qual configuração do Block Volume minimiza gastos com VPU ociosa enquanto lida com picos
+  automaticamente sem scripts manuais?
+options:
+  - { id: a, text: "Definir o volume permanentemente em 0 VPUs/GB (Lower Cost) para que ele escale dinamicamente para 50.000 IOPS sempre que a demanda aumentar" }
+  - { id: b, text: "Habilitar tanto o auto-tuning PERFORMANCE_BASED (com um teto maxVpusPerGB) quanto o auto-tuning DETACHED_VOLUME no volume" }
+  - { id: c, text: "Definir o volume permanentemente em 120 VPUs/GB (Ultra High Performance) e desanexá-lo à noite sem auto-tuning" }
+  - { id: d, text: "Converter o volume em um bucket Infrequent Access do Object Storage e habilitar o Auto-Tiering" }
+explanation:
+  correct: >
+    Habilitar o auto-tuning PERFORMANCE_BASED escala as VPUs para cima dinamicamente durante
+    rajadas de E/S até o teto maxVpusPerGB configurado e reduz novamente depois, enquanto
+    DETACHED_VOLUME reduz o volume automaticamente para 0 VPUs/GB sempre que estiver
+    desanexado.
+  wrong:
+    a: "Lower Cost (0 VPUs/GB) tem limite de 3.000 IOPS sem SLA de IOPS e não escala automaticamente para cima, a menos que o auto-tuning PERFORMANCE_BASED esteja configurado."
+    c: "Manter um volume fixo em 120 VPUs/GB sem auto-tuning DETACHED_VOLUME mantém a cobrança por 120 VPUs/GB mesmo enquanto estiver desanexado ou ocioso."
+    d: "O Object Storage não expõe um dispositivo POSIX ou de bloco para cargas de trabalho de VM anexadas."

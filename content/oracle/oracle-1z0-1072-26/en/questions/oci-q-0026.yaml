@@ -1,0 +1,34 @@
+id: oci-q-0026
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: >
+  Two business units created separate VCNs in us-phoenix-1 using the default 10.0.0.0/16 CIDR block. Now they need direct private peering between both VCNs using Local Peering Gateways.
+question: >
+  What happens when the network team attempts to connect the two Local Peering Gateways?
+options:
+  - { id: a, text: "Peering fails because peered VCNs must have non-overlapping CIDR blocks" }
+  - { id: b, text: "Peering succeeds, and longest prefix match prioritizes local subnets" }
+  - { id: c, text: "Peering succeeds only if both VCNs attach to the same DRG" }
+  - { id: d, text: "OCI automatically translates the overlapping addresses with internal 1:1 NAT" }
+answer: [a]
+explanation:
+  correct: >
+    OCI rejects VCN peering between VCNs with overlapping CIDR blocks. One of the VCNs must be rebuilt or assigned non-overlapping CIDR space before local or remote peering can succeed.
+  wrong:
+    b: "OCI prevents connecting LPGs whose VCN CIDRs overlap rather than allowing ambiguous routing."
+    c: "Standard multi-VCN routing through a DRG also requires non-overlapping CIDR blocks across attached VCNs."
+    d: "LPGs do not perform automatic CIDR overlap NAT translation."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Network/Tasks/localVCNpeering.htm
+    title: "Local VCN Peering using Local Peering Gateways (Oracle Cloud Infrastructure)"
+    checked: 2026-12-30
+    expect: ["Local VCN Peering"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

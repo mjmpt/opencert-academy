@@ -1,0 +1,22 @@
+id: oci-q-0039
+exam: oracle-1z0-1072-26
+lang: ja
+scenario: >
+  バッチアナリティクスワークロードが Balanced (10 VPUs/GB) のブロックボリューム上で稼働しています。
+  このボリュームは月の大半でアイドル状態ですが、数時間だけ Higher Performance レベルまでの予測不能な I/O スパイクが発生し、
+  また 2 週間の開発凍結期間中はデタッチされます。
+question: >
+  手動スクリプトを一切使わずにスパイクへ自動対応しつつ、アイドル時の VPU コストを最小限に抑える Block Volume 構成はどれですか。
+options:
+  - { id: a, text: "需要が増加した際に動的に 50,000 IOPS までスケーリングされるよう、ボリュームを常に 0 VPUs/GB (Lower Cost) に設定する" }
+  - { id: b, text: "ボリューム上で PERFORMANCE_BASED オートチューニング (maxVpusPerGB 上限付き) と DETACHED_VOLUME オートチューニングの両方を有効にする" }
+  - { id: c, text: "ボリュームを常に 120 VPUs/GB (Ultra High Performance) に設定し、オートチューニングなしで毎晩デタッチする" }
+  - { id: d, text: "ボリュームを Infrequent Access の Object Storage バケットに変換し、Auto-Tiering を有効にする" }
+explanation:
+  correct: >
+    PERFORMANCE_BASED オートチューニングを有効にすると、I/O バースト時に設定された maxVpusPerGB 上限まで動的に VPU が引き上げられ、
+    その後引き下げられます。また DETACHED_VOLUME はデタッチされるたびに自動的にボリュームを 0 VPUs/GB に下げます。
+  wrong:
+    a: "Lower Cost (0 VPUs/GB) は IOPS SLA なしで 3,000 IOPS が上限となっており、PERFORMANCE_BASED オートチューニングが構成されていない限り自動的にスケールアップしません。"
+    c: "DETACHED_VOLUME オートチューニングなしでボリュームを 120 VPUs/GB に固定したままにすると、デタッチ中やアイドル中でも 120 VPUs/GB の課金が継続します。"
+    d: "Object Storage はアタッチされた VM ワークロード向けの POSIX またはブロックデバイスを公開しません。"

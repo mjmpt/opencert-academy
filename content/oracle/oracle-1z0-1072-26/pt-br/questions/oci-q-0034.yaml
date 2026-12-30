@@ -1,0 +1,19 @@
+id: oci-q-0034
+exam: oracle-1z0-1072-26
+lang: pt-br
+scenario: >
+  Após uma atualização de roteamento entre duas VCNs anexadas a um DRG, conexões TCP entre uma VNIC de aplicação e uma VNIC de banco de dados falham. Antes de mexer em instâncias de produção ou capturar payloads completos, o engenheiro deseja uma verificação sem pacotes que identifique exatamente a regra de rota, DRG route table ou NSG que está descartando o fluxo.
+question: >
+  Qual ferramenta do OCI Network Command Center executa essa análise de alcançabilidade no plano de controle sem enviar pacotes ao vivo?
+options:
+  - { id: a, text: "Network Path Analyzer configurado para análise de caminho bidirecional" }
+  - { id: b, text: "VCN Flow Logs habilitados na sub-rede da aplicação" }
+  - { id: c, text: "Virtual Test Access Point (VTAP) com um FLOWLOG Capture Filter" }
+  - { id: d, text: "Visualização de topologia regional do Network Visualizer" }
+explanation:
+  correct: >
+    O Network Path Analyzer avalia VCN route tables, DRG route tables, gateways, Security Lists e NSGs nos caminhos de ida e volta sem enviar tráfego ao vivo, apontando exatamente a regra de configuração que causa o descarte.
+  wrong:
+    b: "Os VCN Flow Logs registram passivamente metadados 5-tupla (ACCEPT ou REJECT) do tráfego ao vivo em vez de rastrear a configuração de roteamento em múltiplos saltos."
+    c: "VTAPs espelham pacotes ao vivo no plano de dados para um destino NLB usando um VTAP Capture Filter em vez de executar um rastreamento no plano de controle sem envio de pacotes."
+    d: "O Network Visualizer exibe um diagrama arquitetural de VCNs, DRGs e gateways, mas não rastreia alcançabilidade para um fluxo específico."

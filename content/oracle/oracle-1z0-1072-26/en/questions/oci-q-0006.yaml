@@ -1,0 +1,34 @@
+id: oci-q-0006
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  An administrator accidentally edits `/etc/fstab` on an Oracle Linux compute instance with an invalid mount entry, preventing the instance from completing its boot sequence or starting SSH. The administrator stops the instance in the Console.
+question: >
+  What is the quickest way to repair `/etc/fstab` and restore the instance without losing its OS configuration?
+options:
+  - { id: a, text: "Create a custom image from the broken instance, which strips invalid /etc/fstab lines automatically" }
+  - { id: b, text: "Terminate the instance without preserving its boot volume so OCI automatically resets /etc/fstab" }
+  - { id: c, text: "Query IMDSv2 from another instance in the same subnet to overwrite /etc/fstab remotely" }
+  - { id: d, text: "Detach the boot volume, attach it as a secondary volume to a healthy instance to fix /etc/fstab, then reattach and start the original instance" }
+answer: [d]
+explanation:
+  correct: >
+    OCI boot volumes are independent Block Volume resources that can be detached from a stopped instance, attached as a data volume to a healthy recovery instance to mount and repair /etc/fstab, and then reattached to boot the original instance.
+  wrong:
+    a: "Creating a custom image copies the boot volume's exact contents, including the broken /etc/fstab file."
+    b: "Terminating without preserving the boot volume deletes the OS disk and all local data permanently."
+    c: "IMDSv2 is read-only instance metadata scoped to the local instance and cannot modify files on another instance's disk."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Block/Concepts/bootvolumes.htm
+    title: "Working with Boot Volumes (Oracle)"
+    checked: 2026-12-30
+    expect: ["Working with Boot Volumes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -213,6 +213,9 @@ draw('jsa','JavaScript program flow and tests','amber',workstation(testRun,edito
 draw('lpi-web','HTML markup and page layout','azure',pair(208,114,1.14,browser(layout,true),128,162,.96,editor('</>')))
 draw('oracle-1z0-811','Java source and compilation','coral',windowAnd(code,editor('Java'),1.03))
 draw('oracle-1z0-831','Running Java applications on the virtual machine','navy',pair(151,115,1.03,server(3),253,136,.99,browser(terminal('java','Main'))))
+draw('oracle-1z0-1072-26','Cloud compute, virtual networking and storage architecture','coral',
+  ground+lead('M196 104 128 156M196 104 268 156')+node(196,104)+
+  at(196,72,.96,cloud(at(0,-2,.44,lock())))+at(124,158,.72,server(2))+at(272,158,.76,cylinder(3)),'')
 draw('github-foundations','Branching and committing source code','indigo',pair(123,127,1.14,folder,296,111,1.34,git),guides)
 draw('github-admin','Organization membership and repository access','slate',identity(git))
 draw('github-actions','Workflow stages and job automation','azure',windowAnd(releases(),gear,.98))

@@ -1,0 +1,38 @@
+id: oci-q-0044
+exam: oracle-1z0-1072-26
+exam_version: "validated against Oracle Cloud Infrastructure 2026"
+objective_ids: [oci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: >
+  A data engineering team stores objects ranging from 200 KB to 5 GB in a Standard bucket with unpredictable access patterns during the first 90 days, after which all objects must move to Archive for seven-year compliance storage.
+question: >
+  How should you configure tier optimization across both phases?
+options:
+  - { id: a, text: "Enable Auto-Tiering on the bucket so OCI automatically shifts objects from Standard to Infrequent Access and then to Archive after 90 days" }
+  - { id: b, text: "Enable Auto-Tiering only on objects smaller than 1 MiB because larger objects cannot be moved between Object Storage tiers" }
+  - { id: c, text: "Create the bucket in the Archive tier at launch and enable Auto-Tiering to promote frequently accessed objects back to Standard" }
+  - { id: d, text: "Enable Auto-Tiering on the bucket for Standard and Infrequent Access optimization, and add an Object Lifecycle Management rule to move objects to Archive after 90 days" }
+answer: [d]
+explanation:
+  correct: >
+    Auto-Tiering automatically transitions objects larger than 1 MiB between Standard and Infrequent Access based on access patterns, while Object Lifecycle Management rules handle moving objects into the Archive tier after 90 days.
+  wrong:
+    a: "Auto-Tiering manages only Standard and Infrequent Access; it never moves objects into Archive."
+    b: "Auto-Tiering applies only to objects larger than 1 MiB; objects smaller than 1 MiB remain in Standard."
+    c: "Auto-Tiering is supported only on buckets created in the Standard tier, not Archive buckets."
+sources:
+  - url: https://docs.oracle.com/iaas/Content/Object/Concepts/understandingstoragetiers.htm
+    title: "Object Storage Storage Tiers (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Storage Tiers"]
+  - url: https://docs.oracle.com/iaas/Content/Object/Tasks/usinglifecyclepolicies.htm
+    title: "Object Storage Object Lifecycle Management (Oracle)"
+    checked: 2026-12-30
+    expect: ["Object Storage Object Lifecycle Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
