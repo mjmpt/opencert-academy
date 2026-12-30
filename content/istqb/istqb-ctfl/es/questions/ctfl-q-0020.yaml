@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0020
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Dos microservicios de una plataforma de entrega de paquetes intercambian eventos de envío a través de un bróker de mensajería. El esquema de carga útil coincide con los mocks de pruebas unitarias, pero la integración real falla porque un servicio serializa las marcas de tiempo en milisegundos epoch mientras que el otro espera cadenas ISO 8601."
+question: "¿Qué nivel de prueba está diseñado específicamente para detectar defectos en la interacción y la interfaz entre estos dos microservicios?"
+options:
+  - { id: a, text: "Pruebas de componente" }
+  - { id: b, text: "Pruebas de aceptación de usuario" }
+  - { id: c, text: "Pruebas de integración de componentes" }
+  - { id: d, text: "Pruebas alfa" }
+answer: [c]
+explanation:
+  correct: "Las pruebas de integración de componentes se centran en las interfaces, formatos de datos, protocolos e interacciones entre componentes de software o microservicios integrados, detectando discrepancias que las pruebas unitarias aisladas con mocks pasan por alto."
+  wrong:
+    a: "Las pruebas de componente (unitarias) aíslan un único componente usando stubs o mocks, por lo que pueden escaparse contratos reales incompatibles."
+    b: "Las pruebas de aceptación de usuario validan la idoneidad empresarial de extremo a extremo desde la perspectiva del usuario final, no los contratos internos de serialización entre microservicios."
+    d: "Las pruebas alfa son pruebas de aceptación realizadas por usuarios potenciales o personal interno en las instalaciones del proveedor antes de un lanzamiento más amplio."
+sources:
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+  - url: https://docs.python.org/3/library/unittest.html
+    title: "Python unittest Framework Documentation"
+    checked: '2026-12-30'
+    expect: ["test case", "test suite"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

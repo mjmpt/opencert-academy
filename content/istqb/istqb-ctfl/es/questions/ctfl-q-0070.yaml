@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0070
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un desarrollador marca el defecto #902 como 'Corregido' tras publicar un parche para un error de redondeo en la facturación SaaS. Antes de cambiar el estado del defecto a 'Cerrado', el ingeniero de QA debe verificar el comportamiento."
+question: "¿Qué paso debe completarse con éxito en el flujo de trabajo estándar de defectos antes de cerrar el defecto #902?"
+options:
+  - { id: a, text: "Eliminar el informe de defecto original para que las métricas parezcan más limpias." }
+  - { id: b, text: "Esperar hasta la próxima auditoría financiera anual." }
+  - { id: c, text: "Superar las pruebas de confirmación en la compilación que incluye la corrección." }
+  - { id: d, text: "Devolver el ticket al propietario de producto para reescribir la historia de usuario." }
+answer: [c]
+explanation:
+  correct: "Una vez que un desarrollador corrige un defecto, las pruebas de confirmación (volver a ejecutar el escenario que fallaba en la nueva compilación) deben verificar que la corrección realmente resolvió el fallo antes de pasar el informe al estado Cerrado."
+  wrong:
+    a: "Eliminar informes de defecto corrompe el historial de auditoría y destruye los datos de análisis de tendencias."
+    b: "El cierre del defecto se produce durante el ciclo de lanzamiento una vez vuelto a probar, no un año después."
+    d: "Reescribir la historia solo corresponde si el requisito en sí era erróneo, no para una corrección de redondeo confirmada normalmente."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

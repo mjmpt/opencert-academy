@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0073
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una plataforma de salud desea verificar que puede atender 5,000 inicios de sesión simultáneos de videollamadas de telemedicina con tiempos de respuesta p95 inferiores a 400 ms, algo que los testers manuales no pueden replicar de forma práctica."
+question: "¿Qué categoría de herramientas de prueba respalda directamente este objetivo?"
+options:
+  - { id: a, text: "Herramientas de análisis estático de estilo de código (linting)" }
+  - { id: b, text: "Herramientas de pruebas no funcionales (pruebas de rendimiento y carga)" }
+  - { id: c, text: "Herramientas wiki de obtención de requisitos" }
+  - { id: d, text: "Bibliotecas de simulación (mocking) para pruebas unitarias" }
+answer: [b]
+explanation:
+  correct: "Las herramientas de pruebas no funcionales (como generadores de carga y estrés) permiten a los equipos medir el rendimiento, la escalabilidad y la fiabilidad bajo una alta concurrencia que no puede ejecutarse manualmente de forma práctica."
+  wrong:
+    a: "Los linters estáticos examinan patrones de calidad del código sin generar carga de usuarios en tiempo de ejecución."
+    c: "Las wikis facilitan la colaboración y la documentación, no la simulación de carga concurrente."
+    d: "Las bibliotecas de mocking aíslan componentes individuales en pruebas unitarias en lugar de ejercitar la concurrencia global del sistema."
+sources:
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

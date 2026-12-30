@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0072
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un equipo de API en Python integra `pytest`, `coverage.py` y GitHub Actions para que cada pull request ejecute pruebas unitarias automáticamente e informe qué líneas y ramas se ejercitaron."
+question: "¿A qué categoría de herramientas de prueba pertenecen `pytest` y `coverage.py`, y qué categoría describe a GitHub Actions?"
+options:
+  - { id: a, text: "Herramientas de ejecución de pruebas y cobertura; herramienta de pipeline CI/CD de DevOps." }
+  - { id: b, text: "Herramientas de colaboración; herramientas de revisión estática de requisitos." }
+  - { id: c, text: "Herramientas de generación de datos de prueba; escáneres de pruebas de penetración." }
+  - { id: d, text: "Herramientas de gestión de defectos; editores de hojas de cálculo." }
+answer: [a]
+explanation:
+  correct: "`pytest` ejecuta pruebas automatizadas y `coverage.py` mide la cobertura de sentencias y ramas (herramientas de ejecución de pruebas y cobertura). GitHub Actions orquesta compilaciones automatizadas, pruebas y pasos de flujo de trabajo (herramienta CI/CD de DevOps)."
+  wrong:
+    b: "Ninguna de estas herramientas es una utilidad de revisión estática de requisitos."
+    c: "Ni `pytest` ni `coverage.py` son escáneres de penetración ni generadores de datos sintéticos."
+    d: "Los sistemas de seguimiento de defectos gestionan flujos de errores, mientras que estas herramientas ejecutan pruebas, miden cobertura y automatizan pipelines."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+    title: "GitHub Actions: Building and Testing Python"
+    checked: '2026-12-30'
+    expect: ["workflow", "test"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

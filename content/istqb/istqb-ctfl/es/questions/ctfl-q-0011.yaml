@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0011
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Durante la preparación de pruebas para una actualización de compensación de pagos, un equipo vincula cada criterio de aceptación con sus condiciones de prueba derivadas, casos de prueba, scripts automatizados e informes de defectos abiertos dentro de su plataforma de seguimiento."
+question: "¿Cuál es el beneficio principal de mantener esta trazabilidad bidireccional?"
+options:
+  - { id: a, text: "Respalda el análisis de impacto cuando cambian los requisitos y hace auditable la cobertura de requisitos." }
+  - { id: b, text: "Elimina la necesidad de gestión de la configuración en los scripts de prueba." }
+  - { id: c, text: "Sustituye las técnicas de diseño de pruebas por el análisis automatizado de requisitos." }
+  - { id: d, text: "Garantiza que las pruebas unitarias se ejecuten más rápido en el pipeline de CI." }
+answer: [a]
+explanation:
+  correct: "La trazabilidad bidireccional conecta los elementos de la base de prueba con el testware y los defectos, lo que permite a los equipos evaluar la cobertura respecto a los requisitos, realizar un análisis de impacto rápido ante cambios y cumplir las necesidades de auditoría."
+  wrong:
+    b: "La gestión de la configuración sigue siendo necesaria para versionar y establecer líneas base del testware junto con el código y los requisitos."
+    c: "La trazabilidad vincula artefactos entre sí; no sustituye las técnicas sistemáticas de diseño de pruebas."
+    d: "La velocidad de ejecución en CI depende de la arquitectura de las pruebas y la eficiencia del entorno, no de los enlaces de trazabilidad."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

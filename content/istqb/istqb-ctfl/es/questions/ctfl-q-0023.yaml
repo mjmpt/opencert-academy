@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0023
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Una agencia tributaria municipal adquiere un paquete de software comercial. Antes de abonar el hito final, los auditores de la agencia verifican que la aplicación emita firmas digitales acordes con las normas legales estatales, mientras que el personal de operaciones de TI verifica los procedimientos de restauración de copias de seguridad y conmutación por error."
+question: "¿Qué dos formas de pruebas de aceptación están representadas aquí?"
+options:
+  - { id: a, text: "Pruebas beta por ciudadanos y pruebas de componente por proveedores." }
+  - { id: b, text: "Pruebas de aceptación regulatorias por auditores y pruebas de aceptación operativa por operaciones de TI." }
+  - { id: c, text: "Pruebas unitarias contractuales y pruebas de integración de sistemas." }
+  - { id: d, text: "Pruebas alfa y pruebas de regresión de mantenimiento." }
+answer: [b]
+explanation:
+  correct: "Los auditores que verifican el cumplimiento legal realizan pruebas de aceptación regulatorias. El personal de operaciones que comprueba la preparación de copias de seguridad, recuperación y conmutación por error realiza pruebas de aceptación operativa (OAT)."
+  wrong:
+    a: "Ni los auditores internos ni el personal de operaciones de TI realizando comprobaciones legales y de conmutación por error representan pruebas beta ciudadanas ni pruebas unitarias de proveedores."
+    c: "Las pruebas unitarias y de integración de sistemas ocurren antes en el ciclo de vida y no se centran en la aprobación regulatoria ni en la preparación operativa."
+    d: "Las pruebas alfa son pruebas de uso en las instalaciones del proveedor y las pruebas de mantenimiento ocurren tras el despliegue para cambios, migraciones o retiradas."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

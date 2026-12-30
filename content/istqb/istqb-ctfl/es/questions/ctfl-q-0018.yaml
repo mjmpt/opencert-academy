@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0018
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un proveedor de facturación médica decide aplicar una estrategia 'shift left' después de que repetidos fallos tardíos de integración retrasaran tres versiones consecutivas."
+question: "¿Cuáles DOS prácticas ejemplifican realmente las pruebas shift-left? Seleccione DOS."
+options:
+  - { id: a, text: "Revisar historias de usuario y especificaciones de API para comprobar su capacidad de prueba antes de iniciar el desarrollo." }
+  - { id: b, text: "Esperar hasta las pruebas de aceptación de usuario para empezar a escribir casos de prueba desde cero." }
+  - { id: c, text: "Eliminar las pruebas unitarias de los desarrolladores para que QA independiente tenga más tiempo en la congelación de versión." }
+  - { id: d, text: "Escribir pruebas automatizadas de componentes y de API en paralelo con los cambios de código durante la implementación." }
+answer: [a, d]
+explanation:
+  correct: "Shift left significa realizar las actividades de prueba antes en el SDLC, como revisar las especificaciones antes de programar y automatizar pruebas unitarias, de componentes o de API simultáneamente con la implementación."
+  wrong:
+    b: "Posponer el diseño de pruebas hasta UAT desplaza las pruebas hacia la derecha, retrasando la retroalimentación y aumentando el coste de retrabajo."
+    c: "Eliminar las pruebas unitarias suprime la detección temprana y rápida de defectos y contradice los principios de shift-left."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

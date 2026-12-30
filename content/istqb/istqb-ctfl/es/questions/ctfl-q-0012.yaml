@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0012
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una organización desarrolla tanto un juego casual de puzles como una aplicación complementaria para un monitor cardíaco implantable. La dirección pregunta por qué ambos equipos siguen procesos de prueba marcadamente distintos."
+question: "¿Cuáles DOS factores contextuales enumerados en CTFL v4.0 explican directamente por qué difieren sus procesos de prueba? Seleccione DOS."
+options:
+  - { id: a, text: "El requisito de que todo proyecto utilice niveles de prueba idénticos independientemente del riesgo del producto." }
+  - { id: b, text: "Las características del dominio de negocio, incluidas la criticidad, los riesgos identificados y las normativas legales." }
+  - { id: c, text: "Un mandato global de ISTQB que asigna duraciones fijas de sprint a los equipos de software." }
+  - { id: d, text: "Restricciones del proyecto como el presupuesto, el cronograma y la disponibilidad del equipo." }
+answer: [b, d]
+explanation:
+  correct: "CTFL v4.0 destaca factores contextuales como el dominio de negocio (criticidad, riesgos, normativas) y las restricciones del proyecto (presupuesto, tiempo, recursos) que adaptan la forma en que se lleva a cabo el proceso de pruebas."
+  wrong:
+    a: "Aplicar niveles de prueba idénticos en todas partes ignora la dependencia del contexto y las diferencias de riesgo."
+    c: "ISTQB no impone duraciones fijas de sprint ni una única cadencia de SDLC."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

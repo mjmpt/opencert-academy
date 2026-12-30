@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0048
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Una tester abre una compilación reciente de una aplicación de calendario SaaS, define una carta de prueba (charter) de 90 minutos centrada en invitaciones recurrentes durante el cambio de horario de verano y, de forma simultánea, aprende la funcionalidad, diseña comprobaciones, las ejecuta y registra hallazgos."
+question: "¿Qué técnica de prueba está practicando?"
+options:
+  - { id: a, text: "Pruebas de tabla de decisión" }
+  - { id: b, text: "Inspección formal" }
+  - { id: c, text: "Pruebas de cobertura de sentencias" }
+  - { id: d, text: "Pruebas exploratorias" }
+answer: [d]
+explanation:
+  correct: "Las pruebas exploratorias basadas en sesiones combinan diseño de pruebas, ejecución y aprendizaje de manera simultánea, guiadas por una carta de prueba con tiempo acotado que define la misión y el área de enfoque."
+  wrong:
+    a: "Las pruebas de tabla de decisión mapean sistemáticamente combinaciones de reglas de negocio en una tabla con antelación."
+    b: "Una inspección formal es una revisión estática estructurada, no una ejecución interactiva."
+    c: "La cobertura de sentencias mide líneas de código ejecutadas en pruebas de caja blanca."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

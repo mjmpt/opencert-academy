@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0019
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Tras un sprint caótico en el que tres correcciones urgentes (hotfixes) llegaron a producción, un equipo Scrum se reúne para su Retrospectiva del Sprint. Los testers comparten métricas que muestran que los entornos de prueba inestables consumieron el 40% del tiempo de verificación."
+question: "¿Cuál es el objetivo principal de analizar los problemas de pruebas durante una retrospectiva?"
+options:
+  - { id: a, text: "Identificar las causas raíz de las ineficiencias del proceso y acordar mejoras concretas para futuros sprints." }
+  - { id: b, text: "Asignar culpas individuales a los ingenieros que provocaron las correcciones urgentes." }
+  - { id: c, text: "Sustituir la Definición de Hecho (Definition of Done) por aprobaciones verbales improvisadas." }
+  - { id: d, text: "Ejecutar pruebas exploratorias de regresión en directo durante la reunión de retrospectiva." }
+answer: [a]
+explanation:
+  correct: "Las retrospectivas permiten al equipo reflexionar sobre lo que funcionó bien y lo que no, diagnosticar las causas raíz de los problemas recurrentes (como entornos inestables) y comprometerse con mejoras de proceso aplicables."
+  wrong:
+    b: "Culpar a individuos socava la seguridad psicológica e impide un aprendizaje honesto sobre las causas raíz."
+    c: "Las retrospectivas fortalecen estándares compartidos como la Definición de Hecho en lugar de descartarlos."
+    d: "Una retrospectiva es una reunión de inspección y adaptación, no una sesión de ejecución de pruebas."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/principles.html
+    title: "Principles Behind the Agile Manifesto"
+    checked: '2026-12-30'
+    expect: ["continuous delivery", "changing requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

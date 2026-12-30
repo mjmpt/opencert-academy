@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0044
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Considere este fragmento de reposición de almacén con dos decisiones: `read stock; if (stock < 10) { send_alert('low'); if (stock == 0) { block_orders(); } } log_check();`. Suponga que cada `if` tiene dos resultados de rama (Verdadero y Falso), dando 4 resultados de rama en total."
+question: "¿Cuántos casos de prueba mínimos se necesitan para lograr un 100% de cobertura de sentencias y un 100% de cobertura de ramas, respectivamente?"
+options:
+  - { id: a, text: "1 para cobertura de sentencias; 2 para cobertura de ramas." }
+  - { id: b, text: "1 para cobertura de sentencias; 3 para cobertura de ramas." }
+  - { id: c, text: "2 para cobertura de sentencias; 3 para cobertura de ramas." }
+  - { id: d, text: "3 para cobertura de sentencias; 4 para cobertura de ramas." }
+answer: [b]
+explanation:
+  correct: "Una prueba (`stock=0`) ejecuta cada sentencia (100% de cobertura de sentencias) porque se ejecutan ambos bloques `if`. Sin embargo, `stock=0` cubre solo D1-Verdadero y D2-Verdadero (2/4 = 50% de cobertura de ramas). Añadir `stock=5` (D1-Verdadero, D2-Falso) y `stock=15` (D1-Falso) cubre los 4 resultados de rama, por lo que se requieren 3 pruebas para un 100% de cobertura de ramas."
+  wrong:
+    a: "Ningún par de pruebas puede cubrir los tres caminos mutuamente excluyentes (D1-Falso, D1-Verdadero/D2-Falso y D1-Verdadero/D2-Verdadero)."
+    c: "Solo se necesita 1 prueba (`stock=0`) para lograr un 100% de cobertura de sentencias, no 2."
+    d: "Ni la cobertura de sentencias ni la de ramas necesitan 3 o 4 pruebas respectivamente; 1 y 3 son los mínimos."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

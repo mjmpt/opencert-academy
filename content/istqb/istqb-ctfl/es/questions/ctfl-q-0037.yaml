@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0037
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una API de casilleros para paquetes acepta pesos en kilogramos enteros y aplica estas reglas: menos de 1 kg se rechaza; de 1 a 5 kg usa la tarifa Pequeña; de 6 a 15 kg usa la tarifa Mediana; de 16 a 30 kg usa la tarifa Grande; más de 30 kg se rechaza."
+question: "¿Qué conjunto de entradas de prueba alcanza el 100% de cobertura de partición de equivalencia (cubriendo tanto particiones válidas como inválidas) con el número mínimo de pruebas?"
+options:
+  - { id: a, text: "3, 10, 22" }
+  - { id: b, text: "0, 3, 10, 22, 31" }
+  - { id: c, text: "0, 1, 5, 6, 15, 16, 30, 31" }
+  - { id: d, text: "1, 6, 16, 31" }
+answer: [b]
+explanation:
+  correct: "Existen 5 particiones de equivalencia: inválida baja (<1), Pequeña (1..5), Mediana (6..15), Grande (16..30) e inválida alta (>30). Seleccionar un valor por partición da {0, 3, 10, 22, 31} para alcanzar el 100% de cobertura de EP con exactamente 5 pruebas."
+  wrong:
+    a: "Omite ambas particiones inválidas (<1 y >30), logrando solo 3/5 (60%) de cobertura de EP."
+    c: "Ejercita 8 valores en los extremos de límite, lo cual supera el mínimo de 5 necesario para la cobertura de EP."
+    d: "Omite la partición inválida baja (<1), logrando solo 4/5 (80%) de cobertura de EP."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

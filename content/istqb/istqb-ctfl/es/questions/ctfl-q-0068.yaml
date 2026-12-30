@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0068
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un tester descubre un cierre inesperado durante el pago en Android 14 y abre un informe de defecto que contiene únicamente el título 'Pago dañado' y el comentario de una línea 'Corregir cuanto antes.' Los desarrolladores devuelven el ticket pidiendo detalles."
+question: "¿Qué combinación de detalles es más esencial añadir para que los desarrolladores puedan diagnosticar y corregir el defecto de forma eficiente?"
+options:
+  - { id: a, text: "Pasos exactos para reproducir, resultados reales frente a esperados, detalles del entorno y la versión, y registros o capturas de pantalla relevantes." }
+  - { id: b, text: "La dirección personal del desarrollador, la velocidad del sprint y el presupuesto de almuerzo del equipo." }
+  - { id: c, text: "Solo una calificación de severidad Crítica sin detalles de reproducción." }
+  - { id: d, text: "Una exigencia de reescribir desde cero todo el servicio de pagos." }
+answer: [a]
+explanation:
+  correct: "Un informe de defecto accionable incluye pasos claros para reproducir, resultados esperados y reales, metadatos del entorno y la compilación (dispositivo, sistema operativo, versión de la aplicación), evidencia como registros o capturas de pantalla y una clasificación objetiva de severidad y prioridad."
+  wrong:
+    b: "Los datos personales o administrativos no relacionados no ayudan a nadie a reproducir un fallo técnico."
+    c: "Una etiqueta de severidad por sí sola no ofrece a los desarrolladores ninguna información para aislar o corregir el fallo."
+    d: "Exigir una reescritura total resulta prematuro y poco profesional antes de realizar el análisis de causa raíz."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

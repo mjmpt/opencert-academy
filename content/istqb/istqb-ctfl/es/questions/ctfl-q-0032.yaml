@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0032
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Las revisiones de código y diseño de un equipo fintech siempre se exceden del tiempo previsto, se vuelven tensas y pasan por alto defectos obvios de límite en las fórmulas de liquidación."
+question: "¿Cuáles DOS prácticas son factores de éxito reconocidos en CTFL v4.0 para que las revisiones sean eficaces? Seleccione DOS."
+options:
+  - { id: a, text: "Definir objetivos de revisión claros y criterios de salida medibles antes de comenzar." }
+  - { id: b, text: "Dividir los productos de trabajo grandes en fragmentos pequeños y asignar tiempo de preparación adecuado con listas de comprobación." }
+  - { id: c, text: "Agrupar especificaciones de 800 páginas en una sola sesión por la tarde para evitar reuniones adicionales." }
+  - { id: d, text: "Hacer que la dirección utilice el recuento de anomalías para clasificar los salarios individuales de los desarrolladores." }
+answer: [a, b]
+explanation:
+  correct: "Las revisiones eficaces establecen objetivos y criterios de salida claros, dividen los productos de trabajo en fragmentos manejables, conceden tiempo suficiente de preparación individual y aplican listas de comprobación centradas en los tipos de defectos relevantes."
+  wrong:
+    c: "Sobrecargar a los revisores con documentos masivos en una sola sesión provoca fatiga y reduce drásticamente la eficacia en la detección de defectos."
+    d: "Usar los recuentos de defectos de revisión de forma punitiva destruye la confianza y desalienta los informes honestos y minuciosos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

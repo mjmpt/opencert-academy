@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0041
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Un portal de salud evalúa 3 condiciones binarias para renovaciones de recetas en línea: C1 (identidad del paciente verificada), C2 (renovaciones restantes > 0) y C3 (medicamento no controlado). Si C1 es Falso, la solicitud siempre se rechaza independientemente de C2 y C3. Si C1 es Verdadero y C2 es Falso, se deniega independientemente de C3. Si C1 y C2 son Verdadero, C3=Verdadero aprueba automáticamente mientras que C3=Falso envía a revisión médica."
+question: "¿Cuántas columnas (reglas) aparecen en la tabla de decisión minimizada (reducida) en comparación con la tabla de decisión completa?"
+options:
+  - { id: a, text: "3 reglas reducidas frente a 6 reglas completas" }
+  - { id: b, text: "4 reglas reducidas frente a 8 reglas completas" }
+  - { id: c, text: "5 reglas reducidas frente a 8 reglas completas" }
+  - { id: d, text: "6 reglas reducidas frente a 12 reglas completas" }
+answer: [b]
+explanation:
+  correct: "Con 3 condiciones binarias, la tabla completa tiene 2^3 = 8 reglas. Al reducir las combinaciones indiferentes se obtienen 4 reglas: (F,-,-) rechazar (4 combinaciones), (T,F,-) denegar (2 combinaciones), (T,T,T) aprobar automáticamente (1 combinación) y (T,T,F) revisión médica (1 combinación). Suma = 4+2+1+1 = 8."
+  wrong:
+    a: "Tres condiciones binarias producen 8 combinaciones completas, no 6, y quedan cuatro resultados distintos tras la reducción."
+    c: "C1=F agrupa cuatro filas en una sola regla y (T,F,-) agrupa dos filas en una, dejando exactamente 4 reglas, no 5."
+    d: "Tres condiciones binarias no pueden generar 12 combinaciones."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

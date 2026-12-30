@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0031
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Durante una inspección formal de la lógica de alertas de control de vuelo, un participante mantiene la reunión dentro del horario, media en los desacuerdos entre dos ingenieros sénior y garantiza que los revisores júnior se sientan seguros para hablar con libertad."
+question: "¿Qué rol de revisión formal desempeña este participante?"
+options:
+  - { id: a, text: "Moderador (facilitador)" }
+  - { id: b, text: "Autor" }
+  - { id: c, text: "Escriba (registrador)" }
+  - { id: d, text: "Gestor (manager)" }
+answer: [a]
+explanation:
+  correct: "El moderador (facilitador) dirige eficazmente la reunión de revisión, gestiona el tiempo, media en los conflictos y mantiene un entorno seguro donde cada revisor puede contribuir libremente."
+  wrong:
+    b: "El autor crea y posteriormente corrige el producto de trabajo que se revisa."
+    c: "El escriba (registrador) recopila anomalías y registra las decisiones de la revisión y los problemas recién identificados."
+    d: "El gestor decide sobre la ejecución de la revisión y asigna recursos, presupuesto y tiempo, en lugar de facilitar la reunión."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

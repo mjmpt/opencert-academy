@@ -1,0 +1,41 @@
+---
+id: ctfl-q-0055
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Tres ingenieros sénior de QA aplican la estimación de tres puntos (PERT) para estimar las pruebas de regresión de una actualización de SSO en un sistema de salud. Acuerdan una estimación optimista `a = 6` días-persona, más probable `m = 10` días-persona y pesimista `b = 20` días-persona."
+question: "Usando la fórmula `E = (a + 4*m + b) / 6`, la estimación esperada final `E` es de ____ días-persona (solo el número)."
+options:
+  - { id: a, text: "10" }
+  - { id: b, text: "11" }
+  - { id: c, text: "12" }
+  - { id: d, text: "14" }
+answer: [b]
+explanation:
+  correct: "Al sustituir en la fórmula PERT se obtiene `(6 + 4*10 + 20) / 6 = (6 + 40 + 20) / 6 = 66 / 6 = 11` días-persona. La incertidumbre de medición `SD = (b-a)/6` es `(20-6)/6 = 2.33` días-persona."
+  wrong:
+    a: "10 es solo la estimación más probable `m`, ignorando el sesgo pesimista hacia 20."
+    c: "12 es el promedio simple no ponderado `(6+10+20)/3 = 12`, no la media ponderada PERT."
+    d: "14 sobrepondera la estimación pesimista más allá de la fórmula PERT."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "11"
+  - "11 days"
+  - "11 person-days"
+fold_case: true

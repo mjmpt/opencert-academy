@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0049
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Antes de lanzar una actualización del proceso de pago, un tester sénior consulta una lista de ataques de fallos derivada de interrupciones previas en producción: tarjeta vencida en el mes 12/26, factura con importe cero, emoji Unicode en la dirección postal y doble clic en Pagar."
+question: "¿Qué técnica basada en la experiencia utiliza errores previstos de los desarrolladores y patrones de fallos pasados para crear pruebas específicas?"
+options:
+  - { id: a, text: "Predicción de errores" }
+  - { id: b, text: "Pruebas de transición de estado" }
+  - { id: c, text: "Análisis de cobertura de ramas" }
+  - { id: d, text: "Desarrollo guiado por pruebas de aceptación (ATDD)" }
+answer: [a]
+explanation:
+  correct: "La predicción de errores anticipa sistemáticamente errores, defectos y fallos comunes basándose en la experiencia con aplicaciones similares y datos históricos de defectos, a menudo estructurados mediante listas de ataques de fallos."
+  wrong:
+    b: "Las pruebas de transición de estado derivan secuencias a partir de un diagrama o tabla de estados."
+    c: "La cobertura de ramas es una métrica de código de caja blanca."
+    d: "ATDD es un enfoque basado en la colaboración que convierte pruebas de aceptación acordadas en especificaciones ejecutables antes de programar."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

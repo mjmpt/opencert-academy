@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0027
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un pipeline de CI ejecuta un analizador estático de código en cada pull request de un servicio de facturación en Python, señalando una rama de excepción inalcanzable y una consulta SQL sin parametrizar sin ejecutar la aplicación."
+question: "¿Cómo se clasifica esta comprobación y cómo se compara con las pruebas dinámicas?"
+options:
+  - { id: a, text: "Son pruebas dinámicas porque se ejecutan automáticamente en el pipeline de CI." }
+  - { id: b, text: "Son pruebas estáticas que encuentran anomalías directamente en el código sin ejecutarlo, complementando las pruebas dinámicas." }
+  - { id: c, text: "Son pruebas de usabilidad que evalúan la satisfacción del usuario final con las pantallas de facturación." }
+  - { id: d, text: "Sustituyen por completo a las pruebas dinámicas, por lo que ya no se necesitan pruebas de integración." }
+answer: [b]
+explanation:
+  correct: "Las pruebas estáticas examinan productos de trabajo (mediante revisiones o herramientas de análisis estático) sin ejecutar el código. Descubren defectos directamente, como código inalcanzable o riesgos de inyección SQL, complementando las pruebas dinámicas que detectan fallos durante la ejecución."
+  wrong:
+    a: "La automatización por sí sola no hace que una comprobación sea dinámica; ejecutar el objeto de prueba es lo que distingue las pruebas dinámicas de las estáticas."
+    c: "Las pruebas de usabilidad evalúan qué tan fácil es utilizar una interfaz en ejecución, no los patrones del código fuente."
+    d: "Las pruebas estáticas no pueden observar comportamientos en tiempo de ejecución como tiempos de espera de red o rendimiento bajo carga, por lo que las pruebas dinámicas siguen siendo esenciales."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://dora.dev/capabilities/continuous-integration/
+    title: "DORA: Continuous Integration Capability"
+    checked: '2026-12-30'
+    expect: ["continuous integration", "automated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0066
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un equipo regulado de dispositivos médicos prepara el lanzamiento v2.4. Para superar una auditoría ISO, debe demostrar exactamente qué versión de cada requisito, binario de firmware, guion de prueba automatizado y conjunto de datos de prueba produjo los resultados aprobados registrados."
+question: "¿Qué concepto de gestión de la configuración fija esta instantánea exacta aprobada para su lanzamiento y auditoría?"
+options:
+  - { id: a, text: "Una carta de prueba" }
+  - { id: b, text: "Una partición de equivalencia" }
+  - { id: c, text: "Una línea base" }
+  - { id: d, text: "Un elemento de acción de retrospectiva" }
+answer: [c]
+explanation:
+  correct: "Una línea base es una instantánea revisada y acordada formalmente de los elementos de configuración en un hito, que sirve como base estable para las pruebas, la auditoría, la reproducción de resultados y los cambios futuros controlados."
+  wrong:
+    a: "Una carta de prueba guía una sesión de pruebas exploratorias en lugar de congelar versiones de artefactos."
+    b: "Una partición de equivalencia agrupa valores de entrada equivalentes en el diseño de pruebas de caja negra."
+    d: "Los elementos de acción de retrospectiva recogen mejoras de proceso en lugar de instantáneas bloqueadas de artefactos."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

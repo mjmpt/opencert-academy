@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0039
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "El firmware de un termostato inteligente acepta temperaturas objetivo enteras de 16 a 30 grados Celsius inclusive. Los valores por debajo de 16 o por encima de 30 son rechazados."
+question: "¿Qué conjunto de valores de prueba logra una cobertura del 100% mediante análisis de valores límite (BVA) de 3 valores?"
+options:
+  - { id: a, text: "15, 16, 30, 31" }
+  - { id: b, text: "15, 16, 17, 29, 30, 31" }
+  - { id: c, text: "14, 15, 16, 30, 31, 32" }
+  - { id: d, text: "15, 17, 29, 31" }
+answer: [b]
+explanation:
+  correct: "En BVA de 3 valores, cada valor límite se prueba junto con sus dos vecinos inmediatos. Para el límite 16 eso produce {15, 16, 17}, y para el límite 30 eso produce {29, 30, 31}, lo que suma 6 valores: 15, 16, 17, 29, 30, 31."
+  wrong:
+    a: "Este es el conjunto de BVA de 2 valores (el límite más un valor adyacente externo), al que le faltan los vecinos internos 17 y 29."
+    c: "Los valores 14 y 32 están dos pasos fuera del rango válido y faltan los vecinos válidos internos 17 y 29."
+    d: "Omite los propios valores límite 16 y 30."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

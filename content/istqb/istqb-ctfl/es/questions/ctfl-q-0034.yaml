@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0034
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Una tester solo tiene acceso a la documentación pública para usuarios y a la interfaz de pago de un sitio de comercio electrónico, sin visibilidad del código fuente ni de la arquitectura interna. Diseña casos de prueba estrictamente a partir de las entradas y los resultados observables esperados."
+question: "¿Qué categoría de técnicas de prueba está aplicando?"
+options:
+  - { id: a, text: "Técnicas de prueba de caja blanca (basadas en la estructura)" }
+  - { id: b, text: "Técnicas de análisis estático de código" }
+  - { id: c, text: "Técnicas de prueba de caja negra (basadas en la especificación)" }
+  - { id: d, text: "Técnicas de instrumentación de cobertura de ramas" }
+answer: [c]
+explanation:
+  correct: "Las técnicas de prueba de caja negra derivan condiciones y casos de prueba a partir de especificaciones externas, requisitos o comportamiento documentado, sin inspeccionar la estructura interna ni el código fuente."
+  wrong:
+    a: "Las técnicas de caja blanca se basan en el código interno, la arquitectura o la estructura del flujo de control."
+    b: "El análisis estático de código examina el código fuente directamente sin ejecutar el sistema."
+    d: "La instrumentación de cobertura de ramas es una medida de ejecución de caja blanca."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

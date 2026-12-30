@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0006
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "El CTO de una startup de logística propone renombrar el departamento de aseguramiento de la calidad a departamento de pruebas, argumentando que pruebas y aseguramiento de la calidad son términos intercambiables."
+question: "¿Qué explicación aclara mejor la diferencia entre las pruebas y el aseguramiento de la calidad (QA)?"
+options:
+  - { id: a, text: "Las pruebas se centran en el cumplimiento de procesos mientras que QA solo ejecuta scripts automatizados de regresión." }
+  - { id: b, text: "QA es una actividad correctiva orientada al producto, mientras que las pruebas son puramente preventivas." }
+  - { id: c, text: "Las pruebas son una forma de control de calidad orientada al producto, mientras que QA es un enfoque preventivo orientado al proceso." }
+  - { id: d, text: "QA solo se aplica a la fabricación de hardware, mientras que las pruebas solo se aplican a las versiones de software." }
+answer: [c]
+explanation:
+  correct: "El aseguramiento de la calidad (QA) está orientado al proceso y es preventivo, con el objetivo de mejorar los procesos de desarrollo y de prueba para que se generen menos defectos. Las pruebas son una forma de control de calidad orientada al producto que evalúa el software para detectar defectos e informar sobre la calidad."
+  wrong:
+    a: "Esto invierte ambos roles; QA se centra en los procesos mientras que las pruebas evalúan el producto."
+    b: "Nuevamente esto los invierte: QA está orientado al proceso y es preventivo, mientras que las pruebas son un control de calidad orientado al producto."
+    d: "Tanto QA como las pruebas son parte integral de la ingeniería de software, y QA respalda la calidad en toda la organización."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/quality_assurance
+    title: "NIST CSRC Glossary: Quality Assurance"
+    checked: '2026-12-30'
+    expect: ["quality assurance", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

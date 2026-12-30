@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0071
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un equipo de ingeniería de QA desea una única plataforma para vincular requisitos con casos de prueba, seguir el estado de ejecución, registrar defectos y exportar informes de trazabilidad para auditores externos."
+question: "¿Qué categoría de herramienta de prueba satisface mejor estas necesidades?"
+options:
+  - { id: a, text: "Herramienta no funcional de generación de carga" }
+  - { id: b, text: "Analizador estático de código" }
+  - { id: c, text: "Analizador de paquetes de red" }
+  - { id: d, text: "Herramienta de gestión de pruebas" }
+answer: [d]
+explanation:
+  correct: "Las herramientas de gestión de pruebas organizan requisitos, casos de prueba, cronogramas, resultados de ejecución, defectos e informes de trazabilidad a lo largo del ciclo de vida de las pruebas."
+  wrong:
+    a: "Los generadores de carga simulan tráfico concurrente para pruebas no funcionales de rendimiento."
+    b: "Los analizadores estáticos inspeccionan el código fuente directamente sin ejecutar flujos de gestión de pruebas."
+    c: "Los analizadores de paquetes capturan tráfico de red en lugar de seguir la trazabilidad de pruebas o el ciclo de vida de defectos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0057
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Un equipo Agile clasifica las pruebas utilizando los cuatro cuadrantes de pruebas. Desea ubicar las pruebas exploratorias de usabilidad realizadas manualmente desde la perspectiva del cliente, junto con las pruebas de carga automatizadas ejecutadas contra la pasarela API."
+question: "¿Qué asignaciones de cuadrantes coinciden con el modelo de cuadrantes de pruebas de CTFL v4.0?"
+options:
+  - { id: a, text: "Usabilidad exploratoria en Q1; pruebas de carga automatizadas en Q2." }
+  - { id: b, text: "Usabilidad exploratoria en Q2; pruebas de carga automatizadas en Q3." }
+  - { id: c, text: "Usabilidad exploratoria en Q3; pruebas de carga automatizadas en Q4." }
+  - { id: d, text: "Ambas pertenecen a Q1 porque ambas implican probar el producto." }
+answer: [c]
+explanation:
+  correct: "Q3 está orientado al negocio y critica el producto (pruebas exploratorias, pruebas de usabilidad, UAT). Q4 está orientado a la tecnología y critica el producto (pruebas de rendimiento, carga, seguridad y fiabilidad)."
+  wrong:
+    a: "Q1 (orientado a la tecnología, apoya al equipo) incluye pruebas unitarias y de integración de componentes; Q2 (orientado al negocio, apoya al equipo) incluye pruebas funcionales y ejemplos."
+    b: "Q2 apoya al equipo con ejemplos funcionales en lugar de criticar la usabilidad, y Q3 está orientado al negocio en lugar de a pruebas técnicas de carga."
+    d: "Q1 contiene pruebas unitarias y de componentes orientadas al desarrollador que apoyan el desarrollo, no pruebas de usabilidad ni de carga."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

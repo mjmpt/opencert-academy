@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0003
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Durante la planificación del sprint de una plataforma de facturación SaaS, el product owner pide al ingeniero de QA que realice una revisión exploratoria del diseño de cálculo de impuestos antes de que se escriba una sola línea de código."
+question: "¿Qué objetivo de prueba persigue principalmente el ingeniero de QA?"
+options:
+  - { id: a, text: "Validar que la infraestructura de producción desplegada escale bajo carga máxima." }
+  - { id: b, text: "Provocar fallos en tiempo de ejecución dentro de la pasarela de pago de preproducción." }
+  - { id: c, text: "Prevenir defectos de forma temprana evaluando un producto de trabajo antes de su implementación." }
+  - { id: d, text: "Medir la cobertura de ramas alcanzada por la suite de pruebas unitarias de facturación." }
+answer: [c]
+explanation:
+  correct: "Evaluar documentos de requisitos o de diseño antes de iniciar la codificación evita que se introduzcan defectos en el software, lo cual es un objetivo central de las pruebas junto con encontrar defectos durante la ejecución dinámica."
+  wrong:
+    a: "La validación de escalado en producción requiere software ejecutable y herramientas de rendimiento, no una revisión de diseño previa al código."
+    b: "No se pueden provocar fallos en tiempo de ejecución antes de que el código exista y se ejecute."
+    d: "La cobertura de ramas se aplica al código ejecutado durante las pruebas de caja blanca, no a artefactos de diseño sin implementar."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

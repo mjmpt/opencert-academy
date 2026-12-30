@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0014
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un equipo multifuncional que desarrolla una aplicación de fidelización aérea utiliza el enfoque de equipo completo (whole-team approach). Desarrolladores, testers y un analista de negocio refinan conjuntamente las historias de usuario, colaboran en pares en la automatización de pruebas y comparten la responsabilidad de la calidad."
+question: "¿Qué afirmación refleja con precisión el enfoque de equipo completo?"
+options:
+  - { id: a, text: "Elimina la necesidad de contar con conocimientos especializados de pruebas en el equipo." }
+  - { id: b, text: "Solo los testers dedicados tienen permiso para escribir comprobaciones automatizadas o informar defectos." }
+  - { id: c, text: "Prohíbe involucrar a especialistas externos en seguridad durante la preparación para el lanzamiento." }
+  - { id: d, text: "Cualquier miembro del equipo con las habilidades necesarias puede realizar cualquier tarea, y todos comparten la responsabilidad de la calidad." }
+answer: [d]
+explanation:
+  correct: "Bajo el enfoque de equipo completo, la calidad es responsabilidad colectiva de todo el equipo, y sus miembros colaboran entre roles para que cualquier persona con las habilidades requeridas pueda contribuir a cualquier tarea."
+  wrong:
+    a: "La experiencia especializada en pruebas sigue siendo valiosa para guiar la estrategia basada en riesgos, las técnicas de prueba y el acompañamiento en calidad."
+    b: "Restringir las tareas de prueba exclusivamente a testers dedicados crea silos y contradice el enfoque de equipo completo."
+    c: "Aún se puede recurrir a especialistas independientes, como testers de penetración, cuando una alta independencia aporta valor."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

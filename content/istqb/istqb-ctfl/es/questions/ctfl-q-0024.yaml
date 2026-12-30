@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0024
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un proveedor de ERP empresarial anuncia el fin de vida útil de un antiguo módulo de nóminas. Los clientes deben archivar siete años de recibos de sueldo cifrados en una bóveda de cumplimiento independiente y verificar que los informes históricos sigan siendo legibles tras dar de baja el módulo."
+question: "¿Qué desencadenante de pruebas de mantenimiento se aplica a este escenario?"
+options:
+  - { id: a, text: "Modificación por corrección urgente (hotfix)" }
+  - { id: b, text: "Desarrollo desde cero (greenfield)" }
+  - { id: c, text: "Retirada" }
+  - { id: d, text: "Pruebas de aceptación alfa" }
+answer: [c]
+explanation:
+  correct: "La retirada de un sistema o módulo desencadena pruebas de mantenimiento centradas en la migración de datos, el archivado a largo plazo, la verificación de la restauración y la confirmación de que las interfaces retenidas o los informes históricos sigan funcionando."
+  wrong:
+    a: "Se trata de una desactivación planificada de un módulo, no de una corrección de código urgente e imprevista."
+    b: "El desarrollo desde cero crea un sistema nuevo en lugar de mantener uno existente."
+    d: "Las pruebas alfa evalúan internamente un producto previo al lanzamiento, no el archivado y cierre de un módulo retirado."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/software_development_life_cycle
+    title: "NIST CSRC Glossary: Software Development Life Cycle"
+    checked: '2026-12-30'
+    expect: ["software development life cycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

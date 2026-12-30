@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0076
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Una empresa de logística adopta un marco de pruebas automatizadas de código abierto para su aplicación de escáner de almacén. Para evitar un despliegue masivo frágil, el líder de QA crea una pequeña prueba de concepto y asigna a dos ingenieros tiempo dedicado para mantener estables las pruebas inestables (flaky)."
+question: "¿Qué riesgo continuo aborda principalmente asignar tiempo dedicado al mantenimiento?"
+options:
+  - { id: a, text: "El riesgo de que los analizadores estáticos de código no puedan procesar documentos de requisitos." }
+  - { id: b, text: "El riesgo de que los testers manuales se queden sin identificadores de informes de defectos." }
+  - { id: c, text: "El riesgo de que el control de versiones Git elimine el historial de commits tras 30 días." }
+  - { id: d, text: "El riesgo de que los guiones de prueba automatizados queden desincronizados respecto a la aplicación en evolución, provocando falsas alarmas y erosionando la confianza del equipo." }
+answer: [d]
+explanation:
+  correct: "Las suites automatizadas se degradan rápidamente si no se mantienen: los cambios en la aplicación generan falsos positivos y fallos intermitentes, lo que lleva a los equipos a ignorar los resultados del pipeline y abandonar la suite. El mantenimiento dedicado mantiene las pruebas fiables y valiosas."
+  wrong:
+    a: "Los analizadores estáticos se centran en el código fuente, no en el procesamiento de requisitos por un entorno automatizado de GUI."
+    b: "Los sistemas de seguimiento de incidencias no agotan los identificadores de defectos debido a las prácticas de mantenimiento de pruebas."
+    c: "El control de versiones conserva el historial de commits de forma persistente; esto no guarda relación con el mantenimiento de pruebas automatizadas inestables."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

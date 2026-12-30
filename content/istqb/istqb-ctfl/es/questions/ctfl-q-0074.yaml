@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0074
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un vicepresidente de ingeniería pregunta por un beneficio de negocio realista de automatizar las pruebas repetitivas de humo y regresión de un servicio de facturación SaaS que publica lanzamientos dos veces al día."
+question: "¿Qué afirmación representa un beneficio genuino de la automatización de pruebas?"
+options:
+  - { id: a, text: "Eliminar de forma permanente todas las pruebas exploratorias y de usabilidad." }
+  - { id: b, text: "Garantizar cero esfuerzo de mantenimiento incluso cuando los diseños de la interfaz cambian semanalmente." }
+  - { id: c, text: "Ahorrar el tiempo invertido en la ejecución manual repetitiva y ofrecer retroalimentación más rápida y coherente sobre las regresiones." }
+  - { id: d, text: "Impedir que los desarrolladores introduzcan nuevos defectos." }
+answer: [c]
+explanation:
+  correct: "La automatización de pruebas sobresale al ejecutar comprobaciones repetitivas de regresión de manera coherente y rápida dentro de los pipelines, liberando a los testers para tareas de mayor valor como pruebas exploratorias, análisis de riesgos y usabilidad."
+  wrong:
+    a: "Las pruebas exploratorias y de usabilidad basadas en criterio humano siguen siendo esenciales junto con la automatización."
+    b: "Las suites automatizadas de interfaz suelen exigir un mantenimiento continuo considerable cuando las interfaces evolucionan."
+    d: "La automatización detecta regresiones con rapidez una vez que existen defectos; no impide que las personas cometan errores."
+sources:
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0051
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un propietario de producto redacta un elemento del backlog: 'Como despachador de flotas, quiero filtrar envíos retrasados para poder redirigir a los conductores con anticipación.' Durante el refinamiento, el equipo comprueba si la historia es Independiente, Negociable, Valiosa, Estimable, Pequeña y Comprobable (INVEST)."
+question: "¿Qué propósito cumple el acrónimo INVEST en los enfoques de prueba basados en la colaboración?"
+options:
+  - { id: a, text: "Verifica si el código fuente supera los análisis estáticos de seguridad." }
+  - { id: b, text: "Evalúa la calidad de una historia de usuario para que el equipo confirme que es clara y comprobable antes de programar." }
+  - { id: c, text: "Calcula porcentajes de cobertura de ramas a partir de informes de JUnit." }
+  - { id: d, text: "Sustituye los criterios de aceptación por guiones automatizados de carga." }
+answer: [b]
+explanation:
+  correct: "Los criterios INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) ayudan a los equipos a redactar historias de usuario colaborativas que aporten valor claro y puedan verificarse de manera concreta durante el sprint."
+  wrong:
+    a: "INVEST evalúa historias de usuario del backlog, no análisis estáticos de seguridad del código."
+    c: "Los informes XML de JUnit registran resultados de pruebas unitarias automatizadas, no los atributos INVEST de las historias."
+    d: "Las buenas historias de usuario se acompañan de criterios de aceptación explícitos en lugar de sustituirlos por guiones de carga."
+sources:
+  - url: https://scrumguides.org/scrum-guide.html
+    title: "The Scrum Guide"
+    checked: '2026-12-30'
+    expect: ["Definition of Done", "Sprint Retrospective"]
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

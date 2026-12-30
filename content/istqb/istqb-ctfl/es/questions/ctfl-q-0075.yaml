@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0075
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-6.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una startup adquiere una costosa suite de automatización de GUI de extremo a extremo después de que la demostración del proveedor prometiera 'cero QA manual en 30 días'. Seis meses después, las pruebas fallan tras cada ajuste de CSS y nadie entiende el lenguaje de scripting personalizado."
+question: "¿Qué DOS riesgos conocidos de la automatización de pruebas según CTFL v4.0 se materializaron en esta startup? Seleccione DOS."
+options:
+  - { id: a, text: "Retroalimentación de regresión más rápida y repetible dentro de CI." }
+  - { id: b, text: "Expectativas poco realistas sobre lo que puede lograr la herramienta de automatización." }
+  - { id: c, text: "Subestimar el tiempo, el coste y las habilidades necesarias para mantener el testware automatizado." }
+  - { id: d, text: "Mayor coherencia en las comparaciones automatizadas de datos." }
+answer: [b, c]
+explanation:
+  correct: "Los riesgos habituales de automatización en CTFL v4.0 incluyen las expectativas poco realistas (esperar cero QA manual) y subestimar el esfuerzo continuo, el coste de mantenimiento y las habilidades técnicas necesarias para mantener pruebas fiables."
+  wrong:
+    a: "La retroalimentación rápida y repetible es un beneficio de una automatización bien ejecutada, no un riesgo."
+    d: "La comparación coherente de datos es un beneficio de la automatización, no un modo de fallo."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://dora.dev/capabilities/test-automation/
+    title: "DORA: Test Automation Capability"
+    checked: '2026-12-30'
+    expect: ["test automation", "automated tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

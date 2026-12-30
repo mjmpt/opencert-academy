@@ -1,0 +1,137 @@
+[
+  [
+    "Aclarar el traspaso en el triaje del proceso de pago",
+    "Una reunión diaria del sprint se estanca porque los ingenieros mezclan el descubrimiento de fallos con la reparación de la causa raíz en las notas de estado. Separe las pruebas de la depuración para que la responsabilidad quede clara.",
+    [
+      [
+        "ctfl-q-0001",
+        "Límite entre actividades",
+        "Etiquetar la localización y corrección del código defectuoso como pruebas",
+        "Mantener la detección de fallos en las pruebas y la reparación de la causa raíz en la depuración",
+        "Combinar pruebas y depuración en un único paso de aprobación",
+        "Concéntrese en qué actividad observa fallos frente a qué actividad repara el código fuente.",
+        "Las pruebas identifican fallos y evalúan la calidad, mientras que la depuración localiza, analiza y corrige el defecto subyacente."
+      ]
+    ]
+  ],
+  [
+    "Renovar una suite de regresión obsoleta",
+    "Una suite de humo sin cambios ha pasado sin errores durante seis lanzamientos mientras siguen llegando nuevos defectos a los clientes en producción. Diagnostique por qué las pruebas repetidas dejan de detectar defectos.",
+    [
+      [
+        "ctfl-q-0007",
+        "Obsolescencia de la suite",
+        "Ejecutar exactamente las mismas pruebas el doble de veces en cada sprint",
+        "Actualizar y rotar las pruebas porque las suites sin cambios pierden eficacia",
+        "Eliminar por completo las pruebas de regresión de las comprobaciones de lanzamiento",
+        "Recuerde el principio de las pruebas que explica por qué pruebas idénticas dejan de encontrar nuevos defectos.",
+        "El principio de que las pruebas se desgastan establece que repetir las mismas pruebas deja de descubrir nuevos defectos a menos que los casos evolucionen junto con el software."
+      ]
+    ]
+  ],
+  [
+    "Separar la reprueba de la regresión",
+    "Después de aplicar una corrección urgente para un defecto de redondeo de impuestos, el líder de lanzamiento debe verificar la solución y proteger los flujos cercanos de facturación antes de la promoción.",
+    [
+      [
+        "ctfl-q-0021",
+        "Verificación posterior a la corrección",
+        "Ejecutar únicamente pruebas exploratorias en pantallas de administración no relacionadas",
+        "Combinar pruebas de confirmación sobre la corrección con pruebas de regresión en áreas cercanas",
+        "Repetir únicamente la prueba completa de rendimiento antes de publicar",
+        "Relacione un tipo de prueba con el defecto reparado y otro con las áreas sin cambios.",
+        "Las pruebas de confirmación verifican que el defecto original se haya resuelto, mientras que las pruebas de regresión comprueban que el cambio no haya afectado el comportamiento existente."
+      ]
+    ]
+  ],
+  [
+    "Estandarizar el ciclo de revisión entre pares",
+    "Un equipo de facturación adopta revisiones estructuradas de especificaciones tras publicar reglas de descuento contradictorias. Ajuste el tipo de revisión al objetivo del equipo y mantenga intacta la secuencia del proceso.",
+    [
+      [
+        "ctfl-q-0030",
+        "Selección de la revisión",
+        "Omitir la preparación y mantener un hilo de chat sin moderación",
+        "Seleccionar un tipo de revisión formal acorde al riesgo y propósito del documento",
+        "Ejecutar pruebas dinámicas de carga en lugar de leer el borrador de especificación",
+        "Elija un enfoque de revisión estática estructurado antes de que exista código.",
+        "Ajustar la formalidad de la revisión, desde la revisión informal hasta la inspección, alinea el esfuerzo de detección de defectos con el riesgo de la especificación."
+      ],
+      [
+        "ctfl-q-0033",
+        "Secuencia del proceso",
+        "Saltar directamente de la planificación a la corrección de defectos",
+        "Continuar la planificación y el inicio con una revisión individual antes del análisis grupal",
+        "Publicar métricas de finalización antes de que los revisores lean el producto de trabajo",
+        "Cada revisor debe inspeccionar el producto de trabajo por separado antes de la reunión grupal.",
+        "En el proceso de revisión de CTFL v4.0, la revisión individual precede a la comunicación y el análisis para que los revisores identifiquen anomalías de forma independiente."
+      ]
+    ]
+  ],
+  [
+    "Reforzar el diseño de caja negra y caja blanca",
+    "Un módulo limitador de velocidad dejó pasar un defecto de desplazamiento por uno y mantuvo una ruta de error sin probar. Fortalezca las comprobaciones de límites y mida con precisión la cobertura de ramas.",
+    [
+      [
+        "ctfl-q-0039",
+        "Diseño de límites",
+        "Probar únicamente un valor intermedio dentro del rango permitido",
+        "Aplicar BVA de 3 valores usando el límite y ambos vecinos inmediatos",
+        "Elegir tres valores arbitrarios muy dentro del rango válido",
+        "El análisis de valores límite de 3 valores evalúa más que el valor exacto del borde.",
+        "El BVA de 3 valores prueba cada valor límite junto con los valores adyacentes justo por debajo y justo por encima para detectar defectos de desplazamiento por uno y operadores relacionales."
+      ],
+      [
+        "ctfl-q-0045",
+        "Métrica de cobertura",
+        "Asumir que 100% de cobertura de sentencias demuestra que cada resultado de rama se ejecutó",
+        "Medir la cobertura de ramas en todos los resultados verdaderos y falsos de decisión",
+        "Contar únicamente los casos de prueba del camino feliz hacia la cobertura total de ramas",
+        "Cada decisión condicional genera resultados distintos que deben ejecutarse por separado.",
+        "La cobertura de ramas rastrea el porcentaje de resultados de decisión ejecutados, y alcanzar el 100% de cobertura de ramas garantiza el 100% de cobertura de sentencias."
+      ]
+    ]
+  ],
+  [
+    "Preparar una aprobación de preparación para lanzamiento",
+    "Coordine la preparación final de un lanzamiento de facturación SaaS de múltiples equipos abarcando trazabilidad, priorización de riesgos, triaje de defectos y mantenimiento de la automatización de pruebas.",
+    [
+      [
+        "ctfl-q-0011",
+        "Vínculo de trazabilidad",
+        "Almacenar casos de prueba sin referencias a requisitos ni riesgos",
+        "Mantener trazabilidad bidireccional entre la base de prueba y el testware",
+        "Eliminar los resultados históricos de pruebas al cierre de cada sprint",
+        "Piense en el análisis de impacto cuando un requisito cambia en la semana del lanzamiento.",
+        "La trazabilidad bidireccional vincula requisitos, pruebas, defectos y riesgos para que los equipos evalúen con precisión la cobertura y el impacto de los cambios."
+      ],
+      [
+        "ctfl-q-0058",
+        "Clasificación de riesgos",
+        "Tratar los retrasos de cronograma y la corrupción de la base de datos como riesgos idénticos",
+        "Separar los riesgos de proyecto de los riesgos de calidad de producto antes de planificar",
+        "Rastrear únicamente riesgos técnicos e ignorar la escasez de personal",
+        "Distinga las amenazas a la capacidad de entrega de las amenazas a la calidad del software.",
+        "Los riesgos de proyecto afectan el cronograma, el presupuesto o los recursos, mientras que los riesgos de producto amenazan directamente la calidad o el comportamiento del sistema entregado."
+      ],
+      [
+        "ctfl-q-0068",
+        "Calidad del informe de defecto",
+        "Crear un ticket de una sola línea diciendo que el pago parece roto",
+        "Incluir pasos de reproducción, resultados esperados frente a reales y datos del entorno",
+        "Adjuntar únicamente una captura de pantalla sin versión de compilación ni registros",
+        "Pregúntese qué necesita un desarrollador para reproducir y aislar el fallo de inmediato.",
+        "Los informes de defectos procesables registran pasos de reproducción, resultados esperados y reales, versión de compilación, detalles del entorno y evidencia de respaldo."
+      ],
+      [
+        "ctfl-q-0076",
+        "Sostenibilidad de la automatización",
+        "Congelar las pruebas automatizadas para siempre tras su creación inicial",
+        "Presupuestar mantenimiento continuo a medida que cambian los requisitos y las interfaces",
+        "Deshabilitar las comprobaciones automatizadas que fallan cada vez que un sprint se retrasa",
+        "Recuerde el riesgo a largo plazo de tratar el testware automatizado como una tarea única.",
+        "Asignar capacidad de mantenimiento evita el deterioro de la suite de pruebas y los falsos positivos a medida que evoluciona el sistema bajo prueba."
+      ]
+    ]
+  ]
+]

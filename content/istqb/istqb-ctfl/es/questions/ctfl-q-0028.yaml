@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0028
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un líder de QA quiere introducir pruebas estáticas en una plataforma logística que actualmente espera hasta las compilaciones de preproducción para probar cualquier elemento."
+question: "¿Qué producto de trabajo NO puede evaluarse directamente mediante pruebas estáticas?"
+options:
+  - { id: a, text: "Una especificación de requisitos que describe las normas para carga peligrosa." }
+  - { id: b, text: "Un script de migración de base de datos y un diagrama de arquitectura." }
+  - { id: c, text: "Firmware cifrado de terceros disponible solo como un dispositivo opaco activo sin especificaciones ni código legibles." }
+  - { id: d, text: "Una suite de pruebas automatizadas escrita en Python." }
+answer: [c]
+explanation:
+  correct: "Casi cualquier producto de trabajo legible por humanos puede someterse a pruebas estáticas (requisitos, diagramas, código, scripts de prueba, contratos). Sin embargo, un binario cerrado e ilegible de caja negra o un dispositivo activo sin artefactos inspeccionables solo puede probarse de forma dinámica."
+  wrong:
+    a: "Las especificaciones de requisitos son objetivos tempranos ideales para revisiones y análisis estático de ambigüedades."
+    b: "Tanto los scripts de migración SQL como los diagramas de arquitectura pueden revisarse y analizarse estáticamente."
+    d: "Los propios scripts de prueba son artefactos de código o texto aptos para revisión por pares y linting estático."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

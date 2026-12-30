@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0042
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una tabla de decisión para transferencias de banca móvil aplica estas reglas priorizadas: si Cuenta Verificada es Falso, bloquear y solicitar KYC (ignorando el límite y el país). Si Cuenta Verificada es Verdadero y País Aprobado es Falso, bloquear como jurisdicción restringida (ignorando el límite). Si Cuenta Verificada es Verdadero, País Aprobado es Verdadero y Límite Diario Suficiente es Falso, poner en cola para revisión manual de límite. En caso contrario, ejecutar de inmediato."
+question: "¿Qué resultado debe producirse para un cliente verificado que envía fondos a un país aprobado cuando la transferencia supera el límite diario?"
+options:
+  - { id: a, text: "Bloquear y solicitar KYC" }
+  - { id: b, text: "Bloquear como jurisdicción restringida" }
+  - { id: c, text: "Ejecutar de inmediato" }
+  - { id: d, text: "Poner en cola para revisión manual de límite" }
+answer: [d]
+explanation:
+  correct: "Al evaluar las condiciones: Cuenta Verificada = Verdadero, País Aprobado = Verdadero, Límite Diario Suficiente = Falso. Eso coincide con la regla que exige poner la transferencia en cola para revisión manual de límite."
+  wrong:
+    a: "La solicitud de KYC aplica únicamente cuando Cuenta Verificada es Falso."
+    b: "El bloqueo por jurisdicción restringida aplica únicamente cuando País Aprobado es Falso."
+    c: "La ejecución inmediata requiere que las tres condiciones sean Verdadero."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

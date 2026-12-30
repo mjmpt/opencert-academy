@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0069
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "En la página pública de precios de la empresa, el apellido del director ejecutivo aparece mal escrito en el pie de página. Mientras tanto, un interbloqueo poco frecuente en la base de datos interrumpe la liquidación nocturna del 2% de las cuentas corporativas, aunque una nueva ejecución manual lo resuelve."
+question: "¿Cómo suelen distinguirse aquí la prioridad del defecto (urgencia de negocio) y la severidad (impacto técnico)?"
+options:
+  - { id: a, text: "La errata del pie de página es de alta severidad y baja prioridad; el interbloqueo es de baja severidad y alta prioridad." }
+  - { id: b, text: "La errata del pie de página puede ser de baja severidad pero alta prioridad por motivos de marca; el interbloqueo es de alta severidad y requiere evaluar su prioridad según el riesgo operativo." }
+  - { id: c, text: "La severidad y la prioridad son siempre números idénticos asignados por el servidor de CI." }
+  - { id: d, text: "Solo los testers pueden establecer la prioridad de negocio, y solo los ejecutivos pueden medir la severidad técnica de un fallo." }
+answer: [b]
+explanation:
+  correct: "La severidad mide el impacto técnico sobre el sistema (una errata es baja; una caída de liquidación es alta). La prioridad refleja la urgencia de negocio para corregir (una errata en el nombre de un ejecutivo en una página pública puede acelerarse pese a su baja severidad técnica, mientras que la prioridad del interbloqueo considera la exposición de clientes y el coste de la solución alternativa)."
+  wrong:
+    a: "Un error ortográfico en el pie de página no causa un fallo técnico grave del sistema, mientras que una caída en la liquidación sí tiene alta severidad técnica."
+    c: "La severidad y la prioridad representan dimensiones independientes y suelen diferir."
+    d: "Los testers suelen evaluar la severidad técnica, mientras que las partes interesadas de negocio o los propietarios de producto determinan la prioridad de forma colaborativa."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

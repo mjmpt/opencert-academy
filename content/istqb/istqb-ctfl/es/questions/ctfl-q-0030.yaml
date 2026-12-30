@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0030
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Una arquitecta de producto programa una reunión estructurada para repasar una nueva especificación de limitación de tasa de API con desarrolladores, testers e ingenieros de soporte. Su objetivo principal es formar a los asistentes, recopilar comentarios sobre escenarios y acordar el enfoque."
+question: "¿Qué tipo de revisión se ajusta mejor a este escenario?"
+options:
+  - { id: a, text: "Revisión informal" }
+  - { id: b, text: "Inspección" }
+  - { id: c, text: "Prueba de penetración" }
+  - { id: d, text: "Recorrido (walkthrough)" }
+answer: [d]
+explanation:
+  correct: "Un recorrido (walkthrough) suele estar dirigido por el autor del producto de trabajo y se centra en explicar el contenido, lograr un entendimiento compartido, evaluar la calidad y recopilar ideas de mejora mediante escenarios y debate."
+  wrong:
+    a: "Una revisión informal carece de un proceso estructurado definido y de formato de reunión, como una verificación rápida entre compañeros."
+    b: "Una inspección es el tipo de revisión formal más riguroso, con criterios definidos de entrada y salida, listas de comprobación, recopilación de métricas y un moderador capacitado independiente en lugar de ser liderada por el autor."
+    c: "Una prueba de penetración es una actividad dinámica de pruebas de seguridad, no un tipo de revisión estática."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

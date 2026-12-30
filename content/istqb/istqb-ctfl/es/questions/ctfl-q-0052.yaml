@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0052
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Durante una sesión de 'tres amigos', un desarrollador, un tester y un analista de negocio redactan el siguiente escenario: 'Dado que un cliente tiene un pase anual activo, Cuando reserva un complemento de equipaje nacional, Entonces la tarifa se calcula como $0.'"
+question: "¿Qué estilo de criterios de aceptación ilustra este ejemplo?"
+options:
+  - { id: a, text: "Formato de lista de comprobación orientado a reglas" }
+  - { id: b, text: "Grafo de flujo de control de caja blanca" }
+  - { id: c, text: "Formato orientado a escenarios (Given/When/Then)" }
+  - { id: d, text: "Estimación PERT de tres puntos" }
+answer: [c]
+explanation:
+  correct: "La sintaxis Given/When/Then (precondición, acción, resultado esperado) es el formato orientado a escenarios utilizado en los criterios de aceptación de Desarrollo Guiado por el Comportamiento (BDD) y ATDD."
+  wrong:
+    a: "El formato orientado a reglas enumera reglas de negocio o restricciones con viñetas sin la redacción de escenario Given/When/Then."
+    b: "Los grafos de flujo de control modelan caminos de código en pruebas de caja blanca."
+    d: "PERT de tres puntos es una técnica de estimación del esfuerzo de prueba."
+sources:
+  - url: https://agilemanifesto.org/
+    title: "Manifesto for Agile Software Development"
+    checked: '2026-12-30'
+    expect: ["working software", "responding to change"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

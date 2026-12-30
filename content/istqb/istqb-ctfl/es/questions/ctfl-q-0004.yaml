@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0004
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un servicio de enrutamiento de almacén etiqueta erróneamente palés refrigerados como carga a temperatura ambiente. La investigación muestra que un ingeniero cansado tras un turno doble intercambió dos constantes de enumeración al programar, y el sistema posteriormente envió productos congelados a un camión sin refrigeración."
+question: "¿Cómo deben clasificarse las constantes de enumeración intercambiadas en el código fuente?"
+options:
+  - { id: a, text: "Un fallo" }
+  - { id: b, text: "Un error (equivocación)" }
+  - { id: c, text: "Una causa raíz" }
+  - { id: d, text: "Un defecto (bug)" }
+answer: [d]
+explanation:
+  correct: "Las constantes de enumeración intercambiadas guardadas en el código constituyen un defecto (falla interna o bug). El desliz del ingeniero cansado es el error (equivocación humana), la fatiga es la causa raíz y el envío erróneo de productos en producción es el fallo."
+  wrong:
+    a: "El fallo es el comportamiento incorrecto observable durante la ejecución, concretamente enviar el palé a un camión sin refrigeración."
+    b: "El error es la equivocación humana cometida por el ingeniero al intercambiar accidentalmente las constantes."
+    c: "La causa raíz es la razón subyacente que contribuyó al error, como la fatiga excesiva por un turno doble."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+  - url: https://csrc.nist.gov/glossary/term/root_cause_analysis
+    title: "NIST CSRC Glossary: Root Cause Analysis"
+    checked: '2026-12-30'
+    expect: ["root cause analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

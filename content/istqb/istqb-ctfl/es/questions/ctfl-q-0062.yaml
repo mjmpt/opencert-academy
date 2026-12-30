@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0062
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Dos semanas después de iniciar una fase de pruebas de sistema de cuatro semanas, el gestor de pruebas recopila métricas que muestran un 35% de pruebas planificadas ejecutadas frente a un 55% programado, 12 defectos de alta prioridad aún abiertos y un tiempo promedio de corrección de defectos de cuatro días."
+question: "¿Qué actividad compara el progreso real de las pruebas con el plan de prueba para detectar desviaciones?"
+options:
+  - { id: a, text: "Implementación de pruebas" }
+  - { id: b, text: "Diseño de pruebas" }
+  - { id: c, text: "Seguimiento de pruebas" }
+  - { id: d, text: "Auditoría de configuración" }
+answer: [c]
+explanation:
+  correct: "El seguimiento de pruebas recopila y comprueba de manera continua la información sobre las actividades de prueba y compara el progreso real y las métricas de calidad con los objetivos planificados."
+  wrong:
+    a: "La implementación de pruebas elabora guiones, datos y cronogramas de ejecución."
+    b: "El diseño de pruebas deriva casos de prueba y elementos de cobertura a partir de las condiciones de prueba."
+    d: "La auditoría de configuración verifica la integridad y coherencia de los elementos de configuración versionados."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.gitlab.com/ci/testing/unit_test_reports/
+    title: "GitLab CI: Unit Test Reports"
+    checked: '2026-12-30'
+    expect: ["unit test", "pipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

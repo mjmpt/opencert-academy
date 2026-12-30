@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0008
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un panel de análisis de telemetría supera todas las pruebas de requisitos funcionales con cero defectos críticos abiertos. Tras el lanzamiento, los técnicos de campo abandonan la herramienta porque el diseño de alertas requiere cinco clics para confirmar una interrupción urgente."
+question: "¿Qué principio de las pruebas se ilustra más directamente en este resultado?"
+options:
+  - { id: a, text: "Falacia de la ausencia de defectos." }
+  - { id: b, text: "Las pruebas tempranas ahorran tiempo y dinero." }
+  - { id: c, text: "Las pruebas muestran la presencia de defectos, no su ausencia." }
+  - { id: d, text: "Las pruebas dependen del contexto." }
+answer: [a]
+explanation:
+  correct: "La falacia de la ausencia de defectos establece que encontrar y corregir defectos no garantiza el éxito si el sistema entregado es difícil de usar o no satisface las necesidades de los usuarios y las partes interesadas."
+  wrong:
+    b: "Las pruebas tempranas abordan el coste de los defectos a lo largo de las etapas del ciclo de vida, no el rechazo por usabilidad tras superar comprobaciones funcionales."
+    c: "Aunque las pruebas no pueden demostrar cero defectos, el problema principal aquí es no cumplir las necesidades prácticas del usuario a pesar de superar las pruebas."
+    d: "La dependencia del contexto explica por qué los enfoques de prueba difieren entre dominios como videojuegos frente a dispositivos médicos, no por qué un producto técnicamente limpio es abandonado."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/validation
+    title: "NIST CSRC Glossary: Validation"
+    checked: '2026-12-30'
+    expect: ["validation", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

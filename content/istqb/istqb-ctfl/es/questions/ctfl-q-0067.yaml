@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0067
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Un desarrollador fusiona una solicitud de incorporación de cambios (pull request) que modifica los límites de velocidad de una API en un repositorio de microservicios, mientras que las pruebas de contrato de Playwright correspondientes residen en una carpeta compartida aparte sin control de versiones. Dos días después, las compilaciones de la rama principal fallan con aserciones contradictorias."
+question: "¿Qué práctica alinea mejor la gestión de la configuración con la integración continua?"
+options:
+  - { id: a, text: "Mantener los guiones de prueba en el equipo portátil local de un solo tester para evitar ediciones accidentales." }
+  - { id: b, text: "Desactivar las comprobaciones de contrato automatizadas cada vez que cambien los parámetros de la API." }
+  - { id: c, text: "Enviar por correo electrónico los archivos de prueba actualizados de forma manual al final de cada trimestre." }
+  - { id: d, text: "Almacenar los guiones de prueba, la configuración y los datos de prueba en control de versiones junto con el código de la aplicación para que los cambios permanezcan sincronizados y trazables." }
+answer: [d]
+explanation:
+  correct: "Almacenar el testware, la configuración del entorno y el código de la aplicación en control de versiones permite actualizaciones atómicas, historial completo de revisiones, trazabilidad y ejecución reproducible en CI para todo el equipo."
+  wrong:
+    a: "El almacenamiento únicamente local crea puntos únicos de fallo y rompe la reproducibilidad en CI."
+    b: "Desactivar las comprobaciones oculta rupturas reales de contrato en lugar de sincronizar el testware."
+    c: "Los correos trimestrales manuales no pueden seguir el ritmo de los commits de integración continua."
+sources:
+  - url: https://dora.dev/capabilities/version-control/
+    title: "DORA: Version Control Capability"
+    checked: '2026-12-30'
+    expect: ["version control", "traceability"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

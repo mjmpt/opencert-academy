@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0007
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Durante las últimas cuatro versiones de una plataforma de comercio electrónico, se ha ejecutado sin cambios el mismo paquete nocturno de pruebas de regresión. No se ha encontrado ningún defecto nuevo en las últimas seis semanas, pero los compradores siguen informando problemas al pagar en los flujos de cupones recién añadidos."
+question: "¿Qué principio de las pruebas explica mejor por qué la suite de regresión existente dejó de encontrar nuevos defectos?"
+options:
+  - { id: a, text: "Las pruebas exhaustivas son imposibles." }
+  - { id: b, text: "Falacia de la ausencia de defectos." }
+  - { id: c, text: "Los defectos se agrupan." }
+  - { id: d, text: "Las pruebas se desgastan." }
+answer: [d]
+explanation:
+  correct: "El principio 'las pruebas se desgastan' (anteriormente llamado paradoja del pesticida) establece que repetir las mismas pruebas sin cambios acaba dejando de descubrir nuevos defectos. Las pruebas deben revisarse, actualizarse y ampliarse para cubrir código modificado y nuevos riesgos."
+  wrong:
+    a: "Las pruebas exhaustivas tratan sobre la imposibilidad de probar cada combinación de entradas, no sobre por qué una suite sin cambios pierde eficacia con el tiempo."
+    b: "La falacia de la ausencia de defectos advierte que un software sin bugs sigue siendo inútil si no satisface las necesidades del usuario."
+    c: "La agrupación de defectos se refiere a que la mayoría de los defectos residen en un subconjunto pequeño de módulos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

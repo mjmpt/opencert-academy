@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0065
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Una compilación de CI falla de forma inesperada aunque no cambió ningún guion de prueba. La investigación muestra que un compañero actualizó en silencio un archivo JSON compartido de tasas impositivas en staging sin control de versiones, rompiendo la reproducibilidad de la ejecución de regresión."
+question: "¿Qué disciplina está concebida específicamente para evitar cambios no gestionados y preservar la integridad de versiones en el testware y los entornos?"
+options:
+  - { id: a, text: "Predicción de errores" }
+  - { id: b, text: "Gestión de la configuración" }
+  - { id: c, text: "Pruebas basadas en listas de comprobación" }
+  - { id: d, text: "Pruebas alfa" }
+answer: [b]
+explanation:
+  correct: "La gestión de la configuración identifica de manera única, versiona, controla cambios y establece líneas base de los elementos de configuración (código, guiones de prueba, datos de prueba, archivos de configuración y entornos) para que los resultados sean reproducibles y trazables."
+  wrong:
+    a: "La predicción de errores anticipa defectos probables a partir de la experiencia; no aplica control de versiones a archivos compartidos."
+    c: "Las listas de comprobación orientan la cobertura de prueba como recordatorios en lugar de rastrear revisiones de archivos."
+    d: "Las pruebas alfa validan funcionalidades previas al lanzamiento de forma interna con los usuarios."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+  - url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: "Pro Git: About Version Control"
+    checked: '2026-12-30'
+    expect: ["version control", "revision"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

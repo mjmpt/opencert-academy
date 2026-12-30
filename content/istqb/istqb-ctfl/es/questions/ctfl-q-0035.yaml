@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0035
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un equipo de QA que audita un controlador de termostato IoT integrado debe probar código complejo de control de temperatura cuyos requisitos son de alto nivel, pero la certificación regulatoria exige demostrar qué ramas internas se han ejecutado."
+question: "¿Qué categoría de técnicas de prueba utiliza específicamente la estructura interna del código para derivar pruebas y medir la cobertura?"
+options:
+  - { id: a, text: "Técnicas de prueba basadas en la experiencia" }
+  - { id: b, text: "Enfoques de prueba basados en la colaboración" }
+  - { id: c, text: "Pruebas de transición de estado" }
+  - { id: d, text: "Técnicas de prueba de caja blanca" }
+answer: [d]
+explanation:
+  correct: "Las técnicas de prueba de caja blanca (basadas en la estructura) inspeccionan la estructura interna del código, la arquitectura o los flujos de datos para derivar pruebas y medir coberturas como la cobertura de sentencias y de ramas."
+  wrong:
+    a: "Las técnicas basadas en la experiencia dependen de la intuición del tester, listas de comprobación y conocimiento de defectos pasados, en lugar de la estructura del código."
+    b: "Los enfoques basados en la colaboración alinean a los equipos en torno a historias de usuario y criterios de aceptación compartidos antes o durante la codificación."
+    c: "Las pruebas de transición de estado son una técnica de caja negra que modela estados, eventos y transiciones."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

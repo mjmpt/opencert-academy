@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0016
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una prueba automatizada de API detecta una discrepancia inesperada en el redondeo de divisas. El tester redacta un informe de defecto sereno y basado en hechos, citando entradas exactas, decimales y reglas contables esperadas, sin culpar al desarrollador que escribió el controlador."
+question: "¿Qué habilidad esencial de pruebas está demostrando el tester?"
+options:
+  - { id: a, text: "Cumplimiento ciego de las reglas de análisis estático sin investigar el contexto." }
+  - { id: b, text: "Eliminar la comunicación entre QA y desarrolladores mediante entregas limitadas a tickets." }
+  - { id: c, text: "Comunicación cortés y constructiva y diplomacia profesional al informar defectos." }
+  - { id: d, text: "Posponer todos los problemas de redondeo hasta después del despliegue en producción." }
+answer: [c]
+explanation:
+  correct: "Los testers eficaces combinan rigor analítico con comunicación constructiva, informando los hechos de forma objetiva sin atacar a las personas para que los hallazgos sean bien recibidos y corregidos con rapidez."
+  wrong:
+    a: "Aquí el tester está evaluando el comportamiento en tiempo de ejecución de forma reflexiva, no confiando ciegamente en la alerta de una herramienta."
+    b: "Los buenos testers fomentan la colaboración abierta en lugar de aislar a los desarrolladores detrás de tickets."
+    d: "Posponer defectos conocidos de redondeo financiero hasta producción generaría un riesgo grave para los clientes y el cumplimiento normativo."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews
+    title: "GitHub Docs: About Pull Request Reviews"
+    checked: '2026-12-30'
+    expect: ["pull request", "review"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

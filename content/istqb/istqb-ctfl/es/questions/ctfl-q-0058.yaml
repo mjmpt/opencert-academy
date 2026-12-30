@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0058
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un proyecto de seguimiento de carga identifica dos inquietudes: (1) el algoritmo de enrutamiento de envíos podría calcular mal los aranceles aduaneros para cargas transfronterizas, y (2) el único arquitecto de bases de datos se marcha dos semanas antes de la migración pico."
+question: "¿Cómo deberían categorizarse estos dos riesgos?"
+options:
+  - { id: a, text: "Ambos son riesgos de producto." }
+  - { id: b, text: "(1) es un riesgo de proyecto; (2) es un riesgo de producto." }
+  - { id: c, text: "Ambos son riesgos de proyecto." }
+  - { id: d, text: "(1) es un riesgo de producto; (2) es un riesgo de proyecto." }
+answer: [d]
+explanation:
+  correct: "Un riesgo de producto se relaciona con las características de calidad del software (un cálculo incorrecto de aranceles aduaneros afecta la exactitud funcional del producto). Un riesgo de proyecto afecta el cronograma, el personal, el presupuesto o la capacidad de entrega (perder al único arquitecto de bases de datos)."
+  wrong:
+    a: "Perder a un miembro clave del personal amenaza la entrega y el cronograma del proyecto, por lo que es un riesgo de proyecto y no un defecto de calidad del software."
+    b: "Esto invierte ambas definiciones."
+    c: "Un cálculo incorrecto de aranceles aduaneros es directamente un riesgo de calidad del producto."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

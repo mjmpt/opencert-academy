@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0056
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Solo quedan cuatro horas antes de que cierre la ventana de un parche urgente de comercio electrónico. El líder de pruebas ordena las verificaciones automatizadas y manuales para que el cálculo de impuestos en el pago y la autorización de tarjetas se ejecuten primero, mientras que la alineación del banner del boletín se ejecuta al final."
+question: "¿Qué estrategia de priorización de casos de prueba está aplicando el líder de pruebas?"
+options:
+  - { id: a, text: "Priorización basada en cobertura" }
+  - { id: b, text: "Priorización basada en riesgos" }
+  - { id: c, text: "Priorización alfabética" }
+  - { id: d, text: "Priorización aleatoria" }
+answer: [b]
+explanation:
+  correct: "La priorización basada en riesgos ejecuta primero las pruebas que cubren las funciones de negocio de mayor riesgo (impuestos del pago y autorización de tarjetas) para detectar los defectos graves cuanto antes cuando el tiempo es limitado."
+  wrong:
+    a: "La priorización basada en cobertura ordena las pruebas estrictamente según la cobertura de código o requisitos alcanzada, en lugar de la exposición al riesgo de negocio."
+    c: "El orden alfabético ignora por completo la probabilidad de defecto y el impacto en el negocio."
+    d: "El orden aleatorio no ofrece protección contra la omisión temprana de fallos financieros críticos."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

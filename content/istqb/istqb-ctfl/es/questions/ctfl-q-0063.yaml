@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0063
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Después de que el seguimiento revela que un entorno sandbox de pagos inestable retrasó las pruebas de sistema tres días completos, el gestor de pruebas reprioriza primero las pruebas de facturación de alto riesgo, levanta un sandbox simulado de respaldo y solicita aprobación de fin de semana para un ingeniero de QA."
+question: "¿Qué actividad de gestión de pruebas representan estos ajustes correctivos?"
+options:
+  - { id: a, text: "Análisis de pruebas" }
+  - { id: b, text: "Planificación de revisiones estáticas" }
+  - { id: c, text: "Transferencia del riesgo" }
+  - { id: d, text: "Control de pruebas" }
+answer: [d]
+explanation:
+  correct: "El control de pruebas aplica acciones correctivas o directivas concretas (repriorizar pruebas, cambiar entornos, reasignar personal o cronograma) basándose en los datos de seguimiento para mantener las pruebas alineadas con los objetivos."
+  wrong:
+    a: "El análisis de pruebas identifica condiciones de prueba a partir de la base de prueba."
+    b: "La planificación de revisiones estáticas programa revisiones de documentos o código en lugar de responder a retrasos de ejecución en curso."
+    c: "Repriorizar pruebas y añadir entornos de respaldo mitiga el riesgo en lugar de transferirlo externamente."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/risk_management
+    title: "NIST CSRC Glossary: Risk Management"
+    checked: '2026-12-30'
+    expect: ["risk management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,39 @@
+---
+id: ctfl-q-0025
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Antes de actualizar una biblioteca compartida de conversión de divisas en el backend activo de un comercio electrónico, la líder de pruebas evalúa qué módulos posteriores de pago, reembolso e informes podrían verse afectados para definir el alcance de las pruebas de regresión."
+question: "Evaluar qué partes de un sistema podrían verse afectadas por un cambio planificado para determinar el alcance de las pruebas de mantenimiento se denomina análisis de ____ (término en inglés)."
+options:
+  - { id: a, text: "mutation" }
+  - { id: b, text: "syntax" }
+  - { id: c, text: "burnout" }
+  - { id: d, text: "impact" }
+answer: [d]
+explanation:
+  correct: "El análisis de impacto (impact analysis) identifica las áreas del sistema, las integraciones y el testware potencialmente afectados por un cambio, ayudando a los equipos a enfocar las pruebas de regresión de forma eficiente y a decidir si el cambio vale la pena."
+  wrong:
+    a: "El análisis de mutación (mutation analysis) inyecta fallos artificiales para medir la solidez de una suite de pruebas unitarias."
+    b: "El análisis sintáctico (syntax analysis) analiza la gramática del código fuente durante la compilación o el linting estático."
+    c: "El desgaste o agotamiento (burnout) no es una técnica de análisis de pruebas de mantenimiento."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/traceability
+    title: "NIST CSRC Glossary: Traceability"
+    checked: '2026-12-30'
+    expect: ["traceability", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "impact"
+fold_case: true

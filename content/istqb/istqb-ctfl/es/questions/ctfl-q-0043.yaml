@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0043
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Un diagrama de estados de gestión de pedidos tiene 6 transiciones válidas: Creado a Pagado, Creado a Cancelado, Pagado a Empaquetado, Pagado a Cancelado, Empaquetado a Enviado y Enviado a Entregado. El caso de prueba 1 ejecuta Creado a Pagado a Empaquetado a Enviado a Entregado. El caso de prueba 2 ejecuta Creado a Cancelado."
+question: "¿Qué cobertura de transiciones válidas se ha logrado y qué transición válida sigue faltando?"
+options:
+  - { id: a, text: "83.3% (5 de 6); falta Pagado a Cancelado." }
+  - { id: b, text: "66.7% (4 de 6); faltan Creado a Cancelado y Pagado a Cancelado." }
+  - { id: c, text: "100% (6 de 6); todas las transiciones válidas se ejecutan." }
+  - { id: d, text: "80.0% (4 de 5); falta Enviado a Entregado." }
+answer: [a]
+explanation:
+  correct: "El caso de prueba 1 cubre 4 transiciones válidas (Creado->Pagado, Pagado->Empaquetado, Empaquetado->Enviado, Enviado->Entregado). El caso de prueba 2 añade 1 transición válida (Creado->Cancelado). Esto equivale a 5 de 6 transiciones válidas (83.3%), dejando sin cubrir solo Pagado->Cancelado."
+  wrong:
+    b: "El caso de prueba 2 cubre explícitamente Creado a Cancelado, por lo que hay 5 de 6 transiciones cubiertas, no 4."
+    c: "Pagado a Cancelado no ha sido ejecutada por ninguno de los dos casos de prueba."
+    d: "Hay 6 transiciones válidas en total, y el caso de prueba 1 termina en Entregado, cubriendo Enviado a Entregado."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/black_box_testing
+    title: "NIST CSRC Glossary: Black Box Testing"
+    checked: '2026-12-30'
+    expect: ["black box testing", "functional"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

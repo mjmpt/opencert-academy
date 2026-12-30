@@ -1,0 +1,39 @@
+---
+id: ctfl-q-0046
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un desarrollador informa que las pruebas unitarias alcanzaron un 100% de cobertura de sentencias en una calculadora de comisiones de pago y argumenta que verificar los resultados condicionales es innecesario."
+question: "Según las pruebas de caja blanca de CTFL v4.0, lograr un 100% de cobertura de ____ (término en inglés) garantiza un 100% de cobertura de sentencias, mientras que un 100% de cobertura de sentencias no garantiza lo inverso."
+options:
+  - { id: a, text: "smoke" }
+  - { id: b, text: "branch" }
+  - { id: c, text: "checklist" }
+  - { id: d, text: "boundary" }
+answer: [b]
+explanation:
+  correct: "La cobertura de ramas (branch) es estrictamente más fuerte que la cobertura de sentencias (la subsume): ejercitar cada resultado condicional obliga a ejecutar todas las sentencias alcanzables, mientras que ejecutar todas las sentencias puede omitir ramas Falsas vacías o implícitas."
+  wrong:
+    a: "Las pruebas de humo (smoke) comprueban el estado básico de una compilación y no subsumen la cobertura de sentencias."
+    c: "Las pruebas basadas en listas de comprobación (checklist) son una técnica basada en la experiencia, no una métrica de cobertura de código."
+    d: "El análisis de valores límite (boundary) es una técnica de caja negra que opera sobre rangos de entrada en lugar de sentencias de código."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/branch.html
+    title: "Coverage.py Branch Coverage Measurement"
+    checked: '2026-12-30'
+    expect: ["branch coverage", "statement"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+accept:
+  - "branch"
+fold_case: true

@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0029
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Durante una auditoría de procesos, un director de entregas solicita motivos concretos para financiar herramientas de pruebas estáticas y revisiones por pares en lugar de depender exclusivamente de pruebas dinámicas de extremo a extremo."
+question: "¿Cuáles DOS ventajas son características de las pruebas estáticas en comparación con las pruebas dinámicas? Seleccione DOS."
+options:
+  - { id: a, text: "Medir la latencia exacta del sistema bajo 20.000 solicitudes simultáneas en producción." }
+  - { id: b, text: "Detectar defectos directamente en los requisitos o el código incluso antes de que sea posible la ejecución dinámica." }
+  - { id: c, text: "Descubrir anomalías como código muerto, antipatrones de seguridad o contradicciones en requisitos que las pruebas dinámicas pueden pasar por alto fácilmente." }
+  - { id: d, text: "Eliminar automáticamente cada falso positivo sin revisión humana." }
+answer: [b, c]
+explanation:
+  correct: "Las pruebas estáticas detectan defectos más temprano (incluso antes de que exista software ejecutable) y encuentran directamente problemas como código inalcanzable, infracciones de estándares de codificación y especificaciones ambiguas, en lugar de esperar a que se manifiesten como fallos en tiempo de ejecución."
+  wrong:
+    a: "Medir la latencia en tiempo de ejecución bajo carga requiere pruebas dinámicas de rendimiento sobre software en ejecución."
+    d: "Las herramientas de análisis estático suelen emitir falsos positivos que requieren revisión por parte de desarrolladores o testers."
+sources:
+  - url: https://owasp.org/www-community/Source_Code_Analysis_Tools
+    title: "OWASP: Source Code Analysis Tools"
+    checked: '2026-12-30'
+    expect: ["static analysis", "source code"]
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

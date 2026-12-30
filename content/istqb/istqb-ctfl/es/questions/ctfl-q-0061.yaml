@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0061
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Después de que una revisión de seguridad detecta una vulnerabilidad crítica en la API de pagos, el equipo de QA diseña pruebas negativas de autorización, solicita una prueba de penetración independiente y ejecuta análisis DAST automatizados cada noche en staging."
+question: "¿Qué estrategia de control de riesgos ejemplifica la ejecución de estas pruebas específicas?"
+options:
+  - { id: a, text: "Aceptación del riesgo sin acciones adicionales" }
+  - { id: b, text: "Mitigación del riesgo reduciendo la probabilidad de que defectos de seguridad lleguen a producción" }
+  - { id: c, text: "Transferencia del riesgo al proveedor de alojamiento" }
+  - { id: d, text: "Eliminación del riesgo borrándolo del registro" }
+answer: [b]
+explanation:
+  correct: "Las pruebas específicas (pruebas negativas de autorización, pruebas de penetración, DAST) constituyen un control de mitigación de riesgos orientado a descubrir y corregir defectos antes del lanzamiento, reduciendo la probabilidad de un fallo de seguridad en producción."
+  wrong:
+    a: "La aceptación no aplica acciones correctivas ni de prueba porque el riesgo se considera tolerable."
+    c: "La transferencia traslada la responsabilidad financiera o legal a un tercero (por ejemplo, un seguro cibernético)."
+    d: "Eliminar un riesgo del registro ignora una vulnerabilidad activa en lugar de controlarla."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/penetration_testing
+    title: "NIST CSRC Glossary: Penetration Testing"
+    checked: '2026-12-30'
+    expect: ["penetration testing", "security"]
+  - url: https://owasp.org/www-community/Vulnerability_Scanning_Tools
+    title: "OWASP: Vulnerability Scanning Tools"
+    checked: '2026-12-30'
+    expect: ["dynamic", "vulnerabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

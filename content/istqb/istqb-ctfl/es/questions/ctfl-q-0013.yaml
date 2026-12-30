@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0013
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Al cierre de una migración de banca central, el equipo de QA archiva conjuntos de datos sintéticos de cuentas reutilizables, registra defectos menores sin resolver como problemas conocidos, documenta lecciones aprendidas y entrega un resumen formal a los ejecutivos."
+question: "¿Qué conjunto de testware se produce específicamente durante la actividad de finalización de pruebas?"
+options:
+  - { id: a, text: "Cartas de prueba (test charters), listas de condiciones de prueba y planes de prueba iniciales." }
+  - { id: b, text: "Matrices de trazabilidad construidas exclusivamente durante la ejecución de pruebas unitarias." }
+  - { id: c, text: "Informe de finalización de pruebas, lecciones aprendidas, elementos de acción para la mejora y solicitudes de cambio." }
+  - { id: d, text: "Generadores de datos de prueba, suites de prueba y configuraciones de stubs para integración." }
+answer: [c]
+explanation:
+  correct: "La finalización de pruebas recopila datos de las actividades de prueba concluidas y genera el informe de finalización de pruebas, las lecciones aprendidas documentadas, los elementos de acción de mejora y las solicitudes de cambio o elementos del backlog del producto para el trabajo pendiente."
+  wrong:
+    a: "Las condiciones de prueba pertenecen al análisis de pruebas, las cartas al diseño o al trabajo exploratorio y los planes iniciales a la planificación de pruebas."
+    b: "La trazabilidad abarca múltiples actividades desde el análisis en adelante y no se crea exclusivamente durante la finalización de pruebas."
+    d: "Las suites de prueba, los generadores y los stubs son productos de trabajo de la implementación de pruebas."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/configuration_management
+    title: "NIST CSRC Glossary: Configuration Management"
+    checked: '2026-12-30'
+    expect: ["configuration management", "control"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

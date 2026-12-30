@@ -1,0 +1,35 @@
+---
+id: ctfl-q-0002
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Un portal sanitario regulado está preparando una versión importante que añade renovaciones de recetas electrónicas. Las partes interesadas preguntan al líder de pruebas por qué las pruebas van más allá de hacer clic en la interfaz de usuario para encontrar bloqueos."
+question: "¿Cuáles DOS de las siguientes opciones son objetivos de prueba válidos según CTFL v4.0? Seleccione DOS."
+options:
+  - { id: a, text: "Verificar el cumplimiento de las normativas sanitarias aplicables y las obligaciones contractuales." }
+  - { id: b, text: "Demostrar matemáticamente que el módulo de renovación de recetas no contiene ningún defecto restante." }
+  - { id: c, text: "Proporcionar a las partes interesadas información sobre la calidad de la versión para que puedan tomar decisiones informadas." }
+  - { id: d, text: "Garantizar que los futuros cambios en los flujos de trabajo clínicos no requerirán ningún esfuerzo de mantenimiento." }
+answer: [a, c]
+explanation:
+  correct: "Entre los objetivos típicos de las pruebas en CTFL v4.0 se incluyen verificar el cumplimiento de requisitos legales, normativos y contractuales, y proporcionar a las partes interesadas suficiente información de calidad para tomar decisiones informadas sobre la liberación."
+  wrong:
+    b: "Las pruebas pueden mostrar la presencia de defectos, nunca demostrar su ausencia completa en el software real."
+    d: "Los futuros cambios en los requisitos siempre impulsarán pruebas de mantenimiento; las pruebas actuales no pueden eliminar futuras necesidades de mantenimiento."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/verification
+    title: "NIST CSRC Glossary: Verification"
+    checked: '2026-12-30'
+    expect: ["verification", "confirmation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0047
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: es
+scenario: "Una herramienta de cobertura informa un 100% de cobertura de ramas en las pruebas unitarias de un servicio de enrutamiento de flotas. Una semana después del lanzamiento, aparece un defecto importante porque nunca se programó una regla requerida completa de tarifas dinámicas."
+question: "¿Qué limitación clave de la cobertura de caja blanca pone de manifiesto este incidente?"
+options:
+  - { id: a, text: "Las herramientas de cobertura de ramas no pueden medir sentencias `if` en lenguajes compilados." }
+  - { id: b, text: "Lograr un 100% de cobertura de ramas obliga a que las pruebas se ejecuten lentamente en los pipelines de CI." }
+  - { id: c, text: "La cobertura de ramas solo puede detectar defectos en el código implementado y no puede revelar funcionalidad faltante ni requisitos omitidos." }
+  - { id: d, text: "Las pruebas de caja blanca requieren desactivar todas las pruebas de aceptación de caja negra." }
+answer: [c]
+explanation:
+  correct: "Las técnicas de caja blanca analizan únicamente el código que realmente existe. No pueden detectar defectos por omisión, como un requisito que nunca llegó a implementarse; se necesitan pruebas de caja negra basadas en especificaciones para detectar lógica faltante."
+  wrong:
+    a: "Las herramientas de cobertura admiten ramas condicionales tanto en lenguajes interpretados como compilados."
+    b: "La medición de cobertura no explica una regla de negocio omitida."
+    d: "Las técnicas de caja blanca y de caja negra se complementan y deben combinarse."
+sources:
+  - url: https://coverage.readthedocs.io/en/latest/
+    title: "Coverage.py Documentation"
+    checked: '2026-12-30'
+    expect: ["code coverage", "branch coverage"]
+  - url: https://csrc.nist.gov/glossary/term/white_box_testing
+    title: "NIST CSRC Glossary: White Box Testing"
+    checked: '2026-12-30'
+    expect: ["white box testing", "internal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

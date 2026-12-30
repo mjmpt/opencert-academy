@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0026
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: "Una plataforma SaaS migra su base de datos principal de clientes de una región en la nube y versión de motor a otra. No se modificó ninguna funcionalidad de negocio en el código de la aplicación, pero cambiaron el controlador de base de datos y el formato de almacenamiento."
+question: "¿Cuál debería ser el enfoque principal de las pruebas de mantenimiento para esta migración?"
+options:
+  - { id: a, text: "Probar la integridad de la conversión de datos, la conectividad en el nuevo entorno y la regresión de los flujos de trabajo críticos." }
+  - { id: b, text: "Omitir las pruebas por completo porque el código de funcionalidades de la aplicación permaneció sin cambios." }
+  - { id: c, text: "Ejecutar únicamente pruebas unitarias recién escritas dirigidas a clases auxiliares no utilizadas." }
+  - { id: d, text: "Realizar únicamente un recorrido (walkthrough) de código de las plantillas del sitio web de marketing." }
+answer: [a]
+explanation:
+  correct: "Una migración de plataforma o base de datos desencadena pruebas de mantenimiento que verifican tanto la compatibilidad operativa en el nuevo entorno como la conversión e integridad de los datos migrados, además de comprobaciones de regresión en flujos de negocio clave."
+  wrong:
+    b: "Los cambios de entorno y de capa de almacenamiento suelen revelar defectos de compatibilidad, latencia o truncamiento de datos incluso sin editar la lógica de la aplicación."
+    c: "Probar clases auxiliares no utilizadas ignora los riesgos reales de la migración relativos a la integridad de los datos y la conectividad en tiempo de ejecución."
+    d: "Las plantillas de marketing no guardan relación con la base de datos de clientes migrada ni con los cambios en el controlador."
+sources:
+  - url: https://dora.dev/capabilities/deployment-automation/
+    title: "DORA: Deployment Automation Capability"
+    checked: '2026-12-30'
+    expect: ["deployment automation", "automated"]
+  - url: https://sre.google/sre-book/testing-reliability/
+    title: "Google SRE Book: Testing for Reliability"
+    checked: '2026-12-30'
+    expect: ["unit test", "regression"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

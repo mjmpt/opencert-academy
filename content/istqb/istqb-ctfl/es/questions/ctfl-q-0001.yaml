@@ -1,0 +1,36 @@
+---
+id: ctfl-q-0001
+exam: istqb-ctfl
+exam_version: "CTFL Syllabus v4.0.1 (2024-09-15)"
+objective_ids: [ctfl-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: "Un equipo de banca móvil detecta transferencias duplicadas intermitentes durante las pruebas por lotes nocturnas. Un desarrollador abre el servicio de transferencias, inspecciona el bucle de reintento, modifica la comprobación de idempotencia y pide al tester que vuelva a ejecutar los escenarios que fallaban."
+question: "¿Qué afirmación distingue correctamente entre pruebas y depuración en este escenario?"
+options:
+  - { id: a, text: "Detectar transferencias duplicadas y verificar la corrección son pruebas; diagnosticar y corregir el bucle de reintento es depuración." }
+  - { id: b, text: "Inspeccionar el bucle de reintento y modificar la comprobación de idempotencia son actividades de pruebas dinámicas." }
+  - { id: c, text: "La depuración termina en cuanto el tester registra el fallo de transferencia duplicada en la herramienta de seguimiento." }
+  - { id: d, text: "Las pruebas y la depuración son tareas idénticas realizadas bajo distintos puestos de trabajo." }
+answer: [a]
+explanation:
+  correct: "Las pruebas revelan fallos causados por defectos y verifican que las correcciones funcionen (pruebas de confirmación). La depuración es la actividad de desarrollo que consiste en reproducir un fallo, localizar su causa raíz en el código, corregir el defecto y realizar comprobaciones iniciales antes de devolverlo para las pruebas de confirmación."
+  wrong:
+    b: "Diagnosticar y modificar código de producción para eliminar un defecto son actividades de depuración, no pruebas dinámicas."
+    c: "Registrar un fallo ocurre antes de que comience la depuración; la depuración investiga y corrige el defecto subyacente."
+    d: "CTFL distingue las pruebas de la depuración como actividades separadas con objetivos diferentes, incluso cuando la misma persona realiza ambas."
+sources:
+  - url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    title: "Certified Tester Foundation Level (CTFL) v4.0 Overview (ISTQB)"
+    checked: '2026-12-30'
+    expect: ["Certified Tester Foundation Level (CTFL) v4.0"]
+  - url: https://csrc.nist.gov/glossary/term/defect
+    title: "NIST CSRC Glossary: Defect"
+    checked: '2026-12-30'
+    expect: ["defect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
