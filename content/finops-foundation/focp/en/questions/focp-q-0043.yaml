@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: "The framework states that being strongly favorable to budget is also not ideal, since large amounts of unused holdback funding could have been used to invest in other areas. Once risks and uncertainties are understood, budget owners and finance should collaborate on reclaiming holdback that is no longer required and putting it to work."
+  correct: "The delayed migration left funds idle that could have supported other work. Finance and the budget owner should reassess the remaining risks together, then release any holdback they no longer need for use elsewhere."
   wrong:
     a: "The framework explicitly treats a large underspend as a planning question rather than a success, and recommends reclaiming holdback instead of carrying it forward."
     b: "The variance is favorable to the team's delivery but unfavorable to the organization, which funded capacity that was never used. The framework asks for a collaborative review, not a close."
@@ -34,10 +34,6 @@ sources:
   - "being strongly favorable to budget is also not ideal"
   - "large amounts of unused holdback funding could have been used to invest in other areas"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

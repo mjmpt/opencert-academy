@@ -7,13 +7,13 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: Northwind's analyst builds the month end cost pack on the 28th from the current provider export. On the 3rd of the next month the same report shows a total 9,000 lower, and the invoice that arrives that week matches the lower figure.
-question: What explains the difference, and what should the pipeline have recorded?
+scenario: "On the 28th, Northwind totals the current month's AWS Cost and Usage Report. On the 3rd of the next month the same unfiltered query for that billing period returns 9,000 less. The invoice matches the lower total."
+question: "Which behavior of the report explains the change?"
 options:
 - id: a
   text: The export is a sample of rows and the remainder of the month arrives after month end.
 - id: b
-  text: The export is cumulative and restated as charges finalize, and final only after invoicing.
+  text: "Updates are cumulative. Estimates can change before AWS finalizes charges for invoicing."
 - id: c
   text: The analyst's query was edited between the two runs and silently dropped the affected rows.
 - id: d
@@ -24,8 +24,8 @@ explanation:
   correct: Provider cost and usage files are cumulative within a billing period, and AWS states that the updates received throughout the month are estimates. The month is finalized only after the invoice is issued, and later credits or refunds can restate it again. The pipeline should have kept both loads with their timestamps and shown the reconciliation line.
   wrong:
     a: The report is not a sample. Each version contains all billing data for the month to date, so the later version is a restatement rather than a missing batch.
-    c: A query edit would not produce a total that matches the invoice. The invoice is independent evidence that the later figure is the correct one.
-    d: A tag change affects allocation, not the account total, and it would not reconcile to the invoice either.
+    c: "The query did not change between runs. Comparing the timestamps and contents of the two exports can reveal which charges changed."
+    d: "Changing a tag can move a charge between teams. The query included all charges regardless of tags."
 sources:
 - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
   title: What are AWS Cost and Usage Reports? (AWS Data Exports documentation)
@@ -34,10 +34,6 @@ sources:
   - the report updates that you receive throughout the month are estimates
   - each report update in a given month is cumulative
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

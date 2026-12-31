@@ -34,10 +34,6 @@ sources:
   - personas represent broad stakeholder groups that must collaborate, not individual people
   - in very small organizations, a single person may perform the duties of multiple finops personas
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

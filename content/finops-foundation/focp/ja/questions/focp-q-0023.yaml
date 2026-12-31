@@ -15,15 +15,15 @@ options:
 - id: b
   text: 2 つのレポートを 1 つのダッシュボードに置き、財務がレビューの間に 2 つのビューを切り替えられるようにする。
 - id: c
-  text: 両方のプロバイダーのディメンションとコスト指標を共通の仕様に正規化する。
+  text: "3 社すべてのディメンションとコスト指標を共通の仕様に正規化する。"
 - id: d
   text: 買収先は独自のプロバイダーのままにし、1 年間は別々に報告する。
 answer:
 - c
 explanation:
-  correct: データ取り込みケイパビリティは、クエリ可能で文脈を持ったリポジトリを作るために存在し、フレームワークはソース間でコスト指標を正規化する方法として FOCUS を挙げています。両方のプロバイダーをあなたのリポジトリで 1 つの仕様に対応付ければ、プロバイダーにエクスポートの変更を求めずに、財務へ 1 つの比較可能なデータセットを渡せます。
+  correct: "プロバイダーによっては同じ列名でも課金の意味が異なります。3 社のエクスポートを FOCUS などの共通仕様に対応付ければ、財務は同じ意味の指標を 1 つのデータセットで比較できます。"
   wrong:
-    a: プロバイダーは特定の顧客のために列名を変更しません。正規化はあなたのリポジトリで行われ、だからこそフレームワークはそれをプラクティスが担う作業として説明しています。
+    a: "列名だけをそろえても課金の種類の違いは残ります。取り込み担当者は各フィールドの意味を統一する必要があります。"
     b: 共有のダッシュボードは提示を変えますが、定義は変えません。1 つの画面の裏に互換性のない 2 つのスキーマがあれば、やはり 2 つの数字が出ます。
     d: 買収先を切り離すと問題が残り、さらに 1 年分の手作業の比較が加わります。
 sources:
@@ -34,10 +34,6 @@ sources:
   - normalizing cost metrics between sources to provide consistent repository
   - each provider has traditionally used proprietary schemas and data structures
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

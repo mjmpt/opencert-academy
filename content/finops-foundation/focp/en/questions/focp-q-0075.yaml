@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Move to an annual assessment and document it manually in a convenient format."
 - id: b
-  text: "Train assessors in both places, have champions assess business units regularly, and keep a central repository."
+  text: "Train assessors in the core team and business units, schedule regular reviews by local champions and keep results centrally."
 - id: c
   text: "Replace assessments with a survey of all 22 capabilities across the group."
 - id: d
@@ -35,10 +35,6 @@ sources:
   - "finops assessments are completed in the business units by a dedicated finops champions on a regular cadence"
   - "there is a central repository of past finops assessments"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

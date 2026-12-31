@@ -34,10 +34,6 @@ sources:
   - "resource efficiency unit metrics"
   - "cost per tenant, cost per transaction, cost to serve, cost per case resolved"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -17,15 +17,15 @@ options:
 - id: c
   text: 年内に使い切らなければならないコミットメント購入のための予算の部分
 - id: d
-  text: チームが分散しきい値を超えたときに課される料金
+  text: チームが差異のしきい値を超えたときに課される料金
 answer:
 - a
 explanation:
-  correct: フレームワークはホールドバックを、特定の目的に配賦されていないが、予算期間中に必要な変更、超過、予測の誤り、その他の小さな修正を計上するために予算オーナーが利用できる資金と説明しています。
+  correct: "予算責任者は承認済み資金の一部を特定のプロジェクトに割り当てずに確保します。合意した取り崩し規則に従い、予算期間内の小さな需要変動や予測誤差に対応できます。"
   wrong:
     b: 財務による中央管理はクロール成熟度の実務であり、そこでもホールドバックは予算オーナーのために指定されます。より高い成熟度では、組織全体の少数またはより多数の予算オーナーが管理します。
     c: このケイパビリティには、ホールドバックをコミットメント購入に結び付ける記述はありません。変更、超過、予測の誤りのために存在します。
-    d: ホールドバックは予算オーナーが引き出せる資金源であり、罰則ではありません。分散しきい値は通知と行動を引き起こすために使う別の概念です。
+    d: ホールドバックは予算オーナーが引き出せる資金源であり、罰則ではありません。差異のしきい値は通知と行動を引き起こすために使う別の概念です。
 sources:
 - url: https://www.finops.org/framework/capabilities/budgeting/
   title: Budgeting (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - money that is not allocated to a specific purpose but is available to a budget owner
   - changes, overages, forecasting errors and other small corrections
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -21,9 +21,9 @@ options:
 answer:
 - b
 explanation:
-  correct: "The framework describes spot instances as spare capacity offered at a discounted rate where the cloud provider may recall the instance if purchased by another user at a non-spot rate. It adds that use of spot has important implications to the architecture of the systems using them, which is exactly the gap here: a five-hour build that only saves state at the end loses everything on a recall."
+  correct: "The lower Spot rate buys access to spare capacity that the provider can reclaim. If that happens just before this build ends, there is no saved state to restore. The team could lose nearly five hours of work unless it adds checkpoints or accepts a full restart."
   wrong:
-    a: "Every one of the major clouds offers interruptible capacity, and batch work is a common fit when the job can be checkpointed or retried."
+    a: "Batch work can use interruptible capacity when a retry or a restart from a checkpoint is acceptable. The issue here is five hours of work at risk."
     c: "Whether a savings plan covers the usage is a separate question. The risk described in the scenario is the recall, not the discount instrument."
     d: "The framework describes spot capacity as offered at a discounted rate. The rate is not the problem in this scenario."
 sources:
@@ -34,10 +34,6 @@ sources:
   - "spot instances are essentially spare capacity offered at a discounted rate"
   - "use of spot instances for compute has important implications to the architecture of the systems using them"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

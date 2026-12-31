@@ -24,7 +24,7 @@ explanation:
   correct: "The framework describes spend-based commitment discounts as primarily savings plans and resource-based commitment discounts as primarily reserved instances and committed use discounts. A savings plan commits to an amount of spend and can cover a range of eligible usage."
   wrong:
     b: "A reserved instance is resource-based: it names a resource configuration, which is why the framework lists reserved instances under resource-based commitment discounts."
-    c: "A committed use discount is also resource-based. It covers matching resource usage within the committed terms rather than an amount of spend."
+    c: "The fixed resource configuration in this choice makes the commitment resource-based. Check what the contract specifies, since product names alone do not tell you whether the commitment is for spend or resources."
     d: "Spot capacity is not a commitment discount at all. It is spare capacity offered at a discounted rate that the provider may recall."
 sources:
 - url: https://www.finops.org/framework/capabilities/rate-optimization/
@@ -34,10 +34,6 @@ sources:
   - "spend-based commitment discounts and resource-based commitment discounts are the most popular rate optimizations"
   - "commitment discounts are not resources"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

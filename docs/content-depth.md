@@ -45,7 +45,7 @@ Every course must meet this standard before launch. It applies to new courses, s
 - Update the course `intro.md` in every language when lessons are added (topics, and remove any "lessons are in English for now" line once translated).
 
 ## Done means
-- `oca check -exam <id> -links -timeout 15m` shows 0 problems for the course (including all archetypes, widgets, regexes, hotspots, trademarks, and shared assets).
+- `oca check -exam <id> -release -links -timeout 15m` shows 0 problems for the course (including all archetypes, widgets, regexes, hotspots, trademarks, and shared assets).
 - `oca lint content/<vendor>/<exam>` is clean.
 - `app/scan.sh` passes cleanly and `oca static` stays safely within the 1 GB GitHub Pages budget (warn at 800 MB, fail at 900 MB).
 - Word counts: no English lesson under 1,100 words; translations within about 15% of the English length.

@@ -17,11 +17,11 @@ options:
 - id: c
   text: 文書化された反事実ベースライン、一貫した需要の前提、介入の証拠、行動後の検証
 - id: d
-  text: タグベースの配賦、月次のダッシュボード、分散しきい値
+  text: "タグに基づく配賦、月次ダッシュボード、差異のしきい値"
 answer:
 - c
 explanation:
-  correct: フレームワークは、信頼できる主張には文書化された反事実ベースライン、一貫した需要とサービスの前提、介入の証拠、定義された時間枠、行動後の検証が必要だと述べています。クロール成熟度では回避の主張は文書化されたベースラインや反事実なしに断言され、このシナリオはまさにそれです。
+  correct: "スライドの金額だけでは、サイズを変更しなかった場合の支出が分かりません。対象期間を決め、需要とサービス要件をそろえて変更しない場合の費用を記録し、実施した変更とその後の実績を確認します。後から根拠の乏しい金額を算出したこの事例は Crawl 段階に当たります。"
   wrong:
     a: コミットメント購入と請求書比較は節約の証拠です。回避は一度も発生しなかった支出に関するので、比較する請求書がありません。
     b: 外部ベンチマークは、KPI を同業者と比較する別の活動です。内部の回避の主張を検証するものではありません。
@@ -34,10 +34,6 @@ sources:
   - a credible claim requires a documented counterfactual baseline
   - post-action validation
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

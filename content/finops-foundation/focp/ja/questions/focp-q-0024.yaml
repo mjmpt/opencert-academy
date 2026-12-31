@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: BilledCost は請求書作成の基準で、前払い費用の償却を含まないため、購入は 1 つの期間に落ちます。EffectiveCost は、すべての割引率、割引、そして前払い購入の該当部分を適用した後の課金の償却コストです。月次の合計は購入の未償却分だけ違い、期間の合計は一致します。
+  correct: "購入額は 1 月の BilledCost に計上され、EffectiveCost では対象期間に配分されます。1,200 ドルを 12 か月に均等配分すると、この購入分について 2 月の請求額は 0 ドル、実効コストは 100 ドルです。2 月末の未償却残高 1,000 ドルは 2 月までの累計差額です。全期間ではどちらも 1,200 ドルです。費用項目は Microsoft Learn の FOCUS スキーマ（Microsoft、CC BY 4.0）に基づきます。"
   wrong:
     a: EffectiveCost はすべての割引率と割引を適用するので、割引前の見方ではありません。割引を無視するのは ListCost の列です。
     b: ここでの仕組みは税金ではありません。差は、前払いの購入が時間のどこに置かれるかから来ており、税金の行からではありません。
@@ -34,10 +34,6 @@ sources:
   - a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts
   - the amortized cost of the charge after applying all reduced rates, discounts
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

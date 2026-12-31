@@ -240,6 +240,7 @@ const linkTimeout = time.Hour
 
 func check(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
+	release := fs.Bool("release", false, "require reviewed editions and check their cited sources")
 	links := fs.Bool("links", false, "also request every source URL and require HTTP 200")
 	exam := fs.String("exam", "", "only check content of this exam id (comma-separated list allowed)")
 	timeout := fs.Duration("timeout", linkTimeout, "time limit for the link checks")
@@ -279,10 +280,17 @@ func check(args []string) error {
 			}
 		}
 	}
-	if *links {
+	if *release {
+		probs = append(probs, lib.CheckRelease()...)
+	}
+	if *links || *release {
 		ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 		defer cancel()
-		probs = append(probs, lib.CheckLinks(ctx, &http.Client{Timeout: 20 * time.Second})...)
+		checkLinks := lib.CheckLinks
+		if !*links {
+			checkLinks = lib.CheckReleaseLinks
+		}
+		probs = append(probs, checkLinks(ctx, &http.Client{Timeout: 20 * time.Second})...)
 	}
 	failed, warned := 0, 0
 	for _, p := range probs {

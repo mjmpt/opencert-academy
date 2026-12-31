@@ -8,10 +8,10 @@ difficulty_target: hard
 origin: ai-draft
 lang: ja
 scenario: ある実践が 3 つの厄介な共有コストの事例を文書化し、それぞれを解決する労力を見積もり、来年は予測に取り組むあいだ未解決のままにすると決めました。共有コストは文書化され、すべてのレポートで可視です。
-question: この決定に合う成熟度レベルと理由はどれですか。
+question: "この判断はどの成熟度に最もよく当てはまりますか。理由も含めて選んでください。"
 options:
 - id: a
-  text: Walk。難しいエッジ ケースを特定し informed ignoring を採用することは walk の特徴だから。
+  text: "Walk。難しい例外を特定したうえで、意図的に対応を見送る（informed ignoring）段階だから。"
 - id: b
   text: Crawl。未解決のエッジ ケースは基本的なプロセスしかないことを示すから。
 - id: c
@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: walk の特徴には、難しいエッジ ケースが特定され、それに対応しない決定が含まれ、フレームワークはこれを informed ignoring と呼びます。組織を脅かすものを解決する労力の見積もりも含まれます。事例を文書化し、先送りすると選ぶことは、その振る舞いです。
+  correct: "Walk では対応が難しい例外を把握し、影響の大きい例外の解決に必要な工数を見積もります。今回のように内容と影響を確認したうえで、優先順位を考慮して対応を見送る判断を informed ignoring と呼びます。"
   wrong:
     b: Crawl は基本的なプロセスと手を付けやすい案件への計画を説明します。未解決のエッジ ケースで定義されるわけではありません。
     c: Run は難しいエッジ ケースへの対応を要求するので、3 つを未解決のままにする意識的な決定は run になれません。
@@ -34,10 +34,6 @@ sources:
   - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
   - capability is understood and followed within the organization
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

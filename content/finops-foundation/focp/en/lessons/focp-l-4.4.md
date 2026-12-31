@@ -22,9 +22,9 @@ sources:
     expect:
       - "organizations will measure efficiency in a variety of ways"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Cobalt Manufacturing and the first carbon report
@@ -39,19 +39,19 @@ The FinOps Foundation's framework places sustainability in the optimize usage an
 
 The framework's first functional activity is to understand the impact: assess the technology carbon footprint across all technology categories, identifying and measuring the environmental impact of technology use across cloud, data centre, SaaS, AI, or end-user computing. It then gives a practical instruction that many teams need permission for: establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable.
 
-The second activity is to align sustainability with optimization goals. The framework's phrasing is the most useful sentence in the capability for exam purposes: treat usage efficiency as the primary lever for both cost and carbon reduction. Sustainability improvements are most durable when they emerge from the same optimization activities that reduce waste and improve resource utilization. That is why the capability sits in this domain and not in the reporting domain. The bill and the emissions curve move for the same reasons.
+The second activity is to include environmental impact in optimization work. Start with avoidable consumption. Stopping an unnecessary job can reduce both the bill and the electricity used. Measure both effects separately. A change to the price per hour alone can move the financial result while leaving the machines running exactly as before.
 
-The third activity is governance and reporting: integrate sustainability data into FinOps reporting, incorporate carbon and related emissions data into cost allocation, forecasting, and unit economics so that environmental impact is visible alongside financial spend, and engage intersecting disciplines where they exist. The framework also lists the capabilities where sustainability data gets used beyond this one, including data ingestion, allocation, reporting and analytics, unit economics, and KPIs and benchmarking.
+The third activity is governance and reporting. Work with sustainability specialists to bring emissions estimates into the same reports as costs. Agree on how to ingest the data, allocate it to teams and forecast changes. A shared business unit, such as a completed order, lets teams compare cost and emissions per order over time and benchmark the two indicators.
 
-Regulation is the reason this has moved up the agenda. The framework notes that regulation requiring more regular reporting of environmental impacts, including direct and indirect carbon emissions, is being enacted in many areas of the world, and that visibility into carbon use across all technology domains is becoming increasingly important for cost allocation, reporting, forecasting, and other critical IT functions.
+Reporting requirements can cover both direct and indirect emissions. Ask the sustainability team which activities and periods the organization needs to report. If the report spans multiple technology categories, check that the allocation and forecast include the same categories.
 
 ## The levers that align, and the ones that fight
 
-Usage optimization and carbon reduction mostly point the same way. The framework states that usage optimization recommendations correlate closely with lower carbon emissions by only using what is needed, and only when it is needed, and gives examples: right-size workloads to match actual demand, rationalize unused SaaS licenses, refresh on-premises equipment on an efficient lifecycle schedule. Every waste reduction from the previous lesson is also an emissions reduction, which is a useful argument when an engineering team has no appetite for a cost programme.
+Reducing unnecessary work often reduces energy use. A shorter batch run may use less electricity and cost less. Removing an unused SaaS seat might only change the subscription bill. Before reporting an emissions reduction, check which physical activity changed, where it took place and which emissions factor applies.
 
-Rate optimization is where the conflict appears. The framework is direct: sustainability efforts can run counter to cost savings in rate optimization efforts, where reserved discounts on certain resources might discourage optimizing them or scaling them down. A three-year commitment on a fleet that should shrink next year is a carbon liability as well as a financial one. The framework's own conclusion is that an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time.
+A rate discount can also create the wrong incentive. Suppose a team plans to retire half a fleet next year. Committing to the entire fleet for three years gives the owner a financial reason to keep machines busy even after demand falls. Size the purchase against the demand expected to remain after efficiency work, then revisit the estimate as the retirement date approaches.
 
-Two more conflicts are worth memorizing because they sound like operational decisions rather than sustainability decisions. Some operational policies conflict with sustainability goals, for example operational policies to run blade servers at only 30% maximum CPU utilization to support availability. And some technology resources or services in certain locations may be less expensive but more carbon intensive, or the reverse, which creates a tradeoff every time a workload is placed. The framework's placement capability asks teams to weigh cost, value, sovereignty, resilience, and sustainability in the same trade-off model, which is exactly where these arguments should be settled.
+A server policy might cap CPU utilization at 30% to leave room for failover. That reserve can increase the number of servers needed. A cheaper region could also have higher carbon intensity. Compare cost, business value and emissions while checking that each placement meets data sovereignty and resilience requirements.
 
 | Technology category | Where the organization can act | How fast the effect appears | What limits the organization |
 |---|---|---|---|
@@ -61,28 +61,28 @@ Two more conflicts are worth memorizing because they sound like operational deci
 | AI and GPU workloads | Placement, scheduling, model and hardware choice | Months | Energy intensity of GPU clusters and the regional energy mix |
 | End-user computing | Device lifecycle, procurement, disposal | Years | Procurement cycles and device refresh policy |
 
-The framework makes the category point explicitly: the degree to which organizations can optimize their carbon footprint will vary significantly by technology category. Cloud environments offer dynamic, on-demand optimization opportunities that can be acted upon relatively quickly, while on-premises data centres and colocation facilities are constrained by fixed hardware investments and longer refresh cycles. SaaS platforms present a different set of considerations, where the organization's ability to directly influence carbon outcomes is limited and largely dependent on the sustainability commitments and reporting transparency of the vendor.
+The pace of change depends on who controls the equipment. A cloud team may be able to move an overnight job this week. A facilities team may have to wait for a hardware refresh. A SaaS buyer can ask for emissions data and compare suppliers at renewal, but usually cannot decide how the supplier runs its servers.
 
 ## Embodied carbon and the edges of the boundary
 
-Most practitioners start with operational emissions: the energy used to run and cool the estate. The framework pushes further. To achieve outcomes related to sustainability, organizations need to consider embodied carbon, which captures the full lifecycle of technology resources, from the sourcing of materials and energy used to build and operate infrastructure to the disposal of outdated equipment.
+Operational emissions arise from activities such as powering servers and cooling facilities. A lifecycle view also includes embodied emissions associated with materials, manufacturing, transport and disposal. Record the boundaries of each estimate. Adding a separate power figure to a supplier estimate that already includes electricity would count it twice.
 
-Embodied carbon extends across all FinOps scopes. The framework names the manufacturing and disposal of on-premises servers and networking equipment, hardware refresh cycles for end-user computing devices, and the upstream emissions associated with third-party SaaS platforms. This is where a technology carbon report stops looking like a cloud bill. A server that was manufactured three years ago carries emissions whether or not it is fully utilized, and a SaaS subscription carries the upstream emissions of the provider's infrastructure whether or not any user logs in.
+Include the emissions associated with making and retiring equipment. A laptop refresh or a network upgrade has an impact before the new hardware draws power. For a hosted service, ask which upstream activities the provider includes in its figures so the same hardware footprint is counted only once.
 
-AI workloads get their own paragraph in the framework, and exam questions follow it. Training and inference workloads running on GPU clusters are materially more energy-intensive than general-purpose compute, and their carbon profile varies significantly based on the energy mix of the region where they run. As AI spend becomes a standard part of the technology portfolio, the framework expects sustainability implications of AI infrastructure choices to become a meaningful input to both workload placement decisions and vendor selection, and suggests treating AI as a distinct category within sustainability accounting.
+For AI, compare the electricity used in training with the cumulative demand from serving predictions. A GPU cluster running continuously can draw substantial power. The model, accelerator, utilization and local electricity mix all affect the result. Compare designs using the same volume of useful output at an agreed quality level.
 
 The framework also widens the lens beyond carbon. This capability references environmental impacts in terms of carbon and equivalents, however it should also consider all measurable environmental impacts, including CO2e, water usage, waste generation, and other impacts as data becomes available to the practitioner. If your organization reports water withdrawal, that number has a home in this capability.
 
 ## Directionally correct beats perfectly measured
 
-The most common failure in this capability is a data quality argument that stops the work. The framework anticipates it. Sustainability data available from data providers, technology vendors, and billing sources will vary in scope, granularity, and quality, and FinOps teams will need to collaborate with sustainability personas to determine the necessary granularity and how best to adjust or normalize data from different sources.
+Suppose one provider reports monthly emissions for an account and another reports daily estimates by service. Before combining them, ask sustainability specialists what detail the decision needs. Compare coverage and methods, then choose a common reporting period and document any adjustments. A monthly account total alone cannot establish daily service emissions.
 
-Then comes the instruction that resolves the deadlock: the primary goal of this capability is to use whatever data is available, even when it is incomplete, to make recommendations to the organization regarding sustainable technology use. The framework warns that architectural, usage efficiency, and rate optimization decisions will continue to be made without this input if all efforts are centered on data quality rather than on using data to make directionally-correct, if imperfect, recommendations.
+Use the evidence you have to make a bounded recommendation. Label estimated emissions, describe gaps in provider coverage and say which assumptions could reverse the ranking. The team can then decide whether to change the architecture, reduce usage or revise a purchase while it works on better measurements.
 
 ```csv
 category,emissions_tco2e,method,quality_flag,notes
-cloud_compute,412,provider_reported,measured,region mix available for two of three regions
-cloud_storage,96,provider_reported,measured,
+cloud_compute,412,provider_reported,estimated,region mix available for two of three regions
+cloud_storage,96,provider_reported,estimated,
 on_prem_data_centre,288,energy_bill_estimate,estimated,facility totals split by server count
 saas_subscriptions,174,spend_based_estimate,estimated,spend multiplied by category factor
 end_user_devices,63,lifecycle_amortised,estimated,embodied share only
@@ -92,11 +92,11 @@ Three rules keep a table like that honest. Label the method and the quality flag
 
 :::exam-lens Where the conflicts are, and what the baseline is for
 
-Expect one question on the tension between sustainability and rate optimization. The correct answer is that reserved discounts on certain resources might discourage optimizing them or scaling them down, and that an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time. An answer that says sustainability and rate optimization always align is wrong.
+Lower rates do not guarantee lower emissions. A team trying to use every reserved discount may postpone downsizing or retiring resources. Estimate the capacity still needed after usage improvements and consider commitments within that amount.
 
-Expect another on data quality. The framework tells teams to establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable. An answer that says to defer the analysis until the vendor provides measured data for every service is wrong, because the framework warns that decisions will be made without sustainability input if data quality becomes the only focus.
+Consider another on data quality. The framework tells teams to establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable. An answer that says to defer the analysis until the vendor provides measured data for every service is wrong, because the framework warns that decisions will be made without sustainability input if data quality becomes the only focus.
 
-A third angle is the boundary. Embodied carbon covers the full lifecycle, including manufacturing, disposal, end-user devices, and upstream SaaS emissions. An answer that limits the footprint to the electricity used by cloud instances misses most of the framework's list.
+Check the reporting boundary. Cloud electricity alone misses hardware manufacturing and disposal, end-user equipment and supplier activities. A SaaS footprint may contain both operational and embodied emissions. Check for overlap before adding it to other totals.
 
 :::
 
@@ -113,6 +113,6 @@ It says the carbon profile of GPU workloads varies significantly based on the en
 
 ## What Cobalt published
 
-Cobalt published a baseline with the methods attached. Cloud compute and storage were marked as measured, using the provider's own figures for the two regions where they existed. The data centres were estimated from energy bills split by server count, and the report said so. SaaS was estimated from spend, with a named factor and a note that the vendor had not responded to the data request. End-user devices were included at their embodied share only, which the sustainability team had not considered until the FinOps analyst raised the refresh cycle.
+Cobalt labeled the cloud figures as provider estimates and flagged the missing regional data. The team used energy bills and server counts to estimate data center emissions. For SaaS it documented the spend-based factor and the missing supplier response. It included only the embodied share for user devices and recorded the missing operational data as a gap.
 
 The report also carried three recommendations that were already in the optimization plan: schedule the pre-production estate, retire the snapshot schedule that a weekly rebuild had outgrown, and hold the next commitment purchase to the steady floor. The CFO asked for one change, which was to put the emissions estimate next to every saving in the quarterly review. That single formatting decision did more than the report, because it made the tradeoff visible to the people who make the decisions.

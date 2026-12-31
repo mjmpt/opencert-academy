@@ -23,14 +23,14 @@ sources:
       - "organization is highly reactive and focused on addressing problems after they occur"
       - "taking quick action at a small scale and limited scope allows finops teams to assess the outcomes of their actions"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief A retailer with one instruction: run everywhere
 
-Northgate Retail operates 140 stores and an online business. Its annual FinOps assessment comes back with a mix: cost allocation reaches 88 percent of spend, forecast variance sits at 6 percent, commitment coverage is 68 percent, and anomaly detection is a set of alerts that nobody reviews on a schedule. The chief information officer reads the summary and sets a target for next year. Every capability moves to run. The practitioner who ran the assessment knows that target would consume the team's entire year and might change nothing that matters.
+Northgate Retail operates 140 stores and an online business. Its annual FinOps assessment comes back with a mix: cost allocation reaches 88 percent of spend, forecast variance sits at 6 percent, commitment coverage is 60 percent, and anomaly detection is a set of alerts that nobody reviews on a schedule. The chief information officer reads the summary and sets a target for next year. Every capability moves to run. The practitioner who ran the assessment knows that target would consume the team's entire year and might change nothing that matters.
 
 :::
 
@@ -38,7 +38,7 @@ Northgate Retail operates 140 stores and an online business. Its annual FinOps a
 
 The practice of FinOps is inherently iterative, and maturity of any given process, functional activity, capability, or domain improves with repetition. That sentence sets the unit of measurement. A company is not at crawl or run. A capability is, and every capability and functional activity can be at a different level of maturity at the same time.
 
-A crawl, walk, run approach to performing FinOps enables organizations to start small and grow in scale, scope, and complexity as business value warrants maturing a functional activity. Taking quick action at a small scale and limited scope allows FinOps teams to assess the outcomes of their actions and gain insight into the value of taking further action in a larger, faster, or more granular way.
+Use Crawl, Walk and Run to decide how far to develop an activity. Try it on a small service first. Measure how much time it saved or which decision improved. If the result justifies the effort, extend coverage to other teams, shorten the reporting interval or collect finer detail. Each of those improvements has its own cost.
 
 The framework is unusually direct about the goal. An organization's goal should never be simply to achieve a run maturity in every capability. Business value should drive the decision, and effort spent maturing a capability that already meets its measure of success can move that capability from crawl to walk, or walk to run, while providing no benefit to the measurement of success. Prioritize maturing the capabilities that provide your organization the highest business value.
 
@@ -46,7 +46,7 @@ The model is also a communication device. In an assessment, a level is a conveni
 
 ## The three levels, characteristic by characteristic
 
-The page gives a table of characteristics for each level. The table below compresses the ones that matter for an exam question and for a real assessment.
+The page gives a table of characteristics for each level. The table below compresses the ones that matter for an assessment.
 
 | Characteristic | Crawl | Walk | Run |
 |---|---|---|---|
@@ -54,7 +54,7 @@ The page gives a table of characteristics for each level. The table below compre
 | Difficult edge cases | Not yet assessed; plans target low hanging fruit | Identified, and a decision not to address them (informed ignoring) is adopted | Being addressed |
 | Automation | Very little reporting and tooling | Automation and/or processes cover most requirements | Automation is the preferred approach |
 | Goals and KPIs | Basic | Medium to high | Very high |
-| Sample allocation goal | At least 70 percent of cost allocated to known owner commitments | At least 85 percent | Greater than 90 percent |
+| Sample allocation goal | At least 70 percent of cost allocated to known owners | At least 85 percent | Greater than 90 percent |
 | Sample discount coverage goal | Approximately 60 percent | Greater than 75 percent | Greater than 80 percent |
 | Sample forecast variance goal | Below 20 percent | Less than 10 percent | Less than 5 percent |
 
@@ -73,8 +73,8 @@ Here is how the assessment looks when each capability is scored on its evidence 
 ```text
 capability          evidence                                        level   next action
 allocation          88 percent of spend allocated to owners         walk    settle shared platform costs only if a product needs them
-forecasting         6 percent variance against actuals              run     maintain, review monthly
-rate optimization   68 percent commitment coverage, 12 month plan   walk    extend coverage to the two largest steady services
+forecasting         6 percent variance against actuals              walk    maintain, review monthly
+rate optimization   60 percent commitment coverage, 12 month plan   crawl   extend coverage to the two largest steady services
 anomaly management  alerts configured, no review cadence           crawl   set thresholds, assign an owner, schedule review
 unit economics      cost per order reported for two product lines   crawl   add cost per active store, agree a review cadence
 ```
@@ -85,7 +85,7 @@ The allocation row shows informed ignoring in practice. The remaining 12 percent
 
 :::exam-lens Matching evidence to a level
 
-The objective tests whether you can look at a described practice and name its level, and whether you understand that maturity is per capability. The common errors are reading the model as a company-wide stage, treating run as the required end state for every capability, and misreading informed ignoring. Expect a question where an organization has identified awkward edge cases and decided not to address them: that is walk, not crawl, and not run. Expect another where allocation sits between the sample thresholds, where the correct answer uses the evidence rather than the organization's ambition. When an option says the goal is to reach run in every capability, it contradicts the framework's own wording.
+Check that you can look at a described practice and name its level, and whether you understand that maturity is per capability. The common errors are reading the model as a company-wide stage, treating run as the required end state for every capability, and misreading informed ignoring. Consider a question where an organization has identified awkward edge cases and decided not to address them: that is walk, not crawl, and not run. Consider another where allocation sits between the sample thresholds, where the correct answer uses the evidence rather than the organization's ambition. When an option says the goal is to reach run in every capability, it contradicts the framework's own wording.
 
 :::
 

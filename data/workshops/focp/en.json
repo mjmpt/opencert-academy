@@ -39,14 +39,14 @@
         "Forecast accuracy rate (spend) only",
         "Forecast accuracy rate (usage) by service or SKU",
         "Forecast drift rate against the previous model",
-        "Spend accuracy nets price and mix; usage accuracy shows the planning error.",
+        "Total spend can hide opposing forecast errors across services. Compare the quantities for each service.",
         "The framework describes a forecast accuracy rate for usage at service, service category, service subcategory or SKU level, which exposes wrong usage assumptions hidden by a matching total."
       ]
     ]
   ],
   [
     "Commitment review for the compute estate",
-    "A team has 1,000 units of eligible compute usage this month, a commitment covering 700 units, and 600 committed units consumed. It also proposes moving a five-hour nightly build to interruptible capacity. Correct the utilization figure and the placement advice before the review.",
+    "Of 1,000 eligible compute units this month, 600 received a discount under a 700-unit commitment. Unused units expired during quiet hours. A five-hour nightly build saves progress only at completion and cannot afford to restart from zero. Check utilization and what must change before using interruptible capacity.",
     [
       [
         "focp-q-0055",
@@ -64,7 +64,7 @@
         "Interruptible instances only with checkpointed progress",
         "On-demand instances because interruptible capacity is not offered for batch work",
         "Ask what happens when the provider recalls the instance.",
-        "The provider may recall interruptible capacity, so a workload must be able to resume from checkpointed progress."
+        "This build has no time for a full retry. Save checkpoints outside the instance and test resuming after an interruption before switching."
       ]
     ]
   ],
@@ -94,7 +94,7 @@
   ],
   [
     "Quarterly cloud cost review",
-    "Northwind reviews cloud cost with finance and the platform leads. The dashboard shows one number and a trend line, the order service needs a fully loaded cost per order, pre-production runs around the clock, and three multi-year commitments were signed by different teams. Repair the report, the unit cost, the environment schedule and the commitment portfolio.",
+    "Northwind’s dashboard shows only a number and a trend line. Last month, the order service processed 750,000 orders at a direct cost of $21,000. It also owes 50% of the $18,000 shared platform bill. Test environments run continuously but are used only on weekdays from 08:00 to 19:00. Three teams signed separate multi-year commitments, leaving no funding for a planned data center refresh. Fix the report, cost per order, schedule and commitment review.",
     [
       [
         "focp-q-0029",

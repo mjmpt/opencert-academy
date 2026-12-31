@@ -40,10 +40,6 @@ sources:
   - an operational framework and cultural practice which maximizes the business value of technology
   - the framework is flexible and non-prescriptive
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

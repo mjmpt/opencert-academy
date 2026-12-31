@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: 6 つの原則は、チームは協働する必要がある、ビジネス価値が技術の判断を導く、全員が自分の技術利用の所有権を持つ、FinOps のデータはアクセス可能でタイムリーで正確であるべき、FinOps は中心的に支援されるべき、クラウドの変動費モデルを活かす、です。最も安い単価が常に勝つというルールはどこにも現れず、フレームワークが求めるトレードオフと矛盾します。
+  correct: "単価を下げることは有効でも、判断の基準は事業価値です。安くても顧客の期限を守れないサービスは適切とは限りません。チームの協働、信頼できるデータの利用、需要に合わせた変動料金の活用は原則に沿っています。"
   wrong:
     b: アクセス可能でタイムリーで正確なデータは 6 つの原則の 1 つで、フレームワークはコスト データが入手可能になるとすぐ共有されることを求めます。
     c: チームは協働する必要があるはページに挙げられた最初の原則で、財務、技術、プロダクト、経営を覆います。
@@ -34,10 +34,6 @@ sources:
   - these principles are in no particular order, and they are each important to finops success
   - finops data should be accessible, timely, and accurate
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

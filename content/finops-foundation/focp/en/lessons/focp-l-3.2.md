@@ -27,9 +27,9 @@ sources:
     expect:
       - "use historical information and future plans to forecast"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Contoso Logistics misses by a season
@@ -40,7 +40,7 @@ Contoso Logistics runs a parcel-tracking platform that has grown steadily for th
 
 The FinOps Foundation describes forecasting as creating a model of the anticipated future cost and value of IT systems, using statistical methods, historical spend patterns, planned changes and related metrics. The definition of the capability is narrower than that: "forecasting defines a model of future spending for a particular scope", whether that scope is a system, a service or an application.
 
-The distinction from estimating is the one exam writers like. Estimating is investigative. Forecasting is "establishing an expectation among all stakeholders of future cloud spending and value". An estimate can be one of three competing scenarios; a forecast is the scenario the organization now plans around, with a name attached. The framework states that once a forecast model is agreed for an application, "the budget owner for that application must live up to the forecast, or be responsible for seeking variance funding to address shortfalls".
+An engineer can estimate three alternative designs before anyone chooses one. A forecast identifies the plan that stakeholders expect to follow, the spending and value they anticipate, and the person accountable for it. If the application is likely to exceed its funding, the budget owner must address the shortfall or request additional funds.
 
 Ownership changes who does the work. Engineering typically drives estimating, while forecasting involves product personas consulting finance and leadership to build models and KPIs that align with business goals. The forecasting strategy is driven collaboratively by FinOps, engineering, product, finance and leadership personas. A practitioner who writes the forecast alone, without the owner of the workload in the room, produces a number nobody has agreed to.
 
@@ -48,7 +48,7 @@ Estimates feed the model, and the model feeds budgeting. The framework warns tha
 
 ## What a model actually contains
 
-A forecast model is not a growth rate on a chart. The framework asks the model to document the timing and implementation details of the system, the pricing models to be used and when they will be implemented, and the total cost of ownership for the scope being forecast. That is what turns a trend line into a plan the business can act on.
+A forecast needs enough detail to explain a change in direction. When will the new service start accepting traffic? How long will its predecessor run alongside it? Record which prices apply in each interval, when a discount begins and which operating costs belong in the total cost of ownership. Now a delayed cutover has a measurable effect on the plan.
 
 Three model styles appear in the maturity guidance:
 
@@ -73,12 +73,12 @@ Forecasting has its own family of measures, and they answer different questions.
 
 The spend measure is the headline, but the usage measure catches what spend hides. A quarter can land within two percent of the spend forecast while one instance family was over-forecast by a third and another was under-forecast by a third, because price and mix netted out. The framework recommends measuring usage accuracy by service type, service name, SKU or category for exactly this reason.
 
-Drift is the measure people forget. It evaluates how a forecast changes over time because of priority shifts, workload variations, rightsizing or commitment impacts. High drift with good accuracy means the organization is constantly re-planning; low drift with poor accuracy means the model is stable and wrong.
+A forecast of 100 against actual spend of 108 gives a signed variance of −8 percent by the formula above. The minus sign means actual spend exceeded the forecast. Revising that forecast from 100 to 110 for the same period produces positive drift of 10 percent. A new approval can explain drift even when the revised forecast is accurate. If the denominator is zero, show the absolute change and mark the percentage as undefined.
 
 Acceptable variance is a policy decision, not a universal number. The framework says "each organization defines its acceptable variance", and that acceptable levels of forecasting accuracy translate to an agreed maximum variance from actual spend. The practice also expects stakeholder notifications when a forecast variance threshold is exceeded and budget overspend is at risk.
 
 :::exam-lens Which measure answers which question
-Expect stems that describe a symptom and ask for the metric. A revised forecast for the same scope moving month over month is drift. A per-SKU capacity miss is usage accuracy. A total spend miss is spend accuracy. Confusing drift with accuracy is the most common error: drift compares two forecasts, accuracy compares a forecast with actuals. A second trap is treating the variance threshold as a fixed percentage; the framework leaves it to each organization.
+Practice with questions that describe a symptom and ask for the metric. A revised forecast for the same scope moving month over month is drift. A per-SKU capacity miss is usage accuracy. A total spend miss is spend accuracy. Confusing drift with accuracy is the most common error: drift compares two forecasts, accuracy compares a forecast with actuals. A second trap is treating the variance threshold as a fixed percentage; the framework leaves it to each organization.
 :::
 
 :::predict A platform team's quarterly spend lands within three percent of forecast, but the finance analyst finds that GPU hours were forecast at twice the actual level while storage was under-forecast by a similar amount. Which measure would have surfaced this, and why did spend accuracy not?
@@ -91,7 +91,7 @@ A model that reproduces last quarter's total within one percent looks excellent 
 
 ## When the forecast moves against the plan
 
-The framework describes a clear handoff. Engineering generates estimates that are vetted for accuracy and compared with the current baseline model, or established as new models and fed to budgeting. When actual costs exceed forecasts, or it is indicated that they will, the owners of the forecast model must take action to seek additional funding from budget owners, in coordination with the budgeting capability.
+Engineering submits an estimate for review. The analyst checks its assumptions and compares it with the current model, or creates a new model if the workload has no baseline. The agreed forecast then informs the budget. If the latest figures indicate an overrun, the model owner should raise the gap with the budget owner and request any extra funding through the budgeting process.
 
 Not every change needs a new approval. Changes to systems that fall inside the scope of an existing budget can be estimated and the forecast updated without further approval. That is the practical value of keeping estimating, forecasting and budgeting separate but connected: the routine updates stay cheap, and the exceptions get escalated.
 

@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A team has 1,000 units of eligible compute usage this month. Its commitment covers 700 units, and 600 of those committed units were consumed."
+scenario: "A team used 1,000 eligible compute units at the same list rate this month. It purchased 700 units of commitment, of which 600 applied to usage. Unused units expired during quiet hours. Peak usage above the hourly commitment ran on demand."
 question: "What is the utilization of the commitment?"
 options:
 - id: a
@@ -23,8 +23,8 @@ answer:
 explanation:
   correct: "Utilization divides consumed units by committed units, so 600 divided by 700 is about 86 percent. The remaining 100 units are vacancy: paid for and not used."
   wrong:
-    a: "60 percent is consumed units divided by eligible units. That mixes the two measures and is neither coverage nor utilization."
-    b: "70 percent is committed units divided by eligible units, which is coverage. The question asks about utilization."
+    a: "600 divided by 1,000 gives 60 percent coverage of eligible usage at equal list rates. Utilization uses the 700 purchased units as its denominator."
+    b: "700 divided by 1,000 compares purchased units with eligible usage. It ignores the 100 units that expired unused."
     d: "95 percent does not follow from these numbers. It would imply almost every committed unit was consumed, which is not what 600 of 700 shows."
 sources:
 - url: https://focus.finops.org/focus-specification/
@@ -37,11 +37,12 @@ sources:
   checked: 2026-12-31
   expect:
   - "analyze recommendations and report coverage and vacancy"
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingCR.html
+  title: Using the Savings Plans coverage report (AWS)
+  checked: '2026-12-31'
+  expect:
+  - what percentage of your applicable aws usage costs are being covered
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

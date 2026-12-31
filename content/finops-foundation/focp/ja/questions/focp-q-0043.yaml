@@ -8,7 +8,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: ja
 scenario: 物流チームは、移行を遅らせて配分されたホールドバックを一度も使わなかったため、クラウド予算を 40 パーセント下回って年度を終えます。チームは未使用額を来年の予算に繰り越すことを求めています。
-question: これほど有利な状況について、FinOps Foundation は何と述べていますか。
+question: "FinOps Foundation は、このように実績が予算を大きく下回る状況をどう捉えていますか。"
 options:
 - id: a
   text: 理想的な結果であり、未使用額は全額を来年へ繰り越すべきである
@@ -17,14 +17,14 @@ options:
 - id: c
   text: 支出が発生せず予算が消費されなかったので、コスト回避として報告すべきである
 - id: d
-  text: 予算に対して強く有利であることも理想ではないので、財務と予算オーナーは余剰を回収すべきである
+  text: "予算を大幅に下回ることにも問題があるため、財務と予算責任者で余剰分を回収する"
 answer:
 - d
 explanation:
-  correct: フレームワークは、予算に対して強く有利であることも理想ではないと述べています。使われていないホールドバックの大きな額は、他の領域への投資に使えたはずだからです。リスクと不確実性が理解されたら、予算オーナーと財務は、もはや必要とされないホールドバックを回収して活用することに協働すべきです。
+  correct: "移行が遅れた結果、他の業務に使えた資金が残りました。財務と予算責任者は残るリスクを一緒に確認し、不要になったホールドバックを回収して他の業務に振り向けます。"
   wrong:
     a: フレームワークは大きな未使用額を成功ではなく計画の問いとして明示的に扱い、繰り越すのではなくホールドバックを回収することを勧めます。
-    b: その分散はチームのデリバリには有利ですが、一度も使われなかった容量に資金を出した組織には不利です。フレームワークは協働のレビューを求めており、終了ではありません。
+    b: "チームの支出が予算を下回っても、組織は使われなかった枠に資金を確保していました。予算責任者と財務が一緒に状況を見直す必要があります。"
     c: 回避は、文書化された反事実に対して防いだ将来の支出です。既存の予算の未使用額は回避の主張ではなく、フレームワークはホールドバックを便益として計上するのではなく回収することを期待します。
 sources:
 - url: https://www.finops.org/framework/capabilities/budgeting/
@@ -34,10 +34,6 @@ sources:
   - being strongly favorable to budget is also not ideal
   - large amounts of unused holdback funding could have been used to invest in other areas
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -23,9 +23,9 @@ sources:
       - "a finops scope is a defined segment of spending across technology categories"
       - "a finops scope is a segment of technology spending aligned to business constructs"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief One question, then seven scopes
@@ -36,7 +36,7 @@ Larkspur Software sells a scheduling product to clinics. In February the chief e
 
 ## A scope is a decision context
 
-The framework defines a FinOps scope as a defined segment of spending across technology categories, aligned to business constructs such as product, cost center, or environment, that guides the application of FinOps to maximize technology value. FinOps scopes establish the decision context and a shared reference to align stakeholders, activities, and outcomes within a practice. That context enables the development of practice profiles that determine which personas are engaged, which capabilities are applied, and which domains define success.
+Start a scope discussion with the decision that needs funding or oversight. Which spending belongs to the product, environment or cost center in question? Include the relevant technology categories even if they arrive on different invoices. That shared boundary lets the team build a practice profile. It identifies who needs to participate, which capabilities they will use and which domain outcomes will tell them whether the work helped.
 
 Read the definition twice, because the emphasis falls on the business construct rather than on the technology. A scope is not a cloud account, a business unit on an org chart, or a folder in a billing tool. It is the unit of spending that a particular decision needs to see. When the chief executive asked what the company spends on AI, the decision behind the question was about investment, not about which services carry an AI label.
 
@@ -44,25 +44,25 @@ A FinOps practice will typically define multiple FinOps scopes as part of its ov
 
 ## What changes inside a scope and what stays shared
 
-A scope does not invent a new practice. A common set of FinOps capabilities is applied across scopes. While the goal of the capability remains consistent, its inputs, KPIs, maturity, and measures of success may vary by scope based on the decisions being supported. A set of FinOps capabilities is tailored and prioritized by scope to support the decisions at hand, and FinOps personas are engaged or excluded based on the accountability and collaboration required within each scope.
+Two scopes can both use forecasting. The finance lead may need a stable monthly view of the entire estate, while a team running an experiment needs a weekly view of remaining funds. Each owner selects suitable data, measures and collaborators. Invest in greater precision where a better forecast would change a decision.
 
-Considerations when defining a scope include how frequently each capability is performed, how strictly governance is applied, what KPI levels are expected, or how broadly optimization activities are performed. Those four questions are a useful checklist. An AI scope that is expected to support rapid experimentation might run forecasting monthly with a wide tolerance, while the core cloud scope runs it weekly with tight variance. Both use the same forecasting capability, the same data pipeline, and the same practitioners. What differs is the cadence and the threshold.
+Ask four questions when setting up a scope. How often do we review it? Which controls apply? What would count as a good KPI result? How much of the estate should we optimize? A team experimenting with AI may forecast monthly and accept a wide range. The same people could use the same pipeline to review the core cloud forecast every week against a much tighter limit.
 
 ## Scopes follow strategy, not infrastructure
 
-The framework is blunt about the boundary question: scopes reflect decision context, not infrastructure boundaries. A scope may span multiple products, cost centers, or environments when decisions and outcomes cut across technologies. Multiple scopes may exist within a single area of spend when distinct business objectives or constraints require different treatment.
+A network diagram alone cannot settle the boundary. A single decision about a product launch may touch several environments and cost centers. Conversely, one shared cluster can support two products with very different reliability commitments. Trace the decision and the outcome before choosing which charges to include.
 
 Larkspur's AI question is the standard example. AI investment spans a public cloud account, a SaaS contract with embedded AI features, and a data cloud platform. A scope drawn along the cloud account misses two of the three. A scope drawn around the investment catches all three, and that is why the first answer in February was wrong even though the query was correct.
 
-The framework also notes that scopes are not always mutually exclusive. Technology usage may be included within multiple scopes at the same time, particularly when different business outcomes or expectations apply. Its own example pairs a broad cloud scope, managed for accurate forecasting and minimal variance, with a narrower scope for agentic AI spending used to improve developer productivity, which carries a higher tolerance for experimentation. The practitioner then has a choice: exclude the AI usage from the cloud scope, or keep it inside and account explicitly for its contribution to forecast variance. Both choices can work. Leaving the overlap unmanaged cannot.
+Overlap can be deliberate. In the Foundation's example, a cloud forecast needs tight control while an AI experiment to improve developer productivity needs room to vary. If the forecast includes the experiment, show how much of the variance came from it. Alternatively, exclude those charges and reconcile the separate forecast to the total. Either way, someone adding reports together must be able to identify the shared rows and count each charge once.
 
 ## Only create a scope when it changes a decision
 
-New scopes should be introduced only when a distinct business outcome, constraint, or decision context requires them. Maintaining many scopes introduces overhead, so scopes should remain few, simple, and purposeful. A common set of capabilities, personas, and domains can often be applied across scopes with minimal variation.
+Before adding another scope, ask what the owner would do differently. A new constraint or outcome may justify separate measures and a separate review. If the same people would use the same evidence to take the same action, a filter on the existing report may be enough. Every extra scope costs time to maintain.
 
-That rule is what Larkspur broke. Four of the seven scopes existed because a topic was interesting, or because one leader wanted a separate report. FinOps scopes are not created because a topic is interesting or because a practitioner wants to analyze a new area of spend. They are initiated in response to explicit business expectations, most often surfaced through questions from leadership.
+Larkspur created four of its seven scopes to explore interesting topics or satisfy requests for separate reports. Ask each sponsor to name a decision, the person accountable for it and the business expectation that would change the response. A request to see another slice of the data can go to the reporting team.
 
-The framework recommends a technique for testing the question before building anything: the five whys. A leadership question such as "what are we spending on AI" signals that greater visibility is needed. The practitioner's role is to understand why the information is being requested and what outcome the business is trying to achieve.
+Use the five whys to explore a request before building a report. When a leader asks how much the organization spends on AI, the first answer might be a number. The next few questions should uncover the business outcome at stake and the decision that number would inform.
 
 ```text
 question: what are we spending on AI
@@ -70,7 +70,8 @@ why:      we want to understand how team a and team b are using ai
 why:      we need to invest in the right ai infrastructure in the right places
 why:      our products should differentiate through ai
 why:      we want to grow market share ahead of competitors
-scope:    ai investment across cloud and saas, monthly cadence, wide forecast tolerance
+why:      we need more clinic subscriptions to fund the next release
+scope:    ai investment across cloud, saas and data cloud platforms, monthly cadence, wide forecast tolerance
 excluded: general cloud cost, which stays in the default scope
 ```
 
@@ -91,7 +92,7 @@ Larkspur's compliance scope is the clean case. It was created for an audit in Ap
 
 :::exam-lens Decision context, not technology boundaries
 
-The objective tests whether you understand a scope as a business construct that shapes personas, capabilities, and measures of success. The common errors are describing a scope as a subscription, a cloud account, or a cost center in the accounting sense, and answering that a new scope is the right response to every new question. The framework says the opposite: create one only when it enables better decisions, and keep the set few, simple, and purposeful. Expect a question about two scopes that overlap on the same spend, where the correct answer is that scopes need not be mutually exclusive and the overlap must be managed explicitly. Expect also a question that names a leader's question as the trigger, where the answer is to establish the decision behind it first.
+Check that you understand a scope as a business construct that shapes personas, capabilities, and measures of success. The common errors are describing a scope as a subscription, a cloud account, or a cost center in the accounting sense, and answering that a new scope is the right response to every new question. The framework says the opposite: create one only when it enables better decisions, and keep the set few, simple, and purposeful. Consider a question about two scopes that overlap on the same spend, where the correct answer is that scopes need not be mutually exclusive and the overlap must be managed explicitly. Consider a scenario that names a leader's question as the trigger, where the answer is to establish the decision behind it first.
 
 :::
 
@@ -109,6 +110,6 @@ Each new scope carries a cost: another set of KPIs to define, another review to 
 
 ## Back to Larkspur
 
-By the next quarter the practice runs three scopes: a default cloud scope, an AI investment scope that spans cloud and SaaS, and a product portfolio scope. The compliance scope was retired after the audit. The AI question is answered from one place, and the monthly review finishes in forty minutes because each scope has one decision, one cadence, and one set of measures.
+By the next quarter the practice runs three scopes: a default cloud scope, an AI investment scope that spans cloud, SaaS and data cloud platforms, and a product portfolio scope. The compliance scope was retired after the audit. The AI question is answered from one place, and the monthly review finishes in forty minutes because each scope has one decision, one cadence, and one set of measures.
 
 The lesson is not that scopes are complicated. It is that a scope is a promise about which decisions the practice will support. Make that promise deliberately, write it down, and retire it when the decision moves on.

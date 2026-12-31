@@ -34,10 +34,6 @@ sources:
   - invoices are received monthly between 3 and 12 days after the end
   - ledger estimates with incomplete data often require additional entries to true-up actual cost
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

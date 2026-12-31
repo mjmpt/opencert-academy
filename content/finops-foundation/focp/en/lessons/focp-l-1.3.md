@@ -23,9 +23,9 @@ sources:
       - "not every organization will have all, or any, of these other disciplines"
       - "it asset management (itam) or software asset management (sam) teams"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Three requests in one week at Cedar Valley Health
@@ -55,11 +55,11 @@ There are personas who will always be involved in the practice of FinOps. The fr
 
 Read the rows in order and the shape of a working practice appears. Engineering changes the resource. Finance explains what the change does to the forecast and the accounts. Product decides whether the workload deserves the spend. Procurement controls the contract that governs the price. Leadership sets the objective the whole argument serves. The practitioner keeps the evidence moving between them.
 
-The practitioner row deserves a second look, because the exam returns to it. The Foundation describes the FinOps practitioner as the persona who bridges business, engineering, and finance teams by applying a working knowledge of the FinOps framework in order to establish a FinOps culture and enable evidence-based decisions that maximize the business value of technology. Responsibilities listed include broad technical proficiency, analytical skills, cost management and optimization, collaboration and communication, problem solving, change management, and team leadership. Note what is absent: the practitioner is not listed as the person who approves spending. The role is enablement and evidence.
+Look again at the practitioner row. When Finance queries a spike, the practitioner can trace it to a deployment, ask Engineering about capacity and bring the product owner into a discussion of value. That takes technical fluency, analysis, communication and the ability to lead a change across teams. The practitioner helps those teams use the framework and resolve disagreements. Spending authority still depends on the organization's approval policy.
 
 ## Allied personas and where their work intersects
 
-Organizations may also have roles that are not directly involved in the practice of FinOps. These allied personas work within traditional or emerging disciplines, including sustainability, IT asset management, IT financial management, security, and IT service management, and they may need to coordinate with FinOps practitioners. Their roles align with the intersecting disciplines capability, which outlines where their activities meet the practice.
+Consider an asset manager who checks whether a license can move to another host. This allied persona contributes specialist knowledge at the point where a FinOps decision touches another discipline. The same applies to colleagues in sustainability, security, IT service management and IT financial management. Use the Intersecting Disciplines capability to agree when to involve them and what information to exchange.
 
 The framework names five allied groups on the persona page:
 
@@ -86,7 +86,7 @@ The seat question is a procurement and product decision, informed by usage data 
 
 :::exam-lens Core and allied, and who is missing from the answer
 
-The objective tests whether you can distinguish core personas from allied personas and describe what each contributes. Expect questions that present a situation and ask who should be involved. The most common error is answering "the FinOps team" for every request. The framework's position is that FinOps is not done by a single person or team, and the practitioner enables rather than approves. A second error is classifying an allied persona as core. Sustainability, security, ITAM, ITFM, and ITSM coordinate with the practice; they are not listed among the core six. A third error is assuming every organization has all of these teams. The capability page states the opposite, and a correct answer may describe the FinOps team absorbing an absent discipline.
+Check that you can distinguish core personas from allied personas and describe what each contributes. Practice with questions that present a situation and ask who should be involved. The most common error is answering "the FinOps team" for every request. The framework's position is that FinOps is not done by a single person or team, and the practitioner enables rather than approves. A second error is classifying an allied persona as core. Sustainability, security, ITAM, ITFM, and ITSM coordinate with the practice; they are not listed among the core six. A third error is assuming every organization has all of these teams. The capability page states the opposite, and a correct answer may describe the FinOps team absorbing an absent discipline.
 
 :::
 

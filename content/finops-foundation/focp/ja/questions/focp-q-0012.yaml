@@ -11,19 +11,19 @@ scenario: チームが、担当者と予想影響を添えた優先順位付き�
 question: 前のフェーズで特定された変更を実施するのはどのフェーズですか。
 options:
 - id: a
-  text: 運用する
+  text: "運用（Operate）"
 - id: b
-  text: 知らせる
+  text: "情報把握（Inform）"
 - id: c
-  text: 最適化する
+  text: "最適化（Optimize）"
 - id: d
-  text: 評価する
+  text: "評価（Assess）"
 answer:
 - a
 explanation:
-  correct: 運用するフェーズは、技術資産の状態を改善するために最適化のフェーズで特定された変更を実施し、結果を測定できるように知らせるへ戻ります。
+  correct: "運用（Operate）では、最適化（Optimize）で選んだ変更を実行します。その後、情報把握（Inform）に戻り、結果を測定します。"
   wrong:
-    b: 知らせるはデータを集めて配賦し、ビューを作ります。選択肢リストの前に来るもので、後ではありません。
+    b: "情報把握ではデータを収集・配賦して現状を把握します。選択した施策の実行は運用の段階です。"
     c: 最適化は選択肢を特定し文書化します。実施はその次のフェーズです。
     d: 評価は 3 つのフェーズの 1 つではありません。フレームワークは知らせる、最適化する、運用するを挙げています。
 sources:
@@ -34,10 +34,6 @@ sources:
   - implementing changes identified in the optimize phase to improve the state of the technology estate
   - finops practitioners cycle through the inform, optimize, and operate phases rapidly
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

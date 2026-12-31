@@ -11,7 +11,7 @@ scenario: チームが、承認されていたが一度も購入されなかっ�
 question: この主張はどう分類すべきですか。
 options:
 - id: a
-  text: コスト節約。請求書がそうでなかった場合より低くなるから
+  text: "コスト節約。計画どおり拡張した場合に比べて請求額が低くなるから"
 - id: b
   text: コスト回避。支出は計画されたがランレートに入らなかったから
 - id: c
@@ -34,10 +34,6 @@ sources:
   - cost avoidance is future expenditure prevented
   - not a reduction from the existing run rate
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

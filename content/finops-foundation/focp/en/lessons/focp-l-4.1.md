@@ -22,9 +22,9 @@ sources:
       - "this domain focuses on value through optimization"
       - "resources used are purchased at the lowest acceptable cost and impact"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Northwind route-planning platform
@@ -35,13 +35,13 @@ Northwind Logistics is replacing a route-planning service that runs on four phys
 
 ## Design-time choices fix both the rate and the usage
 
-Every line on a cloud invoice is a quantity multiplied by a rate. The FinOps Foundation's framework page on rate optimization makes the same point: cloud cost, in particular, is based on the amount of a resource you use multiplied by the rate that you pay for it. The rate is the part that commitments and negotiations can move. The quantity is set much earlier, by whoever chose the instance family, the region, the storage tier, and the number of copies running at once. By the time the invoice arrives, both numbers have been fixed for at least a billing period.
+For a metered service, start with the quantity used and the applicable rate. Architecture affects both. Adding a second replica doubles the instance hours if both run continuously. A different region can change the unit rate. A managed service can replace a fixed fleet with requests billed as they arrive. Include fixed fees, minimum commitments and transfer charges separately when they apply.
 
-The FinOps Foundation's framework describes value and cost efficiency as best achieved by architecting it into a system's design, or as early in the life of a system as possible. The capability page adds that there are many ways to design and operationalize a workload, whether it is an application, a data pipeline, an AI workload, or a shared platform service. A virtual machine, a container environment, a serverless function, and a fully managed software product can each satisfy the same requirement. They differ in what you pay for, what your team must operate, and how much of the cost you can still change after launch.
+The easiest time to influence a system's cost is when the team still has a choice of designs. A virtual machine, a container, a serverless function or a managed product might all meet the same requirement. For an application, a data pipeline, an AI workload or a shared platform, compare the billing units, who will operate each option and which costs can still change after launch.
 
-Architecting and workload placement is the capability that connects those options to business goals. It is not a purchasing exercise, and it is not a design review with the bill attached afterwards. The framework describes the activity as evaluating and directing workload placement within and across technology categories in a way that provides transparency to cost, usage, and impact, while supporting operational objectives and establishing or maintaining cost effectiveness.
+Architecting and workload placement connects each design choice to a business outcome. For each candidate environment, estimate the capacity required, the bill it would generate and the impact on operations. Compare options within a category and across categories. A cheaper location that cannot meet the recovery target can be ruled out before procurement starts negotiating.
 
-The framework's term for doing this early is shifting left. At the crawl maturity level, placement follows default patterns and rules of thumb, without a documented trade-off model. Shifting left means the trade-off model used at design time follows the workload into build, instead of getting discarded once the design is approved. That last detail matters more than it sounds. A design that compared three options and then dropped the comparison is a design nobody can defend when the build team changes the storage tier six weeks later.
+At Crawl, teams often rely on defaults or experience to decide placement. Shifting left brings cost and value into design discussions. Record the assumptions behind the three options and keep that comparison available during implementation. When the build team proposes a different storage tier six weeks later, it can check whether the original performance and cost assumptions still hold.
 
 ## Reviewing existing workloads, not only new demand
 
@@ -71,7 +71,7 @@ The second column is where most arguments start. A data center option looks chea
 Then build the financial business case as a small table with numbers a finance partner will accept. The framework calls for value comparisons between architectural options and placement options across relevant technology categories, and for success measures and a validation approach.
 
 ```csv
-option,monthly_run_cost,orders_per_month,cost_per_order,blocking_constraint
+option,monthly_run_cost,orders_per_month,cost_per_order,constraint_to_verify
 vm_lift_and_shift,8400,1200000,0.0070,data_residency
 containers_on_managed_nodes,6100,1200000,0.0051,data_residency
 serverless_batch_plus_vm_api,5300,1200000,0.0044,dispatch_latency
@@ -80,10 +80,10 @@ serverless_batch_plus_vm_api,5300,1200000,0.0044,dispatch_latency
 One-off transition cost belongs in the same comparison, because a parallel run is a real cost line and not a footnote:
 
 ```
-cost_per_order = (monthly_run_cost + one_off_transition_cost / payback_months) / orders_per_month
+cost_per_order = (monthly_run_cost + one_off_transition_cost / comparison_months) / orders_per_month
 ```
 
-With a transition cost of 46,000 and a payback window of 18 months, the container option adds about 2,555 per month to the figure above. Whether that still beats the lift and shift depends on the volume assumption, which is why the assumption belongs in the table with a named owner.
+Suppose containers require 46,000 more in transition costs than the VM option. Spread over an 18-month comparison, that adds about 2,556 per month. At the stated volume the adjusted monthly cost is about 8,656, above the VM option at 8,400. Simple payback takes 20 months because 46,000 divided by the monthly difference of 2,300 is 20. A change in volume or rates could change the decision.
 
 ## Onboarding and the questions this objective produces
 
@@ -91,7 +91,7 @@ The framework treats onboarding as the operationalization of the chosen placemen
 
 :::exam-lens Placement decisions and the three cost levers
 
-The objective tests whether you can tell architecting and workload placement apart from rate optimization and usage optimization. The distinction is timing and object. Architecting decides which service, which size class, which region, and how many copies, before or during build. Rate optimization decides what you pay per unit of the service you chose. Usage optimization decides whether a resource runs, and at what size, after it exists. A question that describes a team choosing between a container platform and a managed queue at design time is asking about this capability, not about commitment coverage.
+Check that you can tell architecting and workload placement apart from rate optimization and usage optimization. The distinction is timing and object. Architecting decides which service, which size class, which region, and how many copies, before or during build. Rate optimization decides what you pay per unit of the service you chose. Usage optimization decides whether a resource runs, and at what size, after it exists. A question that describes a team choosing between a container platform and a managed queue at design time is asking about this capability, not about commitment coverage.
 
 Two confusions appear often. The first is treating this capability as new workloads only. The framework states plainly that it applies to both new workload demand and existing workloads. The second is treating the comparison as a cost spreadsheet alone. Constraints and non-functional requirements are part of the method, and an option that violates them is excluded before cost is discussed.
 
@@ -110,6 +110,6 @@ The comparison ran after the commitment purchase, so the rate decision was made 
 
 ## What Northwind took to the design review
 
-Northwind arrived with four rows instead of one proposal. The lift and shift was priced at 8,400 per month. Containers on managed nodes came in at 6,100 with a transition cost that took 18 months to pay back. The serverless option for the batch job failed the dispatch latency constraint on the interactive path, so the team kept it as a batch-only component and priced the API on virtual machines. Two constraints were written down and given owners: address data stays in the country, and the dispatch desk keeps a sub-second target at peak.
+Northwind compared three options at the same order volume. The VM option cost 8,400 per month. Containers cost 6,100 in monthly operations but required 20 months to recover the extra transition cost. A third option used serverless processing only for batch work and kept the interactive API on VMs. At 5,300 per month it warranted a pilot to verify peak dispatch latency, residency and the cost of running both systems during migration.
 
-Procurement got a different answer than it expected. The three-year quote was cut back to cover only the steady API tier, and the batch tier stayed on demand until the container migration finished. That decision cost nothing to make at design time and would have cost a year of unused coverage if it had been made after cutover.
+Procurement requested a revised quote limited to the steady API tier. The team deferred signing until the pilot established which resources would still qualify and how many hours they would run. That left the batch workload free to move without stranding a three-year commitment.

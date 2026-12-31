@@ -21,9 +21,9 @@ options:
 answer:
 - c
 explanation:
-  correct: フレームワークは、関連する分野でのシフト レフトを、署名の時点で、後日の更新、退出、消費の説明責任の意思決定を誰がオーナーするかを定義することだとしています。契約を引き継いだ誰かに任せることではありません。walk レベルでは、それらの説明責任が調達と財務と並んで署名時に割り当てられます。
+  correct: "Walk 段階では、調達と財務が契約締結時の役割分担に加わります。更新を判断する人、契約終了の手続きを進める人、契約した容量の利用状況を追跡する人を台帳に記録します。契約初日から 3 つの責任の所在が明確になります。"
   wrong:
-    a: 更新日の 6 か月前というのは crawl のパターンで、更新と退出のオーナーシップが満了の近くまで未定義のままです。その時点では交渉の窓はすでに狭くなっています。
+    a: "フレームワークでは契約締結時に担当者を決めます。更新の 6 か月前まで待つと、それ以前の責任の所在が曖昧になります。"
     b: 条項は契約の文言を変えるだけです。更新、退出、消費に説明責任を持つ人を割り当てるわけではなく、ケイパビリティが求めているのはそこです。
     d: ベンダー ポータルはデータの源です。そこで日付を追跡しても、組織の中で誰が意思決定をオーナーするかは決まりません。
 sources:
@@ -34,10 +34,6 @@ sources:
   - renewal and exit ownership is undefined until the contract is close to expiring
   - defining, at the point of signature, who owns the renewal, exit, and consumption-accountability decision
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

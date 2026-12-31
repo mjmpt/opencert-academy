@@ -24,8 +24,8 @@ explanation:
   correct: In the inform phase you examine technology cost, usage, and efficiency data. The framework names data ingestion, allocation, reporting and analytics, forecasting, and unit economics as the activities there, and accurate allocation enables accurate reporting.
   wrong:
     a: Stopping idle clusters implements a change identified earlier, which is operate work.
-    c: Signing a commitment is a rate decision that follows an option list, so it belongs to the optimize phase and then to operate.
-    d: Removing unused licences is an optimization action. The framework lists it among the optimize options for SaaS and licences.
+    c: "Comparing commitment options belongs to Optimize. Signing the selected agreement implements that decision in Operate."
+    d: "Identifying licences to reclaim is part of Optimize. Removing them puts that decision into effect in Operate."
 sources:
 - url: https://www.finops.org/framework/phases/
   title: FinOps Phases (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - in the inform phase, examine technology cost, usage and efficiency data
   - accurate allocation of spend and usage across any technology category enables accurate reporting
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

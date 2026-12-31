@@ -34,10 +34,6 @@ sources:
   - finops capabilities are applied to workload telemetry (queries, jobs, pipelines, and platform metadata)
   - governing and optimizing consumption based data and analytics spend
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

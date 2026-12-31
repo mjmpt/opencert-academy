@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The framework states that sustainability efforts can run counter to cost savings in rate optimization efforts, where reserved discounts on certain resources might discourage optimizing them or scaling them down. Its conclusion is that an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time."
+  correct: "A three-year purchase could leave the team paying for capacity it plans to retire. Pressure to use the discount can delay consolidation and keep energy use high. Estimate the steady demand after consolidation before signing."
   wrong:
     a: "Nothing in the framework excludes workloads with reporting obligations from commitments. The conflict is behavioural and financial, not a prohibition."
     b: "Data quality does not block the decision. The framework says the primary goal is to use whatever data is available, even when it is incomplete."
@@ -38,10 +38,6 @@ sources:
   expect:
   - "an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: ja
 scenario: Northwind の異常検知はアカウント レベルでしか動いていません。共有アカウント内の 1 つのサービスが 6 日間支出を 3 倍にしましたが、アカウントの合計が通常の範囲に収まっていたため、アラートは一度も上がりませんでした。
-question: 検知の隙間を埋める変更はどれですか。
+question: "アカウントを再編せず、多数のリソースに増加分が分散している場合でもサービス全体の急増を検知できる変更はどれですか。"
 options:
 - id: a
   text: アカウント レベルのしきい値を、サービスのスパイクが破るまで段階的に下げる。
@@ -17,7 +17,7 @@ options:
 - id: c
   text: 検知を試みる前に、すべての共有アカウントをサービスごとに 1 つのアカウントへ分割する。
 - id: d
-  text: プロバイダーの異常サービスに、個々のリソースでアラートするよう依頼する。
+  text: "代わりにプロバイダーの異常検知サービスで個々のリソースにアラートを設定する。"
 answer:
 - b
 explanation:
@@ -25,7 +25,7 @@ explanation:
   wrong:
     a: アカウントのしきい値を下げると、同じ死角でアラートが増えるだけです。スパイクは他のサービスに相殺されていたので、合計はやはり誤った信号です。
     c: すべてのアカウントを再構成するのは大きな取り組みで、それでもリソースはタグなしのまま、共有プラットフォームは分割されないままです。フレームワークの粒度への道は配賦メタデータです。
-    d: プロバイダーのアラート サービスも、与えられたディメンションに制約されます。欠けているディメンションはプロバイダーの検知モデルではなく、あなたの配賦メタデータです。
+    d: "各リソースの増加が個別のしきい値を下回っても、サービス全体では 3 倍になることがあります。サービス別の合計も監視する必要があります。"
 sources:
 - url: https://www.finops.org/framework/capabilities/anomaly-management/
   title: Anomaly Management (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - detection tools should examine not only aggregate usage but usage within subcategories
   - effective allocation metadata are critical to effective anomaly detection
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

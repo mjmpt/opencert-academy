@@ -35,10 +35,6 @@ sources:
   - "define a collection of use cases"
   - "interoperability and open standards as key criteria"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

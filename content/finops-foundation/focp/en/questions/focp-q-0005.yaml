@@ -21,9 +21,9 @@ options:
 answer:
 - c
 explanation:
-  correct: The framework states that a centralized FinOps function encourages, evangelizes, and enables best practices, and that rate, commitment, and discount optimization are best centralized to take advantage of economies of scale and to let engineers stay focused on optimizing usage. That is precisely the finance lead's proposal.
+  correct: "A central team can pool demand and negotiate a single discount while engineers remain responsible for the resources they use. That is how central enablement helps these four teams avoid overlapping commitments."
   wrong:
-    a: Ownership at the edge concerns the decision to use a resource. It does not argue for separate negotiations with the same vendor, and the principle explicitly supports central rate work.
+    a: "Teams own their usage decisions. Central enablement is the principle that supports grouping negotiations so the company can use its combined purchasing power."
     b: Business value drives technology decisions is the principle behind unit metrics and trade-offs. It does not address who negotiates a discount.
     d: Collaboration is required in any arrangement, but it does not by itself justify centralizing negotiations. The specific support for centralized rate work comes from the enablement principle.
 sources:
@@ -34,10 +34,6 @@ sources:
   - finops should be enabled centrally
   - rate, commitment, and discount optimization are best centralized
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

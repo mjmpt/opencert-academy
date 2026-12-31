@@ -23,9 +23,9 @@ sources:
       - "understand more about each phase and how to get started"
       - "the framework is flexible and non-prescriptive"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief A dashboard with forty-two views and no decisions
@@ -36,7 +36,7 @@ Harborline Logistics has run a monthly technology cost review for a year. The an
 
 ## Three phases on a loop, not a project plan
 
-FinOps is performed by working iteratively on the framework capabilities through three phases: inform, optimize, and operate. Practitioners cycle through the inform, optimize, and operate phases rapidly as they look at the organization's technology use. Different members of a FinOps team can work on different phases, or at a different cadence, while the team examines the current state of the environment, identifies and documents ways it could be improved, and enables the people who can enact change.
+A team can work through Inform, Optimize and Operate several times while fixing a single service. Someone establishes what happened, someone compares possible changes and an owner puts the chosen option into effect. These cycles can overlap. While one engineer checks yesterday's usage, another may already be rolling out a change agreed last week. Each capability can move at the pace its decisions require.
 
 Two consequences follow for Harborline. First, the phases are not a project with a start and an end. A team that finishes a "cost optimization project" and returns to monthly reporting has stopped doing FinOps. Second, quick action on a regular cadence helps teams avoid analysis paralysis, and it reinforces the practice of starting small and growing the size and scope of the team's actions as experience and momentum build. The goal is to continuously develop strategies and refine workflows, measure the results, make incremental improvements, and build muscle memory so each cycle takes less time than the last.
 
@@ -54,25 +54,25 @@ Accurate allocation of spend and usage across any technology category enables ac
 
 Inform also supplies the benchmarks. Benchmarking against others or between teams provides organizations with metrics to understand how effectively they are operating. Comparing two depots on cost per shipment is an inform activity that creates an argument worth having.
 
-The framework is careful about one thing here. The on-demand and elastic nature of modern cloud, SaaS, and AI technology, coupled with complex pricing and discounting mechanisms, requires organizations to revisit the inform phase continuously to validate the impact of optimization actions. You do not finish informing. You return to it after every change to confirm the change did what the model said it would.
+Return to Inform after making a change. Cloud capacity, SaaS usage and AI demand can shift quickly, and discounts may apply differently once the mix changes. Compare the observed bill and service results with the prediction before deciding what to do next.
 
 ### Optimize: a list of options, ranked
 
 In the optimize phase, FinOps activities involve identifying opportunities to improve efficiency and value using the view gathered in the inform phase. Each technology category offers different options. For cloud, the framework names rightsizing underutilized resources, taking advantage of modern architectures, managing workloads, and automating the elimination of waste from unused resources. For SaaS and licenses, it names changes to vendor contracts, rationalizing to eliminate the use of multiple vendors in a category, and removing licenses from those not using them.
 
-The framework splits optimization into two families, and the split is examinable. Usage optimization means using fewer resources to achieve an acceptable outcome. Rate optimization means paying an appropriate amount for the resources you must use. Usage optimization requires collaboration with engineering teams primarily, while rate optimization options require collaboration with procurement and leadership. Get the collaboration wrong and the option stalls: an engineering team cannot sign a commitment, and a procurement team cannot right-size a cluster.
+There are two ways to approach optimization. Can Engineering deliver the required result with fewer resources? That is a usage decision. Could the organization secure a better price for what it still needs? That is a rate decision. Involve Procurement and leadership when comparing contract terms. The person who can resize a cluster may have no authority to sign a purchase.
 
 Optimization options may compete. One proposal wants a capacity reservation for a growing service, another wants to move the same service to a cheaper architecture next quarter. Having a collaborative process and a well-defined set of criteria based on the organization's goals lets the FinOps team prioritize the options that are most valuable, while maintaining a backlog of the others for future cycles. The output of this phase is a documented list of options, not a slide of concerns.
 
 ### Operate: make the change and keep it
 
-In the operate phase, FinOps activities involve implementing changes identified in the optimize phase to improve the state of the technology estate. Taking action, even small, incremental actions, will have an impact on the unit metrics and value produced by the organization's technology use. FinOps success requires a culture of accountability where engineering, finance, and business teams collaborate on continuous, incremental action based on the data generated in the inform phase, selecting the best opportunities identified in the optimize phase, and enabling decision making at every level throughout the organization.
+Operate starts when an owner acts on an option the team selected. Suppose Engineering agrees to stop an idle cluster after the last nightly job. The engineer adds a schedule, keeps a way to restore service and checks the next morning's run. Finance can now compare the cost per completed job with the baseline. The business owner checks that the reports still arrive on time. Even a small change gives all three teams evidence for their next decision.
 
 The framework widens the definition of operate beyond usage and rate adjustments. Some actions mature the activities in one or more capabilities, implement a capability that did not exist, or evolve FinOps operations for the organization. Stopping idle clusters is operate. So is agreeing a new tagging standard with the platform team, or moving the review to a weekly cadence.
 
 Operate is also where the loop closes. Keep in mind the goal to iteratively enact optimization strategies and refine workflows, which involves looping back to the inform and optimize phases continuously.
 
-## One week of a working loop
+## Three weeks of a working loop
 
 Here is the same company after the review was rebuilt as a weekly cycle with three phases and a shared log. Each row is a real artifact with a date and a name attached.
 
@@ -104,15 +104,36 @@ Harborline now has a two-week window before the quarterly review and one analyst
     "start": {
       "prompt": "The analyst has two weeks. What is the first move?",
       "choices": [
-        { "label": "Build a forty view dashboard covering every service in the estate", "verdict": "avoid", "outcome": "The review gets more slides and still ends with investigate next month.", "explain": "More views are more inform work of the same kind. The bottleneck is not coverage, it is that no view names an owner or a decision." },
-        { "label": "Allocate the untagged 9 percent to owners and publish cost per shipment for the three lanes", "next": "second", "verdict": "best", "outcome": "Every dollar has a name, and the three lanes have a number that can be argued.", "explain": "Inform work that produces an owner and a unit metric is what makes an optimize list possible. Without it, the options cannot be ranked." }
+        {
+          "label": "Allocate the untagged 9 percent to owners and publish cost per shipment for the three lanes",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Every dollar has a name, and the three lanes have a number that can be argued.",
+          "explain": "Inform work that produces an owner and a unit metric is what makes an optimize list possible. Without it, the options cannot be ranked."
+        },
+        {
+          "label": "Build a forty view dashboard covering every service in the estate",
+          "verdict": "avoid",
+          "outcome": "The review gets more slides and still ends with investigate next month.",
+          "explain": "More views are more inform work of the same kind. The bottleneck is not coverage, it is that no view names an owner or a decision."
+        }
       ]
     },
     "second": {
       "prompt": "Two weeks later the lanes are allocated and a vendor offers 25 percent off for a two year commitment on the busiest lane. What happens next?",
       "choices": [
-        { "label": "Sign the two year commitment while the discount is on the table", "verdict": "avoid", "outcome": "Coverage rises and the commitment may outlive the workload.", "explain": "A rate decision needs a usage forecast and a review against the other options. Signing before the option list exists turns optimize into an impulse purchase." },
-        { "label": "Add the offer to the optimize backlog with a usage forecast, an owner, and a review date", "verdict": "best", "outcome": "The offer competes with the other options on criteria the organization agreed.", "explain": "Optimization options may compete. Recording the offer with evidence lets the team rank it against architecture changes and waste elimination, and keeps the decision auditable." }
+        {
+          "label": "Sign the two year commitment while the discount is on the table",
+          "verdict": "avoid",
+          "outcome": "Coverage rises and the commitment may outlive the workload.",
+          "explain": "A rate decision needs a usage forecast and a review against the other options. Signing before the option list exists turns optimize into an impulse purchase."
+        },
+        {
+          "label": "Add the offer to the optimize backlog with a usage forecast, an owner, and a review date",
+          "verdict": "best",
+          "outcome": "The offer competes with the other options on criteria the organization agreed.",
+          "explain": "Optimization options may compete. Recording the offer with evidence lets the team rank it against architecture changes and waste elimination, and keeps the decision auditable."
+        }
       ]
     }
   }
@@ -121,7 +142,7 @@ Harborline now has a two-week window before the quarterly review and one analyst
 
 :::exam-lens Phases as activities, not as a sequence of projects
 
-The objective tests whether you can place an activity in the right phase and explain why the phases repeat. The common errors are treating inform as a one-time setup, treating operate as the phase where rate changes are signed, and answering that a team should finish allocation before doing anything else. The framework describes rapid cycling, with different members working different phases at different cadences. Expect questions on the collaboration split: usage optimization leans on engineering, rate optimization leans on procurement and leadership. Expect also a question on which activities belong to inform, where the page names data ingestion, allocation, reporting and analytics, forecasting, and unit economics.
+Use the decision itself to identify the phase. In Inform, the team ingests and allocates spend, reports trends, forecasts demand and calculates unit costs. In Optimize, engineering compares usage options while procurement and leadership help evaluate commercial terms. In Operate, the authorized buyer signs the selected agreement and the team tracks its rollout. Returning to Inform shows whether it worked. Several teams can be at different points in this cycle at the same time. A team with reliable cost data can act while another investigates a tagging gap.
 
 :::
 

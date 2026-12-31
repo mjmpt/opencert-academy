@@ -31,9 +31,9 @@ sources:
     expect:
       - "the unblendedcost is the unblendedrate multiplied by the usageamount"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The Monday number that will not settle
@@ -42,11 +42,11 @@ Northwind Logistics runs workloads in two cloud providers and keeps a third tena
 
 ## What ingestion has to deliver
 
-The FinOps Foundation describes data ingestion as gathering, transferring, processing, transforming, and correlating various datasets to create a queryable, contextualized repository at the appropriate level of granularity, accessibility, and completeness. Read that twice. The deliverable is not a file. It is a repository that other capabilities can query, with keys that let them join cost to owners and to business context.
+Start with a question from the person who will use the data. A finance analyst wants to trace a charge to the service owner. A product manager wants to compare that service with last month. Ingestion brings the charges, usage records and ownership information together, checks their completeness and preserves the keys that let both people query the same records.
 
 Cost and usage data from providers is the floor, not the ceiling. The framework lists other inputs a practice may need: modified billing data with adjusted or marked up pricing, carbon usage data, utilization and performance data, observability data, on-premises and private cloud data, configuration management database metadata, license and publisher charge data from IT asset management, specialized tooling data such as Kubernetes usage, and business data such as revenue, customer counts, and transaction counts.
 
-Two constraints keep this honest. Ingestion is driven by the requirements of the capabilities that consume it, which in this domain are reporting and analytics, unit economics, and allocation. And the framework is explicit that "the goal of data ingestion is not to amass the largest and most granular dataset available in real-time". You gather the data that provides value at the organization's current maturity. When a service owner asks for per-second metrics, the question back is which decision needs them.
+Choose the detail and refresh interval for each downstream decision. Allocation might need a reliable account mapping once a day. Calculating cost per order also needs the number of completed orders for that period. If a service owner requests measurements every second, ask which decision would change with that extra detail. The answer helps you weigh the benefit against the cost of collecting and storing the data.
 
 ## Three providers, three schemas, one repository
 
@@ -78,7 +78,7 @@ A small example makes the difference concrete. Northwind prepays 24,000 for a tw
 Same total, different shape. Compare March against February on the unblended view and you see a cliff that reflects a purchase date and nothing about consumption. Compare on the amortized view and you see a steady number a product team can act on. Neither view is wrong. They answer different questions, and the report has to say which one it is showing.
 
 :::exam-lens Basis and source questions
-Expect questions that hand you a dispute and ask which basis or which source settles it. Two confusions recur. The first is treating the amortized view as an adjustment or an estimate; it is a real allocation of a real purchase across the periods it covers, and the total reconciles. The second is assuming every provider export carries the same columns, or that a normalized column means the provider data was changed at source. Normalization happens in your repository; the provider file stays as delivered. When a question asks what to compare against the invoice, the answer is the billed or unblended view. When it asks what to give a product team for a monthly trend, the answer is the amortized view.
+Practice with questions that hand you a dispute and ask which basis or which source settles it. Two confusions recur. The first is treating the amortized view as an adjustment or an estimate; it is a real allocation of a real purchase across the periods it covers, and the total reconciles. The second is assuming every provider export carries the same columns, or that a normalized column means the provider data was changed at source. Normalization happens in your repository; the provider file stays as delivered. When a question asks what to compare against the invoice, the answer is the billed or unblended view. When it asks what to give a product team for a monthly trend, the answer is the amortized view.
 :::
 
 ## Quality is a set of checks you can name

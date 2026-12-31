@@ -21,9 +21,9 @@ options:
 answer:
 - b
 explanation:
-  correct: "フレームワークは Spot インスタンスを、別のユーザーが Spot 以外の料金で購入するとクラウド プロバイダーが回収できる、割引料金で提供される余剰容量と説明しています。さらに Spot の使用はそれを利用するシステムのアーキテクチャに重要な影響を与えると述べており、ここでのギャップはまさにそれです。最後にしか状態を保存しない 5 時間のビルドは、回収ですべてを失います。"
+  correct: "Spot では余剰容量を低料金で利用できますが、プロバイダーが容量を回収することがあります。ビルドの完了直前に中断すると、再開に使える保存データがなく、5 時間近い作業を失いかねません。チームはチェックポイントを設けるか、最初から再実行できるようにする必要があります。"
   wrong:
-    a: "主要なクラウドはどれも中断可能な容量を提供しており、ジョブをチェックポイントしたりリトライしたりできるならバッチ作業はよく合います。"
+    a: "再実行やチェックポイントからの再開が許容されるバッチ処理では中断可能なキャパシティを使えます。このケースでは最大 5 時間の作業を失うおそれがあります。"
     c: "Savings Plan がその使用量をカバーするかは別の問いです。シナリオが描くリスクは回収であって、割引の手段ではありません。"
     d: "フレームワークは Spot 容量を割引料金で提供されると説明しています。このシナリオの問題は料金ではありません。"
 sources:
@@ -34,10 +34,6 @@ sources:
   - "spot instances are essentially spare capacity offered at a discounted rate"
   - "use of spot instances for compute has important implications to the architecture of the systems using them"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

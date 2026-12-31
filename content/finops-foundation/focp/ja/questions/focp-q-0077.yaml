@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "フレームワークは FinOps 専門サービスを、トレーニング、コンサルティング、マネージド サービス、プラクティスの特定部分のアウトソーシングなど、FinOps ケイパビリティに関連する成果を届ける第三者との契約と定義しています。委託された showback パックとアナリストのトレーニングはその定義に当てはまります。"
+  correct: "物流会社は外部の会社に月次の showback レポートの作成と、アナリスト向けのチャージバック研修を委託しています。委託先がレポート作成にソフトウェアを使っていても、契約の対象はこれらの業務を提供する専門サービスです。"
   wrong:
     b: "自動化ソリューションは、組織が使うスクリプト、ワークフロー、API その他のプログラム的な手法です。ここでの決め手は第三者との契約であり、ワークフローではありません。"
     c: "FinOps ツールは、1 つ以上の FinOps ケイパビリティを可能にする機能や性能を備えたソフトウェアです。コンサルティング会社が作るレポートはソフトウェアではありません。"
@@ -35,10 +35,6 @@ sources:
   - "a finops tool refers to software with features or functionality"
   - "a finops automation solution refers to the use of scripting, workflows, apis"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

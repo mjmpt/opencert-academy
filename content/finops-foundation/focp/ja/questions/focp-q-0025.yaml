@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: Northwind の 3 つのアカウントは移行中に請負業者が作成し、所有者タグを持っていません。毎月 unallocated の行に落ち、FinOps チームは請求書が届いた後に聞いて回って修正しています。
+scenario: "Northwind が移行中に委託先に作成を依頼した 3 つのアカウントに所有者タグがありません。毎月、該当費用は未配賦として計上され、請求書の到着後に FinOps チームが担当者を探して修正しています。"
 question: 症状ではなく原因に対処する変更はどれですか。
 options:
 - id: a
@@ -15,13 +15,13 @@ options:
 - id: b
   text: 請求書がリポジトリに届いた後に、タグのないリソースへタグを付ける毎月の作業を追加する。
 - id: c
-  text: 月次の例外レポートを引き起こす unallocated コストのしきい値を上げる。
+  text: "未配賦コストについて月次の例外報告を行うしきい値を引き上げる。"
 - id: d
   text: 3 つのアカウントを 1 つの中央コスト センターに移し、調査を終える。
 answer:
 - a
 explanation:
-  correct: フレームワークは配賦の run 段階を、所有権とメタデータのフィールドがプロビジョニングの前提条件として強制され、必須フィールドが欠けた要求がブロックされ、合意したしきい値を超える変更にエスカレーション経路があることとして説明しています。これが左へのシフトで、メタデータは後から再構成されるのではなく、作成時に捕捉されます。
+  correct: "配賦の Run 段階では、所有者などの必須情報が欠けた申請をプロビジョニング前に止め、合意したしきい値を超える変更は担当者にエスカレーションします。こうしたシフトレフトにより、作成時にメタデータを記録できます。"
   wrong:
     b: 請求書の後のタグ付けは現在のプロセスを繰り返すだけです。その月のコストはすでに unallocated として報告されています。
     c: しきい値を上げると、何も配賦せずに unallocated の行が隠れます。報告される問題が小さくなるだけで、実際の問題は小さくなりません。
@@ -34,10 +34,6 @@ sources:
   - ownership and metadata fields are enforced as a precondition for provisioning
   - ownership and metadata standards are enforced at the point a resource is created
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -34,10 +34,6 @@ sources:
   - capability is understood and followed within the organization
   - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

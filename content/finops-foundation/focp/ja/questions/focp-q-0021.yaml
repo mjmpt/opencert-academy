@@ -39,10 +39,6 @@ sources:
   expect:
   - while the goal of the capability remains consistent, its inputs, kpis, maturity, and measures of success may vary by scope
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

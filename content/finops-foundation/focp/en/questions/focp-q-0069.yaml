@@ -34,10 +34,6 @@ sources:
   - "who has decision making authority versus who has an advisory role"
   - "use existing decision making and governance mechanisms"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

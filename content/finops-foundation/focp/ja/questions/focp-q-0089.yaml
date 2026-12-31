@@ -13,7 +13,7 @@ options:
 - id: a
   text: 年間のテクノロジー予算を承認し、四半期ごとの再予測を決裁する C レベルの経営陣。
 - id: b
-  text: 最大のクラウド アカウントをオーナーするエンジニアリング マネージャー。
+  text: "最大規模のクラウド アカウントを管理するエンジニアリング マネージャー。"
 - id: c
   text: ベンダー契約を交渉する調達のリード。
 - id: d
@@ -21,11 +21,11 @@ options:
 answer:
 - d
 explanation:
-  correct: フレームワークは、この指針が、FinOps プラクティスを形成し後援する経営幹部、多くの場合 C レベルより 1 つ下の層（VP、SVP、EVP）に向けたものだと述べています。あわせて、意思決定支援、共有された説明責任、ビジネスに関係する尺度を通じて整合を支えるために、そうしたリーダーと組む FinOps チームにも向けています。
+  correct: "FinOps の優先事項を決めるスポンサーは、多くの場合、C レベルの役員に直属する VP、SVP、EVP です。スポンサーとともに投資を評価し、責任分担を決め、事業の成果を追跡する FinOps チームもこの指針の対象です。"
   wrong:
-    a: フレームワークは対象を C レベルより 1 つ下、VP、SVP、EVP に置いており、C スイートそのものではありません。この区別は定義に直接書かれています。
+    a: "対象はプラクティスのスポンサーと、連携する FinOps チームです。予算を承認する最高経営幹部だけに絞ると、一般的なスポンサー層や担当チームが抜けてしまいます。"
     b: エンジニアリング マネージャーはアカウントをオーナーし使用量に対応しますが、このケイパビリティは経営層のレベルで支出をビジネス戦略に結び付けることについてです。
-    c: 調達はライセンスと契約の関連ペルソナです。経営戦略の整合で挙げられる対象ではありません。
+    c: "調達は契約交渉を担う中核ペルソナです。この指針の対象は FinOps を推進する経営幹部と、技術投資と経営戦略を結び付ける担当チームです。"
 sources:
 - url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
   title: Executive Strategy Alignment (FinOps Foundation)
@@ -33,11 +33,13 @@ sources:
   expect:
   - typically one level below c-level
   - executive strategy alignment connects technology-related spend, usage and adoption
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - these core personas provide
+  - responsible for procuring technology across technology categories
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

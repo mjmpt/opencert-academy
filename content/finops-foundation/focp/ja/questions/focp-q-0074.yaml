@@ -34,10 +34,6 @@ sources:
   - "finops teams should self-assess before moving out to other target groups"
   - "a subset of the organization consisting of a mix of representative personas"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

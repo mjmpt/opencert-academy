@@ -13,7 +13,7 @@ options:
 - id: a
   text: "月次のパックが中断なく続くよう、同じ条件で契約を更新します。"
 - id: b
-  text: "知識の捕捉を契約のスコープに入れ、契約が終わる前にプロセスを実行します。"
+  text: "知識の引き継ぎを契約内容に加え、契約終了前に社内担当者が一連の作業を実施します。"
 - id: c
   text: "契約が終わる前に、コンサルティング会社を FinOps プラットフォームの購入に置き換えます。"
 - id: d
@@ -35,10 +35,6 @@ sources:
   - "over-reliance on professional services can create organizational dependency"
   - "manage professional services engagements by establishing clear scope, deliverables, and success criteria at the outset"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

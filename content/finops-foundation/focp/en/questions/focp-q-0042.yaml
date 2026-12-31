@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The framework describes holdback as money that is not allocated to a specific purpose but is available to a budget owner to account for changes, overages, forecasting errors and other small corrections required during a budget period."
+  correct: "The budget owner holds back part of approved funding without earmarking it for a project. That reserve lets the owner absorb small changes in demand or errors in the forecast during the budget period, subject to the agreed release rules."
   wrong:
     b: "Central management by finance is the crawl maturity practice, and even there the holdback is designated for the budget owner. At higher maturity it is managed by a small number or a larger number of budget owners across the organization."
     c: "Nothing in the capability ties holdback to commitment purchases. It exists for changes, overages and forecasting errors."
@@ -34,10 +34,6 @@ sources:
   - "money that is not allocated to a specific purpose but is available to a budget owner"
   - "changes, overages, forecasting errors and other small corrections"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

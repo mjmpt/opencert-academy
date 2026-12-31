@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: ja
 scenario: "監視 SaaS の契約が 120 日後に更新されます。調達リードが、FinOps チームは交渉に何を持ってくるべきか尋ねました。"
-question: "成熟した実践のためのフレームワークのガイダンスに合うパッケージはどれですか。"
+question: "更新時のレビューで Walk 段階の指針に最もよく合う資料はどれですか。"
 options:
 - id: a
   text: "ベンダーの予測と期間延長の要求です。長いコミットメントは通常どちらの当事者にもより良い料金をもたらすからです。"
@@ -24,7 +24,7 @@ explanation:
   correct: "フレームワークのウォーク成熟度レベルは、価格、コミットメント、マーケットプレイス、BYOL の選択肢を検証済みの需要と比べる署名前のチェックリストを説明しています。また、ライセンスと SaaS の更新プロセスの間に FinOps の相談を置き、判断に役立つデータを提供するとしています。"
   wrong:
     a: "ベンダーの予測は検証済みの需要ではありません。フレームワークは組織自身の消費データを求めますし、長い期間はすばやく変えられない契約の柔軟性を下げます。"
-    b: "割り当てられたシートは使用を過大に示します。誰かが製品を使わなくなっても割り当ては残るからです。フレームワークの活動は、割り当てとエンタイトルメントを実際の消費と比べることです。"
+    b: "利用が止まってもシートの割り当てが残ることがあります。更新するシート数を決める前に、割り当てと契約上の権利を直近の利用実績と照合します。"
     d: "ピークに合わせたサイジングは、ピークを下回る月すべてに shelfware を組み込みます。フレームワークは under-deployment を無駄として警告しています。"
 sources:
 - url: https://www.finops.org/framework/capabilities/licensing-saas/
@@ -34,10 +34,6 @@ sources:
   - "a pre-signature checklist compares pricing, commitment, marketplace, and byol options"
   - "license and saas terms are reviewed at renewal"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

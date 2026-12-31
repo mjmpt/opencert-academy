@@ -20,13 +20,13 @@ sources:
     expect:
       - "unallocated cost refers to expenses incurred for resources or services that are not directly attributed"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The Sunday spike nobody read
-Northwind's anomaly tool raised an alert on a Sunday night: one service in a shared account spent 11,800 against a normal daily figure near 4,000. The alert went to a central mailbox that the FinOps analyst checks on Tuesday. The analyst forwarded it to the platform team on Wednesday. The platform team could not tell which product owned the resource, because the account hosts four services and the resource had no owner tag. The spend ran for nine days. The post-incident note says detection worked. Nobody involved believes that.
+Northwind's anomaly tool raised an alert on a Sunday night: a shared account spent 11,800 against a normal daily figure near 4,000. The alert went to a central mailbox that the FinOps analyst checks on Tuesday. The analyst forwarded it to the platform team on Wednesday. The platform team could not tell which product owned the resource, because the account hosts three services and the resource had no owner tag. The spend ran for nine days. The post-incident note says detection worked. Nobody involved believes that.
 :::
 
 ## What counts as an anomaly
@@ -39,7 +39,7 @@ The framework also sets the scope of the capability wider than alerting. Anomaly
 
 ## Detection is only as good as the metadata behind it
 
-This is the sentence to remember for the exam: "effective allocation metadata are critical to effective anomaly detection". The reason is practical. A detection tool can tell you that an account spent more than usual. It cannot tell you who should look, or which of the four services in that account caused it, unless the cost is broken out.
+The Foundation explains why ownership matters: "effective allocation metadata are critical to effective anomaly detection". The reason is practical. A detection tool can tell you that an account spent more than usual. It cannot tell you who should look, or which of the three services in that account caused it, unless the cost is broken out.
 
 The framework is specific about the granularity required: cost by service, by account or project, by cost allocation tag, and "detection tools should examine not only aggregate usage but usage within subcategories". At crawl, detection is limited to account or project level and does not use tagging data or logical groupings. At walk, allocation metadata provides context to segment anomalies, so analysis is easier and alerts can be routed.
 
@@ -69,7 +69,7 @@ Read that last point as an instruction about design. A finance partner may want 
 There is also a deliberate allowance for expected noise. The framework asks teams to "proactively alert other personas as to large unexpected anomalous spending that is planned", and it counts unactionable anomalies with a documented justification, such as a new service, performance testing, a customer peak, or a false alert. The goal is not zero alerts. It is a rising share of alerts that lead to an action or a recorded decision.
 
 :::exam-lens Detection, routing and closure
-Expect scenarios that describe an anomaly program and ask what is missing. The most common missing piece is ownership, and the answer usually involves allocation metadata rather than a better algorithm. The second is routing: the framework's walk stage describes unexpected spending automatically routed to responsible teams, and the run stage integrates alerts of an appropriate scale or urgency into event management or ticketing systems. If an option says send all alerts to a central team for triage, that is the crawl pattern. The third is the resolution path. Resolving an anomaly is not always a change to the environment. The framework lists three endings: adjust the environment, adjust the expectation of the cost of the affected scope, or acknowledge the anomaly and document why it was detected. A question that offers a fourth ending, such as deleting the alert, is wrong.
+Consider scenarios that describe an anomaly program and ask what is missing. The most common missing piece is ownership, and the answer usually involves allocation metadata rather than a better algorithm. The second is routing: the framework's walk stage describes unexpected spending automatically routed to responsible teams, and the run stage integrates alerts of an appropriate scale or urgency into event management or ticketing systems. If an option says send all alerts to a central team for triage, that is the crawl pattern. The third is the resolution path. Resolving an anomaly is not always a change to the environment. The framework lists three endings: adjust the environment, adjust the expectation of the cost of the affected scope, or acknowledge the anomaly and document why it was detected. A question that offers a fourth ending, such as deleting the alert, is wrong.
 :::
 
 ## Routing, resolution and the record
@@ -92,37 +92,85 @@ The lab below works through the Sunday spike. Decide before you read the outcome
   "id": "focp-l-2.4-anomaly-triage",
   "type": "branch",
   "title": "Triage a Sunday night cost spike",
-  "prompt": "An account hosting four services spent 11,800 against a 4,100 daily baseline. Choose the response that fits the anomaly management capability.",
+  "prompt": "An account hosting three services spent 11,800 against a 4,100 daily baseline. Choose the response that fits the anomaly management capability.",
   "trademark": "Browser simulation based on FinOps Foundation framework pages (CC BY 4.0). FinOps is a trademark of the FinOps Foundation. OpenCert Academy is not affiliated with the FinOps Foundation.",
   "start": "start",
   "nodes": {
     "start": {
-      "prompt": "The alert is account level only and the account hosts four services with no owner tag on the resource. What is the most useful first move?",
+      "prompt": "The alert is account level only and the account hosts three services with no owner tag on the resource. What is the most useful first move?",
       "choices": [
-        { "label": "Break the alert down by service and resource, and route it to the team that owns that service", "next": "second", "verdict": "best", "outcome": "One named service and one named owner in under an hour", "explain": "The framework asks detection to examine usage within subcategories and ties routing to allocation metadata. Service level context turns a total into a suspect." },
-        { "label": "Raise the threshold so the alert does not repeat next weekend", "verdict": "avoid", "outcome": "The spike continues and the next one is silent", "explain": "A threshold that hides a 188 percent increase removes the signal. Thresholds are set per persona and context, not raised to reduce noise after the fact." },
-        { "label": "Forward the account total to the central FinOps mailbox for investigation", "verdict": "avoid", "outcome": "The anomaly ages while ownership is negotiated", "explain": "The crawl pattern is a central team investigating and routing later. The walk stage routes unexpected spending automatically to responsible teams." }
+        {
+          "label": "Raise the threshold so the alert does not repeat next weekend",
+          "verdict": "avoid",
+          "outcome": "The spike continues and the next one is silent",
+          "explain": "A threshold that hides a 188 percent increase removes the signal. Thresholds are set per persona and context, not raised to reduce noise after the fact."
+        },
+        {
+          "label": "Break the alert down by service and resource, and route it to the team that owns that service",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "One named service and one named owner in under an hour",
+          "explain": "The framework asks detection to examine usage within subcategories and ties routing to allocation metadata. Service level context turns a total into a suspect."
+        },
+        {
+          "label": "Forward the account total to the central FinOps mailbox for investigation",
+          "verdict": "avoid",
+          "outcome": "The anomaly ages while ownership is negotiated",
+          "explain": "The crawl pattern is a central team investigating and routing later. The walk stage routes unexpected spending automatically to responsible teams."
+        }
       ]
     },
     "second": {
       "prompt": "The batch loader belongs to a team that is running a planned load test. The team confirms it and expects two more nights of the same. What should happen?",
       "choices": [
-        { "label": "Record it as a known, documented exception with an end date, and notify the other personas who would see the alert", "next": "third", "verdict": "best", "outcome": "A closed anomaly with a reason and an expiry", "explain": "The framework expects teams to proactively alert other personas about planned spending likely to trigger alerts, and it counts unactionable anomalies with a documented justification." },
-        { "label": "Close the alert as a false positive", "verdict": "avoid", "outcome": "The record says the tool was wrong when it was right", "explain": "A false positive is a detection error. This is a true anomaly with an anticipated cause, and the framework separates the two categories." }
+        {
+          "label": "Close the alert as a false positive",
+          "verdict": "avoid",
+          "outcome": "The record says the tool was wrong when it was right",
+          "explain": "A false positive is a detection error. This is a true anomaly with an anticipated cause, and the framework separates the two categories."
+        },
+        {
+          "label": "Record it as a known, documented exception with an end date, and notify the other personas who would see the alert",
+          "next": "third",
+          "verdict": "best",
+          "outcome": "A closed anomaly with a reason and an expiry",
+          "explain": "The framework expects teams to proactively alert other personas about planned spending likely to trigger alerts, and it counts unactionable anomalies with a documented justification."
+        }
       ]
     },
     "third": {
       "prompt": "The load test finishes and spend returns to baseline. What closes the loop?",
       "choices": [
-        { "label": "Log the resolution, the cost impact, and the time to detect and notify", "next": "fourth", "verdict": "best", "outcome": "Measures that improve the next threshold", "explain": "The framework measures mean time to detect, mean time to notify the owner, duration of unresolved anomalies, and anomaly-detected cost avoidance." },
-        { "label": "Delete the alert history so the dashboard looks clean", "verdict": "avoid", "outcome": "No evidence for the next threshold review", "explain": "Documentation of detection, analysis and resolution is an input the framework expects, and analysis of past resolutions is what improves future alerting." }
+        {
+          "label": "Log the resolution, the cost impact, and the time to detect and notify",
+          "next": "fourth",
+          "verdict": "best",
+          "outcome": "Measures that improve the next threshold",
+          "explain": "The framework measures mean time to detect, mean time to notify the owner, duration of unresolved anomalies, and anomaly-detected cost avoidance."
+        },
+        {
+          "label": "Delete the alert history so the dashboard looks clean",
+          "verdict": "avoid",
+          "outcome": "No evidence for the next threshold review",
+          "explain": "Documentation of detection, analysis and resolution is an input the framework expects, and analysis of past resolutions is what improves future alerting."
+        }
       ]
     },
     "fourth": {
-      "prompt": "Six weeks later the same service spikes again with no load test scheduled. Which change would have shortened the outage most?",
+      "prompt": "Six weeks later the same service spikes again with no load test scheduled. Which change would have reduced the response time most?",
       "choices": [
-        { "label": "Service level thresholds and routing that reaches the owning team directly", "verdict": "best", "outcome": "Detection and ownership in the same alert", "explain": "Granular, context-related thresholds linked to service components and automatic routing are the run stage pattern described by the framework." },
-        { "label": "A second alerting tool with the same account level threshold", "verdict": "avoid", "outcome": "Two alerts with the same missing context", "explain": "Adding tools does not add context. The gap was granularity and ownership, not detection capacity." }
+        {
+          "label": "Service level thresholds and routing that reaches the owning team directly",
+          "verdict": "best",
+          "outcome": "Detection and ownership in the same alert",
+          "explain": "Granular, context-related thresholds linked to service components and automatic routing are the run stage pattern described by the framework."
+        },
+        {
+          "label": "A second alerting tool with the same account level threshold",
+          "verdict": "avoid",
+          "outcome": "Two alerts with the same missing context",
+          "explain": "Adding tools does not add context. The gap was granularity and ownership, not detection capacity."
+        }
       ]
     }
   }

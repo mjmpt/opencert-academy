@@ -186,6 +186,7 @@ type Review struct {
 
 // Lesson is one Markdown lesson in one language.
 type Lesson struct {
+	reviewText   string
 	ID           string   `yaml:"id"`
 	Exam         string   `yaml:"exam"`
 	ExamVersion  string   `yaml:"exam_version"`
@@ -211,8 +212,9 @@ type Lesson struct {
 
 // LabRef identifies a rendered interactive lab in a lesson.
 type LabRef struct {
-	ID    string
-	Title string
+	branch map[string]branchNodeSpec
+	ID     string
+	Title  string
 }
 
 // CourseAsset is one shared media or data file under content/<vendor>/<exam>/assets/.

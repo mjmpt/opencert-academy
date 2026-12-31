@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: Northwind wants to allocate its shared container platform cost across three business units. There is no metered pod level usage data yet, but direct spend per business unit is reported every month and the total is trusted.
-question: Which method can be produced from the data Northwind already has and validated against the shared total?
+question: "The units agree to use a monthly driver that reflects differences in their direct spend. Which method uses the existing report and reconciles to the shared total?"
 options:
 - id: a
   text: A usage based split using measured pod consumption for each business unit.
@@ -21,10 +21,10 @@ options:
 answer:
 - d
 explanation:
-  correct: The framework lists proportional splits among the supported methods for shared cost, and the driver here already exists and is reported monthly. Each unit's share of direct spend divided by total direct spend, multiplied by the shared cost, gives a split that can be checked by confirming the apportionment sums to the shared total.
+  correct: "Divide each unit’s direct spend by total direct spend across the three units, then multiply by the shared cost. The three fractions add up to one, so the allocated amounts sum to the shared cost before rounding."
   wrong:
     a: A usage based split needs resource level metering. The framework ties this method to additional data and ingestion work, so it cannot be produced from the current report.
-    b: An even split is possible but it ignores a driver that is already available and trusted, so it moves cost away from the largest consumer.
+    b: "An even split reconciles to the total but assigns one third to each unit regardless of changes in direct spend. That fails the agreed requirement."
     c: Fixed amounts are a supported method, but they need negotiation and they drift as usage grows. They are not derived from data Northwind already has.
 sources:
 - url: https://www.finops.org/framework/capabilities/allocation/
@@ -34,10 +34,6 @@ sources:
   - allocation of shared costs can be performed in a variety of ways including fixed allocations
   - proportional or by using proxy metrics to determine a variable proportion
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

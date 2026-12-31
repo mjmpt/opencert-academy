@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: The six principles are teams need to collaborate, business value drives technology decisions, everyone takes ownership for their technology usage, FinOps data should be accessible, timely, and accurate, FinOps should be enabled centrally, and take advantage of the variable cost model of the cloud. A rule that the lowest unit price always wins appears nowhere in them, and it contradicts the trade-offs the framework asks for.
+  correct: "A lower rate can help, but business value guides the decision. A cheap service that misses a customer deadline may be a poor choice. Collaboration, reliable data and using variable pricing to match demand are consistent with the principles."
   wrong:
     b: Accessible, timely, and accurate data is one of the six principles, and the framework asks for cost data to be shared as soon as it becomes available.
     c: Teams need to collaborate is the first principle listed on the page, covering finance, technology, product, and leaders.
@@ -34,10 +34,6 @@ sources:
   - these principles are in no particular order, and they are each important to finops success
   - finops data should be accessible, timely, and accurate
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

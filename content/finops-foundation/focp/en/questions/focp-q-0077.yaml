@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The framework defines a FinOps professional service as a third-party engagement to deliver outcomes related to FinOps capabilities, including training, consultancy, managed services, or the outsourcing of specific parts of the practice. A contracted showback pack and analyst training fits that definition."
+  correct: "The firm pays an outside provider to produce the monthly showback reports and teach analysts how to handle chargeback. Those contracted deliverables make this a professional service, even if the provider uses software to prepare the reports."
   wrong:
     b: "An automation solution is scripting, workflows, APIs or other programmatic approaches used by the organization. The defining feature here is the third-party engagement, not the workflow."
     c: "A FinOps tool is software with features or functionality that enables one or more FinOps capabilities. A report produced by a consultancy is not software."
@@ -35,10 +35,6 @@ sources:
   - "a finops tool refers to software with features or functionality"
   - "a finops automation solution refers to the use of scripting, workflows, apis"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -7,8 +7,8 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: 注文サービスは直接コストで月 $21,000 かかり、750,000 件の注文を処理します。$18,000 の共有プラットフォーム請求が、測定された使用ドライバーに基づいてその請求の 50 パーセントで注文サービスに配賦されます。プロダクト オーナーはフル ロードの注文あたりコストを求めています。
-question: フル ロードの注文あたりコストはいくらですか。
+scenario: "注文サービスは月に 750,000 件の注文を処理し、直接費は $21,000 です。使用量の実測値に基づき、共通基盤費 $18,000 の 50 パーセントがこのサービスに配賦されます。プロダクト オーナーは共通費を含めた注文単価を確認したいと考えています。"
+question: 共通費を含む注文 1 件あたりの総コストはいくらですか。
 options:
 - id: a
   text: $0.04
@@ -23,9 +23,9 @@ answer:
 explanation:
   correct: 配賦されるシェアは $18,000 の 50 パーセントで $9,000 です。直接コスト $21,000 を加えて $30,000 とし、750,000 件の注文で割ります。結果は 1 件あたり $0.04 です。
   wrong:
-    b: これは直接コストだけです。$21,000 を 750,000 件の注文で割ったものです。プラットフォームの配賦シェアを除いているので、フル ロードの数値ではありません。
+    b: これは直接コストだけです。$21,000 を 750,000 件の注文で割ったものです。プラットフォームの配賦シェアを除いているので、総コストではありません。
     c: $18,000 のプラットフォーム請求全体を注文サービスに課しており、$39,000 を 750,000 件の注文で割ることになります。このプロダクトに属するのは 50 パーセントのシェアだけです。
-    d: これは別のコスト基準と量に対する正しい数値であり、問題文の数値からは導かれません。
+    d: "1 件あたり $0.09 なら 750,000 件の総額は $67,500 です。直接費に共通基盤費の全額を加えても $39,000 にしかなりません。"
 sources:
 - url: https://www.finops.org/framework/capabilities/unit-economics/
   title: Unit Economics (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - unit metrics incorporate fully loaded costs
   - define allocation rules and cost structures supporting fully loaded business unit metrics
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

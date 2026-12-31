@@ -13,7 +13,7 @@ options:
 - id: a
   text: Send every team a 20 percent reduction target and report the results at the end of the quarter.
 - id: b
-  text: Work with the payments team to compare cost per order with the margin the service generates, then agree which changes to make.
+  text: "Work with the payments team to compare cost and contribution margin per order, then agree on changes."
 - id: c
   text: Move all workloads to the lowest priced region available and report the saving.
 - id: d
@@ -21,7 +21,7 @@ options:
 answer:
 - b
 explanation:
-  correct: The definition ties the practice to business value and to collaboration between engineering, finance, and business teams. Cost per order is a unit metric that connects the spend to an outcome, and the team that owns the workload is the only group that can change it. A decision made with that team can trade cost, quality, and speed consciously.
+  correct: "The payments team can trace the cost increase to changes in the workload. Finance can quantify its impact on the margin per order. Comparing both figures in the same currency per order helps the teams assess changes without sacrificing quality or speed."
   wrong:
     a: A blanket target moves the decision away from the people who can change the resource and gives finance a number to police. That is a cost reduction programme, not a practice built on ownership.
     c: Relocating workloads changes latency, data residency, and reliability as well as price. The framework asks for conscious trade-offs among cost, quality, and speed, not the lowest unit rate.
@@ -40,10 +40,6 @@ sources:
   - make conscious trade-off decisions among cost, quality, and speed
   - accountability of usage and cost is pushed to the edge
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -22,18 +22,18 @@ sources:
     expect:
       - "domains are the outcomes of a finops practice"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The invoice that arrives after the close
-Northwind Logistics closes its books on the fourth working day of the month. The cloud provider invoice for November arrives on day nine. In November the controller books an estimate of 310,000 for the cloud cost centers and tells the FinOps lead she will correct it when the invoice lands. The invoice lands, the correction is never booked, and two cost centers carry the November estimate into December. In January a budget owner asks why her number has not moved in three months. The FinOps lead has one meeting with accounting to explain what the chargeback file is for and why the timing gap exists.
+Northwind Logistics closes November on the fourth working day of December. The controller books a net estimate of 310,000 USD for three cost centers. The provider invoice arrives on December 9. Two allocations differ from the estimates, but nobody posts a correction. In January a budget owner asks why the November amount still looks provisional. The FinOps lead needs to explain the timing gap and show accounting exactly which entries remain open.
 :::
 
 ## Two jobs, one capability
 
-Invoicing and chargeback covers developing specific reporting, service provider invoice reconciliation workflows and chargeback models, in direct collaboration with finance personas, with input from product and engineering personas. The output is technology cost data and reporting that fits specific budgets and accounting requirements.
+Invoicing and chargeback brings Finance and FinOps together to reconcile provider bills, design reports and decide how expenses should reach budgets. Product owners and engineers explain who used each service. Finance specifies the accounting entries and evidence needed to close the period.
 
 The framework splits the work into two halves. Managing invoices is the operational side: purchase orders with providers, understanding each provider's invoicing format and procedures, and defining reconciliation procedures and policy. Managing chargeback is the finance side: defining how finance and accounting make decisions, integrating chargeback reporting into internal budget owners, processing the accounting close with accounting personas, and handling adjustments and corrections in accounting systems.
 
@@ -43,7 +43,7 @@ Invoice management follows the provider's calendar. Chargeback follows the close
 
 The framework names three sources of difficulty, and all three appear at Northwind.
 
-- Timing. Invoices are received monthly between 3 and 12 days after the end of the previous month in most cases. Usage data, by contrast, is delivered continuously through the month, and consumption data can arrive after the month ends. A close that happens shortly after period end may have to use incomplete data and make estimates for total spend and for individual line items, with proper processes to reconcile with journal entries once data and invoicing are complete.
+- Timing. The framework gives a typical invoice delay of 3 to 12 days after month end. Usage records can arrive throughout the month or even after it closes. If Finance closes sooner, estimate the missing amounts at the required level of detail and reconcile them when the invoice arrives.
 - Data accuracy and alignment. Technology invoices present summarized information detailed to a sub-account level, which can be hard to map to cost centers. Tags and shared cost splits are hard to validate against a summary. The impact of commitment discounts, including negotiated discounts, commitment discounts, savings plans and reserved instances, may not be included on the invoice the way the organization wants to see it.
 - Volume. A large organization can receive numerous invoices across several providers and vendors, including separate invoices for prepaid commitments, usage, marketplace subscriptions and credit memos.
 
@@ -51,7 +51,7 @@ The framework adds a design point that answers most of these problems. This capa
 
 ## Showback, chargeback, and the file finance can post
 
-This is the distinction exam questions return to. The primary difference between showback and chargeback is the formality of sending expenses to official accounting budgets. Showback reporting can be used at any granularity to show any group, large or small, the costs of the scope it is responsible for. Chargeback posts the charge into the organization's budget or accounting system.
+Follow the amount to its destination. If a team sees its share on a dashboard, that is showback. If Finance applies the amount to the team's official budget through the accounting process, that is chargeback. Both can start with the same allocation data. The posting and its consequences for the budget distinguish them.
 
 | | Showback | Chargeback |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ This is the distinction exam questions return to. The primary difference between
 | Is it required | Showback is always required in any FinOps practice | Chargeback is not always required in every organization |
 | Maturity signal | None on its own | None on its own; neither type of reporting should be considered more mature than the other |
 
-The framework is explicit that chargeback is not always required. When technology costs are allocated to a single, or easily allocated set of cost centers, the additional cost and burden of creating official chargeback reporting may be unwarranted. It also notes that some actions in this capability depend on decisions made in the cost allocation capability: the tagging and allocation strategy determines how much ownership granularity you can establish, and how shared organizational costs will be identified. If shared costs cannot be identified in allocation, chargeback of those costs is limited to certain types, such as enterprise support charges and commitment based discounts.
+Consider a service already billed to its only cost center. An additional monthly chargeback process may add reconciliation work without changing who pays. Ask Finance whether the existing posting satisfies accounting requirements. Detailed showback can still help engineers understand which workloads account for the bill.
 
 ```oca-lab
 {
@@ -75,15 +75,36 @@ The framework is explicit that chargeback is not always required. When technolog
     "start": {
       "prompt": "Costs land in one cost center and are shared across four product teams. What do you build first?",
       "choices": [
-        { "label": "A chargeback file that posts each product team's share into the general ledger", "next": "second", "verdict": "avoid", "outcome": "Finance rejects the file: no policy, no agreed split", "explain": "Chargeback posts to official budgets and requires agreement with finance on granularity, cost centers and close timing. Those decisions do not exist yet." },
-        { "label": "A showback report that gives each product team its share of the platform cost", "next": "second", "verdict": "best", "outcome": "Four teams see their share before anyone books a journal", "explain": "Showback is always required and can be shown at any granularity. It builds the shared understanding that a later chargeback would depend on." }
+        {
+          "label": "A chargeback file that posts each product team's share into the general ledger",
+          "verdict": "avoid",
+          "outcome": "Finance rejects the file: no policy, no agreed split",
+          "explain": "Chargeback posts to official budgets and requires agreement with finance on granularity, cost centers and close timing. Those decisions do not exist yet."
+        },
+        {
+          "label": "A showback report that gives each product team its share of the platform cost",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Four teams see their share before anyone books a journal",
+          "explain": "Showback is always required and can be shown at any granularity. It builds the shared understanding that a later chargeback would depend on."
+        }
       ]
     },
     "second": {
       "prompt": "The showback report is running. How do you handle the shared discount Northwind receives on committed use?",
       "choices": [
-        { "label": "Charge the whole commitment to the account that bought it", "verdict": "avoid", "outcome": "One team looks expensive, the others look subsidized", "explain": "The framework describes commitment purchases made in a specific sub-account being charged to the account owner rather than by consumption as a crawl-level practice." },
-        { "label": "Split the discount by each team's consumption and show the split as its own line", "verdict": "best", "outcome": "Teams see the rate benefit and the usage separately", "explain": "Allocating commitment based discounts by consumption, and showing them as a distinct component, is the direction the framework describes as the practice matures." }
+        {
+          "label": "Charge the whole commitment to the account that bought it",
+          "verdict": "avoid",
+          "outcome": "One team looks expensive, the others look subsidized",
+          "explain": "The framework describes commitment purchases made in a specific sub-account being charged to the account owner rather than by consumption as a crawl-level practice."
+        },
+        {
+          "label": "Split the discount by each team's consumption and show the split as its own line",
+          "verdict": "best",
+          "outcome": "Teams see the rate benefit and the usage separately",
+          "explain": "Allocating commitment based discounts by consumption, and showing them as a distinct component, is the direction the framework describes as the practice matures."
+        }
       ]
     }
   }
@@ -92,16 +113,16 @@ The framework is explicit that chargeback is not always required. When technolog
 
 The output of this capability is a chargeback file containing metadata and data, in the predetermined currency, aligned to the organization's general ledger for financial system ingestion. That sentence is a specification. Currency, cost center, general ledger code and period all have to be present, and the file has to arrive before the close, not after it.
 
-Here is a small example of what Northwind's November file looks like once the allocation model is in place. Each row is one cost center, with the commitment discount allocated by consumption and a true-up column for the difference between the estimate booked at close and the final invoice.
+The November reconciliation below shows the estimate booked at close and the entries proposed for January. The file uses USD and ledger account 6100. Gross cost less the allocated discount gives the final chargeback. Subtract the booked estimate to obtain the signed true-up. Only that difference is still to be posted.
 
 ```csv
-cost_center,period,invoice_total,commitment_discount,true_up,chargeback_amount
-CC-4100,2026-11,182000,-14000,0,168000
-CC-4210,2026-11,96400,-7300,1200,90300
-CC-4310,2026-11,41000,-3100,-1200,36700
+cost_center,period,currency,gl_code,gross_cost,commitment_discount,booked_estimate,true_up,chargeback_amount
+CC-4100,2026-11,USD,6100,182000,-14000,168000,0,168000
+CC-4210,2026-11,USD,6100,96400,-7300,87900,1200,89100
+CC-4310,2026-11,USD,6100,41000,-3100,54100,-16200,37900
 ```
 
-The November estimate was booked on day four with the invoice missing, so CC-4210 and CC-4310 received a true-up entry in December once the invoice was validated. The file now reconciles, and the total of the chargeback amounts ties back to the invoice plus the discount treatment finance agreed.
+CC-4210 needs an increase of 1,200 and CC-4310 a reduction of 16,200. The net correction is −15,000. Applying that to the 310,000 estimate leaves 295,000. Check it independently against gross cost of 319,400 less discounts of 24,400. Both routes give the same total.
 
 The framework also gives a named indicator for exactly this check. The general ledger recharge rate measures total cloud spend in the cloud management tool against the amount charged in the general ledger, as a journal, for the month. In the framework's example, a provider spend of 1,000,000 recorded in the general ledger as 1,000,000 gives a recharge rate of 100 percent. The same indicator per cost center compares one cost center's spend with what was journaled for it; the framework's example shows 180,000 recorded against 200,000 of spend, a rate of 90 percent. That 90 percent is the number to bring to the meeting with accounting, because it names the gap instead of describing it.
 
@@ -122,7 +143,7 @@ The crawl description contains the trap in one sentence: ledger estimates with i
 :::
 
 :::exam-lens What the objective tests
-Expect questions that contrast showback with chargeback, ask what the chargeback file must contain, or ask which reconciliation difficulty a described situation illustrates. Hold these distinctions. The primary difference between showback and chargeback is the formality of posting to official budgets, not the granularity and not the maturity. Showback is always required; chargeback depends on organizational accounting policy. Invoice timing is monthly, generally three to twelve days after month end, while usage data arrives continuously, which is why estimates and true-ups exist. Commitment discounts may not appear on the invoice the way the organization wants. The chargeback file is aligned to the general ledger, in a predetermined currency. Confusions to avoid: treating chargeback as the more advanced option, assuming a chargeback file is the same as a showback report, and assuming the FinOps team owns the journal entry. Finance and accounting own the accounting system; the FinOps team supplies validated data and reconciliation.
+Practice with questions that contrast showback with chargeback, ask what the chargeback file must contain, or ask which reconciliation difficulty a described situation illustrates. Hold these distinctions. The primary difference between showback and chargeback is the formality of posting to official budgets, not the granularity and not the maturity. Showback is always required; chargeback depends on organizational accounting policy. Invoice timing is monthly, generally three to twelve days after month end, while usage data arrives continuously, which is why estimates and true-ups exist. Commitment discounts may not appear on the invoice the way the organization wants. The chargeback file is aligned to the general ledger, in a predetermined currency. Confusions to avoid: treating chargeback as the more advanced option, assuming a chargeback file is the same as a showback report, and assuming the FinOps team owns the journal entry. Finance and accounting own the accounting system; the FinOps team supplies validated data and reconciliation.
 :::
 
 :::predict Northwind's close is on day four and the provider invoice arrives on day nine. Accounting wants to wait for the invoice before booking anything. What should the FinOps team recommend?

@@ -23,8 +23,8 @@ answer:
 explanation:
   correct: Showback is always required and chargeback depends on organizational accounting policy, so the practice can publish shares immediately without posting them. The framework ties chargeback to allocation decisions, including the granularity of ownership and whether a cost center can be designated, and it treats reconciliation to the invoice as part of the invoicing process. Fixing those three gaps first is the plan.
   wrong:
-    a: Trueing up later moves money between cost centers after their books close. Provider invoices arrive days after month end and usage data can arrive later, so unreconciled postings create exactly those corrections.
-    b: Posting a partial chargeback leaves the shared cost with no method and no owner, which is the gap the shared cost strategy exists to close.
+    a: "A later adjustment can handle an invoice that arrives after close. It cannot decide how to split the platform cost. Northwind needs an agreed allocation method before posting charges."
+    b: "Keeping costs in a central budget can be a valid policy. Here, Finance has neither agreed on a method for the shared cost nor explained the invoice discrepancy."
     d: The framework states that neither type of reporting should be considered more mature than the other, and that chargeback is not always required.
 sources:
 - url: https://www.finops.org/framework/capabilities/invoicing-chargeback/
@@ -39,10 +39,6 @@ sources:
   expect:
   - define mechanisms to share costs for each shared cost item
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

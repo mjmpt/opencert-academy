@@ -7,13 +7,13 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: Northwind のアナリストは 28 日に、その時点のプロバイダー エクスポートから月末のコスト パックを作ります。翌月 3 日、同じレポートの合計は 9,000 低くなり、その週に届いた請求書は低い方の数字と一致します。
-question: この違いを説明するものは何で、パイプラインは何を記録すべきでしたか。
+scenario: "Northwind は 28 日に AWS Cost and Usage Report で当月分を集計しました。翌月 3 日、同じ請求期間を対象にフィルターなしで同じクエリを実行すると、合計は 9,000 減っていました。請求書はこの低い方の金額と一致しました。"
+question: "この変化を説明できるレポートの特性はどれですか。"
 options:
 - id: a
   text: エクスポートは行のサンプルであり、月の残りは月末後に届く。
 - id: b
-  text: エクスポートは累積的で、課金の確定に合わせて再計上され、請求書の発行後に初めて確定する。
+  text: "更新は累積方式で、AWS が請求額を確定するまで見積額は変わることがある。"
 - id: c
   text: アナリストのクエリが 2 回の実行の間に編集され、影響する行を黙って落とした。
 - id: d
@@ -24,8 +24,8 @@ explanation:
   correct: プロバイダーのコストと使用量のファイルは請求期間の中で累積的で、AWS は月の間に受け取る更新が見積りであると述べています。月は請求書が発行されて初めて確定し、後からクレジットや返金によって再び再計上されることがあります。パイプラインは両方のロードを時刻とともに保持し、照合の行を示すべきでした。
   wrong:
     a: レポートはサンプルではありません。各バージョンはその月の日付までの請求データをすべて含むので、後のバージョンはバッチの欠落ではなく再計上です。
-    c: クエリの編集では、請求書と一致する合計は生まれません。請求書は、後の数字が正しいことを示す独立した証拠です。
-    d: タグの変更は配賦に影響し、アカウントの合計には影響しませんし、請求書とも合いません。
+    c: "2 回とも同じクエリです。両方のエクスポートの時刻と内容を比較すれば、どの請求項目が変わったかを調べられます。"
+    d: "タグの変更でチーム別の配賦額が変わることはあります。このクエリはタグにかかわらず全項目を集計しています。"
 sources:
 - url: https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html
   title: What are AWS Cost and Usage Reports? (AWS Data Exports documentation)
@@ -34,10 +34,6 @@ sources:
   - the report updates that you receive throughout the month are estimates
   - each report update in a given month is cumulative
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

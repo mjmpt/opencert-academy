@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "フレームワークは、サステナビリティの取り組みが、特定のリソースへの予約割引がそれらを最適化したりスケールダウンしたりするのを妨げる場合、料金最適化の取り組みにおけるコスト削減と逆行することがあると述べています。結論は、最適なアプローチはその時点で実際に必要なリソースのレベルに対してだけ料金割引を購入することを検討するというものです。"
+  correct: "3 年契約を結ぶと、廃止予定の容量にも支払いが続く可能性があります。割引を使い切ろうとすると統合が遅れ、電力消費が高止まりします。契約前に統合後の安定需要を見積もります。"
   wrong:
     a: "フレームワークには報告義務を持つワークロードをコミットメントから除外する記述はありません。衝突は行動的かつ財務的なもので、禁止ではありません。"
     b: "データ品質は判断を妨げません。フレームワークは主な目標は不完全であっても利用できるデータを使うことだと述べています。"
@@ -38,10 +38,6 @@ sources:
   expect:
   - "an optimal approach only looks to purchase rate discounts for the level of resources that is actually required at any given time"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

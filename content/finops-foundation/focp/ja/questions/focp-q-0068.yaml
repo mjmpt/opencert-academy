@@ -34,10 +34,6 @@ sources:
   - "the finops team is the group of people who enable finops in an organization"
   - "the group of people enabling, performing, and supporting the finops practice"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

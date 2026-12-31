@@ -15,15 +15,15 @@ options:
 - id: b
   text: Put both reports on one dashboard so Finance can switch between the two views during the review.
 - id: c
-  text: Normalize dimensions and cost metrics from both providers to a common specification.
+  text: "Normalize dimensions and cost metrics from all three providers to a common specification."
 - id: d
   text: Keep the acquisition on its own provider and report it separately for a year.
 answer:
 - c
 explanation:
-  correct: The ingestion capability exists to create a queryable, contextualized repository, and the framework names FOCUS as the way to normalize cost metrics between sources. Mapping both providers to one specification in your repository gives Finance one comparable dataset without asking a provider to change its export.
+  correct: "The same column name can describe different charges at different providers. Mapping all three exports to a common specification such as FOCUS lets Finance compare equivalent measures in one dataset."
   wrong:
-    a: A provider does not rename columns for one customer. Normalization happens in your repository, which is why the framework describes it as work the practice owns.
+    a: "Renaming columns alone leaves the differences in charge types unresolved. The ingestion team needs a common definition for each field."
     b: A shared dashboard changes presentation, not definitions. Two incompatible schemas behind one screen still produce two numbers.
     d: Isolating the acquisition preserves the problem and adds a year of manual comparison to it.
 sources:
@@ -34,10 +34,6 @@ sources:
   - normalizing cost metrics between sources to provide consistent repository
   - each provider has traditionally used proprietary schemas and data structures
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

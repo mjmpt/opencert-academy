@@ -25,6 +25,7 @@ type Intro struct {
 	Topics      []string          `yaml:"topics"`
 	Origin      string            `yaml:"origin"`
 	Sources     []Source          `yaml:"sources"`
+	Review      Review            `yaml:"review"`
 	Status      string            `yaml:"status"`
 
 	Path string        `yaml:"-"`

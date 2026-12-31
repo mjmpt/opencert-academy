@@ -34,10 +34,6 @@ sources:
   - "foster collaboration and understanding across personas and organizational hierarchies"
   - "i will bring open and honest dialogue to the assessments and speak freely with my knowledge on a specific capability"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

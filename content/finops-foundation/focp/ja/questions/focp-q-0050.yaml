@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: チームが、四半期の AI イニシアチブについてコスト パフォーマンス指標 0.82 を報告しました。期間の予算コストは正確に満たされていました。
+scenario: "ある AI プロジェクトの四半期のコスト パフォーマンス指標は 0.82 でした。実際の支出はちょうど予算どおりでした。"
 question: 実務者はこの結果をどう読むべきですか。
 options:
 - id: a
@@ -24,7 +24,7 @@ explanation:
   correct: フレームワークはコスト パフォーマンス指標を次のように解釈します。1 より上なら予算のクラウド コストに対して成果が計画より高く、ちょうど 1 なら成果が計画と一致し、1 より下なら成果が計画より低い。0.82 は最後の帯に入ります。
   wrong:
     a: それは 1 より上の値の読み方です。0.82 では、イニシアチブは与えられた予算に対して計画より少なく届けました。
-    b: 指標は届けた成果を支出したコストと比較し、有効コストに対するアーンド バリューを使います。支出の分散ではなく、問題文は予算コストが満たされたと述べています。
+    b: "この指標は実現した成果の価値を実効コストと比較します。予算と実際の支出の差異を示す指標ではありません。今回は予算どおりの支出です。"
     d: 回避と節約は別の概念で、指標はどちらにも分類しません。計画と実績の単位経済指標を必要とし、フレームワークがそれらの指標を計算に必要だと記すのはこの理由です。
 sources:
 - url: https://www.finops.org/framework/capabilities/unit-economics/
@@ -34,10 +34,6 @@ sources:
   - outcomes are lower than planned for the budgeted cloud cost
   - unit economic metrics are required to compute this kpi
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

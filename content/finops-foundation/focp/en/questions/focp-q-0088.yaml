@@ -21,9 +21,9 @@ options:
 answer:
 - c
 explanation:
-  correct: The framework defines shifting left in intersecting disciplines as defining, at the point of signature, who owns the renewal, exit and consumption accountability decision later, rather than leaving it to whoever inherits the contract. At the walk level those accountabilities are assigned at signature, alongside procurement and finance.
+  correct: "At the Walk stage, procurement and finance help assign responsibility when the parties sign. The register should say who decides on renewal, who manages an exit and who tracks committed usage. That gives the team owners for all three decisions from the first day of the contract."
   wrong:
-    a: Six months before the anniversary is the crawl pattern, where renewal and exit ownership is undefined until the contract is close to expiring. The negotiation window is already narrow at that point.
+    a: "The framework calls for assigning responsibilities at signature. Waiting until six months before renewal leaves ownership unclear during the earlier part of the contract."
     b: A clause changes the contract text. It does not assign the people accountable for renewal, exit and consumption, which is what the capability asks for.
     d: A vendor portal is a data source. Tracking a date there does not establish who in the organization owns the decision.
 sources:
@@ -34,10 +34,6 @@ sources:
   - renewal and exit ownership is undefined until the contract is close to expiring
   - defining, at the point of signature, who owns the renewal, exit, and consumption-accountability decision
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

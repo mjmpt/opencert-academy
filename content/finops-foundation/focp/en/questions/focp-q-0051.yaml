@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: en
-scenario: "Northwind Logistics is designing a new route-planning service and has not chosen a compute platform yet. A junior analyst asks which capability covers the choice between a container platform, a managed queue, and virtual machines at this stage."
+scenario: "Northwind Logistics is designing a new route-planning service and has not chosen a compute platform yet. A junior analyst asks which capability covers the choice between a container platform, serverless functions, and virtual machines at this stage."
 question: "Which FinOps capability covers this decision?"
 options:
 - id: a
@@ -34,10 +34,6 @@ sources:
   - "evaluating and directing workload placement within and across technology categories"
   - "value and cost efficiency is best achieved by architecting it into a system"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

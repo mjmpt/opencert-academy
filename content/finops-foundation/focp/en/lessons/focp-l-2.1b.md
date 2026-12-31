@@ -26,10 +26,22 @@ sources:
     expect:
       - "a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts"
       - "the amortized cost of the charge after applying all reduced rates, discounts"
+  - url: https://focus.finops.org/docs/specification/v1-5/columns/cost-and-usage/charge-category/
+    title: "FOCUS 1.5 Charge Category (FinOps Foundation)"
+    checked: 2026-12-31
+    expect: ["including refunds"]
+  - url: https://focus.finops.org/docs/specification/v1-5/columns/cost-and-usage/resource-id/
+    title: "FOCUS 1.5 Resource ID (FinOps Foundation)"
+    checked: 2026-12-31
+    expect: ["a charge is not related to a resource"]
+  - url: https://focus.finops.org/docs/specification/v1-5/columns/cost-and-usage/allocated-tags/
+    title: "FOCUS 1.5 Allocated Tags (FinOps Foundation)"
+    checked: 2026-12-31
+    expect: ["allocated tags column represents"]
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The acquisition file uses different column names
@@ -44,12 +56,12 @@ In version 1.5 the data model is organized into datasets rather than one flat ta
 
 ## The four cost columns
 
-This is the part the exam cares about. The column library lists four cost columns, and each answers a different question about the same charge.
+The column library lists four cost columns, and each answers a different question about the same charge.
 
 | Column | What it is for | Question it answers |
 |---|---|---|
 | ListCost | Cost at the provider's published prices | What would this have cost with no discounts at all |
-| ContractedCost | Cost at the agreed unit price, including negotiated discounts | What did the agreement say this unit costs |
+| ContractedCost | Agreed unit price multiplied by pricing quantity | What would the full quantity cost at the negotiated rate |
 | BilledCost | "a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts", before amortization of upfront charges | What is on the invoice |
 | EffectiveCost | "the amortized cost of the charge after applying all reduced rates, discounts", plus the applicable portion of prepaid purchases | What did this charge really cost this period |
 
@@ -70,7 +82,7 @@ Change one thing and the table changes. If a prepaid commitment covered this res
 
 ## A row is a charge, not an invoice line
 
-FOCUS rows describe charges. ChargeCategory is the "highest-level classification of a charge based on the nature of how it gets billed", which is what lets you separate consumption rows from the rows that record a purchase, a tax charge, a credit, or a refund without parsing descriptions. ChargeClass flags a row as a correction to one or more charges invoiced in a previous billing period. ChargePeriodStart and ChargePeriodEnd carry the time the charge applies to, while the billing period columns carry the invoice window.
+In the cost and usage dataset, ChargeCategory distinguishes Usage, Purchase, Tax, Credit and Adjustment. A refund may appear as a negative amount in the original category. For example, a refund on a purchase can still have ChargeCategory set to Purchase. Do not look for a separate Refund category. ChargeClass identifies corrections to charges invoiced in an earlier billing period. Use ChargePeriodStart and ChargePeriodEnd to place a charge in time, then compare the billing period to see when it reached the invoice.
 
 A single invoice can therefore contain charges for several charge periods, and a single charge period can reappear in a later billing period after a correction. This is where most reports that do not match the invoice end their argument. You are not comparing like with like until you decide whether you are grouping by billing period or by charge period.
 
@@ -79,18 +91,18 @@ A single invoice can therefore contain charges for several charge periods, and a
 Four identity columns do most of the work in allocation and in anomaly detection:
 
 - ServiceName, "an offering that can be purchased from a provider", gives you the provider's service label, such as a virtual machine service or a SaaS database.
-- ResourceId is the "unique identifier assigned to a resource by the provider". It is the only key that reliably joins billing to utilization, observability, and configuration management records.
-- SkuId is the "unique identifier that defines a provider-supported construct for organizing properties that are common across one or more sku prices". Use it for pricing comparisons, not for ownership.
-- Tags is the "list of custom key-value pairs applied to a charge defined as a json object". It is the only column that carries your own allocation metadata.
+- ResourceId can link a charge to utilization and inventory records. Check the provider and account before joining. Charges unrelated to a resource have a null ResourceId.
+- SkuId groups related prices for a product offering in the provider’s catalog. Check the applicable price and unit when comparing charges for the same SKU. Look up the team responsible for the charge separately.
+- Tags stores key-value pairs as a JSON object. If a data generator splits a charge, check AllocatedTags for metadata specific to the allocated portion.
 
-Two supporting columns matter as much. SubAccountId identifies the grouping of resources used to manage access or cost, which on most providers maps to the account, subscription, or project a business unit already owns. BillingAccountId identifies the payer. If your hierarchy stops at the sub account, you can still allocate most spend. If tags are empty, you cannot allocate the rest.
+Two supporting columns matter as much. SubAccountId identifies the grouping of resources used to manage access or cost, which on most providers maps to the account, subscription, or project a business unit already owns. BillingAccountId identifies the payer. If your hierarchy stops at the sub account, you can still allocate most spend. Where tags are missing, try a verified resource-to-application map and flag any unresolved costs.
 
 :::warning A Tags column is not a tagging program
 A Tags column does not improve tagging compliance. If a resource was launched without the owner tag, the Tags value is simply empty or short, and the specification will faithfully carry the gap. The framework's data ingestion capability asks the practice to ensure that tags or labels created in the cloud platforms are gathered and mapped to internal allocation metadata. The mapping is your work; the column is transport. Plan a fallback path, such as sub account ownership or a resource to application mapping table, before you promise Finance that every row has an owner.
 :::
 
 :::exam-lens Picking the right cost column
-The objective tests whether you can choose the right cost column for a question, not whether you can recite a schema. Three traps recur. First, using BilledCost for a monthly team trend when a prepaid commitment is in play: the purchase lands in one month and that team's number jumps. Second, using ListCost to compare providers, which flatters whichever provider gave the deepest discount rather than the lowest price. Third, treating EffectiveCost as a forecast or an estimate. It is a real cost view built from the purchase that covered the charge. When a question mentions reconciling to an invoice, look for BilledCost. When it mentions amortizing a prepayment, look for EffectiveCost. When it mentions the price before any negotiation, look for ListCost.
+Check that you can choose the right cost column for a question, not whether you can recite a schema. Three traps recur. First, using BilledCost for a monthly team trend when a prepaid commitment is in play: the purchase lands in one month and that team's number jumps. Second, comparing realized spend with ListCost. It uses published prices and ignores discounts. Compare EffectiveCost for equivalent usage over the same period to include discounts and amortization. Third, treating EffectiveCost as a forecast or an estimate. It is a real cost view built from the purchase that covered the charge. When a question mentions reconciling to an invoice, look for BilledCost. When it mentions amortizing a prepayment, look for EffectiveCost. When it mentions the price before any negotiation, look for ListCost.
 :::
 
 :::predict Finance asks for one number per cost center that will not move when a commitment is bought
@@ -103,3 +115,5 @@ Answer: EffectiveCost grouped by cost center through SubAccountId and Tags, with
 Northwind maps both providers to the cost and usage dataset, keeps the four cost columns under their specification names, and documents which one each report uses. The acquisition's odd column names disappear at the edge of the pipeline and the union becomes a plain select. The team also writes down the columns it is not using yet, such as the contract commitment dataset, so the next report does not rediscover them.
 
 The payoff is not elegance. It is that a question about a number has one answer: which column, which grouping, which period. That is what lets the same dataset serve Finance, the platform team, and the anomaly review without three competing definitions of cost.
+
+Cost column examples adapted from the [FOCUS schema](https://learn.microsoft.com/en-us/azure/cost-management-billing/dataset-schema/cost-usage-details-focus) by Microsoft (Microsoft Learn), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

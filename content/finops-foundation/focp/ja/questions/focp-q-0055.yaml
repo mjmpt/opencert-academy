@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "チームは今月 1,000 単位の対象コンピュート使用量を持っています。そのコミットメントは 700 単位をカバーし、コミットした単位のうち 600 が消費されました。"
+scenario: "今月の対象コンピュート使用量は 1,000 ユニットで、定価はすべて同じです。購入したコミットメントは 700 ユニットで、実際に適用されたのは 600 ユニットでした。閑散時の未使用分は失効し、ピーク時に時間ごとの契約量を超えた分はオンデマンド料金になりました。"
 question: "このコミットメントの使用率はいくらですか。"
 options:
 - id: a
@@ -23,8 +23,8 @@ answer:
 explanation:
   correct: "使用率は消費単位をコミット単位で割るので、600 を 700 で割って約 86 パーセントです。残りの 100 単位は空きで、支払ったが使っていない分です。"
   wrong:
-    a: "60 パーセントは消費単位を対象単位で割ったものです。2 つの指標を混ぜていて、カバレッジでも使用率でもありません。"
-    b: "70 パーセントはコミット単位を対象単位で割ったもので、カバレッジです。問いは使用率です。"
+    a: "600 を 1,000 で割った 60 パーセントは、定価が同じ場合の対象使用量に対するカバレッジです。コミットメント利用率の分母は購入した 700 ユニットです。"
+    b: "700 を 1,000 で割ると購入量と対象使用量の比率が出ますが、使わずに失効した 100 ユニットを考慮していません。"
     d: "95 パーセントはこれらの数字からは出ません。ほとんどすべてのコミット単位が消費されたことを意味しますが、700 のうち 600 というのはそうではありません。"
 sources:
 - url: https://focus.finops.org/focus-specification/
@@ -37,11 +37,12 @@ sources:
   checked: 2026-12-31
   expect:
   - "analyze recommendations and report coverage and vacancy"
+- url: https://docs.aws.amazon.com/savingsplans/latest/userguide/ce-sp-usingCR.html
+  title: Using the Savings Plans coverage report (AWS)
+  checked: '2026-12-31'
+  expect:
+  - what percentage of your applicable aws usage costs are being covered
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

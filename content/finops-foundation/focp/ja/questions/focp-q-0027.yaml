@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: Wholesale のドライバーの取り分は 420,000 を 900,000 で割った 46.7 パーセントです。それに共有コストの 72,000 を掛けると 33,600 になります。Retail は 14,400、Logistics は 24,000 で、3 つの取り分の合計は 72,000 になり、これがフレームワークの按分指標が説明する検証チェックです。
+  correct: "最後の計算まで比率は丸めません。Wholesale の配賦額は 72,000 × (420,000 / 900,000) = 33,600 です。途中で比率を 46.7 パーセントに丸めると 33,624 になってしまいます。正しい配賦額に Retail の 14,400 と Logistics の 24,000 を足し、合計が 72,000 になることを確認します。"
   wrong:
     b: 24,000 は Logistics で、ドライバーの取り分は 300,000 を 900,000 で割ったものです。妥当な取り分ですが、ビジネス ユニットが違います。
     c: 14,400 は Retail で、ドライバーの取り分は 180,000 を 900,000 で割ったものです。
@@ -33,10 +33,6 @@ sources:
   expect:
   - total apportionment of shared costs / total shared costs
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -21,10 +21,10 @@ options:
 answer:
 - c
 explanation:
-  correct: "The framework describes rightsizing as reducing the size, scale, or service tier of a resource that cannot scale and has consistently low utilization, and warns that rightsizing typically requires recreating or reconfiguring resources, which can involve service disruptions that should be carefully coordinated with engineering and other relevant personas."
+  correct: "The database cannot adjust capacity as demand changes. Moving it to a smaller class may require engineers to reconfigure or recreate it. Arrange a change window with the service owner and validate the database afterward because the move could interrupt service."
   wrong:
     a: "This work is primarily done by engineering, with FinOps forming the strategy and producing the analysis. The analyst does not apply the change."
-    b: "The framework describes a possible service disruption, so the change is not invisible. That is why it needs a window and a validation step."
+    b: "A configuration change can interrupt service. Agree on a window for the work and check the outcome before closing the change."
     d: "The scenario says the resource cannot scale. Scaling is for resources that can grow and shrink with variable demand."
 sources:
 - url: https://www.finops.org/framework/capabilities/usage-optimization/
@@ -34,10 +34,6 @@ sources:
   - "rightsizing typically requires recreating or reconfiguring resources"
   - "this work is primarily done by engineering"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -8,7 +8,7 @@ difficulty_target: hard
 origin: ai-draft
 lang: en
 scenario: A practice documents three awkward shared-cost cases, estimates the effort to resolve each one, and decides to leave them unresolved for the coming year while it works on forecasting. The shared cost is documented and visible in every report.
-question: Which maturity level and reasoning fits this decision?
+question: "Which maturity level best matches this decision, and why?"
 options:
 - id: a
   text: Walk, because identifying difficult edge cases and adopting informed ignoring is a walk characteristic.
@@ -34,10 +34,6 @@ sources:
   - difficult edge cases are identified but decision to not address them (informed ignoring) is adopted
   - capability is understood and followed within the organization
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

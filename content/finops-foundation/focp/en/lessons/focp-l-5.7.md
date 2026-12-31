@@ -22,9 +22,9 @@ sources:
     expect:
       - "teams need to collaborate"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The renewal nobody costed
@@ -56,15 +56,15 @@ The framework's own example of good coordination is specific. At the walk level,
 
 ## Two sets of activities worth memorizing
 
-The capability's functional activities come in two groups. The first is collaboration with allied personas: create a common understanding of organizational goals, align goals and objectives across intersecting disciplines, define team responsibilities, enablement and interaction including shared objectives across teams, and coordinate and confirm organizational responsibilities and expected outcomes with leadership.
+The first task is to agree how the teams will work together. Ask each specialist what outcome they need, where the objectives overlap and which decisions require consultation. Assign an owner to each handoff and agree how to resolve a conflict between cost and another requirement.
 
-The second is information and data coordination. Define intersecting and shared data, resources, and terminology to be used in coordination, with FOCUS named as an example. Establish key metadata, data access, data resolution, exchange format and data refresh cadence for information sharing or access. Define common decision making workflows, communication channels and cross-team notifications.
+Next, agree what information crosses that boundary. Document the meaning of each field, identifiers, access rights, granularity, file format and refresh interval. FOCUS can provide common names for billing fields. The teams still need to decide who corrects a missing identifier and when the corrected data will arrive.
 
 The second group is where most of the work sits, because shared terminology is a concrete deliverable. If the SAM team counts a seat as an entitlement and FinOps counts a seat as a monthly active user, the 900 against 640 conversation cannot be resolved by either team alone. If the sustainability team reports emissions by region and FinOps reports cost by cost center, the two cannot be joined without agreed metadata. The framework's guidance to understand the goals, actions and granular data used by any intersecting discipline is the practical version of this. To support real time decision making across the technology estate, FinOps teams need that understanding, not a summary.
 
 ## Ownership at signature
 
-The framework devotes specific attention to where accountability sits in the life of a contract. Shifting left in intersecting disciplines means defining, at the point of signature, who owns the renewal, exit and consumption accountability decision later, rather than leaving it to whoever inherits the contract. At the walk level, renewal, exit and consumption accountability are assigned at signature, alongside procurement and finance. At the run level, they are monitored continuously against usage and entitlement data, triggering proactive renegotiation or exit before the contract anniversary.
+Move the ownership discussion forward to contract signature. Record who monitors consumption, who decides on renewal and who manages an exit. Give those people access to the data and notice dates they need. Waiting for the first renewal reminder may leave too little time to exercise an option.
 
 Northwind sits at the crawl end of that scale. Renewal and exit ownership is undefined until the contract is close to expiring, which is exactly what happened on the Friday. A useful exercise is to take the next five contracts on the renewal calendar and write three names against each one: the person who owns the renewal decision, the person who owns the exit path, and the person accountable for consumption of what the contract buys. A name that does not exist is a finding.
 
@@ -85,7 +85,7 @@ At run, the teams are integrated or operate within a single team. There is a com
 The framework also notes that the importance of close interaction changes over time and differs by scope. An organization that consolidated FinOps with the platform team last year may need a different arrangement for a SaaS-heavy portfolio this year.
 
 :::exam-lens What the objective tests
-Expect questions that name a discipline and ask how FinOps should engage with it, or that ask what this capability does and does not do. The distinctions that carry the marks are these. The capability coordinates; it does not redefine how other disciplines are performed, and it does not require their existence. The FinOps team may itself perform SAM or ITFM functions in some organizations. The functional activities split into collaboration (goals, responsibilities, shared objectives, leadership confirmation) and data coordination (shared data, terminology, metadata, access, resolution, exchange format, refresh cadence, decision workflows, communication channels). Shift-left here means assigning renewal, exit and consumption accountability at the point of signature. Confusions to avoid: assuming FinOps owns licensing once the SAM team is absent, assuming the capability only applies to large organizations, and assuming the value is a merged org chart. Shared terminology and shared data count as outcomes on their own.
+Practice with questions that name a discipline and ask how FinOps should engage with it, or that ask what this capability does and does not do. The distinctions that carry the marks are these. The capability coordinates; it does not redefine how other disciplines are performed, and it does not require their existence. The FinOps team may itself perform SAM or ITFM functions in some organizations. The functional activities split into collaboration (goals, responsibilities, shared objectives, leadership confirmation) and data coordination (shared data, terminology, metadata, access, resolution, exchange format, refresh cadence, decision workflows, communication channels). Shift-left here means assigning renewal, exit and consumption accountability at the point of signature. Confusions to avoid: assuming FinOps owns licensing once the SAM team is absent, assuming the capability only applies to large organizations, and assuming the value is a merged org chart. Shared terminology and shared data count as outcomes on their own.
 :::
 
 :::predict A FinOps team proposes bring your own license for a vendor to cut consumption cost, and the contract has two years left with a minimum commitment. Whom should the team consult before the proposal goes to finance?
@@ -94,4 +94,4 @@ The software asset management or ITAM team that owns the contractual commitments
 
 ## Back to the audit committee
 
-Northwind's answer is three documents rather than a reorganization. A one-page list of allied disciplines with the data each one holds and the refresh cadence for sharing it. A shared terminology note that defines a seat as an active user in the identity system, which reconciles the 900 against 640 to 900 entitlements and 640 active users and makes the renewal conversation a rightsizing conversation. And an ownership register that assigns renewal, exit and consumption accountability for the next five contracts, with procurement and finance named at signature. The FinOps lead does not take over licensing. She makes the renewal decision arrive with cost, usage and entitlement data already attached, which is what the capability asks for.
+Northwind gives the committee a list of allied teams, the data each holds and the refresh schedule. A shared glossary separates 900 licensed seats from 640 active users. Before cutting 260 seats, the owners must check assignments, shared accounts and the activity window against contract terms. A register names the renewal, exit and consumption owners for the next five contracts at signature. Procurement and finance can now review usage and entitlements together.

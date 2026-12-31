@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "The framework says to treat usage efficiency as the primary lever for both cost and carbon reduction, and that sustainability improvements are most durable when they emerge from the same optimization activities that reduce waste and improve resource utilization."
+  correct: "Running only the resources needed for the work, only while the work requires them, cuts idle time and energy use. Making that a routine engineering practice can keep both usage charges and associated emissions down."
   wrong:
     b: "Reserved discounts on certain resources might discourage optimizing them or scaling them down, which is the conflict the framework warns about, not a carbon reduction lever."
     c: "Some technology resources or services in certain locations may be less expensive but more carbon intensive, so the cheapest region can be the worse choice."
@@ -34,10 +34,6 @@ sources:
   - "treat usage efficiency as the primary lever for both cost and carbon reduction"
   - "right-size workloads to match actual demand, rationalize unused saas licenses"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

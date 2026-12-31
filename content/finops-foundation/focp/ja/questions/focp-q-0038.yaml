@@ -21,11 +21,11 @@ options:
 answer:
 - a
 explanation:
-  correct: フレームワークは予測を、IT システムの将来のコストと価値の予想モデルを作ることと定義し、すべてのステークホルダーの間に期待を確立することとして記述しています。ケイパビリティの定義は、特定のスコープについて将来の支出のモデルです。
+  correct: "予測は対象範囲の関係者が支出の見通しを共有するためのものです。実際の需要と比較して計画を見直せます。エンジニアの見積もりはその判断材料の一つです。"
   wrong:
     b: 競合するシナリオを比較することは、planning and estimating の探索的な作業であり、フレームワークはそれを探索的なアイデア出しと呼びます。
     c: 資金のコミットメントは予算編成の定義であり、組織がエンジニアリング オーナーやプロダクト オーナーを一定の水準で資金提供するとコミットするものです。
-    d: フレームワークは反対の論点を示すために Paul Saffo を引用します。予測の目的は未来を予測することではなく、現在意味のある行動を取るために何を知る必要があるかを教えることです。
+    d: 精度は重要ですが、前提を共有せず、判断にも使わない数値だけでは予測の目的を果たせません。
 sources:
 - url: https://www.finops.org/framework/capabilities/forecasting/
   title: Forecasting (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - forecasting defines a model of future spending for a particular scope
   - the goal of forecasting is not to predict the future
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

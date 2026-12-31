@@ -15,13 +15,13 @@ options:
 - id: b
   text: プロバイダーから請求データを集め、コストのダッシュボードを表示するソフトウェア プラットフォーム。
 - id: c
-  text: エンジニアリング、財務、ビジネス チームの協働を通じて技術の価値を最大化する運用フレームワークかつ文化実践。
+  text: エンジニアリング、財務、ビジネス チームの協働を通じて技術の価値を最大化する運用フレームワークかつ組織文化に根ざした取り組み。
 - id: d
   text: 技術ベンダーと割引やコミットメントを交渉する調達プロセス。
 answer:
 - c
 explanation:
-  correct: FinOps Foundation は FinOps を、技術のビジネス価値を最大化し、タイムリーなデータに基づく意思決定を可能にし、エンジニアリング、財務、ビジネス チームの協働を通じて財務的な説明責任を生み出す運用フレームワークかつ文化実践と定義しています。この定義は、部門でも製品でもなく、実践と文化を名指ししています。
+  correct: "FinOps は技術の運用管理と、責任を共有する組織文化に根ざした取り組みを組み合わせます。エンジニア、事業責任者、財務が必要な時にデータを使い、支出に見合う価値と対応する担当者を判断します。"
   wrong:
     a: 月次の請求書レビューは実践が生む成果物の 1 つです。財務へのレポートを説明しており、定義が要求する協働と使用量の所有権を欠いています。
     b: 請求プラットフォームは実践が使うツールです。定義はツールに触れておらず、所有者も判断もないダッシュボードはレポートです。
@@ -40,10 +40,6 @@ sources:
   - an operational framework and cultural practice which maximizes the business value of technology
   - the framework is flexible and non-prescriptive
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

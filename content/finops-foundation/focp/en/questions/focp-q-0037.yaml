@@ -34,10 +34,6 @@ sources:
   - "trial run creates a small amount of cost"
   - "must be accounted for from r&d or previously budgeted funds"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

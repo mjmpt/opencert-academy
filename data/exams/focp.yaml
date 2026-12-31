@@ -1,9 +1,5 @@
-# FinOps Certified Practitioner (FOCP). Facts read on the FinOps Foundation framework pages,
-# the learn.finops.org self-paced and exam-only pages, and the training FAQ on 2026-12-31.
-# The FinOps Foundation publishes no weighted exam blueprint: the exam is aligned to the
-# FinOps Framework, so the four framework domains and their 22 capabilities are the
-# objectives, plus the framework foundation pages (principles, personas, phases, maturity,
-# scopes, technology categories). Capability and foundation names are the vendor's own.
+# Framework and language checks on 2026-12-31. Enrollment pages returned 403 on recheck.
+# Earlier readings conflicted on the pass mark (75% or 80%). Verify before restoring vendor facts.
 checked: 2026-12-31
 
 exams:
@@ -14,20 +10,20 @@ exams:
     archetype: gov-mgmt
     version: "FinOps Framework 2026"
     target_for_content: true
-    version_notes: "The FinOps Foundation publishes no numbered exam blueprint. The exam is aligned to the FinOps Framework, whose current edition is the 2026 framework (framework poster dated March 2026). Objectives follow the four published domains and 22 capabilities plus the framework foundation pages."
+    version_notes: "Study objectives use the four published Framework domains and 22 capabilities plus a separate foundations group. The study groups have no official exam weighting."
     exam_languages: [en, ja]
-    language_notes: "Checked 2026-12-31. The training FAQ states that all courses and certifications are offered in English and that the FinOps Certified Practitioner certification course and exam are also offered in Japanese. The Japanese editions are listed at learn.finops.org/path/finops-certified-practitioner-japanese and learn.finops.org/finops-certified-practitioner-certification-exam-self-paced-japanese, and Linux Foundation Japan announced the Japanese course and exam on 2026-05-12. No country limit is stated on either page. Browser translation is offered by the vendor as a study aid, not as an exam language."
-    question_count: "50"
-    question_types: [multiple choice]
-    duration_minutes: 60
-    passing_score: "75% (self-paced course page) or 80% (exam-only page); the vendor pages disagree"
+    language_notes: "Checked 2026-12-31 at https://www.finops.org/training-certification/training-faqs/ which explicitly confirms the course and exam in Japanese alongside English. No country restriction stated. Browser translation does not establish an exam language."
+    question_count: "to confirm"
+    question_types: []
+    duration_minutes: "to confirm"
+    passing_score: "to confirm"
     aliases: ["FOCP", "FinOps Certified Practitioner", "FinOps Practitioner", "FinOps Foundation FOCP", "FinOps certification"]
-    practice: { questions: 50, minutes: 60, percent: true, pass: 80, note: "Matches the published 50-question, one-hour, unproctored format. The two vendor pages disagree on the pass mark (75% with the self-paced course, 80% exam only), so practice uses the stricter 80%." }
-    price_usd: "325 (exam only); 500 (self-paced course and exam)"
+    practice: { questions: 50, minutes: 60, percent: true, pass: 80, estimated: [questions, minutes, pass], note: "Academy practice settings. Ten questions per study group. Confirm exam details with the Foundation." }
+    price_usd: "to confirm"
     retirement: not stated
-    renewal: "Recertification exam; the credential is valid for 24 months"
+    renewal: "to confirm"
     level: fundamentals
-    notes: "Three attempts within 12 months of purchase. Self-paced course access runs for 12 months. The exam is not proctored."
+    notes: "The training FAQ lists three exam attempts."
     sources:
       - https://www.finops.org/framework/
       - https://www.finops.org/framework/domains/
@@ -40,7 +36,7 @@ exams:
       - https://www.finops.org/framework/technology-categories/
       - https://learn.finops.org/path/finops-certified-practitioner-self-paced
       - https://learn.finops.org/finops-certified-practitioner-certification-exam
-      - https://learn.finops.org/training-certification/training-faqs/
+      - https://www.finops.org/training-certification/training-faqs/
       - https://learn.finops.org/path/finops-certified-practitioner-japanese
       - https://learn.finops.org/finops-certified-practitioner-certification-exam-self-paced-japanese
     domains:

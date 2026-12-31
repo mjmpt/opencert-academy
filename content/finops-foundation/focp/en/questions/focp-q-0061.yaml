@@ -13,17 +13,17 @@ options:
 - id: a
   text: "Encrypted data stored in the tier its access pattern requires."
 - id: b
-  text: "Recently written data held in the performance tier that reads it daily."
+  text: "Data read daily by a service that requires the current high-performance tier."
 - id: c
   text: "Deduplicated and compressed data sitting in an archive tier."
 - id: d
-  text: "Infrequently accessed data stored in a high cost, high performance tier."
+  text: "Rarely read data in a costly high-performance tier with no requirement for fast retrieval."
 answer:
 - d
 explanation:
   correct: "The framework gives this exact case: data that is infrequently accessed but stored in a high cost, high performance storage tier has relatively high latent inefficiency, because the tier is priced for an access pattern the data does not have."
   wrong:
-    a: "The framework states that encrypted data has relatively low or no latent inefficiency, since there is nothing left to reclaim."
+    a: "Encrypted data generally offers little extra compression. The scenario also says this tier meets a real access requirement. Encryption alone would not rule out savings from a change of tier."
     b: "Data in the tier its access pattern requires is well matched. The framework's high-inefficiency examples are about a mismatch between storage and use."
     c: "Compression and deduplication have already removed the easy savings. The framework's high-inefficiency example on compression is highly compressible but uncompressed data."
 sources:
@@ -34,10 +34,6 @@ sources:
   - "highly compressible but uncompressed data has relatively high latent inefficiency"
   - "for some resource types, such as storage, it may be necessary to estimate latent inefficiency"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

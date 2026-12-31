@@ -15,17 +15,17 @@ options:
 - id: b
   text: "Establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable."
 - id: c
-  text: "Report only the measured third and exclude the rest from the reporting boundary."
+  text: "Report only the two thirds with provider estimates and exclude the rest from the boundary."
 - id: d
   text: "Replace the estimates with spend-based figures and remove the data quality flags."
 answer:
 - b
 explanation:
-  correct: "The framework asks teams to establish baseline emissions data even where coverage is incomplete, using directionally correct estimates where precise data is unavailable, and says the primary goal is to use whatever data is available, even when it is incomplete, to make recommendations."
+  correct: "Use the available estimates to establish a baseline now. Identify gaps, estimate the remaining emissions where possible and show the limits of the data. The team can then recommend changes and refine the baseline as coverage improves."
   wrong:
     a: "The framework warns that architectural, usage efficiency, and rate optimization decisions will continue to be made without sustainability input if all efforts are centered on data quality rather than on directionally correct recommendations."
-    c: "The boundary covers all technology categories, including cloud, data centre, SaaS, AI, and end-user computing. Dropping two thirds of the estate produces a report that understates the footprint."
-    d: "Assumptions, estimation methodologies, and data quality limitations should be clearly documented to ensure transparency and reduce the risk of misinterpretation or regulatory exposure."
+    c: "Excluding the remaining third silently narrows the scope. Keep the full scope visible and disclose which estimates require assumptions or better data."
+    d: "Readers need to distinguish measured emissions from estimates. Removing quality flags obscures how the figures were derived and where they are uncertain. Keep the assumptions and calculation method visible so reviewers can assess the figures."
 sources:
 - url: https://www.finops.org/framework/capabilities/sustainability/
   title: "Sustainability (FinOps Foundation)"
@@ -34,10 +34,6 @@ sources:
   - "establish baseline emissions data even where coverage is incomplete"
   - "use whatever data is available, even when it is incomplete"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

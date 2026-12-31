@@ -36,9 +36,9 @@ launch vet go vet ./...
 launch test go test ./...
 launch lint "$TMP/oca" lint
 if [ "${1:-}" = "-links" ]; then
-	launch check "$TMP/oca" check -links
+	launch check "$TMP/oca" check -release -links
 else
-	launch check "$TMP/oca" check
+	launch check "$TMP/oca" check -release
 fi
 launch vulncheck "$BIN/govulncheck" ./...
 # Excluded rules, reviewed 2026-11-21:

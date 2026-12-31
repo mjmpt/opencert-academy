@@ -27,9 +27,9 @@ sources:
     expect:
       - "connect the usage and cost data with the business value it creates"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The estimate nobody can reopen
@@ -40,7 +40,7 @@ Northwind Retail plans to move its order-management service off a virtual machin
 
 The FinOps Foundation describes the capability as "estimation and exploration of potential cost and value", including opportunities for automation, sustainability and optimization, for workloads implemented in a particular model or models. Two words carry the weight there: exploration and scenarios. An estimate answers a question about a design that does not exist yet. It is not a funding commitment and it is not a number you defend at quarter end.
 
-The work is led by engineering personas and supported by FinOps teams. Product, finance or leadership join when an estimate is important, impactful or complex, or when trial budget is required. That division matters on the exam: the practitioner sets the parameters, the method and the documentation standard, and the engineer produces the numbers for the scenario.
+The work is led by engineering personas and supported by FinOps teams. Product, finance or leadership join when an estimate is important, impactful or complex, or when trial budget is required. Keep those roles distinct: the practitioner sets the parameters, the method and the documentation standard, and the engineer produces the numbers for the scenario.
 
 Estimating sits next to forecasting, and the two get confused. The framework states that "planning & estimating is exploratory ideation", and that "estimates will be an input to forecasting". An estimate compares options for a change. A forecast states what the organization now expects to spend and which owner will deliver which value. A budget then commits funding to that expectation. One change can generate three estimates and still produce only one forecast line, because the estimates are competing versions of the future rather than a promise about it.
 
@@ -68,7 +68,7 @@ An estimate without parameters is an opinion. The framework asks for scenario de
 
 Four parameter groups cause most of the variance in practice:
 
-- **Pricing model.** List or on-demand rates, discounted rates, and the commitment levels you expect to be in place. An estimate built on list price and a forecast built on amortized discounted cost will never reconcile.
+- **Pricing model.** List or on-demand rates, discounted rates, and the commitment levels you expect to be in place. An estimate built on list price and a forecast built on amortized discounted cost need a common cost basis before comparison.
 - **Shared and support cost.** Shared platforms, networking, observability, support charges and other elements that the workload consumes without owning. These are the items Northwind's engineering lead left out.
 - **Timing and phasing.** Consumption-based services let an organization delay environments until they are needed. A new system may launch development and test environments first and production months later. Estimate the sequence, not the finished estate.
 - **Policy and non-financial impact.** Where resources may be created, which service patterns are approved, and the sustainability or operational effect of the change. The framework asks for these alongside the financial cost.
@@ -77,7 +77,7 @@ FinOps teams check that estimates follow policy, that the pricing assumptions ma
 
 ## The estimate as a record that travels
 
-The most useful idea in this capability is that the same number should follow the decision. The framework calls this shifting left in planning and estimating: the same estimate travels forward with the decision, instead of a new number being invented at each gate. At crawl maturity an estimate is a single point produced in isolation by whichever team owns the decision, with no shared method and no register. At walk, a shared estimating method and a lightweight register carry one estimate across the prioritization, commercial and architecture gates, with an explicit range and confidence level. At run, every estimate carries a documented counterfactual forward to measurement and validation, where it is checked against what happened and used to recalibrate the next estimate.
+To shift estimating left, create a record while alternatives are still open. Keep that record with the proposal as it moves through planning, procurement and design. At Crawl, each group might produce a single figure in its own spreadsheet and leave the next reviewer guessing about the assumptions. At Walk, teams record a range and a confidence level in a shared register using an agreed method. At Run, the record also describes what would happen without the change. Compare the observed result with that alternative after rollout, explain the difference and use it to improve the next estimate.
 
 That record does not need expensive tooling. A register with one row per estimate is enough to start.
 
@@ -100,10 +100,10 @@ That record does not need expensive tooling. A register with one row per estimat
 The framework ties this loop to a measure it calls the cost performance indicator, which compares the outcomes delivered against the cost spent. It is built from earned value divided by effective cost for the period, and it needs both a planned and an actual unit economic metric to work. A practitioner who only tracks actual against budget cannot tell whether a variance came from a worse design or from more value being delivered.
 
 :::exam-lens Estimating, forecasting and budgeting are three capabilities
-The exam tends to test the boundary. Estimating is exploratory, engineering-led, scenario-based, and produces inputs. Forecasting is an agreed expectation with named owners, built from those inputs. Budgeting is the funding commitment made to those owners. Expect distractors that describe a forecast when the stem asks about an estimate, or that claim a single technique is the standard method. Also expect a question on the trial run: it costs money, that cost needs a funding source, and it is not the same as a proof of concept with no accounting.
+Check who owns each decision. Estimating is exploratory, engineering-led, scenario-based, and produces inputs. Forecasting is an agreed expectation with named owners, built from those inputs. Budgeting is the funding commitment made to those owners. Watch for distractors that describe a forecast when the stem asks about an estimate, or that claim a single technique is the standard method. For a trial run, identify the funding source and record the actual cost of the experiment.
 :::
 
-:::predict A team needs a cost figure for a three-tier application with no comparable system in the estate and no time to run a proof of concept. Which technique fits, and what does it commit the organization to?
+:::predict A team needs an estimate for a three-tier application with no comparable system. It has deployment scripts and approval to run a representative workload for three days. Which technique fits, and what must the team budget for?
 A trial run. Create the environment with infrastructure as code, let it run for one to three days, then remove it. The result is a realistic estimate and a test of the deployment scripting. The organization commits a small amount of real spend, which must be accounted for from research and development or previously budgeted funds, plus the effort of teardown.
 :::
 

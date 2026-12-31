@@ -22,9 +22,9 @@ sources:
       - "balance scale, speed, cost, skills, and operational constraints"
       - "define success measures and validation approach"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Alderbrook Health and the discount that stopped at the service line
@@ -37,7 +37,7 @@ Alderbrook Health signed a multi-year agreement with its main cloud provider tha
 
 Organizations manage rates by negotiating discounts with providers of consumption-based services, and the FinOps Foundation's framework treats that as a first-class lever alongside commitment purchases. It also sets expectations about visibility: negotiated or organization-specific discounts are often private, covered by non-disclosure rules, and not shared publicly. Two consequences follow.
 
-The first is that you cannot read a negotiated rate off a price list or a console. It exists in a contract schedule, and the only trustworthy record of it is the invoice line that shows list cost next to the effective cost you were charged. The second is that the FinOps team usually is not the signatory. The framework describes these programmes as typically managed by the procurement persona, with the FinOps team playing a key role in providing data to inform procurement about historical and planned cloud usage, and highlighting important cost and business value drivers.
+A public price list cannot confirm the terms of a private agreement. Start with the signed rate schedule and verify it against detailed charges. The invoice may summarize multiple services. Procurement usually manages the contract, while the FinOps team supplies evidence of past consumption and planned changes. Those inputs help the buyer understand where a discount would actually benefit the business.
 
 That division of labour is the part practitioners underestimate. A negotiation is only as good as the demand evidence behind it. The framework lists the supporting activities by name: tracking historical and projecting future technology category consumption, communicating key technology cost and business drivers, and fostering collaboration between procurement and other personas to support negotiations. If procurement walks into a renewal with a total spend figure and no view of growth, seasonality, or which services are about to be re-platformed, the provider has the better information.
 
@@ -45,11 +45,11 @@ The framework adds a compliance note worth repeating to any team that handles ra
 
 ## Interruptible capacity is a rate lever with an architecture bill
 
-The framework lists spot instances among the rate mechanisms, and describes them precisely: spot instances are essentially spare capacity offered at a discounted rate where the cloud provider may recall the instance if purchased by another user at a non-spot rate. Every one of the major clouds offers this, and the framework notes that each of the clouds offers it.
+Spot pricing lets a team use spare provider capacity at a lower rate. The provider can reclaim it, so a running job may lose its machine before it finishes. Check where the job saves progress, how long a restart takes and what the deadline allows before counting the lower rate as a saving.
 
-That recall clause is the entire risk. A spot instance is not a cheaper version of an on-demand instance. It is capacity the provider is entitled to take back, which means the workload must be able to survive an interruption: checkpoints, retries, idempotent work, a fallback path, or a queue that can hold the work until capacity returns. The framework is explicit that use of spot instances for compute has important implications to the architecture of the systems using them, and that the FinOps team should consult with engineering and assist with understanding where it will provide value in excess of the risk and architectural work required.
+The provider can reclaim Spot capacity while a job is running. Can the job restart from a checkpoint? Can a queue hold new work until capacity returns? If the system retries an operation, make it idempotent so the retry cannot apply the same change twice. Consider fallback capacity too. FinOps and engineering should compare the expected savings with the cost of those changes and the remaining interruption risk.
 
-The framework also makes a second point that exam questions like: spot can also be considered usage optimization, because it involves changing the workload to support and use the offering. That dual identity is not a technicality. It explains why a spot proposal has to be reviewed by both lenses at once. The rate falls immediately. The engineering cost, the retry logic, the monitoring, and the fallback capacity all arrive in the same sprint.
+The framework also makes a second point about workload design: spot can also be considered usage optimization, because it involves changing the workload to support and use the offering. That dual identity is not a technicality. It explains why a spot proposal has to be reviewed by both lenses at once. The rate falls immediately. The engineering cost, the retry logic, the monitoring, and the fallback capacity all arrive in the same sprint.
 
 | Workload property | Fits interruptible capacity | Why |
 |---|---|---|
@@ -77,7 +77,7 @@ The framework encourages teams to use discounting mechanisms such as spot, marke
 
 ## Proving what the agreement actually delivered
 
-The work that separates a mature practice from a hopeful one is reconciliation. You take the invoice, line by line, and compare list cost with the amount you were actually charged. Anything the agreement claims to cover but does not show a difference on is a gap to raise before renewal.
+Match the eligibility rules and rates in the contract to the relevant usage. Compare expected charges with the billing export and reconcile the billed total to the invoice. In this example there are no prepayments, taxes or separate credits, so billed and effective cost coincide. When they differ, use billed cost for invoice reconciliation and explain the amortization separately.
 
 ```csv
 service,list_cost,negotiated_discount,effective_cost,covered_by_agreement
@@ -87,7 +87,7 @@ managed_database,19400,0,19400,no
 support_plan,5200,0,5200,no
 ```
 
-Two things are visible in that extract. The discount is real on the lines it covers, and the business partner's assumption that it applied to the whole bill was wrong by the value of two lines. The forecast should have used the effective cost per service, not a blended rate across the invoice.
+The 8 percent discount saved 3,296 on compute and 688 on storage, a total of 3,984. Applying that rate to the excluded database and support lines would overstate the discount by another 8 percent of 24,600, or 1,968. Forecast each service using its own applicable terms.
 
 The framework notes that the FOCUS specification now includes information on contract commitments in a separate dataset, which matters here because an enterprise agreement is a contract commitment with terms, a period, and a scope. Having those terms in a comparable dataset is what lets a team compare a negotiated agreement with a commitment purchase on the same footing, and track whether the agreement's benefit is being delivered across providers and categories.
 
@@ -95,15 +95,15 @@ For the spot decision, the same discipline applies in reverse. Measure the savin
 
 :::exam-lens Who owns the negotiation, and what spot really is
 
-Two exam angles dominate here. The first is ownership. Negotiated discounts are managed by the procurement persona, with the FinOps team supplying historical and projected consumption and cost drivers. An answer that says the FinOps team negotiates the contract, or that procurement should own the consumption data, is wrong. An answer that says negotiated rates are public and can be benchmarked from a price list is also wrong.
+Consider two decisions. The first is ownership. Negotiated discounts are managed by the procurement persona, with the FinOps team supplying historical and projected consumption and cost drivers. An answer that says the FinOps team negotiates the contract, or that procurement should own the consumption data, is wrong. An answer that says negotiated rates are public and can be benchmarked from a price list is also wrong.
 
-The second is the nature of spot. It is spare capacity that the provider may recall, offered at a discounted rate. It is not a commitment, it does not guarantee capacity, and the framework treats it as both a rate lever and a usage optimization because the workload has to change. Expect a scenario asking why a spot migration failed, where the correct answer is that the workload could not tolerate recall, not that the discount was unavailable.
+The second is the nature of spot. It is spare capacity that the provider may recall, offered at a discounted rate. It is not a commitment, it does not guarantee capacity, and the framework treats it as both a rate lever and a usage optimization because the workload has to change. Consider a scenario asking why a spot migration failed, where the correct answer is that the workload could not tolerate recall, not that the discount was unavailable.
 
 :::
 
 :::warning Do not spread a negotiated rate across the whole bill
 
-A blended discount rate is a forecasting convenience that turns into a reporting error. Apply the effective cost per service from the invoice, and keep a list of the services the agreement excludes. At Alderbrook the excluded managed database line was larger than the entire discount. The same mistake appears with commitments: a savings plan does not discount every service, and a coverage figure computed against total spend will mislead the purchase decision. Keep the excluded services in a named list and review that list at every renewal.
+A blended discount rate is a forecasting convenience that turns into a reporting error. Calculate effective cost by service from the detailed export, and keep a list of the services the agreement excludes. At Alderbrook the excluded managed database line was larger than the entire discount. The same mistake appears with commitments: a savings plan does not discount every service, and a coverage figure computed against total spend will mislead the purchase decision. Keep the excluded services in a named list and review that list at every renewal.
 
 :::
 
@@ -114,6 +114,6 @@ The job must tolerate a recall. That means it can be interrupted and resumed wit
 
 ## What Alderbrook put in the renewal pack
 
-Alderbrook rebuilt the agreement analysis in three columns: service, list cost, effective cost. That produced a named list of four services the agreement does not cover, and a decision to negotiate the managed database into the next schedule. The demand evidence went in alongside it: eighteen months of consumption by service, the two re-platforming projects that would move a third of the compute, and the seasonality the finance partner had been smoothing out of the forecast.
+Alderbrook rebuilt the agreement analysis in three columns: service, list cost, effective cost. That produced a named list of two services the agreement does not cover, and a decision to negotiate the managed database into the next schedule. The demand evidence went in alongside it: eighteen months of consumption by service, the two re-platforming projects that would move a third of the compute, and the seasonality the finance partner had been smoothing out of the forecast.
 
 The re-indexing job stayed on spot, but with a checkpoint every ten minutes and a small on-demand pool that picks up the work when capacity is recalled. The team measured both, and the saving survived the subtraction. Neither change was dramatic. Both were defensible at the renewal table, which is what the agreement negotiation actually rewards.

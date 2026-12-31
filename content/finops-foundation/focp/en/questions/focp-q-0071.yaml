@@ -35,10 +35,6 @@ sources:
   - "guardrails reduce the need for human judgment on lower-value decisions"
   - "they are advisory rather than mandatory"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

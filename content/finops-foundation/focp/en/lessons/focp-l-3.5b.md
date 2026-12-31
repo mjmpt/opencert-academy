@@ -24,9 +24,9 @@ sources:
       - "the allocation and reporting of shared costs can be complex"
       - "where a business decision is explicitly made to centrally budget for shared cost items"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The platform bill nobody owns
@@ -45,7 +45,7 @@ The framework also notes that baselines help demonstrate efficiency gains as ado
 
 Shared cost is the hard part. The allocation capability describes a shared cost strategy that defines how each set of shared resources is allocated to budgets, and it is candid that "the allocation and reporting of shared costs can be complex". Examples in the framework include support costs that benefit all users, centralized networking services, and shared environments such as platforms and containers.
 
-Three mechanisms are available. The framework says allocation of shared costs can be performed in a variety of ways, including "fixed allocations, proportional or by using proxy metrics" to determine a variable proportion. In practice:
+Three approaches are worth comparing. You can agree each team's share in advance, calculate it from another cost or choose a measurable activity that tracks demand for the service. Document the reason for the choice before publishing the unit metric.
 
 | Mechanism | How it works | When it fits |
 |---|---|---|
@@ -53,7 +53,7 @@ Three mechanisms are available. The framework says allocation of shared costs ca
 | Proportional allocation | Cost is split in proportion to a measured usage driver, such as compute hours or stored gigabytes | The driver is measurable for every consumer |
 | Proxy metric allocation | Cost is split by a stand-in metric, such as orders processed or active users | The real driver is hard to measure but a related business volume is available |
 
-The framework also records a legitimate alternative. Many early FinOps practices adopt an approach "where a business decision is explicitly made to centrally budget for shared cost items", rather than allocating from each cost center's budget. That is a decision, not an oversight, and it should be written down. It is defensible for showback. It is weak for pricing, because the price then excludes cost the product genuinely consumes.
+Leadership may decide to fund the platform centrally. In that case the platform owner keeps the budget, and each product owner can still see an estimated share in a showback report. Record that choice. Before using a product’s departmental charges to set prices, add its share of centrally funded services to the calculation. Otherwise a product can appear profitable simply because another department pays part of its costs.
 
 Two rules keep the allocation honest. First, document metric definitions, assumptions and cost inclusions, which the framework lists as part of the practitioner's role. Second, choose the granularity deliberately: allocation of shared cost elements can draw on other sources such as the configuration management database, observability or utilization data, and the framework expects the methods to increase in intricacy as the organization demands more detailed reporting.
 
@@ -76,7 +76,7 @@ The same platform, the same month and the same service produce $0.0900 or $0.078
 The framework's maturity guidance explains why the fully loaded figure matters. At walk maturity, unit economics begin to account for fully loaded costs, or costs outside of direct technology use, and business unit metrics become more trustworthy. At run, unit metrics incorporate fully loaded costs across all applicable technology categories and are defined and considered early, shaping build versus buy, architecture, workload placement, migration, sourcing and pricing decisions.
 
 :::exam-lens Direct cost, fully loaded cost, and who owns the shared piece
-The exam may describe a product owner quoting a unit cost that excludes platform or support cost and ask what is missing. The answer is usually that the metric is a direct cost measure, and that business unit metrics at higher maturity include fully loaded costs. A second stem may ask how shared cost can be allocated: fixed, proportional or by proxy metric are the three mechanisms the framework names. A third may ask who decides to leave shared cost central, and the answer is that it is an explicit business decision with the cost budgeted centrally, not an allocation failure.
+A product owner quotes a unit cost that excludes platform and support costs. That figure captures direct cost. Before setting a price, include the appropriate share of common costs. A team can allocate those costs using a fixed share, a proportion or a proxy metric. Leadership can also choose to fund them centrally. Document who made that decision and which costs it covers.
 :::
 
 ## Reporting where the decision happens
@@ -92,7 +92,7 @@ Three reporting habits make the difference.
 One more link closes the loop with the rest of the domain. The cost performance indicator needs both a planned or expected and an actual unit economic metric for the period, because it compares outcomes delivered against cost spent. A team with no unit metric cannot compute it, and a team with a unit metric measured only after the fact can compute it only retrospectively.
 
 :::warning A proxy that quietly becomes the truth
-A proxy metric is a stand-in for consumption, and it drifts. If the order service's share of platform compute falls from 60 to 45 percent while order volume grows, an allocation by orders processed keeps charging the order product for capacity it no longer uses. The other products underwrite it. Review the proxy at the same cadence as the metric, compare it against a measured driver at least once a year, and write the review date into the rule.
+A proxy can drift away from real consumption. Suppose orders still receive 80 percent of the platform bill by business volume but now account for only 45 percent of compute. If compute drives the cost, the order service is subsidizing the other products. Review the proxy alongside the metric and compare it with measured consumption on a regular schedule. Record the next review date.
 :::
 
 ## Choosing the Northwind allocation
@@ -109,23 +109,60 @@ A proxy metric is a stand-in for consumption, and it drifts. If the order servic
     "start": {
       "prompt": "The $18,000 platform bill serves three products. The order product will set a price from its unit cost. Which basis do you propose?",
       "choices": [
-        { "label": "Allocate by a documented driver that tracks platform consumption, and publish the rule with the metric", "next": "review", "verdict": "best", "outcome": "A fully loaded unit cost the product owner can price against", "explain": "Proportional or proxy allocation tied to a real driver, with the definition documented, is what makes a fully loaded business unit metric trustworthy." },
-        { "label": "Split the platform bill evenly across the three products", "verdict": "avoid", "outcome": "The smallest product carries a share of cost it does not drive", "explain": "A fixed equal split ignores consumption. It is defensible for a stable shared service with an agreed funding split, not for a pricing decision on a platform whose usage is uneven." },
-        { "label": "Report direct cost only and note that platform cost is central", "verdict": "avoid", "outcome": "The price excludes cost the product consumes", "explain": "Central budgeting of shared cost is a legitimate explicit decision for showback, but a direct-only unit cost understates the cost of serving an order and is a crawl-level view." }
+        {
+          "label": "Allocate by a documented driver that tracks platform consumption, and publish the rule with the metric",
+          "next": "review",
+          "verdict": "best",
+          "outcome": "A fully loaded unit cost the product owner can price against",
+          "explain": "Proportional or proxy allocation tied to a real driver, with the definition documented, is what makes a fully loaded business unit metric trustworthy."
+        },
+        {
+          "label": "Split the platform bill evenly across the three products",
+          "verdict": "avoid",
+          "outcome": "The smallest product carries a share of cost it does not drive",
+          "explain": "A fixed equal split ignores consumption. It is defensible for a stable shared service with an agreed funding split, not for a pricing decision on a platform whose usage is uneven."
+        },
+        {
+          "label": "Report direct cost only and note that platform cost is central",
+          "verdict": "avoid",
+          "outcome": "The price excludes cost the product consumes",
+          "explain": "Central budgeting of shared cost is a legitimate explicit decision for showback, but a direct-only unit cost understates the cost of serving an order and is a crawl-level view."
+        }
       ]
     },
     "review": {
       "prompt": "The measured driver gives $0.0788 per order and a business volume proxy gives $0.0900. What do you publish?",
       "choices": [
-        { "label": "The measured-driver figure, with the proxy rule, the period, the inclusions and the six-month trend", "next": "close", "verdict": "best", "outcome": "One number, one rule, one trend", "explain": "The framework asks for documented definitions, assumptions and cost inclusions, and treats the trend within a defined scope as the most actionable view." },
-        { "label": "The lower of the two figures, so the product stays competitive", "verdict": "avoid", "outcome": "The number is chosen before the rule", "explain": "Selecting the proxy that produces the friendlier number makes the metric unfalsifiable. The rule is chosen on how well it tracks consumption, then the number follows." }
+        {
+          "label": "The measured-driver figure, with the proxy rule, the period, the inclusions and the six-month trend",
+          "next": "close",
+          "verdict": "best",
+          "outcome": "One number, one rule, one trend",
+          "explain": "The framework asks for documented definitions, assumptions and cost inclusions, and treats the trend within a defined scope as the most actionable view."
+        },
+        {
+          "label": "The lower of the two figures, so the product stays competitive",
+          "verdict": "avoid",
+          "outcome": "The number is chosen before the rule",
+          "explain": "Selecting the proxy that produces the friendlier number makes the metric unfalsifiable. The rule is chosen on how well it tracks consumption, then the number follows."
+        }
       ]
     },
     "close": {
       "prompt": "Six months later the platform team asks to stop reporting cost per order. What is the right response?",
       "choices": [
-        { "label": "Keep it while it informs decisions, and put the metric and the proxy on a review cadence with a named owner", "verdict": "best", "outcome": "The metric stays honest and can be retired deliberately later", "explain": "The framework asks for a cadence for metric review, adoption, modification and refresh, so metrics can be adjusted or retired on evidence rather than dropped when they become inconvenient." },
-        { "label": "Drop it, since direct cost per order is already reported", "verdict": "avoid", "outcome": "Pricing decisions lose sight of platform consumption", "explain": "Removing the fully loaded view returns the organization to a crawl-level direct cost metric while the pricing decision still depends on total cost." }
+        {
+          "label": "Drop it, since direct cost per order is already reported",
+          "verdict": "avoid",
+          "outcome": "Pricing decisions lose sight of platform consumption",
+          "explain": "Removing the fully loaded view returns the organization to a crawl-level direct cost metric while the pricing decision still depends on total cost."
+        },
+        {
+          "label": "Keep it while it informs decisions, and put the metric and the proxy on a review cadence with a named owner",
+          "verdict": "best",
+          "outcome": "The metric stays honest and can be retired deliberately later",
+          "explain": "The framework asks for a cadence for metric review, adoption, modification and refresh, so metrics can be adjusted or retired on evidence rather than dropped when they become inconvenient."
+        }
       ]
     }
   }

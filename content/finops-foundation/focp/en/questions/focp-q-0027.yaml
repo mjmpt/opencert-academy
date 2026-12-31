@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: Wholesale's share of the driver is 420,000 divided by 900,000, or 46.7 percent. Multiply that by the shared cost of 72,000 to get 33,600. Retail takes 14,400 and Logistics 24,000, and the three shares sum to the 72,000, which is the validation check the framework's apportionment measure describes.
+  correct: "Keep the fraction exact until the final step. Wholesale receives 72,000 × (420,000 / 900,000) = 33,600. Rounding the share to 46.7 percent too early would give 33,624. Add 14,400 for Retail and 24,000 for Logistics to the correct share to verify that the allocation totals 72,000."
   wrong:
     b: 24,000 is Logistics, whose driver share is 300,000 divided by 900,000. It is a valid share, but for the wrong business unit.
     c: 14,400 is Retail, whose driver share is 180,000 divided by 900,000.
@@ -33,10 +33,6 @@ sources:
   expect:
   - total apportionment of shared costs / total shared costs
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

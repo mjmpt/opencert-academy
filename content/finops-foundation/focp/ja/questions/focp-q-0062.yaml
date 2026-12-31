@@ -7,8 +7,8 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "エンジニアリング部長が、クラウドの請求と資産の炭素フットプリントを同時に減らすレバーはどれかと尋ねました。"
-question: "フレームワークは、コストと炭素の両方の削減の主要なレバーとして何を挙げていますか。"
+scenario: "エンジニアリング部長が、クラウド料金と関連する温室効果ガス排出量を同時に減らす方法を尋ねました。"
+question: "フレームワークがコストと排出量の両方を減らす主な手段として挙げているものはどれですか。"
 options:
 - id: a
   text: "使用効率です。必要なものを必要なときだけ使うことです。"
@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: "フレームワークは、使用効率をコストと炭素の両方の削減の主要なレバーとして扱うと述べ、サステナビリティの改善は無駄を減らしリソースの使用率を高める同じ最適化活動から生まれるときに最も長続きするとしています。"
+  correct: "必要なリソースを必要な時間だけ稼働させると、アイドル時間とエネルギー消費を抑えられます。こうした運用を日常業務に組み込むと、利用料金とそれに伴う排出量を継続的に減らせます。"
   wrong:
     b: "特定のリソースへの予約割引は、それらを最適化したりスケールダウンしたりするのを妨げることがあり、それがフレームワークが警告する衝突であって、炭素削減のレバーではありません。"
     c: "特定の場所にある一部のリソースやサービスはより安いが炭素強度が高いことがあるので、最も安いリージョンがより悪い選択になることがあります。"
@@ -34,10 +34,6 @@ sources:
   - "treat usage efficiency as the primary lever for both cost and carbon reduction"
   - "right-size workloads to match actual demand, rationalize unused saas licenses"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

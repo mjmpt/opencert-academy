@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: The framework states that the intention of this capability is not to define how FinOps teams should perform these other disciplines, but to provide a common set of activities to coordinate and collaborate when they are in place. It also notes that in some organizations the FinOps team may perform software asset management functions, so absorbing the work is possible; what the capability requires is coordination with the allied disciplines that do exist, such as procurement, finance and ITSM.
+  correct: "Agree who owns licence records, compliance decisions and renewals before accepting the work. One team may perform both functions in a small organization. The capability helps the parties coordinate responsibilities and data without prescribing how to run asset management."
   wrong:
     b: The framework is explicit that the point of the capability is not to encourage organizations to adopt these other disciplines. Creating a new SAM capability is a different decision.
     c: Waiting for a hire leaves renewals unmanaged in the meantime. The capability asks for coordination with the disciplines already in place, which here include procurement and finance.
@@ -34,10 +34,6 @@ sources:
   - coordinating finops activities with other interconnected disciplines
   - the intention of this capability is not to define how finops teams should perform these other disciplines
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

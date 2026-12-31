@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: Northwind's anomaly detection runs at account level only. One service inside a shared account tripled its spend for six days and never raised an alert, because the account total stayed inside its normal range.
-question: Which change closes the detection gap?
+question: "Which change can detect a service-wide spike even if the increase is spread across many resources, without restructuring accounts?"
 options:
 - id: a
   text: Lower the account level threshold gradually until a service spike is large enough to break it.
@@ -25,7 +25,7 @@ explanation:
   wrong:
     a: Lowering the account threshold produces more alerts on the same blind spot. The spike was offset by other services, so the total is still the wrong signal.
     c: Restructuring every account is a large program that still leaves resources untagged and shared platforms unsplit. The framework's route to granularity is allocation metadata.
-    d: A provider alert service is still constrained by the dimensions it is given. The missing dimension is your allocation metadata, not the provider's detection model.
+    d: "A small increase on each resource may stay below every individual alert threshold while the sum for one service triples. Monitor that service total as well."
 sources:
 - url: https://www.finops.org/framework/capabilities/anomaly-management/
   title: Anomaly Management (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - detection tools should examine not only aggregate usage but usage within subcategories
   - effective allocation metadata are critical to effective anomaly detection
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -25,7 +25,7 @@ explanation:
   wrong:
     b: "This is the direct cost alone, $21,000 divided by 750,000 orders. It leaves out the allocated share of the platform, so it is not a fully loaded figure."
     c: "This charges the whole $18,000 platform bill to the order service, giving $39,000 divided by 750,000 orders. Only the 50 percent share belongs to this product."
-    d: "This is the correct figure for a different cost base and volume, and it does not follow from the numbers in the stem."
+    d: "At $0.09 per order the total would be $67,500 for 750,000 orders. Even the direct cost plus the entire shared bill is only $39,000."
 sources:
 - url: https://www.finops.org/framework/capabilities/unit-economics/
   title: "Unit Economics (FinOps Foundation)"
@@ -34,10 +34,6 @@ sources:
   - "unit metrics incorporate fully loaded costs"
   - "define allocation rules and cost structures supporting fully loaded business unit metrics"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

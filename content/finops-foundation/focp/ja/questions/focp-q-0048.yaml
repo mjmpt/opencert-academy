@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: サブスクリプション課金プラットフォームが、パッケージングと料金についてプロダクト オーナーと話すための単位指標を求めています。エンジニアリング チームはすでに仮想 CPU あたりコストと保存ギガバイトあたりコストを報告しています。
+scenario: "サブスクリプション課金サービスは、トランザクションが完了するたびに顧客に課金します。1 件の処理で内部 API を複数回呼び出す場合があります。エンジニアは仮想 CPU あたりと保存容量 1 GB あたりのコストを報告しています。プロダクト オーナーは料金を見直す予定です。"
 question: プロダクト オーナーとの会話に最も合う指標はどれで、なぜですか。
 options:
 - id: a
@@ -17,15 +17,15 @@ options:
 - id: c
   text: 転送ギガバイトあたりコスト。ネットワークとストレージが通常は最大のコスト行だから
 - id: d
-  text: サービス リクエストあたりコスト。技術的な尺度はプラットフォームが扱うトラフィックに直接比例するから
+  text: "内部 API リクエスト 1 件あたりのコスト。プラットフォームが処理するトラフィックを把握できるため"
 answer:
 - b
 explanation:
-  correct: フレームワークは、ビジネスの単位指標を実装することでより広い組織の文脈が提供され、リーダーシップとプロダクト オーナーがコスト、スピード、品質、リスクをまたいだ明示的なトレードオフを行えるようになり、これがより高い成熟度の指標であることが多いと述べています。トランザクションあたりコストは、フレームワークが挙げるビジネスの単位指標の 1 つです。
+  correct: "顧客が支払うのは完了したトランザクションの件数に応じた料金です。1 件あたりの料金と費用を比べると、プロダクト責任者は利益に加え、処理速度、品質、リスクも考慮して判断できます。このように事業の成果を単位として測定できることは、成熟度の目安になります。"
   wrong:
     a: 仮想 CPU あたりコストはリソース効率の指標です。エンジニアが制御できますが、パッケージングの判断が必要とするビジネス活動 1 単位の価値やコストを表しません。
     c: 転送ギガバイトあたりコストもリソース効率の指標であり、問題文はどのコスト行が最大かについて何の証拠も与えていません。
-    d: サービス リクエストあたりコストは技術的な尺度です。パッケージングと料金のトレードオフではなく、エンジニアリングの設計判断を支えます。
+    d: "1 回のトランザクションに必要な内部呼び出しの回数は変動します。呼び出し単価が下がっても、顧客に課金するトランザクション 1 件あたりのコストは上がることがあります。"
 sources:
 - url: https://www.finops.org/framework/capabilities/unit-economics/
   title: Unit Economics (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - implementing business unit metrics provides broader organizational context
   - make explicit tradeoffs across cost, speed, quality, and risk
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -15,13 +15,13 @@ options:
 - id: b
   text: 財務マネージャーは 1 つのペルソナを選び、他の責務を手放す必要がある。
 - id: c
-  text: 非常に小さな組織では 1 人の人が複数の FinOps ペルソナの役割を担うことがあり、仕事は依然としてエンジニアリング、財務、プロダクトの協働を必要とする。
+  text: "小規模な組織では 1 人が複数のペルソナの役割を担えるが、エンジニアリング、財務、プロダクトの協働は引き続き必要だ。"
 - id: d
   text: ペルソナは個人なので、その会社にはペルソナがちょうど 1 つある。
 answer:
 - c
 explanation:
-  correct: フレームワークは、ペルソナが協働しなければならない幅広い利害関係者のグループを表し、個人ではないと述べ、非常に小さな組織では 1 人の人が複数の FinOps ペルソナの役割を担うことがあると述べています。実践は依然としてグループが協働することに依存します。
+  correct: "ペルソナは、協働する関係者を役割ごとに分類したものです。小規模な組織では 1 人で複数の役割を果たせます。財務マネージャーが交渉も担当していても、エンジニアリングやプロダクトの担当者との連携は必要です。"
   wrong:
     a: フレームワークのどこにも別々のチームは要求されていません。ペルソナは発生しなければならない仕事を説明しており、1 人がそのいくつかを覆えます。
     b: フレームワークは小さな組織での重なりを想定しています。責務を手放せば、判断の所有者がいなくなります。
@@ -34,10 +34,6 @@ sources:
   - personas represent broad stakeholder groups that must collaborate, not individual people
   - in very small organizations, a single person may perform the duties of multiple finops personas
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

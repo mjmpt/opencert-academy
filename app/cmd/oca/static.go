@@ -49,6 +49,9 @@ func runStatic(args []string) error {
 	if problems := append(lib.Check(), lib.CheckCoverage()...); len(problems) > 0 {
 		return fmt.Errorf("content check failed (%d problems): %s", len(problems), problems[0])
 	}
+	if problems := lib.CheckRelease(); len(problems) > 0 {
+		return fmt.Errorf("release check failed (%d problems): %s", len(problems), problems[0])
+	}
 	// The pages are rendered through the normal handlers, which need a
 	// database; a throwaway one in a temporary folder is enough.
 	tmp, err := os.MkdirTemp("", "oca-static-")

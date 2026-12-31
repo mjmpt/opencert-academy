@@ -492,21 +492,30 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 	type use struct {
 		path   string
 		expect []string
+		body   string
 	}
 	users := map[string][]use{}
-	add := func(path string, srcs []Source) {
+	add := func(path string, srcs []Source, body string) {
 		for _, s := range srcs {
-			users[s.URL] = append(users[s.URL], use{path, s.Expect})
+			users[s.URL] = append(users[s.URL], use{path, s.Expect, body})
 		}
 	}
 	for _, l := range lib.Lessons {
-		add(l.Path, l.Sources)
+		add(l.Path, l.Sources, l.reviewText)
 	}
 	for _, q := range lib.Questions {
-		add(q.Path, q.Sources)
+		var body string
+		if requiresReview(q.Exam, q.Lang) {
+			body = questionText(q)
+		}
+		add(q.Path, q.Sources, body)
 	}
 	for _, in := range lib.introList {
-		add(in.Path, in.Sources)
+		var body string
+		if requiresReview(in.Exam, in.Lang) {
+			body = reTag.ReplaceAllString(string(in.HTML), " ")
+		}
+		add(in.Path, in.Sources, body)
 	}
 	var (
 		mu        sync.Mutex
@@ -584,7 +593,16 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d", u, status)})
 				}
 			default:
+				var passages map[string]bool
 				for _, x := range uses {
+					if x.body != "" {
+						if passages == nil {
+							passages = sourcePassages(text)
+						}
+						if phrase := copiedPassage(passages, x.body); phrase != "" {
+							found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("rewrite %d+ consecutive source words starting %q from %s", overlapWords, phrase, u)})
+						}
+					}
 					for _, e := range x.expect {
 						if !strings.Contains(text, normalize(e)) {
 							found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s does not contain %q", u, e)})

@@ -39,10 +39,6 @@ sources:
   expect:
   - coordinate, cooperate, and collaborate with other technology and it management disciplines
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

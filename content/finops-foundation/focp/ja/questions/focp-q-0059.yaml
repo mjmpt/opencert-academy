@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "プラットフォーム リードが、開発者がいつでも環境を必要とするかもしれないので、本番前環境は 24 時間動かす必要があると言います。監視では平日の 08:00 から 19:00 の外にトラフィックがありません。"
+scenario: "プラットフォーム責任者は、開発者がいつでも利用できるよう本番前環境を常時稼働させたいと考えています。監視データによると、アクセスがあるのは平日の 08:00 から 19:00 までです。"
 question: "この場合にフレームワークが勧めるのはどれですか。"
 options:
 - id: a
@@ -34,10 +34,6 @@ sources:
   - "pre-production resources are the biggest targets"
   - "scheduling the time when an environment or resource runs saves both cost and environmental impact"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

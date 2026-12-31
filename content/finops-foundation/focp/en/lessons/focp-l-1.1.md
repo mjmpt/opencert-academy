@@ -22,9 +22,9 @@ sources:
       - "an operational framework and cultural practice which maximizes the business value of technology"
       - "the framework is flexible and non-prescriptive"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Contoso Logistics invoice review
@@ -39,7 +39,7 @@ Contoso's problem is structural, not a mistake in a spreadsheet. The decision to
 
 Technology spending is decentralized by design. Engineers choose instance sizes, storage tiers, and how long a job runs. Product managers decide how many seats a tool needs. Procurement signs multi-year agreements. Each decision is small, local, and reasonable at the time. The bill is the sum of thousands of such decisions, and it arrives as one number to a team that made none of them.
 
-The FinOps Foundation defines the practice as "an operational framework and cultural practice which maximizes the business value of technology, enables timely data-driven decision making, and creates financial accountability through collaboration between engineering, finance, and business teams." Treat that sentence as three separate commitments rather than one slogan. Each commitment has a test you can apply to a real organization, and the rest of this lesson walks through them.
+FinOps gives the people who build services and the people who pay for them a way to make decisions together. For Contoso, that means checking what the spending delivered, getting usable evidence to the team in time to act and making clear who owns the next decision. Those three commitments explain why the Foundation describes both a way of working and a culture.
 
 The name is a portmanteau of "finance" and "devops". That origin sets the tone: finance discipline plus engineering speed, neither imposed on the other. You will meet older labels in job postings, including cloud financial management, cloud financial engineering, cloud cost management, and cloud optimization. One label to drop is "cloud financial operations", which the Foundation notes is sometimes used incorrectly and has fallen out of favor because it collides with the traditional financial operations role inside a finance department.
 
@@ -61,7 +61,7 @@ The test is a latency question. When someone changes a setting on Tuesday, how l
 
 ### Accountability at the edge, not at the center
 
-The engineer who started the training cluster is the only person who can right-size it, delete it, or replace it with a scheduled job. Finance can report on that cluster forever without changing its cost. That asymmetry is why the framework pushes ownership outward and keeps a central team for enablement and rate work.
+The engineering team responsible for the training cluster can right-size it, delete it, or replace it with a scheduled job. Finance can report on that cluster forever without changing its cost. That asymmetry is why the framework pushes ownership outward and keeps a central team for enablement and rate work.
 
 The test is a naming question. List your ten largest cost lines and name the person accountable for each. If three of the ten read "shared", "platform", or "unknown", you have found your first allocation project. The Foundation's position is that everyone takes ownership of their cost and usage, supported by a central best-practices group.
 
@@ -87,7 +87,7 @@ Here is a trimmed billing export from the Contoso account, with the ownership me
 ```csv
 billing_period,service,account,tag_team,amount_usd,unit_metric,unit_value
 2026-03,compute_prod,acct-4471,payments,41200,cost_per_order,0.61
-2026-03,compute_dev,acct-4471,unassigned,9300,, 
+2026-03,compute_dev,acct-4472,unassigned,9300,,
 2026-03,warehouse,acct-5502,analytics,27600,cost_per_report,20.00
 ```
 
@@ -100,14 +100,14 @@ The development line is 9,300 with no team tag and no unit metric. It consumed t
 The analytics line shows the pattern you want everywhere. A named team, a named unit, and a number that can be compared month over month.
 
 ```text
-cost_per_order = total_compute_cost / orders_shipped
+cost_per_order = payments_production_compute_cost / orders_shipped
 ```
 
 A formula like that turns a finance argument into an engineering conversation. The payments team cannot argue with the definition of the numerator, and they can immediately propose changes to it: right-size the worker pool, schedule batch jobs into cheaper hours, or move cold data out of the hot tier.
 
 :::exam-lens What objective 1.1 asks you to separate
 
-The objective tests whether you can state the definition and separate FinOps from three near neighbours: cost cutting, finance reporting, and tooling. Expect wording questions on the definition and on the origin of the name. The common traps are treating "cloud financial operations" as the correct expansion, assuming the practice covers public cloud only, and answering that the purpose is to minimize spend. If an option describes a monthly report produced by finance with no engineering participation, it describes reporting, not a practice. If an option names a dashboard product as the answer, it describes a tool, not the operating model.
+Check that you can state the definition and separate FinOps from three near neighbours: cost cutting, finance reporting, and tooling. Review the definition and the origin of the name. The common traps are treating "cloud financial operations" as the correct expansion, assuming the practice covers public cloud only, and answering that the purpose is to minimize spend. If an option describes a monthly report produced by finance with no engineering participation, it describes reporting, not a practice. If an option names a dashboard product as the answer, it describes a tool, not the operating model.
 
 :::
 
@@ -125,7 +125,7 @@ A practice that reports one number, total spend, teaches the organization to opt
 
 ## Deciding the first move at Contoso
 
-Finance has asked for a 15 percent reduction on the March invoice within two weeks. The untagged development account is still unowned. Work through the decision below before you read the closing section.
+Finance has asked for a plan within two weeks to cut future monthly spend by 15 percent from the March baseline. The untagged development account is still unowned. Work through the decision below before you read the closing section.
 
 ```oca-lab
 {
@@ -137,17 +137,38 @@ Finance has asked for a 15 percent reduction on the March invoice within two wee
   "start": "start",
   "nodes": {
     "start": {
-      "prompt": "Finance asks for a 15 percent reduction within two weeks. What do you do first?",
+      "prompt": "Finance wants a plan for a 15 percent cut in future spending within two weeks. What do you do first?",
       "choices": [
-        { "label": "Send every team a target to cut 15 percent of its own spend", "verdict": "avoid", "outcome": "Teams delete test environments and delay migrations. The saving does not hold.", "explain": "A blanket target moves the decision away from the people who know which resources create value, and it treats an unowned line as if someone had agreed to own it." },
-        { "label": "Trace the untagged account to a team and agree an owner and a unit metric with them", "next": "second", "verdict": "best", "outcome": "The account gets an owner, and the next invoice can be read by team.", "explain": "Accountability at the edge starts with a name. Without one, no target, guardrail, or tool can change the decision that created the cost." }
+        {
+          "label": "Trace the untagged account to a team and agree an owner and a unit metric with them",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The account gets an owner, and the next invoice can be read by team.",
+          "explain": "Accountability at the edge starts with a name. Without one, no target, guardrail, or tool can change the decision that created the cost."
+        },
+        {
+          "label": "Send every team a target to cut 15 percent of its own spend",
+          "verdict": "avoid",
+          "outcome": "Teams delete test environments and delay migrations. The saving does not hold.",
+          "explain": "A blanket target moves the decision away from the people who know which resources create value, and it treats an unowned line as if someone had agreed to own it."
+        }
       ]
     },
     "second": {
       "prompt": "The owner confirms the training cluster was left running after a February experiment. What is the next step?",
       "choices": [
-        { "label": "Delete the cluster and close the ticket", "verdict": "avoid", "outcome": "The line disappears this month and returns next quarter.", "explain": "One deletion removes a symptom. Nothing has changed in the way development clusters are requested, scheduled, or reviewed." },
-        { "label": "Delete the cluster and add a policy that stops idle development clusters after a set window", "verdict": "best", "outcome": "The 9,300 line disappears and the cause is closed.", "explain": "Fix the instance and the decision. The policy addresses the behavior that produced the cost, not just this month's number." }
+        {
+          "label": "Delete the cluster and close the ticket",
+          "verdict": "avoid",
+          "outcome": "The cluster stops accruing charges, but the mistake could recur.",
+          "explain": "One deletion removes a symptom. Nothing has changed in the way development clusters are requested, scheduled, or reviewed."
+        },
+        {
+          "label": "Delete the cluster and add a policy that stops idle development clusters after a set window",
+          "verdict": "best",
+          "outcome": "The March charge of 9,300 stands. Future idle time is limited.",
+          "explain": "Fix the instance and the decision. The policy addresses the behavior that produced the cost, not just this month's number."
+        }
       ]
     }
   }

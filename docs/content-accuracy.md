@@ -33,6 +33,14 @@ Every contributor accepts this statement before their first merge:
 
 These checks run with `go run ./cmd/oca check` (add `-links` to fetch sources) from `app/`.
 
+## Automated release checks
+
+The [release checklist](content-workflow.md#release-checklist-for-a-new-course-or-language) covers new courses and translations. Draft validation is separate. The release gate rejects missing or duplicate reviewer names, invalid or reversed dates, unpublished active material, undisclosed estimates, and several forms of unsupported exam prediction. Automated checks cannot authenticate reviewers, verify an answer by meaning or establish that a vendor offers an exam language.
+
+For new editions, link checks compare cited page text with the introduction, lesson prose, branch choices, question and explanations. A match of 26 consecutive words after normalization requires rewriting. Shorter matches still need editorial review. The detector depends on readable source text and cannot identify translation of copied prose. Attribute permitted adaptations. Write the rest in your own words.
+
+Each branch decision needs one best option and at least one alternative. Keep the same choice order, verdicts and transitions in translations. For a group of at least three decisions per possible answer position, each position must occur and none can hold over two thirds of the best answers. Check whether each transition makes sense after the learner's actual decision.
+
 ## Freshness job
 Runs nightly. For each exam objectives page and each cited doc URL it stores a hash of the main text. When a hash changes, every item citing that page is flagged `needs-recheck` and drops out of simulations until someone reviews it. It also watches vendor retirement notices and new exam versions.
 

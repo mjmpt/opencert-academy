@@ -22,9 +22,9 @@ sources:
     expect:
       - "domains are the outcomes of a finops practice"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The request that came back marked "not now"
@@ -51,15 +51,36 @@ Note the order. Needs are documented per persona before a course is chosen. A pe
     "start": {
       "prompt": "The finance cohort has no cost data it trusts yet. What do you schedule first?",
       "choices": [
-        { "label": "A generic FinOps 101 course for the whole finance department", "verdict": "avoid", "outcome": "Attendance is high, variance questions are unchanged", "explain": "Content that is not tied to the task this cohort performs does not change the task. The capability asks for needs documented by persona and team first." },
-        { "label": "A session on last month's invoice with the FinOps lead and the controller", "next": "second", "verdict": "best", "outcome": "Analysts can name the line that moved", "explain": "The work is concrete, uses the organization's own invoice, and pairs a finance persona with a practitioner who holds the data." }
+        {
+          "label": "A session on last month's invoice with the FinOps lead and the controller",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Analysts can name the line that moved",
+          "explain": "The work is concrete, uses the organization's own invoice, and pairs a finance persona with a practitioner who holds the data."
+        },
+        {
+          "label": "A generic FinOps 101 course for the whole finance department",
+          "verdict": "avoid",
+          "outcome": "Attendance is high, variance questions are unchanged",
+          "explain": "Content that is not tied to the task this cohort performs does not change the task. The capability asks for needs documented by persona and team first."
+        }
       ]
     },
     "second": {
       "prompt": "The session worked. How do you make the new habit survive the next close?",
       "choices": [
-        { "label": "Ask each analyst to explain one variance in the close meeting and repeat the walkthrough monthly", "verdict": "best", "outcome": "Variance explanations arrive before close", "explain": "Reinforcement plus a responsibility assigned inside the existing routine is how the framework describes enablement at the walk level." },
-        { "label": "Send a certificate to everyone who attended and close the initiative", "verdict": "avoid", "outcome": "The habit fades after one quarter", "explain": "A completion record is a count of learning opportunities offered, not evidence that a decision changed. Enablement is described as continuous reinforcement." }
+        {
+          "label": "Send a certificate to everyone who attended and close the initiative",
+          "verdict": "avoid",
+          "outcome": "The habit fades after one quarter",
+          "explain": "A completion record tells you who finished the course. You still need evidence that decisions changed. Enablement is described as continuous reinforcement."
+        },
+        {
+          "label": "Ask each analyst to explain one variance in the close meeting and repeat the walkthrough monthly",
+          "verdict": "best",
+          "outcome": "Variance explanations arrive before close",
+          "explain": "Reinforcement plus a responsibility assigned inside the existing routine is how the framework describes enablement at the walk level."
+        }
       ]
     }
   }
@@ -93,7 +114,7 @@ There is also a structural layer that outlasts any event. The framework suggests
 
 ## Reading the maturity ladder
 
-The maturity model for this capability is worth knowing in detail, because exam questions tend to describe a practice and ask where it sits.
+The maturity model for this capability is worth knowing in detail when assessing a practice.
 
 | Level | Reach | Content and driver |
 | --- | --- | --- |
@@ -109,18 +130,18 @@ The framework offers qualitative measures of success and named indicators. The q
 
 The named indicators include the percentage of FinOps personas who have completed training, the count of FinOps learning opportunities offered, participation in internal FinOps events, and a consultation ratio built from the teams or stakeholders who consulted the wiki, repository or training material. The framework notes that these should increase at the beginning and then stabilize once the target population is mobilized. A rising attendance number after the whole organization has been reached usually means the program is repeating itself.
 
-Here is a small worked calculation. Northwind invites 140 people to its four sessions and 96 attend. The framework's participation ratio is the count assisting divided by the count invited, multiplied by 100, so 96 divided by 140 gives 69 percent. The count of learning opportunities offered is 4. Neither number tells the steering group whether tag coverage moved, so the proposal pairs both with the 61 percent baseline and a target for the quarter.
+Here is a small worked calculation. Northwind invites 140 people to its four sessions and 96 attend. The framework's participation ratio is the number attending divided by the number invited, multiplied by 100. Here 96 out of 140 is about 69 percent. The count of learning opportunities offered is 4. Neither number tells the steering group whether tag coverage moved, so the proposal pairs both with the 61 percent baseline and a target for the quarter.
 
 :::warning An event is not an enablement program
 The common trap is to report the size of the audience. Attendance, course completions and the number of sessions are easy to collect and easy to grow, so they get reported as if they were outcomes. The framework treats the count of learning opportunities offered as a measure of courses developed and offered, not as a measure of adoption. Two more traps follow. First, enablement without access to the data is a lecture: a persona who cannot see their own cost cannot change it. Second, certification is an option, not a mandate. The framework names FinOps certifications as one way to provide a baseline understanding, and reserves the word required for training at the run level.
 :::
 
 :::exam-lens What the objective tests
-Expect questions that describe a practice and ask which enablement action fits, or that place a described practice at a maturity level. Education and enablement is not the same as communication; the capability includes practical activities and reinforcement, not only messages. Needs are documented by persona and by team before programs are chosen. The FinOps team coordinates with HR and internal training organizations on job descriptions and onboarding, but it does not hand the capability over to HR. Crawl is team-level and basic, walk is cross-team and broader, run is enterprise-wide and written into job requirements. Confusions to avoid: treating the number of courses as proof of adoption, assuming every persona needs the same course, and assuming certification is the goal rather than one input.
+Practice with questions that describe a practice and ask which enablement action fits, or that place a described practice at a maturity level. Education and enablement is not the same as communication; the capability includes practical activities and reinforcement, not only messages. Needs are documented by persona and by team before programs are chosen. The FinOps team coordinates with HR and internal training organizations on job descriptions and onboarding, but it does not hand the capability over to HR. Crawl is team-level and basic, walk is cross-team and broader, run is enterprise-wide and written into job requirements. Confusions to avoid: treating the number of courses as proof of adoption, assuming every persona needs the same course, and assuming certification is the goal rather than one input.
 :::
 
 :::predict Your FinOps lead reports 400 course completions this quarter and the CFO asks whether the practice is more enabled. Which single additional measure would you put next to that number?
-A consultation or participation measure, such as the share of invited staff who attended and the number of teams that opened the training repository, plus one behavior measure from the persona table.
+For the tagging workshop, add the share of production accounts with a valid owner tag. Compare it with the 61 percent baseline using the same account population. This tests the behavior the workshop targeted. A follow-up with the teams can identify other causes of any change.
 :::
 
 ## Back to the steering group

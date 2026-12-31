@@ -23,9 +23,9 @@ sources:
       - "capabilities here are centered on effective finops operation"
       - "the fourth describes the activities required to make the finops practice, itself, successful"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Northwind Regional Health: a headcount request with no evidence behind it
@@ -67,7 +67,7 @@ At walk, a variety of activities require timely or cross-discipline decisions, t
 
 ```text
 Decision                    | Decides       | Advised       | Informed   | Cadence
-Reserved instance purchase  | FinOps lead   | Finance, Eng  | Product    | Monthly
+Reserved instance purchase  | Budget owner  | FinOps, Procurement, Eng | Product | Monthly
 Budget overage approval     | Finance owner | FinOps lead   | Leadership | Per event
 Tag standard exception      | Platform lead | FinOps lead   | Finance    | Weekly triage
 New cost tool request       | FinOps lead   | Procurement   | Engineering| Quarterly
@@ -76,7 +76,7 @@ New cost tool request       | FinOps lead   | Procurement   | Engineering| Quart
 The hospital's second and third hires map to gaps in that table. Request intake and triage, which the framework lists at walk alongside task tracking and regular status updates, is one gap: nobody owns the queue of tagging and report requests. The other gap is scope: no one has written down which capabilities the team will develop next. Those two lines of work justify the headcount better than a list of dashboard requests.
 
 :::exam-lens Practice operations versus the rest of the domain
-The objective tests whether you can separate running the practice from the other capabilities in this domain. Practice operations covers the team, its placement, staffing, adoption stages and decision rights. Education and enablement covers training and persona skills. Executive strategy alignment covers the link between technology spend and business strategy. A scenario about a new training curriculum is testing enablement, not practice operations. A scenario about two teams disagreeing over who approves a commitment purchase is testing practice operations.
+Check that you can separate running the practice from the other capabilities in this domain. Practice operations covers the team, its placement, staffing, adoption stages and decision rights. Education and enablement covers training and persona skills. Executive strategy alignment covers the link between technology spend and business strategy. A scenario about a new training curriculum is testing enablement, not practice operations. A scenario about two teams disagreeing over who approves a commitment purchase is testing practice operations.
 :::
 
 :::predict A single analyst handles every request and the CIO wants two hires. What should the proposal contain first?
@@ -101,23 +101,60 @@ The framework lists measures for this capability that go beyond money saved: org
     "start": {
       "prompt": "The analyst is at capacity and the CIO has offered two hires. Which action should come first?",
       "choices": [
-        { "label": "Write a scope of work and staffing plan that names the gaps and the virtual support already available", "next": "second", "verdict": "best", "outcome": "Scope approved, then headcount", "explain": "The framework ties the team to a scope of work, an initial staffing plan and a proposed budget. Scope makes the hire defensible." },
-        { "label": "Request two permanent hires and a budget line in the next board pack", "verdict": "avoid", "outcome": "Deferred pending justification", "explain": "Headcount without a documented scope of work cannot be tested against demand, which is the position the hospital is already in." },
-        { "label": "Move the analyst into the platform engineering team", "verdict": "avoid", "outcome": "Cost work competes with delivery", "explain": "Placement is a real option, but it is a decision about accountability for technology use, not a way to avoid writing a scope." }
+        {
+          "label": "Write a scope of work and staffing plan that names the gaps and the virtual support already available",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Scope approved, then headcount",
+          "explain": "The framework ties the team to a scope of work, an initial staffing plan and a proposed budget. Scope makes the hire defensible."
+        },
+        {
+          "label": "Request two permanent hires and a budget line in the next board pack",
+          "verdict": "avoid",
+          "outcome": "Deferred pending justification",
+          "explain": "Headcount without a documented scope of work cannot be tested against demand, which is the position the hospital is already in."
+        },
+        {
+          "label": "Move the analyst into the platform engineering team",
+          "verdict": "avoid",
+          "outcome": "Cost work competes with delivery",
+          "explain": "Placement is a real option, but it is a decision about accountability for technology use, not a way to avoid writing a scope."
+        }
       ]
     },
     "second": {
       "prompt": "The plan is approved. Which decision should be documented first?",
       "choices": [
-        { "label": "Who decides a commitment purchase and who only advises", "next": "end", "verdict": "best", "outcome": "One page decision model in use", "explain": "The framework asks for a documented structure that separates decision making authority from an advisory role, and finance and procurement both named commitment decisions as their input." },
-        { "label": "A complete roster of decisions for every team in the group", "verdict": "avoid", "outcome": "Model too slow to maintain", "explain": "The framework describes a comprehensive model as a run level trait. A first practice needs the few decisions that block it today." }
+        {
+          "label": "Who decides a commitment purchase and who only advises",
+          "next": "end",
+          "verdict": "best",
+          "outcome": "One page decision model in use",
+          "explain": "The framework asks for a documented structure that separates decision making authority from an advisory role, and finance and procurement both named commitment decisions as their input."
+        },
+        {
+          "label": "A complete roster of decisions for every team in the group",
+          "verdict": "avoid",
+          "outcome": "Model too slow to maintain",
+          "explain": "The framework describes a comprehensive model as a run level trait. A first practice needs the few decisions that block it today."
+        }
       ]
     },
     "end": {
       "prompt": "The decision model is published. What should the team report next quarter?",
       "choices": [
-        { "label": "Dashboard use, manager confidence in sharing cost data, and adoption of the practice", "verdict": "best", "outcome": "Adoption evidence for the next budget round", "explain": "These are measures the capability lists, and they show whether the practice is spreading rather than only producing reports." },
-        { "label": "Savings attributed to the team alone", "verdict": "avoid", "outcome": "Narrow case for continued funding", "explain": "Savings is one measure, but it does not show whether personas across the organization are engaging with the practice." }
+        {
+          "label": "Savings attributed to the team alone",
+          "verdict": "avoid",
+          "outcome": "Narrow case for continued funding",
+          "explain": "Savings is one measure, but it does not show whether personas across the organization are engaging with the practice."
+        },
+        {
+          "label": "Dashboard use, manager confidence in sharing cost data, and adoption of the practice",
+          "verdict": "best",
+          "outcome": "Adoption evidence for the next budget round",
+          "explain": "These are measures the capability lists, and they show whether the practice is spreading rather than only producing reports."
+        }
       ]
     }
   }

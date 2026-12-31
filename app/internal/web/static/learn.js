@@ -1742,7 +1742,7 @@
             renderNode();
           } else {
             if (ch.verdict === "best") saveLabDone(spec.id);
-            var again = el("button", "btn small", "Restart scenario");
+            var again = el("button", "btn small", doc.documentElement.lang === "ja" ? "シナリオをやり直す" : "Restart scenario");
             again.type = "button";
             again.addEventListener("click", function () {
               cur = spec.start;

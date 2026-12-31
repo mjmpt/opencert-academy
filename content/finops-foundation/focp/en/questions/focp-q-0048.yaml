@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A subscription billing platform wants a unit metric for a conversation with the product owner about packaging and pricing. The engineering team already reports cost per virtual CPU and cost per gigabyte stored."
+scenario: "A subscription billing platform charges customers for each completed transaction. One transaction can generate several internal API requests. Engineering reports cost per virtual CPU and cost per gigabyte stored. The product owner wants to revisit pricing."
 question: "Which metric fits the product owner's conversation best, and why?"
 options:
 - id: a
@@ -17,15 +17,15 @@ options:
 - id: c
   text: "Cost per gigabyte transferred, because network and storage are usually the largest cost lines"
 - id: d
-  text: "Cost per service request, because a technical measure scales directly with the traffic the platform handles"
+  text: "Cost per internal API request, because it tracks traffic handled by the platform"
 answer:
 - b
 explanation:
-  correct: "The framework states that implementing business unit metrics provides broader organizational context, enabling leadership and product owners to make explicit tradeoffs across cost, speed, quality and risk, and that this is often an indicator of higher maturity. Cost per transaction is one of the business unit metrics the framework names."
+  correct: "Customers pay for completed transactions. Comparing the price and cost of one transaction helps the product owner assess margin alongside speed, quality and risk. Measuring the business outcome this way is often a sign of a more mature practice."
   wrong:
     a: "Cost per virtual CPU is a resource efficiency metric. It is controllable by engineering but does not express the value or cost of a unit of business activity that a packaging decision needs."
     c: "Cost per gigabyte transferred is another resource efficiency metric, and the stem gives no evidence about which cost lines are largest."
-    d: "Cost per service request is a technical measure. It supports engineering design decisions rather than packaging and pricing tradeoffs."
+    d: "The number of internal calls per transaction can vary. Cost per call could fall while the cost of the transaction billed to the customer rises."
 sources:
 - url: https://www.finops.org/framework/capabilities/unit-economics/
   title: "Unit Economics (FinOps Foundation)"
@@ -34,10 +34,6 @@ sources:
   - "implementing business unit metrics provides broader organizational context"
   - "make explicit tradeoffs across cost, speed, quality, and risk"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

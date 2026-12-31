@@ -22,9 +22,9 @@ sources:
     expect:
       - "right-size workloads to match actual demand, rationalize unused saas licenses"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Meridian Freight and the spreadsheet nobody opened
@@ -39,28 +39,28 @@ The FinOps Foundation's framework is unusually blunt about where to start: pre-p
 
 The benefit is stated in the same place: scheduling the time when an environment or resource runs saves both cost and environmental impact. That second half is worth keeping in the conversation. A scheduling recommendation framed only as a saving invites the reply that the saving is small. Framed as a saving and an emissions reduction, it lines up with the sustainability commitments many engineering leaders already report on.
 
-Scheduling also applies to work that is not an environment. The framework describes temporal shifting for processes not bound to run at a specific time, which can be scheduled to run at times that optimize cost and/or carbon impact, such as when lower-price compute or lower-carbon intensity electricity is available. A nightly reconciliation job, a model retraining run, a report generation step: none of these care whether they start at 02:00 or 05:00, and the difference is a rate or an emissions factor rather than an architecture change.
+A batch job with a deadline but no fixed start time gives the scheduler another choice. Compare the price and the carbon intensity of electricity in each feasible window. A later start can help if the job still has time to finish and retry before downstream reports are due.
 
 What scheduling does not do is resize anything. A scheduled environment that is oversized for its working hours is still oversized. That is why the sequence matters: schedule first to remove the hours nobody uses, then look at size for the hours that remain.
 
 A worked extract makes the size of the prize visible before anyone opens a ticket:
 
 ```csv
-environment,hourly_cost,hours_per_week,idle_hours_per_week,proposed_window
-booking-dev-01,2.10,168,140,Mon-Fri 07:00-19:00
-booking-test-02,3.40,168,140,Mon-Fri 07:00-19:00
-shared-test-db,1.80,168,96,Mon-Sat 07:00-23:00
+environment,hourly_cost,hours_per_week,scheduled_off_hours_per_week,proposed_window
+booking-dev-01,2.10,168,108,Mon-Fri 07:00-19:00
+booking-test-02,3.40,168,108,Mon-Fri 07:00-19:00
+shared-test-db,1.80,168,72,Mon-Sat 07:00-23:00
 ```
 
 ```
-weekly_saving = hourly_cost * idle_hours_per_week
+weekly_saving = hourly_cost * scheduled_off_hours_per_week
 ```
 
-For booking-dev-01 that is 2.10 times 140, or 294 a week before any exception window. Three rows like that are enough to justify the conversation, and they are specific enough for an environment owner to check in a minute.
+For booking-dev-01 the proposed window covers 12 hours on each of five days. That leaves 168 minus 60, or 108 hours switched off. At an avoidable hourly cost of 2.10 the weekly saving would be 226.80 before exceptions. The database runs 16 hours on each of six days, leaving 72 hours off. Storage and fixed commitments may still incur charges.
 
 ## Scaling and the cost curve it creates
 
-Scaling is the lever for resources that have the ability to scale up or down depending on variable usage needs throughout the day or month. The framework's guidance on finding it is a data instruction: identifying high cost or high impact usage patterns with cyclical characteristics can highlight opportunities where dynamic scaling could be introduced. Look for the cycle first, then for the resource.
+Plot demand over a day or a month for expensive or critical workloads. A recurring peak followed by a quiet period is a reason to investigate dynamic scaling. Check whether the resource can grow quickly enough for the peak and shrink again when demand falls.
 
 Fully elastic services need a different treatment. The framework lists serverless executions, AI tokens, and other execution units as resources which are fully elastic, and says that workload management for these means identifying ways in which the executions are triggered and managing executions that are less valuable. There is no schedule to add to a function that fires on an event. The lever is the trigger: a retry loop with no backoff, a polling interval set to seconds when minutes would do, a token budget with no ceiling.
 
@@ -77,19 +77,19 @@ Read the lead time column before you write the recommendation. A scheduling chan
 
 ## Recommendations that engineering will actually take
 
-The framework is clear about who does this work: this work is primarily done by engineering, using guidelines and strategies formed collaboratively with FinOps, product, and other relevant personas. That sentence should change how a FinOps team writes. You are not issuing findings to a supplier. You are producing a prioritized list for people who have another job, and the framework describes the collaboration step explicitly: share recommendations with engineering and other relevant personas, and collaborate to agree on realistic timelines and accountability for action.
+Engineers usually implement the changes. They develop guidelines with FinOps, product owners and other affected teams. Share the highest-priority recommendations first, then agree on an owner and a realistic date for each change alongside existing work.
 
 Meridian's report failed that step in three ways. It did not rank the eleven environments. It did not say what to change. It did not name a timeline or an owner. A useful recommendation has all three, and the framework points at the same components when it describes what a usage optimization strategy should contain: which types of resources and usage areas should be prioritized, thresholds for taking action so that time is not wasted on trivial improvements, target KPIs, and guidelines for making tradeoffs.
 
 Thresholds are the part teams skip and later regret. Without a floor, a report produces dozens of rows worth a few units each and the engineering lead concludes the programme is noise. Set the floor, publish it, and let the small items fall below it until they are automated away.
 
-Engineering leadership is the other half. The framework states that engineering leadership is critical to establishing the cadence and highlighting the need to maintain optimization of workloads at the appropriate level. A FinOps team cannot set that cadence from outside the engineering org chart. What it can do is give the engineering director a number that makes the cadence worth their attention.
+Engineering leaders decide how often teams revisit workload efficiency. FinOps can support that decision by showing the cost of waiting. For example, estimate how much an oversized resource will cost if the team waits until next quarter to resize it.
 
 :::exam-lens Who acts, and what counts as a recommendation
 
 This objective tests the division of labour. Usage optimization is primarily done by engineering, with FinOps forming the strategy, producing the analysis, and agreeing timelines. An answer that says FinOps implements rightsizing, or that engineering owns the strategy and FinOps owns the changes, is wrong.
 
-It also tests what makes a recommendation usable. The framework asks for realistic timelines and accountability agreed with engineering, and for thresholds that stop time being wasted on trivial improvements. An answer that says to send a ranked list of every resource below fifty percent utilization is wrong on both counts: it has no threshold and no agreed timeline.
+A list of resources below 50 percent utilization has a technical threshold. It still lacks a minimum benefit that would justify the engineering effort. Add the expected saving, a check of peak demand, the person responsible and a date agreed with the owner.
 
 :::
 

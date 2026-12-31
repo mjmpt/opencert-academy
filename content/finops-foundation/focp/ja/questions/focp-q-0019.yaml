@@ -15,9 +15,9 @@ options:
 - id: b
   text: パブリック クラウド。ライトサイジングとコミットメントのカバレッジが消費コストを下げる。
 - id: c
-  text: SaaS。シートの利用率と更新が仕事を駆動する。
+  text: "SaaS。シートの利用率と契約更新が主な検討事項となる。"
 - id: d
-  text: AI。支出の予測不能性が予測とガバナンスを要求する。
+  text: "AI。支出が変動しやすいため、予測とガバナンスが重要になる。"
 answer:
 - a
 explanation:
@@ -34,10 +34,6 @@ sources:
   - improving visibility and decision-making for on-premises infrastructure investments
   - finops capabilities are applied to data center usage and costs to support planning, allocation, and optimization decisions
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

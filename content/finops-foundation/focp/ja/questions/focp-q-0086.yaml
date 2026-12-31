@@ -21,7 +21,7 @@ options:
 answer:
 - a
 explanation:
-  correct: フレームワークは、このケイパビリティの意図は FinOps チームが他の分野をどう遂行すべきかを定義することではなく、それらが存在するときに連携し協働するための共通の活動を提供することだと述べています。あわせて、組織によっては FinOps チームがソフトウェア アセット管理の機能を担うことがあるとも注記しており、仕事を吸収すること自体は可能です。ケイパビリティが求めるのは、調達、財務、ITSM など、実際に存在する関連分野との連携です。
+  correct: "ライセンス台帳、契約遵守の判断、更新の責任者を合意してから業務を引き受けます。小規模な組織では兼務も可能です。このケイパビリティは資産管理の実施方法を指定せず、責任分担とデータ共有の調整を支援します。"
   wrong:
     b: フレームワークは、このケイパビリティの狙いが組織に他の分野の採用を促すことではないと明言しています。新しい SAM ケイパビリティを作ることは別の判断です。
     c: 採用を待つ間、更新は管理されないままになります。ケイパビリティは、すでに存在する分野との連携を求めています。ここでは調達と財務がそれに当たります。
@@ -34,10 +34,6 @@ sources:
   - coordinating finops activities with other interconnected disciplines
   - the intention of this capability is not to define how finops teams should perform these other disciplines
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

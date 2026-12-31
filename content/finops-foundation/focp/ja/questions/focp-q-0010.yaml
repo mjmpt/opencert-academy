@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: ja
 scenario: 物流会社が最初の週次コスト サイクルを作っています。アナリストは請求エクスポート、タグ付け標準、そして最も忙しい路線の出荷あたりコストについての運用部門長からの質問を持っています。
-question: 知らせるフェーズに属する活動はどれですか。
+question: "情報把握（Inform）フェーズに該当するのはどの活動ですか。"
 options:
 - id: a
   text: 先月のレビューで特定された 14 のアイドル開発クラスタを止める。
@@ -21,11 +21,11 @@ options:
 answer:
 - b
 explanation:
-  correct: 知らせるフェーズでは、技術のコスト、使用量、効率のデータを調べます。フレームワークはそこでの活動としてデータ取り込み、配賦、レポートと分析、予測、単位経済を挙げており、正確な配賦が正確なレポートを可能にします。
+  correct: "情報把握（Inform）では、技術のコスト、使用量、効率を調べます。請求データを取り込み、チームごとに配賦し、出荷 1 件あたりのコストを報告することで各担当者が改善の余地を判断できます。"
   wrong:
-    a: アイドル クラスタを止めることは、以前に特定された変更を実施することで、運用するの仕事です。
-    c: コミットメントへの署名は選択肢リストのあとに来る料金の判断なので、最適化のフェーズ、そして運用するに属します。
-    d: 未使用のライセンスを外すことは最適化の行動です。フレームワークは SaaS とライセンスの最適化の選択肢に挙げています。
+    a: "アイドル状態のクラスタを停止するのは、前の段階で決めた変更を実行する運用（Operate）に当たります。"
+    c: "コミットメントの選択肢を比較するのは最適化（Optimize）です。選んだ契約に署名して決定を実行するのは運用（Operate）です。"
+    d: "回収するライセンスを選ぶのは最適化（Optimize）です。実際にライセンスを外すのは運用（Operate）です。"
 sources:
 - url: https://www.finops.org/framework/phases/
   title: FinOps Phases (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - in the inform phase, examine technology cost, usage and efficiency data
   - accurate allocation of spend and usage across any technology category enables accurate reporting
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

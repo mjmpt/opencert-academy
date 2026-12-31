@@ -252,11 +252,14 @@ func (lib *Library) inheritTranslations() {
 		if len(q.Sources) == 0 {
 			q.Sources = b.Sources
 		}
-		if q.Review == (Review{}) {
+		if !requiresReview(q.Exam, q.Lang) && q.Review == (Review{}) {
 			q.Review = b.Review
 		}
 		if q.Status == "" {
 			q.Status = b.Status
+			if requiresReview(q.Exam, q.Lang) && b.Status == "published" {
+				q.Status = "draft"
+			}
 		}
 	}
 	enL := map[string]*Lesson{}
@@ -282,11 +285,14 @@ func (lib *Library) inheritTranslations() {
 		if len(l.Sources) == 0 {
 			l.Sources = b.Sources
 		}
-		if l.Review == (Review{}) {
+		if !requiresReview(l.Exam, l.Lang) && l.Review == (Review{}) {
 			l.Review = b.Review
 		}
 		if l.Status == "" {
 			l.Status = b.Status
+			if requiresReview(l.Exam, l.Lang) && b.Status == "published" {
+				l.Status = "draft"
+			}
 		}
 	}
 }
@@ -449,6 +455,17 @@ func loadLesson(raw []byte, md goldmark.Markdown) (*Lesson, error) {
 	l.WidgetIDs = rendered.WidgetIDs
 	l.Labs = rendered.Labs
 	l.WidgetProblems = rendered.Problems
+	if requiresReview(l.Exam, l.Lang) {
+		l.reviewText = l.Title + "\n" + l.Summary + "\n" + rendered.PlainWords
+		for _, lab := range l.Labs {
+			for _, node := range lab.branch {
+				l.reviewText += "\n" + node.Prompt
+				for _, choice := range node.Choices {
+					l.reviewText += "\n" + choice.Label + "\n" + choice.Outcome + "\n" + choice.Explain
+				}
+			}
+		}
+	}
 	l.Minutes = readingMinutes(rendered.PlainWords)
 	return l, nil
 }

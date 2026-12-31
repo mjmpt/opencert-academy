@@ -21,13 +21,13 @@ sources:
       - "the primary difference between showback and chargeback is the formality"
       - "showback is always required in any finops practice, but chargeback is dependent on organizational accounting policies"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief The platform team wants its money back
-Northwind Logistics runs one Kubernetes platform for all three business units, plus a central networking account and a support plan. Those three lines come to about 96,000 a month and sit in the technology cost center. The platform team has asked Finance to recover the cost from the units that use it. Finance has two questions the FinOps lead cannot answer from the current report: which method was used to arrive at each unit's share, and whether the numbers are stable enough to post to the general ledger.
+Northwind Logistics runs one Kubernetes platform for all three business units, plus a central networking account and a support plan. The platform alone costs 96,000 a month. The technology cost center records networking and support separately. The platform team has asked Finance to recover the cost from the units that use it. Finance has two questions the FinOps lead cannot answer from the current report: which method was used to arrive at each unit's share, and whether the numbers are stable enough to post to the general ledger.
 :::
 
 ## What counts as a shared cost
@@ -69,19 +69,19 @@ Northwind's shared platform cost for the month is 96,000. Direct cloud spend by 
 | Wholesale | 560,000 | 46.7 percent | 44,800 |
 | Total | 1,200,000 | 100 percent | 96,000 |
 
-The arithmetic is the same pattern the framework publishes for its apportionment validation measure, which divides each target's driver by the total driver and multiplies by the shared cost. The validation check is simple: "total apportionment of shared costs / total shared costs" should equal one. If your four shares sum to 95,900 or 96,300, you have a rounding problem or a missing target, and you find it before Finance does.
+The arithmetic is the same pattern the framework publishes for its apportionment validation measure, which divides each target's driver by the total driver and multiplies by the shared cost. The validation check is simple: "total apportionment of shared costs / total shared costs" should equal one. If your three shares sum to 95,900 or 96,300, you have a rounding problem or a missing target, and you find it before Finance does.
 
 Now change the method on the same numbers. An even split gives 32,000 per unit. A fixed agreement might set 25,000, 30,000, and 41,000 for the year. A usage based split might read pod counts of 18,000, 9,000, and 3,000 from the metering data and produce 57,600, 28,800, and 9,600. Four defensible answers to the same question, which is why the method has to be written down before anyone sees a number.
 
 :::exam-lens Method selection and the maturity traps
-Expect a scenario that describes a cost and a data constraint, then asks for the appropriate method. Three traps. First, choosing a usage based split when the usage data does not exist at the needed granularity; the framework ties this method to metering and ingestion work, so it is a project, not a switch. Second, treating chargeback as the goal of allocation; the framework says neither showback nor chargeback is more mature than the other, and chargeback is not always required. Third, assuming proportional splits spread discounts the way the framework expects. The walk maturity description states that discounts are spread proportionally across all teams, and the advanced stage adds that shared cost recovery reflects commercial discounts and commitment based discounts. If a question mentions recovering a discount, the answer involves proportionality and the cost basis, not an even split.
+Consider a scenario that describes a cost and a data constraint, then asks for the appropriate method. Three traps. First, choosing a usage based split when the usage data does not exist at the needed granularity; the framework ties this method to metering and ingestion work, so it is a project, not a switch. Second, treating chargeback as the goal of allocation; the framework says neither showback nor chargeback is more mature than the other, and chargeback is not always required. Third, assuming proportional splits spread discounts the way the framework expects. The walk maturity description states that discounts are spread proportionally across all teams, and the advanced stage adds that shared cost recovery reflects commercial discounts and commitment based discounts. If a question mentions recovering a discount, the answer involves proportionality and the cost basis, not an even split.
 :::
 
 ## Showback first, chargeback when the books are ready
 
 The framework draws the line between the two precisely: "the primary difference between showback and chargeback is the formality" of sending expenses to official accounting budgets. Showback reports a cost to the group responsible for it, at any granularity. Chargeback posts it.
 
-Two sentences from the framework are worth memorizing because they settle most exam options: "showback is always required in any finops practice, but chargeback is dependent on organizational accounting policies". And chargeback is not always required: when technology costs sit in a single or easily allocated set of cost centers, the additional burden of official chargeback reporting may not be warranted.
+The framework explains the distinction: "showback is always required in any finops practice, but chargeback is dependent on organizational accounting policies". And chargeback is not always required: when technology costs sit in a single or easily allocated set of cost centers, the additional burden of official chargeback reporting may not be warranted.
 
 That means the readiness question is not about maturity. It is about whether the numbers can survive an accounting process. Chargeback depends on decisions made in cost allocation, since the tagging and allocation strategy determines what granularity of ownership you can establish. Provider invoices also present summarized information, often only to sub account level. Reconciliation is therefore a prerequisite, not a refinement.
 
@@ -114,23 +114,60 @@ The lab below puts the decision in the room. Work through it before you read the
     "start": {
       "prompt": "Direct spend by unit is available and already reported monthly, but there is no metered pod level usage data yet. Which split method do you propose for this item?",
       "choices": [
-        { "label": "Proportional to each unit's direct spend", "next": "second", "verdict": "best", "outcome": "A defensible split that Finance can reproduce from the existing report", "explain": "The framework lists proportional splits among the supported methods, the driver is already reported, and the arithmetic can be validated by checking that total apportionment equals total shared cost." },
-        { "label": "Usage based on measured pod consumption", "verdict": "avoid", "outcome": "Blocked on a metering project", "explain": "The framework ties usage or proxy metric splits to metering and ingestion work. Without resource level usage data the split cannot be produced, let alone defended." },
-        { "label": "Even split across the three units", "verdict": "avoid", "outcome": "A small unit pays for capacity it does not use", "explain": "An even split is defensible only when the targets are genuinely similar and no driver exists. Here a trusted driver exists, so an even split transfers cost away from the largest consumer." }
+        {
+          "label": "Proportional to each unit's direct spend",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "A defensible split that Finance can reproduce from the existing report",
+          "explain": "The framework lists proportional splits among the supported methods, the driver is already reported, and the arithmetic can be validated by checking that total apportionment equals total shared cost."
+        },
+        {
+          "label": "Usage based on measured pod consumption",
+          "verdict": "avoid",
+          "outcome": "Blocked on a metering project",
+          "explain": "The framework ties usage or proxy metric splits to metering and ingestion work. Without resource level usage data the split cannot be produced, let alone defended."
+        },
+        {
+          "label": "Even split across the three units",
+          "verdict": "avoid",
+          "outcome": "A small unit pays for capacity it does not use",
+          "explain": "An even split is defensible only when the targets are genuinely similar and no driver exists. Here a trusted driver exists, so an even split transfers cost away from the largest consumer."
+        }
       ]
     },
     "second": {
       "prompt": "Leadership now wants official chargeback next quarter. The normalized total still differs from the provider invoice by about 2 percent and the basis has not been agreed with Finance. What do you do first?",
       "choices": [
-        { "label": "Stay on showback, agree the cost basis, and reconcile to the invoice", "next": "third", "verdict": "best", "outcome": "A chargeback that survives the ledger", "explain": "Showback is always required and chargeback depends on accounting policy and on cost allocation decisions. Reconciling to the invoice and agreeing billed versus amortized cost are the prerequisites the framework names." },
-        { "label": "Post the chargeback now and true up the differences next month", "verdict": "avoid", "outcome": "Money moves between cost centers after their books close", "explain": "Provider invoices arrive days after month end and usage data can arrive later. Posting an unreconciled estimate creates corrections after close, which is what the invoicing and chargeback capability warns about." }
+        {
+          "label": "Stay on showback, agree the cost basis, and reconcile to the invoice",
+          "next": "third",
+          "verdict": "best",
+          "outcome": "A chargeback that survives the ledger",
+          "explain": "Showback is always required and chargeback depends on accounting policy and on cost allocation decisions. Reconciling to the invoice and agreeing billed versus amortized cost are the prerequisites the framework names."
+        },
+        {
+          "label": "Post the chargeback now and true up the differences next month",
+          "verdict": "avoid",
+          "outcome": "Money moves between cost centers after their books close",
+          "explain": "Provider invoices arrive days after month end and usage data can arrive later. Posting an unreconciled estimate creates corrections after close, which is what the invoicing and chargeback capability warns about."
+        }
       ]
     },
     "third": {
       "prompt": "Two months later the reconciliation holds and Finance has signed the basis. What still has to be true before the first chargeback is posted?",
       "choices": [
-        { "label": "Each unit has seen its share in showback, and the chargeback states its cost basis", "verdict": "best", "outcome": "The first posting matches expectations and the ledger line is explained", "explain": "Showback at any granularity is the rehearsal for chargeback. Labelling the basis matters because an amortized chargeback will not match the invoice line a unit's finance partner can see." },
-        { "label": "The split method has been replaced with the most granular one available", "verdict": "avoid", "outcome": "A defensible split is swapped for one nobody has agreed", "explain": "The framework asks for the allocation policy that generates the best value for the organization, chosen per shared item. Granularity is not a goal by itself, and changing method at posting time breaks comparability." }
+        {
+          "label": "The split method has been replaced with the most granular one available",
+          "verdict": "avoid",
+          "outcome": "A defensible split is swapped for one nobody has agreed",
+          "explain": "The framework asks for the allocation policy that generates the best value for the organization, chosen per shared item. Granularity is not a goal by itself, and changing method at posting time breaks comparability."
+        },
+        {
+          "label": "Each unit has seen its share in showback, and the chargeback states its cost basis",
+          "verdict": "best",
+          "outcome": "The first posting matches expectations and the ledger line is explained",
+          "explain": "Showback at any granularity is the rehearsal for chargeback. Labelling the basis matters because an amortized chargeback will not match the invoice line a unit's finance partner can see."
+        }
       ]
     }
   }

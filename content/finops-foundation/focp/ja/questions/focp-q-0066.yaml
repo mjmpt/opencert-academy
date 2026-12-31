@@ -34,10 +34,6 @@ sources:
   - "buying a duplicate through the marketplace may be wasteful"
   - "bring your own license or byol rights"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

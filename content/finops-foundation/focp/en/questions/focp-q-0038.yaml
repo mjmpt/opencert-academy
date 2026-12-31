@@ -21,11 +21,11 @@ options:
 answer:
 - a
 explanation:
-  correct: "The framework defines forecasting as creating a model of the anticipated future cost and value of IT systems, and describes it as establishing an expectation among all stakeholders. The capability definition is a model of future spending for a particular scope."
+  correct: "A forecast gives the people responsible for a scope a shared expectation of what they will spend. They can compare actual demand with that expectation and revise their plans. The engineering estimate is one input to that conversation."
   wrong:
     b: "Comparing competing scenarios is the exploratory work of planning and estimating, which the framework calls exploratory ideation."
     c: "A funding commitment is the definition of budgeting, where the organization commits to fund engineering or product owners at a certain level."
-    d: "The framework quotes Paul Saffo to make the opposite point: the goal of forecasting is not to predict the future but to tell you what you need to know to take meaningful action in the present."
+    d: Accuracy matters, but a precise prediction without shared assumptions or a decision it informs misses the purpose of the forecast.
 sources:
 - url: https://www.finops.org/framework/capabilities/forecasting/
   title: "Forecasting (FinOps Foundation)"
@@ -34,10 +34,6 @@ sources:
   - "forecasting defines a model of future spending for a particular scope"
   - "the goal of forecasting is not to predict the future"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

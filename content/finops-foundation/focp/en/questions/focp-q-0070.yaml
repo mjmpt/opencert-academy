@@ -34,10 +34,6 @@ sources:
   - "as reorganization changes responsibilities, as acquisitions are made, as new leaders or teams are introduced"
   - "from initial planning, to socializing finops concepts across persona groups"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

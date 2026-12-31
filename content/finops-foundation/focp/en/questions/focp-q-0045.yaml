@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The framework states that a credible claim requires a documented counterfactual baseline, consistent demand and service assumptions, intervention evidence, a defined time horizon and post-action validation. At crawl maturity avoidance claims are asserted without a documented baseline or counterfactual, which is what this scenario describes."
+  correct: "The slide cannot show what the team would have spent without rightsizing. Document that alternative for a specific period, hold demand and service requirements constant, record the changes and check actual results afterward. An unsupported figure reconstructed later fits the Crawl description."
   wrong:
     a: "Commitment purchases and invoice comparisons are savings evidence. Avoidance concerns spend that never occurred, so there is no invoice to compare."
     b: "External benchmarking is a separate activity that compares KPIs with peers. It does not validate an internal avoidance claim."
@@ -34,10 +34,6 @@ sources:
   - "a credible claim requires a documented counterfactual baseline"
   - "post-action validation"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

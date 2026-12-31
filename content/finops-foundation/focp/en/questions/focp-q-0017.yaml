@@ -35,10 +35,6 @@ sources:
   - techniques such as the five whys can be used to draw out this context
   - only create a new scope when it enables better decisions
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: フレームワークは、予測はエンジニアリング オーナーとプロダクト オーナーが、ある支出に対してある価値を届ける約束であり、予算編成は組織がそれらのオーナーを一定の水準で資金提供するコミットメントであると述べています。予測はオーナーの約束で、予算は資金の答えです。
+  correct: "決済基盤の予測には、エンジニアリングとプロダクトの責任者が見込む支出と、提供する予定の価値を示します。承認済みの予算は、組織がその業務のためにいくらの資金を確保したかを予算責任者に示します。"
   wrong:
     a: 2 つを入れ替えています。資金のコミットメントは予算で、支出と価値についての約束は予測です。
     b: フレームワークは両者を、オーナーも目的も異なる別個のケイパビリティとして扱っており、同じ数値の 2 つのバージョンとしては扱っていません。
@@ -34,10 +34,6 @@ sources:
   - while forecasting is a promise by the engineering and product owners to deliver some amount of value
   - commitment to those engineering or product owners to fund them at a certain level
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

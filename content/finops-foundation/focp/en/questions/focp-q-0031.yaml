@@ -11,7 +11,7 @@ scenario: On the 2nd of the month the provider export has not yet delivered the 
 question: What should the report do with that period?
 options:
 - id: a
-  text: Flag the period as incomplete, mark the missing days as estimated, and note the cause.
+  text: "Flag the missing days, explain the delay, and label any backfilled values as estimates."
 - id: b
   text: Hold the entire report until the data arrives and publish nothing this month.
 - id: c
@@ -21,9 +21,9 @@ options:
 answer:
 - a
 explanation:
-  correct: The framework expects reports to flag stale or incomplete periods and to distinguish actual, estimated, and forecast values. It also expects variances caused by late or incomplete data, or by mismatched cost bases, to be identified before they reach decision makers. Labelling the two days keeps the report useful and stops a data gap being presented as a result.
+  correct: "A missing export leaves a gap. Report the gap and its cause, distinguish any estimated replacement from actual cost, and check the trend again after the missing days arrive. The 12 percent drop cannot yet be attributed to optimization."
   wrong:
-    b: Publishing nothing is a data ingestion problem exported into the business. The framework asks for the report to carry the caveat, not to disappear.
+    b: "The available data can still support decisions if readers understand the gap. A caveat lets teams use the complete parts of the report while the missing days are reconciled."
     c: An unlabeled backfill presents an estimate as an actual, which is the failure the framework's measures are written to prevent.
     d: Hiding the trend removes the evidence a reader needs. The gap should be marked, not concealed.
 sources:
@@ -34,10 +34,6 @@ sources:
   - reports flag stale or incomplete periods
   - variances caused by late or incomplete data, or by mismatched cost bases, are identified before they reach decision-makers
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

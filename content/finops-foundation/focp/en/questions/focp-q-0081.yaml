@@ -25,7 +25,7 @@ explanation:
   wrong:
     b: Walk requires initiatives that extend across teams to promote mutual understanding and collaboration, a broader range of processes such as forecasting and managing shared costs, and a common repository of terminology available to all personas. None of those is present.
     c: Run requires enterprise-wide enablement driven by executives, training required for all personas, and awareness built into job requirements and onboarding. The scenario is far below that.
-    d: The maturity model is applied to the practice, and the described practice has no cross-team activity to justify a walk rating anywhere. Splitting the rating by persona is not a distinction the model makes.
+    d: "The scenario shows only isolated training within teams. It provides no evidence of the cross-team activities needed to justify a Walk rating for engineering."
 sources:
 - url: https://www.finops.org/framework/capabilities/finops-education-enablement/
   title: FinOps Education & Enablement (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - enablement occurs within specific teams/functions themselves
   - some common terms are defined, but many terms are not well understood
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

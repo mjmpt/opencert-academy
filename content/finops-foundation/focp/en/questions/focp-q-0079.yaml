@@ -35,10 +35,6 @@ sources:
   - "over-reliance on professional services can create organizational dependency"
   - "manage professional services engagements by establishing clear scope, deliverables, and success criteria at the outset"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

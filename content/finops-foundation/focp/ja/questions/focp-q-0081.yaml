@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: ja
 scenario: ある物流企業は、各チームが自らのニーズに基づいて選んだコスト意識のセッションを、チーム単位で実施しています。チーム リーダーが FinOps のスキルを伸ばす責任を割り当て、内容はアカウント構成、コスト配賦、オーナーシップを扱い、用語は一部が定義されているものの、多くはチーム間で共有されていません。出席は任意です。
-question: この記述は、FinOps の教育と有効化ケイパビリティのどの成熟度レベルに当たりますか。
+question: この記述は、FinOps の教育と実践支援ケイパビリティのどの成熟度レベルに当たりますか。
 options:
 - id: a
   text: crawl
@@ -21,11 +21,11 @@ options:
 answer:
 - a
 explanation:
-  correct: crawl の記述は、有効化を特定のチームや機能の中で、各チームの具体的なニーズに基づいて行うものとして位置付け、メタデータやアカウント構成、コスト配賦、オーナーシップと説明責任といった基礎的なプロセスを対象とし、チーム リーダーが責任を割り当て、共通の用語は一部だけが定義されているとしています。シナリオの細部はすべてその記述から来ています。
+  correct: crawl の記述は、実践支援を特定のチームや機能の中で、各チームの具体的なニーズに基づいて行うものとして位置付け、メタデータやアカウント構成、コスト配賦、オーナーシップと説明責任といった基礎的なプロセスを対象とし、チーム リーダーが責任を割り当て、共通の用語は一部だけが定義されているとしています。シナリオの細部はすべてその記述から来ています。
   wrong:
     b: walk は、相互理解と協働を促すためにチームをまたいで広がる取り組み、予測や共有コストの管理といったより広い範囲のプロセス、すべてのペルソナが使える用語の共通リポジトリを求めます。どれも当てはまりません。
-    c: run は、経営層が推進する全社的な有効化、すべてのペルソナに必須のトレーニング、職務要件とオンボーディングに組み込まれた意識を求めます。このシナリオはそれよりはるかに下にあります。
-    d: 成熟度モデルはプラクティスに当てはめるもので、描写されたプラクティスには walk と評する根拠になるチームをまたぐ活動がありません。ペルソナごとに評価を分けることは、このモデルがする区別ではありません。
+    c: run は、経営層が推進する全社的な実践支援、すべてのペルソナに必須のトレーニング、職務要件とオンボーディングに組み込まれた意識を求めます。このシナリオはそれよりはるかに下にあります。
+    d: "この例では各チームが個別に研修を行っています。エンジニアリング部門を Walk と評価する根拠となるチーム横断の活動は示されていません。"
 sources:
 - url: https://www.finops.org/framework/capabilities/finops-education-enablement/
   title: FinOps Education & Enablement (FinOps Foundation)
@@ -34,10 +34,6 @@ sources:
   - enablement occurs within specific teams/functions themselves
   - some common terms are defined, but many terms are not well understood
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

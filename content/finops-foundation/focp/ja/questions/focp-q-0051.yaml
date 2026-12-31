@@ -7,7 +7,7 @@ type: single
 difficulty_target: easy
 origin: ai-draft
 lang: ja
-scenario: "Northwind Logistics は新しい経路計画サービスを設計しており、コンピュート プラットフォームをまだ選んでいません。若手アナリストが、この段階でのコンテナ プラットフォーム、マネージド キュー、仮想マシンの選択をどのケイパビリティが扱うのか尋ねました。"
+scenario: "Northwind Logistics は新しい経路計画サービスを設計しており、コンピュート プラットフォームをまだ選んでいません。若手アナリストが、この段階でのコンテナ プラットフォーム、サーバーレス関数、仮想マシンの選択をどのケイパビリティが扱うのか尋ねました。"
 question: "この判断を扱う FinOps のケイパビリティはどれですか。"
 options:
 - id: a
@@ -34,10 +34,6 @@ sources:
   - "evaluating and directing workload placement within and across technology categories"
   - "value and cost efficiency is best achieved by architecting it into a system"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

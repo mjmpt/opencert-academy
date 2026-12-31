@@ -13,17 +13,17 @@ options:
 - id: a
   text: "アクセス パターンが要求する階層に保存された暗号化されたデータ。"
 - id: b
-  text: "毎日読む高性能階層に置かれた、最近書かれたデータ。"
+  text: "現在の高性能な階層を必要とするサービスが毎日読み取るデータ。"
 - id: c
   text: "アーカイブ階層にある重複排除され圧縮されたデータ。"
 - id: d
-  text: "高コストで高性能な階層に保存された、めったにアクセスされないデータ。"
+  text: "高速な取り出しが不要で、ほとんど読み取られないのに高額な高性能階層にあるデータ。"
 answer:
 - d
 explanation:
   correct: "フレームワークはこの事例をそのまま挙げています。めったにアクセスされないが高コストで高性能なストレージ階層に保存されたデータは潜在的な非効率が相対的に高く、その階層はデータが持たないアクセス パターンに価格が付いているからです。"
   wrong:
-    a: "フレームワークは、暗号化されたデータは取り戻せるものが残っていないので、潜在的な非効率が相対的に低いかないと述べています。"
+    a: "暗号化済みのデータは通常、追加の圧縮による効果が小さく、この例ではアクセス要件にも合った階層を使っています。暗号化されているだけで階層変更による節約の可能性がなくなるわけではありません。"
     b: "アクセス パターンが要求する階層のデータはよく合っています。フレームワークの高非効率の例は、ストレージと使用の不一致についてです。"
     c: "圧縮と重複排除はすでに容易な削減を取り除いています。圧縮についてのフレームワークの高非効率の例は、圧縮可能だが圧縮されていないデータです。"
 sources:
@@ -34,10 +34,6 @@ sources:
   - "highly compressible but uncompressed data has relatively high latent inefficiency"
   - "for some resource types, such as storage, it may be necessary to estimate latent inefficiency"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

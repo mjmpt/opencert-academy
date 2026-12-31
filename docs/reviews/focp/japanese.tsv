@@ -1,0 +1,133 @@
+reviewer	date	language	item	review focus	finding
+Codex Japanese AI	2026-12-31	ja	intro	scope and practice disclosure	Four domains and a fifth study group. Practice thresholds distinguished from the official exam.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.1	terminology, scenarios and structural parity, branch choices and transitions	Cost ownership and responsibility for payment decisions. Corrected the branch owner prompt.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.2	terminology, scenarios and structural parity	Central enablement distinguished from usage ownership. Localized the YAML decision record.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.3	terminology, scenarios and structural parity	Core and allied personas. Localized the three request assignments.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.4	terminology, scenarios and structural parity, branch choices and transitions	Inform, Optimize, Operate phase names aligned to the questions. Localized the three-week activity log.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.5	terminology, scenarios and structural parity	Mapped the worked maturity indicators to the individual capabilities. Localized the evidence table.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.6	terminology, scenarios and structural parity	Adapted the AI investment dialogue and clarified overlapping scopes.
+Codex Japanese AI	2026-12-31	ja	focp-l-1.7	terminology, scenarios and structural parity	Localized the five purchase categories and billing checks.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.1	terminology, scenarios and structural parity	Billing data ingestion and cost basis terms.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.1b	terminology, scenarios and structural parity	Checked ListCost, ContractedCost, BilledCost and EffectiveCost spelling and discount treatment.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.2	terminology, scenarios and structural parity	Clarified hierarchy vs tags and shift-left allocation.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.2b	terminology, scenarios and structural parity, branch choices and transitions	Fixed literal phrasing of chargeback conditions. Compared split methods and maturity.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.3	terminology, scenarios and structural parity	Distinguished reporting from normalizing and assigning cost.
+Codex Japanese AI	2026-12-31	ja	focp-l-2.4	terminology, scenarios and structural parity, branch choices and transitions	Reworded the alert routing, exception, and resolution outcomes.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.1	terminology, scenarios and structural parity	Clarified estimate records and trial costs. Replaced statistical variance with financial difference.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.2	terminology, scenarios and structural parity	Clarified forecast accuracy, variance, drift and extra funding.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.3	terminology, scenarios and structural parity, branch choices and transitions	Checked favorable budget variance, holdback, thresholds and branch escalation.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.4	terminology, scenarios and structural parity	Corrected variance and counterfactual terms. Localized the avoided spend calculation.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.5	terminology, scenarios and structural parity	Fixed metric-family phrasing, cost per million tokens, and the mistranslated verb prompt.
+Codex Japanese AI	2026-12-31	ja	focp-l-3.5b	terminology, scenarios and structural parity, branch choices and transitions	Localized the shared platform example and clarified fully loaded cost.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.1	terminology, scenarios and structural parity	Verified the 18-month comparison and the 20-month payback.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.2	terminology, scenarios and structural parity, branch choices and transitions	Checked coverage vs utilization and the translated purchase lab.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.2b	terminology, scenarios and structural parity	Distinguished a negotiated discount from Spot interruption.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.3	terminology, scenarios and structural parity, branch choices and transitions	Reworded obsolete resources and the scheduling exception branch.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.3b	terminology, scenarios and structural parity	Clarified scheduling and autoscaling in sprint planning.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.4	terminology, scenarios and structural parity	Distinguished operational from embodied emissions and contract effects.
+Codex Japanese AI	2026-12-31	ja	focp-l-4.5	terminology, scenarios and structural parity	Removed the implication that all licensing is metered.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.1	terminology, scenarios and structural parity, branch choices and transitions	Clarified support from other departments and staffing gaps.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.2	terminology, scenarios and structural parity	Clarified policies vs guardrails and shift-left controls.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.3	terminology, scenarios and structural parity, branch choices and transitions	Clarified assessment scope, cadence and purpose.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.4	terminology, scenarios and structural parity	Reworded knowledge retention and contract exit.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.5	terminology, scenarios and structural parity, branch choices and transitions	Corrected enablement to practical adoption support. Checked the finance training branch.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.6	terminology, scenarios and structural parity, branch choices and transitions	Distinguished notification from ledger posting. Verified the 6100 code and net true-up.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.7	terminology, scenarios and structural parity	Clarified contract termination, data resolution and 900 seats vs 640 active users.
+Codex Japanese AI	2026-12-31	ja	focp-l-5.8	terminology, scenarios and structural parity	Aligned the federated accountability model with Q90 and checked portfolio risk.
+Codex Japanese AI	2026-12-31	ja	focp-q-0001	stem, option IDs, key c and explanation mapping	Operational model and shared culture, not billing software.
+Codex Japanese AI	2026-12-31	ja	focp-q-0002	stem, option IDs, key b and explanation mapping	Contribution margin and payment cost in comparable units.
+Codex Japanese AI	2026-12-31	ja	focp-q-0003	stem, option IDs, key d and explanation mapping	Collaboration needed for action on timely data.
+Codex Japanese AI	2026-12-31	ja	focp-q-0004	stem, option IDs, key a and explanation mapping	Lowest price alone is not a principle.
+Codex Japanese AI	2026-12-31	ja	focp-q-0005	stem, option IDs, key c and explanation mapping	One purchasing function with team-level responsibility.
+Codex Japanese AI	2026-12-31	ja	focp-q-0006	stem, option IDs, key b and explanation mapping	Timely visibility after a storage tier change.
+Codex Japanese AI	2026-12-31	ja	focp-q-0007	stem, option IDs, key d and explanation mapping	Sustainability is an allied role.
+Codex Japanese AI	2026-12-31	ja	focp-q-0008	stem, option IDs, key a and explanation mapping	IT asset management coordination.
+Codex Japanese AI	2026-12-31	ja	focp-q-0009	stem, option IDs, key c and explanation mapping	Combining roles does not remove collaboration.
+Codex Japanese AI	2026-12-31	ja	focp-q-0010	stem, option IDs, key b and explanation mapping	Allocation and publication fall under Inform.
+Codex Japanese AI	2026-12-31	ja	focp-q-0011	stem, option IDs, key d and explanation mapping	Procurement and leadership coordinate rate options.
+Codex Japanese AI	2026-12-31	ja	focp-q-0012	stem, option IDs, key a and explanation mapping	Operate implements selected changes.
+Codex Japanese AI	2026-12-31	ja	focp-q-0013	stem, option IDs, key b and explanation mapping	Walk maturity characteristics.
+Codex Japanese AI	2026-12-31	ja	focp-q-0014	stem, option IDs, key c and explanation mapping	Select capabilities by business value.
+Codex Japanese AI	2026-12-31	ja	focp-q-0015	stem, option IDs, key a and explanation mapping	Informed ignoring of a known edge case.
+Codex Japanese AI	2026-12-31	ja	focp-q-0016	stem, option IDs, key d and explanation mapping	A scope groups spending by decision context.
+Codex Japanese AI	2026-12-31	ja	focp-q-0017	stem, option IDs, key b and explanation mapping	Identify the outcome behind the question.
+Codex Japanese AI	2026-12-31	ja	focp-q-0018	stem, option IDs, key c and explanation mapping	Decision boundaries can cross accounts.
+Codex Japanese AI	2026-12-31	ja	focp-q-0019	stem, option IDs, key a and explanation mapping	Capacity planning for data center resources.
+Codex Japanese AI	2026-12-31	ja	focp-q-0020	stem, option IDs, key d and explanation mapping	Workload telemetry in data cloud costs.
+Codex Japanese AI	2026-12-31	ja	focp-q-0021	stem, option IDs, key b and explanation mapping	Methods vary by scope and category.
+Codex Japanese AI	2026-12-31	ja	focp-q-0022	stem, option IDs, key b and explanation mapping	AWS CUR provisional charges and restatement.
+Codex Japanese AI	2026-12-31	ja	focp-q-0023	stem, option IDs, key c and explanation mapping	Normalize cost dimensions across sources.
+Codex Japanese AI	2026-12-31	ja	focp-q-0024	stem, option IDs, key d and explanation mapping	Same key D and corrected monthly amortization vs balance.
+Codex Japanese AI	2026-12-31	ja	focp-q-0025	stem, option IDs, key a and explanation mapping	Require provisioning metadata with exceptions.
+Codex Japanese AI	2026-12-31	ja	focp-q-0026	stem, option IDs, key d and explanation mapping	Direct spend as a proportional proxy.
+Codex Japanese AI	2026-12-31	ja	focp-q-0027	stem, option IDs, key a and explanation mapping	Wholesale allocation of 33,600.
+Codex Japanese AI	2026-12-31	ja	focp-q-0028	stem, option IDs, key c and explanation mapping	Showback precedes reconciled chargeback.
+Codex Japanese AI	2026-12-31	ja	focp-q-0029	stem, option IDs, key b and explanation mapping	Report basis, currency, scope and refresh.
+Codex Japanese AI	2026-12-31	ja	focp-q-0030	stem, option IDs, key c and explanation mapping	Publish in existing team workflows.
+Codex Japanese AI	2026-12-31	ja	focp-q-0031	stem, option IDs, key a and explanation mapping	Mark incomplete and estimated periods.
+Codex Japanese AI	2026-12-31	ja	focp-q-0032	stem, option IDs, key d and explanation mapping	Document planned activity and notify stakeholders.
+Codex Japanese AI	2026-12-31	ja	focp-q-0033	stem, option IDs, key b and explanation mapping	Service-level detection vs aggregate spend.
+Codex Japanese AI	2026-12-31	ja	focp-q-0034	stem, option IDs, key c and explanation mapping	Persona and severity routing.
+Codex Japanese AI	2026-12-31	ja	focp-q-0035	stem, option IDs, key c and explanation mapping	Compare similar application patterns.
+Codex Japanese AI	2026-12-31	ja	focp-q-0036	stem, option IDs, key b and explanation mapping	Estimate range vs stakeholder forecast.
+Codex Japanese AI	2026-12-31	ja	focp-q-0037	stem, option IDs, key d and explanation mapping	Budget for trial-run costs.
+Codex Japanese AI	2026-12-31	ja	focp-q-0038	stem, option IDs, key a and explanation mapping	Forecast as an agreed spending expectation.
+Codex Japanese AI	2026-12-31	ja	focp-q-0039	stem, option IDs, key d and explanation mapping	Forecast drift compares versions.
+Codex Japanese AI	2026-12-31	ja	focp-q-0040	stem, option IDs, key b and explanation mapping	Usage error can cancel out in aggregate spend.
+Codex Japanese AI	2026-12-31	ja	focp-q-0041	stem, option IDs, key c and explanation mapping	Budget authority vs forecast expectations.
+Codex Japanese AI	2026-12-31	ja	focp-q-0042	stem, option IDs, key a and explanation mapping	Holdback is reserved for changes and overruns.
+Codex Japanese AI	2026-12-31	ja	focp-q-0043	stem, option IDs, key d and explanation mapping	Large underspend warrants review.
+Codex Japanese AI	2026-12-31	ja	focp-q-0044	stem, option IDs, key b and explanation mapping	Planned expense avoided vs an existing saving.
+Codex Japanese AI	2026-12-31	ja	focp-q-0045	stem, option IDs, key c and explanation mapping	Documented baseline and intervention.
+Codex Japanese AI	2026-12-31	ja	focp-q-0046	stem, option IDs, key a and explanation mapping	Protect commercially sensitive comparisons.
+Codex Japanese AI	2026-12-31	ja	focp-q-0047	stem, option IDs, key d and explanation mapping	Cost per case as a business metric.
+Codex Japanese AI	2026-12-31	ja	focp-q-0048	stem, option IDs, key b and explanation mapping	Transaction costs connect technical work to value.
+Codex Japanese AI	2026-12-31	ja	focp-q-0049	stem, option IDs, key a and explanation mapping	Shared and direct spending yield $0.04 per order.
+Codex Japanese AI	2026-12-31	ja	focp-q-0050	stem, option IDs, key c and explanation mapping	Planned outcomes against spending.
+Codex Japanese AI	2026-12-31	ja	focp-q-0051	stem, option IDs, key c and explanation mapping	Architecture and placement decision.
+Codex Japanese AI	2026-12-31	ja	focp-q-0052	stem, option IDs, key b and explanation mapping	Verify nonfunctional constraints first.
+Codex Japanese AI	2026-12-31	ja	focp-q-0053	stem, option IDs, key d and explanation mapping	Carry design assumptions into implementation.
+Codex Japanese AI	2026-12-31	ja	focp-q-0054	stem, option IDs, key a and explanation mapping	Spend-based commitment.
+Codex Japanese AI	2026-12-31	ja	focp-q-0055	stem, option IDs, key c and explanation mapping	600 divided by 700 is approximately 86 percent.
+Codex Japanese AI	2026-12-31	ja	focp-q-0056	stem, option IDs, key b and explanation mapping	Checkpoint before a possible interruption.
+Codex Japanese AI	2026-12-31	ja	focp-q-0057	stem, option IDs, key d and explanation mapping	Spot affects both workload and price.
+Codex Japanese AI	2026-12-31	ja	focp-q-0058	stem, option IDs, key b and explanation mapping	Unused storage as waste.
+Codex Japanese AI	2026-12-31	ja	focp-q-0059	stem, option IDs, key a and explanation mapping	Always-on translated as 常時. Usage window matches.
+Codex Japanese AI	2026-12-31	ja	focp-q-0060	stem, option IDs, key c and explanation mapping	Coordinate possible disruption during rightsizing.
+Codex Japanese AI	2026-12-31	ja	focp-q-0061	stem, option IDs, key d and explanation mapping	Unused hot-tier storage.
+Codex Japanese AI	2026-12-31	ja	focp-q-0062	stem, option IDs, key a and explanation mapping	Efficiency reduces cost and emissions.
+Codex Japanese AI	2026-12-31	ja	focp-q-0063	stem, option IDs, key c and explanation mapping	Reservation incentives vs capacity reduction.
+Codex Japanese AI	2026-12-31	ja	focp-q-0064	stem, option IDs, key b and explanation mapping	Use labeled estimates when coverage is incomplete.
+Codex Japanese AI	2026-12-31	ja	focp-q-0065	stem, option IDs, key d and explanation mapping	Over-deployment compliance risk.
+Codex Japanese AI	2026-12-31	ja	focp-q-0066	stem, option IDs, key a and explanation mapping	Check existing BYOL rights.
+Codex Japanese AI	2026-12-31	ja	focp-q-0067	stem, option IDs, key c and explanation mapping	Validated renewal demand and alternatives.
+Codex Japanese AI	2026-12-31	ja	focp-q-0068	stem, option IDs, key c and explanation mapping	Team membership follows function.
+Codex Japanese AI	2026-12-31	ja	focp-q-0069	stem, option IDs, key a and explanation mapping	Decision and advisory roles documented.
+Codex Japanese AI	2026-12-31	ja	focp-q-0070	stem, option IDs, key d and explanation mapping	Repeat adoption for a new group.
+Codex Japanese AI	2026-12-31	ja	focp-q-0071	stem, option IDs, key b and explanation mapping	Template rules prevent non-compliant choices.
+Codex Japanese AI	2026-12-31	ja	focp-q-0072	stem, option IDs, key c and explanation mapping	Automation with notification and exception handling.
+Codex Japanese AI	2026-12-31	ja	focp-q-0073	stem, option IDs, key a and explanation mapping	Planning risk from forecast differences.
+Codex Japanese AI	2026-12-31	ja	focp-q-0074	stem, option IDs, key d and explanation mapping	Start assessment with the core team.
+Codex Japanese AI	2026-12-31	ja	focp-q-0075	stem, option IDs, key b and explanation mapping	Train assessors in both groups.
+Codex Japanese AI	2026-12-31	ja	focp-q-0076	stem, option IDs, key c and explanation mapping	Protect candid maturity dialogue.
+Codex Japanese AI	2026-12-31	ja	focp-q-0077	stem, option IDs, key a and explanation mapping	Professional service delivered externally.
+Codex Japanese AI	2026-12-31	ja	focp-q-0078	stem, option IDs, key d and explanation mapping	Inventory existing capabilities before buying.
+Codex Japanese AI	2026-12-31	ja	focp-q-0079	stem, option IDs, key b and explanation mapping	Knowledge transfer before contract close.
+Codex Japanese AI	2026-12-31	ja	focp-q-0080	stem, option IDs, key c and explanation mapping	Training needs by persona and team.
+Codex Japanese AI	2026-12-31	ja	focp-q-0081	stem, option IDs, key a and explanation mapping	Team-local enablement at Crawl.
+Codex Japanese AI	2026-12-31	ja	focp-q-0082	stem, option IDs, key d and explanation mapping	Participation vs courses offered.
+Codex Japanese AI	2026-12-31	ja	focp-q-0083	stem, option IDs, key b and explanation mapping	Informing a team vs formally posting costs.
+Codex Japanese AI	2026-12-31	ja	focp-q-0084	stem, option IDs, key c and explanation mapping	Estimate then true up after invoice.
+Codex Japanese AI	2026-12-31	ja	focp-q-0085	stem, option IDs, key d and explanation mapping	Journal ratio 90 percent and 20,000 discrepancy.
+Codex Japanese AI	2026-12-31	ja	focp-q-0086	stem, option IDs, key a and explanation mapping	Coordinating with SAM.
+Codex Japanese AI	2026-12-31	ja	focp-q-0087	stem, option IDs, key b and explanation mapping	Software asset team included before budgeting.
+Codex Japanese AI	2026-12-31	ja	focp-q-0088	stem, option IDs, key c and explanation mapping	Assign responsibilities when signing.
+Codex Japanese AI	2026-12-31	ja	focp-q-0089	stem, option IDs, key d and explanation mapping	Executive sponsor and partnering team.
+Codex Japanese AI	2026-12-31	ja	focp-q-0090	stem, option IDs, key a and explanation mapping	Federated accountability translated consistently.
+Codex Japanese AI	2026-12-31	ja	focp-q-0091	stem, option IDs, key b and explanation mapping	Manage overlapping obligations as a portfolio.
+Codex Japanese AI	2026-12-31	ja	project-1	task inputs, options and linked question	Provisioning ownership and exception handling.
+Codex Japanese AI	2026-12-31	ja	project-2	task inputs, options and linked question	Detect service spikes within aggregate account totals.
+Codex Japanese AI	2026-12-31	ja	project-3	task inputs, options and linked question	Usage forecast by SKU. Corrected explanation of offsetting errors.
+Codex Japanese AI	2026-12-31	ja	project-4	task inputs, options and linked question	Verified utilization and checkpoint choice.
+Codex Japanese AI	2026-12-31	ja	project-5	task inputs, options and linked question	Verified accrual, reconciliation and 90 percent recharge.
+Codex Japanese AI	2026-12-31	ja	project-6	task inputs, options and linked question	Verified visible allocation inputs, unused hours, portfolio obligations and per-token units.

@@ -34,10 +34,6 @@ sources:
   - finops enables rather than polices
   - embed cost and value decisions into existing performance and governance structures
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

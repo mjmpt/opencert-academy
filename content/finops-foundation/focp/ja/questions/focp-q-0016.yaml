@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: フレームワークは FinOps スコープを、プロダクト、コスト センター、環境などのビジネスの構成要素に沿って、技術カテゴリをまたいで区切られた支出のセグメントであり、FinOps の適用を導くものと定義しています。それは判断の文脈と利害関係者の共有の参照点を確立します。
+  correct: "まずチームが何を決めたいのかを確認します。たとえばプロダクト責任者は、複数のサブスクリプションと SaaS 契約にまたがる製品の総費用を知りたいかもしれません。コスト センターや環境を基準にして、スコープに含める支出を決めることもできます。"
   wrong:
     a: サブスクリプションはインフラの境界です。フレームワークは、スコープがインフラの境界ではなく判断の文脈を反映すると述べています。
     b: スコープは常に相互排他ではありません。異なるビジネス成果が当てはまるとき、技術の使用量は複数のスコープに含まれることがあります。
@@ -40,10 +40,6 @@ sources:
   expect:
   - a finops scope is a defined segment of spending across technology categories
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

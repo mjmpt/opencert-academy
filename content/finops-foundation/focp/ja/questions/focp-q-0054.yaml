@@ -24,7 +24,7 @@ explanation:
   correct: "フレームワークは、支出ベースのコミットメント割引を主に Savings Plans、リソースベースのコミットメント割引を主に Reserved Instances と Committed Use Discounts と説明しています。Savings Plan は支出額をコミットし、対象使用量の範囲をカバーできます。"
   wrong:
     b: "Reserved Instance はリソースベースです。リソース構成を名指しするので、フレームワークは Reserved Instances をリソースベースのコミットメント割引に挙げています。"
-    c: "Committed Use Discount もリソースベースです。支出額ではなく、コミットメント条件の範囲内で一致するリソース使用量をカバーします。"
+    c: "この選択肢ではリソース構成を固定しているので、リソースベースの契約です。製品名だけでは判断できないため、契約の対象が支出額かリソース量かを確認します。"
     d: "Spot 容量はコミットメント割引ではありません。プロバイダーが回収できる、割引料金で提供される余剰容量です。"
 sources:
 - url: https://www.finops.org/framework/capabilities/rate-optimization/
@@ -34,10 +34,6 @@ sources:
   - "spend-based commitment discounts and resource-based commitment discounts are the most popular rate optimizations"
   - "commitment discounts are not resources"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

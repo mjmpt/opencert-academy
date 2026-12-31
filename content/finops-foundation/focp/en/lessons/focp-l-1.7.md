@@ -23,9 +23,9 @@ sources:
       - "a scope may span multiple products, cost centers, or environments"
       - "scopes reflect decision context, not infrastructure boundaries"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Five bills, one question
@@ -36,7 +36,7 @@ Ashgrove University spends on five things in the same month: a public cloud acco
 
 ## What makes a technology category different
 
-Technology categories represent types of technology through which organizations consume and spend on IT resources and services, each with its own procurement models, pricing constructs, cost visibility characteristics, and operational dynamics that shape how FinOps is applied. Each technology category page on the framework describes considerations for defining FinOps scopes, explains how FinOps capabilities support key activities, how FinOps personas are involved, which KPIs and metrics help measure success, and how billing and usage data from each category can be unified using FOCUS.
+A technology category tells you what the organization buys and how it consumes it. Compare a software seat renewed each year with an hour of rented compute. The buyer, the evidence of use and the next opportunity to change the bill can all differ. For each category, check the Foundation's guidance on scope, the people and capabilities involved, useful metrics and the way FOCUS can bring the relevant billing and usage records together.
 
 The category is not a taxonomy exercise. It tells you which capabilities do the heavy lifting and which persona you need in the room. A university that runs one process for all five will spend its effort on rightsizing server instances while a seat-based contract quietly renews 400 unused licences.
 
@@ -44,17 +44,17 @@ The category is not a taxonomy exercise. It tells you which capabilities do the 
 
 The framework currently names five: public cloud, SaaS, data center, data cloud platforms, and AI. Each has a one-line purpose that tells you where the value sits.
 
-- **Public cloud.** Managing and optimizing cloud-based consumption in support of business outcomes such as cost efficiency, scalability, and delivery velocity. Capabilities are applied to cloud usage to enable informed decisions, shared accountability, and continuous alignment between cloud investment and business value.
-- **SaaS.** Governing and optimizing managed software spending to support organizational value creation. Capabilities are applied to SaaS usage data to improve visibility, strengthen accountability, and enable data-driven decisions across decentralized purchasing models.
-- **Data center.** Improving visibility and decision-making for on-premises infrastructure investments. Capabilities are applied to data center usage and costs to support planning, allocation, and optimization decisions that align capacity, consumption, and business demand.
-- **Data cloud platforms.** Governing and optimizing consumption-based data and analytics spend. Capabilities are applied to workload telemetry (queries, jobs, pipelines, and platform metadata) to improve visibility, strengthen accountability across shared compute, and enable data-driven decisions.
-- **AI.** Addressing the cost complexity, faster development cycle, spend unpredictability, and the need for a greater degree of policy and governance to support innovation. Capabilities are applied through allocation, forecasting, and optimization decisions that align consumption, investment, and business value.
+- **Public cloud.** Check the peak load before downsizing a service. Compare the change in hourly cost with response time and the capacity available for the next release.
+- **SaaS.** Reconcile seats assigned by each department with recent activity. Ask owners which seats they can release before agreeing to another year of fees.
+- **Data center.** Compare available rack space, power and server capacity with projected demand before authorizing a hardware refresh. Check which products will use the additional capacity.
+- **Data cloud platforms.** Link a costly query to the job that launched it and the team that owns the pipeline. Query logs and platform metadata help divide a shared compute bill.
+- **AI.** Compare the cost of a successful result at a specified quality level across models. Monitor changes in demand and set a spending limit for experiments before enabling a new feature.
 
 | Category | How it is bought | The visibility problem | Where the effort lands |
 |---|---|---|---|
 | Public cloud | On-demand consumption with optional commitments | Thousands of small lines, changing hourly, discount mechanics | Allocation, rightsizing, commitment coverage |
-| SaaS | Subscription, often per seat, often by department | Purchases happen outside IT, usage is not billed | Seat utilization, renewals, vendor rationalization |
-| Data center | Capital purchase and depreciation | Cost is fixed and allocated, not metered | Capacity planning, allocation of shared hosts, refresh timing |
+| SaaS | Subscription, often per seat, often by department | A seat invoice may omit usage, while some plans bill by consumption | Seat utilization, renewals, vendor rationalization |
+| Data center | Capital purchase and depreciation | Depreciation is allocated, while power may be metered | Capacity planning, allocation of shared hosts, refresh timing |
 | Data cloud platforms | Consumption of compute and storage for analytics | Shared compute, cost driven by queries and jobs | Workload telemetry, chargeback to consumers |
 | AI | Tokens, endpoints, or managed inference | Usage is new, variable, and hard to predict | Forecasting, governance, allocation of experimentation |
 
@@ -73,7 +73,7 @@ ai                  6,400       tokens, variable    is the monthly growth from e
 
 The AI line is the smallest at 6,400 and the only one that moved 40 percent month over month. The data center line is the largest single block that nobody can reduce this quarter, because the hardware is owned and depreciating. The SaaS line hides 400 unused seats, which is a renewal decision, not a technical one. The public cloud line has an allocation gap. The data cloud line can be traced to individual queries, which makes it the most actionable of the five.
 
-Four different first questions, one dashboard. That is the practical case for categories: the numbers can be added, but the decisions cannot.
+Five different first questions, one dashboard. That is the practical case for categories: the numbers can be added, but the decisions cannot.
 
 ## One framework, several shapes
 
@@ -81,11 +81,11 @@ The same capabilities appear in every category with different inputs. Data inges
 
 Two framework ideas tie the categories together. The first is FOCUS, which the technology categories page points to as the way billing and usage data from each category can be unified. Normalized columns let one report compare a cloud line with a SaaS line without a spreadsheet of manual mappings. The second is the principle about the variable cost model: an increasing share of every category is becoming consumption-based, granular, and more variable, so the skills built on cloud transfer to SaaS, data cloud platforms, and AI.
 
-Scopes matter here as well. A scope may span multiple products, cost centers, or environments, and the framework states that scopes reflect decision context, not infrastructure boundaries. Ashgrove's advising assistant is billed through AI inference, a data cloud job, and a SaaS feature. A scope built around the advising investment crosses all three categories; a scope built around the public cloud account sees one third of it.
+Scopes matter here as well. A scope may span multiple products, cost centers, or environments, and the framework states that scopes reflect decision context, not infrastructure boundaries. Ashgrove's advising assistant is billed through AI inference, a data cloud job, and a SaaS feature. A scope built around the advising investment crosses all three categories; a scope built around the public cloud account may miss the other two sources of charges.
 
 :::exam-lens Which category, which buying model
 
-The objective tests whether you can describe each technology category and match it to its procurement and visibility characteristics. The common errors are assuming FinOps applies to public cloud only, treating data center cost as metered consumption when the framework describes it as on-premises investment, and describing SaaS as a consumption model when the page highlights decentralized purchasing. Expect a question on the AI category where the distinguishing features are cost complexity, a faster development cycle, spend unpredictability, and the need for policy and governance. Expect another on data cloud platforms where workload telemetry is the input that matters. If an option says every category needs the same optimization tactic, it ignores the differences the framework is built on.
+First identify the buying model in the case. A seat subscription may hide unused seats, while a consumption-based SaaS plan calls for usage records. A data center has capital and operating costs, including variable power costs. For a data cloud platform, use job and query telemetry to trace shared compute. For AI, check whether demand is experimental or in production, how consumption is priced, and who can approve an increase. A category suggests what to investigate. The contract and the workload determine the decision.
 
 :::
 

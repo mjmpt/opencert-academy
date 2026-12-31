@@ -21,11 +21,11 @@ options:
 answer:
 - d
 explanation:
-  correct: The framework states that the guidance is intended for executive leaders, typically one level below C-level (VP, SVP or EVP), who shape and sponsor the FinOps practice, and also for FinOps teams partnering with those leaders to support alignment through decision support, shared accountability and business-relevant measures.
+  correct: "The sponsor sets priorities for FinOps and is often a VP, SVP or EVP reporting to a C-level executive. The guidance also addresses the FinOps team that helps the sponsor evaluate investments, agree on responsibilities and track business results."
   wrong:
-    a: The framework places the audience one level below C-level, at VP, SVP or EVP, rather than at the C-suite itself. The distinction is stated directly in the definition.
+    a: "The audience includes sponsors of the practice and their FinOps partners. Focusing only on the C-suite officials who approve budgets misses both the typical sponsor level and the partner teams."
     b: Engineering managers own accounts and act on usage, but this capability is about connecting spend to business strategy at the executive level.
-    c: Procurement is an allied persona for licensing and contracts. It is not the audience named for executive strategy alignment.
+    c: "Procurement is a core persona that can help negotiate contracts. This guidance is aimed at the leaders who sponsor FinOps and the teams that help them connect technology investment to strategy."
 sources:
 - url: https://www.finops.org/framework/capabilities/executive-strategy-alignment/
   title: Executive Strategy Alignment (FinOps Foundation)
@@ -33,11 +33,13 @@ sources:
   expect:
   - typically one level below c-level
   - executive strategy alignment connects technology-related spend, usage and adoption
+- url: https://www.finops.org/framework/personas/
+  title: FinOps Personas (FinOps Foundation)
+  checked: '2026-12-31'
+  expect:
+  - these core personas provide
+  - responsible for procuring technology across technology categories
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

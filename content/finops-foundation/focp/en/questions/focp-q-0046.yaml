@@ -34,10 +34,6 @@ sources:
   - "external benchmarking should be performed carefully to protect pricing, usage, and other commercially sensitive information"
   - "state of finops data can provide useful insights"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

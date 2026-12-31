@@ -11,7 +11,7 @@ scenario: 月の 2 日に、プロバイダーのエクスポートは前月の�
 question: レポートはその期間をどう扱うべきですか。
 options:
 - id: a
-  text: その期間を不完全としてフラグを立て、欠けた日を見積りとして印を付け、原因を記す。
+  text: "未着の日付と遅延の理由を明記し、補完した値があれば見積りと表示する。"
 - id: b
   text: データが届くまでレポート全体を保留し、今月は何も公開しない。
 - id: c
@@ -21,9 +21,9 @@ options:
 answer:
 - a
 explanation:
-  correct: フレームワークは、レポートが古くなった期間や不完全な期間にフラグを立てること、実際の値、見積り、予測値を区別することを期待しています。また、データの遅れや不完全さ、あるいはコスト基準の不一致による差異が意思決定者に届く前に識別されることも期待しています。2 日分をラベル付けすれば、レポートは有用なままで、データの隙間が成果として提示されるのを防げます。
+  correct: "未着のデータがあるため、欠損期間と原因を示し、補完した見積額を実績と区別します。データがそろったら傾向を再確認します。現時点では 12 パーセントの減少を最適化の成果とは断定できません。"
   wrong:
-    b: 何も公開しないのは、データ取り込みの問題をビジネスに輸出することです。フレームワークはレポートが注意書きを運ぶことを求め、消えることを求めていません。
+    b: "欠損期間を明記すれば、未着分を照合している間も、データがそろった部分を判断に使えます。"
     c: ラベルのない補完は見積りを実際の値として提示し、フレームワークの指標が防ごうとしている失敗です。
     d: トレンドを隠すと読者が必要とする証拠が消えます。隙間は隠すのではなく印を付けるべきです。
 sources:
@@ -34,10 +34,6 @@ sources:
   - reports flag stale or incomplete periods
   - variances caused by late or incomplete data, or by mismatched cost bases, are identified before they reach decision-makers
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

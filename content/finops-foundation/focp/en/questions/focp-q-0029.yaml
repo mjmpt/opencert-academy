@@ -34,10 +34,6 @@ sources:
   - reports state their data boundary, currency, cost basis, and last successful refresh
   - distinguish actual, estimated, and forecast values
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

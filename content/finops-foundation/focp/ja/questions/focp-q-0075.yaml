@@ -7,13 +7,13 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: ja
-scenario: "分散したメディア企業は、中核チームと四半期ごとに FinOps アセスメントを 1 年間続けています。事業部の評価は中央チームが時々行い、結果はスプレッドシートに保存され、アセスメントは 1 人がすべて実施しています。チームはこのケイパビリティで run レベルに達したいと考えています。"
+scenario: "複数拠点を持つメディア企業が 1 年間、中核チームを対象に四半期ごとの FinOps 評価を行いました。事業部の評価は中央チームが不定期に行い、結果をスプレッドシートに保存しています。評価の担当者は全社で 1 人です。このケイパビリティを Run 段階に引き上げたいと考えています。"
 question: "run レベルの説明に最も合う変更の組はどれですか。"
 options:
 - id: a
   text: "年次のアセスメントに移り、都合のよい形式で手作業で文書化します。"
 - id: b
-  text: "両方の場所で評価者を訓練し、チャンピオンが事業部を定期的に評価し、中央リポジトリを維持します。"
+  text: "中核チームと各事業部で評価者を育成し、各事業部の推進担当者が定期的に評価し、結果を一元管理します。"
 - id: c
   text: "アセスメントを、グループ全体の 22 のケイパビリティすべてのアンケートに置き換えます。"
 - id: d
@@ -35,10 +35,6 @@ sources:
   - "finops assessments are completed in the business units by a dedicated finops champions on a regular cadence"
   - "there is a central repository of past finops assessments"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

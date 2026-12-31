@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: ja
 scenario: Northwind は共有のコンテナ プラットフォームのコストを 3 つのビジネス ユニットに配賦したいと考えています。ポッド単位の計測使用量データはまだありませんが、ビジネス ユニットごとの直接支出は毎月報告され、その合計は信頼されています。
-question: Northwind がすでに持っているデータから作れ、共有コストの合計で検証できる方法はどれですか。
+question: "各部門は直接支出の違いを毎月の配賦に反映することで合意しました。既存のレポートを使い、配賦額の合計を共有コストと一致させる方法はどれですか。"
 options:
 - id: a
   text: ビジネス ユニットごとに計測したポッド消費量を使う使用量ベースの分割。
@@ -21,10 +21,10 @@ options:
 answer:
 - d
 explanation:
-  correct: フレームワークは比例分割を共有コストのサポートされる方法として挙げており、ここではドライバーがすでに存在して毎月報告されています。各ユニットの直接支出の取り分を直接支出の合計で割り、共有コストを掛ければ、按分が共有コストの合計に等しいかを確認して検証できる分割になります。
+  correct: "各部門の直接支出を 3 部門の直接支出の合計で割り、その比率に共有コストを掛けます。3 部門の比率の合計は 1 なので、端数処理前の配賦額の合計は共有コストに一致します。"
   wrong:
     a: 使用量ベースの分割にはリソース レベルの計測が必要です。フレームワークはこの方法を追加のデータと取り込みの作業に結び付けているので、現在のレポートからは作れません。
-    b: 均等分割は可能ですが、すでに利用可能で信頼されているドライバーを無視するので、最大の消費者のコストを減らして他へ移します。
+    b: "均等配賦でも合計は一致しますが、直接支出が変動しても各部門の負担は 3 分の 1 ずつです。合意した条件を満たしません。"
     c: 固定額はサポートされる方法ですが、交渉が必要で、使用量の増加に合わせてずれます。Northwind がすでに持っているデータから導かれるものではありません。
 sources:
 - url: https://www.finops.org/framework/capabilities/allocation/
@@ -34,10 +34,6 @@ sources:
   - allocation of shared costs can be performed in a variety of ways including fixed allocations
   - proportional or by using proxy metrics to determine a variable proportion
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

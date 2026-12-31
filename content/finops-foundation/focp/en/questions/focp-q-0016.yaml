@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: The framework defines a FinOps scope as a defined segment of spending across technology categories, aligned to business constructs such as product, cost center, or environment, that guides the application of FinOps. It establishes the decision context and a shared reference for stakeholders.
+  correct: "Start with the decision the team needs to make. A product owner might need all costs for a product across several subscriptions and SaaS contracts. A cost center or environment can also define the spending that belongs in a scope."
   wrong:
     a: A subscription is an infrastructure boundary. The framework states that scopes reflect decision context, not infrastructure boundaries.
     b: Scopes are not always mutually exclusive. Technology usage may sit in more than one scope when different business outcomes apply.
@@ -40,10 +40,6 @@ sources:
   expect:
   - a finops scope is a defined segment of spending across technology categories
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

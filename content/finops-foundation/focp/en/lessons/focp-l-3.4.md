@@ -21,9 +21,9 @@ sources:
     expect:
       - "perform benchmarking across teams, business units and with other organizations"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Two questions in one meeting
@@ -38,7 +38,7 @@ A workable set has four properties. It reflects the organization's priorities ac
 
 The framework also asks for a governance method to review and update KPIs and benchmarks over time, so they remain relevant as priorities change. A KPI that nobody has revisited since the migration finished is a museum piece.
 
-:::warning The wrong denominator problem
+:::warning The same KPI with different costs included
 The hospital's peer comparison fails before it starts if the two organizations define cost per bed differently: one includes the imaging platform and the electronic records licence, the other excludes both. The framework's emphasis on consistent definition is the practical warning. Before accepting an external benchmark, ask what is inside the numerator, what is inside the denominator, and which scopes and technology categories are covered. If the answers differ, you have a conversation topic, not a target.
 :::
 
@@ -54,13 +54,13 @@ Benchmarking compares KPIs in two directions. Internal benchmarking compares dif
 | How it starts | Clear definition of benchmarked KPIs, transparent goals, accurate reporting, supportive leadership | Trusted channels such as the FinOps Foundation community and peer groups |
 | Typical maturity signal | Teams self-serve their own comparison data | Organization participates in and contributes to industry programs |
 
-The framework is direct about the risk on the external side: external benchmarking should be performed carefully to protect pricing, usage and other commercially sensitive information, because many organizations are reluctant to share detailed information publicly. It points to the FinOps Foundation community, State of FinOps data, and aggregated or summary information from analysts and service providers as sources. It also advises that KPI and benchmarking work should be one component of a broader approach to assessing technology value, not the sole mechanism, and that perfect information is rarely available.
+Before sending data to a peer, check what the comparison actually needs. An exact unit rate can disclose a negotiated discount. A usage chart can expose a launch date. Consider aggregated results from the State of FinOps survey, the Foundation community or analysts and providers instead. Document how the comparison group differs from your own organization. Use the resulting benchmark alongside internal trends and service outcomes when deciding where to investigate.
 
 Internal programs can be strengthened with gamification or incentive programs that encourage and reward the desired behaviors. The framework treats that as a legitimate design choice, not a gimmick, because internal comparison changes behavior only when teams believe the numbers are fair and the goals are visible.
 
 ## Avoidance, savings and cost reduction
 
-This is the part of the capability the exam tests hardest. The framework's own wording: "cost avoidance is future expenditure prevented, not a reduction from the existing run rate (that is cost savings)". A credible claim needs a documented counterfactual baseline, consistent demand and service assumptions, intervention evidence, a defined time horizon, and post-action validation. At crawl maturity, avoidance claims are asserted without a documented baseline or counterfactual. At walk, a baseline and counterfactual are documented before an intervention is credited with avoided cost. At run, baselines and counterfactuals are validated against post-action outcomes as a standard step, with variance feeding future estimating standards.
+A saving reduces what you already pay. Avoidance prevents a future increase. To support an avoidance claim, write down what the service would have cost without the change, over which period and for what level of demand and service. Record what the team changed. After rollout, compare the observed cost with that alternative under comparable conditions. At Crawl, a team may report a benefit with no baseline. At Walk, it documents the alternative before claiming credit. At Run, it routinely tests the alternative against actual results and feeds any discrepancies into future estimates.
 
 A small worked example makes the distinction concrete. A platform team had approval to add 40 virtual machines at $0.12 per hour for a planned expansion. The expansion was cancelled and the capacity need was met by rightsizing existing workloads instead.
 

@@ -13,7 +13,7 @@ options:
 - id: a
   text: "Forecast drift rate, because it compares the current model with the previous version for the same scope"
 - id: b
-  text: "Forecast accuracy rate (usage) by service or SKU, because spend accuracy nets price and mix"
+  text: "Forecast accuracy rate (usage) by service or SKU, because errors can cancel out in total spend"
 - id: c
   text: "Forecast accuracy rate (spend), because it is the only measure built on actual billing data"
 - id: d
@@ -34,10 +34,6 @@ sources:
   - "forecast accuracy rate (usage)"
   - "compares forecasted vs. actual cloud usage"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

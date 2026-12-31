@@ -34,10 +34,6 @@ sources:
   - define and document training or enablement needs by persona
   - training, skill development, and practical activities that enable teams
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

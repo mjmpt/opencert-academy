@@ -34,10 +34,6 @@ sources:
   - alerting and thresholds set differently for different personas and levels of responsibility
   - alerts of an appropriate scale or urgency can integrate to event management or ticketing systems
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

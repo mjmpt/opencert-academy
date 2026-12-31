@@ -22,9 +22,9 @@ sources:
     expect:
       - "the fourth describes the activities required to make the finops practice, itself, successful"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Contoso Logistics: three audit findings and a wiki page
@@ -33,13 +33,13 @@ An internal audit of Contoso Logistics software and cloud spend returned three f
 
 ## Three words that are not synonyms
 
-The framework treats governance, policy and risk as related but distinct, and the exam expects you to keep them apart.
+The framework treats governance, policy and risk as related but distinct, and each serves a different purpose.
 
-Governance is the set of mechanisms (bodies, processes, accountabilities, and controls) through which an organization evaluates options, sets direction, and monitors performance and compliance against agreed objectives. In enterprise contexts it often maps to frameworks such as COBIT, maintained by ISACA, which treats governance as a board level responsibility distinct from day to day management. A FinOps practitioner does not own that structure. The practitioner needs to know where technology governance authority sits and make the FinOps work visibly connect to it.
+Governance answers who sets direction and who checks whether the organization follows it. A steering group might set a tolerance for unassigned spend, give platform owners authority to enforce it and review exceptions each month. The group needs evidence of the outcome and a way to intervene if the control fails.
 
-Policy translates governance direction into actionable, authoritative statements that guide behavior. A good policy is specific enough to be useful, proportionate in the cost it imposes relative to the risk it addresses, and backed by genuine organizational authority. Policies that are poorly scoped, unenforced or disconnected from governance bodies produce compliance theater rather than real control. That sentence describes the Contoso wiki exactly.
+Policy tells the people doing the work what they must do. For example, require an owner on every new account and name the role that can authorize a temporary exception. Make the rule easy to test and keep the burden of enforcing it in proportion to the harm it prevents.
 
-Risk management is the practice of identifying, assessing, and responding to the risks that technology use creates or remediates. The FinOps team is not the sole owner of risk management, but it has a clear role in surfacing and contextualizing technology risk and checking that governance and policy structures address it.
+Risk management asks what could go wrong, how likely it is and how the organization should respond. A FinOps analyst can quantify the exposure from accounts without owners and report it to the person authorized to accept or reduce that risk. Other teams may own the technical control or the business consequence.
 
 ## What a policy statement has to contain
 
@@ -47,9 +47,10 @@ Contoso's wiki sentence said that idle volumes should be removed. A policy with 
 
 ```yaml
 policy: idle-volume-decommission
-scope: all cloud accounts, all technology categories
-trigger: storage volume below 1 percent average utilization for 30 days
-default_action: notify owning team, then delete on the next scheduled run
+scope: managed cloud storage volumes
+trigger: detached volume with no reads or writes for 30 days
+default_action: notify the owner and queue a decommission review
+release_condition: owner approval, recovery verified, retention expired and no legal hold
 exception_path: retention justification form, reviewed by the service owner
 owner: platform engineering lead
 review: quarterly, with the exception log
@@ -66,7 +67,7 @@ Governance brings policy to life through three mechanisms. They differ in how mu
 |---|---|---|---|
 | Guidelines | Advisory best practice approaches and recommended methods | A design checklist that suggests a cheaper storage tier | No |
 | Guardrails | Formal processes, architectural controls and structural constraints | A provisioning template that only offers approved instance families | Partly, for the options it excludes |
-| Automation | Policy compliance encoded in systems and processes | A scheduled job that flags and then deletes unused volumes | Yes, except for exceptions |
+| Automation | Policy checks implemented in systems | A scheduled job notifies owners and opens a review ticket for idle volumes | The check runs automatically. The reviewer decides on disposal. |
 
 Guidelines are most useful where the right approach varies by context, because they leave the decision with the engineer. Guardrails define mandatory pathways and reduce the need for human judgment on lower value decisions by removing non-compliant options from consideration. Automation removes the dependency on individual knowledge or behavior. The framework is explicit that as a FinOps practice matures, the proportion of governance implemented through automation should increase.
 
@@ -80,7 +81,7 @@ At crawl, policy is documented and staff are informed, but enforcement is a manu
 
 ## The risk categories a practitioner is expected to recognize
 
-The framework lists a wide set, and questions often describe a situation and ask which category it belongs to. Financial risk is spend that exceeds budgeted authority. Forecasting and planning risk is variance large enough to undermine budgeting or capacity planning. Governance and control risk covers shadow IT and unauthorized procurement. Compliance risk is failure to meet regulatory, audit or certification requirements. Contractual and vendor risk covers obligations in cloud, SaaS or third party contracts and exposure from poorly monitored commitments. Business alignment risk is investment that does not support stated strategy. Operational risk covers decisions that compromise performance, reliability or scalability. Security risk is technology used inconsistently with the security posture. Cultural risk is an organization unable to adapt. Reputational risk is harm to standing with the public, regulators or stakeholders. Decision transparency risk is missing visibility into plans, spend or commitments.
+Classify the risk by the consequence it has for the organization. Financial risk is spend that exceeds budgeted authority. Forecasting and planning risk is variance large enough to undermine budgeting or capacity planning. Governance and control risk covers shadow IT and unauthorized procurement. Compliance risk is failure to meet regulatory, audit or certification requirements. Contractual and vendor risk covers obligations in cloud, SaaS or third party contracts and exposure from poorly monitored commitments. Business alignment risk is investment that does not support stated strategy. Operational risk covers decisions that compromise performance, reliability or scalability. Security risk is technology used inconsistently with the security posture. Cultural risk is an organization unable to adapt. Reputational risk is harm to standing with the public, regulators or stakeholders. Decision transparency risk is missing visibility into plans, spend or commitments.
 
 Thresholds and tolerance levels are defined in collaboration with finance, leadership and other FinOps personas, so that everyone knows when a risk needs escalation, remediation or acceptance. The capability also asks for a continuous monitoring and review process that tracks emerging risks and evaluates whether existing controls still work.
 

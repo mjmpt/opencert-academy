@@ -34,10 +34,6 @@ sources:
   - implementing changes identified in the optimize phase to improve the state of the technology estate
   - finops practitioners cycle through the inform, optimize, and operate phases rapidly
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: "The framework states that forecasting is a promise by the engineering and product owners to deliver some amount of value for some amount of spending, while budgeting is the organization's commitment to those owners to fund them at a certain level. The forecast is the owner's promise; the budget is the funding answer."
+  correct: "The payments forecast describes what engineering and product owners expect to spend and the value they plan to deliver. The approved budget tells the named owner how much funding the organization has committed to that work."
   wrong:
     a: "This swaps the two. The funding commitment is the budget, and the promise about spending and value is the forecast."
     b: "The framework treats them as separate capabilities with different owners and different purposes, not as two versions of the same number."
@@ -34,10 +34,6 @@ sources:
   - "while forecasting is a promise by the engineering and product owners to deliver some amount of value"
   - "commitment to those engineering or product owners to fund them at a certain level"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

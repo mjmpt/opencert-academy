@@ -15,7 +15,7 @@ options:
 - id: b
   text: ダッシュボードへのアクセスを財務に限定し、エンジニアリングの依頼はすべて財務を通す。
 - id: c
-  text: コスト指標を、エンジニアリングがすでに使っているダッシュボードとワーク キューへ、キュレーションされたデータセットの上でプッシュする。
+  text: "整備済みのデータセットから、エンジニアが普段使うダッシュボードや作業キューにコスト指標を配信する。"
 - id: d
   text: アナリストが週ごとに 5 つの問いへ速く答えられるよう、中央ダッシュボードにフィルタを増やす。
 answer:
@@ -23,7 +23,7 @@ answer:
 explanation:
   correct: フレームワークは成熟したレポートを、分析結果がエンジニアリング チームの使うダッシュボードとワーク キューにプッシュされることとして説明し、成功をセルフサービスと調査時間の短縮で測ります。数字を仕事が起きる場所に置くことが変化で、キュレーションされたデータセットがセルフサービスを安全にします。
   wrong:
-    a: 会議は問いを移しますが、データは移しません。アナリストは今も答え、しかも部屋で答えます。
+    a: "月次会議を設けても、日々の業務で使う画面に必要なデータが届かない状況は変わりません。"
     b: エンジニアリングの依頼を財務経由にすると、現在のボトルネックに 1 段階が加わり、回答がさらに遅れます。
     d: 同じ 5 つの問いへの回答が速くなっても、アナリストが届ける仕組みのままです。それが crawl のパターンです。
 sources:
@@ -34,10 +34,6 @@ sources:
   - analytics results are pushed into dashboards and work queues used by engineering teams
   - most (if not all) teams find value in self-service reporting and analytics
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

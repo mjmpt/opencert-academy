@@ -34,10 +34,6 @@ sources:
   - analytics results are pushed into dashboards and work queues used by engineering teams
   - most (if not all) teams find value in self-service reporting and analytics
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

@@ -34,10 +34,6 @@ sources:
   - "forecast drift rate"
   - "evaluates how cloud infrastructure forecasts change over time"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

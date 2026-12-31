@@ -23,9 +23,9 @@ sources:
       - "principles teams need to collaborate business value drives technology decisions"
       - "the framework is flexible and non-prescriptive"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Two proposals in one steering meeting
@@ -68,7 +68,7 @@ What it rules out: perfect data delivered too late. A quarterly reconciliation i
 
 ### FinOps should be enabled centrally
 
-A centralized FinOps function encourages, evangelizes, and enables best practices in a shared accountability model. Executive communication and alignment between business and technology strategy are better enabled through a central team, and rate, commitment, and discount optimization are best centralized to take advantage of economies of scale and to let engineers stay focused on optimizing usage.
+A central team can teach good practices, coordinate conversations with executives and bring technology plans into business planning. When it combines demand from many teams, it can also negotiate rates and commitments at a larger scale. Engineers still own the way their services consume resources.
 
 What it rules out: assuming that central enablement means central control of usage. The principle covers rates and enablement, not the decision to run a workload.
 
@@ -112,7 +112,7 @@ The same pattern resolves most principle arguments you will meet. Ask which deci
 
 :::exam-lens Which principle applies, and which one does not
 
-The objective tests whether you can match a situation to the principle that governs it. The most common confusion pairs ownership at the edge with central enablement, as if the framework had to choose. It does not: a central team negotiates rates and enables practice while engineers own usage. The second confusion concerns the variable cost model. That principle is not a claim that cloud is always cheaper, and it is not limited to cloud; it asks you to match the purchasing and planning approach to the shape of the cost. A third confusion treats accessible data as a demand to share everything with everyone. The principle asks for data that is timely, accurate, and normalized, reaching every level of the organization in a form each level can use.
+Check that you can match a situation to the principle that governs it. The most common confusion pairs ownership at the edge with central enablement, as if the framework had to choose. It does not: a central team negotiates rates and enables practice while engineers own usage. The second confusion concerns the variable cost model. That principle is not a claim that cloud is always cheaper, and it is not limited to cloud; it asks you to match the purchasing and planning approach to the shape of the cost. A third confusion treats accessible data as a demand to share everything with everyone. The principle asks for data that is timely, accurate, and normalized, reaching every level of the organization in a form each level can use.
 
 :::
 

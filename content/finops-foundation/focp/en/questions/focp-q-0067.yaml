@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "A monitoring SaaS contract renews in 120 days. The procurement lead asks what the FinOps team should bring to the negotiation."
-question: "Which package matches the framework's guidance for a mature practice?"
+question: "Which package best matches the Walk guidance for a renewal review?"
 options:
 - id: a
   text: "The vendor's forecast and a request to extend the term, since a longer commitment usually carries a better rate for both parties."
@@ -24,7 +24,7 @@ explanation:
   correct: "The framework's walk maturity level describes a pre-signature checklist that compares pricing, commitment, marketplace, and BYOL options against validated demand. It also places FinOps consultation during the licensing and SaaS renewal process to provide data that helps make decisions."
   wrong:
     a: "A vendor forecast is not validated demand. The framework asks for the organization's own consumption data, and a longer term reduces flexibility on a contract that cannot be changed quickly."
-    b: "Assigned seats overstate use, because assignments persist after someone stops using the product. The framework's activity is comparing assignments and entitlements with actual consumption."
+    b: "Seat assignments can outlast actual use. Compare assignments and entitlements with recent activity before deciding how many seats to renew."
     d: "Sizing to a peak builds in shelfware for every month below the peak, and the framework warns against under-deployment as waste."
 sources:
 - url: https://www.finops.org/framework/capabilities/licensing-saas/
@@ -34,10 +34,6 @@ sources:
   - "a pre-signature checklist compares pricing, commitment, marketplace, and byol options"
   - "license and saas terms are reviewed at renewal"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

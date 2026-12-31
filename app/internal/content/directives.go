@@ -95,8 +95,11 @@ type subnetQSpec struct {
 }
 
 type branchChoiceSpec struct {
-	Label string `json:"label"`
-	Next  string `json:"next,omitempty"`
+	Verdict string `json:"verdict"`
+	Outcome string `json:"outcome"`
+	Explain string `json:"explain"`
+	Label   string `json:"label"`
+	Next    string `json:"next,omitempty"`
 }
 
 type branchNodeSpec struct {
@@ -706,7 +709,11 @@ func buildLab(raw string) (string, LabRef, string, []string) {
 		b.WriteString(`</span></p>`)
 	}
 	b.WriteString(`</section>`)
-	return b.String(), LabRef{ID: spec.ID, Title: spec.Title}, spec.Title + " " + spec.Prompt, probs
+	ref := LabRef{ID: spec.ID, Title: spec.Title}
+	if spec.Type == "branch" {
+		ref.branch = spec.Nodes
+	}
+	return b.String(), ref, spec.Title + " " + spec.Prompt, probs
 }
 
 func labBadge(kind string) string {

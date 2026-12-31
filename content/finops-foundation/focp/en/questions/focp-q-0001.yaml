@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: The Foundation defines FinOps as an operational framework and cultural practice which maximizes the business value of technology, enables timely data-driven decision making, and creates financial accountability through collaboration between engineering, finance, and business teams. The definition names a practice and a culture, not a department and not a product.
+  correct: "FinOps combines a way to manage technology with a culture of shared responsibility. Engineers, business owners and Finance use timely evidence to decide what value they get for the money and who should act."
   wrong:
     a: Monthly invoice review is one possible output of a practice. It describes reporting to finance and leaves out the collaboration and the ownership of usage that the definition requires.
     b: A billing platform is a tool that a practice may use. The definition does not mention tools, and a dashboard without owners and decisions is reporting.
@@ -40,10 +40,6 @@ sources:
   - an operational framework and cultural practice which maximizes the business value of technology
   - the framework is flexible and non-prescriptive
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

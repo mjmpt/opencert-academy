@@ -34,10 +34,6 @@ sources:
   - a new training environment service is being launched and creates a sudden spike in usage
   - acknowledge the anomaly and document the reasons it was detected
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

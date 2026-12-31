@@ -2,6 +2,16 @@
 
 Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
 
+## Release checklist for a new course or language
+
+1. Keep drafts local. Run `oca check -exam <id> -links` during authoring. Read the actual sources, including the registry pages. Record the date, exam language evidence and any limits. If sources disagree or cannot be verified, keep the vendor value at `to confirm` and mark the corresponding practice field in `practice.estimated`. Explain local choices in every introduction. Separate study groups from official domains. Never predict the wording, emphasis or frequency of exam questions.
+2. Review every lesson, lab path, question, option, rationale and project in each language. Recalculate each example from the visible inputs. Check units, periods, rounding and what the denominator measures. Try every distractor against the scenario. Check translated answer meanings against the original and preserve existing option IDs. Complete the projects without opening the solution.
+3. Record the technical and separate editorial reviews using the review block in `docs/content-accuracy.md`. Include the intro. Record real reviewer identities, roles and dates and keep item-level evidence. Explicitly label AI reviews. Never invent sign-off or copy the English approval to a translation. Resolve findings and recheck changed text before marking items published.
+4. From `app/`, run `go run ./cmd/oca check -exam <id> -release -links -timeout 15m`. Resolve failures and inspect any access warnings manually. From the repository root run targeted lint and `sh app/scan.sh`. The latter runs release checks in CI. The static export also verifies local review and lab rules before writing.
+5. Check the export and live site in Chromium and WebKit. Include mobile layouts, a saved offline lesson, project outcomes and a complete timed attempt. Compare the published question banks, coverage and lesson text with the approved export. Record the revision, checks and remaining gaps.
+
+The release gate applies to FOCP and new editions. The frozen list in `app/internal/content/legacy_editions.txt` isolates the pre-existing review backlog at `fa92bf94e`. Remove entries as their reviews finish. Never add a new edition to bypass a failure.
+
 ## Before starting a translation
 - Confirm that candidates can sit the current exam code or version in the proposed language. Use the vendor's or certification body's exam page, or an official listing from an authorized exam provider or regional member board. The listing must identify the exam language, not just the language of the booking page.
 - Record the source URL, date checked and any provider or country limits in the exam registry before starting. A translated syllabus, training course or site interface is not evidence that the exam is offered in that language. If availability is unconfirmed, do not translate.
@@ -38,23 +48,24 @@ Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.
 - Course introduction: `content/<vendor>/<exam>/<lang>/intro.md`, front matter `exam`, `lang`, `level`, `summary` (one or two sentences, shown on catalog tiles and search), `audience`, `goal`, `topics` (list of 4 to 6), `origin`, `status`, `sources` (the vendor's exam or training page), then a short "what to expect" body. Our own words; the English file needs at least one source. Translated intros include a `domain_names` map keyed by registry domain ID. These headings appear in course outlines, lessons and practice results. Keep the summary, audience, goal, topics and body in the study language.
 - For a translated course, check the rendered exam facts. Short translations in `app/internal/i18n/exam_facts.json` use the exact registry value as the key. Use `*` only for language-neutral dates, codes and numbers. Update the translation when the registry wording changes.
 - Registry `aliases:` (other names people search for) and `practice:` (questions, minutes, scale_min/scale_max or percent, pass, `estimated:` list for values the vendor does not publish, note) are set per exam; see the existing entries.
-- One lesson per registry objective (lessons attach to the objective of their first `objective_ids` entry). About 2 to 3 questions per objective, scenario-based, four options, explanation for the right answer and for each wrong one.
+- One lesson per registry objective (lessons attach to the objective of their first `objective_ids` entry). At least 3 questions per objective, scenario-based, four options, explanation for the right answer and for each wrong one.
 - Every lesson and question: `origin: ai-draft`, `status: draft`, `review:` block with empty names, at least one source URL on an allowed domain (`app/internal/content/check.go` `AllowedSourceDomains`) with `checked: <today>` and one or more `expect` phrases that really occur on the page (lower-case match on the page text).
-- Translation files carry only `id`, `exam`, `lang`, and the translated text (title, summary, body; or scenario, question, options with the **same option ids**, explanation). Everything else is inherited from the English file. Product names and CLI stay in English; give a localized concept name with the English term in parentheses on first use. pt-br uses "fabricante" for vendor.
+- Translation drafts may start with `id`, `exam`, `lang`, and the translated text (title, summary, body; or scenario, question, options with the **same option ids**, explanation). Technical facts and keys can be inherited from English. New editions require their own status and review records before release. Product names and CLI stay in English; give a localized concept name with the English term in parentheses on first use. pt-br uses "fabricante" for vendor.
 
 ## Helpers
 - `tools/content/qgen.ps1`: question YAML from a compact spec (see the header of the script). `-Lang pt-br` writes translation files.
 - `tools/content/split.ps1`: split a bundle file (lines `@@@ relative/path`) into many files. Write the bundle in the scratchpad.
 - `tools/content/srccheck.go`: fetch URLs and test expect phrases before writing (build/run it in WSL from its own folder).
 
-## Checks (run in WSL; Smart App Control blocks Windows binaries)
+## Authoring checks
 ```
-cd app
-go run ./cmd/oca check -exam <exam-id> -links
-go run ./cmd/oca lint content/<vendor>/<exam>
+mkdir -p _scratch
+bin=$(mktemp "$PWD/_scratch/oca.XXXXXX")
+(cd app && go build -o "$bin" ./cmd/oca)
+"$bin" check -exam <exam-id> -links
+"$bin" lint content/<vendor>/<exam>
 ```
 Lint paths are relative to the project root. A missing explicit path fails the command. Confirm the file count. During authoring, use `go run ./cmd/oca check -exam <exam-id> -links` from `app/` to load only the selected courses. Run `sh app/scan.sh` from the root before shipping.
-Pre-check sources before writing: put lines `url | phrase | phrase` in a scratch file, then in WSL copy `tools/content/srccheck.go` to `/root/srccheck/main.go`, `go mod init srccheck`, `go build -o sc .`, `./sc < file`.
 NIST CSRC glossary pages (`csrc.nist.gov/glossary/term/<term_with_underscores>`) and NIST SP landing pages are reliable, fetchable sources for security topics; some glossary slugs 404 (governance, compliance, redundancy, network_segmentation, data_classification, security_awareness).
 Other writers may be working at the same time: problems in folders that are not yours are not yours to fix.
 

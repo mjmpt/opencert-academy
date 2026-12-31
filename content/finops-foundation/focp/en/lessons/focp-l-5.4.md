@@ -22,9 +22,9 @@ sources:
     expect:
       - "the boundaries and criteria within which automation solutions, finops tools, and professional services activities"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Contoso Retail: a renewal that nobody can justify
@@ -33,9 +33,9 @@ Contoso Retail's FinOps platform contract comes up for renewal in ten weeks. Six
 
 ## Three things the capability keeps apart
 
-The framework defines three terms carefully, and exam questions lean on the differences.
+The framework defines three terms carefully, and each leads to a different purchasing decision.
 
-A FinOps tool refers to software with features or functionality that enables one or more FinOps framework capabilities for FinOps personas. Tools range from broad platforms that support most capabilities to specialty tools that target one capability in depth. A FinOps automation solution refers to the use of scripting, workflows, APIs or other programmatic approaches to automate repeatable FinOps activities, reducing manual effort, improving consistency, and letting the practice scale. A FinOps professional service refers to a third-party engagement to deliver outcomes related to FinOps capabilities, including training, consultancy, managed services, or the outsourcing of specific parts of the practice.
+A tool is software a team uses to do FinOps work, from a single allocation report to a platform covering many capabilities. Automation runs a repeatable step for the team. A workflow might call an API every morning and route new exceptions to the right owner. A professional service brings in an outside provider to deliver an outcome, such as training analysts or managing the reporting process. One arrangement can involve all three.
 
 The capability itself is about how an organization reviews its requirements, selects tools, engages professional services and adopts them. It is not the same as the optimization capabilities. A question that asks how to reduce spend on idle instances is testing usage optimization. A question that asks how to decide whether to buy a platform that recommends idle instance actions is testing this capability.
 
@@ -49,7 +49,7 @@ The framework's functional activities start with a strategy, not with a vendor d
 4. Establish organizational policies and governance criteria for evaluation, selection and use, including when professional services engagements are warranted and when automation is appropriate.
 5. Define a collection of use cases for when to build, buy or automate.
 
-That fourth step is where the governance capability feeds this one. Governance, policy and risk supplies the boundaries and criteria within which automation solutions, FinOps tools, and professional services activities can be evaluated, selected, and operationalized. At Contoso, a governance rule requiring architectural review for any tool outside the approved catalog is an input to the evaluation, not something the FinOps lead can ignore because a vendor offers a discount.
+At the fourth step, apply the rules agreed under Governance, Policy & Risk. They constrain how the team selects tools, deploys automation and hires service providers. At Contoso, any tool outside the approved catalog needs an architectural review. A supplier's discount does not waive that requirement.
 
 The framework also expects organizations to be mindful of interoperability and open standards as key criteria. Practical reading of that: does the tool read a normalized cost dataset, can data leave through an API, and does the contract include provisions for data access, interoperability, standards compliance and exit. The procurement persona is explicitly asked to secure those provisions to reduce vendor lock-in.
 
@@ -70,7 +70,7 @@ The evaluation factors named in the framework are functionality, integration com
 
 Two failure modes dominate this capability. The first is buying before requirements. The crawl description is blunt about it: little or no requirements gathering, criteria loosely defined, few personas involved, no build, buy or automate analysis, and little training after purchase. The framework's fix is a well-defined requirements gathering process that captures the needs of FinOps, finance and engineering personas first, extended to other personas at walk.
 
-The second is dependency. Professional services can accelerate value in specific areas, but over-reliance on professional services can create organizational dependency and limit the development of internal FinOps practice maturity. The framework asks practitioners to manage engagements with clear scope, deliverables and success criteria at the outset, to track progress against organizational objectives, and to capture and socialize the knowledge and artifacts generated so value lasts beyond the engagement. That last point is Contoso's showback pack in one sentence: the engagement ended, the knowledge left with a contractor, and the organization cannot produce its own report.
+The second is dependency. Professional services can accelerate value in specific areas, but over-reliance on professional services can create organizational dependency and limit the development of internal FinOps practice maturity. The framework asks practitioners to manage engagements with clear scope, deliverables and success criteria at the outset, to track progress against organizational objectives, and to capture and socialize the knowledge and artifacts generated so value lasts beyond the engagement. That last point is Contoso's showback pack in one sentence: the analyst who understood the mapping left, and the company now relies on the consultancy to produce the report.
 
 The framework also asks the FinOps practitioner to record overrides, exceptions and service impacts. Those records are how a team later proves whether a tool or an automation is doing what it claimed.
 
@@ -89,7 +89,7 @@ A documented set of requirements from the personas who should use it, a build, b
 :::
 
 :::warning Licences are not adoption
-A login report, a seat count or an invoice line shows that a tool was purchased, not that it is used. The framework measures the proportion of stakeholder personas actively adopting and regularly using FinOps tools within their area of responsibility, with adoption rates trending upward, and the proportion of repeatable and manual FinOps activities that have been successfully automated. It also asks for time to value, with onboarding and integration timelines trending downward as maturity advances. Track those, or the next renewal will ask the same question.
+Count the people in each role who routinely use the tool for its intended task. Compare that share over time with the number of seats purchased. For automation, track the share of repeatable tasks that now run successfully without manual work. Also measure the time between onboarding and the first useful result.
 :::
 
 ## Closing the Contoso renewal

@@ -34,10 +34,6 @@ sources:
   - "minimize over-deployment (a compliance risk) or under-deployment (shelfware/waste)"
   - "audits and compliance can be called for"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

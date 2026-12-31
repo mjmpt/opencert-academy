@@ -16,11 +16,11 @@ These rules are not negotiable. A pull request that breaks one is closed.
 
 ## Reviewing content
 
-Each lesson and question carries its review state in its front matter (`origin`, `status`, `reviewers`). The full flow and the item schema are in `docs/content-accuracy.md`. To review:
+Each lesson and question carries its review state in its front matter (`origin`, `status`, `review.expert`, `review.second`). The full flow and the item schema are in `docs/content-accuracy.md`. To review:
 
 1. Open an issue named after the item ID (for example `az900-q-0042`) or a batch (`AZ-900 domain 2`).
 2. Check the item against the linked vendor page: is it correct, current, and the only right answer? Are the wrong options wrong for the stated reason?
-3. Send a pull request with the fix and your name in `reviewers`, or describe the problem in the issue.
+3. Send a pull request with the fix and your name and review date in the applicable review field, or describe the problem in the issue.
 
 In the running app, every question also has a Report button.
 
@@ -44,6 +44,8 @@ sh scan.sh                       # everything CI runs
 ```
 
 ## Publishing the site after content changes
+
+Before shipping a new course or translation, follow the [release checklist](docs/content-workflow.md#release-checklist-for-a-new-course-or-language).
 
 The **pages** workflow publishes the site on pushes to `main` that change `content/`, `data/`, `app/` or `.github/workflows/pages.yml`.
 

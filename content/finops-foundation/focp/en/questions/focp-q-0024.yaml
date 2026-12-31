@@ -21,7 +21,7 @@ options:
 answer:
 - d
 explanation:
-  correct: BilledCost is the basis for invoicing and excludes the amortization of upfront charges, so the purchase lands in one period. EffectiveCost is the amortized cost of the charge after applying all reduced rates, discounts, and the applicable portion of prepaid purchases. The monthly totals differ by the unamortized part of the purchase, and the term total reconciles.
+  correct: "The purchase appears in January's BilledCost. EffectiveCost assigns the prepaid amount to the periods it covers. With a $1,200 payment distributed evenly over twelve months, February shows $0 billed for that purchase and $100 of effective cost. The $1,000 left after February is the cumulative difference through February. Both views total $1,200 over the term. Cost fields follow Microsoft Learn's FOCUS schema (Microsoft, CC BY 4.0)."
   wrong:
     a: EffectiveCost applies all reduced rates and discounts, so it is not a pre-discount view. ListCost is the column that ignores discounts.
     b: Tax is not the mechanism here. The difference comes from how the prepaid purchase is placed in time, not from a tax line.
@@ -34,10 +34,6 @@ sources:
   - a charge serving as the basis for invoicing, inclusive of all reduced rates and discounts
   - the amortized cost of the charge after applying all reduced rates, discounts
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

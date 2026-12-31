@@ -21,10 +21,10 @@ options:
 answer:
 - c
 explanation:
-  correct: "フレームワークは rightsizing を、スケールできず一貫して低い使用率のリソースのサイズ、スケール、サービス ティアを下げることと説明し、rightsizing は通常リソースの再作成または再構成を必要とし、エンジニアリングや他の関係するペルソナと慎重に調整すべきサービスの中断を伴うことがあると警告しています。"
+  correct: "このデータベースは需要に合わせて容量を調整できません。小さいクラスに変更する際、エンジニアがデータベースを再構成または再作成する必要があるかもしれません。サービスが中断する可能性があるため、サービス責任者と作業時間帯を調整し、変更後の動作を確認します。"
   wrong:
     a: "この作業は主にエンジニアリングが行い、FinOps は戦略を作り分析を生みます。アナリストが変更を適用するのではありません。"
-    b: "フレームワークはサービスの中断の可能性を説明しているので、変更は見えませんでは済みません。だからウィンドウと検証の段階が必要です。"
+    b: "設定変更でもサービスが中断する可能性があります。作業時間帯を決め、動作を確認してから変更作業を完了します。"
     d: "シナリオはリソースがスケールできないと述べています。スケーリングは変動する需要に合わせて伸び縮みできるリソースのためです。"
 sources:
 - url: https://www.finops.org/framework/capabilities/usage-optimization/
@@ -34,10 +34,6 @@ sources:
   - "rightsizing typically requires recreating or reconfiguring resources"
   - "this work is primarily done by engineering"
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

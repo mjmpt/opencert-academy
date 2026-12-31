@@ -34,10 +34,6 @@ sources:
   - commitment decisions made in isolation across these categories
   - forecast and govern multi-year vendor commitments across cloud enterprise discount programs
 review:
-  expert:
-    by: ''
-    date: ''
-  second:
-    by: ''
-    date: ''
-status: draft
+  expert: { by: "Codex Japanese AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published

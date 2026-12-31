@@ -13,7 +13,10 @@ topics:
   - "FinOps practice operations, governance, assessment, automation, enablement, chargeback, and intersecting disciplines"
   - "Exam-style scenarios on cost data, shared costs, commitment coverage, and practice maturity"
 origin: ai-draft
-status: draft
+review:
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 sources:
   - url: https://www.finops.org/framework/
     title: "FinOps Framework Overview (FinOps Foundation)"
@@ -29,8 +32,8 @@ sources:
     expect: ["all courses and certifications are currently offered in english", "certification exams offer three attempts"]
 ---
 
-This course follows the FinOps Framework as the FinOps Foundation publishes it: the definition of FinOps, its principles, personas, phases and maturity model, the scopes and technology categories a practice covers, and the four domains with their 22 capabilities. The vendor publishes no weighted exam blueprint, so the lessons use the framework's own structure and the foundation pages that the practitioner exam draws on.
+The course maps the [FinOps Framework](https://www.finops.org/framework/) to five study groups. Start with the foundations, then work through the four domains and their 22 capabilities. OpenCert Academy created these study objectives from the published framework. The Foundation does not specify exam weights in those materials.
 
-Lessons are built around realistic situations: a finance team that cannot explain a month-over-month jump, a shared platform cluster that nobody wants to own on the invoice, a forecast that ignored a product launch, a commitment purchase that covered the wrong instance family, and an executive asking what one order actually costs to serve. Each lesson works through the decision, the data you would look at, and the confusion the exam tends to test.
+Lessons are built around realistic situations: a finance team that cannot explain a month-over-month jump, a shared platform cluster that nobody wants to own on the invoice, a forecast that ignored a product launch, a commitment purchase that covered the wrong instance family, and an executive asking what one order actually costs to serve. Each lesson works through the decision, the data you would look at, and how to distinguish similar concepts.
 
-The exam itself is 50 multiple-choice questions with a one-hour limit, taken online without a proctor. The timed practice session on each course page mirrors that format and draws 50 questions from the course bank. The FinOps Foundation publishes the credential for 24 months, renewed by a recertification exam.
+OpenCert Academy sets a practice pass mark of 80% in a 60-minute session with 50 questions. The simulation draws ten questions from each study group. These are our practice settings. Confirm the current format and passing score with the Foundation before booking.

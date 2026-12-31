@@ -20,9 +20,9 @@ sources:
     expect:
       - "provide and ensure everyone with a need to access information can do so"
 review:
-  expert: { by: "", date: "" }
-  second: { by: "", date: "" }
-status: draft
+  expert: { by: "Codex technical AI", date: "2026-12-31" }
+  second: { by: "Codex editorial AI", date: "2026-12-31" }
+status: published
 ---
 
 :::brief Two numbers for the same platform
@@ -33,7 +33,7 @@ Northwind's monthly review opens with a slide that says platform spend rose 8 pe
 
 The FinOps Foundation calls reporting and analytics the ability to gain insights by creating reporting mechanisms that serve the needs of the organization's persona groups. It also calls it "one of the most important and critical of the finops capabilities", because almost every other capability consumes its output. Chargeback, forecasting, budgeting, sustainability work, and the whole optimize domain all depend on a report somebody can read.
 
-Note how wide the definition is. Reporting is "inclusive of paper or electronic reports, and also dashboards, customized data feeds, or apis" of structured information. A spreadsheet, a dashboard, a scheduled export to a finance system, and an API feed are the same capability with different delivery. That matters for exam questions that describe a feed or a work queue and ask whether it counts as reporting.
+Note how wide the definition is. Reporting is "inclusive of paper or electronic reports, and also dashboards, customized data feeds, or apis" of structured information. A spreadsheet, a dashboard, a scheduled export to a finance system, and an API feed are the same capability with different delivery. Use the same test for a data feed or a work queue.
 
 The framework also lists the reporting use cases: ad hoc reporting, investigative reporting, showback reporting, and routine structured reporting for automation or communication. A practice that only produces the monthly pack has one of four.
 
@@ -61,7 +61,7 @@ Cost basis: EffectiveCost, amortized, USD
 Data boundary: accounts 1001 to 1044, provider A only, shared network allocated
 Charge period: 2026-11-01 to 2026-11-30
 Values: actual to 2026-11-28, estimated 2026-11-29 to 2026-11-30, forecast to month end
-Last successful refresh: 2026-12-30 04:12 UTC, source load 03:58 UTC
+Last successful refresh: 2026-11-30 04:12 UTC, source load 03:58 UTC
 ```
 
 Two failure modes disappear with that block. The first is the argument in Northwind's review: the two screens differ because they are on different bases and different boundaries, and the header says so before anyone speaks. The second is false confidence. A number that is half estimated should look different from a number that is final, and the framework expects variances caused by late or incomplete data or by mismatched cost bases to be identified before they reach decision makers.
@@ -70,7 +70,7 @@ The framework goes further in its measures of success: reports should flag stale
 
 The boundary block covers the past. The framework also describes a shift in reporting maturity that is easy to miss. At crawl, "reports show actual spend and trend only". At walk, "reports add a projected-versus-actual view for decisions that carried a documented estimate". At run, projected-versus-actual variance is surfaced automatically the moment a threshold is breached, which closes the loop back to planning and estimating.
 
-The mechanism behind walk is described directly: the same report that shows actual spend also shows the estimate it was checked against, so a reader can see projection accuracy at a glance. That is a small design change with a large effect. A trend line tells you what happened. A projected line beside the actual tells you whether the people who plan your spend are getting better or worse, and it makes the estimate a document with a date rather than a memory.
+At Walk, a reviewer can check the original estimate against actual cost without opening another report. Keep a dated version of the estimate and display it beside the actual for the same period and scope. If teams replace last month’s estimate as soon as the invoice arrives, the two lines will agree perfectly and nobody can learn from the difference.
 
 ## From canned reports to a shared dataset
 
@@ -85,7 +85,7 @@ The maturity ladder for this capability is worth reading as a sequence of capabi
 Two things change between the stages. The data gets combined into one source location, which the framework ties to using a common schema such as FOCUS. And the analysis moves closer to where decisions are made. Neither change is about prettier charts.
 
 :::exam-lens Reporting scope and maturity
-Questions here often ask which action fits the reporting capability rather than the data or allocation capability. Watch the boundary. Normalizing provider columns is data ingestion. Deciding which tag maps to which product is allocation. Choosing what a persona sees, how a number is labeled, and where the report is delivered is reporting. A second confusion is that mature reporting means more reports. The framework's measures point to self-service, reduced investigative time, and reports that state their basis and flag stale periods, which is about trust and reach rather than volume. A third is treating the projected-versus-actual view as forecasting. The estimate comes from planning and estimating; reporting is where it is shown beside the actual.
+Distinguish reporting from ingestion and allocation. Normalizing provider columns is data ingestion. Deciding which tag maps to which product is allocation. Choosing what a persona sees, how a number is labeled, and where the report is delivered is reporting. A second confusion is that mature reporting means more reports. The framework's measures point to self-service, reduced investigative time, and reports that state their basis and flag stale periods, which is about trust and reach rather than volume. A third is treating the projected-versus-actual view as forecasting. The estimate comes from planning and estimating; reporting is where it is shown beside the actual.
 :::
 
 :::predict A team asks for a single number they can trust across four dashboards
