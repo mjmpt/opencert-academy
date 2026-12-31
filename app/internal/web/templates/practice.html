@@ -9,7 +9,9 @@
   <div data-practice-body><p class="muted" data-practice-msg>{{.T "static.loading"}}</p></div>
   <noscript><p class="notice">{{.T "static.noscript"}}</p></noscript>
 </div>
-<template id="tpl-quizctl-exam">{{template "quizctl" (dict2 .D.pexam "sim")}}</template>
-<template id="tpl-quizctl-learn">{{template "quizctl" (dict2 .D.plearn "sim")}}</template>
-<template id="tpl-studyaid">{{template "studyaid" .}}</template>
+<template data-ui="practiceControls"></template>
 {{end}}
+
+{{define "practiceControls"}}<template id="tpl-quizctl-exam">{{template "quizctl" (dict2 .D.pexam "sim")}}</template>
+<template id="tpl-quizctl-learn">{{template "quizctl" (dict2 .D.plearn "sim")}}</template>
+<template id="tpl-studyaid">{{template "studyaid" .}}</template>{{end}}

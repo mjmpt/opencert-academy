@@ -326,3 +326,55 @@ func TestStaticPalette(t *testing.T) {
 		t.Error("static search lacks the Windows Server aliases")
 	}
 }
+
+// A saved course already includes its localized dictionary. Keep the script-only
+// controls there, with the same versioned sprite as the page. Links and quiz
+// answers must remain available when scripts are disabled.
+func TestBrowserControlSharing(t *testing.T) {
+	c := staticEnv(t).client()
+	uiPath := regexp.MustCompile(`/static/[0-9a-f]{12}-ui-[a-z-]+\.js`)
+	sprite := regexp.MustCompile(`/static/[0-9a-f]{12}-icons\.svg`)
+	for _, lang := range i18n.Supported {
+		root := "/" + lang + "/exams/az-900/"
+		_, practice := c.get(root + "practice/")
+		path := uiPath.FindString(practice)
+		if !strings.HasSuffix(path, "-ui-"+lang+".js") || !strings.Contains(practice, `data-ui="practiceControls"`) ||
+			strings.Contains(practice, "tpl-quizctl-") {
+			t.Fatalf("%s practice controls are not shared", lang)
+		}
+		_, script := c.get(path)
+		_, args, ok := strings.Cut(script, "(document, window.ocaText, ")
+		var parts map[string]string
+		if !ok || json.Unmarshal([]byte(strings.TrimSuffix(args, ");\n")), &parts) != nil {
+			t.Fatalf("%s missing compiled controls", lang)
+		}
+		for name, markers := range map[string][]string{
+			"appearance":       {`data-theme-set="system"`, `data-theme-set="light"`, `data-theme-set="dark"`, "summit-streak"},
+			"level":            {"data-xp", "/" + lang + "/progress/#achievements"},
+			"focus":            {"data-study-focus"},
+			"checkpoint":       {"data-check", "data-next", "data-qnav"},
+			"practiceControls": {"tpl-quizctl-learn", "tpl-quizctl-exam", "tpl-studyaid", "data-flag"},
+		} {
+			for _, marker := range markers {
+				if !strings.Contains(parts[name], marker) {
+					t.Errorf("%s %s lacks %s", lang, name, marker)
+				}
+			}
+		}
+		if icon := sprite.FindString(practice); icon == "" || !strings.Contains(parts["checkpoint"], icon+"#check") {
+			t.Errorf("%s inconsistent sprite version", lang)
+		}
+	}
+	_, lesson := c.get("/en/exams/az-900/lessons/az900-l-1.2/")
+	for _, marker := range []string{`data-ui="appearance"`, `data-ui="level"`, `data-ui="focus"`, `data-ui="checkpoint"`,
+		`data-g="book"`, `data-reveal`, `class="why"`, `class="lsources"`, `href="/en/search/"`, `-icons.svg#search`} {
+		if !strings.Contains(lesson, marker) {
+			t.Errorf("missing %s", marker)
+		}
+	}
+	for _, duplicate := range []string{`data-qctl`, `data-theme-set`, `data-study-focus`, `-icons.svg#book"`} {
+		if strings.Contains(lesson, duplicate) {
+			t.Errorf("repeated lesson markup %s", duplicate)
+		}
+	}
+}

@@ -1,6 +1,6 @@
 // Included with each browser dictionary. Reuse the same controls on every
 // page. Only the labels and links come from the localized page or dictionary.
-(function (doc, text) {
+(function (doc, text, controls) {
   "use strict";
   function make(tag, cls, label) {
     var node = doc.createElement(tag);
@@ -8,6 +8,38 @@
     if (label) node.textContent = label;
     return node;
   }
+
+  // These are fixed html/template fragments compiled into this script.
+  // Never interpolate page content or storage into the markup. Resolve
+  // links in the inert template before inserting it, including subpath
+  // exports and the nested templates used by practice sessions.
+  var sprite = doc.body.dataset.icons;
+  var base = sprite.slice(0, sprite.lastIndexOf("/static/"));
+  function prefix(root) {
+    root.querySelectorAll('[href^="/"]').forEach(function (link) {
+      link.setAttribute("href", base + link.getAttribute("href"));
+    });
+    root.querySelectorAll("template").forEach(function (t) { prefix(t.content); });
+  }
+  doc.querySelectorAll("template[data-ui]").forEach(function (slot) {
+    var name = slot.dataset.ui;
+    if (!Object.prototype.hasOwnProperty.call(controls, name)) return;
+    var t = doc.createElement("template");
+    t.innerHTML = controls[name];
+    if (base) prefix(t.content);
+    slot.replaceWith(t.content);
+  });
+
+  // Expand decorative glyphs before the other deferred scripts run.
+  doc.querySelectorAll("i[data-g]").forEach(function (slot) {
+    var name = slot.dataset.g, ns = "http://www.w3.org/2000/svg";
+    var svg = doc.createElementNS(ns, "svg"), use = doc.createElementNS(ns, "use");
+    svg.setAttribute("class", /^(arrow|back|play)$/.test(name) ? "i flip-rtl" : "i");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", sprite + "#" + name);
+    svg.appendChild(use);
+    slot.replaceWith(svg);
+  });
 
   // The links, language names and writing directions are already in HTML.
   doc.querySelectorAll(".langlist a[lang]").forEach(function (link) {
@@ -56,4 +88,4 @@
   });
   results.replaceWith(box);
   box.append(form, results, empty, foot);
-})(document, window.ocaText);
+})

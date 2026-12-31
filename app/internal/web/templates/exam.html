@@ -13,16 +13,16 @@
           <h1>{{$e.Name}}</h1>
           <p class="lead"{{if ne $info.Lang .Lang}} lang="{{htmllang $info.Lang}}" dir="{{langdir $info.Lang}}"{{end}}>{{$info.Summary}}</p>
           <ul class="chips">
-            {{if $total}}<li>{{template "icon" "layers"}}{{.TN "course.modules" $c.ModuleCount}}</li>
-            <li>{{template "icon" "book"}}{{.TN "home.lessons" $total}}</li>
-            <li>{{template "icon" "clock"}}{{.T "course.total_min" $c.Minutes}}</li>{{end}}
-            {{if .D.pool}}<li>{{template "icon" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
+            {{if $total}}<li>{{template "decor" "layers"}}{{.TN "course.modules" $c.ModuleCount}}</li>
+            <li>{{template "decor" "book"}}{{.TN "home.lessons" $total}}</li>
+            <li>{{template "decor" "clock"}}{{.T "course.total_min" $c.Minutes}}</li>{{end}}
+            {{if .D.pool}}<li>{{template "decor" "check"}}{{.T "home.questions" .D.pool}}</li>{{end}}
           </ul>
           <div class="course-actions">
             {{with .D.continue}}
-            <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "icon" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
+            <a class="btn" data-next-a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{template "decor" "play"}}<span>{{if $.D.doneCount}}{{$.T "course.continue"}}{{else}}{{$.T "course.start"}}{{end}}</span></a>
             {{end}}
-            {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "icon" "timer"}}{{.T "exam.practice"}}</a>{{end}}
+            {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "decor" "timer"}}{{.T "exam.practice"}}</a>{{end}}
             <button type="button" class="study-icon" data-summit-save hidden></button>
           </div>
         </div>
@@ -46,11 +46,11 @@
       </div>
       {{if $total}}
       <nav class="course-tools" aria-label="{{.T "course.content"}}">
-        <a class="textlink" href="#content">{{template "icon" "list"}}{{.T "course.content"}}</a>
+        <a class="textlink" href="#content">{{template "decor" "list"}}{{.T "course.content"}}</a>
         {{if .Static}}
-        <a class="textlink" data-dashboard-link href="{{.L "/my/"}}?course={{$e.ID}}">{{template "icon" "target"}}{{.T "dash.title"}}</a>
-        {{if .D.pathCert}}<a class="textlink" href="#projects">{{template "icon" "layers"}}{{.T "work.title"}}</a>{{end}}
-        <p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "icon" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
+        <a class="textlink" data-dashboard-link href="{{.L "/my/"}}?course={{$e.ID}}">{{template "decor" "target"}}{{.T "dash.title"}}</a>
+        {{if .D.pathCert}}<a class="textlink" href="#projects">{{template "decor" "layers"}}{{.T "work.title"}}</a>{{end}}
+        <p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "decor" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
         {{end}}
       </nav>
       {{if .Static}}<p class="muted small card-hint">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
@@ -58,9 +58,9 @@
       {{end}}
     </div>
     <ul class="chips course-details">
-      {{if $e.DurationMinutes.Int}}<li>{{template "icon" "timer"}}{{.T "course.exam_time" $e.DurationMinutes.Int}}</li>{{end}}
-      <li>{{template "icon" "globe"}}{{.T "home.exam_langs" (len $e.ActiveExamLanguages)}}</li>
-      {{if and $total .D.courseLangs}}<li class="clangs">{{template "icon" "feather"}}<span>{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="{{$.SetLang $l}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span></li>{{end}}
+      {{if $e.DurationMinutes.Int}}<li>{{template "decor" "timer"}}{{.T "course.exam_time" $e.DurationMinutes.Int}}</li>{{end}}
+      <li>{{template "decor" "globe"}}{{.T "home.exam_langs" (len $e.ActiveExamLanguages)}}</li>
+      {{if and $total .D.courseLangs}}<li class="clangs">{{template "decor" "feather"}}<span>{{.T "nav.language"}}: {{range $i, $l := .D.courseLangs}}{{if $i}}, {{end}}<a class="clang" href="{{$.SetLang $l}}"{{if eq $l $.Lang}} aria-current="true"{{end}} lang="{{htmllang $l}}" dir="{{langdir $l}}">{{langname $l}}</a>{{end}}</span></li>{{end}}
     </ul>
   </div>
 </section>
@@ -73,7 +73,7 @@
       <summary><h2>{{$.T "intro.h"}}</h2></summary>
       {{if .Goal}}<p class="intro-goal"><b>{{$.T "intro.goal"}}</b> <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Goal}}</span></p>{{end}}
       {{if .HTML}}<h3>{{$.T "intro.expect"}}</h3><div class="prose"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.HTML}}</div>{{end}}
-      {{if .Topics}}<h3>{{$.T "intro.topics"}}</h3><ul class="intro-topics"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{range .Topics}}<li>{{template "icon" "check"}}<span>{{.}}</span></li>{{end}}</ul>{{end}}
+      {{if .Topics}}<h3>{{$.T "intro.topics"}}</h3><ul class="intro-topics"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{range .Topics}}<li>{{template "decor" "check"}}<span>{{.}}</span></li>{{end}}</ul>{{end}}
       {{if .Sources}}<p class="muted small">{{$.T "intro.source"}} {{range $i, $s := .Sources}}{{if $i}} · {{end}}<a href="{{$s.URL}}" rel="noopener noreferrer" target="_blank"{{if ne $in.Lang $.Lang}} lang="{{htmllang $in.Lang}}" dir="{{langdir $in.Lang}}"{{end}}>{{$s.Title}}</a>{{end}}</p>{{end}}
       {{if ne .Lang $.Lang}}<p class="muted small">{{$.T "intro.english"}}</p>{{end}}
     </details>
@@ -86,7 +86,7 @@
     {{end}}
     <details class="learn-box">
       <summary><h2>{{.T "course.learn_h"}}</h2></summary>
-      <ul class="learn-grid">{{range $c.Sections}}{{range .Modules}}<li>{{template "icon" "check"}}<span>{{if $local}}{{range $i,$l := .Lessons}}{{if $i}} · {{end}}{{$l.Title}}{{else}}{{.ID}}{{end}}{{else}}{{.Name}}{{end}}</span></li>{{end}}{{end}}</ul>
+      <ul class="learn-grid">{{range $c.Sections}}{{range .Modules}}<li>{{template "decor" "check"}}<span>{{if $local}}{{range $i,$l := .Lessons}}{{if $i}} · {{end}}{{$l.Title}}{{else}}{{.ID}}{{end}}{{else}}{{.Name}}{{end}}</span></li>{{end}}{{end}}</ul>
       {{$x := 0.0}}<svg class="segbar" data-segbar viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{range $i, $sec := $c.Sections}}{{$d := $sec.Domain}}{{if $i}}, {{end}}{{$d.Name}}{{if known $d.Weight}} {{examFact $.Lang (print $d.Weight)}}{{end}}{{end}}">
         <rect class="segbg" width="100" height="4"></rect>
         {{range $i, $sec := $c.Sections}}{{$d := $sec.Domain}}{{if $d.WeightValue}}<rect class="segc{{add (mod $i 3) 1}}" x="{{printf "%.1f" $x}}" y="0" width="{{printf "%.1f" $d.WeightValue}}" height="4"></rect>{{$x = addf $x $d.WeightValue}}{{end}}{{end}}
@@ -110,7 +110,7 @@
           {{/* Avoid repeating indentation for every lesson in every outline. */}}
           {{- range .Lessons -}}
 <li class="lrow{{if index $done .ID}} done{{end}}{{if eq .ID $curID}} current{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
-<span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
+<span class="st">{{if index $done .ID}}{{template "decor" "check"}}{{else}}{{template "decor" "play"}}{{end}}</span>
 <span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
 <span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>
 </a></li>
@@ -127,7 +127,7 @@
   <aside>
     <div class="sticky">
     <section class="box" id="practice">
-      <h2>{{template "icon" "timer"}} {{.T "exam.practice"}}</h2>
+      <h2>{{template "decor" "timer"}} {{.T "exam.practice"}}</h2>
       {{if .D.pool}}
         {{$sf := .D.sim}}
         <p>{{.T "exam.pool" .D.pool}} {{if .Static}}{{.T "static.sim_note"}}{{else}}{{.T "exam.sim_note"}}{{end}}</p>
@@ -145,15 +145,15 @@
         {{else}}<form method="post" action="{{.L (print "/exams/" $e.ID "/simulations/")}}" class="modes">
           <input type="hidden" name="csrf" value="{{.CSRF}}">{{end}}
           <div class="mode">
-            <button class="btn" name="mode" value="exam">{{template "icon" "timer"}}{{.T "sim.start_exam"}}</button>
+            <button class="btn" name="mode" value="exam">{{template "decor" "timer"}}{{.T "sim.start_exam"}}</button>
             <p class="muted small">{{.T "sim.mode_exam_p"}}</p>
           </div>
           <div class="mode">
-            <button class="btn ghost" name="mode" value="learn">{{template "icon" "book"}}{{.T "sim.start_learn"}}</button>
+            <button class="btn ghost" name="mode" value="learn">{{template "decor" "book"}}{{.T "sim.start_learn"}}</button>
             <p class="muted small">{{.T "sim.mode_learn_p"}}</p>
           </div>
           {{if .Static}}<div class="mode">
-            <button class="btn ghost" name="mode" value="review">{{template "icon" "target"}}{{.T "adapt.title"}}</button>
+            <button class="btn ghost" name="mode" value="review">{{template "decor" "target"}}{{.T "adapt.title"}}</button>
             <p class="muted small">{{.T "adapt.intro"}}</p>
           </div>{{end}}
         </form>
@@ -171,7 +171,7 @@
       <h2>{{$.T "paths.next_h"}}</h2>
       {{with $.D.pathNext}}<p class="muted small">{{$.T "paths.next_p"}}</p>
       <ol class="nextsteps">{{range .}}<li><span class="lvl">{{$.T (print "level." .C.Level)}}</span><a href="{{.Href}}"{{if .External}} target="_blank" rel="noopener noreferrer"{{end}}>{{.C.Name}}</a>{{if .Course}} <span class="tag ok">{{$.T "paths.course"}}</span>{{end}}</li>{{end}}</ol>{{end}}
-      <p><a class="textlink" href="{{$.PathsHref "" .Vendor}}">{{$.T "paths.see_all"}} {{template "icon" "arrow"}}</a></p>
+      <p><a class="textlink" href="{{$.PathsHref "" .Vendor}}">{{$.T "paths.see_all"}} {{template "decor" "arrow"}}</a></p>
     </section>
     {{end}}
 

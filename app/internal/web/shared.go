@@ -58,12 +58,6 @@ func (s *Server) sharedAssets() error {
 		s.assets[name] = hex.EncodeToString(sum[:6])
 		s.shared[name] = b
 	}
-	// JSONT and Marshal escape script delimiters. The browser builds the
-	// outline with text nodes, just like the shared search catalog.
-	for _, lang := range i18n.Supported {
-		p := &Page{Lang: lang}
-		add("ui-"+lang+".js", append([]byte("window.ocaText="+p.JSONT(append(staticKeys, practiceKeys...)...)+";\n"), browserUI...))
-	}
 	for _, exam := range s.lib.Registry.Exams {
 		for _, lang := range s.lib.CourseLangs(exam.ID) {
 			b, err := json.Marshal(s.outline(exam.ID, lang))
@@ -95,5 +89,45 @@ func (s *Server) sharedAssets() error {
 	}
 	sprite.WriteString("</g></svg>")
 	add("icons.svg", sprite.Bytes())
+	// Render controls after hashing the sprite they reference. The dictionary
+	// runs before app.js and is already included in offline course downloads.
+	for _, lang := range i18n.Supported {
+		js, err := s.browserDictionary(lang)
+		if err != nil {
+			return err
+		}
+		add("ui-"+lang+".js", js)
+	}
+
 	return nil
+}
+
+// Only script-driven controls are shared. Navigation, lesson prose,
+// questions and answer reveals still work without the dictionary.
+func (s *Server) browserDictionary(lang string) ([]byte, error) {
+	p := &Page{Lang: lang, Static: true, Theme: "system", D: map[string]any{}}
+	for _, mode := range []string{"exam", "learn"} {
+		p.D["p"+mode] = &Page{Lang: lang, Static: true, D: map[string]any{"learn": mode == "learn"}}
+	}
+	controls := map[string]string{}
+	for _, part := range []struct{ view, name string }{
+		{"home", "level"}, {"home", "appearance"}, {"lesson", "focus"},
+		{"lesson", "checkpoint"}, {"practice", "practiceControls"},
+	} {
+		var buf bytes.Buffer
+		if err := s.tmpl[part.view].ExecuteTemplate(&buf, part.name, p); err != nil {
+			return nil, err
+		}
+		controls[part.name] = buf.String()
+	}
+	b, err := json.Marshal(controls)
+	if err != nil {
+		return nil, err
+	}
+	js := []byte("window.ocaText=" + p.JSONT(append(staticKeys, practiceKeys...)...) + ";\n")
+	// Pass the compiled constants directly to the function in browser-ui.js.
+	js = append(js, browserUI...)
+	js = append(js, "(document, window.ocaText, "...)
+	js = append(js, b...)
+	return append(js, ");\n"...), nil
 }

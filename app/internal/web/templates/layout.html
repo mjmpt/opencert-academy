@@ -40,21 +40,21 @@
   <div class="rail-logo">{{template "summitBrand" .}}<label for="navtoggle" class="rail-close">{{template "icon" "x"}}</label></div>
   <nav class="rail-links" aria-label="{{.T "nav.menu"}}">
     {{if or .User .Static}}
-    <a href="{{.L "/my/"}}" data-section="my">{{template "icon" "dashboard"}}<span>{{.T "summit.dashboard"}}</span></a>
-    <a href="{{.L "/my/"}}#courses" data-section="courses">{{template "icon" "open-book"}}<span>{{.T "nav.my"}}</span></a>
+    <a href="{{.L "/my/"}}" data-section="my">{{template "decor" "dashboard"}}<span>{{.T "summit.dashboard"}}</span></a>
+    <a href="{{.L "/my/"}}#courses" data-section="courses">{{template "decor" "open-book"}}<span>{{.T "nav.my"}}</span></a>
     {{else}}
     <a href="{{.L "/"}}" data-section="home">{{template "icon" "dashboard"}}<span>{{.T "site.home"}}</span></a>
     {{end}}
-    <a href="{{.L "/"}}#catalog" data-section="catalog">{{template "icon" "compass"}}<span>{{.T "nav.catalog"}}</span></a>
-    <a href="{{.L "/paths/"}}" data-section="paths">{{template "icon" "route"}}<span>{{.T "nav.paths"}}</span></a>
+    <a href="{{.L "/"}}#catalog" data-section="catalog">{{template "decor" "compass"}}<span>{{.T "nav.catalog"}}</span></a>
+    <a href="{{.L "/paths/"}}" data-section="paths">{{template "decor" "route"}}<span>{{.T "nav.paths"}}</span></a>
     {{if .Static}}
     <p>{{.T "summit.tools"}}</p>
-    <a href="{{.L "/my/"}}#tests" data-section="tests">{{template "icon" "target"}}<span>{{.T "summit.tests"}}</span></a>
-    <a href="{{.L "/my/"}}#labs" data-section="labs">{{template "icon" "terminal"}}<span>{{.T "summit.labs"}}</span></a>
-    <a href="{{.L "/progress/"}}#bookmarks" data-section="bookmarks">{{template "icon" "bookmark"}}<span>{{.T "summit.bookmarks"}}</span></a>
+    <a href="{{.L "/my/"}}#tests" data-section="tests">{{template "decor" "target"}}<span>{{.T "summit.tests"}}</span></a>
+    <a href="{{.L "/my/"}}#labs" data-section="labs">{{template "decor" "terminal"}}<span>{{.T "summit.labs"}}</span></a>
+    <a href="{{.L "/progress/"}}#bookmarks" data-section="bookmarks">{{template "decor" "bookmark"}}<span>{{.T "summit.bookmarks"}}</span></a>
     <p>{{.T "summit.insights"}}</p>
-    <a href="{{.L "/progress/"}}" data-section="progress">{{template "icon" "bars"}}<span>{{.T "static.progress"}}</span></a>
-    <a href="{{.L "/progress/"}}#achievements" data-section="achievements">{{template "icon" "trophy"}}<span>{{.T "summit.achievements"}}</span></a>
+    <a href="{{.L "/progress/"}}" data-section="progress">{{template "decor" "bars"}}<span>{{.T "static.progress"}}</span></a>
+    <a href="{{.L "/progress/"}}#achievements" data-section="achievements">{{template "decor" "trophy"}}<span>{{.T "summit.achievements"}}</span></a>
     {{else}}
     {{if .User}}<a href="{{.L "/my/"}}#tests" data-section="tests">{{template "icon" "target"}}<span>{{.T "my.sims"}}</span></a>{{end}}
     {{if .Local}}<a href="{{.L "/profiles/"}}" data-section="profiles">{{template "icon" "user"}}<span>{{if .User}}{{.T "nav.profile_switch"}}{{else}}{{.T "nav.profile_choose"}}{{end}}</span></a>
@@ -66,13 +66,11 @@
   </nav>
   <div class="rail-end rail-links">
     {{if .Static}}
-    <a class="summit-level" hidden data-xp href="{{.L "/progress/"}}#achievements">
-      <span><b>{{.T "home.level_label"}} <bdi></bdi></b><small dir="ltr"></small><progress max="500" aria-label="XP"></progress></span>
-    </a>
-    <a href="{{.L "/progress/"}}#settings" data-section="settings">{{template "icon" "settings"}}<span>{{.T "summit.settings"}}</span></a>
+    <template data-ui="level"></template>
+    <a href="{{.L "/progress/"}}#settings" data-section="settings">{{template "decor" "settings"}}<span>{{.T "summit.settings"}}</span></a>
     {{else if .User}}<a href="{{.L "/account/"}}" data-section="account">{{template "icon" "settings"}}<span>{{.T "nav.account"}}</span></a>{{end}}
-    <a href="{{.L "/"}}#how" data-section="how">{{template "icon" "help"}}<span>{{.T "summit.help"}}</span></a>
-    {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
+    <a href="{{.L "/"}}#how" data-section="how">{{template "decor" "help"}}<span>{{.T "summit.help"}}</span></a>
+    {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}">{{template "decor" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
   </div>
 </aside>
 <label for="navtoggle" class="rail-overlay" aria-hidden="true"></label>
@@ -81,15 +79,7 @@
     <label for="navtoggle" class="rail-toggle" title="{{.T "nav.menu"}}">{{template "icon" "panel"}}{{template "icon" "menu"}}</label>
     {{template "summitBrand" .}}
     <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}">{{template "icon" "search"}}<span>{{.T "search.title"}}</span><kbd dir="ltr">Ctrl K</kbd></a>
-    {{if .Static}}<a class="summit-streak" hidden href="{{.L "/progress/"}}#achievements" title="{{.T "summit.streak"}}">{{template "icon" "flame"}}<span>{{.T "summit.streak"}} · </span><bdi></bdi></a>{{end}}
-
-    <details class="langmenu thememenu">
-      <summary aria-label="{{.T "theme.label"}}: {{.T (print "theme." .Theme)}}" title="{{.T "theme.label"}}">{{if eq .Theme "light"}}{{template "icon" "sun"}}{{else if eq .Theme "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}</summary>
-      <div class="langlist" role="menu">
-        <p class="langlist-h">{{.T "theme.label"}}</p>
-        {{range $t := themes}}<a role="menuitem" href="{{$.SetTheme $t}}"{{if $.Static}} data-theme-set="{{$t}}"{{end}} {{if eq $t $.Theme}}aria-current="true"{{end}}>{{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}<span>{{$.T (print "theme." $t)}}</span>{{if eq $t $.Theme}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
-      </div>
-    </details>
+    {{if .Static}}<template data-ui="appearance"></template>{{else}}{{template "appearance" .}}{{end}}
     <details class="langmenu">
       <summary aria-label="{{.T "nav.language"}}: {{langname .Lang}}">{{template "flag" .Lang}}<span class="lcode">{{langshort .Lang}}</span><svg class="i chev-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="langlist" role="menu">
@@ -102,9 +92,9 @@
       <summary aria-label="{{$menu}}" title="{{$menu}}"><span class="summit-portrait">{{template "icon" "user"}}</span>{{template "icon" "down"}}</summary>
       <div class="langlist">
       {{if .Static}}
-        <a href="{{.L "/progress/"}}#settings">{{template "icon" "settings"}}{{.T "summit.settings"}}</a>
-        <a href="{{.L "/progress/"}}">{{template "icon" "download"}}{{.T "static.progress"}}</a>
-        <a href="{{.L "/my/"}}">{{template "icon" "dashboard"}}{{.T "summit.dashboard"}}</a>
+        <a href="{{.L "/progress/"}}#settings">{{template "decor" "settings"}}{{.T "summit.settings"}}</a>
+        <a href="{{.L "/progress/"}}">{{template "decor" "download"}}{{.T "static.progress"}}</a>
+        <a href="{{.L "/my/"}}">{{template "decor" "dashboard"}}{{.T "summit.dashboard"}}</a>
       {{else if .Local}}
         {{if .User}}<a href="{{.L "/account/"}}">{{template "icon" "user"}}<bdi>{{.User.Name}}</bdi></a>
         <a href="{{.L "/profiles/"}}">{{.T "nav.profile_switch"}}</a>
@@ -116,8 +106,8 @@
       {{else}}
         <a href="{{.L "/login/"}}">{{.T "nav.login"}}</a><a href="{{.L "/signup/"}}">{{.T "nav.signup"}}</a>
       {{end}}
-        <a href="{{.L "/about/"}}">{{template "icon" "info"}}{{.T "footer.about"}}</a>
-        <a href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank">{{template "icon" "github"}}GitHub</a>
+        <a href="{{.L "/about/"}}">{{template "decor" "info"}}{{.T "footer.about"}}</a>
+        <a href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank">{{template "decor" "github"}}GitHub</a>
       </div>
     </details>
   </div>
@@ -257,3 +247,22 @@
   {{if $sim}}<p class="qend"><button class="btn ghost small">{{if $p.D.learn}}{{$p.T "sim.learn_submit"}}{{else}}{{$p.T "sim.submit"}}{{end}}</button></p>{{end}}
 </details>
 {{end}}
+
+{{define "appearance"}}{{if .Static}}<a class="summit-streak" hidden href="{{.L "/progress/"}}#achievements" title="{{.T "summit.streak"}}">{{template "icon" "flame"}}<span>{{.T "summit.streak"}} · </span><bdi></bdi></a>{{end}}
+
+    <details class="langmenu thememenu">
+      <summary aria-label="{{.T "theme.label"}}: {{.T (print "theme." .Theme)}}" title="{{.T "theme.label"}}">{{if eq .Theme "light"}}{{template "icon" "sun"}}{{else if eq .Theme "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}</summary>
+      <div class="langlist" role="menu">
+        <p class="langlist-h">{{.T "theme.label"}}</p>
+        {{range $t := themes}}<a role="menuitem" href="{{$.SetTheme $t}}"{{if $.Static}} data-theme-set="{{$t}}"{{end}} {{if eq $t $.Theme}}aria-current="true"{{end}}>{{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}<span>{{$.T (print "theme." $t)}}</span>{{if eq $t $.Theme}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
+      </div>
+    </details>{{end}}
+
+{{define "level"}}<a class="summit-level" hidden data-xp href="{{.L "/progress/"}}#achievements">
+      <span><b>{{.T "home.level_label"}} <bdi></bdi></b><small dir="ltr"></small><progress max="500" aria-label="XP"></progress></span>
+    </a>{{end}}
+
+{{/* Keep icon-only controls as complete SVGs. Text-labelled links can
+     reuse the sprite URL in data-icons when the browser UI starts. */}}
+{{define "decor"}}{{if browser}}<i data-g="{{.}}"></i>{{else}}{{template "icon" .}}{{end}}{{end}}
+{{define "checkpoint"}}{{template "quizctl" (dict2 . "kc")}}{{end}}

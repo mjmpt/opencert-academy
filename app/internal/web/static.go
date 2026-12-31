@@ -247,13 +247,6 @@ func (s *Server) practiceStatic(w http.ResponseWriter, r *http.Request) {
 	}
 	p.D["exam"] = e
 	p.D["qlang"] = qlang
-	// The pager controls differ between the modes; both are on the page and
-	// static.js takes the one it needs.
-	for _, m := range []string{"exam", "learn"} {
-		c := *p
-		c.D = map[string]any{"learn": m == "learn"}
-		p.D["p"+m] = &c
-	}
 	s.render(w, http.StatusOK, "practice", p)
 }
 
