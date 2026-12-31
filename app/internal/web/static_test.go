@@ -104,6 +104,9 @@ func TestSharedLessonAssets(t *testing.T) {
 	if icons := asset("icons.svg"); !strings.Contains(icons, `id="logo"`) || !strings.Contains(icons, `id="check"`) {
 		t.Error("missing shared icons")
 	}
+	if !regexp.MustCompile(`<use href="/static/[0-9a-f]{12}-icons\.svg#logo"/>`).MatchString(first) {
+		t.Error("static sprite references should use compact SVG syntax")
+	}
 	asset("static.js")
 	js := asset("outline-en-az-900.js")
 	var rows []outlineRow
@@ -112,6 +115,35 @@ func TestSharedLessonAssets(t *testing.T) {
 	}
 	if len(rows) < 3 || rows[0].Section == "" || rows[0].Module == "" || rows[0].Title == "" || rows[2].ID != "az900-l-1.2" || !rows[2].Check {
 		t.Error("incomplete course outline")
+	}
+}
+
+func TestStaticLessonLanguageMenu(t *testing.T) {
+	c := staticEnv(t).client()
+	lib, err := testLibrary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const course = "/exams/az-900/"
+	const lesson = course + "lessons/az900-l-1.1/"
+	menuLinks := regexp.MustCompile(`<a role="menuitem" href="/([a-z-]+)` + regexp.QuoteMeta(lesson) + `"`)
+	for _, lang := range []string{"en", "pt-br"} {
+		resp, body := c.get("/" + lang + lesson)
+		if resp.StatusCode != 200 {
+			t.Fatalf("%s lesson: status %d", lang, resp.StatusCode)
+		}
+		var got []string
+		for _, m := range menuLinks.FindAllStringSubmatch(body, -1) {
+			got = append(got, m[1])
+		}
+		if want := lib.CourseLangs("az-900"); strings.Join(got, ",") != strings.Join(want, ",") {
+			t.Errorf("%s lesson menu = %v, want the exported editions %v", lang, got, want)
+		}
+	}
+	_, body := c.get("/en" + course)
+	courseLinks := regexp.MustCompile(`<a role="menuitem" href="/[a-z-]+` + regexp.QuoteMeta(course) + `"`)
+	if n := len(courseLinks.FindAllString(body, -1)); n != len(i18n.Supported) {
+		t.Errorf("course language menu has %d interface locales, want %d", n, len(i18n.Supported))
 	}
 }
 

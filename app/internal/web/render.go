@@ -84,8 +84,17 @@ func (p *Page) Dir() string      { return i18n.Dir(p.Lang) }
 func (p *Page) HTMLLang() string { return i18n.HTMLLang(p.Lang) }
 func (p *Page) Langs() []string  { return i18n.Supported }
 
-// Only advertise existing translations to search engines. The language
-// menu still offers every interface language, including English fallback.
+// LanguageMenu lists distinct destinations on static lesson pages. The export
+// already rewrites links for unshipped locales to the same English page.
+// Course and other pages still offer every interface language.
+func (p *Page) LanguageMenu() []string {
+	if langs, ok := p.D["lessonMenuLangs"].([]string); ok {
+		return langs
+	}
+	return p.Langs()
+}
+
+// Only advertise active lesson editions to search engines.
 func (p *Page) Alternates() []string {
 	if langs, ok := p.D["lessonLangs"].([]string); ok {
 		return langs

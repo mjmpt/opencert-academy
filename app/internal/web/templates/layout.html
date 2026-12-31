@@ -94,7 +94,7 @@
       <summary aria-label="{{.T "nav.language"}}: {{langname .Lang}}">{{template "flag" .Lang}}<span class="lcode">{{langshort .Lang}}</span><svg class="i chev-d" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="langlist" role="menu">
         <p class="langlist-h">{{.T "nav.language"}}</p>
-        {{range .Langs}}<a role="menuitem" href="{{$.SetLang .}}" {{if eq . $.Lang}}aria-current="true"{{end}} lang="{{htmllang .}}" dir="{{langdir .}}">{{if $.Static}}{{langname .}}{{else}}{{template "flag" .}}<span>{{langname .}}</span>{{end}}{{if eq . $.Lang}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
+        {{range .LanguageMenu}}<a role="menuitem" href="{{$.SetLang .}}" {{if eq . $.Lang}}aria-current="true"{{end}} lang="{{htmllang .}}" dir="{{langdir .}}">{{if $.Static}}{{langname .}}{{else}}{{template "flag" .}}<span>{{langname .}}</span>{{end}}{{if eq . $.Lang}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
       </div>
     </details>
     <details class="langmenu profile-menu">
@@ -200,7 +200,7 @@
 {{define "pwrules"}}<ul id="pwrules" class="pwrules" aria-live="polite">{{range pwrules}}<li data-rule="{{.}}">{{$.T (print "pw.rule_" .)}}</li>{{end}}</ul>{{end}}
 
 {{define "summitBrand"}}<a class="brand" href="{{.L "/"}}" aria-label="{{.T "site.name"}}">{{template "logo"}}<span class="wordmark" dir="ltr"><b>OpenCert</b><span>Academy</span></span></a>{{end}}
-{{define "logo"}}<svg class="logo" viewBox="0 0 52 48" width="43" height="42" aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#logo"></use>{{else}}{{template "logoPaths" false}}{{end}}</svg>{{end}}
+{{define "logo"}}<svg class="logo" viewBox="0 0 52 48" width="43" height="42" aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#logo"/>{{else}}{{template "logoPaths" false}}{{end}}</svg>{{end}}
 {{define "logoPaths"}}
 <path fill="#3777ff" d="M25 14 6 4v24l19 10z"/>
 <path fill="#1e56d7" d="M27 14 46 4v24L27 38z"/>
@@ -209,7 +209,7 @@
 <path fill="#1e56d7" d="M51 11 48 13v17L27 41v5l24-12z"/>
 {{end}}
 
-{{define "icon"}}<svg class="i{{if or (eq . "arrow") (eq . "back") (eq . "play")}} flip-rtl{{end}}" {{if not browser}}viewBox="0 0 24 24" width="20" height="20" {{end}}aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#{{.}}"></use>{{else}}{{template "glyph" .}}{{end}}</svg>{{end}}
+{{define "icon"}}<svg class="i{{if or (eq . "arrow") (eq . "back") (eq . "play")}} flip-rtl{{end}}" {{if not browser}}viewBox="0 0 24 24" width="20" height="20" {{end}}aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#{{.}}"/>{{else}}{{template "glyph" .}}{{end}}</svg>{{end}}
 {{define "glyph"}}{{/* New navigation glyphs from Lucide. License in static/LUCIDE-LICENSE.txt. */}}
 {{if eq . "certificate"}}<path d="m8 14-1 8 5-3 5 3-1-8"/><circle cx="12" cy="9" r="7"/><path d="m9 9 2 2 4-4"/>
 {{else if eq . "checklist"}}<rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--surface)"/><path d="m8 14 2.5 2.5 5.5-6"/>

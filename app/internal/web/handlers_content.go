@@ -357,6 +357,7 @@ func (s *Server) lessonPage(w http.ResponseWriter, r *http.Request) {
 	p.D["lesson"] = l
 	if p.Static {
 		p.D["lessonLangs"] = s.lib.ActiveCourseLangs(e.ID)
+		p.D["lessonMenuLangs"] = s.lib.CourseLangs(e.ID)
 	}
 	p.D["course"] = c
 	p.D["section"] = sec
